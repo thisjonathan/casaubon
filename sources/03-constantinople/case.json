@@ -1,0 +1,38 @@
+{
+  "question": "What does the 382 letter add to the creed?",
+  "documents": {
+    "381": {
+      "title": "Constantinople I · 381",
+      "url": "https://www.papalencyclicals.net/councils/ecum02.htm",
+      "passages": {
+        "Exposition of the 150, Son": [
+          "begotten(word,father)",
+          "!created(word)",
+          "sameessence(word,father)",
+          "beforeages(word)",
+          "god(word)"
+        ],
+        "Exposition of the 150, Spirit": [
+          "proceeds(spirit,father)",
+          "coworship(spirit)"
+        ]
+      }
+    },
+    "382": {
+      "title": "Constantinople synodal letter · 382",
+      "url": "https://www.papalencyclicals.net/councils/ecum02.htm",
+      "passages": {
+        "Letter to the western bishops, confession of the Trinity": [
+          "count(essences,one)",
+          "count(hypostases,three)",
+          "!created(spirit)",
+          "sameessence(word,father)",
+          "!sameperson(word,father)"
+        ],
+        "Letter, full humanity": [
+          "mind(word)"
+        ]
+      }
+    }
+  }
+}

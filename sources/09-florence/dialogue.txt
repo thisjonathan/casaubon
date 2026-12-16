@@ -1,0 +1,15 @@
+# An inclusive reading of "from". The documents need not be jointly accepted.
+GreekText uses 381
+UnionText uses 1439
+GreekText ? proceeds(spirit,father)
+UnionText ? proceeds(spirit,father)
+GreekText ? soleorigin(spirit,father)
+GreekText ? proceeds(spirit,word)
+UnionText ? jointorigin(spirit,father,word)
+UnionText ? count(principles,two)
+GreekText&UnionText ? jointorigin(spirit,father,word)
+push
+GreekText + soleorigin(spirit,father)
+GreekText&UnionText ? jointorigin(spirit,father,word)
+pop
+GreekText&UnionText ? jointorigin(spirit,father,word)

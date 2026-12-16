@@ -1,0 +1,52 @@
+{
+  "question": "Who was born, and in what respect?",
+  "documents": {
+    "431": {
+      "title": "Ephesus · 431",
+      "url": "https://www.papalencyclicals.net/councils/ecum03.htm",
+      "passages": {
+        "Cyril II, union and birth": [
+          "sameperson(child,word)",
+          "god(word)",
+          "born(child,mary,human)",
+          "!born(word,mary,divine)",
+          "!originates(mary,divine)",
+          "union"
+        ],
+        "Cyril II, suffering": [
+          "suffered(child,human)",
+          "!suffered(word,divine)"
+        ],
+        "Cyril II, one Son": [
+          "count(subjects,one)"
+        ]
+      }
+    },
+    "Nestorius": {
+      "title": "Nestorius, second letter to Cyril",
+      "url": "https://www.papalencyclicals.net/councils/ecum03.htm",
+      "passages": {
+        "Reply on impassibility and the Marian title": [
+          "god(word)",
+          "!suffered(word,divine)",
+          "!born(word,mary,divine)",
+          "christotokos(mary)"
+        ]
+      }
+    },
+    "1994": {
+      "title": "Catholic–Assyrian Common Christological Declaration",
+      "url": "https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html",
+      "passages": {
+        "Union and Marian titles": [
+          "union",
+          "god(word)",
+          "count(subjects,one)",
+          "born(word,mary,human)",
+          "theotokos(mary)",
+          "christotokos(mary)"
+        ]
+      }
+    }
+  }
+}

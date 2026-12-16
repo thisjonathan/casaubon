@@ -1,0 +1,82 @@
+{-# OPTIONS --safe --without-K #-}
+module Healing where
+
+-- Three readings of Gregory of Nazianzus, Letter 101. Compare
+-- sources/12-gregory. The calculus of signed reports and the constructive
+-- reading below deliberately have different notions of negation.
+open import Councils
+
+module Reports where
+  mind healing maxim : Signed
+  mind = affirm (p-mind t-word)
+  healing = affirm (p-healed t-intellect)
+  maxim = affirm (p-requires t-intellect)
+
+  -- Assume exactly the maxim and the healing of the intellect.
+  data Reader : Grant → Set where
+    premise : Reader (local maxim)
+    hope : Reader (local healing)
+
+  -- The calculus has no inference by contraposition.
+  noAffirmation : Derive Reader mind → ⊥
+  noAffirmation (given ())
+  noAffirmation (from-382-6 ())
+  noAffirmation (from-451-6 ())
+  noAffirmation (from-553-5 ())
+  noAffirmation (from-681-3 ())
+  noAffirmation (from-Gregory101-1 ())
+
+  undecided : Status Reader mind unsettled
+  undecided = noAffirmation , λ { (given ()) }
+
+  -- Add an explicit denial of the assumed mind. The two signs of
+  -- healing can now both be derived. Neither is erased.
+  data Trial : Grant → Set where
+    keep : ∀ {g} → Reader g → Trial g
+    denyMind : Trial (local (opposite mind))
+
+  conflict : Status Trial healing both
+  conflict = given (keep hope) , rule-healing (given (keep premise)) (given denyMind)
+
+  -- Gregory's fuller argument has the premise directly.
+  data Letter : Grant → Set where
+    read : Letter (book d-Gregory101)
+
+  author : Derive Letter mind
+  author = from-Gregory101-1 read
+
+module Constructive (A H : Set) where
+  -- A = the Word assumed the human intellect, H = it is healed.
+  Neg : Set → Set
+  Neg P = P → ⊥
+
+  Maxim = Neg A → Neg H
+
+  cannotOmit : Maxim → H → Neg (Neg A)
+  cannotOmit rule h missing = rule missing h
+
+  data Decision (P : Set) : Set where
+    yes : P → Decision P
+    no  : Neg P → Decision P
+
+  recover : Decision A → Maxim → H → A
+  recover (yes a) _ _ = a
+  recover (no n) rule h with cannotOmit rule h n
+  ... | ()
+
+-- The unrestricted converse would imply double-negation elimination.
+-- Instantiate H by the unit type. This identifies the extra principle
+-- required if the argument is meant to be uniform in A and H.
+open import Agda.Builtin.Unit using (⊤; tt)
+
+Converse : Set₁
+Converse = (A H : Set) → Constructive.Maxim A H → H → A
+
+DNE : Set₁
+DNE = (A : Set) → ((A → ⊥) → ⊥) → A
+
+converseImpliesDNE : Converse → DNE
+converseImpliesDNE f A nn = f A ⊤ (λ n _ → nn n) tt
+
+dneImpliesConverse : DNE → Converse
+dneImpliesConverse f A H r h = f A (Constructive.cannotOmit A H r h)

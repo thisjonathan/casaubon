@@ -1,0 +1,15 @@
+# Alexandrian exchange reported in Athanasius, Tomus §§5–6.
+use 362
+Lucian ? one hypostasis
+Lucian read hypostasis essence
+Lucian + one hypostasis
+Eusebius read hypostasis person
+Eusebius + three hypostases
+Lucian&Eusebius ? count(essences,one)
+Lucian&Eusebius ? count(hypostases,three)
+# Change the interpretation, not the text.
+push
+Lucian read hypostasis person
+Lucian ? one hypostasis
+pop
+Lucian ? one hypostasis

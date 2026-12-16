@@ -1,0 +1,31 @@
+{
+  "question": "Did the Son once not exist?",
+  "documents": {
+    "325": {
+      "title": "Nicaea I · 325",
+      "url": "https://www.papalencyclicals.net/councils/ecum01.htm",
+      "passages": {
+        "Profession §1": [
+          "begotten(word,father)",
+          "!created(word)",
+          "sameessence(word,father)",
+          "god(word)"
+        ],
+        "Closing anathemas §2": [
+          "!priorabsence(word)"
+        ]
+      }
+    },
+    "Arius": {
+      "title": "Arius to Eusebius, preserved by Theodoret",
+      "url": "https://www.newadvent.org/fathers/27021.htm",
+      "passages": {
+        "Church History I.4, close of letter": [
+          "beforeages(word)",
+          "priorabsence(word)",
+          "begotten(word,father)"
+        ]
+      }
+    }
+  }
+}

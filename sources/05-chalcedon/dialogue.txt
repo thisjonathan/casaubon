@@ -1,0 +1,21 @@
+# The four qualifications remain separate.
+use 451
+A ? count(subjects,two)
+A ? count(natures,two)
+A ? fusion
+A ? changed
+A ? divided
+A ? separated
+A ? !mind(word)
+A ? count(naturalwills,one)
+A ? count(operations,two)
+# Rival premises are allowed locally. Reports do not count as commitments.
+B ~ fusion
+B ? fusion
+push
+B + fusion
+A ? fusion
+A&B ? fusion
+B ? permitted(latria,icon)
+pop
+B ? fusion

@@ -1,0 +1,43 @@
+{
+  "question": "Can one personal will coexist with two natural wills?",
+  "documents": {
+    "681": {
+      "title": "Constantinople III · 680–681",
+      "url": "https://www.papalencyclicals.net/councils/ecum06.htm",
+      "passages": {
+        "Exposition, following the five synods": [
+          "count(subjects,one)",
+          "count(natures,two)",
+          "mind(word)",
+          "union",
+          "god(word)",
+          "theotokos(mary)"
+        ],
+        "Exposition, natural volitions and action": [
+          "count(naturalwills,two)",
+          "count(operations,two)",
+          "concord",
+          "!opposition"
+        ]
+      }
+    },
+    "2014": {
+      "title": "Anglican–Oriental Orthodox Agreed Statement · Cairo",
+      "url": "https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf",
+      "passages": {
+        "§§4–5, union and distinction": [
+          "union",
+          "!fusion",
+          "!separated",
+          "!divided"
+        ],
+        "§8, natural faculties and personal will": [
+          "count(subjects,one)",
+          "count(naturalwills,two)",
+          "count(operations,two)",
+          "count(personalwills,one)"
+        ]
+      }
+    }
+  }
+}

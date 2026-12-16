@@ -1,0 +1,20 @@
+{
+  "question": "What follows from the maxim about healing?",
+  "documents": {
+    "Gregory101": {
+      "title": "Gregory of Nazianzus · Letter 101 to Cledonius",
+      "url": "https://www.newadvent.org/fathers/3103a.htm",
+      "passages": {
+        "Ep. CI, against a Christ without a human mind": [
+          "mind(word)",
+          "requires(intellect)"
+        ],
+        "Ep. CI, attribution of the passion and the Marian title": [
+          "suffered(word,human)",
+          "!suffered(word,divine)",
+          "theotokos(mary)"
+        ]
+      }
+    }
+  }
+}

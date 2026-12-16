@@ -1,0 +1,19 @@
+# Isolate the maxim as a local premise before reading the entire fragment.
+use none
+Reader + requires(intellect)
+Reader + healed(intellect)
+Reader ? mind(word)
+Reader by healing
+push
+Reader - mind(word)
+Reader by healing
+Reader ? healed(intellect)
+Reader ? created(word)
+pop
+Reader ? healed(intellect)
+# The letter itself explicitly takes a stand on the human mind.
+Author uses Gregory101
+Author ? mind(word)
+Author ? healed(intellect)
+Author ? suffered(word,human)
+Reader&Author ? mind(word)

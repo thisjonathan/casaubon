@@ -1,0 +1,16 @@
+# A proof that depends on premises supplied by different speakers.
+use none
+A + born(child,mary,human)
+B + god(word)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+push
+B + sameperson(child,word)
+B ? theotokos(mary)
+A ? theotokos(mary)
+A&B ? theotokos(mary)
+A - theotokos(mary)
+A&B ? theotokos(mary)
+A&B ? originates(mary,divine)
+pop
+A&B ? theotokos(mary)

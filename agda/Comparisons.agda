@@ -1,0 +1,267 @@
+{-# OPTIONS --safe --without-K #-}
+module Comparisons where
+
+open import Base
+open import Patterns
+import Nine
+import Trinity as T
+
+-- A one-sort instance of the general language. Use N for the type of
+-- names and L for the type of binary relation symbols.
+data Side : Set where src dst : Side
+
+sig : (N L : Set) → Signature
+sig N L = record
+  { Sort = ⊤ ; Name = N ; kind = λ _ → tt
+  ; Rel = L ; Port = λ _ → Side ; sortAt = λ _ _ → tt }
+
+graph : {N L : Set} (X : Set) → (N → X) → (L → X → X → Set) → Model (sig N L)
+graph X names R = model (λ _ → X) names (λ r xs → R r (xs src) (xs dst))
+
+noNames : {X : Set} → ⊥ → X
+noNames ()
+
+self : {X : Set} → X → X
+self x = x
+
+ends : {X : Set} → X → X → Side → X
+ends x y src = x
+ends x y dst = y
+
+-- In particular, the fork is a reduct of the sole-source fragment.
+-- The maps are identity on carriers. They change only the origin evidence.
+native namedFork namedChain : Model (sig Three ⊤)
+native     = graph Three self (λ _ → T.Unary T.sole)
+namedFork  = graph Three self (λ _ → Fork)
+namedChain = graph Three self (λ _ → Chain)
+
+forget : native ⇒ namedFork
+forget = hom (λ _ → self) (λ _ → refl) (λ _ _ → T.erase)
+
+restore : namedFork ⇒ native
+restore = hom (λ _ → self) (λ _ → refl) (λ _ _ → T.recover)
+
+-- 1. Without names or a separation relation an edge suffices.
+module Plain where
+  data Two : Set where u v : Two
+  data Single : Two → Two → Set where uv : Single u v
+
+  M C : Model (sig ⊥ ⊤)
+  M = graph Three noNames (λ _ → Fork) ⊗ graph Three noNames (λ _ → Chain)
+  C = graph Two noNames (λ _ → Single)
+
+  ins : Two → Three × Three
+  ins u = a , a
+  ins v = b , b
+
+  out : Three → Two
+  out a = u
+  out b = v
+  out c = v
+
+  inc : C ⇒ M
+  run inc _ = ins
+  fixed inc ()
+  keep inc _ xs = lift (xs src) (xs dst)
+    where
+      lift : (x y : Two) → Single x y →
+             Fork (fst (ins x)) (fst (ins y)) × Chain (snd (ins x)) (snd (ins y))
+      lift _ _ uv = ab , step₁
+
+  proj : M ⇒ C
+  run proj _ z = out (fst z)
+  fixed proj ()
+  keep proj _ xs h = fold (fst h)
+    where
+      fold : ∀ {i j} → Fork i j → Single (out i) (out j)
+      fold ab = uv
+      fold ac = uv
+
+  force : ∀ {i j} → Single i j → (i ≡ u) × (j ≡ v)
+  force uv = refl , refl
+
+  fixes : (e : C ⇒ C) → e ≈ idᵐ
+  fixes e tt u = fst (force (keep e tt (ends u v) uv))
+  fixes e tt v = snd (force (keep e tt (ends u v) uv))
+
+  two : CoreOf C M
+  two = certificate inc proj (λ { _ u → refl ; _ v → refl })
+        (λ e s {x} {y} eq → trans (sym (fixes e s x)) (trans eq (fixes e s y)))
+
+-- 2. With all three constants, a fourth element w supplies a witness.
+module Named where
+  data Four : Set where α β γ w : Four
+  data E : Four → Four → Set where
+    first : E α β
+    last  : E w γ
+
+  name : Three → Four
+  name a = α
+  name b = β
+  name c = γ
+
+  M C : Model (sig Three ⊤)
+  M = namedFork ⊗ namedChain
+  C = graph Four name (λ _ → E)
+
+  ins : Four → Three × Three
+  ins α = a , a
+  ins β = b , b
+  ins γ = c , c
+  ins w = a , b
+
+  out : Three → Three → Four
+  out a b = w
+  out a a = α
+  out a c = α
+  out b j = name j
+  out c j = name j
+
+  inc : C ⇒ M
+  run inc _ = ins
+  fixed inc a = refl
+  fixed inc b = refl
+  fixed inc c = refl
+  keep inc _ xs = lift (xs src) (xs dst)
+    where
+      lift : (x y : Four) → E x y →
+             Fork (fst (ins x)) (fst (ins y)) × Chain (snd (ins x)) (snd (ins y))
+      lift _ _ first = ab , step₁
+      lift _ _ last  = ac , step₂
+
+  proj : M ⇒ C
+  run proj _ (i , j) = out i j
+  fixed proj a = refl
+  fixed proj b = refl
+  fixed proj c = refl
+  keep proj _ xs (p , q) = fold p q
+    where
+      fold : ∀ {i j k l} → Fork i j → Chain k l → E (out i k) (out j l)
+      fold ab step₁ = first
+      fold ac step₁ = first
+      fold ab step₂ = last
+      fold ac step₂ = last
+
+  fixes : (e : C ⇒ C) → e ≈ idᵐ
+  fixes e tt α = fixed e a
+  fixes e tt β = fixed e b
+  fixes e tt γ = fixed e c
+  fixes e tt w = only (keep e tt (ends w γ) last) (fixed e c)
+    where
+      only : ∀ {x y} → E x y → y ≡ γ → x ≡ w
+      only last refl = refl
+
+  four : CoreOf C M
+  four = certificate inc proj
+    (λ { _ α → refl ; _ β → refl ; _ γ → refl ; _ w → refl })
+    (λ e s {x} {y} eq → trans (sym (fixes e s x)) (trans eq (fixes e s y)))
+
+  -- A common existential has no common named witness.
+  unnamed : (i : Three) → E (name i) γ → ⊥
+  unnamed a ()
+  unnamed b ()
+  unnamed c ()
+
+-- 3. Distinction is a *positive relation*. The product separates
+-- precisely the pairs distinguished in both coordinates.
+data Label : Set where arrow apart : Label
+
+withApart : (Three → Three → Set) → Model (sig ⊥ Label)
+withApart R = graph Three noNames (λ { arrow → R ; apart → _≢_ })
+
+module Separated where
+  M : Model (sig ⊥ Label)
+  M = withApart Fork ⊗ withApart Chain
+
+  nine : CoreOf M M
+  nine = certificate idᵐ idᵐ (λ _ _ → refl) minimal
+    where
+      minimal : (e : M ⇒ M) → Injective e
+      minimal e tt {x} {y} = Nine.injective (run e tt)
+        (λ {i} {j} → keep e arrow (ends i j))
+        (λ {i} {j} → keep e apart (ends i j)) {x} {y}
+
+-- 4. Allow *nonempty paths in each input* before forming the product.
+data Path {X : Set} (E : X → X → Set) : X → X → Set where
+  one  : ∀ {x y} → E x y → Path E x y
+  more : ∀ {x y z} → E x y → Path E y z → Path E x z
+
+module Reachable where
+  M C : Model (sig ⊥ Label)
+  M = withApart (Path Fork) ⊗ withApart (Path Chain)
+  C = withApart Fork
+
+  shorten : ∀ {i j} → Path Fork i j → Fork i j
+  shorten (one p) = p
+  shorten (more ab (one ()))
+  shorten (more ac (one ()))
+  shorten (more ab (more () _))
+  shorten (more ac (more () _))
+
+  lengthen : ∀ {i j} → Fork i j → Path Chain i j
+  lengthen ab = one step₁
+  lengthen ac = more step₁ (one step₂)
+
+  diag : C ⇒ M
+  run diag _ i = i , i
+  fixed diag ()
+  keep diag arrow _ p = one p , lengthen p
+  keep diag apart _ d = d , d
+
+  proj : M ⇒ C
+  run proj _ = fst
+  fixed proj ()
+  keep proj arrow _ p = shorten (fst p)
+  keep proj apart _ d = fst d
+
+  minimal : (e : C ⇒ C) → Injective e
+  minimal e tt {x} {y} eq = decide x y (λ d → keep e apart (ends x y) d eq)
+    where
+      decide : (i j : Three) → ((i ≢ j) → ⊥) → i ≡ j
+      decide a a h = refl
+      decide b b h = refl
+      decide c c h = refl
+      decide a b h = ⊥-elim (h (λ ()))
+      decide a c h = ⊥-elim (h (λ ()))
+      decide b a h = ⊥-elim (h (λ ()))
+      decide b c h = ⊥-elim (h (λ ()))
+      decide c a h = ⊥-elim (h (λ ()))
+      decide c b h = ⊥-elim (h (λ ()))
+
+  three : CoreOf C M
+  three = certificate diag proj (λ _ _ → refl) minimal
+
+  -- Taking paths after the product would require the same path length.
+  independent : Path Fork a c × Path Chain a c
+  independent = one ac , lengthen ac
+
+  noSynchrony : Path Nine.Edge (a , a) (c , c) → ⊥
+  noSynchrony (one (_ , ()))
+  noSynchrony (more (ab , _) (one (() , _)))
+  noSynchrony (more (ac , _) (one (() , _)))
+  noSynchrony (more (ab , _) (more (() , _) _))
+  noSynchrony (more (ac , _) (more (() , _) _))
+
+-- An exact common theory has a sharp logical boundary. Each input makes
+-- the same disjunction true, but no disjunct holds in both. Consequently
+-- no ordinary structure can have exactly their common truths even for
+-- the three sentences below.
+module Disjunction where
+  data Either (X Y : Set) : Set where
+    inL : X → Either X Y
+    inR : Y → Either X Y
+
+  left : Either (Fork a c) (Fork b c)
+  left = inL ac
+
+  right : Either (Chain a c) (Chain b c)
+  right = inR step₂
+
+  impossible : {X Y : Set} →
+               (X → Fork a c × Chain a c) →
+               (Y → Fork b c × Chain b c) →
+               Either X Y → ⊥
+  impossible x y (inL h) with snd (x h)
+  ... | ()
+  impossible x y (inR h) with fst (y h)
+  ... | ()

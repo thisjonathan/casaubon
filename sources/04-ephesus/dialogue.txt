@@ -1,0 +1,22 @@
+# Compare the two replies without assigning Nestorius a two-person axiom.
+C uses 431
+N uses Nestorius
+C ? !suffered(word,divine)
+N ? !suffered(word,divine)
+N ? christotokos(mary)
+N ? count(subjects,two)
+N by title
+C by birth
+C by title
+C ? originates(mary,divine)
+C ? born(word,mary,divine)
+C ? born(divine,mary,human)
+C ? God suffered
+C read suffering flesh
+C ? God suffered
+N read suffering divinity
+N ? God suffered
+# A later declaration admits both titles. Do not backdate it.
+R uses 1994
+R ? christotokos(mary)
+R ? theotokos(mary)

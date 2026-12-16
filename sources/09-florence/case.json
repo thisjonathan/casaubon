@@ -1,0 +1,15 @@
+{
+  "question": "Does from the Father mean from the Father alone?",
+  "documents": {
+    "1439": {
+      "title": "Florence · 1439",
+      "url": "https://www.papalencyclicals.net/councils/ecum17.htm",
+      "passages": {
+        "Laetentur caeli, procession": [
+          "jointorigin(spirit,father,word)",
+          "count(principles,one)"
+        ]
+      }
+    }
+  }
+}

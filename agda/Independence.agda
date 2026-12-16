@@ -1,0 +1,113 @@
+{-# OPTIONS --safe --without-K #-}
+module Independence where
+
+open import Base
+open import Trinity
+
+-- Keep only one subject and two distinct natures from Chalcedon.
+-- Count the different images of the two natural slots of each kind.
+-- A quotient here models an identification. No claim is made that these
+-- counts exhaust a council's teaching or a historical opponent's position.
+
+data Faculty : Set where volition activity : Faculty
+data Count : Set where one two : Count
+
+module At (T : Tri) where
+  C : Chr T
+  C = twoSlots T
+
+  distinctNatures : divine ≢ human
+  distinctNatures ()
+
+  oneSubject : (n : Nature C) → subject C n ≡ who T b
+  oneSubject = union C
+
+  -- In this particular C, both families have unit fibres. The tag k
+  -- keeps an occurrence of a will distinct in type from an operation.
+  Fibre : Faculty → Nature C → Set
+  Fibre volition = Will C
+  Fibre activity = Operation C
+
+  record Occ (k : Faculty) : Set where
+    constructor occ
+    field
+      tag : Nature C
+      value : Fibre k tag
+  open Occ
+
+  at : (k : Faculty) → Nature C → Occ k
+  at volition n = occ n tt
+  at activity n = occ n tt
+
+  -- A section rules out unused elements of the carrier.
+  record Quotient (k : Faculty) : Set₁ where
+    field
+      Carrier : Set
+      send : Occ k → Carrier
+      pick : Carrier → Occ k
+      onto : (x : Carrier) → send (pick x) ≡ x
+  open Quotient
+
+  quotient : (k : Faculty) → Count → Quotient k
+  quotient k one = record
+    { Carrier = ⊤ ; send = λ _ → tt ; pick = λ _ → at k divine
+    ; onto = λ _ → refl }
+  quotient k two = record
+    { Carrier = Occ k ; send = λ x → x ; pick = λ x → x
+    ; onto = λ _ → refl }
+
+  Has : ∀ {k} → Count → Quotient k → Set
+  Has {k} one Q = send Q (at k divine) ≡ send Q (at k human)
+  Has {k} two Q = send Q (at k divine) ≢ send Q (at k human)
+
+  counts : (k : Faculty) (n : Count) → Has n (quotient k n)
+  counts k one = refl
+  counts volition two eq = distinctNatures (cong tag eq)
+  counts activity two eq = distinctNatures (cong tag eq)
+
+  -- An explicit bridge premise. The identity of a natural faculty
+  -- determines its nature of origin. One subject alone gives no such map.
+  recoverNature : ∀ {k} (Q : Quotient k) (read : Carrier Q → Nature C) →
+                  ((n : Nature C) → read (send Q (at k n)) ≡ n) →
+                  Has two Q
+  recoverNature Q read law eq =
+    distinctNatures (trans (sym (law divine)) (trans (cong read eq) (law human)))
+
+  -- Conversely, under the section hypothesis, the two-image condition
+  -- lets us read off the nature by choosing any preimage and taking its tag.
+  readBack : ∀ {k} (Q : Quotient k) → Has two Q →
+             (n : Nature C) → tag (pick Q (send Q (at k n))) ≡ n
+  readBack {k} Q different n =
+    fromImage k Q different (pick Q (send Q (at k n))) n (onto Q (send Q (at k n)))
+    where
+      fromImage : (j : Faculty) (A : Quotient j) → Has two A →
+                  (s : Occ j) (m : Nature C) → send A s ≡ send A (at j m) →
+                  tag s ≡ m
+      fromImage j A d (occ divine _) divine _ = refl
+      fromImage j A d (occ human _) human _ = refl
+      fromImage volition A d (occ divine tt) human p = ⊥-elim (d p)
+      fromImage activity A d (occ divine tt) human p = ⊥-elim (d p)
+      fromImage volition A d (occ human tt) divine p = ⊥-elim (d (sym p))
+      fromImage activity A d (occ human tt) divine p = ⊥-elim (d (sym p))
+
+  -- Both choices vary independently over exactly the same C.
+  allFour : (w e : Count) →
+            Has w (quotient volition w) × Has e (quotient activity e)
+  allFour w e = counts volition w , counts activity e
+
+  -- Only the numerical clause of Constantinople III. Alignment and
+  -- non-opposition of the wills would require additional predicates.
+  BothDistinct : Count → Count → Set
+  BothDistinct w e = Has two (quotient volition w) × Has two (quotient activity e)
+
+  accepted : BothDistinct two two
+  accepted = allFour two two
+
+  reject11 : BothDistinct one one → ⊥
+  reject11 (w , _) = w (counts volition one)
+
+  reject12 : BothDistinct one two → ⊥
+  reject12 (w , _) = w (counts volition one)
+
+  reject21 : BothDistinct two one → ⊥
+  reject21 (_ , e) = e (counts activity one)

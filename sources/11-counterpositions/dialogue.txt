@@ -1,0 +1,49 @@
+# Minimal alternatives, not complete historical systems or quotations.
+# Each speaker starts with one or more claims. A pooled query brings in
+# only the chosen document and the selected speaker. BOTH identifies a clash.
+Nicaea uses 325
+Synod uses 382
+Ephesus uses 431
+Chalcedon uses 451
+Second uses 553
+Third uses 681
+Images uses 787
+
+# Arian test. Compare with the actual letter in 01.
+Prior + priorabsence(word)
+Prior + beforeages(word)
+Nicaea&Prior ? priorabsence(word)
+Nicaea&Prior ? beforeages(word)
+
+# Sabellian collapse, a created Spirit, and missing human mind.
+Collapse + sameperson(word,father)
+Synod&Collapse ? sameperson(word,father)
+Creature + created(spirit)
+Synod&Creature ? created(spirit)
+NoMind - mind(word)
+Synod&NoMind ? mind(word)
+Chalcedon&NoMind ? mind(word)
+
+# Separate sons is a thesis tested in the controversy, not a quotation.
+Split + count(subjects,two)
+Ephesus&Split ? count(subjects,two)
+Second&Split ? count(subjects,two)
+
+# A fused nature is a different reading from a united one.
+Mixture + fusion
+Chalcedon&Mixture ? fusion
+Second&Mixture ? fusion
+
+# A single natural will and a single natural activity are independent claims.
+Monothelite + count(naturalwills,one)
+Monoenergist + count(operations,one)
+Third&Monothelite ? count(naturalwills,two)
+Third&Monothelite ? count(operations,two)
+Third&Monoenergist ? count(naturalwills,two)
+Third&Monoenergist ? count(operations,two)
+
+# Objections on opposite flanks of the image question.
+Iconoclast - depictable(word,human)
+Adorer + permitted(latria,icon)
+Images&Iconoclast ? depictable(word,human)
+Images&Adorer ? permitted(latria,icon)

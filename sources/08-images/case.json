@@ -1,0 +1,19 @@
+{
+  "question": "Which predicates pass from image to prototype?",
+  "documents": {
+    "787": {
+      "title": "Nicaea II · 787",
+      "url": "https://www.papalencyclicals.net/councils/ecum07.htm",
+      "passages": {
+        "Definition, honour of a Christ icon": [
+          "represents(icon,word)",
+          "permitted(veneration,icon)",
+          "!permitted(latria,icon)"
+        ],
+        "Images, anathema 1": [
+          "depictable(word,human)"
+        ]
+      }
+    }
+  }
+}

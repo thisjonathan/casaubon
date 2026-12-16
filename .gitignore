@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.agdai
+_build/
+dist/
+.venv/
+.DS_Store

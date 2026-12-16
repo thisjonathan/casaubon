@@ -1,0 +1,63 @@
+# Checking the proofs
+
+In this directory, run `agda --no-libraries All.agda`. We tested Agda 2.6.4.3. Every module specifies `--safe --without-K` and only uses Agda’s built-ins and the files here. [All.agda](All.agda) imports both studies. To check just one argument, substitute the relevant filename.
+
+## From a sentence to a proof
+
+For a small example, start with [case 10](../sources/10-premises/README.md) and [Conversation.agda](Conversation.agda).
+
+* `Scope = Grant → Set` classifies the available documents and local commitments. A world assigns a scope to each speaker.
+* `Script Γ Δ` records a transition between worlds. Committing a claim extends a speaker’s grants. Reporting it leaves the world unchanged. `within` discharges a local change.
+* `privateToSpeaker` proves that an extension at one voice supplies no new grant to a different voice.
+* `pooled` proves the Marian title from a distributed set of grants. `neither` rules out a proof for either voice separately. See also `cairo` for two simultaneous counts under different readings of “will.”
+
+[Councils.agda](Councils.agda) contains the common vocabulary. For example, `p-suffered` takes a person and a nature. The term for a painted icon cannot occupy the person argument. A well-formed claim can be affirmed or denied. `Derive Γ s` is the type of proofs of the signed claim `s` from grants `Γ`. The two signs are independent.
+
+[Sessions.agda](Sessions.agda) contains the judgments for the checked-in transcripts. Search by folder and line, for example `04-ephesus/dialogue.txt line 10`. Each answer has type `Status Grants s v`. To construct a verdict we need evidence for two obligations.
+
+| Verdict | For `s` | For `opposite s` |
+| --- | --- | --- |
+| Supported | Derivation | Map any derivation to the empty type |
+| Opposed | Map any derivation to the empty type | Derivation |
+| Open | Map any derivation to the empty type | Map any derivation to the empty type |
+| Both | Derivation | Derivation |
+
+An impossibility proof considers every possible last constructor. A document premise may require a book absent from the context. A rule may require another premise that itself admits no derivation. Agda checks these eliminations for coverage. Failing to derive `s` and deriving the opposite of `s` are different obligations.
+
+### Gregory’s maxim
+
+[Healing.agda](Healing.agda) gives a short hand-written comparison. `Reports.undecided`, `Reports.conflict` and `Reports.author` distinguish a conditional, a trial objection and Gregory’s direct assertion. In `Constructive` the maxim has type $(\neg A \to \neg H)$. Given $H$ we get $\neg\neg A$. The last two definitions prove that recovering $A$ for arbitrary $A,H$ from these inputs is equivalent to double-negation elimination. [Case 12](../sources/12-gregory/README.md) explains the change of logic.
+
+### What forces two natural wills?
+
+[Independence.agda](Independence.agda) fixes a single subject with two natures and one slot of each kind per nature. It models identification of slots by a split surjection. Write $q$ for the map sending a nature to the value of its slot. For each faculty independently, `recoverNature` and `readBack` give
+
+$$
+q(D)\ne q(H)\quad\Longleftrightarrow\quad
+\exists r\;\forall n,\ r(q(n))=n.
+$$
+
+The section of the surjection supplies a preimage for the reverse construction of a reader. With just the subject and natures fixed, `allFour` realizes all four pairs of counts for wills and activities. Recoverability for both leaves only $(2,2)$. This tests a possible bridge between the numerical fragments in [Chalcedon](../sources/05-chalcedon/README.md) and [Constantinople III](../sources/07-wills/README.md). Agreement of the wills requires separate data.
+
+## Relational comparison
+
+The [mathematical study](../docs/patterns/README.md) works through the examples. A suggested order for reading the proofs follows.
+
+| Module | Definitions or results |
+| --- | --- |
+| [Base](Base.agda) | Positions, fork, chain and equality lemmas |
+| [Trinity](Trinity.agda) | `Tri`, closed profiles, `noUnit`, the incarnational family and tagged slots |
+| [Origins](Origins.agda) | A relational procession witness and an obstruction to a common source constructor |
+| [Patterns](Patterns.agda) | Many-sorted signatures, homomorphisms, product, pairing, pointwise uniqueness and `CoreOf.bound` |
+| [Comparisons](Comparisons.agda) | Cores of size 2, 4, 9 and 3, with path and disjunction counterexamples |
+| [Nine](Nine.agda) | Injectivity lemma for the product with coordinatewise apartness |
+| [Fourfold](Fourfold.agda) | Boundary witnesses and the missing middle role |
+| [Manifestation](Manifestation.agda) | Factorization through response laws and a limit on recovering origins |
+
+## What the check establishes
+
+From the repo root, `python3 -m casaubon generate` rewrites exactly `Councils.agda` and `Sessions.agda`. Review their changes alongside the [case mappings](../sources/README.md). Use `python3 -m casaubon check` for a read-only comparison.
+
+The [interpreter](../casaubon/dialogue.py) computes forward closure. The [certificate generator](../casaubon/certify.py) uses separate backward search on the same premises and rules. Agda checks the proof of each verdict against its emitted context. Historical attribution, selection of passages, translation into grants, parsing, and correspondence between a transcript and its emitted contexts remain human or software responsibilities. The hand-written `Script` examples establish laws for their own calculus. They do not verify the entire interpreter.
+
+The Python graph search is also independent. Agda proves the stated examples and structural laws. The [study](../docs/patterns/README.md#verification-and-scope) marks which arguments are given only in prose.

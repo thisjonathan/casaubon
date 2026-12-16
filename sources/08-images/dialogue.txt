@@ -1,0 +1,9 @@
+# icon denotes a representative image of Christ.
+use 787
+A ? !depictable(word,human)
+A ? permitted(veneration,icon)
+A ? permitted(latria,icon)
+A by honour
+A ? sameperson(icon,word)
+A ? suffered(icon,human)
+A ? honourreaches(icon,father)

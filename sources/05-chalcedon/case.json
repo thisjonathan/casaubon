@@ -1,0 +1,29 @@
+{
+  "question": "Does a numerical count imply a mode of union?",
+  "documents": {
+    "451": {
+      "title": "Chalcedon · 451",
+      "url": "https://www.papalencyclicals.net/councils/ecum04.htm",
+      "passages": {
+        "Definition, exclusions": [
+          "!suffered(word,divine)"
+        ],
+        "Definition, final confession": [
+          "god(word)",
+          "sameessence(word,father)",
+          "sameperson(child,word)",
+          "born(child,mary,human)",
+          "mind(word)",
+          "count(subjects,one)",
+          "count(natures,two)",
+          "union",
+          "assumed(word,human)",
+          "!fusion",
+          "!changed",
+          "!divided",
+          "!separated"
+        ]
+      }
+    }
+  }
+}

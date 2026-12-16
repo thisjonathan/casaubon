@@ -1,0 +1,16 @@
+{
+  "question": "What does hypostasis count?",
+  "documents": {
+    "362": {
+      "title": "Athanasius and the Alexandrian synod · 362",
+      "url": "https://www.newadvent.org/fathers/2818.htm",
+      "passages": {
+        "Tomus ad Antiochenos §§5–6, senses agreed": [
+          "count(essences,one)",
+          "count(hypostases,three)",
+          "sameessence(word,father)"
+        ]
+      }
+    }
+  }
+}

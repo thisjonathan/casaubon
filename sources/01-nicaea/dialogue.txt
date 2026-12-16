@@ -1,0 +1,13 @@
+# A letter and a creed. Speakers are invented readers of the texts.
+# The disputed prior absence is independent of being before the ages.
+Reader uses Arius
+Defender uses 325
+Reader ? begotten(word,father)
+Defender ? begotten(word,father)
+Reader ? beforeages(word)
+Reader ? priorabsence(word)
+Defender ? priorabsence(word)
+Defender ? created(word)
+Reader&Defender ? priorabsence(word)
+# Pooling conflicting accounts need not settle another controversy.
+Reader&Defender ? count(naturalwills,two)

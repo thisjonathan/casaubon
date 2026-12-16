@@ -1,0 +1,13 @@
+# 381 and 382 are distinct witnesses.
+use 381
+A ? coworship(spirit)
+A ? created(spirit)
+A ? proceeds(spirit,father)
+A ? soleorigin(spirit,father)
+A ? jointorigin(spirit,father,word)
+# Pneumatomachian, modalist and Apollinarian test claims.
+A uses 382
+A ? created(spirit)
+A ? sameperson(word,father)
+A ? sameessence(word,father)
+A ? !mind(word)

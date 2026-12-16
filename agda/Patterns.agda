@@ -1,0 +1,112 @@
+{-# OPTIONS --safe --without-K #-}
+module Patterns where
+
+open import Base
+
+-- Constants have sorts. Each relation symbol has its own set of argument
+-- positions, each with a sort. A joint origin can be a ternary predicate.
+record Signature : Set₁ where
+  field
+    Sort Name   : Set
+    kind        : Name → Sort
+    Rel         : Set
+    Port        : Rel → Set
+    sortAt      : (r : Rel) → Port r → Sort
+open Signature public
+
+record Model (Σ : Signature) : Set₁ where
+  constructor model
+  field
+    D    : Sort Σ → Set
+    val  : (n : Name Σ) → D (kind Σ n)
+    Fact : (r : Rel Σ) → ((i : Port Σ r) → D (sortAt Σ r i)) → Set
+open Model public
+
+private
+  variable
+    Σ : Signature
+    A B C P : Model Σ
+
+-- A pattern is itself a model. Its elements act as variables. Reading
+-- P ⇒ A as a judgment, the term supplies a simultaneous assignment in A.
+infix 1 _⇒_
+record _⇒_ {Σ : Signature} (P A : Model Σ) : Set where
+  constructor hom
+  field
+    run   : (s : Sort Σ) → D P s → D A s
+    fixed : (n : Name Σ) → run (kind Σ n) (val P n) ≡ val A n
+    keep  : (r : Rel Σ) (xs : (i : Port Σ r) → D P (sortAt Σ r i)) →
+            Fact P r xs → Fact A r (λ i → run (sortAt Σ r i) (xs i))
+open _⇒_ public
+
+idᵐ : A ⇒ A
+idᵐ = hom (λ _ x → x) (λ _ → refl) (λ _ _ h → h)
+
+infixr 7 _∘ᵐ_
+_∘ᵐ_ : (B ⇒ C) → (A ⇒ B) → A ⇒ C
+g ∘ᵐ f = hom (λ s x → run g s (run f s x))
+              (λ n → trans (cong (run g _) (fixed f n)) (fixed g n))
+              (λ r xs h → keep g r _ (keep f r xs h))
+
+-- We compare assignments on elements. No equality of proof terms or
+-- function extensionality is needed.
+infix 4 _≈_
+_≈_ : (A ⇒ B) → (A ⇒ B) → Set
+f ≈ g = ∀ s x → run f s x ≡ run g s x
+
+infixr 5 _⊗_
+_⊗_ : Model Σ → Model Σ → Model Σ
+A ⊗ B = model (λ s → D A s × D B s)
+              (λ n → val A n , val B n)
+              (λ r xs → Fact A r (λ i → fst (xs i)) ×
+                        Fact B r (λ i → snd (xs i)))
+
+π₁ : A ⊗ B ⇒ A
+π₁ = hom (λ _ → fst) (λ _ → refl) (λ _ _ → fst)
+
+π₂ : A ⊗ B ⇒ B
+π₂ = hom (λ _ → snd) (λ _ → refl) (λ _ _ → snd)
+
+pair≡ : {X Y : Set} {x x′ : X} {y y′ : Y} →
+        x ≡ x′ → y ≡ y′ → (x , y) ≡ (x′ , y′)
+pair≡ refl refl = refl
+
+pair : (P ⇒ A) → (P ⇒ B) → P ⇒ A ⊗ B
+pair f g = hom (λ s x → run f s x , run g s x)
+               (λ n → pair≡ (fixed f n) (fixed g n))
+               (λ r xs h → keep f r xs h , keep g r xs h)
+
+left-law : (f : P ⇒ A) (g : P ⇒ B) → (π₁ {A = A} {B = B} ∘ᵐ pair f g) ≈ f
+left-law f g s x = refl
+
+right-law : (f : P ⇒ A) (g : P ⇒ B) → (π₂ {A = A} {B = B} ∘ᵐ pair f g) ≈ g
+right-law f g s x = refl
+
+unique : (h : P ⇒ A ⊗ B) (f : P ⇒ A) (g : P ⇒ B) →
+         (π₁ {A = A} {B = B} ∘ᵐ h) ≈ f → (π₂ {A = A} {B = B} ∘ᵐ h) ≈ g → h ≈ pair f g
+unique h f g u v s x = pair≡ (u s x) (v s x)
+
+-- For finite structures, endomorphism injectivity certifies a core.
+-- No finiteness assumption is needed for the lower bound below.
+Injective : (A ⇒ B) → Set
+Injective f = ∀ s {x y} → run f s x ≡ run f s y → x ≡ y
+
+record CoreOf {Σ : Signature} (C M : Model Σ) : Set where
+  constructor certificate
+  field
+    embed   : C ⇒ M
+    reduce  : M ⇒ C
+    retract : (reduce ∘ᵐ embed) ≈ idᵐ
+    minimal : (e : C ⇒ C) → Injective e
+
+  -- Every homomorphically equivalent presentation accommodates an
+  -- injection from C on each sort.
+  bound : {K : Model Σ} → (f : C ⇒ K) → (K ⇒ C) → Injective f
+  bound f g s eq = minimal (g ∘ᵐ f) s (cong (run g s) eq)
+
+  -- Passing to the core preserves existence of assignments both ways.
+  compress : {Q : Model Σ} → (Q ⇒ M) → Q ⇒ C
+  compress f = reduce ∘ᵐ f
+
+  expand : {Q : Model Σ} → (Q ⇒ C) → Q ⇒ M
+  expand f = embed ∘ᵐ f

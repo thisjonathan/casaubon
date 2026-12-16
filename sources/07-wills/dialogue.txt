@@ -1,0 +1,17 @@
+# The sixth council is explicit about two natural wills and operations.
+use 681
+A ? one will
+A read will natural
+A ? one will
+A ? two wills
+A ? count(operations,one)
+A ? opposition
+A ? concord
+B read will personal
+B ? one will
+# A modern dialogue document uses the personal register explicitly.
+B uses 2014
+B ? one will
+B ? count(naturalwills,two)
+A&B ? count(personalwills,one)
+A&B ? count(naturalwills,two)

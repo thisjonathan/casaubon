@@ -1,0 +1,15 @@
+# Anathemas 7–8 test the intended predication, not the phrase alone.
+use 553
+A ? one nature
+A read nature union
+A ? one incarnate nature
+B read nature fusion
+B ? one incarnate nature
+C read nature number
+C ? one nature
+A ? count(natures,two)
+A ? count(subjects,two)
+A ? crucified(word,human)
+A by cross
+A ? suffered(father,human)
+A ? theotokos(mary)

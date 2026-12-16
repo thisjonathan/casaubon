@@ -1,0 +1,38 @@
+{
+  "question": "Which reading of one nature is in dispute?",
+  "documents": {
+    "553": {
+      "title": "Constantinople II · 553",
+      "url": "https://www.papalencyclicals.net/councils/ecum05.htm",
+      "passages": {
+        "Anathema 1": [
+          "count(essences,one)",
+          "count(hypostases,three)"
+        ],
+        "Anathemas 2–3": [
+          "born(word,mary,human)",
+          "sameperson(child,word)"
+        ],
+        "Anathemas 4–5": [
+          "mind(word)",
+          "count(subjects,one)",
+          "union",
+          "!divided"
+        ],
+        "Anathema 6": [
+          "theotokos(mary)"
+        ],
+        "Anathemas 7–8": [
+          "count(natures,two)",
+          "!fusion",
+          "!changed",
+          "!separated"
+        ],
+        "Anathema 10": [
+          "crucified(word,human)",
+          "god(word)"
+        ]
+      }
+    }
+  }
+}
