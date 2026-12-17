@@ -9,7 +9,7 @@ import sys
 import time
 import uuid
 
-from . import policy, process
+from . import adapter as codex, evidence, policy, process, verify
 from .store import Conflict, encode, lock, parse, sha, utc
 from .supervisor import author
 
@@ -121,6 +121,10 @@ def imported(s, a, r):
         else:
             s.transition(tid, "failed", reason, aid)
         return
+    if r.get("candidate_oid"):
+        s.sql("UPDATE tasks SET candidate_oid=? WHERE id=?", r["candidate_oid"], tid)
+        t = s.task(tid)
+    verify.save(s, aid, r.get("checks", {}))
     s.transition(tid, "checking", aid=aid)
     if a["purpose"] == "planner":
         s.sql("SAVEPOINT proposals")
@@ -165,10 +169,10 @@ def reconcile(s, children):
                     if r["id"] != aid or r["nonce"] != a["run_nonce"]:
                         raise ValueError("receipt mismatch")
                     for name, (length, digest) in r["files"].items():
-                        data = (folder / policy.relative(name)).read_bytes()
+                        data = evidence.safe_read(folder, name)
                         if length != len(data) or sha(data) != digest:
                             raise ValueError("corrupt evidence")
-                except (OSError, ValueError, KeyError, TypeError):
+                except (Conflict, OSError, ValueError, KeyError, TypeError):
                     r = dict(reason="quarantine")
             else:
                 r = dict(reason="launch gap" if a["state"] == "claimed" else "orphan")
@@ -205,12 +209,28 @@ def control(s, op, key, reason=None):
         else:
             if t["state"] in ("rejected", "cancelled", "cancelling"):
                 raise Conflict("cannot cancel")
+            policy.invalidate(s, key)
             n = s.sql(f"UPDATE attempts SET state='cancelling' WHERE task=? AND state IN {ACTIVE}", key)
             s.transition(key, "cancelling" if n.rowcount else "cancelled", "operator cancellation")
         return cid
 
 
 def configure(s, cid, args, now):
+    original = s.campaign(cid)
+    requested = getattr(args, "worker", None)
+    existing = parse(original["adapter"]) if original["adapter"] else {}
+    requested = requested or existing.get("worker", "fake")
+    if requested == "codex":
+        policy.require(not args.script, "cannot combine script and Codex")
+        adapter = encode(codex.preflight(s, original))
+    elif args.script:
+        script = parse(args.script.read_bytes())
+        policy.require(isinstance(script,dict), "invalid script")
+        adapter = encode(dict(worker="fake", script=script))
+    else:
+        adapter = encode(existing or dict(worker="fake", script={}))
+    if existing and (existing["worker"] != requested or original["adapter"] != adapter):
+        raise Conflict("worker is pinned")
     with s.write():
         c = s.campaign(cid)
         limits = parse(c["limits"])
@@ -224,11 +244,6 @@ def configure(s, cid, args, now):
             m = re.fullmatch(r"\+([1-9][0-9]{0,6})([hms])", args.until)
             policy.require(m, "use +8h, +30m or +10s")
             end = min(end, now + int(m[1]) * dict(h=3600, m=60, s=1)[m[2]])
-        adapter = c["adapter"] or encode(dict(worker="fake", script={}))
-        if args.script:
-            adapter = encode(dict(worker="fake", script=parse(args.script.read_bytes())))
-            if c["adapter"] and adapter != c["adapter"]:
-                raise Conflict("worker is pinned")
         if not s.rows("SELECT id FROM tasks WHERE campaign=?", cid):
             policy.insert(s, c, dict(key="planner", role="planner", question=parse(c["definition"])["objective"],
                                      accept=["Propose a bounded plan"]))

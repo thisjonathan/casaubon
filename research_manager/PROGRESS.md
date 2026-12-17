@@ -27,3 +27,21 @@ signal after termination. Reproduced with a sleep child and handled the already-
 python3 -m unittest discover -s research_manager/tests -v passed 12 tests after the fix.
 python3 -m unittest discover -s research_manager/tests -k test_clock passed the additional
 injected-time test. Real subprocess termination and lock races deliberately use real time.
+
+## M3 · Evidence and patches
+
+Added closed worker schemas, a local Codex adapter with explicit opt-in and isolation flags,
+safe evidence collection, isolated-index candidates, fixed verification profiles, packet
+history migration, dependency invalidation and hash-checked export. Exercised the real argv
+and file protocol through a temporary fake executable. Inspected codex features list and
+codex sandbox --help. RMGR_STATE_ROOT=$(mktemp -d) ./rmgr doctor reported missing replay
+and Agda, plus available local client flags. Neither a live campaign nor smoke was run.
+
+Verification uses the brief's pending-check option. A human must explicitly trust the
+displayed revision before executing code in separate disposable worktrees. The offline
+fixture checks both a pre-existing failure and new failures, individual verdict changes,
+drift, proof-tool availability and a praising critic. An initial alphabetical check order
+hid the test failure after regeneration, so the runner now uses fixed profile order.
+The verify command rechecks a frozen OID. A different base needs a new pinned campaign.
+An independent interpretation and its comparison are presented side by side for a person.
+python3 -m unittest discover -s research_manager/tests -v passed 23 tests.

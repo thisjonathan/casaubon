@@ -9,31 +9,18 @@ import sqlite3
 import subprocess
 import sys
 
-from . import policy, runner
+from . import casebook, policy, runner, smoke, verify
+from .adapter import capabilities, probe
 from .store import Conflict, Store, git, parse
 
 
-def probe(*argv):
-    try:
-        result = subprocess.run(argv, timeout=6, capture_output=True, text=True)
-        if not result.returncode:
-            return result.stdout + result.stderr
-    except (OSError, subprocess.TimeoutExpired):
-        pass
-    return ""
-
-
 def doctor(s):
-    version = re.search(r"codex-cli [\d.]+", probe("codex", "--version"))
-    help_text = probe("codex", "exec", "--help")
-    flags = ["--sandbox", "--output-schema", "--output-last-message", "--json", "--ignore-user-config"]
     return dict(root=str(s.root), head=s.head, state=str(s.state), python=sys.version.split()[0],
                 sqlite=sqlite3.sqlite_version, git=git(s.root, "--version"),
                 worktree=bool(git(s.root, "worktree", "list")),
                 cases=len(list(s.root.glob("sources/[0-9][0-9]-*/case.json"))),
                 optional={k: shutil.which(k) for k in ["tmux", "agda", "make", "vim", "nvim"]},
-                codex=version[0] if version else None, missing_flags=[k for k in flags if k not in help_text],
-                auth="configured" if probe("codex", "login", "status") else "unknown or missing",
+                codex=capabilities(),
                 casaubon="present" if (s.root / "casaubon/__main__.py").exists() else "replay unavailable")
 
 
@@ -41,12 +28,20 @@ def parser():
     p = argparse.ArgumentParser(prog="rmgr")
     p.add_argument("--state-root")
     commands = p.add_subparsers(dest="op", required=True)
-    for op in ("init", "doctor", "campaign", "run", "show", "inbox", "status", "decide", "pause", "resume", "retry", "cancel", "recover"):
+    for op in ("init", "doctor", "campaign", "run", "show", "inbox", "status", "decide", "pause", "resume", "retry", "cancel", "recover", "verify", "export", "diff", "smoke"):
         cmd = commands.add_parser(op)
         cmd.add_argument("--json", action="store_true")
-        if op in ("run", "show", "decide", "pause", "resume", "retry", "cancel"):
+        if op in ("run", "show", "decide", "pause", "resume", "retry", "cancel", "verify", "export", "diff"):
             cmd.add_argument("id")
+        if op == "verify":
+            cmd.add_argument("--trusted", required=True, action="store_true")
+            cmd.add_argument("--revision", required=True, type=int)
+        if op == "smoke":
+            cmd.add_argument("--live", required=True, action="store_true")
+        if op == "export":
+            cmd.add_argument("dir", type=Path)
         if op == "run":
+            cmd.add_argument("--worker", choices=["fake", "codex"])
             cmd.add_argument("--max-calls", type=int)
             cmd.add_argument("--jobs", type=int)
             cmd.add_argument("--until")
@@ -61,6 +56,8 @@ def parser():
             cmd.add_argument("--revision", required=True, type=int)
             cmd.add_argument("--note", required=True)
             cmd.add_argument("--digest")
+            cmd.add_argument("--path", action="append")
+            cmd.add_argument("--behavior")
     return p
 
 
@@ -73,6 +70,15 @@ def execute(s, a):
         cid = policy.add(s, parse(a.file.read_bytes()))
         c = s.campaign(cid)
         return dict(campaign=cid, base=c["base_oid"], uncommitted_excluded=bool(c["original_status"]))
+    if a.op == "export":
+        return casebook.export(s, a.id, a.dir)
+    if a.op == "smoke":
+        return smoke.smoke(s)
+    if a.op == "verify":
+        return verify.verify(s, a.id, a.revision)
+    if a.op == "diff":
+        t = s.task(a.id)
+        return f"Revision {t['revision']} {t['digest']}\n" + casebook.diff(s,t)
     if a.op == "run":
         return runner.run(s, a)
     if a.op in ("pause", "resume", "cancel", "retry"):
@@ -89,8 +95,12 @@ def execute(s, a):
             t["packet"] = parse(t["packet"])
         return t
     if a.op == "decide":
-        policy.decide(s, a.id, a.action, a.revision, a.note, a.digest)
-        return s.task(a.id)["state"]
+        policy.decide(s, a.id, a.action, a.revision, a.note, a.digest, a.path, a.behavior)
+        t = s.task(a.id)
+        if a.action == "accept" and t["candidate_oid"]:
+            warning = "Warning, HEAD differs from base. " if s.head != t["base_oid"] else ""
+            return f"{warning}Manual integration only. git cherry-pick {t['candidate_oid']}"
+        return t["state"]
     sql = "SELECT id,campaign,state,revision,question,reason FROM tasks"
     return s.rows(sql + (" WHERE state='inbox'" if a.op == "inbox" else ""))
 

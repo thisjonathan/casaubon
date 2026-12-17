@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "challenge",
+        "inconclusive"
+      ]
+    },
+    "observed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "objection": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "reproduction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0,
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "verdict",
+    "observed",
+    "objection",
+    "reproduction",
+    "unresolved"
+  ],
+  "additionalProperties": false
+}

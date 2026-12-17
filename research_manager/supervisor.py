@@ -5,7 +5,7 @@ import shutil
 import sys
 import time
 
-from . import process, protocol
+from . import adapter as codex, evidence, process, protocol
 from .store import Conflict, PACKAGE, Store, atomic, encode, git, lock, parse, sha
 
 
@@ -24,7 +24,10 @@ def prompt(s, a, t, c):
         info["prior"] = [parse(r["packet"]) for r in s.rows("""SELECT packet FROM tasks
              JOIN dependencies d ON d.prerequisite=tasks.id WHERE d.task=?""", t["id"])]
         info["history"] = s.rows("SELECT note FROM decisions WHERE task=? ORDER BY revision", t["id"])
-    return encode(info)
+        if t["revision"] > 1:
+            info["previous"] = s.rows("SELECT receipt FROM attempts WHERE task=? AND revision=?",
+                                      t["id"], t["revision"]-1)
+    return (PACKAGE / "guidance.md").read_text() + "\n" + encode(info)
 
 
 def author(s, t):
@@ -34,6 +37,9 @@ def author(s, t):
 
 def command(s, a, t, folder, adapter):
     purpose = a["purpose"]
+    if adapter["worker"] == "codex":
+        write = purpose == "work" and t["role"] in ("implement", "experiment")
+        return codex.argv(adapter, Path(a["worktree"]), purpose, write, folder / "final")
     script = adapter["script"]
     key = t["seed"] or t["id"]
     step = script.get(key + "/" + purpose, script.get(purpose, {}))
@@ -68,8 +74,15 @@ def supervise(s, a, t, receipt):
         return None
 
     git(s.root, "worktree", "add", "--detach", str(tree), a["base_oid"])
-    if git(tree, "rev-parse", "HEAD") != a["base_oid"]:
-        raise Conflict("unexpected HEAD")
+    identity = evidence.identity(s, a)
+    prior = author(s, t) if a["purpose"] == "critic" else None
+    if prior:
+        for name in prior["result"]["artifacts"]:
+            data = evidence.safe_read(s.folder(prior["id"]), "artifacts/"+name)
+            if sha(data) != prior["files"]["artifacts/"+name][1]:
+                raise Conflict("reproduction evidence changed")
+            atomic(tree / evidence.SCRATCH / name, data)
+    receipt.update(worker=adapter["worker"], version=adapter.get("version", "fixture"))
     atomic(folder / "prompt", prompt(s, a, t, c))
     argv = command(s, a, t, folder, adapter)
     receipt.update(argv=argv, usage=None, model=None)
@@ -77,20 +90,24 @@ def supervise(s, a, t, receipt):
     if not receipt["reason"]:
         receipt.update(process.capture(argv, tree, folder, folder / "prompt", stop))
         process.outcome(folder, receipt)
-    if git(tree, "rev-parse", "HEAD") != a["base_oid"] or git(tree, "status", "--porcelain", "--ignored"):
-        raise Conflict("quarantined unexpected changes")
+    if evidence.identity(s, a) != identity:
+        raise Conflict("worktree replaced")
     if receipt["reason"]:
         return
     path = folder / "final"
-    if path.stat().st_size > process.BUNDLE:
-        raise Conflict("artifact limit")
+    data = evidence.safe_read(folder, "final")
+    if process.redact(data) != data:
+        raise Conflict("potential secret in final output")
     try:
-        result = parse(path.read_bytes())
+        result = parse(data)
         protocol.validate(a["purpose"], result)
     except ValueError as exc:
         receipt.update(reason="schema", diagnostic=str(exc)[:256])
         return
-    receipt.update(result=result, result_hash=sha(path.read_bytes()))
+    receipt.update(result=result, result_hash=sha(data))
+    evidence.freeze(s, a, t, receipt, prior)
+    from .verify import pending
+    receipt["checks"] = pending(t, receipt, a)
 
 
 def main(s, aid, nonce):
@@ -111,9 +128,10 @@ def main(s, aid, nonce):
             supervise(s, a, t, receipt)
         except (Conflict, OSError, ValueError, KeyError, IndexError) as exc:
             receipt.update(reason="quarantine", diagnostic=str(exc)[:256])
-        receipt["files"] = {p.name: [p.stat().st_size, sha(p.read_bytes())] for p in folder.iterdir()
-                            if p.name in ("prompt", "final", "stdout", "stderr", "step")
-                            and p.is_file() and p.stat().st_size <= process.BUNDLE}
+        try:
+            receipt["files"] = evidence.manifest(folder)
+        except (Conflict, OSError, ValueError):
+            receipt.update(files={}, reason="quarantine", diagnostic="unsafe evidence bundle")
         atomic(folder / "receipt", encode(receipt))
 
 

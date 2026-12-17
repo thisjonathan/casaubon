@@ -151,28 +151,48 @@ def add(s, d):
 def packet(s, t, data, reason, aid, state="inbox"):
     body = encode(dict(task=t["id"], revision=t["revision"], question=t["question"],
                        base=t["base_oid"], evidence=data, reason=reason))
-    s.sql("UPDATE tasks SET packet=?,digest=? WHERE id=?", body, sha(body.encode()), t["id"])
+    digest = sha(body.encode())
+    s.sql("INSERT INTO packets VALUES(?,?,?,?,?)", t["id"], t["revision"], digest, body, utc())
+    s.sql("UPDATE tasks SET packet=?,digest=? WHERE id=?", body, digest, t["id"])
     s.transition(t["id"], state, reason, aid)
 
 
-def decide(s, tid, action, revision, note, digest=None):
+def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=None):
     string(note, 16000)
     with s.write():
         t = s.task(tid)
         if (t["state"] != "inbox" or t["stale"] or t["revision"] != revision or
                 (digest is not None and digest != t["digest"])):
             raise Conflict("stale decision")
+        if action == "accept" and t["reason"] in ("orphan", "quarantine", "ambiguous base commits"):
+            raise Conflict("unresolved infrastructure issue. Reject or revise after inspection")
+        if paths or behavior:
+            require(action == "accept" and paths and behavior, "accept with paths and intended behavior")
+            scope(paths)
+            string(behavior)
         s.event(t["campaign"], "decision", tid, action=action, revision=revision,
-                digest=t["digest"], note=note, author=getpass.getuser())
+                digest=t["digest"], note=note, author=getpass.getuser(), paths=paths, behavior=behavior)
         if action == "defer":
             return
         s.sql("INSERT INTO decisions VALUES(?,?,?,?,?,?,?)", tid, revision, t["digest"],
               action, getpass.getuser(), note, utc())
         if action == "revise":
-            s.sql("UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL WHERE id=?", tid)
+            invalidate(s, tid)
+            s.sql("UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL,candidate_oid=NULL,retry_at=NULL WHERE id=?", tid)
             s.transition(tid, "queued", note)
         else:
             s.transition(tid, {"accept":"accepted", "reject":"rejected"}[action], note)
+            if action == "accept":
+                work = parse(t["packet"])["evidence"].get("author", {})
+                if paths:
+                    admit(s, s.task(tid), dict(role="implement", question=behavior,
+                                              accept=[behavior, "Add focused regression coverage"]), paths)
+                if work:
+                    suggestions(s, s.task(tid), work["id"], work["result"]["followups"])
+            else:
+                for row in s.rows("SELECT task FROM dependencies WHERE prerequisite=?", tid):
+                    child = s.task(row["task"])
+                    s.transition(child["id"], child["state"], f"requires {tid} (rejected)")
 
 
 def prerequisite(s, t, parent):
@@ -221,14 +241,35 @@ def evaluate(s, t, aid, work, critic=None):
         return
     elif critic["result"]["verdict"] != "pass" or critic["result"]["unresolved"]:
         reason = "critic objections"
+    elif any(v["status"] != "pass" for v in work.get("checks", {}).values()):
+        reason = "verification required"
     elif t["role"] not in ("research", "experiment") or any(
             x["kind"] != "computation" for x in r["claims"]):
         reason = "human assessment required"
     elif not r["claims"] or not r["reproduction"]:
         reason = "insufficient evidence"
+    elif work.get("worker") == "codex" and len(critic["result"]["observed"]) < len(parse(t["acceptance"])):
+        reason = "criterion coverage requires review"
     elif any(p["role"] not in ("research", "experiment") for p in r["followups"]):
         reason = "request for authority"
+    if critic and any(x["kind"] == "interpretation" for x in r["claims"]):
+        data["comparison"] = dict(author=r["claims"], independent=critic["result"]["observed"],
+                                  decision="Compare rival readings and record consequences")
     auto = reason == "local to stated scope"
     packet(s, t, data, reason, aid, "accepted" if auto else "inbox")
     if auto:
         suggestions(s, s.task(t["id"]), work["id"], r["followups"])
+
+
+def invalidate(s, tid):
+    downstream = s.rows("""WITH RECURSIVE affected(id) AS (
+        SELECT task FROM dependencies WHERE prerequisite=? UNION
+        SELECT d.task FROM dependencies d JOIN affected a ON a.id=d.prerequisite)
+        SELECT * FROM tasks WHERE id IN affected""", tid)
+    for row in downstream:
+        child = row["id"]
+        s.sql("UPDATE tasks SET stale=1 WHERE id=?", child)
+        s.sql("""UPDATE attempts SET state='cancelling' WHERE task=?
+                 AND state IN ('claimed','running','checking')""", child)
+        s.transition(child, row["state"], "stale premise "+tid)
+        s.event(row["campaign"], "invalidated", child, premise=tid)
