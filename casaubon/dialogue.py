@@ -1,0 +1,379 @@
+"""Typed assertions, reports and questions, with explicit sources and derivations."""
+from __future__ import annotations
+
+import argparse
+from copy import deepcopy
+from dataclasses import dataclass, field
+from pathlib import Path
+import re
+import sys
+
+from .registry import CASES
+from .corpus import SORTS, PREDS, DOCS, RULES, SEVEN
+
+
+def flip(literal):
+    return literal[1:] if literal.startswith("!") else "!" + literal
+
+
+TERM_SORT = {v: s for s, vs in SORTS.items() for v in vs}
+
+
+class SortError(ValueError):
+    pass
+
+
+class Ambiguous(ValueError):
+    pass
+
+
+def typed(text):
+    """Return the canonical signed atomic formula, or raise SortError."""
+    m = re.fullmatch(r"(!?)([a-z][a-z0-9]*)(?:\(([^()]*)\))?", text.strip())
+    if not m:
+        raise SortError("Expected a predicate with typed arguments, or a registered phrase.")
+    sign, head, raw = m.groups()
+    if head not in PREDS:
+        raise SortError(f"Unknown predicate {head}. See --language.")
+    args = [t.strip() for t in raw.split(",")] if raw else []
+    domain = PREDS[head]
+    if len(domain) != len(args):
+        raise SortError(f"{head} expects ({', '.join(domain)}), got {len(args)} arguments.")
+    for i, (t, expected) in enumerate(zip(args, domain), 1):
+        actual = TERM_SORT.get(t, "unknown term")
+        if actual != expected:
+            raise SortError(f"{head} argument {i} needs {expected}, got {t} ({actual}).")
+    return sign + head + ("(" + ",".join(args) + ")" if args else "")
+
+
+# A phrase can name several *different* propositions. Do not use the
+# active sources to choose the reading most favorable to the speaker.
+READINGS = {
+    "hypostasis": {
+        "essence": "count(essences,{n})",
+        "person": "count(hypostases,{n})",
+    },
+    "will": {
+        "natural": "count(naturalwills,{n})",
+        "personal": "count(personalwills,{n})",
+    },
+    "nature": {
+        "union": "united",
+        "fusion": "fusion",
+        "number": "count(natures,one)",
+    },
+    "suffering": {
+        "flesh": "suffered(word,human)",
+        "divinity": "suffered(word,divine)",
+    },
+}
+PHRASES = {
+    "one hypostasis": ("hypostasis", "one"),
+    "three hypostases": ("hypostasis", "three"),
+    "one will": ("will", "one"),
+    "two wills": ("will", "two"),
+    "one nature": ("nature", "one"),
+    "one incarnate nature": ("nature", "one"),
+    "god suffered": ("suffering", ""),
+}
+
+
+def elaborate(text, lexicon):
+    phrase = " ".join(text.lower().split())
+    neg = phrase.startswith("!")
+    unsigned = phrase[1:].strip() if neg else phrase
+    if unsigned not in PHRASES:
+        return typed(phrase)
+    key, n = PHRASES[unsigned]
+    senses = READINGS[key]
+    sense = lexicon.get(key)
+    if sense is None:
+        alternatives = " | ".join(f"{key}={k} → {v.format(n=n)}" for k, v in senses.items())
+        raise Ambiguous(f"Choose a reading with NAME read {key} SENSE. {alternatives}")
+    return typed(("!" if neg else "") + senses[sense].format(n=n))
+
+
+def validate():
+    if len(TERM_SORT) != sum(map(len, SORTS.values())):
+        raise ValueError("A term appears at two sorts.")
+    for d in DOCS.values():
+        for p in d.claims:
+            if typed(p) != p:
+                raise ValueError(p)
+    for r in RULES.values():
+        for p in (*r.premises, r.conclusion):
+            if typed(p) != p:
+                raise ValueError(p)
+
+
+@dataclass(frozen=True)
+class Proof:
+    claim: str
+    origin: str
+    premises: tuple[Proof, ...] = ()
+
+    def lines(self, depth=0):
+        yield "  " * depth + f"{self.claim}  ←  {self.origin}"
+        for premise in self.premises:
+            yield from premise.lines(depth + 1)
+
+
+def close(docs=(), local=None):
+    """Least set closed under the signed ground rules. Keep one proof per sign."""
+    known = {}
+    for code in docs:
+        for p, anchor in DOCS[code].claims.items():
+            known.setdefault(p, Proof(p, code + " · " + anchor))
+    for p, who in (local or {}).items():
+        known.setdefault(p, Proof(p, who))
+    changed = True
+    while changed:
+        changed = False
+        for key, rule in RULES.items():
+            q = rule.conclusion
+            if q not in known and all(p in known for p in rule.premises):
+                known[q] = Proof(q, key + " · " + rule.reason,
+                                 tuple(known[p] for p in rule.premises))
+                changed = True
+    return known
+
+
+def status(known, p):
+    return { (True, False): "supported", (False, True): "opposed",
+             (False, False): "open", (True, True): "both" }[p in known, flip(p) in known]
+
+
+def clashes(known):
+    return {p for p in known if not p.startswith("!") and flip(p) in known}
+
+
+def documents(text):
+    names = text.split()
+    if not names:
+        raise ValueError("Give document codes, seven, or none.")
+    if names == ["none"]:
+        return ()
+    docs = dict.fromkeys(x for n in names for x in (SEVEN if n == "seven" else (n,)))
+    for code in docs:
+        if code not in DOCS:
+            raise ValueError(f"Unknown source {code}. See --sources.")
+    return tuple(docs)
+
+
+@dataclass
+class Speaker:
+    books: tuple[str, ...] = ()
+    lexicon: dict[str, str] = field(default_factory=dict)
+    claims: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass
+class Session:
+    books: tuple[str, ...] = ()
+    voices: dict[str, Speaker] = field(default_factory=dict)
+    stack: list = field(default_factory=list)
+    samples: list = field(default_factory=list)
+    line: int = 0
+    label: str = "session"
+
+    def context(self, people):
+        docs, local = dict.fromkeys(self.books), {}
+        for name in people:
+            speaker = self.voices.get(name, Speaker())
+            docs.update(dict.fromkeys(speaker.books))
+            for p, who in speaker.claims.items():
+                local.setdefault(p, who)
+        return tuple(docs), local
+
+    def judge(self, people, p, *, detail=True):
+        docs, local = self.context(people)
+        known = close(docs, local)
+        verdict = status(known, p)
+        self.samples.append((docs, tuple(local), p, verdict,
+                             f"{self.label} line {self.line}, {' & '.join(people)}"))
+        report = [f"{verdict.upper()}  {p}"]
+        if detail:
+            for lit in (p, flip(p)):
+                if lit in known:
+                    report += list(known[lit].lines(1))
+        return report
+
+    def turn(self, text):
+        """A failed elaboration adds no premise. A query never asserts its result."""
+        self.line += 1
+        text = text.partition("#")[0].strip()
+        if not text:
+            return []
+        if text.startswith("use "):
+            books = documents(text[4:])
+            self.books = books
+            return ["Shared documents = " + (", ".join(books) or "none")]
+        if text == "push":
+            self.stack.append((self.books, deepcopy(self.voices)))
+            return ["Supposition opened."]
+        if text == "pop":
+            if not self.stack:
+                raise ValueError("No open supposition.")
+            self.books, self.voices = self.stack.pop()
+            return ["Supposition discharged. Earlier context restored."]
+        m = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*(?:&[A-Za-z][A-Za-z0-9]*)*)\s+"
+                         r"(uses|read|by|[?+~-])\s+(.+)", text)
+        if not m:
+            raise ValueError("Expected use, push, pop, or NAME followed by uses/read/by/?/+/-/~ and an argument.")
+        name, op, body = m.groups()
+        people = name.split("&")
+        if len(people) > 1:
+            if op != "?" or any(n not in self.voices for n in people):
+                raise ValueError("Pool declared speakers for questions only.")
+            if body.lower().lstrip("!") in PHRASES:
+                raise ValueError("Use an explicit typed formula when pooling speakers.")
+            return self.judge(people, typed(body))
+        voice = self.voices.setdefault(name, Speaker())
+        if op == "uses":
+            voice.books = documents(body)
+            return [name + " uses supplementary documents = " + (", ".join(voice.books) or "none")]
+        if op == "read":
+            parts = body.split()
+            if len(parts) != 2 or parts[1] not in READINGS.get(parts[0], {}):
+                raise ValueError("Unknown reading. See --language.")
+            key, sense = parts
+            voice.lexicon[key] = sense
+            return [f"{name} reads {key} as {sense} from here on."]
+        if op == "by":
+            if body not in RULES:
+                raise ValueError(f"Unknown rule {body}. See --rules.")
+            rule = RULES[body]
+            docs, local = self.context(people)
+            known = close(docs, local)
+            missing = [p for p in rule.premises if p not in known]
+            if missing:
+                return ["BLOCKED  " + body + " needs " + ", ".join(missing)]
+            tree = Proof(rule.conclusion, body + " · " + rule.reason,
+                         tuple(known[p] for p in rule.premises))
+            return ["APPLIES  " + body, *tree.lines(1),
+                    *self.judge(people, rule.conclusion, detail=False)]
+        try:
+            p = elaborate(body, voice.lexicon)
+        except Ambiguous as e:
+            return [f"AMBIGUOUS  {e}"]
+        except SortError as e:
+            return [f"ILL-TYPED  {e}"]
+        if op == "~":
+            return [f"REPORTED  {p}  (no commitment)"]
+        if op == "-":
+            p = flip(p)
+        report = self.judge(people, p)
+        if op == "?":
+            return report
+        # The verdict is relative to the speaker's PRIOR context. Then
+        # record the claim even when opposed, preserving both proofs.
+        before = clashes(close(*self.context(people)))
+        voice.claims[p] = f"{name}, turn {self.line}"
+        after = clashes(close(*self.context(people)))
+        report[0] = "BEFORE COMMITMENT  " + report[0]
+        report.append(f"{name} commits to {p}.")
+        for conflict in sorted(after - before):
+            report.extend(self.judge(people, conflict))
+        return report
+
+
+def run(lines, label="session", quiet=False):
+    session = Session(label=label)
+    for s in lines:
+        try:
+            reply = session.turn(s)
+        except ValueError as e:
+            raise ValueError(f"{label}:{session.line} {e}") from e
+        if reply and not quiet:
+            print(f"\n{session.line:>3}  {s.strip()}")
+            for t in reply:
+                print("     " + t)
+    if session.stack:
+        raise ValueError(f"{label} has unclosed suppositions")
+    return session
+
+
+def examples():
+    samples = []
+    for case in CASES.values():
+        samples += replay(case.path, quiet=True).samples
+    return samples
+
+
+def replay(path, quiet=False):
+    label = path.parent.name + "/dialogue.txt" if path.name == "dialogue.txt" else path.name
+    return run(path.read_text(encoding="utf-8").splitlines(), label, quiet=quiet)
+
+
+def emit(samples, path):
+    from .certify import sessions
+    if path.suffix != ".agda" or not re.fullmatch("[A-Z][A-Za-z0-9]*", path.stem):
+        raise ValueError("Choose a fresh module name, e.g. Trial.agda")
+    result = sessions(samples, module=path.stem)
+    with path.open("x", encoding="utf-8") as f:
+        f.write(result)
+    print(f"Wrote {len(samples)} query certificates to {path}.")
+
+
+def main(argv=None):
+    validate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("files", nargs="*", type=Path)
+    parser.add_argument("--sources", action="store_true", help="show documents and anchors")
+    parser.add_argument("--language", action="store_true", help="list terms, predicates, and readings")
+    parser.add_argument("--rules", action="store_true", help="show the explicit rules")
+    parser.add_argument("--common", nargs="+", help="intersect consequences of separate documents")
+    parser.add_argument("--emit", type=Path, help="write fresh Agda certificates for the input")
+    parser.add_argument("--quiet", action="store_true", help="omit the transcript")
+    args = parser.parse_args(argv)
+    if args.sources:
+        for code, doc in DOCS.items():
+            print(code, doc.title, doc.url, sep="  ")
+            for p, anchor in doc.claims.items():
+                print(f"  {p:<39} {anchor}")
+    if args.language:
+        for k, v in SORTS.items():
+            print(k, "=", ", ".join(v))
+        for k, v in PREDS.items():
+            print(k + ("(" + ",".join(v) + ")" if v else ""))
+        for phrase, (key, n) in PHRASES.items():
+            for sense, expr in READINGS[key].items():
+                print(f"{phrase:<23} read {key} {sense:<10} {expr.format(n=n)}")
+    if args.rules:
+        for name, r in RULES.items():
+            print(f"{name}   {' & '.join(r.premises)} → {r.conclusion}   {r.reason}")
+    if args.common:
+        docs = documents(" ".join(args.common))
+        if not docs:
+            parser.error("--common needs at least one document")
+        shared = set.intersection(*(set(close([d])) for d in docs))
+        print("\n".join(sorted(shared)) or "(no common signed atoms)")
+    if any((args.sources, args.language, args.rules, args.common)):
+        return
+    samples = []
+    if not args.files and sys.stdin.isatty():
+        print("Type 'use 431' then 'A ? theotokos(mary)'. Exit with Ctrl-D.")
+        current = Session()
+        while True:
+            try:
+                reply = current.turn(input("› "))
+                if reply:
+                    print("\n".join(reply))
+            except ValueError as e:
+                print(e)
+            except EOFError:
+                break
+        samples = current.samples
+    elif not args.files:
+        samples = run(sys.stdin, quiet=args.quiet).samples
+    else:
+        for path in args.files:
+            if not args.quiet:
+                print("\n" + path.name)
+            samples += replay(path, args.quiet).samples
+    if args.emit:
+        emit(samples, args.emit)
+
+
+if __name__ == "__main__":
+    main()
