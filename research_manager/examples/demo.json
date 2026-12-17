@@ -1,0 +1,8 @@
+{
+  "id": "demo",
+  "objective": "Demonstrate a local review.",
+  "seeds": [
+    {"key": "a", "role": "research", "question": "What does this checkout contain?",
+     "accept": ["List the inputs."]}
+  ]
+}

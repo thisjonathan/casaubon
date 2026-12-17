@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${RMGR_PYTHON:-python3}" -m research_manager "$@"
