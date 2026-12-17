@@ -2,7 +2,7 @@
 
 **Which patterns do two systems realize in common?** A fork and a chain each have three vertices. If we require a comparison to retain all three names and every shared existential conjunction, its smallest model has **four** vertices. The extra vertex records a choice that differs between the two systems.
 
-This study develops §§4–8 and 13 of Jonathan Sparling and an OpenAI language model, *Constructed Theophany* (July 2026). The definitions below suffice to run the experiments. Start in the [repository root](../../README.md) with Python 3.10 or newer. The search uses only the standard library.
+The definitions below suffice to run the experiments. Start in the [repository root](../../README.md) with Python 3.10 or newer. The search uses only the standard library.
 
 ```sh
 python3 -m casaubon explore
