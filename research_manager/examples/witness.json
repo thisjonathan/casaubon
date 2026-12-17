@@ -1,0 +1,15 @@
+{
+  "id": "witness",
+  "objective": "What survives passage from the named fork and chain product to its core?",
+  "seeds": [
+    {
+      "key": "names",
+      "role": "experiment",
+      "priority": 70,
+      "question": "Reconstruct the named fork and chain from the patterns guide. How does varying the subset of names to preserve change the minimal witness or obstruction?",
+      "inputs": ["docs/patterns/README.md", "casaubon/explore.py", "agda/Patterns.agda", "agda/Comparisons.agda"],
+      "accept": ["Give the signature, allowed maps, finite bounds and explicit maps, and check them independently.",
+                 "Distinguish computed examples from lemmas and prose. Explain exactly which conclusion survives passage to the core."]
+    }
+  ]
+}

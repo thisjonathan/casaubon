@@ -1,7 +1,6 @@
 """Foreground scheduler. Only the lock owner claims and reconciles attempts."""
+
 import contextlib
-import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -9,7 +8,8 @@ import sys
 import time
 import uuid
 
-from . import adapter as codex, evidence, policy, process, verify
+from . import adapter as codex
+from . import evidence, policy, process, verify
 from .store import Conflict, encode, lock, parse, sha, utc
 from .supervisor import author
 
@@ -22,11 +22,22 @@ def active(s):
 
 def ready(s, cid):
     for t in s.rows("SELECT * FROM tasks WHERE campaign=? AND state='queued' AND NOT stale", cid):
-        deps = s.rows("""SELECT d.*,t.state,t.revision,t.digest,t.stale,t.candidate_oid,t.base_oid
-             FROM dependencies d JOIN tasks t ON t.id=d.prerequisite WHERE d.task=?""", t["id"])
-        blocked = next((d for d in deps if d["state"] != "accepted" or d["stale"] or
-                        d["required_revision"] != d["revision"] or
-                        d["evidence_hash"] not in (None, d["digest"])), None)
+        deps = s.rows(
+            """SELECT d.*,t.state,t.revision,t.digest,t.stale,t.candidate_oid,t.base_oid
+             FROM dependencies d JOIN tasks t ON t.id=d.prerequisite WHERE d.task=?""",
+            t["id"],
+        )
+        blocked = next(
+            (
+                d
+                for d in deps
+                if d["state"] != "accepted"
+                or d["stale"]
+                or d["required_revision"] != d["revision"]
+                or d["evidence_hash"] not in (None, d["digest"])
+            ),
+            None,
+        )
         if blocked:
             reason = f"requires {blocked['prerequisite']} ({blocked['state']})"
             if reason != t["reason"]:
@@ -40,13 +51,19 @@ def ready(s, cid):
         if oids:
             oid = oids.pop()
             key = encode([oid, t["role"], policy.normalized(t["question"])])
-            if s.rows("SELECT 1 FROM tasks WHERE campaign=? AND dedupe_key=? AND id!=?", cid,key,t["id"]):
+            if s.rows(
+                "SELECT 1 FROM tasks WHERE campaign=? AND dedupe_key=? AND id!=?", cid, key, t["id"]
+            ):
                 s.transition(t["id"], "failed", "duplicate pinned inputs")
                 continue
             s.sql("UPDATE tasks SET base_oid=?,dedupe_key=? WHERE id=?", oid, key, t["id"])
         for d in deps:
-            s.sql("UPDATE dependencies SET evidence_hash=? WHERE task=? AND prerequisite=?",
-                  d["digest"], t["id"], d["prerequisite"])
+            s.sql(
+                "UPDATE dependencies SET evidence_hash=? WHERE task=? AND prerequisite=?",
+                d["digest"],
+                t["id"],
+                d["prerequisite"],
+            )
         s.transition(t["id"], "ready")
 
 
@@ -61,26 +78,52 @@ def claim(s, cid, now):
         remaining = limits["calls"] - c["calls_reserved"]
         if remaining <= 0:
             return
-        tasks = s.rows("""SELECT * FROM tasks WHERE campaign=? AND NOT stale AND
+        tasks = s.rows(
+            """SELECT * FROM tasks WHERE campaign=? AND NOT stale AND
                state IN ('ready','awaiting_critic') AND (retry_at IS NULL OR retry_at<=?)
-               ORDER BY state='awaiting_critic' DESC,priority DESC,seq""", cid, now)
+               ORDER BY state='awaiting_critic' DESC,priority DESC,seq""",
+            cid,
+            now,
+        )
         if not tasks:
             return
         t = tasks[0]
-        purpose = "critic" if t["state"] == "awaiting_critic" else (
-            "planner" if t["role"] == "planner" else "work")
-        if purpose != "critic" and remaining <= len(s.rows(
-                "SELECT 1 FROM tasks WHERE campaign=? AND state IN ('awaiting_critic','running')", cid)):
+        purpose = (
+            "critic"
+            if t["state"] == "awaiting_critic"
+            else ("planner" if t["role"] == "planner" else "work")
+        )
+        if purpose != "critic" and remaining <= len(
+            s.rows(
+                "SELECT 1 FROM tasks WHERE campaign=? AND state IN ('awaiting_critic','running')", cid
+            )
+        ):
             return
         tid = t["id"]
-        ordinal = 1 + s.one("SELECT count(*) n FROM attempts WHERE task=? AND revision=? AND purpose=?",
-                             tid, t["revision"], purpose)["n"]
+        ordinal = (
+            1
+            + s.one(
+                "SELECT count(*) n FROM attempts WHERE task=? AND revision=? AND purpose=?",
+                tid,
+                t["revision"],
+                purpose,
+            )["n"]
+        )
         nonce = uuid.uuid4().hex
         deadline = min(c["deadline"], now + 60 * limits["attempt_minutes"])
         oid = (t["candidate_oid"] if purpose == "critic" else None) or t["base_oid"]
-        aid = s.sql("""INSERT INTO attempts(task,revision,purpose,ordinal,state,run_nonce,
+        aid = s.sql(
+            """INSERT INTO attempts(task,revision,purpose,ordinal,state,run_nonce,
                        base_oid,deadline,created) VALUES(?,?,?,?,'claimed',?,?,?,?)""",
-                    tid, t["revision"], purpose, ordinal, nonce, oid, deadline, utc()).lastrowid
+            tid,
+            t["revision"],
+            purpose,
+            ordinal,
+            nonce,
+            oid,
+            deadline,
+            utc(),
+        ).lastrowid
         tree = s.state / "trees" / str(aid)
         s.sql("UPDATE attempts SET worktree=? WHERE id=?", str(tree), aid)
         s.sql("UPDATE campaigns SET calls_reserved=calls_reserved+1 WHERE id=?", cid)
@@ -96,9 +139,17 @@ def imported(s, a, r):
     reason = r.get("reason")
     if a["state"] == "cancelling" or t["stale"]:
         reason = "cancelled"
-    s.sql("""UPDATE attempts SET state=?,exit=?,reason=?,result_hash=?,receipt=?,candidate_oid=?
-             WHERE id=?""", "failed" if reason else "done", r.get("exit"), reason,
-          r.get("result_hash"), encode(r), r.get("candidate_oid"), aid)
+    s.sql(
+        """UPDATE attempts SET state=?,exit=?,reason=?,result_hash=?,receipt=?,candidate_oid=?
+             WHERE id=?""",
+        "failed" if reason else "done",
+        r.get("exit"),
+        reason,
+        r.get("result_hash"),
+        encode(r),
+        r.get("candidate_oid"),
+        aid,
+    )
     s.event(cid, "receipt", tid, aid, reason=reason, usage=r.get("usage"))
     for name, (length, digest) in r.get("files", {}).items():
         s.sql("INSERT INTO artifacts VALUES(?,?,?,?,?)", aid, name, name, length, digest)
@@ -111,12 +162,19 @@ def imported(s, a, r):
             s.transition(tid, "cancelled", reason, aid)
         elif reason in ("quarantine", "orphan"):
             policy.packet(s, t, r, reason, aid)
-        elif reason.startswith("provider") or reason == "disk limit" or (
-                reason == "transient" and not retry):
+        elif (
+            reason.startswith("provider")
+            or reason == "disk limit"
+            or (reason == "transient" and not retry)
+        ):
             pause(s, cid, reason)
             s.transition(tid, "failed", reason, aid)
         elif retry and reason in ("transient", "schema", "missing final", "launch gap"):
-            s.sql("UPDATE tasks SET retry_at=? WHERE id=?", time.time()+min(60, 2**(a["ordinal"]-1)), tid)
+            s.sql(
+                "UPDATE tasks SET retry_at=? WHERE id=?",
+                time.time() + min(60, 2 ** min(a["ordinal"] - 1, 6)),
+                tid,
+            )
             s.transition(tid, "awaiting_critic" if a["purpose"] == "critic" else "ready", reason, aid)
         else:
             s.transition(tid, "failed", reason, aid)
@@ -168,14 +226,18 @@ def reconcile(s, children):
                     r = parse(path.read_bytes())
                     if r["id"] != aid or r["nonce"] != a["run_nonce"]:
                         raise ValueError("receipt mismatch")
+                    if not r["reason"]:
+                        raw = evidence.safe_read(folder, "final")
+                        if sha(raw) != r["result_hash"] or parse(raw) != r["result"]:
+                            raise ValueError("final result mismatch")
                     for name, (length, digest) in r["files"].items():
                         data = evidence.safe_read(folder, name)
                         if length != len(data) or sha(data) != digest:
                             raise ValueError("corrupt evidence")
                 except (Conflict, OSError, ValueError, KeyError, TypeError):
-                    r = dict(reason="quarantine")
+                    r = {"reason": "quarantine"}
             else:
-                r = dict(reason="launch gap" if a["state"] == "claimed" else "orphan")
+                r = {"reason": "launch gap" if a["state"] == "claimed" else "orphan"}
             with s.write():
                 current = s.one("SELECT * FROM attempts WHERE id=?", aid)
                 if not path.exists():
@@ -186,8 +248,12 @@ def reconcile(s, children):
 
 def pause(s, cid, reason):
     s.campaign(cid)
-    s.sql("UPDATE campaigns SET status=?,stop_reason=? WHERE id=?",
-          "paused" if reason else "open", reason, cid)
+    s.sql(
+        "UPDATE campaigns SET status=?,stop_reason=? WHERE id=?",
+        "paused" if reason else "open",
+        reason,
+        cid,
+    )
     s.event(cid, "paused" if reason else "resumed", reason=reason)
 
 
@@ -203,7 +269,10 @@ def control(s, op, key, reason=None):
             if t["state"] != "failed" or t["stale"]:
                 raise Conflict("cannot retry")
             last = s.one("SELECT * FROM attempts WHERE task=? ORDER BY id DESC LIMIT 1", key)
-            if last["ordinal"] > parse(s.campaign(cid)["limits"])["retries"] or last["purpose"] == "planner":
+            if (
+                last["ordinal"] > parse(s.campaign(cid)["limits"])["retries"]
+                or last["purpose"] == "planner"
+            ):
                 raise Conflict("retries exhausted")
             s.transition(key, "awaiting_critic" if last["purpose"] == "critic" else "ready", reason)
         else:
@@ -225,10 +294,10 @@ def configure(s, cid, args, now):
         adapter = encode(codex.preflight(s, original))
     elif args.script:
         script = parse(args.script.read_bytes())
-        policy.require(isinstance(script,dict), "invalid script")
-        adapter = encode(dict(worker="fake", script=script))
+        policy.require(isinstance(script, dict), "invalid script")
+        adapter = encode({"worker": "fake", "script": script})
     else:
-        adapter = encode(existing or dict(worker="fake", script={}))
+        adapter = encode(existing or {"worker": "fake", "script": {}})
     if existing and (existing["worker"] != requested or original["adapter"] != adapter):
         raise Conflict("worker is pinned")
     with s.write():
@@ -243,12 +312,28 @@ def configure(s, cid, args, now):
         if args.until:
             m = re.fullmatch(r"\+([1-9][0-9]{0,6})([hms])", args.until)
             policy.require(m, "use +8h, +30m or +10s")
-            end = min(end, now + int(m[1]) * dict(h=3600, m=60, s=1)[m[2]])
+            end = min(end, now + int(m[1]) * {"h": 3600, "m": 60, "s": 1}[m[2]])
         if not s.rows("SELECT id FROM tasks WHERE campaign=?", cid):
-            policy.insert(s, c, dict(key="planner", role="planner", question=parse(c["definition"])["objective"],
-                                     accept=["Propose a bounded plan"]))
-        s.sql("""UPDATE campaigns SET started=COALESCE(started,?),deadline=?,limits=?,adapter=?,
-                 stop_reason=NULL WHERE id=?""", now, end, encode(limits), adapter, cid)
+            policy.insert(
+                s,
+                c,
+                {
+                    "role": "planner",
+                    "question": parse(c["definition"])["objective"],
+                    "accept": ["Propose a bounded plan"],
+                },
+            )
+        s.sql(
+            """UPDATE campaigns SET started=COALESCE(started,?),deadline=?,limits=?,adapter=?,
+                 stop_reason=NULL WHERE id=?""",
+            now,
+            end,
+            encode(limits),
+            adapter,
+            cid,
+        )
+        if c["status"] == "paused":
+            s.sql("UPDATE campaigns SET stop_reason=? WHERE id=?", c["stop_reason"], cid)
         s.event(cid, "run", limits=limits, deadline=end)
         return end
 
@@ -269,25 +354,50 @@ def run(s, args):
                 reason = "deadline"
             elif c["calls_reserved"] >= limits["calls"]:
                 reason = "call limit"
-            elif shutil.disk_usage(s.state).free < process.BUNDLE or process.size(s.state) >= process.DISK:
+            elif (
+                shutil.disk_usage(s.state).free < process.BUNDLE or process.size(s.state) >= process.DISK
+            ):
                 reason = "disk limit"
             else:
                 job = claim(s, cid, time.time())
                 if job:
                     aid, nonce = job
                     children[aid] = subprocess.Popen(
-                        [sys.executable, "-m", "research_manager.supervisor", str(s.state.parent),
-                         str(aid), nonce], start_new_session=True, stdin=subprocess.DEVNULL,
-                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        [
+                            sys.executable,
+                            "-m",
+                            "research_manager.supervisor",
+                            str(s.state.parent),
+                            str(aid),
+                            nonce,
+                        ],
+                        start_new_session=True,
+                        stdin=subprocess.DEVNULL,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
                     continue
-                if s.rows("SELECT id FROM tasks WHERE campaign=? AND state IN ('ready','awaiting_critic') AND NOT stale", cid):
-                    time.sleep(.08)
+                if s.rows(
+                    "SELECT id FROM tasks WHERE campaign=? AND state IN ('ready','awaiting_critic') AND NOT stale",
+                    cid,
+                ):
+                    time.sleep(0.08)
                     continue
-                reason = "waiting" if s.rows("""SELECT id FROM tasks WHERE campaign=?
-                           AND state IN ('queued','inbox','failed')""", cid) else "drained"
+                reason = (
+                    "waiting"
+                    if s.rows(
+                        """SELECT id FROM tasks WHERE campaign=?
+                           AND state IN ('queued','inbox','failed')""",
+                        cid,
+                    )
+                    else "drained"
+                )
             if not active(s):
                 with s.write():
                     s.sql("UPDATE campaigns SET stop_reason=? WHERE id=?", reason, cid)
                     s.event(cid, "stopped", reason=reason)
-                return f"{reason}. Resume with ./rmgr run {cid}"
-            time.sleep(.08)
+                start = f"./rmgr run {cid}"
+                if c["status"] == "paused":
+                    start = f"./rmgr resume {cid} && " + start
+                return f"{reason}. Resume with {start}"
+            time.sleep(0.08)

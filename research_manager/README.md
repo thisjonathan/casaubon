@@ -1,0 +1,225 @@
+# Casaubon research manager
+
+A local review queue for trusted Git repositories on macOS and Linux. Use Python 3.10+
+and Git with worktree support. No Python dependencies. Run from the repository root with
+`python3 -m research_manager` or `./rmgr`. Set `RMGR_PYTHON=python3.12` if the system
+Python is older. Starting a new campaign without selecting a worker uses the **offline
+fake**. The selected worker stays pinned on subsequent runs.
+
+## Five minutes, entirely offline
+
+The complete demo creates a throwaway Git repository, including a path with spaces.
+From the Casaubon checkout, run the following in a subshell. The only commit here
+belongs to the new fixture. Keep the printed directory if you want to inspect it later.
+
+```sh
+(
+  set -eu
+  export PYTHONPATH="$PWD"
+  fixture=$(mktemp -d)
+  echo "$fixture"
+  export RMGR_STATE_ROOT="$fixture/state"
+  mkdir "$fixture/demo repo"
+  cd "$fixture/demo repo"
+  git init -q
+  printf 'fixture\n' > README.md
+  git add README.md
+  git -c user.name=Fixture -c user.email=fixture@example.invalid commit -qm baseline
+  examples="$PYTHONPATH/research_manager/examples"
+  python3 -m research_manager init
+  python3 -m research_manager campaign add "$examples/morning.json"
+  python3 -m research_manager plan morning --dry-run
+  python3 -m research_manager run morning --jobs 2 --script "$examples/morning.script.json"
+  python3 -m research_manager inbox
+  python3 -m research_manager show T002
+  python3 -m research_manager report morning
+  python3 -m research_manager decide T001 defer --revision 1 --note 'Inspect this later'
+  python3 -m research_manager export morning "$fixture/book"
+  git status --short
+)
+```
+
+A (T001) asks the owner for help. B (T002) returns a scripted bounded negative and
+an independent fake critic passes it. One distinct follow-up, C (T003), runs while A
+waits. These are synthetic results. The five reservations include both critiques.
+The restart test kills the scheduler while C runs and resumes twice.
+
+```sh
+python3 -m unittest discover -s research_manager/tests -v
+python3 -m unittest discover -s research_manager/tests -k test_morning
+```
+
+Tests use isolated temporary repositories and private Git settings. The optional desk test
+needs local socket creation if tmux is installed. The Codex protocol test places a fixture
+executable first on a private PATH. It needs no credentials or network.
+
+## Prepare a checkout
+
+The Casaubon archive intentionally excludes this manager. If starting with an extracted
+ZIP, inspect the files and restore the manager and executable wrapper separately. Check
+for existing Git metadata first. Only the owner should initialize and commit an inspected
+new checkout, for example with `git init`, `git add -- <reviewed-paths>`, `git diff --cached`
+and `git commit -m 'Inspected baseline'`. Setup requires an existing commit.
+
+```sh
+./rmgr init
+./rmgr doctor
+./rmgr campaign add research_manager/examples/wills.json
+./rmgr plan wills --dry-run
+```
+
+Check the pinned OID and missing inputs. Dirty and untracked files stay out of the snapshot.
+This checkout originally lacked the core casaubon/ Python package. Restore it from a trusted
+matching source before relying on dialogue replay, generation or relational exploration.
+The other pilots are [certificate coverage](examples/certificates.json) and
+[the fourth witness](examples/witness.json). All three are questions. Guidance for workers
+is in [guidance.md](guidance.md). The plan and desk never dispatch work.
+
+Definitions are strict JSON. See [wills](examples/wills.json) for every default limit.
+Only id and objective are mandatory. Base defaults to HEAD, autonomy to investigate,
+seed priority to 50, inputs and depends_on to empty lists. A seed needs a local key,
+question, role and nonempty acceptance list. Omit seeds for a single planner call.
+Reimport is idempotent. Use a fresh ID for changed definitions. Inputs are reading hints.
+Dependencies gate dispatch on the exact accepted revision. Withdrawing a premise with
+`cancel` marks descendants stale. A dependency on a patch pins the candidate commit.
+Conflicting parent commits go to the inbox. Research and experiment follow-ups need a
+distinct normalized question, a reason and expected evidence. State a distinguishing
+hypothesis in the question. Review rejected suggestions with `show TASK --json`.
+
+## Weekend operation and cost
+
+For an offline rehearsal use `./rmgr run demo` after importing [demo.json](examples/demo.json).
+For a real weekend run, first review the isolation requirements below. These commands
+**can spend money**. Use a new campaign if you rehearsed with a fake worker.
+
+```sh
+./rmgr run wills --worker codex --jobs 2 --max-calls 12 --until +8h
+./rmgr status
+./rmgr inbox
+./rmgr log wills --follow
+./rmgr pause wills
+./rmgr resume wills
+./rmgr run wills
+```
+
+The runner occupies its terminal. Use another for queries. Resume only clears pause.
+Running a previously live campaign resumes live calls. A scheduler lock protects each
+repository in its state root. Keep the same root across terminals. Jobs, calls and the
+absolute deadline can only tighten. Use relative seconds, minutes or hours. Deadline
+and spend survive reboot, pause and retry. Each reservation charges a call, including
+planning, critiques, retries, failed and uncertain launches. Inspect usage in the packet
+when the provider reports it. Unknown usage is null. Calls and time never guarantee
+a dollar ceiling. The process monitor caps each stream at 10 MiB and the evidence
+bundle at 25 MiB excluding streams. It samples managed disk use with a 2 GiB ceiling
+excluding Git objects and stops dispatch below 25 MiB free. A fast writer can overshoot
+between samples. Use a local disk with headroom.
+
+A bad schema gets at most one automatic repair within the retry limit. Transient failures
+back off. Authentication, quota and repeated transport failures pause dispatch. Inspect
+`./rmgr show T001 --json` and `./rmgr log T001`. After resolving the cause, use
+`./rmgr retry T001 --reason 'cause resolved'` if retries remain, resume and run.
+`./rmgr cancel T001` stops an active group or withdraws a premise. Accepted evidence
+and old revisions stay in history. Exit codes are 0 for normal stops, 2 for invalid input,
+3 for prerequisites or conflicts and 1 for internal failures. Times are stored in UTC.
+Queries also support `--json`. The log streams one JSON object per line.
+
+### Trust boundary
+
+Live Codex uses local configured authentication. **Model inference can transmit repository
+context to the configured provider.** The manager requests no web search, MCP servers,
+apps, plugins, hooks, interactive approvals or worker shell networking. Read-only is the
+default. Only experiment and authorized implementation workers get workspace-write.
+The adapter checks local flags, login, binary identity and configuration sources, ignores
+user configuration and rules, and requests strict CLI configuration. Managed policy,
+plugins and sandbox support vary by CLI and platform. Review local policy, effective
+settings and isolation before authorizing unattended use. No live capability test is
+part of installation. `./rmgr smoke --live` is a separate opt-in connectivity test with
+one read-only call and no critique or acceptance.
+
+Use trusted repositories and trusted tool installations only. Worktrees share Git metadata.
+OS sandboxing, prompt separation and path checks cannot protect against every hostile
+repository or compromised binary. Repository code can run during checks. Checks stay
+pending until the operator explicitly trusts an exact packet revision. The manager
+never runs reproduction strings. Logs and prompts are private. Known environment secrets
+are filtered from streams, but arbitrary sensitive content may remain. Inspect all exports.
+
+## Morning review
+
+```sh
+./rmgr report wills
+./rmgr show T003
+./rmgr review T003
+./rmgr diff T003
+./rmgr decide T003 accept --revision 1 --note 'Keep the counterexample'
+```
+
+Use the actual IDs and revision from the inbox. The digest ranks decisions by downstream
+count and links packet files. Decisions are accept, revise, reject and defer. Defer
+retains the packet. Revision includes prior evidence and the owner's note. Accepting
+evidence is local to its scope. Claims of historical interpretation or proof require
+substantive human judgment. A passed critic cannot clear failed or unavailable checks.
+
+VISUAL, EDITOR, nvim and vim are tried in that order. Override with an argv string
+such as `--editor '["vim","-N"]'`. Vim opens the editable decision first, then read-only
+packet and diff splits with modelines disabled. Enter an action on the Action line
+and a rationale below Rationale. Save and quit, inspect the printed command and type
+`yes`. An empty action or editor failure leaves the queue intact. The optional quickfix
+file in the printed private directory accepts validated path#line findings. Open it
+from the repository root with `:cfile /path/to/quickfix`. Alternate editors receive
+decision, packet and diff filenames as separate arguments. Use trusted editors with
+modelines disabled. Only the decision file is parsed.
+
+### Candidate changes
+
+An investigate campaign can authorize a specific implementation child when accepting
+a proposal. For example, add `--path casaubon/dialogue.py --path tests/test_scope.py
+--behavior 'Preserve speaker-local grants across rollback'` to the accept command.
+Patch campaigns require `"autonomy":"patch"` and an explicit `"paths"` list.
+Only implement seeds get those prefixes. Never authorize policy edits. Workers leave
+uncommitted edits. The manager builds an independent index and retains the commit
+under refs/rmgr/CAMPAIGN/ATTEMPT. Binary files, links, mode changes, submodules,
+unexpected outputs and edits outside authority are quarantined. To keep experiments,
+declare every regular file under .rmgr-scratch/ as an artifact. Disposable Python
+and Agda caches are permitted during trusted checks only.
+
+Inspect the full diff, test changes, readings, grants, public semantics, proof obligations
+and baseline before running **trusted code**. `./rmgr verify T003 --revision 1 --trusted`
+executes fixed checks on separate local checkouts without a model sandbox. It records
+both sides, regeneration drift, changed verdicts, proof warnings and regression evidence
+as applicable. Missing tools or a skipped check leave incomplete verification. Read
+the new revision before deciding. To re-evaluate on another base, import a fresh ID
+pinned to that commit. Approval never integrates. Compare `git rev-parse HEAD` with
+the packet base, ensure a clean target and inspect `git show <candidate>`. Only the
+owner should run the printed `git cherry-pick <candidate>` after approval.
+
+## Desk, recovery and retention
+
+`./rmgr desk wills` creates a named tmux session or reattaches. Inside tmux it switches
+clients. Windows contain a runner shell, refreshing queue, review shell and live log.
+Launch the runner yourself. Detach with the configured tmux prefix and d. Closing a log
+window has no effect on a job. tmux cannot prevent sleep or survive a reboot. After
+restart, use the same checkout and state root, run `./rmgr recover`, inspect status,
+recreate the desk and run the campaign again within the remaining limits.
+
+A supervisor holds a per-attempt lock and publishes a hashed receipt. Recovery observes
+that lock, fences incomplete launches and imports receipts once. An old heartbeat or
+PID is insufficient evidence of death. A missing receipt after launch is quarantined.
+Use `show TASK --json`, the event log, `git worktree list --porcelain` and the private
+evidence directory. Confirm process ownership independently and inspect the detached
+HEAD and changes. Never signal a PID from a stale record. After reconciliation reject
+or revise the orphan packet. A provider might have received an interrupted call.
+A fresh attempt is another charge.
+
+State lives in `$XDG_STATE_HOME/casaubon-rmgr/<hash>`, defaulting to
+`~/.local/state/casaubon-rmgr/<hash>`, keyed by the canonical Git common directory.
+Override with RMGR_STATE_ROOT or `--state-root DIR` before the command. Keep it private,
+local, outside tracked trees and backed up. SQLite WAL is authoritative. Migrations
+back up an existing database. Stop supervisors before copying the entire directory.
+
+`./rmgr export wills /new/private/path` writes and validates a SHA-256 casebook.
+Raw worker streams are excluded. Recheck offline from the manager checkout with
+`python3 -c 'from pathlib import Path; from research_manager.casebook import validate; print(validate(Path("/new/private/path")))' `.
+`./rmgr clean --dry-run` lists removable clean attempt IDs. Only
+`./rmgr clean 1 2 --confirm` removes the selected inactive worktrees. Evidence and
+candidate refs remain. Before uninstalling, export campaigns, back up state and retain
+the Git repository with its private refs. Remove only the wrapper and manager package.

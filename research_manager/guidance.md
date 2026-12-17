@@ -24,3 +24,7 @@ Synthesis compares the available accounts. Planning proposes distinct, bounded s
 As critic first independently reproduce from the frozen inputs. Try to falsify the result,
 check each criterion and report observed evidence, strongest objection and unresolved issues.
 Use pass only for complete verification. Record an independent interpretation before comparison.
+
+For case 07 first recover AMBIGUOUS, OPPOSED, OPEN and SUPPORTED. Minimize any discrepancy
+by deleting moves while preserving legality and initial conditions. Explain intentional sharing.
+As critic give at least one independently observed result per acceptance criterion in order.

@@ -1,0 +1,15 @@
+{
+  "id": "certificates",
+  "objective": "How well do emitted contexts and backward certificates cover legal variations of cases 04 and 10?",
+  "seeds": [
+    {
+      "key": "paths",
+      "role": "experiment",
+      "priority": 80,
+      "question": "For each original transcript and every legal single-move deletion, which forward judgments correspond to the emitted contexts and backward certificates? Can either speaker alone acquire a pooled proof?",
+      "inputs": ["sources/04-ephesus", "sources/10-premises", "casaubon/dialogue.py", "casaubon/certify.py", "agda/README.md"],
+      "accept": ["Trace one premise through both paths, listing shared assumptions that defeat independence.",
+                 "Save original and reduced transcripts, grants, contexts, expected and actual verdicts, and replay commands. Give explicit search bounds."]
+    }
+  ]
+}

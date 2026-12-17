@@ -1,0 +1,162 @@
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from fixture import Repo
+
+from research_manager.store import PACKAGE, parse
+
+
+class Daily(Repo):
+    def test_desk_optional(self):
+        self.add()
+        self.env["PATH"] = str(Path(shutil.which("git")).parent)
+        self.cli("run", "demo")
+        self.assertIn("T001", self.cli("inbox"))
+        self.assertEqual(parse(self.cli("status", "--json"))["campaigns"][0]["spent"], 1)
+
+    @unittest.skipUnless(shutil.which("tmux"), "tmux unavailable")
+    def test_desk(self):
+        self.add()
+        socket = str(self.tmp / "mux")
+        self.env["RMGR_TMUX_SOCKET"] = socket
+
+        def tmux(*args):
+            return subprocess.run(
+                ["tmux", "-S", socket, *args],
+                env=self.env,
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+
+        self.addCleanup(tmux, "kill-server")
+        first = self.cli("desk", "demo", "--detach")
+        self.assertEqual(first, self.cli("desk", "demo", "--detach"))
+        self.until(lambda: len(tmux("list-windows", "-t", first).stdout.splitlines()) == 4)
+        self.assertFalse(self.db("SELECT * FROM attempts"))
+
+    def test_projection_and_cleanup(self):
+        self.add()
+        before = self.db("SELECT * FROM events")
+        self.assertIn("priority", self.cli("plan", "demo", "--dry-run"))
+        self.assertEqual(before, self.db("SELECT * FROM events"))
+        self.cli("run", "demo")
+        report = self.cli("report", "demo")
+        self.assertIn("./rmgr review T001", report)
+        self.assertTrue((self.state / "reports/demo/T001.md").exists())
+        self.assertIn("inbox", self.cli("log", "T001", "--json"))
+        self.assertEqual(parse(self.cli("clean", "--dry-run")), [1])
+        self.cli("clean", "1", code=2)
+        self.cli("clean", "1", "--confirm")
+        self.assertTrue((self.state / "evidence/1/final").exists())
+        self.assertEqual(parse(self.cli("clean", "--dry-run")), [])
+
+    def test_pilots(self):
+        for name in ("wills", "certificates", "witness"):
+            self.cli("campaign", "add", str(PACKAGE / "examples" / (name + ".json")))
+            self.assertIn("missing_inputs", self.cli("plan", name, "--dry-run"))
+
+    def editor(self, program, code=0, confirm="yes"):
+        script = self.tmp / "editor with spaces"
+        script.write_text("from pathlib import Path\nimport sys\np=Path(sys.argv[1])\n" + program)
+        import json
+
+        cmd = self.command("review", "T001", "--editor", json.dumps([sys.executable, str(script)]))
+        result = subprocess.run(
+            cmd,
+            env=self.env,
+            cwd=self.repo,
+            capture_output=True,
+            text=True,
+            input=confirm + "\n",
+            timeout=10,
+            check=False,
+        )
+        self.assertEqual(result.returncode, code, result.stderr)
+        return result.stdout
+
+    def test_editor(self):
+        self.add()
+        self.cli("run", "demo")
+        self.editor("pass")
+        self.editor("p.write_text('')")
+        self.editor("sys.exit(1)", 3)
+        self.editor("p.write_text(p.read_text().replace('Digest ','Digest X'))", 3)
+        action = """p.write_text(p.read_text().replace('Action ', 'Action defer') + 'wait')"""
+        self.editor(action, confirm="no")
+        self.editor(action)
+        self.assertEqual(self.show()["state"], "inbox")
+        self.assertEqual(len(self.db("SELECT * FROM events WHERE kind='decision'")), 1)
+        self.editor(action.replace("defer", "revise"))
+        self.cli("run", "demo")
+        self.assertEqual(self.show()["revision"], 2)
+        self.assertIn("wait", (self.state / "evidence/2/prompt").read_text())
+
+    def test_two_editors(self):
+        self.add()
+        self.cli("run", "demo")
+        self.editor(
+            """import subprocess
+subprocess.run([sys.executable,'-m','research_manager','decide','T001','revise','--revision','1',
+                '--note','new premise'],check=True,cwd=sys.argv[1].split('/state/')[0]+'/a repo ; with spaces')
+p.write_text(p.read_text().replace('Action ', 'Action accept')+'old')""",
+            3,
+        )
+        self.assertEqual(self.show()["revision"], 2)
+        self.assertEqual(len(self.db("SELECT * FROM decisions")), 1)
+
+    def test_authorize_and_stale(self):
+        self.add()
+        self.cli("run", "demo")
+        self.cli(
+            "decide",
+            "T001",
+            "accept",
+            "--revision",
+            "1",
+            "--note",
+            "reason",
+            "--path",
+            "new.py",
+            "--behavior",
+            "Add the test feature",
+        )
+        self.assertEqual(parse(self.show("T002")["scope"]), ["new.py"])
+        self.cli("cancel", "T001")
+        self.cli("run", "demo")
+        self.assertTrue(self.show("T002")["stale"])
+        self.assertEqual(len(self.db("SELECT * FROM attempts")), 1)
+
+
+class Distribution(unittest.TestCase):
+    def test_archive(self):
+        with tempfile.TemporaryDirectory() as root:
+            dest = Path(root)
+            for name in (
+                "scripts/package.py",
+                "README.md",
+                "rmgr",
+                "research_manager/prompt",
+                "research_manager/secret.log",
+                ".local/state/evidence",
+                "state.db",
+            ):
+                target = dest / name
+                target.parent.mkdir(exist_ok=True, parents=True)
+                if name.startswith("scripts"):
+                    shutil.copy(PACKAGE.parent / name, target)
+                else:
+                    target.write_text("fixture")
+            subprocess.run(
+                [sys.executable, str(dest / "scripts/package.py")], check=True, capture_output=True
+            )
+            with zipfile.ZipFile(dest / "dist/Casaubon.zip") as archive:
+                self.assertEqual(
+                    set(archive.namelist()), {"Casaubon/scripts/package.py", "Casaubon/README.md"}
+                )

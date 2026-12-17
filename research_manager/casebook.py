@@ -1,8 +1,9 @@
 """Portable evidence and content verification."""
+
 from pathlib import Path
 
-from .evidence import safe_read
-from .store import Conflict, atomic, encode, parse, sha
+from .evidence import SCRATCH, safe_read
+from .store import Conflict, atomic, encode, git, parse, sha
 
 
 def diff(s, t):
@@ -26,7 +27,7 @@ def export(s, cid, target):
     def include(path, data, expected=None):
         digest = sha(data)
         if expected and digest != expected:
-            raise Conflict("damaged evidence "+path)
+            raise Conflict("damaged evidence " + path)
         atomic(target / path, data)
         files[path] = digest
 
@@ -38,6 +39,14 @@ def export(s, cid, target):
             include(f"{tid}/packet.json", t["packet"].encode(), t["digest"])
         for item in s.rows("SELECT * FROM packets WHERE task=?", tid):
             include(f"{tid}/r{item['revision']}.json", item["body"].encode(), item["digest"])
+            body = parse(item["body"])
+            work = body["evidence"].get("author", {})
+            oid = work.get("candidate_oid", body["base"])
+            for claim in work.get("result", {}).get("claims", []):
+                for ref in claim["evidence"]:
+                    name = ref.split("#", 1)[0]
+                    if not name.startswith(SCRATCH + "/"):
+                        include(f"inputs/{oid}/{name}", git(s.root, "show", oid + ":" + name, raw=True))
         decisions = s.rows("SELECT * FROM decisions WHERE task=?", tid)
         include(f"{tid}/decisions.json", encode(decisions).encode())
         for a in s.rows("SELECT * FROM attempts WHERE task=?", tid):
@@ -52,7 +61,7 @@ def export(s, cid, target):
     events = s.rows("SELECT * FROM events WHERE campaign=? ORDER BY seq", cid)
     include("events.json", encode(events).encode())
     include("tasks.json", encode(tasks).encode())
-    atomic(target / "manifest.json", encode(dict(campaign=cid, base=c["base_oid"], files=files)))
+    atomic(target / "manifest.json", encode({"campaign": cid, "base": c["base_oid"], "files": files}))
     return validate(target)
 
 
@@ -60,5 +69,5 @@ def validate(root):
     paths = parse((root / "manifest.json").read_bytes())["files"]
     for name, digest in paths.items():
         if sha(safe_read(root, name)) != digest:
-            raise Conflict("invalid casebook hash "+name)
+            raise Conflict("invalid casebook hash " + name)
     return len(paths)

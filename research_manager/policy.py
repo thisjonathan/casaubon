@@ -1,12 +1,21 @@
 """Validate untrusted definitions before allocating any tasks."""
+
 import getpass
 import re
 import unicodedata
 
 from .store import Conflict, encode, git, parse, sha, utc
 
-DEFAULTS = dict(jobs=2, calls=12, wall_minutes=480, attempt_minutes=30, max_tasks=8,
-                max_depth=2, max_children=2, retries=1)
+DEFAULTS = {
+    "jobs": 2,
+    "calls": 12,
+    "wall_minutes": 480,
+    "attempt_minutes": 30,
+    "max_tasks": 8,
+    "max_depth": 2,
+    "max_children": 2,
+    "retries": 1,
+}
 ROLES = ("research", "experiment", "implement", "synthesize")
 
 
@@ -16,13 +25,20 @@ def require(test, message):
 
 
 def fields(obj, required, optional=()):
-    require(isinstance(obj, dict) and set(required) <= obj.keys() <= set(required) | set(optional),
-            "missing or unexpected fields")
+    require(
+        isinstance(obj, dict) and set(required) <= obj.keys() <= set(required) | set(optional),
+        "missing or unexpected fields",
+    )
 
 
 def string(s, maximum=4096):
-    require(isinstance(s, str) and s.strip() and len(s) <= maximum and
-            not re.search(r"[\x00-\x08\x0b-\x1f\x7f]", s), "invalid or empty text")
+    require(
+        isinstance(s, str)
+        and s.strip()
+        and len(s) <= maximum
+        and not re.search(r"[\x00-\x08\x0b-\x1f\x7f]", s),
+        "invalid or empty text",
+    )
     return s
 
 
@@ -32,18 +48,24 @@ def identifier(s):
 
 
 def relative(s):
-    require(all(p and p not in (".", "..") and p.lower() != ".git"
-                for p in string(s, 512).split("/")) and not re.search(r"[\\\s]", s),
-            "unsafe relative path")
+    require(
+        all(p and p not in (".", "..") and p.lower() != ".git" for p in string(s, 512).split("/"))
+        and not re.search(r"[\\\s]", s),
+        "unsafe relative path",
+    )
     return s
 
 
 def scope(paths):
     require(isinstance(paths, list) and 0 < len(paths) <= 32, "missing permitted paths")
     for path in paths:
-        require(relative(path).casefold().split("/")[0] not in
-                ("research_manager", "rmgr", ".codex", ".agents", "agents.md", "makefile", "scripts"),
-                "protected path")
+        protected = {".gitmodules", ".gitattributes", ".gitignore", ".codex", ".agents", "agents.md"}
+        require(not protected.intersection(relative(path).casefold().split("/")), "protected policy")
+        require(
+            relative(path).casefold().split("/")[0]
+            not in ("research_manager", "rmgr", ".codex", ".agents", "agents.md", "makefile", "scripts"),
+            "protected path",
+        )
     return paths
 
 
@@ -63,8 +85,10 @@ def validate_seeds(seeds, limits, authorized=False):
         fields(seed, ("key", "question", "role", "accept"), ("priority", "inputs", "depends_on"))
         key = identifier(seed["key"])
         require(key not in edges, "duplicate seed")
-        require(seed["role"] in ROLES and (authorized or seed["role"] != "implement"),
-                "invalid or unauthorized role")
+        require(
+            seed["role"] in ROLES and (authorized or seed["role"] != "implement"),
+            "invalid or unauthorized role",
+        )
         string(seed["question"])
         strings(seed["accept"], 1)
         for path in strings(seed.get("inputs", [])):
@@ -106,12 +130,23 @@ def insert(s, c, seed, parent=None, paths=(), base=None):
     key = encode([oid, role, normalized(seed["question"])])
     if s.rows("SELECT 1 FROM tasks WHERE campaign=? AND dedupe_key=?", c["id"], key):
         raise ValueError("duplicate question")
-    seq = s.sql("""INSERT INTO tasks(campaign,seed,parent,depth,role,question,acceptance,
+    seq = s.sql(
+        """INSERT INTO tasks(campaign,seed,parent,depth,role,question,acceptance,
                    inputs,dedupe_key,priority,base_oid,scope,state)
                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'queued')""",
-                c["id"], seed.get("key"), parent and parent["id"], parent["depth"]+1 if parent else 0,
-                role, seed["question"], encode(seed["accept"]), encode(seed.get("inputs", [])),
-                key, seed.get("priority", 50), oid, encode(paths)).lastrowid
+        c["id"],
+        seed.get("key"),
+        parent and parent["id"],
+        parent["depth"] + 1 if parent else 0,
+        role,
+        seed["question"],
+        encode(seed["accept"]),
+        encode(seed.get("inputs", [])),
+        key,
+        seed.get("priority", 50),
+        oid,
+        encode(paths),
+    ).lastrowid
     tid = f"T{seq:03d}"
     s.sql("UPDATE tasks SET id=? WHERE seq=?", tid, seq)
     s.event(c["id"], "queued", tid)
@@ -120,8 +155,10 @@ def insert(s, c, seed, parent=None, paths=(), base=None):
 
 def seeds(s, c, items):
     paths = parse(c["definition"]).get("paths", [])
-    ids = {seed["key"]: insert(s, c, seed, paths=paths if seed["role"] == "implement" else [])
-           for seed in items}
+    ids = {
+        seed["key"]: insert(s, c, seed, paths=paths if seed["role"] == "implement" else [])
+        for seed in items
+    }
     for seed in items:
         for key in seed.get("depends_on", []):
             s.sql("INSERT INTO dependencies VALUES(?,?,1,NULL)", ids[seed["key"]], ids[key])
@@ -131,7 +168,9 @@ def add(s, d):
     limits = validate(d)
     cid = d["id"]
     digest = sha(encode(d).encode())
-    oid = git(s.root, "rev-parse", "--verify", "--end-of-options", d.get("base", "HEAD")+"^{commit}")
+    if s.rows("SELECT 1 FROM campaigns WHERE id=? AND hash=?", cid, digest):
+        return cid
+    oid = git(s.root, "rev-parse", "--verify", "--end-of-options", d.get("base", "HEAD") + "^{commit}")
     status = git(s.root, "status", "--porcelain")
     branch = git(s.root, "branch", "--show-current")
     with s.write():
@@ -140,17 +179,35 @@ def add(s, d):
             if existing[0]["hash"] != digest:
                 raise Conflict("conflicting campaign ID")
             return cid
-        s.sql("""INSERT INTO campaigns(id,definition,hash,base_oid,branch,original_status,policy,
-                 limits,created) VALUES(?,?,?,?,?,?,?,?,?)""", cid, encode(d), digest, oid, branch,
-              status, d.get("autonomy", "investigate"), encode(limits), utc())
+        s.sql(
+            """INSERT INTO campaigns(id,definition,hash,base_oid,branch,original_status,policy,
+                 limits,created) VALUES(?,?,?,?,?,?,?,?,?)""",
+            cid,
+            encode(d),
+            digest,
+            oid,
+            branch,
+            status,
+            d.get("autonomy", "investigate"),
+            encode(limits),
+            utc(),
+        )
         s.event(cid, "imported", base=oid, dirty=bool(status))
         seeds(s, s.campaign(cid), d.get("seeds", []))
     return cid
 
 
 def packet(s, t, data, reason, aid, state="inbox"):
-    body = encode(dict(task=t["id"], revision=t["revision"], question=t["question"],
-                       base=t["base_oid"], evidence=data, reason=reason))
+    body = encode(
+        {
+            "task": t["id"],
+            "revision": t["revision"],
+            "question": t["question"],
+            "base": t["base_oid"],
+            "evidence": data,
+            "reason": reason,
+        }
+    )
     digest = sha(body.encode())
     s.sql("INSERT INTO packets VALUES(?,?,?,?,?)", t["id"], t["revision"], digest, body, utc())
     s.sql("UPDATE tasks SET packet=?,digest=? WHERE id=?", body, digest, t["id"])
@@ -161,32 +218,65 @@ def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=Non
     string(note, 16000)
     with s.write():
         t = s.task(tid)
-        if (t["state"] != "inbox" or t["stale"] or t["revision"] != revision or
-                (digest is not None and digest != t["digest"])):
+        if (
+            t["state"] != "inbox"
+            or t["stale"]
+            or t["revision"] != revision
+            or (digest is not None and digest != t["digest"])
+        ):
             raise Conflict("stale decision")
-        if action == "accept" and t["reason"] in ("orphan", "quarantine", "ambiguous base commits"):
+        if action == "accept" and "author" not in parse(t["packet"])["evidence"]:
             raise Conflict("unresolved infrastructure issue. Reject or revise after inspection")
         if paths or behavior:
             require(action == "accept" and paths and behavior, "accept with paths and intended behavior")
             scope(paths)
             string(behavior)
-        s.event(t["campaign"], "decision", tid, action=action, revision=revision,
-                digest=t["digest"], note=note, author=getpass.getuser(), paths=paths, behavior=behavior)
+        s.event(
+            t["campaign"],
+            "decision",
+            tid,
+            action=action,
+            revision=revision,
+            digest=t["digest"],
+            note=note,
+            author=getpass.getuser(),
+            paths=paths,
+            behavior=behavior,
+        )
         if action == "defer":
             return
-        s.sql("INSERT INTO decisions VALUES(?,?,?,?,?,?,?)", tid, revision, t["digest"],
-              action, getpass.getuser(), note, utc())
+        s.sql(
+            "INSERT INTO decisions VALUES(?,?,?,?,?,?,?)",
+            tid,
+            revision,
+            t["digest"],
+            action,
+            getpass.getuser(),
+            note,
+            utc(),
+        )
         if action == "revise":
             invalidate(s, tid)
-            s.sql("UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL,candidate_oid=NULL,retry_at=NULL WHERE id=?", tid)
+            s.sql(
+                "UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL,candidate_oid=NULL,retry_at=NULL WHERE id=?",
+                tid,
+            )
             s.transition(tid, "queued", note)
         else:
-            s.transition(tid, {"accept":"accepted", "reject":"rejected"}[action], note)
+            s.transition(tid, {"accept": "accepted", "reject": "rejected"}[action], note)
             if action == "accept":
                 work = parse(t["packet"])["evidence"].get("author", {})
                 if paths:
-                    admit(s, s.task(tid), dict(role="implement", question=behavior,
-                                              accept=[behavior, "Add focused regression coverage"]), paths)
+                    admit(
+                        s,
+                        s.task(tid),
+                        {
+                            "role": "implement",
+                            "question": behavior,
+                            "accept": [behavior, "Add focused regression coverage"],
+                        },
+                        paths,
+                    )
                 if work:
                     suggestions(s, s.task(tid), work["id"], work["result"]["followups"])
             else:
@@ -196,8 +286,9 @@ def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=Non
 
 
 def prerequisite(s, t, parent):
-    s.sql("INSERT INTO dependencies VALUES(?,?,?,?)", t, parent["id"],
-          parent["revision"], parent["digest"])
+    s.sql(
+        "INSERT INTO dependencies VALUES(?,?,?,?)", t, parent["id"], parent["revision"], parent["digest"]
+    )
 
 
 def admit(s, t, proposal, paths=()):
@@ -205,16 +296,29 @@ def admit(s, t, proposal, paths=()):
     c = s.campaign(cid)
     limits = parse(c["limits"])
     require(t["state"] == "accepted" and not t["stale"], "unaccepted premise")
-    require(proposal["role"] in ("research", "experiment") or
-            (proposal["role"] == "implement" and paths), "requires authority")
+    require(
+        proposal["role"] in ("research", "experiment") or (proposal["role"] == "implement" and paths),
+        "requires authority",
+    )
     require(c["calls_reserved"] < limits["calls"], "call limit")
     require(t["depth"] < limits["max_depth"], "depth limit")
-    require(s.one("SELECT COUNT(*) n FROM tasks WHERE parent=?", t["id"])["n"] <
-            limits["max_children"], "fan-out limit")
-    require(s.one("SELECT COUNT(*) n FROM tasks WHERE campaign=? AND role!='planner'", cid)["n"]
-            < limits["max_tasks"], "task limit")
-    child = insert(s, c, dict(proposal, priority=t["priority"]-1), t, paths,
-                   t["candidate_oid"] or t["base_oid"])
+    require(
+        s.one("SELECT COUNT(*) n FROM tasks WHERE parent=?", t["id"])["n"] < limits["max_children"],
+        "fan-out limit",
+    )
+    require(
+        s.one("SELECT COUNT(*) n FROM tasks WHERE campaign=? AND role!='planner'", cid)["n"]
+        < limits["max_tasks"],
+        "task limit",
+    )
+    child = insert(
+        s,
+        c,
+        dict(proposal, inputs=parse(t["inputs"]), priority=t["priority"] - 1),
+        t,
+        paths,
+        t["candidate_oid"] or t["base_oid"],
+    )
     prerequisite(s, child, t)
     return child
 
@@ -232,8 +336,8 @@ def suggestions(s, t, aid, items):
 
 def evaluate(s, t, aid, work, critic=None):
     r = work["result"]
-    data = dict(author=work, critic=critic)
-    reason = "local to stated scope"
+    data = {"author": work, "critic": critic}
+    auto = False
     if r["outcome"] in ("blocked", "partial") or r["question_for_owner"]:
         reason = r["question_for_owner"] or r["outcome"]
     elif not critic:
@@ -244,32 +348,46 @@ def evaluate(s, t, aid, work, critic=None):
     elif any(v["status"] != "pass" for v in work.get("checks", {}).values()):
         reason = "verification required"
     elif t["role"] not in ("research", "experiment") or any(
-            x["kind"] != "computation" for x in r["claims"]):
+        x["kind"] != "computation" for x in r["claims"]
+    ):
         reason = "human assessment required"
     elif not r["claims"] or not r["reproduction"]:
         reason = "insufficient evidence"
-    elif work.get("worker") == "codex" and len(critic["result"]["observed"]) < len(parse(t["acceptance"])):
+    elif work.get("worker") == "codex" and len(critic["result"]["observed"]) < len(
+        parse(t["acceptance"])
+    ):
         reason = "criterion coverage requires review"
     elif any(p["role"] not in ("research", "experiment") for p in r["followups"]):
         reason = "request for authority"
+    else:
+        auto = True
+        reason = "local to stated scope"
     if critic and any(x["kind"] == "interpretation" for x in r["claims"]):
-        data["comparison"] = dict(author=r["claims"], independent=critic["result"]["observed"],
-                                  decision="Compare rival readings and record consequences")
-    auto = reason == "local to stated scope"
+        data["comparison"] = {
+            "author": r["claims"],
+            "independent": critic["result"]["observed"],
+            "decision": "Compare rival readings and record consequences",
+        }
     packet(s, t, data, reason, aid, "accepted" if auto else "inbox")
     if auto:
         suggestions(s, s.task(t["id"]), work["id"], r["followups"])
 
 
 def invalidate(s, tid):
-    downstream = s.rows("""WITH RECURSIVE affected(id) AS (
+    downstream = s.rows(
+        """WITH RECURSIVE affected(id) AS (
         SELECT task FROM dependencies WHERE prerequisite=? UNION
         SELECT d.task FROM dependencies d JOIN affected a ON a.id=d.prerequisite)
-        SELECT * FROM tasks WHERE id IN affected""", tid)
+        SELECT * FROM tasks WHERE id IN affected""",
+        tid,
+    )
     for row in downstream:
         child = row["id"]
         s.sql("UPDATE tasks SET stale=1 WHERE id=?", child)
-        s.sql("""UPDATE attempts SET state='cancelling' WHERE task=?
-                 AND state IN ('claimed','running','checking')""", child)
-        s.transition(child, row["state"], "stale premise "+tid)
+        s.sql(
+            """UPDATE attempts SET state='cancelling' WHERE task=?
+                 AND state IN ('claimed','running','checking')""",
+            child,
+        )
+        s.transition(child, row["state"], "stale premise " + tid)
         s.event(row["campaign"], "invalidated", child, premise=tid)

@@ -1,0 +1,55 @@
+{
+  "a/work": {
+    "delay": 0.5
+  },
+  "b/work": {
+    "delay": 0.5,
+    "result": {
+      "outcome": "bounded_negative",
+      "summary": "No second line in the fixture.",
+      "claims": [
+        {
+          "kind": "computation",
+          "statement": "One line",
+          "scope": "fixture",
+          "evidence": [
+            "README.md"
+          ]
+        }
+      ],
+      "reproduction": [
+        "wc -l README.md"
+      ],
+      "limitations": [
+        "Domain: README.md",
+        "Strategy: count lines",
+        "Stop: EOF"
+      ],
+      "objection": "No research evidence",
+      "question_for_owner": "",
+      "artifacts": [],
+      "followups": [
+        {
+          "role": "experiment",
+          "accept": [
+            "count"
+          ],
+          "why": "different input",
+          "question": "Count words?"
+        },
+        {
+          "role": "experiment",
+          "accept": [
+            "count"
+          ],
+          "why": "different input",
+          "question": "  COUNT   words? "
+        }
+      ]
+    }
+  },
+  "T003/work": {
+    "delay": 1.5,
+    "kind": "negative"
+  }
+}

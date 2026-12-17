@@ -1,0 +1,278 @@
+"""Read models for plain terminals, Markdown packets and portable JSON."""
+
+import time
+from datetime import datetime
+
+from . import verify
+from .store import atomic, git, parse
+
+
+def local(utc):
+    return datetime.fromisoformat(utc).astimezone().strftime("%Y-%m-%d %H:%M:%S %Z") if utc else "-"
+
+
+def clip(value, n=180):
+    return " ".join(str(value or "—").replace("\x1b", "").split())[:n]
+
+
+def summary(s, cid):
+    c = s.campaign(cid)
+    last = s.one("SELECT utc FROM events WHERE campaign=? ORDER BY seq DESC LIMIT 1", cid)["utc"]
+    elapsed = max(0, int(time.time() - c["started"])) if c["started"] else 0
+    usage = [
+        parse(row["payload"]).get("usage")
+        for row in s.rows(
+            "SELECT payload FROM events WHERE campaign=? AND kind='receipt' ORDER BY seq", cid
+        )
+    ]
+    return {
+        "id": cid,
+        "token_usage_by_receipt": usage,
+        "base": c["base_oid"],
+        "branch": c["branch"],
+        "dirty_at_import": bool(c["original_status"]),
+        "worker": parse(c["adapter"])["worker"] if c["adapter"] else "unselected",
+        "status": c["status"],
+        "stop": c["stop_reason"],
+        "last_activity": last,
+        "elapsed_seconds": elapsed,
+        "spent": c["calls_reserved"],
+        "remaining": parse(c["limits"])["calls"] - c["calls_reserved"],
+        "deadline": c["deadline"],
+        "resume": (f"./rmgr resume {cid} && " if c["status"] == "paused" else "") + f"./rmgr run {cid}",
+    }
+
+
+def details(s, t):
+    data = parse(t["packet"])["evidence"] if t.get("packet") else {}
+    work = data.get("author", {})
+    r = work.get("result", {})
+    critic = (data.get("critic") or {}).get("result", {})
+    checks = data.get("verification", work.get("checks", {}))
+    blocks = s.one(
+        """WITH RECURSIVE affected(id) AS (
+         SELECT task FROM dependencies WHERE prerequisite=? UNION
+         SELECT d.task FROM dependencies d JOIN affected a ON a.id=d.prerequisite)
+         SELECT count(*) AS n FROM affected""",
+        t["id"],
+    )["n"]
+    pending = [k for k, v in checks.items() if v["status"] != "pass"]
+    reason = t["reason"] or ""
+    if pending:
+        advice = (
+            f"Inspect checks. If trusted, ./rmgr verify {t['id']} --revision {t['revision']} --trusted"
+        )
+    elif reason in ("quarantine", "orphan"):
+        advice = "Inspect the worktree and reconcile before revising."
+    elif critic.get("verdict") == "pass":
+        advice = "Review the stated scope and decide whether to keep the evidence."
+    else:
+        advice = "Resolve the objection or request a narrower investigation."
+    return {
+        "id": t["id"],
+        "campaign": t["campaign"],
+        "question": t["question"],
+        "state": t["state"],
+        "revision": t["revision"],
+        "reason": reason,
+        "stale": t["stale"],
+        "digest": t["digest"],
+        "finding": r.get("summary"),
+        "outcome": r.get("outcome"),
+        "blocks": blocks,
+        "objection": critic.get("objection") or r.get("objection"),
+        "critic": critic.get("verdict"),
+        "checks": {k: v["status"] for k, v in checks.items()},
+        "pending": pending,
+        "choices": ["accept", "revise", "reject", "defer"],
+        "recommendation": advice,
+        "review": "./rmgr review " + t["id"],
+    }
+
+
+def timeline(s, cid=None, inbox=False):
+    query = "SELECT * FROM tasks WHERE 1"
+    if cid:
+        query += " AND campaign=?"
+    if inbox:
+        query += " AND state='inbox' AND NOT stale"
+    tasks = [details(s, t) for t in s.rows(query + " ORDER BY seq", *([cid] if cid else []))]
+    if inbox:
+        tasks.sort(key=lambda t: -t["blocks"])
+    return tasks
+
+
+def overview(s, cid=None, inbox=False):
+    campaigns = [cid] if cid else [c["id"] for c in s.rows("SELECT id FROM campaigns")]
+    return {"campaigns": [summary(s, key) for key in campaigns], "tasks": timeline(s, cid, inbox)}
+
+
+def header(c):
+    return (
+        f"{c['id']} · {c['worker']} · {c['status']} · {c['stop'] or 'no stop recorded'} · "
+        f"{c['spent']} calls spent, {c['remaining']} left · {c['elapsed_seconds']}s elapsed · "
+        f"last activity {local(c['last_activity'])}"
+    )
+
+
+def status(data):
+    lines = [header(c) for c in data["campaigns"]]
+    for t in data["tasks"]:
+        flag = "STALE " if t["stale"] else ""
+        lines.append(
+            f"{t['id']} r{t['revision']} {t['campaign']} {flag}{t['state']} "
+            f"{clip(t['question'], 90)} · {clip(t['reason'], 90)}"
+        )
+        if t["state"] == "inbox":
+            lines.append(f"  {t['review']} · {t['blocks']} downstream")
+    return "\n".join(lines) or "No campaigns"
+
+
+def show(s, tid):
+    t = s.task(tid)
+    if t["packet"]:
+        t["packet"] = parse(t["packet"])
+    t["attempts"] = s.rows(
+        """SELECT id,state,worktree,purpose,reason,deadline,exit,heartbeat,
+                        result_hash,candidate_oid FROM attempts WHERE task=? ORDER BY id""",
+        tid,
+    )
+    for a in t["attempts"]:
+        a["evidence"] = str(s.folder(a["id"]))
+    t["decisions"] = s.rows("SELECT * FROM decisions WHERE task=?", tid)
+    t["budget"] = summary(s, t["campaign"])
+    t["suggestions"] = s.rows(
+        """SELECT proposal,s.reason,child FROM suggestions s
+           JOIN attempts a ON a.id=s.attempt WHERE a.task=?""",
+        tid,
+    )
+    return t
+
+
+def render(s, tid):
+    t = s.task(tid)
+    view = details(s, t)
+    if not t["packet"]:
+        lines = [status({"tasks": [view], "campaigns": [summary(s, t["campaign"])]})]
+        for attempt in s.rows("SELECT id,purpose,state FROM attempts WHERE task=?", tid):
+            lines.append(f"{attempt['purpose']} {attempt['state']} · {s.folder(attempt['id'])}")
+        return "\n".join(lines)
+    packet = parse(t["packet"])
+    evidence = packet["evidence"]
+    work = evidence.get("author", {})
+    r = work.get("result", {})
+    claims = r.get("claims") or [{}]
+    first = claims[0]
+    checks = " · ".join(f"{k} {v}" for k, v in view["checks"].items()) or "no profile"
+    lines = [
+        f"# {tid} · r{t['revision']} · {t['state']} " + ("STALE" if t["stale"] else ""),
+        clip(t["question"]),
+        "",
+        f"**Finding** {clip(r.get('summary') or evidence.get('diagnostic'))}",
+        f"**Scope** {clip(first.get('scope'))}",
+        f"**Witness** {clip(first.get('statement'))} {clip(first.get('evidence'))}",
+        f"**Independent assessment** {view['critic'] or 'pending'} · {clip(view['objection'])}",
+        f"**Verification** {clip(checks, 360)}",
+        f"**Changed files** {clip(', '.join(work.get('changed', [])))}",
+        f"**Decision** {clip(packet['reason'])} · accept / revise / reject / defer",
+        view["recommendation"],
+        "",
+        f"Digest `{t['digest']}`",
+        f"Base `{t['base_oid']}`",
+        f"Candidate `{t['candidate_oid'] or 'none'}`",
+        f"Inspect all evidence with `./rmgr show {tid} --json`",
+        "",
+        "## Evidence",
+    ]
+    for claim in r.get("claims", []):
+        lines.append(f"- {claim['kind']} · {clip(claim['statement'], 600)} · {clip(claim['evidence'])}")
+    for label in ("limitations", "reproduction", "followups"):
+        lines.extend(f"- {label} · {clip(v, 500)}" for v in r.get(label, []))
+    critic = (evidence.get("critic") or {}).get("result", {})
+    for line in critic.get("observed", []) + critic.get("unresolved", []):
+        lines.append("- Critic · " + clip(line, 600))
+    for a in s.rows("SELECT id,purpose FROM attempts WHERE task=?", tid):
+        lines.append(f"- {a['purpose']} files in `{s.folder(a['id'])}`")
+    return "\n".join(lines)[:32768]
+
+
+def report(s, cid):
+    data = overview(s, cid)
+    c = data["campaigns"][0]
+    lines = [f"# {cid} morning review", "", "## Decisions", ""]
+    tasks = data["tasks"]
+    for t in sorted(tasks, key=lambda item: -item["blocks"]):
+        if t["state"] != "inbox" or t["stale"]:
+            continue
+        lines.extend(
+            [
+                f"### {t['id']} · {clip(t['question'])}",
+                f"Objection — {clip(t['objection'])}",
+                f"Decision — {clip(t['reason'])}. Accept, revise, reject or defer.",
+                t["recommendation"],
+                f"Postponement holds {t['blocks']} downstream tasks.",
+                f"`{t['review']}`",
+                "",
+            ]
+        )
+    for title, include in (
+        ("Accepted findings", lambda t: t["state"] == "accepted" and not t["stale"]),
+        ("Refutations", lambda t: t["outcome"] == "refuted"),
+        ("Bounded searches", lambda t: t["outcome"] == "bounded_negative"),
+        ("Unfinished checks", lambda t: t["pending"]),
+        (
+            "Outstanding work",
+            lambda t: t["state"] not in ("accepted", "rejected", "cancelled") or t["stale"],
+        ),
+    ):
+        lines.append("## " + title)
+        for t in filter(include, tasks):
+            link = t["id"] + ".md"
+            atomic(s.state / "reports" / cid / link, render(s, t["id"]))
+            lines.append(
+                f"- [{t['id']}]({link}) {'STALE' if t['stale'] else t['state']} · "
+                f"{clip(t['finding'] or t['question'])} · {clip(t['reason'])} " + ", ".join(t["pending"])
+            )
+        lines.append("")
+    lines.extend([header(c), f"Base `{c['base']}`", f"Resume with `{c['resume']}`"])
+    digest = "\n".join(lines)
+    path = s.state / "reports" / cid / "README.md"
+    atomic(path, digest)
+    data["path"] = str(path)
+    return data, digest + "\n\n" + str(path)
+
+
+def plan(s, cid):
+    c = s.campaign(cid)
+    tasks = s.rows("SELECT * FROM tasks WHERE campaign=? ORDER BY priority DESC,seq", cid)
+    baseline = set(git(s.root, "ls-tree", "-r", "--name-only", c["base_oid"]).splitlines())
+    dag = []
+    for t in tasks:
+        deps = s.rows(
+            """SELECT prerequisite,state FROM dependencies JOIN tasks
+                         ON tasks.id=prerequisite WHERE task=?""",
+            t["id"],
+        )
+        inputs = parse(t["inputs"])
+        missing = [p for p in inputs if not any(f == p or f.startswith(p + "/") for f in baseline)]
+        profiles = verify.pending(t, {"changed": parse(t["scope"])}, {"purpose": "work"})
+        dag.append(
+            {
+                "id": t["id"],
+                "role": t["role"],
+                "priority": t["priority"],
+                "question": t["question"],
+                "prerequisites": deps,
+                "missing_inputs": missing,
+                "verification": profiles,
+            }
+        )
+    return {
+        "campaign": summary(s, cid),
+        "limits": parse(c["limits"]),
+        "policy": c["policy"],
+        "dag": dag,
+        "planner": not tasks,
+        "admission": "Accepted dependencies, critiques first, unique scoped research within limits",
+        "worker": "fake by default. Explicit --worker codex on first run enables provider calls",
+    }

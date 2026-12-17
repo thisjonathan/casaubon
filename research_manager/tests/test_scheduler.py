@@ -4,12 +4,13 @@ import time
 from types import SimpleNamespace
 
 from fixture import Repo
+
 from research_manager.fake import negative
-from research_manager.store import parse
+from research_manager.store import PACKAGE, parse
 
 
 def follow(question):
-    return dict(role="experiment", accept=["count"], why="different input", question=question)
+    return {"role": "experiment", "accept": ["count"], "why": "different input", "question": question}
 
 
 class Scheduling(Repo):
@@ -18,18 +19,27 @@ class Scheduling(Repo):
         b = dict(a, key="b", question="One line?", priority=90)
         self.add(dict(self.demo, seeds=[a, b]))
         result = dict(negative(), followups=[follow("Count words?"), follow("  COUNT   words? ")])
-        p = self.start(*self.script({"a/work":{"delay":.5}, "b/work":{"delay":.5,"result":result},
-                                     "T003/work":{"delay":1.5, "kind":"negative"}}))
+        p = self.start(
+            *self.script(
+                {
+                    "a/work": {"delay": 0.5},
+                    "b/work": {"delay": 0.5, "result": result},
+                    "T003/work": {"delay": 1.5, "kind": "negative"},
+                }
+            )
+        )
         self.until(lambda: len(self.db("SELECT 1 FROM attempts WHERE state='running'")) == 2)
-        self.cli("run","demo",code=3)
+        self.cli("run", "demo", code=3)
         self.until(lambda: self.db("SELECT 1 FROM attempts WHERE task='T003' AND state='running'"))
         p.kill()
         p.wait()
         self.db("UPDATE attempts SET heartbeat=0,pid=1 WHERE task='T003'")
         for _ in range(2):
             self.cli("run", "demo")
-        self.assertEqual([t["state"] for t in self.db("SELECT * FROM tasks ORDER BY seq")],
-                         ["inbox", "accepted", "accepted"])
+        self.assertEqual(
+            [t["state"] for t in self.db("SELECT * FROM tasks ORDER BY seq")],
+            ["inbox", "accepted", "accepted"],
+        )
         b = self.show("T002")["packet"]["evidence"]
         self.assertEqual(b["author"]["result"]["outcome"], "bounded_negative")
         self.assertEqual(b["critic"]["result"]["verdict"], "pass")
@@ -40,15 +50,26 @@ class Scheduling(Repo):
         self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_shipped_demo(self):
+        self.cli("campaign", "add", str(PACKAGE / "examples/morning.json"))
+        self.cli("run", "morning", "--script", str(PACKAGE / "examples/morning.script.json"))
+        self.assertEqual(
+            [t["state"] for t in self.db("SELECT state FROM tasks ORDER BY seq")],
+            ["inbox", "accepted", "accepted"],
+        )
+        self.assertIn("Bounded searches", self.cli("report", "morning"))
+
     def test_launch_gap(self):
         self.add()
-        p = self.start(inject="""import os, sys, signal
+        p = self.start(
+            inject="""import os, sys, signal
 from research_manager import runner
 original=runner.claim
 def crash(*args):
     if original(*args):
         os.kill(os.getpid(),signal.SIGKILL)
-runner.claim=crash""")
+runner.claim=crash"""
+        )
         self.assertEqual(p.wait(8), -signal.SIGKILL)
         for _ in range(2):
             self.cli("run", "demo")
@@ -58,9 +79,11 @@ runner.claim=crash""")
 
     def test_receipt_gap(self):
         self.add()
-        p = self.start(inject="""import os, sys, signal
+        p = self.start(
+            inject="""import os, sys, signal
 from research_manager import runner
-runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)""")
+runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)"""
+        )
         self.assertEqual(p.wait(8), -signal.SIGKILL)
         for _ in range(2):
             self.cli("run", "demo")
@@ -68,78 +91,88 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)""")
         self.assertEqual(self.show()["state"], "inbox")
 
     def test_planning_and_prerequisites(self):
-        self.add(dict(id="plan",objective="What next?",limits={"max_tasks":1}))
-        self.cli("run","plan")
+        self.add({"id": "plan", "objective": "What next?", "limits": {"max_tasks": 1}})
+        self.cli("run", "plan")
         self.assertEqual(self.show("T002")["state"], "inbox")
         a = self.demo["seeds"][0]
-        self.add(dict(self.demo, seeds=[a,dict(a,key="b",question="Second?",depends_on=["a"])]))
-        self.cli("run","demo")
-        self.cli("decide","T003","reject","--revision","1","--note","No")
-        self.cli("run","demo")
-        self.assertIn("rejected",self.show("T004")["reason"])
+        self.add(dict(self.demo, seeds=[a, dict(a, key="b", question="Second?", depends_on=["a"])]))
+        self.cli("run", "demo")
+        self.cli("decide", "T003", "reject", "--revision", "1", "--note", "No")
+        self.cli("run", "demo")
+        self.assertIn("rejected", self.show("T004")["reason"])
 
     def test_caps(self):
-        result = dict(negative(),followups=[follow("first"),follow("second")])
-        self.add(dict(self.demo,limits=dict(max_children=1,max_depth=1,max_tasks=2)))
-        self.cli("run","demo",*self.script({"work":{"result":result}}))
+        result = dict(negative(), followups=[follow("first"), follow("second")])
+        self.add(dict(self.demo, limits={"max_children": 1, "max_depth": 1, "max_tasks": 2}))
+        self.cli("run", "demo", *self.script({"work": {"result": result}}))
         reasons = str(self.db("SELECT reason FROM suggestions"))
         self.assertIn("depth limit", reasons)
         self.assertIn("fan-out limit", reasons)
 
     def test_pause_and_budget(self):
         self.add()
-        self.cli("pause","demo")
-        self.cli("run","demo","--until","+2h","--max-calls","1")
+        self.cli("pause", "demo")
+        self.cli("run", "demo", "--until", "+2h", "--max-calls", "1")
         campaign = self.db("SELECT * FROM campaigns")[0]
-        self.assertEqual(campaign["calls_reserved"],0)
-        self.cli("resume","demo")
-        self.cli("run","demo","--max-calls","4")
-        self.cli("run","demo")
+        self.assertEqual(campaign["calls_reserved"], 0)
+        self.cli("resume", "demo")
+        self.cli("run", "demo", "--max-calls", "4")
+        self.cli("run", "demo")
         after = self.db("SELECT * FROM campaigns")[0]
-        self.assertEqual(after["deadline"],campaign["deadline"])
-        self.assertEqual(parse(after["limits"])["calls"],1)
-        self.assertEqual(after["calls_reserved"],1)
+        self.assertEqual(after["deadline"], campaign["deadline"])
+        self.assertEqual(parse(after["limits"])["calls"], 1)
+        self.assertEqual(after["calls_reserved"], 1)
 
     def test_deadline(self):
         self.add()
-        self.cli("run","demo","--until","+1s",*self.script({"work":{"delay":30}}))
-        self.assertEqual(self.show()["reason"],"deadline")
-        self.assertIn("deadline",self.cli("run","demo"))
+        self.cli("run", "demo", "--until", "+1s", *self.script({"work": {"delay": 30}}))
+        self.assertEqual(self.show()["reason"], "deadline")
+        self.assertIn("deadline", self.cli("run", "demo"))
 
     def test_cancel_group(self):
         self.add()
-        p = self.start(*self.script({"work":{"grandchild":True,"delay":30}}))
+        p = self.start(*self.script({"work": {"grandchild": True, "delay": 30}}))
         self.until(lambda: (self.state / "evidence/1/step").is_file())
-        time.sleep(.35)
-        self.cli("cancel","T001")
-        self.assertEqual(p.wait(8),0)
-        self.assertEqual(self.show()["state"],"cancelled")
+        time.sleep(0.35)
+        self.cli("cancel", "T001")
+        self.assertEqual(p.wait(8), 0)
+        self.assertEqual(self.show()["state"], "cancelled")
         child = parse((self.state / "evidence/1/stdout").read_text())["pid"]
         with self.assertRaises(ProcessLookupError):
-            os.kill(child,0)
+            os.kill(child, 0)
 
     def test_disk_pressure(self):
         self.add()
         p = self.start(inject="import sys\nfrom research_manager import process\nprocess.DISK=1")
-        self.assertEqual(p.wait(8),0)
+        self.assertEqual(p.wait(8), 0)
         self.assertFalse(self.db("SELECT * FROM attempts"))
-        self.assertEqual(self.db("SELECT stop_reason FROM campaigns")[0]["stop_reason"],"disk limit")
+        self.assertEqual(self.db("SELECT stop_reason FROM campaigns")[0]["stop_reason"], "disk limit")
 
     def test_transport(self):
-        for n, step in enumerate([dict(error="auth missing"), dict(error="quota exhausted"),
-                                  dict(events="{"), dict(raw="[]"), dict(missing=True),
-                                  dict(bytes=11<<20)]):
+        for n, step in enumerate(
+            [
+                {"error": "auth missing"},
+                {"error": "quota exhausted"},
+                {"events": "{"},
+                {"raw": "[]"},
+                {"missing": True},
+                {"bytes": 11 << 20},
+            ]
+        ):
             with self.subTest(step=step):
                 cid = f"test{n}"
-                self.add(dict(self.demo,id=cid))
-                self.cli("run",cid,*self.script({"work":step}))
-                self.assertEqual(self.show(f"T{n+1:03}")["state"],"failed")
+                self.add(dict(self.demo, id=cid))
+                self.cli("run", cid, *self.script({"work": step}))
+                self.assertEqual(self.show(f"T{n + 1:03}")["state"], "failed")
                 if n < 2:
-                    self.assertEqual(self.db("SELECT status FROM campaigns WHERE id=?",cid)[0]["status"],"paused")
+                    self.assertEqual(
+                        self.db("SELECT status FROM campaigns WHERE id=?", cid)[0]["status"], "paused"
+                    )
 
     def test_clock(self):
         from research_manager import runner
         from research_manager.store import Store
+
         self.add()
         prior = os.getcwd()
         try:
@@ -152,3 +185,45 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)""")
             s.db.close()
         finally:
             os.chdir(prior)
+
+    def test_worker_text_cannot_approve(self):
+        from research_manager.fake import partial
+
+        self.add()
+        data = dict(partial(), outcome="blocked", question_for_owner="local to stated scope")
+        self.cli("run", "demo", *self.script({"work": {"result": data}}))
+        self.assertEqual(self.show()["state"], "inbox")
+
+    def test_mandatory_review_precedence(self):
+        a = self.demo["seeds"][0]
+        self.add(dict(self.demo, seeds=[a, dict(a, key="b", question="more?")]))
+        self.cli(
+            "run",
+            "demo",
+            "--jobs",
+            "1",
+            "--max-calls",
+            "2",
+            *self.script({"work": {"kind": "negative"}}),
+        )
+        attempts = self.db("SELECT task,purpose FROM attempts ORDER BY id")
+        self.assertEqual([a["purpose"] for a in attempts], ["work", "critic"])
+        self.assertEqual(self.show("T002")["state"], "ready")
+
+    def test_orphan_no_signal(self):
+        self.add()
+        p = self.start(
+            inject="""import os,sys,signal
+from research_manager import runner
+original=runner.claim
+def orphan(s,*args):
+    aid,nonce=original(s,*args)
+    s.sql("UPDATE attempts SET state='running',pid=?,heartbeat=0 WHERE id=?", os.getppid(),aid)
+    os.kill(os.getpid(),signal.SIGKILL)
+runner.claim=orphan"""
+        )
+        self.assertEqual(p.wait(8), -signal.SIGKILL)
+        self.cli("recover")
+        self.assertEqual(self.show()["reason"], "orphan")
+        self.cli("decide", "T001", "accept", "--revision", "1", "--note", "no", code=3)
+        self.assertEqual(len(self.db("SELECT * FROM attempts")), 1)

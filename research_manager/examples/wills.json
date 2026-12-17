@@ -1,0 +1,27 @@
+{
+  "id": "wills",
+  "base": "HEAD",
+  "objective": "Determine whether changing one speaker's reading or grants can affect the other speaker outside the intended scope in case 07.",
+  "limits": {
+    "jobs": 2, "calls": 12, "wall_minutes": 480,
+    "attempt_minutes": 30, "max_tasks": 8,
+    "max_depth": 2, "max_children": 2, "retries": 1
+  },
+  "autonomy": "investigate",
+  "seeds": [
+    {
+      "key": "scope", "role": "research", "priority": 80,
+      "question": "Trace reading and grant scope through case 07. State the intended invariant and any exceptions.",
+      "accept": ["Give a command and transcript for each claimed exception, or a bounded negative result."],
+      "inputs": ["sources/07-wills", "docs/dialogues/README.md", "casaubon/dialogue.py"],
+      "depends_on": []
+    },
+    {
+      "key": "oracle", "role": "experiment", "priority": 70,
+      "question": "Independently derive the four baseline responses from the selected clauses. Look for a short distinguishing sequence of legal moves.",
+      "accept": ["Record the sequence, expected and observed verdicts, and the clauses used."],
+      "inputs": ["sources/07-wills", "casaubon/corpus.py"],
+      "depends_on": []
+    }
+  ]
+}

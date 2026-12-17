@@ -1,8 +1,9 @@
 """Freeze regular-file edits without trusting the worker's index or filenames."""
+
 import hashlib
 import os
-from pathlib import Path
 import stat
+from pathlib import Path
 
 from .policy import relative, scope
 from .process import BUNDLE
@@ -28,7 +29,7 @@ def safe_read(root, path, limit=BUNDLE):
             current = os.fstat(f.fileno())
             if not os.path.samestat(before, current) or current.st_nlink != 1:
                 raise Conflict("replaced evidence")
-            data = f.read(limit+1)
+            data = f.read(limit + 1)
             after = os.fstat(f.fileno())
             if len(data) > limit or before.st_ctime_ns != after.st_ctime_ns or after.st_nlink != 1:
                 raise Conflict("unstable evidence")
@@ -42,9 +43,12 @@ def identity(s, a):
     if tree != s.state / "trees" / str(a["id"]) or tree.resolve() != tree:
         raise Conflict("wrong worktree path")
     metadata = Path(git(tree, "rev-parse", "--absolute-git-dir")).resolve()
-    if (metadata.parent != s.common / "worktrees" or
-            Path((metadata / "gitdir").read_text().strip()).resolve() != tree / ".git" or
-            git(tree, "rev-parse", "HEAD") != a["base_oid"] or git(tree, "branch", "--show-current")):
+    if (
+        metadata.parent != s.common / "worktrees"
+        or Path((metadata / "gitdir").read_text().strip()).resolve() != tree / ".git"
+        or git(tree, "rev-parse", "HEAD") != a["base_oid"]
+        or git(tree, "branch", "--show-current")
+    ):
         raise Conflict("worktree identity or HEAD changed")
     return str(metadata)
 
@@ -56,6 +60,8 @@ def tracked(root, oid):
             continue
         meta, path = item.decode().split("\t", 1)
         mode, _, blob = meta.split()
+        if path.split("/")[0].casefold() == SCRATCH:
+            raise Conflict("reserved scratch directory present in pinned tree")
         if mode not in ("100644", "100755"):
             raise Conflict("symlink or submodule in tree")
         entries[relative(path)] = (mode, blob)
@@ -85,8 +91,9 @@ def changes(tree, oid, allow_scratch=False):
             continue
         raw = safe_read(tree, path)
         mode = "100755" if (tree / path).stat().st_mode & 0o100 else "100644"
-        digest = hashlib.new("sha1" if len(oid) == 40 else "sha256",
-                             f"blob {len(raw)}\0".encode() + raw).hexdigest()
+        digest = hashlib.new(
+            "sha1" if len(oid) == 40 else "sha256", f"blob {len(raw)}\0".encode() + raw
+        ).hexdigest()
         original = originals.pop(path, None)
         if original != (mode, digest):
             budget -= len(raw)
@@ -101,9 +108,13 @@ def changes(tree, oid, allow_scratch=False):
 
 def candidate(s, a, t, edits, folder):
     paths = scope(parse(t["scope"]))
-    env = dict(GIT_INDEX_FILE=str(folder / "index"), GIT_AUTHOR_NAME="Casaubon manager",
-               GIT_AUTHOR_EMAIL="rmgr@localhost", GIT_COMMITTER_NAME="Casaubon manager",
-               GIT_COMMITTER_EMAIL="rmgr@localhost")
+    env = {
+        "GIT_INDEX_FILE": str(folder / "index"),
+        "GIT_AUTHOR_NAME": "Casaubon manager",
+        "GIT_AUTHOR_EMAIL": "rmgr@localhost",
+        "GIT_COMMITTER_NAME": "Casaubon manager",
+        "GIT_COMMITTER_EMAIL": "rmgr@localhost",
+    }
     base = a["base_oid"]
     git(s.root, "read-tree", base, env=env)
     for path, value in sorted(edits.items()):
@@ -118,13 +129,23 @@ def candidate(s, a, t, edits, folder):
             git(s.root, "update-index", "--add", "--cacheinfo", mode, blob, path, env=env)
     tree = git(s.root, "write-tree", env=env)
     oid = git(s.root, "commit-tree", tree, "-p", base, "-m", f"Candidate {t['id']}", env=env)
-    diff = git(s.root, "diff", "--no-ext-diff", "--no-textconv", "--binary", "--full-index",
-               base, oid, "--", raw=True)
+    diff = git(
+        s.root,
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--binary",
+        "--full-index",
+        base,
+        oid,
+        "--",
+        raw=True,
+    )
     if len(diff) > BUNDLE:
         raise Conflict("diff too large")
     atomic(folder / "candidate.diff", diff)
-    git(s.root, "update-ref", f"refs/rmgr/{t['campaign']}/{a['id']}", oid, "0"*len(oid))
-    return dict(candidate_oid=oid, diff_hash=sha(diff), changed=sorted(edits))
+    git(s.root, "update-ref", f"refs/rmgr/{t['campaign']}/{a['id']}", oid, "0" * len(oid))
+    return {"candidate_oid": oid, "diff_hash": sha(diff), "changed": sorted(edits)}
 
 
 def freeze(s, a, t, r, prior=None):
@@ -150,10 +171,10 @@ def freeze(s, a, t, r, prior=None):
     if prior:
         for name in prior["result"]["artifacts"]:
             path = SCRATCH + "/" + name
-            if sha(safe_read(tree, path)) != prior["files"]["artifacts/"+name][1]:
+            if sha(safe_read(tree, path)) != prior["files"]["artifacts/" + name][1]:
                 raise Conflict("modified reproduction input")
             allowed.add(path)
-    scratch = {path for path in inventory(tree) if path.startswith(SCRATCH+"/")}
+    scratch = {path for path in inventory(tree) if path.startswith(SCRATCH + "/")}
     if scratch != allowed:
         raise Conflict("undeclared scratch files")
     if edits:

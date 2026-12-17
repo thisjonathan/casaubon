@@ -1,0 +1,23 @@
+{
+  "id": "morning",
+  "objective": "Demonstrate a local review.",
+  "seeds": [
+    {
+      "key": "a",
+      "role": "research",
+      "question": "What does this checkout contain?",
+      "accept": [
+        "List the inputs."
+      ]
+    },
+    {
+      "key": "b",
+      "role": "experiment",
+      "priority": 45,
+      "question": "Does README.md have a second line?",
+      "accept": [
+        "State a finite bound and count lines."
+      ]
+    }
+  ]
+}

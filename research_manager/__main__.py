@@ -1,38 +1,86 @@
 """Terminal entry point."""
+
 import argparse
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import sqlite3
 import subprocess
 import sys
+from pathlib import Path
 
-from . import casebook, policy, runner, smoke, verify
-from .adapter import capabilities, probe
+from . import casebook, policy, runner, smoke, terminal, verify, views
+from .adapter import capabilities
 from .store import Conflict, Store, git, parse
 
 
 def doctor(s):
-    return dict(root=str(s.root), head=s.head, state=str(s.state), python=sys.version.split()[0],
-                sqlite=sqlite3.sqlite_version, git=git(s.root, "--version"),
-                worktree=bool(git(s.root, "worktree", "list")),
-                cases=len(list(s.root.glob("sources/[0-9][0-9]-*/case.json"))),
-                optional={k: shutil.which(k) for k in ["tmux", "agda", "make", "vim", "nvim"]},
-                codex=capabilities(),
-                casaubon="present" if (s.root / "casaubon/__main__.py").exists() else "replay unavailable")
+    tests = sum(
+        len(re.findall(r"(?m)^    def test_", p.read_text())) for p in s.root.glob("tests/test*.py")
+    )
+    sessions = s.root / "agda/Sessions.agda"
+    answers = (
+        len(re.findall(r"answer-\d+ : Status", sessions.read_text())) if sessions.exists() else None
+    )
+    return {
+        "root": str(s.root),
+        "head": s.head,
+        "state": str(s.state),
+        "python": sys.version.split()[0],
+        "sqlite": sqlite3.sqlite_version,
+        "git": git(s.root, "--version"),
+        "worktree": bool(git(s.root, "worktree", "list")),
+        "cases": len(list(s.root.glob("sources/[0-9][0-9]-*/case.json"))),
+        "optional": {k: shutil.which(k) for k in ["tmux", "agda", "make", "vim", "nvim"]},
+        "editor": shutil.which(terminal.editor(None)[0]),
+        "recorded_answers": answers,
+        "baseline_test_methods": tests,
+        "python_supported": sys.version_info >= (3, 10),
+        "codex": capabilities(),
+        "casaubon": "present" if (s.root / "casaubon/__main__.py").exists() else "replay unavailable",
+    }
 
 
 def parser():
     p = argparse.ArgumentParser(prog="rmgr")
     p.add_argument("--state-root")
     commands = p.add_subparsers(dest="op", required=True)
-    for op in ("init", "doctor", "campaign", "run", "show", "inbox", "status", "decide", "pause", "resume", "retry", "cancel", "recover", "verify", "export", "diff", "smoke"):
+    named = (
+        "run",
+        "show",
+        "decide",
+        "pause",
+        "resume",
+        "retry",
+        "cancel",
+        "verify",
+        "export",
+        "diff",
+        "plan",
+        "review",
+        "log",
+        "report",
+        "desk",
+        "dashboard",
+    )
+    for op in (*named, "init", "doctor", "campaign", "inbox", "status", "recover", "smoke", "clean"):
         cmd = commands.add_parser(op)
         cmd.add_argument("--json", action="store_true")
-        if op in ("run", "show", "decide", "pause", "resume", "retry", "cancel", "verify", "export", "diff"):
+        if op in named:
             cmd.add_argument("id")
+        if op == "plan":
+            cmd.add_argument("--dry-run", action="store_true", required=True)
+        if op == "review":
+            cmd.add_argument("--editor")
+        if op == "log":
+            cmd.add_argument("--follow", action="store_true")
+        if op == "desk":
+            cmd.add_argument("--detach", action="store_true")
+        if op == "clean":
+            cmd.add_argument("ids", type=int, nargs="*")
+            cmd.add_argument("--dry-run", action="store_true")
+            cmd.add_argument("--confirm", action="store_true")
         if op == "verify":
             cmd.add_argument("--trusted", required=True, action="store_true")
             cmd.add_argument("--revision", required=True, type=int)
@@ -69,7 +117,26 @@ def execute(s, a):
     if a.op == "campaign":
         cid = policy.add(s, parse(a.file.read_bytes()))
         c = s.campaign(cid)
-        return dict(campaign=cid, base=c["base_oid"], uncommitted_excluded=bool(c["original_status"]))
+        return {
+            "campaign": cid,
+            "base": c["base_oid"],
+            "uncommitted_excluded": bool(c["original_status"]),
+        }
+    if a.op == "plan":
+        return views.plan(s, a.id)
+    if a.op == "report":
+        data, text = views.report(s, a.id)
+        return data if a.json else text
+    if a.op == "clean":
+        return terminal.clean(s, a.ids, a.dry_run, a.confirm)
+    if a.op == "desk":
+        return terminal.desk(s, a.id, a.detach)
+    if a.op == "dashboard":
+        terminal.dashboard(s, a.id)
+    if a.op == "review":
+        return terminal.review(s, a.id, a.editor)
+    if a.op == "log":
+        return terminal.log(s, a.id, a.follow, a.json)
     if a.op == "export":
         return casebook.export(s, a.id, a.dir)
     if a.op == "smoke":
@@ -78,7 +145,7 @@ def execute(s, a):
         return verify.verify(s, a.id, a.revision)
     if a.op == "diff":
         t = s.task(a.id)
-        return f"Revision {t['revision']} {t['digest']}\n" + casebook.diff(s,t)
+        return f"Revision {t['revision']} {t['digest']}\n" + casebook.diff(s, t)
     if a.op == "run":
         return runner.run(s, a)
     if a.op in ("pause", "resume", "cancel", "retry"):
@@ -86,14 +153,12 @@ def execute(s, a):
         return f"{a.op} recorded. Runner command ./rmgr run {cid}"
     if a.op == "recover":
         from .store import lock
+
         with lock(s.state / "scheduler.lock"):
             runner.reconcile(s, {})
         return runner.active(s)
     if a.op == "show":
-        t = s.task(a.id)
-        if t["packet"]:
-            t["packet"] = parse(t["packet"])
-        return t
+        return views.show(s, a.id) if a.json else views.render(s, a.id)
     if a.op == "decide":
         policy.decide(s, a.id, a.action, a.revision, a.note, a.digest, a.path, a.behavior)
         t = s.task(a.id)
@@ -101,8 +166,8 @@ def execute(s, a):
             warning = "Warning, HEAD differs from base. " if s.head != t["base_oid"] else ""
             return f"{warning}Manual integration only. git cherry-pick {t['candidate_oid']}"
         return t["state"]
-    sql = "SELECT id,campaign,state,revision,question,reason FROM tasks"
-    return s.rows(sql + (" WHERE state='inbox'" if a.op == "inbox" else ""))
+    data = views.overview(s, inbox=a.op == "inbox")
+    return data if a.json else views.status(data)
 
 
 def main():
@@ -112,9 +177,12 @@ def main():
         s = Store(a.state_root, a.op in ("init", "doctor"))
         try:
             value = execute(s, a)
-            print(value if isinstance(value, str) and not a.json else json.dumps(value, indent=2))
+            if value is not None:
+                print(value if isinstance(value, str) and not a.json else json.dumps(value, indent=2))
         finally:
             s.db.close()
+    except KeyboardInterrupt:
+        return 0
     except (ValueError, IsADirectoryError) as exc:
         print(exc, file=sys.stderr)
         return 2

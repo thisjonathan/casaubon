@@ -1,38 +1,72 @@
 """One launch per fenced nonce. Receipt publication survives scheduler death."""
+
 import os
-from pathlib import Path
 import shutil
 import sys
 import time
+from pathlib import Path
 
-from . import adapter as codex, evidence, process, protocol
-from .store import Conflict, PACKAGE, Store, atomic, encode, git, lock, parse, sha
+from . import adapter as codex
+from . import evidence, process, protocol
+from .store import PACKAGE, Conflict, Store, atomic, encode, git, lock, parse, sha
 
 
 def prompt(s, a, t, c):
     purpose = a["purpose"]
-    info = dict(role=purpose if purpose != "work" else t["role"], question=t["question"],
-                criteria=parse(t["acceptance"]), inputs=parse(t["inputs"]), oid=a["base_oid"],
-                objective=parse(c["definition"])["objective"], limits=parse(c["limits"]),
-                calls_remaining=parse(c["limits"])["calls"]-c["calls_reserved"],
-                deadline=a["deadline"], allowed_edits=parse(t["scope"]) if purpose == "work" else [])
+    info = {
+        "role": purpose if purpose != "work" else t["role"],
+        "question": t["question"],
+        "criteria": parse(t["acceptance"]),
+        "inputs": parse(t["inputs"]),
+        "oid": a["base_oid"],
+        "objective": parse(c["definition"])["objective"],
+        "limits": parse(c["limits"]),
+        "calls_remaining": parse(c["limits"])["calls"] - c["calls_reserved"],
+        "deadline": a["deadline"],
+        "allowed_edits": parse(t["scope"]) if purpose == "work" else [],
+    }
     if purpose == "critic":
         result = author(s, t)["result"]
-        info.update(reproduction=result["reproduction"], base=t["base_oid"],
-                    artifacts=result["artifacts"])
+        info.update(
+            reproduction=result["reproduction"], base=t["base_oid"], artifacts=result["artifacts"]
+        )
     else:
-        info["prior"] = [parse(r["packet"]) for r in s.rows("""SELECT packet FROM tasks
-             JOIN dependencies d ON d.prerequisite=tasks.id WHERE d.task=?""", t["id"])]
+        info["prior"] = [
+            parse(r["packet"])
+            for r in s.rows(
+                """SELECT packet FROM tasks
+             JOIN dependencies d ON d.prerequisite=tasks.id WHERE d.task=?""",
+                t["id"],
+            )
+        ]
+        if t["parent"]:
+            info["justification"] = s.rows("SELECT proposal FROM suggestions WHERE child=?", t["id"])
         info["history"] = s.rows("SELECT note FROM decisions WHERE task=? ORDER BY revision", t["id"])
         if t["revision"] > 1:
-            info["previous"] = s.rows("SELECT receipt FROM attempts WHERE task=? AND revision=?",
-                                      t["id"], t["revision"]-1)
+            info["previous"] = s.rows(
+                "SELECT receipt FROM attempts WHERE task=? AND revision=?", t["id"], t["revision"] - 1
+            )
+    if a["ordinal"] > 1:
+        info["repair"] = s.one(
+            """SELECT reason FROM attempts WHERE task=? AND revision=?
+            AND purpose=? AND ordinal=?""",
+            t["id"],
+            t["revision"],
+            purpose,
+            a["ordinal"] - 1,
+        )
     return (PACKAGE / "guidance.md").read_text() + "\n" + encode(info)
 
 
 def author(s, t):
-    return parse(s.one("""SELECT receipt FROM attempts WHERE task=? AND revision=?
-        AND purpose='work' AND state='done' ORDER BY id DESC LIMIT 1""", t["id"], t["revision"])["receipt"])
+    return parse(
+        s.one(
+            """SELECT receipt FROM attempts WHERE task=? AND revision=?
+        AND purpose='work' AND state='done' ORDER BY id DESC LIMIT 1""",
+            t["id"],
+            t["revision"],
+        )["receipt"]
+    )
 
 
 def command(s, a, t, folder, adapter):
@@ -44,8 +78,8 @@ def command(s, a, t, folder, adapter):
     key = t["seed"] or t["id"]
     step = script.get(key + "/" + purpose, script.get(purpose, {}))
     if isinstance(step, list):
-        step = step[min(a["ordinal"], len(step))-1]
-    atomic(folder / "step", encode({"kind":purpose, **step}))
+        step = step[min(a["ordinal"], len(step)) - 1]
+    atomic(folder / "step", encode({"kind": purpose, **step}))
     return [sys.executable, str(PACKAGE / "fake.py"), str(folder / "step"), str(folder / "final")]
 
 
@@ -63,11 +97,16 @@ def supervise(s, a, t, receipt):
         now = time.monotonic()
         if now >= end or time.time() >= a["deadline"]:
             return "deadline"
-        if now - last > .25:
+        if now - last > 0.25:
             last = now
             row = s.one("SELECT state,run_nonce FROM attempts WHERE id=?", aid)
             if row["state"] == "cancelling" or row["run_nonce"] != a["run_nonce"]:
                 return "cancelled"
+            if (
+                time.time()
+                >= s.one("SELECT deadline FROM campaigns WHERE id=?", t["campaign"])["deadline"]
+            ):
+                return "deadline"
             s.sql("UPDATE attempts SET heartbeat=? WHERE id=?", time.time(), aid)
             if process.size(s.state) > process.DISK or shutil.disk_usage(s.state).free < process.BUNDLE:
                 return "disk limit"
@@ -75,11 +114,13 @@ def supervise(s, a, t, receipt):
 
     git(s.root, "worktree", "add", "--detach", str(tree), a["base_oid"])
     identity = evidence.identity(s, a)
+    if evidence.changes(tree, a["base_oid"]):
+        raise Conflict("dirty initial checkout")
     prior = author(s, t) if a["purpose"] == "critic" else None
     if prior:
         for name in prior["result"]["artifacts"]:
-            data = evidence.safe_read(s.folder(prior["id"]), "artifacts/"+name)
-            if sha(data) != prior["files"]["artifacts/"+name][1]:
+            data = evidence.safe_read(s.folder(prior["id"]), "artifacts/" + name)
+            if sha(data) != prior["files"]["artifacts/" + name][1]:
                 raise Conflict("reproduction evidence changed")
             atomic(tree / evidence.SCRATCH / name, data)
     receipt.update(worker=adapter["worker"], version=adapter.get("version", "fixture"))
@@ -93,8 +134,8 @@ def supervise(s, a, t, receipt):
     if evidence.identity(s, a) != identity:
         raise Conflict("worktree replaced")
     if receipt["reason"]:
+        evidence.freeze(s, a, t, receipt, prior)
         return
-    path = folder / "final"
     data = evidence.safe_read(folder, "final")
     if process.redact(data) != data:
         raise Conflict("potential secret in final output")
@@ -102,11 +143,13 @@ def supervise(s, a, t, receipt):
         result = parse(data)
         protocol.validate(a["purpose"], result)
     except ValueError as exc:
+        evidence.freeze(s, a, t, receipt, prior)
         receipt.update(reason="schema", diagnostic=str(exc)[:256])
         return
     receipt.update(result=result, result_hash=sha(data))
     evidence.freeze(s, a, t, receipt, prior)
     from .verify import pending
+
     receipt["checks"] = pending(t, receipt, a)
 
 
@@ -120,10 +163,16 @@ def main(s, aid, nonce):
                 return
             t = s.task(a["task"])
             pid = os.getpid()
-            s.sql("""UPDATE attempts SET state='running',pid=?,process_identity=?,heartbeat=?
-                     WHERE id=?""", pid, f"{pid}/{nonce}", time.time(), aid)
+            s.sql(
+                """UPDATE attempts SET state='running',pid=?,process_identity=?,heartbeat=?
+                     WHERE id=?""",
+                pid,
+                f"{pid}/{nonce}",
+                time.time(),
+                aid,
+            )
             s.event(t["campaign"], "launched", t["id"], aid, purpose=a["purpose"])
-        receipt = dict(id=aid, nonce=nonce, exit=None, reason=None)
+        receipt = {"id": aid, "nonce": nonce, "exit": None, "reason": None}
         try:
             supervise(s, a, t, receipt)
         except (Conflict, OSError, ValueError, KeyError, IndexError) as exc:

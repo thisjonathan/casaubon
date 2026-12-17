@@ -1,15 +1,16 @@
 """Repository identity, durable state, and short write transactions."""
+
 import contextlib
 import datetime
 import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
 import sqlite3
 import subprocess
 import tempfile
 import time
+from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
 
@@ -23,8 +24,7 @@ def utc():
 
 
 def encode(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
-                      allow_nan=False)
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def parse(data):
@@ -66,9 +66,14 @@ def atomic(path, data):
 def git(path, *args, raw=False, env=None, data=None):
     base = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     base.update(GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0", GIT_LITERAL_PATHSPECS="1")
-    p = subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
-                        "-C", str(path), *args], env={**base, **(env or {})},
-                       input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+    p = subprocess.run(
+        ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-C", str(path), *args],
+        env={**base, **(env or {})},
+        input=data,
+        capture_output=True,
+        timeout=60,
+        check=False,
+    )
     if p.returncode:
         raise Conflict(f"git {args[0]} failed. Check checkout, revision and permissions.")
     return p.stdout if raw else p.stdout.decode().rstrip("\n")
@@ -88,8 +93,9 @@ class Store:
     def __init__(self, state_root=None, init=False):
         self.root = Path(git(".", "rev-parse", "--show-toplevel")).resolve()
         self.head = git(self.root, "rev-parse", "--verify", "HEAD^{commit}")
-        self.common = Path(git(self.root, "rev-parse", "--path-format=absolute",
-                               "--git-common-dir")).resolve()
+        self.common = Path(
+            git(self.root, "rev-parse", "--path-format=absolute", "--git-common-dir")
+        ).resolve()
         self.key = sha(os.fsencode(self.common))[:24]
         home = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
         base = state_root or os.getenv("RMGR_STATE_ROOT") or home / "casaubon-rmgr"
@@ -115,12 +121,18 @@ class Store:
             raise Conflict("newer database version")
         if version < len(scripts):
             with lock(self.state / "migration.lock"):
+                version = self.db.execute("PRAGMA user_version").fetchone()[0]
+                if version == len(scripts):
+                    return
                 if version:
-                    with contextlib.closing(sqlite3.connect(self.state / f"backup-{time.time_ns()}.db")) as backup:
+                    with contextlib.closing(
+                        sqlite3.connect(self.state / f"backup-{time.time_ns()}.db")
+                    ) as backup:
                         self.db.backup(backup)
                 for number, script in enumerate(scripts[version:], version + 1):
-                    self.db.executescript(f"BEGIN IMMEDIATE;\n{script.read_text()}\n"
-                                          f"PRAGMA user_version={number}; COMMIT;")
+                    self.db.executescript(
+                        f"BEGIN IMMEDIATE;\n{script.read_text()}\nPRAGMA user_version={number}; COMMIT;"
+                    )
 
     def sql(self, query, *args):
         return self.db.execute(query, args)
@@ -151,8 +163,15 @@ class Store:
             raise
 
     def event(self, cid, kind, tid=None, aid=None, **info):
-        self.sql("INSERT INTO events(campaign,task,attempt,kind,utc,payload) VALUES(?,?,?,?,?,?)",
-                 cid, tid, aid, kind, utc(), encode(info))
+        self.sql(
+            "INSERT INTO events(campaign,task,attempt,kind,utc,payload) VALUES(?,?,?,?,?,?)",
+            cid,
+            tid,
+            aid,
+            kind,
+            utc(),
+            encode(info),
+        )
 
     def transition(self, tid, state, reason=None, aid=None):
         self.sql("UPDATE tasks SET state=?, reason=? WHERE id=?", state, reason, tid)

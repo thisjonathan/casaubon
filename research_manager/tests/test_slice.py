@@ -1,4 +1,5 @@
 from fixture import Repo
+
 from research_manager.store import parse
 
 
@@ -22,6 +23,10 @@ class Slice(Repo):
 
     def test_invalid(self):
         self.assertRaises(ValueError, parse, '{"x":0,"x":1}')
-        for d in [dict(extra=1), dict(id="../evil"), dict(limits={"jobs":True}),
-                  dict(seeds=[dict(self.demo["seeds"][0], depends_on=["a"])])]:
+        for d in [
+            {"extra": 1},
+            {"id": "../evil"},
+            {"limits": {"jobs": True}},
+            {"seeds": [dict(self.demo["seeds"][0], depends_on=["a"])]},
+        ]:
             self.add(dict(self.demo, **d), code=2)

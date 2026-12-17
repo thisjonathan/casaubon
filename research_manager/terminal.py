@@ -1,0 +1,253 @@
+"""Editor, event stream and optional tmux workspace."""
+
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from . import casebook, evidence, policy, views
+from .store import Conflict, atomic, git, lock, parse
+
+
+def editor(override):
+    arg = override if override is not None else os.getenv("VISUAL") or os.getenv("EDITOR")
+    if arg is None:
+        return [shutil.which("nvim") or shutil.which("vim") or "vim"]
+    cmd = parse(arg) if arg.lstrip().startswith("[") else shlex.split(arg)
+    policy.require(
+        isinstance(cmd, list) and cmd and all(isinstance(x, str) and x for x in cmd),
+        "invalid editor argv",
+    )
+    return cmd
+
+
+def review(s, tid, override=None):
+    t = s.task(tid)
+    if t["state"] != "inbox" or t["stale"]:
+        raise Conflict("no current decision packet")
+    root = Path(tempfile.mkdtemp(dir=s.state, prefix="review-"))
+    packet, diff, decision = root / "packet.md", root / "changes.diff", root / "decision.txt"
+    atomic(packet, views.render(s, tid))
+    delta = casebook.diff(s, t) if t["candidate_oid"] else ""
+    atomic(diff, delta[:262144] + ("\n[truncated, use rmgr diff]" if len(delta) > 262144 else ""))
+    for path in (packet, diff):
+        path.chmod(0o400)
+    data = parse(t["packet"])["evidence"].get("author", {}).get("result", {})
+    qf = []
+    for claim in data.get("claims", []):
+        for ref in claim["evidence"]:
+            match = re.fullmatch(r"([\w./-]+)#([1-9]\d{0,6})", ref)
+            if match and not ref.startswith(evidence.SCRATCH):
+                name = policy.relative(match[1])
+                oid = t["candidate_oid"] or t["base_oid"]
+                if int(match[2]) <= len(git(s.root, "show", oid + ":" + name).splitlines()):
+                    qf.append(f"{name}:{match[2]}:{views.clip(claim['statement'])}")
+    atomic(root / "quickfix", "\n".join(qf))
+    fixed = f"Task {tid}\nRevision {t['revision']}\nDigest {t['digest']}\n"
+    blank = fixed + "Action \nRationale\n"
+    atomic(decision, blank)
+    print(
+        f"Review files in {root}\n./rmgr decide {tid} ACTION --revision {t['revision']} "
+        f"--digest {t['digest']} --note TEXT",
+        flush=True,
+    )
+    cmd = editor(override)
+    if Path(cmd[0]).name in ("vim", "vi", "nvim", "vim.basic"):
+        cmd += [
+            "-u",
+            "NONE",
+            "-i",
+            "NONE",
+            "-n",
+            "-R",
+            "--cmd",
+            "set nomodeline noexrc secure",
+            "-o",
+            "-c",
+            "windo setlocal readonly nomodifiable",
+            "-c",
+            "1wincmd w",
+            "-c",
+            "setlocal noreadonly modifiable",
+            "--",
+        ]
+    if subprocess.run([*cmd, decision, packet, diff], cwd=root, check=False).returncode:
+        raise Conflict("editor failed. Queue unchanged")
+    text = evidence.safe_read(root, "decision.txt", 32768).decode()
+    if not text.strip() or text == blank:
+        return "No decision"
+    if not text.startswith(fixed):
+        raise Conflict("immutable fields changed")
+    match = re.fullmatch(r"Action[ \t]*([a-z]*)[ \t]*\nRationale\n(.*)", text[len(fixed) :], re.DOTALL)
+    if not match:
+        raise ValueError("invalid decision template")
+    action, note = match[1], match[2].strip()
+    if not action:
+        return "No decision"
+    policy.require(action in ("accept", "reject", "revise", "defer"), "invalid action")
+    policy.string(note, 16000)
+    print(f"Proposed {action} for {tid} r{t['revision']}\n{note}")
+    print(
+        shlex.join(
+            [
+                "./rmgr",
+                "decide",
+                tid,
+                action,
+                "--revision",
+                str(t["revision"]),
+                "--digest",
+                t["digest"],
+                "--note",
+                note,
+            ]
+        )
+    )
+    try:
+        if input("Type yes to record this decision > ") != "yes":
+            return "No decision"
+    except EOFError:
+        return "No decision"
+    policy.decide(s, tid, action, t["revision"], note, t["digest"])
+    if action == "accept" and t["candidate_oid"]:
+        warning = "HEAD differs from base. " if s.head != t["base_oid"] else ""
+        return warning + "Manual integration only. git cherry-pick " + t["candidate_oid"]
+    return "Decision recorded"
+
+
+def log(s, key, follow, json_output):
+    cursor = 0
+    if not s.rows("SELECT id FROM campaigns WHERE id=?", key):
+        s.task(key)
+    while True:
+        for row in s.rows(
+            "SELECT * FROM events WHERE (campaign=? OR task=?) AND seq>? ORDER BY seq", key, key, cursor
+        ):
+            cursor = row["seq"]
+            if json_output:
+                row["payload"] = parse(row["payload"])
+                print(json.dumps(row), flush=True)
+            else:
+                print(
+                    views.local(row["utc"]), row["task"] or "-", row["kind"], row["payload"], flush=True
+                )
+        if not follow:
+            return
+        time.sleep(0.5)
+
+
+def dashboard(s, cid):
+    while True:
+        print(
+            "\033[2J\033[H"
+            + views.status(views.overview(s, cid))
+            + "\n\nInbox\n"
+            + views.status(views.overview(s, cid, True)),
+            flush=True,
+        )
+        time.sleep(3)
+
+
+def desk(s, cid, detach):
+    s.campaign(cid)
+    name = "rmgr-" + s.key[:12] + "-" + cid
+    tmux = ["tmux"]
+    if os.getenv("RMGR_TMUX_SOCKET"):
+        tmux += ["-S", os.environ["RMGR_TMUX_SOCKET"]]
+
+    def call(*argv):
+        p = subprocess.run([*tmux, *argv], capture_output=True, text=True, check=False)
+        if p.returncode:
+            raise Conflict("tmux failed " + argv[0])
+        return p.stdout.strip()
+
+    with lock(s.state / "desk.lock"):
+        exists = (
+            subprocess.run(
+                [*tmux, "has-session", "-t", "=" + name], capture_output=True, check=False
+            ).returncode
+            == 0
+        )
+        if not exists:
+            session = call(
+                "new-session",
+                "-d",
+                "-P",
+                "-F",
+                "#{session_id}",
+                "-s",
+                name,
+                "-n",
+                "runner",
+                "-c",
+                str(s.root),
+            )
+            if not re.fullmatch(r"\$\d+", session):
+                raise Conflict("tmux could not create a session. Check socket permissions.")
+            call("set-option", "-t", session, "@rmgr", s.key)
+            cmd = [sys.executable, "-m", "research_manager", "--state-root", str(s.state.parent)]
+            for title, args in [
+                ("status", ["dashboard", cid]),
+                ("review", []),
+                ("logs", ["log", cid, "--follow"]),
+            ]:
+                call(
+                    "new-window",
+                    "-d",
+                    "-t",
+                    session + ":",
+                    "-n",
+                    title,
+                    "-c",
+                    str(s.root),
+                    *([*cmd, *args] if args else []),
+                )
+        else:
+            sessions = call("list-sessions", "-F", "#{session_id} #{session_name} #{@rmgr}")
+            if not any(row.split(" ", 1)[-1] == name + " " + s.key for row in sessions.splitlines()):
+                raise Conflict("refusing unrelated tmux session")
+    if not detach:
+        action = "switch-client" if os.getenv("TMUX") else "attach-session"
+        if subprocess.run([*tmux, action, "-t", "=" + name], check=False).returncode:
+            raise Conflict("cannot attach tmux")
+    return name
+
+
+def clean(s, ids, dry, confirm):
+    policy.require(
+        (dry and not confirm) or (confirm and ids and not dry),
+        "use --dry-run or explicit numeric attempt IDs with --confirm",
+    )
+    with lock(s.state / "scheduler.lock"):
+        eligible = []
+        for a in s.rows("""SELECT * FROM attempts WHERE state IN ('done','failed')
+                           AND COALESCE(reason,'') NOT IN ('orphan','quarantine')"""):
+            if ids and a["id"] not in ids:
+                continue
+            tree = Path(a["worktree"])
+            if not tree.is_dir():
+                continue
+            try:
+                evidence.identity(s, a)
+                if git(tree, "status", "--porcelain", "--ignored") or evidence.changes(
+                    tree, a["base_oid"]
+                ):
+                    continue
+            except (Conflict, OSError, ValueError):
+                continue
+            eligible.append(a["id"])
+        if not dry:
+            if set(ids) != set(eligible):
+                raise Conflict("missing, dirty, quarantined or active worktree")
+            for aid in eligible:
+                git(s.root, "worktree", "remove", str(s.state / "trees" / str(aid)))
+                with s.write():
+                    t = s.task(s.one("SELECT task FROM attempts WHERE id=?", aid)["task"])
+                    s.event(t["campaign"], "cleaned", t["id"], aid)
+        return eligible
