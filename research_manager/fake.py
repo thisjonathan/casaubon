@@ -1,7 +1,10 @@
-"""Deterministic worker. Never contacts a provider."""
+"""Scripted process for offline demonstrations and failure injection."""
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
+import time
 
 
 def partial():
@@ -10,7 +13,38 @@ def partial():
                 question_for_owner="Which observation would settle this?", artifacts=[], followups=[])
 
 
+def negative():
+    return dict(partial(), outcome="bounded_negative", summary="No second line in the fixture.",
+                question_for_owner="", limitations=["Domain: README.md", "Strategy: count lines",
+                "Stop: EOF"], reproduction=["wc -l README.md"], claims=[dict(kind="computation",
+                statement="One line", scope="fixture", evidence=["README.md"])])
+
+
+def answer(name):
+    if name == "critic":
+        return dict(verdict="pass", observed=["Independently counted one line in README.md"],
+                    objection="An extra newline could change this", reproduction="Confirmed against file",
+                    unresolved=[])
+    if name == "planner":
+        return dict(seeds=[dict(key="planned", role="research", priority=40, inputs=[],
+                                depends_on=[], question="Count lines?", accept=["Report the count"])])
+    if name == "negative":
+        return negative()
+    return partial()
+
+
 if __name__ == "__main__":
     sys.stdin.read()
-    Path(sys.argv[-1]).write_text(json.dumps(partial()))
-    print('{"type":"turn.completed"}')
+    step = json.loads(Path(sys.argv[1]).read_text())
+    if step.get("grandchild"):
+        child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        print(json.dumps({"pid": child.pid}), flush=True)
+    time.sleep(step.get("delay", 0))
+    if step.get("bytes"):
+        print("x" * step["bytes"])
+    if "error" in step:
+        print(step["error"], file=sys.stderr)
+        sys.exit(1)
+    if not step.get("missing"):
+        Path(sys.argv[2]).write_text(step.get("raw", json.dumps(step.get("result", answer(step["kind"])))))
+    print(step.get("events", '{"type":"turn.completed"}'))

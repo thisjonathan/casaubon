@@ -1,0 +1,68 @@
+"""Closed worker contracts. The same schema drives Codex and local validation."""
+from .policy import ROLES, require, relative, string
+
+
+def obj(**properties):
+    return dict(type="object", properties=properties, required=list(properties), additionalProperties=False)
+
+
+def array(items, minimum=0):
+    return dict(type="array", items=items, minItems=minimum, maxItems=32)
+
+
+def choice(*values):
+    return dict(type="string", enum=list(values))
+
+
+TEXT = dict(type="string", minLength=1, maxLength=4096)
+OPTIONAL = dict(type="string", maxLength=4096)
+PROPOSAL = obj(role=choice(*ROLES), question=TEXT, accept=array(TEXT, 1), why=TEXT)
+CLAIM = obj(kind=choice("text", "interpretation", "computation", "proof", "conjecture"),
+            statement=TEXT, evidence=array(TEXT), scope=TEXT)
+RESULT = obj(outcome=choice("supported", "refuted", "bounded_negative", "partial", "blocked"),
+             summary=TEXT, claims=array(CLAIM), reproduction=array(TEXT), limitations=array(TEXT),
+             objection=TEXT, question_for_owner=OPTIONAL, artifacts=array(TEXT), followups=array(PROPOSAL))
+CRITIC = obj(verdict=choice("pass", "challenge", "inconclusive"), observed=array(TEXT, 1),
+             objection=TEXT, reproduction=TEXT, unresolved=array(TEXT))
+SEED = obj(key=TEXT, role=choice("research", "experiment", "synthesize"), question=TEXT,
+           accept=array(TEXT, 1), inputs=array(TEXT), depends_on=array(TEXT),
+           priority=dict(type="integer", minimum=1, maximum=100))
+SCHEMAS = dict(work=RESULT, critic=CRITIC, planner=obj(seeds=array(SEED, 1)))
+
+
+def check(schema, value):
+    kind = schema["type"]
+    if kind == "object":
+        require(isinstance(value, dict) and value.keys() == schema["properties"].keys(),
+                "missing or extra result keys")
+        for k, sub in schema["properties"].items():
+            check(sub, value[k])
+    elif kind == "array":
+        require(isinstance(value, list) and schema["minItems"] <= len(value) <= schema["maxItems"],
+                "invalid result list")
+        for v in value:
+            check(schema["items"], v)
+    elif kind == "integer":
+        require(type(value) is int and schema["minimum"] <= value <= schema["maximum"],
+                "invalid integer")
+    elif "enum" in schema:
+        require(value in schema["enum"], "invalid enum")
+    elif value != "" or schema.get("minLength"):
+        string(value, schema["maxLength"])
+
+
+def validate(purpose, result):
+    check(SCHEMAS[purpose], result)
+    if purpose != "work":
+        return
+    for claim in result["claims"]:
+        require(claim["kind"] == "conjecture" or claim["evidence"], "missing evidence")
+    for path in result["artifacts"]:
+        relative(path)
+    if result["outcome"] == "blocked":
+        require(result["question_for_owner"].strip() or any(
+            line.lower().startswith("missing: ") for line in result["limitations"]), "missing blocker")
+    if result["outcome"] == "bounded_negative":
+        for label in ("domain", "strategy", "stop"):
+            require(any(v.lower().startswith(label + ": ") and v.split(":", 1)[1].strip()
+                        for v in result["limitations"]), "missing search " + label)

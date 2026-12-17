@@ -48,3 +48,41 @@ class Repo(unittest.TestCase):
 
     def show(self, tid="T001"):
         return parse(self.cli("show", tid, "--json"))
+
+    def script(self, data):
+        path = self.tmp / "script.json"
+        path.write_text(encode(data))
+        return ("--script", str(path))
+
+    def db(self, query, *args):
+        import sqlite3
+        import contextlib
+        with contextlib.closing(sqlite3.connect(self.state / "state.db", timeout=5)) as db:
+            db.row_factory = sqlite3.Row
+            rows = list(map(dict, db.execute(query, args)))
+            db.commit()
+            return rows
+
+    def start(self, *args, inject=None):
+        cmd = self.command("run", "demo", *args)
+        if inject:
+            cmd = [sys.executable, "-c", inject + "\nfrom research_manager.__main__ import main\nsys.exit(main())",
+                   *cmd[3:]]
+        p = subprocess.Popen(cmd, cwd=self.repo, env=self.env, stdout=subprocess.DEVNULL)
+
+        def stop():
+            if p.poll() is None:
+                p.kill()
+            p.wait()
+        self.addCleanup(stop)
+        return p
+
+    def until(self, check):
+        import time
+        end = time.monotonic() + 12
+        while time.monotonic() < end:
+            found = check()
+            if found:
+                return found
+            time.sleep(.03)
+        self.fail(self.db("SELECT * FROM events"))

@@ -173,3 +173,62 @@ def decide(s, tid, action, revision, note, digest=None):
             s.transition(tid, "queued", note)
         else:
             s.transition(tid, {"accept":"accepted", "reject":"rejected"}[action], note)
+
+
+def prerequisite(s, t, parent):
+    s.sql("INSERT INTO dependencies VALUES(?,?,?,?)", t, parent["id"],
+          parent["revision"], parent["digest"])
+
+
+def admit(s, t, proposal, paths=()):
+    cid = t["campaign"]
+    c = s.campaign(cid)
+    limits = parse(c["limits"])
+    require(t["state"] == "accepted" and not t["stale"], "unaccepted premise")
+    require(proposal["role"] in ("research", "experiment") or
+            (proposal["role"] == "implement" and paths), "requires authority")
+    require(c["calls_reserved"] < limits["calls"], "call limit")
+    require(t["depth"] < limits["max_depth"], "depth limit")
+    require(s.one("SELECT COUNT(*) n FROM tasks WHERE parent=?", t["id"])["n"] <
+            limits["max_children"], "fan-out limit")
+    require(s.one("SELECT COUNT(*) n FROM tasks WHERE campaign=? AND role!='planner'", cid)["n"]
+            < limits["max_tasks"], "task limit")
+    child = insert(s, c, dict(proposal, priority=t["priority"]-1), t, paths,
+                   t["candidate_oid"] or t["base_oid"])
+    prerequisite(s, child, t)
+    return child
+
+
+def suggestions(s, t, aid, items):
+    for proposal in items:
+        try:
+            child = admit(s, t, proposal)
+            why = "admitted"
+        except ValueError as exc:
+            child, why = None, str(exc)
+        s.sql("INSERT INTO suggestions VALUES(?,?,?,?)", aid, encode(proposal), why, child)
+        s.event(t["campaign"], "suggestion", t["id"], aid, child=child, reason=why)
+
+
+def evaluate(s, t, aid, work, critic=None):
+    r = work["result"]
+    data = dict(author=work, critic=critic)
+    reason = "local to stated scope"
+    if r["outcome"] in ("blocked", "partial") or r["question_for_owner"]:
+        reason = r["question_for_owner"] or r["outcome"]
+    elif not critic:
+        s.transition(t["id"], "awaiting_critic", aid=aid)
+        return
+    elif critic["result"]["verdict"] != "pass" or critic["result"]["unresolved"]:
+        reason = "critic objections"
+    elif t["role"] not in ("research", "experiment") or any(
+            x["kind"] != "computation" for x in r["claims"]):
+        reason = "human assessment required"
+    elif not r["claims"] or not r["reproduction"]:
+        reason = "insufficient evidence"
+    elif any(p["role"] not in ("research", "experiment") for p in r["followups"]):
+        reason = "request for authority"
+    auto = reason == "local to stated scope"
+    packet(s, t, data, reason, aid, "accepted" if auto else "inbox")
+    if auto:
+        suggestions(s, s.task(t["id"]), work["id"], r["followups"])

@@ -41,11 +41,18 @@ def parser():
     p = argparse.ArgumentParser(prog="rmgr")
     p.add_argument("--state-root")
     commands = p.add_subparsers(dest="op", required=True)
-    for op in ("init", "doctor", "campaign", "run", "show", "inbox", "status", "decide"):
+    for op in ("init", "doctor", "campaign", "run", "show", "inbox", "status", "decide", "pause", "resume", "retry", "cancel", "recover"):
         cmd = commands.add_parser(op)
         cmd.add_argument("--json", action="store_true")
-        if op in ("run", "show", "decide"):
+        if op in ("run", "show", "decide", "pause", "resume", "retry", "cancel"):
             cmd.add_argument("id")
+        if op == "run":
+            cmd.add_argument("--max-calls", type=int)
+            cmd.add_argument("--jobs", type=int)
+            cmd.add_argument("--until")
+            cmd.add_argument("--script", type=Path)
+        if op == "retry":
+            cmd.add_argument("--reason", required=True)
         if op == "campaign":
             cmd.add_argument("add", choices=["add"])
             cmd.add_argument("file", type=Path)
@@ -67,7 +74,15 @@ def execute(s, a):
         c = s.campaign(cid)
         return dict(campaign=cid, base=c["base_oid"], uncommitted_excluded=bool(c["original_status"]))
     if a.op == "run":
-        return runner.run(s, a.id)
+        return runner.run(s, a)
+    if a.op in ("pause", "resume", "cancel", "retry"):
+        cid = runner.control(s, a.op, a.id, getattr(a, "reason", None))
+        return f"{a.op} recorded. Runner command ./rmgr run {cid}"
+    if a.op == "recover":
+        from .store import lock
+        with lock(s.state / "scheduler.lock"):
+            runner.reconcile(s, {})
+        return runner.active(s)
     if a.op == "show":
         t = s.task(a.id)
         if t["packet"]:

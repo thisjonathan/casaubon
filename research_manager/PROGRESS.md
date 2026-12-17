@@ -15,3 +15,15 @@ Inspected codex exec --help and codex --help locally. tmux is installed, Agda ab
 No manager harness existed. Built isolated Git fixtures, a fake process, private WAL state,
 campaign validation, worktree creation, packets and terminal decisions. Reproduce with
 python3 -m unittest discover -s research_manager/tests -v (2 passed). No live inference.
+
+## M2 · Scheduling and recovery
+
+Added lock-based dispatch, short reservations, persisted limits, per-attempt supervisors,
+bounded process groups, independent critics, a planner, dependency ordering, follow-ups and
+pause/cancel/retry. The scripted worker and crash injections run in disposable repositories.
+The primary A/B/C test passed including two restarts and a stale heartbeat with an unrelated PID.
+The first deadline, log cap and cancellation tests exposed Darwin EPERM on a second group
+signal after termination. Reproduced with a sleep child and handled the already-exited leader.
+python3 -m unittest discover -s research_manager/tests -v passed 12 tests after the fix.
+python3 -m unittest discover -s research_manager/tests -k test_clock passed the additional
+injected-time test. Real subprocess termination and lock races deliberately use real time.
