@@ -146,6 +146,15 @@ bundle at 25 MiB excluding streams. It samples managed disk use with a 2 GiB cei
 excluding Git objects and stops dispatch below 25 MiB free. A fast writer can overshoot
 between samples. Use a local disk with headroom.
 
+For a **24-hour ceiling**, set `"wall_minutes": 1440` under `limits` in a fresh
+campaign definition before importing it. Set a separate call cap you are comfortable
+spending and check `max_tasks`, `max_depth` and `max_children` against the proposed
+work. The default wall limit is eight hours. `--until +24h` cannot extend it. Runs
+end early when work drains, awaits decisions or hits another limit. Keep the machine
+awake. An investigate campaign produces findings. To get patches during the run,
+use explicit implement seeds and paths in a patch campaign. To choose which findings
+need durable tests afterwards, use [promotion](#promote-findings-to-patches).
+
 A bad schema gets at most one automatic repair within the retry limit. Transient failures
 back off. Authentication, quota and repeated transport failures pause dispatch. Inspect
 `./rmgr show T001 --json` and `./rmgr log T001`. After resolving the cause, use
@@ -268,10 +277,83 @@ and baseline before running **trusted code**. `./rmgr verify T003 --revision 1 -
 executes fixed checks on separate local checkouts without a model sandbox. It records
 both sides, regeneration drift, changed verdicts, proof warnings and regression evidence
 as applicable. Missing tools or a skipped check leave incomplete verification. Read
-the new revision before deciding. To re-evaluate on another base, import a fresh ID
-pinned to that commit. Approval never integrates. Compare `git rev-parse HEAD` with
-the packet base, ensure a clean target and inspect `git show <candidate>`. Only the
-owner should run the printed `git cherry-pick <candidate>` after approval.
+the new revision before deciding. `decide accept` and `review` leave Git untouched.
+You can still inspect and cherry-pick an approved candidate manually.
+
+### Promote findings to patches
+
+Use one task, several task IDs, or a source campaign. For example, preview and
+then queue regression coverage for all eligible findings from an exhausted search.
+
+```sh
+export RMGR_PYTHON=python3.12
+./rmgr promote --campaign wills-retest --as regression-test --id wills-tests --dry-run
+./rmgr promote --campaign wills-retest --as regression-test --id wills-tests
+./rmgr plan wills-tests --dry-run
+./rmgr run wills-tests --worker codex
+```
+
+Only the last command starts workers and can spend money. For a subset, replace
+`--campaign wills-retest` with `T007 T009`. Without `--id`, a single source like
+`T009` gets a campaign named `promote-T009`. Repeating an identical import reuses
+the same tasks. A changed selection, budget or HEAD needs a fresh campaign ID.
+
+Each accepted research or experiment packet supplies a pinned revision and digest.
+Withdrawing the finding invalidates its dependents. Workers get the accepted evidence,
+limits and up to 64 KiB of hash-checked artifact excerpts as untrusted data. They
+recheck the observation on the new campaign's HEAD. Commit any baseline changes
+first. The original run keeps its budget, deadline, history and findings. Promotion
+defaults to two calls per task (author and critic), two jobs and eight hours. Use
+`--calls N` for retry headroom and `--wall-minutes 1440` for a 24-hour ceiling.
+
+Each regression task may add one dedicated file, such as `tests/test_rmgr_t009.py`.
+New standalone coverage must pass on both the original code and the candidate.
+A behavior change still requires a focused assertion failure on the original code
+and a pass on the candidate. For a fix, select one source and specify the intended
+behavior and every authorized path, including a focused test.
+
+```sh
+./rmgr promote T009 --as implementation --id scope-fix \
+  --behavior 'Preserve speaker-local grants across rollback' \
+  --path casaubon/dialogue.py --path tests/test_scope.py
+```
+
+### Integrate a batch with one approval
+
+Finish the run, check out the intended local branch and start with a clean working
+tree and index. Use a supported Python for `rmgr`. The checks use the same interpreter.
+Git needs a configured author name and email. A preview reads the frozen diffs and
+runs no candidate code.
+
+```sh
+./rmgr integrate --campaign wills-tests
+```
+
+1. Review the selected revisions, critic comments, exclusions and diffs. For a subset
+   use `./rmgr integrate T015 T017` or leave out a conflicting task with
+   `./rmgr integrate --campaign wills-tests --exclude T016`. Both `integrate` and
+   `promote` accept repeated `--exclude` flags with `--campaign`. A campaign lists skipped tasks, including
+   stale or rejected candidates, incomplete critiques and unresolved objections.
+   An explicitly named ineligible task stops the entire selection.
+2. If you trust **all the selected code**, use the printed command ending in
+   `--trusted PREVIEW_ID`. It checks the selection again, applies frozen changes to
+   a private index in dependency order, tests each patch and checks their combined
+   effect. These commands run locally outside the model sandbox. Each checked inbox
+   packet gets a new revision. Existing approvals stay intact. A conflict or failed
+   check leaves the branch and decisions unchanged. Inspect the reported task and logs,
+   then preview again after any correction.
+3. Inspect the combined diff and use the printed `./rmgr integrate --confirm BATCH_ID`
+   to approve the verified revisions together and fast-forward the branch by **one
+   local commit**. Optionally append `--note 'Reviewed the witnesses and bounds'`.
+   No push occurs. The confirmation binds the branch, starting HEAD, task revisions,
+   evidence digests, candidate commits and verification results. A repeat of the same
+   confirmation is safe, including after interruption immediately following the
+   fast-forward. The log and `show TASK --json` record the integrated commit.
+
+For a different base, first inspect the intervening changes. If the original base
+is an ancestor, `--onto-head` explicitly requests verification against the current
+HEAD as well. Otherwise include any required parent patches or prepare the work again
+on the intended base. Avoid other Git operations during confirmation.
 
 ## Desk, recovery and retention
 

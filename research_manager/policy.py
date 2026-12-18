@@ -4,7 +4,7 @@ import getpass
 import re
 import unicodedata
 
-from .store import Conflict, encode, git, parse, sha, utc
+from .store import Conflict, encode, git, lock, parse, sha, utc
 
 DEFAULTS = {
     "jobs": 2,
@@ -154,7 +154,7 @@ def insert(s, c, seed, parent=None, paths=(), base=None):
     return tid
 
 
-def seeds(s, c, items):
+def seeds(s, c, items, promotions=None):
     paths = parse(c["definition"]).get("paths", [])
     ids = {
         seed["key"]: insert(s, c, seed, paths=paths if seed["role"] == "implement" else [])
@@ -163,9 +163,26 @@ def seeds(s, c, items):
     for seed in items:
         for key in seed.get("depends_on", []):
             s.sql("INSERT INTO dependencies VALUES(?,?,1,NULL)", ids[seed["key"]], ids[key])
+        if promotions:
+            source, allowed = promotions[seed["key"]]
+            if s.task(source["id"]) != source:
+                raise Conflict("promotion source changed")
+            tid = ids[seed["key"]]
+            s.sql("UPDATE tasks SET scope=? WHERE id=?", encode(allowed), tid)
+            prerequisite(s, tid, source)
+            s.event(
+                c["id"],
+                "promoted",
+                tid,
+                source=source["id"],
+                revision=source["revision"],
+                digest=source["digest"],
+                base=source["base_oid"],
+                paths=allowed,
+            )
 
 
-def add(s, d):
+def add(s, d, *, promotions=None):
     limits = validate(d)
     cid = d["id"]
     digest = sha(encode(d).encode())
@@ -194,8 +211,17 @@ def add(s, d):
             utc(),
         )
         s.event(cid, "imported", base=oid, dirty=bool(status))
-        seeds(s, s.campaign(cid), d.get("seeds", []))
+        seeds(s, s.campaign(cid), d.get("seeds", []), promotions)
     return cid
+
+
+def checked_packet(t):
+    if not t["packet"] or sha(t["packet"].encode()) != t["digest"]:
+        raise Conflict(f"{t['id']} missing or damaged packet")
+    packet = parse(t["packet"])
+    if (packet["task"], packet["revision"], packet["base"]) != (t["id"], t["revision"], t["base_oid"]):
+        raise Conflict(f"{t['id']} packet does not match the task")
+    return packet
 
 
 def packet(s, t, data, reason, aid, state="inbox"):
@@ -216,73 +242,78 @@ def packet(s, t, data, reason, aid, state="inbox"):
 
 
 def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=None):
+    with lock(s.state / "decision.lock"), s.write():
+        record_decision(s, tid, action, revision, note, digest, paths, behavior)
+
+
+def record_decision(s, tid, action, revision, note, digest, paths=None, behavior=None):
+    """Caller holds the decision lock and a write transaction."""
     string(note, 16000)
-    with s.write():
-        t = s.task(tid)
-        if (
-            t["state"] != "inbox"
-            or t["stale"]
-            or t["revision"] != revision
-            or (digest is not None and digest != t["digest"])
-        ):
-            raise Conflict("stale decision")
-        if action == "accept" and "author" not in parse(t["packet"])["evidence"]:
-            raise Conflict("unresolved infrastructure issue. Reject or revise after inspection")
-        if paths or behavior:
-            require(action == "accept" and paths and behavior, "accept with paths and intended behavior")
-            scope(paths)
-            string(behavior)
-        s.event(
-            t["campaign"],
-            "decision",
-            tid,
-            action=action,
-            revision=revision,
-            digest=t["digest"],
-            note=note,
-            author=getpass.getuser(),
-            paths=paths,
-            behavior=behavior,
-        )
-        if action == "defer":
-            return
+    t = s.task(tid)
+    if (
+        t["state"] != "inbox"
+        or t["stale"]
+        or t["revision"] != revision
+        or (digest is not None and digest != t["digest"])
+    ):
+        raise Conflict("stale decision")
+    if action == "accept" and "author" not in parse(t["packet"])["evidence"]:
+        raise Conflict("unresolved infrastructure issue. Reject or revise after inspection")
+    if paths or behavior:
+        require(action == "accept" and paths and behavior, "accept with paths and intended behavior")
+        scope(paths)
+        string(behavior)
+    s.event(
+        t["campaign"],
+        "decision",
+        tid,
+        action=action,
+        revision=revision,
+        digest=t["digest"],
+        note=note,
+        author=getpass.getuser(),
+        paths=paths,
+        behavior=behavior,
+    )
+    if action == "defer":
+        return
+    s.sql(
+        "INSERT INTO decisions VALUES(?,?,?,?,?,?,?)",
+        tid,
+        revision,
+        t["digest"],
+        action,
+        getpass.getuser(),
+        note,
+        utc(),
+    )
+    if action == "revise":
+        invalidate(s, tid)
         s.sql(
-            "INSERT INTO decisions VALUES(?,?,?,?,?,?,?)",
+            "UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL,candidate_oid=NULL,retry_at=NULL WHERE id=?",
             tid,
-            revision,
-            t["digest"],
-            action,
-            getpass.getuser(),
-            note,
-            utc(),
         )
-        if action == "revise":
-            invalidate(s, tid)
-            s.sql(
-                "UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL,candidate_oid=NULL,retry_at=NULL WHERE id=?",
-                tid,
-            )
-            s.transition(tid, "queued", note)
+        s.transition(tid, "queued", note)
+    else:
+        s.transition(tid, {"accept": "accepted", "reject": "rejected"}[action], note)
+        if action == "accept":
+            evidence = parse(t["packet"])["evidence"]
+            if paths:
+                admit(
+                    s,
+                    s.task(tid),
+                    {
+                        "role": "implement",
+                        "question": behavior,
+                        "accept": [behavior, "Add focused regression coverage"],
+                    },
+                    paths,
+                )
+            suggestions(s, s.task(tid), evidence)
         else:
-            s.transition(tid, {"accept": "accepted", "reject": "rejected"}[action], note)
-            if action == "accept":
-                evidence = parse(t["packet"])["evidence"]
-                if paths:
-                    admit(
-                        s,
-                        s.task(tid),
-                        {
-                            "role": "implement",
-                            "question": behavior,
-                            "accept": [behavior, "Add focused regression coverage"],
-                        },
-                        paths,
-                    )
-                suggestions(s, s.task(tid), evidence)
-            else:
-                for row in s.rows("SELECT task FROM dependencies WHERE prerequisite=?", tid):
-                    child = s.task(row["task"])
-                    s.transition(child["id"], child["state"], f"requires {tid} (rejected)")
+            for row in s.rows("SELECT task FROM dependencies WHERE prerequisite=?", tid):
+                child = s.task(row["task"])
+                s.transition(child["id"], child["state"], f"requires {tid} (rejected)")
 
 
 def prerequisite(s, t, parent):

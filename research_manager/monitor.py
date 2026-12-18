@@ -19,6 +19,9 @@ MILESTONES = (
     "inbox",
     "suggestion",
     "decision",
+    "promoted",
+    "integration_ready",
+    "integrated",
     "rejected",
     "invalidated",
     "failed",
@@ -30,6 +33,9 @@ MILESTONES = (
 )
 COLORS = {
     "accepted": 32,
+    "integrated": 32,
+    "integration_ready": 33,
+    "promoted": 36,
     "resumed": 32,
     "suggestion": 36,
     "active": 36,
@@ -95,6 +101,12 @@ def event_info(row):
         detail = f"→ {p['child']} · follow-up admitted"
     elif kind == "decision":
         detail = f"{p['action']} · revision {p['revision']}"
+    elif kind == "promoted":
+        detail = f"from {p['source']} r{p['revision']} · {', '.join(p['paths'])}"
+    elif kind == "integration_ready":
+        detail = f"{len(p['tasks'])} verified · {p['branch']} · {p['commit'][:12]} · awaiting approval"
+    elif kind == "integrated":
+        detail = f"r{p['revision']} · {p['commit'][:12]}"
     elif kind == "receipt" and not detail:
         usage = p.get("usage")
         detail = "completed"

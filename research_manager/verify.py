@@ -1,22 +1,26 @@
 """Fixed verification profiles. Only explicit operator trust permits code execution."""
 
 import re
+import shlex
 import shutil
+import sys
 import time
 import uuid
+from contextlib import contextmanager
 from itertools import zip_longest
 from pathlib import Path
 
 from . import evidence, policy, process
 from .store import Conflict, atomic, encode, git, lock, parse
 
-PY = ["python3", "-m", "casaubon"]
+PY = [sys.executable, "-m", "casaubon"]
+MAKE_PYTHON = "PYTHON=" + shlex.quote(sys.executable)
 COMMANDS = {
     "replay": PY + ["run", "all", "--quiet"],
     "verdicts": PY + ["run", "all"],
-    "tests": ["make", "test"],
+    "tests": ["make", "test", MAKE_PYTHON],
     "generator": PY + ["check"],
-    "proof": ["make", "verify"],
+    "proof": ["make", "verify", MAKE_PYTHON],
     "regenerate": PY + ["generate"],
     "patterns": PY + ["explore"],
 }
@@ -29,7 +33,8 @@ def pending(t, receipt, a):
     # A finite search on an unchanged tree needs independent replay. Reading
     # source or generated files does not create a candidate to regression-test.
     paths = receipt.get("changed", [])
-    if not (
+    tests_only = paths and all(re.fullmatch(r"tests/test_\w+\.py", p) for p in paths)
+    if not tests_only and not (
         policy.unchanged_investigation(t, receipt)
         and policy.bounded_computation(receipt.get("result", {}))
     ):
@@ -148,39 +153,37 @@ def run_check(tree, folder, argv, stop):
     return result
 
 
-def verify(s, tid, revision):
-    with lock(s.state / "scheduler.lock"):
-        t = s.task(tid)
-        if t["state"] != "inbox" or t["revision"] != revision or t["stale"]:
-            raise Conflict("stale or unavailable verification")
-        info = parse(t["packet"])["evidence"]
-        work = info.get("author", {})
-        if not work.get("checks"):
-            raise Conflict("no pending profile")
-        aid = work["id"]
-        root = s.state / "verification" / str(aid) / uuid.uuid4().hex
-        logs = root / "checks"
-        end = time.monotonic() + 1800
+@contextmanager
+def checkout(s, tree, oid):
+    git(s.root, "worktree", "add", "--detach", str(tree), oid)
+    try:
+        yield
+    finally:
+        git(s.root, "worktree", "remove", "--force", str(tree))
 
-        def stop():
-            if time.monotonic() >= end:
-                return "deadline"
-            if shutil.disk_usage(root).free < process.BUNDLE:
-                return "low space"
 
-        checks = {}
-        verdicts = {}
-        paths = work.get("changed", [])
-        sides = {"base": t["base_oid"]}
-        if t["candidate_oid"]:
-            sides["candidate"] = t["candidate_oid"]
-        for side, oid in sides.items():
-            tree = root / side
-            git(s.root, "worktree", "add", "--detach", str(tree), oid)
+def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
+    logs = root / "checks"
+    end = time.monotonic() + 1800
+
+    def stop():
+        if time.monotonic() >= end:
+            return "deadline"
+        if shutil.disk_usage(root).free < process.BUNDLE:
+            return "low space"
+
+    checks = {}
+    verdicts = {}
+    sides = {"base": base_oid}
+    if candidate_oid:
+        sides["candidate"] = candidate_oid
+    for side, oid in sides.items():
+        tree = root / side
+        with checkout(s, tree, oid):
             for name in [*COMMANDS, "reachability"]:
-                if name not in work["checks"]:
+                if name not in profiles:
                     continue
-                spec = work["checks"][name]
+                spec = profiles[name]
                 key = side + "-" + name
                 if name == "reachability":
                     checks[key] = proof_policy(tree, paths if side == "candidate" else [])
@@ -202,79 +205,105 @@ def verify(s, tid, revision):
                 if dirty:
                     result.update(status="fail", reason="verification changed checkout", changes=dirty)
                     break
-            git(s.root, "worktree", "remove", "--force", str(tree))
-        if len(verdicts) == 2:
-            delta = verdict_changes(verdicts["base"], verdicts["candidate"])
-            if delta:
-                checks["candidate-verdicts"].update(
-                    status="fail", reason="changed verdicts", delta=delta
-                )
-        if "regression" in work["checks"]:
-            tests = [
-                p
-                for p in paths
-                if re.fullmatch(r"tests/test_\w+\.py", p)
-                and p in evidence.tracked(s.root, t["candidate_oid"])
-            ]
-            if not tests:
-                checks["regression"] = {"status": "fail", "reason": "no focused regression test"}
-            else:
-                argv = ["python3", "-m", "unittest", *tests]
-                for side, oid in sides.items():
-                    tree = root / ("regression-" + side)
-                    git(s.root, "worktree", "add", "--detach", str(tree), oid)
+    if len(verdicts) == 2:
+        delta = verdict_changes(verdicts["base"], verdicts["candidate"])
+        if delta:
+            checks["candidate-verdicts"].update(status="fail", reason="changed verdicts", delta=delta)
+    if "regression" in profiles:
+        files = evidence.tracked(s.root, candidate_oid)
+        tests = [p for p in paths if re.fullmatch(r"tests/test_\w+\.py", p) and p in files]
+        if not tests:
+            checks["regression"] = {"status": "fail", "reason": "no focused regression test"}
+        else:
+            # New standalone tests can lock down behavior already present on the base.
+            # Any product edit or change to existing tests still needs a failing assertion.
+            coverage = len(tests) == len(paths) and not set(tests).intersection(
+                evidence.tracked(s.root, base_oid)
+            )
+            argv = [sys.executable, "-m", "unittest", *tests]
+            for side, oid in sides.items():
+                tree = root / ("regression-" + side)
+                with checkout(s, tree, oid):
                     for p in tests:
-                        atomic(tree / p, git(s.root, "show", t["candidate_oid"] + ":" + p, raw=True))
+                        atomic(tree / p, git(s.root, "show", candidate_oid + ":" + p, raw=True))
                     key = side + "-regression"
                     before = checkout_delta(tree, oid)
                     result = run_check(tree, logs / key, argv, stop)
                     checks[key] = result
-                    if side == "base":
-                        reason = "expected focused failure on base"
-                        observed = (
-                            (logs / key / "stderr").read_text(errors="replace")
-                            if "stderr" in result
-                            else ""
-                        )
+                    observed = (
+                        Path(result["stderr"]).read_text(errors="replace") if "stderr" in result else ""
+                    )
+                    if side == "base" and not coverage:
                         expected = (
-                            result.get("exit") == 1 and "FAIL:" in observed and "ERROR:" not in observed
+                            result.get("exit") == 1
+                            and not result.get("reason")
+                            and "FAIL:" in observed
+                            and "ERROR:" not in observed
                         )
-                        result.update(status="pass" if expected else "fail", reason=reason)
+                        result.update(
+                            status="pass" if expected else "fail",
+                            reason="expected focused failure on base",
+                        )
+                    elif result["status"] == "pass" and (
+                        not re.search(r"Ran [1-9]\d* tests? in ", observed) or "skipped=" in observed
+                    ):
+                        result.update(status="fail", reason="missing or skipped focused tests")
                     if checkout_delta(tree, oid) != before or any(
                         evidence.safe_read(tree, p)
-                        != git(s.root, "show", t["candidate_oid"] + ":" + p, raw=True)
+                        != git(s.root, "show", candidate_oid + ":" + p, raw=True)
                         for p in tests
                     ):
                         result.update(status="fail", reason="regression run changed checkout")
-                    git(s.root, "worktree", "remove", "--force", str(tree))
-        for name in work["checks"]:
-            for side in sides:
-                checks.setdefault(
-                    side + "-" + name, {"status": "skipped", "reason": "prerequisite failed"}
-                )
-        for name, result in checks.items():
-            if name.startswith("candidate-") and result["status"] == "fail":
-                base = checks.get(name.replace("candidate-", "base-"), {})
-                result["baseline"] = base.get("status", "unknown")
-        info["verification"] = checks
-        info["verification_files"] = evidence.manifest(logs) if logs.exists() else {}
-        reason = (
-            "verification complete"
-            if all(r["status"] == "pass" for r in checks.values())
-            else "verification incomplete"
+    for name in profiles:
+        for side in sides:
+            checks.setdefault(side + "-" + name, {"status": "skipped", "reason": "prerequisite failed"})
+    for name, result in checks.items():
+        if name.startswith("candidate-") and result["status"] == "fail":
+            base = checks.get(name.replace("candidate-", "base-"), {})
+            result["baseline"] = base.get("status", "unknown")
+    return checks
+
+
+def verify(s, tid, revision):
+    with lock(s.state / "scheduler.lock"):
+        t = s.task(tid)
+        if t["state"] != "inbox" or t["revision"] != revision or t["stale"]:
+            raise Conflict("stale or unavailable verification")
+        return verify_packet(s, t)
+
+
+def verify_packet(s, t):
+    """Record the results as a new inbox revision under the scheduler lock."""
+    tid, revision = t["id"], t["revision"]
+    info = policy.checked_packet(t)["evidence"]
+    work = info.get("author", {})
+    if not work.get("checks"):
+        raise Conflict("no pending profile")
+    aid = work["id"]
+    root = s.state / "verification" / str(aid) / uuid.uuid4().hex
+    logs = root / "checks"
+    checks = run_profiles(
+        s, root, t["base_oid"], t["candidate_oid"], work.get("changed", []), work["checks"]
+    )
+    info["verification"] = checks
+    info["verification_files"] = evidence.manifest(logs) if logs.exists() else {}
+    reason = (
+        "verification complete"
+        if all(r["status"] == "pass" for r in checks.values())
+        else "verification incomplete"
+    )
+    with s.write():
+        current = s.task(tid)
+        if current["digest"] != t["digest"] or current["state"] != "inbox" or current["stale"]:
+            raise Conflict("packet changed during checks")
+        s.sql("UPDATE tasks SET revision=revision+1 WHERE id=?", tid)
+        # Unstarted seeds have never consumed an earlier version of this premise.
+        s.sql(
+            """UPDATE dependencies SET required_revision=?
+              WHERE prerequisite=? AND evidence_hash IS NULL""",
+            revision + 1,
+            tid,
         )
-        with s.write():
-            current = s.task(tid)
-            if current["digest"] != t["digest"] or current["state"] != "inbox" or current["stale"]:
-                raise Conflict("packet changed during checks")
-            s.sql("UPDATE tasks SET revision=revision+1 WHERE id=?", tid)
-            # Unstarted seeds have never consumed an earlier version of this premise.
-            s.sql(
-                """UPDATE dependencies SET required_revision=?
-                  WHERE prerequisite=? AND evidence_hash IS NULL""",
-                revision + 1,
-                tid,
-            )
-            save(s, aid, {f"r{revision + 1}-{k}": v for k, v in checks.items()})
-            policy.packet(s, s.task(tid), info, reason, aid)
-        return checks
+        save(s, aid, {f"r{revision + 1}-{k}": v for k, v in checks.items()})
+        policy.packet(s, s.task(tid), info, reason, aid)
+    return checks

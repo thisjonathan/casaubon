@@ -23,7 +23,7 @@ def active(s):
 def ready(s, cid):
     for t in s.rows("SELECT * FROM tasks WHERE campaign=? AND state='queued' AND NOT stale", cid):
         deps = s.rows(
-            """SELECT d.*,t.state,t.revision,t.digest,t.stale,t.candidate_oid,t.base_oid
+            """SELECT d.*,t.campaign,t.state,t.revision,t.digest,t.stale,t.candidate_oid,t.base_oid
              FROM dependencies d JOIN tasks t ON t.id=d.prerequisite WHERE d.task=?""",
             t["id"],
         )
@@ -44,7 +44,8 @@ def ready(s, cid):
                 s.transition(t["id"], "queued", reason)
             continue
         base = s.campaign(cid)["base_oid"]
-        oids = {d["candidate_oid"] or d["base_oid"] for d in deps} - {base}
+        # A promotion imports evidence across campaigns, keeping the new checkout pinned.
+        oids = {d["candidate_oid"] or d["base_oid"] for d in deps if d["campaign"] == cid} - {base}
         if len(oids) > 1:
             policy.packet(s, t, {}, "ambiguous base commits", None)
             continue
@@ -258,7 +259,7 @@ def pause(s, cid, reason):
 
 
 def control(s, op, key, reason=None):
-    with s.write():
+    with lock(s.state / "decision.lock"), s.write():
         if op in ("pause", "resume"):
             pause(s, key, "operator pause" if op == "pause" else None)
             return key

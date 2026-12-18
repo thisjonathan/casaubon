@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from . import adapter as codex
-from . import evidence, process, protocol
+from . import evidence, policy, process, protocol
 from .store import PACKAGE, Conflict, Store, atomic, encode, git, lock, parse, sha
 
 
@@ -29,6 +29,35 @@ def premise(packet):
             "qualifications": data["critic"]["result"]["qualifications"],
         },
     }
+
+
+def prior(s, dependency, campaign):
+    if dependency["campaign"] == campaign:
+        return premise(parse(dependency["packet"]))
+    packet = policy.checked_packet(dependency)
+    if (
+        dependency["digest"] != dependency["evidence_hash"]
+        or dependency["stale"]
+        or dependency["state"] != "accepted"
+    ):
+        raise Conflict("withdrawn promotion source")
+    context = premise(packet)
+    work = packet["evidence"]["author"]
+    excerpts = {}
+    remaining = 64 * 1024
+    for name in work["result"]["artifacts"]:
+        key = "artifacts/" + name
+        data = evidence.safe_read(s.folder(work["id"]), key)
+        if [len(data), sha(data)] != work["files"][key]:
+            raise Conflict("promotion artifact changed")
+        size = min(remaining, len(data))
+        excerpts[name] = {
+            "text": process.redact(data)[:size].decode(errors="replace"),
+            "truncated": size < len(data),
+            "sha256": sha(data),
+        }
+        remaining -= size
+    return dict(context, artifact_excerpts=excerpts)
 
 
 def prompt(s, a, t, c):
@@ -57,9 +86,9 @@ def prompt(s, a, t, c):
             ]
     else:
         info["prior"] = [
-            premise(parse(r["packet"]))
+            prior(s, r, t["campaign"])
             for r in s.rows(
-                """SELECT packet FROM tasks
+                """SELECT tasks.*, d.evidence_hash FROM tasks
              JOIN dependencies d ON d.prerequisite=tasks.id WHERE d.task=?""",
                 t["id"],
             )

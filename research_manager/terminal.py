@@ -118,7 +118,10 @@ def review(s, tid, override=None):
     policy.decide(s, tid, action, t["revision"], note, t["digest"])
     if action == "accept" and t["candidate_oid"]:
         warning = "HEAD differs from base. " if s.head != t["base_oid"] else ""
-        return warning + "Manual integration only. git cherry-pick " + t["candidate_oid"]
+        return (
+            warning
+            + f"Preview ./rmgr integrate --campaign {t['campaign']} or manually git cherry-pick {t['candidate_oid']}"
+        )
     return "Decision recorded"
 
 

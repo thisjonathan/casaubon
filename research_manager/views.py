@@ -151,6 +151,7 @@ def status(data):
 
 def show(s, tid):
     t = s.task(tid)
+    t["integration"] = integration(s, tid)
     if t["packet"]:
         t["packet"] = parse(t["packet"])
     t["attempts"] = s.rows(
@@ -170,6 +171,13 @@ def show(s, tid):
     return t
 
 
+def integration(s, tid):
+    events = s.rows(
+        "SELECT payload FROM events WHERE task=? AND kind='integrated' ORDER BY seq DESC LIMIT 1", tid
+    )
+    return parse(events[0]["payload"]) if events else None
+
+
 def render(s, tid):
     t = s.task(tid)
     view = details(s, t)
@@ -186,6 +194,9 @@ def render(s, tid):
     kind = view["accepted_kind"]
     first = next((claim for claim in claims if not kind or claim["kind"] == kind), {})
     decision = clip(packet["reason"])
+    landed = integration(s, tid)
+    if landed:
+        decision += f" · integrated in {landed['commit']}"
     if view["choices"]:
         decision += " · " + " / ".join(view["choices"])
     checks = " · ".join(f"{k} {v}" for k, v in view["checks"].items()) or "no profile"

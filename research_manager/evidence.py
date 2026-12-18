@@ -106,6 +106,21 @@ def changes(tree, oid, allow_scratch=False):
     return changed
 
 
+def candidate_diff(s, base, oid):
+    return git(
+        s.root,
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--binary",
+        "--full-index",
+        base,
+        oid,
+        "--",
+        raw=True,
+    )
+
+
 def candidate(s, a, t, edits, folder):
     paths = scope(parse(t["scope"]))
     env = {
@@ -129,18 +144,7 @@ def candidate(s, a, t, edits, folder):
             git(s.root, "update-index", "--add", "--cacheinfo", mode, blob, path, env=env)
     tree = git(s.root, "write-tree", env=env)
     oid = git(s.root, "commit-tree", tree, "-p", base, "-m", f"Candidate {t['id']}", env=env)
-    diff = git(
-        s.root,
-        "diff",
-        "--no-ext-diff",
-        "--no-textconv",
-        "--binary",
-        "--full-index",
-        base,
-        oid,
-        "--",
-        raw=True,
-    )
+    diff = candidate_diff(s, base, oid)
     if len(diff) > BUNDLE:
         raise Conflict("diff too large")
     atomic(folder / "candidate.diff", diff)

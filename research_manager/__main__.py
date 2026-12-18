@@ -12,8 +12,10 @@ from pathlib import Path
 
 from . import (
     casebook,
+    integrate,
     monitor,
     policy,
+    promote,
     run_summary,
     runner,
     smoke,
@@ -76,7 +78,19 @@ def parser():
         "monitor",
         "summary",
     )
-    for op in (*named, "init", "doctor", "campaign", "inbox", "status", "recover", "smoke", "clean"):
+    for op in (
+        *named,
+        "init",
+        "doctor",
+        "campaign",
+        "inbox",
+        "status",
+        "recover",
+        "smoke",
+        "clean",
+        "promote",
+        "integrate",
+    ):
         cmd = commands.add_parser(op)
         output = cmd.add_mutually_exclusive_group() if op == "log" else cmd
         output.add_argument("--json", action="store_true")
@@ -94,6 +108,44 @@ def parser():
             )
         elif op in named:
             cmd.add_argument("id")
+        if op in ("promote", "integrate"):
+            cmd.add_argument("ids", nargs="*", metavar="TASK", help="One or more task IDs")
+            cmd.add_argument("--campaign", help="Select eligible tasks in a campaign")
+            cmd.add_argument(
+                "--exclude",
+                action="append",
+                default=[],
+                metavar="TASK",
+                help="Leave a task out of --campaign (repeatable)",
+            )
+        if op == "promote":
+            cmd.add_argument(
+                "--as", dest="kind", choices=["regression-test", "implementation"], required=True
+            )
+            cmd.add_argument("--id", help="New patch campaign name")
+            cmd.add_argument("--wall-minutes", type=int, default=policy.DEFAULTS["wall_minutes"])
+            cmd.add_argument("--calls", type=int, help="Default is two calls per promoted task")
+            cmd.add_argument("--behavior")
+            cmd.add_argument("--path", action="append")
+            cmd.add_argument("--dry-run", action="store_true")
+        if op == "integrate":
+            mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument(
+                "--trusted",
+                metavar="PREVIEW",
+                help="Test this reviewed selection in disposable checkouts",
+            )
+            mode.add_argument(
+                "--confirm",
+                metavar="BATCH",
+                help="Approve and land a verified batch on its target branch",
+            )
+            cmd.add_argument(
+                "--onto-head",
+                action="store_true",
+                help="Recheck patches from an ancestor against the current HEAD",
+            )
+            cmd.add_argument("--note", help="Record an approval note with --confirm")
         if op == "plan":
             cmd.add_argument("--dry-run", action="store_true", required=True)
         if op == "review":
@@ -153,6 +205,12 @@ def execute(s, a):
         }
     if a.op == "plan":
         return views.plan(s, a.id)
+    if a.op == "promote":
+        result = promote.promote(s, a)
+        return result if a.json else promote.render(result)
+    if a.op == "integrate":
+        result = integrate.integrate(s, a)
+        return result if a.json else integrate.render(result)
     if a.op == "report":
         data, text = views.report(s, a.id)
         return data if a.json else text
@@ -197,7 +255,7 @@ def execute(s, a):
         t = s.task(a.id)
         if a.action == "accept" and t["candidate_oid"]:
             warning = "Warning, HEAD differs from base. " if s.head != t["base_oid"] else ""
-            return f"{warning}Manual integration only. git cherry-pick {t['candidate_oid']}"
+            return f"{warning}Preview ./rmgr integrate --campaign {t['campaign']} or manually git cherry-pick {t['candidate_oid']}"
         return t["state"]
     data = views.overview(s, inbox=a.op == "inbox")
     return data if a.json else views.status(data)

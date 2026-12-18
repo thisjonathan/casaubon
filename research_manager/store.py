@@ -65,7 +65,12 @@ def atomic(path, data):
 
 def git(path, *args, raw=False, env=None, data=None):
     base = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    base.update(GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0", GIT_LITERAL_PATHSPECS="1")
+    base.update(
+        GIT_OPTIONAL_LOCKS="0",
+        GIT_TERMINAL_PROMPT="0",
+        GIT_LITERAL_PATHSPECS="1",
+        GIT_NO_REPLACE_OBJECTS="1",
+    )
     p = subprocess.run(
         ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-C", str(path), *args],
         env={**base, **(env or {})},

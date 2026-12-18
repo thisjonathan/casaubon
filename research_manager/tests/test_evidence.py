@@ -28,14 +28,19 @@ else:
     purpose=Path(sys.argv[sys.argv.index('--output-schema')+1]).stem
     info=json.loads(Path(os.environ["FAKE"]).read_text())
     prompt=sys.stdin.read()
+    context=json.loads(prompt.splitlines()[-1])
     if purpose=='critic':
         assert 'No second line in the fixture' not in prompt
         assert sys.argv[sys.argv.index('--sandbox')+1]=='read-only'
-        result=dict(verdict='pass',observed=['Read repository'],objection='Limited data',
+        result=dict(verdict='pass',observed=['Read repository']*len(context['criteria']),objection='Limited data',
                     reproduction='Repeated',reproduction_status='reproduced',
                     criteria_basis='computation',qualifications=[],unresolved=[],followups=[])
+        result.update(info.get("critic",{}))
     else:
-        for name,text in info.get('write',{}).items():
+        edits=info.get('write',{})
+        if "by_path" in info:
+            edits={p:info["by_path"][p] for p in context["allowed_edits"]}
+        for name,text in edits.items():
             p=Path(name)
             p.parent.mkdir(parents=True,exist_ok=True)
             if text is None: p.unlink()
@@ -51,7 +56,7 @@ else:
 """
 
 
-class Evidence(Repo):
+class StubRepo(Repo):
     def setUp(self):
         super().setUp()
         from research_manager.adapter import FLAGS
@@ -77,6 +82,8 @@ class Evidence(Repo):
         self.add(d)
         self.cli("run", d["id"], "--worker", "codex")
 
+
+class Evidence(StubRepo):
     def test_new_delete_export_and_manual(self):
         (self.repo / "old.py").write_text("old")
         self.git("add", "old.py")

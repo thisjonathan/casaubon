@@ -147,6 +147,12 @@ def render(data, color=False):
         lines.append(
             f"Follow-ups · {len(data['followups'])} admitted" + (f" · {skipped}" if skipped else "")
         )
+    if any(t["role"] == "implement" and t["state"] == "inbox" for t in tasks):
+        lines.append(f"Preview patches together · ./rmgr integrate --campaign {cid}")
+    if any(t["role"] in ("research", "experiment") and t["state"] == "accepted" for t in tasks):
+        lines.append(
+            f"Preview regression tests · ./rmgr promote --campaign {cid} --as regression-test --dry-run"
+        )
 
     attention = [t for t in tasks if t["state"] in ("inbox", "failed")]
     for t in attention[:5]:
