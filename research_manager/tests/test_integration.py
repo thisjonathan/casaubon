@@ -1,5 +1,7 @@
 """End-to-end rehearsals in a disposable repository. The CLI fixture never contacts a provider."""
 
+import subprocess
+import sys
 from pathlib import Path
 
 from test_evidence import StubRepo
@@ -31,6 +33,28 @@ class Integration(StubRepo):
 
     def preview(self, *args):
         return parse(self.cli("integrate", *args, "--json"))
+
+    def terminal(self, answers, *args, code=0, setup=""):
+        program = (
+            """import sys
+from research_manager.__main__ import main
+sys.stdin.isatty = sys.stdout.isatty = lambda: True
+"""
+            + setup
+            + "\nsys.exit(main())"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-c", program, "integrate", *args],
+            cwd=self.repo,
+            env=self.env,
+            text=True,
+            input=answers,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, code, proc.stderr)
+        return proc.stdout
 
     def check_batch(self, *args, code=0):
         batch = self.preview(*args)
@@ -123,6 +147,69 @@ class Integration(StubRepo):
         self.assertIn("Already integrated", self.cli("integrate", "--confirm", token))
         self.assertEqual(len(self.db("SELECT * FROM events WHERE kind='integrated'")), 2)
         self.assertFalse(self.preview(*args)["tasks"])
+
+    def test_terminal_one_command_for_batch(self):
+        args = self.pair()
+        text = self.terminal("yes\ny\n", *args)
+        self.assertEqual(text.count("Trust the code"), 1)
+        self.assertEqual(text.count("Approve 2 patches"), 1)
+        self.assertIn("All checks passed", text)
+        self.assertIn("Integrated T003, T004", text)
+        self.assertNotIn("--trusted", text)
+        self.assertNotIn("--confirm", text)
+        self.assertEqual(self.git("rev-parse", "HEAD^"), self.head)
+        self.assertEqual(len(self.db("SELECT * FROM decisions")), 2)
+
+    def test_terminal_defaults_to_no_and_respects_read_only_options(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        for option in ("--dry-run", "--json"):
+            self.assertNotIn("Trust the code", self.terminal("y\ny\n", "T001", option))
+        for answer in ("", "\n", "not sure\n"):
+            self.assertIn("No checks run", self.terminal(answer, "T001"))
+        self.assertEqual(self.show()["revision"], 1)
+        self.assertIn("No changes merged", self.terminal("y\nn\n", "T001"))
+        self.assertEqual(self.show()["revision"], 2)
+        self.assertFalse(self.db("SELECT * FROM decisions"))
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_terminal_rechecks_while_waiting_for_trust(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        setup = """import builtins, subprocess
+def change(prompt):
+    subprocess.run([sys.executable,'-m','research_manager','cancel','T001'],check=True)
+    return 'yes'
+builtins.input = change"""
+        self.terminal("", "--campaign", "demo", setup=setup, code=3)
+        self.assertEqual(self.show()["revision"], 1)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_manager_edits_survive_verification_and_fast_forward(self):
+        (self.repo / "research_manager").mkdir()
+        launcher = self.repo / "rmgr"
+        manager = self.repo / "research_manager/existing.py"
+        new = self.repo / "research_manager/untracked.py"
+        for path in (launcher, manager):
+            path.write_text("# tracked\n")
+        self.git("add", "rmgr", "research_manager")
+        self.git("commit", "-qm", "manager baseline")
+        self.launch(write={"tests/test_new.py": TEST})
+        for path in (launcher, manager, new):
+            path.write_text("# local work\n")
+        before = self.git("status", "--porcelain", "--untracked-files=all")
+        ready = self.check_batch("T001")
+        confirm = ("integrate", "--confirm", ready["confirmation"])
+        self.git("add", "rmgr")
+        self.cli(*confirm, code=3)
+        self.git("restore", "--staged", "rmgr")
+        unrelated = self.repo / "unrelated.txt"
+        unrelated.write_text("keep")
+        self.cli(*confirm, code=3)
+        unrelated.unlink()
+        self.cli(*confirm)
+        self.assertEqual(self.git("status", "--porcelain", "--untracked-files=all"), before)
+        self.assertEqual(self.git("diff", "--name-only", "HEAD^", "HEAD"), "tests/test_new.py")
+        for path in (launcher, manager, new):
+            self.assertEqual(path.read_text(), "# local work\n")
 
     def test_combined_failure_lands_nothing(self):
         args = self.pair(TEST + '        self.assertFalse(Path("tests/test_rmgr_t001.py").exists())\n')

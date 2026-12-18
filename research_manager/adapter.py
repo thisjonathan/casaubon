@@ -102,6 +102,7 @@ def argv(adapter, tree, purpose, write, output):
         "sandbox_workspace_write.exclude_tmpdir_env_var=true",
         "sandbox_workspace_write.exclude_slash_tmp=true",
         'shell_environment_policy.inherit="core"',
+        'shell_environment_policy.set.PYTHONDONTWRITEBYTECODE="1"',
     ):
         args.extend(["-c", setting])
     return args + [

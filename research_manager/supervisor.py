@@ -113,14 +113,23 @@ def prompt(s, a, t, c):
 
 
 def author(s, t):
-    return parse(
-        s.one(
-            """SELECT receipt FROM attempts WHERE task=? AND revision=?
+    rows = s.rows(
+        """SELECT receipt FROM attempts WHERE task=? AND revision=?
         AND purpose='work' AND state='done' ORDER BY id DESC LIMIT 1""",
-            t["id"],
-            t["revision"],
-        )["receipt"]
+        t["id"],
+        t["revision"],
     )
+    if rows:
+        return parse(rows[0]["receipt"])
+    # Re-freezing an existing attempt costs no call. Keep the failed attempt intact.
+    row = s.one(
+        "SELECT payload FROM events WHERE task=? AND kind='bytecode_recovered' ORDER BY seq DESC LIMIT 1",
+        t["id"],
+    )
+    saved = parse(row["payload"])
+    if saved["revision"] != t["revision"] or saved["author"]["candidate_oid"] != t["candidate_oid"]:
+        raise Conflict("stale recovered work")
+    return saved["author"]
 
 
 def command(s, a, t, folder, adapter):

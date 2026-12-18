@@ -2,9 +2,11 @@
 
 A local review queue for trusted Git repositories on macOS and Linux. Use Python 3.10+
 and Git with worktree support. No Python dependencies. Run from the repository root with
-`python3 -m research_manager` or `./rmgr`. Set `RMGR_PYTHON=python3.12` if the system
-Python is older. Starting a new campaign without selecting a worker uses the **offline
-fake**. The selected worker stays pinned on subsequent runs.
+`python3 -m research_manager` or `./rmgr`. The launcher checks for a compatible
+Python and tries versioned executables if the system Python is too old.
+Use `export RMGR_PYTHON=python3.12` to pin an interpreter. An incompatible override
+stops before verification can change any packet. Starting a new campaign without
+selecting a worker uses the **offline fake**. The selected worker stays pinned on subsequent runs.
 
 ## Five minutes, entirely offline
 
@@ -269,8 +271,10 @@ Only implement seeds get those prefixes. Never authorize policy edits. Workers l
 uncommitted edits. The manager builds an independent index and retains the commit
 under refs/rmgr/CAMPAIGN/ATTEMPT. Binary files, links, mode changes, submodules,
 unexpected outputs and edits outside authority are quarantined. To keep experiments,
-declare every regular file under .rmgr-scratch/ as an artifact. Disposable Python
-and Agda caches are permitted during trusted checks only.
+declare the evidence files under .rmgr-scratch/ as artifacts. Workers are asked to
+disable Python bytecode writes. New regular, non-executable bytecode files with
+Python cache names under `__pycache__/` are excluded from patches. Tracked files,
+links, arbitrary binary files and other ignored outputs still undergo the usual checks.
 
 Inspect the full diff, test changes, readings, grants, public semantics, proof obligations
 and baseline before running **trusted code**. `./rmgr verify T003 --revision 1 --trusted`
@@ -318,10 +322,12 @@ behavior and every authorized path, including a focused test.
   --path casaubon/dialogue.py --path tests/test_scope.py
 ```
 
-### Integrate a batch with one approval
+### Review and integrate a batch in one command
 
-Finish the run, check out the intended local branch and start with a clean working
-tree and index. Use a supported Python for `rmgr`. The checks use the same interpreter.
+Finish the run and check out the intended local branch. Clear staged changes and
+commit or stash any local work outside the manager. Unstaged modifications and
+new files in `research_manager/` or `rmgr` are preserved. Those paths are protected
+from candidate edits. Use a supported Python for `rmgr`. The checks use the same interpreter.
 Git needs a configured author name and email. A preview reads the frozen diffs and
 runs no candidate code.
 
@@ -329,31 +335,71 @@ runs no candidate code.
 ./rmgr integrate --campaign wills-tests
 ```
 
-1. Review the selected revisions, critic comments, exclusions and diffs. For a subset
-   use `./rmgr integrate T015 T017` or leave out a conflicting task with
-   `./rmgr integrate --campaign wills-tests --exclude T016`. Both `integrate` and
-   `promote` accept repeated `--exclude` flags with `--campaign`. A campaign lists skipped tasks, including
-   stale or rejected candidates, incomplete critiques and unresolved objections.
-   An explicitly named ineligible task stops the entire selection.
-2. If you trust **all the selected code**, use the printed command ending in
-   `--trusted PREVIEW_ID`. It checks the selection again, applies frozen changes to
-   a private index in dependency order, tests each patch and checks their combined
-   effect. These commands run locally outside the model sandbox. Each checked inbox
-   packet gets a new revision. Existing approvals stay intact. A conflict or failed
-   check leaves the branch and decisions unchanged. Inspect the reported task and logs,
-   then preview again after any correction.
-3. Inspect the combined diff and use the printed `./rmgr integrate --confirm BATCH_ID`
-   to approve the verified revisions together and fast-forward the branch by **one
-   local commit**. Optionally append `--note 'Reviewed the witnesses and bounds'`.
-   No push occurs. The confirmation binds the branch, starting HEAD, task revisions,
-   evidence digests, candidate commits and verification results. A repeat of the same
-   confirmation is safe, including after interruption immediately following the
-   fast-forward. The log and `show TASK --json` record the integrated commit.
+In a terminal this command shows the diffs and asks two questions for the entire
+batch. Both default to **no**. There are no IDs to copy between steps.
 
-For a different base, first inspect the intervening changes. If the original base
-is an ancestor, `--onto-head` explicitly requests verification against the current
-HEAD as well. Otherwise include any required parent patches or prepare the work again
-on the intended base. Avoid other Git operations during confirmation.
+1. Review the selected tasks, exclusions and critic comments. If you trust **all**
+   selected code, answer `y` to run fixed checks on each patch and the combination.
+   Checks run locally outside the model sandbox in disposable worktrees. Each checked
+   inbox packet gets a new revision. Existing approvals stay intact.
+2. Inspect the combined diff. Answer `y` to approve those revisions and advance
+   the displayed branch by **one local commit**. No push occurs. If you decline,
+   the manager prints a command you can use to finish later. The selection and
+   target are checked again after each prompt. Changes during review require a
+   fresh preview.
+
+Use `--dry-run` to inspect without prompts. For a subset use `./rmgr integrate T015 T017`
+or leave out a conflict with `./rmgr integrate --campaign wills-tests --exclude T016`.
+Both `integrate` and `promote` accept repeated `--exclude` flags with `--campaign`.
+Campaign selection lists skipped tasks. Naming an ineligible task stops the selection.
+
+If the branch has advanced, inspect the intervening changes. Use `--onto-head` for
+patches based on an ancestor. In the verified workflow the manager also checks the
+result on the current HEAD. Otherwise include required parent patches or prepare
+the work again on the intended base. Avoid other Git operations during confirmation.
+
+**Verification incomplete** means at least one required check failed, was skipped
+or was unavailable. Leave the review open or defer it. Use `./rmgr show T015` to
+see the failed check, its log location and current revision. Fix any environment
+problem, then rerun the same batch command. If the patch itself is faulty, revise
+or reject it. A conflict or failed check leaves the branch and approvals unchanged.
+
+For scripts, `--json` and redirected input or output default to a read-only preview.
+Use the printed `--trusted PREVIEW_ID` and `--confirm BATCH_ID` commands for the
+exact selection. Confirmation binds the branch, starting HEAD, revisions, evidence
+digests, candidates and results. Repeating confirmation after a successful
+fast-forward is safe. The log and `show TASK --json` record the landed commit.
+
+### Unattended integration
+
+**`--fast-n-loose` changes the checked-out branch immediately.** Start from a clean
+branch dedicated to the run. For example, after creating a patch campaign, run
+
+```sh
+./rmgr run wills-tests --worker codex --fast-n-loose
+```
+
+The manager lands each newly completed implementation patch as one local commit
+after independent critique. It skips the local verification suite, combined tests
+and human approval. Untested code can break the branch. The manager runs no
+candidate verification commands in this mode and never pushes. A research-only
+result has no patch to land. The flag applies to this invocation only. Repeat it
+when resuming if you want automatic integration to continue.
+
+The manager checks the frozen diff, allowed paths, accepted dependencies and critic
+report. Missing reproduction, unresolved objections, quarantines, failed prior
+verification and conflicts leave work for review. A changed branch, unexpected
+HEAD or local edits outside the protected manager paths stop further automatic merges.
+Other work can continue.
+Use `./rmgr summary wills-tests` for the starting HEAD, landed commit IDs and
+blocked tasks. To undo a patch, run `git revert COMMIT_ID` using the landed commit
+ID. For several patches, revert the newest first.
+
+To apply the same policy to **existing** candidates, explicitly select them with
+`./rmgr integrate --campaign wills-tests --fast-n-loose` or name task IDs. This
+command can land part of the selection. Review the integrated, skipped and blocked
+lists. Use `--onto-head` to permit a newer descendant as the target. For one
+verified batch with a single trust step, omit `--fast-n-loose`.
 
 ## Desk, recovery and retention
 
@@ -372,6 +418,14 @@ evidence directory. Confirm process ownership independently and inspect the deta
 HEAD and changes. Never signal a PID from a stale record. After reconciliation reject
 or revise the orphan packet. A provider might have received an interrupted call.
 A fresh attempt is another charge.
+
+For an old implementation quarantine caused by Python bytecode, inspect the saved
+worktree and use `./rmgr recover --bytecode T018` with the actual task ID. This
+checks the original receipt and files, freezes the current authorized edits and
+queues a fresh critique. The original quarantine stays in history. Recovery uses
+no provider calls. The next `run` spends one call on the critic if budget remains.
+Ordinary `./rmgr recover` can also finish recording a fast-mode commit after an
+interruption if that commit is already at HEAD.
 
 State lives in `$XDG_STATE_HOME/casaubon-rmgr/<hash>`, defaulting to
 `~/.local/state/casaubon-rmgr/<hash>`, keyed by the canonical Git common directory.

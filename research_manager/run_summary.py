@@ -38,6 +38,8 @@ def build(s, cid, stop_seq=None):
     spent = retries = 0
     tasks = {}
     children = []
+    integrated = {}
+    blocked = {}
     declined = Counter()
     # The latest task rows may have changed since this stop. Replay transitions,
     # including earlier runs for outstanding work and cumulative reservations.
@@ -50,6 +52,10 @@ def build(s, cid, stop_seq=None):
     ):
         tid, kind = row["task"], row["kind"]
         current = row["seq"] > start["seq"]
+        if current and kind == "integrated":
+            integrated[tid] = parse(row["payload"])["commit"]
+        if current and kind == "integration_blocked":
+            blocked[tid] = parse(row["payload"])["reason"]
         if kind in ("running", "critiquing") and row["purpose"]:
             spent += 1
             if current:
@@ -113,6 +119,9 @@ def build(s, cid, stop_seq=None):
         "retries": retries,
         "campaign_calls": spent,
         "call_limit": parse(start["payload"])["limits"]["calls"],
+        "fast_n_loose": parse(start["payload"]).get("fast_n_loose"),
+        "integrated": integrated,
+        "integration_blocked": blocked,
         "followups": children,
         "declined": dict(declined),
         "tasks": list(tasks.values()),
@@ -137,6 +146,14 @@ def render(data, color=False):
         + f" · campaign {data['campaign_calls']}/{data['call_limit']}",
     ]
     tasks = data["tasks"]
+    if fast := data.get("fast_n_loose"):
+        lines.append(
+            f"Fast-n-loose · {fast['branch']} · local checks bypassed · starting HEAD {fast['rollback']}"
+        )
+        for tid, commit in data["integrated"].items():
+            lines.append(f"Integrated {tid} · {commit}")
+        for tid, why in data["integration_blocked"].items():
+            lines.append(f"Blocked {tid} · {monitor.fit(why, 160)}")
     findings = [t for t in tasks if "finding" in t]
     counts = Counter(t["state"] for t in tasks)
     lines.append(

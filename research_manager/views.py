@@ -75,6 +75,13 @@ def details(s, t):
         advice = "Inspect the counterexample before using this finding."
     elif critic.get("unresolved") or critic.get("verdict") == "challenge":
         advice = "Resolve the outstanding issues or request a narrower investigation."
+    elif (
+        t["candidate_oid"]
+        and critic.get("verdict") == "pass"
+        and critic.get("reproduction_status") == "reproduced"
+    ):
+        onto = " --onto-head" if s.head != t["base_oid"] else ""
+        advice = f"Review patches together with ./rmgr integrate --campaign {t['campaign']}{onto}"
     elif pending:
         advice = (
             f"Inspect checks. If trusted, ./rmgr verify {t['id']} --revision {t['revision']} --trusted"
@@ -85,6 +92,16 @@ def details(s, t):
         advice = "Review the stated scope and decide whether to keep the evidence."
     else:
         advice = "Resolve the objection or request a narrower investigation."
+    if t["state"] == "inbox" and reason == "verification incomplete" and pending:
+        failed = next((k for k in pending if checks[k]["status"] == "fail"), pending[0])
+        check = checks[failed]
+        detail = check.get("reason") or check["status"]
+        log = f" · {check['stderr']}" if check.get("stderr") else ""
+        advice = (
+            f"Inspect {failed} · {detail}{log}\n"
+            f"After resolving the failure, retry this trusted patch with "
+            f"`./rmgr verify {t['id']} --revision {t['revision']} --trusted`\n" + advice
+        )
     return {
         "id": t["id"],
         "campaign": t["campaign"],
@@ -197,6 +214,8 @@ def render(s, tid):
     landed = integration(s, tid)
     if landed:
         decision += f" · integrated in {landed['commit']}"
+        if landed.get("mode") == "fast-n-loose":
+            decision += " · fast-n-loose, local checks bypassed"
     if view["choices"]:
         decision += " · " + " / ".join(view["choices"])
     checks = " · ".join(f"{k} {v}" for k, v in view["checks"].items()) or "no profile"

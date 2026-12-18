@@ -1,2 +1,12 @@
 #!/bin/sh
-exec "${RMGR_PYTHON:-python3}" -m research_manager "$@"
+# macOS may put an older developer-tools Python ahead of Homebrew.
+for interpreter in ${RMGR_PYTHON:+"$RMGR_PYTHON"} python3 python3.12 python3.14 python3.13 python3.11 python3.10
+do
+    if "$interpreter" -I -S -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null
+    then
+        exec "$interpreter" -m research_manager "$@"
+    fi
+    [ -z "$RMGR_PYTHON" ] || break
+done
+echo 'rmgr requires Python 3.10+. Set RMGR_PYTHON to a supported interpreter.' >&2
+exit 2

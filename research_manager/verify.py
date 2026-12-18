@@ -13,6 +13,7 @@ from pathlib import Path
 from . import evidence, policy, process
 from .store import Conflict, atomic, encode, git, lock, parse
 
+SUPPORTED = sys.version_info >= (3, 10)
 PY = [sys.executable, "-m", "casaubon"]
 MAKE_PYTHON = "PYTHON=" + shlex.quote(sys.executable)
 COMMANDS = {
@@ -129,7 +130,10 @@ def checkout_delta(tree, oid):
     return [
         entry
         for entry in changed
-        if not (entry.startswith(("!! ", "?? ")) and entry.endswith((".pyc", ".agdai")))
+        if not (
+            entry.startswith(("!! ", "?? "))
+            and (evidence.bytecode(entry[3:]) or entry.endswith(".agdai"))
+        )
     ] + (["HEAD moved"] if git(tree, "rev-parse", "HEAD") != oid else [])
 
 
@@ -163,6 +167,8 @@ def checkout(s, tree, oid):
 
 
 def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
+    if not SUPPORTED:
+        raise Conflict("verification requires Python 3.10+. Use ./rmgr with RMGR_PYTHON=python3.12")
     logs = root / "checks"
     end = time.monotonic() + 1800
 

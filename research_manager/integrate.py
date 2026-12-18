@@ -136,8 +136,18 @@ def preview(s, args):
 def target(s, plan):
     if not plan["branch"] or git(s.root, "branch", "--show-current") != plan["branch"]:
         raise Conflict("check out the target branch before integrating")
-    if git(s.root, "status", "--porcelain", "--untracked-files=all"):
-        raise Conflict("integration requires a clean checkout, including untracked files")
+    # The manager and launcher are outside every candidate's permitted scope.
+    # A fast-forward can preserve their unstaged changes. Never touch staged work.
+    status = git(s.root, "status", "--porcelain", "-z", "--untracked-files=all")
+    for entry in status.split("\0"):
+        if not entry:
+            continue
+        path = entry[3:]
+        if entry[:3] in (" M ", "?? ") and (path == "rmgr" or path.startswith("research_manager/")):
+            continue
+        raise Conflict(
+            f"Integration blocked by {entry!r}. Commit or stash changes outside the manager and clear staged changes."
+        )
     metadata = Path(git(s.root, "rev-parse", "--absolute-git-dir"))
     if any(
         (metadata / p).exists()
@@ -179,6 +189,10 @@ def combine(s, batch):
         tree = git(s.root, "write-tree", env=env)
     if tree == git(s.root, "rev-parse", batch["head"] + "^{tree}"):
         raise Conflict("combined patch has no effect")
+    allowed = {path for item in batch["tasks"] for path in item["paths"]}
+    changed = git(s.root, "diff", "--no-renames", "--name-only", "-z", batch["head"], tree, "--")
+    if set(changed.split("\0")) - {""} - allowed:
+        raise Conflict("combined patch changes files outside the reviewed paths")
     ids = ", ".join(t["id"] for t in batch["tasks"])
     details = "\n".join(f"{t['campaign']} {t['id']} {t['candidate_oid']}" for t in batch["tasks"])
     return git(s.root, "commit-tree", tree, "-p", batch["head"], "-m", f"Integrate {ids}\n\n{details}")
@@ -273,8 +287,13 @@ def confirm(s, key, note):
     )
     if digest != fingerprint(plan):
         raise Conflict("integration confirmation mismatch")
-    oid = plan["commit"]
     note = policy.string(note if note is not None else "Approved verified batch " + key, 16000)
+    return land(s, plan, key, note)
+
+
+def land(s, plan, key, note, *, automatic=False, audit_only=False):
+    """Serialize the branch update and approval, keeping Git outside SQLite transactions."""
+    oid = plan["commit"]
     result = {
         "commit": oid,
         "branch": plan["branch"],
@@ -291,7 +310,12 @@ def confirm(s, key, note):
         for item in plan["tasks"]:
             inspect_candidate(s, current(s, item))
         head = target(s, plan)
-        if head == plan["head"]:
+        if head == plan["head"] and not audit_only:
+            if automatic:
+                t = plan["tasks"][0]
+                if s.campaign(t["campaign"])["status"] != "open":
+                    raise Conflict("campaign paused")
+                s.event(t["campaign"], "fast_pending", t["id"], plan=plan, batch=key, note=note)
             git(s.root, "merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", oid)
         elif head != oid:
             raise Conflict("HEAD moved since verification. Preview again.")
@@ -302,7 +326,15 @@ def confirm(s, key, note):
             for item in plan["tasks"]:
                 t = current(s, item)
                 if t["state"] == "inbox":
-                    policy.record_decision(s, t["id"], "accept", t["revision"], note, t["digest"])
+                    policy.record_decision(
+                        s,
+                        t["id"],
+                        "accept",
+                        t["revision"],
+                        note,
+                        t["digest"],
+                        author="rmgr --fast-n-loose" if automatic else None,
+                    )
                 s.event(
                     t["campaign"],
                     "integrated",
@@ -312,12 +344,121 @@ def confirm(s, key, note):
                     revision=t["revision"],
                     digest=t["digest"],
                     candidate=t["candidate_oid"],
+                    mode="fast-n-loose" if automatic else "verified",
                     note=note,
                 )
     return result
 
 
+def recover_fast(s):
+    """Finish only the audit transaction for a commit already at HEAD after interruption."""
+    for row in s.rows("""SELECT payload FROM events e WHERE kind='fast_pending'
+                         AND NOT EXISTS (SELECT 1 FROM events i WHERE i.task=e.task
+                                         AND i.kind='integrated' AND i.seq>e.seq)"""):
+        pending = parse(row["payload"])
+        plan = pending["plan"]
+        if plan["commit"] == git(s.root, "rev-parse", "HEAD"):
+            land(s, plan, pending["batch"], pending["note"], automatic=True, audit_only=True)
+            return
+
+
+class FastForward:
+    """One explicit invocation, one target branch, one rollback point."""
+
+    def __init__(self, s):
+        self.branch = git(s.root, "branch", "--show-current")
+        self.head = target(s, {"branch": self.branch})
+        if self.head != s.head:
+            raise Conflict("HEAD changed before starting fast-n-loose")
+        self.start = self.head
+        self.commits = {}
+        self.blocked = {}
+
+    def apply(self, s, t):
+        tid = t["id"]
+        if t["role"] != "implement" or not t["candidate_oid"] or t["state"] not in ("accepted", "inbox"):
+            return
+        try:
+            reason = eligibility(s, t)
+            if reason:
+                raise Conflict(reason)
+            checks = policy.checked_packet(t)["evidence"].get("verification", {})
+            if any(check["status"] != "pass" for check in checks.values()):
+                raise Conflict("previous verification incomplete. Retry the verified workflow.")
+            item = inspect_candidate(s, t)
+            base = item["base_oid"]
+            if base != self.head and git(s.root, "merge-base", base, self.head) != base:
+                # A dependency pins the original candidate, even after a squash or cherry-pick.
+                parents = s.rows(
+                    """SELECT e.payload FROM dependencies d JOIN events e ON e.task=d.prerequisite
+                                    WHERE d.task=? AND e.kind='integrated'""",
+                    tid,
+                )
+                integrated = (parse(row["payload"]) for row in parents)
+                if not any(
+                    p["candidate"] == base
+                    and git(s.root, "merge-base", p["commit"], self.head) == p["commit"]
+                    for p in integrated
+                ):
+                    raise Conflict("candidate has no integrated base on the target branch")
+            plan = {"branch": self.branch, "head": self.head, "tasks": [snapshot(t)]}
+            if target(s, plan) != self.head:
+                raise Conflict("HEAD moved outside fast-n-loose")
+            plan["commit"] = combine(s, dict(plan, tasks=[item]))
+            key = "fast-" + fingerprint(plan)
+            note = "Automatic integration via --fast-n-loose. Local verification bypassed."
+            land(s, plan, key, note, automatic=True)
+            self.head = self.commits[tid] = plan["commit"]
+        except (Conflict, OSError, ValueError) as exc:
+            self.blocked[tid] = str(exc)
+            s.event(t["campaign"], "integration_blocked", tid, reason=str(exc))
+
+
+def ask(prompt):
+    try:
+        return input(prompt + " [y/N] ").strip().casefold() in ("y", "yes")
+    except EOFError:
+        return False
+
+
+def review_batch(s, args, batch):
+    """Keep both approvals bound to the displayed contents. Never hold locks while asking."""
+    print(render(batch, commands=False))
+    if target(s, batch) != batch["head"]:
+        raise Conflict("HEAD moved. Review the selection again.")
+    count = len(batch["tasks"])
+    label = "1 patch" if count == 1 else f"{count} patches"
+    if not ask(f"Trust the code in {label} and run checks locally outside the sandbox?"):
+        return {"cancelled": "No checks run. No changes merged."}
+    with lock(s.state / "scheduler.lock"):
+        ready = prepare(s, preview(s, args), batch["preview"])
+    print(render(ready, commands=False))
+    if not ask(f"Approve {label} and land one local commit on {ready['branch']}?"):
+        return {"cancelled": "Checks passed. No changes merged. To land later, run " + ready["next"]}
+    with lock(s.state / "scheduler.lock"):
+        return confirm(s, ready["confirmation"], None)
+
+
 def integrate(s, args):
+    if args.fast_n_loose:
+        if args.note is not None:
+            raise ValueError("--note requires --confirm")
+        with lock(s.state / "scheduler.lock"):
+            recover_fast(s)
+            batch = preview(s, args)
+            if not batch["tasks"]:
+                return batch
+            fast = FastForward(s)
+            for item in batch["tasks"]:
+                fast.apply(s, current(s, item))
+            return {
+                "mode": "fast-n-loose",
+                "branch": fast.branch,
+                "rollback": fast.start,
+                "commits": fast.commits,
+                "blocked": fast.blocked,
+                "skipped": batch["skipped"],
+            }
     if args.confirm is not None:
         if args.ids or args.campaign or args.onto_head or args.exclude:
             raise ValueError("confirmation already identifies the verified tasks and branch")
@@ -327,6 +468,14 @@ def integrate(s, args):
         raise ValueError("--note requires --confirm")
     batch = preview(s, args)
     if args.trusted is None:
+        if (
+            batch["tasks"]
+            and not args.dry_run
+            and not args.json
+            and sys.stdin.isatty()
+            and sys.stdout.isatty()
+        ):
+            return review_batch(s, args, batch)
         return batch
     with lock(s.state / "scheduler.lock"):
         return prepare(s, batch, args.trusted)
@@ -337,7 +486,16 @@ def display(text):
     return "".join(c if c.isprintable() or c in "\n\t" else ascii(c)[1:-1] for c in text)
 
 
-def render(batch):
+def render(batch, *, commands=True):
+    if "cancelled" in batch:
+        return batch["cancelled"]
+    if batch.get("mode") == "fast-n-loose":
+        lines = [
+            f"Fast-n-loose · {batch['branch']} · local checks bypassed · starting HEAD {batch['rollback']}"
+        ]
+        for field, label in (("commits", "Integrated"), ("blocked", "Blocked"), ("skipped", "Skipped")):
+            lines.extend(f"{label} {tid} · {display(detail)}" for tid, detail in batch[field].items())
+        return "\n".join(lines)
     if "integrated" in batch:
         action = "Already integrated" if batch.get("already_integrated") else "Integrated"
         return f"{action} {', '.join(batch['integrated'])} on {batch['branch']} · {batch['commit']}"
@@ -358,14 +516,13 @@ def render(batch):
                 ]
             )
     if "confirmation" in batch:
-        lines.extend(
-            [
-                display(batch["diff"]),
-                f"All checks passed · {batch['commit']}",
-                f"Approve {len(batch['tasks'])} verified patches and fast-forward {batch['branch']} by one commit",
-            ]
-        )
-    else:
-        lines.append("Inspect the patches before authorizing local code execution")
-    lines.append(batch["next"])
+        lines.extend([display(batch["diff"]), f"All checks passed · {batch['commit']}"])
+    if commands:
+        if "confirmation" in batch:
+            lines.append(
+                f"Approve the verified selection and fast-forward {batch['branch']} by one commit"
+            )
+        else:
+            lines.append("Inspect the patches before authorizing local code execution")
+        lines.append(batch["next"])
     return "\n".join(lines)

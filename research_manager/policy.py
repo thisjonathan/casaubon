@@ -246,9 +246,10 @@ def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=Non
         record_decision(s, tid, action, revision, note, digest, paths, behavior)
 
 
-def record_decision(s, tid, action, revision, note, digest, paths=None, behavior=None):
+def record_decision(s, tid, action, revision, note, digest, paths=None, behavior=None, *, author=None):
     """Caller holds the decision lock and a write transaction."""
     string(note, 16000)
+    author = author or getpass.getuser()
     t = s.task(tid)
     if (
         t["state"] != "inbox"
@@ -271,7 +272,7 @@ def record_decision(s, tid, action, revision, note, digest, paths=None, behavior
         revision=revision,
         digest=t["digest"],
         note=note,
-        author=getpass.getuser(),
+        author=author,
         paths=paths,
         behavior=behavior,
     )
@@ -283,7 +284,7 @@ def record_decision(s, tid, action, revision, note, digest, paths=None, behavior
         revision,
         t["digest"],
         action,
-        getpass.getuser(),
+        author,
         note,
         utc(),
     )

@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 import stat
 from pathlib import Path
 
@@ -82,15 +83,26 @@ def inventory(tree):
                 yield relative(path)
 
 
-def changes(tree, oid, allow_scratch=False):
+def bytecode(path):
+    """PEP 3147/488 caches only. No broad exclusion for ignored paths or .pyc files."""
+    return re.search(r"(?:^|/)__pycache__/[^/]+\.[\w-]+(?:\.opt-\w+)?\.pyc\Z", path) is not None
+
+
+def changes(tree, oid, allow_scratch=False, *, caches=None):
     originals = tracked(tree, oid)
     changed = {}
     budget = BUNDLE
     for path in inventory(tree):
-        if allow_scratch and path.startswith(SCRATCH + "/"):
-            continue
         raw = safe_read(tree, path)
         mode = "100755" if (tree / path).stat().st_mode & 0o100 else "100644"
+        # Validate file type, links and size before discarding a disposable cache.
+        # Always compare tracked files, including files with cache-shaped names.
+        if path not in originals and mode == "100644" and bytecode(path):
+            if caches is not None:
+                caches.add(path)
+            continue
+        if allow_scratch and path.startswith(SCRATCH + "/"):
+            continue
         digest = hashlib.new(
             "sha1" if len(oid) == 40 else "sha256", f"blob {len(raw)}\0".encode() + raw
         ).hexdigest()
@@ -152,11 +164,14 @@ def candidate(s, a, t, edits, folder):
     return {"candidate_oid": oid, "diff_hash": sha(diff), "changed": sorted(edits)}
 
 
-def freeze(s, a, t, r, prior=None):
+def freeze(s, a, t, r, prior=None, *, recovering=False):
     folder = s.folder(a["id"])
     tree = Path(a["worktree"])
     experiment = t["role"] == "experiment"
-    edits = changes(tree, a["base_oid"], experiment)
+    caches = set()
+    edits = changes(tree, a["base_oid"], experiment, caches=caches)
+    if recovering and (not caches or not edits):
+        raise Conflict("expected a patch and disposable Python caches")
     if edits and (t["role"] != "implement" or a["purpose"] != "work" or "result" not in r):
         raise Conflict("unexpected edits")
     if "result" not in r:
@@ -179,16 +194,21 @@ def freeze(s, a, t, r, prior=None):
                 raise Conflict("modified reproduction input")
             allowed.add(path)
     scratch = {path for path in inventory(tree) if path.startswith(SCRATCH + "/")}
-    if scratch != allowed:
+    if scratch - caches != allowed:
         raise Conflict("undeclared scratch files")
-    if edits:
-        r.update(candidate(s, a, t, edits, folder))
-    files = tracked(tree, r.get("candidate_oid", a["base_oid"]))
+    files = set(tracked(tree, a["base_oid"]))
+    for name, edit in edits.items():
+        if edit is None:
+            files.discard(name)
+        else:
+            files.add(name)
     for claim in result.get("claims", []):
         for ref in claim["evidence"]:
             path = relative(ref.split("#", 1)[0])
             if path not in files and path not in allowed:
                 raise Conflict("evidence outside pinned inputs")
+    if edits:
+        r.update(candidate(s, a, t, edits, folder))
 
 
 def manifest(folder):

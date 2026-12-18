@@ -48,7 +48,7 @@ def doctor(s):
         "editor": shutil.which(terminal.editor(None)[0]),
         "recorded_answers": answers,
         "baseline_test_methods": tests,
-        "python_supported": sys.version_info >= (3, 10),
+        "python_supported": verify.SUPPORTED,
         "codex": capabilities(),
         "casaubon": "present" if (s.root / "casaubon/__main__.py").exists() else "replay unavailable",
     }
@@ -91,7 +91,7 @@ def parser():
         "promote",
         "integrate",
     ):
-        cmd = commands.add_parser(op)
+        cmd = commands.add_parser(op, allow_abbrev=op not in ("run", "integrate"))
         output = cmd.add_mutually_exclusive_group() if op == "log" else cmd
         output.add_argument("--json", action="store_true")
         if op == "log":
@@ -129,7 +129,19 @@ def parser():
             cmd.add_argument("--path", action="append")
             cmd.add_argument("--dry-run", action="store_true")
         if op == "integrate":
+            cmd.description = (
+                "In a terminal, review the selection, authorize all checks once, "
+                "then approve one local commit. Redirected output and --json default to preview."
+            )
             mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument(
+                "--dry-run", action="store_true", help="Show the patches without prompting or checking"
+            )
+            mode.add_argument(
+                "--fast-n-loose",
+                action="store_true",
+                help="Land eligible patches individually without local tests or confirmation",
+            )
             mode.add_argument(
                 "--trusted",
                 metavar="PREVIEW",
@@ -162,6 +174,12 @@ def parser():
             cmd.add_argument("ids", type=int, nargs="*")
             cmd.add_argument("--dry-run", action="store_true")
             cmd.add_argument("--confirm", action="store_true")
+        if op == "recover":
+            cmd.add_argument(
+                "--bytecode",
+                metavar="TASK",
+                help="Recheck a patch quarantined by old Python cache handling",
+            )
         if op == "verify":
             cmd.add_argument("--trusted", required=True, action="store_true")
             cmd.add_argument("--revision", required=True, type=int)
@@ -170,6 +188,11 @@ def parser():
         if op == "export":
             cmd.add_argument("dir", type=Path)
         if op == "run":
+            cmd.add_argument(
+                "--fast-n-loose",
+                action="store_true",
+                help="Land each new critic-passed patch on this branch without local tests or confirmation",
+            )
             cmd.add_argument("--worker", choices=["fake", "codex"])
             cmd.add_argument("--max-calls", type=int)
             cmd.add_argument("--jobs", type=int)
@@ -246,7 +269,10 @@ def execute(s, a):
         from .store import lock
 
         with lock(s.state / "scheduler.lock"):
+            if a.bytecode:
+                return runner.recover_bytecode(s, a.bytecode)
             runner.reconcile(s, {})
+            integrate.recover_fast(s)
         return runner.active(s)
     if a.op == "show":
         return views.show(s, a.id) if a.json else views.render(s, a.id)

@@ -9,7 +9,7 @@ import time
 import uuid
 
 from . import adapter as codex
-from . import evidence, policy, process, verify
+from . import evidence, integrate, policy, process, protocol, verify
 from .store import Conflict, encode, lock, parse, sha, utc
 from .supervisor import author
 
@@ -203,7 +203,99 @@ def imported(s, a, r):
         policy.evaluate(s, t, aid, r)
 
 
+def validate_receipt(folder, a, r):
+    if r["id"] != a["id"] or r["nonce"] != a["run_nonce"]:
+        raise ValueError("receipt mismatch")
+    if not r["reason"]:
+        raw = evidence.safe_read(folder, "final")
+        if sha(raw) != r["result_hash"] or parse(raw) != r["result"]:
+            raise ValueError("final result mismatch")
+    for name, (length, digest) in r["files"].items():
+        data = evidence.safe_read(folder, name)
+        if length != len(data) or sha(data) != digest:
+            raise ValueError("corrupt evidence")
+
+
+def recover_bytecode(s, tid):
+    """Recheck a legacy quarantine under the scheduler lock, retaining the original packet."""
+    with lock(s.state / "decision.lock"):
+        t = s.task(tid)
+        if (
+            t["state"] != "inbox"
+            or t["reason"] != "quarantine"
+            or t["role"] != "implement"
+            or t["stale"]
+            or t["candidate_oid"]
+        ):
+            raise Conflict("requires an active quarantined implementation packet")
+        r = policy.checked_packet(t)["evidence"]
+        if (
+            r.get("diagnostic") != "binary, mode change or size limit"
+            or r.get("exit") != 0
+            or r.get("reason") != "quarantine"
+            or not r.get("result")
+            or r.get("candidate_oid")
+        ):
+            raise Conflict("not a bytecode quarantine")
+        aid = r["id"]
+        a = s.one(
+            """SELECT * FROM attempts WHERE id=? AND task=? AND revision=? AND purpose='work'
+                   AND state='failed' AND reason='quarantine' AND base_oid=?""",
+            aid,
+            tid,
+            t["revision"],
+            t["base_oid"],
+        )
+        folder = s.folder(aid)
+        with lock(folder / "attempt.lock"):
+            if parse(a["receipt"]) != r or parse(evidence.safe_read(folder, "receipt")) != r:
+                raise Conflict("quarantined evidence changed")
+            r["reason"] = None
+            validate_receipt(folder, a, r)
+            protocol.validate("work", r["result"])
+            if r["result"]["outcome"] in ("blocked", "partial") or r["result"]["question_for_owner"]:
+                raise Conflict("implementation requires review")
+            evidence.identity(s, a)
+            evidence.freeze(s, a, t, r, recovering=True)
+            r["checks"] = verify.pending(t, r, a)
+            diff = evidence.safe_read(folder, "candidate.diff")
+            r["files"]["candidate.diff"] = [len(diff), r["diff_hash"]]
+            revision = t["revision"] + 1
+            with s.write():
+                s.sql(
+                    "INSERT INTO artifacts VALUES(?,?,?,?,?)",
+                    aid,
+                    "candidate.diff",
+                    "candidate.diff",
+                    len(diff),
+                    r["diff_hash"],
+                )
+                verify.save(s, aid, r["checks"])
+                s.sql(
+                    """UPDATE tasks SET revision=?,candidate_oid=?,packet=NULL,digest=NULL,retry_at=NULL
+                         WHERE id=?""",
+                    revision,
+                    r["candidate_oid"],
+                    tid,
+                )
+                s.sql(
+                    "UPDATE dependencies SET required_revision=? WHERE prerequisite=? AND evidence_hash IS NULL",
+                    revision,
+                    tid,
+                )
+                s.event(t["campaign"], "bytecode_recovered", tid, aid, revision=revision, author=r)
+                s.transition(tid, "awaiting_critic", "recovered from Python cache quarantine", aid)
+    return {
+        "task": tid,
+        "revision": revision,
+        "candidate": r["candidate_oid"],
+        "changed": r["changed"],
+        "state": "awaiting_critic",
+    }
+
+
 def reconcile(s, children):
+    completed = []
     for a in active(s):
         aid = a["id"]
         if aid in children:
@@ -225,16 +317,7 @@ def reconcile(s, children):
             if path.exists():
                 try:
                     r = parse(path.read_bytes())
-                    if r["id"] != aid or r["nonce"] != a["run_nonce"]:
-                        raise ValueError("receipt mismatch")
-                    if not r["reason"]:
-                        raw = evidence.safe_read(folder, "final")
-                        if sha(raw) != r["result_hash"] or parse(raw) != r["result"]:
-                            raise ValueError("final result mismatch")
-                    for name, (length, digest) in r["files"].items():
-                        data = evidence.safe_read(folder, name)
-                        if length != len(data) or sha(data) != digest:
-                            raise ValueError("corrupt evidence")
+                    validate_receipt(folder, a, r)
                 except (Conflict, OSError, ValueError, KeyError, TypeError):
                     r = {"reason": "quarantine"}
             else:
@@ -245,6 +328,8 @@ def reconcile(s, children):
                     s.sql("UPDATE attempts SET run_nonce=? WHERE id=?", uuid.uuid4().hex, aid)
                     s.transition(a["task"], "interrupted", r["reason"], aid)
                 imported(s, current, r)
+                completed.append(a["task"])
+    return completed
 
 
 def pause(s, cid, reason):
@@ -285,7 +370,7 @@ def control(s, op, key, reason=None):
         return cid
 
 
-def configure(s, cid, args, now):
+def configure(s, cid, args, now, fast=None):
     original = s.campaign(cid)
     requested = getattr(args, "worker", None)
     existing = parse(original["adapter"]) if original["adapter"] else {}
@@ -335,7 +420,13 @@ def configure(s, cid, args, now):
         )
         if c["status"] == "paused":
             s.sql("UPDATE campaigns SET stop_reason=? WHERE id=?", c["stop_reason"], cid)
-        s.event(cid, "run", limits=limits, deadline=end)
+        s.event(
+            cid,
+            "run",
+            limits=limits,
+            deadline=end,
+            fast_n_loose={"branch": fast.branch, "rollback": fast.start} if fast else None,
+        )
         return end
 
 
@@ -343,10 +434,28 @@ def run(s, args):
     cid = args.id
     children = {}
     with lock(s.state / "scheduler.lock"):
-        end = configure(s, cid, args, time.time())
+        fast = None
+        if getattr(args, "fast_n_loose", False):
+            integrate.recover_fast(s)
+            fast = integrate.FastForward(s)
+            print(
+                f"Fast-n-loose · {fast.branch} · local checks bypassed · starting HEAD {fast.start}",
+                file=sys.stderr,
+                flush=True,
+            )
+        end = configure(s, cid, args, time.time(), fast)
         mono = time.monotonic() + end - time.time()
         while True:
-            reconcile(s, children)
+            completed = reconcile(s, children)
+            if fast:
+                for tid in completed:
+                    t = s.task(tid)
+                    if t["campaign"] == cid and t["state"] == "inbox":
+                        fast.apply(s, t)
+                        if tid in fast.commits:
+                            print(f"Integrated {tid} · {fast.commits[tid]}", file=sys.stderr, flush=True)
+                        elif tid in fast.blocked:
+                            print(f"Blocked {tid} · {fast.blocked[tid]}", file=sys.stderr, flush=True)
             c = s.campaign(cid)
             limits = parse(c["limits"])
             if c["status"] == "paused":

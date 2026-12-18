@@ -20,7 +20,9 @@ MILESTONES = (
     "suggestion",
     "decision",
     "promoted",
+    "bytecode_recovered",
     "integration_ready",
+    "integration_blocked",
     "integrated",
     "rejected",
     "invalidated",
@@ -35,6 +37,7 @@ COLORS = {
     "accepted": 32,
     "integrated": 32,
     "integration_ready": 33,
+    "integration_blocked": 31,
     "promoted": 36,
     "resumed": 32,
     "suggestion": 36,
@@ -94,6 +97,8 @@ def event_info(row):
     if kind == "run":
         limits = p["limits"]
         detail = f"{limits['jobs']} jobs · {limits['calls']} calls"
+        if p.get("fast_n_loose"):
+            detail += " · fast-n-loose · " + p["fast_n_loose"]["branch"]
     elif kind == "launched":
         role = "critic" if p["purpose"] == "critic" else row["role"]
         detail = f"{role} · {row['question']}"
@@ -103,10 +108,14 @@ def event_info(row):
         detail = f"{p['action']} · revision {p['revision']}"
     elif kind == "promoted":
         detail = f"from {p['source']} r{p['revision']} · {', '.join(p['paths'])}"
+    elif kind == "bytecode_recovered":
+        detail = f"r{p['revision']} · {p['author']['candidate_oid'][:12]} · awaiting critic"
     elif kind == "integration_ready":
         detail = f"{len(p['tasks'])} verified · {p['branch']} · {p['commit'][:12]} · awaiting approval"
     elif kind == "integrated":
         detail = f"r{p['revision']} · {p['commit'][:12]}"
+        if p.get("mode") == "fast-n-loose":
+            detail += " · fast-n-loose"
     elif kind == "receipt" and not detail:
         usage = p.get("usage")
         detail = "completed"

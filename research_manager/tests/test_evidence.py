@@ -24,6 +24,7 @@ else:
     assert sys.argv[1]=='exec' and sys.argv[-1]=='-'
     assert 'approval_policy="never"' in sys.argv and 'mcp_servers={}' in sys.argv
     assert 'sandbox_workspace_write.network_access=false' in sys.argv
+    assert 'shell_environment_policy.set.PYTHONDONTWRITEBYTECODE="1"' in sys.argv
     assert 'web_search="disabled"' in sys.argv
     purpose=Path(sys.argv[sys.argv.index('--output-schema')+1]).stem
     info=json.loads(Path(os.environ["FAKE"]).read_text())
@@ -37,7 +38,7 @@ else:
                     criteria_basis='computation',qualifications=[],unresolved=[],followups=[])
         result.update(info.get("critic",{}))
     else:
-        edits=info.get('write',{})
+        edits=info.get('by_question',{}).get(context["question"],info.get('write',{}))
         if "by_path" in info:
             edits={p:info["by_path"][p] for p in context["allowed_edits"]}
         for name,text in edits.items():
