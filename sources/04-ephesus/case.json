@@ -47,6 +47,25 @@
           "christotokos(mary)"
         ]
       }
+    },
+    "Cyril12": {
+      "title": "Cyril of Alexandria, Twelve Anathemas (excerpt-based reading)",
+      "url": "https://www.papalencyclicals.net/councils/ecum03.htm",
+      "passages": {
+        "Twelve Anathemas, 12": [
+          "suffered(word,human)",
+          "crucified(word,human)"
+        ]
+      }
+    },
+    "Leo28": {
+      "title": "Leo I, Letter 28 to Flavian (excerpt-based reading)",
+      "url": "https://www.newadvent.org/fathers/3604028.htm",
+      "passages": {
+        "Letter 28 to Flavian, V, opening paragraph": [
+          "crucified(word,human)"
+        ]
+      }
     }
   }
 }

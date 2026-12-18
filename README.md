@@ -31,11 +31,18 @@ python3 -m casaubon source Nestorius 'theotokos(mary)'
 
 Cyril’s premises give a proof in two steps. For the reply the checker identifies a missing premise. A finding of `OPEN` concerns this extract, vocabulary and rule set. It leaves the writer’s views outside that fragment undecided.
 
+For “God suffered,” [compare four readings](sources/04-ephesus/README.md#god-suffered). Try the same claim with Cyril’s twelfth anathema and Leo’s letter. Look for the passage that supplies the claim directly and the proof that goes through crucifixion.
+
+```sh
+python3 -m casaubon source Cyril12 'suffered(word,human)'
+python3 -m casaubon source Leo28 'suffered(word,human)'
+```
+
 ## Where to go next
 
 | Goal | Start here |
 | --- | --- |
-| Read the original passages, inspect their formalization and run the examples | [Source index](sources/README.md) · 12 cases and 15 document keys |
+| Read the original passages, inspect their formalization and run the examples | [Source index](sources/README.md) · 12 cases and 17 document keys |
 | Try an objection or temporarily adopt someone else’s assumptions | [Dialogue language](docs/dialogues/README.md) · run `python3 dialogue.py` |
 | Find which claim in a disputed position actually clashes | [Counterpositions](sources/11-counterpositions/README.md) · run `python3 -m casaubon run 11` |
 | Distinguish signed denial from constructive negation | [Gregory on healing](sources/12-gregory/README.md) · run `python3 -m casaubon run 12` |

@@ -32,7 +32,7 @@ The council numbers follow the conventional sequence from Nicaea I to Nicaea II.
 | [01 · Nicaea I and Arius](01-nicaea/README.md) | `325`, `Arius` | Existence before the ages and absence before generation are separate claims. |
 | [02 · Alexandria and Antioch](02-hypostasis/README.md) | `362` | Ask both parties what they count by *hypostasis*. |
 | [03 · Constantinople I and the 382 synod](03-constantinople/README.md) | `381`, `382` | Compare shared worship with an explicit denial that the Spirit is created. |
-| [04 · Ephesus, Cyril and Nestorius](04-ephesus/README.md) | `431`, `Nestorius`, `1994` | The subject of birth matters to the inference of *Theotokos*. |
+| [04 · Ephesus and comparison texts](04-ephesus/README.md) | `431`, `Nestorius`, `1994`, `Cyril12`, `Leo28` | Trace *Theotokos* through birth and [“God suffered”](04-ephesus/README.md#god-suffered) through identity, a direct grant or crucifixion. |
 | [05 · Chalcedon](05-chalcedon/README.md) | `451` | Separate the count of natures from constraints on their union. |
 | [06 · Constantinople II](06-one-nature/README.md) | `553` | Try three readings of “one nature” against anathemas 7–8. |
 | [07 · Constantinople III and Cairo](07-wills/README.md) | `681`, `2014` | Vary the unit of counting before comparing one will with two. |

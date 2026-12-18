@@ -65,7 +65,7 @@ data Claim : Set where
   p-honourreaches : Ty-Image → Ty-Person → Claim
 
 data Doc : Set where
-  d-325 d-Arius d-362 d-381 d-382 d-431 d-Nestorius d-1994 d-451 d-553 d-681 d-2014 d-787 d-1439 d-Gregory101 : Doc
+  d-325 d-Arius d-362 d-381 d-382 d-431 d-Nestorius d-1994 d-Cyril12 d-Leo28 d-451 d-553 d-681 d-2014 d-787 d-1439 d-Gregory101 : Doc
 
 -- An explicit denial is a signed judgment. It is distinct from
 -- a proof that a judgment has no derivation.
@@ -170,6 +170,12 @@ data Derive (Γ : Grant → Set) : Signed → Set where
   from-1994-5 : Γ (book d-1994) → Derive Γ (affirm (p-theotokos t-mary))
   -- Union and Marian titles
   from-1994-6 : Γ (book d-1994) → Derive Γ (affirm (p-christotokos t-mary))
+  -- Twelve Anathemas, 12
+  from-Cyril12-1 : Γ (book d-Cyril12) → Derive Γ (affirm (p-suffered t-word t-human))
+  -- Twelve Anathemas, 12
+  from-Cyril12-2 : Γ (book d-Cyril12) → Derive Γ (affirm (p-crucified t-word t-human))
+  -- Letter 28 to Flavian, V, opening paragraph
+  from-Leo28-1 : Γ (book d-Leo28) → Derive Γ (affirm (p-crucified t-word t-human))
   -- Definition, exclusions
   from-451-1 : Γ (book d-451) → Derive Γ (deny (p-suffered t-word t-divine))
   -- Definition, final confession
