@@ -1,0 +1,239 @@
+"""Write an offline comparison of individual document fragments."""
+import argparse
+import json
+from pathlib import Path
+
+from . import dialogue
+from .corpus import PREDS, RULES, SORTS
+from .registry import DOCS
+
+
+def question(text, reading=None):
+    lexicon = {"suffering": reading} if reading else {}
+    label = f"{text} · {reading}" if reading else text
+    try:
+        formula = dialogue.elaborate(text, lexicon)
+    except dialogue.Ambiguous as error:
+        return dict(label=text + " · no reading", error="AMBIGUOUS", message=str(error))
+    except dialogue.SortError as error:
+        return dict(label=text, error="ILL-TYPED", message=str(error))
+    head, _, body = formula.partition("(")
+    terms = body[:-1].split(",") if body else []
+    arguments = [dict(term=t, actual=dialogue.TERM_SORT[t], expected=s)
+                 for t, s in zip(terms, PREDS[head])]
+    return dict(label=label, formula=formula, opposite=dialogue.flip(formula),
+                arguments=arguments)
+
+
+def questions():
+    yield question("God suffered", "flesh")
+    for sense in dialogue.READINGS["suffering"]:
+        if sense != "flesh":
+            yield question("God suffered", sense)
+    yield question("God suffered")
+    yield question("suffered(icon,human)")
+    yield question("sameperson(icon,word)")
+    atoms = {"honourreaches(icon,father)"}
+    for person in SORTS["Person"]:
+        for nature in SORTS["Nature"]:
+            atoms.add(f"suffered({person},{nature})")
+    for doc in DOCS.values():
+        atoms.update(p.lstrip("!") for p in doc.claims)
+    for rule in RULES.values():
+        atoms.update(p.lstrip("!") for p in (*rule.premises, rule.conclusion))
+    for atom in sorted(atoms):
+        yield question(atom)
+
+
+def build_data():
+    dialogue.validate()
+    choices = list(questions())
+    documents = {}
+    for key, doc in DOCS.items():
+        known = dialogue.close([key])
+        proofs = {
+            p: dict(kind="Direct grant" if p in doc.claims else "Derived",
+                    origin=proof.origin, premises=[child.claim for child in proof.premises])
+            for p, proof in known.items()
+        }
+        statuses = {q["formula"]: dialogue.status(known, q["formula"]).upper()
+                    for q in choices if "formula" in q}
+        documents[key] = dict(title=doc.title, url=doc.url, mapping=f"sources/{doc.case}/case.json",
+                              grants=doc.claims, proofs=proofs, statuses=statuses)
+    # Keep every candidate last step for absent signs, including alternative rules.
+    rules = {}
+    for name, rule in RULES.items():
+        rules.setdefault(rule.conclusion, []).append(
+            dict(name=name, reason=rule.reason, premises=rule.premises))
+    return dict(start=["431", "Nestorius"], documents=documents, questions=choices, rules=rules)
+
+
+def render():
+    # HTML parses script end tags even inside JSON strings.
+    payload = json.dumps(build_data(), ensure_ascii=False).replace("<", r"\u003c")
+    return PAGE.replace("@DATA@", payload)
+
+
+PAGE = """<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Casaubon · Source comparison</title>
+<style>
+* { box-sizing:border-box }
+body { margin:auto; padding:clamp(1rem,4vw,3rem); max-width:76rem; color:#202e39;
+       background:#f6f3ed; font:1rem/1.55 system-ui,sans-serif; overflow-wrap:anywhere }
+h1,h2,p { margin:0 0 .65rem }
+h1 { font:normal clamp(2rem,5vw,3.4rem) Georgia,serif }
+h2 { font:normal 1.5rem Georgia,serif }
+label,summary,strong { font-weight:650 }
+label,select,code { display:block }
+select { width:100%; min-width:0; padding:.6rem; margin:.3rem 0 .8rem; color:inherit;
+         font:inherit; border:1px solid #65757b; border-radius:.3rem; background:white }
+:focus-visible { outline:3px solid #a44712; outline-offset:3px }
+main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0 }
+section,article { padding:clamp(.8rem,2vw,1.5rem); border:1px solid #d4cec0;
+                  background:white; border-radius:.6rem; min-width:0 }
+section { background:#e4eeeb }
+details { padding:.65rem 0; border-top:1px solid #ddd8cd }
+summary { cursor:pointer }
+code { font-size:.96rem; margin:.35rem 0 }
+strong { display:inline-block; color:#125648; letter-spacing:.04em; margin-bottom:.4rem }
+.error { color:#942f10 }
+.branch { margin:.65rem 0 .65rem .25rem; border-left:2px solid #91ada8; padding-left:.65rem }
+small,footer { color:#485661; font-size:.92rem }
+@media(max-width:46rem) { main { grid-template-columns:minmax(0,1fr) } }
+</style>
+<header>
+<strong>CASAUBON / SOURCE ATLAS</strong>
+<h1>One question, two documents</h1>
+<p>Choose a reading of “God suffered” or inspect a formula. Both sides ask the same
+question, each with its own document. Expand either sign to trace the argument.</p>
+</header>
+<noscript>Enable JavaScript to explore the embedded results offline.</noscript>
+<section aria-label="Question">
+<label for="question">Reading or formula</label>
+<select id="question"></select>
+<div id="types" aria-live="polite"></div>
+</section>
+<main></main>
+<footer>
+<p>OPEN means neither sign follows in this fragment. A denial (!) is a separate claim.
+Missing evidence never supplies a denial. An ill-typed question receives no verdict.</p>
+<p>Passage locators and grants reflect the local interpretation. Edition addresses are
+provided for reference. Python computes these results. Agda checks separately emitted
+contexts only.</p>
+</footer>
+<script type="application/json" id="atlas">@DATA@</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("atlas").textContent);
+const choice = document.getElementById("question");
+const types = document.getElementById("types");
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function disclosure(parent, title) {
+  const box = add(parent, "details");
+  add(box, "summary", title);
+  return box;
+}
+// Proof edges are the interpreter's selected premises. For an absent sign
+// follow each candidate rule in the acyclic ground graph instead.
+function trace(parent, doc, literal) {
+  const branch = add(parent, "div");
+  branch.className = "branch";
+  const proof = doc.proofs[literal];
+  add(branch, "code", literal);
+  if (proof) {
+    add(branch, "div", proof.kind + " · " + proof.origin);
+    for (const p of proof.premises) trace(branch, doc, p);
+    return;
+  }
+  const rules = data.rules[literal] || [];
+  if (!rules.length) add(branch, "div", "Missing · no grant or concluding rule");
+  for (const rule of rules) {
+    add(branch, "div", "Blocked · " + rule.name + " · " + rule.reason);
+    const missing = rule.premises.filter(p => !doc.proofs[p]);
+    add(branch, "small", "Missing premises · " + missing.join(", "));
+    for (const p of rule.premises) trace(branch, doc, p);
+  }
+}
+function panel(key, index) {
+  const card = add(document.querySelector("main"), "article");
+  const label = add(card, "label", index ? "Second document" : "First document");
+  const select = add(card, "select");
+  label.htmlFor = select.id = "doc" + index;
+  for (const [code, doc] of Object.entries(data.documents)) {
+    select.add(new Option(code + " · " + doc.title, code));
+  }
+  select.value = key;
+  const result = add(card, "div");
+  result.setAttribute("aria-live", "polite");
+  function update() {
+    const doc = data.documents[select.value];
+    const q = data.questions[choice.selectedIndex];
+    result.replaceChildren();
+    add(result, "h2", doc.title);
+    if (q.error) {
+      add(result, "strong", q.error + " · no verdict").className = "error";
+    } else {
+      add(result, "strong", doc.statuses[q.formula]);
+      for (const [sign, p] of [["Affirmation", q.formula], ["Denial", q.opposite]]) {
+        const proof = doc.proofs[p];
+        const box = disclosure(result, sign + " · " + (proof ? proof.kind : "No proof"));
+        trace(box, doc, p);
+      }
+    }
+    const source = disclosure(result, "Passages and direct grants (" +
+                              Object.keys(doc.grants).length + ")");
+    add(source, "p", doc.mapping);
+    add(source, "small", "Edition · " + doc.url);
+    for (const [literal, locator] of Object.entries(doc.grants)) {
+      const row = add(source, "div");
+      row.className = "branch";
+      add(row, "small", locator);
+      add(row, "code", literal);
+    }
+  }
+  select.addEventListener("change", update);
+  return update;
+}
+for (const q of data.questions) choice.add(new Option(q.label));
+choice.selectedIndex = 0;
+const panels = data.start.map(panel);
+function compare() {
+  const q = data.questions[choice.selectedIndex];
+  types.replaceChildren();
+  if (q.error) {
+    add(types, "strong", q.error).className = "error";
+    add(types, "div", q.message);
+  } else {
+    add(types, "code", q.formula);
+    if (!q.arguments.length) add(types, "small", "No arguments");
+    q.arguments.forEach((arg, i) => add(types, "div",
+      (i + 1) + ". " + arg.term + " (" + arg.actual + ") · requires " + arg.expected));
+  }
+  for (const update of panels) update();
+}
+choice.addEventListener("change", compare);
+compare();
+</script>
+</html>
+"""
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path, metavar="FILE")
+    args = parser.parse_args(argv)
+    args.output.write_text(render(), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
