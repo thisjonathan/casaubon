@@ -10,6 +10,52 @@ from casaubon.terms import Atom, SignedClaim, Term, parse_claim
 
 
 class TypedTermsTests(unittest.TestCase):
+    def test_close_requires_canonical_passion_premise(self):
+        local = {"sameperson(child,word)": "A", "suffered(child, human)": "B"}
+        query = "suffered(word,human)"
+        with self.assertRaisesRegex(SortError, r"Noncanonical.*suffered\(child,human\)"):
+            dialogue.close(local=local)
+
+        canonical = {dialogue.elaborate(p, {}): who for p, who in local.items()}
+        known = dialogue.close(local=canonical)
+        verdict = dialogue.status(known, query)
+        self.assertEqual(verdict, "supported")
+        self.assertTrue(known[query].origin.startswith("passion "))
+        self.assertEqual(known[query].premises[1].origin, "B")
+        self.assertIn("rule-passion", certify.sessions([
+            ((), tuple(canonical), query, verdict, "local passion")
+        ]))
+
+    def test_close_and_dialogue_spellings(self):
+        for surface, canonical in [
+            ("PERMITTED(veneration,icon)", "permitted(veneration,icon)"),
+            ("REPRESENTS(ICON,WORD)", "represents(icon,word)"),
+            ("fusion()", "fusion"),
+            (" !FUSION() ", "!fusion"),
+        ]:
+            with self.subTest(surface=surface):
+                with self.assertRaisesRegex(SortError, "Noncanonical") as error:
+                    dialogue.close(local={surface: "A"})
+                self.assertIn(repr(canonical), str(error.exception))
+                session = dialogue.Session()
+                session.turn("A + " + surface)
+                self.assertEqual(session.turn("A ? " + canonical)[0], "SUPPORTED  " + canonical)
+                self.assertEqual(session.samples[-1][1], (canonical,))
+                self.assertRaises(ValueError, certify._signed, surface)
+                self.assertIn(certify._signed(canonical), certify.sessions(session.samples))
+
+    def test_close_rejects_malformed_assumptions(self):
+        for key, diagnostic in [
+            ("suffered(icon,human)", "argument 1 needs Person.*Image"),
+            ("suffered(child,)", "argument 2 needs Nature.*unknown term"),
+            ("suffered(child)", "Missing argument 2"),
+            ("fusion(word)", "Unexpected argument 1"),
+            ("!!fusion", "Expected a predicate"),
+            (None, "string"),
+        ]:
+            with self.subTest(key=key), self.assertRaisesRegex(SortError, diagnostic):
+                dialogue.close(local={key: "A"})
+
     def test_extra_argument_identified(self):
         with self.assertRaisesRegex(SortError, "fusion expects .*argument 1.*word"):
             typed("!fusion(word)")

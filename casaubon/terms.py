@@ -86,3 +86,12 @@ def parse_claim(text: str) -> SignedClaim:
         except SortError as error:
             raise SortError(f"{head} argument {i} needs {expected}, got {name} (unknown term).") from error
     return SignedClaim(Atom(head, tuple(terms)), denied=bool(sign))
+
+
+def require_canonical(text: str) -> None:
+    """Check a literal used as a shared closure and certificate key."""
+    if not isinstance(text, str):
+        raise SortError(f"Expected a signed literal string, got {text!r}.")
+    canonical = str(parse_claim(text.lower()))
+    if text != canonical:
+        raise SortError(f"Noncanonical literal {text!r}. Use {canonical!r}.")

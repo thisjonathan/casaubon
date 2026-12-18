@@ -9,7 +9,7 @@ import re
 import sys
 
 from .registry import CASES
-from .terms import TERM_SORT, SortError, parse_claim
+from .terms import TERM_SORT, SortError, parse_claim, require_canonical
 from .corpus import SORTS, PREDS, DOCS, RULES, SEVEN
 
 
@@ -99,12 +99,17 @@ class Proof:
 
 
 def close(docs=(), local=None):
-    """Least set closed under the signed ground rules. Keep one proof per sign."""
+    """Compute signed ground closure, keeping one proof per sign.
+
+    Local keys must be canonical signed literals. Use elaborate(text, lexicon)
+    for dialogue input and pass the same canonical keys to certificates.
+    """
     known = {}
     for code in docs:
         for p, anchor in DOCS[code].claims.items():
             known.setdefault(p, Proof(p, code + " · " + anchor))
     for p, who in (local or {}).items():
+        require_canonical(p)
         known.setdefault(p, Proof(p, who))
     changed = True
     while changed:
