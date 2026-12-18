@@ -8,14 +8,14 @@ from .store import Conflict, encode, git, lock, parse, sha, utc
 
 DEFAULTS = {
     "jobs": 2,
-    "calls": 12,
     "wall_minutes": 480,
     "attempt_minutes": 30,
-    "max_tasks": 8,
     "max_depth": 2,
     "max_children": 2,
     "retries": 1,
 }
+PAIR_SECONDS = 30 * 60
+MAX_AUTO_PAIRS = 48
 INVESTIGATIONS = ("research", "experiment")
 ROLES = (*INVESTIGATIONS, "implement", "synthesize")
 
@@ -106,15 +106,32 @@ def validate_seeds(seeds, limits, authorized=False):
         done.update(new)
 
 
+def campaign_limits(d, seconds=None):
+    supplied = d.get("limits", {})
+    fields(supplied, (), (*DEFAULTS, "calls", "max_tasks"))
+    limits = {**DEFAULTS, **supplied}
+    require(all(type(n) is int and 0 < n <= 1000000 for n in limits.values()), "invalid limit")
+    seeds = d.get("seeds", [])
+    require(isinstance(seeds, list) and len(seeds) <= 1000000, "seed limit")
+
+    # Each investigation needs an author and a critic. Planning costs one separate call.
+    wall = limits["wall_minutes"] * 60
+    if seconds is not None:
+        wall = min(wall, seconds)
+    pairs = min(MAX_AUTO_PAIRS, max(len(seeds), (wall + PAIR_SECONDS - 1) // PAIR_SECONDS))
+    limits.setdefault("calls", 2 * pairs + int(not seeds))
+    # Keep room for the original eight tasks, including plans with several seeds.
+    limits.setdefault("max_tasks", max(8, len(seeds), min(MAX_AUTO_PAIRS, limits["calls"] // 2)))
+    return limits
+
+
 def validate(d):
     fields(d, ("id", "objective"), ("base", "limits", "autonomy", "seeds", "paths"))
     identifier(d["id"])
     string(d["objective"])
     base = string(d.get("base", "HEAD"), 256)
     require(not base.startswith("-") and "\n" not in base, "invalid base")
-    fields(d.get("limits", {}), (), DEFAULTS)
-    limits = {**DEFAULTS, **d.get("limits", {})}
-    require(all(type(n) is int and 0 < n <= 1000000 for n in limits.values()), "invalid limit")
+    limits = campaign_limits(d)
     mode = d.get("autonomy", "investigate")
     require(mode in ("investigate", "patch"), "invalid autonomy")
     if mode == "patch":

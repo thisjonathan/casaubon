@@ -208,8 +208,12 @@ def render(data, color=False):
         if ids:
             label = state.replace("_", " ").capitalize()
             lines.append(f"{label} ({len(ids)}) · " + monitor.fit(", ".join(ids), 96))
-    if reason in ("deadline", "call limit"):
-        lines.append("Campaign budget exhausted. Further work requires a new campaign.")
+    if reason == "call limit":
+        lines.append(
+            f"All {data['call_limit']} campaign calls used. Further work requires a new campaign."
+        )
+    elif reason == "deadline":
+        lines.append("Campaign deadline reached. Further work requires a new campaign.")
     elif reason != "drained":
         resume = f"./rmgr resume {cid} && " if data["paused"] else ""
         lines.append(f"After resolving the stop · {resume}./rmgr run {cid}")

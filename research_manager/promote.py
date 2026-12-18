@@ -100,15 +100,16 @@ def promote(s, args):
         "Report a blocker if the observation no longer holds.",
         "paths": ["tests"] if tests else args.path,
         "seeds": seeds,
-        "limits": {
-            "max_tasks": len(seeds),
-            "calls": args.calls if args.calls is not None else 2 * len(seeds),
-            "wall_minutes": args.wall_minutes,
-        },
+        "limits": {"wall_minutes": args.wall_minutes},
     }
+    if args.calls is not None:
+        definition["limits"]["calls"] = args.calls
+    if args.max_tasks is not None:
+        definition["limits"]["max_tasks"] = args.max_tasks
     limits = policy.validate(definition)
     if not args.dry_run:
         policy.add(s, definition, promotions=sources)
+        limits = parse(s.campaign(cid)["limits"])
     return {
         "campaign": cid,
         "dry_run": args.dry_run,
@@ -138,7 +139,8 @@ def render(plan):
     action = "Preview" if plan["dry_run"] else "Patch campaign"
     lines = [
         f"{action} · {plan['campaign']} · {plan['base'][:12]}",
-        f"{len(plan['sources'])} tasks · {limits['calls']} calls · {limits['wall_minutes']} minutes maximum",
+        f"{len(plan['sources'])} initial tasks · up to {limits['max_tasks']} tasks total",
+        f"Budget · {limits['calls']} calls · {limits['wall_minutes']} minutes maximum",
     ]
     tasks = {row["source"]: row["id"] for row in plan["tasks"]}
     for source in plan["sources"]:

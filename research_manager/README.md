@@ -77,7 +77,8 @@ The other pilots are [certificate coverage](examples/certificates.json) and
 [the fourth witness](examples/witness.json). All three are questions. Guidance for workers
 is in [guidance.md](guidance.md). The plan and desk never dispatch work.
 
-Definitions are strict JSON. See [wills](examples/wills.json) for every default limit.
+Definitions are strict JSON. See [wills](examples/wills.json) for an example with
+explicit limits, including a fixed budget of 12 calls.
 Only id and objective are mandatory. Base defaults to HEAD, autonomy to investigate,
 seed priority to 50, inputs and depends_on to empty lists. A seed needs a local key,
 question, role and nonempty acceptance list. Omit seeds for a single planner call.
@@ -87,6 +88,45 @@ Dependencies gate dispatch on the exact accepted revision. Withdrawing a premise
 Conflicting parent commits go to the inbox. Research and experiment follow-ups need a
 distinct normalized question, a reason and expected evidence. State a distinguishing
 hypothesis in the question. Review rejected suggestions with `show TASK --json`.
+
+### Set a goal or revise a campaign
+
+Write the broad goal in `objective`. Omit `seeds` to have the planner propose
+investigations. For example, save this as a new JSON file and import it with
+`./rmgr campaign add FILE`.
+
+```json
+{
+  "id": "wills-next",
+  "objective": "Can one speaker's private changes affect a second speaker who already has commitments? Try both directions and minimize any legal counterexample.",
+  "limits": {"wall_minutes": 1440}
+}
+```
+
+For product changes, start with [feature.json](examples/feature.json). Set
+`autonomy` to `patch`, list the permitted source and test files in `paths`, and
+give each `implement` seed a specific change and acceptance criteria. The planner
+cannot grant editing authority. A `regression-test` promotion restricts each
+worker to one test file. `--fast-n-loose` changes how patches land and grants
+no additional edit permissions.
+
+The manager saves the imported JSON in its database. To revise an existing
+campaign, save a copy, change its `id` and edit its goal. Review any existing
+`seeds`, `base`, `paths` and explicit budgets before importing. The saved
+definition excludes run-time adjustments. Use `plan` for the effective limits.
+
+```sh
+./rmgr campaign show wills > "$HOME/wills-next.json"
+# Edit the copy and set its id to wills-next.
+./rmgr campaign add "$HOME/wills-next.json"
+./rmgr plan wills-next --dry-run
+```
+
+Changing the file leaves the imported campaign and its history intact. For
+promotions, the database separately tracks evidence dependencies and each
+task's file permissions. Use `promote` again with a fresh ID to preserve those
+links. Reimporting a JSON copy alone gives all implementation seeds the
+campaign's full set of paths.
 
 ## How a search advances
 
@@ -148,12 +188,35 @@ bundle at 25 MiB excluding streams. It samples managed disk use with a 2 GiB cei
 excluding Git objects and stops dispatch below 25 MiB free. A fast writer can overshoot
 between samples. Use a local disk with headroom.
 
-For a **24-hour ceiling**, set `"wall_minutes": 1440` under `limits` in a fresh
-campaign definition before importing it. Set a separate call cap you are comfortable
-spending and check `max_tasks`, `max_depth` and `max_children` against the proposed
-work. The default wall limit is eight hours. `--until +24h` cannot extend it. Runs
-end early when work drains, awaits decisions or hits another limit. Keep the machine
-awake. An investigate campaign produces findings. To get patches during the run,
+### Automatic call budgets
+
+Omit `limits.calls` in a new definition or `--calls` on promotion to budget one
+author and critic pair per half hour, rounded up. The default covers at least
+one pair per initial task, up to 48 pairs. A campaign without seeds gets one
+additional planner call. The number of concurrent jobs does not change the budget.
+
+| Wall limit | Calls for a campaign with two seeds | Total task limit |
+| --- | ---: | ---: |
+| 2 hours | 8 | 8 |
+| 8 hours (default) | 32 | 16 |
+| 24 hours | 96 | 48 |
+
+The automatic task limit allows one task per pair, with room for at least eight
+tasks and all seeds. Beyond 48 pairs, set `max_tasks` explicitly for more follow-ups.
+The usual limits of two children per parent and two generations still apply.
+Only eligible proposals from accepted tasks can extend the queue.
+
+For a **24-hour ceiling**, use `"limits": {"wall_minutes": 1440}` in a fresh
+definition or `--wall-minutes 1440` on promotion. Check the limits with
+`./rmgr plan ID --dry-run`. On the first run, a shorter `--until` also reduces
+the automatic budget. An explicit `--max-calls` takes precedence over this
+calculation and cannot exceed the imported cap. Later runs keep the cumulative
+budget unless you lower it. Reimporting a campaign never refills it.
+
+**The entire budget can be spent quickly.** The manager does not pace calls.
+`--until +24h` cannot extend an eight-hour campaign. Runs end early when work
+drains, awaits decisions or hits another limit. Keep the machine awake.
+An investigate campaign produces findings. To get patches during the run,
 use explicit implement seeds and paths in a patch campaign. To choose which findings
 need durable tests afterwards, use [promotion](#promote-findings-to-patches).
 
@@ -307,8 +370,11 @@ Withdrawing the finding invalidates its dependents. Workers get the accepted evi
 limits and up to 64 KiB of hash-checked artifact excerpts as untrusted data. They
 recheck the observation on the new campaign's HEAD. Commit any baseline changes
 first. The original run keeps its budget, deadline, history and findings. Promotion
-defaults to two calls per task (author and critic), two jobs and eight hours. Use
-`--calls N` for retry headroom and `--wall-minutes 1440` for a 24-hour ceiling.
+uses the same [automatic budget](#automatic-call-budgets) as a new campaign.
+The preview shows initial tasks, total task capacity, calls and time. Use
+`--calls N` for a fixed call cap. To run only the promoted tasks, set
+`--max-tasks` to the number of initial tasks. Follow-up investigations have
+no permission to edit the checkout.
 
 Each regression task may add one dedicated file, such as `tests/test_rmgr_t009.py`.
 New standalone coverage must pass on both the original code and the candidate.

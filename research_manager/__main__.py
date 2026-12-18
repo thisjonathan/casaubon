@@ -24,7 +24,7 @@ from . import (
     views,
 )
 from .adapter import capabilities
-from .store import Conflict, Store, git, parse
+from .store import Conflict, Store, git, parse, sha
 
 
 def doctor(s):
@@ -124,7 +124,12 @@ def parser():
             )
             cmd.add_argument("--id", help="New patch campaign name")
             cmd.add_argument("--wall-minutes", type=int, default=policy.DEFAULTS["wall_minutes"])
-            cmd.add_argument("--calls", type=int, help="Default is two calls per promoted task")
+            cmd.add_argument(
+                "--calls",
+                type=int,
+                help="Override the automatic call budget (one pair per started half hour, up to 96 calls)",
+            )
+            cmd.add_argument("--max-tasks", type=int, help="Cap initial tasks and follow-ups combined")
             cmd.add_argument("--behavior")
             cmd.add_argument("--path", action="append")
             cmd.add_argument("--dry-run", action="store_true")
@@ -194,15 +199,22 @@ def parser():
                 help="Land each new critic-passed patch on this branch without local tests or confirmation",
             )
             cmd.add_argument("--worker", choices=["fake", "codex"])
-            cmd.add_argument("--max-calls", type=int)
+            cmd.add_argument("--max-calls", type=int, help="Tighten the cumulative campaign call cap")
             cmd.add_argument("--jobs", type=int)
-            cmd.add_argument("--until")
+            cmd.add_argument(
+                "--until",
+                help="Shorten the deadline (e.g. +2h) and size the automatic budget on first run",
+            )
             cmd.add_argument("--script", type=Path)
         if op == "retry":
             cmd.add_argument("--reason", required=True)
         if op == "campaign":
-            cmd.add_argument("add", choices=["add"])
-            cmd.add_argument("file", type=Path)
+            cmd.add_argument(
+                "action", choices=["add", "show"], help="Import a file or print the original JSON"
+            )
+            cmd.add_argument(
+                "target", metavar="FILE_OR_ID", help="Definition file for add, campaign ID for show"
+            )
         if op == "decide":
             cmd.add_argument("action", choices=["accept", "reject", "revise", "defer"])
             cmd.add_argument("--revision", required=True, type=int)
@@ -219,11 +231,17 @@ def execute(s, a):
     if a.op == "doctor":
         return doctor(s)
     if a.op == "campaign":
-        cid = policy.add(s, parse(a.file.read_bytes()))
+        if a.action == "show":
+            c = s.campaign(a.target)
+            if sha(c["definition"].encode()) != c["hash"]:
+                raise Conflict("damaged campaign definition")
+            return parse(c["definition"])
+        cid = policy.add(s, parse(Path(a.target).read_bytes()))
         c = s.campaign(cid)
         return {
             "campaign": cid,
             "base": c["base_oid"],
+            "limits": parse(c["limits"]),
             "uncommitted_excluded": bool(c["original_status"]),
         }
     if a.op == "plan":

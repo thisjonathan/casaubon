@@ -389,16 +389,22 @@ def configure(s, cid, args, now, fast=None):
     with s.write():
         c = s.campaign(cid)
         limits = parse(c["limits"])
+        end = c["deadline"] or now + 60 * limits["wall_minutes"]
+        if args.until:
+            m = re.fullmatch(r"\+([1-9][0-9]{0,6})([hms])", args.until)
+            policy.require(m, "use +8h, +30m or +10s")
+            seconds = int(m[1]) * {"h": 3600, "m": 60, "s": 1}[m[2]]
+            end = min(end, now + seconds)
+            if c["started"] is None and args.max_calls is None:
+                # Size automatic limits once. A restart never replenishes the budget.
+                initial = policy.campaign_limits(parse(c["definition"]), seconds)
+                for name in ("calls", "max_tasks"):
+                    limits[name] = min(limits[name], initial[name])
         for name, value in (("calls", args.max_calls), ("jobs", args.jobs)):
             if value is not None:
                 policy.require(value > 0, "positive limit required")
                 limits[name] = min(limits[name], value)
         policy.require(limits["calls"] >= c["calls_reserved"], "already spent more calls")
-        end = c["deadline"] or now + 60 * limits["wall_minutes"]
-        if args.until:
-            m = re.fullmatch(r"\+([1-9][0-9]{0,6})([hms])", args.until)
-            policy.require(m, "use +8h, +30m or +10s")
-            end = min(end, now + int(m[1]) * {"h": 3600, "m": 60, "s": 1}[m[2]])
         if not s.rows("SELECT id FROM tasks WHERE campaign=?", cid):
             policy.insert(
                 s,

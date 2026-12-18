@@ -50,7 +50,7 @@ else:
             else: p.write_text(text)
         if info.get("commit"):
             subprocess.run(['git','commit','--allow-empty','-qm','unexpected'],check=True)
-        result=info["result"]
+        result=info.get("result_by_question",{}).get(context["question"],info["result"])
     Path(sys.argv[sys.argv.index('--output-last-message')+1]).write_text(json.dumps(result))
     print('{"type":"unknown"}')
     print(info.get('event','{"type":"turn.completed","usage":{"total_tokens":5}}'))

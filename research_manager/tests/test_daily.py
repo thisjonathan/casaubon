@@ -88,9 +88,10 @@ class Daily(Repo):
         self.assertEqual(parse(self.cli("clean", "--dry-run")), [])
 
     def test_pilots(self):
-        for name in ("wills", "certificates", "witness"):
-            self.cli("campaign", "add", str(PACKAGE / "examples" / (name + ".json")))
-            self.assertIn("missing_inputs", self.cli("plan", name, "--dry-run"))
+        for name in ("wills", "certificates", "witness", "feature"):
+            path = PACKAGE / "examples" / (name + ".json")
+            added = parse(self.cli("campaign", "add", str(path)))
+            self.assertIn("missing_inputs", self.cli("plan", added["campaign"], "--dry-run"))
 
     def editor(self, program, code=0, confirm="yes"):
         script = self.tmp / "editor with spaces"

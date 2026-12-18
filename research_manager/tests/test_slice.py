@@ -4,6 +4,22 @@ from research_manager.store import parse
 
 
 class Slice(Repo):
+    def test_campaign_show_returns_original_definition(self):
+        self.add()
+        self.cli("run", "demo", "--max-calls", "1")
+        before = self.db("SELECT * FROM campaigns")
+        definition = parse(self.cli("campaign", "show", "demo"))
+        self.assertEqual(definition, self.demo)
+        self.assertEqual(self.db("SELECT * FROM campaigns"), before)
+        definition["objective"] = "Try a different goal."
+        self.add(definition, code=3)
+        definition["id"] = "next"
+        self.add(definition)
+        self.assertEqual(parse(self.cli("campaign", "show", "next")), definition)
+        self.cli("campaign", "show", "missing", code=3)
+        self.db("UPDATE campaigns SET definition='{}' WHERE id='next'")
+        self.cli("campaign", "show", "next", code=3)
+
     def test_demo(self):
         self.assertEqual(str(self.state), self.cli("init"))
         self.add()

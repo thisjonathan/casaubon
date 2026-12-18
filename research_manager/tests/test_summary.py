@@ -54,6 +54,7 @@ class Summary(Repo):
         self.assertEqual(data["tasks"][0]["state"], "awaiting_critic")
         text = self.cli("summary", "demo")
         self.assertIn("call limit", text)
+        self.assertIn("All 2 campaign calls used", text)
         self.assertIn("Awaiting critic (1) · T001", text)
         self.assertNotIn("./rmgr run demo", text)
         self.assertNotIn("Resume with", self.cli("report", "demo"))

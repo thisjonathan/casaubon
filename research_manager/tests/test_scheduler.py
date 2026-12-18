@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 from fixture import Repo
 
+from research_manager import policy
 from research_manager.fake import negative
 from research_manager.store import PACKAGE, parse
 
@@ -109,6 +110,50 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)"""
         self.assertIn("depth limit", reasons)
         self.assertIn("fan-out limit", reasons)
 
+    def test_time_based_call_defaults(self):
+        for minutes, calls in [(1, 2), (30, 2), (31, 4), (120, 8), (480, 32), (1440, 96), (2880, 96)]:
+            with self.subTest(minutes=minutes):
+                d = dict(self.demo, limits={"wall_minutes": minutes})
+                self.assertEqual(policy.validate(d)["calls"], calls)
+                self.assertEqual(policy.validate(dict(d, seeds=[]))["calls"], calls + 1)
+        a = self.demo["seeds"][0]
+        short = dict(
+            self.demo, seeds=[a, dict(a, key="b", question="Second?")], limits={"wall_minutes": 1}
+        )
+        self.assertEqual(policy.validate(short)["calls"], 4)
+        self.assertEqual(policy.validate(dict(short, limits={"calls": 1}))["calls"], 1)
+        self.assertRaises(ValueError, policy.validate, dict(short, limits={"max_tasks": 1}))
+        self.assertRaises(ValueError, policy.validate, dict(short, limits={"wall_minutes": True}))
+        self.assertRaises(ValueError, policy.validate, dict(short, seeds=None))
+
+    def test_first_run_sizes_once_and_reimport_keeps_spend(self):
+        self.assertEqual(parse(self.add())["limits"]["calls"], 32)
+        run = parse(self.cli("run", "demo", "--until", "+2h", "--json"))
+        self.assertEqual(run["call_limit"], 8)
+        self.assertEqual(run["campaign_calls"], 1)
+        self.assertEqual(parse(self.add())["limits"]["calls"], 8)
+        for until in ("+24h", "+30m"):
+            resumed = parse(self.cli("run", "demo", "--until", until, "--json"))
+            self.assertEqual(resumed["call_limit"], 8)
+            self.assertEqual(resumed["campaign_calls"], 1)
+
+    def test_explicit_limits_and_shorter_imported_wall(self):
+        self.add(dict(self.demo, limits={"wall_minutes": 30}))
+        run = parse(self.cli("run", "demo", "--until", "+24h", "--json"))
+        self.assertEqual(run["call_limit"], 2)
+        self.add(dict(self.demo, id="fixed", limits={"calls": 111, "max_tasks": 3}))
+        run = parse(self.cli("run", "fixed", "--until", "+1800s", "--json"))
+        self.assertEqual(run["call_limit"], 111)
+        run = parse(self.cli("run", "fixed", "--max-calls", "4", "--json"))
+        self.assertEqual(run["call_limit"], 4)
+
+    def test_first_run_call_override_cannot_raise_the_imported_cap(self):
+        for cap, expected in [(12, 12), (100, 32)]:
+            cid = f"test{cap}"
+            self.add(dict(self.demo, id=cid))
+            run = parse(self.cli("run", cid, "--until", "+2h", "--max-calls", str(cap), "--json"))
+            self.assertEqual(run["call_limit"], expected)
+
     def test_pause_and_budget(self):
         self.add()
         self.cli("pause", "demo")
@@ -125,7 +170,9 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)"""
 
     def test_deadline(self):
         self.add()
-        self.cli("run", "demo", "--until", "+1s", *self.script({"work": {"delay": 30}}))
+        text = self.cli("run", "demo", "--until", "+1s", *self.script({"work": {"delay": 30}}))
+        self.assertIn("Campaign deadline reached", text)
+        self.assertIn("campaign 1/2", text)
         self.assertEqual(self.show()["reason"], "deadline")
         self.assertIn("deadline", self.cli("run", "demo"))
 

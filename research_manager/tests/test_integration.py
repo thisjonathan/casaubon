@@ -62,7 +62,7 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
         if not code:
             return parse(output)
 
-    def pair(self, second=TEST):
+    def promote_pair(self, second=TEST):
         seed = self.demo["seeds"][0]
         self.add(
             dict(
@@ -92,10 +92,15 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
         created = parse(self.cli(*command))
         self.assertEqual(parse(self.cli(*command)), created)
         self.assertEqual(created["limits"]["wall_minutes"], 1440)
-        self.assertEqual(created["limits"]["calls"], 4)
+        self.assertEqual(created["limits"], plan["limits"])
+        self.assertEqual(created["limits"]["calls"], 96)
+        self.assertEqual(created["limits"]["max_tasks"], 48)
         self.assertEqual(self.show()["budget"]["remaining"], 0)
         self.assertEqual(len(self.db("SELECT * FROM attempts")), 4)
-        files = {"tests/test_rmgr_t001.py": TEST, "tests/test_rmgr_t002.py": second}
+        return {"tests/test_rmgr_t001.py": TEST, "tests/test_rmgr_t002.py": second}
+
+    def pair(self, second=TEST):
+        files = self.promote_pair(second)
         Path(self.env["FAKE"]).write_text(encode({"result": negative(), "by_path": files}))
         self.cli("run", "night", "--worker", "codex")
         for index, tid in enumerate(("T003", "T004")):
@@ -108,6 +113,49 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
             self.assertEqual(prior["task"], t["seed"])
             self.assertEqual(prior["evidence"]["accepted_claims"], negative()["claims"])
         return ("--campaign", "night")
+
+    def test_overnight_promotion_runs_followups_past_four_calls(self):
+        files = self.promote_pair()
+        proposal = {
+            "role": "experiment",
+            "question": "Count the words on the pinned tree?",
+            "accept": ["Report the count"],
+            "why": "Check a different property",
+        }
+        # As in unfettered, both critics and the second author proposed experiments.
+        second = self.show("T004")["question"]
+        author = dict(negative(), followups=[dict(proposal, question="Count characters?")])
+        reply = {
+            "result": negative(),
+            "result_by_question": {second: author},
+            "critic": {"followups": [proposal]},
+            "by_path": files,
+        }
+        Path(self.env["FAKE"]).write_text(encode(reply))
+        run = parse(
+            self.cli("run", "night", "--worker", "codex", "--fast-n-loose", "--until", "+24h", "--json")
+        )
+        self.assertEqual(set(run["integrated"]), {"T003", "T004"})
+        self.assertEqual(run["stop_reason"], "drained")
+        self.assertEqual(run["calls"], 10)
+        self.assertEqual(run["call_limit"], 96)
+        children = self.db(
+            "SELECT parent, state, scope FROM tasks WHERE role='experiment' ORDER BY parent"
+        )
+        self.assertEqual([t["parent"] for t in children], ["T003", "T004", "T004"])
+        for child in children:
+            self.assertEqual(child["state"], "accepted")
+            self.assertEqual(parse(child["scope"]), [])
+
+    def test_explicit_promotion_limits(self):
+        self.add()
+        self.cli("run", "demo", *self.script({"work": {"kind": "negative"}}))
+        command = ("promote", "T001", "--as", "regression-test", "--calls", "9", "--max-tasks", "1")
+        self.cli(*command)
+        self.cli("run", "promote-T001", "--until", "+30m")
+        limits = parse(self.cli(*command, "--json"))["limits"]
+        self.assertEqual(limits["calls"], 9)
+        self.assertEqual(limits["max_tasks"], 1)
 
     def test_campaign_to_one_verified_commit(self):
         args = self.pair()
