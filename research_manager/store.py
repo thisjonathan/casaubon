@@ -163,7 +163,7 @@ class Store:
             raise
 
     def event(self, cid, kind, tid=None, aid=None, **info):
-        self.sql(
+        return self.sql(
             "INSERT INTO events(campaign,task,attempt,kind,utc,payload) VALUES(?,?,?,?,?,?)",
             cid,
             tid,
@@ -171,7 +171,7 @@ class Store:
             kind,
             utc(),
             encode(info),
-        )
+        ).lastrowid
 
     def transition(self, tid, state, reason=None, aid=None):
         self.sql("UPDATE tasks SET state=?, reason=? WHERE id=?", state, reason, tid)

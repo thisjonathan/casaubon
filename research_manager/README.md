@@ -86,6 +86,37 @@ Conflicting parent commits go to the inbox. Research and experiment follow-ups n
 distinct normalized question, a reason and expected evidence. State a distinguishing
 hypothesis in the question. Review rejected suggestions with `show TASK --json`.
 
+## How a search advances
+
+The critic always records the strongest plausible objection. That commentary and
+`qualifications` describe the limits of a finding. For example, a change to global
+turn numbers can qualify a finding about solo verdicts without contradicting it.
+An untested sequence **inside** the declared search goes in `unresolved` and blocks
+acceptance even on a pass. A `challenge` or `inconclusive` verdict also needs review.
+Use `refuted` for a counterexample to the finding within its scope. This differs from
+an author refuting a hypothesis, which can itself be a reproducible finding.
+
+Automatic acceptance requires a research or experiment task, a pass, independent
+reproduction over the stated scope, observations covering the criteria, and no
+unresolved issues, pending or failed checks, edits or authority requests. The critic
+must report `reproduction_status` as `reproduced` and `criteria_basis` as `computation`.
+A bounded negative needs a domain, enumeration strategy and stopping condition.
+For these searches on an unchanged tree, reading a source file does not trigger
+the change verification profiles previewed by `plan`. Only the computational claims
+are accepted. Other claims remain visible as context in the packet. Criteria that
+depend on interpreting a source or accepting a proof require human judgment.
+
+After acceptance the running scheduler considers author proposals first, then critic
+proposals. Either can supply a follow-up even if the other supplied none. Research
+and experiment children use the usual duplicate, budget, depth and fan-out checks.
+They inherit the accepted evidence and its limitations at the exact parent revision.
+With no proposals the manager creates no extra work.
+
+Existing packets retain their decisions and evidence. Earlier critics could put both
+limitations and blocking issues in `unresolved`. The manager does not guess which
+they meant from free text. For scripted runs with custom critic responses, use the
+[current critic schema](schemas/critic.json) and [worker guidance](guidance.md).
+
 ## Weekend operation and cost
 
 For an offline rehearsal use `./rmgr run demo` after importing [demo.json](examples/demo.json).
@@ -96,6 +127,7 @@ For a real weekend run, first review the isolation requirements below. These com
 ./rmgr run wills --worker codex --jobs 2 --max-calls 12 --until +8h
 ./rmgr status
 ./rmgr inbox
+./rmgr monitor wills
 ./rmgr log wills --follow
 ./rmgr pause wills
 ./rmgr resume wills
@@ -121,7 +153,56 @@ back off. Authentication, quota and repeated transport failures pause dispatch. 
 `./rmgr cancel T001` stops an active group or withdraws a premise. Accepted evidence
 and old revisions stay in history. Exit codes are 0 for normal stops, 2 for invalid input,
 3 for prerequisites or conflicts and 1 for internal failures. Times are stored in UTC.
-Queries also support `--json`. The log streams one JSON object per line.
+Queries also support `--json`.
+
+### End of a run
+
+When the runner stops, it prints the elapsed time, stop reason, calls by purpose,
+retries, new findings with critic verdicts, follow-ups and remaining work. A live
+text log also shows the summary when it receives a new stop. To revisit the most
+recent completed run without dispatching anything, use the following commands.
+
+```sh
+./rmgr summary wills
+./rmgr summary wills --json
+```
+
+Each summary covers one invocation of `run`. The call budget is cumulative.
+Outstanding tasks reflect the queue at that stop, even after later decisions.
+The text view previews up to six findings and five tasks needing attention.
+`run --json` and `summary --json` return the structured summary with all tasks.
+Use `./rmgr report wills` for the campaign's current review packets.
+
+### Monitor work across terminals
+
+Open a second terminal in the checkout. These commands only observe work. Replace
+`wills` with your campaign ID. Press Ctrl+C to close a viewer without stopping the runner.
+
+| Command | What you see |
+| --- | --- |
+| `./rmgr monitor wills` | Active roles, elapsed time, deadlines, calls, review commands, pending work and recent activity. Refreshes every two seconds. The tmux dashboard uses the same view. |
+| `./rmgr monitor wills --once` | One snapshot. Redirection and `--json` also select one snapshot. |
+| `./rmgr log --all --follow` | Manager history across this repository's campaigns in event order, followed by new events and supervisor heartbeats every 30 seconds. |
+| `./rmgr log --all --workers --follow` | Adds short previews of worker commands, exit codes, file activity, messages and errors. |
+| `./rmgr log --all --full --follow` | Adds unabridged manager payloads and captured worker stdout and stderr, labeled by task and attempt. |
+| `./rmgr log --all --json` | Recorded manager events only, one JSON object per line. Add `--follow` to keep reading. |
+
+Replace `--all` with a campaign or task ID to narrow a log. Omit `--follow` for history
+through the current snapshot. Terminal colors mark active work in cyan, critics in
+magenta, acceptance in green, attention in yellow and failures in red. Use `--no-color`
+or set `NO_COLOR` to disable color. Pipes and files always receive plain output.
+
+Workers and critics share the job slots. Waiting critiques take priority, and calls
+can be held for reviews even when a slot is free. The heartbeat tracks the supervisor.
+The output counter tracks the worker's stdout separately. Silence alone cannot establish
+that a worker is stuck. Workers launched before this update may only publish output on exit.
+
+**Treat detailed logs as private.** The manager publishes complete lines from the
+captured CLI streams about once a second, subject to stream limits and filtering of
+known environment secrets. Commands, messages and output can still contain sensitive
+data. Streams are separate, so replay groups worker output by attempt before its
+receipt. The full view shows captured records, including raw JSON lines. It does
+not read prompts, environment variables or unreported model activity.
 
 ### Trust boundary
 

@@ -1,0 +1,194 @@
+"""Reconstruct a finished invocation from durable events and revision-bound packets."""
+
+import shutil
+import textwrap
+from collections import Counter
+from datetime import datetime
+
+from . import monitor
+from .store import Conflict, parse
+
+
+def build(s, cid, stop_seq=None):
+    campaign = s.campaign(cid)
+    stops = s.rows(
+        """SELECT seq,utc,payload FROM events WHERE campaign=? AND kind='stopped'
+           AND (? IS NULL OR seq=?) ORDER BY seq DESC LIMIT 1""",
+        cid,
+        stop_seq,
+        stop_seq,
+    )
+    if not stops:
+        raise Conflict(f"No completed run for {cid}. View current activity with ./rmgr monitor {cid}")
+    stop = stops[0]
+    start = s.one(
+        """SELECT seq,utc,payload FROM events WHERE campaign=? AND kind='run' AND seq<?
+           ORDER BY seq DESC LIMIT 1""",
+        cid,
+        stop["seq"],
+    )
+    elapsed = datetime.fromisoformat(stop["utc"]) - datetime.fromisoformat(start["utc"])
+    control = s.rows(
+        """SELECT kind FROM events WHERE campaign=? AND seq<? AND kind IN ('paused','resumed')
+           ORDER BY seq DESC LIMIT 1""",
+        cid,
+        stop["seq"],
+    )
+    calls = Counter()
+    spent = retries = 0
+    tasks = {}
+    children = []
+    declined = Counter()
+    # The latest task rows may have changed since this stop. Replay transitions,
+    # including earlier runs for outstanding work and cumulative reservations.
+    for row in s.sql(
+        """SELECT e.seq,e.task,e.kind,e.payload,a.purpose,a.ordinal,t.role
+           FROM events e JOIN tasks t ON t.id=e.task LEFT JOIN attempts a ON a.id=e.attempt
+           WHERE e.campaign=? AND e.seq<=? ORDER BY e.seq""",
+        cid,
+        stop["seq"],
+    ):
+        tid, kind = row["task"], row["kind"]
+        current = row["seq"] > start["seq"]
+        if kind in ("running", "critiquing") and row["purpose"]:
+            spent += 1
+            if current:
+                calls[row["purpose"]] += 1
+                retries += row["ordinal"] > 1
+        if kind == "suggestion" and current:
+            proposal = parse(row["payload"])
+            if proposal["child"]:
+                children.append(proposal["child"])
+            else:
+                declined[proposal["reason"]] += 1
+        if kind in (
+            "queued",
+            "ready",
+            "awaiting_critic",
+            "accepted",
+            "inbox",
+            "failed",
+            "rejected",
+            "cancelled",
+            "invalidated",
+        ):
+            if tid in tasks and tasks[tid]["state"] == "stale":
+                continue
+            payload = parse(row["payload"])
+            tasks[tid] = {
+                "id": tid,
+                "role": row["role"],
+                "state": "stale" if kind == "invalidated" else kind,
+                "revision": payload.get("revision", 1),
+                "reason": payload.get("reason"),
+                "this_run": current,
+            }
+
+    for task in tasks.values():
+        if not task["this_run"] or task["state"] != "accepted" or task["role"] == "planner":
+            continue
+        packet = s.one(
+            "SELECT body FROM packets WHERE task=? AND revision=?", task["id"], task["revision"]
+        )
+        evidence = parse(packet["body"])["evidence"]
+        author = evidence["author"]["result"]
+        critic = (evidence.get("critic") or {}).get("result", {})
+        task.update(
+            outcome=author["outcome"],
+            finding=author["summary"],
+            critic=critic.get("verdict"),
+            accepted_kind=evidence.get("accepted_kind"),
+        )
+
+    return {
+        "campaign": cid,
+        "worker": parse(campaign["adapter"])["worker"],
+        "paused": bool(control and control[0]["kind"] == "paused"),
+        "started": start["utc"],
+        "stopped": stop["utc"],
+        "stop_reason": parse(stop["payload"])["reason"],
+        "elapsed_seconds": max(0, int(elapsed.total_seconds())),
+        "calls": sum(calls.values()),
+        "by_purpose": dict(calls),
+        "retries": retries,
+        "campaign_calls": spent,
+        "call_limit": parse(start["payload"])["limits"]["calls"],
+        "followups": children,
+        "declined": dict(declined),
+        "tasks": list(tasks.values()),
+    }
+
+
+def render(data, color=False):
+    cid = data["campaign"]
+    reason = data["stop_reason"]
+    breakdown = " · ".join(f"{kind} {n}" for kind, n in sorted(data["by_purpose"].items()))
+    if data["retries"]:
+        breakdown += f" · retries {data['retries']}"
+    elapsed = monitor.duration(data["elapsed_seconds"])
+    lines = [
+        monitor.paint(
+            f"Run summary · {cid} / {data['worker']} · {elapsed} elapsed · {reason}",
+            "accepted" if reason == "drained" else "stopped",
+            color,
+        ),
+        f"Calls this run {data['calls']}"
+        + (f" ({breakdown})" if breakdown else "")
+        + f" · campaign {data['campaign_calls']}/{data['call_limit']}",
+    ]
+    tasks = data["tasks"]
+    findings = [t for t in tasks if "finding" in t]
+    counts = Counter(t["state"] for t in tasks)
+    lines.append(
+        f"New findings accepted {len(findings)} · {counts['inbox']} in inbox · {counts['failed']} failed"
+    )
+    if data["followups"] or data["declined"]:
+        skipped = " · ".join(f"{n} declined ({why})" for why, n in data["declined"].items())
+        lines.append(
+            f"Follow-ups · {len(data['followups'])} admitted" + (f" · {skipped}" if skipped else "")
+        )
+
+    attention = [t for t in tasks if t["state"] in ("inbox", "failed")]
+    for t in attention[:5]:
+        action = "review" if t["state"] == "inbox" else "show"
+        lines.append(
+            monitor.paint(
+                f"./rmgr {action} {t['id']} · {monitor.fit(t['reason'] or t['state'], 120)}",
+                t["state"],
+                color,
+            )
+        )
+    if len(attention) > 5:
+        lines.append(f"+ {len(attention) - 5} more needing attention")
+
+    width = max(40, min(100, shutil.get_terminal_size((100, 24)).columns - 1))
+    for t in findings[:6]:
+        label = f"{t['id']} · {t['outcome'].replace('_', ' ')}"
+        if t["critic"]:
+            label += f" · critic {t['critic']}"
+        if t["accepted_kind"]:
+            label += f" · {t['accepted_kind']} only"
+        lines.extend(
+            [
+                "",
+                monitor.paint(label, "accepted", color),
+                textwrap.fill(
+                    monitor.fit(t["finding"], 320), width, initial_indent="  ", subsequent_indent="  "
+                ),
+            ]
+        )
+    if len(findings) > 6:
+        lines.append(f"+ {len(findings) - 6} more accepted findings")
+    lines.append("")
+    for state in ("awaiting_critic", "ready", "queued", "stale", "cancelled", "rejected"):
+        ids = [t["id"] for t in tasks if t["state"] == state]
+        if ids:
+            label = state.replace("_", " ").capitalize()
+            lines.append(f"{label} ({len(ids)}) · " + monitor.fit(", ".join(ids), 96))
+    if reason in ("deadline", "call limit"):
+        lines.append("Campaign budget exhausted. Further work requires a new campaign.")
+    elif reason != "drained":
+        resume = f"./rmgr resume {cid} && " if data["paused"] else ""
+        lines.append(f"After resolving the stop · {resume}./rmgr run {cid}")
+    lines.append(f"Revisit · ./rmgr summary {cid}    Full report · ./rmgr report {cid}")
+    return "\n".join(lines)

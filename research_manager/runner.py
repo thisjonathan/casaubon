@@ -395,9 +395,5 @@ def run(s, args):
             if not active(s):
                 with s.write():
                     s.sql("UPDATE campaigns SET stop_reason=? WHERE id=?", reason, cid)
-                    s.event(cid, "stopped", reason=reason)
-                start = f"./rmgr run {cid}"
-                if c["status"] == "paused":
-                    start = f"./rmgr resume {cid} && " + start
-                return f"{reason}. Resume with {start}"
+                    return s.event(cid, "stopped", reason=reason)
             time.sleep(0.08)

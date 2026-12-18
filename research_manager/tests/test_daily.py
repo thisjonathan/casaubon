@@ -4,14 +4,44 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from fixture import Repo
 
+from research_manager import terminal
 from research_manager.store import PACKAGE, parse
 
 
 class Daily(Repo):
+    def test_follow_displays_live_progress_without_changing_events(self):
+        self.add()
+        self.cli("run", "demo")
+        self.db(
+            """UPDATE attempts SET state='running', heartbeat=98,
+               created='1970-01-01T00:01:00.000+00:00'"""
+        )
+        before = self.db("SELECT * FROM events")
+        store = SimpleNamespace(rows=self.db, state=self.state)
+
+        def follow(as_json):
+            with patch.object(terminal, "time") as timer, redirect_stdout(StringIO()) as output:
+                timer.time.return_value = 100
+                timer.monotonic.side_effect = lambda: timer.sleep.call_count * 15
+                timer.sleep.side_effect = [None, None, KeyboardInterrupt]
+                with self.assertRaises(KeyboardInterrupt):
+                    terminal.log(store, "demo", True, as_json)
+            return output.getvalue().splitlines()
+
+        line = "T001 work · 40s elapsed · supervisor heartbeat 2s ago"
+        self.assertEqual(follow(False).count(line), 2)
+        self.assertEqual([parse(row)["seq"] for row in follow(True)], [r["seq"] for r in before])
+        self.assertEqual(self.db("SELECT * FROM events"), before)
+        self.assertNotIn("heartbeat", self.cli("log", "T001"))
+
     def test_desk_optional(self):
         self.add()
         self.env["PATH"] = str(Path(shutil.which("git")).parent)

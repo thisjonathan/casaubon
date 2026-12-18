@@ -16,7 +16,8 @@ DEFAULTS = {
     "max_children": 2,
     "retries": 1,
 }
-ROLES = ("research", "experiment", "implement", "synthesize")
+INVESTIGATIONS = ("research", "experiment")
+ROLES = (*INVESTIGATIONS, "implement", "synthesize")
 
 
 def require(test, message):
@@ -265,7 +266,7 @@ def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=Non
         else:
             s.transition(tid, {"accept": "accepted", "reject": "rejected"}[action], note)
             if action == "accept":
-                work = parse(t["packet"])["evidence"].get("author", {})
+                evidence = parse(t["packet"])["evidence"]
                 if paths:
                     admit(
                         s,
@@ -277,8 +278,7 @@ def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=Non
                         },
                         paths,
                     )
-                if work:
-                    suggestions(s, s.task(tid), work["id"], work["result"]["followups"])
+                suggestions(s, s.task(tid), evidence)
             else:
                 for row in s.rows("SELECT task FROM dependencies WHERE prerequisite=?", tid):
                     child = s.task(row["task"])
@@ -297,7 +297,7 @@ def admit(s, t, proposal, paths=()):
     limits = parse(c["limits"])
     require(t["state"] == "accepted" and not t["stale"], "unaccepted premise")
     require(
-        proposal["role"] in ("research", "experiment") or (proposal["role"] == "implement" and paths),
+        proposal["role"] in INVESTIGATIONS or (proposal["role"] == "implement" and paths),
         "requires authority",
     )
     require(c["calls_reserved"] < limits["calls"], "call limit")
@@ -323,15 +323,59 @@ def admit(s, t, proposal, paths=()):
     return child
 
 
-def suggestions(s, t, aid, items):
-    for proposal in items:
-        try:
-            child = admit(s, t, proposal)
-            why = "admitted"
-        except ValueError as exc:
-            child, why = None, str(exc)
-        s.sql("INSERT INTO suggestions VALUES(?,?,?,?)", aid, encode(proposal), why, child)
-        s.event(t["campaign"], "suggestion", t["id"], aid, child=child, reason=why)
+def suggestions(s, t, evidence):
+    for source in ("author", "critic"):
+        receipt = evidence.get(source)
+        if not receipt:
+            continue
+        for proposal in receipt["result"].get("followups", []):
+            try:
+                child = admit(s, t, proposal)
+                why = "admitted"
+            except ValueError as exc:
+                child, why = None, str(exc)
+            aid = receipt["id"]
+            s.sql("INSERT INTO suggestions VALUES(?,?,?,?)", aid, encode(proposal), why, child)
+            s.event(t["campaign"], "suggestion", t["id"], aid, child=child, reason=why)
+
+
+def unchanged_investigation(t, work):
+    return t.get("role") in INVESTIGATIONS and not (
+        work.get("changed") or work.get("candidate_oid") or t.get("candidate_oid")
+    )
+
+
+def bounded_computation(result):
+    """Only the finite computation can be a premise, even in a mixed report."""
+    return result.get("outcome") == "bounded_negative" and any(
+        claim["kind"] == "computation" for claim in result["claims"]
+    )
+
+
+def review_reason(t, work, assessment):
+    """Return the blocking reason, or None for a verified computational result."""
+    r = work["result"]
+    if assessment["verdict"] == "refuted":
+        return "critic refutation"
+    if assessment["verdict"] == "challenge" or assessment["unresolved"]:
+        return "unresolved critic objections"
+    if assessment["verdict"] != "pass":
+        return "inconclusive critique"
+    if assessment.get("reproduction_status") != "reproduced":
+        return "independent reproduction required"
+    if any(v["status"] != "pass" for v in work.get("checks", {}).values()):
+        return "verification required"
+    if not unchanged_investigation(t, work) or assessment.get("criteria_basis") != "computation":
+        return "human assessment required"
+    if not r["claims"] or not r["reproduction"]:
+        return "insufficient evidence"
+    if not bounded_computation(r) and any(x["kind"] != "computation" for x in r["claims"]):
+        return "human assessment required"
+    if len(assessment["observed"]) < len(parse(t["acceptance"])):
+        return "criterion coverage requires review"
+    if any(p["role"] not in INVESTIGATIONS for p in r["followups"]):
+        return "request for authority"
+    return None
 
 
 def evaluate(s, t, aid, work, critic=None):
@@ -343,25 +387,12 @@ def evaluate(s, t, aid, work, critic=None):
     elif not critic:
         s.transition(t["id"], "awaiting_critic", aid=aid)
         return
-    elif critic["result"]["verdict"] != "pass" or critic["result"]["unresolved"]:
-        reason = "critic objections"
-    elif any(v["status"] != "pass" for v in work.get("checks", {}).values()):
-        reason = "verification required"
-    elif t["role"] not in ("research", "experiment") or any(
-        x["kind"] != "computation" for x in r["claims"]
-    ):
-        reason = "human assessment required"
-    elif not r["claims"] or not r["reproduction"]:
-        reason = "insufficient evidence"
-    elif work.get("worker") == "codex" and len(critic["result"]["observed"]) < len(
-        parse(t["acceptance"])
-    ):
-        reason = "criterion coverage requires review"
-    elif any(p["role"] not in ("research", "experiment") for p in r["followups"]):
-        reason = "request for authority"
     else:
-        auto = True
-        reason = "local to stated scope"
+        reason = review_reason(t, work, critic["result"])
+        if reason is None:
+            auto = True
+            data["accepted_kind"] = "computation"
+            reason = "computation only, local to stated scope"
     if critic and any(x["kind"] == "interpretation" for x in r["claims"]):
         data["comparison"] = {
             "author": r["claims"],
@@ -370,7 +401,7 @@ def evaluate(s, t, aid, work, critic=None):
         }
     packet(s, t, data, reason, aid, "accepted" if auto else "inbox")
     if auto:
-        suggestions(s, s.task(t["id"]), work["id"], r["followups"])
+        suggestions(s, s.task(t["id"]), data)
 
 
 def invalidate(s, tid):

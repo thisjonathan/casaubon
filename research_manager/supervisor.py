@@ -1,5 +1,6 @@
 """One launch per fenced nonce. Receipt publication survives scheduler death."""
 
+import contextlib
 import os
 import shutil
 import sys
@@ -9,6 +10,25 @@ from pathlib import Path
 from . import adapter as codex
 from . import evidence, process, protocol
 from .store import PACKAGE, Conflict, Store, atomic, encode, git, lock, parse, sha
+
+
+def premise(packet):
+    """Pass on only the accepted part of an automatically scoped packet."""
+    data = packet["evidence"]
+    kind = data.get("accepted_kind")
+    if not kind:
+        return packet
+    result = data["author"]["result"]
+    return {
+        **packet,
+        "evidence": {
+            "outcome": result["outcome"],
+            "accepted_claims": [claim for claim in result["claims"] if claim["kind"] == kind],
+            "limitations": result["limitations"],
+            "reproduction": result["reproduction"],
+            "qualifications": data["critic"]["result"]["qualifications"],
+        },
+    }
 
 
 def prompt(s, a, t, c):
@@ -30,9 +50,14 @@ def prompt(s, a, t, c):
         info.update(
             reproduction=result["reproduction"], base=t["base_oid"], artifacts=result["artifacts"]
         )
+        if result["outcome"] == "bounded_negative":
+            info["bounds"] = result["limitations"]
+            info["computation_scopes"] = [
+                claim["scope"] for claim in result["claims"] if claim["kind"] == "computation"
+            ]
     else:
         info["prior"] = [
-            parse(r["packet"])
+            premise(parse(r["packet"]))
             for r in s.rows(
                 """SELECT packet FROM tasks
              JOIN dependencies d ON d.prerequisite=tasks.id WHERE d.task=?""",
@@ -129,7 +154,14 @@ def supervise(s, a, t, receipt):
     receipt.update(argv=argv, usage=None, model=None)
     receipt["reason"] = stop()
     if not receipt["reason"]:
-        receipt.update(process.capture(argv, tree, folder, folder / "prompt", stop))
+        activity = s.state / "activity" / str(aid)
+        try:
+            receipt.update(
+                process.capture(argv, tree, folder, folder / "prompt", stop, activity=activity)
+            )
+        finally:
+            with contextlib.suppress(OSError):
+                activity.unlink()
         process.outcome(folder, receipt)
     if evidence.identity(s, a) != identity:
         raise Conflict("worktree replaced")

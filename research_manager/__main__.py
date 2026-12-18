@@ -10,7 +10,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import casebook, policy, runner, smoke, terminal, verify, views
+from . import (
+    casebook,
+    monitor,
+    policy,
+    run_summary,
+    runner,
+    smoke,
+    terminal,
+    verify,
+    views,
+)
 from .adapter import capabilities
 from .store import Conflict, Store, git, parse
 
@@ -63,11 +73,26 @@ def parser():
         "report",
         "desk",
         "dashboard",
+        "monitor",
+        "summary",
     )
     for op in (*named, "init", "doctor", "campaign", "inbox", "status", "recover", "smoke", "clean"):
         cmd = commands.add_parser(op)
-        cmd.add_argument("--json", action="store_true")
-        if op in named:
+        output = cmd.add_mutually_exclusive_group() if op == "log" else cmd
+        output.add_argument("--json", action="store_true")
+        if op == "log":
+            target = cmd.add_mutually_exclusive_group(required=True)
+            target.add_argument("id", nargs="?", help="Campaign or task ID")
+            target.add_argument("--all", action="store_true", help="All campaigns in this repository")
+            output.add_argument(
+                "--workers", action="store_true", help="Include worker commands and messages"
+            )
+            output.add_argument(
+                "--full",
+                action="store_true",
+                help="Include complete event payloads and captured worker stdout/stderr",
+            )
+        elif op in named:
             cmd.add_argument("id")
         if op == "plan":
             cmd.add_argument("--dry-run", action="store_true", required=True)
@@ -75,6 +100,10 @@ def parser():
             cmd.add_argument("--editor")
         if op == "log":
             cmd.add_argument("--follow", action="store_true")
+        if op in ("monitor", "dashboard", "log", "run", "summary"):
+            cmd.add_argument("--no-color", action="store_true")
+        if op in ("monitor", "dashboard"):
+            cmd.add_argument("--once", action="store_true", help="Print a single snapshot and exit")
         if op == "desk":
             cmd.add_argument("--detach", action="store_true")
         if op == "clean":
@@ -131,12 +160,14 @@ def execute(s, a):
         return terminal.clean(s, a.ids, a.dry_run, a.confirm)
     if a.op == "desk":
         return terminal.desk(s, a.id, a.detach)
-    if a.op == "dashboard":
-        terminal.dashboard(s, a.id)
+    if a.op in ("monitor", "dashboard"):
+        if a.json:
+            return monitor.snapshot(s, a.id)
+        return monitor.watch(s, a.id, a.once, a.no_color)
     if a.op == "review":
         return terminal.review(s, a.id, a.editor)
     if a.op == "log":
-        return terminal.log(s, a.id, a.follow, a.json)
+        return terminal.log(s, a.id, a.follow, a.json, a.no_color, a.workers, a.full)
     if a.op == "export":
         return casebook.export(s, a.id, a.dir)
     if a.op == "smoke":
@@ -146,8 +177,10 @@ def execute(s, a):
     if a.op == "diff":
         t = s.task(a.id)
         return f"Revision {t['revision']} {t['digest']}\n" + casebook.diff(s, t)
-    if a.op == "run":
-        return runner.run(s, a)
+    if a.op in ("run", "summary"):
+        stop = runner.run(s, a) if a.op == "run" else None
+        data = run_summary.build(s, a.id, stop)
+        return data if a.json else run_summary.render(data, monitor.use_color(a.no_color))
     if a.op in ("pause", "resume", "cancel", "retry"):
         cid = runner.control(s, a.op, a.id, getattr(a, "reason", None))
         return f"{a.op} recorded. Runner command ./rmgr run {cid}"
@@ -182,6 +215,11 @@ def main():
         finally:
             s.db.close()
     except KeyboardInterrupt:
+        return 0
+    except BrokenPipeError:
+        # A reader such as head intentionally stopped consuming a feed.
+        with open(os.devnull, "w") as sink:
+            os.dup2(sink.fileno(), sys.stdout.fileno())
         return 0
     except (ValueError, IsADirectoryError) as exc:
         print(exc, file=sys.stderr)

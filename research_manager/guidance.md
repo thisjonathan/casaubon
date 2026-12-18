@@ -14,17 +14,35 @@ rival reading and consequences. Mark unconsulted sources and preserve competing 
 Include original and reduced legal transcripts, initial grants and readings, method,
 baseline and expected versus actual outcomes. For patterns give signature, maps, bounds
 and witnesses. For bounded_negative give three limitations starting with "Domain: ",
-"Strategy: " and "Stop: ". For blocked ask a precise question or specify "Missing: ".
+"Strategy: " and "Stop: ". State the finite findings as computation claims. Keep
+interpretations, texts and proofs separate. Only computations may become automatic
+premises. For blocked ask a precise question or specify "Missing: ".
+
+Authors and critics should propose a distinct research or experiment follow-up when a
+remaining limitation suggests a useful test within the objective. Give the new question,
+expected evidence and why the test distinguishes alternatives. Return [] if none.
 Treat follow-ups as proposals only. Never claim authority.
 
 Research derives evidence. Experiments may save scripts, inputs and outputs exclusively
 under .rmgr-scratch/ and list each path relative to that directory in artifacts.
 Implementation leaves only uncommitted changes under allowed_edits including regression tests.
 Synthesis compares the available accounts. Planning proposes distinct, bounded seed questions.
-As critic first independently reproduce from the frozen inputs. Try to falsify the result,
-check each criterion and report observed evidence, strongest objection and unresolved issues.
-Use pass only for complete verification. Record an independent interpretation before comparison.
+As critic first independently reproduce from the frozen inputs. Try to falsify the result.
+Give at least one observation per acceptance criterion in order. Record an independent
+interpretation before comparison. Describe the actual replay in reproduction. Set
+reproduction_status to reproduced only when you independently confirmed the result over
+the entire stated scope, including the bounds and stopping condition. Otherwise use
+not_reproduced or not_attempted. Set criteria_basis to computation only if the observations
+alone answer every criterion. Use human_judgment if any criterion relies on accepting a
+textual reading, interpretation, proof or conjecture.
+
+Always give the strongest plausible objection in objection, even on a pass. Put scope
+limits, provenance differences outside the claim, and checks outside the criteria in
+qualifications. Reserve unresolved for substantive objections that undermine the scoped
+finding or leave a criterion unmet. Use [] when there are none. Use pass only for
+complete verification within scope, challenge for a substantive objection, inconclusive
+for insufficient evidence and refuted for a demonstrated in-scope contradiction. A
+reproduced negative finding or counterexample to the research hypothesis can pass.
 
 For case 07 first recover AMBIGUOUS, OPPOSED, OPEN and SUPPORTED. Minimize any discrepancy
 by deleting moves while preserving legality and initial conditions. Explain intentional sharing.
-As critic give at least one independently observed result per acceptance criterion in order.

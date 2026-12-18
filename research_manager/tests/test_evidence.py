@@ -32,7 +32,8 @@ else:
         assert 'No second line in the fixture' not in prompt
         assert sys.argv[sys.argv.index('--sandbox')+1]=='read-only'
         result=dict(verdict='pass',observed=['Read repository'],objection='Limited data',
-                    reproduction='Repeated',unresolved=[])
+                    reproduction='Repeated',reproduction_status='reproduced',
+                    criteria_basis='computation',qualifications=[],unresolved=[],followups=[])
     else:
         for name,text in info.get('write',{}).items():
             p=Path(name)
@@ -142,6 +143,8 @@ class Evidence(Repo):
 
     def test_trusted_profiles(self):
         (self.repo / "casaubon").mkdir()
+        # A namespace package would defer to the real checkout on PYTHONPATH.
+        (self.repo / "casaubon/__init__.py").touch()
         (self.repo / "casaubon/__main__.py").write_text(
             'import pathlib,sys\nprint("OPEN" if not pathlib.Path("new.py").exists() else "BOTH")\n'
             'if "generate" in sys.argv: pathlib.Path("agda/Sessions.agda").write_text("drift")\n'

@@ -47,7 +47,11 @@ def answer(name):
             "observed": ["Independently counted one line in README.md"],
             "objection": "An extra newline could change this",
             "reproduction": "Confirmed against file",
+            "reproduction_status": "reproduced",
+            "criteria_basis": "computation",
+            "qualifications": ["Only the pinned README.md was examined."],
             "unresolved": [],
+            "followups": [],
         }
     if name == "planner":
         return {

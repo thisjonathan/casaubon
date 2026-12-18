@@ -1,5 +1,6 @@
 """Subprocess containment and bounded stream capture for local POSIX workers."""
 
+import contextlib
 import os
 import selectors
 import signal
@@ -7,7 +8,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from .store import atomic, parse
+from .store import atomic, encode, parse
 
 STREAM = 10 << 20
 BUNDLE = 25 << 20
@@ -43,9 +44,14 @@ def terminate(p):
     p.wait()
 
 
-def capture(argv, cwd, folder, prompt, stop, env=None):
+def capture(argv, cwd, folder, prompt, stop, env=None, activity=None):
     start = time.monotonic()
     data = {"stdout": bytearray(), "stderr": bytearray()}
+    records = 0
+    last_output = None
+    next_update = start
+    published = dict.fromkeys(data, 0)
+    pending = False
     reason = None
     with prompt.open("rb") as source, selectors.DefaultSelector() as sel:
         p = subprocess.Popen(
@@ -65,6 +71,22 @@ def capture(argv, cwd, folder, prompt, stop, env=None):
                 reason = stop()
                 if reason:
                     break
+                # Publish complete, redacted lines at most once a second. A
+                # partial JSON record (or split credential) stays in memory.
+                # The final writes below remain authoritative.
+                if pending and time.monotonic() >= next_update:
+                    with contextlib.suppress(OSError):
+                        for name, buf in data.items():
+                            end = buf.rfind(b"\n", published[name]) + 1
+                            if end > published[name]:
+                                preview = redact(bytes(buf[:end]), preview=True)
+                                if preview is not None:
+                                    atomic(folder / name, preview)
+                                    published[name] = end
+                        if last_output is not None:
+                            atomic(activity, encode({"records": records, "timestamp": last_output}))
+                    next_update = time.monotonic() + 1
+                    pending = False
                 if not sel.get_map():
                     try:
                         p.wait(0.05)
@@ -82,6 +104,11 @@ def capture(argv, cwd, folder, prompt, stop, env=None):
                     if len(chunk) > space:
                         reason = "output limit"
                         break
+                    if activity is not None:
+                        pending = True
+                        if key.data == "stdout":
+                            records += chunk.count(b"\n")
+                            last_output = time.time()
                 if reason:
                     break
         finally:
@@ -94,12 +121,22 @@ def capture(argv, cwd, folder, prompt, stop, env=None):
     return {"exit": p.returncode, "reason": reason, "elapsed": time.monotonic() - start}
 
 
-def redact(data):
+def redact(data, *, preview=False):
     for key, val in os.environ.items():
         if len(val) >= 6 and any(
             part in key.upper() for part in ("TOKEN", "SECRET", "PASSWORD", "API_KEY")
         ):
-            data = data.replace(val.encode(), b"[REDACTED]")
+            secret = val.encode()
+            # Withhold a preview that ends partway through a multiline secret.
+            if (
+                preview
+                and b"\n" in secret
+                and any(
+                    data.endswith(secret[: i + 1]) for i, byte in enumerate(secret[:-1]) if byte == 10
+                )
+            ):
+                return None
+            data = data.replace(secret, b"[REDACTED]")
     return data
 
 

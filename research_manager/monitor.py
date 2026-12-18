@@ -1,0 +1,363 @@
+"""Terminal projections of campaign state and the recorded event stream."""
+
+import os
+import shutil
+import sys
+import time
+import unicodedata
+from collections import Counter
+from datetime import datetime
+
+from .evidence import safe_read
+from .store import Conflict, parse
+
+# Keep the detailed transitions in log. The dashboard shows milestones.
+MILESTONES = (
+    "run",
+    "launched",
+    "accepted",
+    "inbox",
+    "suggestion",
+    "decision",
+    "rejected",
+    "invalidated",
+    "failed",
+    "cancelled",
+    "interrupted",
+    "paused",
+    "resumed",
+    "stopped",
+)
+COLORS = {
+    "accepted": 32,
+    "resumed": 32,
+    "suggestion": 36,
+    "active": 36,
+    "launched": 36,
+    "running": 36,
+    "run": 36,
+    "critic": 35,
+    "critiquing": 35,
+    "awaiting_critic": 35,
+    "inbox": 33,
+    "paused": 33,
+    "waiting": 33,
+    "stopped": 33,
+    "decision": 33,
+    "rejected": 31,
+    "failed": 31,
+    "interrupted": 31,
+    "invalidated": 31,
+    "cancelled": 31,
+}
+
+
+def interactive():
+    return sys.stdout.isatty() and os.environ.get("TERM") != "dumb"
+
+
+def use_color(disabled=False):
+    return interactive() and not disabled and "NO_COLOR" not in os.environ
+
+
+def paint(text, kind, color):
+    if not color:
+        return text
+    code = COLORS.get(kind, 1)
+    return f"\033[{code}m{text}\033[0m"
+
+
+def fit(text, width):
+    """Keep untrusted text on one line and out of the terminal control stream."""
+    text = " ".join(str(text).split())
+    text = "".join(c for c in text if c.isprintable())
+    return fit_line(text, width)
+
+
+def duration(seconds):
+    minutes, seconds = divmod(max(0, int(seconds)), 60)
+    hours, minutes = divmod(minutes, 60)
+    return (f"{hours}:" if hours else "") + f"{minutes:02}:{seconds:02}"
+
+
+def event_info(row):
+    """Summarize an event without printing raw payloads, notes or worker streams."""
+    p = parse(row["payload"])
+    kind = row["kind"]
+    detail = p.get("reason") or ""
+    if kind == "run":
+        limits = p["limits"]
+        detail = f"{limits['jobs']} jobs · {limits['calls']} calls"
+    elif kind == "launched":
+        role = "critic" if p["purpose"] == "critic" else row["role"]
+        detail = f"{role} · {row['question']}"
+    elif kind == "suggestion" and p.get("child"):
+        detail = f"→ {p['child']} · follow-up admitted"
+    elif kind == "decision":
+        detail = f"{p['action']} · revision {p['revision']}"
+    elif kind == "receipt" and not detail:
+        usage = p.get("usage")
+        detail = "completed"
+        if isinstance(usage, dict):
+            tokens = usage.get("total_tokens")
+            if tokens is None and all(
+                type(usage.get(k)) is int for k in ("input_tokens", "output_tokens")
+            ):
+                tokens = usage["input_tokens"] + usage["output_tokens"]
+            if type(tokens) is int:
+                detail += f" · {tokens:,} tokens"
+    elif kind == "invalidated":
+        detail = f"stale premise {p['premise']}"
+    elif kind == "imported":
+        detail = p["base"][:10]
+    elif not detail and kind in ("queued", "running", "critiquing"):
+        detail = row["question"]
+    return {
+        "utc": row["utc"],
+        "campaign": row["campaign"],
+        "task": row["task"],
+        "kind": kind,
+        "message": fit(detail, 512),
+    }
+
+
+def event_line(event, color, width, compact=False, all_campaigns=False):
+    date = datetime.fromisoformat(event["utc"]).astimezone()
+    stamp = date.strftime("%H:%M:%S" if compact else "%Y-%m-%d %H:%M:%S %Z")
+    kind = event["kind"]
+    message = event["message"]
+    tone = "critic" if kind == "launched" and message.startswith("critic ·") else kind
+    label = kind.replace("_", " ").upper()
+    if all_campaigns:
+        stamp += f"  [{event['campaign']}]"
+    text = f"{stamp}  {event['task'] or '—':<5}  {label:<12}  {message}".rstrip()
+    return paint(fit_line(text, width), tone, color)
+
+
+def fit_line(text, width):
+    # Preserve alignment of trusted columns. Only the final field can be long.
+    if len(text) <= width and text.isascii():
+        return text
+    used = 0
+    for i, c in enumerate(text):
+        used += 2 if unicodedata.east_asian_width(c) in "WF" else 1
+        if used > width:
+            return text[: max(0, i - 1)] + "…"
+    return text
+
+
+def events(s, key, cursor=None, raw=False):
+    where = "e.seq>?"
+    params = (cursor,)
+    if key is not None:
+        where += " AND (e.campaign=? OR e.task=?)"
+        params += (key, key)
+    order = "e.seq"
+    if cursor is None:
+        where = "e.campaign=? AND e.kind IN (" + ",".join("?" for _ in MILESTONES) + ")"
+        params = (key, *MILESTONES)
+        order = "e.seq DESC LIMIT 12"
+    query = (
+        "SELECT e.* FROM events e"
+        if raw
+        else ("SELECT e.*,t.role,t.question FROM events e LEFT JOIN tasks t ON t.id=e.task")
+    )
+    return s.rows(f"{query} WHERE {where} ORDER BY {order}", *params)
+
+
+def worker_activity(state, attempt, now):
+    """This optional counter exists only during stream capture."""
+    try:
+        record = parse(safe_read(state / "activity", str(attempt), 128))
+        if type(record["records"]) is int:
+            return {
+                "records": record["records"],
+                "age": max(0, int(now - record["timestamp"])),
+            }
+    except (OSError, Conflict, ValueError, KeyError, TypeError, OverflowError):
+        pass
+    return None
+
+
+def snapshot(s, cid):
+    now = time.time()
+    c = s.campaign(cid)
+    limits = parse(c["limits"])
+    tasks = s.rows(
+        """SELECT t.id,t.state,t.role,t.parent,t.question,t.reason,t.stale,t.retry_at,
+                  a.id AS attempt,a.purpose,a.state AS phase,a.created,a.deadline,a.heartbeat
+           FROM tasks t LEFT JOIN attempts a ON a.task=t.id
+             AND a.state IN ('claimed','running','checking','cancelling')
+           WHERE t.campaign=?
+           ORDER BY t.state='awaiting_critic' DESC, t.priority DESC, t.seq""",
+        cid,
+    )
+    active, attention, queue = [], [], []
+    counts = Counter()
+    for t in tasks:
+        status = "stale" if t["stale"] else t["state"]
+        counts[status] += 1
+        task = {
+            "id": t["id"],
+            "role": t["role"],
+            "parent": t["parent"],
+            "state": status,
+            "question": fit(t["question"], 256),
+            "reason": fit(t["reason"] or "", 160),
+        }
+        if t["attempt"]:
+            started = datetime.fromisoformat(t["created"]).timestamp()
+            heartbeat = t["heartbeat"]
+            active.append(
+                dict(
+                    task,
+                    attempt=t["attempt"],
+                    purpose=t["purpose"],
+                    phase=t["phase"],
+                    output=worker_activity(s.state, t["attempt"], now),
+                    elapsed=max(0, int(now - started)),
+                    heartbeat_age=None if heartbeat is None else max(0, int(now - heartbeat)),
+                    remaining=max(0, int(min(t["deadline"], c["deadline"]) - now)),
+                )
+            )
+        elif status in ("inbox", "failed"):
+            attention.append(task)
+        elif status in ("ready", "awaiting_critic", "queued"):
+            if t["retry_at"] and t["retry_at"] > now:
+                task["reason"] = f"retry in {duration(t['retry_at'] - now)}"
+            queue.append(task)
+    return {
+        "campaign": cid,
+        "worker": parse(c["adapter"])["worker"] if c["adapter"] else "unselected",
+        "status": c["status"],
+        "stop": c["stop_reason"],
+        "now": now,
+        "deadline": c["deadline"],
+        "calls": c["calls_reserved"],
+        "call_limit": limits["calls"],
+        "jobs": limits["jobs"],
+        "counts": dict(counts),
+        "active": active,
+        "attention": attention,
+        "queue": queue,
+        "events": [event_info(row) for row in events(s, cid)],
+    }
+
+
+def render(data, color=False, width=100, height=40):
+    """Fit the current work and operator actions above the recent event feed."""
+    lines = []
+
+    def line(text, tone=None):
+        clipped = fit_line(text, width)
+        lines.append(paint(clipped, tone, color) if tone else clipped)
+
+    def section(title):
+        line("")
+        line(title, "heading")
+
+    now = data["now"]
+    active = data["active"]
+    stop = data["stop"]
+    state = stop or ("active" if active else data["status"])
+    stamp = time.strftime("%H:%M:%S", time.localtime(now))
+    line(
+        f"{data['campaign']}  /  {data['worker']}    {state.upper()}    {stamp}",
+        "stopped" if stop else state,
+    )
+    left = data["call_limit"] - data["calls"]
+    budget = (
+        f"Jobs {len(active)}/{data['jobs']}    Calls {data['calls']}/{data['call_limit']} · {left} left"
+    )
+    if data["deadline"] and not stop:
+        budget += "    Deadline in " + duration(data["deadline"] - now)
+    line(budget)
+    counts = data["counts"]
+    line(
+        "    ".join(
+            f"{counts.get(k, 0)} {k.replace('_', ' ')}"
+            for k in ("accepted", "ready", "awaiting_critic", "inbox", "failed", "stale")
+        )
+    )
+    if left == 0 and (active or data["queue"]):
+        line("Call limit reached · no further dispatch", "stopped")
+    elif (
+        not stop
+        and counts.get("ready")
+        and left <= counts.get("running", 0) + counts.get("awaiting_critic", 0)
+    ):
+        line("New work waits · remaining calls held for critiques", "waiting")
+    if stop and not active:
+        line(f"Last run · ./rmgr summary {data['campaign']}", "heading")
+
+    if active:
+        section("ACTIVE JOBS")
+        for job in active:
+            critic = job["purpose"] == "critic"
+            role = "critic / " + job["role"] if critic else job["role"]
+            age = job["heartbeat_age"]
+            pulse = "pending" if age is None else f"{age}s ago"
+            phase = "" if job["phase"] == "running" else " · " + job["phase"]
+            tone = "critic" if critic else "running"
+            if age is not None and age >= 10:
+                tone = "waiting"
+                pulse += " (delayed)"
+            line(
+                f"{job['id']}  {role.upper():<19}  {duration(job['elapsed'])} elapsed"
+                f" · heartbeat {pulse} · {duration(job['remaining'])} left{phase}",
+                tone,
+            )
+            parent = f"from {job['parent']} · " if job["parent"] else ""
+            line("      " + parent + job["question"])
+            output = job["output"]
+            if output:
+                line(
+                    f"      Worker output · {output['records']} lines · last received {output['age']}s ago"
+                )
+
+    for title, items in (("NEEDS ATTENTION", data["attention"]), ("QUEUE", data["queue"])):
+        if not items:
+            continue
+        section(f"{title}  {len(items)}")
+        for task in items[:3]:
+            status = task["state"]
+            tid = task["id"]
+            label = status.upper().replace("_", " ")
+            if status in ("inbox", "failed"):
+                action = "review" if status == "inbox" else "show"
+                label += f" · ./rmgr {action} {tid}"
+            elif task["parent"]:
+                label += " ← " + task["parent"]
+            detail = task["reason"] or task["question"]
+            line(f"{tid}  {label} · {detail}", status)
+        if len(items) > 3:
+            line(f"      + {len(items) - 3} more · ./rmgr status")
+
+    if data["events"] and len(lines) + 2 < height:
+        section("RECENT ACTIVITY  /  newest first")
+        for event in data["events"][: height - len(lines)]:
+            lines.append(event_line(event, color, width, compact=True))
+    return "\n".join(lines[:height])
+
+
+def watch(s, cid, once=False, no_color=False):
+    live = interactive() and not once
+    color = use_color(no_color)
+    if live:
+        print("\033[?1049h\033[?25l", end="", flush=True)
+    try:
+        while True:
+            columns, rows = shutil.get_terminal_size((100, 30))
+            data = snapshot(s, cid)
+            page = render(data, color, max(1, columns - 1), max(1, rows - 2) if live else 1000)
+            if not live:
+                print(page)
+                return
+            footer = fit_line("Ctrl+C closes monitor · refresh 2s · ./rmgr show TASK", columns - 1)
+            print(
+                "\033[H" + page.replace("\n", "\033[K\n") + "\033[K\n\033[J" + footer, end="", flush=True
+            )
+            time.sleep(2)
+    finally:
+        if live:
+            print("\033[?25h\033[?1049l", end="", flush=True)

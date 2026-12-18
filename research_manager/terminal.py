@@ -9,9 +9,10 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime
 from pathlib import Path
 
-from . import casebook, evidence, policy, views
+from . import casebook, evidence, monitor, policy, process, run_summary, views
 from .store import Conflict, atomic, git, lock, parse
 
 
@@ -121,37 +122,126 @@ def review(s, tid, override=None):
     return "Decision recorded"
 
 
-def log(s, key, follow, json_output):
+def live_progress(s, key):
+    """Report supervisor liveness without writing synthetic events to the log."""
+    now = time.time()
+    for a in s.rows(
+        """SELECT a.id,t.campaign,a.task,a.purpose,a.created,a.heartbeat
+           FROM attempts a JOIN tasks t ON t.id=a.task
+           WHERE (? IS NULL OR t.campaign=? OR a.task=?) AND a.state='running' ORDER BY a.id""",
+        key,
+        key,
+        key,
+    ):
+        elapsed = max(0, int(now - datetime.fromisoformat(a["created"]).timestamp()))
+        heartbeat = a["heartbeat"]
+        age = "pending" if heartbeat is None else f"{max(0, int(now - heartbeat))}s ago"
+        prefix = f"[{a['campaign']}] " if key is None else ""
+        line = f"{prefix}{a['task']} {a['purpose']} · {elapsed}s elapsed · supervisor heartbeat {age}"
+        output = monitor.worker_activity(s.state, a["id"], now)
+        if output:
+            line += f" · worker output {output['age']}s ago"
+        yield line
+
+
+def worker_summary(raw):
+    try:
+        event = parse(raw)
+    except ValueError:
+        return None
+    item = event.get("item") if isinstance(event, dict) else None
+    if not isinstance(item, dict):
+        return None
+    kind = item.get("type")
+    if kind == "command_execution":
+        if event.get("type") == "item.started":
+            return "command", item.get("command")
+        if event.get("type") == "item.completed":
+            code = item.get("exit_code")
+            return "exit", str(code) if code is not None else item.get("status")
+    if kind == "agent_message":
+        return "message", item.get("text")
+    if kind == "file_change":
+        return "files", item.get("status")
+    return None
+
+
+def worker_lines(s, aid, offsets, full, color):
+    """Tail atomic snapshots by byte offset. The receipt triggers one last drain."""
+    folder = s.folder(aid)
+    for name in ("stdout", "stderr"):
+        start = offsets.get(name, 0)
+        try:
+            if (folder / name).lstat().st_size <= start:
+                continue
+            data = evidence.safe_read(folder, name, process.STREAM)
+        except (OSError, Conflict, ValueError):
+            continue
+        offsets[name] = len(data)
+        for raw in data[start:].splitlines():
+            tone = "failed" if name == "stderr" else "active"
+            if full:
+                label = name
+                message = raw.decode(errors="replace")
+                # Preserve the entire line without interpreting control sequences.
+                message = "".join(c if c.isprintable() else repr(c)[1:-1] for c in message)
+            else:
+                summary = (
+                    worker_summary(raw) if name == "stdout" else ("stderr", raw.decode(errors="replace"))
+                )
+                if not summary:
+                    continue
+                label, message = summary
+                message = monitor.fit(message, 320)
+            tag = monitor.paint(f"{offsets['label']} #{aid}  {label.upper()}", tone, color)
+            yield f"  {tag}  {message}"
+
+
+def log(s, key, follow, json_output, no_color=False, workers=False, full=False):
     cursor = 0
-    if not s.rows("SELECT id FROM campaigns WHERE id=?", key):
+    next_progress = 0
+    color = monitor.use_color(no_color)
+    streams = {}
+    history = True
+    if key is not None and not s.rows("SELECT id FROM campaigns WHERE id=?", key):
         s.task(key)
     while True:
-        for row in s.rows(
-            "SELECT * FROM events WHERE (campaign=? OR task=?) AND seq>? ORDER BY seq", key, key, cursor
-        ):
+        width = shutil.get_terminal_size().columns - 1 if monitor.interactive() else 1000
+        for row in monitor.events(s, key, cursor, raw=json_output):
             cursor = row["seq"]
             if json_output:
                 row["payload"] = parse(row["payload"])
                 print(json.dumps(row), flush=True)
-            else:
-                print(
-                    views.local(row["utc"]), row["task"] or "-", row["kind"], row["payload"], flush=True
-                )
+                continue
+            if workers or full:
+                aid = row["attempt"]
+                if row["kind"] == "launched":
+                    prefix = f"[{row['campaign']}] " if key is None else ""
+                    streams[aid] = {"label": prefix + row["task"]}
+                elif row["kind"] == "receipt" and aid in streams:
+                    for line in worker_lines(s, aid, streams.pop(aid), full, color):
+                        print(line, flush=True)
+            print(
+                monitor.event_line(monitor.event_info(row), color, width, all_campaigns=key is None),
+                flush=True,
+            )
+            if full:
+                payload = json.dumps(parse(row["payload"]), separators=(",", ":"))
+                print(f"  event {cursor} · attempt {row['attempt'] or '—'} · {payload}", flush=True)
+            if not history and row["kind"] == "stopped":
+                result = run_summary.build(s, row["campaign"], cursor)
+                print(run_summary.render(result, color), flush=True)
+        history = False
+        for aid, offsets in streams.items():
+            for line in worker_lines(s, aid, offsets, full, color):
+                print(line, flush=True)
         if not follow:
             return
+        if not json_output and time.monotonic() >= next_progress:
+            for line in live_progress(s, key):
+                print(monitor.paint(line, "active", color), flush=True)
+            next_progress = time.monotonic() + 30
         time.sleep(0.5)
-
-
-def dashboard(s, cid):
-    while True:
-        print(
-            "\033[2J\033[H"
-            + views.status(views.overview(s, cid))
-            + "\n\nInbox\n"
-            + views.status(views.overview(s, cid, True)),
-            flush=True,
-        )
-        time.sleep(3)
 
 
 def desk(s, cid, detach):

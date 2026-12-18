@@ -6,7 +6,8 @@
       "enum": [
         "pass",
         "challenge",
-        "inconclusive"
+        "inconclusive",
+        "refuted"
       ]
     },
     "observed": {
@@ -29,12 +30,81 @@
       "minLength": 1,
       "maxLength": 4096
     },
+    "reproduction_status": {
+      "type": "string",
+      "enum": [
+        "reproduced",
+        "not_reproduced",
+        "not_attempted"
+      ]
+    },
+    "criteria_basis": {
+      "type": "string",
+      "enum": [
+        "computation",
+        "human_judgment"
+      ]
+    },
+    "qualifications": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
     "unresolved": {
       "type": "array",
       "items": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "followups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "research",
+              "experiment"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "accept": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "role",
+          "question",
+          "accept",
+          "why"
+        ],
+        "additionalProperties": false
       },
       "minItems": 0,
       "maxItems": 32
@@ -45,7 +115,11 @@
     "observed",
     "objection",
     "reproduction",
-    "unresolved"
+    "reproduction_status",
+    "criteria_basis",
+    "qualifications",
+    "unresolved",
+    "followups"
   ],
   "additionalProperties": false
 }

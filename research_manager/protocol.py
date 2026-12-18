@@ -1,6 +1,6 @@
 """Closed worker contracts. The same schema drives Codex and local validation."""
 
-from .policy import ROLES, relative, require, string
+from .policy import INVESTIGATIONS, ROLES, relative, require, string
 
 
 def obj(**properties):
@@ -22,7 +22,12 @@ def choice(*values):
 
 TEXT = {"type": "string", "minLength": 1, "maxLength": 4096}
 OPTIONAL = {"type": "string", "maxLength": 4096}
-PROPOSAL = obj(role=choice(*ROLES), question=TEXT, accept=array(TEXT, 1), why=TEXT)
+
+
+def proposal(roles):
+    return obj(role=choice(*roles), question=TEXT, accept=array(TEXT, 1), why=TEXT)
+
+
 CLAIM = obj(
     kind=choice("text", "interpretation", "computation", "proof", "conjecture"),
     statement=TEXT,
@@ -38,14 +43,18 @@ RESULT = obj(
     objection=TEXT,
     question_for_owner=OPTIONAL,
     artifacts=array(TEXT),
-    followups=array(PROPOSAL),
+    followups=array(proposal(ROLES)),
 )
 CRITIC = obj(
-    verdict=choice("pass", "challenge", "inconclusive"),
+    verdict=choice("pass", "challenge", "inconclusive", "refuted"),
     observed=array(TEXT, 1),
     objection=TEXT,
     reproduction=TEXT,
+    reproduction_status=choice("reproduced", "not_reproduced", "not_attempted"),
+    criteria_basis=choice("computation", "human_judgment"),
+    qualifications=array(TEXT),
     unresolved=array(TEXT),
+    followups=array(proposal(INVESTIGATIONS)),
 )
 SEED = obj(
     key=TEXT,

@@ -18,7 +18,18 @@ def clip(value, n=180):
 def summary(s, cid):
     c = s.campaign(cid)
     last = s.one("SELECT utc FROM events WHERE campaign=? ORDER BY seq DESC LIMIT 1", cid)["utc"]
-    elapsed = max(0, int(time.time() - c["started"])) if c["started"] else 0
+    elapsed = 0
+    if c["started"]:
+        boundary = s.one(
+            "SELECT kind,utc FROM events WHERE campaign=? AND kind IN ('run','stopped') ORDER BY seq DESC LIMIT 1",
+            cid,
+        )
+        end = (
+            datetime.fromisoformat(boundary["utc"]).timestamp()
+            if boundary["kind"] == "stopped"
+            else time.time()
+        )
+        elapsed = max(0, int(end - c["started"]))
     usage = [
         parse(row["payload"]).get("usage")
         for row in s.rows(
@@ -58,7 +69,13 @@ def details(s, t):
     )["n"]
     pending = [k for k, v in checks.items() if v["status"] != "pass"]
     reason = t["reason"] or ""
-    if pending:
+    if t["state"] == "accepted":
+        advice = "Only the scoped computations are accepted." if data.get("accepted_kind") else ""
+    elif critic.get("verdict") == "refuted":
+        advice = "Inspect the counterexample before using this finding."
+    elif critic.get("unresolved") or critic.get("verdict") == "challenge":
+        advice = "Resolve the outstanding issues or request a narrower investigation."
+    elif pending:
         advice = (
             f"Inspect checks. If trusted, ./rmgr verify {t['id']} --revision {t['revision']} --trusted"
         )
@@ -79,12 +96,16 @@ def details(s, t):
         "digest": t["digest"],
         "finding": r.get("summary"),
         "outcome": r.get("outcome"),
+        "accepted_kind": data.get("accepted_kind"),
         "blocks": blocks,
         "objection": critic.get("objection") or r.get("objection"),
         "critic": critic.get("verdict"),
+        "reproduction_status": critic.get("reproduction_status"),
+        "qualifications": critic.get("qualifications", []),
+        "unresolved": critic.get("unresolved", []),
         "checks": {k: v["status"] for k, v in checks.items()},
         "pending": pending,
-        "choices": ["accept", "revise", "reject", "defer"],
+        "choices": ["accept", "revise", "reject", "defer"] if t["state"] == "inbox" else [],
         "recommendation": advice,
         "review": "./rmgr review " + t["id"],
     }
@@ -142,7 +163,7 @@ def show(s, tid):
     t["decisions"] = s.rows("SELECT * FROM decisions WHERE task=?", tid)
     t["budget"] = summary(s, t["campaign"])
     t["suggestions"] = s.rows(
-        """SELECT proposal,s.reason,child FROM suggestions s
+        """SELECT proposal,s.reason,child,a.purpose FROM suggestions s
            JOIN attempts a ON a.id=s.attempt WHERE a.task=?""",
         tid,
     )
@@ -161,20 +182,25 @@ def render(s, tid):
     evidence = packet["evidence"]
     work = evidence.get("author", {})
     r = work.get("result", {})
-    claims = r.get("claims") or [{}]
-    first = claims[0]
+    claims = r.get("claims", [])
+    kind = view["accepted_kind"]
+    first = next((claim for claim in claims if not kind or claim["kind"] == kind), {})
+    decision = clip(packet["reason"])
+    if view["choices"]:
+        decision += " · " + " / ".join(view["choices"])
     checks = " · ".join(f"{k} {v}" for k, v in view["checks"].items()) or "no profile"
     lines = [
         f"# {tid} · r{t['revision']} · {t['state']} " + ("STALE" if t["stale"] else ""),
         clip(t["question"]),
         "",
-        f"**Finding** {clip(r.get('summary') or evidence.get('diagnostic'))}",
+        f"**Author summary** {clip(r.get('summary') or evidence.get('diagnostic'))}",
         f"**Scope** {clip(first.get('scope'))}",
         f"**Witness** {clip(first.get('statement'))} {clip(first.get('evidence'))}",
-        f"**Independent assessment** {view['critic'] or 'pending'} · {clip(view['objection'])}",
+        f"**Independent assessment** {view['critic'] or 'pending'} · {clip(view['reproduction_status'])}",
+        f"**Strongest objection** {clip(view['objection'])}",
         f"**Verification** {clip(checks, 360)}",
         f"**Changed files** {clip(', '.join(work.get('changed', [])))}",
-        f"**Decision** {clip(packet['reason'])} · accept / revise / reject / defer",
+        f"**Decision** {decision}",
         view["recommendation"],
         "",
         f"Digest `{t['digest']}`",
@@ -184,13 +210,16 @@ def render(s, tid):
         "",
         "## Evidence",
     ]
-    for claim in r.get("claims", []):
-        lines.append(f"- {claim['kind']} · {clip(claim['statement'], 600)} · {clip(claim['evidence'])}")
+    for claim in claims:
+        label = claim["kind"]
+        if kind and kind != label:
+            label += " (context only)"
+        lines.append(f"- {label} · {clip(claim['statement'], 600)} · {clip(claim['evidence'])}")
     for label in ("limitations", "reproduction", "followups"):
         lines.extend(f"- {label} · {clip(v, 500)}" for v in r.get(label, []))
     critic = (evidence.get("critic") or {}).get("result", {})
-    for line in critic.get("observed", []) + critic.get("unresolved", []):
-        lines.append("- Critic · " + clip(line, 600))
+    for label in ("observed", "qualifications", "unresolved", "followups"):
+        lines.extend(f"- Critic {label} · {clip(line, 600)}" for line in critic.get(label, []))
     for a in s.rows("SELECT id,purpose FROM attempts WHERE task=?", tid):
         lines.append(f"- {a['purpose']} files in `{s.folder(a['id'])}`")
     return "\n".join(lines)[:32768]
@@ -207,7 +236,8 @@ def report(s, cid):
         lines.extend(
             [
                 f"### {t['id']} · {clip(t['question'])}",
-                f"Objection — {clip(t['objection'])}",
+                f"Strongest objection — {clip(t['objection'])}",
+                *(f"Unresolved — {clip(issue)}" for issue in t["unresolved"]),
                 f"Decision — {clip(t['reason'])}. Accept, revise, reject or defer.",
                 t["recommendation"],
                 f"Postponement holds {t['blocks']} downstream tasks.",
@@ -217,7 +247,7 @@ def report(s, cid):
         )
     for title, include in (
         ("Accepted findings", lambda t: t["state"] == "accepted" and not t["stale"]),
-        ("Refutations", lambda t: t["outcome"] == "refuted"),
+        ("Refutations", lambda t: t["outcome"] == "refuted" or t["critic"] == "refuted"),
         ("Bounded searches", lambda t: t["outcome"] == "bounded_negative"),
         ("Unfinished checks", lambda t: t["pending"]),
         (
@@ -234,7 +264,11 @@ def report(s, cid):
                 f"{clip(t['finding'] or t['question'])} · {clip(t['reason'])} " + ", ".join(t["pending"])
             )
         lines.append("")
-    lines.extend([header(c), f"Base `{c['base']}`", f"Resume with `{c['resume']}`"])
+    lines.extend([header(c), f"Base `{c['base']}`"])
+    if c["stop"] in ("call limit", "deadline"):
+        lines.append(f"Budget exhausted. Review the run with `./rmgr summary {cid}`.")
+    else:
+        lines.append(f"Resume with `{c['resume']}`")
     digest = "\n".join(lines)
     path = s.state / "reports" / cid / "README.md"
     atomic(path, digest)
