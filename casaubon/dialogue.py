@@ -9,18 +9,12 @@ import re
 import sys
 
 from .registry import CASES
+from .terms import TERM_SORT, SortError, parse_claim
 from .corpus import SORTS, PREDS, DOCS, RULES, SEVEN
 
 
 def flip(literal):
     return literal[1:] if literal.startswith("!") else "!" + literal
-
-
-TERM_SORT = {v: s for s, vs in SORTS.items() for v in vs}
-
-
-class SortError(ValueError):
-    pass
 
 
 class Ambiguous(ValueError):
@@ -29,21 +23,7 @@ class Ambiguous(ValueError):
 
 def typed(text):
     """Return the canonical signed atomic formula, or raise SortError."""
-    m = re.fullmatch(r"(!?)([a-z][a-z0-9]*)(?:\(([^()]*)\))?", text.strip())
-    if not m:
-        raise SortError("Expected a predicate with typed arguments, or a registered phrase.")
-    sign, head, raw = m.groups()
-    if head not in PREDS:
-        raise SortError(f"Unknown predicate {head}. See --language.")
-    args = [t.strip() for t in raw.split(",")] if raw else []
-    domain = PREDS[head]
-    if len(domain) != len(args):
-        raise SortError(f"{head} expects ({', '.join(domain)}), got {len(args)} arguments.")
-    for i, (t, expected) in enumerate(zip(args, domain), 1):
-        actual = TERM_SORT.get(t, "unknown term")
-        if actual != expected:
-            raise SortError(f"{head} argument {i} needs {expected}, got {t} ({actual}).")
-    return sign + head + ("(" + ",".join(args) + ")" if args else "")
+    return str(parse_claim(text))
 
 
 # A phrase can name several *different* propositions. Do not use the
