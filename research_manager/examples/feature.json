@@ -1,0 +1,20 @@
+{
+  "id": "list-json",
+  "objective": "Let other tools read Casaubon's case catalog without parsing the terminal table.",
+  "limits": {"wall_minutes": 120},
+  "autonomy": "patch",
+  "paths": ["casaubon/__main__.py", "tests/test_list_json.py"],
+  "seeds": [
+    {
+      "key": "catalog",
+      "role": "implement",
+      "question": "Add a --json option to python3 -m casaubon list. Keep the existing table as the default.",
+      "inputs": ["casaubon/__main__.py", "casaubon/registry.py"],
+      "accept": [
+        "Emit a JSON array in registry order with name, question and document keys for each case.",
+        "Preserve the existing output of list without flags.",
+        "Include a focused unittest that fails an assertion on the base and passes with the change."
+      ]
+    }
+  ]
+}

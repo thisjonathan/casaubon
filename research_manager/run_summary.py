@@ -106,6 +106,7 @@ def build(s, cid, stop_seq=None):
             accepted_kind=evidence.get("accepted_kind"),
         )
 
+    settings = parse(start["payload"])
     return {
         "campaign": cid,
         "worker": parse(campaign["adapter"])["worker"],
@@ -118,8 +119,10 @@ def build(s, cid, stop_seq=None):
         "by_purpose": dict(calls),
         "retries": retries,
         "campaign_calls": spent,
-        "call_limit": parse(start["payload"])["limits"]["calls"],
-        "fast_n_loose": parse(start["payload"]).get("fast_n_loose"),
+        "call_limit": settings["limits"]["calls"],
+        "fast_n_loose": settings.get("fast_n_loose"),
+        "rolling_head": settings.get("rolling_head", False),
+        "implementation_followups": settings.get("implementation_followups", False),
         "integrated": integrated,
         "integration_blocked": blocked,
         "followups": children,
@@ -146,6 +149,10 @@ def render(data, color=False):
         + f" · campaign {data['campaign_calls']}/{data['call_limit']}",
     ]
     tasks = data["tasks"]
+    if data.get("rolling_head"):
+        lines.append("Rolling HEAD · fresh work follows campaign integrations")
+    if data.get("implementation_followups"):
+        lines.append("Implementation follow-ups enabled within existing patch permissions")
     if fast := data.get("fast_n_loose"):
         lines.append(
             f"Fast-n-loose · {fast['branch']} · local checks bypassed · starting HEAD {fast['rollback']}"
@@ -214,6 +221,11 @@ def render(data, color=False):
         )
     elif reason == "deadline":
         lines.append("Campaign deadline reached. Further work requires a new campaign.")
+    elif reason == "waiting":
+        lines.append(
+            "No dispatchable work. Resolve inbox items or blocked dependencies before restarting."
+        )
+        lines.append(f"Preview bulk decisions · ./rmgr approve-all {cid}")
     elif reason != "drained":
         resume = f"./rmgr resume {cid} && " if data["paused"] else ""
         lines.append(f"After resolving the stop · {resume}./rmgr run {cid}")

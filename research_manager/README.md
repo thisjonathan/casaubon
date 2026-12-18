@@ -84,7 +84,7 @@ seed priority to 50, inputs and depends_on to empty lists. A seed needs a local 
 question, role and nonempty acceptance list. Omit seeds for a single planner call.
 Reimport is idempotent. Use a fresh ID for changed definitions. Inputs are reading hints.
 Dependencies gate dispatch on the exact accepted revision. Withdrawing a premise with
-`cancel` marks descendants stale. A dependency on a patch pins the candidate commit.
+`cancel` marks descendants stale. An explicit dependency on a patch pins the candidate commit.
 Conflicting parent commits go to the inbox. Research and experiment follow-ups need a
 distinct normalized question, a reason and expected evidence. State a distinguishing
 hypothesis in the question. Review rejected suggestions with `show TASK --json`.
@@ -143,16 +143,20 @@ reproduction over the stated scope, observations covering the criteria, and no
 unresolved issues, pending or failed checks, edits or authority requests. The critic
 must report `reproduction_status` as `reproduced` and `criteria_basis` as `computation`.
 A bounded negative needs a domain, enumeration strategy and stopping condition.
-For these searches on an unchanged tree, reading a source file does not trigger
-the change verification profiles previewed by `plan`. Only the computational claims
+For supported results, refuted hypotheses and bounded negatives on an unchanged
+tree, reading a source file does not trigger the change verification profiles
+previewed by `plan`. Only the independently reproduced computational claims
 are accepted. Other claims remain visible as context in the packet. Criteria that
 depend on interpreting a source or accepting a proof require human judgment.
 
 After acceptance the running scheduler considers author proposals first, then critic
-proposals. Either can supply a follow-up even if the other supplied none. Research
+proposals. With `--implementation-followups`, it considers implementation
+proposals from both first, keeping author order within each group. An ineligible
+proposal consumes no slot. Either role can supply a follow-up. Research
 and experiment children use the usual duplicate, budget, depth and fan-out checks.
 They inherit the accepted evidence and its limitations at the exact parent revision.
-With no proposals the manager creates no extra work.
+With no proposals the manager creates no extra work. Patch campaigns can also
+opt into [implementation follow-ups](#building-on-integrated-work).
 
 Existing packets retain their decisions and evidence. Earlier critics could put both
 limitations and blocking issues in `unresolved`. The manager does not guess which
@@ -203,8 +207,11 @@ additional planner call. The number of concurrent jobs does not change the budge
 
 The automatic task limit allows one task per pair, with room for at least eight
 tasks and all seeds. Beyond 48 pairs, set `max_tasks` explicitly for more follow-ups.
-The usual limits of two children per parent and two generations still apply.
-Only eligible proposals from accepted tasks can extend the queue.
+Each parent can have two children by default. The default `max_depth` allows
+one generation per four hours, rounded up, with a minimum of two and a maximum
+of eight. A new 24-hour campaign allows six generations. Set `max_depth` in
+`limits` to choose a fixed value. Existing campaigns keep their stored depth
+until you [explicitly extend it](#bulk-approval).
 
 For a **24-hour ceiling**, use `"limits": {"wall_minutes": 1440}` in a fresh
 definition or `--wall-minutes 1440` on promotion. Check the limits with
@@ -278,18 +285,39 @@ data. Streams are separate, so replay groups worker output by attempt before its
 receipt. The full view shows captured records, including raw JSON lines. It does
 not read prompts, environment variables or unreported model activity.
 
+For patch campaigns the monitor also counts distinct integrated commits, active
+and queued implementation tasks, patches awaiting review, and task slots used.
+Several tasks can share one commit. Experiments use task slots and produce
+evidence. Only implementations can produce patches. When automatic integration
+fails, the monitor shows the last merge error for that inbox revision.
+
 ### Trust boundary
 
 Live Codex uses local configured authentication. **Model inference can transmit repository
 context to the configured provider.** The manager requests no web search, MCP servers,
-apps, plugins, hooks, interactive approvals or worker shell networking. Read-only is the
-default. Only experiment and authorized implementation workers get workspace-write.
+apps, plugins, hooks, interactive approvals or worker shell networking. Campaign
+workers use [Codex permission profiles](https://developers.openai.com/codex/permissions/).
+The connectivity smoke test stays read-only.
 The adapter checks local flags, login, binary identity and configuration sources, ignores
 user configuration and rules, and requests strict CLI configuration. Managed policy,
 plugins and sandbox support vary by CLI and platform. Review local policy, effective
 settings and isolation before authorizing unattended use. No live capability test is
 part of installation. `./rmgr smoke --live` is a separate opt-in connectivity test with
 one read-only call and no critique or acceptance.
+
+Each attempt gets a separate writable directory outside Git, given in the
+prompt as `scratch_dir` and to commands as `RMGR_SCRATCH` and `TMPDIR`.
+Use this space for temporary data, generated modules and compiler caches.
+It counts toward the disk limit. The supervisor discards the directory after
+the attempt, including failures. Recovery cleans up abandoned attempts.
+
+The profile denies reads of other attempts' scratch directories and worktrees
+in this state directory. It permits reads of the current checkout. An experiment
+author can write declared evidence under `.rmgr-scratch/` there. The manager
+preserves that evidence and supplies a read-only copy to the critic. A critic
+can independently generate and compile code in private scratch. Only an
+implementation author can edit source files. The manager checks those changes
+against the task's allowed paths before creating a candidate.
 
 Use trusted repositories and trusted tool installations only. Worktrees share Git metadata.
 OS sandboxing, prompt separation and path checks cannot protect against every hostile
@@ -323,6 +351,38 @@ file in the printed private directory accepts validated path#line findings. Open
 from the repository root with `:cfile /path/to/quickfix`. Alternate editors receive
 decision, packet and diff filenames as separate arguments. Use trusted editors with
 modelines disabled. Only the decision file is parsed.
+
+### Bulk approval
+
+With the runner stopped, preview the current inbox and previously blocked
+follow-ups. The first command lists what would change. The second records the
+decisions and attempts the merges without further prompts.
+
+```sh
+./rmgr approve-all typed-explorer --extend-depth 6 --merge
+./rmgr approve-all typed-explorer --extend-depth 6 --merge --reckless
+```
+
+**`--reckless` accepts partial work and missing or incomplete independent
+assessments.** Each invocation selects the current inbox afresh. The manager
+records each approved revision and packet digest. It skips stale tasks,
+missing author results, critic refutations, challenges, unresolved objections
+and failed verification. Repeat `--exclude TASK` to omit specific tasks.
+Without `--reckless`, the command only previews changes.
+
+* Omit `--merge` to record approvals without touching Git. With this option,
+  the manager also tries to land any outstanding patches approved this way on
+  the checked-out branch, one local commit per patch. It skips local tests.
+  Path, evidence, checkout and conflict checks still apply. Decisions persist
+  even if a merge fails. Resolve the cause and rerun to retry unmerged patches.
+* `--extend-depth 6` raises the stored depth limit to six and reconsiders
+  proposals previously blocked by depth on current accepted revisions.
+  Duplicate, scope, child, task and budget limits still apply. Omit this
+  option to keep the original depth.
+
+No workers start, no calls are spent and the deadline stays fixed. Use
+[`run` with `--rolling-head`](#building-on-integrated-work) to let new
+work build on the integrated changes.
 
 ### Candidate changes
 
@@ -374,7 +434,8 @@ uses the same [automatic budget](#automatic-call-budgets) as a new campaign.
 The preview shows initial tasks, total task capacity, calls and time. Use
 `--calls N` for a fixed call cap. To run only the promoted tasks, set
 `--max-tasks` to the number of initial tasks. Follow-up investigations have
-no permission to edit the checkout.
+no permission to edit the checkout. An authorized implementation descendant
+of a promotion inherits its restricted file scope.
 
 Each regression task may add one dedicated file, such as `tests/test_rmgr_t009.py`.
 New standalone coverage must pass on both the original code and the candidate.
@@ -436,6 +497,47 @@ exact selection. Confirmation binds the branch, starting HEAD, revisions, eviden
 digests, candidates and results. Repeating confirmation after a successful
 fast-forward is safe. The log and `show TASK --json` record the landed commit.
 
+### Building on integrated work
+
+Three independent `run` flags control when to advance the snapshot, what work
+agents can propose and when to land it. For example, on a dedicated branch
+with an imported patch campaign, this command starts paid workers and can
+change that branch without confirmation.
+
+```sh
+./rmgr run typed-explorer --worker codex --fast-n-loose \
+  --rolling-head --implementation-followups
+```
+
+**`--rolling-head`** picks the latest commit integrated by this campaign when
+fresh work takes a slot. A task already marked ready can pick up a merge that
+happened while it waited. Before the first integration it uses the campaign
+base. Unrelated commits are never adopted. If the checked-out branch or tip
+has changed when the manager needs to advance a snapshot, dispatch pauses.
+
+Ordinary investigation follow-ups can recheck earlier findings on newer code.
+Explicit prerequisites, promotions and investigations of a particular patch
+keep their pinned inputs. An implementation follow-up can build on the combined
+tree once its parent patch has landed. Active workers, retries, revisions and
+critics keep the original work or candidate snapshot. The log records base
+changes and `show TASK --json` includes each attempt's `base_oid`.
+
+**`--implementation-followups`** requires a patch campaign. It lets authors
+and critics propose a specific implementation with acceptance criteria.
+Admission requires an accepted parent and a passing, independently reproduced
+assessment without unresolved objections. Normal duplicate, task, depth,
+fan-out and call limits apply. The manager intersects the original campaign
+paths with any narrower implementation scopes along the dependency chain.
+Worker text cannot expand those permissions. A file assignment written only
+in the question is guidance. The enforced boundary is the stored path list.
+
+The permission is recorded for work dispatched with the flag. It survives
+later critique or approval of that work. It does not authorize earlier
+packets or reopen a stopped queue. A child is a normal implementation task
+with its own critique and integration checks. Without `--fast-n-loose`,
+patches still await review. Repeat the flags on subsequent runs to enable
+them for newly dispatched work. Existing budgets and deadlines still apply.
+
 ### Unattended integration
 
 **`--fast-n-loose` changes the checked-out branch immediately.** Start from a clean
@@ -456,7 +558,11 @@ The manager checks the frozen diff, allowed paths, accepted dependencies and cri
 report. Missing reproduction, unresolved objections, quarantines, failed prior
 verification and conflicts leave work for review. A changed branch, unexpected
 HEAD or local edits outside the protected manager paths stop further automatic merges.
-Other work can continue.
+Other work can continue. Automatic fast-forwards also preserve staged additions
+and modifications in `research_manager/` or `rmgr`. The commit is built from
+HEAD and the candidate diff using a separate index. Deletions, renames, conflicts
+and unrelated staged work still block integration. The verified batch workflow
+still requires a clear index.
 Use `./rmgr summary wills-tests` for the starting HEAD, landed commit IDs and
 blocked tasks. To undo a patch, run `git revert COMMIT_ID` using the landed commit
 ID. For several patches, revert the newest first.

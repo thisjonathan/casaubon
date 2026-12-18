@@ -54,7 +54,7 @@ CRITIC = obj(
     criteria_basis=choice("computation", "human_judgment"),
     qualifications=array(TEXT),
     unresolved=array(TEXT),
-    followups=array(proposal(INVESTIGATIONS)),
+    followups=array(proposal((*INVESTIGATIONS, "implement"))),
 )
 SEED = obj(
     key=TEXT,
@@ -94,8 +94,12 @@ def check(schema, value):
         string(value, schema["maxLength"])
 
 
-def validate(purpose, result):
+def validate(purpose, result, *, implementation=False):
     check(SCHEMAS[purpose], result)
+    if purpose == "critic" and not implementation:
+        require(
+            all(p["role"] in INVESTIGATIONS for p in result["followups"]), "unauthorized critic proposal"
+        )
     if purpose != "work":
         return
     for claim in result["claims"]:

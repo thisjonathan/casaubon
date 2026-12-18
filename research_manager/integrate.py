@@ -9,6 +9,8 @@ from pathlib import Path
 from . import casebook, evidence, policy, promote, verify
 from .store import Conflict, encode, git, lock, parse, sha
 
+RECKLESS_AUTHOR = "rmgr approve-all --reckless"
+
 
 def fingerprint(value):
     return sha(encode(value).encode())[:20]
@@ -31,7 +33,33 @@ def snapshot(t):
     }
 
 
-def eligibility(s, t):
+def reckless_approval(s, t):
+    return t["state"] == "accepted" and bool(
+        s.rows(
+            """SELECT 1 FROM decisions WHERE task=? AND revision=? AND packet_digest=?
+           AND action='accept' AND author=?""",
+            t["id"],
+            t["revision"],
+            t["digest"],
+            RECKLESS_AUTHOR,
+        )
+    )
+
+
+def bulk_blocker(data):
+    work = data.get("author") or {}
+    if not work.get("result") or work.get("reason"):
+        return "no completed author receipt"
+    critic = (data.get("critic") or {}).get("result", {})
+    if critic.get("verdict") in ("refuted", "challenge") or critic.get("unresolved"):
+        return "substantive critic objection"
+    for checks in (work.get("checks", {}), data.get("verification", {})):
+        if any(check["status"] == "fail" for check in checks.values()):
+            return "failed verification"
+    return None
+
+
+def eligibility(s, t, *, reckless=False):
     if t["role"] != "implement" or not t["candidate_oid"]:
         return "no implementation candidate"
     if t["stale"] or t["state"] not in ("inbox", "accepted"):
@@ -39,6 +67,10 @@ def eligibility(s, t):
     if s.rows("SELECT 1 FROM events WHERE kind='integrated' AND task=?", t["id"]):
         return "already integrated"
     data = policy.checked_packet(t)["evidence"]
+    if reckless:
+        if not reckless_approval(s, t):
+            return "requires explicit bulk approval of this revision"
+        return bulk_blocker(data)
     critic = (data.get("critic") or {}).get("result", {})
     if critic.get("verdict") != "pass" or critic.get("unresolved", True):
         return "critic did not pass or has unresolved objections"
@@ -78,9 +110,9 @@ def inspect_candidate(s, t):
         raise Conflict(f"{tid} changed files or verification profiles disagree")
     for path in paths:
         policy.scope([path])
-        if not any(path == prefix or path.startswith(prefix + "/") for prefix in allowed):
+        if not policy.permits(allowed, path):
             raise Conflict(f"{tid} unauthorized path {path}")
-    critic = data["critic"]["result"]
+    critic = (data.get("critic") or {}).get("result", {})
     return dict(
         **snapshot(t),
         paths=paths,
@@ -88,8 +120,8 @@ def inspect_candidate(s, t):
         finding=work["result"]["summary"],
         outcome=work["result"]["outcome"],
         criteria_basis=critic.get("criteria_basis", "unknown"),
-        objection=critic["objection"],
-        qualifications=critic["qualifications"],
+        objection=critic.get("objection", "No independent assessment"),
+        qualifications=critic.get("qualifications", []),
     )
 
 
@@ -133,17 +165,21 @@ def preview(s, args):
     return batch
 
 
-def target(s, plan):
+def target(s, plan, *, automatic=False):
     if not plan["branch"] or git(s.root, "branch", "--show-current") != plan["branch"]:
         raise Conflict("check out the target branch before integrating")
     # The manager and launcher are outside every candidate's permitted scope.
-    # A fast-forward can preserve their unstaged changes. Never touch staged work.
+    # Automatic commits use an isolated index. An unrelated staged manager
+    # addition or modification survives the fast-forward in the user's index.
+    allowed = {" M ", "?? "}
+    if automatic:
+        allowed.update(("A  ", "AM ", "M  ", "MM "))
     status = git(s.root, "status", "--porcelain", "-z", "--untracked-files=all")
     for entry in status.split("\0"):
         if not entry:
             continue
         path = entry[3:]
-        if entry[:3] in (" M ", "?? ") and (path == "rmgr" or path.startswith("research_manager/")):
+        if entry[:3] in allowed and (path == "rmgr" or path.startswith("research_manager/")):
             continue
         raise Conflict(
             f"Integration blocked by {entry!r}. Commit or stash changes outside the manager and clear staged changes."
@@ -213,9 +249,9 @@ def require_pass(label, checks):
         )
 
 
-def current(s, item):
+def current(s, item, *, reckless=False):
     t = s.task(item["id"])
-    if snapshot(t) != snapshot(item) or eligibility(s, t):
+    if snapshot(t) != snapshot(item) or eligibility(s, t, reckless=reckless):
         raise Conflict(f"{item['id']} changed. Preview again.")
     return t
 
@@ -294,6 +330,7 @@ def confirm(s, key, note):
 def land(s, plan, key, note, *, automatic=False, audit_only=False):
     """Serialize the branch update and approval, keeping Git outside SQLite transactions."""
     oid = plan["commit"]
+    reckless = automatic and plan.get("reckless", False)
     result = {
         "commit": oid,
         "branch": plan["branch"],
@@ -308,8 +345,8 @@ def land(s, plan, key, note, *, automatic=False, audit_only=False):
         ):
             return dict(result, already_integrated=True)
         for item in plan["tasks"]:
-            inspect_candidate(s, current(s, item))
-        head = target(s, plan)
+            inspect_candidate(s, current(s, item, reckless=reckless))
+        head = target(s, plan, automatic=automatic)
         if head == plan["head"] and not audit_only:
             if automatic:
                 t = plan["tasks"][0]
@@ -324,7 +361,7 @@ def land(s, plan, key, note, *, automatic=False, audit_only=False):
             raise Conflict("unexpected HEAD after fast-forward")
         with s.write():
             for item in plan["tasks"]:
-                t = current(s, item)
+                t = current(s, item, reckless=reckless)
                 if t["state"] == "inbox":
                     policy.record_decision(
                         s,
@@ -340,23 +377,26 @@ def land(s, plan, key, note, *, automatic=False, audit_only=False):
                     "integrated",
                     t["id"],
                     batch=key,
+                    branch=plan["branch"],
                     commit=oid,
                     revision=t["revision"],
                     digest=t["digest"],
                     candidate=t["candidate_oid"],
-                    mode="fast-n-loose" if automatic else "verified",
+                    mode="reckless" if reckless else "fast-n-loose" if automatic else "verified",
                     note=note,
                 )
     return result
 
 
-def recover_fast(s):
+def recover_fast(s, campaign=None):
     """Finish only the audit transaction for a commit already at HEAD after interruption."""
     for row in s.rows("""SELECT payload FROM events e WHERE kind='fast_pending'
                          AND NOT EXISTS (SELECT 1 FROM events i WHERE i.task=e.task
                                          AND i.kind='integrated' AND i.seq>e.seq)"""):
         pending = parse(row["payload"])
         plan = pending["plan"]
+        if campaign is not None and plan["tasks"][0]["campaign"] != campaign:
+            continue
         if plan["commit"] == git(s.root, "rev-parse", "HEAD"):
             land(s, plan, pending["batch"], pending["note"], automatic=True, audit_only=True)
             return
@@ -367,23 +407,23 @@ class FastForward:
 
     def __init__(self, s):
         self.branch = git(s.root, "branch", "--show-current")
-        self.head = target(s, {"branch": self.branch})
+        self.head = target(s, {"branch": self.branch}, automatic=True)
         if self.head != s.head:
             raise Conflict("HEAD changed before starting fast-n-loose")
         self.start = self.head
         self.commits = {}
         self.blocked = {}
 
-    def apply(self, s, t):
+    def apply(self, s, t, *, reckless=False):
         tid = t["id"]
         if t["role"] != "implement" or not t["candidate_oid"] or t["state"] not in ("accepted", "inbox"):
             return
         try:
-            reason = eligibility(s, t)
+            reason = eligibility(s, t, reckless=reckless)
             if reason:
                 raise Conflict(reason)
             checks = policy.checked_packet(t)["evidence"].get("verification", {})
-            if any(check["status"] != "pass" for check in checks.values()):
+            if not reckless and any(check["status"] != "pass" for check in checks.values()):
                 raise Conflict("previous verification incomplete. Retry the verified workflow.")
             item = inspect_candidate(s, t)
             base = item["base_oid"]
@@ -402,11 +442,17 @@ class FastForward:
                 ):
                     raise Conflict("candidate has no integrated base on the target branch")
             plan = {"branch": self.branch, "head": self.head, "tasks": [snapshot(t)]}
-            if target(s, plan) != self.head:
+            if reckless:
+                plan["reckless"] = True
+            if target(s, plan, automatic=True) != self.head:
                 raise Conflict("HEAD moved outside fast-n-loose")
             plan["commit"] = combine(s, dict(plan, tasks=[item]))
             key = "fast-" + fingerprint(plan)
             note = "Automatic integration via --fast-n-loose. Local verification bypassed."
+            if reckless:
+                note = (
+                    "Explicit bulk approval and merge. Independent assessment and local tests bypassed."
+                )
             land(s, plan, key, note, automatic=True)
             self.head = self.commits[tid] = plan["commit"]
         except (Conflict, OSError, ValueError) as exc:

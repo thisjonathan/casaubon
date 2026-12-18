@@ -74,7 +74,8 @@
             "type": "string",
             "enum": [
               "research",
-              "experiment"
+              "experiment",
+              "implement"
             ]
           },
           "question": {

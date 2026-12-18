@@ -1,0 +1,122 @@
+{
+  "id": "typed-explorer",
+  "base": "HEAD",
+  "autonomy": "patch",
+  "limits": {
+    "jobs": 4,
+    "wall_minutes": 1440,
+    "attempt_minutes": 60,
+    "calls": 192,
+    "max_tasks": 96
+  },
+  "objective": "Let a reader trace a disputed sentence from a primary passage through its interpretation, a well-typed claim, and a derivation to a verdict they can inspect and challenge. Start with 'God suffered' in case 04. What changes when we vary the source, the subject, or the nature in which suffering is predicated? Make category errors impossible to confuse with missing evidence. Give type safety and checked proofs priority, then extend the sources and build a small offline explorer. Preserve existing transcripts, public commands and verdicts. Distinguish what the text says, what a chosen mapping grants, what a rule derives and what Agda checks. Each task must stand alone on the pinned checkout. Implementation tasks may edit only the files named for that task in its question. Include a focused regression assertion that fails on the base and passes after the change. Keep generated files and compiler caches out of unrelated patches. For an open issue propose a specific, reproducible follow-up that could change a conclusion.",
+  "paths": [
+    "casaubon/terms.py",
+    "casaubon/dialogue.py",
+    "tests/test_typed_terms.py",
+    "agda/StatusLaws.agda",
+    "agda/All.agda",
+    "agda/README.md",
+    "tests/test_status_laws.py",
+    "sources/04-ephesus/case.json",
+    "sources/04-ephesus/README.md",
+    "sources/README.md",
+    "README.md",
+    "agda/Councils.agda",
+    "agda/Sessions.agda",
+    "tests/test_passion_sources.py",
+    "casaubon/atlas.py",
+    "docs/atlas/README.md",
+    "tests/test_atlas.py"
+  ],
+  "seeds": [
+    {
+      "key": "terms",
+      "role": "implement",
+      "priority": 100,
+      "question": "Replace the dialogue parser's reliance on raw strings for well-formedness with an immutable representation of sorted ground terms, atoms and signed claims. Use it in the live parsing and validation paths. Edit only casaubon/terms.py, casaubon/dialogue.py and tests/test_typed_terms.py.",
+      "inputs": ["casaubon/dialogue.py", "casaubon/corpus.py", "casaubon/certify.py", "sources/08-images", "tests/test_dialogue.py"],
+      "accept": [
+        "Validate construction as well as parsing against SORTS and PREDS. Reject unknown symbols, wrong arity and wrong sorts with the offending argument and expected sort where applicable. Check signed and nullary forms.",
+        "Retain the string interface of typed(), existing SortError handling, phrase ambiguity and independent certificate parsing. Demonstrate round trips for every source and rule literal and both signs.",
+        "Show the difference between suffered(icon,human), suffered(word,human) and suffered(word,divine). Recheck all existing dialogue verdicts and generated files for drift."
+      ]
+    },
+    {
+      "key": "laws",
+      "role": "implement",
+      "priority": 99,
+      "question": "Prove general laws of the existing signed judgment type in Agda. Edit only agda/StatusLaws.agda, agda/All.agda, agda/README.md and tests/test_status_laws.py. Use Councils as an imported interface. Run Agda in a disposable copy so no .agdai files remain in the worktree.",
+      "inputs": ["agda/Councils.agda", "agda/Base.agda", "agda/All.agda", "agda/Healing.agda", "casaubon/dialogue.py"],
+      "accept": [
+        "For arbitrary grants and signed claims prove opposite is involutive, Status determines a unique verdict, and taking the opposite exchanges supported and opposed while preserving both and unsettled.",
+        "Use --safe --without-K, no holes or postulates. Import the module from All and type-check All with --no-libraries. Record the command and result and distinguish the theorem from the Python implementation.",
+        "Exercise the verdict transformation in all four evidence states in a focused unittest. Check the new proof module is included in the checked entry point. Keep the Python suite usable without Agda."
+      ]
+    },
+    {
+      "key": "passages",
+      "role": "implement",
+      "priority": 98,
+      "question": "Add two separately keyed comparison texts to case 04 using only these supplied English excerpts. Cyril of Alexandria, Twelve Anathemas, 12, https://www.papalencyclicals.net/councils/ecum03.htm requires confession that 'the Word of God suffered in the flesh and was crucified in the flesh'. Leo I, Letter 28 to Flavian, V, opening paragraph, https://www.newadvent.org/fathers/3604028.htm says 'the Son of God is said to have been crucified and buried' and locates the suffering 'in His weak human nature'. The paragraph contrasts this with divinity. Label these excerpt-based readings and keep Leo distinct from the events at Ephesus. Edit only sources/04-ephesus/case.json, sources/04-ephesus/README.md, sources/README.md, README.md, tests/test_passion_sources.py and the generated pair agda/Councils.agda and agda/Sessions.agda.",
+      "inputs": ["sources/04-ephesus", "sources/README.md", "casaubon/registry.py", "casaubon/corpus.py", "casaubon/make_cases.py"],
+      "accept": [
+        "Give Cyril12 and Leo28 distinct locators and links. Explain mapping 'Son of God' to word and 'flesh' to human, a rival interpretation and the limits of each extract. Keep direct grants distinct from consequences of the cross rule. Never infer an explicit denial from silence.",
+        "Show reproducible source queries for each document and compare them with 431 and Nestorius. Keep existing keys, rules, default grants and dialogue transcripts intact. Check counts and links in the guides.",
+        "Regenerate both Agda files together with python3 -m casaubon generate. Check the generator, the original replay and source provenance. Use a disposable copy for Agda checks."
+      ]
+    },
+    {
+      "key": "atlas",
+      "role": "implement",
+      "priority": 97,
+      "question": "Build a first interactive source and proof explorer. Have python3 -m casaubon.atlas --output FILE generate a self-contained HTML page using the standard library and inline JavaScript. Edit only casaubon/atlas.py, docs/atlas/README.md and tests/test_atlas.py. Leave the existing graph explorer and CLI intact.",
+      "inputs": ["casaubon/registry.py", "casaubon/dialogue.py", "casaubon/corpus.py", "sources/04-ephesus", "sources/08-images"],
+      "accept": [
+        "Start on a side-by-side comparison of 431 and Nestorius. Let a reader switch documents, change the reading of 'God suffered', inspect argument sorts, and expand either sign's proof back to source locators or missing premises.",
+        "Use the actual registry and interpreter to compute results. Discover all documents dynamically. Distinguish direct grants, derived claims, open questions and type errors. Demonstrate the icon versus person error from case 08.",
+        "Work offline without a server or fetched assets. Escape source data, support keyboard use and narrow screens, and show verdicts in text. Test generated data against the interpreter and document a short manual interaction check. State which checks actually ran."
+      ]
+    },
+    {
+      "key": "type-parity",
+      "role": "experiment",
+      "priority": 85,
+      "question": "Where do the dialogue and Agda certificate front ends disagree about the same canonical signed formula? Enumerate the finite signature, then replace one argument at a time with a term of a different sort.",
+      "inputs": ["casaubon/corpus.py", "casaubon/dialogue.py", "casaubon/certify.py"],
+      "accept": [
+        "Report coverage by predicate, argument and sign. Separate surface normalization from acceptance of canonical inputs. Keep a reproducible enumeration and minimize any mismatch."
+      ]
+    },
+    {
+      "key": "evidence",
+      "role": "experiment",
+      "priority": 84,
+      "question": "Across the empty context, every single document and every pair of documents, do forward closure and backward certificate search agree on both polarities for all claims appearing in the corpus and rules?",
+      "inputs": ["casaubon/dialogue.py", "casaubon/certify.py", "casaubon/corpus.py", "casaubon/registry.py"],
+      "accept": [
+        "Reproduce counts for every verdict and context size. Separate shared inputs, Python search results and any actual Agda checks. Give the smallest reproducer for any disagreement."
+      ]
+    },
+    {
+      "key": "provenance",
+      "role": "experiment",
+      "priority": 83,
+      "question": "Can changing the order of two document grants change the first displayed proof or its attribution without changing the verdict? Search every ordered pair for the case 04 claims and their opposites.",
+      "inputs": ["casaubon/dialogue.py", "sources/04-ephesus", "casaubon/registry.py"],
+      "accept": [
+        "Compare complete proof trees, origins, signed conclusions and verdicts separately. Count each kind of difference and save a minimal order-sensitive example if one exists."
+      ]
+    },
+    {
+      "key": "reading-scope",
+      "role": "experiment",
+      "priority": 82,
+      "question": "Can a temporary change of reading or document leak across speakers or survive pop? Vary both speakers, the suffering readings, and the 431 and Nestorius grants in legal case 04 replays.",
+      "inputs": ["sources/04-ephesus", "docs/dialogues/README.md", "casaubon/dialogue.py"],
+      "accept": [
+        "Compare solo and pooled contexts, signed closures and answers before, during and after one push/pop. Include the ambiguous reading as a control. State the exact finite search and reduce any counterexample."
+      ]
+    }
+  ]
+}

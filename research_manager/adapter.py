@@ -6,7 +6,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .store import PACKAGE, Conflict, git, sha
+from .store import PACKAGE, Conflict, encode, git, sha
 
 FLAGS = (
     "--sandbox",
@@ -48,10 +48,13 @@ def capabilities():
     cli = shutil.which("codex")
     version = re.search(r"codex-cli [\d.]+", probe("codex", "--version"))
     text = probe("codex", "exec", "--help")
+    missing = [k for k in FLAGS if k not in text]
+    if "--permission-profile" not in probe("codex", "sandbox", "--help"):
+        missing.append("--permission-profile")
     return {
         "executable": cli,
         "version": version[0] if version else None,
-        "missing_flags": [k for k in FLAGS if k not in text],
+        "missing_flags": missing,
         "auth": bool(probe("codex", "login", "status")),
     }
 
@@ -76,7 +79,43 @@ def preflight(s, c):
     return dict(worker="codex", **cap, binary_hash=sha(Path(cap["executable"]).read_bytes()))
 
 
-def argv(adapter, tree, purpose, write, output):
+def sandbox_settings(tree, scratch, *, implement=False, artifacts=False):
+    """Reopen just this attempt inside otherwise inaccessible manager state."""
+    state = tree.parent.parent
+    if (
+        tree.parent != state / "trees"
+        or scratch != state / "scratch" / tree.name
+        or tree.resolve() != tree
+        or scratch.resolve() != scratch
+        or not scratch.is_dir()
+        or any(ch in str(state) for ch in "*?[]{}")
+    ):
+        raise Conflict("invalid sandbox paths")
+    access = {
+        ":root": "read",
+        str(state): "deny",
+        str(tree): "write" if implement else "read",
+        str(scratch): "write",
+    }
+    if implement:
+        for path in (".git", ".agents", ".codex", ".aws"):
+            access[str(tree / path)] = "read"
+    elif artifacts:
+        access[str(tree / ".rmgr-scratch")] = "write"
+    # One inline TOML table preserves literal path keys, including dots and spaces.
+    fs = ", ".join(f"{encode(k)}={encode(v)}" for k, v in access.items())
+    return [
+        'default_permissions="rmgr"',
+        "permissions.rmgr.network.enabled=false",
+        "permissions.rmgr.filesystem={" + fs + "}",
+        *(
+            f"shell_environment_policy.set.{var}={encode(str(scratch))}"
+            for var in ("RMGR_SCRATCH", "TMPDIR", "TMP", "TEMP")
+        ),
+    ]
+
+
+def argv(adapter, tree, purpose, write, output, *, scratch=None, artifacts=False):
     cli = adapter["executable"]
     if sha(Path(cli).read_bytes()) != adapter["binary_hash"]:
         raise Conflict("Codex executable changed")
@@ -89,18 +128,21 @@ def argv(adapter, tree, purpose, write, output):
         "--ignore-user-config",
         "--ignore-rules",
         "--ephemeral",
-        "--sandbox",
-        "workspace-write" if write else "read-only",
     ]
+    if scratch is None:
+        # Connectivity checks have no scratch or source access for writing.
+        args.extend(["--sandbox", "read-only"])
+    else:
+        if purpose != "work" and (write or artifacts):
+            raise Conflict("only authors can write sources or evidence")
+        for setting in sandbox_settings(tree, scratch, implement=write, artifacts=artifacts):
+            args.extend(["-c", setting])
     for feature in DISABLE:
         args.extend(["--disable", feature])
     for setting in (
         'approval_policy="never"',
         'web_search="disabled"',
         "mcp_servers={}",
-        "sandbox_workspace_write.network_access=false",
-        "sandbox_workspace_write.exclude_tmpdir_env_var=true",
-        "sandbox_workspace_write.exclude_slash_tmp=true",
         'shell_environment_policy.inherit="core"',
         'shell_environment_policy.set.PYTHONDONTWRITEBYTECODE="1"',
     ):

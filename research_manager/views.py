@@ -172,7 +172,7 @@ def show(s, tid):
     if t["packet"]:
         t["packet"] = parse(t["packet"])
     t["attempts"] = s.rows(
-        """SELECT id,state,worktree,purpose,reason,deadline,exit,heartbeat,
+        """SELECT id,state,worktree,purpose,reason,deadline,exit,heartbeat,base_oid,
                         result_hash,candidate_oid FROM attempts WHERE task=? ORDER BY id""",
         tid,
     )

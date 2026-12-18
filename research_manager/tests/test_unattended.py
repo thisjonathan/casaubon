@@ -123,6 +123,26 @@ class Bytecode(StubRepo):
 
 
 class Unattended(StubRepo):
+    def test_staged_manager_work_is_preserved_and_never_landed(self):
+        self.add(self.patch)
+        manager = self.repo / "research_manager"
+        manager.mkdir()
+        path = manager / "approvals.py"
+        path.write_text("staged\n")
+        self.git("add", "research_manager")
+        path.write_text("also edited\n")
+        staged = self.git("diff", "--cached", "--binary")
+        (self.repo / "outside").write_text("mine")
+        self.git("add", "outside")
+        self.cli("run", "demo", "--fast-n-loose", code=3)
+        self.git("restore", "--staged", "outside")
+        (self.repo / "outside").unlink()
+        result = self.run_fast(write=PATCH)
+        self.assertIn("T001", result["integrated"])
+        self.assertEqual(self.git("diff", "--cached", "--binary"), staged)
+        self.assertEqual(path.read_text(), "also edited\n")
+        self.assertEqual(self.git("diff", "--name-only", "HEAD^", "HEAD"), "tests/test_case.py")
+
     def run_fast(self, **info):
         Path(self.env["FAKE"]).write_text(encode({"result": negative(), **info}))
         return parse(self.cli("run", "demo", "--worker", "codex", "--fast-n-loose", "--json"))
@@ -164,6 +184,7 @@ class Unattended(StubRepo):
         run = self.run_fast(write=PATCH)
         self.assertEqual(len(run["integrated"]), 1)
         self.assertEqual(len(run["integration_blocked"]), 1)
+        self.assertIn("Patch conflict", self.cli("monitor", "demo", "--once"))
         self.assertEqual(self.git("rev-parse", "HEAD^"), self.head)
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.show(next(iter(run["integration_blocked"])))["state"], "inbox")

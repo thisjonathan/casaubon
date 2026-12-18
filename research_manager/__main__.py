@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from . import (
+    approvals,
     casebook,
     integrate,
     monitor,
@@ -59,6 +60,7 @@ def parser():
     p.add_argument("--state-root")
     commands = p.add_subparsers(dest="op", required=True)
     named = (
+        "approve-all",
         "run",
         "show",
         "decide",
@@ -91,7 +93,7 @@ def parser():
         "promote",
         "integrate",
     ):
-        cmd = commands.add_parser(op, allow_abbrev=op not in ("run", "integrate"))
+        cmd = commands.add_parser(op, allow_abbrev=op not in ("run", "integrate", "approve-all"))
         output = cmd.add_mutually_exclusive_group() if op == "log" else cmd
         output.add_argument("--json", action="store_true")
         if op == "log":
@@ -108,6 +110,33 @@ def parser():
             )
         elif op in named:
             cmd.add_argument("id")
+        if op == "approve-all":
+            cmd.description = "Preview bulk inbox decisions for one campaign. No workers will start."
+            mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument("--dry-run", action="store_true", help="Preview only (default)")
+            mode.add_argument(
+                "--reckless",
+                action="store_true",
+                help="Accept the selected reviews without individual confirmation or verification",
+            )
+            cmd.add_argument(
+                "--merge",
+                action="store_true",
+                help="Also land bulk-approved patches on the checked-out branch, bypassing missing assessments",
+            )
+            cmd.add_argument(
+                "--extend-depth",
+                type=int,
+                metavar="N",
+                help="Raise the depth limit to N and reconsider depth-limited proposals",
+            )
+            cmd.add_argument(
+                "--exclude",
+                action="append",
+                default=[],
+                metavar="TASK",
+                help="Leave a task out (repeatable)",
+            )
         if op in ("promote", "integrate"):
             cmd.add_argument("ids", nargs="*", metavar="TASK", help="One or more task IDs")
             cmd.add_argument("--campaign", help="Select eligible tasks in a campaign")
@@ -194,6 +223,16 @@ def parser():
             cmd.add_argument("dir", type=Path)
         if op == "run":
             cmd.add_argument(
+                "--rolling-head",
+                action="store_true",
+                help="Start fresh work on the latest integration from this campaign, keeping pinned dependencies",
+            )
+            cmd.add_argument(
+                "--implementation-followups",
+                action="store_true",
+                help="Let accepted work propose new patches inside the existing patch campaign's paths",
+            )
+            cmd.add_argument(
                 "--fast-n-loose",
                 action="store_true",
                 help="Land each new critic-passed patch on this branch without local tests or confirmation",
@@ -246,6 +285,9 @@ def execute(s, a):
         }
     if a.op == "plan":
         return views.plan(s, a.id)
+    if a.op == "approve-all":
+        result = approvals.batch(s, a)
+        return result if a.json else approvals.render(result)
     if a.op == "promote":
         result = promote.promote(s, a)
         return result if a.json else promote.render(result)

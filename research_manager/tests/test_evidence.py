@@ -17,22 +17,29 @@ from pathlib import Path
 if sys.argv[1]=='--version':
     print('codex-cli 0.172.0')
 elif '--help' in sys.argv:
-    print(os.environ['FLAGS'])
+    print('--permission-profile' if sys.argv[1]=='sandbox' else os.environ['FLAGS'])
 elif sys.argv[1]=='login':
     print('local fixture')
 else:
     assert sys.argv[1]=='exec' and sys.argv[-1]=='-'
     assert 'approval_policy="never"' in sys.argv and 'mcp_servers={}' in sys.argv
-    assert 'sandbox_workspace_write.network_access=false' in sys.argv
+    assert 'permissions.rmgr.network.enabled=false' in sys.argv
+    assert 'default_permissions="rmgr"' in sys.argv and '--sandbox' not in sys.argv
     assert 'shell_environment_policy.set.PYTHONDONTWRITEBYTECODE="1"' in sys.argv
     assert 'web_search="disabled"' in sys.argv
     purpose=Path(sys.argv[sys.argv.index('--output-schema')+1]).stem
     info=json.loads(Path(os.environ["FAKE"]).read_text())
     prompt=sys.stdin.read()
     context=json.loads(prompt.splitlines()[-1])
+    scratch=Path(context['scratch_dir'])
+    assert scratch.parent.parent==Path.cwd().parent.parent and not list(scratch.iterdir())
+    assert 'shell_environment_policy.set.TMPDIR='+json.dumps(str(scratch),ensure_ascii=False) in sys.argv
+    (scratch/'Session.agda').write_text('module Session where')
+    (scratch/'Session.agdai').write_bytes(b'cache')
     if purpose=='critic':
         assert 'No second line in the fixture' not in prompt
-        assert sys.argv[sys.argv.index('--sandbox')+1]=='read-only'
+        if info.get("critic_edit"):
+            Path(info["critic_edit"]).write_text("changed")
         result=dict(verdict='pass',observed=['Read repository']*len(context['criteria']),objection='Limited data',
                     reproduction='Repeated',reproduction_status='reproduced',
                     criteria_basis='computation',qualifications=[],unresolved=[],followups=[])
@@ -138,6 +145,55 @@ class Evidence(StubRepo):
         )
         self.assertEqual(self.show()["state"], "accepted")
         self.assertEqual((self.state / "trees/2/.rmgr-scratch/input.txt").read_text(), "example")
+        self.assertEqual((self.state / "evidence/1/artifacts/input.txt").read_text(), "example")
+        self.assertFalse(list((self.state / "scratch").iterdir()))
+        for aid in (1, 2):
+            folder = self.state / "evidence" / str(aid)
+            ctx = parse((folder / "prompt").read_text().splitlines()[-1])
+            scratch = self.state / "scratch" / str(aid)
+            self.assertEqual(ctx["scratch_dir"], str(scratch))
+            args = parse((folder / "receipt").read_text())["argv"]
+            profile = next(arg for arg in args if arg.startswith("permissions.rmgr.filesystem="))
+            self.assertIn(f'{encode(str(scratch))}="write"', profile)
+            tree = self.state / "trees" / str(aid)
+            self.assertIn(f'{encode(str(tree))}="read"', profile)
+            self.assertIn(f'{encode(str(self.state))}="deny"', profile)
+            self.assertEqual('rmgr-scratch"="write"' in profile, aid == 1)
+            self.assertEqual(profile.count('="write"'), 2 if aid == 1 else 1)
+            self.assertFalse(list(tree.rglob("*.agdai")))
+
+    def test_critic_cannot_replace_evidence_or_edit_sources(self):
+        for i, path in enumerate((".rmgr-scratch/input.txt", "README.md")):
+            self.launch(
+                dict(self.demo, id=f"tamper{i}", seeds=[dict(self.demo["seeds"][0], role="experiment")]),
+                result=dict(negative(), artifacts=["input.txt"]),
+                write={".rmgr-scratch/input.txt": "original"},
+                critic_edit=path,
+            )
+            self.assertEqual(self.show(f"T00{i + 1}")["reason"], "quarantine")
+            self.assertEqual(
+                (self.state / f"evidence/{2 * i + 1}/artifacts/input.txt").read_text(), "original"
+            )
+            self.assertFalse(list((self.state / "scratch").iterdir()))
+
+    def test_scratch_does_not_follow_links_or_leak_across_failures(self):
+        from types import SimpleNamespace
+
+        from research_manager.supervisor import private_scratch
+
+        state = SimpleNamespace(state=self.state)
+        with private_scratch(state, 3) as other:
+            marker = other / "private"
+            marker.write_text("keep")
+            with (
+                self.assertRaisesRegex(RuntimeError, "interrupted"),
+                private_scratch(state, 4) as scratch,
+            ):
+                (scratch / "linked").symlink_to(other, target_is_directory=True)
+                raise RuntimeError("interrupted")
+            self.assertFalse(scratch.exists())
+            self.assertEqual(marker.read_text(), "keep")
+        self.assertFalse(other.exists())
 
     def test_closed_protocol(self):
         self.env["FLAGS"] = "--sandbox"
@@ -148,6 +204,7 @@ class Evidence(StubRepo):
     def test_failed_terminal(self):
         self.launch(self.demo, event='{"type":"turn.failed"}')
         self.assertEqual(self.show()["state"], "failed")
+        self.assertFalse(list((self.state / "scratch").iterdir()))
 
     def test_trusted_profiles(self):
         (self.repo / "casaubon").mkdir()

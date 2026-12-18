@@ -10,7 +10,6 @@ DEFAULTS = {
     "jobs": 2,
     "wall_minutes": 480,
     "attempt_minutes": 30,
-    "max_depth": 2,
     "max_children": 2,
     "retries": 1,
 }
@@ -70,6 +69,10 @@ def scope(paths):
     return paths
 
 
+def permits(paths, path):
+    return any(path == prefix or path.startswith(prefix + "/") for prefix in paths)
+
+
 def strings(values, minimum=0):
     require(isinstance(values, list) and minimum <= len(values) <= 32, "invalid list")
     return [string(v) for v in values]
@@ -108,7 +111,7 @@ def validate_seeds(seeds, limits, authorized=False):
 
 def campaign_limits(d, seconds=None):
     supplied = d.get("limits", {})
-    fields(supplied, (), (*DEFAULTS, "calls", "max_tasks"))
+    fields(supplied, (), (*DEFAULTS, "calls", "max_tasks", "max_depth"))
     limits = {**DEFAULTS, **supplied}
     require(all(type(n) is int and 0 < n <= 1000000 for n in limits.values()), "invalid limit")
     seeds = d.get("seeds", [])
@@ -120,6 +123,8 @@ def campaign_limits(d, seconds=None):
         wall = min(wall, seconds)
     pairs = min(MAX_AUTO_PAIRS, max(len(seeds), (wall + PAIR_SECONDS - 1) // PAIR_SECONDS))
     limits.setdefault("calls", 2 * pairs + int(not seeds))
+    # One generation per four hours, with the original two-generation floor.
+    limits.setdefault("max_depth", max(2, min(8, 1 + (wall - 1) // (4 * 3600))))
     # Keep room for the original eight tasks, including plans with several seeds.
     limits.setdefault("max_tasks", max(8, len(seeds), min(MAX_AUTO_PAIRS, limits["calls"] // 2)))
     return limits
@@ -340,6 +345,49 @@ def prerequisite(s, t, parent):
     )
 
 
+def lineage(s, t):
+    """The task and its same-campaign prerequisites, including intermediate investigations."""
+    return s.rows(
+        """WITH RECURSIVE chain(id) AS (
+               SELECT ? UNION
+               SELECT d.prerequisite FROM chain JOIN dependencies d ON d.task=chain.id
+               JOIN tasks p ON p.id=d.prerequisite WHERE p.campaign=?
+           )
+           SELECT t.id,t.role,t.scope,t.candidate_oid,t.revision,t.digest,
+             EXISTS(SELECT 1 FROM dependencies d WHERE d.task=t.id
+                    AND d.prerequisite IS NOT t.parent) AS explicit
+           FROM chain JOIN tasks t ON t.id=chain.id""",
+        t["id"],
+        t["campaign"],
+    )
+
+
+def implementation_scope(s, c, t):
+    """Intersect campaign authority with every narrower grant on the dependency chain."""
+    if c["policy"] != "patch" or t["role"] not in (*INVESTIGATIONS, "implement"):
+        return []
+    paths = scope(parse(c["definition"])["paths"])
+    for item in lineage(s, t):
+        narrower = parse(item["scope"])
+        if item["role"] == "implement":
+            paths = [
+                p for p in dict.fromkeys(paths + narrower) if permits(paths, p) and permits(narrower, p)
+            ]
+    return scope(paths) if 0 < len(paths) <= 32 else []
+
+
+def followup_paths(s, t, aid):
+    # Only the scheduler can record this grant. An unrelated run cannot authorize old proposals.
+    rows = s.rows(
+        """SELECT payload FROM events WHERE kind='followup_scope'
+           AND campaign=? AND task=? AND attempt=?""",
+        t["campaign"],
+        t["id"],
+        aid,
+    )
+    return parse(rows[0]["payload"])["paths"] if rows else []
+
+
 def admit(s, t, proposal, paths=()):
     cid = t["campaign"]
     c = s.campaign(cid)
@@ -363,7 +411,7 @@ def admit(s, t, proposal, paths=()):
     child = insert(
         s,
         c,
-        dict(proposal, inputs=parse(t["inputs"]), priority=t["priority"] - 1),
+        dict(proposal, inputs=parse(t["inputs"]), priority=max(1, t["priority"] - 1)),
         t,
         paths,
         t["candidate_oid"] or t["base_oid"],
@@ -372,20 +420,43 @@ def admit(s, t, proposal, paths=()):
     return child
 
 
+def admit_suggestion(s, t, evidence, proposal):
+    edits = ()
+    if proposal["role"] == "implement":
+        edits = followup_paths(s, t, evidence["author"]["id"])
+        require(edits, "requires authority")
+        assessment = (evidence.get("critic") or {}).get("result", {})
+        require(
+            assessment.get("verdict") == "pass"
+            and not assessment.get("unresolved", True)
+            and assessment.get("reproduction_status") == "reproduced"
+            and len(assessment.get("observed", [])) >= len(parse(t["acceptance"])),
+            "independent assessment incomplete",
+        )
+    return admit(s, t, proposal, edits)
+
+
 def suggestions(s, t, evidence):
-    for source in ("author", "critic"):
-        receipt = evidence.get(source)
-        if not receipt:
-            continue
-        for proposal in receipt["result"].get("followups", []):
-            try:
-                child = admit(s, t, proposal)
-                why = "admitted"
-            except ValueError as exc:
-                child, why = None, str(exc)
-            aid = receipt["id"]
-            s.sql("INSERT INTO suggestions VALUES(?,?,?,?)", aid, encode(proposal), why, child)
-            s.event(t["campaign"], "suggestion", t["id"], aid, child=child, reason=why)
+    pending = [
+        (receipt["id"], proposal)
+        for receipt in (evidence.get("author"), evidence.get("critic"))
+        if receipt
+        for proposal in receipt["result"].get("followups", [])
+    ]
+    # Give an actionable patch a slot before experiments consume the parent's
+    # fan-out. Stable ordering preserves author priority within each group.
+    if any(p["role"] == "implement" for _, p in pending) and followup_paths(
+        s, t, evidence["author"]["id"]
+    ):
+        pending.sort(key=lambda item: item[1]["role"] != "implement")
+    for aid, proposal in pending:
+        try:
+            child = admit_suggestion(s, t, evidence, proposal)
+            why = "admitted"
+        except ValueError as exc:
+            child, why = None, str(exc)
+        s.sql("INSERT INTO suggestions VALUES(?,?,?,?)", aid, encode(proposal), why, child)
+        s.event(t["campaign"], "suggestion", t["id"], aid, child=child, reason=why)
 
 
 def unchanged_investigation(t, work):
@@ -394,14 +465,14 @@ def unchanged_investigation(t, work):
     )
 
 
-def bounded_computation(result):
-    """Only the finite computation can be a premise, even in a mixed report."""
-    return result.get("outcome") == "bounded_negative" and any(
-        claim["kind"] == "computation" for claim in result["claims"]
+def computational_result(result):
+    """Only the computational part of a mixed report can become an automatic premise."""
+    return result.get("outcome") in ("supported", "refuted", "bounded_negative") and any(
+        claim["kind"] == "computation" for claim in result.get("claims", [])
     )
 
 
-def review_reason(t, work, assessment):
+def review_reason(t, work, assessment, *, implementation=False):
     """Return the blocking reason, or None for a verified computational result."""
     r = work["result"]
     if assessment["verdict"] == "refuted":
@@ -418,11 +489,12 @@ def review_reason(t, work, assessment):
         return "human assessment required"
     if not r["claims"] or not r["reproduction"]:
         return "insufficient evidence"
-    if not bounded_computation(r) and any(x["kind"] != "computation" for x in r["claims"]):
+    if not computational_result(r):
         return "human assessment required"
     if len(assessment["observed"]) < len(parse(t["acceptance"])):
         return "criterion coverage requires review"
-    if any(p["role"] not in INVESTIGATIONS for p in r["followups"]):
+    allowed = (*INVESTIGATIONS, "implement") if implementation else INVESTIGATIONS
+    if any(p["role"] not in allowed for p in r["followups"]):
         return "request for authority"
     return None
 
@@ -437,7 +509,9 @@ def evaluate(s, t, aid, work, critic=None):
         s.transition(t["id"], "awaiting_critic", aid=aid)
         return
     else:
-        reason = review_reason(t, work, critic["result"])
+        reason = review_reason(
+            t, work, critic["result"], implementation=bool(followup_paths(s, t, work["id"]))
+        )
         if reason is None:
             auto = True
             data["accepted_kind"] = "computation"

@@ -14,6 +14,7 @@ from .store import Conflict, parse
 # Keep the detailed transitions in log. The dashboard shows milestones.
 MILESTONES = (
     "run",
+    "base_changed",
     "launched",
     "accepted",
     "inbox",
@@ -99,6 +100,14 @@ def event_info(row):
         detail = f"{limits['jobs']} jobs · {limits['calls']} calls"
         if p.get("fast_n_loose"):
             detail += " · fast-n-loose · " + p["fast_n_loose"]["branch"]
+        if p.get("rolling_head"):
+            detail += " · rolling HEAD"
+        if p.get("implementation_followups"):
+            detail += " · implementation follow-ups"
+    elif kind == "base_changed":
+        detail = f"{p['previous'][:12]} → {p['base'][:12]}"
+    elif kind == "followup_scope":
+        detail = "implementation follow-ups · " + ", ".join(p["paths"])
     elif kind == "launched":
         role = "critic" if p["purpose"] == "critic" else row["role"]
         detail = f"{role} · {row['question']}"
@@ -116,6 +125,10 @@ def event_info(row):
         detail = f"r{p['revision']} · {p['commit'][:12]}"
         if p.get("mode") == "fast-n-loose":
             detail += " · fast-n-loose"
+        elif p.get("mode") == "reckless":
+            detail += " · reckless bulk approval"
+    elif kind == "depth_extended":
+        detail = f"{p['previous']} → {p['maximum']}"
     elif kind == "receipt" and not detail:
         usage = p.get("usage")
         detail = "completed"
@@ -204,6 +217,20 @@ def snapshot(s, cid):
     now = time.time()
     c = s.campaign(cid)
     limits = parse(c["limits"])
+    changes = s.rows(
+        """SELECT task,kind,payload FROM events WHERE campaign=?
+           AND kind IN ('integrated','integration_blocked','inbox') ORDER BY seq""",
+        cid,
+    )
+    landed, blocked = {}, {}
+    for row in changes:
+        tid = row["task"]
+        if row["kind"] == "integrated":
+            landed[tid] = parse(row["payload"])["commit"]
+        elif row["kind"] == "integration_blocked":
+            blocked[tid] = parse(row["payload"])["reason"]
+        else:
+            blocked.pop(tid, None)  # A new revision supersedes the previous merge attempt.
     tasks = s.rows(
         """SELECT t.id,t.state,t.role,t.parent,t.question,t.reason,t.stale,t.retry_at,
                   a.id AS attempt,a.purpose,a.state AS phase,a.created,a.deadline,a.heartbeat
@@ -215,9 +242,12 @@ def snapshot(s, cid):
     )
     active, attention, queue = [], [], []
     counts = Counter()
+    implementations = Counter()
     for t in tasks:
         status = "stale" if t["stale"] else t["state"]
         counts[status] += 1
+        if t["role"] == "implement":
+            implementations[status] += 1
         task = {
             "id": t["id"],
             "role": t["role"],
@@ -242,6 +272,8 @@ def snapshot(s, cid):
                 )
             )
         elif status in ("inbox", "failed"):
+            if status == "inbox" and t["id"] in blocked and t["id"] not in landed:
+                task["integration_blocked"] = fit(blocked[t["id"]], 256)
             attention.append(task)
         elif status in ("ready", "awaiting_critic", "queued"):
             if t["retry_at"] and t["retry_at"] > now:
@@ -258,6 +290,11 @@ def snapshot(s, cid):
         "call_limit": limits["calls"],
         "jobs": limits["jobs"],
         "counts": dict(counts),
+        "implementations": dict(implementations),
+        "integrated": landed,
+        "task_limit": limits["max_tasks"],
+        "task_count": sum(t["role"] != "planner" for t in tasks),
+        "patch_campaign": c["policy"] == "patch",
         "active": active,
         "attention": attention,
         "queue": queue,
@@ -300,6 +337,15 @@ def render(data, color=False, width=100, height=40):
             for k in ("accepted", "ready", "awaiting_critic", "inbox", "failed", "stale")
         )
     )
+    if data["patch_campaign"]:
+        impl = data["implementations"]
+        queued = sum(impl.get(k, 0) for k in ("ready", "queued"))
+        working = sum(impl.get(k, 0) for k in ("running", "awaiting_critic", "critiquing"))
+        commits = len(set(data["integrated"].values()))
+        line(
+            f"Commits {commits} · Patches {working} active, {queued} queued, {impl.get('inbox', 0)} in review"
+            f" · Tasks {data['task_count']}/{data['task_limit']}"
+        )
     if left == 0 and (active or data["queue"]):
         line("Call limit reached · no further dispatch", "stopped")
     elif (
@@ -349,7 +395,7 @@ def render(data, color=False, width=100, height=40):
                 label += f" · ./rmgr {action} {tid}"
             elif task["parent"]:
                 label += " ← " + task["parent"]
-            detail = task["reason"] or task["question"]
+            detail = task.get("integration_blocked") or task["reason"] or task["question"]
             line(f"{tid}  {label} · {detail}", status)
         if len(items) > 3:
             line(f"      + {len(items) - 3} more · ./rmgr status")

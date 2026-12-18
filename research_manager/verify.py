@@ -31,13 +31,13 @@ GENERATED = {"agda/Councils.agda", "agda/Sessions.agda"}
 def pending(t, receipt, a):
     if a["purpose"] != "work":
         return {}
-    # A finite search on an unchanged tree needs independent replay. Reading
+    # A computation on an unchanged tree needs independent replay. Reading
     # source or generated files does not create a candidate to regression-test.
     paths = receipt.get("changed", [])
     tests_only = paths and all(re.fullmatch(r"tests/test_\w+\.py", p) for p in paths)
     if not tests_only and not (
         policy.unchanged_investigation(t, receipt)
-        and policy.bounded_computation(receipt.get("result", {}))
+        and policy.computational_result(receipt.get("result", {}))
     ):
         paths = paths + parse(t["inputs"])
     profiles = {}

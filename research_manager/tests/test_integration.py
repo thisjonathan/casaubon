@@ -319,6 +319,8 @@ builtins.input = change"""
         checks = self.show()["packet"]["evidence"]["verification"]
         self.assertEqual(checks["base-regression"]["status"], "fail")
         self.assertEqual(checks["candidate-regression"]["status"], "pass")
+        batch = parse(self.cli("approve-all", "demo", "--merge", "--reckless", "--json"))
+        self.assertEqual(batch["skipped"], {"T001": "failed verification"})
         self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
         self.assertFalse(self.db("SELECT * FROM decisions"))
 

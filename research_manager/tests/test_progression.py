@@ -50,6 +50,26 @@ def assessment(result, proposals=()):
 
 
 class Progression(Repo):
+    def test_mixed_supported_and_refuted_reports_on_unchanged_sources(self):
+        from research_manager.supervisor import premise
+
+        seed = dict(self.demo["seeds"][0], inputs=["casaubon/dialogue.py", "agda/Councils.agda"])
+        self.add(dict(self.demo, seeds=[seed, dict(seed, key="b", question="Counterexample?")]))
+        report = search(240, "enumerate signed claims")
+        script = {
+            "a/work": {"result": dict(report, outcome="supported", followups=[FOLLOWUP])},
+            "b/work": {"result": dict(report, outcome="refuted")},
+            "work": {"kind": "negative"},
+        }
+        self.cli("run", "demo", *self.script(script))
+        for tid in ("T001", "T002"):
+            t = self.show(tid)
+            self.assertEqual(t["state"], "accepted")
+            self.assertEqual(t["packet"]["evidence"]["author"]["checks"], {})
+            data = premise(t["packet"])["evidence"]
+            self.assertEqual(data["accepted_claims"], [report["claims"][2]])
+        self.assertEqual(self.show("T003")["state"], "accepted")
+
     def test_wills_live(self):
         self.add(parse((PACKAGE / "examples/morning.json").read_bytes()))  # reserve T001 and T002
         wills = parse((PACKAGE / "examples/wills.json").read_bytes())
@@ -185,7 +205,7 @@ class Gates(TestCase):
         r = self.work["result"]
         for change in [
             {"claims": [r["claims"][1]]},
-            {"outcome": "supported"},
+            {"claims": [r["claims"][0], r["claims"][1]]},
             {"reproduction": []},
             {"followups": [dict(FOLLOWUP, role="implement")]},
         ]:

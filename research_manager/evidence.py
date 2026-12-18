@@ -6,7 +6,7 @@ import re
 import stat
 from pathlib import Path
 
-from .policy import relative, scope
+from .policy import permits, relative, scope
 from .process import BUNDLE
 from .store import Conflict, atomic, git, parse, sha
 
@@ -146,7 +146,7 @@ def candidate(s, a, t, edits, folder):
     git(s.root, "read-tree", base, env=env)
     for path, value in sorted(edits.items()):
         scope([path])
-        if not any(path == prefix or path.startswith(prefix + "/") for prefix in paths):
+        if not permits(paths, path):
             raise Conflict("edit outside authorized paths")
         if value is None:
             git(s.root, "update-index", "--force-remove", "--", path, env=env)

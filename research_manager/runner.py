@@ -10,8 +10,8 @@ import uuid
 
 from . import adapter as codex
 from . import evidence, integrate, policy, process, protocol, verify
-from .store import Conflict, encode, lock, parse, sha, utc
-from .supervisor import author
+from .store import Conflict, encode, git, lock, parse, sha, utc
+from .supervisor import author, discard_scratch
 
 ACTIVE = "('claimed','running','checking','cancelling')"
 
@@ -68,7 +68,60 @@ def ready(s, cid):
         s.transition(t["id"], "ready")
 
 
-def claim(s, cid, now):
+def roll_base(s, c, t):
+    """Choose a committed campaign snapshot once, just before the first reservation."""
+    tid = t["id"]
+    if s.rows("SELECT 1 FROM attempts WHERE task=? LIMIT 1", tid):
+        return t
+    landed = s.rows(
+        "SELECT task,payload FROM events WHERE campaign=? AND kind='integrated' ORDER BY seq DESC",
+        c["id"],
+    )
+    if not landed:
+        return t
+    latest = parse(landed[0]["payload"])
+    oid = latest["commit"]
+    if oid == t["base_oid"]:
+        return t
+    for item in policy.lineage(s, t):
+        # Explicit dependencies (including promotions) bind the original experiment.
+        if item["explicit"] and (item["id"] == tid or t["role"] != "implement"):
+            return t
+        if not item["candidate_oid"]:
+            continue
+        # Investigations reproduce their exact patch. Implementations may extend
+        # the combined tree only once the prerequisite was actually integrated.
+        if t["role"] != "implement":
+            return t
+        parent = next((parse(row["payload"]) for row in landed if row["task"] == item["id"]), None)
+        if (
+            not parent
+            or parent["candidate"] != item["candidate_oid"]
+            or parent["digest"] != item["digest"]
+            or parent["revision"] != item["revision"]
+            or git(s.root, "merge-base", parent["commit"], oid) != parent["commit"]
+        ):
+            return t
+    # Never adopt an unrelated checkout, even across a scheduler restart.
+    branch = latest.get("branch", c["branch"])
+    if git(s.root, "branch", "--show-current") != branch or git(s.root, "rev-parse", "HEAD") != oid:
+        pause(s, c["id"], "rolling head changed outside the campaign")
+        return None
+    if parse(c["adapter"])["worker"] == "codex" and git(
+        s.root, "ls-tree", oid, "--", ".codex", ".agents"
+    ):
+        pause(s, c["id"], "project agent configuration requires isolation review")
+        return None
+    key = encode([oid, t["role"], policy.normalized(t["question"])])
+    if s.rows("SELECT 1 FROM tasks WHERE campaign=? AND dedupe_key=? AND id!=?", c["id"], key, tid):
+        s.transition(tid, "failed", "duplicate rolled inputs")
+        return None
+    s.sql("UPDATE tasks SET base_oid=?,dedupe_key=? WHERE id=?", oid, key, tid)
+    s.event(c["id"], "base_changed", tid, previous=t["base_oid"], base=oid)
+    return s.task(tid)
+
+
+def claim(s, cid, now, *, rolling_head=False, implementation_followups=False):
     with s.write():
         c = s.campaign(cid)
         limits = parse(c["limits"])
@@ -100,6 +153,14 @@ def claim(s, cid, now):
             )
         ):
             return
+        if rolling_head and purpose != "critic":
+            try:
+                t = roll_base(s, c, t)
+            except Conflict as exc:
+                pause(s, cid, f"cannot confirm rolling HEAD: {exc}")
+                return
+            if t is None:
+                return
         tid = t["id"]
         ordinal = (
             1
@@ -126,6 +187,10 @@ def claim(s, cid, now):
             utc(),
         ).lastrowid
         tree = s.state / "trees" / str(aid)
+        if implementation_followups and purpose == "work":
+            paths = policy.implementation_scope(s, c, t)
+            if paths:
+                s.event(cid, "followup_scope", tid, aid, paths=paths)
         s.sql("UPDATE attempts SET worktree=? WHERE id=?", str(tree), aid)
         s.sql("UPDATE campaigns SET calls_reserved=calls_reserved+1 WHERE id=?", cid)
         s.transition(tid, "critiquing" if purpose == "critic" else "running", aid=aid)
@@ -322,6 +387,11 @@ def reconcile(s, children):
                     r = {"reason": "quarantine"}
             else:
                 r = {"reason": "launch gap" if a["state"] == "claimed" else "orphan"}
+                # Holding the attempt lock proves no supervisor is still using this directory.
+                try:
+                    discard_scratch(s, aid)
+                except (Conflict, OSError) as exc:
+                    r.update(reason="quarantine", diagnostic=str(exc)[:256])
             with s.write():
                 current = s.one("SELECT * FROM attempts WHERE id=?", aid)
                 if not path.exists():
@@ -372,6 +442,10 @@ def control(s, op, key, reason=None):
 
 def configure(s, cid, args, now, fast=None):
     original = s.campaign(cid)
+    if getattr(args, "implementation_followups", False):
+        policy.require(
+            original["policy"] == "patch", "--implementation-followups requires a patch campaign"
+        )
     requested = getattr(args, "worker", None)
     existing = parse(original["adapter"]) if original["adapter"] else {}
     requested = requested or existing.get("worker", "fake")
@@ -395,11 +469,13 @@ def configure(s, cid, args, now, fast=None):
             policy.require(m, "use +8h, +30m or +10s")
             seconds = int(m[1]) * {"h": 3600, "m": 60, "s": 1}[m[2]]
             end = min(end, now + seconds)
-            if c["started"] is None and args.max_calls is None:
+            if c["started"] is None:
                 # Size automatic limits once. A restart never replenishes the budget.
                 initial = policy.campaign_limits(parse(c["definition"]), seconds)
-                for name in ("calls", "max_tasks"):
-                    limits[name] = min(limits[name], initial[name])
+                limits["max_depth"] = min(limits["max_depth"], initial["max_depth"])
+                if args.max_calls is None:
+                    for name in ("calls", "max_tasks"):
+                        limits[name] = min(limits[name], initial[name])
         for name, value in (("calls", args.max_calls), ("jobs", args.jobs)):
             if value is not None:
                 policy.require(value > 0, "positive limit required")
@@ -431,6 +507,8 @@ def configure(s, cid, args, now, fast=None):
             "run",
             limits=limits,
             deadline=end,
+            rolling_head=getattr(args, "rolling_head", False),
+            implementation_followups=getattr(args, "implementation_followups", False),
             fast_n_loose={"branch": fast.branch, "rollback": fast.start} if fast else None,
         )
         return end
@@ -475,7 +553,13 @@ def run(s, args):
             ):
                 reason = "disk limit"
             else:
-                job = claim(s, cid, time.time())
+                job = claim(
+                    s,
+                    cid,
+                    time.time(),
+                    rolling_head=args.rolling_head,
+                    implementation_followups=args.implementation_followups,
+                )
                 if job:
                     aid, nonce = job
                     children[aid] = subprocess.Popen(

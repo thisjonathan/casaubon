@@ -60,7 +60,7 @@ def prior(s, dependency, campaign):
     return dict(context, artifact_excerpts=excerpts)
 
 
-def prompt(s, a, t, c):
+def prompt(s, a, t, c, scratch, followup_paths=()):
     purpose = a["purpose"]
     info = {
         "role": purpose if purpose != "work" else t["role"],
@@ -68,11 +68,13 @@ def prompt(s, a, t, c):
         "criteria": parse(t["acceptance"]),
         "inputs": parse(t["inputs"]),
         "oid": a["base_oid"],
+        "scratch_dir": str(scratch),
         "objective": parse(c["definition"])["objective"],
         "limits": parse(c["limits"]),
         "calls_remaining": parse(c["limits"])["calls"] - c["calls_reserved"],
         "deadline": a["deadline"],
         "allowed_edits": parse(t["scope"]) if purpose == "work" else [],
+        "implementation_followup_paths": list(followup_paths),
     }
     if purpose == "critic":
         result = author(s, t)["result"]
@@ -132,11 +134,18 @@ def author(s, t):
     return saved["author"]
 
 
-def command(s, a, t, folder, adapter):
+def command(s, a, t, folder, adapter, scratch):
     purpose = a["purpose"]
     if adapter["worker"] == "codex":
-        write = purpose == "work" and t["role"] in ("implement", "experiment")
-        return codex.argv(adapter, Path(a["worktree"]), purpose, write, folder / "final")
+        return codex.argv(
+            adapter,
+            Path(a["worktree"]),
+            purpose,
+            purpose == "work" and t["role"] == "implement",
+            folder / "final",
+            scratch=scratch,
+            artifacts=purpose == "work" and t["role"] == "experiment",
+        )
     script = adapter["script"]
     key = t["seed"] or t["id"]
     step = script.get(key + "/" + purpose, script.get(purpose, {}))
@@ -144,6 +153,31 @@ def command(s, a, t, folder, adapter):
         step = step[min(a["ordinal"], len(step)) - 1]
     atomic(folder / "step", encode({"kind": purpose, **step}))
     return [sys.executable, str(PACKAGE / "fake.py"), str(folder / "step"), str(folder / "final")]
+
+
+def scratch_path(s, aid):
+    root = s.state / "scratch"
+    if root.resolve() != root or type(aid) is not int or aid < 1:
+        raise Conflict("unsafe scratch directory")
+    return root / str(aid)
+
+
+def discard_scratch(s, aid):
+    path = scratch_path(s, aid)
+    if path.is_symlink():
+        raise Conflict("scratch directory replaced")
+    if path.exists():
+        shutil.rmtree(path)
+
+
+@contextlib.contextmanager
+def private_scratch(s, aid):
+    path = scratch_path(s, aid)
+    path.mkdir(mode=0o700, parents=True)
+    try:
+        yield path
+    finally:
+        discard_scratch(s, aid)
 
 
 def supervise(s, a, t, receipt):
@@ -180,6 +214,8 @@ def supervise(s, a, t, receipt):
     if evidence.changes(tree, a["base_oid"]):
         raise Conflict("dirty initial checkout")
     prior = author(s, t) if a["purpose"] == "critic" else None
+    if a["purpose"] == "work" and t["role"] == "experiment":
+        (tree / evidence.SCRATCH).mkdir(mode=0o700)
     if prior:
         for name in prior["result"]["artifacts"]:
             data = evidence.safe_read(s.folder(prior["id"]), "artifacts/" + name)
@@ -187,20 +223,22 @@ def supervise(s, a, t, receipt):
                 raise Conflict("reproduction evidence changed")
             atomic(tree / evidence.SCRATCH / name, data)
     receipt.update(worker=adapter["worker"], version=adapter.get("version", "fixture"))
-    atomic(folder / "prompt", prompt(s, a, t, c))
-    argv = command(s, a, t, folder, adapter)
-    receipt.update(argv=argv, usage=None, model=None)
-    receipt["reason"] = stop()
-    if not receipt["reason"]:
-        activity = s.state / "activity" / str(aid)
-        try:
-            receipt.update(
-                process.capture(argv, tree, folder, folder / "prompt", stop, activity=activity)
-            )
-        finally:
-            with contextlib.suppress(OSError):
-                activity.unlink()
-        process.outcome(folder, receipt)
+    paths = policy.followup_paths(s, t, (prior or a)["id"])
+    with private_scratch(s, aid) as scratch:
+        atomic(folder / "prompt", prompt(s, a, t, c, scratch, paths))
+        argv = command(s, a, t, folder, adapter, scratch)
+        receipt.update(argv=argv, usage=None, model=None)
+        receipt["reason"] = stop()
+        if not receipt["reason"]:
+            activity = s.state / "activity" / str(aid)
+            try:
+                receipt.update(
+                    process.capture(argv, tree, folder, folder / "prompt", stop, activity=activity)
+                )
+            finally:
+                with contextlib.suppress(OSError):
+                    activity.unlink()
+            process.outcome(folder, receipt)
     if evidence.identity(s, a) != identity:
         raise Conflict("worktree replaced")
     if receipt["reason"]:
@@ -211,7 +249,7 @@ def supervise(s, a, t, receipt):
         raise Conflict("potential secret in final output")
     try:
         result = parse(data)
-        protocol.validate(a["purpose"], result)
+        protocol.validate(a["purpose"], result, implementation=bool(paths))
     except ValueError as exc:
         evidence.freeze(s, a, t, receipt, prior)
         receipt.update(reason="schema", diagnostic=str(exc)[:256])

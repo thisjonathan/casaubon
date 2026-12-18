@@ -66,8 +66,8 @@ class Scheduling(Repo):
             inject="""import os, sys, signal
 from research_manager import runner
 original=runner.claim
-def crash(*args):
-    if original(*args):
+def crash(*args, **kwargs):
+    if original(*args, **kwargs):
         os.kill(os.getpid(),signal.SIGKILL)
 runner.claim=crash"""
         )
@@ -111,6 +111,11 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)"""
         self.assertIn("fan-out limit", reasons)
 
     def test_time_based_call_defaults(self):
+        for minutes, depth in [(120, 2), (480, 2), (1440, 6), (2880, 8)]:
+            limits = {"wall_minutes": minutes}
+            self.assertEqual(policy.validate(dict(self.demo, limits=limits))["max_depth"], depth)
+            limits["max_depth"] = 1
+            self.assertEqual(policy.validate(dict(self.demo, limits=limits))["max_depth"], 1)
         for minutes, calls in [(1, 2), (30, 2), (31, 4), (120, 8), (480, 32), (1440, 96), (2880, 96)]:
             with self.subTest(minutes=minutes):
                 d = dict(self.demo, limits={"wall_minutes": minutes})
@@ -263,14 +268,18 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)"""
             inject="""import os,sys,signal
 from research_manager import runner
 original=runner.claim
-def orphan(s,*args):
-    aid,nonce=original(s,*args)
+def orphan(s,*args,**kwargs):
+    aid,nonce=original(s,*args,**kwargs)
     s.sql("UPDATE attempts SET state='running',pid=?,heartbeat=0 WHERE id=?", os.getppid(),aid)
     os.kill(os.getpid(),signal.SIGKILL)
 runner.claim=orphan"""
         )
         self.assertEqual(p.wait(8), -signal.SIGKILL)
+        scratch = self.state / "scratch/1"
+        scratch.mkdir(parents=True)
+        (scratch / "generated.agdai").write_bytes(b"partial")
         self.cli("recover")
+        self.assertFalse(scratch.exists())
         self.assertEqual(self.show()["reason"], "orphan")
         self.cli("decide", "T001", "accept", "--revision", "1", "--note", "no", code=3)
         self.assertEqual(len(self.db("SELECT * FROM attempts")), 1)
