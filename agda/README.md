@@ -24,6 +24,24 @@ For a small example, start with [case 10](../sources/10-premises/README.md) and 
 
 An impossibility proof considers every possible last constructor. A document premise may require a book absent from the context. A rule may require another premise that itself admits no derivation. Agda checks these eliminations for coverage. Failing to derive `s` and deriving the opposite of `s` are different obligations.
 
+### Changing the sign of a question
+
+[StatusLaws.agda](StatusLaws.agda) works for any grant predicate and signed claim.
+`opposite-involutive` says that changing the sign twice restores the question.
+`status-unique` says that two certificates for the same grants and question
+must agree on the verdict. It does not decide whether a certificate exists
+for arbitrary grants or require that derivations be unique.
+
+`status-opposite` exchanges the two columns of evidence above. Supported and
+opposed trade places. Both and unsettled (Python’s `open`) stay fixed.
+For example, a derivation of a denial becomes positive evidence for the
+denied literal. Ruling out a derivation of the affirmation still requires
+a separate proof. Open concerns only the chosen fragment.
+
+The module imports the generated interface in `Councils`. The four Python
+examples in [test_status_laws.py](../tests/test_status_laws.py) exercise
+the interpreter independently. The theorem does not verify Python closure.
+
 ### Gregory’s maxim
 
 [Healing.agda](Healing.agda) gives a short hand-written comparison. `Reports.undecided`, `Reports.conflict` and `Reports.author` distinguish a conditional, a trial objection and Gregory’s direct assertion. In `Constructive` the maxim has type $(\neg A \to \neg H)$. Given $H$ we get $\neg\neg A$. The last two definitions prove that recovering $A$ for arbitrary $A,H$ from these inputs is equivalent to double-negation elimination. [Case 12](../sources/12-gregory/README.md) explains the change of logic.
