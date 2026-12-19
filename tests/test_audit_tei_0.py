@@ -1,4 +1,4 @@
-"""Registry metadata must survive XML decoding and fresh-export comparison."""
+"""Check TEI selection boundaries and registry metadata round-trips."""
 
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
@@ -10,6 +10,27 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from casaubon import catalog, registry, tei
+
+
+class PassageSelectionTests(unittest.TestCase):
+    def test_render_rejects_empty_selections(self):
+        filtered = catalog.search(catalog.load(), document="Tert25", language="grc")
+        for name, rows in (("filtered", filtered), ("list", []), ("iterator", iter(()))):
+            with self.subTest(selection=name):
+                with self.assertRaisesRegex(ValueError, "empty.*body"):
+                    tei.render(rows)
+
+    def test_parse_rejects_empty_body(self):
+        data = b'<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body /></text></TEI>'
+        with self.assertRaisesRegex(ValueError, "nonempty text/body"):
+            tei.parse(data)
+
+    def test_render_one_shot_selection(self):
+        rows = catalog.load()
+        expected = tuple(row for row in rows if row.document == "325")
+        data = tei.render(catalog.search(rows, document="325"))
+        self.assertEqual(data, tei.render(expected))
+        self.assertEqual(tei.parse(data), expected)
 
 
 class RegistryXMLTests(unittest.TestCase):

@@ -63,7 +63,7 @@ def _passage(body, passage, document):
 
 
 def render(passages):
-    """Serialize validated catalog passages in input order, rejecting duplicate IDs."""
+    """Serialize a nonempty iterable of validated passages in input order, rejecting duplicate IDs."""
     from .registry import DOCS
 
     root = ET.Element("TEI", {"xmlns": _TEI, "xml:lang": "en"})
@@ -81,6 +81,9 @@ def render(passages):
             document = DOCS[passage.document]
             documents[passage.document] = document
         _passage(body, passage, document)
+
+    if not passage_ids:
+        raise ValueError("TEI — expected a nonempty text/body")
 
     if documents:
         back = ET.SubElement(text, "back")
