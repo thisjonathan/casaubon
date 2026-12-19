@@ -3,6 +3,7 @@ from dataclasses import replace
 from html import escape
 from importlib.util import find_spec
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -48,6 +49,33 @@ class ArgumentMapTests(unittest.TestCase):
         opposed = self.api.render("count(naturalwills,one)", ["681"])
         self.assertIn("OPPOSED · count(naturalwills,one)", opposed)
         self.assertIn("Missing · count(naturalwills,one)", opposed)
+
+    def test_documented_nestorius_keyboard_route(self):
+        guide = ROOT / "docs/argument-map/README.md"
+        self.assertTrue(guide.is_file())
+        instructions = guide.read_text("utf-8")
+        page = self.api.render("theotokos(mary)", ["Nestorius"])
+        controls = re.findall(r'<(a|summary)\b([^>]*)>([^<]*)</\1>', page)
+        order = [(tag, label) for tag, _, label in controls]
+        self.assertEqual(order, [
+            ("a", "Query"), ("a", "Opposite"),
+            ("summary", "Blocked rule · title"),
+            ("summary", "Blocked rule · birth"),
+            ("summary", "Direct grant · Nestorius · Reply on impassibility and the Marian title"),
+        ])
+        self.assertIn('href="#query"', controls[0][1])
+        self.assertIn('href="#opposite"', controls[1][1])
+        self.assertRegex(page, r'<section\b[^>]*id="opposite"[^>]*tabindex="-1"')
+        self.assertEqual(page.count("<details open>"), 2)
+        self.assertIn("<details><summary>Direct grant · Nestorius", page)
+
+        source = len(order) - 1
+        opposite = order.index(("a", "Opposite"))
+        keys = ["Tab"] * (source + 1) + ["Enter"]
+        keys += ["Shift+Tab"] * (source - opposite) + ["Enter"]
+        self.assertIn("```text\n" + " ".join(keys) + "\n```", instructions)
+        self.assertIn("let the page finish scrolling", " ".join(instructions.split()))
+        self.assertIn("Home", instructions)
 
     def test_denial_first_and_independent_exact_bounds(self):
         q = "!priorabsence(word)"

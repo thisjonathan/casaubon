@@ -18,6 +18,24 @@ On a wide screen the query appears on the left. At 320 pixels it comes first
 in a single column. Rules start open. Open a grant to inspect its signed
 formula, mapping and any catalog excerpts linked to that exact document and sign.
 
+## Jump from Nestorius to Opposite
+
+Open a fresh `title.html` with focus at the start of the page. Leave both
+rules open and use this sequence without pressing Home.
+
+```text
+Tab Tab Tab Tab Tab Enter Shift+Tab Shift+Tab Shift+Tab Enter
+```
+
+The first five Tabs visit Query, Opposite, `title`, `birth` and the Nestorius
+grant. Enter expands the grant. Three presses of Shift+Tab return to the
+Opposite link. Enter jumps to the panel and outlines it in blue.
+
+At 320×800 in the tested browser, pressing Home immediately before the
+reverse tabs could leave the focused panel off-screen. If you use Home,
+let the page finish scrolling before you press Shift+Tab. That also worked
+in this browser. The test gives no fixed delay to rely on elsewhere.
+
 ## Read the map
 
 * **passion.html** shows SUPPORTED. Pick any numbered ground for a claim.
