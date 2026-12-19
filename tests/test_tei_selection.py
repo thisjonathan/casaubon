@@ -65,6 +65,23 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(data.decode(), catalog.format_passage(latin) + "\n\n")
             self.assertEqual(self.run_cli("--inspect", path, "--language", "la")[:2], (2, b""))
 
+    def test_repeated_filters_write_nothing(self):
+        for args in (
+            ("--document", "missing", "--document", "325", "--language", "la"),
+            ("--language", "grc", "--language", "la", "--document", "325"),
+            ("--document", "325", "--document=325"),
+            ("--language", "la", "--language=la"),
+        ):
+            with TemporaryDirectory() as folder:
+                path = Path(folder) / "selection.xml"
+                for output in ((), ("--output", str(path))):
+                    with self.subTest(args=args, output=output):
+                        status, data, errors = self.run_cli(*args, *output)
+                        self.assertEqual(status, 2)
+                        self.assertEqual(data, b"")
+                        self.assertFalse(path.exists())
+                        self.assertIn(f"{args[0]} may only be specified once", errors)
+
     def test_empty_or_invalid_selection_writes_nothing(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "empty.xml"

@@ -42,8 +42,12 @@ across three passages. The second keeps all Latin passages, including those
 without mappings. The third keeps only unmapped Greek passages and omits
 the back matter. Use `--unlinked` instead of `--document` for these rows.
 
-Filters apply only to export. Choose one language (`grc` or `la`) or omit
-it for both. The exporter validates the entire catalog, keeps matching
+Filters apply only to export. Use `--document` and `--language` at most
+once each. Repeating either option, even with the same value, exits with
+status 2 before writing XML or creating a file. Choose one language
+(`grc` or `la`) or omit it for both.
+
+The exporter validates the entire catalog, keeps matching
 rows in catalog order and includes only the documents they reference.
 Without filters it exports the full catalog. An unknown key or an empty
 intersection such as `--document Tert25 --language grc` exits with status 2

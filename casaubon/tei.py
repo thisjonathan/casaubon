@@ -217,6 +217,13 @@ def _compare_catalog(rows, catalog_rows):
         raise ValueError("\n".join(differences))
 
 
+class _StoreOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"{option_string} may only be specified once")
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -227,10 +234,12 @@ def main(argv=None):
     parser.add_argument("--compare-catalog", action="store_true",
                         help="with --inspect, require each passage to match the local catalog by ID")
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--document", metavar="KEY", help="export passages mapped to KEY")
+    selection.add_argument("--document", action=_StoreOnce, metavar="KEY",
+                           help="export passages mapped to KEY")
     selection.add_argument("--unlinked", action="store_true",
                            help="export only passages without a document mapping")
-    parser.add_argument("--language", choices=("grc", "la"), help="restrict export by excerpt language")
+    parser.add_argument("--language", action=_StoreOnce, choices=("grc", "la"),
+                        help="restrict export by excerpt language")
     args = parser.parse_args(argv)
     if args.compare_catalog and args.inspect is None:
         parser.error("--compare-catalog requires --inspect FILE")
