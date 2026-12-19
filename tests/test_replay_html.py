@@ -63,6 +63,17 @@ class ReplayHTMLTests(unittest.TestCase):
                         for proof in answer.proofs:
                             self.assertIn(escape("\n".join(proof.lines())), html)
 
+    def test_speaker_identifiers_preserve_case(self):
+        steps = self.viewer.trace(["A uses 681", "a uses 2014"])
+        page = self.viewer.render("session", "Speaker documents", steps)
+        style = page.split("<style>")[1].split("</style>")[0]
+        self.assertRegex(style, r"\.speaker-id\s*\{[^}]*text-transform:\s*none\b")
+        sections = self.viewer.article(steps[-1]).split("<section>")[1:]
+        self.assertEqual(len(sections), 2)
+        for section, name, key in zip(sections, ("A", "a"), ("681", "2014")):
+            self.assertIn(f'<h3>Speaker <span class="speaker-id">{name}</span></h3>', section)
+            self.assertIn(f"<summary>{key} ·", section)
+
     def test_readings_reports_and_restoration(self):
         steps = self.steps("07")
         self.assertEqual([steps[n-1].reply[0].split()[0] for n in (3, 5, 11, 14)],

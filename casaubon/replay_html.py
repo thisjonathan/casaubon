@@ -117,7 +117,7 @@ def _state(step):
         claims = "".join(f"<li><code>{escape(p)}</code> · {escape(who)}</li>"
                          for p, who in speaker.claims.items())
         local = f"<ul>{claims}</ul>" if claims else "none"
-        rows.append(f'<section><h3>Speaker {escape(name)}</h3>'
+        rows.append(f'<section><h3>Speaker <span class="speaker-id">{escape(name)}</span></h3>'
                     f'<b>Supplementary documents</b> {_books(speaker.books)}'
                     f'<p><b>Readings</b> {escape(readings) or "none"}</p>'
                     f'<b>Local claims</b> {local}</section>')
@@ -144,6 +144,7 @@ h1 {font:normal clamp(1.55rem,4vw,2.35rem)/1.15 Georgia,serif; margin:.4em 0 .75
 h2 {font-size:1.18rem; margin:.6em 0; white-space:pre-wrap}
 .meta,h3,h4 {font:bold .8rem/1.5 system-ui,sans-serif; letter-spacing:.07em;
              text-transform:uppercase; color:#236358}
+.speaker-id {text-transform:none}
 h3,h4,p {margin:.8rem 0 .35rem}
 nav {display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem}
 button,select {font:inherit; font-weight:600; color:white; background:#155950;

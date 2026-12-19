@@ -28,6 +28,9 @@ does not replay a commitment twice.
 * **After this line** shows the restored state on a `pop`. Depth counts
   open suppositions. Shared documents apply to every voice. A speaker's
   supplementary documents and local claims stay with that speaker.
+  Headings preserve the case of speaker names. For example, after
+  `A uses 681` and `a uses 2014`, the viewer lists 681 under `A` and
+  2014 under `a`.
 * **Before commitment** uses the speaker's earlier grants. Each new clash
   gets a separate judgment using the extended grants. The viewer takes
   the first proof for each available sign from the same ordered closure as
