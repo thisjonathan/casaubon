@@ -15,6 +15,8 @@ DEFAULTS = {
 }
 PAIR_SECONDS = 30 * 60
 MAX_AUTO_PAIRS = 48
+AUTO_REVISER = "rmgr --auto-revise"
+REVISION_LIMIT = 2
 INVESTIGATIONS = ("research", "experiment")
 ROLES = (*INVESTIGATIONS, "implement", "synthesize")
 
@@ -275,7 +277,19 @@ def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=Non
         record_decision(s, tid, action, revision, note, digest, paths, behavior)
 
 
-def record_decision(s, tid, action, revision, note, digest, paths=None, behavior=None, *, author=None):
+def record_decision(
+    s,
+    tid,
+    action,
+    revision,
+    note,
+    digest,
+    paths=None,
+    behavior=None,
+    *,
+    author=None,
+    keep_waiters=False,
+):
     """Caller holds the decision lock and a write transaction."""
     string(note, 16000)
     author = author or getpass.getuser()
@@ -290,7 +304,9 @@ def record_decision(s, tid, action, revision, note, digest, paths=None, behavior
     if action == "accept" and "author" not in parse(t["packet"])["evidence"]:
         raise Conflict("unresolved infrastructure issue. Reject or revise after inspection")
     if paths or behavior:
-        require(action == "accept" and paths and behavior, "accept with paths and intended behavior")
+        require(
+            action == "accept" and paths and behavior, "accept with paths and intended behavior"
+        )
         scope(paths)
         string(behavior)
     s.event(
@@ -318,7 +334,20 @@ def record_decision(s, tid, action, revision, note, digest, paths=None, behavior
         utc(),
     )
     if action == "revise":
-        invalidate(s, tid)
+        if keep_waiters:
+            # An unstarted seed is waiting for its first accepted premise. A
+            # revision may never silently rebind work that consumed evidence.
+            if s.rows(
+                "SELECT 1 FROM dependencies WHERE prerequisite=? AND evidence_hash IS NOT NULL", tid
+            ):
+                raise Conflict("dependent work already bound")
+            s.sql(
+                "UPDATE dependencies SET required_revision=? WHERE prerequisite=?",
+                revision + 1,
+                tid,
+            )
+        else:
+            invalidate(s, tid)
         s.sql(
             "UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL,candidate_oid=NULL,retry_at=NULL WHERE id=?",
             tid,

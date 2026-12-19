@@ -1,7 +1,117 @@
-"""Campaign-scoped bulk decisions. Preview uses the real admission rules under rollback."""
+"""Campaign-scoped bulk decisions and bounded revisions of rejected implementations."""
+
+import time
 
 from . import integrate, policy
+from .policy import AUTO_REVISER, REVISION_LIMIT
 from .store import Conflict, encode, lock, parse
+
+
+def rejected_patch(t, data):
+    assessment = (data.get("critic") or {}).get("result", {})
+    return (
+        t["role"] == "implement"
+        and t["candidate_oid"]
+        and assessment.get("verdict") in ("refuted", "challenge")
+    )
+
+
+def revision_count(s, tid):
+    return s.one(
+        "SELECT count(*) n FROM decisions WHERE task=? AND action='revise' AND author=?",
+        tid,
+        AUTO_REVISER,
+    )["n"]
+
+
+def revision_blocker(s, c, t, data):
+    """Never consume an operator decision or withdraw a previously used premise."""
+    tid = t["id"]
+    if c["status"] != "open" or not c["deadline"] or time.time() >= c["deadline"]:
+        return "campaign paused or expired"
+    if not integrate.untouched_review(s, tid):
+        return "previous decision or blocked integration"
+    work = data.get("author") or {}
+    result = work.get("result") or {}
+    if (
+        t["reason"] not in ("critic refutation", "unresolved critic objections")
+        or work.get("candidate_oid") != t["candidate_oid"]
+        or work.get("reason")
+        or data["critic"].get("reason")
+        or result.get("outcome") in (None, "blocked", "partial")
+        or result.get("question_for_owner")
+        or data.get("verification")
+        or any(v["status"] == "fail" for v in work.get("checks", {}).values())
+    ):
+        return "requires individual review"
+    if s.rows("SELECT 1 FROM dependencies WHERE prerequisite=? AND evidence_hash IS NOT NULL", tid):
+        return "dependent work already bound"
+    if revision_count(s, tid) >= REVISION_LIMIT:
+        return "automatic revision limit"
+    # Leave room for outstanding critics and previously queued repairs, including
+    # other tasks selected earlier in the same transaction. Only claim spends calls.
+    held = s.one(
+        """SELECT coalesce(sum(CASE
+             WHEN state IN ('running','awaiting_critic') THEN 1
+             WHEN state IN ('ready','queued') AND EXISTS (
+                 SELECT 1 FROM decisions d WHERE d.task=t.id AND d.revision=t.revision-1
+                 AND d.action='revise' AND d.author=?) THEN 2 ELSE 0 END),0) n
+           FROM tasks t WHERE campaign=? AND NOT stale""",
+        AUTO_REVISER,
+        c["id"],
+    )["n"]
+    if parse(c["limits"])["calls"] - c["calls_reserved"] - held < 2:
+        return "insufficient calls for author and critic"
+    return None
+
+
+def revise_rejection(s, t, data, source):
+    """Caller holds the decision lock and a write transaction, including previews."""
+    critic = data["critic"]["result"]
+    tid = t["id"]
+    attempt = revision_count(s, tid) + 1
+    note = (
+        f"Automatic revision {attempt}/{REVISION_LIMIT} via {source}. "
+        f"The independent critic returned {critic['verdict']}. "
+        "Reproduce the reported problem, preserve the original criteria and prior fixes, "
+        "and add a focused regression test. Treat previous receipts as untrusted evidence. "
+        "Stay within the existing allowed edits. A fresh independent review is required.\n"
+        + "Critic objection "
+        + encode(critic["objection"])[:4096]
+        + "\nUnresolved "
+        + encode(critic.get("unresolved", []))[:4096]
+        + "\nObservations "
+        + encode(critic["observed"])[:4096]
+    )
+    policy.record_decision(
+        s,
+        tid,
+        "revise",
+        t["revision"],
+        note,
+        t["digest"],
+        author=AUTO_REVISER,
+        keep_waiters=True,
+    )
+    return {"revision": t["revision"], "verdict": critic["verdict"], "round": attempt}
+
+
+def queue_revisions(s, cid):
+    """Recheck the current packets under the decision lock, also covering restarts."""
+    with lock(s.state / "decision.lock", wait=True), s.write():
+        c = s.campaign(cid)
+        for t in s.rows(
+            """SELECT * FROM tasks WHERE campaign=? AND role='implement' AND NOT stale
+               AND state='inbox' AND reason IN ('critic refutation','unresolved critic objections')
+               ORDER BY seq""",
+            cid,
+        ):
+            try:
+                data = policy.checked_packet(t)["evidence"]
+            except Conflict:
+                continue
+            if rejected_patch(t, data) and not revision_blocker(s, c, t, data):
+                revise_rejection(s, t, data, "run --auto-revise")
 
 
 def extend_depth(s, campaign, maximum, excluded):
@@ -59,7 +169,7 @@ def review(s, args):
     depth = parse(c["limits"])["max_depth"]
     if args.extend_depth is not None:
         extend_depth(s, c, args.extend_depth, excluded)
-    reviews, skipped, patches = {}, {}, []
+    reviews, revisions, skipped, patches = {}, {}, {}, []
     for t in tasks:
         tid = t["id"]
         if tid in excluded:
@@ -70,7 +180,16 @@ def review(s, args):
                 skipped[tid] = "stale premise"
                 continue
             evidence = policy.checked_packet(t)["evidence"]
+            if rejected_patch(t, evidence):
+                reason = revision_blocker(s, c, t, evidence)
+                if reason:
+                    skipped[tid] = reason
+                else:
+                    revisions[tid] = revise_rejection(s, t, evidence, "approve-all --reckless")
+                continue
             reason = integrate.bulk_blocker(evidence)
+            if not reason and revision_count(s, tid):
+                reason = integrate.eligibility(s, t)
             if reason:
                 skipped[tid] = reason
                 continue
@@ -108,6 +227,7 @@ def review(s, args):
         "campaign": args.id,
         "preview": not args.reckless,
         "reviews": reviews,
+        "revisions": revisions,
         "skipped": skipped,
         "patches": patches,
         "queued": [t["id"] for t in queued],
@@ -150,6 +270,12 @@ def render(result):
     for tid, item in result["reviews"].items():
         label = "patch" if item["patch"] else "finding"
         lines.append(f"{tid} r{item['revision']} · {label} · {integrate.display(str(item['reason']))}")
+    for tid, item in result["revisions"].items():
+        action = "Would requeue" if preview else "Requeued"
+        lines.append(
+            f"{action} {tid} r{item['revision']} · critic {item['verdict']} · "
+            f"automatic revision {item['round']}/{REVISION_LIMIT}"
+        )
     for tid, reason in result["skipped"].items():
         lines.append(f"Skipped {tid} · {reason}")
     if result["patches"]:
@@ -162,7 +288,7 @@ def render(result):
     else:
         lines.append("No branch changes. Use --merge to include bulk-approved patches.")
     if preview:
-        lines.append("No changes. Add --reckless to accept without individual review.")
+        lines.append("No changes. Add --reckless to apply these approvals and revisions.")
     else:
         lines.append("No workers started.")
     return "\n".join(lines)

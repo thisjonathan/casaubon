@@ -1,5 +1,6 @@
 import os
 import signal
+import subprocess
 import time
 from types import SimpleNamespace
 
@@ -7,7 +8,7 @@ from fixture import Repo
 
 from research_manager import policy
 from research_manager.fake import negative
-from research_manager.store import PACKAGE, parse
+from research_manager.store import PACKAGE, lock, parse
 
 
 def follow(question):
@@ -172,6 +173,36 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)"""
         self.assertEqual(after["deadline"], campaign["deadline"])
         self.assertEqual(parse(after["limits"])["calls"], 1)
         self.assertEqual(after["calls_reserved"], 1)
+
+    def test_pause_wait_records_pause_before_waiting_for_scheduler(self):
+        self.add()
+        with lock(self.state / "scheduler.lock"):
+            busy = subprocess.run(
+                self.command("run", "demo"),
+                cwd=self.repo,
+                env=self.env,
+                text=True,
+                capture_output=True,
+                timeout=5,
+                check=False,
+            )
+            self.assertEqual(busy.returncode, 3)
+            self.assertIn("pause CAMPAIGN --wait", busy.stderr)
+            proc = subprocess.Popen(
+                self.command("pause", "demo", "--wait"),
+                cwd=self.repo,
+                env=self.env,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.addCleanup(proc.wait, 5)
+            self.until(lambda: self.db("SELECT 1 FROM campaigns WHERE status='paused'"))
+            self.assertIsNone(proc.poll())
+        out, err = proc.communicate(timeout=5)
+        self.assertEqual(proc.returncode, 0, err)
+        self.assertIn("Scheduler lock released", out)
+        self.assertFalse(self.db("SELECT 1 FROM attempts"))
 
     def test_deadline(self):
         self.add()

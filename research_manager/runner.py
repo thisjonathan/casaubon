@@ -9,7 +9,7 @@ import time
 import uuid
 
 from . import adapter as codex
-from . import browser, evidence, integrate, policy, process, protocol, verify
+from . import approvals, browser, evidence, integrate, policy, process, protocol, verify
 from .store import Conflict, encode, git, lock, parse, sha, utc
 from .supervisor import author, discard_scratch
 
@@ -505,6 +505,7 @@ def configure(s, cid, args, now, fast=None):
         )
         if c["status"] == "paused":
             s.sql("UPDATE campaigns SET stop_reason=? WHERE id=?", c["stop_reason"], cid)
+        target = {"branch": fast.branch, "rollback": fast.start} if fast else None
         s.event(
             cid,
             "run",
@@ -513,7 +514,9 @@ def configure(s, cid, args, now, fast=None):
             rolling_head=getattr(args, "rolling_head", False),
             implementation_followups=getattr(args, "implementation_followups", False),
             browser=browser_info,
-            fast_n_loose={"branch": fast.branch, "rollback": fast.start} if fast else None,
+            fast_n_loose=target if getattr(args, "fast_n_loose", False) else None,
+            auto_verify=target if getattr(args, "auto_verify", False) else None,
+            auto_revise=getattr(args, "auto_revise", False),
         )
         return end
 
@@ -523,20 +526,32 @@ def run(s, args):
     children = {}
     with lock(s.state / "scheduler.lock"):
         fast = None
-        if getattr(args, "fast_n_loose", False):
-            integrate.recover_fast(s)
-            fast = integrate.FastForward(s)
+        verify_run = getattr(args, "auto_verify", False)
+        if verify_run or getattr(args, "fast_n_loose", False):
+            integrate.recover_fast(s, cid if verify_run else None)
+            fast = integrate.FastForward(s, verify_campaign=cid if verify_run else None)
+            mode = (
+                "Auto-verify · local code execution and integration"
+                if verify_run
+                else "Fast-n-loose · local checks bypassed"
+            )
             print(
-                f"Fast-n-loose · {fast.branch} · local checks bypassed · starting HEAD {fast.start}",
+                f"{mode} · {fast.branch} · starting HEAD {fast.start}",
                 file=sys.stderr,
                 flush=True,
             )
         end = configure(s, cid, args, time.time(), fast)
         mono = time.monotonic() + end - time.time()
+        backlog = [t["id"] for t in integrate.pending_verification(s, cid)] if verify_run else []
+        revise = getattr(args, "auto_revise", False)
+        first = True
         while True:
             completed = reconcile(s, children)
+            if revise and (first or completed) and time.monotonic() < mono:
+                approvals.queue_revisions(s, cid)
+            first = False
             if fast:
-                for tid in completed:
+                for tid in dict.fromkeys(backlog + completed):
                     t = s.task(tid)
                     if t["campaign"] == cid and t["state"] == "inbox":
                         fast.apply(s, t)
@@ -544,6 +559,7 @@ def run(s, args):
                             print(f"Integrated {tid} · {fast.commits[tid]}", file=sys.stderr, flush=True)
                         elif tid in fast.blocked:
                             print(f"Blocked {tid} · {fast.blocked[tid]}", file=sys.stderr, flush=True)
+                backlog.clear()
             c = s.campaign(cid)
             limits = parse(c["limits"])
             if c["status"] == "paused":

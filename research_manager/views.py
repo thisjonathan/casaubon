@@ -3,7 +3,7 @@
 import time
 from datetime import datetime
 
-from . import verify
+from . import integrate, verify
 from .store import atomic, git, parse
 
 
@@ -143,6 +143,37 @@ def timeline(s, cid=None, inbox=False):
 def overview(s, cid=None, inbox=False):
     campaigns = [cid] if cid else [c["id"] for c in s.rows("SELECT id FROM campaigns")]
     return {"campaigns": [summary(s, key) for key in campaigns], "tasks": timeline(s, cid, inbox)}
+
+
+def inbox_text(s, data):
+    """Keep exceptions visible when a campaign generates many reviewable patches."""
+    run, pending = integrate.verification_queue(s)
+    groups = {}
+    other = []
+    for item in data["tasks"]:
+        task = pending.get(item["id"])
+        if task and task["digest"] == item["digest"]:
+            groups.setdefault(item["campaign"], []).append(task)
+        else:
+            last = s.rows(
+                """SELECT kind,payload FROM events WHERE task=?
+                   AND kind IN ('inbox','integration_blocked') ORDER BY seq DESC LIMIT 1""",
+                item["id"],
+            )
+            if last and last[0]["kind"] == "integration_blocked":
+                item = dict(item, reason=parse(last[0]["payload"])["reason"])
+            other.append(item)
+    lines = [status(dict(data, tasks=other))]
+    for cid, tasks in groups.items():
+        ids = ", ".join(t["id"] for t in tasks)
+        if cid == run.get("campaign") and run["auto_verify"]:
+            lines.append(f"{cid} · auto-verify active · {len(tasks)} in local checks or queued · {ids}")
+            continue
+        onto = " --onto-head" if any(t["base_oid"] != s.head for t in tasks) else ""
+        lines.append(f"{cid} · {len(tasks)} awaiting local checks and approval · {ids}")
+        selection = " ".join(t["id"] for t in tasks)
+        lines.append(f"  ./rmgr integrate {selection}{onto} --dry-run")
+    return "\n".join(lines)
 
 
 def header(c):
