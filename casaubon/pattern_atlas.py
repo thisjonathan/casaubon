@@ -13,6 +13,40 @@ def snapshot(model):
                 edges=sorted(model.relations["E"]))
 
 
+def _trial(source, target, initial, sorts=None):
+    """Index every occurrence of a vertex by the same assignment slot."""
+    explore._check_signature(source, target)
+    (kinds, _), (_, domain) = explore._domains((source, target), sorts)
+    right = {v: i for i, v in enumerate(target.vertices)}
+    slots = []
+    for x in source.vertices:
+        names = [n for n, v in source.names.items() if v == x]
+        choices = [right[y] for y in domain[kinds[x]]
+                   if all(target.names[n] == y for n in names)]
+        image = right[initial[x]]
+        if image not in choices:
+            raise ValueError("initial image violates a name or sort")
+        slots.append(dict(vertex=x, sort=kinds[x], names=names, choices=choices, image=image))
+
+    def facts(model):
+        index = {v: i for i, v in enumerate(model.vertices)}
+        return [(key, [index[x] for x in row]) for key, row in explore._facts(model)]
+
+    return dict(slots=slots, targets=target.vertices, facts=facts(source), allowed=facts(target))
+
+
+def _examples():
+    # The sorted pair in docs/explore and one graph from the rooted
+    # two-vertex family in tests/test_countermodels.py.
+    vertices = (0, 1, 2)
+    kinds = {0: "person", 1: "text", 2: "person"}
+    left = explore.Model(vertices, {"R": {(0, 1)}, "S": {(1, 0)}})
+    right = explore.Model(vertices, {"R": {(0, 1)}, "S": {(1, 2)}})
+    loop = explore.Model((0, 1), {"E": {(0, 1), (1, 1)}}, {"root": 0})
+    return [_trial(left, right, {v: v for v in vertices}, (kinds, kinds)),
+            _trial(loop, loop, {0: 0, 1: 1})]
+
+
 def comparisons():
     for reach in (False, True):
         fork = explore.graph(explore.FORK, named=True, reach=reach)
@@ -25,6 +59,7 @@ def comparisons():
             yield dict(order=order, reach=reach, fork=snapshot(fork),
                        chain=snapshot(chain), product=full, core=snapshot(core),
                        images=[retract[v] for v in product.vertices],
+                       trial=_trial(product, core, retract),
                        retained=[e in core.relations["E"] for e in full["edges"]])
 
 
@@ -34,7 +69,8 @@ def embed(value):
 
 
 def render():
-    return PAGE.replace("@DATA@", embed(list(comparisons())))
+    page = PAGE.replace("@EXAMPLES@", embed(_examples()))
+    return page.replace("@DATA@", embed(list(comparisons())))
 
 
 PAGE = """<!doctype html>
@@ -75,6 +111,17 @@ td,th {padding:.55rem; border-bottom:1px solid #d6dedc}
 thead {background:#dff3eb}
 tr.selected {background:#ffdf9f}
 td span {display:inline-block; margin-right:.9rem}
+#checker {margin-top:1rem; padding:1rem; background:#e7efeb; border-radius:.6rem}
+#checker .controls {align-items:end}
+#checker label {min-width:0}
+button {font:inherit; padding:.4rem .8rem; border:1px solid #12665f;
+        background:white; color:#12534e; border-radius:.4rem; cursor:pointer}
+#verdict {font-weight:700; margin:.75rem 0}
+.missing {color:#8b2c0d; background:#fff0e8}
+#assignments {display:flex; flex-wrap:wrap; gap:.4rem; padding:0; list-style:none}
+#assignments li {padding:.25rem .5rem; background:white; border-radius:.3rem}
+#assignments .selected {background:#ffdf9f}
+#checker td,#checker th {overflow-wrap:anywhere}
 @media(max-width:960px) {
  .controls {grid-template-columns:1fr; gap:.5rem}
 }
@@ -105,6 +152,30 @@ the three fixed names.</p>
 Brackets show fixed names. Solid product arrows survive in the core.
 Dashed arrows map to surviving arrows.</p>
 <div class="graphs" id="graphs"></div>
+<section id="checker" aria-labelledby="checkTitle">
+<h2 id="checkTitle">Check a custom map</h2>
+<p>Try a hypothetical map. Each vertex has one image of the same sort
+everywhere it occurs. Names in brackets stay fixed. The diagrams above
+keep the original retraction.</p>
+<div class="controls">
+<label>Trial<select id="trial">
+<option>Product → core</option>
+<option>Person and text</option>
+<option>Rooted loop</option>
+</select></label>
+<label>Source vertex<select id="source"></select></label>
+<label>Target image<select id="image"></select></label>
+</div>
+<p id="verdict" role="status" aria-atomic="true"></p>
+<button type="button" id="reset">Reset map</button>
+<ul id="assignments" aria-label="Trial vertex images"></ul>
+<table>
+<caption id="incident"></caption>
+<thead><tr><th>Source fact</th><th>Image</th><th>In target?</th></tr></thead>
+<tbody id="facts"></tbody>
+</table>
+<p id="targetFacts"></p>
+</section>
 <table>
 <caption>Projections and retraction</caption>
 <thead><tr><th>Pair</th><th>Fork</th><th>Chain</th><th>Image</th><th>Name</th></tr></thead>
@@ -122,12 +193,13 @@ to existential conjunctions of facts and equalities, but several assignments
 can have the same image.</p>
 </main>
 <script type="application/json" id="data">@DATA@</script>
+<script type="application/json" id="examples">@EXAMPLES@</script>
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
 const cases = JSON.parse(byId("data").textContent);
 const alignment = byId("alignment"), relation = byId("relation"), vertex = byId("vertex");
-const label = v => Array.isArray(v) ? "(" + v.join(",") + ")" : v;
+const label = v => Array.isArray(v) ? "(" + v.join(",") + ")" : String(v);
 const same = (x,y) => label(x) === label(y);
 const nameOf = (model,v) => Object.keys(model.names).find(k => same(model.names[k],v));
 for (const c of cases.filter(c => !c.reach)) alignment.add(new Option(c.order.join(", ")));
@@ -201,8 +273,78 @@ function diagram(key,title,model,selected,retained) {
   });
 }
 
+const examples = JSON.parse(byId("examples").textContent);
+const trial = byId("trial"), source = byId("source"), imageSelect = byId("image");
+let model, images;
+trial.selectedIndex = 0;
+
+function checkMap() {
+  const i = source.selectedIndex;
+  const target = j => label(model.targets[j]);
+  const origin = j => label(model.slots[j].vertex);
+  const fact = (key,row,show) => key+"("+row.map(show).join(", ")+")";
+  const assignments = byId("assignments"), facts = byId("facts");
+  assignments.replaceChildren();
+  facts.replaceChildren();
+  model.slots.forEach((slot,j) => {
+    const item = add(assignments,"li",namedVertex(slot)+" → "+target(images[j]));
+    if (i===j) item.className="selected";
+  });
+  let incident = 0;
+  const failures = [];
+  for (const [key,row] of model.facts) {
+    const mapped = row.map(j => images[j]);
+    const ok = model.allowed.some(([k,r]) => key===k && r.length===mapped.length &&
+      r.every((v,j) => v===mapped[j]));
+    const before = fact(key,row,origin), after = fact(key,mapped,target);
+    if (!ok) failures.push(before+" → "+after);
+    const tr = add(facts,"tr");
+    if (row.includes(i)) {
+      incident++;
+      tr.className="selected";
+    }
+    add(tr,"th",before).scope="row";
+    add(tr,"td",after);
+    const result = add(tr,"td",ok ? "Yes" : "Missing");
+    if (!ok) result.className="missing";
+  }
+  byId("verdict").textContent = origin(i)+" → "+target(images[i])+
+    (model.slots[i].names.length ? " (fixed name)" : "")+" · "+
+    (failures.length ? "Invalid map. Missing "+failures.length+" of "+model.facts.length+
+      ". First failure: "+failures[0] : "Valid map. All "+model.facts.length+" facts preserved.");
+  byId("verdict").className = failures.length ? "missing" : "";
+  byId("incident").textContent = "All facts · "+incident+" involving "+origin(i)+" in gold";
+  byId("targetFacts").textContent = "Target facts: "+
+    model.allowed.map(([key,row]) => fact(key,row,target)).join(" · ");
+}
+function namedVertex(slot) {
+  return label(slot.vertex)+slot.names.map(n => " ["+n+"]").join("");
+}
+function selectSource() {
+  const i = source.selectedIndex, slot = model.slots[i];
+  imageSelect.replaceChildren();
+  for (const j of slot.choices) imageSelect.add(new Option(label(model.targets[j]),j));
+  imageSelect.value = images[i];
+  imageSelect.disabled = slot.choices.length===1;
+  checkMap();
+}
+function resetMap() {
+  images = model.slots.map(s => s.image);
+  selectSource();
+}
+function startMap() {
+  model = trial.selectedIndex ? examples[trial.selectedIndex-1] : comparison().trial;
+  source.replaceChildren();
+  for (const s of model.slots) source.add(new Option(namedVertex(s)+" · "+s.sort));
+  source.selectedIndex = Math.max(0,model.slots.findIndex(s => s.choices.length>1));
+  resetMap();
+}
+function comparison() {
+  return cases.filter(c => c.reach === (relation.selectedIndex===1))[alignment.selectedIndex];
+}
 function update() {
-  const c = cases.filter(c => c.reach === (relation.selectedIndex===1))[alignment.selectedIndex];
+  const c = comparison();
+  if (!trial.selectedIndex && model !== c.trial) startMap();
   const i = vertex.selectedIndex, pair = c.product.vertices[i], image = c.images[i];
   const name = nameOf(c.product,pair);
   byId("trace").textContent = label(pair)+" · Fork "+pair[0]+" · Chain "+pair[1]+
@@ -227,8 +369,8 @@ function update() {
     for (const value of [...v,label(c.images[j]),nameOf(c.product,v) || "—"]) add(row,"td",value);
   });
 }
-for (const control of [alignment,relation,vertex]) {
-  control.onchange=update;
+function navigate(control,change) {
+  control.onchange=change;
   // Closed native selects handle these keys differently across platforms.
   control.onkeydown = event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -237,9 +379,19 @@ for (const control of [alignment,relation,vertex]) {
     if (typeof target !== "number") return;
     event.preventDefault();
     control.selectedIndex = Math.max(0, Math.min(target,last));
-    update();
+    if (control.selectedIndex !== i) change();
+    const bounds = control.getBoundingClientRect();
+    if (bounds.top < 6 || bounds.bottom > innerHeight-6) control.scrollIntoView({block:"center"});
   };
 }
+for (const control of [alignment,relation,vertex]) navigate(control,update);
+navigate(trial,startMap);
+navigate(source,selectSource);
+navigate(imageSelect,() => {
+  images[source.selectedIndex] = Number(imageSelect.value);
+  checkMap();
+});
+byId("reset").onclick = resetMap;
 update();
 </script>
 </html>
