@@ -51,18 +51,22 @@ def _tours(passages, closures):
         for key, prompt in stops:
             label = _link("stop", key, "#stop-" + key)
             p = originals.get(key)
-            if not p or not p.document:
-                body = "Unavailable · check the transcription and document mapping."
+            if p is None:
+                body = "Unavailable · transcription missing."
             else:
+                body = (
+                    f'{_link("transcription", key, p.work)} · {escape(p.locator)}'
+                    f'<blockquote lang="{p.language}">{escape(p.excerpt)}</blockquote>')
+                if not p.document:
+                    body += "Unavailable · no document mapping."
+            if p and p.document:
                 known = closures[p.document]
                 answer = dialogue.status(known, claim).upper()
                 if claim in DOCS[p.document].claims:
                     answer += " · direct"
                 elif claim in known:
                     answer += " · inferred by " + known[claim].origin.partition(" · ")[0]
-                body = (
-                    f'{_link("transcription", key, p.work)} · {escape(p.locator)}'
-                    f'<blockquote lang="{p.language}">{escape(p.excerpt)}</blockquote>'
+                body += (
                     f'<p>{escape(prompt)}</p>'
                     f'{_link("document", p.document)} · Reader ? {_link("claim", claim)}'
                     f' · <strong>{escape(answer)}</strong>')

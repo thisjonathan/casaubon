@@ -73,8 +73,14 @@ alone would remove the premise for `jointson`. Compare the [person](../../source
 and [nature](../../sources/05-chalcedon/README.md) readings in their case guides.
 
 These eight editorial stops use catalog IDs, independent of display order.
-A missing or unmapped original shows **Unavailable**. The four list filters
-do not affect the outline. Each answer uses the whole mapped document
+For example, `collection.html#stop-leo-cross` keeps its work link, excerpt
+and locator if the transcription loses its document mapping. The answer
+then reads **Unavailable · no document mapping.** If the transcription
+itself is missing, the bookmark still opens the stop, which reads
+**Unavailable · transcription missing.** There is no link to a missing
+transcription. Neither case gives a document link or a verdict.
+
+The four list filters do not affect the outline. Each answer uses the whole mapped document
 alone, with no speaker commitments or pooling. A direct grant can also
 have an alternative proof. OPEN is local to the fragment and rules.
 The outline adds no transcript turns or Agda certificates.

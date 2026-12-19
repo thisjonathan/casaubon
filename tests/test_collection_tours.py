@@ -42,12 +42,28 @@ class TourTests(unittest.TestCase):
         guide = (ROOT / "docs/collection/README.md").read_text(encoding="utf-8")
         self.assertIn("collection.html#stop-augustine-principle", guide)
 
-    def test_unmapped_original_cannot_borrow_a_document_answer(self):
-        p = next(p for p in catalog.load() if p.id == "leo-cross")
-        with patch.object(catalog, "load", return_value=[replace(p, document=None, grants=())]):
+    def leo_stop(self, passages):
+        with patch.object(catalog, "load", return_value=passages):
             outline = self.outline()
         self.assertIn('id="stop-leo-cross"', outline)
-        self.assertIn("Unavailable", outline)
-        self.assertNotIn("SUPPORTED", outline)
-        self.assertNotIn('href="#document-Leo28"', outline)
-        self.assertNotIn('href="#transcription-john-spirit"', outline)
+        stop = outline.split('id="stop-leo-cross"', 1)[1].split("</li>", 1)[0]
+        self.assertIn('href="#stop-leo-cross"', stop)
+        self.assertIn("Unavailable", stop)
+        self.assertNotIn('href="#document-', stop)
+        self.assertNotRegex(stop, r"\b(OPEN|SUPPORTED|OPPOSED|BOTH)\b")
+        return stop
+
+    def test_unmapped_original_cannot_borrow_a_document_answer(self):
+        passages = catalog.load()
+        leo = next(p for p in passages if p.id == "leo-cross")
+        unmapped = replace(leo, document=None, grants=(),
+                           excerpt=leo.excerpt + " <&>", locator=leo.locator + ' "&"')
+        stop = self.leo_stop([unmapped if p == leo else p for p in passages])
+        self.assertIn('href="#transcription-leo-cross"', stop)
+        self.assertIn(escape(unmapped.excerpt), stop)
+        self.assertIn(escape(unmapped.locator), stop)
+
+    def test_missing_original_keeps_only_the_stop_link(self):
+        stop = self.leo_stop([p for p in catalog.load() if p.id != "leo-cross"])
+        self.assertNotIn('href="#transcription-', stop)
+        self.assertIn("transcription missing", stop)
