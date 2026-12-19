@@ -12,6 +12,35 @@ from tests.test_reader import snapshot
 
 
 class ReadingListTests(unittest.TestCase):
+    def test_keyboard_guide_matches_snapshot(self):
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        rows = snapshot(reader.render())
+        latin = [r["passage"] for r in rows
+                 if r["passage"]["language"] == "la" and r["mapping"] is None]
+        plans = [json.loads(block) for block in re.findall(
+            r"```json\n(\{.*?\})\n```", guide, re.DOTALL)]
+        self.assertEqual([plan["width"] for plan in plans], [320, 1280])
+        total = [f"{len(rows)} passages"]
+        for plan in plans:
+            steps = plan["steps"]
+            with self.subTest(width=plan["width"]):
+                self.assertEqual(steps[0].get("expect", {}).get("#count"), total)
+                resets = [s for s in steps if s["keys"] == ["Tab"] * 3 + ["Enter"]
+                          and s.get("focus") == "query"]
+                self.assertEqual([s["expect"]["#count"] for s in resets], [total])
+
+        examples = re.findall(r"`([a-z-]+)` \((John 1:[^)]+)\)", guide)
+        self.assertEqual(examples, [(p["id"], p["locator"]) for p in latin])
+        first, selected = latin
+        desktop = {s.get("focus"): s["expect"] for s in plans[1]["steps"] if "expect" in s}
+        self.assertEqual(desktop["document"]["#count"], [f"{len(latin)} passages"])
+        for focus, passage in (("document", first), ("matches", selected)):
+            self.assertEqual(desktop[focus]["#preview"],
+                             [f"Latin · {passage['work']} · {passage['locator']}"])
+        self.assertEqual(desktop["B"]["#B a"], ["#" + selected["id"]])
+        self.assertEqual(desktop["B"]["#B aside div:nth-of-type(2)"], [selected["locator"]])
+        self.assertEqual(desktop["listStatus"]["#entries b"], [selected["id"]])
+
     def references(self, page):
         marker = '<script type="application/json" id="references">'
         self.assertIn(marker, page)
