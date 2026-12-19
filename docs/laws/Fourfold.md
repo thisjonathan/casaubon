@@ -48,6 +48,27 @@ In `Diagonal`, `separateOut` and `separateIn` give the witnesses.
 type. These are constructive impossibility proofs. No signed dialogue
 denial or historical grant is involved.
 
+## A missing pair that the chain cannot detect
+
+Keep the same arrows and take all nine pairs except (a,c). In
+`WithoutAC`, every u has partner b and every v has partner b. In
+particular (a,b) and (b,c) witness L(a) and R(c). Joining those
+projections would give the excluded (a,c), so `notRectangle` rules
+out `Rectangle`.
+
+Yet (a,c) is isolated. No chain arrow ends at a, so the first coordinate
+of a product target rules out (a,c). No chain arrow starts at c, so the
+second coordinate of a product source rules it out too. Thus `chainOut`
+and `chainIn` can pair the supplied arrows directly at every query.
+The very edge (a,b) → (b,c) that failed the diagonal tests now supplies
+`exampleOut` at (a,b) and `exampleIn` at (b,c).
+
+Across all nine queries the outgoing bit holds exactly on {a,b} × {a,b}
+and the incoming bit on {b,c} × {b,c}. Both agree with the projected
+tests everywhere. Switching to equality arrows puts a loop at (a,c)
+and makes both reconstructions fail there. This is why the converse
+quantifies over relations even when the fixed chain has real witnesses.
+
 Run from the repository root.
 
 ```sh
@@ -58,8 +79,8 @@ python3.12 -B -m unittest tests.test_law_fourfold
 The [finite test](../../tests/test_law_fourfold.py) checks both directions
 at all nine points. For equality arrows it tries all 512 boundaries and
 expects precisely the missing pairs in L × R to obstruct reconstruction.
-For chain arrows it checks all rectangles and the diagonal, including the
-coordinate reversals of the two queries above. Python uses membership in
+For chain arrows it checks all rectangles, the diagonal and the boundary
+missing only (a,c). Python uses membership in
 finite sets for inhabitation and [product](../../casaubon/explore.py) for
 paired edges. Agda checks the proof independently. The correspondence
 between these representations remains informal.

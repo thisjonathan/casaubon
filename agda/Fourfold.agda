@@ -104,6 +104,42 @@ module Diagonal where
   noIn : Incoming (product Chain Chain) D (b , c) → ⊥
   noIn (at _ (() , step₁ , step₂))
 
+-- The missing pair is isolated for these particular product arrows.
+module WithoutAC where
+  D : Three × Three → Set
+  D z = z ≢ (a , c)
+  open Boundary D
+
+  fullLeft : ∀ u → L u
+  fullLeft u = at b (λ ())
+
+  fullRight : ∀ v → R v
+  fullRight v = at b (λ ())
+
+  notRectangle : Rectangle → ⊥
+  notRectangle join = join (fullLeft a) (fullRight c) refl
+
+  -- No arrow ends at a in the first coordinate or starts at c in the second.
+  target : ∀ {x u v} → Chain x u → D (u , v)
+  target () refl
+
+  source : ∀ {y u v} → Chain v y → D (u , v)
+  source () refl
+
+  chainOut : ∀ {x y} → Outgoing Chain L x × Outgoing Chain R y →
+             Outgoing (product Chain Chain) D (x , y)
+  chainOut (at u (_ , e) , at v (_ , f)) = at (u , v) (target e , e , f)
+
+  chainIn : ∀ {x y} → Incoming Chain L x × Incoming Chain R y →
+            Incoming (product Chain Chain) D (x , y)
+  chainIn (at u (_ , e) , at v (_ , f)) = at (u , v) (source f , e , f)
+
+  exampleOut : Outgoing (product Chain Chain) D (a , b)
+  exampleOut = chainOut (at b (fullLeft b , step₁) , at c (fullRight c , step₂))
+
+  exampleIn : Incoming (product Chain Chain) D (b , c)
+  exampleIn = chainIn (at a (fullLeft a , step₁) , at b (fullRight b , step₂))
+
 -- A four-element core need not be a fourfold. No choice of boundary
 -- can supply §7's created-and-creating role for these arrows.
 noMiddle : ∀ {i j k} → N.E i j → N.E j k → ⊥

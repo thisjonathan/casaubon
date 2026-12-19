@@ -10,6 +10,39 @@ def queries(rows, region, i):
 
 
 class FourfoldTests(unittest.TestCase):
+    def test_chain_without_ac(self):
+        root = Path(__file__).resolve().parents[1]
+        module = root / "agda" / "Fourfold.agda"
+        self.assertTrue(module.is_file())
+        source = module.read_text(encoding="utf-8")
+        self.assertIn("module WithoutAC where", source)
+        for name in ("fullLeft", "fullRight", "notRectangle", "chainOut",
+                     "chainIn", "exampleOut", "exampleIn"):
+            self.assertRegex(source, rf"(?m)^  {name} :")
+        guide = root / "docs" / "laws" / "Fourfold.md"
+        self.assertTrue(guide.is_file())
+        self.assertIn("`WithoutAC`", guide.read_text(encoding="utf-8"))
+
+        chain = graph(CHAIN)
+        square = product(chain, chain)
+        cells = set(square.vertices)
+        self.assertEqual(len(cells), 9)
+        boundary = cells - {("a", "c")}
+        left = {u for u, _ in boundary}
+        right = {v for _, v in boundary}
+        self.assertEqual(left, set(chain.vertices))
+        self.assertEqual(right, set(chain.vertices))
+        self.assertEqual(set(pairs(left, right)) - boundary, {("a", "c")})
+
+        edges = chain.relations["E"]
+        for i, endpoints in enumerate(("ab", "bc")):
+            with self.subTest(direction=("outgoing", "incoming")[i]):
+                projected = set(pairs(queries(edges, left, i), queries(edges, right, i)))
+                actual = queries(square.relations["E"], boundary, i)
+                self.assertEqual(actual, set(pairs(endpoints, repeat=2)))
+                self.assertEqual(projected - actual, set())
+                self.assertLessEqual(actual, projected)
+
     def test_reconstruction_from_projections(self):
         root = Path(__file__).resolve().parents[1]
         module = root / "agda" / "Fourfold.agda"
