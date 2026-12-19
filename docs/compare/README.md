@@ -69,11 +69,57 @@ python3 -m casaubon.compare 325 Arius '!priorabsence(word)'
 python3 -m casaubon.compare John1526 Quicumque 'proceeds(spirit,word)' --json
 ```
 
-The query asks the same question in three contexts. It adds no grant and
+By default the query asks the same question in three contexts. It adds no grant and
 doesn't filter the report. Use an explicit formula such as
 `count(personalwills,one)`. To choose a reading for “one will”, use the
 [dialogue language](../dialogues/README.md). Invalid keys and ill-typed
 queries give a diagnostic on stderr and exit status 2.
+
+## Find direct grants that another fragment derives
+
+Start with the [catalog](../../sources/catalog.json) entry `quicumque-spirit`.
+Its Latin “a Patre et Filio” has the working gloss “from Father and Son”.
+Follow the [case 13 mapping](../../sources/13-procession/case.json) to the
+question about the Son.
+
+```sh
+python3.12 -B -m casaubon.compare --proof-diff Quicumque Augustine5
+python3.12 -B -m casaubon.compare --proof-diff Quicumque Augustine5 'proceeds(spirit,word)' --json
+```
+
+The first command shows two differences, for the Father and the Son. The
+second selects just the signed claim about the Son. Both sides say SUPPORTED.
+The [Quicumque](https://sourcebooks.fordham.edu/source/quicumque.asp)
+Spirit clause grants it directly under the distributive reading.
+[Augustine5, V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm)
+grants `jointorigin(spirit,father,word)`. The rule `jointson` supplies the
+conclusion. These links identify the editions recorded locally. The
+[alternative readings](../../sources/13-procession/README.md) matter here.
+A collective grant alone in the creed would make both proofs derived.
+Keeping only Augustine's count would leave the question OPEN in that fragment.
+
+```python
+from casaubon.compare import proof_diff
+
+row, = proof_diff("Quicumque", "Augustine5", "proceeds(spirit,word)")["rows"]
+assert [row[s]["kind"] for s in ("left", "right")] == ["direct", "derived"]
+assert row["right"]["steps"][0]["origin"].startswith("jointson · ")
+```
+
+The API accepts the same keys or speakers as `compare`. JSON includes
+`documents`, the normalized `query` (or null) and sorted `rows`. Each side
+reports its status and the chosen proof, conclusion first, visiting each
+signed premise once per side per row. Follow `premises` to the corresponding
+steps. Origins retain rule names and reasons, document locators or local
+labels for hypothetical grants.
+
+Only signs established independently on both sides with exactly one direct
+grant qualify. A direct grant takes precedence over any available deduction.
+The other sign can still make a status BOTH. An empty list means no matching
+difference, even if two grants cite different passages or two deductions
+use different rules. The filter excludes pooled results and alternative
+proofs. Use it with two positional inputs and an optional exact signed
+formula. It cannot be combined with `--matrix` or `--claim`.
 
 ## Read the comparison
 
