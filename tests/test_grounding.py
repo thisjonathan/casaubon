@@ -50,6 +50,20 @@ class GroundingTests(unittest.TestCase):
                 page = terms.GroundAtoms("count", bindings=bindings, limit=1)
                 self.assertEqual((list(page), page.total, page.truncated), ([], 0, False))
 
+    def test_invalid_live_domain_rejected_before_iteration(self):
+        self.assertTrue(hasattr(terms, "GroundAtoms"))
+        self.assertNotIn("four", terms.TERM_SORT)
+        for name, code, actual in (("four", "unknown_term", None),
+                                   ("naturalwills", "wrong_sort", "Axis")):
+            with self.subTest(name=name), patch.dict(SORTS, Number=SORTS["Number"] + (name,)):
+                with self.assertRaises(terms.SortError) as caught:
+                    terms.GroundAtoms("count", bindings={1: "naturalwills"}, limit=4)
+                error = caught.exception
+                self.assertEqual((error.code, error.head, error.position, error.expected,
+                                  error.actual, error.value),
+                                 (code, "count", 2, "Number", actual, name))
+                self.assertIn(f"count argument 2 needs Number, got {name}", str(error))
+
     def test_invalid_filters_even_at_zero(self):
         self.assertTrue(hasattr(terms, "GroundAtoms"))
         for head, bindings, code in [

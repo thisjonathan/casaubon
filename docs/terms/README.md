@@ -85,6 +85,12 @@ The `!` asks about a signed denial, distinct from proving impossibility.
   `SORTS` declaration order, rightmost first. An empty domain yields no
   results. A nullary has one assignment, so
   `list(map(str, GroundAtoms("fusion", limit=1)))` gives `["fusion"]`.
+* Runtime selections in `SORTS` may reorder or omit names, including
+  selecting an empty domain. Every name must already be registered in
+  `TERM_SORT` for the declared sort. Construction snapshots and checks
+  each argument domain before applying bindings, even at `limit=0`.
+  For example, appending `"four"` to `Number` alone makes
+  `GroundAtoms("count", limit=4)` raise `SortError` for argument 2.
 * Omit `signs` for `Atom` values. A collection of boolean denial flags
   requests `SignedClaim` values. Use `(True,)` for denials alone or
   `()` for no results. Each selected sign appears once per atom, with

@@ -84,6 +84,10 @@ def _domain(head, args):
 
 
 def _check_argument(head, position, expected, value, *, parsed=False):
+    if parsed and not isinstance(value, str):
+        raise SortError(f"{head} argument {position} needs a term name.",
+                        code="unknown_term", head=head, position=position,
+                        expected="str", actual=type(value).__name__, value=value)
     if not parsed and not isinstance(value, Term):
         actual = type(value).__name__
         detail = "expected a Term"
@@ -147,7 +151,12 @@ class GroundAtoms:
         if type(limit) is not int or limit < 0:
             raise ValueError("limit must be a nonnegative integer.")
         domain = _signature(head)
-        pools = [SORTS[sort] for sort in domain]
+        pools = []
+        for position, sort in enumerate(domain, 1):
+            pool = tuple(SORTS[sort])
+            for name in pool:
+                _check_argument(head, position, sort, name, parsed=True)
+            pools.append(pool)
         if bindings is not None:
             if not isinstance(bindings, Mapping):
                 raise ValueError("bindings must map argument positions to term names.")
@@ -157,10 +166,6 @@ class GroundAtoms:
                                     code="position", head=head, position=position,
                                     expected=len(domain), actual=position, value=position)
                 sort = domain[position - 1]
-                if not isinstance(name, str):
-                    raise SortError(f"{head} argument {position} needs a term name.",
-                                    code="unknown_term", head=head, position=position,
-                                    expected="str", actual=type(name).__name__, value=name)
                 _check_argument(head, position, sort, name, parsed=True)
                 pools[position - 1] = (name,) if name in pools[position - 1] else ()
 
