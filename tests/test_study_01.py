@@ -47,15 +47,27 @@ class NicaeaStudyTests(unittest.TestCase):
             self.assertEqual(gloss, passage.gloss, key)
             self.assertIn(passage.url, guide)
 
-    def test_report_assent_and_denial(self):
+    def quotation_trial(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")
         trial = re.search(r"^```plaintext\n(.*?)^```$", guide, re.MULTILINE | re.DOTALL)
         self.assertIsNotNone(trial, "Missing trial of the quoted proposition")
+        return trial.group(1).splitlines()
+
+    def test_report_assent_and_denial(self):
+        self.assert_quotation_trial(self.quotation_trial())
+
+    def test_rejects_unclosed_denial(self):
+        lines = self.quotation_trial()
+        self.assertEqual(lines[-1].partition("#")[0].strip(), "pop")
+        with self.assertRaisesRegex(AssertionError, "Unclosed supposition"):
+            self.assert_quotation_trial(lines[:-1])
+
+    def assert_quotation_trial(self, lines):
         session = dialogue.Session()
         claim = "priorabsence(word)"
         reports = []
-        for line in trial.group(1).splitlines():
+        for line in lines:
             move, _, expected = line.partition("#")
             reply = session.turn(move)
             if reply and reply[0].startswith("REPORTED "):
@@ -71,6 +83,9 @@ class NicaeaStudyTests(unittest.TestCase):
             ((), (), "!" + claim, "open"),
             ((), ("!" + claim,), claim, "opposed"),
         ])
+        self.assertFalse(session.stack, "Unclosed supposition after denial")
+        self.assertEqual(session.turn(f"Voice ? {claim}"), [f"OPEN  {claim}"])
+        self.assertEqual(session.samples[-1][:4], ((), (), claim, "open"))
 
     def test_worked_dialogue(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
