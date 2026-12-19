@@ -203,6 +203,12 @@ def main():
         return make_cases.main(["--check"] if args.action == "check" else [])
     dialogue.validate()
     if args.action == "catalog":
+        if args.json:
+            # Keep the catalog's own JSON shapes and indentation.
+            with redirect_stdout(StringIO()) as output:
+                catalog.show(args)
+            sys.stdout.buffer.write(output.getvalue().encode("utf-8"))
+            return
         catalog.show(args)
     elif args.action == "list":
         if args.json:
