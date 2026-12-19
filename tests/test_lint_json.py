@@ -1,0 +1,83 @@
+"""Check editor coordinates against the original UTF-16 slices."""
+import inspect
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from casaubon import lint
+from casaubon.registry import ROOT
+
+
+class EditorDiagnosticsTests(unittest.TestCase):
+    def cli(self, *args, data=b"", status=0):
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "casaubon.lint", *args],
+            cwd=ROOT, input=data, capture_output=True)
+        self.assertEqual(result.returncode, status, result.stderr)
+        self.assertEqual(result.stderr, b"")
+        return json.loads(result.stdout)
+
+    def test_shipped_transcripts_and_binding_definitions(self):
+        paths = ["sources/07-wills/dialogue.txt", "sources/08-images/dialogue.txt"]
+        baseline = self.cli("--json", "--bindings", *paths)
+        rows = self.cli("--ranges", "--bindings", *paths)
+        self.assertEqual([r["reason"] for r in rows],
+                         ["ambiguous", "binding", "binding", "wrong_sort", "wrong_sort"])
+        for row in rows:
+            turn = (ROOT / row["file"]).read_text(encoding="utf-8").splitlines()[row["line"] - 1]
+            self.assertEqual(row.pop("range"), {
+                "start": {"line": row["line"] - 1, "character": 0},
+                "end": {"line": row["line"] - 1, "character": len(turn)}})
+            row.pop("reason")
+        self.assertEqual(rows, baseline)
+
+    def test_original_spelling_recovery_and_opening_line(self):
+        self.assertIn("ranges", inspect.signature(lint.lint).parameters)
+        lines = ["# header", "", "\t push  # trial", "  use 681 ξ́𐅀  # note",
+                 "  A ? ONE   WILL  ", "B ? god(icon)", "A&B ? god(icon)",
+                 "A read will unknown", "A by missing", "  ??? "]
+        rows = lint.lint(iter(lines), "trial", ranges=True)
+        self.assertEqual([(r["line"], r["reason"]) for r in rows], [
+            (3, "unclosed"), (4, "unknown_source"), (5, "ambiguous"),
+            (6, "wrong_sort"), (7, "wrong_sort"), (8, "unknown_reading"),
+            (9, "unknown_rule"), (10, "syntax")])
+        self.assertEqual([r["code"] for r in rows[3:5]], ["ILL-TYPED", "REJECTED"])
+        for row, expected in zip(rows, ["push", "use 681 ξ́𐅀", "A ? ONE   WILL",
+                                        "B ? god(icon)", "A&B ? god(icon)",
+                                        "A read will unknown", "A by missing", "???"], strict=True):
+            start, end = row["range"]["start"], row["range"]["end"]
+            self.assertEqual(start["line"], row["line"] - 1)
+            self.assertEqual(end["line"], start["line"])
+            raw = lines[start["line"]].encode("utf-16-le")
+            selected = raw[2 * start["character"]:2 * end["character"]]
+            self.assertEqual(selected.decode("utf-16-le"), expected)
+
+    def test_bad_bytes_and_later_files(self):
+        data = "pop\rα".encode() + b"\xe2\x82"
+        with TemporaryDirectory() as folder:
+            bad, missing = Path(folder) / "bad", Path(folder) / "absent"
+            bad.write_bytes(data)
+            rows = self.cli("--json", "--ranges", bad, missing,
+                            "sources/07-wills/dialogue.txt", status=2)
+        stdin = self.cli("--ranges", data=data, status=2)[0]
+        self.assertEqual([(r["line"], r["reason"]) for r in rows],
+                         [(2, "invalid_utf8"), (None, "unreadable"), (3, "ambiguous")])
+        self.assertEqual(stdin["line"], 1)
+        for row in (rows[0], stdin):
+            self.assertEqual(row["byte_range"], {"start": 6, "end": 8})
+        self.assertTrue(all(r["range"] is None for r in [*rows[:2], stdin]))
+
+    def test_rejected_moves_and_strict_warnings(self):
+        self.assertIn("ranges", inspect.signature(lint.check_input).parameters)
+        data = b"pop\nA&B ? fusion\nA ? fusion\nB ? fusion\nA&B ? one will\n"
+        rows = self.cli("--ranges", data=data, status=1)
+        self.assertEqual([r["reason"] for r in rows],
+                         ["unmatched_pop", "invalid_pool", "pooled_phrase"])
+        warnings = b"A ? suffered(word)\nA ? god(missing)\nA ? missing\nA ? !?\n"
+        rows = self.cli("--ranges", data=warnings)
+        self.assertEqual(rows, self.cli("--ranges", "--strict", data=warnings, status=1))
+        self.assertEqual([r["reason"] for r in rows],
+                         ["arity", "unknown_term", "unknown_predicate", "syntax"])

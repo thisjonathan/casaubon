@@ -4,9 +4,11 @@ from dataclasses import dataclass, field
 from io import StringIO
 import json
 from pathlib import Path
+import re
 import sys
 
-from .dialogue import PHRASES, Session, close, flip
+from .dialogue import PHRASES, Session, close, flip, typed
+from .terms import SortError
 
 
 def diagnostic(file, line, code, message, severity="error"):
@@ -126,12 +128,65 @@ class _Bindings:
                         binding.masked.append(dict(line=session.line, origin=proof.origin))
 
 
-def lint(lines, label, *, bindings=False):
+def _turn_range(number, text):
+    # Match Session.turn's comment boundary and trim, before any elaboration.
+    command = text.partition("#")[0].rstrip()
+    start = len(command) - len(command.lstrip())
+    # All leading whitespace is in the BMP. Count supplementary characters twice.
+    end = len(command) + sum(ord(c) > 0xffff for c in command)
+    return dict(start=dict(line=number - 1, character=start),
+                end=dict(line=number - 1, character=end))
+
+
+def _reason(text, session, error):
+    """Classify a failed turn without interpreting the English diagnostic."""
+    if isinstance(error, SortError):  # Pooled questions propagate the parser error.
+        return error.code
+    command = text.partition("#")[0].strip()
+    if error is None:
+        # Single-speaker warnings retain only the message. Recover the structured
+        # error from the same normalized formula, without taking another turn.
+        body = command.split(None, 2)[2]
+        try:
+            typed(" ".join(body.lower().split()))
+        except SortError as problem:
+            return problem.code
+        return "ill_typed"
+    if command == "pop":
+        return "unmatched_pop"
+    if command.startswith("use "):
+        return "unknown_source"
+    parts = command.split(None, 2)
+    if len(parts) != 3:
+        return "syntax"
+    actor, op, _ = parts
+    names = actor.split("&")
+    if not all(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", name) for name in names):
+        return "syntax"
+    if len(names) > 1 and op in ("uses", "read", "by", "?", "+", "-", "~"):
+        if op == "?" and all(name in session.voices for name in names):
+            return "pooled_phrase"
+        return "invalid_pool"
+    return {"uses": "unknown_source", "read": "unknown_reading",
+            "by": "unknown_rule"}.get(op, "syntax")
+
+
+def lint(lines, label, *, bindings=False, ranges=False):
     """Continue after rejected turns, using the interpreter's recovery contract."""
     session = Session(label=label)
     tracker = _Bindings() if bindings else None
+    binding_ranges = {}
     openings = []
     issues = []
+
+    def report(text, code, message, severity="error", error=None):
+        row = diagnostic(label, session.line, code, message, severity)
+        if ranges:
+            row["range"] = _turn_range(session.line, text)
+            row["reason"] = (_reason(text, session, error)
+                             if code in ("REJECTED", "ILL-TYPED") else code.lower())
+        return row
+
     for line in lines:
         depth = len(session.stack)
         prior = len(session.samples)
@@ -139,42 +194,54 @@ def lint(lines, label, *, bindings=False):
             reply = session.turn(line)
         except ValueError as error:
             tracker = None  # File replay would stop here. Discard speculative histories.
-            issues.append(diagnostic(label, session.line, "REJECTED", str(error)))
+            issues.append(report(line, "REJECTED", str(error), error=error))
             continue
         if len(session.stack) > depth:
-            openings.append(session.line)
+            openings.append(report(line, "UNCLOSED", "Supposition needs a matching pop."))
         elif len(session.stack) < depth:
             openings.pop()
         if reply:
             code, _, message = reply[0].partition("  ")
             if code in ("AMBIGUOUS", "ILL-TYPED"):
-                issues.append(diagnostic(label, session.line, code, message, "warning"))
+                issues.append(report(line, code, message, "warning"))
             elif tracker:
                 tracker.observe(session, line, prior)
+                if ranges and tracker.history and tracker.history[-1].line == session.line:
+                    binding_ranges[session.line] = _turn_range(session.line, line)
 
-    for line in openings:
-        issues.append(diagnostic(label, line, "UNCLOSED", "Supposition needs a matching pop."))
+    issues.extend(openings)
     if tracker and not openings:
-        issues.extend(binding.explain(label) for binding in tracker.history)
+        for binding in tracker.history:
+            row = binding.explain(label)
+            if ranges:
+                row.update(reason="binding", range=binding_ranges[binding.line])
+            issues.append(row)
     return sorted(issues, key=lambda issue: issue["line"])
 
 
-def check_input(path, *, bindings=False):
+def check_input(path, *, bindings=False, ranges=False):
     label = str(path) if path is not None else "<stdin>"
     try:
         data = sys.stdin.buffer.read() if path is None else Path(path).read_bytes()
         text = data.decode("utf-8")
     except OSError as error:
-        return [diagnostic(label, None, "INPUT", error.strerror or str(error))]
+        row = diagnostic(label, None, "INPUT", error.strerror or str(error))
+        if ranges:
+            row.update(reason="unreadable", range=None)
+        return [row]
     except UnicodeDecodeError as error:
         prefix = data[:error.start].decode("utf-8")
         line = prefix.count("\n") + 1 if path is None else len((prefix + "?").splitlines())
-        return [diagnostic(label, line, "INPUT", f"Invalid UTF-8 at byte {error.start + 1}.")]
+        row = diagnostic(label, line, "INPUT", f"Invalid UTF-8 at byte {error.start + 1}.")
+        if ranges:
+            row.update(reason="invalid_utf8", range=None,
+                       byte_range=dict(start=error.start, end=error.end))
+        return [row]
 
     # Piped dialogue iterates stdin, where a bare CR stays inside a turn.
     # File replay uses read_text().splitlines(), including Unicode separators.
     lines = StringIO(text, newline="\n") if path is None else text.splitlines()
-    return lint(lines, label, bindings=bindings)
+    return lint(lines, label, bindings=bindings, ranges=ranges)
 
 
 def human(issue):
@@ -190,12 +257,14 @@ def main(argv=None):
     parser.add_argument("files", nargs="*", help="UTF-8 transcripts (default: stdin)")
     parser.add_argument("--strict", action="store_true", help="fail on warnings too")
     parser.add_argument("--json", action="store_true", help="print a JSON array")
+    parser.add_argument("--ranges", action="store_true",
+                        help="print JSON with UTF-16 command ranges and machine reasons")
     parser.add_argument("--bindings", action="store_true",
                         help="explain reading and commitment lifetimes and query lines")
     args = parser.parse_args(argv)
     issues = [issue for path in args.files or [None]
-              for issue in check_input(path, bindings=args.bindings)]
-    if args.json:
+              for issue in check_input(path, bindings=args.bindings, ranges=args.ranges)]
+    if args.json or args.ranges:
         output = json.dumps(issues, ensure_ascii=False) + "\n"
     else:
         output = "".join(human(issue) + "\n" for issue in issues)
