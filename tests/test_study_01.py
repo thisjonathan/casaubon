@@ -12,13 +12,40 @@ GUIDE = ROOT / "docs/studies/01-nicaea.md"
 class NicaeaStudyTests(unittest.TestCase):
     def test_passages(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
+        self.assert_passages(GUIDE.read_text(encoding="utf-8"))
+
+    def test_rejects_arius_link_to_nicene_anathema(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")
-        for passage in catalog.search(catalog.load(), case="01"):
-            with self.subTest(passage=passage.id):
-                self.assertIn(passage.id, guide)
-                self.assertIn(passage.excerpt, guide)
-                self.assertIn(passage.gloss, guide)
-                self.assertIn(passage.url, guide)
+        links = dict(re.findall(r"^\*\*\[([\w-]+)\]\(([^)]+)\)", guide, re.MULTILINE))
+        self.assertIn("arius-before", links)
+        self.assertIn("nicaea-before", links)
+        original = f'[arius-before]({links["arius-before"]})'
+        redirected = guide.replace(original, f'[arius-before]({links["nicaea-before"]})', 1)
+        self.assertNotEqual(redirected, guide)
+        with self.assertRaisesRegex(AssertionError, "arius-before"):
+            self.assert_passages(redirected)
+
+    def assert_passages(self, guide):
+        path = ROOT / "sources/catalog.json"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        passages = {p.id: p for p in catalog.search(catalog.load(path), case="01")}
+        blocks = re.findall(
+            r"^\*\*\[([\w-]+)\]\(\.\./\.\./sources/catalog\.json#L(\d+)\) · (.+)\*\*\n"
+            r"(?:\(.*\)\n)?\n> (.+)\n>\n> (.+)$",
+            guide, re.MULTILINE,
+        )
+        self.assertEqual(len(blocks), 5)
+        self.assertCountEqual([block[0] for block in blocks], passages.keys())
+        for key, anchor, locator, excerpt, gloss in blocks:
+            passage = passages[key]
+            line = int(anchor)
+            self.assertTrue(1 <= line <= len(lines), key)
+            self.assertEqual(lines[line - 1].strip(), f'"id": "{key}",', key)
+            self.assertEqual(locator, passage.locator, key)
+            self.assertEqual(excerpt, passage.excerpt, key)
+            self.assertEqual(gloss, passage.gloss, key)
+            self.assertIn(passage.url, guide)
 
     def test_worked_dialogue(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
