@@ -8,8 +8,8 @@ from pathlib import Path
 import re
 import sys
 
-from .registry import CASES
-from .terms import TERM_SORT, SortError, parse_claim, require_canonical
+from .registry import CASES, SOURCES
+from .terms import TERM_SORT, SortError, _display, parse_claim, require_canonical
 from .corpus import SORTS, PREDS, DOCS, RULES, SEVEN
 
 
@@ -76,10 +76,18 @@ def elaborate(text, lexicon):
 def validate():
     if len(TERM_SORT) != sum(map(len, SORTS.values())):
         raise ValueError("A term appears at two sorts.")
-    for d in DOCS.values():
-        for p in d.claims:
-            if typed(p) != p:
-                raise ValueError(p)
+    for key, doc in DOCS.items():
+        for literal, locator in doc.claims.items():
+            try:
+                require_canonical(literal)
+            except SortError as error:
+                path = SOURCES / doc.case / "case.json"
+                # A proxy can pass isinstance without the storage str.__repr__ needs.
+                render = str.__repr__ if issubclass(type(literal), str) else repr
+                rendered = _display(literal, render)
+                raise ValueError(
+                    f"{path} — {key} passage {locator!r} has invalid literal {rendered}: {error}"
+                ) from error
     for r in RULES.values():
         for p in (*r.premises, r.conclusion):
             if typed(p) != p:

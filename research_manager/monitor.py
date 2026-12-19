@@ -16,6 +16,8 @@ from .store import Conflict, parse
 MILESTONES = (
     "run",
     "base_changed",
+    "checkpoint",
+    "planning_round",
     "launched",
     "accepted",
     "inbox",
@@ -111,8 +113,10 @@ def event_info(row):
             detail += " · implementation follow-ups"
         if p.get("browser"):
             detail += " · offline browser"
-    elif kind == "base_changed":
-        detail = f"{p['previous'][:12]} → {p['base'][:12]}"
+    elif kind == "planning_round":
+        detail = f"planner · {len(p['eligible'])} verified tasks available"
+    elif kind in ("base_changed", "checkpoint"):
+        detail = f"{p['previous'][:12]} → {(p.get('base') or p['commit'])[:12]}"
     elif kind == "followup_scope":
         detail = "implementation follow-ups · " + ", ".join(p["paths"])
     elif kind == "launched":
@@ -326,6 +330,7 @@ def snapshot(s, cid):
         "attention": attention,
         "auto_verify": run.get("auto_verify", False),
         "auto_revise": run.get("auto_revise", False),
+        "replan_minutes": run.get("replan_minutes"),
         "automatic_revisions": revisions,
         "pending_verification": list(pending),
         "queue": queue,
@@ -394,6 +399,8 @@ def render(data, color=False, width=100, height=40):
             f"Auto-revise active · corrections requested {total} · limit {policy.REVISION_LIMIT} per task",
             "active",
         )
+    if data.get("replan_minutes"):
+        line(f"Planner active · every {data['replan_minutes']} min after new integrations", "active")
     if left == 0 and (active or data["queue"]):
         line("Call limit reached · no further dispatch", "stopped")
     elif (

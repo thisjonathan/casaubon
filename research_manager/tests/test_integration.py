@@ -240,6 +240,103 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
         self.assertIn("combined", parse(plans[1]["payload"])["checks"])
         self.assertFalse(parse(self.cli("run", "night", "--auto-verify", "--json"))["integrated"])
 
+    def test_periodic_planner_proposes_bounded_verified_work(self):
+        paths = ["tests/test_a.py", "tests/test_b.py"]
+        self.patch["seeds"][0]["paths"] = paths
+        self.patch["limits"] = {"jobs": 1, "calls": 5}
+        self.add(self.patch)
+        question = self.patch["seeds"][0]["question"]
+        proposal = {"parent": "T001", "question": "Second regression?", "accept": ["Cover"],
+                    "why": "An independent control"}
+        result = {"proposals": [
+            dict(proposal, parent="T999"),
+            dict(proposal, question=question.upper()),
+            proposal,
+            dict(proposal, question="Unrelated?"),
+        ]}
+        Path(self.env["FAKE"]).write_text(encode({
+            "result": negative(),
+            "result_by_question": {"Plan improvements from verified work after 2 calls.": result},
+            "by_question": {question: {paths[0]: TEST}, proposal["question"]: {paths[1]: TEST}},
+        }))
+        options = ("--worker", "codex", "--auto-verify", "--rolling-head",
+                   "--implementation-followups", "--replan-minutes", "90", "--json")
+        run = parse(self.cli("run", "demo", *options))
+        self.assertEqual(run["calls"], 5)
+        self.assertEqual(run["by_purpose"], {"work": 2, "critic": 2, "replan": 1})
+        self.assertEqual(list(run["integrated"]), ["T001", "T003"])
+        self.assertEqual(self.show("T003")["base_oid"], run["integrated"]["T001"])
+        self.assertEqual(self.show("T003")["parent"], "T001")
+        self.assertEqual(parse(self.show("T003")["scope"]), paths)
+        self.assertEqual(len(self.show("T003")["attempts"]), 2)
+        self.assertEqual(self.show("T002")["reason"], "planning round added 1 tasks")
+        prompt = parse((self.state/"evidence/3/prompt").read_text().splitlines()[-1])
+        self.assertEqual(prompt["allowed_edits"], [])
+        self.assertEqual(prompt["eligible"]["T001"]["paths"], paths)
+        self.assertEqual(len(self.db("SELECT * FROM suggestions WHERE child IS NULL")), 3)
+        self.assertEqual(parse(self.cli("run", "demo", *options))["calls"], 0)
+
+    def test_periodic_clock_and_review_reservations(self):
+        import os
+
+        from research_manager import replan
+        from research_manager.store import Store
+
+        self.launch(write={"tests/test_a.py": TEST})
+        # Model a previous round that predates this verified integration.
+        self.db("INSERT INTO events(campaign,kind,payload,utc) VALUES('demo','planning_round',?,?)",
+                encode({"started": 100, "eligible": {}}), "2026-01-01T00:00:00+00:00")
+        self.cli("run", "demo", "--auto-verify")
+        old = os.getcwd()
+        self.addCleanup(os.chdir, old)
+        os.chdir(self.repo)
+        s = Store(self.state.parent)
+        self.addCleanup(s.db.close)
+        with s.write():
+            c = s.campaign("demo")
+            self.assertIsNone(replan.schedule(s, c, 5499, 90, 3, False))
+            self.assertIsNone(replan.schedule(s, c, 5500, 90, 2, False))
+            self.assertEqual(replan.schedule(s, c, 5500, 90, 3, False)["role"], "planner")
+            self.assertIsNone(replan.schedule(s, c, 11000, 90, 3, True))
+
+    def test_planning_is_opt_in_and_empty_round_does_not_loop(self):
+        self.add(self.patch)
+        self.cli("run", "demo", "--replan-minutes", "4", code=2)
+        options = ("--worker", "codex", "--auto-verify", "--rolling-head",
+                   "--implementation-followups", "--json")
+        self.cli("run", "demo", *options, "--replan-minutes", "0", code=2)
+        self.assertFalse(self.db("SELECT 1 FROM attempts"))
+        Path(self.env["FAKE"]).write_text(encode({
+            "result": negative(),
+            "by_question": {self.patch["seeds"][0]["question"]: {"tests/test_a.py": TEST}},
+            "result_by_question": {"Plan improvements from verified work after 2 calls.": {"proposals":[]}},
+        }))
+        self.assertEqual(parse(self.cli("run", "demo", *options))["calls"], 2)
+        settings = (*options, "--replan-minutes", "90")
+        self.assertEqual(parse(self.cli("run", "demo", *settings))["calls"], 1)
+        self.assertEqual(parse(self.cli("run", "demo", *settings))["calls"], 0)
+        self.assertEqual(len(self.db("SELECT 1 FROM attempts WHERE purpose='replan'")), 1)
+
+    def test_operator_checkpoint_requires_exact_single_commit_and_preserves_budget(self):
+        self.add(self.patch)
+        self.cli("pause", "demo", "--wait")
+        self.cli("run", "demo", "--max-calls", "2")
+        before = self.db("SELECT started,deadline,limits,calls_reserved FROM campaigns")
+        self.git("commit", "-qm", "operator work", "--allow-empty")
+        oid = self.git("rev-parse", "HEAD")
+        self.cli("resume", "demo", "--checkpoint", oid[:12], code=3)
+        self.cli("resume", "demo", "--checkpoint", self.head, code=3)
+        self.cli("run", "demo", "--auto-verify", code=3)
+        self.cli("resume", "demo", "--checkpoint", oid)
+        self.assertEqual(before, self.db("SELECT started,deadline,limits,calls_reserved FROM campaigns"))
+        self.cli("run", "demo", "--auto-verify", "--rolling-head")
+        self.assertEqual(self.show()["base_oid"], oid)
+        self.assertFalse(self.db("SELECT 1 FROM events WHERE kind='integrated'"))
+        self.cli("pause", "demo", "--wait")
+        for _ in range(2):
+            self.git("commit", "-qm", "unrelated", "--allow-empty")
+        self.cli("resume", "demo", "--checkpoint", self.git("rev-parse", "HEAD"), code=3)
+
     def test_auto_verify_new_work_and_followups(self):
         self.add(self.patch)
         a = self.patch["seeds"][0]

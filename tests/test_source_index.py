@@ -117,7 +117,9 @@ class SourceIndexTests(unittest.TestCase):
     def test_catalog_only_has_no_document_link(self):
         p = replace(catalog.load()[0], document=None, grants=())
         with patch.object(catalog, "load", return_value=[p]):
-            body = sections(self.index.render())["ref-excerpt-" + p.id]
+            blocks = sections(self.index.render())
+            body = blocks["ref-excerpt-" + p.id]
+        self.assertIn(f"[{p.id}](#ref-excerpt-{p.id})", blocks["ref-excerpts"])
         self.assertIn("Catalog only", body)
         self.assertNotIn("#ref-doc-", body)
 

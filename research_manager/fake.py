@@ -53,6 +53,8 @@ def answer(name):
             "unresolved": [],
             "followups": [],
         }
+    if name == "replan":
+        return {"proposals": []}
     if name == "planner":
         return {
             "seeds": [

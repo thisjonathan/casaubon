@@ -298,5 +298,70 @@
       "!changed",
       "!fusion"
     ]
+  },
+  {
+    "id": "john-word-grc",
+    "language": "grc",
+    "work": "Gospel according to John",
+    "edition": "Westcott and Hort 1881, via Bible Hub",
+    "url": "https://biblehub.com/wht/john/1.htm",
+    "locator": "John 1:1, final clause",
+    "excerpt": "καὶ θεὸς ἦν ὁ λόγος",
+    "gloss": "and the Word was God",
+    "reading": "Follow ὁ λόγος into 1:14. Identifying this subject with the formal term word would require a separate reading.",
+    "document": null,
+    "grants": []
+  },
+  {
+    "id": "john-word-la",
+    "language": "la",
+    "work": "Gospel according to John",
+    "edition": "Nova Vulgata, Vatican",
+    "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html",
+    "locator": "John 1:1, final clause",
+    "excerpt": "et Deus erat Verbum",
+    "gloss": "and the Word was God",
+    "reading": "Read Verbum as the subject of erat. The shared English gloss makes that choice visible across the two languages.",
+    "document": null,
+    "grants": []
+  },
+  {
+    "id": "john-flesh-grc",
+    "language": "grc",
+    "work": "Gospel according to John",
+    "edition": "Westcott and Hort 1881, via Bible Hub",
+    "url": "https://biblehub.com/wht/john/1.htm",
+    "locator": "John 1:14, opening clause",
+    "excerpt": "Καὶ ὁ λόγος σὰρξ ἐγένετο",
+    "gloss": "And the Word became flesh",
+    "reading": "Read ὁ λόγος as the same subject as in 1:1 and compare ἐγένετο with ἦν. The clause alone gives no count of natures.",
+    "document": null,
+    "grants": []
+  },
+  {
+    "id": "john-flesh-la",
+    "language": "la",
+    "work": "Gospel according to John",
+    "edition": "Nova Vulgata, Vatican",
+    "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html",
+    "locator": "John 1:14, opening clause",
+    "excerpt": "Et Verbum caro factum est",
+    "gloss": "And the Word became flesh",
+    "reading": "Follow Verbum from erat to factum est. Comparing caro with σὰρξ leaves the interpretation of the union to the reader.",
+    "document": null,
+    "grants": []
+  },
+  {
+    "id": "john-spirit-grc",
+    "language": "grc",
+    "work": "Gospel according to John",
+    "edition": "Westcott and Hort 1881 row, via Bible Hub",
+    "url": "https://biblehub.com/texts/john/15-26.htm",
+    "locator": "John 15:26, description of the Spirit",
+    "excerpt": "τὸ πνεῦμα τῆς ἀληθείας ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται",
+    "gloss": "the Spirit of truth who proceeds from the Father",
+    "reading": "Compare ἐκπορεύεται with Latin procedit. Distinguish procession from the earlier sending clause. Exclusivity and a count of principles would each require further interpretation.",
+    "document": null,
+    "grants": []
   }
 ]

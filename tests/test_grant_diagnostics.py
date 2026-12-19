@@ -1,0 +1,73 @@
+"""Typed grants retain their source even when discovery is bypassed."""
+import unittest
+from unittest.mock import MagicMock, patch
+
+from casaubon import dialogue, registry, terms
+from casaubon.corpus import Rule
+
+
+class GrantDiagnostics(unittest.TestCase):
+    def test_checked_in_grants(self):
+        self.assertEqual(dialogue.DOCS["681"].claims["!opposition"],
+                         "Exposition, natural volitions and action")
+        self.assertIsNone(dialogue.validate())
+
+    def test_injected_grant_errors(self):
+        locator = "§8 · θέλημα"
+        for literal, code in (("!", "syntax"), ("!trial2(term3)", "unknown_predicate"),
+                              ("mind(icon)", "wrong_sort"), ("!FUSION()", "noncanonical")):
+            with self.subTest(literal=literal):
+                doc = registry.Document("Draft", registry.DOCS["681"].url,
+                                        {"union": "§1", literal: locator}, "99-draft")
+                with patch.object(dialogue, "DOCS", {"Trial": doc}):
+                    with self.assertRaises(ValueError) as caught:
+                        dialogue.validate()
+                error = caught.exception
+                for detail in (str(registry.SOURCES / doc.case / "case.json"),
+                               "Trial", locator, repr(literal)):
+                    self.assertIn(detail, str(error))
+                self.assertIsInstance(error.__cause__, terms.SortError)
+                self.assertEqual(error.__cause__.code, code)
+                self.assertIn(str(error.__cause__), str(error))
+
+    def test_grant_rendering_preserves_the_parser_error(self):
+        class Unprintable:
+            def __repr__(self):
+                raise RuntimeError("cannot render")
+
+        class UnprintableString(Unprintable, str):
+            pass
+
+        proxy = MagicMock(spec=str)
+        proxy.lower.return_value = "!"
+        proxy.__repr__ = MagicMock(side_effect=RuntimeError("cannot render"))
+
+        for literal, rendered, code in (
+            (UnprintableString("!"), "'!'", "syntax"),
+            (proxy, "<unprintable>", "syntax"),
+            (Unprintable(), "<unprintable>", "non_string"),
+            ("!", "'!'", "syntax"),
+            (42, "42", "non_string"),
+        ):
+            with self.subTest(kind=type(literal).__name__):
+                doc = registry.Document("Draft", registry.DOCS["681"].url,
+                                        {literal: "§8"}, "99-draft")
+                with patch.object(dialogue, "DOCS", {"Trial": doc}):
+                    with self.assertRaises(Exception) as caught:
+                        dialogue.validate()
+                error = caught.exception
+                self.assertIsInstance(error, ValueError)
+                self.assertIsInstance(error.__cause__, terms.SortError)
+                self.assertIs(error.__cause__, error.__context__)
+                self.assertEqual(error.__cause__.code, code)
+                path = registry.SOURCES / doc.case / "case.json"
+                self.assertEqual(str(error), f"{path} — Trial passage '§8' has invalid "
+                                             f"literal {rendered}: {error.__cause__}")
+
+    def test_rule_errors_keep_their_original_diagnostics(self):
+        rule = Rule(("mind(icon)",), "union", "Trial")
+        with patch.object(dialogue, "RULES", {"trial": rule}):
+            with self.assertRaises(terms.SortError) as caught:
+                dialogue.validate()
+        self.assertEqual(str(caught.exception), "mind argument 1 needs Person, got icon (Image).")
+        self.assertIsNone(caught.exception.__cause__)

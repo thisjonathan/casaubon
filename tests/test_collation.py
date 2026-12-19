@@ -1,0 +1,113 @@
+"""Passage links and lossless, same-language word comparisons."""
+
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import unittest
+from dataclasses import replace
+from unittest.mock import patch
+
+from casaubon import catalog
+from casaubon.registry import ROOT
+from tests.test_sources import invoke
+
+
+class CollationTests(unittest.TestCase):
+    def setUp(self):
+        self.assertIsNotNone(importlib.util.find_spec("casaubon.collation"),
+                             "missing offline collation report")
+        from casaubon import collation
+        self.collate = collation.collate
+
+    def test_cli_preserves_greek_with_ascii_stdout(self):
+        ids = ["arius-before", "nicaea-before"]
+        report = self.collate(ids)
+        command = [sys.executable, "-B", "-m", "casaubon.collation"]
+        env = dict(os.environ, PYTHONIOENCODING="ascii")
+        for flags in ([], ["--json"]):
+            with self.subTest(flags=flags):
+                result = subprocess.run(command + ids + flags, cwd=ROOT, env=env,
+                                        capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                output = result.stdout.decode("utf-8")
+                for passage in report["passages"]:
+                    self.assertIn(passage["excerpt"], output)
+                if flags:
+                    self.assertEqual(json.loads(output), report)
+
+        invalid = subprocess.run(command + ["arius-before", "missing"], cwd=ROOT,
+                                 env=env, capture_output=True)
+        self.assertEqual(invalid.returncode, 2)
+        self.assertIn(b"unknown passage", invalid.stderr)
+
+    def test_bilingual_clause_is_one_mapping_without_word_pairs(self):
+        ids = ["nicaea-son", "nicaea-latin"]
+        report = self.collate(ids)
+        self.assertEqual(report["alignments"], [])
+        self.assertEqual(report["shared"], {
+            grant: {"325": {"locator": "Profession §1", "ids": ids}}
+            for grant in ("!created(word)", "sameessence(word,father)")
+        })
+        text = invoke("-B", "-m", "casaubon.collation", *ids)
+        self.assertIn("no word alignment or translation", text)
+        self.assertIn("!created(word)", text)
+        for p in catalog.load():
+            if p.id in ids:
+                for value in (p.excerpt, p.gloss, p.reading, p.locator, p.url):
+                    self.assertIn(value, text)
+        self.assertEqual(json.loads(invoke("-B", "-m", "casaubon.collation", *ids, "--json")),
+                         report)
+
+    def test_repeated_phrase_with_insertion(self):
+        # Synthetic punctuation and insertion in a repeated catalog phrase.
+        original = next(p for p in catalog.load() if p.id == "quicumque-spirit")
+        a = replace(original, id="first", excerpt="nec creatus, nec genitus.")
+        b = replace(original, id="second", excerpt="Nec creatus, sed nec genitus!")
+        with patch.object(catalog, "load", return_value=(a, b)):
+            pair, = self.collate([a.id, b.id])["alignments"]
+        rows = pair["rows"]
+        self.assertEqual([r for r in rows if all(r)], [
+            ["nec", "Nec"], ["creatus", "creatus"], ["nec", "nec"], ["genitus", "genitus"]
+        ])
+        self.assertIn([None, "sed"], rows)
+        for i, p in enumerate((a, b)):
+            self.assertEqual("".join(row[i] or "" for row in rows), p.excerpt)
+
+    def test_mixed_selection_preserves_origins_and_excludes_inference(self):
+        report = self.collate(["cyril-cross", "leo-cross", "gregory-passion"])
+        self.assertEqual(list(report["shared"]["crucified(word,human)"]), ["Cyril12", "Leo28"])
+        self.assertEqual(list(report["shared"]["suffered(word,human)"]), ["Cyril12", "Gregory101"])
+        pair, = report["alignments"]
+        self.assertEqual((pair["left"], pair["right"]), ("cyril-cross", "gregory-passion"))
+        self.assertIn(["σαρκὶ", "σαρκί"], pair["rows"])
+        self.assertIn(["σαρκὶ", None], pair["rows"])
+
+    def test_opposite_signs_and_invalid_ids(self):
+        report = self.collate(["arius-before", "nicaea-before"])
+        self.assertEqual(report["shared"], {})
+        pair, = report["alignments"]
+        self.assertEqual([a for a, b in pair["rows"] if a and b], ["πρὶν", "οὐκ", "ἦν"])
+        for ids in (["arius-before"], ["arius-before"] * 2, ["arius-before", "nicaea"]):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                self.collate(ids)
+        error = invoke("-B", "-m", "casaubon.collation", "nicaea-son", "missing", ok=False)
+        self.assertIn("unknown passage", error)
+        self.assertNotIn("Traceback", error)
+
+    def test_unlinked_repetitions_and_table_limit(self):
+        a, b = catalog.load()[:2]
+        a = replace(a, document=None, grants=(), excerpt="πρὸ " * 249)
+        b = replace(b, excerpt="πρὸ " * 399)
+        with patch.object(catalog, "load", return_value=(a, b)):
+            report = self.collate([a.id, b.id])
+        self.assertEqual(report["shared"], {})
+        self.assertEqual(report["passages"][0]["locators"], {})
+        pair, = report["alignments"]
+        self.assertEqual(pair["rows"].count(["πρὸ", "πρὸ"]), 249)
+        self.assertEqual(pair["rows"].count([None, "πρὸ"]), 150)
+        longer = replace(b, excerpt=b.excerpt + "πρὸ")
+        with patch.object(catalog, "load", return_value=(a, longer)):
+            with self.assertRaisesRegex(ValueError, "100000"):
+                self.collate([a.id, b.id])

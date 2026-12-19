@@ -1,0 +1,97 @@
+# Preview catalog additions offline
+
+From the repository root, run `python3.12 -B -m casaubon.staging draft.json`.
+The checker uses the standard library on Python 3.10 or later. It reads a
+separate UTF-8 JSON file and prints a proposed merge. It never writes to
+the draft, registry or catalog.
+
+## Try a mixed batch
+
+This example copies [the local catalog](../../sources/catalog.json) entry
+`leo-cross` twice into a temporary draft. Both submissions are hypothetical.
+They add no historical witnesses.
+
+```sh
+python3.12 -B - <<'PY'
+import json
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from casaubon.registry import SOURCES
+from casaubon.staging import preview
+
+rows = json.loads((SOURCES / "catalog.json").read_text(encoding="utf-8"))
+leo = next(row for row in rows if row["id"] == "leo-cross")
+draft = [dict(leo, id="trial-text", document=None, grants=[]),
+         dict(leo, id="trial-inference", grants=["suffered(word,human)"])]
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "draft.json"
+    path.write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
+    assert preview(path)["additions"] == ["trial-text"]
+    result = subprocess.run([sys.executable, "-B", "-m", "casaubon.staging", str(path)])
+    assert result.returncode == 1
+PY
+```
+
+The Python function `preview(path)` returns the same report as a dictionary.
+With the checked-in 24 entries, `current` is 24 and `projected` is 25.
+Only `trial-text` appears in `additions`. Record 2 has a direct grant
+mismatch at `grants[0]`. Replace its grant with `crucified(word,human)`
+and rerun to see both entries accepted and 26 projected.
+
+## Prepare and review a draft
+
+Use a nonempty array of objects with exactly the [catalog fields](../../casaubon/catalog.py).
+Omit the extra `case` field from search results. Supply a fresh ID starting
+with a lowercase ASCII letter, using lowercase letters, digits and single
+hyphens between groups. Include language (`grc` or `la`), work, edition,
+HTTPS URL, edition locator, NFC excerpt, gloss, reading, document and grants.
+Keep transcription, English gloss and editorial reading separate.
+
+Use `"document": null, "grants": []` for unlinked text. A registered
+document permits any subset of its direct grants, including none. Preserve
+argument sorts, canonical spelling and sign. A leading `!` marks a signed
+denial. It supplies no constructive proof that the opposite is underivable.
+
+* Read `records` in input order. Each has a one-based `record`, an `id`
+  (null if missing, repeated as a key or non-string) and an `errors` list.
+  Each error gives a field and message. Array indexes start at zero, dots
+  indicate nesting and `$` denotes a whole row.
+* A field can have several errors. For example, a decomposed copy of
+  `nicaea-son` with a trailing newline reports both `invalid excerpt` and
+  `expected NFC excerpt`. The checker leaves the text unchanged. When a
+  typed formula has noncanonical spelling, the checker also tests the
+  suggested spelling for repetition and direct membership. Ill-typed
+  formulas need repair before that membership check is possible.
+* Exit 0 means all rows passed. Exit 1 means at least one row failed.
+  Every occurrence of a duplicate key is inspected. An existing ID blocks
+  insertion even for an identical row. All rows sharing a proposed ID
+  are excluded, even when one already has other errors. Distinct IDs
+  may share a document, excerpt or grant.
+* JSON numbers cannot fill text fields. For example, `"locator": 123`
+  reports `invalid locator` on that record. Even an unquoted integer
+  with 4,301 digits leaves later records available for review. The checker
+  keeps the value numeric and leaves Python's integer conversion limit unchanged.
+* Exit 2 with an `error` means the file could not be read or decoded as a
+  batch. Examples include an empty array, malformed JSON and bare `NaN`
+  or infinity tokens. The API raises `OSError` or `ValueError`. The checker
+  assumes a valid local catalog and registry, reads the file into memory
+  and cannot recover later records after a syntax error.
+
+## Why the second row fails
+
+[The local transcription](../../sources/catalog.json) for `Leo28`,
+[Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+reads “Et rursum Filius Dei crucifixus dicitur ac sepultus”.
+The [local mapping](../../sources/04-ephesus/case.json) grants
+`crucified(word,human)`. Run `python3.12 -B -m casaubon source Leo28 'suffered(word,human)'`
+to see the inference by `cross`. The [case guide](../../sources/04-ephesus/README.md)
+considers taking suffering as a separate assertion, which would change
+the proof trace. Reading the wording as a report alone could leave the
+question OPEN in this fragment. Staging uses the registered mapping.
+
+No external edition was consulted. The preview checks locator presence
+and link structure. It cannot verify wording, translation, locator accuracy
+or interpretation. It neither changes dialogue grants nor generates proofs.
+[Agda checks emitted contexts](../../agda/README.md).

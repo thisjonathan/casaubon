@@ -8,7 +8,17 @@ import time
 import uuid
 
 from . import adapter as codex
-from . import approvals, browser, evidence, integrate, policy, process, protocol, verify
+from . import (
+    approvals,
+    browser,
+    evidence,
+    integrate,
+    policy,
+    process,
+    protocol,
+    replan,
+    verify,
+)
 from .store import Conflict, encode, git, lock, parse, sha, utc
 from .supervisor import author, discard_scratch
 
@@ -73,7 +83,8 @@ def roll_base(s, c, t):
     if s.rows("SELECT 1 FROM attempts WHERE task=? LIMIT 1", tid):
         return t
     landed = s.rows(
-        "SELECT task,payload FROM events WHERE campaign=? AND kind='integrated' ORDER BY seq DESC",
+        """SELECT task,payload FROM events WHERE campaign=? AND kind IN ('integrated','checkpoint')
+           ORDER BY seq DESC""",
         c["id"],
     )
     if not landed:
@@ -120,7 +131,10 @@ def roll_base(s, c, t):
     return s.task(tid)
 
 
-def claim(s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False):
+def claim(
+    s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False,
+    replan_minutes=None,
+):
     with s.write():
         c = s.campaign(cid)
         limits = parse(c["limits"])
@@ -138,27 +152,32 @@ def claim(s, cid, now, *, rolling_head=False, implementation_followups=False, al
             cid,
             now,
         )
-        if not tasks:
-            return
-        t = tasks[0]
-        purpose = (
-            "critic"
-            if t["state"] == "awaiting_critic"
-            else ("planner" if t["role"] == "planner" else "work")
-        )
-        if purpose != "critic" and remaining <= len(
-            s.rows(
-                "SELECT 1 FROM tasks WHERE campaign=? AND state IN ('awaiting_critic','running')", cid
-            )
-        ):
-            return
+        if tasks and tasks[0]["state"] == "awaiting_critic":
+            t, purpose = tasks[0], "critic"
+        else:
+            reviews = s.one(
+                """SELECT count(*) n FROM tasks WHERE campaign=? AND role!='planner'
+                   AND state IN ('awaiting_critic','running')""", cid
+            )["n"]
+            if remaining <= reviews:
+                return
+            planned = replan.schedule(s, c, now, replan_minutes, remaining - reviews, not tasks and not n)
+            if planned:
+                t, purpose = planned, "replan"
+            elif tasks:
+                t = tasks[0]
+                purpose = "planner" if t["role"] == "planner" else "work"
+            else:
+                return
         if rolling_head and purpose != "critic":
             try:
                 t = roll_base(s, c, t)
             except Conflict as exc:
                 pause(s, cid, f"cannot confirm rolling HEAD: {exc}")
-                return
+                t = None
             if t is None:
+                if purpose == "replan":
+                    s.transition(planned["id"], "cancelled", "rolling head unavailable")
                 return
         tid = t["id"]
         ordinal = (
@@ -222,7 +241,7 @@ def imported(s, a, r):
         s.sql("INSERT INTO artifacts VALUES(?,?,?,?,?)", aid, name, name, length, digest)
     if reason:
         retries = parse(c["limits"])["retries"]
-        retry = a["ordinal"] <= retries and a["purpose"] != "planner"
+        retry = a["ordinal"] <= retries and a["purpose"] not in ("planner", "replan")
         if reason == "schema":
             retry &= a["ordinal"] == 1
         if reason == "cancelled":
@@ -251,7 +270,9 @@ def imported(s, a, r):
         t = s.task(tid)
     verify.save(s, aid, r.get("checks", {}))
     s.transition(tid, "checking", aid=aid)
-    if a["purpose"] == "planner":
+    if a["purpose"] == "replan":
+        replan.admit(s, c, a, r["result"])
+    elif a["purpose"] == "planner":
         s.sql("SAVEPOINT proposals")
         try:
             items = r["result"]["seeds"]
@@ -414,6 +435,26 @@ def pause(s, cid, reason):
     s.event(cid, "paused" if reason else "resumed", reason=reason)
 
 
+def resume_checkpoint(s, cid, oid):
+    """Trust one explicitly named operator commit without modifying any task or budget."""
+    with lock(s.state / "scheduler.lock"), lock(s.state / "decision.lock"), s.write():
+        c = s.campaign(cid)
+        if c["status"] != "paused" or c["stop_reason"] != "operator pause" or active(s):
+            raise Conflict("checkpoint requires an operator pause and no active jobs")
+        previous = integrate.campaign_tip(s, c)
+        if not c["started"] or c["policy"] != "patch" or c["deadline"] <= time.time():
+            raise Conflict("checkpoint requires a started, unexpired patch campaign")
+        if oid != s.head or integrate.target(s, {"branch": c["branch"]}) != oid:
+            raise Conflict("checkpoint requires the full current commit ID on the campaign branch")
+        if git(s.root, "show", "-s", "--format=%P", oid) != previous:
+            raise Conflict("checkpoint must be a single commit on the last campaign tip")
+        if git(s.root, "status", "--porcelain") or git(s.root, "ls-tree", oid, "--", ".codex", ".agents"):
+            raise Conflict("checkpoint needs a clean checkout without project agent configuration")
+        s.event(cid, "checkpoint", previous=previous, commit=oid, branch=c["branch"])
+        pause(s, cid, None)
+        return cid
+
+
 def control(s, op, key, reason=None):
     with lock(s.state / "decision.lock"), s.write():
         if op in ("pause", "resume"):
@@ -428,7 +469,7 @@ def control(s, op, key, reason=None):
             last = s.one("SELECT * FROM attempts WHERE task=? ORDER BY id DESC LIMIT 1", key)
             if (
                 last["ordinal"] > parse(s.campaign(cid)["limits"])["retries"]
-                or last["purpose"] == "planner"
+                or last["purpose"] in ("planner", "replan")
             ):
                 raise Conflict("retries exhausted")
             s.transition(key, "awaiting_critic" if last["purpose"] == "critic" else "ready", reason)
@@ -443,6 +484,12 @@ def control(s, op, key, reason=None):
 
 def configure(s, cid, args, now, fast=None):
     original = s.campaign(cid)
+    interval = getattr(args, "replan_minutes", None)
+    if interval is not None:
+        policy.require(interval > 0 and args.rolling_head and args.implementation_followups
+                       and args.auto_verify,
+                       "--replan-minutes needs positive minutes, --rolling-head, "
+                       "--implementation-followups and --auto-verify")
     if getattr(args, "implementation_followups", False):
         policy.require(
             original["policy"] == "patch", "--implementation-followups requires a patch campaign"
@@ -510,6 +557,7 @@ def configure(s, cid, args, now, fast=None):
             "run",
             limits=limits,
             deadline=end,
+            replan_minutes=interval,
             rolling_head=getattr(args, "rolling_head", False),
             implementation_followups=getattr(args, "implementation_followups", False),
             browser=browser_info,
@@ -583,6 +631,7 @@ def run(s, args):
                     rolling_head=args.rolling_head,
                     implementation_followups=args.implementation_followups,
                     allow_browser=getattr(args, "browser", False),
+                    replan_minutes=getattr(args, "replan_minutes", None),
                 )
                 if job:
                     aid, nonce = job

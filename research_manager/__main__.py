@@ -233,6 +233,10 @@ def parser():
             cmd.add_argument("--check", action="store_true", help="Test browser availability only")
         if op == "run":
             cmd.add_argument(
+                "--replan-minutes", type=int,
+                help="Periodically spend one existing call to plan scoped work after verified integrations",
+            )
+            cmd.add_argument(
                 "--auto-revise",
                 action="store_true",
                 help="Return refuted or challenged patches to the author for correction and fresh "
@@ -273,6 +277,11 @@ def parser():
                 help="Shorten the deadline (e.g. +2h) and size the automatic budget on first run",
             )
             cmd.add_argument("--script", type=Path)
+        if op == "resume":
+            cmd.add_argument(
+                "--checkpoint", metavar="FULL_COMMIT_ID",
+                help="Trust one explicitly reviewed local commit on top of a paused campaign",
+            )
         if op == "retry":
             cmd.add_argument("--reason", required=True)
         if op == "pause":
@@ -358,7 +367,10 @@ def execute(s, a):
         data = run_summary.build(s, a.id, stop)
         return data if a.json else run_summary.render(data, monitor.use_color(a.no_color))
     if a.op in ("pause", "resume", "cancel", "retry"):
-        cid = runner.control(s, a.op, a.id, getattr(a, "reason", None))
+        if a.op == "resume" and a.checkpoint:
+            cid = runner.resume_checkpoint(s, a.id, a.checkpoint)
+        else:
+            cid = runner.control(s, a.op, a.id, getattr(a, "reason", None))
         if a.op == "pause":
             if not a.wait:
                 return f"Paused {cid}. Active jobs can finish. Wait for runner exit before verification."

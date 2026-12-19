@@ -159,15 +159,76 @@ def concordance(passages, word=None):
     ]
 
 
+def _phrase_spans(text):
+    # U+02BC counts as a letter. Substitute a separator of equal length
+    # for scanning only, so all slices still refer to the original text.
+    return _word_spans(text.replace("ʼ", "’"))
+
+
+def _positions(words, terms, gap, prefix=()):
+    """Yield increasing token positions in order, sharing one gap budget."""
+    if len(prefix) == len(terms):
+        yield prefix
+        return
+    start = prefix[-1] + 1 if prefix else 0
+    stop = len(words) - (len(terms) - len(prefix)) + 1
+    if prefix:
+        stop = min(stop, start + gap + 1)
+    for i in range(start, stop):
+        if words[i] == terms[len(prefix)]:
+            remaining = gap - (i - start) if prefix else gap
+            yield from _positions(words, terms, remaining, prefix + (i,))
+
+
+def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100):
+    """Find ordered whole words with half-open offsets in original excerpts."""
+    for name, value, low, high in (
+        ("gap", gap, 0, 8), ("context", context, 0, 50), ("limit", limit, 1, 1000)
+    ):
+        if type(value) is not int or not low <= value <= high:
+            raise ValueError(f"--{name} expects an integer from {low} to {high}")
+    terms = [fold(phrase[a:b]) for a, b in _phrase_spans(phrase)]
+    if not 1 <= len(terms) <= 8:
+        raise ValueError("--phrase expects 1 to 8 words")
+
+    hits = []
+    for passage in passages:
+        text = passage.excerpt
+        spans = list(_phrase_spans(text))
+        words = [fold(text[a:b]) for a, b in spans]
+        for positions in _positions(words, terms, gap):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            first, last = positions[0], positions[-1]
+            start, end = spans[first][0], spans[last][1]
+            left = spans[max(0, first - context)][0]
+            right = spans[min(len(spans) - 1, last + context)][1]
+            tokens = []
+            for i in positions:
+                a, b = spans[i]
+                tokens.append({"start": a, "end": b, "form": text[a:b]})
+            hits.append({
+                "id": passage.id, "start": start, "end": end, "form": text[start:end],
+                "tokens": tokens, "context_start": left, "context_end": right,
+                "context": text[left:right],
+            })
+    return {"hits": hits, "truncated": False}
+
+
 def configure(parser):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("query", nargs="?", help="accent-insensitive substring")
     mode.add_argument("--word", help="find a whole word in excerpts only")
+    mode.add_argument("--phrase", help="find 1–8 ordered whole words in excerpts")
     mode.add_argument("--frequencies", action="store_true", help="index excerpt words by frequency")
-    parser.add_argument("--language", choices=("grc", "la"))
+    parser.add_argument("--gap", type=int, help="total skipped words in --phrase (0–8, default 0)")
+    parser.add_argument("--context", type=int, help="words per side of --phrase (0–50, default 3)")
+    parser.add_argument("--limit", type=int, help="maximum --phrase hits (1–1000, default 100)")
+    # Keep the formerly unique abbreviations when adding phrase options.
+    parser.add_argument("--language", "--l", choices=("grc", "la"))
     parser.add_argument("--document", metavar="KEY")
-    parser.add_argument("--case", help="case number or slug")
-    parser.add_argument("--grant", help="exact direct signed formula")
+    parser.add_argument("--case", "--c", help="case number or slug")
+    parser.add_argument("--grant", "--g", help="exact direct signed formula")
     parser.add_argument("--json", action="store_true", help="emit structured results")
 
 
@@ -189,6 +250,10 @@ def format_passage(p):
 
 
 def show(args):
+    options = {k: v for k, v in vars(args).items()
+               if k in ("gap", "context", "limit") and v is not None}
+    if options and args.phrase is None:
+        raise ValueError("--gap, --context and --limit require --phrase")
     matches = list(
         search(
             load(),
@@ -199,6 +264,19 @@ def show(args):
             grant=args.grant,
         )
     )
+    if args.phrase is not None:
+        result = phrase_windows(matches, args.phrase, **options)
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif not result["hits"]:
+            print("No matching phrases.")
+        else:
+            for hit in result["hits"]:
+                print(f"{hit['id']}[{hit['start']}:{hit['end']}] {hit['form']}")
+                print(f"  {hit['context']}")
+            if result["truncated"]:
+                print("Results truncated.")
+        return
     if args.word is not None or args.frequencies:
         rows = concordance(matches, args.word)
         if args.json:

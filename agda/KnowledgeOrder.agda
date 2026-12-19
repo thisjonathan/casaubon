@@ -68,9 +68,255 @@ private
   classify unsettled (noP , _) p = noP p
   classify both _ _ = tt
 
--- Transport is a hypothesis. We do not construct it from grant inclusion.
 Transport : (Grant → Set) → (Grant → Set) → Set
 Transport Γ Δ = ∀ {s} → Derive Γ s → Derive Δ s
+
+-- Pointwise inclusion acts on local and book grants. Rebuild each
+-- inference with the same rule and the transported premise proofs.
+Inclusion : (Grant → Set) → (Grant → Set) → Set
+Inclusion Γ Δ = ∀ {g} → Γ g → Δ g
+
+module _ {Γ Δ : Grant → Set} (lift : Inclusion Γ Δ) where
+  transport : Transport Γ Δ
+  transport (given g) = given (lift g)
+  transport (from-325-1 g) = from-325-1 (lift g)
+  transport (from-325-2 g) = from-325-2 (lift g)
+  transport (from-325-3 g) = from-325-3 (lift g)
+  transport (from-325-4 g) = from-325-4 (lift g)
+  transport (from-325-5 g) = from-325-5 (lift g)
+  transport (from-Arius-1 g) = from-Arius-1 (lift g)
+  transport (from-Arius-2 g) = from-Arius-2 (lift g)
+  transport (from-Arius-3 g) = from-Arius-3 (lift g)
+  transport (from-362-1 g) = from-362-1 (lift g)
+  transport (from-362-2 g) = from-362-2 (lift g)
+  transport (from-362-3 g) = from-362-3 (lift g)
+  transport (from-Tert25-1 g) = from-Tert25-1 (lift g)
+  transport (from-381-1 g) = from-381-1 (lift g)
+  transport (from-381-2 g) = from-381-2 (lift g)
+  transport (from-381-3 g) = from-381-3 (lift g)
+  transport (from-381-4 g) = from-381-4 (lift g)
+  transport (from-381-5 g) = from-381-5 (lift g)
+  transport (from-381-6 g) = from-381-6 (lift g)
+  transport (from-381-7 g) = from-381-7 (lift g)
+  transport (from-382-1 g) = from-382-1 (lift g)
+  transport (from-382-2 g) = from-382-2 (lift g)
+  transport (from-382-3 g) = from-382-3 (lift g)
+  transport (from-382-4 g) = from-382-4 (lift g)
+  transport (from-382-5 g) = from-382-5 (lift g)
+  transport (from-382-6 g) = from-382-6 (lift g)
+  transport (from-431-1 g) = from-431-1 (lift g)
+  transport (from-431-2 g) = from-431-2 (lift g)
+  transport (from-431-3 g) = from-431-3 (lift g)
+  transport (from-431-4 g) = from-431-4 (lift g)
+  transport (from-431-5 g) = from-431-5 (lift g)
+  transport (from-431-6 g) = from-431-6 (lift g)
+  transport (from-431-7 g) = from-431-7 (lift g)
+  transport (from-431-8 g) = from-431-8 (lift g)
+  transport (from-431-9 g) = from-431-9 (lift g)
+  transport (from-Nestorius-1 g) = from-Nestorius-1 (lift g)
+  transport (from-Nestorius-2 g) = from-Nestorius-2 (lift g)
+  transport (from-Nestorius-3 g) = from-Nestorius-3 (lift g)
+  transport (from-Nestorius-4 g) = from-Nestorius-4 (lift g)
+  transport (from-1994-1 g) = from-1994-1 (lift g)
+  transport (from-1994-2 g) = from-1994-2 (lift g)
+  transport (from-1994-3 g) = from-1994-3 (lift g)
+  transport (from-1994-4 g) = from-1994-4 (lift g)
+  transport (from-1994-5 g) = from-1994-5 (lift g)
+  transport (from-1994-6 g) = from-1994-6 (lift g)
+  transport (from-Cyril12-1 g) = from-Cyril12-1 (lift g)
+  transport (from-Cyril12-2 g) = from-Cyril12-2 (lift g)
+  transport (from-Leo28-1 g) = from-Leo28-1 (lift g)
+  transport (from-451-1 g) = from-451-1 (lift g)
+  transport (from-451-2 g) = from-451-2 (lift g)
+  transport (from-451-3 g) = from-451-3 (lift g)
+  transport (from-451-4 g) = from-451-4 (lift g)
+  transport (from-451-5 g) = from-451-5 (lift g)
+  transport (from-451-6 g) = from-451-6 (lift g)
+  transport (from-451-7 g) = from-451-7 (lift g)
+  transport (from-451-8 g) = from-451-8 (lift g)
+  transport (from-451-9 g) = from-451-9 (lift g)
+  transport (from-451-10 g) = from-451-10 (lift g)
+  transport (from-451-11 g) = from-451-11 (lift g)
+  transport (from-451-12 g) = from-451-12 (lift g)
+  transport (from-451-13 g) = from-451-13 (lift g)
+  transport (from-451-14 g) = from-451-14 (lift g)
+  transport (from-Vincent14-1 g) = from-Vincent14-1 (lift g)
+  transport (from-Vincent14-2 g) = from-Vincent14-2 (lift g)
+  transport (from-Vincent14-3 g) = from-Vincent14-3 (lift g)
+  transport (from-553-1 g) = from-553-1 (lift g)
+  transport (from-553-2 g) = from-553-2 (lift g)
+  transport (from-553-3 g) = from-553-3 (lift g)
+  transport (from-553-4 g) = from-553-4 (lift g)
+  transport (from-553-5 g) = from-553-5 (lift g)
+  transport (from-553-6 g) = from-553-6 (lift g)
+  transport (from-553-7 g) = from-553-7 (lift g)
+  transport (from-553-8 g) = from-553-8 (lift g)
+  transport (from-553-9 g) = from-553-9 (lift g)
+  transport (from-553-10 g) = from-553-10 (lift g)
+  transport (from-553-11 g) = from-553-11 (lift g)
+  transport (from-553-12 g) = from-553-12 (lift g)
+  transport (from-553-13 g) = from-553-13 (lift g)
+  transport (from-553-14 g) = from-553-14 (lift g)
+  transport (from-553-15 g) = from-553-15 (lift g)
+  transport (from-681-1 g) = from-681-1 (lift g)
+  transport (from-681-2 g) = from-681-2 (lift g)
+  transport (from-681-3 g) = from-681-3 (lift g)
+  transport (from-681-4 g) = from-681-4 (lift g)
+  transport (from-681-5 g) = from-681-5 (lift g)
+  transport (from-681-6 g) = from-681-6 (lift g)
+  transport (from-681-7 g) = from-681-7 (lift g)
+  transport (from-681-8 g) = from-681-8 (lift g)
+  transport (from-681-9 g) = from-681-9 (lift g)
+  transport (from-681-10 g) = from-681-10 (lift g)
+  transport (from-2014-1 g) = from-2014-1 (lift g)
+  transport (from-2014-2 g) = from-2014-2 (lift g)
+  transport (from-2014-3 g) = from-2014-3 (lift g)
+  transport (from-2014-4 g) = from-2014-4 (lift g)
+  transport (from-2014-5 g) = from-2014-5 (lift g)
+  transport (from-2014-6 g) = from-2014-6 (lift g)
+  transport (from-2014-7 g) = from-2014-7 (lift g)
+  transport (from-2014-8 g) = from-2014-8 (lift g)
+  transport (from-787-1 g) = from-787-1 (lift g)
+  transport (from-787-2 g) = from-787-2 (lift g)
+  transport (from-787-3 g) = from-787-3 (lift g)
+  transport (from-787-4 g) = from-787-4 (lift g)
+  transport (from-1439-1 g) = from-1439-1 (lift g)
+  transport (from-1439-2 g) = from-1439-2 (lift g)
+  transport (from-Gregory101-1 g) = from-Gregory101-1 (lift g)
+  transport (from-Gregory101-2 g) = from-Gregory101-2 (lift g)
+  transport (from-Gregory101-3 g) = from-Gregory101-3 (lift g)
+  transport (from-Gregory101-4 g) = from-Gregory101-4 (lift g)
+  transport (from-Gregory101-5 g) = from-Gregory101-5 (lift g)
+  transport (from-John1526-1 g) = from-John1526-1 (lift g)
+  transport (from-Quicumque-1 g) = from-Quicumque-1 (lift g)
+  transport (from-Quicumque-2 g) = from-Quicumque-2 (lift g)
+  transport (from-Quicumque-3 g) = from-Quicumque-3 (lift g)
+  transport (from-Augustine5-1 g) = from-Augustine5-1 (lift g)
+  transport (from-Augustine5-2 g) = from-Augustine5-2 (lift g)
+
+  transport (rule-healing p q) =
+    rule-healing (transport p) (transport q)
+  transport (rule-birth p q) =
+    rule-birth (transport p) (transport q)
+  transport (rule-passion p q) =
+    rule-passion (transport p) (transport q)
+  transport (rule-cross p) =
+    rule-cross (transport p)
+  transport (rule-united p q r) =
+    rule-united (transport p) (transport q) (transport r)
+  transport (rule-title p q) =
+    rule-title (transport p) (transport q)
+  transport (rule-jointfather p) =
+    rule-jointfather (transport p)
+  transport (rule-jointson p) =
+    rule-jointson (transport p)
+  transport (rule-jointnotsole p) =
+    rule-jointnotsole (transport p)
+  transport (rule-solefather p) =
+    rule-solefather (transport p)
+  transport (rule-solenotson p) =
+    rule-solenotson (transport p)
+  transport (rule-solejoint p) =
+    rule-solejoint (transport p)
+  transport (rule-honour p q) =
+    rule-honour (transport p) (transport q)
+
+  transport (rule-essencesOneExcludesTwo p) =
+    rule-essencesOneExcludesTwo (transport p)
+  transport (rule-essencesOneExcludesThree p) =
+    rule-essencesOneExcludesThree (transport p)
+  transport (rule-essencesTwoExcludesOne p) =
+    rule-essencesTwoExcludesOne (transport p)
+  transport (rule-essencesTwoExcludesThree p) =
+    rule-essencesTwoExcludesThree (transport p)
+  transport (rule-essencesThreeExcludesOne p) =
+    rule-essencesThreeExcludesOne (transport p)
+  transport (rule-essencesThreeExcludesTwo p) =
+    rule-essencesThreeExcludesTwo (transport p)
+  transport (rule-hypostasesOneExcludesTwo p) =
+    rule-hypostasesOneExcludesTwo (transport p)
+  transport (rule-hypostasesOneExcludesThree p) =
+    rule-hypostasesOneExcludesThree (transport p)
+  transport (rule-hypostasesTwoExcludesOne p) =
+    rule-hypostasesTwoExcludesOne (transport p)
+  transport (rule-hypostasesTwoExcludesThree p) =
+    rule-hypostasesTwoExcludesThree (transport p)
+  transport (rule-hypostasesThreeExcludesOne p) =
+    rule-hypostasesThreeExcludesOne (transport p)
+  transport (rule-hypostasesThreeExcludesTwo p) =
+    rule-hypostasesThreeExcludesTwo (transport p)
+  transport (rule-subjectsOneExcludesTwo p) =
+    rule-subjectsOneExcludesTwo (transport p)
+  transport (rule-subjectsOneExcludesThree p) =
+    rule-subjectsOneExcludesThree (transport p)
+  transport (rule-subjectsTwoExcludesOne p) =
+    rule-subjectsTwoExcludesOne (transport p)
+  transport (rule-subjectsTwoExcludesThree p) =
+    rule-subjectsTwoExcludesThree (transport p)
+  transport (rule-subjectsThreeExcludesOne p) =
+    rule-subjectsThreeExcludesOne (transport p)
+  transport (rule-subjectsThreeExcludesTwo p) =
+    rule-subjectsThreeExcludesTwo (transport p)
+  transport (rule-naturesOneExcludesTwo p) =
+    rule-naturesOneExcludesTwo (transport p)
+  transport (rule-naturesOneExcludesThree p) =
+    rule-naturesOneExcludesThree (transport p)
+  transport (rule-naturesTwoExcludesOne p) =
+    rule-naturesTwoExcludesOne (transport p)
+  transport (rule-naturesTwoExcludesThree p) =
+    rule-naturesTwoExcludesThree (transport p)
+  transport (rule-naturesThreeExcludesOne p) =
+    rule-naturesThreeExcludesOne (transport p)
+  transport (rule-naturesThreeExcludesTwo p) =
+    rule-naturesThreeExcludesTwo (transport p)
+  transport (rule-naturalwillsOneExcludesTwo p) =
+    rule-naturalwillsOneExcludesTwo (transport p)
+  transport (rule-naturalwillsOneExcludesThree p) =
+    rule-naturalwillsOneExcludesThree (transport p)
+  transport (rule-naturalwillsTwoExcludesOne p) =
+    rule-naturalwillsTwoExcludesOne (transport p)
+  transport (rule-naturalwillsTwoExcludesThree p) =
+    rule-naturalwillsTwoExcludesThree (transport p)
+  transport (rule-naturalwillsThreeExcludesOne p) =
+    rule-naturalwillsThreeExcludesOne (transport p)
+  transport (rule-naturalwillsThreeExcludesTwo p) =
+    rule-naturalwillsThreeExcludesTwo (transport p)
+  transport (rule-personalwillsOneExcludesTwo p) =
+    rule-personalwillsOneExcludesTwo (transport p)
+  transport (rule-personalwillsOneExcludesThree p) =
+    rule-personalwillsOneExcludesThree (transport p)
+  transport (rule-personalwillsTwoExcludesOne p) =
+    rule-personalwillsTwoExcludesOne (transport p)
+  transport (rule-personalwillsTwoExcludesThree p) =
+    rule-personalwillsTwoExcludesThree (transport p)
+  transport (rule-personalwillsThreeExcludesOne p) =
+    rule-personalwillsThreeExcludesOne (transport p)
+  transport (rule-personalwillsThreeExcludesTwo p) =
+    rule-personalwillsThreeExcludesTwo (transport p)
+  transport (rule-operationsOneExcludesTwo p) =
+    rule-operationsOneExcludesTwo (transport p)
+  transport (rule-operationsOneExcludesThree p) =
+    rule-operationsOneExcludesThree (transport p)
+  transport (rule-operationsTwoExcludesOne p) =
+    rule-operationsTwoExcludesOne (transport p)
+  transport (rule-operationsTwoExcludesThree p) =
+    rule-operationsTwoExcludesThree (transport p)
+  transport (rule-operationsThreeExcludesOne p) =
+    rule-operationsThreeExcludesOne (transport p)
+  transport (rule-operationsThreeExcludesTwo p) =
+    rule-operationsThreeExcludesTwo (transport p)
+  transport (rule-principlesOneExcludesTwo p) =
+    rule-principlesOneExcludesTwo (transport p)
+  transport (rule-principlesOneExcludesThree p) =
+    rule-principlesOneExcludesThree (transport p)
+  transport (rule-principlesTwoExcludesOne p) =
+    rule-principlesTwoExcludesOne (transport p)
+  transport (rule-principlesTwoExcludesThree p) =
+    rule-principlesTwoExcludesThree (transport p)
+  transport (rule-principlesThreeExcludesOne p) =
+    rule-principlesThreeExcludesOne (transport p)
+  transport (rule-principlesThreeExcludesTwo p) =
+    rule-principlesThreeExcludesTwo (transport p)
 
 status-monotone : ∀ {Γ Δ} (s : Signed) (v w : Verdict) →
                   Transport Γ Δ → Status Γ s v → Status Δ s w → v ⊑ w
@@ -82,6 +328,11 @@ status-monotone {Γ} {Δ} s v w move old new =
   preserve : ∀ t x y → Status Γ t x → Status Δ t y → Positive x → Positive y
   preserve t x y before after p =
     classify {Δ} {t} y after (move (witness {Γ} {t} x before p))
+
+status-monotone-inclusion : ∀ {Γ Δ} (s : Signed) (v w : Verdict) →
+                            Inclusion Γ Δ → Status Γ s v → Status Δ s w → v ⊑ w
+status-monotone-inclusion s v w lift =
+  status-monotone s v w (transport lift)
 
 module Example where
   question = affirm (p-suffered t-word t-human)
@@ -97,7 +348,15 @@ module Example where
   before = given yes , λ { (given ()) }
 
   after : Status Extended question both
-  after = given (keep yes) , given objection
+  after = transport keep (given yes) , given objection
 
   supported-to-both : supported ⊑ both
-  supported-to-both = include (λ p → p) (λ ())
+  supported-to-both = status-monotone-inclusion question supported both keep before after
+
+  -- Transport computes through both rules down to the three book leaves.
+  title : ∀ {Γ} → Γ (book d-431) → Derive Γ (affirm (p-theotokos t-mary))
+  title g = rule-title (rule-birth (from-431-1 g) (from-431-3 g)) (from-431-2 g)
+
+  transport-title : ∀ {Γ Δ} (lift : Inclusion Γ Δ) (g : Γ (book d-431)) →
+                    transport {Γ} {Δ} lift (title g) ≡ title (lift {book d-431} g)
+  transport-title lift g = refl

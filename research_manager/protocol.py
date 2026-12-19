@@ -68,6 +68,14 @@ SEED = obj(
 SCHEMAS = {"work": RESULT, "critic": CRITIC, "planner": obj(seeds=array(SEED, 1))}
 
 
+SCHEMAS["replan"] = obj(proposals={
+    "type": "array",
+    "items": obj(parent=TEXT, question=TEXT, accept=array(TEXT, 1), why=TEXT),
+    "minItems": 0,
+    "maxItems": 4,
+})
+
+
 def check(schema, value):
     kind = schema["type"]
     if kind == "object":

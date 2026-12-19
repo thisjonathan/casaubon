@@ -40,6 +40,10 @@ python3 -m casaubon source Leo28 'suffered(word,human)'
 
 ## Search the historical catalog
 
+Read the [complete Greek and Latin texts of John](sources/_texts/README.md)
+offline with `python3 -m casaubon.library 15:26`. Compare the Westcott–Hort
+text and the Clementine Vulgate with the separately attributed catalog excerpts.
+
 Search the [Greek and Latin excerpts](sources/README.md#historical-catalog)
 offline, with or without accents. Follow a passage to the signed premises
 it helps interpret. Compare the last two commands to see how a premise

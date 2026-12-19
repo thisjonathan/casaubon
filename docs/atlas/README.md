@@ -5,7 +5,7 @@ The generator replaces that file.
 
 ```sh
 python3 -B -m casaubon.atlas --output atlas.html
-python3 -B -m unittest tests.test_atlas tests.test_atlas_passages
+python3 -B -m unittest tests.test_atlas tests.test_atlas_passages tests.test_reader_alignment
 ```
 
 Open the HTML file directly with JavaScript enabled. All data, styles and
@@ -59,6 +59,38 @@ or another document’s grant cannot establish a link. Catalog-only entries
 stay out of the atlas. A missing link leaves the grant in force and adds
 no denial. The opening `431` proof has two such leaves, so Tab goes
 straight from its expanded Affirmation to Denial.
+
+## Isolate uncovered leaves
+
+1. Choose `united` and first document `451`. Tab to Affirmation and
+   press Enter. The local conclusion is derived. Two of its three direct
+   grant leaves have transcriptions. Tab past **Show uncovered leaves only**
+   and expand each **Transcriptions (1)** with Space.
+2. Both `!fusion` and `!divided` lead to `chalcedon-natures` in the
+   [catalog](../../sources/catalog.json), Final confession, four adverbs
+   ([edition address](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)).
+   The [local mapping](../../sources/05-chalcedon/case.json) grants the
+   exclusions independently. Reading only the numerical count of natures
+   would leave the rule without those premises. The same formal locator
+   on `union` gives it no excerpt link.
+3. Shift+Tab back to the checkbox and press Space. Only the path from
+   `united` to `union` remains. SUPPORTED stays in force. Press Space
+   again to restore both disclosures. Control names include the side,
+   document and signed target. Each transcription control also identifies
+   its place in the argument.
+
+The fraction counts direct grant occurrences in this sign's selected proof.
+One excerpt can cover several leaves. Conversely, the two witnesses to
+`!created(word)` in `325` cover one leaf. Filtering that denial shows
+“No uncovered leaves”. With zero links, as in the opening `431` affirmation,
+all leaves are already visible on expansion and the checkbox is omitted.
+A sign with no proof has no fraction, even if a blocked rule has some
+available premises. A missing or invalid catalog stops generation.
+
+The filter affects only the current sign and panel. Changing the document
+resets that panel and changing the question resets both. Coverage measures
+editorial links in this snapshot. It says nothing about completeness of
+the historical record or alternative derivations.
 
 ## What counts as evidence
 
