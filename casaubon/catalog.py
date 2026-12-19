@@ -121,13 +121,54 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
             yield p
 
 
+def _word_spans(text):
+    """Scan the original string so normalization cannot shift a reference."""
+    start = None
+    for i, char in enumerate(text):
+        if char.isalpha():
+            if start is None:
+                start = i
+        elif start is not None and not unicodedata.category(char).startswith("M"):
+            yield start, i
+            start = None
+    if start is not None:
+        yield start, len(text)
+
+
+def concordance(passages, word=None):
+    """Group excerpt occurrences by folded spelling, in passage and offset order."""
+    needle = None
+    if word is not None:
+        word = word.strip()
+        if list(_word_spans(word)) != [(0, len(word))]:
+            raise ValueError("--word expects a single word without punctuation")
+        needle = fold(word)
+
+    groups = {}
+    for passage in passages:
+        for start, end in _word_spans(passage.excerpt):
+            form = passage.excerpt[start:end]
+            key = fold(form)
+            if needle is None or key == needle:
+                groups.setdefault(key, []).append(
+                    {"id": passage.id, "start": start, "end": end, "form": form}
+                )
+    return [
+        {"word": key, "count": len(groups[key]), "occurrences": groups[key]}
+        for key in sorted(groups, key=lambda k: (-len(groups[k]), k))
+    ]
+
+
 def configure(parser):
-    parser.add_argument("query", nargs="?", default="", help="accent-insensitive substring")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("query", nargs="?", help="accent-insensitive substring")
+    mode.add_argument("--word", help="find a whole word in excerpts only")
+    mode.add_argument("--frequencies", action="store_true", help="index excerpt words by frequency")
     parser.add_argument("--language", choices=("grc", "la"))
     parser.add_argument("--document", metavar="KEY")
     parser.add_argument("--case", help="case number or slug")
     parser.add_argument("--grant", help="exact direct signed formula")
-    parser.add_argument("--json", action="store_true", help="emit structured passage records")
+    parser.add_argument("--json", action="store_true", help="emit structured results")
 
 
 def format_passage(p):
@@ -151,13 +192,25 @@ def show(args):
     matches = list(
         search(
             load(),
-            args.query,
+            args.query or "",
             language=args.language,
             document=args.document,
             case=args.case,
             grant=args.grant,
         )
     )
+    if args.word is not None or args.frequencies:
+        rows = concordance(matches, args.word)
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+        elif not rows:
+            print("No matching words.")
+        else:
+            for row in rows:
+                print(f"{row['word']}  {row['count']}")
+                for hit in row["occurrences"]:
+                    print(f"  {hit['id']}[{hit['start']}:{hit['end']}] {hit['form']}")
+        return
     if args.json:
         print(
             json.dumps(
