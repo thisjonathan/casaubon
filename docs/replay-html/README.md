@@ -18,6 +18,56 @@ and End for the first and last lines. Tab to a document and press Enter to
 inspect its direct signed grants and passage labels. With scripts disabled,
 scroll through the complete annotated transcript. Disclosures still work.
 
+## Print a range of turns
+
+Choose inclusive physical line numbers starting at 1. Comments and blank
+lines count. Open the file offline and choose Print or Save as PDF.
+
+```sh
+python3.12 -B -m casaubon.replay_html 07 --print-range 10 14 --output wills-excerpt.html
+python3.12 -B -m casaubon.replay_html 05 --print-range 20 20 --output restoration.html
+python3.12 -B -m casaubon.replay_html 11 --print-range 40 40 --output objection.html
+```
+
+In [07](../../sources/07-wills/dialogue.txt), the initial context already
+contains shared 681 and A's natural reading. B picks the personal reading
+at line 10. Look for OPEN at 11, the comment at 12, B's supplementary
+2014 at 13 and SUPPORTED at 14. Tab to **Jump to evidence key** and press
+Enter to check both readings and the grant under 2014 §8. The return link
+goes to the initial context. Both links disappear in print.
+
+In [05](../../sources/05-chalcedon/dialogue.txt), the single printed
+`pop` removes B's hypothetical `fusion` from turn 16. The signed denial
+`!fusion` from 451 remains. The sheet shows the active context at both
+boundaries and changes in between. It omits the saved supposition stack.
+
+In [11](../../sources/11-counterpositions/README.md), depth zero means
+there is no open supposition. Trial claims are still hypothetical.
+Monothelite names a constructed objection, without establishing historical
+attribution. To reproduce line 40 from empty grants and readings, keep
+only [lines 9, 38 and 40](../../sources/11-counterpositions/dialogue.txt).
+
+```text
+Third uses 681
+Monothelite + count(naturalwills,one)
+Third&Monothelite ? count(naturalwills,two)
+```
+
+Expect BOTH. The [681 Exposition](../../sources/07-wills/case.json)
+grants two natural wills directly. The hypothetical one-count premise
+excludes two by rule. Pooling brings both proofs into this question.
+
+The exporter replays the whole case from empty before writing. Invalid
+transcripts and reversed or out-of-bounds ranges fail before opening the
+destination. Omit `--print-range` to keep the interactive viewer.
+The static sheet expands requested rules and judgment proofs for all
+speakers. It omits per-line comparisons of alternative proof origins.
+The key lists each document encountered once, including initial and
+withdrawn documents. Check the final context for active grants. Locators
+refer to editorial mappings, not transcriptions. Earlier turns may appear
+as origins. The sheet cannot be replayed as input and creates no Agda
+certificate. Page breaks depend on the browser and paper size.
+
 ## Inspect one speaker
 
 Open `wills.html#line-11` by appending `#line-11` to the file's address.
