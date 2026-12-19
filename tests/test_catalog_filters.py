@@ -10,6 +10,46 @@ from tests.test_sources import invoke
 
 
 class CatalogFilterTests(unittest.TestCase):
+    def test_expand_iota_phrase_mapping(self):
+        command = ("-B", "-m", "casaubon", "catalog")
+        self.assertIn("--expand-iota", invoke(*command, "--help"))
+        args = ("--phrase", "ὉΜΟΟΎΣΙΟΝ ΤΩ͂Ι ΠΑΤΡῚ", "--with-mapping", "--json")
+        self.assertEqual(json.loads(invoke(*command, *args)), {"hits": [], "truncated": False})
+        result = json.loads(invoke(*command, "--expand-iota", *args))
+        self.assertFalse(result["truncated"])
+        self.assertEqual(len(result["hits"]), 1)
+        hit = result["hits"][0]
+        self.assertEqual((hit["id"], hit["start"], hit["end"], hit["form"]),
+                         ("nicaea-son", 25, 43, "ὁμοούσιον τῷ πατρὶ"))
+        self.assertEqual(hit["mapping"]["document"], "325")
+        self.assertEqual(hit["mapping"]["grants"], {
+            "!created(word)": "Profession §1",
+            "sameessence(word,father)": "Profession §1",
+        })
+
+    def test_expand_iota_substring_word_and_frequencies(self):
+        command = ("-B", "-m", "casaubon", "catalog", "--json")
+        self.assertIn("--expand-iota", invoke(*command, "--help"))
+        expanded = (*command, "--expand-iota")
+        mixed = "γεννηθη ἤτοι ΚΤΙΣΘΗΙ"
+        self.assertEqual(json.loads(invoke(*command, mixed)), [])
+        matches = json.loads(invoke(*expanded, mixed, "--ca", "01", "--e", "Urkunde 1"))
+        self.assertEqual([p["id"] for p in matches], ["arius-before"])
+        self.assertEqual(matches[0]["excerpt"][9:28], "γεννηθῇ ἤτοι κτισθῇ")
+        self.assertEqual(json.loads(invoke(*expanded, mixed, "--document", "325")), [])
+
+        word = ("--word", "ΤΩ͂Ι")
+        self.assertEqual(json.loads(invoke(*command, *word)), [])
+        self.assertEqual(json.loads(invoke(*expanded, *word, "--linked", "--g", "!created(word)")), [
+            {"word": "τω", "count": 1, "occurrences": [
+                {"id": "nicaea-son", "start": 35, "end": 37, "form": "τῷ"}
+            ]}
+        ])
+        self.assertEqual(json.loads(invoke(*expanded, *word, "--unlinked")), [])
+        self.assertEqual(invoke(*expanded, "--frequencies"), invoke(*command, "--frequencies"))
+        self.assertEqual(invoke(*command, "--ca", "01", "--e", "Urkunde 24"),
+                         invoke(*command, "--case", "01", "--edition", "Urkunde 24"))
+
     def test_field_intersection_and_link_partition(self):
         for name in ("edition", "locator", "linked", "passage_id"):
             self.assertIn(name, inspect.signature(catalog.search).parameters)

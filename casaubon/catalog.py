@@ -339,6 +339,8 @@ def configure(parser):
     mode.add_argument("--word", "--w", help="find a whole word in excerpts only")
     mode.add_argument("--phrase", help="find 1–8 ordered whole words in excerpts")
     mode.add_argument("--frequencies", action="store_true", help="index excerpt words by frequency")
+    parser.add_argument("--expand-iota", action="store_true",
+                        help="also match Greek iota subscripts written as a separate iota")
     parser.add_argument("--gap", type=int, help="total skipped words in --phrase (0–8, default 0)")
     parser.add_argument("--context", type=int, help="words per side of --phrase (0–50, default 3)")
     parser.add_argument("--limit", "--li", type=int, help="maximum --phrase hits (1–1000, default 100)")
@@ -349,7 +351,7 @@ def configure(parser):
     parser.add_argument("--document", metavar="KEY")
     parser.add_argument("--case", "--c", help="case number or slug")
     parser.add_argument("--grant", "--g", help="exact direct signed formula")
-    parser.add_argument("--edition", help="substring of the edition label")
+    parser.add_argument("--edition", "--e", help="substring of the edition label")
     parser.add_argument("--locator", help="substring of the passage locator")
     parser.add_argument("--id", dest="passage_id", metavar="ID", help="exact passage ID")
     links = parser.add_mutually_exclusive_group()
@@ -386,6 +388,7 @@ def show(args):
         search(
             load(),
             args.query or "",
+            caseless=args.expand_iota,
             language=args.language,
             document=args.document,
             case=args.case,
@@ -397,7 +400,8 @@ def show(args):
         )
     )
     if args.phrase is not None:
-        result = phrase_windows(matches, args.phrase, with_mapping=args.with_mapping, **options)
+        result = phrase_windows(matches, args.phrase, with_mapping=args.with_mapping,
+                                caseless=args.expand_iota, **options)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif not result["hits"]:
@@ -421,7 +425,7 @@ def show(args):
                 print("Results truncated.")
         return
     if args.word is not None or args.frequencies:
-        rows = concordance(matches, args.word)
+        rows = concordance(matches, args.word, caseless=args.expand_iota)
         if args.json:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
         elif not rows:

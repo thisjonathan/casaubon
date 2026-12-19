@@ -40,6 +40,34 @@ and `"grants": {}`. The Python equivalent is
 `catalog.phrase_windows(catalog.load(), "Deus erat", with_mapping=True)`.
 Omit the option for the original windows alone.
 
+## Find a Greek iota subscript written out
+
+Uppercasing `τῷ` can turn its subscript into a separate iota in `ΤΩ͂Ι`.
+Default lookup ignores the subscript but keeps a written iota. Use
+`--expand-iota` to match either spelling.
+
+```sh
+python3.12 -B -m casaubon catalog --expand-iota --phrase 'ὉΜΟΟΎΣΙΟΝ ΤΩ͂Ι ΠΑΤΡῚ' --with-mapping --json
+python3.12 -B -m casaubon catalog --expand-iota --word 'ΤΩ͂Ι' --document 325
+python3.12 -B -m casaubon catalog --expand-iota 'γεννηθη ἤτοι ΚΤΙΣΘΗΙ'
+```
+
+The phrase returns only `nicaea-son[25:43]`, **ὁμοούσιον τῷ πατρὶ**.
+The two grants belong to the whole profession excerpt. The reading of
+“made” as creation links `!created(word)` to words before the match.
+The word search keeps `τῷ` at `[35:37]` under the usual key `τω`.
+
+For positional substrings, `--edition` and `--locator`, each subscript
+on either side can independently match a written iota or be omitted.
+The last example finds **γεννηθῇ ἤτοι κτισθῇ** in `arius-before` by
+expanding only the second subscript. Interior spaces and punctuation
+still matter. Whole words and phrase tokens instead try the default
+and fully expanded spellings per token. A plain `τω` does not match
+the whole word `τωι`. Distinct default word keys keep separate rows,
+even for one expanded query. Frequency grouping and original offsets
+stay unchanged. The Python equivalent is `caseless=True` on `search`,
+`concordance` or `phrase_windows`.
+
 ## Narrow the passages
 
 Use the edition and passage locator to isolate the quotation under
@@ -106,7 +134,7 @@ python3.12 -B -m casaubon catalog --frequencies --l la
   folding, including final sigma. In both query and excerpt a letter starts
   a token and letters or marks continue it. Punctuation and digits separate
   words. Phrase mode also treats the modifier letter apostrophe `ʼ` as a
-  separator. Elision stays as written. There is no expansion, stemming or
+  separator. Elision stays as written. There is no stemming or
   sentence boundary check. The comma in `nicaea-latin[10:23]` (`factum, unius`)
   consumes no gap. This [Latin profession, clause on the Son](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
   shares key `325` with the Greek profession and adds no independent grant.
