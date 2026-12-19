@@ -10,6 +10,23 @@ GUIDE = ROOT / "docs/studies/07-wills.md"
 
 
 class WillsStudyTests(unittest.TestCase):
+    def test_chalcedon_comparison(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        study = GUIDE.with_name("05-chalcedon.md")
+        self.assertIn(study.name, re.findall(r"\]\(([^)]+)\)", GUIDE.read_text(encoding="utf-8")))
+        self.assertTrue(study.is_file(), study)
+        passage = next(p for p in catalog.load() if p.id == "chalcedon-natures")
+        self.assertIn(passage.excerpt, study.read_text(encoding="utf-8"))
+
+        excerpt = dialogue.close(local=dict.fromkeys(passage.grants, passage.id))
+        wider = dialogue.close((passage.document,))
+        self.assertEqual(dialogue.status(excerpt, "count(subjects,one)"), "open")
+        self.assertEqual(dialogue.status(wider, "count(subjects,one)"), "supported")
+        for reading in (excerpt, wider):
+            self.assertEqual(dialogue.status(reading, "count(natures,two)"), "supported")
+            self.assertEqual(dialogue.status(reading, "count(naturalwills,two)"), "open")
+            self.assertEqual(dialogue.status(reading, "count(personalwills,one)"), "open")
+
     def test_evidence_and_comparison(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")
