@@ -173,6 +173,37 @@ The `--common` comparison intersects separate closures and returns only
 `begotten(word,father)`. The pooled question temporarily combines grants
 and finds both signs of prior absence. Neither reader alone gives that answer.
 
+### Hypothetical trial of κτισθῇ
+
+In [arius-before](../../sources/catalog.json#L18) (§4, opening clause),
+κτισθῇ (“created”) appears among the alternatives after “before.”
+The editorial mapping isolates “begotten” and grants `priorabsence(word)`.
+What changes if Reader also takes κτισθῇ as an independent assertion
+that the Son was created? Keep both documents fixed and give Reader
+that extra premise only between `push` and `pop`.
+
+```plaintext
+Reader uses Arius
+Defender uses 325
+Reader ? created(word)           # OPEN
+Reader&Defender ? created(word)  # OPPOSED
+push
+Reader + created(word)           # OPEN
+Reader ? created(word)           # SUPPORTED
+Reader&Defender ? created(word)  # BOTH
+pop
+Reader&Defender ? created(word)  # OPPOSED
+Reader ? created(word)           # OPEN
+```
+
+The `OPEN` on `+` describes Reader’s position before committing.
+Pooling then brings Reader’s assumption together with the direct denial
+`!created(word)` from `325`, Profession §1. After `pop`, only the denial
+remains in the pool. Reader again has neither sign in the Arius fragment.
+This Python computation tests the consequence of a hypothetical reading.
+It neither establishes that Arius made the assertion nor extends the
+checked-in Agda certificates.
+
 ### What the certificates check
 
 [Sessions.agda](../../agda/Sessions.agda#L8) records the canonical judgments.

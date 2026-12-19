@@ -87,6 +87,34 @@ class NicaeaStudyTests(unittest.TestCase):
         self.assertEqual(session.turn(f"Voice ? {claim}"), [f"OPEN  {claim}"])
         self.assertEqual(session.samples[-1][:4], ((), (), claim, "open"))
 
+    def test_hypothetical_creation_trial(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        blocks = re.findall(r"^```plaintext\n(.*?)^```$", guide, re.MULTILINE | re.DOTALL)
+        trials = [block for block in blocks if "Reader + created(word)" in block]
+        self.assertEqual(len(trials), 1, "Expected one hypothetical creation trial")
+        moves = list(dialogue.iter_history(trials[0].splitlines()))
+        claim = "created(word)"
+        reader, pool = ("Arius",), ("Arius", "325")
+        self.assertEqual([move.op for move in moves], [
+            "uses", "uses", "?", "?", "push", "+", "?", "?", "pop", "?", "?",
+        ])
+        self.assertEqual(moves[5].actors, ("Reader",))
+        self.assertEqual(moves[5].reply[0], f"BEFORE COMMITMENT  OPEN  {claim}")
+        expected = [
+            (reader, (), claim, "open"),
+            (pool, (), claim, "opposed"),
+            (reader, (), claim, "open"),
+            (reader, (claim,), claim, "supported"),
+            (pool, (claim,), claim, "both"),
+            (pool, (), claim, "opposed"),
+            (reader, (), claim, "open"),
+        ]
+        self.assertEqual([s[:4] for move in moves for s in move.samples], expected)
+        self.assertEqual([move.text.partition("#")[2].strip() for move in moves if move.samples],
+                         [row[3].upper() for row in expected])
+        self.assertEqual(moves[-1].post_context(("Reader", "Defender")), (pool, {}))
+
     def test_worked_dialogue(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")
