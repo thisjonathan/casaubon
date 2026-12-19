@@ -5,8 +5,26 @@ from itertools import product
 from math import prod
 import re
 from types import MappingProxyType
+from typing import NamedTuple
 
 from .corpus import PREDS, SORTS
+
+
+class Suggestions(NamedTuple):
+    names: tuple[str, ...]
+    truncated: bool
+
+
+def _distance(value, name):
+    """Levenshtein distance, keeping one row per prefix of value."""
+    previous = list(range(len(name) + 1))
+    for i, char in enumerate(value, 1):
+        row = [i]
+        for j, other in enumerate(name, 1):
+            row.append(min(previous[j] + 1, row[-1] + 1,
+                           previous[j - 1] + (char != other)))
+        previous = row
+    return previous[-1]
 
 
 class SortError(ValueError):
@@ -21,6 +39,30 @@ class SortError(ValueError):
         self.expected = expected
         self.actual = actual
         self.value = value
+
+    def suggestions(self, *, limit: int = 3) -> Suggestions:
+        """List close predicate or sort-compatible argument spellings without retrying."""
+        if type(limit) is not int or limit < 0:
+            raise ValueError("limit must be a nonnegative integer.")
+        if not isinstance(self.value, str) or not self.value:
+            return Suggestions((), False)
+        if self.code == "unknown_predicate":
+            candidates = PREDS
+        elif self.code == "unknown_term" and self.position is not None:
+            candidates = {name for name in SORTS.get(self.expected, ())
+                          if TERM_SORT.get(name) == self.expected}
+        else:
+            return Suggestions((), False)
+
+        matches = []
+        for name in candidates:
+            # Bound the distance calculation by vocabulary length even for huge inputs.
+            if abs(len(self.value) - len(name)) <= 2:
+                distance = _distance(self.value, name)
+                if 0 < distance <= 2:
+                    matches.append((distance, name))
+        matches.sort()
+        return Suggestions(tuple(name for _, name in matches[:limit]), len(matches) > limit)
 
 
 def _display(value, render=str):

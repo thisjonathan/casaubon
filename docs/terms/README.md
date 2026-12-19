@@ -49,6 +49,48 @@ root. The [tests](../../tests/test_term_errors.py) enumerate both signs of
 every product of the declared argument domains, including the empty product.
 Invalid inputs in the tests are selected examples.
 
+## Suggest spellings without changing a claim
+
+Catch the first error and ask for hints explicitly. Try these misspellings
+of the [case 07](../../sources/07-wills/dialogue.txt) natural-will question
+from the repository root.
+
+```python
+from casaubon.terms import SortError, parse_claim
+
+for text in ("counnt(naturalwills,one)", "count(naturalwills,onee)"):
+    try:
+        parse_claim(text)
+    except SortError as error:
+        hints = error.suggestions(limit=1)
+        print(error.code, hints.names, hints.truncated)
+# unknown_predicate ('count',) False
+# unknown_term ('one',) False
+
+# Only submit a spelling after reviewing it.
+print(parse_claim("count(naturalwills,one)"))
+```
+
+The original input still fails with the same diagnostic. A hint neither
+chooses a reading nor adds a grant. Predicate hints search all `PREDS`
+before any arity or argument check. For an unknown argument, only registered
+names in the required sort's current `SORTS` selection qualify. Request
+hints before changing that selection. An isolated `Term("onee")` lacks a
+required sort. It gets no hints, as do empty names, non-string inputs,
+known names of the wrong sort and other error codes.
+
+The search compares the offending spelling case-sensitively with each
+eligible name. It skips length differences above two and ranks matches
+by one or two single-character insertions, deletions or substitutions,
+then alphabetically. Swapping adjacent distinct letters costs two edits.
+`limit` defaults to 3 and accepts nonnegative integers excluding booleans.
+It caps the returned tuple of names. `truncated` reports whether more
+matches qualified, even at zero. For example, `usion` ties `fusion` and
+`union`, so a limit of one returns only `fusion` with `truncated=True`.
+
+Run `python3.12 -B -m unittest tests.test_typed_hint` to check the examples
+and boundaries.
+
 ## List typed questions
 
 Run this example from the repository root with Python 3.10 or newer.
