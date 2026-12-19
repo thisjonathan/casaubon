@@ -7,6 +7,7 @@ This backend takes no proofs from the dialogue engine.
 """
 
 from collections import defaultdict
+from collections.abc import Mapping, Set
 import re
 
 from .corpus import SORTS, PREDS, DOCS, RULES
@@ -21,6 +22,51 @@ def _name(value):
 def _comment(value):
     # Descriptions and source locators are data, confined to a line comment.
     return " ".join(str(value).split())
+
+
+def _text(value, field):
+    # isinstance can accept a proxy whose target is a string. Require real
+    # string storage, then bypass overrides such as Enum.__str__.
+    if not issubclass(type(value), str):
+        raise ValueError(f"{field} must be a string")
+    return str.__str__(value)
+
+
+def _items(value, field):
+    if isinstance(value, (str, bytes, bytearray, memoryview)):
+        raise ValueError(f"{field} must be an iterable of items, not text or bytes")
+    try:
+        return iter(value)
+    except TypeError:
+        raise ValueError(f"{field} must be iterable") from None
+
+
+def _grants(values, field):
+    # Normalize before hashing so equal keys always emit the same text.
+    items = _items(values, field)
+    return tuple(sorted({_text(item, f"{field} item {i}")
+                         for i, item in enumerate(items, 1)}))
+
+
+def _sample(row):
+    try:
+        if isinstance(row, (Mapping, Set)):
+            raise ValueError
+        docs, assumptions, query, verdict, note = _items(row, "row")
+    except ValueError:
+        raise ValueError("expected five ordered fields "
+                         "(documents, assumptions, query, verdict, note)") from None
+    key = _grants(docs, "documents"), _grants(assumptions, "assumptions")
+    query = _text(query, "query")
+    verdict = _text(verdict, "verdict")
+    if verdict not in ("supported", "opposed", "open", "both"):
+        raise ValueError(f"invalid verdict {verdict!r}, expected supported, opposed, open or both")
+    note = _text(note, "note")
+    try:
+        note.encode("utf-8")
+    except UnicodeEncodeError:
+        raise ValueError("note must be UTF-8 encodable") from None
+    return key, query, verdict, note
 
 
 def _signed(literal):
@@ -41,6 +87,13 @@ def _signed(literal):
     return f"({'deny' if sign else 'affirm'} {atom})"
 
 
+def _sample_literal(literal, field):
+    try:
+        return _signed(literal)
+    except ValueError as error:
+        raise ValueError(f"{field}: {error}") from error
+
+
 def _sources():
     for key, doc in DOCS.items():
         for n, (literal, locus) in enumerate(doc.claims.items(), 1):
@@ -48,8 +101,8 @@ def _sources():
 
 
 def _header(module):
-    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", module):
-        raise ValueError(f"invalid Agda module name {module!r}")
+    if not re.fullmatch(r"[A-Z][A-Za-z0-9]*", module):
+        raise ValueError(f"invalid Agda module name {module!r}, use a name such as Trial2")
     return ["{-# OPTIONS --safe --without-K #-}", f"module {module} where", ""]
 
 
@@ -121,10 +174,11 @@ class _Scope:
         self.rules = defaultdict(list)
         for key in docs:
             if key not in DOCS:
-                raise ValueError(f"unknown source {key!r}")
+                raise ValueError(f"unknown document {key!r}")
             self.lines.append(f"  read-{_name(key)} : Grants (book d-{key})")
         for n, lit in enumerate(assumptions, 1):
-            self.lines.append(f"  input-{n} : Grants (local {_signed(lit)})")
+            signed = _sample_literal(lit, "assumption")
+            self.lines.append(f"  input-{n} : Grants (local {signed})")
             self.direct[lit] = f"given input-{n}"
         for key, lit, label, _ in _sources():
             self.sources[lit].append(label)
@@ -172,29 +226,35 @@ class _Scope:
         return self.memo[lit]
 
     def answer(self, n, query, verdict, description):
-        _signed(query)
+        signed = _sample_literal(query, "query")
         opposite = query[1:] if query.startswith("!") else "!" + query
         yes, left = self.proof(query)
         no, right = self.proof(opposite)
         result = {(True, False): "supported", (False, True): "opposed",
                   (False, False): "open", (True, True): "both"}[yes, no]
         if result != verdict:
-            raise ValueError(f"sample {n}, {query!r}: expected {verdict!r}, derived {result!r}")
+            raise ValueError(f"{query!r}: expected {verdict!r}, derived {result!r}")
         tag = "unsettled" if verdict == "open" else result
         self.lines += ["", f"-- {_comment(description)}",
-                       f"answer-{n} : Status Grants {_signed(query)} {tag}",
+                       f"answer-{n} : Status Grants {signed} {tag}",
                        f"answer-{n} = {left} , {right}"]
 
 
 def sessions(samples, module="Sessions") -> str:
     """Generate Agda results for (docs, assumptions, literal, verdict, note) rows."""
-    scopes = {}
-    for n, (docs, assumptions, query, verdict, description) in enumerate(samples, 1):
-        key = tuple(sorted(set(docs))), tuple(sorted(set(assumptions)))
-        if key not in scopes:
-            scopes[key] = _Scope(*key)
-        scopes[key].answer(n, query, verdict, description)
+    module = _text(module, "Agda module name")
+    if module.casefold() in ("base", "councils"):
+        raise ValueError(f"Agda module name {module!r} conflicts with Base or Councils")
     out = _header(module)
+    scopes = {}
+    for n, row in enumerate(_items(samples, "samples"), 1):
+        try:
+            key, query, verdict, description = _sample(row)
+            if key not in scopes:
+                scopes[key] = _Scope(*key)
+            scopes[key].answer(n, query, verdict, description)
+        except ValueError as error:
+            raise ValueError(f"sample {n}: {error}") from error
     out += ["-- Generated by certify.py. Each scope lists every grant it permits.",
             "-- Answer numbers follow the input order, even when scopes are shared.",
             "open import Councils"]
