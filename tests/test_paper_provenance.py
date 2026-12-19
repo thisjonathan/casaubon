@@ -1,13 +1,40 @@
 """Trace the provenance study's two crucifixion witnesses to their grants."""
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import re
 import unittest
 
-from casaubon.provenance import compare_proofs, explore, proof_counts
+from casaubon.provenance import compare_proofs, explore, main, proof_counts
 from casaubon.registry import DOCS, ROOT
 
 
 class ProvenanceStudyTests(unittest.TestCase):
+    def test_hypothetical_suffering_stays_local(self):
+        page = ROOT / "docs/provenance/README.md"
+        self.assertTrue(page.is_file())
+        guide = page.read_text(encoding="utf-8").splitlines()
+        question = "suffered(word,human)"
+        self.assertEqual(set(DOCS["Leo28"].claims), {"crucified(word,human)"})
+        for docs, baseline in ((("Leo28",), 1), (("Cyril12", "Leo28", "431"), 4)):
+            with self.subTest(docs=docs):
+                command = f"python3.12 -B -m casaubon.provenance {' '.join(docs)}"
+                self.assertIn(f"{command} '{question}' --local '{question}'", guide)
+                output = StringIO()
+                with redirect_stdout(output):
+                    main([*docs, question, "--local", question, "--json"])
+                trial = json.loads(output.getvalue())
+                original = explore(question, docs)
+                for report, count in ((trial, baseline + 1), (original, baseline)):
+                    self.assertEqual(report["status"], "supported")
+                    self.assertEqual(proof_counts(report), {question: count, "!" + question: 0})
+                steps = trial["graph"][question]
+                direct = [steps[t["choice"]] for t in trial["signs"][question]["proofs"]
+                          if not t["premises"]]
+                local = {"local": "command line"}
+                self.assertIn(local, direct)
+                self.assertEqual([s for s in steps if s != local], original["graph"][question])
+
     def test_cross_witnesses_and_withholding_leos_grant(self):
         page = ROOT / "docs/provenance/README.md"
         catalog = ROOT / "sources/catalog.json"
