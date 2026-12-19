@@ -31,6 +31,47 @@ suffering directly as well would add a route to the same set. Both changes
 would leave the full pool SUPPORTED. See the [competing readings](../../sources/04-ephesus/README.md#god-suffered).
 Only local entries and mappings were consulted. All external links are references.
 
+## Follow direct grants to excerpts
+
+Add `--excerpts` to see catalog IDs and languages under each document step.
+Look up an ID offline to read the transcription, local gloss and editorial reading.
+
+```sh
+python3.12 -B -m casaubon.supports 'suffered(word,human)' \
+  --doc 431 --doc Cyril12 --doc Leo28 --max-checks 8 --excerpts
+python3.12 -B -m casaubon catalog leo-cross
+python3.12 -B -m casaubon catalog cyril-cross
+```
+
+* **Leo28** links `leo-cross` (la) to `crucified(word,human)` alone.
+  Follow the premise of `cross` to reach that excerpt. The rule infers suffering.
+* **Cyril12** links [cyril-cross](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+  (grc), Anathema 12, to both direct grants. The separate inference by
+  `cross` carries no excerpt even though its conclusion also has a direct grant.
+* **431** shows `no linked excerpt` for both `sameperson(child,word)` and
+  `suffered(child,human)`. The mapping still grants both, so `passion` still
+  succeeds. [Coverage](../coverage/README.md) measures explicit catalog links.
+  Document support depends on the grants and rules.
+
+Combine `--excerpts` with `--json` or use the equivalent Python option.
+
+```python
+from casaubon.supports import analyze
+
+q = "suffered(word,human)"
+r = analyze(q, docs=["431", "Cyril12", "Leo28"], max_checks=8, excerpts=True)
+leo = r["supports"][q][2]["graph"]
+assert leo["crucified(word,human)"][0]["excerpts"][0]["id"] == "leo-cross"
+assert "excerpts" not in leo[q][0]
+```
+
+Each document step gains an `excerpts` list in catalog order, matched by
+document key and exact signed grant. Each reference gives `id`, `language`,
+`work` and the catalog `locator`. The step keeps its own document locator and
+URL. An empty list means no link. Rule steps omit the field. The option
+validates the full local catalog once and leaves the subset budget unchanged.
+Omit it for the original report without catalog lookup.
+
 ## Check the reading in a dialogue
 
 In a fresh `python3.12 -B dialogue.py` session with no grants or readings,

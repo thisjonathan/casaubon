@@ -4,23 +4,40 @@ from itertools import combinations
 import json
 import sys
 
+from . import catalog, coverage
 from .dialogue import flip, status, typed
 from .provenance import build_graph
 from .registry import DOCS
 
 
-def _routes(graph, root):
+def _excerpt_index(pool):
+    inventory = coverage.audit({key: DOCS[key] for key in pool}, catalog.load())
+    return {(doc["key"], row["grant"]): row["excerpts"]
+            for doc in inventory["documents"] for row in doc["grants"]}
+
+
+def _routes(graph, root, links=None):
     """Keep every enabled alternative below this sign, sharing premise nodes."""
     needed = {root}
     for claim in reversed(graph):
         if claim in needed:
             for step in graph[claim]:
                 needed.update(step.get("premises", ()))
-    return {claim: graph[claim] for claim in graph if claim in needed}
+    routes = {claim: graph[claim] for claim in graph if claim in needed}
+    if links is not None:
+        for claim, steps in routes.items():
+            routes[claim] = [
+                dict(step, excerpts=links[step["document"], claim]) if "document" in step else step
+                for step in steps
+            ]
+    return routes
 
 
-def analyze(query, *, docs, max_checks):
-    """Return JSON-ready supports. Each subset, including the empty one, costs one check."""
+def analyze(query, *, docs, max_checks, excerpts=False):
+    """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
+
+    Each subset, including the empty one, costs one check.
+    """
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
     query = typed(query)
@@ -32,6 +49,7 @@ def analyze(query, *, docs, max_checks):
             raise ValueError(f"Unknown document {key!r}.")
         keys.add(key)
     pool = sorted(keys)
+    links = _excerpt_index(pool) if excerpts else None
     supports = {query: [], flip(query): []}
     minima = {sign: [] for sign in supports}
     report = dict(query=query, documents=pool, max_checks=max_checks, checked=0,
@@ -49,7 +67,7 @@ def analyze(query, *, docs, max_checks):
                 # one contains a minimum recorded for this same sign.
                 if sign in graph and not any(s <= members for s in minima[sign]):
                     minima[sign].append(members)
-                    rows.append(dict(documents=list(subset), graph=_routes(graph, sign)))
+                    rows.append(dict(documents=list(subset), graph=_routes(graph, sign, links)))
     report["full_status"] = status(graph, query)
     return report
 
@@ -73,6 +91,9 @@ def _display(report):
                     else:
                         origin = f"{step['rule']}({', '.join(step['premises'])}) · {step['reason']}"
                     print(f"    {claim} ← {origin}")
+                    if "excerpts" in step:
+                        refs = ", ".join(f"{p['id']} ({p['language']})" for p in step["excerpts"])
+                        print("      Excerpts:", refs or "no linked excerpt")
 
 
 def main(argv=None):
@@ -82,11 +103,14 @@ def main(argv=None):
     parser.add_argument("--doc", action="append", required=True, help="document key (repeatable)")
     parser.add_argument("--max-checks", type=int, required=True,
                         help="positive subset limit, counting the empty set")
+    parser.add_argument("--excerpts", action="store_true",
+                        help="show catalog references for each direct document grant")
     parser.add_argument("--json", action="store_true", help="print structured proof graphs")
     args = parser.parse_args(argv)
     try:
-        report = analyze(args.query, docs=args.doc, max_checks=args.max_checks)
-    except ValueError as error:
+        report = analyze(args.query, docs=args.doc, max_checks=args.max_checks,
+                         excerpts=args.excerpts)
+    except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))

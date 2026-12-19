@@ -1,6 +1,7 @@
 """Check document supports independently with forward closure and strict subsets."""
 from dataclasses import replace
 from importlib.util import find_spec
+from inspect import signature
 import json
 import unittest
 from unittest.mock import patch
@@ -82,6 +83,54 @@ class SupportTests(unittest.TestCase):
         output = invoke(*args)
         for phrase in ("SUPPORTED", "passion", "Twelve Anathemas, 12", "cross", DOCS["Leo28"].url):
             self.assertIn(phrase, output)
+
+    def test_excerpt_references_on_direct_steps_only(self):
+        self.assertIn("excerpts", signature(self.api.analyze).parameters)
+        docs = ["431", "Cyril12", "Leo28"]
+        baseline = self.exhaustive(HUMAN, docs, 8)
+        report = self.api.analyze(HUMAN, docs=docs, max_checks=8, excerpts=True)
+        args = ("-B", "-m", "casaubon.supports", HUMAN, "--doc", "431", "--doc",
+                "Cyril12", "--doc", "Leo28", "--max-checks", "8")
+        self.assertEqual(json.loads(invoke(*args, "--excerpts", "--json")), report)
+        output = invoke(*args, "--excerpts")
+        self.assertEqual(output.count("no linked excerpt"), 2)
+        self.assertEqual(output.count("leo-cross (la)"), 1)
+        self.assertEqual(output.count("cyril-cross (grc)"), 2)
+        self.assertNotIn("excerpt", invoke(*args))
+
+        crucified = "crucified(word,human)"
+        expected = {
+            ("431", "sameperson(child,word)"): [],
+            ("431", "suffered(child,human)"): [],
+            ("Cyril12", HUMAN): ["cyril-cross"],
+            ("Cyril12", crucified): ["cyril-cross"],
+            ("Leo28", crucified): ["leo-cross"],
+        }
+        for row in report["supports"][HUMAN]:
+            for claim, steps in row["graph"].items():
+                for step in steps:
+                    if "rule" in step:
+                        self.assertNotIn("excerpts", step)
+                    else:
+                        refs = step.pop("excerpts")
+                        self.assertEqual([ref["id"] for ref in refs],
+                                         expected.pop((step["document"], claim)))
+        self.assertFalse(expected)
+        self.assertEqual(report, baseline)
+
+    def test_excerpt_order_and_document_scope_at_cutoff(self):
+        self.assertIn("excerpts", signature(self.api.analyze).parameters)
+        report = self.api.analyze("created(word)", docs=["381", "325"],
+                                  max_checks=3, excerpts=True)
+        self.assertTrue(report["truncated"])
+        self.assertIsNone(report["full_status"])
+        self.assertEqual(report["checked"], 3)
+        denial = "!created(word)"
+        first, second = report["supports"][denial]
+        refs = first["graph"][denial][0]["excerpts"]
+        self.assertEqual([(p["id"], p["language"]) for p in refs],
+                         [("nicaea-son", "grc"), ("nicaea-latin", "la")])
+        self.assertEqual(second["graph"][denial][0]["excerpts"], [])
 
     def test_hypothetical_split_grants(self):
         # Split 431's identity and suffering into separate trial documents.
