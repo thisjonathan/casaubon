@@ -1,7 +1,8 @@
 """Run the corpus, inspect source mappings, or explore graph reductions."""
 import argparse
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from dataclasses import asdict
+from io import StringIO
 import json
 from pathlib import Path
 import sys
@@ -21,8 +22,6 @@ def show_source(code, query, *, as_json=False):
         raise ValueError(f"Unknown document {code!r}. Run python3 -m casaubon list.")
     doc = DOCS[code]
     path = f"sources/{doc.case}/case.json"
-    if not as_json:
-        print(f"{doc.title} [{code}]\n{doc.url}\n{path}")
     proofs = dialogue.close((code,))
     verdict = None
     blocked = []
@@ -48,6 +47,7 @@ def show_source(code, query, *, as_json=False):
             passages=[dict(locator=loc, grants=grants) for loc, grants in passages.items()],
             query=query, verdict=verdict, proofs=[asdict(pr) for pr in selected], blocked=blocked,
         )
+    print(f"{doc.title} [{code}]\n{doc.url}\n{path}")
     if query is not None:
         print("\n" + verdict.upper() + "  " + query)
         for pr in selected:
@@ -108,14 +108,17 @@ def main():
         cases = CASES.values() if args.cases == ["all"] else [get_case(n) for n in args.cases]
         samples = []
         quiet = args.quiet or args.json
-        for case in cases:
-            if not quiet:
-                print(f"\n{case.name} · {case.question}")
-            samples.extend(dialogue.replay(case.path, quiet=quiet).samples)
-        if args.emit:
-            # Keep the emitter's success notice out of the JSON stream.
-            with redirect_stdout(None if args.json else sys.stdout):
+        # Publish replay and notice together only after a successful write.
+        pending = StringIO() if args.emit and not args.json else None
+        with redirect_stdout(pending) if args.emit else nullcontext():
+            for case in cases:
+                if not quiet:
+                    print(f"\n{case.name} · {case.question}")
+                samples.extend(dialogue.replay(case.path, quiet=quiet).samples)
+            if args.emit:
                 dialogue.emit(samples, args.emit)
+        if pending is not None:
+            sys.stdout.write(pending.getvalue())
         if args.json:
             return write_json("run", cases=[case.name for case in cases], samples=[
                 dict(documents=docs, local=local, query=p, verdict=v, provenance=label)
