@@ -1,5 +1,5 @@
 """Check signed completion explanations against exhaustive hypothetical grants."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from inspect import signature
 from io import StringIO
 from itertools import combinations
@@ -18,6 +18,27 @@ IDENTITY = "sameperson(child,word)"
 
 
 class CompletionBlockTests(unittest.TestCase):
+    def test_legacy_block_abbreviations(self):
+        args = ["!healed(intellect)", "--candidate", "requires(intellect)", "--doc", "681"]
+
+        def render(option, *flags):
+            with redirect_stdout(StringIO()) as output, redirect_stderr(StringIO()) as errors:
+                try:
+                    completions.main([*args, option, *flags])
+                except SystemExit as error:
+                    self.fail(f"{option} exited {error.code}: {errors.getvalue()}")
+            return output.getvalue()
+
+        for flags, marker in [((), "!mind(word): OPPOSED"), (("--json",), '"leaf_evidence"')]:
+            blocks = render("--explain-blocks", *flags)
+            self.assertIn("!mind(word)", blocks)
+            self.assertNotIn(marker, blocks)
+            self.assertIn(marker, render("--explain-leaves", *flags))
+            for option in ("--e", "--ex", "--exp", "--expl", "--expla", "--explai",
+                           "--explain", "--explain-"):
+                with self.subTest(option=option, flags=flags):
+                    self.assertEqual(render(option, *flags), blocks)
+
     def test_leaf_evidence_with_and_without_681(self):
         self.assertIn("explain_leaves", signature(completions.analyze).parameters)
         target, candidate = "!healed(intellect)", "requires(intellect)"

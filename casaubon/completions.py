@@ -231,6 +231,10 @@ def main(argv=None):
     parser.add_argument("--explain-blocks", action="store_true",
                         help="show unreachable leaves and blocked rules for each sign "
                              "(up to two extra closures outside the subset limit)")
+    # These abbreviations selected blocks before --explain-leaves shared their prefix.
+    parser.add_argument("--e", "--ex", "--exp", "--expl", "--expla", "--explai",
+                        "--explain", "--explain-", dest="explain_blocks",
+                        action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--explain-leaves", action="store_true",
                         help="include --explain-blocks and show OPEN or OPPOSED with "
                              "any opposite proof for each missing leaf")

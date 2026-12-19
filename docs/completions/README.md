@@ -130,6 +130,11 @@ neither a signed denial nor an Agda proof of non-derivability.
 
 ## Is a missing premise opposed?
 
+For compatibility, every prefix from `--e` through `--explain-` still selects
+`--explain-blocks` in both text and JSON. Try replacing `--explain-leaves`
+below with `--explain` to list the missing premises without their verdicts
+or opposite proofs.
+
 ```sh
 python3.12 -B -m casaubon.completions '!healed(intellect)' \
   --candidate 'requires(intellect)' --doc 681 --explain-leaves
