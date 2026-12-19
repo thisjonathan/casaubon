@@ -1,4 +1,4 @@
-# What depends on one rule?
+# What depends on one rule or a pair of rules?
 
 Start with [leo-cross](../../sources/catalog.json), Leo28, Letter 28 to
 Flavian, V, opening paragraph. The local Latin transcription includes
@@ -68,5 +68,53 @@ The linked editions were not consulted.
 
 Deletion can only remove proofs. Each hypothetical trial scans the enabled
 acyclic graph once in premise order, without expanding proof trees. The
-budget bounds trials only. There are no joint omissions, dialogue moves,
-or new [Agda certificates](../../agda/README.md#what-the-check-establishes).
+budget bounds trials only. Neither API changes dialogue moves or emits
+new [Agda certificates](../../agda/README.md#what-the-check-establishes).
+
+## What survives either omission but disappears under both?
+
+Use `analyze_pairs` to withhold two rules at once. Start with
+[`sources/catalog.json#142`](../../sources/catalog.json#L142) and the
+grants in [`sources/04-ephesus/case.json`](../../sources/04-ephesus/case.json).
+This offline example asks whether either inference can carry the conclusion
+alone. It pools the grants before inference. Comparing the two documents
+independently would instead intersect their separate conclusions.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.sensitivity import analyze, analyze_pairs
+
+q = "suffered(word,human)"
+rules = ["cross", "passion"]
+for docs in [["Leo28", "431"], ["Leo28", "431", "Cyril12"]]:
+    singles = analyze(docs=docs, rules=rules, max_checks=2)
+    assert all(t["changes"][q]["after"] == "supported"
+               for t in singles["trials"].values())
+    report = analyze_pairs(docs=docs, rules=rules, max_checks=1)
+    assert report["checked"] == 1 and not report["truncated"]
+    trial, = report["trials"]
+    change = trial["changes"][q]
+    print(docs, trial["pair"], trial["joint_only"], change["before"], change["after"])
+    print(change["remaining"])
+PY
+```
+
+With Leo28 and 431, either single omission preserves all 15 signed
+conclusions. Withholding both leaves 14. Only `suffered(word,human)`
+changes from SUPPORTED to OPEN. Neither sign follows in this fragment
+under the remaining rules. Adding Cyril12 preserves all 15 even in the
+joint trial. The surviving step points to its direct grant at Twelve
+Anathemas, 12. These hypothetical omissions leave every documentary
+grant in place, including Leo's crucifixion grant. See
+[retractions](../retractions/README.md) for withdrawing grants.
+
+The same selection and budget rules apply, counting **pairs**. With
+`n` distinct labels there are `n * (n - 1) // 2` pairs, none for fewer
+than two labels. Each pair costs one check even if inactive. The ordered
+`trials` list contains the first `checked` pairs in lexical order.
+`truncated` means at least one pair remains unchecked. Each entry adds
+a two-label `pair` and `joint_only` to the usual `lost` and `changes`.
+`joint_only` filters signed losses to those that survive both single
+trials separately. The baseline graph supplies this test without extra
+trials. A rule is individually necessary if every alternative requires it,
+either as the last step or through a premise.

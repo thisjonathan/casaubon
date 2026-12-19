@@ -1,4 +1,7 @@
-"""Measure single-rule omissions in one hypothetical pool of source grants."""
+"""Measure single or paired rule omissions in one hypothetical pool of grants."""
+
+from itertools import combinations, islice
+from math import comb
 
 from .corpus import DOCS, RULES
 from .dialogue import status
@@ -16,7 +19,7 @@ def _selection(values, registry, kind):
     return sorted(keys)
 
 
-def _without(graph, label):
+def _without(graph, omitted):
     # Removing a rule cannot enable any new step. The baseline graph already
     # contains all candidates, with each premise before every use of it.
     surviving = {}
@@ -27,7 +30,7 @@ def _without(graph, label):
         affected = False
         for step in steps:
             premises = step.get("premises", ())
-            if step.get("rule") == label or not all(p in surviving for p in premises):
+            if step.get("rule") in omitted or not all(p in surviving for p in premises):
                 removed.append(step["rule"])
             else:
                 remaining.append(step)
@@ -46,17 +49,57 @@ def _without(graph, label):
     return dict(lost=sorted(graph.keys() - surviving.keys()), changes=changes)
 
 
+def _inputs(docs, rules, max_checks):
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+    documents = _selection(docs, DOCS, "document")
+    labels = _selection(rules, RULES, "rule")
+    return documents, labels, build_graph(documents)
+
+
 def analyze(*, docs, rules, max_checks):
     """Return all signed proof changes for a lexical prefix of selected rules.
 
     Pool the documents once. Each distinct omission costs one check, even
     when inactive. The full baseline is outside the nonnegative trial budget.
     """
-    if type(max_checks) is not int or max_checks < 0:
-        raise ValueError("max_checks must be a nonnegative integer.")
-    documents = _selection(docs, DOCS, "document")
-    labels = _selection(rules, RULES, "rule")
-    baseline = build_graph(documents)
-    trials = {label: _without(baseline, label) for label in labels[:max_checks]}
+    documents, labels, baseline = _inputs(docs, rules, max_checks)
+    trials = {label: _without(baseline, (label,)) for label in labels[:max_checks]}
     return dict(documents=documents, rules=labels, baseline=baseline, trials=trials,
                 max_checks=max_checks, checked=len(trials), truncated=len(trials) < len(labels))
+
+
+def _required_rules(graph):
+    """Find rules common to every proof of each literal, premises first."""
+    required = {}
+    for claim, steps in graph.items():
+        routes = []
+        for step in steps:
+            # Losing any required premise disables this route. A direct
+            # grant needs no rules and survives every omission.
+            needs = set()
+            if "rule" in step:
+                needs.add(step["rule"])
+                for premise in step["premises"]:
+                    needs.update(required[premise])
+            routes.append(needs)
+        required[claim] = set.intersection(*routes)
+    return required
+
+
+def analyze_pairs(*, docs, rules, max_checks):
+    """Withhold up to max_checks distinct unordered pairs in lexical order.
+
+    Each trial lists all signed losses and the joint_only subset that
+    survives either individual omission. No single trials are charged or run.
+    """
+    documents, labels, baseline = _inputs(docs, rules, max_checks)
+    total = comb(len(labels), 2)
+    required = _required_rules(baseline) if total and max_checks else {}
+    trials = []
+    for pair in islice(combinations(labels, 2), min(max_checks, total)):
+        trial = _without(baseline, pair)
+        joint_only = [p for p in trial["lost"] if required[p].isdisjoint(pair)]
+        trials.append(dict(pair=list(pair), joint_only=joint_only, **trial))
+    return dict(documents=documents, rules=labels, baseline=baseline, trials=trials,
+                max_checks=max_checks, checked=len(trials), truncated=len(trials) < total)

@@ -89,3 +89,71 @@ class SensitivityTests(unittest.TestCase):
             self.assertIn(term, text)
         result = self.analyze(docs=["Leo28"], rules=["cross"], max_checks=1)
         self.assertEqual(result["trials"]["cross"]["lost"], [HUMAN])
+
+    def pair_api(self):
+        from casaubon import sensitivity
+        self.assertTrue(callable(getattr(sensitivity, "analyze_pairs", None)))
+        return sensitivity.analyze_pairs
+
+    def test_pair_only_loss_and_direct_grant(self):
+        analyze_pairs = self.pair_api()
+        docs = ["Leo28", "431"]
+        rules = ["cross", "passion"]
+        singles = self.analyze(docs=docs, rules=rules, max_checks=2)
+        for label in rules:
+            self.assertEqual(singles["trials"][label]["changes"][HUMAN]["after"], "supported")
+        report = analyze_pairs(docs=docs, rules=rules, max_checks=1)
+        self.assertEqual(report["baseline"], singles["baseline"])
+        self.assertEqual(json.loads(json.dumps(report)), report)
+        trial, = report["trials"]
+        self.assertEqual(trial["pair"], rules)
+        self.assertEqual(trial["lost"], [HUMAN])
+        self.assertEqual(trial["joint_only"], [HUMAN])
+        change = trial["changes"][HUMAN]
+        self.assertEqual((change["before"], change["after"]), ("supported", "open"))
+        self.assertEqual(change["remaining"], [])
+
+        direct, = analyze_pairs(docs=docs + ["Cyril12"], rules=rules, max_checks=1)["trials"]
+        self.assertEqual(direct["lost"], [])
+        self.assertEqual(direct["joint_only"], [])
+        change = direct["changes"][HUMAN]
+        self.assertEqual(change["after"], "supported")
+        step, = change["remaining"]
+        self.assertEqual((step["document"], step["locator"]), ("Cyril12", "Twelve Anathemas, 12"))
+
+    def test_pair_budget_order_and_validation(self):
+        analyze_pairs = self.pair_api()
+        original = tuple(corpus.RULES.items())
+        pairs = [["birth", "cross"], ["birth", "passion"], ["cross", "passion"]]
+        for limit in range(5):
+            report = analyze_pairs(docs=iter(["431", "431", "Leo28"]),
+                                   rules=iter(["passion", "cross", "birth", "cross"]),
+                                   max_checks=limit)
+            self.assertEqual(report["documents"], ["431", "Leo28"])
+            self.assertEqual(report["rules"], ["birth", "cross", "passion"])
+            self.assertEqual(report["checked"], min(limit, 3))
+            self.assertEqual(report["truncated"], limit < 3)
+            self.assertEqual([t["pair"] for t in report["trials"]], pairs[:limit])
+        first = report["trials"][0]
+        self.assertEqual(first["lost"], [BIRTH, TITLE])
+        self.assertEqual(first["joint_only"], [])
+        for rules in ([], ["cross", "cross"]):
+            empty = analyze_pairs(docs=[], rules=rules, max_checks=0)
+            self.assertFalse(empty["truncated"])
+            self.assertEqual(empty["trials"], [])
+        for limit in (True, -1, 0.5):
+            with self.assertRaises(ValueError):
+                analyze_pairs(docs=[], rules=[], max_checks=limit)
+        for docs, rules in [("431", []), ([], "cross"), (["unknown"], []),
+                            ([], ["birth", "cross", "unknown"]), ([], [None])]:
+            with self.assertRaises(ValueError):
+                analyze_pairs(docs=docs, rules=rules, max_checks=0)
+        self.assertIs(corpus.RULES, dialogue.RULES)
+        self.assertIs(corpus.RULES, certify.RULES)
+        self.assertEqual(tuple(corpus.RULES.items()), original)
+
+    def test_pair_guide(self):
+        text = (ROOT / "docs/sensitivity/README.md").read_text(encoding="utf-8")
+        for term in ("analyze_pairs(", "joint_only", "sources/catalog.json#142",
+                     "sources/04-ephesus/case.json", "Cyril12", "OPEN"):
+            self.assertIn(term, text)
