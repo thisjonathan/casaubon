@@ -55,7 +55,11 @@ def _passage(body, passage, document):
 
     for kind, text in (("gloss", passage.gloss), ("reading", passage.reading)):
         ET.SubElement(paragraph, "note", type=kind, resp="#local.editor").text = text
+    seen_grants = set()
     for grant in passage.grants:
+        if grant in seen_grants:
+            raise ValueError(f"TEI — passage {passage.id!r} has repeated grant {grant!r}")
+        seen_grants.add(grant)
         note = ET.SubElement(paragraph, "note", type="grant", resp="#local.editor")
         ET.SubElement(note, "code").text = grant
         ET.SubElement(note, "seg", type="locator").text = _registry_text(
@@ -63,7 +67,10 @@ def _passage(body, passage, document):
 
 
 def render(passages):
-    """Serialize a nonempty iterable of validated passages in input order, rejecting duplicate IDs."""
+    """Serialize a nonempty iterable of validated passages in input order.
+
+    Reject duplicate passage IDs and repeated grants within a passage.
+    """
     from .registry import DOCS
 
     root = ET.Element("TEI", {"xmlns": _TEI, "xml:lang": "en"})
