@@ -13,7 +13,7 @@ a disputed term and which assumptions are in force. Agda certificates check
 conclusions within that model. The choice of how to represent a passage
 remains open to historical argument.
 
-[All thirteen studies](docs/studies/README.md) · [Source index](sources/README.md) · [Changelog](CHANGELOG.md)
+[All thirteen studies](docs/studies/README.md) · [Source index](sources/README.md) · [Research map](docs/README.md) · [Changelog](CHANGELOG.md)
 
 ## Selected studies
 
