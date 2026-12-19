@@ -1,3 +1,4 @@
+import inspect
 import json
 import subprocess
 import sys
@@ -43,6 +44,28 @@ class ReadingCostCliTests(unittest.TestCase):
             self.assertIn(fragment, limited)
         self.assertIn("Minimum  (empty set)", self.cli("one will", "553", "--cost"))
 
+    def test_all_minima_cli(self):
+        args = ("one will", "2014", "681", "--cost")
+        default = json.loads(self.cli(*args, "--json"))
+        self.assertNotIn("minima", default)
+        self.assertEqual((default["minimum"], default["checked"]), (["2014"], 2))
+        for budget, minima, truncated in [(0, [], True), (2, [["2014"]], True),
+                                          (3, [["2014"], ["681"]], False)]:
+            result = json.loads(self.cli(*args, "--all-minima", "--json",
+                                         "--max-checks", str(budget)))
+            self.assertEqual(result["minima"], minima)
+            self.assertEqual(result["checked"], budget)
+            self.assertEqual(result["truncated"], truncated)
+        partial = self.cli(*args, "--all-minima", "--max-checks", "2")
+        for fragment in ("Minimum size  1", "Minimum  2014", "TRUNCATED", "incomplete"):
+            self.assertIn(fragment, partial)
+        self.assertNotIn("Minimum unknown", partial)
+        tied = json.loads(self.cli("one will", "553", "--cost", "--all-minima",
+                                   "--max-checks", "1", "--json"))
+        self.assertEqual(tied["minima"], [[]])
+        self.assertFalse(tied["truncated"])
+        self.cli("one will", "681", "--all-minima", status=2)
+
     def test_modes_and_errors(self):
         registry = self.cli("--cost", "!one will", "--json", "--max-checks", "0")
         self.assertEqual(json.loads(registry), readings.reading_cost("!one will", max_checks=0))
@@ -57,6 +80,33 @@ class ReadingCostCliTests(unittest.TestCase):
 
 
 class ReadingCostTests(unittest.TestCase):
+    def test_all_minima_in_input_order_and_cutoffs(self):
+        self.assertIn("all_minima", inspect.signature(readings.reading_cost).parameters)
+        for first, second in [("681", "2014"), ("2014", "681")]:
+            keys = [first, second, first]
+            default = readings.reading_cost("one will", keys)
+            self.assertEqual((default["minimum"], default["checked"]), ([first], 2))
+            self.assertNotIn("minima", default)
+            for budget in range(5):
+                with self.subTest(first=first, budget=budget):
+                    result = readings.reading_cost("one will", iter(keys), all_minima=True,
+                                                   max_checks=budget)
+                    self.assertEqual(result["checked"], min(budget, 3))
+                    self.assertEqual(result["truncated"], budget < 3)
+                    self.assertEqual(result["minima"], [[first], [second]][:max(0, budget - 1)])
+                    self.assertEqual(result["minimum"], [first] if budget >= 2 else None)
+                    self.assertEqual((result["lower_bound"], result["upper_bound"]),
+                                     (1, 1) if budget >= 2 else (budget, 2))
+                    self.assertEqual(result["rows"], default["rows"])
+
+    def test_all_minima_when_every_reading_ties(self):
+        self.assertIn("all_minima", inspect.signature(readings.reading_cost).parameters)
+        result = readings.reading_cost("one will", "553", all_minima=True, max_checks=1)
+        self.assertEqual(result["indistinguishable"], [["natural", "personal"]])
+        self.assertEqual((result["minimum"], result["minima"]), ([], [[]]))
+        self.assertEqual(result["checked"], 1)
+        self.assertFalse(result["truncated"])
+
     def test_two_documents_and_exact_budget(self):
         self.assertTrue(hasattr(readings, "reading_cost"))
         keys = ["553", "681", "553"]

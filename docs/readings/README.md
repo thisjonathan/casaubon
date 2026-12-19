@@ -222,11 +222,43 @@ separates the groups, and is `[]` if all readings tie. For a nonempty
 minimum, use `reading_table` as above to inspect the proofs.
 
 The search tries the empty set first, then larger subsets in input order
-within each size. It stops at the first success. With *n* distinct keys
+within each size. By default it stops at the first success. With *n* distinct keys
 there are at most 2ⁿ subsets. `max_checks` defaults to 10,000 and must be
 a nonnegative integer. It limits only subset checks, after the full table
-is built. If the next check exceeds the budget, `truncated` is true and
-`minimum` is `None`. The full vectors and ties remain available.
+is built. If the next required check exceeds the budget, `truncated` is true.
+Until a subset succeeds, `minimum` is `None`. The full vectors and ties remain available.
 `checked` counts attempted subsets. The inclusive `lower_bound` and
-`upper_bound` give the current size and full document count on cutoff
+`upper_bound` give the current size and full document count before success
 (1 and 2 in the limited example). Both equal the minimum size on success.
+
+### Which other sets are equally small?
+
+Use `--all-minima` with `--cost` to finish checking the first size that
+works. The search never checks larger sets once it finds a minimum.
+
+```sh
+python3.12 -B -m casaubon.readings 'one will' 681 2014 --cost --all-minima --max-checks 3 --json
+python3.12 -B -m casaubon.readings 'one will' 681 2014 --cost --all-minima --max-checks 2
+```
+
+```python
+from casaubon.readings import reading_cost
+
+result = reading_cost("one will", ["681", "2014"], all_minima=True, max_checks=3)
+print(result["minimum"], result["minima"])  # ['681'] [['681'], ['2014']]
+print(result["checked"], result["truncated"])  # 3 False
+```
+
+The empty set fails. Each singleton separates natural from personal,
+even though the personal verdict is **OPEN** under 681 and **SUPPORTED**
+under 2014. Reversing the keys reverses the list and changes which set
+appears first in `minimum`. By default only that first set is reported
+after two checks.
+
+With enumeration enabled, two checks give `minima=[["681"]]` and size
+bounds `[1, 1]`. The size is settled, but `truncated=true` means the list
+is incomplete. Zero checks give `minimum=null` and `minima=[]` in JSON.
+When all readings tie, as for “one will” under 553 alone, one check
+completes the search with `minima=[[]]`, the single empty set.
+The same 10,000-check default and exponential 2ⁿ limit apply. The opt-in
+report stores every minimum found within the budget.

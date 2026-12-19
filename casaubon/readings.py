@@ -74,12 +74,14 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
 
 
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
-                 max_checks: int = _DEFAULT_CHECKS) -> dict:
-    """Find the first smallest subset preserving every available verdict distinction.
+                 max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False) -> dict:
+    """Find a smallest subset preserving every available verdict distinction.
 
     reading_cost("one nature", ["553", "681"]) needs both documents.
     Omit documents for the full registry. The budget counts subsets, including
     the empty set. On truncation the full vectors and their ties remain exact.
+    With all_minima=True, collect every success at the first winning size in
+    minima. If truncated, this list can be incomplete even with a known minimum.
     """
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
@@ -98,6 +100,8 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
         "max_checks": max_checks, "checked": 0, "truncated": False, "minimum": None,
         "lower_bound": 0, "upper_bound": len(keys),
     }
+    if all_minima:
+        report["minima"] = []
     for size in range(len(keys) + 1):
         report["lower_bound"] = size
         for indices in combinations(range(len(keys)), size):
@@ -107,9 +111,15 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
             report["checked"] += 1
             # Projection can merge full vectors but can never split a tie.
             if len({tuple(v[i] for i in indices) for v in groups}) == len(groups):
-                report["minimum"] = [keys[i] for i in indices]
-                report["upper_bound"] = size
-                return report
+                subset = [keys[i] for i in indices]
+                if report["minimum"] is None:
+                    report["minimum"] = subset
+                    report["upper_bound"] = size
+                if not all_minima:
+                    return report
+                report["minima"].append(subset)
+        if report["minimum"] is not None:
+            return report
     raise AssertionError("The full set must preserve every distinction.")
 
 
@@ -197,11 +207,16 @@ def _cost_report(result):
     for group in result["indistinguishable"]:
         yield "Tied verdicts  " + ", ".join(group)
     yield f"Subsets checked  {result['checked']} of {result['max_checks']} allowed"
-    if result["truncated"]:
+    if result["minimum"] is None:
         yield (f"TRUNCATED  Minimum unknown, size bounds "
                f"[{result['lower_bound']}, {result['upper_bound']}]")
-    else:
-        yield "Minimum  " + (", ".join(result["minimum"]) or "(empty set)")
+        return
+    if "minima" in result:
+        yield f"Minimum size  {result['lower_bound']}"
+        if result["truncated"]:
+            yield "TRUNCATED  Enumeration incomplete"
+    for subset in result.get("minima", [result["minimum"]]):
+        yield "Minimum  " + (", ".join(subset) or "(empty set)")
 
 
 def main(argv=None):
@@ -219,6 +234,8 @@ def main(argv=None):
                         help="include passages with work and edition for linked direct grants")
     parser.add_argument("--cost", action="store_true",
                         help="find the fewest documents preserving all verdict distinctions")
+    parser.add_argument("--all-minima", action="store_true",
+                        help="with --cost, list every smallest set within the check budget")
     parser.add_argument("--max-checks", type=int, metavar="N",
                         help=f"limit --cost to N subset checks (default {_DEFAULT_CHECKS})")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
@@ -227,10 +244,13 @@ def main(argv=None):
         parser.error("--cost cannot be combined with --reading, --with-passages or --credits")
     if not args.cost and args.max_checks is not None:
         parser.error("--max-checks requires --cost")
+    if not args.cost and args.all_minima:
+        parser.error("--all-minima requires --cost")
     try:
         if args.cost:
             limit = _DEFAULT_CHECKS if args.max_checks is None else args.max_checks
-            result = reading_cost(args.phrase, args.documents or None, max_checks=limit)
+            result = reading_cost(args.phrase, args.documents or None, max_checks=limit,
+                                  all_minima=args.all_minima)
         else:
             result = reading_table(args.phrase, args.documents, reading=args.reading,
                                    with_passages=args.with_passages, credits=args.credits)
