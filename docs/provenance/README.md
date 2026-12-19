@@ -42,6 +42,47 @@ additional direct grant would add a route. Neither change would alter the
 pooled verdict. Rule reasons are editorial explanations. Catalog transcriptions
 and glosses never add grants here.
 
+## Count without expanding trees
+
+Use `capped_proof_counts` to check how many alternatives a pooled context
+offers before choosing a display limit. It accepts the same signed query,
+documents and local origins as `explore`. Give a positive integer `cap`.
+
+```python
+from casaubon.provenance import capped_proof_counts, explore, proof_counts
+
+title = "theotokos(mary)"
+docs = ("431", "1994")
+counts = capped_proof_counts(title, docs, cap=4)
+assert counts[title] == {"count": 4, "truncated": True}
+assert counts["!" + title] == {"count": 0, "truncated": False}
+assert capped_proof_counts(title, docs, cap=5)[title] == {"count": 5, "truncated": False}
+
+# If you already have a report, count exactly across its full graph.
+report = explore(title, docs, limit=1)
+assert proof_counts(report) == {title: 5, "!" + title: 0}
+```
+
+In the [case 04 mapping](../../sources/04-ephesus/case.json), 1994 grants
+the title directly. The other four trees pair two proofs of birth with
+two grants of divinity. The mapping treats the title in 431 as a conclusion.
+Adding it as a hypothetical direct grant would raise the total to six
+without changing support. These counts measure proof trees, so several
+trees can rely on the same passage.
+
+Each sign has its own cap. A true `truncated` flag means **strictly more**
+than the displayed count. The counter builds the full acyclic graph and
+stores one subtotal per reachable literal, keeping at most `cap + 1` to
+detect overflow. It adds alternative steps and multiplies the choices at
+each premise position. Shared premises reuse the subtotal while each
+occurrence chooses its proof independently. The cap bounds stored counts,
+not graph size. Invalid caps raise `ValueError`.
+
+`proof_counts(report)` needs the premises-first graph returned by
+`explore`. It expands no further trees, but its exact integers can grow
+large regardless of the report's display limit. Neither counter emits
+Agda certificates.
+
 ## Compare two proofs of one sign
 
 Run the explorer first and count complete trees from zero under the sign
