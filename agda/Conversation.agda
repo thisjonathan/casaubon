@@ -158,3 +158,45 @@ sharedDenial B = given (new refl)
 
 jointConflict : Status (Pool Γ₅) title both
 jointConflict = preservePool objections pooled , sharedToPool sharedDenial
+
+-- A fresh hypothetical exchange. Only A adopts the book.
+Δ₁ Δ₂ Δ₃ : World
+Δ₁ = Extend Empty A (book d-431)
+Δ₂ = Extend Δ₁ B (local title)
+Δ₃ = Extend Δ₂ B (local (opposite title))
+
+agreement : Script Empty Δ₂
+agreement = adopt A d-431 then commit B title
+
+sharedTitle : Shared Δ₂ title
+sharedTitle A = rule-title (rule-birth (from-431-1 bookA) (from-431-3 bookA))
+                           (from-431-2 bookA)
+  where
+  bookA : Δ₂ A (book d-431)
+  bookA = old (new refl)
+sharedTitle B = given (new refl)
+
+noDenial : (s : Voice) → Derive (Δ₂ s) (opposite title) → ⊥
+noDenial _ (given (old (old ())))
+
+initialSupport : (s : Voice) → Status (Δ₂ s) title supported
+initialSupport s = sharedTitle s , noDenial s
+
+initialPool : Status (Pool Δ₂) title supported
+initialPool = sharedToPool sharedTitle , λ { (given (via s g)) → noDenial s (given g) }
+
+objection : Script Δ₂ Δ₃
+objection = commit B (opposite title)
+
+retainedTitle : Shared Δ₃ title
+retainedTitle = preserveShared objection sharedTitle
+
+stillSupported : Status (Δ₃ A) title supported
+stillSupported = retainedTitle A , λ { (given g) →
+  noDenial A (given (privateToSpeaker (λ ()) g)) }
+
+localConflict : Status (Δ₃ B) title both
+localConflict = retainedTitle B , given (new refl)
+
+pooledConflict : Status (Pool Δ₃) title both
+pooledConflict = sharedToPool retainedTitle , given (via B (new refl))

@@ -65,6 +65,43 @@ by hand. The reply under `Nestorius` grants `christotokos(mary)` and lacks
 the birth premise. In isolation it leaves the title question OPEN in this
 fragment. Only the repository mapping was consulted.
 
+## Two routes to the title
+
+Start a fresh `python3.12 -B dialogue.py` session with no commitments or
+readings. In this hypothetical exchange only A adopts `431`. B first
+affirms the title directly and then objects to it.
+
+```text
+use none
+A uses 431
+B + theotokos(mary)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+B - theotokos(mary)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+| Explicit questions | A | B | Pool | Shared signs of the title |
+| --- | --- | --- | --- | --- |
+| Δ₂ | SUPPORTED | SUPPORTED | SUPPORTED | affirmation only |
+| Δ₃ | SUPPORTED | BOTH | BOTH | affirmation only |
+
+In Δ₂ the voices share a conclusion despite having no grant in common.
+`sharedTitle A` applies `birth` and `title` to the identity, human birth
+and divinity grants from `431`. `sharedTitle B` uses B's local commitment.
+Counting the title itself as a direct grant of `431` would give the same
+verdict but hide the inference this [mapping](../../sources/README.md#where-the-interpretation-enters)
+lets us inspect.
+
+In Δ₃, `retainedTitle` applies `preserveShared` to both proofs.
+B's denial reaches the pool through B alone. `stillSupported` uses
+`privateToSpeaker` to rule out a denial at A. The interpreter also prints
+judgments before commitments and when a clash appears. The table counts
+only the six explicit questions.
+
 ## Limits and checks
 
 A proof of absence can cease to hold as grants grow. The theorem concerns
@@ -73,8 +110,8 @@ Python document replacement can remove grants, and changing readings can
 change the signed question. Neither is generally covered.
 
 Run `python3.12 -B -m unittest tests.test_law_conversation` at the root and
-`agda --no-libraries All.agda` in `agda/`. The test compares signed closures
-at the six queries. Forward closure and backward certificate search share
+`agda --no-libraries All.agda` in `agda/`. The tests compare signed closures
+at six queries per example. Forward closure and backward certificate search share
 the mapped inputs. Agda checks emitted contexts and the hand-written
 proofs. The mapping from transcript to worlds and the correspondence of
 Python closure with derivability remain informal.
