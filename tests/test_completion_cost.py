@@ -1,0 +1,151 @@
+"""Priced hypothetical grants and the CLI's decimal boundary."""
+from contextlib import redirect_stderr, redirect_stdout
+from inspect import signature
+from io import StringIO
+from itertools import combinations
+import json
+import subprocess
+import sys
+import unittest
+
+from casaubon import completions
+from casaubon.dialogue import close
+from casaubon.registry import ROOT
+
+
+TITLE = "theotokos(mary)"
+BIRTH = "born(word,mary,human)"
+CHILD = "born(child,mary,human)"
+IDENTITY = "sameperson(child,word)"
+POOL = [BIRTH, CHILD, IDENTITY]
+
+
+class CompletionCostTests(unittest.TestCase):
+    def setUp(self):
+        self.assertIn("costs", signature(completions.analyze).parameters)
+
+    def test_prices_against_all_subsets(self):
+        docs = ["Nestorius"]
+        sufficient = []
+        for size in range(len(POOL) + 1):
+            for subset in combinations(POOL, size):
+                if TITLE in close(docs, dict.fromkeys(subset, "trial")):
+                    sufficient.append(set(subset))
+        minimal = [s for s in sufficient if not any(t < s for t in sufficient)]
+        plain = completions.analyze(TITLE, POOL, docs=docs)
+        self.assertNotIn("costs", plain)
+        self.assertEqual([s["add"] for s in plain["solutions"]], [[BIRTH], [CHILD, IDENTITY]])
+        for price in (5, 2, 0):
+            report = completions.analyze(TITLE, POOL + [CHILD], docs=docs,
+                                         costs={"born(word, mary,human)": price}, max_checks=7)
+            prices = {BIRTH: price, CHILD: 1, IDENTITY: 1}
+            self.assertEqual(report["costs"], prices)
+            expected = sorted((sum(prices[p] for p in s), len(s), sorted(s)) for s in minimal)
+            self.assertEqual([(s["cost"], len(s["add"]), s["add"]) for s in report["solutions"]],
+                             expected)
+            self.assertEqual(report["best_cost"], min(sum(prices[p] for p in s) for s in sufficient))
+            self.assertTrue(report["optimality_proven"])
+            self.assertEqual(report["checked"], 7)
+            stripped = [{k: v for k, v in s.items() if k != "cost"} for s in report["solutions"]]
+            self.assertEqual(plain["solutions"], sorted(stripped, key=lambda s: len(s["add"])))
+        partial = completions.analyze(TITLE, POOL, docs=docs, costs={BIRTH: 5}, max_checks=2)
+        self.assertEqual(partial["best_cost"], 5)
+        self.assertFalse(partial["optimality_proven"])
+
+    def test_alternative_routes_with_conflict_and_cutoff(self):
+        target = "suffered(word,human)"
+        cross = "crucified(word,human)"
+        child = "suffered(child,human)"
+        for limit, best in ((0, None), (1, 8), (6, 2), (7, 2)):
+            report = completions.analyze(target, [IDENTITY, child, cross], local=["!" + target],
+                                         costs={cross: 8}, max_checks=limit)
+            self.assertEqual(report["baseline"]["status"], "opposed")
+            self.assertEqual(report["checked"], limit)
+            self.assertEqual(report["truncated"], limit < 7)
+            self.assertEqual(report["best_cost"], best)
+            self.assertEqual(report["optimality_proven"], limit == 7)
+            for s in report["solutions"]:
+                self.assertEqual(s["status"], "both")
+                self.assertEqual(s["clashes"], [target])
+                self.assertEqual(set(s["proof"]), {target, "!" + target})
+                self.assertEqual(set(s["without"].values()), {"opposed"})
+
+    def test_equal_cost_denial_routes(self):
+        one, two, three = (f"count(naturalwills,{n})" for n in ("one", "two", "three"))
+        report = completions.analyze("!" + one, [two, three], local=[one],
+                                     costs={two: 0, three: 0}, max_checks=3)
+        self.assertEqual([(s["add"], s["cost"], s["status"]) for s in report["solutions"]],
+                         [([three], 0, "both"), ([two], 0, "both")])
+        self.assertTrue(report["optimality_proven"])
+
+    def test_empty_and_impossible(self):
+        known = completions.analyze(TITLE, POOL, docs=["431"], costs={}, max_checks=0)
+        self.assertEqual(known["solutions"][0]["cost"], 0)
+        self.assertEqual(known["best_cost"], 0)
+        self.assertTrue(known["optimality_proven"])
+        missing = completions.analyze(TITLE, [CHILD], costs={})
+        self.assertFalse(missing["truncated"])
+        self.assertIsNone(missing["best_cost"])
+        self.assertFalse(missing["optimality_proven"])
+
+    def test_invalid_costs_even_when_known(self):
+        for costs in ([1], {BIRTH: -1}, {BIRTH: True}, {BIRTH: 1.5}, {BIRTH: "1"},
+                      {"!" + BIRTH: 2}, {BIRTH: 2, " " + BIRTH: 3}, {"god(divine)": 1}):
+            with self.subTest(costs=costs), self.assertRaises(ValueError):
+                completions.analyze(TITLE, POOL, docs=["431"], costs=costs)
+
+    def test_cli_signed_cost_and_errors(self):
+        denial = "!mind(word)"
+        args = ["!healed(intellect)", "--candidate", denial, "--local", "requires(intellect)",
+                "--cost", denial + "=3"]
+        with redirect_stdout(StringIO()) as output:
+            completions.main(args + ["--json"])
+        self.assertEqual(json.loads(output.getvalue())["best_cost"], 3)
+        with redirect_stdout(StringIO()) as output:
+            completions.main(args + ["--max-checks", "0"])
+        self.assertIn("unproven", output.getvalue())
+        for item in (denial + "=no", denial, denial + "=-2", "mind(word)=1"):
+            with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as raised:
+                completions.main(args[:-1] + [item])
+            self.assertEqual(raised.exception.code, 2)
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            completions.main(args + ["--cost", denial + "=1"])
+
+    def test_cli_decimal_limit_on_total(self):
+        # Set a finite limit only in child interpreters, even if disabled here.
+        digits = 4300
+        total = 10 ** digits
+        report = completions.analyze(TITLE, [CHILD, IDENTITY], docs=["Nestorius"],
+                                     costs={CHILD: total - 1})
+        self.assertEqual(report["best_cost"], total)
+        self.assertTrue(report["optimality_proven"])
+        args = [sys.executable, "-B", "-X", f"int_max_str_digits={digits}",
+                "-m", "casaubon.completions", TITLE, "--doc", "Nestorius",
+                "--candidate", CHILD, "--candidate", IDENTITY, "--cost"]
+
+        def invoke(price, *options):
+            return subprocess.run([*args, CHILD + "=" + price, *options],
+                                  cwd=ROOT, text=True, capture_output=True)
+
+        for mode in ([], ["--json"]):
+            with self.subTest(mode=mode):
+                near = invoke("9" * (digits - 1) + "8", *mode)
+                self.assertEqual(near.returncode, 0, near.stderr)
+                prefix = '"best_cost": ' if mode else "Minimum cost: "
+                self.assertIn(prefix + "9" * digits, near.stdout)
+                over = invoke("9" * digits, *mode)
+                if hasattr(sys, "get_int_max_str_digits"):
+                    # A printable cheaper singleton must not mask the oversized pair.
+                    alternative = invoke("9" * digits, "--candidate", BIRTH, *mode)
+                    for result in (over, alternative):
+                        self.assertEqual(result.returncode, 2)
+                        self.assertEqual(result.stdout, "")
+                        self.assertIn("total cost", result.stderr)
+                        self.assertNotIn("Traceback", result.stderr)
+                    invalid = invoke("9" * (digits + 1), *mode)
+                    self.assertEqual(invalid.returncode, 2)
+                    self.assertEqual(invalid.stdout, "")
+                    self.assertNotIn("Traceback", invalid.stderr)
+                else:  # Early Python 3.10 has no decimal conversion limit.
+                    self.assertEqual(over.returncode, 0)
+                    self.assertIn("1" + "0" * digits, over.stdout)

@@ -79,6 +79,62 @@ solution with `add: []` means the baseline already proves the sign, including
 when both signs hold. An empty `solutions` list establishes absence of a
 solution only when `truncated` is false.
 
+## Which explanation costs least?
+
+For a hypothetical trial, price the Word's human birth at 5 and leave the
+child's birth and personal identity at 1 each. These numbers express your
+preferences for the trial. The source mapping supplies no prices.
+
+```sh
+python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
+  --candidate 'born(word,mary,human)' --candidate 'born(child,mary,human)' \
+  --candidate 'sameperson(child,word)' --cost 'born(word,mary,human)=5'
+```
+
+The baseline stays OPEN. After seven checks the pair ranks first at cost 2.
+The single grant costs 5. Add `--max-checks 2` to see only the single grant.
+Its cost is the best seen so far and optimality is unproven. The search still
+checks smaller sets first so every deletion verdict remains available.
+Costs change only the ranking of the answers.
+
+```python
+from casaubon.completions import analyze
+
+birth = "born(word,mary,human)"
+pair = ["born(child,mary,human)", "sameperson(child,word)"]
+report = analyze("theotokos(mary)", [birth, *pair], docs=["Nestorius"],
+                 costs={birth: 5})
+assert report["optimality_proven"] and report["best_cost"] == 2
+assert [(s["cost"], s["add"]) for s in report["solutions"]] == [(2, pair), (5, [birth])]
+```
+
+Repeat `--cost 'FORMULA=N'` or pass a Python mapping. Each key must name
+a supplied candidate with the same sign. Duplicate assignments after
+normalization are errors. Use nonnegative integers, excluding booleans.
+Unpriced candidates cost 1. The report's `costs` includes all candidates,
+even ineligible ones. Each distinct addition costs its price once, including
+when two rules use it. Documents, initial grants and rule steps are free.
+Omit costs entirely to keep the original report and order.
+
+All inclusion-minimal explanations found remain visible, ordered by total
+cost, then size, then the sorted list of formulas. All entries matching
+`best_cost` tie. Removing redundant grants cannot increase a nonnegative
+total, so a cheapest sufficient set has an equally cheap minimal subset.
+Redundant zero-cost supersets stay omitted. BOTH counts as sufficient.
+
+`best_cost` is null when no solution was found. `optimality_proven` is true
+only for a completed search with a solution, including an already established
+target at cost 0. Every truncated report leaves optimality unconfirmed,
+even if a zero-cost answer appeared, since ties may remain.
+
+The Python API keeps exact integer totals. Both text and JSON commands
+respect the interpreter's active decimal digit limit. If any price or
+reported total exceeds it, the command exits with status 2 and writes a
+diagnostic to stderr before printing any report. For example, at a limit
+of 4,300 digits, a price of 4,300 nines fits but adding 1 requires 4,301
+digits. Use the API for such totals. Serializing them to decimal JSON
+is subject to the same limit.
+
 ## Search and limits
 
 1. Compute [closure](../../casaubon/dialogue.py) on the documents and fixed
