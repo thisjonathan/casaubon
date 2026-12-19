@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+from itertools import combinations
 
 
 def _summary(rows):
@@ -43,6 +44,44 @@ def audit(documents, passages):
     totals = _summary(row for doc in inventory for row in doc["grants"])
     totals.update(documents=len(inventory), excerpts=len(passages), catalog_only=len(catalog_only))
     return dict(totals=totals, documents=inventory, catalog_only=catalog_only)
+
+
+def intersections(documents, passages):
+    """Extend the audit with language and exact bibliography citation overlaps."""
+    report = audit(documents, passages)
+    report["intersections"] = _overlaps(documents, passages, report)
+    return report
+
+
+def _overlaps(documents, passages, report):
+    from . import bibliography
+
+    editions = {}
+    by_id = {}
+    for citation in bibliography.build(documents, passages)["editions"]:
+        key = citation["key"]
+        editions[key] = {k: citation[k] for k in ("work", "language", "edition", "url")}
+        for excerpt in citation["excerpts"]:
+            by_id[excerpt["id"]] = key
+    languages = {p.language: {} for p in passages}
+
+    def section(labels, identify):
+        groups = {key: dict(labels[key], covered=0) for key in sorted(labels)}
+        pairs = defaultdict(list)
+        # Each inventory row already represents one document and signed grant.
+        for doc in report["documents"]:
+            for row in doc["grants"]:
+                members = sorted({identify(ref) for ref in row["excerpts"]})
+                for key in members:
+                    groups[key]["covered"] += 1
+                for pair in combinations(members, 2):
+                    pairs[pair].append(dict(document=doc["key"], grant=row["grant"]))
+        return dict(groups=groups, pairs=[
+            dict(left=a, right=b, grants=grants) for (a, b), grants in sorted(pairs.items())
+        ])
+
+    return dict(languages=section(languages, lambda ref: ref["language"]),
+                editions=section(editions, lambda ref: by_id[ref["id"]]))
 
 
 def _paths(proof, rules=()):
@@ -133,6 +172,18 @@ def format_text(report):
     lines = list(_priorities(report)) if "worklist" in report else []
     lines.extend(["Overall · " + _fraction(totals),
                   "{documents} documents · {excerpts} catalog excerpts".format(**totals)])
+    for axis, section in report.get("intersections", {}).items():
+        lines.append(f"\n{axis.title()} · direct grants covered")
+        for key, group in section["groups"].items():
+            label = f"  {key} · {group['covered']}/{totals['grants']}"
+            if axis == "editions":
+                label += " · {work} ({language}) · {edition} · {url}".format(**group)
+            lines.append(label)
+        lines.append("  Shared direct grants (unlisted pairs share none)")
+        for pair in section["pairs"]:
+            lines.append(f"  {pair['left']} ∩ {pair['right']} · {len(pair['grants'])}")
+            for grant in pair["grants"]:
+                lines.append("    [{document}] {grant}".format(**grant))
     for doc in report["documents"]:
         lines.extend(["", f"[{doc['key']}] {doc['title']} · {doc['case']}",
                       "  " + _fraction(doc["totals"])])
@@ -151,6 +202,8 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="emit the inventory as JSON")
     parser.add_argument("--worklist", action="store_true",
                         help="rank uncovered grants by replay judgments and proof routes")
+    parser.add_argument("--intersections", action="store_true",
+                        help="show direct grant overlaps by language and edition citation")
     args = parser.parse_args(argv)
     try:
         from . import catalog, registry
@@ -160,6 +213,8 @@ def main(argv=None):
             report = worklist(passages, dialogue.examples())
         else:
             report = audit(registry.DOCS, passages)
+        if args.intersections:
+            report["intersections"] = _overlaps(registry.DOCS, passages, report)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     output = json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report)
