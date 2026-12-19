@@ -46,11 +46,33 @@ through rules to document grants. A signed denial differs from a constructive
 proof of nonderivability. The table computes forward closure and emits no new
 [Agda certificates](../../agda/README.md).
 
-For example, on the flesh reading of `!God suffered`, both `Cyril12` and
-`Leo28` give **OPPOSED**. The [local mappings](../../sources/04-ephesus/README.md#god-suffered)
-grant human suffering directly for Cyril and derive it by `cross` for Leo.
-Taking Leo's attribution as a report alone would leave that question open.
-These are local interpretations. The linked editions were not consulted here.
+## Trace a grant to an excerpt
+
+Run these comparisons offline from the repository root.
+
+```sh
+python3 -m casaubon.readings '!God suffered' Cyril12 Leo28 --reading flesh --with-passages
+python3 -m casaubon.readings 'one will' 681 --with-passages
+```
+
+Both documents in the first comparison oppose the denial
+`!suffered(word,human)`. Follow the positive proof under each document key.
+
+| Document and passage | Words in the [catalog](../../sources/catalog.json) | Where the proof uses them |
+| --- | --- | --- |
+| `Cyril12`, Anathema 12, `cyril-cross` | παθόντα σαρκὶ | The direct grant is `suffered(word,human)`. Cyril also grants crucifixion, so another route exists. The table keeps one proof per sign. |
+| `Leo28`, Letter 28, V, opening paragraph, `leo-cross` | crucifixus dicitur | The only grant is `crucified(word,human)`. The rule `cross` derives suffering from it. |
+
+The [local readings](../../sources/04-ephesus/README.md#god-suffered) take
+flesh as the human respect and Leo's “is said” as an attribution. Treating
+it as a report alone would leave the flesh question open for Leo. The excerpt
+mappings do not establish the [inference rule](../../casaubon/corpus.py).
+The command prints edition links without fetching them. The linked editions
+were not consulted here.
+
+In the second comparison, **No linked transcription** means the grant of
+two natural wills still counts against one natural will. The personal
+reading is **OPEN** because neither sign follows in the 681 fragment.
 
 ## Python and JSON
 
@@ -70,6 +92,24 @@ return value. It includes the normalized `phrase`, reading `key`, ordered
 when omitted) and `rows` in registry order. Each cell also contains `proofs`,
 one tree per available sign, question first. A tree has `claim`, `origin`
 and nested `premises`. An open cell has an empty proof list.
+
+```python
+from casaubon.readings import reading_table
+
+table = reading_table("!God suffered", ["Cyril12", "Leo28"],
+                      reading="flesh", with_passages=True)
+flesh = next(row for row in table["rows"] if row["sense"] == "flesh")
+cyril, leo = (cell["proofs"][0] for cell in flesh["cells"])
+print(cyril["passages"][0]["id"])                 # cyril-cross
+print(leo["premises"][0]["passages"][0]["id"])    # leo-cross
+```
+
+With `with_passages=True` or `--with-passages --json`, only direct proof
+leaves gain a `passages` list. It includes every match in catalog order
+for the cell's document and the leaf's exact signed grant. Each entry gives
+`id`, `language`, `locator`, `url`, the original `excerpt`, a local `gloss`
+and the editorial `reading`. An empty list means no linked transcription.
+By default the table skips the catalog and omits this field.
 
 ## Which questions change when the readings change?
 

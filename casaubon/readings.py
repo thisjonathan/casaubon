@@ -4,19 +4,28 @@ from collections.abc import Iterable, Mapping, Sequence
 import json
 import sys
 
-from . import dialogue
+from . import catalog, dialogue
 
 
-def _proof(tree):
-    return {"claim": tree.claim, "origin": tree.origin,
-            "premises": [_proof(child) for child in tree.premises]}
+def _proof(tree, document, passages):
+    node = {"claim": tree.claim, "origin": tree.origin,
+            "premises": [_proof(child, document, passages) for child in tree.premises]}
+    if passages is not None and not tree.premises and tree.claim in dialogue.DOCS[document].claims:
+        node["passages"] = [
+            {"id": p.id, "language": p.language, "locator": p.locator, "url": p.url,
+             "excerpt": p.excerpt, "gloss": p.gloss, "reading": p.reading}
+            for p in catalog.search(passages, document=document, grant=tree.claim)
+        ]
+    return node
 
 
-def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None) -> dict:
+def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
+                  with_passages: bool = False) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
     supplies its own grants, with no local commitments or shared premises.
+    With passages, direct leaves list matching transcriptions in catalog order.
     """
     phrase = " ".join(phrase.lower().split())
     unsigned = phrase.removeprefix("!").strip()
@@ -36,6 +45,7 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         if code not in dialogue.DOCS:
             raise ValueError(f"Unknown document {code!r}. See python3 -m casaubon list.")
 
+    passages = catalog.load() if with_passages else None
     closures = {code: dialogue.close((code,)) for code in keys}
     rows = []
     for sense in senses:
@@ -45,7 +55,8 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
             cells.append({
                 "document": code,
                 "verdict": dialogue.status(known, claim),
-                "proofs": [_proof(known[p]) for p in (claim, dialogue.flip(claim)) if p in known],
+                "proofs": [_proof(known[p], code, passages)
+                           for p in (claim, dialogue.flip(claim)) if p in known],
             })
         rows.append({"sense": sense, "claim": claim, "cells": cells})
     return {
@@ -103,6 +114,14 @@ def reading_delta(questions: Sequence[str], document: str, left: Mapping[str, st
 
 def _lines(proof, indent="    "):
     yield f"{indent}{proof['claim']}  ←  {proof['origin']}"
+    if proof.get("passages") == []:
+        yield f"{indent}  No linked transcription for this grant"
+    for p in proof.get("passages", ()):
+        yield f"{indent}  [{p['id']} · {p['language']}] {p['locator']}"
+        yield f"{indent}    {p['excerpt']}"
+        yield f"{indent}    Gloss · {p['gloss']}"
+        yield f"{indent}    Editorial reading · {p['reading']}"
+        yield f"{indent}    {p['url']}"
     for child in proof["premises"]:
         yield from _lines(child, indent + "  ")
 
@@ -124,10 +143,13 @@ def main(argv=None):
     parser.add_argument("phrase", help="quoted phrase, e.g. 'one will' or '!God suffered'")
     parser.add_argument("documents", metavar="DOCUMENT", nargs="+", help="case-sensitive key")
     parser.add_argument("--reading", metavar="SENSE", help="mark a sense without hiding the others")
+    parser.add_argument("--with-passages", action="store_true",
+                        help="show catalog excerpts and editorial readings for direct grants")
     parser.add_argument("--json", action="store_true", help="print the structured table")
     args = parser.parse_args(argv)
     try:
-        table = reading_table(args.phrase, args.documents, reading=args.reading)
+        table = reading_table(args.phrase, args.documents, reading=args.reading,
+                              with_passages=args.with_passages)
     except ValueError as error:
         parser.error(str(error))
     if args.json:

@@ -1,6 +1,75 @@
+from contextlib import redirect_stdout
+from dataclasses import replace
+import inspect
+import io
+import json
 import unittest
+from unittest.mock import patch
 
-from casaubon import readings
+from casaubon import catalog, dialogue, readings
+
+
+class ReadingPassageTests(unittest.TestCase):
+    def setUp(self):
+        self.assertIn("with_passages", inspect.signature(readings.reading_table).parameters)
+
+    def cli(self, *args):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            readings.main(args)
+        return output.getvalue()
+
+    def test_flesh_links_only_the_grant_used_in_each_proof(self):
+        docs = ["Cyril12", "Leo28"]
+        args = ("!God suffered", *docs, "--reading", "flesh")
+        table = readings.reading_table(args[0], docs, reading="flesh", with_passages=True)
+        self.assertEqual(json.loads(self.cli(*args, "--with-passages", "--json")), table)
+        flesh, divine = table["rows"]
+        self.assertEqual(flesh["claim"], "!suffered(word,human)")
+        self.assertEqual([c["verdict"] for c in flesh["cells"]], ["opposed", "opposed"])
+        cyril, leo = (c["proofs"][0] for c in flesh["cells"])
+        self.assertEqual(cyril["claim"], "suffered(word,human)")
+        self.assertEqual(cyril["premises"], [])
+        self.assertTrue(leo["origin"].startswith("cross ·"))
+        self.assertNotIn("passages", leo)
+        premise, = leo["premises"]
+        self.assertEqual(premise["claim"], "crucified(word,human)")
+        report = self.cli(*args, "--with-passages")
+        sources = {p.id: p for p in catalog.load()}
+        for leaf, key in [(cyril, "cyril-cross"), (premise, "leo-cross")]:
+            passage, = leaf["passages"]
+            self.assertEqual(passage["id"], key)
+            for field in ("excerpt", "reading"):
+                self.assertEqual(passage[field], getattr(sources[key], field))
+                self.assertIn(passage[field], report)
+            self.assertEqual(report.count(key), 1)
+        self.assertEqual([c["proofs"] for c in divine["cells"]], [[], []])
+        del cyril["passages"], premise["passages"]
+        with patch.object(catalog, "load", side_effect=AssertionError):
+            self.assertEqual(readings.reading_table(args[0], docs, reading="flesh"), table)
+            self.assertNotIn("cyril-cross", self.cli(*args))
+
+    def test_catalog_order_and_exact_sign_with_hypothetical_conflict(self):
+        source = next(p for p in catalog.load() if p.id == "chalcedon-natures")
+        # Hypothetical second transcription and contrary grant, in memory only.
+        with patch.object(catalog, "load", return_value=(source, replace(source, id="another"))), \
+                patch.dict(dialogue.DOCS["451"].claims, {"fusion": "trial"}):
+            table = readings.reading_table("!one nature", "451", with_passages=True)
+        cell, = table["rows"][1]["cells"]
+        denial, affirmation = cell["proofs"]
+        self.assertEqual(cell["verdict"], "both")
+        self.assertEqual([p["id"] for p in denial["passages"]], [source.id, "another"])
+        self.assertEqual(affirmation["passages"], [])
+
+    def test_unlinked_grant_remains_distinct_from_open(self):
+        table = readings.reading_table("one will", "681", with_passages=True)
+        natural, personal = (r["cells"][0] for r in table["rows"])
+        self.assertEqual(natural["verdict"], "opposed")
+        self.assertEqual(natural["proofs"][0]["premises"][0]["passages"], [])
+        self.assertEqual(personal, {"document": "681", "verdict": "open", "proofs": []})
+        report = self.cli("one will", "681", "--with-passages")
+        self.assertEqual(report.count("No linked transcription"), 1)
+        self.assertIn("OPEN", report)
 
 
 class ReadingDeltaTests(unittest.TestCase):
