@@ -2,6 +2,7 @@
 
 import getpass
 import re
+import time
 import unicodedata
 
 from .store import Conflict, encode, git, lock, parse, sha, utc
@@ -214,6 +215,67 @@ def seeds(s, c, items, promotions=None):
                 base=source["base_oid"],
                 paths=allowed,
             )
+    return ids
+
+
+def enqueue(s, cid, batch, *, jobs=None, apply=False):
+    """Append operator assignments without replacing the definition or restarting the clock."""
+    fields(batch, ("name", "seeds"), ("criteria",))
+    name = identifier(batch["name"])
+    common = strings(batch.get("criteria", []))
+    require(jobs is None or type(jobs) is int and 1 <= jobs <= 1_000_000, "invalid jobs")
+    digest = sha(encode([batch, jobs]).encode())
+    with lock(s.state / "decision.lock", wait=True), s.write():
+        c = s.campaign(cid)
+        require(c["policy"] == "patch", "enqueue requires a patch campaign")
+        if sha(c["definition"].encode()) != c["hash"]:
+            raise Conflict("damaged campaign definition")
+        for row in s.rows("SELECT payload FROM events WHERE campaign=? AND kind='enqueued'", cid):
+            prior = parse(row["payload"])
+            if prior["name"] == name:
+                if prior["digest"] != digest:
+                    raise Conflict("batch name already used with different content or jobs")
+                return dict(prior, status="already applied")
+        limits = parse(c["limits"])
+        require(not c["deadline"] or time.time() < c["deadline"], "campaign expired")
+        require(c["calls_reserved"] < limits["calls"], "call limit")
+        items = batch["seeds"]
+        validate_seeds(items, limits, parse(c["definition"])["paths"])
+        require(items, "empty batch")
+        existing = s.rows("SELECT seed,question,role FROM tasks WHERE campaign=?", cid)
+        count = sum(t["role"] != "planner" for t in existing)
+        require(count + len(items) <= limits["max_tasks"], "task limit")
+        keys = {t["seed"] for t in existing}
+        questions = {normalized(t["question"]) for t in existing if t["role"] == "implement"}
+        for item in items:
+            require(
+                item["role"] == "implement" and item.get("paths"), "explicit patch paths required"
+            )
+            require(item["key"] not in keys, "duplicate seed")
+            key = normalized(item["question"])
+            require(key not in questions, "duplicate question")
+            questions.add(key)
+        assignments = [dict(item, accept=item["accept"] + common) for item in items]
+        for item in assignments:
+            strings(item["accept"], 1)
+        result = {
+            "campaign": cid,
+            "name": name,
+            "digest": digest,
+            "previous_jobs": limits["jobs"],
+            "jobs": jobs or limits["jobs"],
+            "calls_remaining": limits["calls"] - c["calls_reserved"],
+            "deadline": c["deadline"],
+            "keys": [item["key"] for item in items],
+        }
+        if not apply:
+            return dict(result, status="preview", assignments=assignments)
+        result["tasks"] = seeds(s, c, assignments)
+        if jobs is not None:
+            limits["jobs"] = jobs
+            s.sql("UPDATE campaigns SET limits=? WHERE id=?", encode(limits), cid)
+        s.event(cid, "enqueued", **result)
+        return dict(result, status="applied")
 
 
 def add(s, d, *, promotions=None):

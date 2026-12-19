@@ -17,6 +17,7 @@ MILESTONES = (
     "run",
     "base_changed",
     "checkpoint",
+    "enqueued",
     "planning_round",
     "launched",
     "accepted",
@@ -103,6 +104,8 @@ def event_info(row):
         detail = f"{limits['jobs']} jobs · {limits['calls']} calls"
         if p.get("auto_revise"):
             detail += " · auto-revise"
+        if p.get("avoid_overlap"):
+            detail += " · disjoint edits"
         if p.get("fast_n_loose"):
             detail += " · fast-n-loose · " + p["fast_n_loose"]["branch"]
         if p.get("auto_verify"):
@@ -113,6 +116,8 @@ def event_info(row):
             detail += " · implementation follow-ups"
         if p.get("browser"):
             detail += " · offline browser"
+    elif kind == "enqueued":
+        detail = f"{p['name']} · {len(p['tasks'])} tasks · {p['jobs']} jobs"
     elif kind == "planning_round":
         detail = f"planner · {len(p['eligible'])} verified tasks available"
     elif kind in ("base_changed", "checkpoint"):
@@ -333,6 +338,7 @@ def snapshot(s, cid):
         "attention": attention,
         "auto_verify": run.get("auto_verify", False),
         "auto_revise": run.get("auto_revise", False),
+        "avoid_overlap": run.get("avoid_overlap", False),
         "replan_minutes": run.get("replan_minutes"),
         "automatic_revisions": revisions,
         "pending_verification": list(pending),
@@ -404,6 +410,8 @@ def render(data, color=False, width=100, height=40):
         )
     if data.get("replan_minutes"):
         line(f"Planner active · every {data['replan_minutes']} min after new integrations", "active")
+    if data.get("avoid_overlap"):
+        line("Concurrent edits use disjoint file scopes through critique", "active")
     if left == 0 and (active or data["queue"]):
         line("Call limit reached · no further dispatch", "stopped")
     elif (

@@ -226,11 +226,46 @@ There is no automatic budget renewal or remote push.
 
 ```sh
 ./rmgr run catalog-continuation --worker codex --browser --rolling-head \
-  --implementation-followups --auto-verify --auto-revise --replan-minutes 90
+  --implementation-followups --auto-verify --auto-revise --avoid-overlap --replan-minutes 90
 ```
 
 Use `./rmgr monitor catalog-continuation --once` for progress and
 `./rmgr pause catalog-continuation --wait` to stop dispatch and wait for active jobs.
+
+### Adding work and adjusting parallelism
+
+The [research writing batch](examples/research-writing.json) assigns the
+thirteen studies, the collection index, a repository map and seven method
+guides to separate file scopes. The [organization batch](examples/code-organization.json)
+separates command discovery and text matching from their callers and maps the
+verification workflows. Both assume the studies and tools already exist.
+
+`enqueue` previews assignments and the proposed number of worker slots.
+`--apply` commits the batch to the local queue. An active runner can pick
+up new assignments immediately and spend its existing calls. A paused campaign
+stays paused. No additional runner starts.
+
+```sh
+./rmgr enqueue catalog-continuation research_manager/examples/research-writing.json --jobs 4
+./rmgr enqueue catalog-continuation research_manager/examples/research-writing.json --jobs 4 --apply
+./rmgr enqueue catalog-continuation research_manager/examples/code-organization.json --apply
+```
+
+A batch has a unique `name`, a list of `implement` seeds with explicit
+`paths` within the imported patch permissions, and optional shared `criteria`
+appended to each acceptance list. Dependencies refer to keys in the same
+batch. The manager checks the whole batch for duplicate assignments and
+the remaining task limit before adding anything. The event log records the
+batch digest, assigned task IDs and slot change. Repeating an applied batch
+returns the same IDs. Reusing its name with different content or settings
+fails. The original campaign definition, call cap and deadline stay intact.
+
+`run --avoid-overlap` keeps file and directory scopes reserved while an
+implementation runs and awaits or undergoes critique. If a higher priority
+assignment overlaps, the scheduler selects another available task. Independent
+critics still have priority. The flag lasts for that invocation. Verification
+and branch updates remain serial. File separation cannot rule out interactions
+between different modules, so combined checks on the current branch still matter.
 
 ### Periodic planning
 
@@ -328,8 +363,10 @@ For a real weekend run, first review the isolation requirements below. These com
 
 The runner occupies its terminal. Use another for queries. Resume only clears pause.
 Running a previously live campaign resumes live calls. A scheduler lock protects each
-repository in its state root. Keep the same root across terminals. Jobs, calls and the
-absolute deadline can only tighten. Use relative seconds, minutes or hours. Deadline
+repository in its state root. Keep the same root across terminals. The `run` flags
+only tighten limits. An explicit [batch import](#adding-work-and-adjusting-parallelism)
+can change worker slots in either direction. Running jobs finish if the new slot
+count is lower. Use relative seconds, minutes or hours. Deadline
 and spend survive reboot, pause and retry. Each reservation charges a call, including
 planning, critiques, retries, failed and uncertain launches. Inspect usage in the packet
 when the provider reports it. Unknown usage is null. Calls and time never guarantee

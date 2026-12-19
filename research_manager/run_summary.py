@@ -131,6 +131,7 @@ def build(s, cid, stop_seq=None):
         "fast_n_loose": settings.get("fast_n_loose"),
         "auto_verify": settings.get("auto_verify"),
         "auto_revise": settings.get("auto_revise", False),
+        "avoid_overlap": settings.get("avoid_overlap", False),
         "revisions": revisions,
         "rolling_head": settings.get("rolling_head", False),
         "implementation_followups": settings.get("implementation_followups", False),
@@ -166,6 +167,8 @@ def render(data, color=False):
         lines.append(f"Offline browser · {data['browser']['browser']}")
     if data.get("rolling_head"):
         lines.append("Rolling HEAD · fresh work follows campaign integrations")
+    if data.get("avoid_overlap"):
+        lines.append("Concurrent implementations used disjoint edit scopes")
     if data.get("implementation_followups"):
         lines.append("Implementation follow-ups enabled within existing patch permissions")
     if data.get("auto_revise"):

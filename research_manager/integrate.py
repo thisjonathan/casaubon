@@ -202,6 +202,7 @@ def active_auto_run(s):
     run["replan_minutes"] = settings.get("replan_minutes")
     run["auto_verify"] = bool(settings.get("auto_verify"))
     run["auto_revise"] = bool(settings.get("auto_revise"))
+    run["avoid_overlap"] = bool(settings.get("avoid_overlap"))
     if not (run["auto_verify"] or run["auto_revise"]):
         return None
     if s.campaign(run["campaign"])["status"] != "open":
@@ -389,7 +390,11 @@ def combine(s, batch):
         raise Conflict("combined patch changes files outside the reviewed paths")
     ids = ", ".join(t["id"] for t in batch["tasks"])
     details = "\n".join(f"{t['campaign']} {t['id']} {t['candidate_oid']}" for t in batch["tasks"])
-    return git(s.root, "commit-tree", tree, "-p", batch["head"], "-m", f"Integrate {ids}\n\n{details}")
+    subject = f"Integrate {ids}"
+    if len(batch["tasks"]) == 1:
+        path = min(allowed, key=lambda p: (p.startswith("tests/"), p.startswith("docs/"), p))
+        subject += " · " + path
+    return git(s.root, "commit-tree", tree, "-p", batch["head"], "-m", f"{subject}\n\n{details}")
 
 
 def require_pass(label, checks):

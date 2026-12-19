@@ -131,9 +131,35 @@ def roll_base(s, c, t):
     return s.task(tid)
 
 
+def next_ready(s, cid, now, avoid_overlap):
+    """Prefer due critics. Skip busy file scopes without blocking unrelated authors."""
+    occupied = []
+    if avoid_overlap:
+        for row in s.rows(
+            """SELECT scope FROM tasks WHERE campaign=? AND role='implement'
+               AND state IN ('running','awaiting_critic','critiquing','checking')""",
+            cid,
+        ):
+            occupied.extend(parse(row["scope"]))
+    for task in s.sql(
+        """SELECT id,role,state,scope FROM tasks WHERE campaign=? AND NOT stale AND
+           state IN ('ready','awaiting_critic') AND (retry_at IS NULL OR retry_at<=?)
+           ORDER BY state='awaiting_critic' DESC,priority DESC,seq""",
+        cid,
+        now,
+    ):
+        if occupied and task["state"] == "ready" and task["role"] == "implement":
+            paths = parse(task["scope"])
+            if any(policy.permits(occupied, p) for p in paths) or any(
+                policy.permits(paths, p) for p in occupied
+            ):
+                continue
+        return s.task(task["id"])
+
+
 def claim(
     s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False,
-    replan_minutes=None,
+    replan_minutes=None, avoid_overlap=False,
 ):
     with s.write():
         c = s.campaign(cid)
@@ -145,15 +171,9 @@ def claim(
         remaining = limits["calls"] - c["calls_reserved"]
         if remaining <= 0:
             return
-        tasks = s.rows(
-            """SELECT * FROM tasks WHERE campaign=? AND NOT stale AND
-               state IN ('ready','awaiting_critic') AND (retry_at IS NULL OR retry_at<=?)
-               ORDER BY state='awaiting_critic' DESC,priority DESC,seq LIMIT 1""",
-            cid,
-            now,
-        )
-        if tasks and tasks[0]["state"] == "awaiting_critic":
-            t, purpose = tasks[0], "critic"
+        task = next_ready(s, cid, now, avoid_overlap)
+        if task and task["state"] == "awaiting_critic":
+            t, purpose = task, "critic"
         else:
             reviews = s.one(
                 """SELECT count(*) n FROM tasks WHERE campaign=? AND role!='planner'
@@ -161,11 +181,11 @@ def claim(
             )["n"]
             if remaining <= reviews:
                 return
-            planned = replan.schedule(s, c, now, replan_minutes, remaining - reviews, not tasks and not n)
+            planned = replan.schedule(s, c, now, replan_minutes, remaining - reviews, not task and not n)
             if planned:
                 t, purpose = planned, "replan"
-            elif tasks:
-                t = tasks[0]
+            elif task:
+                t = task
                 purpose = "planner" if t["role"] == "planner" else "work"
             else:
                 return
@@ -564,6 +584,7 @@ def configure(s, cid, args, now, fast=None):
             fast_n_loose=target if getattr(args, "fast_n_loose", False) else None,
             auto_verify=target if getattr(args, "auto_verify", False) else None,
             auto_revise=getattr(args, "auto_revise", False),
+            avoid_overlap=getattr(args, "avoid_overlap", False),
         )
         return end
 
@@ -641,6 +662,7 @@ def run(s, args):
                     implementation_followups=args.implementation_followups,
                     allow_browser=getattr(args, "browser", False),
                     replan_minutes=getattr(args, "replan_minutes", None),
+                    avoid_overlap=getattr(args, "avoid_overlap", False),
                 )
                 if job:
                     aid, nonce = job
