@@ -90,6 +90,39 @@ Agda) relative to this fragment. [2014, §8](../../sources/07-wills/README.md)
 then grants one personal will directly. Attributing that personal count to
 681 would erase the observed change when B adds 2014.
 
+## Which other books grant the same claim?
+
+Compare [lines 6 and 15](../../sources/07-wills/dialogue.txt#L6) in the
+text view or inspect the selected proof and its alternatives in Python.
+
+```sh
+python3.12 -B -m casaubon.crosswalk --case 07
+python3.12 -B - <<'PY'
+from casaubon.crosswalk import build
+
+for row in build("07")["rows"]:
+    if row["line"] in (6, 15):
+        answer = row["answers"][0]
+        leaf = next(s for s in answer["lemmas"] if s["name"] == answer["left"])
+        print(answer["name"], leaf["constructor"], leaf["grant"], leaf["locator"])
+        print(leaf["unused_alternatives"])
+PY
+```
+
+Both questions ask `count(naturalwills,two)`. At line 6 only 681 is active,
+so answer-62 prints an empty list. At line 15 the books sort with 2014 first,
+but [answer-68](../../agda/Sessions.agda#L925) uses `from-681-7 read-681`
+from “Exposition, natural volitions and action”. The text view labels
+[2014, §8, natural faculties and personal will](../../sources/07-wills/case.json)
+as an **Unused alternative** for this leaf. The same book supplies the
+selected proof of the personal count one turn earlier.
+
+Each document leaf lists the other active books that directly grant the
+exact signed literal, in document key order. Each entry gives the document,
+locator and local mapping path. These entries add no lemmas, roots or answers.
+The list excludes personal premises, inferred support and inactive books.
+An empty list leaves open whether another derivation exists.
+
 ## Reconcile the counts
 
 ```sh
@@ -134,7 +167,8 @@ are hypothetical. A requested rule can differ from the proof chosen for
 its conclusion.
 
 The bound is the complete bundled replay with one emitted certificate per
-judgment, without truncation or search for alternative witnesses. The
+judgment, without truncation. The lookup of unused direct grants does
+not search for alternative derivations. The
 crosswalk checks both generated modules in memory against the bundled bytes
 and refuses stale output. Forward closure and backward certification share
 the grants and acyclic rules. They can choose different proofs. The index

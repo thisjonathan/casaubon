@@ -8,7 +8,12 @@ from .registry import AGDA, CASES, DOCS, get_case
 from .replay_html import trace
 
 
-def _lemma(step, excerpts):
+def _passage(key, literal):
+    doc = DOCS[key]
+    return dict(document=key, locator=doc.claims[literal], mapping=f"sources/{doc.case}/case.json")
+
+
+def _lemma(step, excerpts, documents):
     row = dict(name=step.name, literal=step.literal, constructor=step.constructor)
     if step.constructor is None:
         row.update(kind="absent", excluded=list(step.excluded),
@@ -18,10 +23,12 @@ def _lemma(step, excerpts):
     elif step.grant:
         # Use the emitted read grant. Several books can grant the same sign.
         key = step.grant.removeprefix("read-")
-        doc = DOCS[key]
-        row.update(kind="document", grant=step.grant, document=key,
-                   locator=doc.claims[step.literal], mapping=f"sources/{doc.case}/case.json",
-                   url=doc.url, excerpts=excerpts.get((key, step.literal), []))
+        row.update(kind="document", grant=step.grant, **_passage(key, step.literal),
+                   url=DOCS[key].url, excerpts=excerpts.get((key, step.literal), []))
+        row["unused_alternatives"] = [
+            _passage(other, step.literal) for other in documents
+            if other != key and step.literal in DOCS[other].claims
+        ]
     else:
         row.update(kind="derived", premises=list(step.premises))
     return row
@@ -83,7 +90,8 @@ def build(case=None):
                 kind=kind, scope=a.scope, name=a.name, agda_line=locations[a.name],
                 query=a.query, verdict=a.verdict, note=a.note,
                 documents=list(a.documents), assumptions=list(a.assumptions),
-                left=a.left, right=a.right, lemmas=[_lemma(s, excerpts) for s in a.lemmas]))
+                left=a.left, right=a.right,
+                lemmas=[_lemma(s, excerpts, a.documents) for s in a.lemmas]))
         if selected is None or row["case"] == selected:
             rows.append(row)
     return dict(totals=_totals(rows), rows=rows)
@@ -120,6 +128,8 @@ def _text(report):
                     yield f"      {s['document']} · {s['locator']} · {s['mapping']}"
                     if s["excerpts"]:
                         yield "      Catalog · " + ", ".join(s["excerpts"])
+                    for alt in s["unused_alternatives"]:
+                        yield f"      Unused alternative · {alt['document']} · {alt['locator']} · {alt['mapping']}"
 
 
 def main(argv=None):

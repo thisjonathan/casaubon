@@ -45,6 +45,41 @@ class CrosswalkTests(unittest.TestCase):
                 if step["kind"] == "document":
                     self.assertEqual(DOCS[step["document"]].claims[step["literal"]], step["locator"])
 
+    def test_unused_direct_grants(self):
+        early, later = (self.rows["07", n]["answers"][0] for n in (6, 15))
+        self.assertEqual((early["documents"], later["documents"]), (["681"], ["2014", "681"]))
+        self.assertEqual(later["name"], "answer-68")
+        for answer in (early, later):
+            leaf = next(s for s in answer["lemmas"] if s["name"] == answer["left"])
+            self.assertEqual((leaf["literal"], leaf["document"], leaf["locator"],
+                              leaf["constructor"], leaf["grant"]),
+                             ("count(naturalwills,two)", "681", "Exposition, natural volitions and action",
+                              "from-681-7", "read-681"))
+            self.assertIn("unused_alternatives", leaf)
+            expected = [] if answer is early else [
+                {"document": "2014", "locator": "§8, natural faculties and personal will",
+                 "mapping": "sources/07-wills/case.json"}]
+            self.assertEqual(leaf["unused_alternatives"], expected)
+
+        overlaps = []
+        for row in self.report["rows"]:
+            for answer in row["answers"]:
+                for step in answer["lemmas"]:
+                    if step["kind"] != "document":
+                        self.assertNotIn("unused_alternatives", step)
+                        continue
+                    others = [key for key in answer["documents"] if key != step["document"]
+                              and step["literal"] in DOCS[key].claims]
+                    self.assertEqual([alt["document"] for alt in step["unused_alternatives"]], others)
+                    if others:
+                        overlaps.append((answer["name"], others))
+        self.assertEqual(overlaps, [("answer-22", ["382"]), ("answer-68", ["2014"]),
+                                    ("answer-70", ["2014"])])
+        totals = self.report["totals"]
+        self.assertEqual((totals["answers"], sum(totals["question_roots"].values())), (150, 240))
+        text = invoke("-B", "-m", "casaubon.crosswalk", "--case", "07")
+        self.assertEqual(text.count("Unused alternative · 2014 · §8, natural faculties and personal will"), 2)
+
     def test_signed_routes_and_shared_scope(self):
         denial = self.rows["01", 10]["answers"][0]
         leaf = next(s for s in denial["lemmas"] if s["name"] == denial["right"])
