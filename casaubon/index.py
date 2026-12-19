@@ -161,7 +161,8 @@ def render():
         " · ".join(link(s, "ref-" + s.lower().replace(" ", "-")) for s in sections), "",
         "Direct grants are local passage readings. `!` marks a signed denial. "
         "Signed claims list rules separately. Only transcript answers use speaker commitments. "
-        "Edition links are external references.", "",
+        "Edition links are external references. "
+        "Paths starting with `sources/` are relative to the Casaubon repository root.", "",
     ])
     heading(2, "ref-cases", "Cases")
     lines.extend([cases(CASES), ""])
