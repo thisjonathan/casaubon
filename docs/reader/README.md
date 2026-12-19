@@ -4,7 +4,7 @@ From the repository root, choose a new filename. Python 3.10 or later suffices.
 
 ```sh
 python3 -B -m casaubon.reader --output desk.html
-python3 -B -m unittest tests.test_reader tests.test_reader_notes
+python3 -B -m unittest tests.test_reader tests.test_reader_notes tests.test_reader_compare
 ```
 
 Open the file with JavaScript enabled. Everything travels in the file, including
@@ -55,7 +55,9 @@ and **B only** list grants for which the other excerpt links neither sign.
 An omission says nothing about the author's position. A single open card
 clears the comparison.
 
-The desk scans the two grant lists in catalog order without truncation.
+Python compares every ordered pair in catalog order without truncation.
+The page stores one layout number per pair and reuses lists of grant
+positions. The table grows quadratically with the number of passages.
 It excludes other grants of the same document and all inferred consequences.
 See [the dialogue guide](../dialogues/README.md) for comparison after closure.
 The display supplies no judgment or Agda certificate.
@@ -144,12 +146,22 @@ supply the literal queries with an ASCII keyboard. Check for visible focus,
 zero horizontal overflow, no script errors and no network requests.
 The [unit tests](../../tests/test_reader.py) compare the embedded records
 against `catalog.load()` and the registry independently of these browser checks.
+The [comparison test](../../tests/test_reader_compare.py) expands the embedded
+layouts for every ordered pair and checks signs, order and both citations.
+It does not run JavaScript. To check rendering, run the plans below in a
+browser and compare each selector's visible texts in order, including repeats.
+As a negative control, insert `return;` immediately after the opening brace
+of `function compare(left, right)` in a disposable HTML copy. The first
+320-pixel step must fail on `#shared code` and `#comparison small` even
+though both article links still match. Discard the copy.
 
 At 320 CSS pixels, Greek and 325 leave two passages. Each spelling narrows
 them to `nicaea-son`. Inspect the stacked cards, wrapping edition URL and
 grants, single-passage link, return to search and reset. Then type ahead
 in the results for Arius and Nicaea. From A, Shift+Tab three times returns
 to the results. Scroll below B to inspect the two signs and their locators.
+Return through **Back to search** and swap the passages. The denial and
+its citation now come first.
 
 ```json
 {"width":320,"height":850,"steps":[
@@ -164,7 +176,9 @@ to the results. Scroll below B to inspect the two signs and their locators.
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true},
   {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","a","r","i","u","s","-","b","Tab","Enter"],"focus":"A"},
   {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","n","i","c","a","e","a","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#arius-before","#nicaea-before"],"#shared code":[],"#opposite code":["priorabsence(word)","!priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [Arius] · Church History I.4, close of letter","B [325] · Closing anathemas §2"]}},
-  {"keys":["Tab","Tab"],"focus":"back","screenshot":true}
+  {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
+  {"keys":["Enter","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-before"]}},
+  {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","a","r","i","u","s","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#nicaea-before","#arius-before"],"#shared code":[],"#opposite code":["!priorabsence(word)","priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [325] · Closing anathemas §2","B [Arius] · Church History I.4, close of letter"]}}
 ]}
 ```
 

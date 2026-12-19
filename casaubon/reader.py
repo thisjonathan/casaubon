@@ -7,12 +7,34 @@ from dataclasses import asdict
 from pathlib import Path
 
 
+def _comparisons(passages):
+    """Index four ordered groups by catalog pair, sharing identical layouts."""
+    from .dialogue import flip
+
+    positions = [{g: i for i, g in enumerate(p.grants)} for p in passages]
+
+    def only(own, peer):
+        return tuple(i for g, i in own.items() if g not in peer and flip(g) not in peer)
+
+    layouts = {}
+
+    def layout(a, b):
+        shared = tuple((i, b[g]) for g, i in a.items() if g in b)
+        opposite = tuple((i, b[flip(g)]) for g, i in a.items() if flip(g) in b)
+        groups = shared, opposite, only(a, b), only(b, a)
+        return layouts.setdefault(groups, len(layouts))
+
+    pairs = [[layout(a, b) for b in positions] for a in positions]
+    return json.dumps(dict(pairs=pairs, groups=list(layouts)), separators=(",", ":"))
+
+
 def render():
     from . import catalog
     from .registry import DOCS
 
     rows = []
-    for p in catalog.load():
+    passages = catalog.load()
+    for p in passages:
         mapping = None
         if p.document is not None:
             doc = DOCS[p.document]
@@ -25,7 +47,8 @@ def render():
     for row in rows:
         data = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         references[row["passage"]["id"]] = hashlib.sha256(data.encode()).hexdigest()
-    return PAGE.replace("@REFS@", json.dumps(references)).replace("@DATA@", payload)
+    page = PAGE.replace("@COMPARISONS@", _comparisons(passages))
+    return page.replace("@REFS@", json.dumps(references)).replace("@DATA@", payload)
 
 
 PAGE = r"""<!doctype html>
@@ -152,11 +175,13 @@ Export before closing or reloading this tab. Nothing is stored automatically.</p
 </fieldset>
 </section>
 <script type="application/json" id="references">@REFS@</script>
+<script type="application/json" id="comparisons">@COMPARISONS@</script>
 <script type="application/json" id="catalog">@DATA@</script>
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
 const rows = JSON.parse(byId("catalog").textContent);
+const comparisons = JSON.parse(byId("comparisons").textContent);
 const index = new Map(rows.map(row => [row.passage.id, row]));
 const query = byId("query"), language = byId("language"), doc = byId("document");
 const matches = byId("matches");
@@ -248,10 +273,10 @@ function compare(left, right) {
     pair.textContent = "Open both A and B to compare their linked grants.";
     return;
   }
-  const a = new Set(left.passage.grants), b = new Set(right.passage.grants);
+  const a = left.passage.grants, b = right.passage.grants;
   pair.textContent = "A · " + left.passage.id + " / B · " + right.passage.id;
-  if (!a.size) pair.textContent += " · A has no linked grants.";
-  if (!b.size) pair.textContent += " · B has no linked grants.";
+  if (!a.length) pair.textContent += " · A has no linked grants.";
+  if (!b.length) pair.textContent += " · B has no linked grants.";
   if (left.mapping && left.passage.document === right.passage.document) {
     pair.textContent += " · Same document mapping, counted once.";
   }
@@ -266,24 +291,22 @@ function compare(left, right) {
   }
   const shared = group("shared", "Shared grants"), opposite = group("opposite", "Opposite signs");
   const onlyA = group("onlyA", "A only"), onlyB = group("onlyB", "B only");
-  const flip = g => g.startsWith("!") ? g.slice(1) : "!" + g;
-  for (const g of a) {
-    if (b.has(g)) {
-      add(shared, "code", g);
-      cite(shared, "A", left, g);
-      cite(shared, "B", right, g);
-    }
-    const other = flip(g);
-    if (b.has(other)) {
-      add(opposite, "code", g);
-      cite(opposite, "A", left, g);
-      add(opposite, "code", other);
-      cite(opposite, "B", right, other);
-    }
+  const layout = comparisons.pairs[rows.indexOf(left)][rows.indexOf(right)];
+  const [same, opposed, aOnly, bOnly] = comparisons.groups[layout];
+  for (const [i, j] of same) {
+    add(shared, "code", a[i]);
+    cite(shared, "A", left, a[i]);
+    cite(shared, "B", right, b[j]);
   }
-  for (const [box, side, row, own, peer] of [[onlyA,"A",left,a,b], [onlyB,"B",right,b,a]]) {
-    for (const g of own) {
-      if (peer.has(g) || peer.has(flip(g))) continue;
+  for (const [i, j] of opposed) {
+    add(opposite, "code", a[i]);
+    cite(opposite, "A", left, a[i]);
+    add(opposite, "code", b[j]);
+    cite(opposite, "B", right, b[j]);
+  }
+  for (const [box, side, row, positions] of [[onlyA,"A",left,aOnly], [onlyB,"B",right,bOnly]]) {
+    for (const i of positions) {
+      const g = row.passage.grants[i];
       add(box, "code", g);
       cite(box, side, row, g);
     }

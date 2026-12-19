@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from itertools import product
 
 from casaubon import catalog, dialogue, reader
 from casaubon.registry import DOCS, ROOT
@@ -9,6 +10,41 @@ from tests.test_reader import snapshot
 
 
 class ReaderComparisonTests(unittest.TestCase):
+    def test_emitted_comparison_groups(self):
+        page = reader.render()
+        marker = '<script type="application/json" id="comparisons">'
+        self.assertTrue(marker in page, "missing comparison data")
+        data = json.loads(page.split(marker)[1].split("</script>")[0])
+        rows = snapshot(page)
+        passages = catalog.load()
+        self.assertEqual([r["passage"]["id"] for r in rows], [p.id for p in passages])
+
+        def citation(row, position):
+            passage = row["passage"]
+            grant = passage["grants"][position]
+            return grant, passage["document"], row["mapping"]["locators"][grant]
+
+        def direct(p):
+            return [(g, p.document, DOCS[p.document].claims[g]) for g in p.grants]
+
+        def unmatched(own, peer):
+            return [c for c in own if all(c[0].removeprefix("!") != d[0].removeprefix("!")
+                                          for d in peer)]
+
+        for i, j in product(range(len(rows)), repeat=2):
+            left, right = passages[i], passages[j]
+            with self.subTest(pair=(left.id, right.id)):
+                shared, opposite, only_a, only_b = data["groups"][data["pairs"][i][j]]
+                a, b = direct(left), direct(right)
+                for group, expected in (
+                    (shared, [(x, y) for x in a for y in b if x[0] == y[0]]),
+                    (opposite, [(x, y) for x in a for y in b if x[0] == dialogue.flip(y[0])]),
+                ):
+                    self.assertEqual([(citation(rows[i], x), citation(rows[j], y))
+                                      for x, y in group], expected)
+                self.assertEqual([citation(rows[i], x) for x in only_a], unmatched(a, b))
+                self.assertEqual([citation(rows[j], y) for y in only_b], unmatched(b, a))
+
     def test_comparison_examples(self):
         page = reader.render()
         self.assertIn('id="comparison"', page)
@@ -21,6 +57,7 @@ class ReaderComparisonTests(unittest.TestCase):
         self.assertTrue({
             ("#nicaea-son", "#nicaea-latin"),
             ("#arius-before", "#nicaea-before"),
+            ("#nicaea-before", "#arius-before"),
             ("#nicaea-son", "#john-flesh-la"),
         }.issubset(tuple(c["article a"]) for c in checks))
         passages = {p.id: p for p in catalog.load()}
@@ -31,7 +68,7 @@ class ReaderComparisonTests(unittest.TestCase):
                 self.assertEqual(check["#shared code"], [g for g in left.grants if g in b])
                 opposite = [(g, dialogue.flip(g)) for g in left.grants if dialogue.flip(g) in b]
                 self.assertEqual(check["#opposite code"], [g for pair in opposite for g in pair])
-                citations = []
+                citations = {}
                 for side, p, other in (("A", left, b), ("B", right, a)):
                     unmatched = set(p.grants) - other - set(map(dialogue.flip, other))
                     self.assertEqual(check[f"#only{side} code"], [g for g in p.grants if g in unmatched])
@@ -39,5 +76,10 @@ class ReaderComparisonTests(unittest.TestCase):
                     for g in p.grants:
                         locator = DOCS[p.document].claims[g]
                         self.assertEqual(rows[p.id]["mapping"]["locators"][g], locator)
-                        citations.append(f"{side} [{p.document}] · {locator}")
-                self.assertCountEqual(check["#comparison small"], citations)
+                        citations[side, g] = f"{side} [{p.document}] · {locator}"
+                ordered = [citations[side, g] for g in check["#shared code"] for side in "AB"]
+                for g, h in opposite:
+                    ordered.extend([citations["A", g], citations["B", h]])
+                for side in "AB":
+                    ordered.extend(citations[side, g] for g in check[f"#only{side} code"])
+                self.assertEqual(check["#comparison small"], ordered)
