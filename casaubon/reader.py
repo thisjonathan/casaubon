@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from dataclasses import asdict
+from html import escape
 from pathlib import Path
 
 
@@ -47,7 +48,9 @@ def render():
     for row in rows:
         data = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         references[row["passage"]["id"]] = hashlib.sha256(data.encode()).hexdigest()
-    page = PAGE.replace("@COMPARISONS@", _comparisons(passages))
+    grants = sorted({g for p in passages for g in p.grants})
+    options = "".join(f'<option value="{escape(g)}">{escape(g)}</option>' for g in grants)
+    page = PAGE.replace("@GRANTS@", options).replace("@COMPARISONS@", _comparisons(passages))
     return page.replace("@REFS@", json.dumps(references)).replace("@DATA@", payload)
 
 
@@ -72,7 +75,7 @@ section,article {padding:clamp(.85rem,2vw,1.5rem); border-radius:.6rem}
 section {background:#dfebe5}
 .filters,.pick,main {display:grid; gap:1rem; align-items:end}
 .filters {grid-template-columns:2fr 1fr 1fr auto}
-.pick {grid-template-columns:1fr auto auto; margin-top:1rem}
+.pick {grid-template-columns:1fr 1fr auto auto; margin-top:1rem}
 label {font-weight:600; min-width:0}
 input,select,button {border:1px solid #637e77; border-radius:.35rem; padding:.6rem;
                      background:white; color:inherit; font:400 1rem/1.4 system-ui; min-height:2.8rem}
@@ -114,7 +117,7 @@ code {color:#343032; font-size:.94rem; margin-top:.5rem}
 @media(max-width:46rem) {
   main {grid-template-columns:minmax(0,1fr)}
   .filters,.pick {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem}
-  label:first-child,#reset {grid-column:1/-1}
+  label:first-child,.pick label,#reset {grid-column:1/-1}
   button {padding-inline:.4rem}
 }
 </style>
@@ -137,6 +140,7 @@ Save passages and personal notes in My reading list below the cards.</p>
 <button lang="grc" id="plain">ομοουσιον</button> or
 <button lang="grc" id="accented">ὁμοούσιον</button></div>
 <div class="pick">
+<label>Direct signed grant<select id="grant"><option value="">All</option>@GRANTS@</select></label>
 <label><span id="count" role="status"></span><select id="matches"></select></label>
 <button id="openA">Open A</button><button id="openB">Open B</button>
 </div>
@@ -184,7 +188,7 @@ const rows = JSON.parse(byId("catalog").textContent);
 const comparisons = JSON.parse(byId("comparisons").textContent);
 const index = new Map(rows.map(row => [row.passage.id, row]));
 const query = byId("query"), language = byId("language"), doc = byId("document");
-const matches = byId("matches");
+const grant = byId("grant"), matches = byId("matches");
 const names = {grc:"Greek", la:"Latin"};
 const keys = new Set(rows.map(r => r.passage.document));
 for (const key of [...keys].filter(Boolean).sort()) doc.add(new Option(key, key));
@@ -204,6 +208,7 @@ function search() {
   for (const {passage:p} of rows) {
     if (language.value && p.language !== language.value) continue;
     if (doc.value && (p.document ?? "-") !== doc.value) continue;
+    if (grant.value && !p.grants.includes(grant.value)) continue;
     if (![p.id,p.work,p.edition,p.locator,p.excerpt,p.gloss,p.reading]
         .some(field => fold(field).includes(needle))) continue;
     matches.add(new Option(p.id, p.id));
@@ -214,7 +219,7 @@ function search() {
   matches.disabled = byId("openA").disabled = byId("openB").disabled = !n;
   preview();
 }
-for (const input of [query, language, doc]) input.addEventListener("input", search);
+for (const input of [query, language, doc, grant]) input.addEventListener("input", search);
 for (const id of ["plain","accented"]) {
   byId(id).onclick = () => {
     query.value = byId(id).textContent;
@@ -351,7 +356,7 @@ function openPassage(side) {
 byId("openA").onclick = () => openPassage("A");
 byId("openB").onclick = () => openPassage("B");
 byId("reset").onclick = () => {
-  query.value = language.value = doc.value = "";
+  query.value = language.value = doc.value = grant.value = "";
   search();
   navigate("", "query");
 };

@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from html import unescape
 from itertools import product
 
 from casaubon import catalog, dialogue, reader
@@ -10,6 +11,25 @@ from tests.test_reader import snapshot
 
 
 class ReaderComparisonTests(unittest.TestCase):
+    def test_signed_grant_filter(self):
+        page = reader.render()
+        control = re.search(r'<select id="grant">(.*?)</select>', page, re.DOTALL)
+        self.assertIsNotNone(control, "missing signed grant filter")
+        options = re.findall(r'<option value="([^"]*)">([^<]*)</option>', control[1])
+        passages = catalog.load()
+        grants = sorted({g for p in passages for g in p.grants})
+        self.assertEqual([(unescape(v), unescape(label)) for v, label in options],
+                         [("", "All")] + [(g, g) for g in grants])
+        self.assertIn("if (grant.value && !p.grants.includes(grant.value)) continue;", page)
+        rows = [r["passage"] for r in snapshot(page)]
+        for grant, expected in (
+            ("priorabsence(word)", ["arius-before"]),
+            ("!priorabsence(word)", ["nicaea-before"]),
+            ("suffered(word,human)", ["cyril-cross", "gregory-passion"]),
+        ):
+            with self.subTest(grant=grant):
+                self.assertEqual([p["id"] for p in rows if grant in p["grants"]], expected)
+
     def test_emitted_comparison_groups(self):
         page = reader.render()
         marker = '<script type="application/json" id="comparisons">'

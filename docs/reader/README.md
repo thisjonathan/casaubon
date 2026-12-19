@@ -36,6 +36,28 @@ open just that passage in A, for example `desk.html#vincent-union`.
 Fragments use exact catalog IDs in order. An unknown ID clears the panels
 and shows a warning. Filters stay local to the page.
 
+## Find a direct signed grant
+
+From a fresh desk, Tab past the Greek examples to **Direct signed grant**.
+Type `pri` to select `priorabsence(word)`. The only result is `arius-before`.
+Tab twice and press Enter to open A. Shift+Tab four times back to the grant
+and type `!p` to select `!priorabsence(word)`. Only `nicaea-before` remains.
+Tab three times and press Enter to open B. Compare the two signs below B.
+
+Use **Back to search** and choose `suffered(word,human)` in the grant list.
+The results are `cyril-cross` and `gregory-passion`. The open pair stays put.
+Leo's `leo-cross` links crucifixion directly and needs a rule for suffering.
+Gregory's [catalog note](../../sources/catalog.json) distinguishes the
+excerpt's capacity to suffer from the event attributed in the local mapping.
+
+The list includes each signed formula linked by an excerpt once. It checks
+one exact grant at a time, excluding inferences and unlinked passages.
+Search still covers the same seven text fields. All active filters must
+match. Try **Greek**, **Gregory101** and `passion` with the suffering grant
+to isolate `gregory-passion`. Switch to **Latin** for no matches. Choose
+**All** under **Direct signed grant** to clear just that filter, or use
+**Reset desk** to restore the opening pair and clear all filters.
+
 ## Compare direct grants
 
 Open both cards and scroll below B to **Compare direct grants**. Try these
@@ -169,22 +191,22 @@ its citation now come first.
   {"keys":["Tab","Tab","g","Tab","3"],"focus":"document","contains":["2 passages"],"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"plain","contains":["1 passage"]},
   {"keys":["Tab","Enter"],"focus":"accented","contains":["1 passage"],"screenshot":true},
-  {"keys":["Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-son"],"#A code":["!created(word)","sameessence(word,father)"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-son"],"#A code":["!created(word)","sameessence(word,father)"]},"screenshot":true},
   {"keys":["Tab","Enter"],"focus":"A","contains":["No passage selected"],"expect":{"#pair":["Open both A and B to compare their linked grants."],"#comparison code":[]}},
   {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
   {"keys":["Enter"],"focus":"query"},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true},
-  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","a","r","i","u","s","-","b","Tab","Enter"],"focus":"A"},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","Tab","a","r","i","u","s","-","b","Tab","Enter"],"focus":"A"},
   {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","n","i","c","a","e","a","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#arius-before","#nicaea-before"],"#shared code":[],"#opposite code":["priorabsence(word)","!priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [Arius] · Church History I.4, close of letter","B [325] · Closing anathemas §2"]}},
   {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
-  {"keys":["Enter","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-before"]}},
+  {"keys":["Enter","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-before"]}},
   {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","a","r","i","u","s","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#nicaea-before","#arius-before"],"#shared code":[],"#opposite code":["!priorabsence(word)","priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [325] · Closing anathemas §2","B [Arius] · Church History I.4, close of letter"]}}
 ]}
 ```
 
 At 1280 CSS pixels, search for `zzz` and reset. From the search box,
 Tab to **Language** and type `l`, then Tab to **Document** and type `u`.
-Check the John 1:1 preview. Tab four times to the results and type `john-f`
+Check the John 1:1 preview. Tab five times to the results and type `john-f`
 without pausing for John 1:14. Tab twice and press Enter to open it in B. Check the locator
 and **Catalog only** message, then Tab and press Enter to follow its link
 into A alone. Tab three times to **Add or edit A**, press Enter and save
@@ -196,7 +218,7 @@ the blank note with Tab and Enter.
   {"keys":["Tab","z","z","z"],"focus":"query","contains":["No matches"],"screenshot":true},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]}},
   {"keys":["Tab","l","Tab","u"],"focus":"document","expect":{"#count":["2 passages"],"#preview":["Latin · Gospel according to John · John 1:1, final clause"]}},
-  {"keys":["Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"B","expect":{"#A a":["#nicaea-son"],"#B a":["#john-flesh-la"],"#B aside div:nth-of-type(2)":["John 1:14, opening clause"],"#B aside div:last-child":["Catalog only · no document or direct grants"],"article a":["#nicaea-son","#john-flesh-la"],"#shared code":[],"#opposite code":[],"#onlyA code":["!created(word)","sameessence(word,father)"],"#onlyB code":[],"#comparison small":["A [325] · Profession §1","A [325] · Profession §1"]},"screenshot":true},
   {"keys":["Tab","Enter"],"focus":"A","expect":{"article a":["#john-flesh-la"],"#B h2":["B · No passage selected"]},"screenshot":true},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"note","contains":["Personal note for john-flesh-la"]},
