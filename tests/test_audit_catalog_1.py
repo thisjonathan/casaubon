@@ -29,6 +29,23 @@ class CatalogLocationTests(unittest.TestCase):
                     self.assertEqual(str(caught.exception),
                                      f"{self.path} — entry {index} — duplicate JSON key 'id'")
 
+    def test_nested_duplicate_reports_enclosing_entry(self):
+        for index, row in enumerate(self.rows, 1):
+            for raw, diagnostic in (
+                ('{"x":1,"x":1}', "duplicate JSON key 'x'"),
+                ('{"inner":[{"x":1,"x":2}]}', "duplicate JSON key 'x'"),
+                ('{"x":1}', "invalid id"),
+            ):
+                with self.subTest(entry=index, raw=raw):
+                    records = [json.dumps(r) for r in self.rows[:index - 1]]
+                    record = json.dumps({**row, "id": None})
+                    records.append(record.replace('"id": null', '"id": ' + raw))
+                    self.path.write_text("[" + ",".join(records) + "]", encoding="utf-8")
+                    with self.assertRaises(ValueError) as caught:
+                        catalog.load(self.path)
+                    self.assertEqual(str(caught.exception),
+                                     f"{self.path} — entry {index} — {diagnostic}")
+
     def test_field_order_and_duplicate_passage(self):
         reordered = [dict(reversed(row.items())) for row in self.rows]
         self.path.write_text(json.dumps(reordered), encoding="utf-8")

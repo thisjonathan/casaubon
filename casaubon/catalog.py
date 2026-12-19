@@ -75,6 +75,17 @@ def _passage(row):
     return Passage(**{**row, "grants": tuple(grants)})
 
 
+def _check_nested_keys(row):
+    # Check objects even inside malformed field values before type validation.
+    pending = list(row.values())
+    while pending:
+        value = pending.pop()
+        if isinstance(value, tuple):
+            pending.extend(_unique(value).values())
+        elif isinstance(value, list):
+            pending.extend(value)
+
+
 def load(path=SOURCES / "catalog.json"):
     """Validate all links even if the caller will display only a subset."""
     try:
@@ -87,6 +98,7 @@ def load(path=SOURCES / "catalog.json"):
             try:
                 if isinstance(row, tuple):
                     row = _unique(row)
+                    _check_nested_keys(row)
                 passage = _passage(row)
                 if passage.id in result:
                     raise ValueError(f"duplicate passage {passage.id}")
