@@ -1,5 +1,6 @@
 """Fixed verification profiles. Only explicit operator trust permits code execution."""
 
+import ast
 import re
 import shlex
 import shutil
@@ -26,6 +27,7 @@ COMMANDS = {
     "patterns": PY + ["explore"],
 }
 GENERATED = {"agda/Councils.agda", "agda/Sessions.agda"}
+TEST_FILE = re.compile(r"tests/test_\w+\.py")
 
 
 def pending(t, receipt, a):
@@ -34,7 +36,7 @@ def pending(t, receipt, a):
     # A computation on an unchanged tree needs independent replay. Reading
     # source or generated files does not create a candidate to regression-test.
     paths = receipt.get("changed", [])
-    tests_only = paths and all(re.fullmatch(r"tests/test_\w+\.py", p) for p in paths)
+    tests_only = paths and all(TEST_FILE.fullmatch(p) for p in paths)
     if not tests_only and not (
         policy.unchanged_investigation(t, receipt)
         and policy.computational_result(receipt.get("result", {}))
@@ -96,7 +98,13 @@ def verdict_changes(before, after):
 
 def proof_policy(tree, paths):
     modules = {
-        p.stem: evidence.safe_read(tree, "agda/" + p.name).decode()
+        # Ignore prose after a standalone -- token. Keep OPTIONS flags such
+        # as --safe and conservatively retain lines with a preceding quote.
+        p.stem: re.sub(
+            r'(?m)^([^"\n]*?)(?<!\S)--[ \t].*$',
+            r"\1",
+            evidence.safe_read(tree, "agda/" + p.name).decode(),
+        )
         for p in (tree / "agda").glob("*.agda")
     }
     reached = {"All"}
@@ -118,10 +126,52 @@ def proof_policy(tree, paths):
             name not in reached
             or "--safe" not in source
             or "--without-K" not in source
-            or re.search(r"\bpostulate\b|\{!!|\?|--allow-unsolved|TERMINATING|NO_POSITIVITY", source)
+            or re.search(
+                r"\bpostulate\b|\{!!|\?|--allow-unsolved|TERMINATING|NO_POSITIVITY", source
+            )
         ):
             return {"status": "fail", "reason": "unreachable, unsafe or incomplete proof " + path}
     return {"status": "pass"}
+
+
+def test_inventory(source):
+    """Track named cases and explicit assertions without importing candidate code."""
+    tree = ast.parse(source)
+    cases = set()
+    assertions = 0
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef):
+            for method in node.body:
+                if isinstance(
+                    method, (ast.FunctionDef, ast.AsyncFunctionDef)
+                ) and method.name.startswith("test"):
+                    cases.add((node.name, method.name))
+        if isinstance(node, ast.Assert) or (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr.startswith("assert")
+        ):
+            assertions += 1
+    return cases, assertions
+
+
+def coverage_only(root, base_oid, candidate_oid, paths, tests):
+    if len(tests) != len(paths):
+        return False
+    existing = evidence.tracked(root, base_oid)
+    for path in tests:
+        if path not in existing:
+            continue
+        try:
+            old, before = test_inventory(git(root, "show", base_oid + ":" + path, raw=True))
+            new, after = test_inventory(git(root, "show", candidate_oid + ":" + path, raw=True))
+        except (SyntaxError, ValueError, RecursionError):
+            return False
+        # Refactoring assertions into a helper is common. Require a net gain
+        # in each edited file and keep every original named test.
+        if not old or not old <= new or after <= before:
+            return False
+    return True
 
 
 def checkout_delta(tree, oid):
@@ -217,15 +267,11 @@ def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
             checks["candidate-verdicts"].update(status="fail", reason="changed verdicts", delta=delta)
     if "regression" in profiles:
         files = evidence.tracked(s.root, candidate_oid)
-        tests = [p for p in paths if re.fullmatch(r"tests/test_\w+\.py", p) and p in files]
+        tests = [p for p in paths if TEST_FILE.fullmatch(p) and p in files]
         if not tests:
             checks["regression"] = {"status": "fail", "reason": "no focused regression test"}
         else:
-            # New standalone tests can lock down behavior already present on the base.
-            # Any product edit or change to existing tests still needs a failing assertion.
-            coverage = len(tests) == len(paths) and not set(tests).intersection(
-                evidence.tracked(s.root, base_oid)
-            )
+            coverage = coverage_only(s.root, base_oid, candidate_oid, paths, tests)
             argv = [sys.executable, "-m", "unittest", *tests]
             for side, oid in sides.items():
                 tree = root / ("regression-" + side)
@@ -251,7 +297,9 @@ def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
                             reason="expected focused failure on base",
                         )
                     elif result["status"] == "pass" and (
-                        not re.search(r"Ran [1-9]\d* tests? in ", observed) or "skipped=" in observed
+                        not re.search(r"Ran [1-9]\d* tests? in ", observed)
+                        or "skipped=" in observed
+                        or "expected failures=" in observed
                     ):
                         result.update(status="fail", reason="missing or skipped focused tests")
                     if checkout_delta(tree, oid) != before or any(
@@ -292,6 +340,7 @@ def verify_packet(s, t):
         s, root, t["base_oid"], t["candidate_oid"], work.get("changed", []), work["checks"]
     )
     info["verification"] = checks
+    info["verification_policy"] = 2
     info["verification_files"] = evidence.manifest(logs) if logs.exists() else {}
     reason = (
         "verification complete"
@@ -302,14 +351,6 @@ def verify_packet(s, t):
         current = s.task(tid)
         if current["digest"] != t["digest"] or current["state"] != "inbox" or current["stale"]:
             raise Conflict("packet changed during checks")
-        s.sql("UPDATE tasks SET revision=revision+1 WHERE id=?", tid)
-        # Unstarted seeds have never consumed an earlier version of this premise.
-        s.sql(
-            """UPDATE dependencies SET required_revision=?
-              WHERE prerequisite=? AND evidence_hash IS NULL""",
-            revision + 1,
-            tid,
-        )
         save(s, aid, {f"r{revision + 1}-{k}": v for k, v in checks.items()})
-        policy.packet(s, s.task(tid), info, reason, aid)
+        policy.next_packet(s, t, info, reason, aid)
     return checks

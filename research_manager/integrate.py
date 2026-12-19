@@ -100,18 +100,89 @@ def untouched_review(s, tid):
         return rows[0]["seq"]
 
 
+def automatic_failure(s, t, data):
+    """Classify a failed unattended check. Never retry an operator's verification,
+    a deferral (including one during checks), or a combined-tree conflict.
+    """
+    if t["reason"] != "verification incomplete" or eligibility(s, t):
+        return None
+    events = s.rows(
+        """SELECT kind,payload FROM events WHERE task=?
+           AND kind IN ('inbox','decision','integration_blocked') ORDER BY seq DESC LIMIT 3""",
+        t["id"],
+    )
+    if [e["kind"] for e in events] != ["integration_blocked", "inbox", "inbox"]:
+        return None
+    blocked, current, previous = [parse(e["payload"]) for e in events]
+    if (
+        not blocked["reason"].startswith(t["id"] + " verification incomplete · ")
+        or current["revision"] != t["revision"]
+        or previous["reason"] != "verification required"
+    ):
+        return None
+    checks = data.get("verification", {})
+    failed = {name for name, check in checks.items() if check["status"] != "pass"}
+    base = checks.get("base-regression", {})
+    paths = data["author"]["changed"]
+    if checks.get("base-tests", {}).get("status") != "pass" or s.rows(
+        "SELECT 1 FROM dependencies WHERE prerequisite=? AND evidence_hash IS NOT NULL", t["id"]
+    ):
+        return None
+    if (
+        failed == {"regression", "base-regression", "candidate-regression"}
+        and checks["regression"].get("reason") == "no focused regression test"
+        and all(
+            checks[k]["status"] == "skipped" for k in ("base-regression", "candidate-regression")
+        )
+        and any(p == "tests" or verify.TEST_FILE.fullmatch(p) for p in parse(t["scope"]))
+    ):
+        return "missing regression"
+    tests_only = all(verify.TEST_FILE.fullmatch(p) for p in paths)
+    if failed == {"base-regression"} and (
+        base.get("exit") == 0 and base.get("reason") == "expected focused failure on base"
+    ):
+        if not tests_only:
+            return "base-regression"
+        if "verification_policy" not in data:
+            return "recheck"
+    if failed == {"candidate-reachability"} and "verification_policy" not in data:
+        return "recheck"
+    # The focused suite copies new tests onto the original product too.
+    # A faulty coverage test can therefore fail identically on both trees.
+    expected = {"candidate-tests", "candidate-regression"}
+    if tests_only and "candidate-regression" in failed:
+        expected.add("base-regression")
+    if (
+        failed
+        and failed <= expected
+        and all(checks[k].get("exit") in (1, 2) and not checks[k].get("reason") for k in failed)
+    ):
+        return "candidate tests"
+    return None
+
+
+def verification_start(s, task):
+    if task["reason"] == "verification required":
+        return untouched_review(s, task["id"])
+    data = policy.checked_packet(task)["evidence"]
+    if automatic_failure(s, task, data) == "recheck":
+        return s.one(
+            "SELECT max(seq) AS seq FROM events WHERE task=? AND kind='inbox'", task["id"]
+        )["seq"]
+
+
 def pending_verification(s, cid=None):
-    """Identify fresh, critic-passed patches awaiting the initial local checks."""
+    """Include one fresh check for patches affected by a corrected verification rule."""
     rows = s.rows(
         """SELECT * FROM tasks t WHERE state='inbox' AND NOT stale AND role='implement'
-           AND reason='verification required' AND candidate_oid IS NOT NULL
+           AND reason IN ('verification required','verification incomplete') AND candidate_oid IS NOT NULL
            AND (? IS NULL OR campaign=?) ORDER BY seq""",
         cid,
         cid,
     )
     for task in rows:
         try:
-            if untouched_review(s, task["id"]) and not eligibility(s, task):
+            if verification_start(s, task) and not eligibility(s, task):
                 yield task
         except Conflict:
             # A damaged packet needs individual review. Never group it or run its checks.
@@ -129,8 +200,10 @@ def active_auto_run(s):
     run = rows[0]
     settings = parse(run["payload"])
     run["replan_minutes"] = settings.get("replan_minutes")
+    run["editorial_minutes"] = settings.get("editorial_minutes")
     run["auto_verify"] = bool(settings.get("auto_verify"))
     run["auto_revise"] = bool(settings.get("auto_revise"))
+    run["avoid_overlap"] = bool(settings.get("avoid_overlap"))
     if not (run["auto_verify"] or run["auto_revise"]):
         return None
     if s.campaign(run["campaign"])["status"] != "open":
@@ -318,7 +391,11 @@ def combine(s, batch):
         raise Conflict("combined patch changes files outside the reviewed paths")
     ids = ", ".join(t["id"] for t in batch["tasks"])
     details = "\n".join(f"{t['campaign']} {t['id']} {t['candidate_oid']}" for t in batch["tasks"])
-    return git(s.root, "commit-tree", tree, "-p", batch["head"], "-m", f"Integrate {ids}\n\n{details}")
+    subject = f"Integrate {ids}"
+    if len(batch["tasks"]) == 1:
+        path = min(allowed, key=lambda p: (p.startswith("tests/"), p.startswith("docs/"), p))
+        subject += " · " + path
+    return git(s.root, "commit-tree", tree, "-p", batch["head"], "-m", f"{subject}\n\n{details}")
 
 
 def require_pass(label, checks):
@@ -513,6 +590,16 @@ def recover_fast(s, campaign=None):
             return
 
 
+def current_verified_patch(task, event):
+    """A verified integration for the exact task revision and candidate."""
+    return (
+        event.get("mode") in ("verified", "auto-verified")
+        and event["digest"] == task["digest"]
+        and event["revision"] == task["revision"]
+        and event["candidate"] == task["candidate_oid"]
+    )
+
+
 def campaign_tip(s, c):
     rows = s.rows(
         """SELECT payload FROM events WHERE campaign=? AND kind IN ('integrated','checkpoint')
@@ -551,13 +638,9 @@ class FastForward:
         ):
             return
         if self.verify_campaign:
-            if (
-                reckless
-                or t["campaign"] != self.verify_campaign
-                or t["reason"] != "verification required"
-            ):
+            if reckless or t["campaign"] != self.verify_campaign:
                 return
-            since = untouched_review(s, tid)
+            since = verification_start(s, t)
             c = s.campaign(self.verify_campaign)
             if (
                 not since
@@ -571,7 +654,10 @@ class FastForward:
             if reason:
                 raise Conflict(reason)
             checks = policy.checked_packet(t)["evidence"].get("verification", {})
-            if not reckless and any(check["status"] != "pass" for check in checks.values()):
+            rechecking = self.verify_campaign and t["reason"] == "verification incomplete"
+            if not (reckless or rechecking) and any(
+                check["status"] != "pass" for check in checks.values()
+            ):
                 raise Conflict("previous verification incomplete. Retry the verified workflow.")
             item = inspect_candidate(s, t)
             base = item["base_oid"]

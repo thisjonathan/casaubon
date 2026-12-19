@@ -6,6 +6,7 @@ from pathlib import Path
 
 from test_evidence import StubRepo
 
+from research_manager import verify
 from research_manager.fake import negative
 from research_manager.store import encode, parse
 
@@ -239,6 +240,159 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
         plans = self.db("SELECT payload FROM events WHERE kind='integration_ready' ORDER BY seq")
         self.assertIn("combined", parse(plans[1]["payload"])["checks"])
         self.assertFalse(parse(self.cli("run", "night", "--auto-verify", "--json"))["integrated"])
+
+    def test_editorial_reviews_follow_changed_verified_studies(self):
+        paths = [f"docs/studies/0{i}-example.md" for i in (1, 2, 3)]
+        seeds, changes = [], {}
+        for i, path in enumerate(paths, 1):
+            test = f"tests/test_study_{i}.py"
+            question = f"Write case {i}?"
+            seeds.append(
+                dict(self.patch["seeds"][0], key=f"a{i}", question=question, paths=[path, test])
+            )
+            changes[question] = {
+                path: f"# Case {i}\n\nThe term in argument {i}.\nRepeated\nRepeated\n",
+                test: (
+                    TEST + f'        self.assertTrue(Path("{path}").exists())\n'
+                    f'        self.assertIn("argument {i}", Path("{path}").read_text())\n'
+                ),
+            }
+        self.add(
+            dict(self.patch, seeds=seeds, paths=["docs", "tests"], limits={"calls": 10, "jobs": 1})
+        )
+        first, second = [
+            {"path": p, "quote": f"The term in argument {i}."} for i, p in enumerate(paths[:2], 1)
+        ]
+        finding = {
+            "kind": "terminology",
+            "observation": "Different senses of the term",
+            "recommendation": "Explain the change.",
+            "references": [first, second],
+        }
+        result = {
+            "reviewed": paths[:2],
+            "findings": [
+                finding,
+                dict(finding, references=[first, first]),
+                dict(finding, references=[first, dict(second, quote="Repeated")]),
+                dict(finding, references=[first, dict(second, path="../unauthorized.md")]),
+            ],
+        }
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "by_question": changes,
+                    "result_by_question": {
+                        "Compare verified case studies after 4 calls.": result,
+                        "Compare verified case studies after 7 calls.": {
+                            "reviewed": paths,
+                            "findings": [],
+                        },
+                    },
+                }
+            )
+        )
+        options = (
+            "--worker",
+            "codex",
+            "--auto-verify",
+            "--rolling-head",
+            "--editorial-minutes",
+            "60",
+            "--json",
+        )
+        self.assertEqual(parse(self.cli("editorial", "demo", "--json")), [])
+        run = parse(self.cli("run", "demo", *options))
+        self.assertEqual(run["by_purpose"], {"work": 3, "critic": 3, "editorial": 1})
+        self.assertEqual(run["task_count"], 3)
+        self.assertEqual(run["followups"], [])
+        self.assertIn("./rmgr editorial demo", self.cli("summary", "demo"))
+        prompt = parse((self.state / "evidence/5/prompt").read_text().splitlines()[-1])
+        self.assertEqual(prompt["allowed_edits"], [])
+        self.assertEqual(prompt["role"], "editorial")
+        self.assertEqual(prompt["inputs"], paths[:2])
+        self.assertEqual(prompt["oid"], run["integrated"]["T002"])
+        (review,) = parse(self.cli("editorial", "demo", "--json"))
+        self.assertEqual(review["state"], "accepted")
+        self.assertEqual(review["base"], prompt["oid"])
+        self.assertEqual(review["changed"], paths[:2])
+        self.assertTrue(review["report"]["complete"])
+        self.assertEqual(len(review["report"]["excluded"]), 3)
+        self.assertEqual(
+            review["report"]["findings"],
+            [dict(finding, references=[dict(first, line=3), dict(second, line=3)])],
+        )
+        self.assertIn(f"{paths[1]}:3", self.cli("editorial", "demo"))
+        self.assertFalse(self.db("SELECT id FROM tasks WHERE state='inbox'"))
+        self.assertEqual(parse(self.cli("run", "demo", *options))["calls"], 0)
+        # The third integration is eligible only after the original interval expires.
+        self.db(
+            "UPDATE events SET payload=json_set(payload,'$.started',0) WHERE kind='editorial_round'"
+        )
+        self.assertEqual(parse(self.cli("run", "demo", *options))["by_purpose"], {"editorial": 1})
+        latest, earlier = parse(self.cli("editorial", "demo", "--history", "--json"))
+        self.assertEqual(latest["changed"], paths[2:])
+        self.assertEqual(latest["report"], {"complete": True, "findings": [], "excluded": []})
+        self.assertEqual(earlier["report"], review["report"])
+        self.db(
+            "UPDATE events SET payload=json_set(payload,'$.started',0) WHERE kind='editorial_round'"
+        )
+        self.assertEqual(parse(self.cli("run", "demo", *options))["calls"], 0)
+
+    def test_editorial_requires_verified_versions_and_explicit_activation(self):
+        paths = ["docs/studies/01-a.md", "docs/studies/02-b.md"]
+        self.patch.update(paths=["docs", "tests"], limits={"jobs": 1, "calls": 4})
+        self.add(self.patch)
+        options = ("--worker", "codex", "--rolling-head", "--auto-verify", "--json")
+        self.cli("run", "demo", "--editorial-minutes", "1", code=2)
+        self.cli("run", "demo", *options, "--editorial-minutes", "0", code=2)
+        self.assertFalse(self.db("SELECT 1 FROM attempts"))
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "by_question": {
+                        self.patch["seeds"][0]["question"]: {
+                            paths[0]: "first",
+                            paths[1]: "second",
+                            "docs/studies/README.md": "collection",
+                            "tests/test_a.py": TEST
+                            + f'        self.assertTrue(Path("{paths[0]}").exists())\n',
+                        }
+                    },
+                    "result_by_question": {
+                        "Compare verified case studies after 2 calls.": {
+                            "reviewed": paths[:1],
+                            "findings": [],
+                        },
+                    },
+                }
+            )
+        )
+        self.assertEqual(
+            parse(self.cli("run", "demo", *options))["by_purpose"], {"work": 1, "critic": 1}
+        )
+        enabled = (*options, "--editorial-minutes", "5")
+        event = parse(self.db("SELECT payload FROM events WHERE kind='integrated'")[0]["payload"])
+        for bad in (dict(event, mode="fast-n-loose"), dict(event, digest="old")):
+            self.db("UPDATE events SET payload=? WHERE kind='integrated'", encode(bad))
+            self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 0)
+        self.db("UPDATE events SET payload=? WHERE kind='integrated'", encode(event))
+        # A trusted checkpoint is not a verified revision of the article.
+        for content in ("unreviewed edit", "second"):
+            self.cli("pause", "demo", "--wait")
+            (self.repo / paths[1]).write_text(content)
+            self.git("commit", "-qam", "Operator edit")
+            self.cli("resume", "demo", "--checkpoint", self.git("rev-parse", "HEAD"))
+            if content == "unreviewed edit":
+                self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 0)
+        self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 1)
+        (review,) = parse(self.cli("editorial", "demo", "--json"))
+        self.assertEqual(sorted(review["studies"]), paths)
+        self.assertFalse(review["report"]["complete"])
+        self.assertIn("Incomplete review", self.cli("editorial", "demo"))
+        self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 0)
 
     def test_periodic_planner_proposes_bounded_verified_work(self):
         paths = ["tests/test_a.py", "tests/test_b.py"]
@@ -638,6 +792,137 @@ builtins.input = change"""
         self.assertEqual(self.show()["decisions"][0]["note"], "Earlier approval")
         self.assertEqual(self.show()["revision"], 1)
         self.assertEqual(len(self.db("SELECT * FROM events WHERE kind='integrated'")), 1)
+
+    def test_auto_recheck_previous_coverage_failure_without_another_call(self):
+        stronger = TEST + '        self.assertTrue(Path("README.md").is_file())\n'
+        self.launch(dict(self.patch, limits={"calls": 2}), write={"tests/test_existing.py": stronger})
+        # Run the pre-update policy in the fixture to produce a real failed
+        # verification packet and integration_blocked event.
+        proc = self.start(
+            "--auto-verify",
+            inject="""
+import sys
+from research_manager import policy, verify
+verify.coverage_only = lambda *args: False
+original = policy.next_packet
+def legacy(s, t, data, reason, aid):
+    data.pop('verification_policy')
+    return original(s, t, data, reason, aid)
+policy.next_packet = legacy
+""",
+        )
+        self.assertEqual(proc.wait(timeout=30), 0)
+        self.assertEqual(self.show()["reason"], "verification incomplete")
+        self.assertIn("--auto-verify", self.cli("approve-all", "demo", "--reckless"))
+        run = parse(self.cli("run", "demo", "--auto-verify", "--auto-revise", "--json"))
+        self.assertEqual(run["calls"], 0)
+        self.assertEqual(list(run["integrated"]), ["T001"])
+        self.assertEqual(self.show()["revision"], 3)
+        self.assertEqual((self.repo / "tests/test_existing.py").read_text(), stronger)
+
+    def test_removing_or_skipping_cases_cannot_count_as_coverage(self):
+        more = TEST + '        self.assertTrue(Path("README.md").is_file())\n'
+        self.launch(
+            write={"tests/test_existing.py": more.replace("test_observation", "test_other")}
+        )
+        self.cli("run", "demo", "--auto-verify", "--auto-revise")
+        self.assertEqual(self.show()["reason"], "verification incomplete")
+        self.assertFalse(self.show()["decisions"])
+        self.launch(
+            dict(self.patch, id="skip"),
+            write={
+                "tests/test_existing.py": more
+                + '\n    @unittest.skip("later")\n    def test_skip(self): pass\n'
+            },
+        )
+        self.cli("run", "skip", "--auto-verify")
+        self.assertEqual(self.show("T002")["reason"], "verification incomplete")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_verification_repair_preserves_the_reviewed_patch_and_full_checks(self):
+        self.launch(write={"tests/test_behavior.py": TEST, "new.py": "value = 1\n"})
+        self.cli("run", "demo", "--auto-verify")
+        old = self.show()
+        self.assertEqual(old["reason"], "verification incomplete")
+        self.assertIn("base-regression", self.cli("approve-all", "demo"))
+        fixed = TEST + '        self.assertTrue(Path("new.py").is_file())\n'
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "write": {"tests/test_behavior.py": fixed, "new.py": "value = 1\n"},
+                }
+            )
+        )
+        run = parse(self.cli("run", "demo", "--auto-verify", "--auto-revise", "--json"))
+        self.assertEqual(run["revisions"], [{"id": "T001", "revision": 2}])
+        self.assertEqual(run["by_purpose"], {"work": 1, "critic": 1})
+        self.assertEqual(list(run["integrated"]), ["T001"])
+        self.assertEqual(self.show()["decisions"][0]["packet_digest"], old["digest"])
+        context = parse((self.state / "evidence/3/prompt").read_text().splitlines()[-1])
+        self.assertIn("value = 1", context["previous_patch"])
+        self.assertEqual(len(context["previous"]), 2)
+        self.assertIn("unconditional assertion", context["history"][0]["note"])
+        checks = self.show()["packet"]["evidence"]["verification"]
+        self.assertEqual(checks["base-regression"]["exit"], 1)
+        self.assertEqual(checks["candidate-regression"]["exit"], 0)
+
+    def test_fresh_verification_failure_is_repaired_before_runner_drains(self):
+        self.launch(
+            dict(self.patch, limits={"calls": 4}),
+            write={"tests/test_behavior.py": TEST, "new.py": "# change\n"},
+        )
+        run = parse(self.cli("run", "demo", "--auto-verify", "--auto-revise", "--json"))
+        self.assertEqual(run["revisions"], [{"id": "T001", "revision": 2}])
+        self.assertEqual(run["by_purpose"], {"work": 1, "critic": 1})
+        self.assertFalse(run["integrated"])
+        self.assertEqual(self.show()["reason"], "verification incomplete")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_only_actionable_unattended_test_failures_are_returned(self):
+        first = self.patch["seeds"][0]
+        second = dict(first, key="b", question="Break a focused test")
+        third = dict(first, key="c", question="Defer a broken patch")
+        self.launch(
+            dict(self.patch, seeds=[first, second, third]),
+            by_question={
+                first["question"]: {"new.py": "# missing a test\n"},
+                second["question"]: {"tests/test_bad.py": TEST + "        self.fail()\n"},
+                third["question"]: {"new.py": "# deferred\n"},
+            },
+        )
+        self.cli("run", "demo", "--auto-verify")
+        self.cli("decide", "T003", "defer", "--revision", "2", "--note", "Wait")
+        result = parse(self.cli("approve-all", "demo", "--reckless", "--merge", "--json"))
+        self.assertEqual(
+            {tid: entry["reason"] for tid, entry in result["revisions"].items()},
+            {"T001": "missing regression", "T002": "candidate tests"},
+        )
+        self.assertEqual(self.show("T003")["state"], "inbox")
+        self.assertFalse(result["reviews"] or result["merged"])
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_proof_policy_distinguishes_prose_from_holes(self):
+        folder = self.repo / "agda"
+        folder.mkdir()
+        (folder / "All.agda").write_text("import Healing\n")
+        source = "{-# OPTIONS --safe --without-K #-}\nmodule Healing where\n"
+        path = folder / "Healing.agda"
+        for suffix, expected in (
+            ("  -- Can we prove this?\n", "pass"),
+            ("  proof = tt  -- What about the converse?\n", "pass"),
+            ("  proof = ?  -- Missing proof\n", "fail"),
+            ("  -- --safe\n  proof = ?\n", "fail"),
+            ("  postulate forbidden : Set\n", "fail"),
+            ("  {-# TERMINATING #-}\n", "fail"),
+        ):
+            path.write_text(source + suffix)
+            self.assertEqual(
+                verify.proof_policy(self.repo, ["agda/Healing.agda"])["status"], expected
+            )
+        (folder / "All.agda").write_text("-- import Healing\n")
+        path.write_text(source)
+        self.assertEqual(verify.proof_policy(self.repo, ["agda/Healing.agda"])["status"], "fail")
 
     def test_implementation_still_needs_a_failing_assertion(self):
         self.launch(write={"tests/test_behavior.py": TEST, "new.py": "# change\n"})

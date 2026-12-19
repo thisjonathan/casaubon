@@ -99,6 +99,27 @@ class ReadingCostTests(unittest.TestCase):
                                      (1, 1) if budget >= 2 else (budget, 2))
                     self.assertEqual(result["rows"], default["rows"])
 
+    def test_all_minima_nonconsecutive_winning_pairs(self):
+        keys = ["553", "681", "451"]
+        first = ["553", "681"]
+        second = ["681", "451"]
+        # The sixth check pairs 553 with 451, leaving fusion and number tied.
+        for budget, minima, bounds, checked, truncated in [
+            (4, [], (2, 3), 4, True),
+            (5, [first], (2, 2), 5, True),
+            (6, [first], (2, 2), 6, True),
+            (7, [first, second], (2, 2), 7, False),
+            (8, [first, second], (2, 2), 7, False),
+        ]:
+            with self.subTest(budget=budget):
+                result = readings.reading_cost("one nature", keys, all_minima=True,
+                                               max_checks=budget)
+                self.assertEqual(result["minimum"], first if minima else None)
+                self.assertEqual(result["minima"], minima)
+                self.assertEqual((result["lower_bound"], result["upper_bound"]), bounds)
+                self.assertEqual(result["checked"], checked)
+                self.assertEqual(result["truncated"], truncated)
+
     def test_all_minima_when_every_reading_ties(self):
         self.assertIn("all_minima", inspect.signature(readings.reading_cost).parameters)
         result = readings.reading_cost("one will", "553", all_minima=True, max_checks=1)

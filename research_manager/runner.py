@@ -11,6 +11,7 @@ from . import adapter as codex
 from . import (
     approvals,
     browser,
+    editorial,
     evidence,
     integrate,
     policy,
@@ -131,9 +132,35 @@ def roll_base(s, c, t):
     return s.task(tid)
 
 
+def next_ready(s, cid, now, avoid_overlap):
+    """Prefer due critics. Skip busy file scopes without blocking unrelated authors."""
+    occupied = []
+    if avoid_overlap:
+        for row in s.rows(
+            """SELECT scope FROM tasks WHERE campaign=? AND role='implement'
+               AND state IN ('running','awaiting_critic','critiquing','checking')""",
+            cid,
+        ):
+            occupied.extend(parse(row["scope"]))
+    for task in s.sql(
+        """SELECT id,role,state,scope FROM tasks WHERE campaign=? AND NOT stale AND
+           state IN ('ready','awaiting_critic') AND (retry_at IS NULL OR retry_at<=?)
+           ORDER BY state='awaiting_critic' DESC,priority DESC,seq""",
+        cid,
+        now,
+    ):
+        if occupied and task["state"] == "ready" and task["role"] == "implement":
+            paths = parse(task["scope"])
+            if any(policy.permits(occupied, p) for p in paths) or any(
+                policy.permits(paths, p) for p in occupied
+            ):
+                continue
+        return s.task(task["id"])
+
+
 def claim(
     s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False,
-    replan_minutes=None,
+    replan_minutes=None, editorial_minutes=None, avoid_overlap=False,
 ):
     with s.write():
         c = s.campaign(cid)
@@ -145,15 +172,9 @@ def claim(
         remaining = limits["calls"] - c["calls_reserved"]
         if remaining <= 0:
             return
-        tasks = s.rows(
-            """SELECT * FROM tasks WHERE campaign=? AND NOT stale AND
-               state IN ('ready','awaiting_critic') AND (retry_at IS NULL OR retry_at<=?)
-               ORDER BY state='awaiting_critic' DESC,priority DESC,seq LIMIT 1""",
-            cid,
-            now,
-        )
-        if tasks and tasks[0]["state"] == "awaiting_critic":
-            t, purpose = tasks[0], "critic"
+        task = next_ready(s, cid, now, avoid_overlap)
+        if task and task["state"] == "awaiting_critic":
+            t, purpose = task, "critic"
         else:
             reviews = s.one(
                 """SELECT count(*) n FROM tasks WHERE campaign=? AND role!='planner'
@@ -161,11 +182,17 @@ def claim(
             )["n"]
             if remaining <= reviews:
                 return
-            planned = replan.schedule(s, c, now, replan_minutes, remaining - reviews, not tasks and not n)
+            planned = editorial.schedule(s, c, now, editorial_minutes)
+            purpose = "editorial"
+            if not planned:
+                planned = replan.schedule(
+                    s, c, now, replan_minutes, remaining - reviews, not task and not n
+                )
+                purpose = "replan"
             if planned:
-                t, purpose = planned, "replan"
-            elif tasks:
-                t = tasks[0]
+                t = planned
+            elif task:
+                t = task
                 purpose = "planner" if t["role"] == "planner" else "work"
             else:
                 return
@@ -176,7 +203,7 @@ def claim(
                 pause(s, cid, f"cannot confirm rolling HEAD: {exc}")
                 t = None
             if t is None:
-                if purpose == "replan":
+                if purpose in ("replan", "editorial"):
                     s.transition(planned["id"], "cancelled", "rolling head unavailable")
                 return
         tid = t["id"]
@@ -241,7 +268,7 @@ def imported(s, a, r):
         s.sql("INSERT INTO artifacts VALUES(?,?,?,?,?)", aid, name, name, length, digest)
     if reason:
         retries = parse(c["limits"])["retries"]
-        retry = a["ordinal"] <= retries and a["purpose"] not in ("planner", "replan")
+        retry = a["ordinal"] <= retries and t["role"] != "planner"
         if reason == "schema":
             retry &= a["ordinal"] == 1
         if reason == "cancelled":
@@ -270,7 +297,9 @@ def imported(s, a, r):
         t = s.task(tid)
     verify.save(s, aid, r.get("checks", {}))
     s.transition(tid, "checking", aid=aid)
-    if a["purpose"] == "replan":
+    if a["purpose"] == "editorial":
+        editorial.record(s, c, a, r["result"])
+    elif a["purpose"] == "replan":
         replan.admit(s, c, a, r["result"])
     elif a["purpose"] == "planner":
         s.sql("SAVEPOINT proposals")
@@ -469,7 +498,7 @@ def control(s, op, key, reason=None):
             last = s.one("SELECT * FROM attempts WHERE task=? ORDER BY id DESC LIMIT 1", key)
             if (
                 last["ordinal"] > parse(s.campaign(cid)["limits"])["retries"]
-                or last["purpose"] in ("planner", "replan")
+                or t["role"] == "planner"
             ):
                 raise Conflict("retries exhausted")
             s.transition(key, "awaiting_critic" if last["purpose"] == "critic" else "ready", reason)
@@ -484,6 +513,12 @@ def control(s, op, key, reason=None):
 
 def configure(s, cid, args, now, fast=None):
     original = s.campaign(cid)
+    editorial_interval = getattr(args, "editorial_minutes", None)
+    if editorial_interval is not None:
+        policy.require(
+            editorial_interval > 0 and args.rolling_head and args.auto_verify,
+            "--editorial-minutes needs positive minutes, --rolling-head and --auto-verify",
+        )
     interval = getattr(args, "replan_minutes", None)
     if interval is not None:
         policy.require(interval > 0 and args.rolling_head and args.implementation_followups
@@ -558,12 +593,14 @@ def configure(s, cid, args, now, fast=None):
             limits=limits,
             deadline=end,
             replan_minutes=interval,
+            editorial_minutes=editorial_interval,
             rolling_head=getattr(args, "rolling_head", False),
             implementation_followups=getattr(args, "implementation_followups", False),
             browser=browser_info,
             fast_n_loose=target if getattr(args, "fast_n_loose", False) else None,
             auto_verify=target if getattr(args, "auto_verify", False) else None,
             auto_revise=getattr(args, "auto_revise", False),
+            avoid_overlap=getattr(args, "avoid_overlap", False),
         )
         return end
 
@@ -590,14 +627,18 @@ def run(s, args):
         end = configure(s, cid, args, time.time(), fast)
         storage = process.Storage(s.state, parse(s.campaign(cid)["limits"]))
         mono = time.monotonic() + end - time.time()
-        backlog = [t["id"] for t in integrate.pending_verification(s, cid)] if verify_run else []
+        backlog, rechecks = [], []
+        if verify_run:
+            for task in integrate.pending_verification(s, cid):
+                queue = rechecks if task["reason"] == "verification incomplete" else backlog
+                queue.append(task["id"])
         revise = getattr(args, "auto_revise", False)
         first = True
         while True:
             completed = reconcile(s, children)
-            if revise and (first or completed) and time.monotonic() < mono:
+            review = revise and (first or bool(completed))
+            if review and not verify_run and time.monotonic() < mono:
                 approvals.queue_revisions(s, cid)
-            first = False
             if fast:
                 for tid in dict.fromkeys(backlog + completed):
                     t = s.task(tid)
@@ -608,17 +649,22 @@ def run(s, args):
                         elif tid in fast.blocked:
                             print(f"Blocked {tid} · {fast.blocked[tid]}", file=sys.stderr, flush=True)
                 backlog.clear()
+            # A local check can itself create a repairable inbox packet. Process
+            # it before deciding whether the queue has drained.
+            if review and verify_run and time.monotonic() < mono:
+                approvals.queue_revisions(s, cid)
+            first = False
             c = s.one("SELECT status,stop_reason,calls_reserved,limits FROM campaigns WHERE id=?", cid)
             limits = parse(c["limits"])
             if c["status"] == "paused":
                 reason = c["stop_reason"] or "paused"
             elif time.time() >= end or time.monotonic() >= mono:
                 reason = "deadline"
-            elif c["calls_reserved"] >= limits["calls"]:
+            elif not rechecks and c["calls_reserved"] >= limits["calls"]:
                 reason = "call limit"
             elif storage.full():
                 reason = "disk limit"
-            elif len(active(s)) >= limits["jobs"]:
+            elif not rechecks and len(active(s)) >= limits["jobs"]:
                 # Avoid opening a write transaction and loading a large campaign
                 # definition on every tick while all slots are already occupied.
                 time.sleep(0.08)
@@ -632,6 +678,8 @@ def run(s, args):
                     implementation_followups=args.implementation_followups,
                     allow_browser=getattr(args, "browser", False),
                     replan_minutes=getattr(args, "replan_minutes", None),
+                    editorial_minutes=getattr(args, "editorial_minutes", None),
+                    avoid_overlap=getattr(args, "avoid_overlap", False),
                 )
                 if job:
                     aid, nonce = job
@@ -649,6 +697,11 @@ def run(s, args):
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
                     )
+                    continue
+                # Fill worker slots first. Recheck old packets one at a time,
+                # reconciling finished jobs between local checks. No call needed.
+                if rechecks:
+                    backlog.append(rechecks.pop(0))
                     continue
                 if s.rows(
                     "SELECT 1 FROM tasks WHERE campaign=? AND state IN ('ready','awaiting_critic') AND NOT stale LIMIT 1",

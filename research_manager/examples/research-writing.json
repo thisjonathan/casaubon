@@ -1,0 +1,421 @@
+{
+  "name": "research-writing-v1",
+  "criteria": [
+    "Write economical scholarly prose. The opening states the question and a specific finding in the author's own words. Develop the argument through local evidence and a plausible alternative with different consequences. Keep second-person instructions and imperatives out of analytical prose. Gather operational details under clear reproduction or reference headings where practical. Preserve the document's individual voice and existing deep links.",
+    "Preserve quotations, locators, document identifiers, examples, caveats and attribution. Distinguish witness text, translation, editorial choices and model results. Label counterfactuals. Cite only material available locally and do not imply an external edition was consulted. Preserve existing interfaces and tests.",
+    "Add a focused unittest for a substantive new link, passage-to-claim relationship or reproducible example in the article. The assertion must fail on the original checkout and pass on the new one. Exercise a real research claim or navigation path, avoiding prose snapshots, word counts and style rules. Check local links and replay the relevant examples offline. The critic should assess the argument as well as independently checking its evidence."
+  ],
+  "seeds": [
+    {
+      "key": "paper_map",
+      "role": "implement",
+      "priority": 100,
+      "paths": [
+        "docs/README.md",
+        "README.md",
+        "tests/test_paper_map.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/README.md",
+        "sources/README.md",
+        "agda/README.md"
+      ],
+      "question": "Write a concise research map in docs/README.md and link it from the root README without displacing the featured studies or changelog. How does evidence travel through this repository?",
+      "accept": [
+        "Organize by questions and responsibilities. A reader can navigate from an excerpt and a case transcript through the Python model to a generated answer and its Agda boundary. Identify authoritative inputs, derived files, tests and optional tooling. Preserve paths, distinguish repository-only files from the offline archive and check the links."
+      ]
+    },
+    {
+      "key": "paper_directory",
+      "role": "implement",
+      "priority": 100,
+      "paths": [
+        "docs/studies/README.md",
+        "tests/test_paper_directory.py"
+      ],
+      "inputs": [
+        "docs/studies",
+        "sources/README.md",
+        "tests/test_study_links.py"
+      ],
+      "question": "Edit the studies index as the table of contents of a research collection. What can each of the thirteen examples establish?",
+      "accept": [
+        "The first screen foregrounds the studies. Each entry has a direct link and a specific finding or unresolved question. Group by problem, distinguish constructed cases from historical witnesses, and put the tool directory after the studies. Preserve the three existing Route headings, anchors, examples and all links required by the inventory tests."
+      ]
+    },
+    {
+      "key": "paper_study_01",
+      "role": "implement",
+      "priority": 99,
+      "paths": [
+        "docs/studies/01-nicaea.md",
+        "tests/test_study_01.py"
+      ],
+      "inputs": [
+        "docs/studies/01-nicaea.md",
+        "sources/01-nicaea",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/01-nicaea.md as a short research article. Arius and Nicaea share a phrase about an earlier absence. How does quotation inside a condemnation change its force?",
+      "accept": [
+        "The analysis distinguishes speaker, quoted position and council. It contrasts priority to the ages with priority to generation and follows one exact clause into opposite signed readings.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_04",
+      "role": "implement",
+      "priority": 99,
+      "paths": [
+        "docs/studies/04-ephesus.md",
+        "tests/test_study_04.py"
+      ],
+      "inputs": [
+        "docs/studies/04-ephesus.md",
+        "sources/04-ephesus",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/04-ephesus.md as a short research article. Why does the title Theotokos follow in one letter while the reply leaves it open?",
+      "accept": [
+        "The analysis distinguishes the origin of divinity from the identity of the child, traces both premises of the inference, and relates it to the different accounts of suffering. A missing premise does not establish a historical rejection.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_07",
+      "role": "implement",
+      "priority": 99,
+      "paths": [
+        "docs/studies/07-wills.md",
+        "tests/test_study_07.py"
+      ],
+      "inputs": [
+        "docs/studies/07-wills.md",
+        "sources/07-wills",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/07-wills.md as a short research article. What changes between the natural and personal senses of one will, and what changes only with Cairo?",
+      "accept": [
+        "The study isolates sense and document as two variables, distinguishing what 681 and 2014 share from the added personal count. It explains why the Chalcedon quotation alone supplies neither a count of wills nor the later vocabulary.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_13",
+      "role": "implement",
+      "priority": 99,
+      "paths": [
+        "docs/studies/13-procession.md",
+        "tests/test_study_13.py"
+      ],
+      "inputs": [
+        "docs/studies/13-procession.md",
+        "sources/13-procession",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/13-procession.md as a short research article. Why can two Latin accounts agree on procession yet differ on the number of principles?",
+      "accept": [
+        "The argument compares the direct grant and derived result, distinguishes what unum principium counts, and separates the John passage from the later interpretations. It preserves uncertainty about attribution.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_02",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/02-hypostasis.md",
+        "tests/test_study_02.py"
+      ],
+      "inputs": [
+        "docs/studies/02-hypostasis.md",
+        "sources/02-hypostasis",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/02-hypostasis.md as a short research article. How much does a count of essences determine about hypostases?",
+      "accept": [
+        "A comparison of the two local witnesses identifies which count each supplies. One minimal change of evidence demonstrates the independence of the two axes.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_03",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/03-constantinople.md",
+        "tests/test_study_03.py"
+      ],
+      "inputs": [
+        "docs/studies/03-constantinople.md",
+        "sources/03-constantinople",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/03-constantinople.md as a short research article. Does shared worship settle the status of the Spirit as created?",
+      "accept": [
+        "The account separates the 381 clause from the later letter. It explains the transition from OPEN to OPPOSED and shows why moving the denial into the earlier passage would change the argument.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_05",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/05-chalcedon.md",
+        "tests/test_study_05.py"
+      ],
+      "inputs": [
+        "docs/studies/05-chalcedon.md",
+        "sources/05-chalcedon",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/05-chalcedon.md as a short research article. What does the refusal of confusion establish about the subject of change?",
+      "accept": [
+        "The argument compares Vincent and the Definition at the level of their actual predicates. It identifies the extra inference a stronger reading would need and distinguishes the affirmation from its signed denial.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_06",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/06-one-nature.md",
+        "tests/test_study_06.py"
+      ],
+      "inputs": [
+        "docs/studies/06-one-nature.md",
+        "sources/06-one-nature",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/06-one-nature.md as a short research article. Why can the same premise help establish union and defeat fusion?",
+      "accept": [
+        "The study traces the union, fusion and numerical readings through the same evidence, distinguishes direct denials from the count rule and states which interpretation the model cannot choose.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_08",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/08-images.md",
+        "tests/test_study_08.py"
+      ],
+      "inputs": [
+        "docs/studies/08-images.md",
+        "sources/08-images",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/08-images.md as a short research article. What is the object of honour in the argument about images?",
+      "accept": [
+        "A close comparison of two argument positions explains why two opposed judgments can have different grounds. It identifies the assumption behind a broader reading and checks the limit with a counterexample.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_09",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/09-florence.md",
+        "tests/test_study_09.py"
+      ],
+      "inputs": [
+        "docs/studies/09-florence.md",
+        "sources/09-florence",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/09-florence.md as a short research article. What would make the phrase ‘from the Father’ exclusive?",
+      "accept": [
+        "The Greek and Latin clauses are compared at their own locators. The analysis distinguishes a claim about origin from a count of principles, with a controlled contrast for the added word ‘alone’.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_10",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/10-premises.md",
+        "tests/test_study_10.py"
+      ],
+      "inputs": [
+        "docs/studies/10-premises.md",
+        "sources/10-premises",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/10-premises.md as a short research article. How does pooling produce an argument neither speaker can make independently?",
+      "accept": [
+        "The article identifies the missing premises by speaker, labels the construction and temporary assumptions, and shows why intersection and discharge change the answer. It relates the construction to the historical Ephesus example without inventing an exchange.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_11",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/11-counterpositions.md",
+        "tests/test_study_11.py"
+      ],
+      "inputs": [
+        "docs/studies/11-counterpositions.md",
+        "sources/11-counterpositions",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/11-counterpositions.md as a short research article. Whose objection is responsible for a clash between signed claims?",
+      "accept": [
+        "The study distinguishes attribution, quotation and endorsement. It identifies a minimal conflicting set, a control that does not clash and the limits of assigning a trial premise to a historical author.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_12",
+      "role": "implement",
+      "priority": 96,
+      "paths": [
+        "docs/studies/12-gregory.md",
+        "tests/test_study_12.py"
+      ],
+      "inputs": [
+        "docs/studies/12-gregory.md",
+        "sources/12-gregory",
+        "sources/catalog.json"
+      ],
+      "question": "Revise docs/studies/12-gregory.md as a short research article. Can a clash about healing identify the objection that produced it?",
+      "accept": [
+        "The account distinguishes a signed denial of assumption from constructive negation. It connects a tested counterfactual to the exact scope of the local Healing proof and gives the reader a direct link to that proof note.",
+        "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_dialogues",
+      "role": "implement",
+      "priority": 92,
+      "paths": [
+        "docs/dialogues/README.md",
+        "tests/test_paper_dialogues.py"
+      ],
+      "inputs": [
+        "docs/studies/10-premises.md",
+        "docs/studies/07-wills.md",
+        "docs/dialogues/README.md"
+      ],
+      "question": "Reorganize the dialogue guide so the difference between a source, a reading and a commitment is apparent before the command reference.",
+      "accept": [
+        "A short argument connects the wills and pooled-premises examples to the state transitions. The reference and runnable sessions stay easy to locate. A reader can determine exactly what a temporary assumption changes and what survives discharge."
+      ]
+    },
+    {
+      "key": "paper_crosswalk",
+      "role": "implement",
+      "priority": 92,
+      "paths": [
+        "docs/crosswalk/README.md",
+        "tests/test_paper_crosswalk.py"
+      ],
+      "inputs": [
+        "docs/studies/01-nicaea.md",
+        "docs/crosswalk/README.md",
+        "agda/Sessions.agda"
+      ],
+      "question": "Turn the crosswalk guide into a worked account of how a Greek phrase becomes a certificate.",
+      "accept": [
+        "The article traces one catalog record to its signed premise, question and named Agda answer. It identifies the interpretive step that formal verification leaves open, links the Nicaea study and keeps command flags in a reference section."
+      ]
+    },
+    {
+      "key": "paper_coverage",
+      "role": "implement",
+      "priority": 91,
+      "paths": [
+        "docs/coverage/README.md",
+        "tests/test_paper_coverage.py"
+      ],
+      "inputs": [
+        "docs/coverage/README.md",
+        "docs/studies/07-wills.md",
+        "sources/catalog.json"
+      ],
+      "question": "What does an empty coverage cell actually measure? Reframe the coverage guide around a case with incomplete local transcriptions.",
+      "accept": [
+        "The guide identifies the denominator, contrasts a linked grant with a missing excerpt and uses exact evidence from the current corpus. A reader can distinguish an untranscribed passage, an unsupported claim and an unmodeled source."
+      ]
+    },
+    {
+      "key": "paper_provenance",
+      "role": "implement",
+      "priority": 90,
+      "paths": [
+        "docs/provenance/README.md",
+        "tests/test_paper_provenance.py"
+      ],
+      "inputs": [
+        "docs/provenance/README.md",
+        "docs/studies/04-ephesus.md",
+        "docs/studies/13-procession.md"
+      ],
+      "question": "Write a worked analysis of how proof alternatives change attribution without changing a verdict.",
+      "accept": [
+        "One study provides the exact signed question and at least two routes to evidence. The guide states the search limits and explains what disappears if a premise is removed. Historical attribution stays distinct from a pooled proof."
+      ]
+    },
+    {
+      "key": "paper_compare",
+      "role": "implement",
+      "priority": 90,
+      "paths": [
+        "docs/compare/README.md",
+        "tests/test_paper_compare.py"
+      ],
+      "inputs": [
+        "docs/compare/README.md",
+        "docs/studies/01-nicaea.md",
+        "docs/studies/10-premises.md"
+      ],
+      "question": "Recast the comparison manual around the difference between agreement, silence and conflict.",
+      "accept": [
+        "Two named studies anchor a comparison table or worked argument. It identifies a case where agreement differs from proof by pooling and explains the effect of the selected fragment on silence. The operational reference remains complete."
+      ]
+    },
+    {
+      "key": "paper_patterns",
+      "role": "implement",
+      "priority": 89,
+      "paths": [
+        "docs/patterns/README.md",
+        "tests/test_paper_patterns.py"
+      ],
+      "inputs": [
+        "docs/patterns/README.md",
+        "docs/laws/Patterns.md",
+        "agda/Patterns.agda"
+      ],
+      "question": "How much of an argument survives abstraction over its witnesses? Give the pattern experiment a research-facing introduction.",
+      "accept": [
+        "A small example distinguishes named elements, existence of an assignment and uniqueness. It connects the finite calculation with a precise local proof and its limits. Provide a route back to the study collection and retain the operational reference."
+      ]
+    },
+    {
+      "key": "paper_registry",
+      "role": "implement",
+      "priority": 89,
+      "paths": [
+        "docs/registry/README.md",
+        "tests/test_paper_registry.py"
+      ],
+      "inputs": [
+        "docs/registry/README.md",
+        "sources/README.md",
+        "docs/studies/07-wills.md"
+      ],
+      "question": "Explain how Casaubon organizes a case, a document and a catalog passage as distinct units of evidence.",
+      "accept": [
+        "One documented case identifies which files the registry reads, how keys are shared and where transcription coverage can be incomplete. The guide separates the research rationale, an example and the contributor reference, preserving existing code examples."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "code-organization-v1",
+  "criteria": [
+    "Keep existing module entry points, public imports, signatures, CLI output and ordering, exit codes, JSON shapes, data, judgments, generated proofs and archive layout compatible. No new dependencies. Check all callers and references, including line anchors, before moving code. Keep changes small and focused. Do not move files outside the allowed paths.",
+    "Add a focused regression that fails by assertion on the base and passes on the candidate. Guard new modules with a file-existence assertion before import. Compare behavior independently and run the offline suite. Avoid tests tied to prose or private implementation details."
+  ],
+  "seeds": [
+    {
+      "key": "structure_commands",
+      "role": "implement",
+      "priority": 88,
+      "question": "Separate the offline command inventory from argument parsing and execution. How can a reader or external tool inspect the command catalog without loading the interpreter, validating the corpus or importing every renderer?",
+      "paths": [
+        "casaubon/__main__.py",
+        "casaubon/commands.py",
+        "docs/cli/README.md",
+        "tests/test_command_inventory.py"
+      ],
+      "inputs": [
+        "casaubon/__main__.py",
+        "tests/test_source_describe.py",
+        "docs/cli/README.md"
+      ],
+      "accept": [
+        "Move the self-contained command_inventory metadata into a lightweight importable module, preserving the existing name in __main__. Keep one source of truth for describe and the API. Ensure querying the inventory in a fresh process has no filesystem writes and no dependency on the model or UI modules. Demonstrate parity with describe --json and document the boundary."
+      ]
+    },
+    {
+      "key": "structure_matching",
+      "role": "implement",
+      "priority": 87,
+      "question": "Isolate the Unicode matching rules from passage loading, registry access and catalog presentation. Which operations preserve the text of the witness, and which apply only to comparison keys?",
+      "paths": [
+        "casaubon/catalog.py",
+        "casaubon/matching.py",
+        "docs/catalog/README.md",
+        "tests/test_matching_boundaries.py"
+      ],
+      "inputs": [
+        "casaubon/catalog.py",
+        "tests/test_catalog.py",
+        "docs/catalog/README.md"
+      ],
+      "accept": [
+        "Extract the pure normalization and optional-iota matching logic to a dependency-light module without introducing a second implementation. Preserve catalog.fold and existing callers, standalone and contextual matches, literal iota distinctions, casefolding, final sigma, original offsets and word forms. Check a bounded table of Greek and Latin cases and document the distinction between lookup keys and stored forms."
+      ]
+    },
+    {
+      "key": "structure_verification",
+      "role": "implement",
+      "priority": 86,
+      "question": "Organize the repository's test and verification workflows by the evidence each can establish. How can a contributor identify the smallest useful offline check for a changed case, passage, reading, dialogue, renderer or proof?",
+      "paths": [
+        "docs/verification.md",
+        "docs/regeneration/README.md",
+        "tests/test_verification_map.py"
+      ],
+      "inputs": [
+        "tests",
+        "Makefile",
+        "docs/regeneration/README.md",
+        "agda/README.md"
+      ],
+      "accept": [
+        "Provide a compact linked verification map with working focused unittest invocations and the role and limits of full replay, generated-file comparison, distribution and Agda checks. Distinguish the repository-only manager tests and optional browser checks from the packaged offline suite. Link it from the existing regeneration guide. Confirm file targets and resolve the documented focused tests without running a nested full suite."
+      ]
+    }
+  ]
+}

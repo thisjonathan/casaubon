@@ -6,7 +6,7 @@ The planner can only propose follow-ups, each of which needs its own review.
 
 import time
 
-from . import policy
+from . import integrate, policy
 from .store import encode, parse
 
 GUIDE = """
@@ -36,11 +36,7 @@ def candidates(s, cid, limits):
     result = {}
     for row in rows:
         event = parse(row["payload"])
-        if event.get("mode") not in ("verified", "auto-verified"):
-            continue
-        if any(event[k] != row[k] for k in ("digest", "revision")):
-            continue
-        if event["candidate"] != row["candidate_oid"]:
+        if not integrate.current_verified_patch(row, event):
             continue
         result[row["id"]] = {
             "question": row["question"],

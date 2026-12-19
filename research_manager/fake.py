@@ -55,6 +55,8 @@ def answer(name):
         }
     if name == "replan":
         return {"proposals": []}
+    if name == "editorial":
+        return {"reviewed": [], "findings": []}
     if name == "planner":
         return {
             "seeds": [
@@ -75,8 +77,11 @@ def answer(name):
 
 
 if __name__ == "__main__":
-    sys.stdin.read()
+    prompt = sys.stdin.read()
     step = json.loads(Path(sys.argv[1]).read_text())
+    if step["kind"] == "editorial" and "result" not in step:
+        studies = json.loads(prompt.splitlines()[-1])["inputs"]
+        step["result"] = dict(answer("editorial"), reviewed=studies)
     if step.get("grandchild"):
         child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
         print(json.dumps({"pid": child.pid}), flush=True)

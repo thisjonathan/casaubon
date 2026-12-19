@@ -17,7 +17,10 @@ MILESTONES = (
     "run",
     "base_changed",
     "checkpoint",
+    "enqueued",
     "planning_round",
+    "editorial_round",
+    "editorial_report",
     "launched",
     "accepted",
     "inbox",
@@ -103,6 +106,8 @@ def event_info(row):
         detail = f"{limits['jobs']} jobs · {limits['calls']} calls"
         if p.get("auto_revise"):
             detail += " · auto-revise"
+        if p.get("avoid_overlap"):
+            detail += " · disjoint edits"
         if p.get("fast_n_loose"):
             detail += " · fast-n-loose · " + p["fast_n_loose"]["branch"]
         if p.get("auto_verify"):
@@ -113,14 +118,22 @@ def event_info(row):
             detail += " · implementation follow-ups"
         if p.get("browser"):
             detail += " · offline browser"
+    elif kind == "enqueued":
+        detail = f"{p['name']} · {len(p['tasks'])} tasks · {p['jobs']} jobs"
     elif kind == "planning_round":
         detail = f"planner · {len(p['eligible'])} verified tasks available"
+    elif kind == "editorial_round":
+        detail = f"editorial review · {len(p['studies'])} studies · {len(p['changed'])} changed"
+    elif kind == "editorial_report":
+        detail = f"editorial review · {len(p['findings'])} findings · {len(p['excluded'])} excluded"
+        if not p["complete"]:
+            detail += " · incomplete"
     elif kind in ("base_changed", "checkpoint"):
         detail = f"{p['previous'][:12]} → {(p.get('base') or p['commit'])[:12]}"
     elif kind == "followup_scope":
         detail = "implementation follow-ups · " + ", ".join(p["paths"])
     elif kind == "launched":
-        role = "critic" if p["purpose"] == "critic" else row["role"]
+        role = p["purpose"] if p["purpose"] in ("critic", "editorial") else row["role"]
         detail = f"{role} · {row['question']}"
     elif kind == "suggestion" and p.get("child"):
         detail = f"→ {p['child']} · follow-up admitted"
@@ -299,7 +312,10 @@ def snapshot(s, cid):
         elif status in ("inbox", "failed"):
             if (
                 revisions.get(t["id"], 0) >= policy.REVISION_LIMIT
-                and t["reason"] in ("critic refutation", "unresolved critic objections")
+                and t["reason"] in (
+                    "critic refutation", "unresolved critic objections", "verification incomplete",
+                    "quarantine", "partial",
+                )
             ):
                 task["reason"] += " · automatic revision limit reached"
             if status == "inbox" and t["id"] in blocked and t["id"] not in landed:
@@ -330,7 +346,9 @@ def snapshot(s, cid):
         "attention": attention,
         "auto_verify": run.get("auto_verify", False),
         "auto_revise": run.get("auto_revise", False),
+        "avoid_overlap": run.get("avoid_overlap", False),
         "replan_minutes": run.get("replan_minutes"),
+        "editorial_minutes": run.get("editorial_minutes"),
         "automatic_revisions": revisions,
         "pending_verification": list(pending),
         "queue": queue,
@@ -401,6 +419,11 @@ def render(data, color=False, width=100, height=40):
         )
     if data.get("replan_minutes"):
         line(f"Planner active · every {data['replan_minutes']} min after new integrations", "active")
+    if data.get("editorial_minutes"):
+        line(f"Editorial review · every {data['editorial_minutes']} min after study changes"
+             f" · ./rmgr editorial {data['campaign']}", "active")
+    if data.get("avoid_overlap"):
+        line("Concurrent edits use disjoint file scopes through critique", "active")
     if left == 0 and (active or data["queue"]):
         line("Call limit reached · no further dispatch", "stopped")
     elif (
@@ -417,6 +440,8 @@ def render(data, color=False, width=100, height=40):
         for job in active:
             critic = job["purpose"] == "critic"
             role = "critic / " + job["role"] if critic else job["role"]
+            if job["purpose"] == "editorial":
+                role = "editorial"
             age = job["heartbeat_age"]
             pulse = "pending" if age is None else f"{age}s ago"
             phase = "" if job["phase"] == "running" else " · " + job["phase"]

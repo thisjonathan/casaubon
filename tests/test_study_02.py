@@ -51,3 +51,29 @@ class HypostasisStudy(unittest.TestCase):
             ((), (), "count(essences,one)", "open"),
             (("Tert25",), (), "count(essences,one)", "supported"),
         ])
+
+    def test_three_as_a_personal_count(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        _, start, rest = guide.partition("```dialogue\n")
+        self.assertTrue(start, "Missing single-premise trial")
+        block, end, _ = rest.partition("\n```")
+        self.assertTrue(end)
+        session = Session()
+        for line in block.splitlines():
+            reply = session.turn(line)
+            if "?" in line:
+                self.assertEqual(reply[0].split()[0], line.partition("#")[2].strip(), line)
+
+        essence = "count(essences,one)"
+        three = "count(hypostases,three)"
+        one = "count(hypostases,one)"
+        self.assertEqual([row[:4] for row in session.samples], [
+            (("Tert25",), (), essence, "supported"),
+            (("Tert25",), (), three, "open"),
+            (("Tert25",), (), one, "open"),
+            (("Tert25",), (), three, "open"),  # Before commitment
+            (("Tert25",), (three,), essence, "supported"),
+            (("Tert25",), (three,), three, "supported"),
+            (("Tert25",), (three,), one, "opposed"),
+        ])

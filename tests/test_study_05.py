@@ -21,6 +21,50 @@ class ChalcedonStudyTests(unittest.TestCase):
                 self.assertIn(detail, guide)
         self.assertIn("Definition, final confession", guide)
 
+    def assert_greek_grants(self, table):
+        pairs = []
+        for row in table.splitlines()[2:]:
+            cells = row.split("|")
+            self.assertEqual(len(cells), 5, row)
+            pairs.append((cells[1].strip(), cells[2].strip()))
+        self.assertCountEqual(pairs, [
+            ("ἐν δύο φύσεσιν", "`count(natures,two)`"),
+            ("ἀσυγχύτως", "`!fusion`"),
+            ("ἀτρέπτως", "`!changed`"),
+            ("ἀδιαιρέτως", "`!divided`"),
+            ("ἀχωρίστως", "`!separated`"),
+        ])
+
+    def test_greek_grants(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        table = guide.partition("\n| Greek |")[2].partition("\n\n")[0]
+        self.assert_greek_grants(table)
+
+        exchange = {"!divided": "!separated", "!separated": "!divided"}
+        swapped, changes = re.subn(r"!divided|!separated", lambda m: exchange[m[0]], table)
+        self.assertEqual(changes, 2)
+        with self.assertRaises(AssertionError):
+            self.assert_greek_grants(swapped)
+
+    def test_change_with_and_without_the_direct_denial(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        rows = re.findall(r"^\| `(\w+ \? !?changed)` \| `([A-Z]+)` \|$", guide, re.M)
+        self.assertEqual(len(rows), 6)
+        opening = guide.partition("```text\n")[2].partition("```")[0]
+        session = dialogue.run(opening.splitlines() + [move for move, _ in rows], quiet=True)
+        expected = []
+        for docs, grants, verdicts in (
+            (("Vincent14",), (), ("opposed", "supported")),
+            (("451",), (), ("opposed", "supported")),
+            ((), ("union", "!fusion"), ("open", "open")),
+        ):
+            for claim, verdict in zip(("changed", "!changed"), verdicts):
+                expected.append((docs, grants, claim, verdict))
+        self.assertEqual([sample[:4] for sample in session.samples[-6:]], expected)
+        self.assertEqual([result for _, result in rows], [row[3].upper() for row in expected])
+
     def test_printed_readings_and_trials(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")

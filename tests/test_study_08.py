@@ -10,6 +10,29 @@ GUIDE = ROOT / "docs/studies/08-images.md"
 
 
 class ImagesStudyTests(unittest.TestCase):
+    def test_representation_and_personal_identity(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        link = "04-ephesus.md"
+        self.assertIn(link, re.findall(r"\]\(([^)]+)\)", guide))
+        related = GUIDE.parent / link
+        self.assertTrue(related.is_file(), related)
+        ephesus = related.read_text(encoding="utf-8")
+
+        for key, conclusion, premises in (
+            ("431", "suffered(word,human)",
+             {"sameperson(child,word)", "suffered(child,human)"}),
+            ("787", "honourreaches(icon,word)",
+             {"represents(icon,word)", "permitted(veneration,icon)"}),
+        ):
+            with self.subTest(document=key):
+                for claim in premises | {conclusion}:
+                    self.assertIn(f"`{claim}`", guide)
+                    if key == "431":
+                        self.assertIn(f"`{claim}`", ephesus)
+                proof = dialogue.close([key])[conclusion]
+                self.assertEqual({p.claim for p in proof.premises}, premises)
+
     def test_local_mapping(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")

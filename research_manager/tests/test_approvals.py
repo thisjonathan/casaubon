@@ -17,6 +17,112 @@ class Approvals(StubRepo):
     def batch(self, *options):
         return parse(self.cli("approve-all", "demo", "--json", *options))
 
+    def test_mixed_report_reissues_only_computations_and_preserves_original(self):
+        report = negative()
+        fact = report["claims"][0]
+        report["claims"].append(
+            dict(fact, kind="interpretation", statement="An editorial preference")
+        )
+        report["followups"] = [experiment("Count again?")]
+        self.launch(self.demo, result=report, critic={"criteria_basis": "human_judgment"})
+        old = self.show()
+        self.assertEqual(old["reason"], "human assessment required")
+        preview = self.batch()
+        self.assertEqual(preview["reviews"]["T001"]["accepted_kind"], "computation")
+        self.assertEqual(preview["queued"], ["T002"])
+        self.assertEqual(self.show()["digest"], old["digest"])
+        self.assertFalse(self.batch("--reckless", "--exclude", "T001")["reviews"])
+        Path(self.env["FAKE"]).write_text(encode({"result": negative()}))
+        run = parse(self.cli("run", "demo", "--auto-revise", "--json"))
+        self.assertEqual(run["calls"], 2)  # Only the child and its critic.
+        t = self.show()
+        self.assertEqual((t["state"], t["revision"]), ("accepted", 2))
+        self.assertEqual(t["packet"]["evidence"]["previous_digest"], old["digest"])
+        self.assertEqual(t["decisions"][0]["packet_digest"], t["digest"])
+        self.assertEqual(
+            self.db("SELECT digest FROM packets WHERE revision=1 AND task='T001'")[0]["digest"],
+            old["digest"],
+        )
+        edge = self.db("SELECT * FROM dependencies")[0]
+        self.assertEqual((edge["required_revision"], edge["evidence_hash"]), (2, t["digest"]))
+        prompt = (self.state / "evidence/3/prompt").read_text()
+        prior = parse(prompt.splitlines()[-1])["prior"][0]["evidence"]
+        self.assertEqual(prior["accepted_claims"], [fact])
+        self.assertNotIn("An editorial preference", prompt)
+        self.assertFalse(self.batch()["reviews"])
+
+    def test_incomplete_experiment_retry_and_owner_question(self):
+        seed = self.demo["seeds"][0]
+        owner = dict(seed, key="b", question="Can the environment support this?")
+        partial = dict(negative(), outcome="partial", limitations=["Missing last case"])
+        self.launch(
+            dict(self.demo, seeds=[seed, owner]),
+            result=partial,
+            result_by_question={
+                owner["question"]: dict(partial, question_for_owner="Provide runtime?")
+            },
+        )
+        batch = self.batch("--reckless")
+        self.assertEqual(batch["revisions"]["T001"]["reason"], "partial")
+        self.assertIn("T002", batch["skipped"])
+        self.assertFalse(batch["reviews"])
+        self.assertIn("Missing last case", self.show()["decisions"][0]["note"])
+        Path(self.env["FAKE"]).write_text(encode({"result": negative()}))
+        run = parse(self.cli("run", "demo", "--auto-revise", "--json"))
+        self.assertEqual(run["by_purpose"], {"work": 1, "critic": 1})
+        self.assertEqual(self.show()["state"], "accepted")
+        self.assertEqual(self.show("T002")["state"], "inbox")
+
+    def test_mixed_report_requires_complete_independent_review_and_no_deferral(self):
+        report = negative()
+        report["claims"].append(dict(report["claims"][0], kind="interpretation"))
+        seed = self.demo["seeds"][0]
+        more = dict(seed, key="b", question="Two requirements?", accept=["First", "Second"])
+        self.launch(
+            dict(self.demo, seeds=[seed, more]),
+            result=report,
+            critic={"criteria_basis": "human_judgment", "observed": ["Counted"]},
+        )
+        self.cli("decide", "T001", "defer", "--revision", "1", "--note", "Revisit")
+        self.cli("run", "demo", "--auto-revise")
+        result = self.batch("--reckless")
+        self.assertEqual(set(result["skipped"]), {"T001", "T002"})
+        self.assertFalse(self.db("SELECT * FROM decisions"))
+        self.assertEqual(self.show("T002")["revision"], 1)
+
+    def test_repeated_partial_stops_without_bulk_acceptance(self):
+        self.launch(self.demo, result=dict(negative(), outcome="partial"))
+        run = parse(self.cli("run", "demo", "--auto-revise", "--json"))
+        self.assertEqual(run["calls"], 2)
+        self.assertEqual(self.batch("--reckless")["skipped"]["T001"], "automatic revision limit")
+        self.assertEqual(self.show()["state"], "inbox")
+
+    def test_only_declared_artifact_whitespace_is_retryable(self):
+        seed = dict(self.demo["seeds"][0], role="experiment")
+        bad = dict(seed, key="b", question="Outside the tree?")
+        report = dict(negative(), artifacts=["result"])
+        claim = report["claims"][0]
+        self.launch(
+            dict(self.demo, seeds=[seed, bad]),
+            write={".rmgr-scratch/result": "old evidence"},
+            result=dict(report, claims=[dict(claim, evidence=[" .rmgr-scratch/result#1"])]),
+            result_by_question={
+                bad["question"]: dict(report, claims=[dict(claim, evidence=[" ../result"])])
+            },
+        )
+        self.assertEqual(self.show()["reason"], "quarantine")
+        preview = self.batch()
+        self.assertEqual(preview["revisions"]["T001"]["reason"], "citation typo")
+        self.assertIn("T002", preview["skipped"])
+        Path(self.env["FAKE"]).write_text(encode({"result": negative()}))
+        run = parse(self.cli("run", "demo", "--auto-revise", "--json"))
+        self.assertEqual(run["by_purpose"], {"work": 1, "critic": 1})
+        context = parse((self.state / "evidence/3/prompt").read_text().splitlines()[-1])
+        self.assertEqual(context["previous"], [])
+        self.assertNotIn("previous_patch", context)
+        self.assertEqual(self.show()["state"], "accepted")
+        self.assertEqual(self.show("T002")["reason"], "quarantine")
+
     def test_depth_reconsideration_is_explicit_and_idempotent(self):
         self.add(dict(self.demo, limits={"max_depth": 1, "max_children": 1}))
         script = {

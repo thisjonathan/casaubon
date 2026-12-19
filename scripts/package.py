@@ -5,8 +5,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "dist" / "Casaubon.zip"
 PATTERNS = (
-    ".gitignore", "Makefile", "README.md", "dialogue.py",
-    "casaubon/*.py", "scripts/*.py", "tests/*.py", "docs/**/README.md",
+    ".gitignore", "Makefile", "README.md", "CHANGELOG.md", "dialogue.py",
+    "casaubon/*.py", "scripts/*.py", "tests/*.py", "docs/**/*.md",
     "sources/_texts/README.md", "sources/_texts/john-wh.txt", "sources/_texts/john-clementine.txt",
     "sources/README.md", "sources/catalog.json", "sources/[0-9][0-9]-*/README.md",
     "sources/[0-9][0-9]-*/case.json", "sources/[0-9][0-9]-*/dialogue.txt",
@@ -14,10 +14,10 @@ PATTERNS = (
 )
 
 
-def main():
-    ARCHIVE.parent.mkdir(exist_ok=True)
+def build(target):
+    target.parent.mkdir(parents=True, exist_ok=True)
     files = sorted({p for pattern in PATTERNS for p in ROOT.glob(pattern)})
-    with ZipFile(ARCHIVE, "w") as out:
+    with ZipFile(target, "w") as out:
         for path in files:
             if path.is_symlink() or ROOT not in path.resolve().parents:
                 raise ValueError(f"Refusing unexpected link {path}")
@@ -26,7 +26,12 @@ def main():
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             out.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
-    print(f"Built {ARCHIVE.relative_to(ROOT)} with {len(files)} files.")
+    return len(files)
+
+
+def main():
+    count = build(ARCHIVE)
+    print(f"Built {ARCHIVE.relative_to(ROOT)} with {count} files.")
 
 
 if __name__ == "__main__":

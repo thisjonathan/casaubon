@@ -102,7 +102,8 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
         )
         if t["revision"] > 1:
             info["previous"] = s.rows(
-                "SELECT receipt FROM attempts WHERE task=? AND revision=?",
+                """SELECT receipt FROM attempts WHERE task=? AND revision=?
+                   AND state='done' ORDER BY id""",
                 t["id"],
                 t["revision"] - 1,
             )
@@ -120,12 +121,19 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
                 row = prior_patch[0]
                 if sha(row["body"].encode()) != row["packet_digest"]:
                     raise Conflict("previous revision packet changed")
-                work = parse(row["body"])["evidence"]["author"]
-                diff = evidence.safe_read(s.folder(work["id"]), "candidate.diff")
-                if sha(diff) != work["diff_hash"]:
-                    raise Conflict("previous revision diff changed")
-                if len(diff) <= 64 * 1024:
-                    info["previous_patch"] = diff.decode()
+                packet = parse(row["body"])["evidence"]
+                work = packet.get("author", {})
+                if packet.get("verification"):
+                    # A verified packet has its own revision, without worker attempts.
+                    info["previous"] = [
+                        {"receipt": encode(packet[k])} for k in ("author", "critic") if packet.get(k)
+                    ]
+                if work.get("candidate_oid"):
+                    diff = evidence.safe_read(s.folder(work["id"]), "candidate.diff")
+                    if sha(diff) != work["diff_hash"]:
+                        raise Conflict("previous revision diff changed")
+                    if len(diff) <= 64 * 1024:
+                        info["previous_patch"] = diff.decode()
     if a["ordinal"] > 1:
         info["repair"] = s.one(
             """SELECT reason FROM attempts WHERE task=? AND revision=?
@@ -141,6 +149,11 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
 
         info.update(replan.context(s, t))
         guide += replan.GUIDE
+    if purpose == "editorial":
+        from . import editorial
+
+        info["changed_studies"] = editorial.assignment(s, t["id"])["changed"]
+        guide += editorial.GUIDE
     if session:
         info["browser_results"] = str(session.output)
         guide += "\n" + browser.GUIDE

@@ -10,6 +10,45 @@ GUIDE = ROOT / "docs/studies/07-wills.md"
 
 
 class WillsStudyTests(unittest.TestCase):
+    def test_dialogue_phrase_citation(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        link = re.search(
+            r"\[dialogue phrases\]\((\.\./\.\./casaubon/dialogue\.py)#L(\d+)-L(\d+)\)",
+            GUIDE.read_text(encoding="utf-8"),
+        )
+        self.assertIsNotNone(link, "Missing dialogue phrase citation")
+        target = GUIDE.parent / link[1]
+        self.assertTrue(target.is_file(), target)
+        lines = target.read_text(encoding="utf-8").splitlines()
+        start, end = int(link[2]), int(link[3])
+        self.assertTrue(1 <= start <= end <= len(lines), link[0])
+        cited = [line.strip() for line in lines[start - 1:end]]
+        for entry in (
+            '"will": {',
+            '"natural": "count(naturalwills,{n})",',
+            '"personal": "count(personalwills,{n})",',
+            '"one will": ("will", "one"),',
+            '"two wills": ("will", "two"),',
+        ):
+            self.assertIn(entry, cited, link[0])
+
+    def test_chalcedon_comparison(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        study = GUIDE.with_name("05-chalcedon.md")
+        self.assertIn(study.name, re.findall(r"\]\(([^)]+)\)", GUIDE.read_text(encoding="utf-8")))
+        self.assertTrue(study.is_file(), study)
+        passage = next(p for p in catalog.load() if p.id == "chalcedon-natures")
+        self.assertIn(passage.excerpt, study.read_text(encoding="utf-8"))
+
+        excerpt = dialogue.close(local=dict.fromkeys(passage.grants, passage.id))
+        wider = dialogue.close((passage.document,))
+        self.assertEqual(dialogue.status(excerpt, "count(subjects,one)"), "open")
+        self.assertEqual(dialogue.status(wider, "count(subjects,one)"), "supported")
+        for reading in (excerpt, wider):
+            self.assertEqual(dialogue.status(reading, "count(natures,two)"), "supported")
+            self.assertEqual(dialogue.status(reading, "count(naturalwills,two)"), "open")
+            self.assertEqual(dialogue.status(reading, "count(personalwills,one)"), "open")
+
     def test_evidence_and_comparison(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")

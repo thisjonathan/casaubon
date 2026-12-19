@@ -33,12 +33,15 @@ class StudyLinksTests(unittest.TestCase):
         front = (ROOT / "README.md").read_text(encoding="utf-8")
         routes = re.findall(r"^### (Route [^\n]+)\n(.*?)(?=^##|\Z)", guide, re.M | re.S)
         expected = [
-            ("nicaea-son", "325", "!created(word)", True),
-            ("cyril-birth", "431", "theotokos(mary)", False),
-            ("augustine-principle", "Augustine5", "proceeds(spirit,word)", False),
+            ("nicaea-son", "325", "!created(word)", True,
+             {"325": "opposed"}),
+            ("cyril-birth", "431", "theotokos(mary)", False,
+             {"431": "supported", "Nestorius": "open"}),
+            ("augustine-principle", "Augustine5", "proceeds(spirit,word)", False,
+             {"Quicumque": "supported", "Augustine5": "supported"}),
         ]
         self.assertEqual(len(routes), len(expected))
-        for (heading, body), (pid, key, claim, direct) in zip(routes, expected):
+        for (heading, body), (pid, key, claim, direct, verdicts) in zip(routes, expected):
             with self.subTest(route=heading):
                 anchor = heading.lower().replace(" ", "-")
                 self.assertIn(f"](docs/studies/README.md#{anchor})", front)
@@ -55,3 +58,13 @@ class StudyLinksTests(unittest.TestCase):
                 self.assertIn(claim, dialogue.close([key]))
                 self.assertIn(f"`{pid}`", body)
                 self.assertIn(f"`{claim}`", body)
+
+                # All three routes ask the affirmative question, even for a denial.
+                question = dialogue.typed(claim.removeprefix("!"))
+                commands = re.findall(
+                    r"^python3\.12 -B -m casaubon source (\S+) '([^'\n]+)'$", body, re.M
+                )
+                self.assertEqual(commands, [(doc, question) for doc in verdicts])
+                for doc, verdict in verdicts.items():
+                    self.assertIn(doc, DOCS)
+                    self.assertEqual(dialogue.status(dialogue.close([doc]), question), verdict, doc)

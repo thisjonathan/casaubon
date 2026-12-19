@@ -14,6 +14,7 @@ from . import (
     approvals,
     browser,
     casebook,
+    editorial,
     integrate,
     monitor,
     policy,
@@ -62,6 +63,8 @@ def parser():
     commands = p.add_subparsers(dest="op", required=True)
     named = (
         "approve-all",
+        "enqueue",
+        "editorial",
         "run",
         "show",
         "decide",
@@ -96,7 +99,7 @@ def parser():
         "integrate",
     ):
         cmd = commands.add_parser(
-            op, allow_abbrev=op not in ("run", "integrate", "approve-all", "browser")
+            op, allow_abbrev=op not in ("run", "enqueue", "integrate", "approve-all", "browser")
         )
         output = cmd.add_mutually_exclusive_group() if op == "log" else cmd
         output.add_argument("--json", action="store_true")
@@ -114,6 +117,14 @@ def parser():
             )
         elif op in named:
             cmd.add_argument("id")
+        if op == "editorial":
+            cmd.description = "Read the latest cross-study review for this campaign."
+            cmd.add_argument("--history", action="store_true", help="Include all earlier reviews")
+        if op == "enqueue":
+            cmd.description = "Preview a named batch of scoped implementation tasks for a patch campaign."
+            cmd.add_argument("file", type=Path, help="JSON batch with name, seeds and optional criteria")
+            cmd.add_argument("--jobs", type=int, help="Set worker slots without changing the call limit")
+            cmd.add_argument("--apply", action="store_true", help="Commit the batch and slot change once")
         if op == "approve-all":
             cmd.description = "Preview bulk inbox decisions for one campaign. No workers will start."
             mode = cmd.add_mutually_exclusive_group()
@@ -121,7 +132,8 @@ def parser():
             mode.add_argument(
                 "--reckless",
                 action="store_true",
-                help="Apply bulk approvals without verification and requeue eligible critic rejections",
+                help="Apply bulk approvals without verification, scope mixed findings to computations "
+                "and requeue eligible corrections",
             )
             cmd.add_argument(
                 "--merge",
@@ -233,14 +245,22 @@ def parser():
             cmd.add_argument("--check", action="store_true", help="Test browser availability only")
         if op == "run":
             cmd.add_argument(
+                "--editorial-minutes", type=int,
+                help="Compare changed verified studies at this interval with --rolling-head and --auto-verify",
+            )
+            cmd.add_argument(
+                "--avoid-overlap", action="store_true",
+                help="Keep concurrent implementation scopes disjoint through independent review",
+            )
+            cmd.add_argument(
                 "--replan-minutes", type=int,
                 help="Periodically spend one existing call to plan scoped work after verified integrations",
             )
             cmd.add_argument(
                 "--auto-revise",
                 action="store_true",
-                help="Return refuted or challenged patches to the author for correction and fresh "
-                "review, at most twice per task within the existing campaign budget",
+                help="Retry eligible patch and investigation failures with fresh review, at most "
+                "twice per task within budget. Accept reproduced computations from mixed findings",
             )
             cmd.add_argument(
                 "--browser",
@@ -327,6 +347,11 @@ def execute(s, a):
             "limits": parse(c["limits"]),
             "uncommitted_excluded": bool(c["original_status"]),
         }
+    if a.op == "enqueue":
+        return policy.enqueue(s, a.id, parse(a.file.read_bytes()), jobs=a.jobs, apply=a.apply)
+    if a.op == "editorial":
+        rows = editorial.reports(s, a.id, a.history)
+        return rows if a.json else editorial.render(rows)
     if a.op == "plan":
         return views.plan(s, a.id)
     if a.op == "approve-all":

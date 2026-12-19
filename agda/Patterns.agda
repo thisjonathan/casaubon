@@ -54,6 +54,12 @@ infix 4 _≈_
 _≈_ : (A ⇒ B) → (A ⇒ B) → Set
 f ≈ g = ∀ s x → run f s x ≡ run g s x
 
+-- Change the inner assignment first, then the outer one at its new input.
+∘ᵐ-cong : {g g′ : B ⇒ C} {f f′ : A ⇒ B} →
+          g ≈ g′ → f ≈ f′ → (g ∘ᵐ f) ≈ (g′ ∘ᵐ f′)
+∘ᵐ-cong {g = g} {f′ = f′} outer inner s x =
+  trans (cong (run g s) (inner s x)) (outer s (run f′ s x))
+
 infixr 5 _⊗_
 _⊗_ : Model Σ → Model Σ → Model Σ
 A ⊗ B = model (λ s → D A s × D B s)
@@ -110,3 +116,9 @@ record CoreOf {Σ : Signature} (C M : Model Σ) : Set where
 
   expand : {Q : Model Σ} → (Q ⇒ C) → Q ⇒ M
   expand f = embed ∘ᵐ f
+
+  -- A witness starting in C returns with every variable unchanged.
+  compress-expand : {Q : Model Σ} (f : Q ⇒ C) → compress (expand f) ≈ f
+  compress-expand f =
+    ∘ᵐ-cong {g = reduce ∘ᵐ embed} {g′ = idᵐ} {f = f} {f′ = f}
+            retract (λ _ _ → refl)
