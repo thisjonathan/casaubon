@@ -11,6 +11,13 @@ python3.12 -B -m casaubon.collation nicaea-son nicaea-latin
 python3.12 -B -m casaubon.collation john-spirit quicumque-spirit augustine-principle --json
 ```
 
+The collation CLI writes both text and JSON to stdout as UTF-8, even when
+Python inherits an ASCII output encoding. Read redirected output as UTF-8.
+
+```sh
+PYTHONIOENCODING=ascii python3.12 -B -m casaubon.collation arius-before nicaea-before --json
+```
+
 Each passage gives its transcription, local English gloss, editorial reading,
 edition and locator. The URLs identify editions. This report reads only
 checked-in records. No external edition was consulted for these examples.

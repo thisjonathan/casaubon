@@ -2,11 +2,15 @@
 
 import importlib.util
 import json
+import os
+import subprocess
+import sys
 import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
 from casaubon import catalog
+from casaubon.registry import ROOT
 from tests.test_sources import invoke
 
 
@@ -16,6 +20,27 @@ class CollationTests(unittest.TestCase):
                              "missing offline collation report")
         from casaubon import collation
         self.collate = collation.collate
+
+    def test_cli_preserves_greek_with_ascii_stdout(self):
+        ids = ["arius-before", "nicaea-before"]
+        report = self.collate(ids)
+        command = [sys.executable, "-B", "-m", "casaubon.collation"]
+        env = dict(os.environ, PYTHONIOENCODING="ascii")
+        for flags in ([], ["--json"]):
+            with self.subTest(flags=flags):
+                result = subprocess.run(command + ids + flags, cwd=ROOT, env=env,
+                                        capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                output = result.stdout.decode("utf-8")
+                for passage in report["passages"]:
+                    self.assertIn(passage["excerpt"], output)
+                if flags:
+                    self.assertEqual(json.loads(output), report)
+
+        invalid = subprocess.run(command + ["arius-before", "missing"], cwd=ROOT,
+                                 env=env, capture_output=True)
+        self.assertEqual(invalid.returncode, 2)
+        self.assertIn(b"unknown passage", invalid.stderr)
 
     def test_bilingual_clause_is_one_mapping_without_word_pairs(self):
         ids = ["nicaea-son", "nicaea-latin"]
