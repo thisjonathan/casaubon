@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from casaubon import witness
 
@@ -71,6 +72,25 @@ class WitnessFileTests(unittest.TestCase):
         error = caught.exception
         self.assertEqual((error.code, error.symbol, error.row, error.image),
                          ("lost_tuple", "Apart", (ac, ba), (aa, ba)))
+
+    def test_repeated_check_rejected_before_open(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "proposal.json"
+            path.write_text(json.dumps(list(self.proposal.items())), encoding="utf-8")
+            for first in (path.with_name("missing.json"), path):
+                with self.subTest(first=first.name):
+                    args = ["--check", self.title, str(first), "--check", self.title, str(path)]
+                    output, errors = StringIO(), StringIO()
+                    with (
+                        patch("builtins.open", wraps=open) as opened,
+                        redirect_stdout(output), redirect_stderr(errors),
+                        self.assertRaises(SystemExit) as caught,
+                    ):
+                        witness.main(args)
+                    self.assertEqual(caught.exception.code, 2)
+                    self.assertIn("--check may be specified only once", errors.getvalue())
+                    self.assertEqual(output.getvalue(), "")
+                    opened.assert_not_called()
 
     def test_file_command(self):
         with TemporaryDirectory() as directory:

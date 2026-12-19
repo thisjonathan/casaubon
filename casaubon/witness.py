@@ -175,11 +175,13 @@ def verify_json(title: str, text: str) -> None:
 
 def main(argv=()):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--check", nargs=2, metavar=("TITLE", "FILE"),
+    parser.add_argument("--check", action="append", nargs=2, metavar=("TITLE", "FILE"),
                         help="verify a JSON projection using an exact title from the default report")
     args = parser.parse_args(argv)
     if args.check:
-        title, path = args.check
+        if len(args.check) > 1:
+            parser.error("--check may be specified only once")
+        title, path = args.check[0]
         try:
             with open(path, encoding="utf-8", newline="") as stream:
                 text = stream.read(_MAX_CHARS + 1)

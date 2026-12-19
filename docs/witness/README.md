@@ -21,6 +21,10 @@ verify_retraction(p, k, fold)
 
 ## Check a JSON file
 
+Use `--check TITLE FILE` at most once per invocation. Repeating it, even
+with the same title and file, exits with status 2 before opening any input.
+Run the command separately for each proposal.
+
 Copy a title exactly as printed before the first ` |` in the default report.
 For `Immediate, named`, save this alternative projection as `fold.json`.
 
