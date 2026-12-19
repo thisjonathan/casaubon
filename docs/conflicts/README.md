@@ -69,3 +69,85 @@ Run `python3 -B -m unittest tests.test_conflicts` to compare the
 domains. The tests check every proof step against the shared registry and rules.
 The search adds no Agda certificates. [Agda checks emitted contexts](../../agda/README.md),
 and the historical readings remain open to review.
+
+## Which whole documents could we drop?
+
+Start with the two Greek occurrences of οὐκ ἦν. Then search for ways to
+clear **all** clashes in the pool while retaining 381.
+
+```sh
+python3.12 -B -m casaubon catalog 'ουκ ην'
+python3.12 -B -m casaubon.conflicts --repairs --doc 325 --doc Arius --doc 381 --protect 381 --max-checks 3
+```
+
+In the [local catalog](../../sources/catalog.json),
+[Arius, §4 opening clause](https://www.fourthcentury.com/urkunde-1/)
+ends a list of alternatives with “οὐκ ἦν”. The local gloss ends “he was
+not.” The mapping selects the first alternative, before generation.
+[325, closing anathemas, second reported proposition](https://www.fourthcentury.com/urkunde-24/)
+has “πρὶν γεννηθῆναι οὐκ ἦν”, glossed “Before he was begotten he was not.”
+The editorial denial depends on the condemnation surrounding that quotation.
+Treating the excerpt alone as a mention without a grant would remove the
+clash. The search uses the direct signed grants and registry locators above.
+External editions were not consulted.
+
+Check the initial pool in a fresh `python3.12 -B dialogue.py` session with
+no readings, commitments or documents. These are separate legal trials.
+
+```text
+use 325 Arius 381
+A ? priorabsence(word)
+use Arius 381
+A ? priorabsence(word)
+use 325 381
+A ? priorabsence(word)
+```
+
+Expect BOTH, SUPPORTED and OPPOSED in order. For a reduced replay keep
+only the first two lines and omit 381 from the first line. BOTH remains.
+The search keeps 381 throughout. It finds two hypothetical repairs,
+dropping 325 or dropping Arius. Dropping both would give OPEN on this
+question but already contains a repair. These choices convey no ranking
+of sources. For withdrawals of individual grants on one question see
+[retractions](../retractions/README.md).
+
+Omit the positional query in repair mode. Repeat `--protect` for selected
+`--doc` keys that must stay. All `--assume` trials stay fixed too. For
+example, the hypothetical one-will count below clashes with both documents
+through the exact-count rules. Only dropping both clears every clash.
+
+```sh
+python3.12 -B -m casaubon.conflicts --repairs --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' --max-checks 3 --json
+```
+
+The Python API returns the same fields as JSON. Change the protection
+to keep 325 and try the first two candidates.
+
+```python
+from casaubon.conflicts import repairs
+
+r = repairs(docs=["325", "Arius", "381"], protected=["325"], max_checks=2)
+assert r["baseline"] == ["priorabsence(word)"] and r["truncated"]
+assert r["repairs"] == [{"drop": ["Arius"], "keep": ["325", "381"]}]
+```
+
+* Two initial closures are outside the positive budget. A clash-free
+  `baseline` gives one empty drop, even for an empty pool. If the protected
+  documents and fixed assumptions alone clash, `unavoidable` lists those
+  claims. Every allowed survivor pool contains their proofs. No repair
+  exists, even if other clashes could be removed.
+* Otherwise count nonempty drop sets by size and then key. At limit 1
+  in the Python example only dropping 381 was tried. An empty list with
+  `truncated` true leaves the search unresolved. Limit 3 finishes it.
+  The bound is 2^n − 1 candidates for n distinct unprotected keys.
+  Time and output can grow exponentially.
+* Supersets of a known repair count toward `checked` but need no closure.
+  For each other candidate, recompute pooled [closure](../../casaubon/dialogue.py)
+  from the kept documents and fixed trials. Every smaller subset has
+  already been considered, so no reported drop contains a successful
+  proper subset. This is inclusion minimality. Search continues past
+  the minimum size, even when a singleton succeeds.
+
+Run `python3.12 -B -m unittest tests.test_local_conflicts` for fresh survivor
+checks, including a synthetic duplicate attribution that produces repairs
+of different sizes. These simulations change no grants or certificates.

@@ -5,7 +5,7 @@ import json
 import re
 import sys
 
-from .dialogue import flip, status, typed
+from .dialogue import clashes, close, flip, status, typed
 from .provenance import build_graph
 from .registry import DOCS
 
@@ -21,11 +21,9 @@ def _trace(graph, claim):
                 premises=[_trace(graph, p) for p in step["premises"]])
 
 
-def analyze(query, *, docs=(), assumptions=(), max_checks):
-    """One check per subset, including the empty set. Assumptions are (name, literal) pairs."""
+def _inputs(docs, assumptions, max_checks):
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
-    query = typed(query)
     books = sorted(set(docs))
     for code in books:
         if code not in DOCS:
@@ -35,7 +33,13 @@ def analyze(query, *, docs=(), assumptions=(), max_checks):
         if not re.fullmatch("[A-Za-z][A-Za-z0-9]*", name) or name in trials:
             raise ValueError(f"Invalid or repeated assumption name {name!r}.")
         trials[name] = typed(literal)
-    trials = dict(sorted(trials.items()))
+    return books, dict(sorted(trials.items()))
+
+
+def analyze(query, *, docs=(), assumptions=(), max_checks):
+    """One check per subset, including the empty set. Assumptions are (name, literal) pairs."""
+    query = typed(query)
+    books, trials = _inputs(docs, assumptions, max_checks)
     domain = ["doc:" + d for d in books] + ["trial:" + n for n in trials]
     if not domain:
         raise ValueError("Select at least one --doc or --assume.")
@@ -78,6 +82,63 @@ def analyze(query, *, docs=(), assumptions=(), max_checks):
     return report
 
 
+def repairs(*, docs, protected=(), assumptions=(), max_checks):
+    """Clear all pooled clashes. Count nonempty document drops after two fixed checks."""
+    if isinstance(docs, str) or isinstance(protected, str):
+        raise ValueError("Pass document keys as collections, not single strings.")
+    books, trials = _inputs(docs, assumptions, max_checks)
+    fixed = sorted(set(protected))
+    if not set(fixed).issubset(books):
+        raise ValueError("Every --protect key must also be selected with --doc.")
+    local = {literal: name for name, literal in trials.items()}
+    baseline = sorted(clashes(close(books, local)))
+    unavoidable = sorted(clashes(close(fixed, local)))
+    rows = []
+    report = dict(documents=books, protected=fixed, assumptions=trials,
+                  baseline=baseline, unavoidable=unavoidable, repairs=rows,
+                  checked=0, max_checks=max_checks, truncated=False)
+    if not baseline:
+        rows.append(dict(drop=[], keep=books))
+        return report
+    if unavoidable:
+        return report
+
+    eligible = sorted(set(books) - set(fixed))
+    # All strict subsets precede a candidate. Every successful nonminimal
+    # drop contains a minimal one already in rows, even at a cutoff.
+    for size in range(1, len(eligible) + 1):
+        for drop in combinations(eligible, size):
+            if report["checked"] == max_checks:
+                report["truncated"] = True
+                return report
+            report["checked"] += 1
+            removed = set(drop)
+            if any(removed.issuperset(row["drop"]) for row in rows):
+                continue
+            keep = [key for key in books if key not in removed]
+            if not clashes(close(keep, local)):
+                rows.append(dict(drop=list(drop), keep=keep))
+    return report
+
+
+def _display_repairs(report):
+    print("Protected:", ", ".join(report["protected"]) or "none")
+    print("Initial clashes:", ", ".join(report["baseline"]) or "none")
+    print(f"Checked {report['checked']} nonempty drop sets (limit {report['max_checks']}).")
+    if not report["baseline"]:
+        print("Already consistent. Keep all documents.")
+    elif report["unavoidable"]:
+        print("Unavoidable clashes:", ", ".join(report["unavoidable"]))
+    else:
+        for row in report["repairs"]:
+            print("Hypothetically drop", ", ".join(row["drop"]), "→ keep",
+                  ", ".join(row["keep"]) or "none")
+        if report["truncated"]:
+            print("TRUNCATED. Further inclusion-minimal repairs may exist.")
+        else:
+            print("COMPLETE. All inclusion-minimal repairs shown.")
+
+
 def _show(tree, indent="  "):
     if "document" in tree:
         origin = f"{tree['document']} · {tree['locator']} ({tree['url']})"
@@ -91,10 +152,14 @@ def _show(tree, indent="  "):
 
 
 def _display(report):
-    print("Query:", report["query"])
+    if "query" in report:
+        print("Query:", report["query"])
     print("Documents:", ", ".join(report["documents"]) or "none")
     for name, literal in report["assumptions"].items():
         print(f"Hypothetical assumption {name} = {literal}")
+    if "repairs" in report:
+        _display_repairs(report)
+        return
     print(f"Checked {report['checked']} subsets (limit {report['max_checks']}).")
     if report["truncated"]:
         print("INCOMPLETE. Additional minimal conflicts may exist.")
@@ -120,17 +185,29 @@ def _assumption(text):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3 -m casaubon.conflicts", description=__doc__,
                                      allow_abbrev=False)
-    parser.add_argument("query", help="signed typed formula")
+    parser.add_argument("query", nargs="?", help="signed typed formula (omit for --repairs)")
+    parser.add_argument("--repairs", action="store_true",
+                        help="drop documents to clear all clashes, keeping assumptions fixed")
+    parser.add_argument("--protect", action="append", default=[], metavar="KEY",
+                        help="keep a selected document in every repair (repeatable)")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
     parser.add_argument("--assume", type=_assumption, action="append", default=[],
                         metavar="NAME=FORMULA", help="hypothetical grant (repeatable)")
     parser.add_argument("--max-checks", type=int, required=True,
-                        help="positive subset limit, counting the empty set")
+                        help="positive subset limit, counting the empty set except in repair mode")
     parser.add_argument("--json", action="store_true", help="print structured proofs and verdicts")
     args = parser.parse_args(argv)
     try:
-        report = analyze(args.query, docs=args.doc, assumptions=args.assume,
-                         max_checks=args.max_checks)
+        if args.repairs:
+            if args.query is not None:
+                parser.error("--repairs checks all clashes. Omit the query.")
+            report = repairs(docs=args.doc, protected=args.protect, assumptions=args.assume,
+                             max_checks=args.max_checks)
+        else:
+            if args.query is None or args.protect:
+                parser.error("Give a query or use --repairs. --protect requires --repairs.")
+            report = analyze(args.query, docs=args.doc, assumptions=args.assume,
+                             max_checks=args.max_checks)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
