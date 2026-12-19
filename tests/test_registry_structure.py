@@ -16,12 +16,12 @@ class RegistryStructureTests(unittest.TestCase):
         self.addCleanup(tree.cleanup)
         self.root = Path(tree.name)
 
-    def write_case(self, name, data):
+    def write_case(self, name, data, *, ensure_ascii=False):
         folder = self.root / name
         folder.mkdir(exist_ok=True)
         (folder / "dialogue.txt").touch()
         path = folder / "case.json"
-        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        path.write_text(json.dumps(data, ensure_ascii=ensure_ascii), encoding="utf-8")
         return path
 
     def trial(self, **fields):
@@ -55,6 +55,38 @@ class RegistryStructureTests(unittest.TestCase):
         self.assertEqual(books["Trial"].title, "Δοκιμή")
         self.assertEqual(list(books["Trial"].claims.items()),
                          [(g, "§8 · θέλημα") for g in grants] + [("concord", "§1")])
+
+    def test_metadata_after_json_unescaping(self):
+        for bad in ("\ud800", "\udfff"):
+            for field in ("passage", "question", "title", "url"):
+                with self.subTest(field=field, bad=bad):
+                    record = {"title": "Trial", "url": "https://example.invalid/",
+                              "passages": {"§1": ["union"]}}
+                    data = {"question": "Trial?", "documents": {"Trial": record}}
+                    if field == "passage":
+                        record["passages"] = {bad: ["union"]}
+                        details = ("Trial", "passage", repr(bad))
+                    elif field == "question":
+                        data["question"] += bad
+                        details = ("question",)
+                    else:
+                        record[field] += bad
+                        details = ("Trial", field)
+                    path = self.write_case("01-trial", data, ensure_ascii=True)
+                    self.rejected(path, *details, "UTF-8")
+
+        text = "θε\u0301λημα\U00010000"
+        url = "https://example.invalid/" + text
+        record = {"title": text, "url": url, "passages": {text: ["union"]}}
+        for escaped in (True, False):
+            with self.subTest(escaped=escaped):
+                data = {"question": text, "documents": {"Trial": record}}
+                self.write_case("01-trial", data, ensure_ascii=escaped)
+                cases, books = registry.discover(self.root)
+                self.assertEqual(cases["01"].question, text)
+                self.assertEqual(books["Trial"].title, text)
+                self.assertEqual(books["Trial"].url, url)
+                self.assertEqual(books["Trial"].claims, {"union": text})
 
     def test_objects_and_metadata(self):
         for data, field in [

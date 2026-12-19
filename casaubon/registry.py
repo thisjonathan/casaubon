@@ -57,12 +57,18 @@ def _unique(rows):
     return result
 
 
-def _nonblank(value):
-    return isinstance(value, str) and bool(value.strip())
+def _require_text(value, location):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{location} must be a nonblank string")
+    # JSON escapes can introduce lone surrogates even in a UTF-8 file.
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as err:
+        raise ValueError(f"{location} contains an unpaired surrogate, invalid in UTF-8") from err
 
 
 def _https(value):
-    if not _nonblank(value) or any(c.isspace() or ord(c) < 32 for c in value):
+    if any(c.isspace() or ord(c) < 32 for c in value):
         return False
     try:
         url = urlsplit(value)
@@ -78,8 +84,8 @@ def _document(key, record, folder):
         raise ValueError(f"invalid document key {key!r}")
     if not isinstance(record, dict) or set(record) != {"title", "url", "passages"}:
         raise ValueError(f"{key} needs exactly title, url and passages")
-    if not _nonblank(record["title"]):
-        raise ValueError(f"{key} needs a nonblank title")
+    _require_text(record["title"], f"{key} title")
+    _require_text(record["url"], f"{key} url")
     if not _https(record["url"]):
         raise ValueError(f"{key} field 'url' needs an HTTPS source URL")
     passages = record["passages"]
@@ -88,8 +94,9 @@ def _document(key, record, folder):
     claims = {}
     for anchor, statements in passages.items():
         location = f"{key} passage {anchor!r}"
-        if not _nonblank(anchor) or not isinstance(statements, list) or not statements:
-            raise ValueError(f"invalid {location}, expected a locator and nonempty list")
+        _require_text(anchor, location)
+        if not isinstance(statements, list) or not statements:
+            raise ValueError(f"invalid {location}, expected a nonempty list")
         for statement in statements:
             if not isinstance(statement, str) or not _LITERAL.fullmatch(statement):
                 raise ValueError(f"{location} has invalid literal {statement!r}")
@@ -112,8 +119,7 @@ def discover(directory=SOURCES):
             data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
             if not isinstance(data, dict) or set(data) != {"question", "documents"}:
                 raise ValueError("expected an object with exactly question and documents")
-            if not _nonblank(data["question"]):
-                raise ValueError("expected a nonblank question")
+            _require_text(data["question"], "question")
             if not isinstance(data["documents"], dict):
                 raise ValueError("expected a documents object")
             case = Case(folder, data["question"], tuple(data["documents"]))

@@ -37,8 +37,13 @@ Follow the [source workflow](../../sources/README.md#add-a-case) to include a dr
   a host, and a nonempty `passages` object. Give each nonblank locator a
   nonempty list of signed literals. Duplicate JSON keys at any level and
   repeated signed literals within a document raise `ValueError`. Different
-  documents may share grants. Unicode metadata and input order within a
-  case are preserved.
+  documents may share grants. Input order within a case is preserved.
+* After JSON escapes are decoded, the question, title, URL and passage
+  locators must each be encodable as UTF-8. For example, the passage entry
+  `"\ud800": ["union"]` raises `ValueError` during discovery because the
+  surrogate is unpaired. The pair `"\ud800\udc00"` decodes to U+10000.
+  Discovery preserves the decoded text without normalizing it, including
+  Greek letters with combining accents.
 * Write a predicate alone or with a nonempty comma-separated list of
   names in parentheses. Names start with a lowercase ASCII letter and
   continue with lowercase ASCII letters or digits. Use no spaces. One
