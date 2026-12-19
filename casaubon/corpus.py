@@ -7,6 +7,7 @@ rule system merely by being included here.
 """
 from dataclasses import dataclass
 from .registry import DOCS
+from .rulecheck import validate_rules
 
 SORTS = {
     "Person": ("father", "word", "spirit", "child", "mary"),
@@ -98,3 +99,7 @@ for axis in SORTS["Axis"]:
                 RULES[f"{axis}{n.title()}Excludes{m.title()}"] = Rule(
                     (f"count({axis},{n})",), f"!count({axis},{m})",
                     "Distinct exact counts of the same thing are incompatible.")
+
+# Check every alternative before a direct grant can short-circuit proof search.
+# Keep RULES in declaration order for proof selection and Agda generation.
+RULE_ORDER = validate_rules(RULES)
