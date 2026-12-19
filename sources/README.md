@@ -30,10 +30,10 @@ The council numbers follow the conventional sequence from Nicaea I to Nicaea II.
 | Case | Documents defined here | What to watch |
 | --- | --- | --- |
 | [01 · Nicaea I and Arius](01-nicaea/README.md) | `325`, `Arius` | Existence before the ages and absence before generation are separate claims. |
-| [02 · Alexandria and Antioch](02-hypostasis/README.md) | `362` | Ask both parties what they count by *hypostasis*. |
+| [02 · Alexandria and Antioch](02-hypostasis/README.md) | `362`, `Tert25` | Does Tertullian’s unity of substance settle the count of hypostases? |
 | [03 · Constantinople I and the 382 synod](03-constantinople/README.md) | `381`, `382` | Compare shared worship with an explicit denial that the Spirit is created. |
 | [04 · Ephesus and comparison texts](04-ephesus/README.md) | `431`, `Nestorius`, `1994`, `Cyril12`, `Leo28` | Trace *Theotokos* through birth and [“God suffered”](04-ephesus/README.md#god-suffered) through identity, a direct grant or crucifixion. |
-| [05 · Chalcedon](05-chalcedon/README.md) | `451` | Separate the count of natures from constraints on their union. |
+| [05 · Chalcedon](05-chalcedon/README.md) | `451`, `Vincent14` | Compare Vincent’s language of union with the count and exclusions in the Definition. |
 | [06 · Constantinople II](06-one-nature/README.md) | `553` | Try three readings of “one nature” against anathemas 7–8. |
 | [07 · Constantinople III and Cairo](07-wills/README.md) | `681`, `2014` | Vary the unit of counting before comparing one will with two. |
 | [08 · Nicaea II](08-images/README.md) | `787` | An image and its prototype have different types. Which predicates transfer? |
@@ -66,8 +66,9 @@ The JSON output adds that folder name as `case`.
 An excerpt can illustrate a premise without supplying its whole context.
 For example, compare Gregory's language of capacity with the event described by
 the mapped predicate. A Greek and a Latin text linked to the same key
-share one formal interpretation. Catalog-only entries such as Tertullian
-and Vincent have no effect on dialogue judgments.
+share one formal interpretation. The Latin excerpts `Tert25` and `Vincent14`
+have their own keys. Select each separately to see what it leaves open.
+Neither belongs to `seven`.
 
 To add a transcription, give it a stable lowercase hyphenated ID and follow
 the record format in the catalog. Use `grc` for Greek or `la` for Latin.
@@ -127,7 +128,7 @@ Reader ? created(spirit)
 
 Write a `README.md` giving the text, a locator, the interpretation, any disputed choices, and the command `python3 ../../dialogue.py dialogue.txt`. Link the new folder in the table. With the current rules, expect `SUPPORTED`, `OPEN` and `OPPOSED`.
 
-For a new historical witness, follow [the single-document example](02-hypostasis/case.json). Add a unique alphanumeric key under `documents`. Each entry needs a `title`, an HTTPS `url` and a `passages` object mapping locators to lists of signed formulas. Reserve `seven` and `none`. Use `python3 dialogue.py --language` to find the available terms and `--rules` to check what is already derivable. A key becomes available to every transcript. Each speaker still has to select it.
+For a new historical witness, follow [the single-document example](12-gregory/case.json). Add a unique alphanumeric key under `documents`. Each entry needs a `title`, an HTTPS `url` and a `passages` object mapping locators to lists of signed formulas. Reserve `seven` and `none`. Use `python3 dialogue.py --language` to find the available terms and `--rules` to check what is already derivable. A key becomes available to every transcript. Each speaker still has to select it.
 
 From the root, replay, regenerate, inspect the changed proofs and verify.
 

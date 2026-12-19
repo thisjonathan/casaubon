@@ -65,7 +65,7 @@ data Claim : Set where
   p-honourreaches : Ty-Image → Ty-Person → Claim
 
 data Doc : Set where
-  d-325 d-Arius d-362 d-381 d-382 d-431 d-Nestorius d-1994 d-Cyril12 d-Leo28 d-451 d-553 d-681 d-2014 d-787 d-1439 d-Gregory101 d-John1526 d-Quicumque d-Augustine5 : Doc
+  d-325 d-Arius d-362 d-Tert25 d-381 d-382 d-431 d-Nestorius d-1994 d-Cyril12 d-Leo28 d-451 d-Vincent14 d-553 d-681 d-2014 d-787 d-1439 d-Gregory101 d-John1526 d-Quicumque d-Augustine5 : Doc
 
 -- An explicit denial is a signed judgment. It is distinct from
 -- a proof that a judgment has no derivation.
@@ -106,6 +106,8 @@ data Derive (Γ : Grant → Set) : Signed → Set where
   from-362-2 : Γ (book d-362) → Derive Γ (affirm (p-count t-hypostases t-three))
   -- Tomus ad Antiochenos §§5–6, senses agreed
   from-362-3 : Γ (book d-362) → Derive Γ (affirm (p-sameessence t-word t-father))
+  -- 25.1, gloss on John 10:30
+  from-Tert25-1 : Γ (book d-Tert25) → Derive Γ (affirm (p-count t-essences t-one))
   -- Exposition of the 150, Son
   from-381-1 : Γ (book d-381) → Derive Γ (affirm (p-begotten t-word t-father))
   -- Exposition of the 150, Son
@@ -204,6 +206,12 @@ data Derive (Γ : Grant → Set) : Signed → Set where
   from-451-13 : Γ (book d-451) → Derive Γ (deny p-divided)
   -- Definition, final confession
   from-451-14 : Γ (book d-451) → Derive Γ (deny p-separated)
+  -- XIV, analogy of soul and flesh
+  from-Vincent14-1 : Γ (book d-Vincent14) → Derive Γ (affirm p-union)
+  -- XIV, analogy of soul and flesh
+  from-Vincent14-2 : Γ (book d-Vincent14) → Derive Γ (deny p-changed)
+  -- XIV, analogy of soul and flesh
+  from-Vincent14-3 : Γ (book d-Vincent14) → Derive Γ (deny p-fusion)
   -- Anathema 1
   from-553-1 : Γ (book d-553) → Derive Γ (affirm (p-count t-essences t-one))
   -- Anathema 1

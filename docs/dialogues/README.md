@@ -52,6 +52,31 @@ python3 dialogue.py --rules
 
 Use short alphanumeric speaker names beginning with a letter. Document codes are case sensitive. The only permitted English phrases are the ones printed by `--language`. A bare formula such as `!suffered(word,divine)` is a **denial**. `A - !fusion` commits A to fusion. A failed or ambiguous reading adds no claim. A conflicting assertion adds a local commitment and displays any new clashes. Existing commitments do not disappear when a speaker changes source lists.
 
+### Rejected commands and displayed answers
+
+When `Session.turn` raises `ValueError`, only the line number advances. Shared
+documents, speakers, readings, commitments, saved suppositions and judgment
+samples stay unchanged. The interactive prompt lets you continue after an
+error. A transcript file stops at the first error and reports its line.
+
+For example, try these lines at the prompt in a fresh session.
+
+```text
+A ~ fusion
+B uses missing
+A&B ? fusion
+```
+
+The report declares A without committing A to anything. The unknown source
+leaves B undeclared, so the pooled question is rejected. An unknown reading
+or rule would have the same effect on B's first turn.
+
+Now enter `B ? one will`. The displayed `AMBIGUOUS` answer declares B, so
+repeating `A&B ? fusion` yields `OPEN` in this empty context. A single speaker's
+`ILL-TYPED` answer or a known rule's `BLOCKED` answer also declares the speaker.
+None of these three answers adds a premise or a judgment sample. A pooled
+question requires an explicit, well-typed formula and already declared speakers.
+
 ## What the results mean
 
 | Judgment | Derivation of the query | Derivation of its opposite |

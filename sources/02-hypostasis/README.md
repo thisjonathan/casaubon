@@ -14,6 +14,34 @@ The key `362` records the agreement reached in this exchange. The [transcript](d
 
 The first two claims come from the source. The third is a counterfactual reading. Exact counts exclude rival numbers only when they count the same thing.
 
+## Compare Tertullian on substance
+
+The [local catalog](../catalog.json) entry `tertullian-unity` gives
+[Tertullian, *Adversus Praxean* 25.1, gloss on John 10:30](https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml).
+Only the supplied excerpt was used here. The Latin Library is the catalog’s
+edition credit. The English gloss supplies “person” for *unus*.
+
+For `Tert25` we propose reading *ad substantiae unitatem* as one essence.
+The sole grant is `count(essences,one)`. The count rules then exclude two
+and three essences. Although the passage says *qui tres unum sunt, non unus*,
+it gives us no technical label for what the three count as. We leave all
+hypostasis counts open. A more cautious reading takes unity as describing
+what the three share, especially given *non ad numeri singularitatem*.
+That reading would leave even the exact essence count open.
+
+Run these queries separately from the repository root.
+
+```sh
+python3 -m casaubon source Tert25 'count(essences,one)'
+python3 -m casaubon source 362 'count(essences,one)'
+python3 -m casaubon source Tert25 'count(hypostases,three)'
+python3 -m casaubon source 362 'count(hypostases,three)'
+```
+
+Both fragments support one essence directly. The last pair returns
+**OPEN** and **SUPPORTED**. Pooling the two sources would supply the
+three-hypostasis premise from `362` and hide this difference.
+
 ## Run the exchange
 
 From this directory run

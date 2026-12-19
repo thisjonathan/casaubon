@@ -11,6 +11,40 @@ Read the final confession of the [Definition of Chalcedon, 451](https://www.papa
 
 The four exclusions enter independently. A numerical claim alone cannot express them. The dialogue tests a hypothetical advocate of fusion. Attributing that precise formula to Eutyches would require separate evidence.
 
+## Compare Vincent on union
+
+The [local catalog](../catalog.json) entry `vincent-union` gives
+[Vincent of Lérins, *Commonitorium* XIV, analogy of soul and flesh](https://thelatinlibrary.com/vicentius.html).
+This comparison uses only the supplied excerpt. The catalog credits
+The Latin Library for the Latin and supplies a local English gloss.
+
+| Latin phrase | Proposed direct grant for `Vincent14` |
+| --- | --- |
+| *uniendo se homini* | `union` |
+| *absque ulla sui conversione* | `!changed` for the Word’s own change |
+| *non confundendo* | `!fusion` for the denial of confusion |
+
+The predicate `changed` has no argument marking who changes. A more
+cautious reading would retain `union` and `!fusion` but leave `changed`
+open because *sui* limits the denial to the Word himself. Neither reading
+counts natures or takes the denial of confusion to exclude division.
+
+Compare the fragments separately from the repository root.
+
+```sh
+python3 -m casaubon source Vincent14 'count(natures,two)'
+python3 -m casaubon source 451 'count(natures,two)'
+python3 -m casaubon source Vincent14 '!divided'
+python3 -m casaubon source 451 '!divided'
+python3 -m casaubon source Vincent14 united
+python3 -m casaubon source 451 united
+```
+
+Each pair returns **OPEN** and **SUPPORTED**. The final confession under
+`451` grants the count and `!divided` directly. The rule for `united`
+needs `union`, `!fusion` and `!divided`. Only the first two are available
+under `Vincent14`. The missing denial leaves division undecided in this fragment.
+
 ## Run the exchange
 
 From this directory run the [transcript](dialogue.txt).

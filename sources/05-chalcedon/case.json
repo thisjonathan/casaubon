@@ -24,6 +24,17 @@
           "!separated"
         ]
       }
+    },
+    "Vincent14": {
+      "title": "Vincent of Lérins, Commonitorium",
+      "url": "https://thelatinlibrary.com/vicentius.html",
+      "passages": {
+        "XIV, analogy of soul and flesh": [
+          "union",
+          "!changed",
+          "!fusion"
+        ]
+      }
     }
   }
 }

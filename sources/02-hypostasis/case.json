@@ -11,6 +11,15 @@
           "sameessence(word,father)"
         ]
       }
+    },
+    "Tert25": {
+      "title": "Tertullian, Adversus Praxean",
+      "url": "https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml",
+      "passages": {
+        "25.1, gloss on John 10:30": [
+          "count(essences,one)"
+        ]
+      }
     }
   }
 }

@@ -1,46 +1,75 @@
 """Run the corpus, inspect source mappings, or explore graph reductions."""
 import argparse
+from contextlib import redirect_stdout
+from dataclasses import asdict
+import json
 from pathlib import Path
+import sys
 
 from . import catalog, dialogue, explore, make_cases
 from .registry import CASES, DOCS, get_case
 
 
-def show_source(code, query):
+def write_json(command, **fields):
+    data = {"version": 1, "command": command, **fields}
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    sys.stdout.buffer.write((text + "\n").encode("utf-8"))
+
+
+def show_source(code, query, *, as_json=False):
     if code not in DOCS:
         raise ValueError(f"Unknown document {code!r}. Run python3 -m casaubon list.")
     doc = DOCS[code]
-    print(f"{doc.title} [{code}]\n{doc.url}\nsources/{doc.case}/case.json")
+    path = f"sources/{doc.case}/case.json"
+    if not as_json:
+        print(f"{doc.title} [{code}]\n{doc.url}\n{path}")
     proofs = dialogue.close((code,))
+    verdict = None
+    blocked = []
     if query is not None:
-        p = dialogue.typed(query)
-        print("\n" + dialogue.status(proofs, p).upper() + "  " + p)
-        for q in (p, dialogue.flip(p)):
-            if q in proofs:
-                print("\n".join(proofs[q].lines(1)))
-        if p not in proofs and dialogue.flip(p) not in proofs:
+        query = dialogue.typed(query)
+        verdict = dialogue.status(proofs, query)
+        signs = (query, dialogue.flip(query))
+        selected = [proofs[q] for q in signs if q in proofs]
+        if verdict == "open":
             for key, rule in dialogue.RULES.items():
-                if rule.conclusion in (p, dialogue.flip(p)):
+                if rule.conclusion in signs:
                     missing = [q for q in rule.premises if q not in proofs]
-                    print(f"  BLOCKED  {key} yields {rule.conclusion}, needs {', '.join(missing)}")
+                    blocked.append(dict(rule=key, conclusion=rule.conclusion, missing=missing))
+    else:
+        selected = [pr for p, pr in proofs.items() if p not in doc.claims]
+
+    passages = {}
+    for claim, locator in doc.claims.items():
+        passages.setdefault(locator, []).append(claim)
+    if as_json:
+        return write_json(
+            "source", document=code, case=doc.case, path=path, title=doc.title, url=doc.url,
+            passages=[dict(locator=loc, grants=grants) for loc, grants in passages.items()],
+            query=query, verdict=verdict, proofs=[asdict(pr) for pr in selected], blocked=blocked,
+        )
+    if query is not None:
+        print("\n" + verdict.upper() + "  " + query)
+        for pr in selected:
+            print("\n".join(pr.lines(1)))
+        for item in blocked:
+            print(f"  BLOCKED  {item['rule']} yields {item['conclusion']}, "
+                  f"needs {', '.join(item['missing'])}")
         return
-    last = None
-    for p, anchor in doc.claims.items():
-        if last != anchor:
-            print(f"\n{anchor}")
-            last = anchor
-        print("  " + p)
-    inferred = [pr for p, pr in proofs.items() if p not in doc.claims]
-    if inferred:
+    for locator, grants in passages.items():
+        print(f"\n{locator}")
+        for claim in grants:
+            print("  " + claim)
+    if selected:
         print("\nAdditional consequences of the rules")
-        for pr in inferred:
+        for pr in selected:
             print("  " + next(pr.lines()))
 
 
 def main():
     parser = argparse.ArgumentParser(prog="python3 -m casaubon", description=__doc__)
     commands = parser.add_subparsers(dest="action", metavar="command")
-    commands.add_parser("list", help="list cases and the source keys they define")
+    listing = commands.add_parser("list", help="list cases and the source keys they define")
     catalog.configure(commands.add_parser("catalog", help="search Greek and Latin excerpts"))
     play = commands.add_parser("run", help="replay one or more cases, e.g. run 01 04")
     play.add_argument("cases", nargs="+", metavar="CASE", help="number, slug or all")
@@ -49,6 +78,8 @@ def main():
     src = commands.add_parser("source", help="map a document code to premises and consequences")
     src.add_argument("code", help="for example 431, Arius, or Gregory101")
     src.add_argument("claim", nargs="?", help="optional signed formula to explain")
+    for command in (listing, play, src):
+        command.add_argument("--json", action="store_true", help="write one versioned JSON object")
     commands.add_parser("explore", help="compute product cores for the two triads")
     commands.add_parser("generate", help="regenerate the Agda corpus and example certificates")
     commands.add_parser("check", help="check that the generated Agda files match the inputs")
@@ -64,19 +95,32 @@ def main():
     if args.action == "catalog":
         catalog.show(args)
     elif args.action == "list":
+        if args.json:
+            return write_json("list", cases=[
+                dict(number=c.number, name=c.name, question=c.question, documents=c.books)
+                for c in CASES.values()
+            ])
         for case in CASES.values():
             print(f"{case.name:<24} {', '.join(case.books) or 'exercise':<24} {case.question}")
     elif args.action == "source":
-        show_source(args.code, args.claim)
+        show_source(args.code, args.claim, as_json=args.json)
     elif args.action == "run":
         cases = CASES.values() if args.cases == ["all"] else [get_case(n) for n in args.cases]
         samples = []
+        quiet = args.quiet or args.json
         for case in cases:
-            if not args.quiet:
+            if not quiet:
                 print(f"\n{case.name} · {case.question}")
-            samples.extend(dialogue.replay(case.path, quiet=args.quiet).samples)
+            samples.extend(dialogue.replay(case.path, quiet=quiet).samples)
         if args.emit:
-            dialogue.emit(samples, args.emit)
+            # Keep the emitter's success notice out of the JSON stream.
+            with redirect_stdout(None if args.json else sys.stdout):
+                dialogue.emit(samples, args.emit)
+        if args.json:
+            return write_json("run", cases=[case.name for case in cases], samples=[
+                dict(documents=docs, local=local, query=p, verdict=v, provenance=label)
+                for docs, local, p, v, label in samples
+            ])
         noun = "case" if len(cases) == 1 else "cases"
         print(f"{len(samples)} judgments in {len(cases)} {noun}.")
 

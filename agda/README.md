@@ -42,6 +42,35 @@ The module imports the generated interface in `Councils`. The four Python
 examples in [test_status_laws.py](../tests/test_status_laws.py) exercise
 the interpreter independently. The theorem does not verify Python closure.
 
+### When can a verdict change?
+
+[KnowledgeOrder.agda](KnowledgeOrder.agda) orders verdicts by the evidence
+they retain for a fixed signed question. In `v ⊑ w`, each sign present in
+`v` must also be present in `w`. The negative coordinate counts a derivation
+of the opposite. A proof that the question has no derivation adds no sign.
+
+| Starting verdict | Possible verdicts above it, including itself |
+| --- | --- |
+| unsettled | unsettled, supported, opposed, both |
+| supported | supported, both |
+| opposed | opposed, both |
+| both | both |
+
+`⊑-refl`, `⊑-trans` and `⊑-antisym` establish a partial order.
+`⊑-opposite` preserves the order when both questions change sign.
+In `Example`, a local affirmation of `suffered(word,human)` starts
+supported. Keeping it and adding its denial yields both. The original
+derivation survives while the old impossibility proof no longer applies.
+
+`status-monotone` takes two status certificates for the same signed
+question and a function transporting every signed derivation from the
+first context to the second. It proves that the verdicts follow the table.
+The caller supplies this function. The theorem does not construct it from
+grant inclusion or establish that every dialogue move preserves evidence.
+For instance, replacing the shared documents can remove a premise.
+The [Python test](../tests/test_knowledge_order.py) checks all 16 ordered
+pairs using local grants independently of the Agda proof.
+
 ### Gregory’s maxim
 
 [Healing.agda](Healing.agda) gives a short hand-written comparison. `Reports.undecided`, `Reports.conflict` and `Reports.author` distinguish a conditional, a trial objection and Gregory’s direct assertion. In `Constructive` the maxim has type $(\neg A \to \neg H)$. Given $H$ we get $\neg\neg A$. The last two definitions prove that recovering $A$ for arbitrary $A,H$ from these inputs is equivalent to double-negation elimination. [Case 12](../sources/12-gregory/README.md) explains the change of logic.
