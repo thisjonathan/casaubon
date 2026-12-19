@@ -1,5 +1,99 @@
 # Check a source collection offline
 
+When does one personal will become a premise in [case 07](../studies/07-wills.md)?
+The case names both Constantinople III and Cairo from the outset. Only
+Cairo supplies the personal count, and the trial reader B selects Cairo at
+[line 13](../../sources/07-wills/dialogue.txt#L13). Neither document has
+a transcription in the local catalog.
+
+## What belongs to the case?
+
+A **case** pairs a question with a trial dialogue. The
+[registry](../../casaubon/registry.py) reads the question and document
+definitions from [case.json](../../sources/07-wills/case.json).
+Discovery checks that [dialogue.txt](../../sources/07-wills/dialogue.txt)
+exists. Replay reads its moves. The [case README](../../sources/07-wills/README.md)
+gives the historical reading behind the choices. Discovery reads neither
+that commentary nor the catalog.
+
+A **document** is a selected fragment with a key, a title, a source link
+and signed grants grouped by locator. The key belongs to the whole
+collection. Case 07 defines `681` once, and [case 11](../../sources/11-counterpositions/dialogue.txt#L9)
+can select it again. If every definition in a case counted as a shared
+premise, both readers would have Cairo’s answer from the start. The
+dialogue instead shares only `681` so that A and B can vary the meaning
+of “will” against the same evidence.
+
+A **catalog passage** has its own identifier. The [catalog reader](../../casaubon/catalog.py)
+loads [sources/catalog.json](../../sources/catalog.json) separately.
+A linked passage names a document key and can cite a subset of its direct
+grants. An unlinked passage has `document: null` and no grants.
+
+For example, [chalcedon-natures](../../sources/catalog.json#L156-L174)
+transcribes *ἐν δύο φύσεσιν* from the Definition, “Final confession,
+four adverbs” (Early Church Texts · Greek text). The local English gloss
+begins “Recognized in two natures”. The editor links the numeral to
+`count(natures,two)` under [`451`, Definition, final confession](../../sources/05-chalcedon/case.json#L11-L25).
+The same grant occurs in [`681`, Exposition, following the five synods](../../sources/07-wills/case.json#L8-L15).
+Matching by formula alone would make the Greek of Chalcedon appear to
+document the wording of Constantinople III. The key keeps the two
+attributions distinct. The external editions were not consulted here.
+
+## Example · One will
+
+In the [local account of the Exposition](../../sources/07-wills/README.md#L5-L14),
+the human will follows the divine. The [mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
+records agreement (`concord`), a direct denial (`!opposition`) and two
+natural wills. “One will” is the trial readers’ English question.
+
+* Before A chooses a sense, **AMBIGUOUS** signals that the question
+  still admits two readings.
+* A asks about `count(naturalwills,one)`. The [exact count rule](../../casaubon/corpus.py#L94-L101)
+  derives its denial from two natural wills, giving **OPPOSED**.
+* B asks about `count(personalwills,one)`. Neither sign follows in this
+  fragment of `681`, so the answer is **OPEN**.
+* B keeps the reading and adds `2014`. The [Cairo mapping, §8](../../sources/07-wills/case.json#L34-L39)
+  grants one personal will alongside two natural wills. B now gets
+  **SUPPORTED** even though the catalog still has no excerpt for either key.
+
+Could one acting subject already imply one personal will? On that
+hypothesis, the grant `count(subjects,one)` in `681` would settle B’s
+question before Cairo. The rule excludes rival counts of the same
+thing. No rule transfers the count from subjects to wills.
+The [local summary of Cairo §8, p. 5](../../sources/07-wills/README.md#L7)
+attributes the personal will to the acting subject explicitly.
+
+### Reproduction
+
+From the repository root, the first search returns the Greek passage
+and the second returns no matching excerpts. The third command replays
+the [full dialogue](../../sources/07-wills/dialogue.txt#L2-L17).
+
+```sh
+python3.12 -B -m casaubon catalog chalcedon-natures
+python3.12 -B -m casaubon catalog --case 07
+python3.12 -B -m casaubon run 07
+```
+
+For the four responses above, start `python3.12 -B dialogue.py` with no
+documents, commitments or readings. Enter lines 2–5, 10–11 and 13–14
+of the original dialogue.
+
+```plaintext
+use 681
+A ? one will
+A read will natural
+A ? one will
+B read will personal
+B ? one will
+B uses 2014
+B ? one will
+```
+
+## Contributor reference
+
+### Discover cases and documents
+
 From the repository root, inspect the direct grants in
 [case 07](../../sources/07-wills/case.json) with Python 3.10 or newer.
 
@@ -65,7 +159,7 @@ python3 -m casaubon check
 The comparison does not type-check proofs. See the
 [Agda guide](../../agda/README.md#what-the-check-establishes) for that step.
 
-## Check a source link
+### Check a source link
 
 Run this from the repository root to compare the stored link with the
 decoded JSON for [681](../../sources/07-wills/case.json).
@@ -108,7 +202,7 @@ display the host in lowercase and omit the default port.
 This offline check leaves titles untouched. It does not verify DNS, site
 ownership, reachability or the meaning of a path, query or fragment.
 
-## Find where a document is selected
+### Find where a document is selected
 
 From the repository root, compare the defining case with each explicit
 selection in the [dialogue language](../dialogues/README.md).
@@ -133,7 +227,7 @@ assert document_references([get_case("11")])["681"] == refs["681"][1:]
 [Case 07](../../sources/07-wills/dialogue.txt#L2) selects 681 for everyone.
 [Case 11](../../sources/11-counterpositions/dialogue.txt#L9) reuses it for
 the speaker Third in a hypothetical exercise. The definition stays in
-[case 07](../../sources/07-wills/case.json). A selection alone tells you
+[case 07](../../sources/07-wills/case.json). A selection alone establishes
 neither which grants a proof used nor what a historical speaker believed.
 
 Each call returns a read-only snapshot keyed by every loaded document code.
