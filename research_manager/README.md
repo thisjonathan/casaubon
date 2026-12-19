@@ -226,7 +226,8 @@ There is no automatic budget renewal or remote push.
 
 ```sh
 ./rmgr run catalog-continuation --worker codex --browser --rolling-head \
-  --implementation-followups --auto-verify --auto-revise --avoid-overlap --replan-minutes 90
+  --implementation-followups --auto-verify --auto-revise --avoid-overlap \
+  --replan-minutes 90 --editorial-minutes 60
 ```
 
 Use `./rmgr monitor catalog-continuation --once` for progress and
@@ -290,6 +291,39 @@ A proposed change must fit the parent's scope. Every admitted task goes through
 the usual author, critic and verification process. No branch or budget changes
 are available to the planner. Use `./rmgr log ID` for planning rounds and
 `./rmgr show TASK --json` for the planner's recorded proposals and decisions.
+
+### Editorial review across studies
+
+The optional `--editorial-minutes 60` setting gives a read-only reviewer one
+worker slot and one call from the campaign budget per round. It requires
+`--rolling-head` and `--auto-verify`. Critics keep priority, and the planner
+and editorial reviewer take turns. The setting applies to one invocation.
+
+The first comparison needs two numbered articles in `docs/studies/` whose
+current text came from verified integrations in this campaign. The reading
+list includes older studies even when the planner can no longer propose work
+for them. Each round compares the whole list at one commit. A subsequent
+round needs both the elapsed interval since the last start and a new or
+revised verified article. Restarts preserve the clock and file versions.
+An idle campaign can finish without waiting for another interval.
+
+```sh
+./rmgr editorial catalog-continuation
+./rmgr editorial catalog-continuation --history --json
+```
+
+The first command shows the latest round, including one still in progress.
+The second includes past rounds, their commits, article versions and changes.
+The reviewer can flag shifts in terminology, apparent conflicts of interpretation
+and opportunities for synthesis. A report contains at most four recommendations.
+The manager compares the reported reading list with the assignment and checks
+that quotations identify unique lines in at least two distinct assigned studies.
+It displays excluded findings by number and reason. The line numbers refer to
+the recorded commit. These checks establish where the passages occur. Their
+historical interpretation remains open to review.
+
+Reports stay in local campaign history. They create no edits, follow-up
+assignments, research premises or approval requests.
 
 ### Bring a reviewed local commit into a paused campaign
 

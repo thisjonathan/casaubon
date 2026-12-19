@@ -132,6 +132,7 @@ def build(s, cid, stop_seq=None):
         "auto_verify": settings.get("auto_verify"),
         "auto_revise": settings.get("auto_revise", False),
         "avoid_overlap": settings.get("avoid_overlap", False),
+        "editorial_minutes": settings.get("editorial_minutes"),
         "revisions": revisions,
         "rolling_head": settings.get("rolling_head", False),
         "implementation_followups": settings.get("implementation_followups", False),
@@ -169,6 +170,9 @@ def render(data, color=False):
         lines.append("Rolling HEAD · fresh work follows campaign integrations")
     if data.get("avoid_overlap"):
         lines.append("Concurrent implementations used disjoint edit scopes")
+    if data.get("editorial_minutes"):
+        lines.append(f"Editorial reviews · {data['by_purpose'].get('editorial', 0)} calls"
+                     f" · ./rmgr editorial {cid} --history")
     if data.get("implementation_followups"):
         lines.append("Implementation follow-ups enabled within existing patch permissions")
     if data.get("auto_revise"):

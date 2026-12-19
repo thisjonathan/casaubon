@@ -149,6 +149,11 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
 
         info.update(replan.context(s, t))
         guide += replan.GUIDE
+    if purpose == "editorial":
+        from . import editorial
+
+        info["changed_studies"] = editorial.assignment(s, t["id"])["changed"]
+        guide += editorial.GUIDE
     if session:
         info["browser_results"] = str(session.output)
         guide += "\n" + browser.GUIDE

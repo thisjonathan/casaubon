@@ -200,6 +200,7 @@ def active_auto_run(s):
     run = rows[0]
     settings = parse(run["payload"])
     run["replan_minutes"] = settings.get("replan_minutes")
+    run["editorial_minutes"] = settings.get("editorial_minutes")
     run["auto_verify"] = bool(settings.get("auto_verify"))
     run["auto_revise"] = bool(settings.get("auto_revise"))
     run["avoid_overlap"] = bool(settings.get("avoid_overlap"))
@@ -587,6 +588,16 @@ def recover_fast(s, campaign=None):
         if plan["commit"] == git(s.root, "rev-parse", "HEAD"):
             land(s, plan, pending["batch"], pending["note"], automatic=True, audit_only=True)
             return
+
+
+def current_verified_patch(task, event):
+    """A verified integration for the exact task revision and candidate."""
+    return (
+        event.get("mode") in ("verified", "auto-verified")
+        and event["digest"] == task["digest"]
+        and event["revision"] == task["revision"]
+        and event["candidate"] == task["candidate_oid"]
+    )
 
 
 def campaign_tip(s, c):

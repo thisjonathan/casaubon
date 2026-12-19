@@ -241,6 +241,159 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
         self.assertIn("combined", parse(plans[1]["payload"])["checks"])
         self.assertFalse(parse(self.cli("run", "night", "--auto-verify", "--json"))["integrated"])
 
+    def test_editorial_reviews_follow_changed_verified_studies(self):
+        paths = [f"docs/studies/0{i}-example.md" for i in (1, 2, 3)]
+        seeds, changes = [], {}
+        for i, path in enumerate(paths, 1):
+            test = f"tests/test_study_{i}.py"
+            question = f"Write case {i}?"
+            seeds.append(
+                dict(self.patch["seeds"][0], key=f"a{i}", question=question, paths=[path, test])
+            )
+            changes[question] = {
+                path: f"# Case {i}\n\nThe term in argument {i}.\nRepeated\nRepeated\n",
+                test: (
+                    TEST + f'        self.assertTrue(Path("{path}").exists())\n'
+                    f'        self.assertIn("argument {i}", Path("{path}").read_text())\n'
+                ),
+            }
+        self.add(
+            dict(self.patch, seeds=seeds, paths=["docs", "tests"], limits={"calls": 10, "jobs": 1})
+        )
+        first, second = [
+            {"path": p, "quote": f"The term in argument {i}."} for i, p in enumerate(paths[:2], 1)
+        ]
+        finding = {
+            "kind": "terminology",
+            "observation": "Different senses of the term",
+            "recommendation": "Explain the change.",
+            "references": [first, second],
+        }
+        result = {
+            "reviewed": paths[:2],
+            "findings": [
+                finding,
+                dict(finding, references=[first, first]),
+                dict(finding, references=[first, dict(second, quote="Repeated")]),
+                dict(finding, references=[first, dict(second, path="../unauthorized.md")]),
+            ],
+        }
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "by_question": changes,
+                    "result_by_question": {
+                        "Compare verified case studies after 4 calls.": result,
+                        "Compare verified case studies after 7 calls.": {
+                            "reviewed": paths,
+                            "findings": [],
+                        },
+                    },
+                }
+            )
+        )
+        options = (
+            "--worker",
+            "codex",
+            "--auto-verify",
+            "--rolling-head",
+            "--editorial-minutes",
+            "60",
+            "--json",
+        )
+        self.assertEqual(parse(self.cli("editorial", "demo", "--json")), [])
+        run = parse(self.cli("run", "demo", *options))
+        self.assertEqual(run["by_purpose"], {"work": 3, "critic": 3, "editorial": 1})
+        self.assertEqual(run["task_count"], 3)
+        self.assertEqual(run["followups"], [])
+        self.assertIn("./rmgr editorial demo", self.cli("summary", "demo"))
+        prompt = parse((self.state / "evidence/5/prompt").read_text().splitlines()[-1])
+        self.assertEqual(prompt["allowed_edits"], [])
+        self.assertEqual(prompt["role"], "editorial")
+        self.assertEqual(prompt["inputs"], paths[:2])
+        self.assertEqual(prompt["oid"], run["integrated"]["T002"])
+        (review,) = parse(self.cli("editorial", "demo", "--json"))
+        self.assertEqual(review["state"], "accepted")
+        self.assertEqual(review["base"], prompt["oid"])
+        self.assertEqual(review["changed"], paths[:2])
+        self.assertTrue(review["report"]["complete"])
+        self.assertEqual(len(review["report"]["excluded"]), 3)
+        self.assertEqual(
+            review["report"]["findings"],
+            [dict(finding, references=[dict(first, line=3), dict(second, line=3)])],
+        )
+        self.assertIn(f"{paths[1]}:3", self.cli("editorial", "demo"))
+        self.assertFalse(self.db("SELECT id FROM tasks WHERE state='inbox'"))
+        self.assertEqual(parse(self.cli("run", "demo", *options))["calls"], 0)
+        # The third integration is eligible only after the original interval expires.
+        self.db(
+            "UPDATE events SET payload=json_set(payload,'$.started',0) WHERE kind='editorial_round'"
+        )
+        self.assertEqual(parse(self.cli("run", "demo", *options))["by_purpose"], {"editorial": 1})
+        latest, earlier = parse(self.cli("editorial", "demo", "--history", "--json"))
+        self.assertEqual(latest["changed"], paths[2:])
+        self.assertEqual(latest["report"], {"complete": True, "findings": [], "excluded": []})
+        self.assertEqual(earlier["report"], review["report"])
+        self.db(
+            "UPDATE events SET payload=json_set(payload,'$.started',0) WHERE kind='editorial_round'"
+        )
+        self.assertEqual(parse(self.cli("run", "demo", *options))["calls"], 0)
+
+    def test_editorial_requires_verified_versions_and_explicit_activation(self):
+        paths = ["docs/studies/01-a.md", "docs/studies/02-b.md"]
+        self.patch.update(paths=["docs", "tests"], limits={"jobs": 1, "calls": 4})
+        self.add(self.patch)
+        options = ("--worker", "codex", "--rolling-head", "--auto-verify", "--json")
+        self.cli("run", "demo", "--editorial-minutes", "1", code=2)
+        self.cli("run", "demo", *options, "--editorial-minutes", "0", code=2)
+        self.assertFalse(self.db("SELECT 1 FROM attempts"))
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "by_question": {
+                        self.patch["seeds"][0]["question"]: {
+                            paths[0]: "first",
+                            paths[1]: "second",
+                            "docs/studies/README.md": "collection",
+                            "tests/test_a.py": TEST
+                            + f'        self.assertTrue(Path("{paths[0]}").exists())\n',
+                        }
+                    },
+                    "result_by_question": {
+                        "Compare verified case studies after 2 calls.": {
+                            "reviewed": paths[:1],
+                            "findings": [],
+                        },
+                    },
+                }
+            )
+        )
+        self.assertEqual(
+            parse(self.cli("run", "demo", *options))["by_purpose"], {"work": 1, "critic": 1}
+        )
+        enabled = (*options, "--editorial-minutes", "5")
+        event = parse(self.db("SELECT payload FROM events WHERE kind='integrated'")[0]["payload"])
+        for bad in (dict(event, mode="fast-n-loose"), dict(event, digest="old")):
+            self.db("UPDATE events SET payload=? WHERE kind='integrated'", encode(bad))
+            self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 0)
+        self.db("UPDATE events SET payload=? WHERE kind='integrated'", encode(event))
+        # A trusted checkpoint is not a verified revision of the article.
+        for content in ("unreviewed edit", "second"):
+            self.cli("pause", "demo", "--wait")
+            (self.repo / paths[1]).write_text(content)
+            self.git("commit", "-qam", "Operator edit")
+            self.cli("resume", "demo", "--checkpoint", self.git("rev-parse", "HEAD"))
+            if content == "unreviewed edit":
+                self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 0)
+        self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 1)
+        (review,) = parse(self.cli("editorial", "demo", "--json"))
+        self.assertEqual(sorted(review["studies"]), paths)
+        self.assertFalse(review["report"]["complete"])
+        self.assertIn("Incomplete review", self.cli("editorial", "demo"))
+        self.assertEqual(parse(self.cli("run", "demo", *enabled))["calls"], 0)
+
     def test_periodic_planner_proposes_bounded_verified_work(self):
         paths = ["tests/test_a.py", "tests/test_b.py"]
         self.patch["seeds"][0]["paths"] = paths

@@ -43,6 +43,9 @@ the canonical judgments.
   request bounded patch corrections and preserve reproduced computations
   separately from interpretations. Operators can add a named batch of work
   and keep concurrent edits to separate files while reviews are in progress.
+* [Editorial reviews](research_manager/README.md#editorial-review-across-studies)
+  compare verified studies at one commit. Each recommendation cites passages
+  from at least two articles, with line numbers checked against that commit.
 * Single-task integration commits now name the main file alongside the task
   ID. In a Git checkout, `git log --oneline -- docs/studies` gives the
   detailed history of the articles.

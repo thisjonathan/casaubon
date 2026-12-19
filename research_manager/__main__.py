@@ -14,6 +14,7 @@ from . import (
     approvals,
     browser,
     casebook,
+    editorial,
     integrate,
     monitor,
     policy,
@@ -63,6 +64,7 @@ def parser():
     named = (
         "approve-all",
         "enqueue",
+        "editorial",
         "run",
         "show",
         "decide",
@@ -115,6 +117,9 @@ def parser():
             )
         elif op in named:
             cmd.add_argument("id")
+        if op == "editorial":
+            cmd.description = "Read the latest cross-study review for this campaign."
+            cmd.add_argument("--history", action="store_true", help="Include all earlier reviews")
         if op == "enqueue":
             cmd.description = "Preview a named batch of scoped implementation tasks for a patch campaign."
             cmd.add_argument("file", type=Path, help="JSON batch with name, seeds and optional criteria")
@@ -240,6 +245,10 @@ def parser():
             cmd.add_argument("--check", action="store_true", help="Test browser availability only")
         if op == "run":
             cmd.add_argument(
+                "--editorial-minutes", type=int,
+                help="Compare changed verified studies at this interval with --rolling-head and --auto-verify",
+            )
+            cmd.add_argument(
                 "--avoid-overlap", action="store_true",
                 help="Keep concurrent implementation scopes disjoint through independent review",
             )
@@ -340,6 +349,9 @@ def execute(s, a):
         }
     if a.op == "enqueue":
         return policy.enqueue(s, a.id, parse(a.file.read_bytes()), jobs=a.jobs, apply=a.apply)
+    if a.op == "editorial":
+        rows = editorial.reports(s, a.id, a.history)
+        return rows if a.json else editorial.render(rows)
     if a.op == "plan":
         return views.plan(s, a.id)
     if a.op == "approve-all":

@@ -75,6 +75,26 @@ SCHEMAS["replan"] = obj(proposals={
     "maxItems": 4,
 })
 
+SCHEMAS["editorial"] = obj(
+    reviewed={"type": "array", "items": TEXT, "minItems": 0, "maxItems": 100},
+    findings={
+        "type": "array",
+        "items": obj(
+            kind=choice("terminology", "interpretation", "synthesis"),
+            observation=TEXT,
+            recommendation=TEXT,
+            references={
+                "type": "array",
+                "items": obj(path=TEXT, quote={"type": "string", "minLength": 1, "maxLength": 300}),
+                "minItems": 2,
+                "maxItems": 3,
+            },
+        ),
+        "minItems": 0,
+        "maxItems": 4,
+    },
+)
+
 
 def check(schema, value):
     kind = schema["type"]

@@ -11,6 +11,7 @@ from . import adapter as codex
 from . import (
     approvals,
     browser,
+    editorial,
     evidence,
     integrate,
     policy,
@@ -159,7 +160,7 @@ def next_ready(s, cid, now, avoid_overlap):
 
 def claim(
     s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False,
-    replan_minutes=None, avoid_overlap=False,
+    replan_minutes=None, editorial_minutes=None, avoid_overlap=False,
 ):
     with s.write():
         c = s.campaign(cid)
@@ -181,9 +182,15 @@ def claim(
             )["n"]
             if remaining <= reviews:
                 return
-            planned = replan.schedule(s, c, now, replan_minutes, remaining - reviews, not task and not n)
+            planned = editorial.schedule(s, c, now, editorial_minutes)
+            purpose = "editorial"
+            if not planned:
+                planned = replan.schedule(
+                    s, c, now, replan_minutes, remaining - reviews, not task and not n
+                )
+                purpose = "replan"
             if planned:
-                t, purpose = planned, "replan"
+                t = planned
             elif task:
                 t = task
                 purpose = "planner" if t["role"] == "planner" else "work"
@@ -196,7 +203,7 @@ def claim(
                 pause(s, cid, f"cannot confirm rolling HEAD: {exc}")
                 t = None
             if t is None:
-                if purpose == "replan":
+                if purpose in ("replan", "editorial"):
                     s.transition(planned["id"], "cancelled", "rolling head unavailable")
                 return
         tid = t["id"]
@@ -261,7 +268,7 @@ def imported(s, a, r):
         s.sql("INSERT INTO artifacts VALUES(?,?,?,?,?)", aid, name, name, length, digest)
     if reason:
         retries = parse(c["limits"])["retries"]
-        retry = a["ordinal"] <= retries and a["purpose"] not in ("planner", "replan")
+        retry = a["ordinal"] <= retries and t["role"] != "planner"
         if reason == "schema":
             retry &= a["ordinal"] == 1
         if reason == "cancelled":
@@ -290,7 +297,9 @@ def imported(s, a, r):
         t = s.task(tid)
     verify.save(s, aid, r.get("checks", {}))
     s.transition(tid, "checking", aid=aid)
-    if a["purpose"] == "replan":
+    if a["purpose"] == "editorial":
+        editorial.record(s, c, a, r["result"])
+    elif a["purpose"] == "replan":
         replan.admit(s, c, a, r["result"])
     elif a["purpose"] == "planner":
         s.sql("SAVEPOINT proposals")
@@ -489,7 +498,7 @@ def control(s, op, key, reason=None):
             last = s.one("SELECT * FROM attempts WHERE task=? ORDER BY id DESC LIMIT 1", key)
             if (
                 last["ordinal"] > parse(s.campaign(cid)["limits"])["retries"]
-                or last["purpose"] in ("planner", "replan")
+                or t["role"] == "planner"
             ):
                 raise Conflict("retries exhausted")
             s.transition(key, "awaiting_critic" if last["purpose"] == "critic" else "ready", reason)
@@ -504,6 +513,12 @@ def control(s, op, key, reason=None):
 
 def configure(s, cid, args, now, fast=None):
     original = s.campaign(cid)
+    editorial_interval = getattr(args, "editorial_minutes", None)
+    if editorial_interval is not None:
+        policy.require(
+            editorial_interval > 0 and args.rolling_head and args.auto_verify,
+            "--editorial-minutes needs positive minutes, --rolling-head and --auto-verify",
+        )
     interval = getattr(args, "replan_minutes", None)
     if interval is not None:
         policy.require(interval > 0 and args.rolling_head and args.implementation_followups
@@ -578,6 +593,7 @@ def configure(s, cid, args, now, fast=None):
             limits=limits,
             deadline=end,
             replan_minutes=interval,
+            editorial_minutes=editorial_interval,
             rolling_head=getattr(args, "rolling_head", False),
             implementation_followups=getattr(args, "implementation_followups", False),
             browser=browser_info,
@@ -662,6 +678,7 @@ def run(s, args):
                     implementation_followups=args.implementation_followups,
                     allow_browser=getattr(args, "browser", False),
                     replan_minutes=getattr(args, "replan_minutes", None),
+                    editorial_minutes=getattr(args, "editorial_minutes", None),
                     avoid_overlap=getattr(args, "avoid_overlap", False),
                 )
                 if job:
