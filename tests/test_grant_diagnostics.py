@@ -30,6 +30,34 @@ class GrantDiagnostics(unittest.TestCase):
                 self.assertEqual(error.__cause__.code, code)
                 self.assertIn(str(error.__cause__), str(error))
 
+    def test_grant_rendering_preserves_the_parser_error(self):
+        class Unprintable:
+            def __repr__(self):
+                raise RuntimeError("cannot render")
+
+        class UnprintableString(Unprintable, str):
+            pass
+
+        for literal, rendered, code in (
+            (UnprintableString("!"), "'!'", "syntax"),
+            (Unprintable(), "<unprintable>", "non_string"),
+            ("!", "'!'", "syntax"),
+            (42, "42", "non_string"),
+        ):
+            with self.subTest(kind=type(literal).__name__):
+                doc = registry.Document("Draft", registry.DOCS["681"].url,
+                                        {literal: "§8"}, "99-draft")
+                with patch.object(dialogue, "DOCS", {"Trial": doc}):
+                    with self.assertRaises(Exception) as caught:
+                        dialogue.validate()
+                error = caught.exception
+                self.assertIsInstance(error, ValueError)
+                self.assertIsInstance(error.__cause__, terms.SortError)
+                self.assertEqual(error.__cause__.code, code)
+                path = registry.SOURCES / doc.case / "case.json"
+                self.assertEqual(str(error), f"{path} — Trial passage '§8' has invalid "
+                                             f"literal {rendered}: {error.__cause__}")
+
     def test_rule_errors_keep_their_original_diagnostics(self):
         rule = Rule(("mind(icon)",), "union", "Trial")
         with patch.object(dialogue, "RULES", {"trial": rule}):

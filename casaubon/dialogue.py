@@ -9,7 +9,7 @@ import re
 import sys
 
 from .registry import CASES, SOURCES
-from .terms import TERM_SORT, SortError, parse_claim, require_canonical
+from .terms import TERM_SORT, SortError, _display, parse_claim, require_canonical
 from .corpus import SORTS, PREDS, DOCS, RULES, SEVEN
 
 
@@ -82,8 +82,9 @@ def validate():
                 require_canonical(literal)
             except SortError as error:
                 path = SOURCES / doc.case / "case.json"
+                rendered = str.__repr__(literal) if isinstance(literal, str) else _display(literal, repr)
                 raise ValueError(
-                    f"{path} — {key} passage {locator!r} has invalid literal {literal!r}: {error}"
+                    f"{path} — {key} passage {locator!r} has invalid literal {rendered}: {error}"
                 ) from error
     for r in RULES.values():
         for p in (*r.premises, r.conclusion):
