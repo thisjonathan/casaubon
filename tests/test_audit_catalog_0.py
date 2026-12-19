@@ -9,6 +9,33 @@ from casaubon import catalog
 
 
 class CaselessLookupTests(unittest.TestCase):
+    def test_mixed_subscript_substrings(self):
+        passages = catalog.load()
+        original = "γεννηθῇ ἤτοι κτισθῇ"
+        mixed = "γεννηθη ἤτοι ΚΤΙΣΘΗΙ"
+        self.assertEqual(list(catalog.search(passages, mixed)), [])
+        for query in (mixed, "γεννηθη ἤτοι κτισθη", original.upper(), original):
+            with self.subTest(query=query):
+                matches = list(catalog.search(passages, query, caseless=True))
+                self.assertEqual([p.id for p in matches], ["arius-before"])
+                (hit,) = catalog.phrase_windows(passages, query, caseless=True)["hits"]
+                self.assertEqual((hit["id"], hit["start"], hit["end"], hit["form"]),
+                                 ("arius-before", 9, 28, original))
+                self.assertEqual(matches[0].excerpt[9:28], original)
+
+        # Partial words are allowed, but intervening characters must match.
+        self.assertEqual([p.id for p in catalog.search(passages, mixed[6:], caseless=True)],
+                         ["arius-before"])
+        for query in ("γεννηθη  ΚΤΙΣΘΗΙ", "γεννηθη, ἤτοι ΚΤΙΣΘΗΙ", "γεννηθη  ἤτοι ΚΤΙΣΘΗΙ"):
+            self.assertEqual(list(catalog.search(passages, query, caseless=True)), [])
+
+        # Exercise both directions within a single word, including a written iota.
+        for text, query in (("ῳῳχ", "ωιωχ"), ("ωιωχ", "ῳῳχ")):
+            passage = replace(passages[0], excerpt=text, gloss=text)
+            self.assertEqual(list(catalog.search([passage], query, caseless=True)), [passage])
+        written = replace(passages[0], excerpt="ωιωχ")
+        self.assertEqual(list(catalog.search([written], "ωωχ", caseless=True)), [])
+
     def test_subscript_words_and_mapping(self):
         for lookup in (catalog.search, catalog.concordance, catalog.phrase_windows):
             self.assertIn("caseless", inspect.signature(lookup).parameters)

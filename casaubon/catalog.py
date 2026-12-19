@@ -110,15 +110,51 @@ def _matches(left, right):
     return left[0] == right[0] or (len(left) == 2 and left[1] == right[1])
 
 
+_SUBSCRIPT = "\u0345"
+
+
+def _substring_key(text):
+    # Preserve subscript positions through folding. Written iotas stay literal.
+    parts = unicodedata.normalize("NFD", text).split(_SUBSCRIPT)
+    return _SUBSCRIPT.join(map(fold, parts))
+
+
+def _contains(text, needle):
+    """Match folded strings with an optional iota at each U+0345 on either side."""
+    if _SUBSCRIPT not in text and _SUBSCRIPT not in needle:
+        return needle in text
+    if len(needle) - needle.count(_SUBSCRIPT) > len(text):
+        return False
+    # row[j] records whether needle[:j] matches a suffix of the text so far.
+    # Restart at every character. Only subscripts can be skipped.
+    row = [True]
+    for q in needle:
+        row.append(row[-1] and q == _SUBSCRIPT)
+    for char in text:
+        previous, row = row, [True]
+        for j, q in enumerate(needle, 1):
+            row.append(
+                (previous[j - 1] and char.casefold() == q.casefold())
+                or (char == _SUBSCRIPT and previous[j])
+                or (q == _SUBSCRIPT and row[j - 1])
+            )
+        if row[-1]:
+            return True
+    return row[-1]
+
+
 def search(passages, query="", *, language=None, document=None, case=None, grant=None,
            caseless=False):
     """Search substrings in excerpts and metadata, keeping each passage once.
 
     >>> from casaubon import catalog
-    >>> [p.id for p in catalog.search(catalog.load(), "τῷ".upper(), caseless=True)]
-    ['nicaea-son']
+    >>> [p.id for p in catalog.search(catalog.load(), "γεννηθη ἤτοι ΚΤΙΣΘΗΙ", caseless=True)]
+    ['arius-before']
 
-    caseless=True also compares NFD text casefolded before accent removal.
+    With caseless=True each Greek iota subscript in either string can
+    independently be omitted or expanded to ι. Spaces and punctuation
+    still match literally within a single field. For normalized lengths
+    m (query) and n (field), at most m*n character pairs are compared.
     Thus τῷ matches both τω (default) and τωι (expanded subscript). A written
     iota can coincide with an expansion. The relation is nontransitive:
     searching for τωι misses plain τω, including substrings such as τω in τως.
@@ -128,7 +164,8 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
         raise ValueError(f"unknown document {document!r}")
     if grant is not None:
         require_canonical(grant)
-    needles = _keys(query.strip(), caseless)
+    normalize = _substring_key if caseless else fold
+    needle = normalize(query.strip())
     for p in passages:
         if language is not None and p.language != language:
             continue
@@ -138,10 +175,9 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
             continue
         if grant is not None and grant not in p.grants:
             continue
-        if not needles[0] or any(
-            needle in key
+        if not needle or any(
+            _contains(normalize(s), needle)
             for s in (p.id, p.work, p.edition, p.locator, p.excerpt, p.gloss, p.reading)
-            for needle, key in zip(needles, _keys(s, caseless))
         ):
             yield p
 
@@ -167,7 +203,7 @@ def concordance(passages, word=None, *, caseless=False):
     >>> catalog.concordance(catalog.load(), "τῷ".upper(), caseless=True)[0]["word"]
     'τω'
 
-    caseless=True adds the casefold-before-accent-removal match from search.
+    caseless=True also tries casefolding before accent removal per word.
     Written and expanded iotas can coincide. Distinct default keys retain
     separate rows even for a single query. Frequencies are unchanged.
     """
