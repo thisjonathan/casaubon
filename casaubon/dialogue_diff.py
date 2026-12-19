@@ -1,6 +1,6 @@
 """Compare explicit questions in two independently replayed UTF-8 transcripts."""
 import argparse
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 import json
 from pathlib import Path
 import re
@@ -61,6 +61,11 @@ def _grounds(q):
             for p, steps in q["proofs"].items()}
 
 
+def _wording_counts(questions, matched):
+    return Counter((q["actor"], q["wording"]) for q in questions
+                   if "formula" in q and q["line"] not in matched)
+
+
 def compare(left, right, left_label="left", right_label="right"):
     """Return JSON-ready rows for two iterables of physical lines, starting empty."""
     before = _questions(left, left_label)
@@ -68,6 +73,10 @@ def compare(left, right, left_label="left", right_label="right"):
     pairs = {}
     used = set()
     for field, kind in (("formula", "typed"), ("wording", "meaning")):
+        if kind == "meaning":
+            # Snapshot both sides before the first wording match consumes a candidate.
+            left_counts = _wording_counts(before, pairs)
+            right_counts = _wording_counts(after, used)
         candidates = defaultdict(deque)
         for q in after:
             if "formula" in q and q["line"] not in used:
@@ -91,7 +100,11 @@ def compare(left, right, left_label="left", right_label="right"):
                 changes.append("verdict")
             if _grounds(q) != _grounds(match):
                 changes.append("grounds")
-        rows.append(dict(kind=kind, left=q, right=match, changes=changes))
+        row = dict(kind=kind, left=q, right=match, changes=changes)
+        if kind == "meaning":
+            key = q["actor"], q["wording"]
+            row["wording_candidates"] = dict(left=left_counts[key], right=right_counts[key])
+        rows.append(row)
     for q in after:
         if q["line"] not in used:
             kind = "diagnostic" if "diagnostic" in q else "insertion"
@@ -110,6 +123,9 @@ def render(rows):
     for row in rows:
         kind = row["kind"]
         title = kind if kind != "meaning" else "meaning changed (same wording)"
+        if "wording_candidates" in row:
+            counts = row["wording_candidates"]
+            title += f' · wording candidates: left {counts["left"]}, right {counts["right"]}'
         if kind == "typed":
             title += " · " + (", ".join(row["changes"]) or "same verdict and grounds")
         if row["left"] and row["right"]:

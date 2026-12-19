@@ -50,6 +50,31 @@ personal will. Reading that personal count back into 681 would change the
 example. See the [edition links](../../sources/07-wills/README.md).
 This compares editorial mappings without consulting the linked editions.
 
+## When the same phrase has several readings
+
+In this hypothetical comparison, each formula occurs once. Two left
+questions still compete for the same right question.
+
+```python
+from casaubon.dialogue_diff import compare, render
+
+left = ["A read nature union", "A ? one nature",
+        "A read nature fusion", "A ? one nature"]
+right = ["A read nature number", "A ? one nature"]
+rows = compare(left, right)
+print(render(rows))
+assert rows[0]["wording_candidates"] == {"left": 2, "right": 1}
+```
+
+The **meaning** row pairs union with number and shows
+`wording candidates: left 2, right 1`. Fusion appears as a deletion.
+All three formula occurrences remain `1/1`. On each **meaning** row,
+`wording_candidates` counts unmatched typed questions for that actor and
+normalized wording immediately after the first pass. Diagnostics and
+first-pass matches are excluded. The totals stay fixed as the second pass
+pairs questions in order. They show how many choices existed, without
+establishing which pairing the speakers intended.
+
 ## How to read a row
 
 * First match the same case-sensitive actor and canonical signed formula,
