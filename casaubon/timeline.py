@@ -118,8 +118,14 @@ def _leaves(proof):
         yield from _leaves(premise)
 
 
-def _direct(claim, docs, local):
-    return claim in local or any(claim in dialogue.DOCS[key].claims for key in docs)
+def _direct(claim, docs, local, origin=None):
+    if claim in local and (origin is None or local[claim] == origin):
+        return True
+    for key in docs:
+        locator = dialogue.DOCS[key].claims.get(claim)
+        if locator is not None and (origin is None or key + " · " + locator == origin):
+            return True
+    return False
 
 
 def _additions(context, sign, leaves):
@@ -134,7 +140,25 @@ def _additions(context, sign, leaves):
 
 
 def compare(record):
-    """Compare each member with the ordered pool after every recorded move."""
+    """Compare each member with the ordered pool after every recorded move.
+
+    Each distributed sign shows one pooled proof. For each leaf, providers
+    lists all direct holders of the signed claim in pool order. The subset
+    origin_providers has the selected document passage or local commitment
+    turn, even if a member's own proof prefers another source. Shared documents
+    reach every member. Only a newly available direct claim sets new to True.
+    These lists describe current grants and omit inferred agreement and
+    alternative proof trees.
+
+    >>> from casaubon.timeline import compare, trace
+    >>> lines = ["B + god(word)", "A + born(child,mary,human)",
+    ...          "B + sameperson(child,word)", "A uses Nestorius"]
+    >>> _, record = trace(lines, "A&B", "theotokos(mary)")
+    >>> detail = compare(record)[-1]["distributed"]["theotokos(mary)"]
+    >>> grant = next(g for g in detail["grants"] if g["claim"] == "god(word)")
+    >>> grant["providers"], grant["origin_providers"], grant["new"]
+    (['A', 'B'], ['A'], False)
+    """
     pool = record["perspective"]
     query = record["question"]
     first = {}
@@ -156,7 +180,10 @@ def compare(record):
             for claim, origin in leaves.items():
                 new = not _direct(claim, before["documents"], before["local"])
                 providers = [name for name, context in contexts.items() if _direct(claim, *context)]
-                grants.append(dict(claim=claim, origin=origin, new=new, providers=providers))
+                origin_providers = [name for name in providers
+                                    if _direct(claim, *contexts[name], origin=origin)]
+                grants.append(dict(claim=claim, origin=origin, new=new, providers=providers,
+                                   origin_providers=origin_providers))
             distributed[sign] = dict(
                 first_line=first.setdefault(sign, turn["line"]),
                 gained=before["proofs"][sign] is None, proof=proof.copy(), grants=grants,
