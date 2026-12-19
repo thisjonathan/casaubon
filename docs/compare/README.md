@@ -1,12 +1,99 @@
 # Compare fragments offline
 
-## Follow a phrase into a matrix
+When does a pooled answer show agreement? In [Nicaea I and Arius](../studies/01-nicaea.md),
+both sides already affirm that the Father begot the Son. In
+[Who can prove the title?](../studies/10-premises.md), the speakers can justify calling
+Mary *Theotokos* only by combining their premises. Both pools return
+SUPPORTED. Agreement requires a proof on each side.
 
-Find the Greek phrase in the [local catalog](../../sources/catalog.json).
-In `nicaea-before` the transcription is “πρὶν γεννηθῆναι οὐκ ἦν”.
-The local gloss reads “Before he was begotten he was not.” The editorial
-mapping takes account of the condemnation surrounding those words.
-Ask about the resulting **denial** alongside two other signed questions.
+## Read the comparison
+
+Each side answers the signed question separately. The pool starts again
+with both sets of grants and applies the same rules. OPEN marks silence
+on both signs. BOTH marks a conflict.
+
+| Study and signed question | Left | Right | Pooled |
+| --- | --- | --- | --- |
+| `325` and `Arius` · `begotten(word,father)` | SUPPORTED | SUPPORTED | SUPPORTED |
+| `325` and `Arius` · `!priorabsence(word)` | SUPPORTED | OPPOSED | BOTH |
+| `325` and `Arius` · `count(naturalwills,two)` | OPEN | OPEN | OPEN |
+| Case 10 · A and B inside the supposition, before the denial · `theotokos(mary)` | OPEN | OPEN | SUPPORTED |
+
+### Who says “he was not”?
+
+The [local catalog](../../sources/catalog.json) transcribes the second
+reported proposition in the closing anathemas of `325` as
+“πρὶν γεννηθῆναι οὐκ ἦν” ([nicaea-before](../../sources/catalog.json#L64-L78)).
+Its English gloss reads “Before he was begotten he was not.”
+The same ending, οὐκ ἦν, occurs in the opening clause of §4 of Arius’s
+letter to Eusebius ([arius-before](../../sources/catalog.json#L17-L31)).
+The editorial reading takes the first of the letter’s alternatives,
+“begotten.” Arius affirms the absence. The negative sense of “was not”
+is already in `priorabsence(word)`.
+
+The short Nicene quotation omits the condemnation recorded in the
+catalog note. That framing accounts for the direct denial
+`!priorabsence(word)` in [Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16).
+In the [case mapping](../../sources/01-nicaea/case.json), Profession §1
+and the close of the letter in *Church History* I.4 each grant
+`begotten(word,father)`. It is their only common claim. Pooling brings
+the two signs of prior absence together without adding a single claim.
+
+**Counterfactual.** A transcription stripped of its frame could be read
+as a bare report. With the profession intact and the denial omitted,
+`!priorabsence(word)` becomes OPEN for `325` and OPPOSED in the pool.
+Attributing the quoted assertion to the council instead would make prior
+absence a second point of agreement. The words alone cannot decide
+between these attributions.
+
+### Where silence ends
+
+The [last question in case 01](../../sources/01-nicaea/dialogue.txt#L13)
+asks about two natural wills. Neither sign follows even in the pool.
+That silence belongs to the selected grants and rules. The
+[`681` fragment](../../sources/07-wills/case.json) grants precisely
+`count(naturalwills,two)` at “Exposition, natural volitions and action”.
+The clash about prior absence gives no reason to answer the wills question
+either way.
+
+In the [hypothetical case 10 dialogue](../../sources/10-premises/dialogue.txt#L1-L16)
+the speakers start without documents, commitments or readings. A grants
+`born(child,mary,human)` and B grants `god(word)`. Even together they
+lack a link between the child and the Word. Inside the supposition B adds
+`sameperson(child,word)`. Now [`birth` and `title`](../../casaubon/corpus.py#L68-L77)
+can run in succession. The first attributes the child’s human birth to the
+Word. The second combines that result with the Word’s divinity. Neither
+speaker alone can take even the first step.
+
+The [two hypothetical controls](../studies/10-premises.md#two-controls-with-the-same-pooled-grants)
+make the distinction exact. A grants the intermediate conclusion
+`born(word,mary,human)` directly and B grants `god(word)`. If each also
+grants the other’s premise, the pooled claims stay the same.
+Only in the second trial does each speaker independently prove the title.
+
+In the original exercise A next denies the title. The pooled proof
+survives, so the verdict becomes BOTH. Whether Mary gave divinity its
+beginning remains OPEN. The exercise borrows an argument from Cyril’s
+second letter without importing [`431`’s denial about origin](../studies/10-premises.md#what-does-cyril-deny).
+After `pop`, both the identity premise and A’s denial expire. The pooled
+title returns to OPEN.
+
+## Reproduction and reference
+
+The commands run offline from the repository root. Transcriptions,
+glosses and mappings here come from local records. External links
+identify recorded editions. None was consulted for this comparison.
+
+```sh
+python3.12 -B -m casaubon run 01
+python3.12 -B -m casaubon run 10
+python3.12 -B -m casaubon source 681 'count(naturalwills,two)'
+```
+
+### Follow a phrase into a matrix
+
+The search locates the Nicene quotation. The first row asks about
+the denial supplied by its frame.
 
 ```sh
 python3.12 -B -m casaubon catalog 'πρὶν γεννηθῆναι'
@@ -58,15 +145,15 @@ The matrix reports verdicts only. To inspect a grant or inference, try
 Use two-way comparison for proof indexes and hypothetical speaker grants.
 Neither mode emits Agda certificates.
 
-## Compare two fragments
+### Compare two fragments
 
-From the repository root, choose two case-sensitive document keys from
-`python3 -m casaubon list`. Quote the optional signed formula in the shell.
+The two case-sensitive document keys come from `python3.12 -B -m casaubon list`.
+The optional signed formula is quoted for the shell.
 
 ```sh
-python3 -m casaubon.compare 325 Arius
-python3 -m casaubon.compare 325 Arius '!priorabsence(word)'
-python3 -m casaubon.compare John1526 Quicumque 'proceeds(spirit,word)' --json
+python3.12 -B -m casaubon.compare 325 Arius
+python3.12 -B -m casaubon.compare 325 Arius '!priorabsence(word)'
+python3.12 -B -m casaubon.compare John1526 Quicumque 'proceeds(spirit,word)' --json
 ```
 
 By default the query asks the same question in three contexts. It adds no grant and
@@ -75,12 +162,31 @@ doesn't filter the report. Use an explicit formula such as
 [dialogue language](../dialogues/README.md). Invalid keys and ill-typed
 queries give a diagnostic on stderr and exit status 2.
 
-## Find direct grants that another fragment derives
+* **Common** lists the signed claims each side establishes independently.
+  **Left only** and **Right only** give the two differences. A claim missing
+  on one side may be open there. Look for its opposite before inferring a clash.
+* **New after pooling** starts with the two sets of original grants together,
+  closes them under the same rules, then removes everything either side could
+  already derive. A new proof of an old claim doesn't count.
+* **Conflicts** lists each pair of opposite signs in the pooled closure,
+  including any clash already present on one side. Check the independent
+  sections to see where each sign first appears. A conflict can occur with
+  zero new claims.
 
-Start with the [catalog](../../sources/catalog.json) entry `quicumque-spirit`.
-Its Latin “a Patre et Filio” has the working gloss “from Father and Son”.
-Follow the [case 13 mapping](../../sources/13-procession/case.json) to the
-question about the Son.
+### Find direct grants that another fragment derives
+
+In [case 13](../../sources/13-procession/README.md), `John1526` grants
+procession from the Father without exclusivity (John 15:26, relative clause
+on the Spirit of truth). The Latin “a Patre et Filio” in the
+[`quicumque-spirit` entry](../../sources/catalog.json#L222) has the working
+gloss “from Father and Son”. On the distributive reading the
+[case 13 mapping](../../sources/13-procession/case.json) grants each
+relation separately. For `proceeds(spirit,word)` the answers are OPEN,
+SUPPORTED and SUPPORTED. Under a hypothetical exclusive reading of John,
+`soleorigin(spirit,father)` would let `solenotson` derive the opposite
+and the pool would give BOTH.
+
+`Quicumque` and `Augustine5` agree about the Son on different grounds.
 
 ```sh
 python3.12 -B -m casaubon.compare --proof-diff Quicumque Augustine5
@@ -93,10 +199,12 @@ The [Quicumque](https://sourcebooks.fordham.edu/source/quicumque.asp)
 Spirit clause grants it directly under the distributive reading.
 [Augustine5, V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm)
 grants `jointorigin(spirit,father,word)`. The rule `jointson` supplies the
-conclusion. These links identify the editions recorded locally. The
-[alternative readings](../../sources/13-procession/README.md) matter here.
-A collective grant alone in the creed would make both proofs derived.
-Keeping only Augustine's count would leave the question OPEN in that fragment.
+conclusion.
+
+**[Counterfactual readings](../../sources/13-procession/README.md).** A collective
+reading that replaced the creed’s two relations with the joint origin would
+make both proofs derived. Keeping only Augustine’s count would leave the
+question OPEN in his fragment.
 
 ```python
 from casaubon.compare import proof_diff
@@ -121,36 +229,7 @@ use different rules. The filter excludes pooled results and alternative
 proofs. Use it with two positional inputs and an optional exact signed
 formula. It cannot be combined with `--matrix` or `--claim`.
 
-## Read the comparison
-
-* **Common** lists the signed claims each side establishes independently.
-  **Left only** and **Right only** give the two differences. A claim missing
-  on one side may be open there. Look for its opposite before inferring a clash.
-* **New after pooling** starts with the two sets of original grants together,
-  closes them under the same rules, then removes everything either side could
-  already derive. A new proof of an old claim doesn't count.
-* **Conflicts** lists each pair of opposite signs in the pooled closure,
-  including any clash already present on one side. Check the independent
-  sections to see where each sign first appears. A conflict can occur with
-  zero new claims.
-
-For example, [325 and Arius](../../sources/01-nicaea/case.json) share
-`begotten(word,father)`. The closing anathemas (§2) of 325 exclude prior
-absence. The close of the letter in Church History I.4 grants it in the Arius
-mapping. The query `!priorabsence(word)` gets SUPPORTED, OPPOSED and BOTH
-in left, right and pooled order. Even pooled, `count(naturalwills,two)`
-stays OPEN. The [short quotation](../../sources/catalog.json) under
-`nicaea-before` omits the condemnation that determines the sign. Treating
-the quoted words as an assertion would erase this conflict.
-
-In [case 13](../../sources/13-procession/README.md), John1526 grants
-procession from the Father without exclusivity. Quicumque grants that same
-relation and, on the distributive reading, procession from the Son. The
-query `proceeds(spirit,word)` therefore gets OPEN, SUPPORTED and SUPPORTED. Adding exclusivity to John would let `solenotson` derive
-the opposite. No such premise is added here. Compare Quicumque with
-Augustine5 to see a direct grant and a deduction by `jointson` agree.
-
-## Use the API with distributed premises
+### Use the API with distributed premises
 
 ```python
 from casaubon.compare import compare
@@ -186,8 +265,15 @@ membership. The lists `common`, `left_only`, `right_only` and `new` are sorted.
 Each `conflicts` pair gives the affirmation and denial as keys into `pooled`.
 Without a formula, `query` is null.
 
+### Scope of the results
+
 OPEN concerns only the selected grants and rules. A signed denial is a
 claim in this language. Constructively ruling out a derivation is a separate
 obligation. These reports compute forward closure and emit no [Agda
-certificates](../../agda/README.md). Signed intersection also makes no claim
-about [existential patterns or product maps](../patterns/README.md).
+certificates](../../agda/README.md). Forward closure and backward certificate
+search share inputs. Agda checks the emitted contexts.
+
+Signed intersection compares fixed claims. In the [patterns study](../patterns/README.md)
+two structures can satisfy the same existential conjunction with different
+witnesses. The product’s universal property gives a unique map into
+the product for each pair of maps from the same structure to the factors. Neither question is tested by this report.
