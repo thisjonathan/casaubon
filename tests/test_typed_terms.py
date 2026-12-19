@@ -10,6 +10,25 @@ from casaubon.terms import Atom, SignedClaim, Term, parse_claim
 
 
 class TypedTermsTests(unittest.TestCase):
+    def test_status_requires_canonical_query(self):
+        known = dialogue.close(("431",))
+        surface = "suffered(word, human)"
+        with self.assertRaisesRegex(SortError, r"Noncanonical.*suffered\(word,human\)"):
+            dialogue.status(known, surface)
+        self.assertEqual(dialogue.status(known, dialogue.elaborate(surface, {})), "supported")
+        self.assertEqual(dialogue.status(known, "!suffered(word,human)"), "opposed")
+
+    def test_status_rejects_invalid_keys_before_lookup(self):
+        known = dialogue.close(("787",))
+        for key in ("suffered(icon,human)", "!!permitted(latria,icon)", "fusion()"):
+            with self.subTest(key=key), self.assertRaises(SortError):
+                dialogue.status(known, key)
+
+        # An invalid key should raise a domain error before flip() calls startswith().
+        with self.assertRaises((SortError, AttributeError)) as caught:
+            dialogue.status(known, None)
+        self.assertIsInstance(caught.exception, SortError)
+
     def test_close_requires_canonical_passion_premise(self):
         local = {"sameperson(child,word)": "A", "suffered(child, human)": "B"}
         query = "suffered(word,human)"
