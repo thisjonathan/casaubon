@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "sources"
 AGDA = ROOT / "agda"
 
+# Check canonical spelling only. The corpus imports this module before the
+# dialogue validator can check predicate domains and term sorts.
+_NAME = r"[a-z][a-z0-9]*"
+_LITERAL = re.compile(rf"!?{_NAME}(?:\({_NAME}(?:,{_NAME})*\))?")
+
 
 @dataclass(frozen=True)
 class Document:
@@ -39,6 +44,10 @@ class Case:
         return self.name.split("-", 1)[0]
 
 
+def _selectors(case):
+    return case.number, str(int(case.number)), case.name, case.name[3:]
+
+
 def _unique(rows):
     result = {}
     for key, value in rows:
@@ -48,29 +57,51 @@ def _unique(rows):
     return result
 
 
+def _nonblank(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _https(value):
+    if not _nonblank(value) or any(c.isspace() or ord(c) < 32 for c in value):
+        return False
+    try:
+        url = urlsplit(value)
+        # Reading port also checks the syntax and range of an explicit port.
+        _ = url.port
+        return url.scheme == "https" and bool(url.hostname)
+    except ValueError:
+        return False
+
+
 def _document(key, record, folder):
     if not re.fullmatch("[A-Za-z0-9]+", key) or key in {"seven", "none"}:
         raise ValueError(f"invalid document key {key!r}")
-    if set(record) != {"title", "url", "passages"}:
+    if not isinstance(record, dict) or set(record) != {"title", "url", "passages"}:
         raise ValueError(f"{key} needs exactly title, url and passages")
-    url = urlsplit(record["url"])
-    if url.scheme != "https" or not url.hostname:
-        raise ValueError(f"{key} needs an HTTPS source URL")
+    if not _nonblank(record["title"]):
+        raise ValueError(f"{key} needs a nonblank title")
+    if not _https(record["url"]):
+        raise ValueError(f"{key} field 'url' needs an HTTPS source URL")
+    passages = record["passages"]
+    if not isinstance(passages, dict) or not passages:
+        raise ValueError(f"{key} needs a nonempty passages object")
     claims = {}
-    for anchor, statements in record["passages"].items():
-        if not anchor.strip() or not isinstance(statements, list) or not statements:
-            raise ValueError(f"invalid passage for {key}")
+    for anchor, statements in passages.items():
+        location = f"{key} passage {anchor!r}"
+        if not _nonblank(anchor) or not isinstance(statements, list) or not statements:
+            raise ValueError(f"invalid {location}, expected a locator and nonempty list")
         for statement in statements:
-            if not isinstance(statement, str) or statement in claims:
-                raise ValueError(f"invalid or repeated literal {statement!r} for {key}")
+            if not isinstance(statement, str) or not _LITERAL.fullmatch(statement):
+                raise ValueError(f"{location} has invalid literal {statement!r}")
+            if statement in claims:
+                raise ValueError(f"{location} repeats literal {statement!r} from {claims[statement]!r}")
             claims[statement] = anchor
-    if not claims or not record["title"].strip():
-        raise ValueError(f"empty source {key}")
     return Document(record["title"], record["url"], claims, folder.name)
 
 
 def discover(directory=SOURCES):
     cases, books = {}, {}
+    selectors = {}
     for folder in sorted(directory.iterdir()):
         if not folder.is_dir() or folder.name.startswith((".", "_")):
             continue
@@ -79,11 +110,21 @@ def discover(directory=SOURCES):
             if not re.fullmatch(r"[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*", folder.name):
                 raise ValueError("case name must look like 01-nicaea")
             data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
-            if set(data) != {"question", "documents"} or not data["question"].strip():
-                raise ValueError("expected question and documents")
+            if not isinstance(data, dict) or set(data) != {"question", "documents"}:
+                raise ValueError("expected an object with exactly question and documents")
+            if not _nonblank(data["question"]):
+                raise ValueError("expected a nonblank question")
+            if not isinstance(data["documents"], dict):
+                raise ValueError("expected a documents object")
             case = Case(folder, data["question"], tuple(data["documents"]))
             if case.number in cases:
-                raise ValueError(f"duplicate case number {case.number}")
+                raise ValueError(f"duplicate case number {case.number} from {cases[case.number].name}")
+            for alias in _selectors(case):
+                if alias == "all":
+                    raise ValueError("reserved case selector 'all'")
+                owner = selectors.setdefault(alias, case.name)
+                if owner != case.name:
+                    raise ValueError(f"duplicate case selector {alias!r} from {owner}")
             if not case.path.is_file():
                 raise ValueError("missing dialogue.txt")
             cases[case.number] = case
@@ -91,7 +132,7 @@ def discover(directory=SOURCES):
                 if code in books:
                     raise ValueError(f"duplicate document {code} from {books[code].case}")
                 books[code] = _document(code, record, folder)
-        except (AttributeError, KeyError, TypeError, ValueError, OSError) as err:
+        except (ValueError, OSError, RecursionError) as err:
             raise ValueError(f"{path} — {err}") from err
     if not cases:
         raise ValueError(f"No source cases in {directory}")
@@ -103,6 +144,6 @@ CASES, DOCS = discover()
 
 def get_case(key):
     for case in CASES.values():
-        if key in (case.number, str(int(case.number)), case.name, case.name[3:]):
+        if key in _selectors(case):
             return case
     raise ValueError(f"No such case {key!r}. Run python3 -m casaubon list.")
