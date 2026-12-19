@@ -1,23 +1,17 @@
 # Case 10 · Who can prove the title?
 
-A can name the mother. B can identify the child with the Word and affirm
-the Word’s divinity. Can either speaker call Mary *Theotokos* on those
-grounds alone?
+How can A and B justify calling Mary *Theotokos* when neither can
+do so alone? In [case 10](../../sources/10-premises/README.md) pooling
+first changes what they can say about the child. A supplies the fact
+of his human birth and B identifies him with the Word. Together they
+can attribute that birth to the very person B calls divine.
 
-[Case 10](../../sources/10-premises/README.md) is a constructed exercise.
-Its [document list](../../sources/10-premises/case.json) is empty. A and B
-are hypothetical speakers. To see what the exercise borrows and what it
-leaves behind, start with document `431` in [case 04](04-ephesus.md).
+The exercise divides one argument from [the Ephesus study](04-ephesus.md)
+between two hypothetical speakers. Its [document list](../../sources/10-premises/case.json)
+is empty. The division of premises is a construction. It records no
+exchange between Cyril and Nestorius.
 
 ## What does Cyril deny?
-
-From the repository root, find the clause and ask two different questions.
-
-```sh
-python3.12 -B -m casaubon catalog --document 431 'ἀρχὴν'
-python3.12 -B -m casaubon source 431 'originates(mary,divine)'
-python3.12 -B -m casaubon source 431 'theotokos(mary)'
-```
 
 **431 · Cyril of Alexandria, Second letter to Nestorius**  
 [cyril-birth](../../sources/catalog.json#L95-L109) · [Early Church Texts · indexed excerpt](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml) · **Closing explanation of the title Theotokos**
@@ -33,31 +27,56 @@ and gloss above come from that record. The edition and the
 [Ephesus collection](https://www.papalencyclicals.net/councils/ecum03.htm)
 are reference links. Neither external site was consulted here.
 
-* **Did Mary give divinity its beginning?** Taking the title to imply this
-  would run into the clause’s one linked grant, `!originates(mary,divine)`.
-  The affirmative question is `OPPOSED` in `431`.
-* **Whom did Mary bear?** The [editorial reading](../../sources/README.md#where-the-interpretation-enters)
-  leaves the title out of the direct grants even though the letter discusses
-  it. The answer is `SUPPORTED` by inference. Three positive grants come
-  from the wider mapping [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-  The quoted denial alone supplies none of them.
+The phrase τὴν ἀρχὴν τοῦ εἶναι puts a beginning at issue. If the title
+meant that Mary gave divinity its beginning, the clause would count
+against it. Its sole linked grant is `!originates(mary,divine)`.
+The affirmative question `originates(mary,divine)` is `OPPOSED` in `431`.
 
-Read [`born(Person,Person,Nature)`](../../casaubon/corpus.py#L37-L42)
-in the order child, mother, respect. Follow the [two rules](../../casaubon/corpus.py#L68-L77).
+The [editorial reading](../../sources/README.md#where-the-interpretation-enters)
+asks instead whom Mary bore. Although the letter discusses the title,
+the mapping leaves it out of the grants. The answer to `theotokos(mary)`
+is `SUPPORTED` by inference. All three positive premises come from the
+wider mapping [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+The quoted denial alone supplies none of them.
 
-1. `birth` combines `sameperson(child,word)` with `born(child,mary,human)`
-   to derive `born(word,mary,human)`. The subject’s name changes and the
-   respect stays human.
-2. `title` combines that result with `god(word)` to derive `theotokos(mary)`.
-   The rule says nothing about the origin of the divine nature.
+## Where the speakers need each other
+
+A grants `born(child,mary,human)`. The slots of
+[`born(Person,Person,Nature)`](../../casaubon/corpus.py#L37-L42) name the
+child, mother and respect. A lacks both the identity of the child with
+the Word and the Word’s divinity. B grants `god(word)` and temporarily
+assumes `sameperson(child,word)`, but lacks the child’s birth.
+
+The [two rules](../../casaubon/corpus.py#L68-L77) explain the gain from
+pooling. At `birth`, B’s identity premise lets A’s claim about the child
+become `born(word,mary,human)`. Only the subject’s name changes. At
+`title`, B’s `god(word)` combines with that joint result to yield
+`theotokos(mary)`. The birth remains human throughout.
+
+For grants G, let C(G) be their [signed closure](../../casaubon/dialogue.py#L111-L140).
+Just before the denial, comparison finds no common conclusion in
+C(A) ∩ C(B). Even C(A) ∪ C(B) contains only the three premises.
+The [pooled question](../dialogues/README.md#commands) computes C(A ∪ B)
+for one turn. It contains all five claims because the rules can now
+draw on both speakers. Neither speaker acquires the other’s grants.
 
 ## Replay the original
 
-Run `python3.12 -B -m casaubon run 10` for the
-[complete transcript](../../sources/10-premises/dialogue.txt#L1-L16).
-Start fresh with no documents, commitments or lexical readings. In all
-examples `+` and `-` show the status of the signed claim **before** adding it.
-All four commitments in the original return `OPEN` at that point.
+These commands locate the clause, check the two questions and replay the
+[complete transcript](../../sources/10-premises/dialogue.txt#L1-L16) from
+the repository root.
+
+```sh
+python3.12 -B -m casaubon catalog --document 431 'ἀρχὴν'
+python3.12 -B -m casaubon source 431 'originates(mary,divine)'
+python3.12 -B -m casaubon source 431 'theotokos(mary)'
+python3.12 -B -m casaubon run 10
+```
+
+The original and each trial below begin with no documents, commitments
+or lexical readings. The signs `+` and `-` report the signed claim’s
+status **before** commitment. All four commitments in the original
+report `OPEN` at that point.
 
 | Lines | Change | Answers in query order |
 | --- | --- | --- |
@@ -66,16 +85,37 @@ All four commitments in the original return `OPEN` at that point.
 | 12–14 | A adds `!theotokos(mary)` | Pool gets `BOTH` for the title and `OPEN` for `originates(mary,divine)` |
 | 15–16 | `pop` removes identity and the denial | Pool gets `OPEN` for the title |
 
-The conflict retains both proofs. The exercise never imported Cyril’s
-denial about origin. Here `OPEN` means neither sign follows from this
-fragment and its rules. It leaves the historical question beyond those
-grants undecided.
+A’s temporary denial leaves the positive proof intact. The pool can
+prove both signs of the title, yet neither sign of origin. The exercise
+never imported Cyril’s denial about origin. `OPEN` concerns only the
+selected fragment and rules. It leaves the wider historical question
+undecided.
+
+### What does discharge remove?
+
+If `pop` merely withdrew A’s objection, the title would still follow.
+In fact it restores the grants of line 6. Without B’s identity premise
+even the first inference fails. This counterfactual from the
+[case notes](../../sources/10-premises/README.md#why-this-matters-to-the-first-study)
+moves line 8 just before `push`, so only the denial expires.
+
+Each block here and below runs in a fresh `python3.12 -B dialogue.py`
+session at the repository root. Comments give expected answers.
+
+```dialogue
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+push
+A - theotokos(mary)
+A&B ? theotokos(mary)          # BOTH
+pop
+A&B ? theotokos(mary)          # SUPPORTED
+```
 
 ## Reduce the proof by deletion
 
-For **each** block below start a fresh `python3.12 -B dialogue.py` at the
-root and paste the block. Comments give expected answers. Keep original
-lines 3, 4 and 8–11 to display all three perspectives.
+Lines 3, 4 and 8–11 isolate the three perspectives before the denial.
 
 ```text
 A + born(child,mary,human)     # OPEN
@@ -86,11 +126,8 @@ A ? theotokos(mary)            # OPEN
 A&B ? theotokos(mary)          # SUPPORTED
 ```
 
-For just the pooled proof, keep lines 3, 4, 8 and 11. Both speakers have
-already been declared by their grants. No scope needs restoring in this
-short replay. A lacks divinity and identity. B lacks the child’s birth.
-Withhold identity while keeping the other two grants and even the pool
-cannot change the subject name.
+Lines 3, 4, 8 and 11 suffice for the pooled proof alone. The grants
+declare both speakers and there is no scope to restore.
 
 The [test](../../tests/test_study_10.py) keeps the three questions and
 tries all eight subsets of the commitments. The solo questions declare
@@ -101,14 +138,8 @@ changes the minimum, as the next trial shows.
 
 ## Two controls with the same pooled grants
 
-Write C(G) for [signed closure](../../casaubon/dialogue.py#L111-L140).
-Comparison takes the intersection C(A) ∩ C(B). The [pooled question](../dialogues/README.md#commands)
-takes C(A ∪ B) for one turn. In the reduction the intersection is empty.
-Even the union of the separate closures lacks both the Word’s human birth
-and the title. The pool contains all five claims.
-
-**Split the inputs to the last rule.** Hypothetically grant the intermediate
-conclusion directly to A. Give only the divinity premise to B.
+**Divided premises.** In this hypothetical trial A
+grants the intermediate conclusion directly. B supplies divinity alone.
 
 ```text
 A + born(word,mary,human)      # OPEN
@@ -118,7 +149,7 @@ A ? theotokos(mary)            # OPEN
 A&B ? theotokos(mary)          # SUPPORTED
 ```
 
-**Share both inputs.** Give each speaker both premises in a new session.
+**Shared premises.** Here each speaker grants both premises.
 
 ```text
 A + born(word,mary,human)      # OPEN
@@ -138,6 +169,13 @@ A&B ? theotokos(mary)          # SUPPORTED
 These are the complete signed sets. Both pools prove the same title.
 Only the second pair can each give the proof independently.
 
+The [conversation proof note](../laws/Conversation.md#two-routes-to-the-title)
+tests whether independent support also requires common premises.
+In its hypothetical trial A adopts `431` and B grants the title directly.
+They share no grant, yet the title belongs to the intersection. In
+the original dialogue neither rule applies until the premises are pooled.
+In the note each already has a complete proof.
+
 ## What the proofs cover
 
 In [Conversation.agda](../../agda/Conversation.agda#L84-L145), `pooled`
@@ -150,5 +188,5 @@ reuse the same absence proofs because `pop` restores the earlier grants.
 
 Forward closure and backward certificates use the same grants and rules.
 [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
-The new controls are Python replays. These checks cannot establish the
-historical reading of the title.
+The scope variation and controls are Python replays. These checks cannot
+establish the historical reading of the title.

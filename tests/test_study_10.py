@@ -19,6 +19,24 @@ class PremisesStudyTests(unittest.TestCase):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         return GUIDE.read_text(encoding="utf-8")
 
+    def test_identity_survives_only_outside_supposition(self):
+        trial = re.search(r"^```dialogue\n(.*?)^```$", self.guide(), re.M | re.S)
+        self.assertIsNotNone(trial)
+        moves = [line.partition("#")[0].strip() for line in trial[1].splitlines()]
+        original = (ROOT / "sources/10-premises/dialogue.txt").read_text(
+            encoding="utf-8").splitlines()
+        baseline = [original[n - 1] for n in (3, 4, 7, 8, 12, 13, 15, 16)]
+        self.assertEqual(moves, baseline[:2] + [baseline[3], baseline[2]] + baseline[4:])
+
+        for lines, retained, verdict in ((baseline, set(), "open"),
+                                         (moves, {IDENTITY}, "supported")):
+            session = dialogue.Session()
+            for line in lines:
+                session.turn(line)
+            self.assertEqual([row[2:4] for row in session.samples[-2:]],
+                             [(TITLE, "both"), (TITLE, verdict)])
+            self.assertEqual(set(session.samples[-1][1]), {CHILD, GOD} | retained)
+
     def test_historical_readings(self):
         guide = self.guide()
         passage = next(p for p in catalog.load() if p.id == "cyril-birth")
