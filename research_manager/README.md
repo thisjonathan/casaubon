@@ -1,7 +1,8 @@
 # Casaubon research manager
 
 A local review queue for trusted Git repositories on macOS and Linux. Use Python 3.10+
-and Git with worktree support. No Python dependencies. Run from the repository root with
+and Git with worktree support. Only [browser tests](#offline-browser-tests) need an
+extra Python package. Run from the repository root with
 `python3 -m research_manager` or `./rmgr`. The launcher checks for a compatible
 Python and tries versioned executables if the system Python is too old.
 Use `export RMGR_PYTHON=python3.12` to pin an interpreter. An incompatible override
@@ -207,6 +208,11 @@ additional planner call. The number of concurrent jobs does not change the budge
 
 The automatic task limit allows one task per pair, with room for at least eight
 tasks and all seeds. Beyond 48 pairs, set `max_tasks` explicitly for more follow-ups.
+The task limit counts both experiments and implementations, including completed
+tasks. A blocked author can leave calls unused because no critique ran. Revising
+an inbox task reuses its slot and spends fresh calls. For a larger campaign, set
+both `calls` and `max_tasks` in a new definition with a new ID. Editing an
+example file has no effect on an imported campaign.
 Each parent can have two children by default. The default `max_depth` allows
 one generation per four hours, rounded up, with a minimum of two and a maximum
 of eight. A new 24-hour campaign allows six generations. Set `max_depth` in
@@ -325,6 +331,77 @@ repository or compromised binary. Repository code can run during checks. Checks 
 pending until the operator explicitly trusts an exact packet revision. The manager
 never runs reproduction strings. Logs and prompts are private. Known environment secrets
 are filtered from streams, but arbitrary sensitive content may remain. Inspect all exports.
+
+## Offline browser tests
+
+Use `./rmgr browser` to exercise a self-contained HTML page with a keyboard in
+headless Chrome. The command works without a campaign and spends no model calls.
+With Google Chrome installed, set up the optional helper once.
+
+```sh
+python3.12 -m venv "$HOME/.venvs/casaubon-browser"
+"$HOME/.venvs/casaubon-browser/bin/python" -m pip install 'playwright>=1.48'
+./rmgr browser --check
+```
+
+The probe presses Tab and Enter and checks that JavaScript updated a button.
+The helper uses that virtual environment if present, otherwise the manager's
+interpreter. Set `RMGR_BROWSER_PYTHON` to an absolute interpreter path to
+override it. To use Playwright's Chromium, run the helper interpreter with
+`-m playwright install chromium` and set `RMGR_BROWSER_CHANNEL=chromium`.
+
+Try the [Atlas keyboard plan](examples/atlas-browser.json) with a fresh output
+directory. Change the plan's width to 1280 to repeat at desktop size.
+
+```sh
+work=$(mktemp -d)
+python3.12 -B -m casaubon.atlas --output "$work/atlas.html"
+./rmgr browser "$work/atlas.html" --plan research_manager/examples/atlas-browser.json \
+  --output "$work/narrow"
+```
+
+The output contains `report.json` and viewport screenshots numbered by step.
+Use `--json` to print the full report. A failed assertion, page exception,
+horizontal overflow, intercepted external request or popup fails the check.
+Inspect screenshots separately for legibility and focus styling.
+
+Each JSON plan specifies `width` and `height` in CSS pixels (100–2048) and
+1–24 `steps`. A step has a `keys` list. Use an empty list for an initial
+snapshot, or press keys such as `Tab`, `Shift+Tab`, `Enter`, `Space`,
+`ArrowDown` or individual printable ASCII characters. Up to 128 keys are
+allowed across the plan. Optional step fields include the following.
+
+| Field | Meaning |
+| --- | --- |
+| `focus` | Expected active element ID |
+| `contains` | Substrings to find in the first 12,000 characters of rendered body text, excluding select options |
+| `expect` | CSS selectors mapped to ordered lists of exact visible text values |
+| `wait_ms` | Delay after the keys, from 0 to 1000 ms, default 80 |
+| `screenshot` | Set to `true` to save a PNG |
+
+### Give agents browser access
+
+Add `--browser` to each invocation that needs it, for example
+`./rmgr run wills --worker codex --browser`. The manager probes Chrome before
+reserving calls. Authors and critics get separate instructions and read-only
+results. Each writes `browser-1.html` in its private scratch directory and
+atomically renames a completed plan to `browser-1.json` there. The supervisor
+publishes `1/report.json` under the task's `browser_results` directory after
+the screenshots are ready. Use consecutive numbers for up to eight requests
+per attempt. Each request allows 4 MiB of UTF-8 HTML, a 32 KiB plan and 45
+seconds. Results share an 8 MiB allowance per attempt. Find the files in
+`attempts[].browser_reports` with `./rmgr show TASK --json` or in an export.
+Keep them private. Reports and screenshots can contain sensitive page data.
+The existing critique and acceptance rules still apply.
+
+The supervisor runs a fixed Playwright helper outside the worker sandbox.
+Page JavaScript runs in sandboxed Chrome with a fresh temporary profile.
+The helper serves the supplied bytes in memory at `https://rmgr.invalid/`.
+This tests the rendered document and leaves `file://` navigation untested.
+The browser context runs offline, blocks service workers and downloads, and
+intercepts other requests and WebSockets. The plan cannot specify a URL,
+shell command or driver script. Worker network permissions stay unchanged.
+These browser controls provide no OS-level network isolation.
 
 ## Morning review
 

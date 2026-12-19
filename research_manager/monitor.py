@@ -104,6 +104,8 @@ def event_info(row):
             detail += " · rolling HEAD"
         if p.get("implementation_followups"):
             detail += " · implementation follow-ups"
+        if p.get("browser"):
+            detail += " · offline browser"
     elif kind == "base_changed":
         detail = f"{p['previous'][:12]} → {p['base'][:12]}"
     elif kind == "followup_scope":

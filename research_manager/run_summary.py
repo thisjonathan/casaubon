@@ -120,9 +120,12 @@ def build(s, cid, stop_seq=None):
         "retries": retries,
         "campaign_calls": spent,
         "call_limit": settings["limits"]["calls"],
+        "task_count": sum(t["role"] != "planner" for t in tasks.values()),
+        "task_limit": settings["limits"]["max_tasks"],
         "fast_n_loose": settings.get("fast_n_loose"),
         "rolling_head": settings.get("rolling_head", False),
         "implementation_followups": settings.get("implementation_followups", False),
+        "browser": settings.get("browser"),
         "integrated": integrated,
         "integration_blocked": blocked,
         "followups": children,
@@ -146,9 +149,12 @@ def render(data, color=False):
         ),
         f"Calls this run {data['calls']}"
         + (f" ({breakdown})" if breakdown else "")
-        + f" · campaign {data['campaign_calls']}/{data['call_limit']}",
+        + f" · campaign {data['campaign_calls']}/{data['call_limit']}"
+        + f" · tasks {data['task_count']}/{data['task_limit']}",
     ]
     tasks = data["tasks"]
+    if data.get("browser"):
+        lines.append(f"Offline browser · {data['browser']['browser']}")
     if data.get("rolling_head"):
         lines.append("Rolling HEAD · fresh work follows campaign integrations")
     if data.get("implementation_followups"):
@@ -215,6 +221,14 @@ def render(data, color=False):
         if ids:
             label = state.replace("_", " ").capitalize()
             lines.append(f"{label} ({len(ids)}) · " + monitor.fit(", ".join(ids), 96))
+    if reason in ("waiting", "drained") and data["task_count"] >= data["task_limit"]:
+        remaining = data["call_limit"] - data["campaign_calls"]
+        lines.append(
+            f"Task limit reached · {remaining} call{'s' if remaining != 1 else ''} left. "
+            "New tasks require a new campaign."
+        )
+        if counts["inbox"]:
+            lines.append("Revising an inbox task reuses its slot and spends fresh calls.")
     if reason == "call limit":
         lines.append(
             f"All {data['call_limit']} campaign calls used. Further work requires a new campaign."

@@ -36,6 +36,21 @@ else:
     assert 'shell_environment_policy.set.TMPDIR='+json.dumps(str(scratch),ensure_ascii=False) in sys.argv
     (scratch/'Session.agda').write_text('module Session where')
     (scratch/'Session.agdai').write_bytes(b'cache')
+    if info.get("browser"):
+        import time
+        output=Path(context['browser_results'])
+        grant=next(v for v in sys.argv if v.startswith('permissions.rmgr.filesystem='))
+        assert json.dumps(str(output), ensure_ascii=False)+'="read"' in grant
+        (scratch/'browser-1.html').write_text('<h1>'+purpose+'</h1>')
+        (scratch/'plan').write_text(json.dumps({"width":320,"height":800,"steps":[{"keys":[],"screenshot":True}]}))
+        (scratch/'plan').rename(scratch/'browser-1.json')
+        for _ in range(300):
+            if (output/'1/report.json').exists():break
+            time.sleep(0.04)
+        data=json.loads((output/'1/report.json').read_text())
+        assert data['status']=='pass' and (output/'1/1.png').read_bytes()
+    else:
+        assert 'browser_results' not in context
     if purpose=='critic':
         assert 'No second line in the fixture' not in prompt
         if info.get("critic_edit"):

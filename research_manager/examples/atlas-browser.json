@@ -1,0 +1,54 @@
+{
+  "width": 320,
+  "height": 800,
+  "steps": [
+    {"keys": [], "expect": {"article strong": ["SUPPORTED", "OPEN"]}, "screenshot": true},
+    {"keys": ["Tab"], "focus": "question"},
+    {"keys": ["Tab", "Tab", "Enter"], "contains": ["passion"], "screenshot": true},
+    {"keys": ["Tab", "Space"], "screenshot": true},
+    {"keys": ["Tab", "Tab", "Tab", "Enter"], "contains": ["Missing premises"], "screenshot": true},
+    {
+      "keys": ["Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab", "g"],
+      "focus": "question",
+      "expect": {"article strong": ["OPPOSED", "OPPOSED"], "#types code": ["suffered(word,divine)"]}
+    },
+    {
+      "keys": ["Tab", "Tab", "Tab", "Enter"],
+      "contains": ["!suffered(word,divine)"],
+      "screenshot": true
+    },
+    {
+      "keys": ["Shift+Tab", "Shift+Tab", "Shift+Tab", "g"],
+      "focus": "question",
+      "contains": ["AMBIGUOUS"],
+      "expect": {"#types strong": ["AMBIGUOUS"]},
+      "wait_ms": 1000
+    },
+    {
+      "keys": ["s", "u", "f", "f", "e", "r", "e", "d", "(", "i"],
+      "contains": ["ILL-TYPED", "Image", "Person"],
+      "screenshot": true,
+      "expect": {"#types strong": ["ILL-TYPED"]},
+      "wait_ms": 1000
+    },
+    {
+      "keys": ["Tab", "7", "Tab", "Tab", "7"],
+      "focus": "doc1",
+      "wait_ms": 1000,
+      "expect": {"article h2": ["Nicaea II · 787", "Nicaea II · 787"]}
+    },
+    {
+      "keys": ["Shift+Tab", "Shift+Tab", "Shift+Tab", "h", "o"],
+      "focus": "question",
+      "expect": {"article strong": ["OPEN", "OPEN"], "#types code": ["honourreaches(icon,father)"]},
+      "contains": ["honourreaches(icon,father)"],
+      "wait_ms": 1000
+    },
+    {
+      "keys": ["h", "o", "n", "o", "u", "r", "r", "e", "a", "c", "h", "e", "s", "(", "i", "c", "o", "n", ",", "w"],
+      "expect": {"article strong": ["SUPPORTED", "SUPPORTED"], "#types code": ["honourreaches(icon,word)"]},
+      "contains": ["honourreaches(icon,word)"],
+      "screenshot": true
+    }
+  ]
+}

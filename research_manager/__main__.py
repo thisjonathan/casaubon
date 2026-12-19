@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import (
     approvals,
+    browser,
     casebook,
     integrate,
     monitor,
@@ -89,11 +90,14 @@ def parser():
         "status",
         "recover",
         "smoke",
+        "browser",
         "clean",
         "promote",
         "integrate",
     ):
-        cmd = commands.add_parser(op, allow_abbrev=op not in ("run", "integrate", "approve-all"))
+        cmd = commands.add_parser(
+            op, allow_abbrev=op not in ("run", "integrate", "approve-all", "browser")
+        )
         output = cmd.add_mutually_exclusive_group() if op == "log" else cmd
         output.add_argument("--json", action="store_true")
         if op == "log":
@@ -221,7 +225,18 @@ def parser():
             cmd.add_argument("--live", required=True, action="store_true")
         if op == "export":
             cmd.add_argument("dir", type=Path)
+        if op == "browser":
+            cmd.description = "Run an offline keyboard and layout check without starting any agents."
+            cmd.add_argument("html", nargs="?", type=Path, help="Self-contained HTML document")
+            cmd.add_argument("--plan", type=Path, help="JSON viewport and keyboard steps")
+            cmd.add_argument("--output", type=Path, help="New directory for the report and screenshots")
+            cmd.add_argument("--check", action="store_true", help="Test browser availability only")
         if op == "run":
+            cmd.add_argument(
+                "--browser",
+                action="store_true",
+                help="Allow independent offline browser tests on this run",
+            )
             cmd.add_argument(
                 "--rolling-head",
                 action="store_true",
@@ -351,6 +366,10 @@ def main():
     os.umask(0o077)
     a = parser().parse_args()
     try:
+        if a.op == "browser":
+            result = browser.standalone(a)
+            print(json.dumps(result, indent=2))
+            return 0 if result["status"] == "pass" else 1
         s = Store(a.state_root, a.op in ("init", "doctor"))
         try:
             value = execute(s, a)
