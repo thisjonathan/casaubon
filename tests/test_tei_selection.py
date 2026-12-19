@@ -59,11 +59,25 @@ class SelectionTests(unittest.TestCase):
             path = str(Path(folder) / "latin.xml")
             result = self.run_cli("--document", "325", "--language", "la", "--output", path)
             self.assertEqual(result, (0, b"", ""))
+            self.assertEqual(self.run_cli("--output", path)[:2], (2, b""))
             status, data, errors = self.run_cli("--inspect", path, "--compare-catalog")
             self.assertEqual(status, 0, errors)
             latin = next(p for p in catalog.load() if p.id == "nicaea-latin")
             self.assertEqual(data.decode(), catalog.format_passage(latin) + "\n\n")
             self.assertEqual(self.run_cli("--inspect", path, "--language", "la")[:2], (2, b""))
+
+    def test_repeated_output_creates_neither_file(self):
+        for destination in ("second.xml", "first.xml"):
+            with self.subTest(destination=destination), TemporaryDirectory() as folder:
+                first = Path(folder) / "first.xml"
+                second = Path(folder) / destination
+                status, data, errors = self.run_cli(
+                    "--output", str(first), "--output", str(second),
+                    "--document", "325", "--language", "la")
+                self.assertEqual((status, data), (2, b""))
+                self.assertFalse(first.exists())
+                self.assertFalse(second.exists())
+                self.assertIn("--output may only be specified once", errors)
 
     def test_repeated_filters_write_nothing(self):
         for args in (

@@ -9,11 +9,13 @@ python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip tests.test_tei
 ```
 
 Without `--output`, the command writes the same UTF-8 XML bytes to standard
-output for piping. Use `--output` for exclusive creation. Shell redirection
-can truncate an existing file before Python starts. The exporter loads the
-whole [catalog](../../sources/catalog.json) and builds the XML before opening
-the file. Existing files and symbolic links are refused. A write failure
-such as a full disk can leave an incomplete new file.
+output for piping. Use `--output` once for exclusive creation. Repeating it,
+even with the same path, exits with status 2 before writing XML or creating
+any file. Shell redirection can truncate an existing file before Python starts.
+
+The exporter loads the whole [catalog](../../sources/catalog.json) and builds
+the XML before opening the file. Existing files and symbolic links are refused.
+A write failure such as a full disk can leave an incomplete new file.
 
 ## Export a selection
 

@@ -227,7 +227,7 @@ class _StoreOnce(argparse.Action):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--output", type=Path, metavar="FILE",
+    mode.add_argument("--output", action=_StoreOnce, type=Path, metavar="FILE",
                       help="create a new file (default: standard output)")
     mode.add_argument("--inspect", type=Path, metavar="FILE",
                       help="validate a local export and print its catalog passages")
