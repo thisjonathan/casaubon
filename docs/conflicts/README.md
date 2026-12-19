@@ -131,6 +131,37 @@ assert r["baseline"] == ["priorabsence(word)"] and r["truncated"]
 assert r["repairs"] == [{"drop": ["Arius"], "keep": ["325", "381"]}]
 ```
 
+### Why does each document have to go?
+
+Add `--explain` to a repair search to restore each dropped key separately
+to that row's `keep` list. Protected documents and hypothetical grants stay
+in place. Each trial starts again from the same survivors.
+
+```sh
+python3.12 -B -m casaubon.conflicts --repairs --explain --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' --max-checks 3
+```
+
+The only repair drops both documents. Restoring either alone gives BOTH
+for `count(naturalwills,one)` and `count(naturalwills,two)`. Each document
+directly grants two natural wills in the [local mapping](../../sources/07-wills/case.json).
+The hypothetical trial supplies one. Each exact count implies the denial
+of the other. The one **personal** will in
+[2014, §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
+is on a separate axis. Changing the trial to that reading clears both
+clashes without dropping anything.
+
+With `--json` or Python's `repairs(..., explain=True)`, each repair gains
+a `restored` mapping from dropped keys to sorted lists of all claims with
+both signs. An empty drop gives `{}`. A restoration undoes one deletion,
+so a clash must return by inclusion minimality, even in a truncated report.
+This explains necessity within that repair. Other repairs may keep the key.
+
+### Repair search limits
+
+* Explanations cost one additional closure per dropped key per reported
+  repair, at most `n * checked` for n unprotected keys. The example adds
+  two closures. They leave `checked`, `max_checks` and truncation unchanged.
+  Without the option there is no extra closure or `restored` field.
 * Two initial closures are outside the positive budget. A clash-free
   `baseline` gives one empty drop, even for an empty pool. If the protected
   documents and fixed assumptions alone clash, `unavoidable` lists those

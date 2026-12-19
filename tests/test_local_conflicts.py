@@ -1,5 +1,6 @@
 """Whole-document repairs, checked against independently rebuilt survivor graphs."""
 from contextlib import redirect_stdout
+from inspect import signature
 from io import StringIO
 from itertools import combinations
 import json
@@ -15,6 +16,52 @@ from casaubon.registry import DOCS
 class RepairTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(hasattr(conflicts, "repairs"))
+
+    def test_explain_independent_natural_will_restorations(self):
+        self.assertIn("explain", signature(conflicts.repairs).parameters)
+        one = "count(naturalwills,one)"
+        counts = [one, "count(naturalwills,two)"]
+        options = dict(docs=["681", "2014"], assumptions=[("One", one)], max_checks=3)
+        with patch.object(conflicts, "close", wraps=close) as closure:
+            default = conflicts.repairs(**options)
+            self.assertEqual(closure.call_count, 5)
+            closure.reset_mock()
+            report = conflicts.repairs(**options, explain=True)
+            self.assertEqual(closure.call_count, 7)
+        self.assertEqual(report["repairs"], [
+            {"drop": ["2014", "681"], "keep": [],
+             "restored": {"2014": counts, "681": counts}}])
+        self.assertEqual(report["checked"], 3)
+        self.assertFalse(report["truncated"])
+        args = ["--repairs", "--explain", "--doc", "681", "--doc", "2014",
+                "--assume", "One=" + one, "--max-checks", "3"]
+        output = StringIO()
+        with redirect_stdout(output):
+            conflicts.main(args + ["--json"])
+        self.assertEqual(json.loads(output.getvalue()), report)
+        report["repairs"][0].pop("restored")
+        self.assertEqual(report, default)
+
+    def test_explain_partial_repair_with_distinct_clashes(self):
+        self.assertIn("explain", signature(conflicts.repairs).parameters)
+        one = "count(naturalwills,one)"
+        report = conflicts.repairs(docs=["325", "381", "681", "Arius"], protected=["325"],
+                                   assumptions=[("One", one)], max_checks=6, explain=True)
+        self.assertTrue(report["truncated"])
+        self.assertEqual(report["checked"], 6)
+        row, = report["repairs"]
+        self.assertEqual(row["keep"], ["325", "381"])
+        self.assertEqual(row["drop"], ["681", "Arius"])
+        expected = {key: sorted(clashes(build_graph(row["keep"] + [key], {one: "One"})))
+                    for key in row["drop"]}
+        self.assertEqual(row["restored"], expected)
+        self.assertEqual(expected["Arius"], ["priorabsence(word)"])
+        self.assertEqual(expected["681"], [one, "count(naturalwills,two)"])
+        output = StringIO()
+        with redirect_stdout(output):
+            conflicts.main(["--repairs", "--explain", "--doc", "325", "--doc", "Arius",
+                            "--protect", "325", "--max-checks", "1"])
+        self.assertIn("Restore Arius alone → BOTH: priorabsence(word)", output.getvalue())
 
     def test_protection_and_cutoff(self):
         docs = ["Arius", "381", "325", "325"]

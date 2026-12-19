@@ -82,8 +82,10 @@ def analyze(query, *, docs=(), assumptions=(), max_checks):
     return report
 
 
-def repairs(*, docs, protected=(), assumptions=(), max_checks):
-    """Clear all pooled clashes. Count nonempty document drops after two fixed checks."""
+def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
+    """Count nonempty drops after two fixed closures. Explanations cost one
+    extra closure per dropped key in each reported repair, outside max_checks.
+    """
     if isinstance(docs, str) or isinstance(protected, str):
         raise ValueError("Pass document keys as collections, not single strings.")
     books, trials = _inputs(docs, assumptions, max_checks)
@@ -97,8 +99,16 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks):
     report = dict(documents=books, protected=fixed, assumptions=trials,
                   baseline=baseline, unavoidable=unavoidable, repairs=rows,
                   checked=0, max_checks=max_checks, truncated=False)
+
+    def record(drop, keep):
+        row = dict(drop=list(drop), keep=keep)
+        if explain:
+            row["restored"] = {key: sorted(clashes(close(keep + [key], local)))
+                               for key in drop}
+        rows.append(row)
+
     if not baseline:
-        rows.append(dict(drop=[], keep=books))
+        record((), books)
         return report
     if unavoidable:
         return report
@@ -117,7 +127,7 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks):
                 continue
             keep = [key for key in books if key not in removed]
             if not clashes(close(keep, local)):
-                rows.append(dict(drop=list(drop), keep=keep))
+                record(drop, keep)
     return report
 
 
@@ -133,6 +143,8 @@ def _display_repairs(report):
         for row in report["repairs"]:
             print("Hypothetically drop", ", ".join(row["drop"]), "→ keep",
                   ", ".join(row["keep"]) or "none")
+            for key, claims in row.get("restored", {}).items():
+                print(f"  Restore {key} alone → BOTH: {', '.join(claims)}")
         if report["truncated"]:
             print("TRUNCATED. Further inclusion-minimal repairs may exist.")
         else:
@@ -188,6 +200,8 @@ def main(argv=None):
     parser.add_argument("query", nargs="?", help="signed typed formula (omit for --repairs)")
     parser.add_argument("--repairs", action="store_true",
                         help="drop documents to clear all clashes, keeping assumptions fixed")
+    parser.add_argument("--explain", action="store_true",
+                        help="with --repairs, show clashes on restoring each drop individually")
     parser.add_argument("--protect", action="append", default=[], metavar="KEY",
                         help="keep a selected document in every repair (repeatable)")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
@@ -202,8 +216,10 @@ def main(argv=None):
             if args.query is not None:
                 parser.error("--repairs checks all clashes. Omit the query.")
             report = repairs(docs=args.doc, protected=args.protect, assumptions=args.assume,
-                             max_checks=args.max_checks)
+                             max_checks=args.max_checks, explain=args.explain)
         else:
+            if args.explain:
+                parser.error("--explain requires --repairs.")
             if args.query is None or args.protect:
                 parser.error("Give a query or use --repairs. --protect requires --repairs.")
             report = analyze(args.query, docs=args.doc, assumptions=args.assume,
