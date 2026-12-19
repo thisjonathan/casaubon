@@ -31,6 +31,9 @@ class Passage:
         return DOCS[self.document].case if self.document else None
 
 
+_PASSAGE_ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+
+
 def _passage(row):
     names = {f.name for f in fields(Passage)}
     if not isinstance(row, dict) or row.keys() != names:
@@ -39,7 +42,7 @@ def _passage(row):
         value = row[name]
         if not isinstance(value, str) or not value.strip() or not value.isprintable():
             raise ValueError(f"invalid {name}")
-    if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", row["id"]):
+    if not _PASSAGE_ID.fullmatch(row["id"]):
         raise ValueError("invalid passage id")
     if row["language"] not in ("grc", "la"):
         raise ValueError("expected grc or la")
@@ -144,8 +147,12 @@ def _contains(text, needle):
 
 
 def search(passages, query="", *, language=None, document=None, case=None, grant=None,
-           caseless=False):
+           caseless=False, edition=None, locator=None, linked=None, passage_id=None):
     """Search substrings in excerpts and metadata, keeping each passage once.
+
+    Edition and locator restrict substring matching to those fields. Linked
+    selects by document presence. An exact passage_id must exist in the
+    supplied passages before filtering. Errors surface during iteration.
 
     >>> from casaubon import catalog
     >>> [p.id for p in catalog.search(catalog.load(), "γεννηθη ἤτοι ΚΤΙΣΘΗΙ", caseless=True)]
@@ -164,9 +171,28 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
         raise ValueError(f"unknown document {document!r}")
     if grant is not None:
         require_canonical(grant)
+    if linked is not None and type(linked) is not bool:
+        raise ValueError("linked expects True, False or None")
+    if passage_id is not None and (
+        not isinstance(passage_id, str) or not _PASSAGE_ID.fullmatch(passage_id)
+    ):
+        raise ValueError(f"invalid passage id {passage_id!r}")
     normalize = _substring_key if caseless else fold
     needle = normalize(query.strip())
+    filters = {}
+    for name, value in (("edition", edition), ("locator", locator)):
+        if value is not None:
+            if not isinstance(value, str) or not fold(value.strip()).strip():
+                raise ValueError(f"--{name} expects nonblank text")
+            filters[name] = normalize(value.strip())
+    found_id = False
     for p in passages:
+        if passage_id is not None:
+            if p.id != passage_id:
+                continue
+            found_id = True
+        if linked is not None and (p.document is not None) != linked:
+            continue
         if language is not None and p.language != language:
             continue
         if document is not None and p.document != document:
@@ -175,11 +201,16 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
             continue
         if grant is not None and grant not in p.grants:
             continue
+        if any(not _contains(normalize(getattr(p, name)), value)
+               for name, value in filters.items()):
+            continue
         if not needle or any(
             _contains(normalize(s), needle)
             for s in (p.id, p.work, p.edition, p.locator, p.excerpt, p.gloss, p.reading)
         ):
             yield p
+    if passage_id is not None and not found_id:
+        raise ValueError(f"unknown passage {passage_id!r}")
 
 
 def _word_spans(text):
@@ -310,7 +341,7 @@ def configure(parser):
     mode.add_argument("--frequencies", action="store_true", help="index excerpt words by frequency")
     parser.add_argument("--gap", type=int, help="total skipped words in --phrase (0–8, default 0)")
     parser.add_argument("--context", type=int, help="words per side of --phrase (0–50, default 3)")
-    parser.add_argument("--limit", type=int, help="maximum --phrase hits (1–1000, default 100)")
+    parser.add_argument("--limit", "--li", type=int, help="maximum --phrase hits (1–1000, default 100)")
     parser.add_argument("--with-mapping", action="store_true",
                         help="show excerpt readings and direct grants for --phrase hits")
     # Keep the formerly unique abbreviations when adding phrase options.
@@ -318,6 +349,12 @@ def configure(parser):
     parser.add_argument("--document", metavar="KEY")
     parser.add_argument("--case", "--c", help="case number or slug")
     parser.add_argument("--grant", "--g", help="exact direct signed formula")
+    parser.add_argument("--edition", help="substring of the edition label")
+    parser.add_argument("--locator", help="substring of the passage locator")
+    parser.add_argument("--id", dest="passage_id", metavar="ID", help="exact passage ID")
+    links = parser.add_mutually_exclusive_group()
+    links.add_argument("--linked", action="store_true", default=None, help="has a document key")
+    links.add_argument("--unlinked", dest="linked", action="store_false", help="has no document key")
     parser.add_argument("--json", action="store_true", help="emit structured results")
 
 
@@ -353,6 +390,10 @@ def show(args):
             document=args.document,
             case=args.case,
             grant=args.grant,
+            edition=args.edition,
+            locator=args.locator,
+            linked=args.linked,
+            passage_id=args.passage_id,
         )
     )
     if args.phrase is not None:
