@@ -1,5 +1,6 @@
 """Check hypothetical rule omissions against the shared documentary inputs."""
 from importlib.util import find_spec
+from inspect import signature
 import json
 import unittest
 
@@ -10,6 +11,10 @@ from casaubon.registry import ROOT
 HUMAN = "suffered(word,human)"
 BIRTH = "born(word,mary,human)"
 TITLE = "theotokos(mary)"
+COLLECTIVE = {"!created(spirit)": "trial denial",
+              "jointorigin(spirit,father,word)": "collective reading"}
+SOLE = "soleorigin(spirit,father)"
+FATHER = "proceeds(spirit,father)"
 
 
 class SensitivityTests(unittest.TestCase):
@@ -94,6 +99,59 @@ class SensitivityTests(unittest.TestCase):
         from casaubon import sensitivity
         self.assertTrue(callable(getattr(sensitivity, "analyze_pairs", None)))
         return sensitivity.analyze_pairs
+
+    def test_collective_local_grants_survive_omission(self):
+        self.assertIn("local", signature(self.analyze).parameters)
+        report = self.analyze(docs=[], local=COLLECTIVE, rules=["jointnotsole"], max_checks=1)
+        self.assertEqual(report["documents"], [])
+        self.assertEqual(set(report["baseline"]), set(dialogue.close([], COLLECTIVE)))
+        trial = report["trials"]["jointnotsole"]
+        self.assertEqual(trial["lost"], ["!" + SOLE])
+        self.assertEqual(trial["changes"]["!" + SOLE], dict(
+            before="opposed", after="open", removed=["jointnotsole"], remaining=[]))
+        for claim, origin in COLLECTIVE.items():
+            self.assertEqual(report["baseline"][claim], [dict(local=origin)])
+            self.assertNotIn(claim, trial["changes"])
+
+    def test_local_joint_only_loss(self):
+        pairs = self.pair_api()
+        for api in (self.analyze, pairs):
+            self.assertIn("local", signature(api).parameters)
+        local = {**COLLECTIVE, SOLE: "extra hypothesis"}
+        rules = ["jointfather", "solefather"]
+        singles = self.analyze(docs=[], local=local, rules=rules, max_checks=2)
+        for rule in rules:
+            trial = singles["trials"][rule]
+            self.assertEqual(trial["lost"], [])
+            self.assertEqual(trial["changes"][FATHER]["after"], "supported")
+        report = pairs(docs=[], local=local, rules=rules, max_checks=1)
+        self.assertEqual(report["baseline"], singles["baseline"])
+        trial, = report["trials"]
+        self.assertEqual(trial["joint_only"], [FATHER])
+        self.assertEqual(trial["lost"], [FATHER])
+        self.assertEqual(trial["changes"][FATHER]["after"], "open")
+
+    def test_local_validation_and_mixed_origins(self):
+        for api in (self.analyze, self.pair_api()):
+            self.assertIn("local", signature(api).parameters)
+            options = dict(docs=["Quicumque"], rules=["jointfather", "solefather"], max_checks=0)
+            self.assertEqual(api(**options), api(**options, local={}))
+            for invalid in ([], {"Created(spirit)": "trial"}, {"god(icon)": "trial"},
+                            {"!created(spirit)": 1}):
+                with self.subTest(api=api.__name__, invalid=invalid), self.assertRaises(ValueError):
+                    api(**options, local=invalid)
+            report = api(**options, local=COLLECTIVE)
+            document, hypothesis = report["baseline"]["!created(spirit)"]
+            self.assertEqual(document["document"], "Quicumque")
+            self.assertEqual(hypothesis, dict(local="trial denial"))
+            self.assertEqual(report["checked"], 0)
+            self.assertTrue(report["truncated"])
+
+    def test_collective_guide(self):
+        text = (ROOT / "docs/sensitivity/README.md").read_text(encoding="utf-8")
+        for term in ("quicumque-spirit", "docs=[]", "local=", "jointnotsole",
+                     "jointfather", "solefather", "soleorigin(spirit,father)"):
+            self.assertIn(term, text)
 
     def test_pair_only_loss_and_direct_grant(self):
         analyze_pairs = self.pair_api()

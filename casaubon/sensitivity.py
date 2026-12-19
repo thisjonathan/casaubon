@@ -1,5 +1,6 @@
 """Measure single or paired rule omissions in one hypothetical pool of grants."""
 
+from collections.abc import Mapping
 from itertools import combinations, islice
 from math import comb
 
@@ -49,21 +50,24 @@ def _without(graph, omitted):
     return dict(lost=sorted(graph.keys() - surviving.keys()), changes=changes)
 
 
-def _inputs(docs, rules, max_checks):
+def _inputs(docs, rules, max_checks, local):
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
     documents = _selection(docs, DOCS, "document")
     labels = _selection(rules, RULES, "rule")
-    return documents, labels, build_graph(documents)
+    if local is not None and not isinstance(local, Mapping):
+        raise ValueError("Give a mapping from signed literals to local origins.")
+    return documents, labels, build_graph(documents, local=local)
 
 
-def analyze(*, docs, rules, max_checks):
+def analyze(*, docs, rules, max_checks, local=None):
     """Return all signed proof changes for a lexical prefix of selected rules.
 
-    Pool the documents once. Each distinct omission costs one check, even
+    Pool documents and optional local origins as in build_graph.
+    Each distinct omission costs one check, even
     when inactive. The full baseline is outside the nonnegative trial budget.
     """
-    documents, labels, baseline = _inputs(docs, rules, max_checks)
+    documents, labels, baseline = _inputs(docs, rules, max_checks, local)
     trials = {label: _without(baseline, (label,)) for label in labels[:max_checks]}
     return dict(documents=documents, rules=labels, baseline=baseline, trials=trials,
                 max_checks=max_checks, checked=len(trials), truncated=len(trials) < len(labels))
@@ -87,13 +91,14 @@ def _required_rules(graph):
     return required
 
 
-def analyze_pairs(*, docs, rules, max_checks):
+def analyze_pairs(*, docs, rules, max_checks, local=None):
     """Withhold up to max_checks distinct unordered pairs in lexical order.
 
+    Pool documents and optional local origins as in build_graph.
     Each trial lists all signed losses and the joint_only subset that
     survives either individual omission. No single trials are charged or run.
     """
-    documents, labels, baseline = _inputs(docs, rules, max_checks)
+    documents, labels, baseline = _inputs(docs, rules, max_checks, local)
     total = comb(len(labels), 2)
     required = _required_rules(baseline) if total and max_checks else {}
     trials = []

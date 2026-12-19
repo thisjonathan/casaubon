@@ -60,7 +60,7 @@ The linked editions were not consulted.
   denial differs from a constructive proof of impossibility. OPEN only
   concerns this fragment.
 * `removed` lists disabled last rules. Follow `remaining` steps to document
-  locators or to premises, using each premise's change if present and
+  locators, local origins or premises, using each premise's change if present and
   its baseline otherwise. Steps are shared, so treat them as read-only.
   With 431 and 1994, withholding `birth` leaves a direct birth grant
   from 1994. The title still has the same last steps but fewer proofs
@@ -118,3 +118,54 @@ a two-label `pair` and `joint_only` to the usual `lost` and `changes`.
 trials separately. The baseline graph supplies this test without extra
 trials. A rule is individually necessary if every alternative requires it,
 either as the last step or through a premise.
+
+## What changes under a collective reading of the Quicumque?
+
+In [quicumque-spirit](../../sources/catalog.json#L222), the Spirit clause
+following *Filius a Patre solo*, the local Latin reads *a Patre et Filio*.
+The catalog gloss gives “from Father and Son”. The [Quicumque mapping](../../sources/13-procession/case.json#L13)
+reads this distributively and grants both procession relations directly.
+The [linked Latin edition](https://sourcebooks.fordham.edu/source/quicumque.asp)
+was not consulted.
+
+To try the [collective reading](../studies/13-procession.md#does-the-quicumque-rule-out-the-father-as-sole-origin),
+start with no documents. Keep the denial of creation and grant one joint
+origin. Loading Quicumque as well would preserve its direct grants even
+when the rules deriving procession are withheld.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.sensitivity import analyze, analyze_pairs
+
+local = {"!created(spirit)": "trial denial",
+         "jointorigin(spirit,father,word)": "collective reading"}
+sole = "soleorigin(spirit,father)"
+report = analyze(docs=[], local=local, rules=["jointnotsole"], max_checks=1)
+trial = report["trials"]["jointnotsole"]
+change = trial["changes"]["!" + sole]
+print(change["before"], change["after"], trial["lost"])
+
+extra = {**local, sole: "extra hypothesis"}
+rules = ["jointfather", "solefather"]
+q = "proceeds(spirit,father)"
+singles = analyze(docs=[], local=extra, rules=rules, max_checks=2)
+print([t["changes"][q]["after"] for t in singles["trials"].values()])
+pairs = analyze_pairs(docs=[], local=extra, rules=rules, max_checks=1)
+assert pairs["checked"] == 1 and not pairs["truncated"]
+print(pairs["trials"][0]["joint_only"])
+PY
+```
+
+Withholding `jointnotsole` loses only `!soleorigin(spirit,father)`.
+Both local grants remain. Sole origin goes from opposed to open in this
+fragment. The second trial deliberately adds a conflicting hypothesis.
+Both signs of sole origin now hold at baseline. Either single omission
+leaves procession from the Father supported. Withholding both rules
+loses exactly `proceeds(spirit,father)`.
+
+For either API, `local` maps canonical signed literals to origin strings.
+Each `{"local": ...}` step labels a hypothetical grant and supplies no
+documentary evidence. Grants pool with the selected documents before
+inference. A shared literal keeps both origins. Omit `local` or pass
+`None` for documents alone. Even at `max_checks=0`, the baseline validates
+the mapping, literals and strings. Invalid inputs raise `ValueError`.
