@@ -12,6 +12,12 @@ from casaubon import make_cases
 
 class PublicationInterruptTests(unittest.TestCase):
     def test_interrupt_with_failed_restore_and_cleanup(self):
+        self.check_cleanup_failure(fail_restore=True)
+
+    def test_interrupt_with_failed_cleanup_after_restore(self):
+        self.check_cleanup_failure(fail_restore=False)
+
+    def check_cleanup_failure(self, *, fail_restore):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             first = root / "Councils.agda"
@@ -25,22 +31,31 @@ class PublicationInterruptTests(unittest.TestCase):
                 self.assertEqual(dst, first)
                 if src.name == "original":
                     self.assertEqual(src.read_bytes(), b"C")
-                    raise OSError("backup restore fault")
+                    if fail_restore:
+                        raise OSError("backup restore fault")
+                    return replace(src, dst)
                 replace(src, dst)
                 raise interrupt
 
             with patch.object(make_cases, "AGDA", root), patch("os.replace", inject), \
-                    patch("shutil.rmtree", side_effect=OSError("stage removal fault")):
+                    patch("shutil.rmtree", side_effect=OSError("stage removal fault")) as cleanup:
                 with self.assertRaises(KeyboardInterrupt) as caught:
                     make_cases.main([])
 
             self.assertIs(caught.exception, interrupt)
-            self.assertEqual(first.read_bytes(), (make_cases.AGDA / first.name).read_bytes())
             self.assertEqual(second.read_bytes(), b"S")
             chain = "".join(traceback.format_exception(caught.exception))
-            for detail in ("stage removal fault", "backup restore fault", first.name,
-                           second.name, "pair may be inconsistent"):
-                self.assertIn(detail, chain)
+            self.assertIn("stage removal fault", chain)
+            if fail_restore:
+                self.assertEqual(first.read_bytes(), (make_cases.AGDA / first.name).read_bytes())
+                for detail in ("backup restore fault", first.name, second.name,
+                               "pair may be inconsistent"):
+                    self.assertIn(detail, chain)
+            else:
+                self.assertEqual(first.read_bytes(), b"C")
+                self.assertNotIn("inconsistent", chain)
+            cleanup.assert_called_once()
+            self.assertIn(str(cleanup.call_args.args[0]), chain)
 
     def test_interrupt_at_rename_boundaries(self):
         for existing in (True, False):

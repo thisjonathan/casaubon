@@ -28,13 +28,16 @@ def _staging():
         try:
             shutil.rmtree(directory)
         except OSError as cleanup:
+            message = f"Staging cleanup failed at {directory}"
             if isinstance(failure, KeyboardInterrupt):
                 # Keep the rollback diagnostic when cleanup also fails.
                 if failure.__cause__ is not None:
                     cleanup.__cause__ = failure.__cause__
-                raise failure from cleanup
+                diagnostic = OSError(message)
+                diagnostic.__cause__ = cleanup
+                raise failure from diagnostic
             prefix = f"{failure}. " if failure is not None else ""
-            raise OSError(f"{prefix}Staging cleanup failed at {directory}: {cleanup}") from cleanup
+            raise OSError(f"{prefix}{message}: {cleanup}") from cleanup
 
 
 def _prepare(path, data, mode):
