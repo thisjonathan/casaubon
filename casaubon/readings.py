@@ -1,11 +1,12 @@
 """Compare every reading of a signed phrase in separate document fragments."""
 import argparse
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable
 from itertools import combinations
 import json
 import sys
 
 from . import catalog, dialogue
+from .language import parse_phrase, reading_delta as reading_delta
 
 _DEFAULT_CHECKS = 10_000
 
@@ -31,14 +32,8 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     reading_table("one hypostasis", "Tert25", credits=True) includes passages
     with their catalog work and edition. Unlinked grants keep an empty list.
     """
-    phrase = " ".join(phrase.lower().split())
-    unsigned = phrase.removeprefix("!").strip()
-    if unsigned not in dialogue.PHRASES:
-        raise ValueError(f"Unknown phrase {phrase!r}. See python3 dialogue.py --language.")
-    key, _ = dialogue.PHRASES[unsigned]
-    senses = dialogue.READINGS.get(key)
-    if not senses:
-        raise ValueError(f"No readings registered for {key!r}.")
+    parsed = parse_phrase(phrase)
+    key, senses = parsed.key, parsed.readings
     if reading is not None and reading not in senses:
         raise ValueError(f"Unknown reading {reading!r} for {key}. Choose from {', '.join(senses)}.")
 
@@ -55,8 +50,8 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         fields += ("work", "edition")
     closures = {code: dialogue.close((code,)) for code in keys}
     rows = []
-    for sense in senses:
-        claim = dialogue.elaborate(phrase, {key: sense})
+    for sense, interpretation in senses.items():
+        claim = str(interpretation)
         cells = []
         for code, known in closures.items():
             cells.append({
@@ -67,7 +62,7 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
             })
         rows.append({"sense": sense, "claim": claim, "cells": cells})
     return {
-        "phrase": phrase, "key": key, "documents": keys,
+        "phrase": parsed.text, "key": key, "documents": keys,
         "status": "ambiguous" if reading is None else "resolved",
         "reading": reading, "rows": rows,
     }
@@ -121,52 +116,6 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
         if report["minimum"] is not None:
             return report
     raise AssertionError("The full set must preserve every distinction.")
-
-
-def _environment(side, choices):
-    if not isinstance(choices, Mapping):
-        raise ValueError(f"Give a mapping of reading axes to senses for {side}.")
-    readings = dict(choices)
-    for axis, sense in readings.items():
-        if axis not in dialogue.READINGS:
-            raise ValueError(f"Unknown reading axis {axis!r} on {side}.")
-        senses = dialogue.READINGS[axis]
-        if not isinstance(sense, str) or sense not in senses:
-            raise ValueError(f"Unknown reading {sense!r} for {axis} on {side}. "
-                             f"Choose from {', '.join(senses)}.")
-    return readings
-
-
-def reading_delta(questions: Sequence[str], document: str, left: Mapping[str, str],
-                  right: Mapping[str, str]) -> list[dict]:
-    """Compare two reading environments over one fixed document closure.
-
-    Keep changed occurrences in input order, with original text and 1-based
-    positions. An ambiguous side has neither a claim nor a verdict.
-    """
-    if not isinstance(questions, Sequence) or isinstance(questions, (str, bytes)):
-        raise ValueError("Give an ordered sequence of questions.")
-    if not isinstance(document, str) or document not in dialogue.DOCS:
-        raise ValueError(f"Unknown document {document!r}. See python3 -m casaubon list.")
-    left = _environment("left", left)
-    right = _environment("right", right)
-    known = dialogue.close((document,))
-
-    def answer(question, readings):
-        try:
-            claim = dialogue.elaborate(question, readings)
-        except dialogue.Ambiguous:
-            return {"claim": None, "verdict": None, "ambiguous": True}
-        return {"claim": claim, "verdict": dialogue.status(known, claim), "ambiguous": False}
-
-    rows = []
-    for position, question in enumerate(questions, 1):
-        if not isinstance(question, str):
-            raise ValueError(f"Question {position} must be text.")
-        before, after = answer(question, left), answer(question, right)
-        if before != after:
-            rows.append({"position": position, "question": question, "left": before, "right": after})
-    return rows
 
 
 def _lines(proof, indent="    "):

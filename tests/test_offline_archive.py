@@ -1,5 +1,6 @@
 """The published archive must contain the articles linked from its entry points."""
 
+import posixpath
 import re
 import tempfile
 import unittest
@@ -22,9 +23,14 @@ class OfflineArchiveTests(unittest.TestCase):
                     for page in pages:
                         name = "Casaubon/" + page.relative_to(package.ROOT).as_posix()
                         self.assertEqual(archive.read(name), page.read_bytes(), name)
-                for page in ("README.md", "CHANGELOG.md"):
+                for module in (package.ROOT / "casaubon").rglob("*.py"):
+                    name = "Casaubon/" + module.relative_to(package.ROOT).as_posix()
+                    self.assertEqual(archive.read(name), module.read_bytes(), name)
+                for page in ("README.md", "CHANGELOG.md", "docs/README.md", "docs/history.md",
+                             "docs/language.md", "docs/studies/README.md", "casaubon/README.md"):
                     text = archive.read("Casaubon/" + page).decode("utf-8")
                     for link in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", text):
                         if "://" not in link:
-                            self.assertIn("Casaubon/" + link, files, page)
+                            path = posixpath.normpath(posixpath.join(posixpath.dirname(page), link))
+                            self.assertIn("Casaubon/" + path, files, page)
                 self.assertFalse(any("/__pycache__/" in name for name in files))

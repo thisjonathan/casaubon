@@ -9,6 +9,11 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [The type system](docs/language.md) introduces the difference between
+  an ambiguous phrase, a type error and an open question. The
+  [historical narrative](docs/history.md) connects the thirteen studies
+  from Nicaea to Cairo. The [research guides](docs/README.md) and
+  [Python map](casaubon/README.md) group the tools by question.
 * The [study collection](docs/studies/README.md) now covers all thirteen
   cases. The [wills study](docs/studies/07-wills.md) separates a change of
   meaning from a change of source. The [procession study](docs/studies/13-procession.md)
@@ -24,6 +29,10 @@ the canonical judgments.
 
 ### Analysis and verification
 
+* `casaubon.language.parse_phrase` returns the competing readings of a
+  phrase as typed claims. The reading table and source index share this
+  interpretation step. Existing imports from `casaubon.terms` and
+  `casaubon.readings` remain available.
 * The [comparison matrix](docs/compare/README.md) separates what each
   document establishes from what follows when their premises are pooled.
   The [provenance explorer](docs/provenance/README.md) exposes alternative
