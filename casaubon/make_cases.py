@@ -21,13 +21,15 @@ def _staging():
     failure = None
     try:
         yield directory
-    except OSError as error:
+    except (OSError, KeyboardInterrupt) as error:
         failure = error
         raise
     finally:
         try:
             shutil.rmtree(directory)
         except OSError as cleanup:
+            if isinstance(failure, KeyboardInterrupt):
+                raise failure from cleanup
             prefix = f"{failure}. " if failure is not None else ""
             raise OSError(f"{prefix}Staging cleanup failed at {directory}: {cleanup}") from cleanup
 
@@ -60,23 +62,37 @@ def _publish(files, modes):
         if len(changes) == 2 and original is not None:
             _prepare(backup, original, modes[first])
 
-        for path in changes:
-            try:
+        def restore_first():
+            if original is None:
+                first.unlink()
+            else:
+                os.replace(backup, first)
+
+        try:
+            for path in changes:
                 os.replace(stage / path.name, path)
-            except OSError as error:
-                message = f"Could not replace {path.name}: {error}"
-                if path != first:
-                    try:
-                        if original is None:
-                            first.unlink()
-                        else:
-                            os.replace(backup, first)
-                    except OSError as recovery:
-                        raise OSError(
-                            f"{message}. Could not restore {first.name}: {recovery}. "
-                            "The pair may be inconsistent"
-                        ) from recovery
-                raise OSError(message) from error
+        except KeyboardInterrupt as interrupt:
+            # A rename can succeed before Python observes its return. Only
+            # undo the first when its staged source is gone and the second remains.
+            if len(changes) == 2:
+                second = next(reversed(changes))
+                try:
+                    if not (stage / first.name).exists() and (stage / second.name).exists():
+                        restore_first()
+                except OSError as recovery:
+                    raise interrupt from recovery
+            raise
+        except OSError as error:
+            message = f"Could not replace {path.name}: {error}"
+            if path != first:
+                try:
+                    restore_first()
+                except OSError as recovery:
+                    raise OSError(
+                        f"{message}. Could not restore {first.name}: {recovery}. "
+                        "The pair may be inconsistent"
+                    ) from recovery
+            raise OSError(message) from error
 
 
 def main(argv=None):
