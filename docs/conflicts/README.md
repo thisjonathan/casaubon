@@ -70,6 +70,68 @@ domains. The tests check every proof step against the shared registry and rules.
 The search adds no Agda certificates. [Agda checks emitted contexts](../../agda/README.md),
 and the historical readings remain open to review.
 
+## Which grounds support each side?
+
+Look up the Greek phrase and ask for up to one pair per minimal conflict.
+
+```sh
+python3.12 -B -m casaubon catalog 'ουκ ην'
+python3.12 -B -m casaubon.conflicts 'priorabsence(word)' \
+  --doc 325 --doc Arius --doc 381 --max-checks 8 --max-pairs 1
+```
+
+The [catalog](../../sources/catalog.json) gives “πρὶν γεννηθῆναι οὐκ ἦν”
+and the gloss “Before he was begotten he was not.” The surrounding
+condemnation supplies the sign in the [325 mapping](../../sources/01-nicaea/case.json).
+Reading the excerpt as a mention alone would leave only Arius's support.
+See the passage links and dialogue replay below. The eight checks give one
+pair, with no shared documents, URLs or direct grants.
+
+```python
+from casaubon.conflicts import analyze
+
+r = analyze("priorabsence(word)", docs=["325", "Arius", "381"],
+            max_checks=8, max_pairs=1)
+row, = r["conflicts"]
+pair, = row["pairs"]
+assert pair["query"]["members"] == ["doc:Arius"]
+assert pair["opposite"]["members"] == ["doc:325"]
+assert pair["shared_urls"] == [] and not row["pairs_truncated"]
+```
+
+Each side gives an inclusion-minimal set of whole documents and hypothetical
+trials, plus one `proof` built from that set alone. A signed negative query
+comes first when requested. The original `proofs` still describe the pooled
+conflict and may select different routes. Compare the paired trees at three
+levels, also available with `--json`:
+
+* `shared_urls` intersects exact registry URLs. For instance,
+  [431 and Cyril12](../../sources/04-ephesus/case.json) link to the same
+  page even though their keys and locators differ.
+* `shared_documents` intersects document keys, even when different premises
+  come from the same document.
+* `shared_grants` lists the common direct leaves by key and signed claim,
+  including locator and URL. Repeated leaves count once. Rules and
+  hypothetical assumptions supply no document links. These comparisons
+  concern the displayed proofs only. Catalog excerpt URLs are separate.
+
+Every smaller subset has already been checked. A ground qualifies when it
+derives its sign and every single deletion loses that sign. Any two opposing
+grounds inside a minimal conflict must cover it together, since their union
+already derives both signs. Pairs follow subset order, query side first,
+then opposite side within each query ground.
+
+Use a positive integer for `--max-pairs` in query mode only. Omit it for
+the original output. It works with `--explain-pooling`. The search caches
+one tree per minimal ground per sign without additional graph checks.
+Memory can grow exponentially. Each conflict filters these grounds and
+emits at most the requested number of pairs. `pairs_truncated` flags further
+pairs for that conflict independently of the subset limit. At six checks
+in this example the conflict and its only pair are already known, while
+the full context remains unchecked. Run
+`python3.12 -B -m unittest tests.test_conflict_paths` for independent closure
+checks and synthetic overlap examples.
+
 ## Which whole documents could we drop?
 
 Start with the two Greek occurrences of οὐκ ἦν. Then search for ways to
