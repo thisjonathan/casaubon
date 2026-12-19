@@ -30,6 +30,36 @@ class GregoryStudyTests(unittest.TestCase):
         self.assertTrue(letter.claims.keys().isdisjoint({"!" + MIND, HEALED, "!" + HEALED}))
         self.assertEqual(dialogue.close(local={MAXIM: "trial"}).keys(), {MAXIM})
 
+    def test_direct_denial_and_available_objection(self):
+        guide = self.guide()
+        note = "../laws/Healing.md"
+        self.assertIn(f"]({note})", guide)
+        self.assertTrue((GUIDE.parent / note).is_file())
+        trial = re.search(r"^```\n(Reader \+ .*?)^```$", guide, re.M | re.S)
+        self.assertIsNotNone(trial)
+        session = dialogue.Session()
+        answers, checks = [], []
+        for line in trial[1].splitlines():
+            reply = session.turn(line)
+            if " ? " in line:
+                docs, grants, claim, verdict, _ = session.samples[-1]
+                self.assertEqual(docs, ())
+                answers.append((grants, claim, verdict))
+                if claim == HEALED:
+                    known = dialogue.close(*session.context(("Reader",)))
+                    self.assertFalse(known["!" + HEALED].premises)
+            if " by " in line:
+                checks.append(reply[0])
+        self.assertEqual(checks, ["APPLIES  healing"])
+        direct = (MAXIM, HEALED, "!" + HEALED)
+        both = direct + ("!" + MIND,)
+        self.assertEqual(answers, [
+            (direct, HEALED, "both"), (direct, MIND, "open"),
+            (both, HEALED, "both"), (both, MIND, "opposed"),
+        ])
+        self.assertEqual(session.snapshot().depth, 0)
+        self.assertEqual(tuple(session.context(("Reader",))[1]), (MAXIM, HEALED))
+
     def test_signed_trials(self):
         blocks = re.findall(r"^```text\n(.*?)^```$", self.guide(), re.M | re.S)
         self.assertEqual(len(blocks), 2)

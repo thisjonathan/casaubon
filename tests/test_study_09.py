@@ -26,6 +26,33 @@ class FlorenceStudyTests(unittest.TestCase):
         common = dialogue.close(("381",)).keys() & dialogue.close(("1439",)).keys()
         self.assertEqual(common, {"proceeds(spirit,father)"})
 
+    def test_exclusive_reading_in_381_and_john(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        target = "13-procession.md#withhold-one-premise-at-a-time"
+        self.assertIn(target, re.findall(r"\]\(([^)]+)\)", guide))
+        study = GUIDE.with_name(target.split("#")[0])
+        self.assertTrue(study.is_file(), study)
+        article = study.read_text(encoding="utf-8")
+        headings = re.findall(r"^## (.+)$", article, re.MULTILINE)
+        self.assertIn(target.split("#")[1], [h.lower().replace(" ", "-") for h in headings])
+
+        father, son = "proceeds(spirit,father)", "proceeds(spirit,word)"
+        sole, one = "soleorigin(spirit,father)", "count(principles,one)"
+        john = {p.id: p for p in catalog.load()}["john-spirit"]
+        self.assertEqual(john.document, "John1526")
+        self.assertEqual(set(john.grants), {father})
+        self.assertIn(john.excerpt, article)
+        for key in ("381", john.document):
+            with self.subTest(document=key):
+                self.assertIn(key, guide)
+                self.assertIn(father, DOCS[key].claims)
+                for local, expected in (({}, "open"), ({sole: "trial"}, "opposed")):
+                    known = dialogue.close((key,), local)
+                    self.assertEqual(dialogue.status(known, father), "supported")
+                    self.assertEqual(dialogue.status(known, son), expected)
+                    self.assertEqual(dialogue.status(known, one), "open")
+
     def test_printed_dialogue(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")

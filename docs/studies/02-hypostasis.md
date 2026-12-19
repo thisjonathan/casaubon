@@ -98,6 +98,26 @@ The `+` move reports `OPEN` before recording T’s assumption. It
 gives T the Alexandrian answers on these counts without importing
 `362` or changing the evidence for one essence.
 
+### Reproduction · denying one person
+
+What if T takes *non unus* to deny one person but leaves *tres*
+unclassified? Start a fresh `python3.12 -B dialogue.py` session so
+the earlier assumption of three does not carry over.
+
+```dialogue
+T uses Tert25
+T ? count(hypostases,one)   # OPEN
+T - count(hypostases,one)
+T ? count(hypostases,one)   # OPPOSED
+T ? count(hypostases,two)   # OPEN
+T ? count(hypostases,three) # OPEN
+T ? count(essences,one)     # SUPPORTED
+```
+
+The `-` move checks `!count(hypostases,one)` (`OPEN`) before adding it
+as T’s sole hypothetical commitment. Both trials rule out one person.
+Only the first picks three. In both, `Tert25` still supplies one essence.
+
 ### Reproduction · the two witnesses separately
 
 In another fresh session, hypothetical readers T and A begin with no

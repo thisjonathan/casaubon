@@ -103,7 +103,7 @@ From the repository root, `python3.12 -B -m casaubon catalog --case 05`
 lists the two passages. The following [dialogue](../dialogues/README.md)
 runs in a fresh `python3.12 -B dialogue.py` session without documents,
 commitments or readings. V and C select private fragments. “One nature”
-is a trial question in the [interpreter’s vocabulary](../../casaubon/dialogue.py#L40-L55).
+is a trial question in the [interpreter’s vocabulary](../../casaubon/dialogue.py#L43-L59).
 Comments give expected answers. A `+` line reports the verdict before
 commitment. Each `pop` restores V’s original grants.
 
