@@ -15,6 +15,12 @@ class ReaderComparisonTests(unittest.TestCase):
         page = reader.render()
         control = re.search(r'<select id="grant">(.*?)</select>', page, re.DOTALL)
         self.assertIsNotNone(control, "missing signed grant filter")
+        self.assertIn('const grant = byId("grant")', page)
+        listener = re.search(
+            r'for \(const input of \[([^\]]+)\]\)\s*input\.addEventListener\("input", search\);',
+            page)
+        self.assertIsNotNone(listener, "missing search input listener")
+        self.assertIn("grant", [name.strip() for name in listener[1].split(",")])
         options = re.findall(r'<option value="([^"]*)">([^<]*)</option>', control[1])
         passages = catalog.load()
         grants = sorted({g for p in passages for g in p.grants})
@@ -72,7 +78,18 @@ class ReaderComparisonTests(unittest.TestCase):
         rows = {r["passage"]["id"]: r for r in snapshot(page)}
         guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
         plans = re.findall(r"```json\n(\{.*?\})\n```", guide, re.DOTALL)
-        checks = [step["expect"] for plan in plans for step in json.loads(plan)["steps"]
+        steps = [step for plan in plans for step in json.loads(plan)["steps"]]
+        previews = [step for step in steps if "#comparison code" in step.get("expect", {})
+                    and "#preview" in step["expect"]]
+        self.assertEqual([step.get("focus") for step in previews], ["grant"] * 3 + ["matches"])
+        ids = ("arius-before", "nicaea-before", "cyril-cross", "gregory-passion")
+        for step, pid in zip(previews, ids):
+            passage = rows[pid]["passage"]
+            expected = step["expect"]
+            self.assertEqual(expected["#preview"], [f"Greek · {passage['work']} · {passage['locator']}"])
+            self.assertEqual(expected["article a"], ["#nicaea-son", "#nicaea-latin"])
+            self.assertEqual(expected["#comparison code"], rows["nicaea-son"]["passage"]["grants"])
+        checks = [step["expect"] for step in steps
                   if "#shared code" in step.get("expect", {})]
         self.assertTrue({
             ("#nicaea-son", "#nicaea-latin"),
