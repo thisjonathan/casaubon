@@ -13,6 +13,49 @@ def catalog_output(*args):
 
 
 class PhraseTests(unittest.TestCase):
+    def test_phrase_mapping(self):
+        self.assertIn("--with-mapping", catalog_output("--help"))
+        args = ("--phrase", "ουκ ην")
+        plain = json.loads(catalog_output(*args, "--json"))
+        mapped = json.loads(catalog_output(*args, "--with-mapping", "--json"))
+        text = catalog_output(*args, "--with-mapping")
+        passages = {p.id: p for p in catalog.load()}
+        self.assertEqual([(h["id"], h["start"], h["end"]) for h in mapped["hits"]],
+                         [("arius-before", 51, 57), ("nicaea-before", 16, 22)])
+        expected = [
+            ("Arius", "priorabsence(word)", "Church History I.4, close of letter"),
+            ("325", "!priorabsence(word)", "Closing anathemas §2"),
+        ]
+        for hit, (key, claim, locator) in zip(mapped["hits"], expected):
+            p = passages[hit["id"]]
+            self.assertEqual(hit.pop("mapping"), {
+                "document": key, "locator": p.locator, "url": p.url,
+                "reading": p.reading, "grants": {claim: locator},
+            })
+            for field in (f"[{key}]", p.locator, p.url, p.reading, f"{claim}  ←  {locator}"):
+                self.assertIn(field, text)
+        self.assertEqual(mapped, plain)
+        (latin,) = json.loads(catalog_output(
+            "--phrase", "Deus erat", "--with-mapping", "--json"))["hits"]
+        self.assertEqual(latin["id"], "john-word-la")
+        self.assertIsNone(latin["mapping"]["document"])
+        self.assertEqual(latin["mapping"]["grants"], {})
+
+    def test_mapping_is_phrase_only_and_preserves_selection(self):
+        self.assertIn("--with-mapping", catalog_output("--help"))
+        self.assertEqual(catalog_output("--w", "Deus"), catalog_output("--word", "Deus"))
+        for mode in ((), ("Deus",), ("--word", "Deus"), ("--frequencies",)):
+            error = invoke("-B", "-m", "casaubon", "catalog", *mode, "--with-mapping", ok=False)
+            self.assertIn("--with-mapping requires --phrase", error)
+        args = ("--phrase", "ουκ ην", "--case", "01", "--limit", "1", "--context", "0")
+        result = json.loads(catalog_output(*args, "--with-mapping", "--json"))
+        self.assertTrue(result["truncated"])
+        self.assertEqual(result["hits"][0].pop("mapping")["document"], "Arius")
+        self.assertEqual(result, json.loads(catalog_output(*args, "--json")))
+        (hit,) = json.loads(catalog_output(
+            *args, "--with-mapping", "--grant", "!priorabsence(word)", "--json"))["hits"]
+        self.assertEqual(hit["id"], "nicaea-before")
+
     def test_filter_abbreviations_with_phrase_options_registered(self):
         self.assertTrue(hasattr(catalog, "phrase_windows"))
         for full, value in (("--language", "la"), ("--grant", "!created(word)"), ("--case", "01")):

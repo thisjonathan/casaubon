@@ -180,7 +180,7 @@ def _positions(words, terms, gap, prefix=()):
             yield from _positions(words, terms, remaining, prefix + (i,))
 
 
-def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100):
+def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mapping=False):
     """Find ordered whole words with half-open offsets in original excerpts."""
     for name, value, low, high in (
         ("gap", gap, 0, 8), ("context", context, 0, 50), ("limit", limit, 1, 1000)
@@ -207,23 +207,32 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100):
             for i in positions:
                 a, b = spans[i]
                 tokens.append({"start": a, "end": b, "form": text[a:b]})
-            hits.append({
+            hit = {
                 "id": passage.id, "start": start, "end": end, "form": text[start:end],
                 "tokens": tokens, "context_start": left, "context_end": right,
                 "context": text[left:right],
-            })
+            }
+            if with_mapping:
+                hit["mapping"] = {
+                    "document": passage.document, "locator": passage.locator,
+                    "url": passage.url, "reading": passage.reading,
+                    "grants": {g: DOCS[passage.document].claims[g] for g in passage.grants},
+                }
+            hits.append(hit)
     return {"hits": hits, "truncated": False}
 
 
 def configure(parser):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("query", nargs="?", help="accent-insensitive substring")
-    mode.add_argument("--word", help="find a whole word in excerpts only")
+    mode.add_argument("--word", "--w", help="find a whole word in excerpts only")
     mode.add_argument("--phrase", help="find 1–8 ordered whole words in excerpts")
     mode.add_argument("--frequencies", action="store_true", help="index excerpt words by frequency")
     parser.add_argument("--gap", type=int, help="total skipped words in --phrase (0–8, default 0)")
     parser.add_argument("--context", type=int, help="words per side of --phrase (0–50, default 3)")
     parser.add_argument("--limit", type=int, help="maximum --phrase hits (1–1000, default 100)")
+    parser.add_argument("--with-mapping", action="store_true",
+                        help="show excerpt readings and direct grants for --phrase hits")
     # Keep the formerly unique abbreviations when adding phrase options.
     parser.add_argument("--language", "--l", choices=("grc", "la"))
     parser.add_argument("--document", metavar="KEY")
@@ -250,6 +259,8 @@ def format_passage(p):
 
 
 def show(args):
+    if args.with_mapping and args.phrase is None:
+        raise ValueError("--with-mapping requires --phrase")
     options = {k: v for k, v in vars(args).items()
                if k in ("gap", "context", "limit") and v is not None}
     if options and args.phrase is None:
@@ -265,7 +276,7 @@ def show(args):
         )
     )
     if args.phrase is not None:
-        result = phrase_windows(matches, args.phrase, **options)
+        result = phrase_windows(matches, args.phrase, with_mapping=args.with_mapping, **options)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif not result["hits"]:
@@ -274,6 +285,17 @@ def show(args):
             for hit in result["hits"]:
                 print(f"{hit['id']}[{hit['start']}:{hit['end']}] {hit['form']}")
                 print(f"  {hit['context']}")
+                if args.with_mapping:
+                    mapping = hit["mapping"]
+                    key = mapping["document"]
+                    label = f"[{key}]" if key else "Catalog only · no document"
+                    print(f"  Excerpt mapping · {label} · {mapping['locator']}")
+                    print(f"    Edition · {mapping['url']}")
+                    print(f"    Editorial reading · {mapping['reading']}")
+                    for claim, locator in mapping["grants"].items():
+                        print(f"    Direct grant · {claim}  ←  {locator}")
+                    if not mapping["grants"]:
+                        print("    No linked direct grants")
             if result["truncated"]:
                 print("Results truncated.")
         return
