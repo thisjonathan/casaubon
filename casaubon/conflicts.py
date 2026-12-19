@@ -36,9 +36,16 @@ def _inputs(docs, assumptions, max_checks):
     return books, dict(sorted(trials.items()))
 
 
-def analyze(query, *, docs=(), assumptions=(), max_checks):
-    """One check per subset, including the empty set. Assumptions are (name, literal) pairs."""
+def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False):
+    """One check per subset, including the empty set. Assumptions are (name, literal) pairs.
+
+    With explain_pooling, each conflict lists signed roots in requires_pooling
+    (query first) that no single member derives alone. A whole document or
+    one named hypothetical grant counts as a member, regardless of speaker.
+    This reuses singleton checks and covers only conflicts reached by max_checks.
+    """
     query = typed(query)
+    roots = (query, flip(query))
     books, trials = _inputs(docs, assumptions, max_checks)
     domain = ["doc:" + d for d in books] + ["trial:" + n for n in trials]
     if not domain:
@@ -47,8 +54,9 @@ def analyze(query, *, docs=(), assumptions=(), max_checks):
     report = dict(query=query, documents=books, assumptions=trials, max_checks=max_checks,
                   checked=0, truncated=False, full_status=None, conflicts=conflicts)
 
-    # Monotonicity makes one-element deletions sufficient. Keep only the
-    # preceding layer and the one being filled, even for a partial search.
+    # Monotonicity makes one-element deletions sufficient. Beyond two
+    # adjacent layers, explanations need only the two root tests per member.
+    singletons = {}
     previous = {}
     for size in range(len(domain) + 1):
         current = {}
@@ -69,14 +77,20 @@ def analyze(query, *, docs=(), assumptions=(), max_checks):
             members = frozenset(subset)
             verdict = status(graph, query)
             current[members] = verdict
+            if explain_pooling and size == 1:
+                singletons[subset[0]] = {p for p in roots if p in graph}
             if verdict != "both":
                 continue
             without = {m: previous[members - {m}] for m in subset}
             if "both" in without.values():
                 continue
-            proofs = [_trace(graph, p) for p in (query, flip(query))]
+            proofs = [_trace(graph, p) for p in roots]
             kind = "rule-mediated" if any("rule" in p for p in proofs) else "direct"
-            conflicts.append(dict(members=list(subset), kind=kind, proofs=proofs, without=without))
+            row = dict(members=list(subset), kind=kind, proofs=proofs, without=without)
+            if explain_pooling:
+                row["requires_pooling"] = [p for p in roots
+                                           if not any(p in singletons[m] for m in subset)]
+            conflicts.append(row)
         previous = current
     report["full_status"] = previous[frozenset(domain)]
     return report
@@ -181,6 +195,8 @@ def _display(report):
             print("No conflict for this query in the selected domain.")
     for row in report["conflicts"]:
         print(f"BOTH ({row['kind']})", ", ".join(row["members"]))
+        if "requires_pooling" in row:
+            print("  Requires pooling:", ", ".join(row["requires_pooling"]) or "none")
         for tree in row["proofs"]:
             _show(tree)
         for member, verdict in row["without"].items():
@@ -195,13 +211,21 @@ def _assumption(text):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="python3 -m casaubon.conflicts", description=__doc__,
-                                     allow_abbrev=False)
+    parser = argparse.ArgumentParser(
+        prog="python3 -m casaubon.conflicts", description=__doc__, allow_abbrev=False,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=r"""Example (only the positive title requires pooling):
+  python3.12 -B -m casaubon.conflicts 'theotokos(mary)' \
+    --assume 'Birth=born(word,mary,human)' --assume 'God=god(word)' \
+    --assume 'Deny=!theotokos(mary)' --max-checks 8 --explain-pooling""")
     parser.add_argument("query", nargs="?", help="signed typed formula (omit for --repairs)")
     parser.add_argument("--repairs", action="store_true",
                         help="drop documents to clear all clashes, keeping assumptions fixed")
     parser.add_argument("--explain", action="store_true",
                         help="with --repairs, show clashes on restoring each drop individually")
+    parser.add_argument("--explain-pooling", action="store_true",
+                        help="show signs no single document or hypothetical grant in each "
+                             "conflict derives alone, reusing checks within the subset limit")
     parser.add_argument("--protect", action="append", default=[], metavar="KEY",
                         help="keep a selected document in every repair (repeatable)")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
@@ -213,6 +237,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.repairs:
+            if args.explain_pooling:
+                parser.error("--explain-pooling requires a query without --repairs.")
             if args.query is not None:
                 parser.error("--repairs checks all clashes. Omit the query.")
             report = repairs(docs=args.doc, protected=args.protect, assumptions=args.assume,
@@ -223,7 +249,7 @@ def main(argv=None):
             if args.query is None or args.protect:
                 parser.error("Give a query or use --repairs. --protect requires --repairs.")
             report = analyze(args.query, docs=args.doc, assumptions=args.assume,
-                             max_checks=args.max_checks)
+                             max_checks=args.max_checks, explain_pooling=args.explain_pooling)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
