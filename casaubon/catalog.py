@@ -98,13 +98,37 @@ def fold(text):
     return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
 
 
-def search(passages, query="", *, language=None, document=None, case=None, grant=None):
+def _keys(text, caseless):
+    key = fold(text)
+    if not caseless:
+        return (key,)
+    # Casefold U+0345 to a written iota before fold removes combining marks.
+    return key, fold(unicodedata.normalize("NFD", text).casefold())
+
+
+def _matches(left, right):
+    return left[0] == right[0] or (len(left) == 2 and left[1] == right[1])
+
+
+def search(passages, query="", *, language=None, document=None, case=None, grant=None,
+           caseless=False):
+    """Search substrings in excerpts and metadata, keeping each passage once.
+
+    >>> from casaubon import catalog
+    >>> [p.id for p in catalog.search(catalog.load(), "τῷ".upper(), caseless=True)]
+    ['nicaea-son']
+
+    caseless=True also compares NFD text casefolded before accent removal.
+    Thus τῷ matches both τω (default) and τωι (expanded subscript). A written
+    iota can coincide with an expansion. The relation is nontransitive:
+    searching for τωι misses plain τω, including substrings such as τω in τως.
+    """
     folder = get_case(case).name if case is not None else None
     if document is not None and document not in DOCS:
         raise ValueError(f"unknown document {document!r}")
     if grant is not None:
         require_canonical(grant)
-    needle = fold(query.strip())
+    needles = _keys(query.strip(), caseless)
     for p in passages:
         if language is not None and p.language != language:
             continue
@@ -114,9 +138,10 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
             continue
         if grant is not None and grant not in p.grants:
             continue
-        if not needle or any(
-            needle in fold(s)
+        if not needles[0] or any(
+            needle in key
             for s in (p.id, p.work, p.edition, p.locator, p.excerpt, p.gloss, p.reading)
+            for needle, key in zip(needles, _keys(s, caseless))
         ):
             yield p
 
@@ -135,22 +160,31 @@ def _word_spans(text):
         yield start, len(text)
 
 
-def concordance(passages, word=None):
-    """Group excerpt occurrences by folded spelling, in passage and offset order."""
+def concordance(passages, word=None, *, caseless=False):
+    """Group excerpt occurrences by default key, in passage and offset order.
+
+    >>> from casaubon import catalog
+    >>> catalog.concordance(catalog.load(), "τῷ".upper(), caseless=True)[0]["word"]
+    'τω'
+
+    caseless=True adds the casefold-before-accent-removal match from search.
+    Written and expanded iotas can coincide. Distinct default keys retain
+    separate rows even for a single query. Frequencies are unchanged.
+    """
     needle = None
     if word is not None:
         word = word.strip()
         if list(_word_spans(word)) != [(0, len(word))]:
             raise ValueError("--word expects a single word without punctuation")
-        needle = fold(word)
+        needle = _keys(word, caseless)
 
     groups = {}
     for passage in passages:
         for start, end in _word_spans(passage.excerpt):
             form = passage.excerpt[start:end]
-            key = fold(form)
-            if needle is None or key == needle:
-                groups.setdefault(key, []).append(
+            keys = _keys(form, caseless and needle is not None)
+            if needle is None or _matches(keys, needle):
+                groups.setdefault(keys[0], []).append(
                     {"id": passage.id, "start": start, "end": end, "form": form}
                 )
     return [
@@ -175,19 +209,29 @@ def _positions(words, terms, gap, prefix=()):
     if prefix:
         stop = min(stop, start + gap + 1)
     for i in range(start, stop):
-        if words[i] == terms[len(prefix)]:
+        if _matches(words[i], terms[len(prefix)]):
             remaining = gap - (i - start) if prefix else gap
             yield from _positions(words, terms, remaining, prefix + (i,))
 
 
-def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mapping=False):
-    """Find ordered whole words with half-open offsets in original excerpts."""
+def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mapping=False,
+                   caseless=False):
+    """Find ordered whole words with half-open offsets in original excerpts.
+
+    >>> from casaubon import catalog
+    >>> catalog.phrase_windows(catalog.load(), "τῷ".upper(), caseless=True)["hits"][0]["form"]
+    'τῷ'
+
+    caseless=True also tries casefolding before accent removal per token.
+    Written and expanded iotas can coincide. Each matching position counts
+    once regardless of how many keys match. Token boundaries stay fixed.
+    """
     for name, value, low, high in (
         ("gap", gap, 0, 8), ("context", context, 0, 50), ("limit", limit, 1, 1000)
     ):
         if type(value) is not int or not low <= value <= high:
             raise ValueError(f"--{name} expects an integer from {low} to {high}")
-    terms = [fold(phrase[a:b]) for a, b in _phrase_spans(phrase)]
+    terms = [_keys(phrase[a:b], caseless) for a, b in _phrase_spans(phrase)]
     if not 1 <= len(terms) <= 8:
         raise ValueError("--phrase expects 1 to 8 words")
 
@@ -195,7 +239,7 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
     for passage in passages:
         text = passage.excerpt
         spans = list(_phrase_spans(text))
-        words = [fold(text[a:b]) for a, b in spans]
+        words = [_keys(text[a:b], caseless) for a, b in spans]
         for positions in _positions(words, terms, gap):
             if len(hits) == limit:
                 return {"hits": hits, "truncated": True}
