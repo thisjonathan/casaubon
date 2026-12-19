@@ -1,9 +1,10 @@
 """Write an offline comparison of individual document fragments."""
 import argparse
 import json
+from dataclasses import asdict
 from pathlib import Path
 
-from . import dialogue
+from . import catalog, dialogue
 from .corpus import PREDS, RULES, SORTS
 from .registry import DOCS
 
@@ -59,7 +60,14 @@ def build_data():
         statuses = {q["formula"]: dialogue.status(known, q["formula"]).upper()
                     for q in choices if "formula" in q}
         documents[key] = dict(title=doc.title, url=doc.url, mapping=f"sources/{doc.case}/case.json",
-                              grants=doc.claims, proofs=proofs, statuses=statuses)
+                              grants=doc.claims, proofs=proofs, statuses=statuses, passages={})
+    # Catalog links illustrate grants and never enter the closure.
+    for passage in catalog.load():
+        if passage.document is None:
+            continue
+        index = documents[passage.document]["passages"]
+        for grant in passage.grants:
+            index.setdefault(grant, []).append(asdict(passage))
     # Keep every candidate last step for absent signs, including alternative rules.
     rules = {}
     for name, rule in RULES.items():
@@ -103,6 +111,8 @@ code { font-size:.96rem; margin:.35rem 0 }
 strong { display:inline-block; color:#125648; letter-spacing:.04em; margin-bottom:.4rem }
 .error { color:#942f10 }
 .branch { margin:.65rem 0 .65rem .25rem; border-left:2px solid #91ada8; padding-left:.65rem }
+.passage { margin-top:.7rem; padding:.75rem; background:#f6f3ed; border-radius:.3rem }
+.passage blockquote { margin:.6rem 0; font:1.16rem/1.5 Georgia,serif }
 small,footer { color:#485661; font-size:.92rem }
 @media(max-width:46rem) { main { grid-template-columns:minmax(0,1fr) } }
 </style>
@@ -143,6 +153,24 @@ function disclosure(parent, title) {
   add(box, "summary", title);
   return box;
 }
+function transcriptions(parent, rows) {
+  if (!rows) {
+    add(parent, "small", "No catalog transcription linked to this grant. The grant still applies.");
+    return;
+  }
+  const box = disclosure(parent, "Transcriptions (" + rows.length + ")");
+  for (const row of rows) {
+    const item = add(box, "div");
+    item.className = "passage";
+    const language = row.language === "grc" ? "Greek" : "Latin";
+    add(item, "b", language + " · " + row.id);
+    add(item, "div", row.work + " · " + row.locator);
+    add(item, "blockquote", row.excerpt).lang = row.language;
+    add(item, "p", "Local gloss · " + row.gloss);
+    add(item, "p", "Local reading · " + row.reading);
+    add(item, "small", "Edition · " + row.edition + " · " + row.url);
+  }
+}
 // Proof edges are the interpreter's selected premises. For an absent sign
 // follow each candidate rule in the acyclic ground graph instead.
 function trace(parent, doc, literal) {
@@ -152,6 +180,7 @@ function trace(parent, doc, literal) {
   add(branch, "code", literal);
   if (proof) {
     add(branch, "div", proof.kind + " · " + proof.origin);
+    if (proof.kind === "Direct grant") transcriptions(branch, doc.passages[literal]);
     for (const p of proof.premises) trace(branch, doc, p);
     return;
   }
