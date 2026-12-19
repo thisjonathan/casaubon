@@ -1,17 +1,10 @@
 # Counterpositions · Who grants the disputed claim?
 
-Search for **οὐκ ἦν** from the repository root.
-
-```sh
-python3.12 -B -m casaubon catalog 'ουκ ην'
-python3.12 -B -m casaubon run 11
-```
-
-The search finds the words in two passages. One writer affirms a claim
-that the other text quotes to condemn. The [case 11 exercise](../../sources/11-counterpositions/README.md)
-lets you test the clash even without loading that writer’s letter.
-Its [mapping](../../sources/11-counterpositions/case.json) defines no new
-documents. Look up the borrowed fragments by key in their home cases.
+Whose objection produces the first clash in [case 11](../../sources/11-counterpositions/README.md)?
+Prior affirms what Nicaea quotes to condemn. Arius’s letter could supply
+the same affirmation, but the dialogue never loads it. The distinction
+matters especially for Split. This speaker commits to two subjects
+where the mapped reply of Nestorius leaves the question open.
 
 ## Read the quotation in its frame
 
@@ -43,22 +36,29 @@ make no such inference.
   πρὶν γεννηθῆναι οὐκ ἦν  
   Gloss — Before he was begotten he was not.
 
-Read in isolation, the words could be mistaken for the speaker’s own
-assertion. The [case notes](../../sources/01-nicaea/README.md#L5-L17)
-supply the omitted frame of condemnation. That is why `325` grants
-`!priorabsence(word)` directly. The negative wording **inside** the
-quotation already belongs to the meaning of `priorabsence(word)`.
+In isolation the clause looks like an assertion. The [case notes](../../sources/01-nicaea/README.md#L5-L17)
+supply the missing frame of condemnation. The negative οὐκ ἦν belongs
+to the proposition `priorabsence(word)`. The direct grant in `325`,
+`!priorabsence(word)`, records the council’s judgment on that proposition.
+Reading the quotation as endorsement instead would put both witnesses
+on the same side and erase the clash.
+
+The minimal conflict pairs that denial with Prior’s affirmation of
+`priorabsence(word)`. Either alone gives just one sign. Removing Prior’s
+second claim, `beforeages(word)`, leaves the clash intact. Keeping only
+that second claim gives a control. The pool supports priority before
+the ages on Prior’s word alone and still opposes prior absence.
 
 ## Index by signed objection
 
-Each row identifies a hypothetical commitment in the
-[original dialogue](../../sources/11-counterpositions/dialogue.txt).
-Only Prior draws on a mapped rival letter. Even Prior supplies just two
-local claims, omitting `begotten(word,father)` from `Arius`. The other
-names label tests. They give no warrant for attributing the thesis to a
-person or community. Each linked key supplies the indicated direct grant.
-The last column gives the actual pooled question that returns **BOTH**,
-once per listed document.
+The [original dialogue](../../sources/11-counterpositions/dialogue.txt)
+borrows its documents from other cases. Its [mapping](../../sources/11-counterpositions/case.json)
+defines none. All ten objectors are hypothetical. Only Prior draws
+directly on a mapped rival letter, taking two claims and omitting
+`begotten(word,father)` from `Arius`. The other names identify controversies.
+They give no warrant for assigning a trial claim to a person or community.
+Each document contributes the indicated grant. Pooled separately with
+the objector, each yields **BOTH** on the question in the last column.
 
 | Trial claim | Voice | Document, locator and direct grant | Pooled question |
 | --- | --- | --- | --- |
@@ -73,16 +73,14 @@ once per listed document.
 | `!depictable(word,human)` | Iconoclast | [787](../../sources/08-images/case.json#L13-L15) Images, anathema 1 · `depictable(word,human)` | `depictable(word,human)` |
 | `permitted(latria,icon)` | Adorer | [787](../../sources/08-images/case.json#L8-L12) Definition, honour of a Christ icon · `!permitted(latria,icon)` | `permitted(latria,icon)` |
 
-**Read across the counts.** For Split, `subjectsOneExcludesTwo` derives
+**Which side supplies the denial?** For Split, `subjectsOneExcludesTwo` derives
 `!count(subjects,two)` from the document’s one subject. For the last two
 counts the direction reverses. The objector’s one yields the denial of
 two by `naturalwillsOneExcludesTwo` or `operationsOneExcludesTwo`.
 Each rule stays on one axis. In [lines 38–43](../../sources/11-counterpositions/dialogue.txt#L38-L43)
-the other count of two stays `SUPPORTED` in each pool. For a reduced legal
-replay keep only lines 9, 38, 40 and 41 in order in a fresh session.
-Expect `OPEN` before commitment, then `BOTH` and `SUPPORTED`.
+the other count of two stays `SUPPORTED` in each pool.
 
-**Read across the exclusions.** [chalcedon-natures](../../sources/catalog.json#L156-L174)
+**How far does a phrase reach?** [chalcedon-natures](../../sources/catalog.json#L156-L174)
 · [Early Church Texts · Greek text](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)
 · Final confession, four adverbs
 
@@ -114,10 +112,52 @@ Recorded source pages for the index · [325](https://www.papalencyclicals.net/co
 
 ## Can a reader supply the missing objection?
 
-Run `python3.12 -B dialogue.py` at the root. Paste the block into a fresh
-[session](../dialogues/README.md) with no documents, commitments or
-readings. Each `uses` selects a fragment for that reader alone. Comments
-give expected replies. The answer on `+` precedes the commitment.
+The [Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L35)
+under `Nestorius` grants `christotokos(mary)`. On the [local reading](../../sources/04-ephesus/README.md#L3-L10),
+a preference for *Christotokos* supplies no count of subjects. A reader
+might take the choice of title to distinguish two subjects, one born
+of Mary and another divine. On that reading the reply itself would
+clash with Cyril’s one Son. The hypothetical trial below assigns the
+conclusion directly to Reader. Reporting two subjects with `~` adds
+no premise. Only endorsement with `+` changes the pool from `OPPOSED`
+to `BOTH`. After `pop` the reply remains and the clash disappears.
+
+The [Ephesus dialogue](04-ephesus.md#try-the-readings-side-by-side)
+tests a different addition to the same reply. In that hypothetical
+trial the Word’s human birth combines with `god(word)` to yield
+*Theotokos* by the rule `title`. Substituting `Reader + born(word,mary,human)`
+for the commitment below leaves two subjects `OPEN` for Reader and
+`OPPOSED` in the pool with Cyril. Even with both titles available,
+Reader has no count. Here and throughout, `OPEN` means neither sign
+follows from the selected grants and rules in this fragment.
+
+### Reproduction
+
+From the repository root the search for **οὐκ ἦν** finds the two
+passages above. The next commands replay the original dialogue and
+compare the two documents’ independent closures.
+
+```sh
+python3.12 -B -m casaubon catalog 'ουκ ην'
+python3.12 -B -m casaubon run 11
+python3.12 -B dialogue.py --common 325 Arius
+```
+
+Each replay starts in a fresh [session](../dialogues/README.md) with
+no documents, commitments or readings. Each `uses` selects a fragment
+for that speaker alone. The answer on `+` precedes the commitment.
+
+* Lines 4, 13 and 15 of the original give `Nicaea uses 325`,
+  `Prior + priorabsence(word)` and `Nicaea&Prior ? priorabsence(word)`.
+  The replies are `OPEN` before commitment and `BOTH` on pooling.
+* Lines 4, 14, 15 and 16 retain only Prior’s `beforeages(word)`.
+  After `OPEN`, the pool gives `OPPOSED` for prior absence and
+  `SUPPORTED` for priority before the ages.
+* Lines 9, 38, 40 and 41 give `OPEN`, then `BOTH` for two natural
+  wills and `SUPPORTED` for two operations.
+
+For the comparison below, run `python3.12 -B dialogue.py` and paste
+the block. Comments give expected replies for the printed moves.
 
 ```text
 Council uses 325
@@ -148,21 +188,9 @@ Cyril&Reader ? count(subjects,two)        # OPPOSED
 **Who supplied the sign?** The first pool reproduces the two verdicts
 of [lines 15–16](../../sources/11-counterpositions/dialogue.txt#L12-L16).
 Here the positive proofs come from `Arius`. There they come from Prior.
-`&` pools premises for one question. Intersecting separate closures with
-`python3.12 -B dialogue.py --common 325 Arius` retains only
-`begotten(word,father)`. The pooled support for priority therefore does
-not establish agreement.
-
-**What did the title commit the reader to?** Under `Nestorius`,
-[Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L35)
-grants `christotokos(mary)`. The [local reading](../../sources/04-ephesus/README.md#L3-L10)
-leaves the number of subjects undecided. Reporting two with `~`
-adds nothing. A rival reading that takes the title to imply two subjects
-needs an extra step. Inside `push` we grant that hypothetical conclusion
-directly to Reader. Only then does the pool contain both signs.
-`pop` removes the trial commitment and retains the reply. Reader returns
-to `OPEN` and the pool to `OPPOSED`. Every `OPEN` here means neither
-sign follows from the selected grants and rules in this fragment.
+`&` pools premises for one question. The independent comparison
+above retains only `begotten(word,father)`. Pooled support for priority
+therefore gives no evidence of agreement on that point.
 
 ## What is checked?
 

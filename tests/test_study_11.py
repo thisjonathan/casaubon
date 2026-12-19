@@ -42,6 +42,18 @@ class CounterpositionStudyTests(unittest.TestCase):
             self.assertIn(DOCS[doc].claims[grant], row)
 
         lines = ORIGINAL.read_text(encoding="utf-8").splitlines()
+        prior, ages = "priorabsence(word)", "beforeages(word)"
+        for numbers, claim, expected in [
+            ((4, 13, 15), prior, [(prior, "both")]),
+            ((4, 14, 15, 16), ages, [(prior, "opposed"), (ages, "supported")]),
+        ]:
+            with self.subTest(lines=numbers):
+                trial = dialogue.run([lines[n - 1] for n in numbers], quiet=True)
+                self.assertEqual(trial.samples[0][:4], ((), (), claim, "open"))
+                self.assertEqual([row[:4] for row in trial.samples[1:]], [
+                    (("325",), (claim,), query, status) for query, status in expected
+                ])
+
         reduced = dialogue.run([lines[n - 1] for n in (9, 38, 40, 41)], quiet=True)
         self.assertEqual([s[2:4] for s in reduced.samples], [
             ("count(naturalwills,one)", "open"),
@@ -92,3 +104,34 @@ class CounterpositionStudyTests(unittest.TestCase):
             (reply_docs, (), two, "open"),
             (pool, (), two, "opposed"),
         ])
+
+    def test_ephesus_birth_trial_leaves_subject_count_open(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        link = "04-ephesus.md#try-the-readings-side-by-side"
+        self.assertIn(f"]({link})", guide)
+        target, anchor = link.split("#")
+        study = GUIDE.parent / target
+        self.assertTrue(study.is_file(), study)
+        sections = re.split(r"^## ", study.read_text(encoding="utf-8"), flags=re.M)
+        matches = [s for s in sections
+                   if s.partition("\n")[0].lower().replace(" ", "-") == anchor]
+        self.assertEqual(len(matches), 1)
+        block = re.search(r"^```text\n(.*?)^```$", matches[0], re.M | re.S)
+        self.assertIsNotNone(block)
+        session = dialogue.run(block[1].splitlines(), quiet=True)
+        birth = "born(word,mary,human)"
+        titles = [(local, status) for docs, local, query, status, _ in session.samples
+                  if docs == ("Nestorius",) and query == "theotokos(mary)"]
+        self.assertEqual(titles, [((), "open"), ((birth,), "supported"), ((), "open")])
+
+        two = "count(subjects,two)"
+        trial = re.search(r"^```text\n(.*?)^```$", guide, re.M | re.S)
+        self.assertIsNotNone(trial)
+        self.assertIn(f"`Reader + {birth}`", guide)
+        variant = trial[1].replace(f"Reader + {two}", f"Reader + {birth}")
+        replay = dialogue.run(variant.splitlines(), quiet=True)
+        counts = [(docs, status) for docs, local, query, status, _ in replay.samples
+                  if local == (birth,) and query == two]
+        self.assertEqual(counts, [(("Nestorius",), "open"),
+                                  (("431", "Nestorius"), "opposed")])
