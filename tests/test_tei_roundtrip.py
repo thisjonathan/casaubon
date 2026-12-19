@@ -32,6 +32,26 @@ class RoundTripTests(unittest.TestCase):
             ET.indent(tree, space="    ")
             self.assertEqual(tei.parse(ET.tostring(tree, encoding="utf-8")), rows)
 
+    def test_render_rejects_duplicate_passage_ids(self):
+        greek = self.by_id["nicaea-son"]
+        latin = self.by_id["nicaea-latin"]
+        for rows in ((greek, greek), (greek, latin, replace(greek, gloss="Edited"))):
+            with self.subTest(rows=len(rows)):
+                with self.assertRaisesRegex(ValueError, "duplicate.*nicaea-son"):
+                    tei.render(iter(rows))
+
+    def test_render_shared_document_in_input_order(self):
+        greek = self.by_id["nicaea-son"]
+        latin = self.by_id["nicaea-latin"]
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        for rows in ((greek, latin), (latin, greek)):
+            with self.subTest(first=rows[0].id):
+                data = tei.render(iter(rows))
+                self.assertEqual(tei.parse(data), rows)
+                root = ET.fromstring(data)
+                entries = root.findall("text/back/div/listBibl/bibl", ns)
+                self.assertEqual([entry.get("n") for entry in entries], ["325"])
+
     def test_documented_unlinked_passage(self):
         guide = ROOT / "docs" / "tei" / "README.md"
         self.assertTrue(guide.is_file())

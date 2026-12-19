@@ -49,8 +49,13 @@ rows = tei.parse(Path("catalog.xml").read_bytes())
 assert rows == catalog.load()
 pair = tuple(catalog.search(rows, document="325", grant="!created(word)"))
 assert [p.id for p in pair] == ["nicaea-son", "nicaea-latin"]
-assert tei.parse(tei.render(pair)) == pair
+assert tei.parse(tei.render(iter(pair))) == pair
 ```
+
+`tei.render` preserves input order and requires unique passage IDs within
+each selection. Repeating an ID raises `ValueError` naming that ID before
+any XML is returned. The two passages above have distinct IDs and share
+one bibliography entry for document `325`.
 
 The reader accepts this project's UTF-8 XML 1.0 profile with zero or one
 leading byte order mark (BOM). A second BOM is rejected before checking

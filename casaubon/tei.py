@@ -52,7 +52,7 @@ def _passage(body, passage, document):
 
 
 def render(passages):
-    """Serialize validated catalog passages in input order to XML bytes."""
+    """Serialize validated catalog passages in input order, rejecting duplicate IDs."""
     from .registry import DOCS
 
     root = ET.Element("TEI", {"xmlns": _TEI, "xml:lang": "en"})
@@ -60,7 +60,11 @@ def render(passages):
     text = ET.SubElement(root, "text")
     body = ET.SubElement(text, "body")
     documents = {}
+    passage_ids = set()
     for passage in passages:
+        if passage.id in passage_ids:
+            raise ValueError(f"TEI — duplicate xml:id {passage.id!r}")
+        passage_ids.add(passage.id)
         document = None
         if passage.document is not None:
             document = DOCS[passage.document]
