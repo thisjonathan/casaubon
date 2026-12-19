@@ -1,0 +1,42 @@
+"""Check discovery independently of the CLI's imports."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CommandInventoryTests(unittest.TestCase):
+    def test_offline_inventory_matches_describe(self):
+        self.assertTrue((ROOT / "casaubon/commands.py").is_file())
+        probe = """
+import json, os, sys
+
+def audit(event, args):
+    if event == "open" and args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC):
+        raise AssertionError(args)
+    if event in {"os.mkdir", "os.remove", "os.rename", "os.rmdir"}:
+        raise AssertionError((event, args))
+
+sys.addaudithook(audit)
+from casaubon import commands
+assert callable(getattr(commands, "command_inventory", None))
+rows = commands.command_inventory()
+print(json.dumps([rows, sorted(m for m in sys.modules if m.startswith("casaubon."))]))
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", probe], cwd=ROOT,
+                                capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows, loaded = json.loads(result.stdout)
+        self.assertEqual(loaded, ["casaubon.commands"])
+        output = subprocess.check_output(
+            [sys.executable, "-B", "-m", "casaubon", "describe", "--json"], cwd=ROOT)
+        self.assertEqual(rows, json.loads(output)["commands"])
+
+        compatibility = """
+from casaubon import __main__, commands
+assert __main__.command_inventory is commands.command_inventory
+"""
+        subprocess.run([sys.executable, "-B", "-c", compatibility], cwd=ROOT, check=True)
