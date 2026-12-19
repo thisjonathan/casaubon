@@ -3,6 +3,7 @@
 from codecs import BOM_UTF8
 from dataclasses import replace
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -30,6 +31,34 @@ class RoundTripTests(unittest.TestCase):
             tree = ET.fromstring(tei.render(rows))
             ET.indent(tree, space="    ")
             self.assertEqual(tei.parse(ET.tostring(tree, encoding="utf-8")), rows)
+
+    def test_documented_unlinked_passage(self):
+        guide = ROOT / "docs" / "tei" / "README.md"
+        self.assertTrue(guide.is_file())
+        examples = re.findall(r"Catalog-only entries such as\s+`([^`]+)`",
+                              guide.read_text(encoding="utf-8"))
+        self.assertEqual(examples, ["john-word-la"])
+        self.assertIn(examples[0], self.by_id)
+        passage = self.by_id[examples[0]]
+        self.assertIsNone(passage.document)
+        self.assertEqual(passage.grants, ())
+
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        data = tei.render((passage,))
+        self.assertEqual(tei.parse(data), (passage,))
+        root = ET.fromstring(data)
+        self.assertIsNone(root.find(".//*[@corresp]"))
+        self.assertIsNone(root.find(".//note[@type='grant']", ns))
+        self.assertIsNone(root.find("text/back", ns))
+
+        linked = self.by_id["tertullian-unity"]
+        self.assertEqual(linked.document, "Tert25")
+        self.assertEqual(linked.grants, ("count(essences,one)",))
+        root = ET.fromstring(tei.render((linked,)))
+        self.assertIsNotNone(root.find("text/body/div[@corresp='#doc.Tert25']", ns))
+        self.assertEqual(root.findtext(".//note[@type='grant']/code", namespaces=ns),
+                         "count(essences,one)")
+        self.assertIsNotNone(root.find("text/back/div/listBibl/bibl[@n='Tert25']", ns))
 
     def test_reject_inconsistent_profile(self):
         xml = tei.render((self.by_id["nicaea-son"], self.by_id["nicaea-latin"])).decode()

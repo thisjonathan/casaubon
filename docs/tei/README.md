@@ -112,9 +112,16 @@ Resolve `#doc.KEY` against `text/back/div/listBibl/bibl`. Each referenced
 document appears once in first-use order, with the original key in `n`,
 registry title in `title`, registry URL in `ptr/@target` and repository path
 in `note[@type='mapping']`. The dots keep generated IDs distinct from catalog
-IDs and the prefix accommodates numeric keys. Catalog-only entries such as
-`tertullian-unity` retain their own citations and editorial notes but have
-no `corresp` or grant notes. An entirely unlinked selection has no back matter.
+IDs and the prefix accommodates numeric keys.
+
+Catalog-only entries such as `john-word-la` (John 1:1) retain their citations,
+glosses and readings but have no `corresp` or grant notes. An entirely
+unlinked selection has no back matter.
+
+`tertullian-unity` points to `#doc.Tert25`. The [case 02 mapping](../../sources/02-hypostasis/case.json)
+reads *ad substantiae unitatem* as one essence and supplies the direct grant
+`count(essences,one)`. Exporting this passage alone includes a bibliography
+entry for `Tert25` in the back matter.
 
 For example, `nicaea-son` and `nicaea-latin` cite different editions in
 different languages. Both point to `#doc.325` and carry `!created(word)` at

@@ -18,8 +18,11 @@ to replace an existing file.
 Search for `ομοουσιον` or `ὁμοούσιον`. Both find `nicaea-son`. Lookup ignores
 case, accents and final sigma. The display retains the transcription. Search
 covers IDs, works, editions, passage locators, transcriptions, glosses and
-readings. Language and document filters combine with the search. Choose
-**Unlinked** for Tertullian and Vincent.
+readings. Language and document filters combine with the search. Clear the
+search and choose **Latin** and **Unlinked** to find
+`john-word-la` (John 1:1, final clause) and
+`john-flesh-la` (John 1:14, opening clause). For Tertullian or Vincent,
+choose **Tert25** or **Vincent14** instead.
 
 Tab to the result list, choose an ID and check the work and locator below it.
 Activate **Open A** or **Open B** to replace that side. The page moves focus
@@ -124,30 +127,41 @@ grants, single-passage link, return to search and reset.
 
 ```json
 {"width":320,"height":850,"steps":[
-  {"keys":[],"contains":["19 passages"],"screenshot":true},
+  {"keys":[],"expect":{"#count":["24 passages"]},"screenshot":true},
   {"keys":["Tab","Tab","g","Tab","3"],"focus":"document","contains":["2 passages"],"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"plain","contains":["1 passage"]},
   {"keys":["Tab","Enter"],"focus":"accented","contains":["1 passage"],"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-son"],"#A code":["!created(word)","sameessence(word,father)"]},"screenshot":true},
   {"keys":["Tab","Enter"],"focus":"A","contains":["No passage selected"]},
-  {"keys":["End"],"wait_ms":450,"screenshot":true},
-  {"keys":["Tab","Tab","Enter"],"focus":"query"},
-  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","contains":["19 passages"],"screenshot":true}
+  {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
+  {"keys":["Enter"],"focus":"query"},
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true}
 ]}
 ```
 
-At 1280 CSS pixels, check the empty search, reset and the two unlinked
-Latin results. Open Vincent alongside the Greek clause. Follow Vincent's
-link and check that A now contains Vincent alone.
+At 1280 CSS pixels, search for `zzz` and reset. From the search box,
+Tab to **Language** and type `l`, then Tab to **Document** and type `u`.
+Check the John 1:1 preview. Tab four times to the results and type `john-f`
+without pausing for John 1:14. Tab twice and press Enter to open it in B. Check the locator
+and **Catalog only** message, then Tab and press Enter to follow its link
+into A alone. Tab three times to **Add or edit A**, press Enter and save
+the blank note with Tab and Enter.
 
 ```json
 {"width":1280,"height":1000,"steps":[
-  {"keys":[],"expect":{"article a":["#nicaea-son","#nicaea-latin"]},"screenshot":true},
+  {"keys":[],"expect":{"#count":["24 passages"],"article a":["#nicaea-son","#nicaea-latin"]},"screenshot":true},
   {"keys":["Tab","z","z","z"],"focus":"query","contains":["No matches"],"screenshot":true},
-  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","contains":["19 passages"]},
-  {"keys":["Tab","l","Tab","u"],"focus":"document","contains":["2 passages"]},
-  {"keys":["Tab","Tab","Tab","Tab","v"],"focus":"matches","contains":["Vincent of Lérins"],"screenshot":true},
-  {"keys":["Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#nicaea-son","#vincent-union"]},"contains":["Catalog only"],"screenshot":true},
-  {"keys":["Tab","Enter"],"focus":"A","expect":{"article a":["#vincent-union"]},"contains":["No passage selected"],"screenshot":true}
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]}},
+  {"keys":["Tab","l","Tab","u"],"focus":"document","expect":{"#count":["2 passages"],"#preview":["Latin · Gospel according to John · John 1:1, final clause"]}},
+  {"keys":["Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
+  {"keys":["Tab","Tab","Enter"],"focus":"B","expect":{"#A a":["#nicaea-son"],"#B a":["#john-flesh-la"],"#B aside div:nth-of-type(2)":["John 1:14, opening clause"],"#B aside div:last-child":["Catalog only · no document or direct grants"]},"screenshot":true},
+  {"keys":["Tab","Enter"],"focus":"A","expect":{"article a":["#john-flesh-la"],"#B h2":["B · No passage selected"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"note","contains":["Personal note for john-flesh-la"]},
+  {"keys":["Tab","Enter"],"focus":"listStatus","expect":{"#entries b":["john-flesh-la"],"#listStatus":["Saved john-flesh-la. Saved passages: 1"]},"screenshot":true}
 ]}
 ```
+
+To check portability, Tab five times from the saved status to **Export JSON** and
+press Enter. Open a fresh desk, choose the downloaded file and activate
+**Import and replace list**. Expect one entry, `john-flesh-la`. Use
+**Open in A** to confirm John 1:14, opening clause, with no direct grants.

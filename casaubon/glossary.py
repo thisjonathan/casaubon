@@ -57,6 +57,8 @@ def _head(p):
 
 def _fact(key, p, proof, anchors, excerpts):
     doc = DOCS[key]
+    head = _head(p)
+    predicate = _link("pred-" + head, "Predicate " + head)
     if p in doc.claims:
         kind = "Direct"
         source = escape(doc.claims[p])
@@ -70,7 +72,7 @@ def _fact(key, p, proof, anchors, excerpts):
             source += " from " + " and ".join(
                 _claim(q.claim, anchors[key, q.claim]) for q in proof.premises)
     return (f'<li id="{anchors[key, p]}" tabindex="-1"><strong>{kind}</strong> · {escape(key)} · '
-            f'{_claim(p)} · {escape(doc.case)} · {source}</li>')
+            f'{_claim(p)} · {predicate} · {escape(doc.case)} · {source}</li>')
 
 
 def render():

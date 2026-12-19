@@ -1,13 +1,11 @@
 # Phrase windows in the historical catalog
 
-Run these commands offline from the repository root. Search for two Greek
-words, inspect each passage by ID, then ask the same typed question of
-each document.
+Run these commands offline from the repository root. Compare the readings
+beside the two Greek hits, then ask each document the same typed question.
 
 ```sh
-python3.12 -B -m casaubon catalog --phrase 'ουκ ην'
-python3.12 -B -m casaubon catalog arius-before
-python3.12 -B -m casaubon catalog nicaea-before
+python3.12 -B -m casaubon catalog --phrase 'ουκ ην' --with-mapping
+python3.12 -B -m casaubon catalog --phrase 'Deus erat' --with-mapping --json
 python3.12 -B -m casaubon source Arius 'priorabsence(word)'
 python3.12 -B -m casaubon source 325 'priorabsence(word)'
 ```
@@ -19,14 +17,28 @@ in [Nicaea I, closing anathemas, second reported
 proposition](https://www.fourthcentury.com/urkunde-24/). The links identify
 the catalog editions. Search reads only the checked-in excerpts.
 
-Read the gloss and editorial reading separately. Taking both occurrences
-as assent would give the same sign twice. The [case mapping](../../sources/01-nicaea/case.json)
+The match and context show the transcription. The optional **excerpt mapping**
+applies to the whole excerpt, even with `--context 0`. Its direct grants
+can concern words outside the match. To read the full excerpt and its
+separate English gloss, run `python3.12 -B -m casaubon catalog nicaea-before`.
+
+Taking both Greek occurrences as assent would give the same sign twice.
+The [case mapping](../../sources/01-nicaea/case.json)
 isolates the first alternative in Arius and takes the second passage as
 a quotation under condemnation. The short quotation omits that framing.
 The typed question returns `SUPPORTED` for `Arius` and `OPPOSED` for `325`.
 Each answer uses a direct grant. The second grant is a signed denial,
 `!priorabsence(word)`. Search adds no grants, draws no inferences and
 creates no Agda certificate.
+
+Use `--with-mapping` only with `--phrase`. In JSON it adds a `mapping` object
+to each hit. The passage `locator` and edition `url` identify the excerpt.
+The local `reading` explains the interpretation. For the given `document`,
+`grants` maps each linked signed formula to its registry locator. The Latin
+example finds `john-word-la` (John 1:1, final clause), with `"document": null`
+and `"grants": {}`. The Python equivalent is
+`catalog.phrase_windows(catalog.load(), "Deus erat", with_mapping=True)`.
+Omit the option for the original windows alone.
 
 ## Search in order
 
