@@ -106,6 +106,11 @@ Trial + jointorigin(spirit,father,word)          # OPEN
 Trial ? proceeds(spirit,word)                    # SUPPORTED
 Trial ? count(principles,one)                    # OPEN
 Trial ? count(principles,two)                    # OPEN
+
+# Hypothetical one principle alone, with no document
+CountOnly + count(principles,one)                # OPEN
+CountOnly ? jointorigin(spirit,father,word)      # OPEN
+CountOnly ? count(principles,two)                # OPPOSED
 ```
 
 **Compare first.** Run `python3.12 -B dialogue.py --common 381 1439`.
@@ -129,6 +134,12 @@ and rules. It leaves historical positions beyond the fragment undecided.
 participation still follows, yet both count questions stay open. Counting
 the names would predict two. Assuming joint origin automatically fixes
 one principle would predict one. Neither inference is available.
+
+**Keep only the count.** CountOnly starts fresh, so the claim of one
+principle is `OPEN` before commitment. Once granted, it rules out two
+principles on the same axis. It leaves joint origin `OPEN` because the
+count alone does not identify the contributors. Florence supplies that
+information separately through *ex utroque*.
 
 ## Replay and proof scope
 

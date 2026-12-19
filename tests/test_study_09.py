@@ -65,5 +65,9 @@ class FlorenceStudyTests(unittest.TestCase):
             ((), (joint,), son, "supported"),
             ((), (joint,), one, "open"),
             ((), (joint,), two, "open"),
+            ((), (), one, "open"),
+            ((), (one,), joint, "open"),
+            ((), (one,), two, "opposed"),
         ])
+        self.assertEqual(tuple(session.context(("CountOnly",))[1]), (one,))
         self.assertEqual(session.stack, [])
