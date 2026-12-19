@@ -338,14 +338,33 @@ class HistoryMove:
     def line(self) -> int:
         return self.after.line
 
-    def post_status(self, claim: str, people: Iterable[str] | None = None) -> str:
-        """Check a canonical signed literal after this move, defaulting to its actors."""
+    def post_context(
+        self, people: Iterable[str] | None = None
+    ) -> tuple[tuple[str, ...], Mapping[str, str]]:
+        """Return ordered documents and read-only local origins after this move.
+
+        Defaults to the move's actors (shared documents only on use, push
+        and pop). Undeclared names contribute nothing. The first speaker
+        granting each signed literal supplies its latest local origin, even
+        when a document supplies the displayed proof. This inspects only
+        the active scope and records no judgment.
+
+        >>> from casaubon.dialogue import iter_history
+        >>> use, add = iter_history(["use 2014", "A + count(personalwills,one)"])
+        >>> books, local = add.post_context()
+        >>> books, local["count(personalwills,one)"]
+        (('2014',), 'A, turn 2')
+        """
         if people is None:
             people = self.actors
         elif isinstance(people, str):
             raise TypeError("Pass a sequence of speaker names, e.g. ('Alice',).")
-        context = _context(self.after.books, self.after.voices, people)
-        return status(close(*context), claim)
+        docs, local = _context(self.after.books, self.after.voices, people)
+        return docs, MappingProxyType(local)
+
+    def post_status(self, claim: str, people: Iterable[str] | None = None) -> str:
+        """Check a canonical signed literal after this move, defaulting to its actors."""
+        return status(close(*self.post_context(people)), claim)
 
 
 def iter_history(lines: Iterable[str], label: str = "session") -> Iterator[HistoryMove]:
