@@ -5,7 +5,7 @@ with the standard library. Choose a new file in an existing directory.
 
 ```sh
 python3 -B -m casaubon.tei --output catalog.xml
-python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip
+python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip tests.test_tei_selection
 ```
 
 Without `--output`, the command writes the same UTF-8 XML bytes to standard
@@ -14,6 +14,40 @@ can truncate an existing file before Python starts. The exporter loads the
 whole [catalog](../../sources/catalog.json) and builds the XML before opening
 the file. Existing files and symbolic links are refused. A write failure
 such as a full disk can leave an incomplete new file.
+
+## Export a selection
+
+Use an exact, case-sensitive document key and an excerpt language together
+to export just the Latin rendering of the Nicaea profession. Check the
+result against the local catalog, then ask about the mapped denial.
+
+```sh
+python3.12 -B -m casaubon.tei --document 325 --language la --output nicaea-la.xml
+python3.12 -B -m casaubon.tei --inspect nicaea-la.xml --compare-catalog
+python3.12 -B -m casaubon source 325 'created(word)'
+```
+
+The file contains only `nicaea-latin` and one document record for `325`.
+The source query still uses the full local fragment for `325`. Exporting a
+selection changes neither the grants nor the reading of *non factum*.
+
+```sh
+python3.12 -B -m casaubon.tei --document 325
+python3.12 -B -m casaubon.tei --language la
+python3.12 -B -m casaubon.tei --unlinked --language grc
+```
+
+The first command keeps both languages and shares one bibliography record
+across three passages. The second keeps all Latin passages, including those
+without mappings. The third keeps only unmapped Greek passages and omits
+the back matter. Use `--unlinked` instead of `--document` for these rows.
+
+Filters apply only to export. Choose one language (`grc` or `la`) or omit
+it for both. The exporter validates the entire catalog, keeps matching
+rows in catalog order and includes only the documents they reference.
+Without filters it exports the full catalog. An unknown key or an empty
+intersection such as `--document Tert25 --language grc` exits with status 2
+before writing XML or creating a file. Inspection requires a nonempty body.
 
 ## Inspect a local export
 

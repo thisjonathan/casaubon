@@ -226,9 +226,18 @@ def main(argv=None):
                       help="validate a local export and print its catalog passages")
     parser.add_argument("--compare-catalog", action="store_true",
                         help="with --inspect, require each passage to match the local catalog by ID")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--document", metavar="KEY", help="export passages mapped to KEY")
+    selection.add_argument("--unlinked", action="store_true",
+                           help="export only passages without a document mapping")
+    parser.add_argument("--language", choices=("grc", "la"), help="restrict export by excerpt language")
     args = parser.parse_args(argv)
     if args.compare_catalog and args.inspect is None:
         parser.error("--compare-catalog requires --inspect FILE")
+    if args.inspect is not None and (
+        args.document is not None or args.unlinked or args.language is not None
+    ):
+        parser.error("--document, --unlinked and --language cannot be used with --inspect")
     try:
         # Registry discovery also reads source files and may report input errors.
         from . import catalog
@@ -243,7 +252,11 @@ def main(argv=None):
             for row in rows:
                 print(catalog.format_passage(row), end="\n\n")
             return
-        data = render(catalog.load())
+        rows = tuple(catalog.search(catalog.load(), document=args.document,
+                                    language=args.language, linked=False if args.unlinked else None))
+        if not rows:
+            raise ValueError("no matching passages for TEI export")
+        data = render(rows)
         if args.output is None:
             sys.stdout.buffer.write(data)
         else:
