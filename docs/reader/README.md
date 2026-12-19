@@ -4,7 +4,7 @@ From the repository root, choose a new filename. Python 3.10 or later suffices.
 
 ```sh
 python3 -B -m casaubon.reader --output desk.html
-python3 -B -m unittest tests.test_reader
+python3 -B -m unittest tests.test_reader tests.test_reader_notes
 ```
 
 Open the file with JavaScript enabled. Everything travels in the file, including
@@ -32,6 +32,55 @@ Bookmark the address after opening a pair, for example
 open just that passage in A, for example `desk.html#vincent-union`.
 Fragments use exact catalog IDs in order. An unknown ID clears the panels
 and shows a warning. Filters stay local to the page.
+
+## Keep a personal reading list
+
+1. From the opening pair, Tab past **Back to search** to **Add or edit A**
+   for `nicaea-son`. Press Enter, type `Compare ὁμοούσιον with the Latin.`,
+   then Tab to **Save to list** and press Enter. Add B with a blank note
+   to bookmark `nicaea-latin`. These IDs keep separate notes even though
+   they share document 325.
+2. Use **Open in A** to revisit a saved passage while keeping B. **Edit**
+   updates the entry in place. Clear the text and save to keep just the
+   bookmark. **Cancel** discards the draft. **Delete** immediately removes
+   the entry and note. Changing cards leaves an open editor bound to its
+   original ID. Finish or cancel the edit to use other list controls.
+3. **Export JSON** downloads `casaubon-reading-list.json`. Export before
+   closing or reloading the tab. **Reset desk** keeps the list in the open
+   page. There is no automatic storage, sync or encryption. Personal text
+   never changes the catalog, search, grants or judgments.
+4. On another desk, choose the file and activate **Import and replace list**.
+   Export a backup first. A valid file replaces all entries in file order.
+   An error leaves the list intact.
+
+Save this example as UTF-8 `example.json` and import it against the current
+[catalog](../../sources/catalog.json).
+
+```json
+["casaubon-reading-list",1,[
+  ["nicaea-son","0421763756b9a18d952b11548be5f81dd991afae61b380d3faab0738af73ef3b","Compare ὁμοούσιον with the Latin."]
+]]
+```
+
+The outer array contains the format name, version and records. The version
+must be the JSON integer token `1`. Whitespace around it is allowed. Decimal,
+exponent and quoted forms are rejected, even if a browser would round the
+number to 1. For example, importing `["casaubon-reading-list",1.0000000000000001,[]]`
+keeps the existing list. Importing `["casaubon-reading-list",1,[]]` clears it.
+
+Each record holds the exact passage ID, a SHA-256 fingerprint and a plain text
+note. The fingerprint covers the embedded passage and its mapping, encoded as
+UTF-8 JSON with sorted keys, compact separators and unescaped Unicode.
+It detects changes such as a revised gloss or grant locator. It cannot
+authenticate files. Review changed passages before manually transferring
+notes to a newer desk.
+
+Files are limited to 1 MiB. Notes allow 4000 UTF-16 code units each (some
+characters take two), LF line breaks and no unpaired surrogates. The page
+displays markup literally. Try duplicating the record inside the list or
+changing the ID to `missing`. Both imports should fail without replacing
+your notes. Invalid UTF-8, malformed records and changed fingerprints also
+fail. The browser must permit local downloads and file selection.
 
 ## Read the links critically
 

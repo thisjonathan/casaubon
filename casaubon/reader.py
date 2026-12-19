@@ -1,6 +1,7 @@
 """Create a new, self-contained HTML reading desk for the historical catalog."""
 
 import argparse
+import hashlib
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -20,7 +21,11 @@ def render():
         rows.append(dict(passage=asdict(p), mapping=mapping))
     # Even inert script elements terminate at an HTML end tag.
     payload = json.dumps(rows, ensure_ascii=False).replace("<", r"\u003c")
-    return PAGE.replace("@DATA@", payload)
+    references = {}
+    for row in rows:
+        data = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        references[row["passage"]["id"]] = hashlib.sha256(data.encode()).hexdigest()
+    return PAGE.replace("@REFS@", json.dumps(references)).replace("@DATA@", payload)
 
 
 PAGE = r"""<!doctype html>
@@ -69,6 +74,15 @@ aside {border-top:1px solid #d9d3c5; margin-top:1rem}
 code,small {display:block}
 code {color:#343032; font-size:.94rem; margin-top:.5rem}
 #notice {color:#8e3513; font-weight:600}
+#reading {margin-top:1rem}
+#reading fieldset {border:0; padding:0; margin:0; min-width:0}
+#reading button {margin:.3rem .3rem .3rem 0; max-width:100%; overflow-wrap:anywhere}
+#reading button:disabled {color:white}
+#reading ol {padding-left:1.5rem}
+#reading li {border-top:1px solid #96b4a8; padding:.6rem 0}
+#reading li p {white-space:pre-wrap; background:#fffefa; padding:.6rem}
+#note {display:block; width:100%; font:inherit; padding:.5rem; resize:vertical}
+#listStatus {font-weight:600}
 @media(max-width:46rem) {
   main {grid-template-columns:minmax(0,1fr)}
   .filters,.pick {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem}
@@ -79,7 +93,8 @@ code {color:#343032; font-size:.94rem; margin-top:.5rem}
 <header>
 <strong>Casaubon · Historical catalog</strong>
 <h1>Reading desk</h1>
-<p>Find a passage and open it in A or B. Filtering keeps both readings on the desk.</p>
+<p>Open a passage in A or B. Filtering keeps both readings on the desk.
+Save passages and personal notes in My reading list below the cards.</p>
 </header>
 <noscript>Enable JavaScript to read the embedded catalog offline.</noscript>
 <section aria-label="Find passages">
@@ -107,6 +122,26 @@ document. A leading ! marks a signed denial. Two passages with the same key shar
 set of premises. This desk neither pools premises nor draws conclusions.</p>
 <a href="#query" id="back">Back to search</a>
 </footer>
+<section id="reading" aria-labelledby="listTitle">
+<h2 id="listTitle">My reading list</h2>
+<p>Save a passage with an optional personal note. Notes have no effect on grants.
+Export before closing or reloading this tab. Nothing is stored automatically.</p>
+<p id="listStatus" role="status" tabindex="-1">Saved passages: 0</p>
+<div id="editor" hidden>
+<label><span id="noteLabel"></span><textarea id="note" rows="4" maxlength="4000"></textarea></label>
+<button id="saveNote">Save to list</button><button id="cancelNote">Cancel</button>
+</div>
+<fieldset id="listActions">
+<button id="addA"></button><button id="addB"></button>
+<ol id="entries"></ol>
+<button id="exportList">Export JSON</button>
+<p>Import replaces the entire list. Export a backup first.</p>
+<label>Reading list file (UTF-8 JSON, up to 1 MiB)
+<input type="file" id="listFile" accept=".json,application/json"></label>
+<button id="importList">Import and replace list</button>
+</fieldset>
+</section>
+<script type="application/json" id="references">@REFS@</script>
 <script type="application/json" id="catalog">@DATA@</script>
 <script>
 "use strict";
@@ -206,6 +241,12 @@ function readAddress() {
   selected = valid ? ids.slice() : [];
   show("A", selected[0]);
   show("B", selected[1]);
+  for (const [i, side] of ["A","B"].entries()) {
+    const button = byId("add" + side);
+    button.disabled = !selected[i];
+    button.textContent = "Add or edit " + side + " · " + (selected[i] || "empty");
+    button.onclick = () => editNote(selected[i]);
+  }
   if (focusAfterChange || location.hash) {
     byId(focusAfterChange || (valid ? "A" : "query")).focus();
   }
@@ -231,6 +272,115 @@ byId("reset").onclick = () => {
 byId("back").onclick = event => {
   event.preventDefault();
   query.focus();
+};
+const references = JSON.parse(byId("references").textContent);
+const actions = byId("listActions"), statusLine = byId("listStatus");
+const editor = byId("editor"), note = byId("note");
+const format = "casaubon-reading-list", version = 1;
+let entries = new Map(), editing;
+
+function renderList(message) {
+  const list = byId("entries");
+  list.replaceChildren();
+  for (const [id, text] of entries) {
+    const item = add(list, "li", "");
+    add(item, "b", id);
+    if (text) add(item, "p", text).dir = "auto";
+    const controls = add(item, "div", "");
+    function button(label, action) {
+      const control = add(controls, "button", label);
+      control.setAttribute("aria-label", label + " " + id);
+      control.onclick = action;
+    }
+    button("Open in A", () => navigate([id, selected[1]].filter(Boolean).join(","), "A"));
+    button("Edit", () => editNote(id));
+    button("Delete", () => {
+      entries.delete(id);
+      renderList("Deleted " + id + ".");
+    });
+  }
+  statusLine.textContent = message + " Saved passages: " + entries.size;
+  statusLine.focus();
+  statusLine.scrollIntoView({block:"center"});
+}
+
+function editNote(id) {
+  editing = id;
+  actions.disabled = true;
+  editor.hidden = false;
+  byId("noteLabel").textContent = "Personal note for " + id + " (optional, up to 4000 UTF-16 units)";
+  note.value = entries.get(id) ?? "";
+  note.focus();
+}
+function finishEdit(message) {
+  editor.hidden = true;
+  actions.disabled = false;
+  note.value = "";
+  renderList(message);
+}
+byId("saveNote").onclick = () => {
+  entries.set(editing, note.value);
+  finishEdit("Saved " + editing + ".");
+};
+byId("cancelNote").onclick = () => finishEdit("Edit cancelled.");
+
+// Fixed-length arrays avoid ambiguous duplicate JSON object keys.
+function serializeList() {
+  const records = Array.from(entries, ([id, text]) => [id, references[id], text]);
+  return JSON.stringify([format, version, records], null, 2);
+}
+function parseList(source) {
+  const data = JSON.parse(source);
+  // The exact format string contains no comma. Check the token after its
+  // separator too, since JSON.parse rounds 1.0000000000000001 to 1.
+  if (!Array.isArray(data) || data.length !== 3 || data[0] !== format ||
+      data[1] !== version || !/^[^,]*,\s*1\s*,/.test(source) || !Array.isArray(data[2])) {
+    throw new Error("Invalid reading list or unsupported version.");
+  }
+  const result = new Map();
+  for (const record of data[2]) {
+    if (!Array.isArray(record) || record.length !== 3) throw new Error("Invalid record.");
+    const [id, reference, text] = record;
+    if (typeof id !== "string" || typeof reference !== "string" ||
+        typeof text !== "string" || text.length > note.maxLength ||
+        /[\r\uD800-\uDFFF]/u.test(text)) throw new Error("Invalid passage or note.");
+    if (result.has(id)) throw new Error("Duplicate passage ID: " + id);
+    if (!index.has(id) || references[id] !== reference) {
+      throw new Error("Stale or unknown passage: " + id);
+    }
+    result.set(id, text);
+  }
+  return result;
+}
+byId("exportList").onclick = () => {
+  const blob = new Blob([serializeList()], {type:"application/json"});
+  const link = document.createElement("a");
+  link.download = "casaubon-reading-list.json";
+  link.href = URL.createObjectURL(blob);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+byId("importList").onclick = async () => {
+  const file = byId("listFile").files[0];
+  if (!file) {
+    statusLine.textContent = "Choose a reading list file first.";
+    byId("listFile").focus();
+    return;
+  }
+  actions.disabled = true;
+  let message;
+  try {
+    if (file.size > 1048576) throw new Error("File exceeds 1 MiB.");
+    const source = new TextDecoder("utf-8", {fatal:true}).decode(await file.arrayBuffer());
+    entries = parseList(source);
+    message = "Imported list.";
+  } catch (error) {
+    message = "List unchanged. " + error.message.slice(0, 160);
+  } finally {
+    actions.disabled = false;
+    byId("listFile").value = "";
+  }
+  renderList(message);
 };
 window.addEventListener("hashchange", readAddress);
 search();
