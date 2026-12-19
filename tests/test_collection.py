@@ -56,10 +56,33 @@ class CollectionTests(unittest.TestCase):
                 expected.add("claim-" + p)
                 self.assertIn(f'href="#claim-{p}"', cards["case-" + n])
         self.assertEqual(set(cards), expected)
-        for key, body in cards.items():
+        owners = {target: key for key, body in cards.items()
+                  for target in re.findall(r' id="([^"]+)"', body)}
+        links = {key: {owners.get(other, other) for other in re.findall(r'href="#([^"]+)"', body)}
+                 for key, body in cards.items()}
+        for key, destinations in links.items():
             self.assertIn(f'href="#{key}"', page.split("<article")[0])
-            for other in re.findall(r'href="#([^"]+)"', body):
-                self.assertIn(f'href="#{key}"', cards[other], (key, other))
+            for other in destinations:
+                self.assertIn(key, links[other], (key, other))
+
+    def test_judgments_link_to_original_turns(self):
+        page = self.collection.render()
+        cards = dict(re.findall(r'<article id="([^"]+)"[^>]*>(.*?)</article>', page, re.S))
+        claim = "count(personalwills,one)"
+        links = re.findall(r'href="#([^"]+)">07-wills · line (11|14)</a> · B \? one will · (\w+)',
+                           cards["claim-" + claim])
+        self.assertEqual(links, [("case-07-line-11", "11", "OPEN"),
+                                 ("case-07-line-14", "14", "SUPPORTED")])
+        turns = dict(re.findall(r'<li id="([^"]+)" tabindex="-1">(.*?)</li>',
+                                cards["case-07"], re.S))
+        for target, line, verdict in links:
+            self.assertIn(target, turns)
+            self.assertIn(f"<b>{line}</b> <code>B ? one will</code>", turns[target])
+            self.assertIn(f'href="#claim-{claim}"', turns[target])
+            self.assertIn(f"<pre>{verdict}  {claim}", turns[target])
+        guide = ROOT / "docs/collection/README.md"
+        self.assertTrue(guide.is_file())
+        self.assertIn("collection.html#case-07-line-11", guide.read_text(encoding="utf-8"))
 
     def test_local_john_context(self):
         from casaubon import library

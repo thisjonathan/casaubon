@@ -49,6 +49,7 @@ def _cards():
                 used.update(voice.books)
             if not step.text.strip():
                 continue
+            line_key = f"{n}-line-{step.line}"
             turn = f"<b>{step.line}</b> <code>{escape(step.text)}</code>"
             for i, answer in enumerate(step.answers):
                 _, _, claim, verdict, _ = answer.sample
@@ -57,11 +58,11 @@ def _cards():
                 if step.reply[0].startswith("BEFORE COMMITMENT "):
                     phase = "New clash after commitment · " if i else "Before commitment · "
                 judgments[claim].append(
-                    _link("case", n, f"{case.name} · line {step.line}") +
+                    _link("case", line_key, f"{case.name} · line {step.line}") +
                     f" · {escape(step.text)} · {phase}{verdict.upper()}")
             if step.reply:
                 turn += "<pre>" + escape("\n".join(step.reply)) + "</pre>"
-            turns.append(turn)
+            turns.append(f'<li id="case-{line_key}" tabindex="-1">{turn}</li>')
         for k in sorted(used):
             used_in[k].append(_link("case", n, case.name))
         role = "Constructed exercise" if not case.books and not used else "No new documents"
@@ -70,7 +71,7 @@ def _cards():
         body += (f"<p>sources/{case.name}/dialogue.txt · Starts empty. "
                  "Speaker commitments are hypothetical. &amp; pools voices for one question. "
                  "OPEN concerns only that fragment.</p>")
-        body += _group("Transcript and Python judgments", turns)
+        body += f'<h3>Transcript and Python judgments</h3><ul>{"".join(turns)}</ul>'
         yield "case", n, f"{case.name} · {case.question}", body
 
     for k, doc in DOCS.items():
@@ -177,6 +178,8 @@ a {color:#09574e; text-underline-offset:.18em}
 article,section {background:#fffefa; padding:clamp(1rem,3vw,2rem); border-top:4px solid #246659}
 ul {padding:0; list-style:none; margin:.3rem 0}
 li {padding:.55rem 0; border-bottom:1px solid #dedbd1}
+li[id] {scroll-margin-top:1rem}
+li:target {background:#fff2ce}
 section a {display:block}
 blockquote {margin:1rem 0; color:#174f46; line-height:1.5}
 pre {white-space:pre-wrap; font-size:.92rem; background:#edf3ef; padding:.7rem}
@@ -233,8 +236,9 @@ function show(initial) {
   let id;
   try { id = decodeURIComponent(hash); } catch { id = ""; }
   if (current) current.hidden = true;
-  const card = cards.get(id);
-  const list = card ? id.split("-")[0] + "s" : id;
+  const turn = get(id)?.matches("article li[id]") ? get(id) : null;
+  const card = turn ? turn.closest("article") : cards.get(id);
+  const list = card ? card.id.split("-")[0] + "s" : id;
   const section = lists.find(s => s.id === list);
   current = card || section || get("missing");
   current.hidden = false;
@@ -254,7 +258,10 @@ function show(initial) {
   }
   const heading = current.querySelector("h2") || current;
   document.title = heading.textContent + " · Casaubon";
-  if (!initial || location.hash) {
+  if (turn) {
+    turn.focus({preventScroll:true});
+    turn.scrollIntoView();
+  } else if (!initial || location.hash) {
     (current === section ? query : heading).focus({preventScroll:true});
     window.scrollTo(0, 0);
   }

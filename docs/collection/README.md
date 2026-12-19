@@ -53,6 +53,22 @@ entries and lists. Bookmark the fragment to reopen an item independently
 of filters. Use the exact case of a key. An unknown fragment shows a
 warning and leaves all four lists available.
 
+### Bookmark a judgment
+
+Open `collection.html#case-07-line-11` to focus B’s **OPEN** question.
+Tab to `count(personalwills,one)` and press Enter. From the claim, follow
+**07-wills · line 14** to see **SUPPORTED** for the same words after B
+adds 2014 at line 13. Back returns to the claim and Forward to the turn.
+Use `collection.html#case-07` for the case heading.
+
+Line numbers count from 1 in the [original transcript](../../sources/07-wills/dialogue.txt),
+including comments and blank lines. Each displayed nonblank line has one
+destination, shared by any judgments on that move. Blank or unknown lines
+show the unknown-link warning. After edits that renumber lines, check the
+move before reusing a bookmark.
+
+### What the lists cover
+
 * **Cases** (`#cases`) shows definitions separately from all selections
   during replay, including temporary and supplementary ones. See
   `#case-09` for reuse of 381. A selection list does not imply simultaneous
