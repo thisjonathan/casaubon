@@ -160,7 +160,7 @@ def lint(lines, label, *, bindings=False):
 
 
 def check_input(path, *, bindings=False):
-    label = path if path is not None else "<stdin>"
+    label = str(path) if path is not None else "<stdin>"
     try:
         data = sys.stdin.buffer.read() if path is None else Path(path).read_bytes()
         text = data.decode("utf-8")
