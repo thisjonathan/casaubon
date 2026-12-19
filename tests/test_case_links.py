@@ -61,6 +61,46 @@ class CaseLinksTests(unittest.TestCase):
         self.assertIn("Asked as · [proceeds(spirit,father)]",
                       blocks["ref-claim-affirm-proceeds-spirit-father"])
 
+    def test_active_documents_for_personal_reading(self):
+        blocks, questions = self.questions()
+        rows = questions["one will"].splitlines()
+        for line, keys, answer in [(11, ["681"], "OPEN"), (14, ["681", "2014"], "SUPPORTED")]:
+            with self.subTest(line=line):
+                row = next(r for r in rows if f"#ref-line-07-{line})" in r)
+                self.assertIn("`will=personal`", row)
+                self.assertIn("#ref-claim-affirm-count-personalwills-one)", row)
+                self.assertTrue(row.endswith(" · " + answer))
+                self.assertCountEqual(re.findall(r"#ref-doc-(\w+)", row), keys)
+                for key in keys:
+                    self.assertIn(f"[`{key}`](#ref-doc-{key})", row)
+                    self.assertIn("ref-doc-" + key, blocks)
+        self.assertNotIn("Active documents", next(r for r in rows if "#ref-line-07-3)" in r))
+
+    def test_active_documents_in_scopes_and_pools(self):
+        trial = ("use 681\nA uses 381\nB read will personal\npush\nB uses 2014\n"
+                 "B ? one will\nA&B ? count(personalwills,one)\npop\nB ? one will\n")
+        path = CASES["07"].path
+        read = type(path).read_text
+        with patch.object(type(path), "read_text",
+                          lambda p, **kw: trial if p == path else read(p, **kw)):
+            blocks, questions = self.questions()
+        for line, keys, answer in [(6, ["681", "2014"], "SUPPORTED"),
+                                   (7, ["681", "381", "2014"], "SUPPORTED"),
+                                   (9, ["681"], "OPEN")]:
+            body = questions["count(personalwills,one)" if line == 7 else "one will"]
+            row = next(r for r in body.splitlines() if f"#ref-line-07-{line})" in r)
+            self.assertIn("Active documents", row)
+            self.assertCountEqual(re.findall(r"#ref-doc-(\w+)", row), keys)
+            self.assertTrue(row.endswith(" · " + answer))
+        pooled = [r for r in questions["theotokos(mary)"].splitlines()
+                  if "#ref-case-10)" in r and "pooled" in r]
+        self.assertEqual(len(pooled), 4)
+        for row in pooled:
+            self.assertIn("Active documents · none", row)
+            self.assertNotIn("#ref-doc-", row)
+        self.assertIn("proof dependencies", blocks["ref-questions"])
+        self.assertIn("hypothetical", blocks["ref-questions"])
+
     def test_signed_reading_restored_and_comment_escaped(self):
         trial = ("# A ? fusion\nA read will natural\npush\nA read will personal\n"
                  "A ? !ONE   WILL # <img> [bad](#fake)\npop\nA ? !one will\n")

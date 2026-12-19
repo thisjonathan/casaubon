@@ -112,8 +112,19 @@ with spacing folded for Markdown. Follow **Line** to return to the group.
 | --- | --- |
 | 3 | A has chosen no sense yet. Both alternatives appear above the rows. |
 | 5 | A counts natural wills. Follow **opposite** to the rule excluding one given two in `681`. |
-| 11 | B counts personal wills. The shared fragment leaves the question open. |
-| 14 | B keeps that reading and adds `2014`. Follow the personal count to the direct grant in §8. |
+| 11 | B counts personal wills. Only `681` is active and the answer is `OPEN`. |
+| 14 | B keeps that reading. Both `681` and `2014` are active. Follow `2014` under **Active documents** to §8 for the direct grant behind `SUPPORTED`. |
+
+**Active documents** links the shared selection and the named speakers’
+supplementary selections at that turn. Each key appears once in sorted order.
+After `pop` the previous selections apply again. Compare **Transcript uses**
+in the case entry, which includes even temporary selections. Diagnostics
+such as `AMBIGUOUS` have no judgment and omit the list.
+
+Replay the case to see proof dependencies. On line 14 the proof uses only
+`2014`. Hypothetical local commitments never appear as documents. In case 10
+even the `SUPPORTED` pooled question shows **Active documents · none** because
+the speakers supply all the premises themselves.
 
 For the reverse route, search for `τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον` in
 `constantinople-spirit`. Follow **Claim** beside `proceeds(spirit,father)`,

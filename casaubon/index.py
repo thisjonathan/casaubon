@@ -21,6 +21,7 @@ class _Question:
     text: str
     reading: str | None
     claim: str | None
+    documents: tuple[str, ...]
     answer: str
     hypothetical: bool
 
@@ -50,13 +51,14 @@ def _replay(lines, label):
         phrase = PHRASES.get(text.removeprefix("!").strip())
         reading = claim = None
         if len(session.samples) > before:
-            _, _, claim, answer, _ = session.samples[-1]
+            docs, _, claim, answer, _ = session.samples[-1]
             if phrase:
                 axis = phrase[0]
                 reading = f"{axis}={session.voices[speakers].lexicon[axis]}"
         else:
+            docs = ()
             answer = reply[0].split()[0]
-        questions.append(_Question(session.line, speakers, text, reading, claim,
+        questions.append(_Question(session.line, speakers, text, reading, claim, docs,
                                    answer.upper(), bool(session.stack)))
     if session.stack:
         raise ValueError(f"{label} has unclosed suppositions")
@@ -233,7 +235,9 @@ def render():
 
     heading(2, "ref-questions", "Transcript questions")
     lines.extend(["Readings are alternatives. Each row records one turn in its own context. "
-                  "Pooled questions combine speakers’ premises. Local assumptions are hypothetical. "
+                  "Active documents list the selections available for a judgment. "
+                  "A proof may use only some of them. Replay the case to see proof dependencies. "
+                  "Pooled questions combine speakers’ premises. Local commitments are hypothetical. "
                   "OPEN concerns only that fragment. AMBIGUOUS and ILL-TYPED give no judgment.", ""])
     lines.extend([" · ".join(map(question_link, sorted(questions))), ""])
     for text, turns in sorted(questions.items()):
@@ -266,6 +270,7 @@ def render():
                 opposite = dialogue.flip(turn.claim)
                 if opposite in claims:
                     row.append("opposite " + claim_link(opposite))
+                row.append("Active documents · " + documents(turn.documents))
             lines.append("- " + " · ".join([*row, turn.answer]))
         lines.append("")
 
