@@ -53,9 +53,21 @@ back = CoreOf.compress-expand four
 
 fourth : run (CoreOf.compress four (CoreOf.expand four idᵐ)) tt w ≡ w
 fourth = back idᵐ tt w
+
+noReverse : CoreOf.expand four (CoreOf.compress four idᵐ) ≈ idᵐ → ⊥
+noReverse agree = c≢b (cong fst (agree tt (b , c)))
+  where
+    c≢b : c ≢ b
+    c≢b ()
 ```
 
 ## Why the other direction fails
+
+In `noReverse`, Q is the full product M. Start with its identity map.
+Compression sends (b,c) to `γ`, and expansion sends `γ` to (c,c).
+Pointwise agreement at the sole sort `tt` and vertex (b,c) would give
+`(c , c) ≡ (b , c)`. Applying `fst` forces `c ≡ b`, which has no
+constructor because c and b are distinct constructors of `Three`.
 
 The [finite regression](../../tests/test_law_patterns.py) uses the same
 one vertex sort, three names a,b,c and one immediate binary edge relation E.

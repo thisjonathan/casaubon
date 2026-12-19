@@ -23,6 +23,13 @@ class WitnessTransportTests(unittest.TestCase):
         self.assertTrue(end)
         self.assertIn("back = CoreOf.compress-expand four", example)
         self.assertIn("fourth = back idᵐ tt w", example)
+        self.assertIn("{-# OPTIONS --safe --without-K #-}", example)
+        self.assertIn(
+            "noReverse : CoreOf.expand four (CoreOf.compress four idᵐ) ≈ idᵐ → ⊥",
+            example,
+        )
+        self.assertIn("noReverse agree = c≢b (cong fst (agree tt (b , c)))", example)
+        self.assertIn("c≢b ()", example)
 
     def test_named_edge_round_trip(self):
         joint = product(graph(FORK, named=True), graph(CHAIN, named=True))
