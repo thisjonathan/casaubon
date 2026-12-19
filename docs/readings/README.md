@@ -161,6 +161,29 @@ Use `reading_cost` to find the smallest set of columns that keeps every
 distinction visible in the full table. Each document costs one. The search
 compares verdicts alone, so different formulas or proofs can still tie.
 
+Run the search offline from the repository root with `--cost`. Omit the
+document keys in this mode to search the full registry.
+
+```sh
+python3.12 -B -m casaubon.readings 'one nature' 553 --cost
+python3.12 -B -m casaubon.readings 'one nature' 553 681 --cost --json
+python3.12 -B -m casaubon.readings 'one nature' 553 681 --cost --max-checks 2
+python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost
+```
+
+The first report shows the fusion and number tie. The second returns the
+same JSON object as the Python result below. It checks the empty set, each
+singleton and then the pair, which is the minimum. The third stops after
+two checks. It still shows every verdict, with minimum size bounds
+`[1, 2]` and no confirmed minimum (`null` in JSON). In the last report
+`2014` alone separates the three senses.
+
+`--max-checks N` requires `--cost` and accepts a nonnegative integer
+(default 10,000). Zero shows the full vectors and ties without testing
+any subset. To mark a reading or inspect proof sources, rerun the ordinary
+table with document keys. Combining `--cost` with `--reading`,
+`--with-passages` or `--credits` exits with status 2 and no stdout.
+
 ```python
 from casaubon.readings import reading_cost, reading_table
 

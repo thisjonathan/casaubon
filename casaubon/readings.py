@@ -7,6 +7,8 @@ import sys
 
 from . import catalog, dialogue
 
+_DEFAULT_CHECKS = 10_000
+
 
 def _proof(tree, document, passages, fields):
     node = {"claim": tree.claim, "origin": tree.origin,
@@ -72,7 +74,7 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
 
 
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
-                 max_checks: int = 10_000) -> dict:
+                 max_checks: int = _DEFAULT_CHECKS) -> dict:
     """Find the first smallest subset preserving every available verdict distinction.
 
     reading_cost("one nature", ["553", "681"]) needs both documents.
@@ -186,28 +188,58 @@ def _report(table):
                 yield from _lines(proof)
 
 
+def _cost_report(result):
+    yield f"Reading cost  {result['phrase']}"
+    for row in result["rows"]:
+        yield f"  {row['sense']}  →  {row['claim']}"
+        yield "    " + "  ".join(f"{key} {status.upper()}"
+                                for key, status in zip(result["documents"], row["vector"]))
+    for group in result["indistinguishable"]:
+        yield "Tied verdicts  " + ", ".join(group)
+    yield f"Subsets checked  {result['checked']} of {result['max_checks']} allowed"
+    if result["truncated"]:
+        yield (f"TRUNCATED  Minimum unknown, size bounds "
+               f"[{result['lower_bound']}, {result['upper_bound']}]")
+    else:
+        yield "Minimum  " + (", ".join(result["minimum"]) or "(empty set)")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python3 -m casaubon.readings", description=__doc__,
         epilog="Example: %(prog)s 'one hypostasis' Tert25 --credits")
     parser.add_argument("phrase", help="quoted phrase, e.g. 'one will' or '!God suffered'")
-    parser.add_argument("documents", metavar="DOCUMENT", nargs="+", help="case-sensitive key")
+    parser.add_argument("documents", metavar="DOCUMENT", nargs="*",
+                        help="case-sensitive keys (omit with --cost for all documents)")
     parser.add_argument("--reading", metavar="SENSE", help="mark a sense without hiding the others")
     parser.add_argument("--with-passages", action="store_true",
                         help="show catalog excerpts and editorial readings for direct grants")
-    parser.add_argument("--credits", action="store_true",
+    # Keep the former unambiguous abbreviation when adding --cost.
+    parser.add_argument("--credits", "--c", action="store_true",
                         help="include passages with work and edition for linked direct grants")
-    parser.add_argument("--json", action="store_true", help="print the structured table")
-    args = parser.parse_args(argv)
+    parser.add_argument("--cost", action="store_true",
+                        help="find the fewest documents preserving all verdict distinctions")
+    parser.add_argument("--max-checks", type=int, metavar="N",
+                        help=f"limit --cost to N subset checks (default {_DEFAULT_CHECKS})")
+    parser.add_argument("--json", action="store_true", help="print the result as JSON")
+    args = parser.parse_intermixed_args(argv)
+    if args.cost and (args.reading is not None or args.with_passages or args.credits):
+        parser.error("--cost cannot be combined with --reading, --with-passages or --credits")
+    if not args.cost and args.max_checks is not None:
+        parser.error("--max-checks requires --cost")
     try:
-        table = reading_table(args.phrase, args.documents, reading=args.reading,
-                              with_passages=args.with_passages, credits=args.credits)
+        if args.cost:
+            limit = _DEFAULT_CHECKS if args.max_checks is None else args.max_checks
+            result = reading_cost(args.phrase, args.documents or None, max_checks=limit)
+        else:
+            result = reading_table(args.phrase, args.documents, reading=args.reading,
+                                   with_passages=args.with_passages, credits=args.credits)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
-        print(json.dumps(table, ensure_ascii=False, indent=2))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print("\n".join(_report(table)))
+        print("\n".join(_cost_report(result) if args.cost else _report(result)))
 
 
 if __name__ == "__main__":
