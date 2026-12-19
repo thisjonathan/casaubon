@@ -11,6 +11,30 @@ of a source over P × Q. For arbitrary P and Q in Agda's `Set`, a pair
   their participants. Two joints pair first with first and second with
   second, even when a participant repeats. Neither mixed order admits
   the required shape equality.
+* `splitInjective` proves that equal projections determine equal terms.
+  For a joint, each projection retains both slots in order. Together they
+  determine both coordinates of each slot, even if the slots coincide.
+* `preimageTermUnique` composes one projection equation with the reverse
+  of the other and applies injectivity. This proves equality of the
+  `term` fields only. It leaves equality of the `projects` proofs and
+  of the complete records unclaimed.
+
+For example, try this in a fresh `agda/Trial.agda` and run
+`(cd agda && agda --no-libraries Trial.agda)`. The left participant
+repeats, so the right projection alone determines the order here.
+
+```agda
+{-# OPTIONS --safe --without-K #-}
+module Trial where
+
+open import Base
+open import Trinity
+open import Origins
+
+example : (u : Preimage (joint a a) (joint b a)) →
+          Preimage.term u ≡ joint (a , b) (a , a)
+example u = preimageTermUnique u (rebuild (joint a a) (joint b a) refl)
+```
 
 ## One witness, two different constructors
 
@@ -34,9 +58,11 @@ ending at that witness. Pairing the two graph equations of such a row
 would exhibit a term splitting to `mixed`, contradicting `noMixedTerm`.
 Thus projections preserve graph facts, yet a graph fact in one factor
 alone need not lift. The relational product allows principles outside
-both graphs. Its [pointwise pairing laws](../../agda/Patterns.agda)
-concern entire homomorphisms. Sharing an existential witness by pairing
-does not require a common constructor.
+both graphs. Sharing an existential witness by pairing does not require
+a common constructor. The [product law `unique`](../../agda/Patterns.agda)
+compares homomorphisms into the product. Given both projected maps, it
+determines the value at every element of every sort. That law applies
+even at a value like `mixed`, where there is no source term to reconstruct.
 
 ## Check the example
 
@@ -49,8 +75,10 @@ python3.12 -B -m casaubon run 09
 
 The [test](../../tests/test_law_origins.py) uses one-element and ordered
 two-element tuples for sources. Each factor has 3 people and 12 principles.
-Among 144 principle pairs, 9 single and 81 joint pairs reconstruct.
-The other 54 split evenly between the two mixed orders. The test compares
+The test groups all 90 terms over the 9 paired people by projection.
+Among 144 principle pairs, 9 single and 81 joint pairs each have exactly
+one term, including repeated and reversed arguments. The other 54 have
+none and split evenly between the two mixed orders. The test compares
 all constructor rows and both origin tables. Python's one-sort product
 also contains cross-sort pairs, which the test excludes from the two
 domains. The tuple encoding and its correspondence to Agda are informal.

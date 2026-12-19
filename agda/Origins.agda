@@ -107,6 +107,20 @@ rebuild (joint x x′) (joint y y′) _ = preimage (joint (x , y) (x′ , y′))
 rebuild (single _) (joint _ _) ()
 rebuild (joint _ _) (single _) ()
 
+-- Expose both coordinates of each slot before eliminating the equality.
+splitInjective : {P Q : Set} (s t : Source (P × Q)) →
+                 split s ≡ split t → s ≡ t
+splitInjective (single (x , y)) (single (u , v)) refl = refl
+splitInjective (single _) (joint _ _) ()
+splitInjective (joint _ _) (single _) ()
+splitInjective (joint (x , y) (x′ , y′)) (joint (u , v) (u′ , v′)) refl = refl
+
+preimageTermUnique : {P Q : Set} {x : Source P} {y : Source Q}
+                     (u v : Preimage x y) → Preimage.term u ≡ Preimage.term v
+preimageTermUnique u v =
+  splitInjective (Preimage.term u) (Preimage.term v)
+    (trans (Preimage.projects u) (sym (Preimage.projects v)))
+
 -- Each projection recovers its own constructor and ordered participants.
 mixedLeft : run (π₁ {A = view sole} {B = view jointPrinciple}) principle mixed ≡ single a
 mixedLeft = refl

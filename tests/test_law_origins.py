@@ -15,9 +15,13 @@ class OriginsTests(unittest.TestCase):
         module = root / "agda" / "Origins.agda"
         self.assertTrue(module.is_file())
         source = module.read_text(encoding="utf-8")
-        for name in ("splitShape", "rebuild", "mixedLeft", "mixedRight",
+        for name in ("splitShape", "rebuild", "splitInjective", "preimageTermUnique",
+                     "mixedLeft", "mixedRight",
                      "noSingleRow", "noJointRow"):
             self.assertRegex(source, rf"(?m)^{name} :")
+        signature = " ".join(source.split())
+        self.assertIn("split s ≡ split t → s ≡ t", signature)
+        self.assertIn("Preimage.term u ≡ Preimage.term v", signature)
         guide = root / "docs" / "laws" / "Origins.md"
         self.assertTrue(guide.is_file())
 
@@ -42,11 +46,15 @@ class OriginsTests(unittest.TestCase):
 
         # Restrict the one-sort product to pairs of like sorts.
         persons = list(pairs(people, repeat=2))
-        universe = set(pairs(principles, repeat=2))
-        image = {tuple(zip(*term)) for term in sources(persons)}
-        self.assertEqual(len(universe), 144)
-        self.assertEqual(len(image), 90)
-        self.assertEqual(image, {(x, y) for x, y in universe if len(x) == len(y)})
+        preimages = {key: [] for key in pairs(principles, repeat=2)}
+        for term in sources(persons):
+            preimages[tuple(zip(*term))].append(term)
+        self.assertEqual(len(preimages), 144)
+        for (x, y), terms in preimages.items():
+            # A singleton list checks multiplicity and both ordered slots.
+            expected = [tuple(zip(x, y))] if len(x) == len(y) else []
+            self.assertEqual(terms, expected, (x, y))
+        self.assertEqual(sum(map(len, preimages.values())), 90)
         self.assertEqual(both.relations["begets"], {((("a",), ("a",)), ("b", "b"))})
         for symbol, arity in (("isSingle", 1), ("isJoint", 2)):
             rows = both.relations[symbol]
