@@ -1,12 +1,81 @@
 # The conciliar dialogues
 
-A speaker can quote a claim, adopt a text, specify a meaning or commit to a proposition. Only some of these moves change the available premises. The [source directory](../../sources/README.md) contains the historical examples and their interpretations. The [vocabulary and rules](../../casaubon/corpus.py) specify which inferences are available to everyone.
+What does B concede by reading “one will” as the will of the acting
+subject? In the [wills dialogue](../studies/07-wills.md), B fixes the
+question but leaves the answer open. The evidence for one personal will
+comes with a second document. In the [dialogue on the Marian title](../studies/10-premises.md),
+the speakers supply the evidence themselves. Their proof depends on a
+premise they accept only for the duration of a supposition.
 
-Use Python 3.10 or newer. All shell examples here start in the [repository root](../../README.md). Agda is optional unless you want to verify proofs.
+[Runnable sessions](#a-first-session) · [Commands](#commands) ·
+[Judgments](#what-the-results-mean) · [Documents](#choosing-the-documents) ·
+[Proofs](#produce-and-verify-proofs)
+
+## What does “one” count?
+
+A and B deliberately share a **source**, Constantinople III (`681`), so
+that the evidence stays fixed while their readings differ. In the
+[local account](../../sources/07-wills/README.md) of the *Exposition of faith*,
+the human will follows the divine. Agreement here presupposes two wills.
+The [editorial mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
+grants both `concord` and `count(naturalwills,two)`.
+
+A **reading** selects a formula for a speaker’s future uses of a phrase.
+Before A chooses, “one will” gives the diagnostic `AMBIGUOUS`. A’s natural
+reading asks about `count(naturalwills,one)`. The [exact count rule](../../casaubon/corpus.py#L94-L101)
+derives its denial from two, so the answer is `OPPOSED`. B’s personal
+reading asks about `count(personalwills,one)`. The answer is `OPEN`
+because neither sign follows in this fragment.
+
+Could the unity of the acting subject itself imply one personal will?
+Then the [passage following the five synods](../../sources/07-wills/case.json#L8-L15)
+would already settle B’s question through `count(subjects,one)`. The rules
+keep those counts separate. B retains the personal reading and adds the
+Anglican–Oriental Orthodox Agreed Statement on Christology, Cairo revision
+(`2014`). The mapping of [§8, p. 5](../../sources/07-wills/case.json#L34-L39)
+grants one personal will directly. B now gets `SUPPORTED`. A still has
+only the council.
+
+“One will” is an English [dialogue phrase](../../casaubon/dialogue.py#L39-L57).
+For these two documents the local evidence consists of summaries and
+mappings. The catalog supplies neither a transcription nor a translation.
+No external edition was consulted.
+
+## Who supplies the missing premise?
+
+[Case 10](../../sources/10-premises/README.md) distributes an argument
+from the [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15)
+(`431`, union and birth) between two hypothetical speakers. Neither adopts
+a document. A report (`~`) would merely mention a claim. A **commitment**
+(`+` or `-`) adds a signed premise to the speaker’s account.
+
+A affirms that Mary bore the child in his humanity. B affirms the Word’s
+divinity. Even together they lack a reason to identify the child with
+the Word. After `push`, B grants that identity. In the pool, the
+[rule `birth`](../../casaubon/corpus.py#L68-L69) now gives
+`born(word,mary,human)`. The [rule `title`](../../casaubon/corpus.py#L76-L77)
+combines this with B’s divinity premise to yield `theotokos(mary)`.
+Each speaker alone still gets `OPEN`. Pooling joins their premises for
+one question without transferring either speaker’s claims to the other.
+
+A then denies the title. The pool retains the proof and gains a denial
+(`BOTH`). At `pop` the speakers recover the documents, readings and
+commitments they had at `push`. B’s identification and A’s denial both
+disappear. A’s claim about birth and B’s about divinity survive. The
+pooled title returns to `OPEN`. The earlier judgments remain on record.
 
 ## A first session
 
-Run `python3 dialogue.py` and enter these lines, or put them in a text file. Input is a controlled language. Lines beginning with `#` are comments.
+All commands start in the [repository root](../../README.md) with Python
+3.10 or newer. Only proof verification requires Agda. Start a fresh
+`python3 dialogue.py` for each block, with no documents, readings or
+commitments. Enter the lines or save them for `python3 dialogue.py my-dialogue.txt`.
+Input is a controlled language. Lines beginning with `#` are comments.
+
+### Two readings of “one will”
+
+This reduction of [case 07](../../sources/07-wills/dialogue.txt) retains
+the four responses above and the final pooled question.
 
 ```text
 use 681
@@ -20,11 +89,49 @@ B ? one will
 A&B ? count(naturalwills,two)
 ```
 
-The unqualified question is ambiguous. After the readers supply their senses, A's claim is opposed and B's is open. B's supplementary document supplies a positive proof of the personal reading. The last question, in a temporarily pooled context, still finds two natural wills.
+The last answer is `SUPPORTED`. Both mappings grant two natural wills.
 
-For the worked examples, start in the extracted Casaubon directory.
+### A temporary identity premise
+
+This reduction of [case 10](../../sources/10-premises/dialogue.txt) keeps
+all four pooled questions about the title. Each commitment displays the
+status of the signed claim **before** adding it.
+
+```text
+A + born(child,mary,human)
+B + god(word)
+A&B ? theotokos(mary)        # OPEN
+push
+B + sameperson(child,word)
+A&B ? theotokos(mary)        # SUPPORTED
+A - theotokos(mary)
+A&B ? theotokos(mary)        # BOTH
+pop
+A&B ? theotokos(mary)        # OPEN
+```
+
+**Counterfactual with the same premises.** If `B + sameperson(child,word)`
+moves immediately before `push`, only A’s denial is discharged. The first
+three answers stay the same. The last becomes `SUPPORTED` because B
+keeps the identity needed for `birth`.
+
+**Counterfactual with a shared source.** With `use 681` before the block
+as printed, the four pooled answers are `SUPPORTED`, `SUPPORTED`, `BOTH`
+and `SUPPORTED`. The [first passage of the Exposition](../../sources/07-wills/case.json#L8-L15)
+already grants both divinity and the title. Even A alone can prove the
+title, so A’s denial creates a local clash. Discharge removes the denial
+and the identity but leaves the shared grant intact.
+
+### Reproduction and reference
+
+The first two commands replay the complete sessions. The
+[source directory](../../sources/README.md) records the historical examples
+and their interpretations. The [vocabulary and rules](../../casaubon/corpus.py)
+specify which inferences are available to everyone.
 
 ```sh
+python3 -m casaubon run 07
+python3 -m casaubon run 10
 python3 -m casaubon run 04
 python3 -m casaubon run 11
 python3 dialogue.py --common 431 Nestorius
@@ -96,7 +203,14 @@ Counts of `essences` and `hypostases` concern the Trinity. `subjects`, `natures`
 
 The seven codes are 325, 381, 431, 451, 553, 681 and 787. The last two stand for Constantinople III (680–681) and Nicaea II. The code 431 selects the received second letter of Cyril. The word `Nestorius` selects his reply. The latter's silence in this fragment about a two-person thesis cannot by itself settle historical attribution. `Arius` represents portions of his letter to Eusebius. Codes 362 and 382 select other fourth-century synodal witnesses. Code 1439 selects a clause of Florence. Codes 1994 and 2014 select modern agreements. `Gregory101` selects Gregory of Nazianzus on the human mind, the passion and the Marian title. Each is a separate fragment and there is no hidden chronological inheritance. The rules are explicit interpretations. A closed table from the first study is never silently applied to an open documentary question.
 
-`--common` intersects the signed atomic consequences of each specified source **after** taking each closure separately. This is a small comparison language. The [relational product and core](../patterns/README.md) handle arbitrary finite conjunctive patterns. A pooled question allows a proof to draw on premises from multiple people. [Case 10](../../sources/10-premises/README.md) and the hand-written module [Conversation.agda](../../agda/Conversation.agda) exhibit a strict difference.
+`--common` intersects the signed atomic consequences of each specified source **after** taking each closure separately. This is a small comparison language. A pooled question allows a proof to draw on premises from multiple people. [Case 10](../../sources/10-premises/README.md) and the hand-written module [Conversation.agda](../../agda/Conversation.agda) exhibit a strict difference.
+
+The [relational product and core](../patterns/README.md) address a different
+question. Which finite existential conjunctions have witnesses in every
+input? For a fixed signature the core preserves their existence. Two
+homomorphisms from a pattern into the respective factors determine a
+unique map into the product, pointwise. Passing to the core can merge
+distinct assignments.
 
 ## Identify a missing premise
 
@@ -105,7 +219,9 @@ python3 -m casaubon source 431 'theotokos(mary)'
 python3 -m casaubon source Nestorius 'theotokos(mary)'
 ```
 
-The first query traces a proof through `birth` and `title`. The second reports `OPEN` and lists the premise `born(word,mary,human)` missing from `title`. The checker can show a blocked rule even when its missing premise could itself be the conclusion of another rule. Try the following in a fresh session.
+The first query traces a proof through `birth` and `title`. The second reports `OPEN` and lists the premise `born(word,mary,human)` missing from `title`. The checker can show a blocked rule even when its missing premise could itself be the conclusion of another rule.
+
+**Hypothetical trial in a fresh session**
 
 ```text
 N uses Nestorius
@@ -118,7 +234,7 @@ pop
 N ? theotokos(mary)
 ```
 
-Adding the birth suffices in this context. It need not be the only way to supply a proof. The assumption disappears on `pop`.
+Adding the birth suffices in this context. It need not be the only way to supply a proof. On `pop`, N loses the assumption and keeps `Nestorius`. The title is `OPEN` again.
 
 ## Produce and verify proofs
 
@@ -130,5 +246,12 @@ python3 -m casaubon run 07 --emit agda/MyTrial.agda
 Use a fresh module name beginning with an uppercase letter. The emitter refuses to overwrite a file. For a custom transcript, substitute `python3 dialogue.py my-dialogue.txt --emit agda/MyTrial.agda`. To capture live input, use `python3 dialogue.py --emit agda/MyTrial.agda` and finish with Ctrl-D.
 
 There are certificates for questions, judgments before a commitment, new clashes and successful rule applications. Reports, lexical commands, blocked attempts and failed elaborations produce no signed judgment. Each distinct context gets its own type of grants. The comment above each answer gives the transcript location. Answer numbers follow the original input order even when certificates share lemmas.
+
+Forward closure and backward certificate search share the same grants and
+rules. [Agda checks each verdict against its emitted context](../../agda/README.md#what-the-check-establishes).
+For `OPEN`, the certificate rules out derivations of either sign. This
+constructive negation of derivability differs from a speaker’s signed
+denial. The check leaves historical interpretation and the translation
+of turns into contexts outside its scope.
 
 The [Agda guide](../../agda/README.md) explains how Agda checks an open answer. For any change to a checked-in case, follow the [regeneration instructions](../../sources/README.md).
