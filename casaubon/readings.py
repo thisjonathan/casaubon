@@ -7,25 +7,26 @@ import sys
 from . import catalog, dialogue
 
 
-def _proof(tree, document, passages):
+def _proof(tree, document, passages, fields):
     node = {"claim": tree.claim, "origin": tree.origin,
-            "premises": [_proof(child, document, passages) for child in tree.premises]}
+            "premises": [_proof(child, document, passages, fields) for child in tree.premises]}
     if passages is not None and not tree.premises and tree.claim in dialogue.DOCS[document].claims:
         node["passages"] = [
-            {"id": p.id, "language": p.language, "locator": p.locator, "url": p.url,
-             "excerpt": p.excerpt, "gloss": p.gloss, "reading": p.reading}
+            {field: getattr(p, field) for field in fields}
             for p in catalog.search(passages, document=document, grant=tree.claim)
         ]
     return node
 
 
 def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
-                  with_passages: bool = False) -> dict:
+                  with_passages: bool = False, credits: bool = False) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
     supplies its own grants, with no local commitments or shared premises.
     With passages, direct leaves list matching transcriptions in catalog order.
+    reading_table("one hypostasis", "Tert25", credits=True) includes passages
+    with their catalog work and edition. Unlinked grants keep an empty list.
     """
     phrase = " ".join(phrase.lower().split())
     unsigned = phrase.removeprefix("!").strip()
@@ -45,7 +46,10 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         if code not in dialogue.DOCS:
             raise ValueError(f"Unknown document {code!r}. See python3 -m casaubon list.")
 
-    passages = catalog.load() if with_passages else None
+    passages = catalog.load() if with_passages or credits else None
+    fields = ("id", "language", "locator", "url", "excerpt", "gloss", "reading")
+    if credits:
+        fields += ("work", "edition")
     closures = {code: dialogue.close((code,)) for code in keys}
     rows = []
     for sense in senses:
@@ -55,7 +59,7 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
             cells.append({
                 "document": code,
                 "verdict": dialogue.status(known, claim),
-                "proofs": [_proof(known[p], code, passages)
+                "proofs": [_proof(known[p], code, passages, fields)
                            for p in (claim, dialogue.flip(claim)) if p in known],
             })
         rows.append({"sense": sense, "claim": claim, "cells": cells})
@@ -118,6 +122,9 @@ def _lines(proof, indent="    "):
         yield f"{indent}  No linked transcription for this grant"
     for p in proof.get("passages", ()):
         yield f"{indent}  [{p['id']} · {p['language']}] {p['locator']}"
+        if "work" in p:
+            yield f"{indent}    Work · {p['work']}"
+            yield f"{indent}    Edition · {p['edition']}"
         yield f"{indent}    {p['excerpt']}"
         yield f"{indent}    Gloss · {p['gloss']}"
         yield f"{indent}    Editorial reading · {p['reading']}"
@@ -139,17 +146,21 @@ def _report(table):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="python3 -m casaubon.readings", description=__doc__)
+    parser = argparse.ArgumentParser(
+        prog="python3 -m casaubon.readings", description=__doc__,
+        epilog="Example: %(prog)s 'one hypostasis' Tert25 --credits")
     parser.add_argument("phrase", help="quoted phrase, e.g. 'one will' or '!God suffered'")
     parser.add_argument("documents", metavar="DOCUMENT", nargs="+", help="case-sensitive key")
     parser.add_argument("--reading", metavar="SENSE", help="mark a sense without hiding the others")
     parser.add_argument("--with-passages", action="store_true",
                         help="show catalog excerpts and editorial readings for direct grants")
+    parser.add_argument("--credits", action="store_true",
+                        help="include passages with work and edition for linked direct grants")
     parser.add_argument("--json", action="store_true", help="print the structured table")
     args = parser.parse_args(argv)
     try:
         table = reading_table(args.phrase, args.documents, reading=args.reading,
-                              with_passages=args.with_passages)
+                              with_passages=args.with_passages, credits=args.credits)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
