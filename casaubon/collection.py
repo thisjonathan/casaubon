@@ -5,7 +5,7 @@ from collections import defaultdict
 from html import escape
 from pathlib import Path
 
-from . import catalog, dialogue
+from . import catalog, dialogue, library
 from .registry import CASES, DOCS
 from .replay_html import trace
 
@@ -33,6 +33,7 @@ def _cards():
     excerpts = defaultdict(list)
     mapped = defaultdict(list)
     passages = catalog.load()
+    volumes = {key: library.read_book(key) for key in library.BOOKS}
     for p in passages:
         excerpts[p.document].append(_link("transcription", p.id))
         for grant in p.grants:
@@ -99,6 +100,14 @@ def _cards():
                 f"<p>{escape(p.locator)} · {escape(p.edition)}</p><small>{escape(p.url)}</small>"
                 f"<h3>Editorial gloss</h3><p>{escape(p.gloss)}</p>"
                 f"<h3>Editorial reading</h3><p>{escape(p.reading)}</p>")
+        if ref := library.JOHN_REFS.get(p.id):
+            body += f"<details><summary>Read John {ref} offline in Greek and Latin</summary>"
+            for key, lang in (("wh", "grc"), ("clementine", "la")):
+                label = library.BOOKS[key][1]
+                body += (f"<h3>{escape(label)}</h3>"
+                         f'<p lang="{lang}">{escape(volumes[key][ref])}</p>')
+            body += ("<p>Separate witnesses for comparison. The catalog quotes the Nova Vulgata "
+                     "for Latin. The local full text uses the Clementine Vulgate.</p></details>")
         if p.document:
             doc = DOCS[p.document]
             body += f'<p>Document {_link("document", p.document, p.document + " · " + doc.title)}</p>'

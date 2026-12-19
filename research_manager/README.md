@@ -226,11 +226,51 @@ There is no automatic budget renewal or remote push.
 
 ```sh
 ./rmgr run catalog-continuation --worker codex --browser --rolling-head \
-  --implementation-followups --auto-verify --auto-revise
+  --implementation-followups --auto-verify --auto-revise --replan-minutes 90
 ```
 
 Use `./rmgr monitor catalog-continuation --once` for progress and
 `./rmgr pause catalog-continuation --wait` to stop dispatch and wait for active jobs.
+
+### Periodic planning
+
+Use `--replan-minutes 90` on a patch run with `--rolling-head`,
+`--implementation-followups` and `--auto-verify` to give a read-only planner
+a worker slot. This uses the same adapter, scheduler, absolute deadline and
+call budget as the authors and critics. The option applies to this invocation.
+Include it again on restart to keep planning. Each planning round costs one
+reservation, even when it returns nothing.
+
+The first round starts when a verified integration has room for a follow-up.
+Critics take precedence. Subsequent rounds require a new integration and the
+requested interval since the last round. An otherwise drained queue can
+trigger an early round after a new integration. Pausing and restarting preserves
+the last planning time. No new integration means no repeated polling calls.
+
+The planner inspects the current checkout, up to 20 eligible integrated tasks and
+related work. It can propose up to four new implementations, one per parent.
+The manager rejects duplicate questions and stale or unlisted parents, rechecks
+the parent's edit permissions and enforces depth, child, task and call limits.
+A proposed change must fit the parent's scope. Every admitted task goes through
+the usual author, critic and verification process. No branch or budget changes
+are available to the planner. Use `./rmgr log ID` for planning rounds and
+`./rmgr show TASK --json` for the planner's recorded proposals and decisions.
+
+### Bring a reviewed local commit into a paused campaign
+
+Ordinary runs stop when another process moves the branch. If you intentionally
+need to supply new local sources or tooling, first run `./rmgr pause ID --wait`.
+Review and test the complete change, then create one local commit on top of the
+last campaign tip. Inspect its full ID and contents with `git show`.
+
+`./rmgr resume ID --checkpoint FULL_COMMIT_ID` explicitly trusts that exact
+operator commit. **This authorizes its code to run in subsequent local checks.**
+The manager checks the branch, clean checkout, exact parent, absence of active
+jobs and the recorded operator pause. It records a checkpoint event separately
+from reviewed worker integrations. The command preserves the original deadline,
+call count, pinned attempts, pending reviews and file grants. Start the same
+run command again to dispatch work. Fresh independent assignments with
+`--rolling-head` will use the new commit.
 
 ## How a search advances
 
@@ -708,7 +748,7 @@ change that branch without confirmation.
 **`--rolling-head`** picks the latest commit integrated by this campaign when
 fresh work takes a slot. A task already marked ready can pick up a merge that
 happened while it waited. Before the first integration it uses the campaign
-base. Unrelated commits are never adopted. If the checked-out branch or tip
+base. Only an explicit [operator checkpoint](#bring-a-reviewed-local-commit-into-a-paused-campaign) can introduce an outside commit. If the checked-out branch or tip
 has changed when the manager needs to advance a snapshot, dispatch pauses.
 
 Ordinary investigation follow-ups can recheck earlier findings on newer code.
@@ -789,8 +829,8 @@ to the commit prompt. To restart dispatch, use
 deadline and call cap still apply. Local checks consume wall time and no
 model calls. Workers and critics can use the remaining calls.
 
-Start on the branch recorded at import, at the original base or the most
-recent commit integrated by this campaign. Keep the index clear. The manager
+Start on the branch recorded at import, at the original base, the latest
+campaign integration or an explicitly trusted checkpoint. Keep the index clear. The manager
 requires a passing independent reproduction, checks the frozen diff and scope,
 and runs the same local checks as verified batch integration. It checks the
 combined result again when the branch has advanced relative to the candidate.

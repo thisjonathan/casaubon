@@ -45,6 +45,11 @@ The council numbers follow the conventional sequence from Nicaea I to Nicaea II.
 
 ## Historical catalog
 
+Read [John in Greek and Latin](_texts/README.md) from the included files.
+Try `python3 -m casaubon.library 15:26` to compare the surrounding text.
+The full Latin volume is the Clementine Vulgate. Each catalog excerpt retains
+the attribution of its own edition.
+
 The [catalog](catalog.json) contains short transcriptions from linked digital texts,
 including Latin translations. Each record gives its own edition, locator and URL.
 The English gloss and interpretive note are local. A passage can contain words

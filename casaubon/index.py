@@ -133,6 +133,7 @@ def render():
     heading(2, "ref-excerpts", "Catalog excerpts")
     lines.extend(["IDs refer to `sources/catalog.json`. The edition locator can differ "
                   "from the registry passage.", ""])
+    lines.extend([" · ".join(link(p.id, f"ref-excerpt-{p.id}") for p in excerpts), ""])
     for p in excerpts:
         heading(3, f"ref-excerpt-{p.id}", f"{p.id} · {p.language}")
         lines.extend([f"{_text(p.work)} · {_text(p.locator)} · "

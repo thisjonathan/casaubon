@@ -7,6 +7,7 @@ ARCHIVE = ROOT / "dist" / "Casaubon.zip"
 PATTERNS = (
     ".gitignore", "Makefile", "README.md", "dialogue.py",
     "casaubon/*.py", "scripts/*.py", "tests/*.py", "docs/**/README.md",
+    "sources/_texts/README.md", "sources/_texts/john-wh.txt", "sources/_texts/john-clementine.txt",
     "sources/README.md", "sources/catalog.json", "sources/[0-9][0-9]-*/README.md",
     "sources/[0-9][0-9]-*/case.json", "sources/[0-9][0-9]-*/dialogue.txt",
     "agda/README.md", "agda/*.agda",

@@ -136,6 +136,11 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
             a["ordinal"] - 1,
         )
     guide = (PACKAGE / "guidance.md").read_text()
+    if purpose == "replan":
+        from . import replan
+
+        info.update(replan.context(s, t))
+        guide += replan.GUIDE
     if session:
         info["browser_results"] = str(session.output)
         guide += "\n" + browser.GUIDE

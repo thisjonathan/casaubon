@@ -45,7 +45,11 @@ class CollectionTests(unittest.TestCase):
             expected.add(key)
             for value in (p.excerpt, p.locator, p.gloss, p.reading, p.url):
                 self.assertIn(escape(value), cards[key])
-            self.assertIn(f'href="#document-{p.document}"', cards[key])
+            if p.document is None:
+                self.assertIn("Catalog only", cards[key])
+                self.assertNotIn('href="#document-', cards[key])
+            else:
+                self.assertIn(f'href="#document-{p.document}"', cards[key])
             self.assertCountEqual(re.findall(r'href="#claim-([^"]+)"', cards[key]), p.grants)
         for n, case in CASES.items():
             for _, _, p, _, _ in dialogue.replay(case.path, quiet=True).samples:
@@ -56,6 +60,17 @@ class CollectionTests(unittest.TestCase):
             self.assertIn(f'href="#{key}"', page.split("<article")[0])
             for other in re.findall(r'href="#([^"]+)"', body):
                 self.assertIn(f'href="#{key}"', cards[other], (key, other))
+
+    def test_local_john_context(self):
+        from casaubon import library
+        page = self.collection.render()
+        cards = dict(re.findall(r'<article id="([^"]+)"[^>]*>(.*?)</article>', page, re.S))
+        for pid, ref in library.JOHN_REFS.items():
+            body = cards["transcription-" + pid]
+            self.assertIn(f"Read John {ref} offline", body)
+            for verse in library.lookup(ref):
+                self.assertIn(escape(verse["text"]), body)
+                self.assertIn(escape(verse["label"]), body)
 
     def test_exercises_and_missing_transcriptions(self):
         page = self.collection.render()

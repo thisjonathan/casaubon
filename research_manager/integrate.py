@@ -128,6 +128,7 @@ def active_auto_run(s):
         return None
     run = rows[0]
     settings = parse(run["payload"])
+    run["replan_minutes"] = settings.get("replan_minutes")
     run["auto_verify"] = bool(settings.get("auto_verify"))
     run["auto_revise"] = bool(settings.get("auto_revise"))
     if not (run["auto_verify"] or run["auto_revise"]):
@@ -512,6 +513,14 @@ def recover_fast(s, campaign=None):
             return
 
 
+def campaign_tip(s, c):
+    rows = s.rows(
+        """SELECT payload FROM events WHERE campaign=? AND kind IN ('integrated','checkpoint')
+           ORDER BY seq DESC LIMIT 1""", c["id"],
+    )
+    return parse(rows[0]["payload"])["commit"] if rows else c["base_oid"]
+
+
 class FastForward:
     """One explicit invocation, one target branch, one rollback point."""
 
@@ -524,11 +533,7 @@ class FastForward:
         if verify_campaign:
             c = s.campaign(verify_campaign)
             policy.require(c["policy"] == "patch", "--auto-verify requires a patch campaign")
-            events = s.rows(
-                "SELECT payload FROM events WHERE campaign=? AND kind='integrated' ORDER BY seq DESC LIMIT 1",
-                verify_campaign,
-            )
-            expected = parse(events[0]["payload"])["commit"] if events else c["base_oid"]
+            expected = campaign_tip(s, c)
             if self.branch != c["branch"] or self.head != expected:
                 raise Conflict(
                     "--auto-verify requires the campaign branch at its last integrated commit or initial base"
