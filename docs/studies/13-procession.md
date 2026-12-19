@@ -151,14 +151,44 @@ J ? count(principles,one)                # OPEN  count(principles,one)
 ```
 
 Count can exclude two without identifying either contributor. Joint can
-identify both without settling either count. Joint also isolates the
-premise that a collective reading of the creed would introduce. Under
-that reading the two answers survive but their proofs change. In J’s
+identify both without settling either count. In J’s
 trial [solenotson](../../casaubon/corpus.py#L84-L89) supplies the denial
 that the unextended relative clause lacked. Even exclusivity supplies
 no numerical rule here.
 
-The [Python test](../../tests/test_study_13.py) replays both blocks.
+## Does the Quicumque rule out the Father as sole origin?
+
+Read *a Patre et Filio* twice. Q uses the catalog’s distributive reading.
+For the **hypothetical collective reading**, C starts without a document,
+keeps the denial of creation and replaces the two direct procession grants
+with one joint origin. Loading Quicumque for C would keep the original
+grants as well. Start a fresh `python3.12 -B dialogue.py` and paste this block.
+
+```text
+Q uses Quicumque
+Q ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+Q ? proceeds(spirit,word)            # SUPPORTED  proceeds(spirit,word)
+Q ? count(principles,one)            # OPEN  count(principles,one)
+Q ? count(principles,two)            # OPEN  count(principles,two)
+Q ? soleorigin(spirit,father)        # OPEN  soleorigin(spirit,father)
+
+C + !created(spirit)                 # BEFORE COMMITMENT  OPEN  !created(spirit)
+C + jointorigin(spirit,father,word)  # BEFORE COMMITMENT  OPEN  jointorigin(spirit,father,word)
+C ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+C ? proceeds(spirit,word)            # SUPPORTED  proceeds(spirit,word)
+C ? count(principles,one)            # OPEN  count(principles,one)
+C ? count(principles,two)            # OPEN  count(principles,two)
+C ? soleorigin(spirit,father)        # OPPOSED  soleorigin(spirit,father)
+```
+
+Both readings name Father and Son and leave both counts open. Q has no
+rule from the Son’s participation to a denial of sole origin. In particular,
+`solenotson` does not run by contraposition. For C, the same joint premise
+supports both attributions through `jointfather` and `jointson` and yields
+`!soleorigin(spirit,father)` through [jointnotsole](../../casaubon/corpus.py#L82-L83).
+That signed denial explains why C answers **OPPOSED** where Q answers **OPEN**.
+
+The [Python test](../../tests/test_study_13.py) replays all three blocks.
 The [case certificates](../../agda/Sessions.agda#L1901-L2079) cover the
 original judgments. The extra questions and reduced trials are Python
 checks only. [Forward closure and backward search](../../agda/README.md#what-the-check-establishes)

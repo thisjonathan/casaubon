@@ -52,7 +52,7 @@ class ProcessionStudyTests(unittest.TestCase):
 
     def test_document_readings(self):
         blocks = re.findall(r"^```text\n(.*?)^```$", self.guide(), re.M | re.S)
-        self.assertEqual(len(blocks), 2)
+        self.assertEqual(len(blocks), 3)
         john, creed, augustine = ("John1526",), ("Quicumque",), ("Augustine5",)
         pool = creed + augustine
         self.assertEqual(self.replay(blocks[0]), [
@@ -89,3 +89,27 @@ class ProcessionStudyTests(unittest.TestCase):
             (john, (SOLE,), SON, "opposed"),
             (john, (SOLE,), ONE, "open"),
         ])
+
+        denial = "!created(spirit)"
+        collective = (denial, JOINT)
+        comparison = self.replay(blocks[2])
+        self.assertEqual(comparison, [
+            (creed, (), FATHER, "supported"),
+            (creed, (), SON, "supported"),
+            (creed, (), ONE, "open"),
+            (creed, (), TWO, "open"),
+            (creed, (), SOLE, "open"),
+            ((), (), denial, "open"),
+            ((), (denial,), JOINT, "open"),
+            ((), collective, FATHER, "supported"),
+            ((), collective, SON, "supported"),
+            ((), collective, ONE, "open"),
+            ((), collective, TWO, "open"),
+            ((), collective, SOLE, "opposed"),
+        ])
+        docs, local, _, _ = comparison[-1]
+        known = dialogue.close(docs, dict.fromkeys(local, "C"))
+        for claim, rule in ((FATHER, "jointfather"), (SON, "jointson"),
+                            ("!" + SOLE, "jointnotsole")):
+            self.assertEqual(known[claim].origin.split(" · ")[0], rule)
+            self.assertEqual(known[claim].premises, (known[JOINT],))
