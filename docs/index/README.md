@@ -86,14 +86,58 @@ exclusive origin, a hypothetical assumption in case 09.
 
 **Applies in** checks every premise against each document’s forward closure
 separately, even when the conclusion is also a grant. **None** means no single
-document enables that rule. The index does not pool documents, adopt speaker
-assumptions or decide a query’s verdict. An `OPEN` verdict in the CLI concerns
-only the selected fragment. Agda checks emitted contexts, not these listings.
+document enables that rule. This calculation excludes pooling and speaker
+assumptions. Transcript answers use the context of each turn. An `OPEN` verdict
+concerns only the selected fragment. Agda checks emitted contexts, not these listings.
 
 The entries cover direct grants and rule conclusions. Premises outside that
 set appear as plain code. For example, `!count(naturalwills,one)` has a rule
 from `count(naturalwills,two)` in `681` and `2014`. This leaves the personal
 axis untouched. Only `2014` directly grants `count(personalwills,one)`.
+
+## Trace a question through its readings
+
+```sh
+python3 -B -m casaubon.index > reference.md
+python3 -B -m casaubon run 07
+python3 -B -m casaubon run 10
+```
+
+Under **Questions**, follow **one will**. Compare the four rows with the
+[case 07 transcript](../../sources/07-wills/dialogue.txt). Each case number
+opens the case entry. Each line number opens the original question there,
+with spacing folded for Markdown. Follow **Line** to return to the group.
+
+| Line | Reading and result |
+| --- | --- |
+| 3 | A has chosen no sense yet. Both alternatives appear above the rows. |
+| 5 | A counts natural wills. Follow **opposite** to the rule excluding one given two in `681`. |
+| 11 | B counts personal wills. The shared fragment leaves the question open. |
+| 14 | B keeps that reading and adds `2014`. Follow the personal count to the direct grant in §8. |
+
+For the reverse route, search for `τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον` in
+`constantinople-spirit`. Follow **Claim** beside `proceeds(spirit,father)`,
+then **Asked as** to case 09 lines 4 and 5. Both answers are supported.
+The first uses a direct grant in `381`, the second a rule from `1439`.
+**Opposite asked as** links questions about the other sign. Links show
+available entries even when the turn has no proof. A formula outside the
+signed claim index stays plain code.
+
+The index covers every `?` turn in the registered files, in case and physical
+line order within each group. Comments and blank lines count for numbering.
+Grouping lowercases the question and folds whitespace, retaining the sign
+and keeping different wordings separate. **Readings** lists the registered
+alternatives. A row shows only the choice active then. `AMBIGUOUS` and
+`ILL-TYPED` have no judgment. Commitments, reports and rule requests do
+not create question rows.
+
+**Multiple speakers** counts distinct names within each case. **pooled**
+marks a single joint question using combined premises. For example,
+[case 10](../../sources/10-premises/dialogue.txt) asks `A&B ? theotokos(mary)`
+four times with answers `OPEN`, `SUPPORTED`, `BOTH`, `OPEN`. The two middle
+turns occur inside a supposition. Local premises are hypothetical throughout,
+including outside suppositions. Pooling differs from comparing separate
+closures. Replay the case to inspect intervening moves and proof steps.
 
 ## Stable links and checks
 
@@ -105,9 +149,11 @@ as in `#ref-claim-deny-count-naturalwills-one`. They survive locator edits.
 Passage fragments use the document key, a readable slug and the first twelve
 hex digits of the SHA-256 digest of the exact UTF-8 registry locator. Reordering
 records leaves these links intact. Editing the locator changes its fragment.
+Question fragments use the normalized wording and a digest as above.
+Line fragments such as `#ref-line-07-11` move when earlier lines are inserted.
 Duplicate targets and unresolved links stop generation before output.
 
-Run `python3 -B -m unittest tests.test_source_index tests.test_reader_index`
+Run `python3 -B -m unittest tests.test_source_index tests.test_reader_index tests.test_case_links`
 to check links, grants, rule applicability, transcript selections, escaping
 and deterministic output. These checks do not verify external editions or
 historical attribution.

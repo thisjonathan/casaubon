@@ -1,6 +1,7 @@
 """Print an offline Markdown reference to the local documentary mappings."""
 import argparse
 from collections import defaultdict
+from dataclasses import dataclass
 from hashlib import sha256
 from html import escape
 import re
@@ -10,21 +11,56 @@ from urllib.parse import quote, urlsplit
 
 def selections(lines, label="session"):
     """Collect every selection, even one replaced or discharged before a query."""
-    from .dialogue import Session
+    return _replay(lines, label)[0]
 
+
+@dataclass(frozen=True)
+class _Question:
+    line: int
+    speakers: str
+    text: str
+    reading: str | None
+    claim: str | None
+    answer: str
+    hypothetical: bool
+
+
+def _replay(lines, label):
+    from .dialogue import PHRASES, Session
+
+    questions = []
     session = Session(label=label)
     used = set()
     for line in lines:
+        before = len(session.samples)
         try:
-            session.turn(line)
+            reply = session.turn(line)
         except ValueError as error:
             raise ValueError(f"{label}:{session.line} {error}") from error
         used.update(session.books)
         for voice in session.voices.values():
             used.update(voice.books)
+        # Only a validated ? move can contribute here. Other moves can
+        # also record judgments, and diagnostics don't record any.
+        words = line.partition("#")[0].split()
+        if words[1:2] != ["?"]:
+            continue
+        speakers = words[0]
+        text = " ".join(words[2:]).lower()
+        phrase = PHRASES.get(text.removeprefix("!").strip())
+        reading = claim = None
+        if len(session.samples) > before:
+            _, _, claim, answer, _ = session.samples[-1]
+            if phrase:
+                axis = phrase[0]
+                reading = f"{axis}={session.voices[speakers].lexicon[axis]}"
+        else:
+            answer = reply[0].split()[0]
+        questions.append(_Question(session.line, speakers, text, reading, claim,
+                                   answer.upper(), bool(session.stack)))
     if session.stack:
         raise ValueError(f"{label} has unclosed suppositions")
-    return used
+    return used, questions
 
 
 def _text(value):
@@ -76,6 +112,11 @@ def _claim_id(claim):
     return f"ref-claim-{sign}-" + "-".join(parts)
 
 
+def _question_id(text):
+    slug = re.sub("[^a-z0-9]+", "-", text).strip("-")[:48]
+    return f"ref-question-{slug}-{sha256(text.encode()).hexdigest()[:12]}"
+
+
 def render():
     from . import catalog, dialogue
     from .registry import CASES, DOCS
@@ -90,11 +131,15 @@ def render():
     lines = ["# Casaubon · Source index", ""]
     anchors, targets = set(), set()
 
-    def heading(level, anchor, title):
+    def mark(anchor):
         if anchor in anchors:
             raise ValueError(f"duplicate fragment {anchor}")
         anchors.add(anchor)
-        lines.extend([f'<a id="{anchor}"></a>', "", "#" * level + " " + title, ""])
+        lines.extend([f'<a id="{anchor}"></a>', ""])
+
+    def heading(level, anchor, title):
+        mark(anchor)
+        lines.extend(["#" * level + " " + title, ""])
 
     def link(label, anchor):
         targets.add(anchor)
@@ -106,23 +151,38 @@ def render():
     def cases(numbers):
         return ", ".join(link(n, f"ref-case-{n}") for n in sorted(numbers)) or "none"
 
-    sections = ("Cases", "Documents", "Signed predicates", "Signed claims", "Excerpts")
+    def question_link(text):
+        return link(_text(text), _question_id(text))
+
+    sections = ("Cases", "Documents", "Signed predicates", "Questions", "Signed claims", "Excerpts")
     lines.extend([
         " · ".join(link(s, "ref-" + s.lower().replace(" ", "-")) for s in sections), "",
         "Direct grants are local passage readings. `!` marks a signed denial. "
-        "Signed claims list rules separately. Speaker commitments are excluded. "
+        "Signed claims list rules separately. Only transcript answers use speaker commitments. "
         "Edition links are external references.", "",
     ])
     heading(2, "ref-cases", "Cases")
     lines.extend([cases(CASES), ""])
     used_in = defaultdict(list)
+    questions = defaultdict(list)
+    asked = defaultdict(set)
     for number, case in sorted(CASES.items()):
-        used = selections(case.path.read_text(encoding="utf-8").splitlines(), case.name)
+        transcript = case.path.read_text(encoding="utf-8").splitlines()
+        used, turns = _replay(transcript, case.name)
         for key in used:
             used_in[key].append(number)
         heading(3, f"ref-case-{number}", f"{case.name} · {_text(case.question)}")
         definition = documents(case.books) if case.books else "Exercise without new documents"
         lines.extend([f"- Defines · {definition}", f"- Transcript uses · {documents(used)}", ""])
+        if turns:
+            lines.extend([f"Questions in `sources/{case.name}/dialogue.txt`", ""])
+        for turn in turns:
+            questions[turn.text].append((number, turn))
+            if turn.claim:
+                asked[turn.claim].add(turn.text)
+            mark(f"ref-line-{number}-{turn.line}")
+            original = _text(transcript[turn.line - 1])
+            lines.extend([link(f"Line {turn.line}", _question_id(turn.text)) + f" · {original}", ""])
 
     heading(2, "ref-documents", "Documents and direct grants by passage")
     lines.extend([documents(DOCS), ""])
@@ -161,11 +221,6 @@ def render():
             lines.append(f"- `{grant}` · " + link(f"`{key}`", anchor))
         lines.append("")
 
-    heading(2, "ref-signed-claims", "Signed claims")
-    lines.extend(["Direct grants link to registry passages and their mapped excerpts. "
-                  "Each possible rule lists the documents that supply all its premises "
-                  "when closed separately. A rule with no such document is conditional. "
-                  "A missing derivation does not establish a denial.", ""])
     incoming = defaultdict(list)
     for name, rule in sorted(dialogue.RULES.items()):
         incoming[rule.conclusion].append((name, rule))
@@ -176,6 +231,49 @@ def render():
         label = f"`{claim}`"
         return link(label, _claim_id(claim)) if claim in claims else label
 
+    heading(2, "ref-questions", "Transcript questions")
+    lines.extend(["Readings are alternatives. Each row records one turn in its own context. "
+                  "Pooled questions combine speakers’ premises. Local assumptions are hypothetical. "
+                  "OPEN concerns only that fragment. AMBIGUOUS and ILL-TYPED give no judgment.", ""])
+    lines.extend([" · ".join(map(question_link, sorted(questions))), ""])
+    for text, turns in sorted(questions.items()):
+        heading(3, _question_id(text), _text(text))
+        phrase = dialogue.PHRASES.get(text.removeprefix("!").strip())
+        if phrase:
+            axis = phrase[0]
+            alternatives = []
+            for sense in dialogue.READINGS[axis]:
+                claim = dialogue.elaborate(text, {axis: sense})
+                alternatives.append(f"`{axis}={sense}` → {claim_link(claim)}")
+            lines.extend(["Readings · " + " · ".join(alternatives), ""])
+        voices = defaultdict(set)
+        for number, turn in turns:
+            voices[number].update(turn.speakers.split("&"))
+        multiple = [n for n, names in voices.items() if len(names) > 1]
+        if multiple:
+            lines.extend(["Multiple speakers in " + cases(multiple), ""])
+        for number, turn in turns:
+            row = [cases([number]), link(f"line {turn.line}", f"ref-line-{number}-{turn.line}"),
+                   f"`{turn.speakers}`"]
+            if "&" in turn.speakers:
+                row.append("pooled")
+            if turn.hypothetical:
+                row.append("inside supposition")
+            if turn.reading:
+                row.append(f"`{turn.reading}`")
+            if turn.claim:
+                row.append(claim_link(turn.claim))
+                opposite = dialogue.flip(turn.claim)
+                if opposite in claims:
+                    row.append("opposite " + claim_link(opposite))
+            lines.append("- " + " · ".join([*row, turn.answer]))
+        lines.append("")
+
+    heading(2, "ref-signed-claims", "Signed claims")
+    lines.extend(["Direct grants link to registry passages and their mapped excerpts. "
+                  "Each possible rule lists the documents that supply all its premises "
+                  "when closed separately. A rule with no such document is conditional. "
+                  "A missing derivation does not establish a denial.", ""])
     ordered_claims = sorted(claims, key=lambda c: (c.lstrip("!"), c.startswith("!")))
     lines.extend([" · ".join(map(claim_link, ordered_claims)), ""])
     for claim in ordered_claims:
@@ -195,6 +293,12 @@ def render():
             lines.append(f"- `{name}` requires {premises} · Applies in {documents(applicable)}")
         if claim in incoming:
             lines.append("")
+        if claim in asked:
+            lines.extend(["Asked as · " + " · ".join(map(question_link, sorted(asked[claim]))), ""])
+        opposite = dialogue.flip(claim)
+        if opposite in asked:
+            lines.extend(["Opposite asked as · " +
+                          " · ".join(map(question_link, sorted(asked[opposite]))), ""])
 
     heading(2, "ref-excerpts", "Catalog excerpts")
     lines.extend(["IDs refer to `sources/catalog.json`. The edition locator can differ "
