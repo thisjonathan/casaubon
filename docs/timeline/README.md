@@ -76,3 +76,71 @@ source label. Invalid moves raise `ValueError` with the label and line.
 An unmatched push points to the innermost unclosed opening. AMBIGUOUS,
 ILL-TYPED and BLOCKED replies remain ordinary [dialogue](../dialogues/README.md)
 events. The CLI exits with an error before printing any partial trace.
+
+## Find first grounds and later changes
+
+Add `--evidence` to see when a signed formula or its opposite first becomes
+available to each member and to the ordered pool. The line is the move that
+changes the grounds, even if nobody asks the question until later. Turn order
+says nothing about historical influence.
+
+```sh
+python3.12 -B -m casaubon.timeline 04 'C&N&R' 'theotokos(mary)' --evidence --first
+python3.12 -B -m casaubon.timeline 07 'A&B' 'count(personalwills,one)' --evidence --speaker B --kind direct
+python3.12 -B -m casaubon.timeline 10 'A&B' '!theotokos(mary)' --evidence --speaker 'A&B' --json
+```
+
+* In [04](../../sources/04-ephesus/dialogue.txt), C can deduce the title
+  at line 2. The [mapping](../../sources/04-ephesus/case.json) for
+  [431](https://www.papalencyclicals.net/councils/ecum03.htm), “Cyril II, union
+  and birth”, gives the premises for `birth` and `title`. Treating the title
+  itself as a grant would add a direct ground. At line 20 R gets **both routes**
+  from [1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
+  “Union and Marian titles”. The verdict is SUPPORTED. BOTH requires evidence
+  on opposite sides. These examples use local mappings, with linked editions
+  unconsulted.
+* In 07 B gains the personal count on line 13, before the question at 14.
+  Shared grants apply even before a watched name appears. A supplement
+  reaches its owner and the pool. It gives other members no private grant.
+* In the hypothetical 10 trial the pool alone deduces the positive title at
+  line 8. A's denial at 12 supports the signed query and leaves the pool
+  with BOTH. Line 15 retracts both routes in the pool. A report or a question
+  adds no ground. A minus move commits the flipped sign.
+
+Combine `--speaker` (one listed name or the entire ordered pool), `--kind`
+(`direct` or `deduction`) and `--side` (`query` or `opposite`). The side is
+relative to the signed watch. Omit filters for all changes. `--first` retains
+all ties on the earliest line per perspective, sign and kind across the
+whole replay. Omit it to see withdrawals and returns. Filtering leaves
+verdicts and line numbers intact. No matching events can also mean that
+the filters excluded every change.
+
+```python
+from casaubon.timeline import evidence_history, trace
+
+lines = ["A uses 1994", "push", "A uses none", "pop", "A - theotokos(mary)"]
+_, record = trace(lines, "A", "theotokos(mary)")
+rows = evidence_history(record, speaker="A", kind="direct", side="query")
+assert [(r["line"], r["change"]) for r in rows] == [
+    (1, "gained"), (3, "retracted"), (4, "restored")]
+assert [r["line"] for r in evidence_history(record, first_only=True)] == [1, 1, 5]
+```
+
+The Python function takes a complete trace and returns the list under
+`events` in evidence JSON. The envelope also carries `source`, `perspective`
+and `question`. Each event records `line`, `text`, post-turn `depth`,
+`speaker` (the observing member or pool), `sign`, `side`, `kind`, `first`,
+`change`, post-turn `verdict` and indented `proof` lines. A retraction shows
+the withdrawn proof. Other changes show the incoming proof. A changed
+premise witness for the same rule is `replaced`. A returning ground or
+witness on `pop` is `restored`. When the same rule remains enabled with
+a changed witness, `previous_proof` shows the outgoing proof. Otherwise
+it is null. Each direct origin has its own row, so withdrawing one document
+can leave another grant and the verdict intact.
+
+Direct grounds include document grants and local commitments with their
+turn origins. Duplicate pooled commitments use the trace's first attribution.
+The [provenance graph](../provenance/README.md) supplies every enabled last
+step for the two signs. Each deduction shows one forward proof per premise.
+Alternative internal trees are outside this view. The history scans the
+complete trace without truncation and adds no judgment or Agda certificate.
