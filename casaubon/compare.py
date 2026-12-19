@@ -1,5 +1,6 @@
-"""Compare two document fragments and show what pooling their grants adds."""
+"""Compare two fragments or show signed judgments across a document matrix."""
 import argparse
+from collections.abc import Sequence
 import json
 import sys
 
@@ -7,11 +8,15 @@ from . import dialogue
 from .registry import DOCS
 
 
+def _check_documents(keys):
+    for key in keys:
+        if not isinstance(key, str) or key not in DOCS:
+            raise ValueError(f"Unknown document {key!r}. Run python3 -m casaubon list.")
+
+
 def _speaker(side: str | dialogue.Speaker) -> dialogue.Speaker:
     voice = dialogue.Speaker(books=(side,)) if isinstance(side, str) else side
-    for key in voice.books:
-        if key not in DOCS:
-            raise ValueError(f"Unknown document {key!r}. Run python3 -m casaubon list.")
+    _check_documents(voice.books)
     return voice
 
 
@@ -56,6 +61,39 @@ def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
     }
 
 
+def matrix(documents: Sequence[str], claims: Sequence[str]) -> dict:
+    """Keep selector order and repetitions. Close each key once and pool grants separately."""
+    for name, values in (("documents", documents), ("claims", claims)):
+        if not isinstance(values, Sequence) or isinstance(values, str) or not values:
+            raise ValueError(f"Give a nonempty sequence of {name}.")
+    keys = list(documents)
+    _check_documents(keys)
+    queries = [dialogue.typed(claim) for claim in claims]
+    unique = tuple(dict.fromkeys(keys))
+    individual = {key: dialogue.close((key,)) for key in unique}
+    pooled = dialogue.close(unique)
+    rows = [
+        {"claim": p, "statuses": [dialogue.status(individual[key], p) for key in keys],
+         "pooled": dialogue.status(pooled, p)}
+        for p in queries
+    ]
+    return {"documents": keys, "rows": rows}
+
+
+def _matrix_report(result):
+    docs = result["documents"]
+    claim_width = max(len("Claim"), max(len(row["claim"]) for row in result["rows"]))
+    widths = [max(len(key), len("SUPPORTED")) for key in docs]
+
+    def line(claim, cells, pooled):
+        columns = [cell.ljust(width) for cell, width in zip(cells, widths)]
+        return "  ".join([claim.ljust(claim_width), *columns, pooled])
+
+    yield line("Claim", docs, "POOLED")
+    for row in result["rows"]:
+        yield line(row["claim"], map(str.upper, row["statuses"]), row["pooled"].upper())
+
+
 def _report(result):
     docs = result["documents"]
     yield f"Left = {', '.join(docs['left'])}    Right = {', '.join(docs['right'])}"
@@ -87,19 +125,30 @@ def _report(result):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3 -m casaubon.compare", description=__doc__)
-    parser.add_argument("left", metavar="LEFT", help="left document key")
-    parser.add_argument("right", metavar="RIGHT", help="right document key")
+    parser.add_argument("left", metavar="LEFT", nargs="?", help="left document key")
+    parser.add_argument("right", metavar="RIGHT", nargs="?", help="right document key")
     parser.add_argument("query", metavar="QUERY", nargs="?", help="signed formula, e.g. '!created(word)'")
+    parser.add_argument("--matrix", metavar="DOC", nargs="+", action="extend",
+                        help="compare these document keys separately and pooled")
+    parser.add_argument("--claim", action="append", help="signed matrix row (repeatable)")
     parser.add_argument("--json", action="store_true", help="print the structured comparison")
     args = parser.parse_args(argv)
     try:
-        result = compare(args.left, args.right, args.query)
+        if args.matrix:
+            if args.left is not None or not args.claim:
+                parser.error("--matrix requires --claim and no positional arguments")
+            result = matrix(args.matrix, args.claim)
+        else:
+            if args.claim or args.right is None:
+                parser.error("give LEFT RIGHT [QUERY] or --matrix DOC ... --claim CLAIM")
+            result = compare(args.left, args.right, args.query)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     else:
-        print("\n".join(_report(result)))
+        report = _matrix_report if args.matrix else _report
+        print("\n".join(report(result)))
 
 
 if __name__ == "__main__":

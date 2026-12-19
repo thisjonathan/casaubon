@@ -1,4 +1,64 @@
-# Compare two fragments offline
+# Compare fragments offline
+
+## Follow a phrase into a matrix
+
+Find the Greek phrase in the [local catalog](../../sources/catalog.json).
+In `nicaea-before` the transcription is “πρὶν γεννηθῆναι οὐκ ἦν”.
+The local gloss reads “Before he was begotten he was not.” The editorial
+mapping takes account of the condemnation surrounding those words.
+Ask about the resulting **denial** alongside two other signed questions.
+
+```sh
+python3.12 -B -m casaubon catalog 'πρὶν γεννηθῆναι'
+python3.12 -B -m casaubon.compare --matrix 325 Arius 381 \
+  --claim '!priorabsence(word)' --claim 'begotten(word,father)' \
+  --claim 'count(naturalwills,two)'
+```
+
+```text
+Claim                    325        Arius      381        POOLED
+!priorabsence(word)      SUPPORTED  OPPOSED    OPEN       BOTH
+begotten(word,father)    SUPPORTED  SUPPORTED  SUPPORTED  SUPPORTED
+count(naturalwills,two)  OPEN       OPEN       OPEN       OPEN
+```
+
+Read each cell relative to the displayed sign. SUPPORTED means only that
+sign follows, OPPOSED means only its opposite follows, BOTH means both
+follow and OPEN means neither follows in this fragment. Remove the `!` to
+exchange SUPPORTED and OPPOSED. The other two verdicts stay fixed.
+
+Each named column closes just that document. The second row has independent
+support in all three, including [381, Exposition of the 150, Son](../../sources/03-constantinople/case.json).
+POOLED closes their combined **original grants**. In the first row each
+sign already has a source, so the pooled clash needs no new deduction.
+For a deduction that requires combining premises, see the hypothetical
+[case 10 example below](#use-the-api-with-distributed-premises).
+
+Append `--json` for the same data returned by the Python API.
+
+```python
+from casaubon.compare import matrix
+
+table = matrix(["John1526", "Quicumque", "Augustine5"], ["proceeds(spirit, word)"])
+assert table["rows"] == [{"claim": "proceeds(spirit,word)",
+                          "statuses": ["open", "supported", "supported"],
+                          "pooled": "supported"}]
+```
+
+Give a nonempty sequence of document keys and a nonempty sequence of
+explicit typed formulas. Each row's `statuses` follows `documents` in
+order. Repeated keys and claims retain their positions, even when formulas
+normalize to the same text. Each distinct key contributes once to the pool.
+The table prints every selected cell, so choose fewer keys for a narrow
+terminal. Invalid selections raise `ValueError` or exit with status 2 on
+the CLI. Keep positional comparisons separate from `--matrix` and `--claim`.
+
+The matrix reports verdicts only. To inspect a grant or inference, try
+`python3.12 -B -m casaubon source Augustine5 'proceeds(spirit,word)'`.
+Use two-way comparison for proof indexes and hypothetical speaker grants.
+Neither mode emits Agda certificates.
+
+## Compare two fragments
 
 From the repository root, choose two case-sensitive document keys from
 `python3 -m casaubon list`. Quote the optional signed formula in the shell.
