@@ -10,6 +10,7 @@ import re
 import sys
 from types import MappingProxyType
 
+from . import certify
 from .registry import CASES, SOURCES
 from .terms import TERM_SORT, SortError, _display, parse_claim, require_canonical
 from .corpus import SORTS, PREDS, DOCS, RULES, SEVEN
@@ -324,6 +325,9 @@ def _turns(session, lines):
         raise ValueError(f"{session.label} has unclosed suppositions")
 
 
+_Sample = tuple[tuple[str, ...], tuple[str, ...], str, str, str]
+
+
 @dataclass(frozen=True, slots=True)
 class HistoryMove:
     """One accepted command with its original judgments and resulting scope."""
@@ -331,7 +335,7 @@ class HistoryMove:
     op: str
     actors: tuple[str, ...]
     reply: tuple[str, ...]
-    samples: tuple[tuple[tuple[str, ...], tuple[str, ...], str, str, str], ...]
+    samples: tuple[_Sample, ...]
     after: SessionSnapshot
 
     @property
@@ -383,6 +387,42 @@ def iter_history(lines: Iterable[str], label: str = "session") -> Iterator[Histo
         yield HistoryMove(text, op, actors, tuple(reply), samples, session.snapshot())
 
 
+@dataclass(frozen=True, slots=True)
+class JudgmentTrace:
+    """One original sample, its complete dialogue move and its backward answer."""
+    move: HistoryMove
+    sample: _Sample
+    answer: certify.AnswerTrace
+
+
+def trace_judgments(lines: Iterable[str], label: str = "session") -> tuple[JudgmentTrace, ...]:
+    """Replay a finite transcript from empty and pair judgments in sample order.
+
+    The displayed witness in move.reply can differ from the certificate
+    witness in answer. Here the hypothetical pool lists Quicumque first,
+    while backward search finds John1526 first in the document registry.
+
+    >>> from casaubon.dialogue import trace_judgments
+    >>> rows = trace_judgments(["Q uses Quicumque", "A uses John1526",
+    ...                         "Q&A ? proceeds(spirit,father)"], "trial")
+    >>> row, = rows
+    >>> row.move.line, row.move.reply[1]
+    (3, '  proceeds(spirit,father)  ←  Quicumque · Latin version, Spiritus Sanctus a Patre et Filio')
+    >>> next(s.constructor for s in row.answer.lemmas if s.name == row.answer.left)
+    'from-John1526-1'
+
+    This buffers judgments and generates certificates in memory without
+    running Agda. Equal grants share a scope within this call. Moves with
+    no samples contribute no rows. A commitment and its clashes share the
+    full move reply but each retains its own grants at judgment time.
+    """
+    records = [(move, sample) for move in iter_history(lines, label)
+               for sample in move.samples]
+    _, answers = certify.session_trace(sample for _, sample in records)
+    return tuple(JudgmentTrace(move, sample, answer)
+                 for (move, sample), answer in zip(records, answers, strict=True))
+
+
 def run(lines, label="session", quiet=False):
     session = Session(label=label)
     for s, reply in _turns(session, lines):
@@ -406,10 +446,9 @@ def replay(path, quiet=False):
 
 
 def emit(samples, path):
-    from .certify import sessions
     if path.suffix != ".agda" or not re.fullmatch("[A-Z][A-Za-z0-9]*", path.stem):
         raise ValueError("Choose a fresh module name, e.g. Trial.agda")
-    result = sessions(samples, module=path.stem)
+    result = certify.sessions(samples, module=path.stem)
     with path.open("x", encoding="utf-8") as f:
         f.write(result)
     print(f"Wrote {len(samples)} query certificates to {path}.")
