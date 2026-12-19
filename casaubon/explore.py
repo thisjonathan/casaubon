@@ -257,7 +257,8 @@ INWARD = {("a", "c"), ("b", "c")}
 def graph(edges, *, named=False, apart=False, reach=False):
     """Choose the comparison language on one three-vertex graph."""
     vertices = ("a", "b", "c")
-    tables = {"E": closure(edges) if reach else set(edges)}
+    edges = set(edges)
+    tables = {"E": closure(edges) if reach else edges}
     if apart:
         tables["Apart"] = {(x, y) for x in vertices for y in vertices if x != y}
     names = {x: x for x in vertices} if named else {}
