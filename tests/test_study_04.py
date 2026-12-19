@@ -1,6 +1,8 @@
 """Replay the Ephesus study and distinguish proofs with the same verdict."""
+import json
 import re
 import unittest
+from dataclasses import asdict
 
 from casaubon import catalog, dialogue
 from casaubon.registry import ROOT
@@ -14,6 +16,8 @@ class EphesusStudyTests(unittest.TestCase):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         self.guide = GUIDE.read_text(encoding="utf-8")
         self.passages = {p.id: p for p in catalog.load()}
+        self.catalog_lines = (ROOT / "sources/catalog.json").read_text(
+            encoding="utf-8").splitlines()
 
     def assert_local_evidence(self, guide):
         sections = re.split(r"^#{1,6} +", guide, flags=re.MULTILINE)[1:]
@@ -27,7 +31,18 @@ class EphesusStudyTests(unittest.TestCase):
             matches = [s for s in sections if s.startswith(f"{passage.document} · ")]
             self.assertEqual(len(matches), 1, key)
             section = matches[0]
-            self.assertIn(f"[{key}](../../sources/catalog.json#", section)
+            label = f"{key} catalog range"
+            links = re.findall(
+                rf"\[{key}\]\(\.\./\.\./sources/catalog\.json#L(\d+)-L(\d+)\)", section)
+            self.assertEqual(len(links), 1, label)
+            start, stop = map(int, links[0])
+            self.assertTrue(1 <= start <= stop <= len(self.catalog_lines), label)
+            span = "\n".join(self.catalog_lines[start - 1:stop])
+            try:
+                record = json.loads(span.removesuffix(","))
+            except json.JSONDecodeError as error:
+                self.fail(f"{label} does not select a complete record: {error}")
+            self.assertEqual(record, dict(asdict(passage), grants=list(passage.grants)), label)
             self.assertIn(f"[{passage.edition}]({passage.url})", section)
             self.assertIn(f"**{passage.locator}**", section.splitlines())
             self.assertEqual(re.findall(r"^> (.*)$", section, re.MULTILINE),
@@ -44,6 +59,19 @@ class EphesusStudyTests(unittest.TestCase):
 
     def test_local_evidence(self):
         self.assert_local_evidence(self.guide)
+
+    def test_swapped_catalog_ranges(self):
+        ranges = re.findall(
+            r"\[(?:cyril|leo)-cross\]\(\.\./\.\./sources/catalog\.json#(L\d+-L\d+)\)",
+            self.guide)
+        self.assertEqual(len(ranges), 2)
+        first, second = ranges
+        self.assertEqual(self.guide.count(first), 1)
+        self.assertEqual(self.guide.count(second), 1)
+        before, _, after = self.guide.partition(first)
+        swapped = before + second + after.replace(second, first)
+        with self.assertRaisesRegex(AssertionError, "cyril-cross catalog range"):
+            self.assert_local_evidence(swapped)
 
     def test_swapped_quotations(self):
         greek = self.passages["cyril-cross"].excerpt
