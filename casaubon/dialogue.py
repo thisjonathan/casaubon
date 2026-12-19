@@ -212,6 +212,7 @@ class Session:
         return tuple(docs), local
 
     def judge(self, people, p, *, detail=True):
+        people = tuple(people)
         docs, local = self.context(people)
         known = close(docs, local)
         verdict = status(known, p)
