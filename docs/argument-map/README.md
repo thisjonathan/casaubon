@@ -8,6 +8,7 @@ It needs no server, scripts or network. Edition addresses are plain text.
 python3.12 -B -m casaubon catalog crucifixus
 python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --output passion.html
 python3.12 -B -m casaubon.argument_map Nestorius 'theotokos(mary)' --output title.html
+python3.12 -B -m casaubon.argument_map Quicumque 'proceeds(spirit,word)' --limit 4 --output spirit.html
 python3.12 -B -m casaubon.argument_map 325 Arius '!priorabsence(word)' --output conflict.html
 python3.12 -B -m casaubon.argument_map none '!fusion' --local fusion --limit 1 --output trial.html
 ```
@@ -17,6 +18,21 @@ Shift+Tab move between controls. Enter or Space toggles a rule or source.
 On a wide screen the query appears on the left. At 320 pixels it comes first
 in a single column. Rules start open. Open a grant to inspect its signed
 formula, mapping and any catalog excerpts linked to that exact document and sign.
+
+## Inspect one passage with several grants
+
+Open `spirit.html` and press Tab three times, then Enter. Scroll down to
+`quicumque-spirit` and press Space to close the source when finished.
+The [catalog](../../sources/catalog.json) maps “a Patre et Filio” distributively.
+The **current ground** for this SUPPORTED query is `proceeds(spirit,word)`.
+**Other editorial mappings** lists the remaining direct grants from this
+excerpt in catalog order, here `proceeds(spirit,father)` and `!created(spirit)`.
+Single-grant excerpts omit the list.
+
+These mappings add no proof branches or nodes. The query uses four nodes
+and its opposite uses three. The [collective reading](../../sources/13-procession/README.md)
+could instead supply `jointorigin(spirit,father,word)`, enabling the blocked
+`jointson` rule. Neither reading alone settles the number of principles.
 
 ## Jump from Nestorius to Opposite
 

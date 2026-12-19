@@ -27,6 +27,10 @@ class ArgumentMapTests(unittest.TestCase):
         self.assertEqual(page.count("Direct grant · Cyril12"), 2)
         self.assertEqual(page.count("Direct grant · Leo28"), 1)
         self.assertEqual(page.count("cyril-cross"), 2)
+        # The same excerpt grounds the conclusion and a premise of cross.
+        cyril_excerpts = re.findall(r"<aside><b>Transcription · cyril-cross (.*?)</aside>", page)
+        self.assertEqual([re.findall(r"<li>(.*?)</li>", item) for item in cyril_excerpts],
+                         [["crucified(word,human)"], [query]])
         self.assertEqual(page.count("leo-cross"), 1)
         self.assertIn("Rule · passion", page)
         cross = page.split("Rule · cross")[1]
@@ -38,6 +42,51 @@ class ArgumentMapTests(unittest.TestCase):
         self.assertIn("Signed grant</b> · crucified(word,human)", leo)
         self.assertIn("Et rursum Filius Dei", leo)
         self.assertIn("Letter 28 to Flavian, V, opening paragraph", leo)
+
+    def test_quicumque_mappings_are_context_only(self):
+        query = "proceeds(spirit,word)"
+        page = self.api.render(query, ["Quicumque"])
+        excerpt = page.split("<aside>")[-1].split("</aside>")[0]
+        self.assertIn("quicumque-spirit", excerpt)
+        self.assertIn(f"Current ground</b> · {query}", excerpt)
+        self.assertIn("Other editorial mappings", excerpt)
+        self.assertEqual(re.findall(r"<li>(.*?)</li>", excerpt),
+                         ["proceeds(spirit,father)", "!created(spirit)"])
+
+        exact = self.api.render(query, ["Quicumque"], limit=4)
+        self.assertIn(excerpt, exact)
+        self.assertIn("4 of 4 nodes used", exact)
+        self.assertIn("3 of 4 nodes used", exact)
+        self.assertNotIn("TRUNCATED", exact)
+        self.assertEqual(exact.count("Ground 1 of 1"), 1)
+        self.assertIn(f"SUPPORTED · {query}", exact)
+        self.assertIn(f"OPPOSED · !{query}", exact)
+        with patch.object(catalog, "load", return_value=[]):
+            baseline = self.api.render(query, ["Quicumque"], limit=4)
+        self.assertEqual(exact.replace(f"<aside>{excerpt}</aside>",
+                                       "<p>No linked catalog excerpt.</p>"), baseline)
+
+        guide = ROOT / "docs/argument-map/README.md"
+        self.assertTrue(guide.is_file())
+        self.assertIn(f"Quicumque '{query}' --limit 4 --output spirit.html",
+                      guide.read_text("utf-8"))
+
+    def test_mappings_stay_with_their_excerpt_and_escape_html(self):
+        query = "!created(spirit)"
+        passage = next(p for p in catalog.load() if p.id == "quicumque-spirit")
+        payload = '</li><img src="x">&'
+        other = replace(passage, id="second", grants=(query, payload))
+        single = replace(passage, id="single", grants=(query,))
+        with patch.object(catalog, "load", return_value=[passage, other, single]):
+            page = self.api.render(query, ["Quicumque"])
+        excerpts = re.findall(r"<aside>(.*?)</aside>", page)
+        self.assertEqual(len(excerpts), 3)
+        self.assertEqual([re.findall(r"<li>(.*?)</li>", item) for item in excerpts],
+                         [["proceeds(spirit,father)", "proceeds(spirit,word)"],
+                          [escape(payload)], []])
+        self.assertNotIn("<img", page)
+        self.assertNotIn("Other editorial mappings", excerpts[-1])
+        self.assertNotIn("<ul>", excerpts[-1])
 
     def test_blocked_path_keeps_missing_and_established_premises(self):
         page = self.api.render("theotokos(mary)", ["Nestorius"])

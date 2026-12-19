@@ -40,6 +40,7 @@ small {font-size:.9rem; color:#465560}
 .blocked {border-left-style:dashed}
 .warn {color:#853009; font-weight:bold}
 aside {padding:.6rem; background:#f6f4ee; margin:.6rem 0}
+aside ul {margin:.25rem 0 .6rem; padding-left:1.25rem}
 q {font:1.15rem/1.5 Georgia,serif}
 @media(max-width:30rem) {.branch {padding-left:.45rem}}
 """
@@ -57,7 +58,13 @@ def _source(literal, step, passages):
                      f'<p><q lang="{escape(p.language)}">{escape(p.excerpt)}</q></p>'
                      f'<p><b>Local gloss</b> · {escape(p.gloss)}</p>'
                      f'<p><b>Editorial reading</b> · {escape(p.reading)}</p>'
-                     f'<small>{escape(p.work)} · {escape(p.locator)} · {escape(p.edition)}'
+                     f'<p><b>Current ground</b> · {escape(literal)}</p>')
+        others = [grant for grant in p.grants if grant != literal]
+        if others:
+            parts.append('<b>Other editorial mappings from this excerpt</b><ul>')
+            parts.extend(f'<li>{escape(grant)}</li>' for grant in others)
+            parts.append('</ul>')
+        parts.append(f'<small>{escape(p.work)} · {escape(p.locator)} · {escape(p.edition)}'
                      f'<br>{escape(p.url)}</small></aside>')
     if not passages:
         parts.append('<p>No linked catalog excerpt.</p>')
