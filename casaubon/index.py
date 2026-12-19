@@ -49,6 +49,13 @@ def passage_id(key, locator):
     return f"ref-passage-{key}-{slug or 'text'}-{suffix}"
 
 
+def _claim_id(claim):
+    # Canonical predicate and argument names contain no hyphens.
+    sign = "deny" if claim.startswith("!") else "affirm"
+    parts = re.findall("[a-z0-9]+", claim)
+    return f"ref-claim-{sign}-" + "-".join(parts)
+
+
 def render():
     from . import catalog, dialogue
     from .registry import CASES, DOCS
@@ -79,11 +86,11 @@ def render():
     def cases(numbers):
         return ", ".join(link(n, f"ref-case-{n}") for n in sorted(numbers)) or "none"
 
-    sections = ("Cases", "Documents", "Signed predicates", "Excerpts")
+    sections = ("Cases", "Documents", "Signed predicates", "Signed claims", "Excerpts")
     lines.extend([
         " · ".join(link(s, "ref-" + s.lower().replace(" ", "-")) for s in sections), "",
         "Direct grants are local passage readings. `!` marks a signed denial. "
-        "Deductions, speaker commitments and commentary are excluded. "
+        "Signed claims list rules separately. Speaker commitments are excluded. "
         "Edition links are external references.", "",
     ])
     heading(2, "ref-cases", "Cases")
@@ -100,6 +107,7 @@ def render():
     heading(2, "ref-documents", "Documents and direct grants by passage")
     lines.extend([documents(DOCS), ""])
     predicates = defaultdict(list)
+    direct = defaultdict(list)
     for key, doc in sorted(DOCS.items()):
         heading(3, f"ref-doc-{key}", f"`{key}` · {_text(doc.title)}")
         lines.extend([f"Defined in {cases([doc.case[:2]])} · `sources/{doc.case}/case.json` "
@@ -115,7 +123,9 @@ def render():
             for grant in sorted(grants):
                 predicate = grant.partition("(")[0]
                 predicates[predicate].append((grant, key, anchor))
+                direct[grant].append((key, locator))
                 row = link(f"`{grant}`", _predicate_id(predicate))
+                row += " · " + link("Claim", _claim_id(grant))
                 for pid in by_grant[key, grant]:
                     row += " · " + link(pid, f"ref-excerpt-{pid}")
                 lines.append("- " + row)
@@ -130,6 +140,41 @@ def render():
             lines.append(f"- `{grant}` · " + link(f"`{key}`", anchor))
         lines.append("")
 
+    heading(2, "ref-signed-claims", "Signed claims")
+    lines.extend(["Direct grants link to registry passages and their mapped excerpts. "
+                  "Each possible rule lists the documents that supply all its premises "
+                  "when closed separately. A rule with no such document is conditional. "
+                  "A missing derivation does not establish a denial.", ""])
+    incoming = defaultdict(list)
+    for name, rule in sorted(dialogue.RULES.items()):
+        incoming[rule.conclusion].append((name, rule))
+    claims = direct.keys() | incoming.keys()
+    closures = {key: set(dialogue.close([key])) for key in DOCS}
+
+    def claim_link(claim):
+        label = f"`{claim}`"
+        return link(label, _claim_id(claim)) if claim in claims else label
+
+    ordered_claims = sorted(claims, key=lambda c: (c.lstrip("!"), c.startswith("!")))
+    lines.extend([" · ".join(map(claim_link, ordered_claims)), ""])
+    for claim in ordered_claims:
+        heading(3, _claim_id(claim), f"`{claim}`")
+        lines.extend(["**Direct grants**" + ("" if claim in direct else " · none"), ""])
+        for key, locator in direct.get(claim, ()):
+            row = link(f"`{key}` · {_text(locator)}", passage_id(key, locator))
+            for pid in by_grant[key, claim]:
+                row += " · " + link(pid, f"ref-excerpt-{pid}")
+            lines.append("- " + row)
+        if claim in direct:
+            lines.append("")
+        lines.extend(["**Possible rules**" + ("" if claim in incoming else " · none"), ""])
+        for name, rule in incoming.get(claim, ()):
+            premises = " and ".join(map(claim_link, rule.premises))
+            applicable = [k for k, known in closures.items() if known.issuperset(rule.premises)]
+            lines.append(f"- `{name}` requires {premises} · Applies in {documents(applicable)}")
+        if claim in incoming:
+            lines.append("")
+
     heading(2, "ref-excerpts", "Catalog excerpts")
     lines.extend(["IDs refer to `sources/catalog.json`. The edition locator can differ "
                   "from the registry passage.", ""])
@@ -138,11 +183,13 @@ def render():
         heading(3, f"ref-excerpt-{p.id}", f"{p.id} · {p.language}")
         lines.extend([f"{_text(p.work)} · {_text(p.locator)} · "
                       f"{_text(p.edition)} · {_edition(p.url)}", ""])
+        lines.extend([f"Transcription · {_text(p.excerpt)}", ""])
         if p.document:
             lines.extend([documents([p.document]), ""])
             for grant in p.grants:
                 locator = DOCS[p.document].claims[grant]
-                lines.append("- " + link(f"`{grant}`", passage_id(p.document, locator)))
+                lines.append("- " + link(f"`{grant}`", passage_id(p.document, locator))
+                             + " · " + link("Claim", _claim_id(grant)))
         else:
             lines.append("Catalog only · no document grants")
         lines.append("")
