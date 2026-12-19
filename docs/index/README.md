@@ -44,19 +44,30 @@ documents without defining any.
 Direct grants are the repository’s signed interpretations. A leading `!` records
 denial. An absent entry establishes neither denial nor impossibility of proof.
 An excerpt ID marks an explicit catalog mapping, which may illustrate only part
-of a grant. Catalog glosses and readings are local commentary. Use
-`python3 -B -m casaubon catalog constantinople-spirit` to read the transcription
-alongside those notes.
+of a grant. Each **Transcription** is followed by the catalog’s **Local gloss**
+in English and **Editorial reading** explaining how the editors interpret the
+passage. Both notes are local commentary. Neither adds a premise or a rule.
+An excerpt without a document keeps both notes and is marked **Catalog only**.
 
 ## Look up an exact signed claim
 
 Search the exported Markdown for `γεννηθέντα οὐ ποιηθέντα` or `natum non factum`.
-In either excerpt, follow **Claim** beside `!created(word)` to **Signed claims**.
+Compare “not made” in the two glosses. The Greek entry’s **Editorial reading**
+identifies the step from making to creation. The Latin entry explains why the
+rendering supplies no independent premises. To check both notes against the
+local catalog, run
+
+```sh
+python3 -B -m casaubon catalog nicaea-son
+python3 -B -m casaubon catalog nicaea-latin
+```
+
+Under **Direct grants** in either excerpt, follow **Claim** beside
+`!created(word)` to **Signed claims**.
 The formula itself returns to the registry passage. The Greek `nicaea-son`
 and Latin `nicaea-latin` transcriptions share one editorial mapping under
 `325`, **Profession §1**. The separate grant from `381` has its own locator.
-The denial records a reading of “not made” as “not created”. It is distinct
-from a proof that creation cannot be derived.
+The signed denial is distinct from a proof that creation cannot be derived.
 
 To compare a direct grant with a rule conclusion, try
 

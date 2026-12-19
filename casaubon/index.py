@@ -183,9 +183,11 @@ def render():
         heading(3, f"ref-excerpt-{p.id}", f"{p.id} · {p.language}")
         lines.extend([f"{_text(p.work)} · {_text(p.locator)} · "
                       f"{_text(p.edition)} · {_edition(p.url)}", ""])
-        lines.extend([f"Transcription · {_text(p.excerpt)}", ""])
+        lines.extend([f"Transcription · {_text(p.excerpt)}", "",
+                      f"Local gloss · {_text(p.gloss)}", "",
+                      f"Editorial reading · {_text(p.reading)}", ""])
         if p.document:
-            lines.extend([documents([p.document]), ""])
+            lines.extend([f"Direct grants · {documents([p.document])}", ""])
             for grant in p.grants:
                 locator = DOCS[p.document].claims[grant]
                 lines.append("- " + link(f"`{grant}`", passage_id(p.document, locator))
