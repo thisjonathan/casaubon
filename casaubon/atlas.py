@@ -68,6 +68,18 @@ def build_data():
         index = documents[passage.document]["passages"]
         for grant in passage.grants:
             index.setdefault(grant, []).append(asdict(passage))
+    # close inserts premises before their conclusions. Count occurrences in
+    # the displayed tree, even when two branches share a premise or excerpt.
+    for doc in documents.values():
+        coverage = {}
+        for literal, proof in doc["proofs"].items():
+            if literal in doc["grants"]:
+                coverage[literal] = dict(covered=int(bool(doc["passages"].get(literal))), total=1)
+            else:
+                children = [coverage[p] for p in proof["premises"]]
+                coverage[literal] = dict(covered=sum(c["covered"] for c in children),
+                                         total=sum(c["total"] for c in children))
+        doc["coverage"] = coverage
     # Keep every candidate last step for absent signs, including alternative rules.
     rules = {}
     for name, rule in RULES.items():
@@ -111,6 +123,9 @@ code { font-size:.96rem; margin:.35rem 0 }
 strong { display:inline-block; color:#125648; letter-spacing:.04em; margin-bottom:.4rem }
 .error { color:#942f10 }
 .branch { margin:.65rem 0 .65rem .25rem; border-left:2px solid #91ada8; padding-left:.65rem }
+.uncovered-only .covered { display:none }
+.filter { cursor:pointer; padding:.5rem 0 }
+.filter input { margin:0 .6rem 0 .2rem; width:1rem; height:1rem }
 .passage { margin-top:.7rem; padding:.75rem; background:#f6f3ed; border-radius:.3rem }
 .passage blockquote { margin:.6rem 0; font:1.16rem/1.5 Georgia,serif }
 small,footer { color:#485661; font-size:.92rem }
@@ -148,17 +163,18 @@ function add(parent, tag, text) {
   parent.append(node);
   return node;
 }
-function disclosure(parent, title) {
+function disclosure(parent, title, context) {
   const box = add(parent, "details");
-  add(box, "summary", title);
+  const summary = add(box, "summary", title);
+  if (context) summary.setAttribute("aria-label", title + " · " + context);
   return box;
 }
-function transcriptions(parent, rows) {
-  if (!rows) {
+function transcriptions(parent, rows, context) {
+  if (!rows.length) {
     add(parent, "small", "No catalog transcription linked to this grant. The grant still applies.");
     return;
   }
-  const box = disclosure(parent, "Transcriptions (" + rows.length + ")");
+  const box = disclosure(parent, "Transcriptions (" + rows.length + ")", context);
   for (const row of rows) {
     const item = add(box, "div");
     item.className = "passage";
@@ -171,17 +187,46 @@ function transcriptions(parent, rows) {
     add(item, "small", "Edition · " + row.edition + " · " + row.url);
   }
 }
+function coverageControl(box, counts, context, id) {
+  const {covered, total} = counts;
+  add(box, "div", "Direct grant leaves linked · " + covered + "/" + total + " · " +
+      (total - covered) + " uncovered");
+  if (!covered) return;
+  const title = "Show uncovered leaves only";
+  const label = add(box, "label");
+  label.className = "filter";
+  const filter = add(label, "input");
+  filter.type = "checkbox";
+  filter.id = id;
+  filter.setAttribute("aria-label", title + " · " + context);
+  label.append(title);
+  const notice = add(box, "small");
+  notice.setAttribute("role", "status");
+  filter.addEventListener("change", () => {
+    box.classList.toggle("uncovered-only", filter.checked);
+    notice.textContent = !filter.checked ? "Full proof shown." :
+      covered === total ? "No uncovered leaves in this proof." :
+      "Only paths to uncovered leaves are shown. The verdict is unchanged.";
+  });
+}
 // Proof edges are the interpreter's selected premises. For an absent sign
 // follow each candidate rule in the acyclic ground graph instead.
-function trace(parent, doc, literal) {
+function trace(parent, doc, literal, context, role) {
   const branch = add(parent, "div");
   branch.className = "branch";
   const proof = doc.proofs[literal];
+  add(branch, "small", role);
   add(branch, "code", literal);
   if (proof) {
+    const counts = doc.coverage[literal];
+    if (counts.covered === counts.total) branch.classList.add("covered");
     add(branch, "div", proof.kind + " · " + proof.origin);
-    if (proof.kind === "Direct grant") transcriptions(branch, doc.passages[literal]);
-    for (const p of proof.premises) trace(branch, doc, p);
+    if (proof.kind === "Direct grant") {
+      transcriptions(branch, doc.passages[literal] || [], context + " · " + role +
+                     (role === "Local conclusion" ? "" : " · " + literal));
+    }
+    proof.premises.forEach((p, i) =>
+      trace(branch, doc, p, context, "Local premise " + (i + 1) + " for " + literal));
     return;
   }
   const rules = data.rules[literal] || [];
@@ -190,7 +235,7 @@ function trace(parent, doc, literal) {
     add(branch, "div", "Blocked · " + rule.name + " · " + rule.reason);
     const missing = rule.premises.filter(p => !doc.proofs[p]);
     add(branch, "small", "Missing premises · " + missing.join(", "));
-    for (const p of rule.premises) trace(branch, doc, p);
+    for (const p of rule.premises) trace(branch, doc, p, context, "Candidate premise for " + rule.name);
   }
 }
 function panel(key, index) {
@@ -206,6 +251,7 @@ function panel(key, index) {
   result.setAttribute("aria-live", "polite");
   function update() {
     const doc = data.documents[select.value];
+    const side = label.textContent + " · " + select.value;
     const q = data.questions[choice.selectedIndex];
     result.replaceChildren();
     add(result, "h2", doc.title);
@@ -215,12 +261,18 @@ function panel(key, index) {
       add(result, "strong", doc.statuses[q.formula]);
       for (const [sign, p] of [["Affirmation", q.formula], ["Denial", q.opposite]]) {
         const proof = doc.proofs[p];
-        const box = disclosure(result, sign + " · " + (proof ? proof.kind : "No proof"));
-        trace(box, doc, p);
+        const context = side + " · " + sign + " · " + p;
+        const box = disclosure(result, sign + " · " + (proof ? proof.kind : "No proof"), side + " · " + p);
+        if (proof) {
+          coverageControl(box, doc.coverage[p], context, "filter" + index + sign);
+        } else {
+          add(box, "small", "No proof to audit. Coverage does not apply.");
+        }
+        trace(box, doc, p, context, proof ? "Local conclusion" : "Unproved target");
       }
     }
     const source = disclosure(result, "Passages and direct grants (" +
-                              Object.keys(doc.grants).length + ")");
+                              Object.keys(doc.grants).length + ")", side);
     add(source, "p", doc.mapping);
     add(source, "small", "Edition · " + doc.url);
     for (const [literal, locator] of Object.entries(doc.grants)) {
