@@ -42,6 +42,22 @@ Omit the option for the original windows alone.
 
 ## Find a Greek iota subscript written out
 
+The loader checks that each excerpt is already in NFC. It keeps the
+transcription as supplied. For comparison only, `catalog.fold` (also
+available as `casaubon.matching.fold`) decomposes to NFD, drops characters
+with nonzero combining class, then casefolds. This groups final and medial
+sigma and ignores Latin accents. The concordance uses that key for
+`word`. Occurrence forms, phrase tokens and context come from the original
+excerpt. Use their offsets on that excerpt, since folding can change length.
+
+```python
+from casaubon.matching import fold
+
+assert fold("φύσις") == fold("ΦΥΣΙΣ")
+assert fold("DÉUS") == "deus"
+assert fold("τῷ") == "τω" != fold("τωι")
+```
+
 Uppercasing `τῷ` can turn its subscript into a separate iota in `ΤΩ͂Ι`.
 Default lookup ignores the subscript but keeps a written iota. Use
 `--expand-iota` to match either spelling.

@@ -31,3 +31,6 @@ recovery failure, correct any filesystem problem, regenerate the pair and
 run the read-only check before relying on it. Inspect any remaining staging
 directory before removing it. See the [Agda guide](../../agda/README.md)
 for the separate proof check and its scope.
+
+Use the [verification map](../verification.md) to choose a focused test
+and see when to replay, compare generated files or type-check proofs.

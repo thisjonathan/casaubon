@@ -22,6 +22,24 @@ keeps its existing JSON array of transcriptions, glosses and local readings.
 
 ## describe
 
+To inspect the same catalog from Python without loading the CLI parser,
+dialogue interpreter, corpus or renderers, import `casaubon.commands` directly.
+This example writes only to standard output. The `-B` flag disables Python's
+bytecode cache writes.
+
+```sh
+python3 -B -c '
+from casaubon.commands import command_inventory
+for row in command_inventory():
+    print(row["name"], row["guide"])
+'
+```
+
+Each call returns a fresh list of dictionaries in the order of the
+`commands` array below. Python tuples in `formats` become arrays in JSON.
+The API supplies metadata only. It skips corpus validation, leaves examples
+unexecuted and omits the CLI's `version` and `command` fields.
+
 Run `python3 -B -m casaubon describe` for names and summaries. Add `--json`
 to discover examples without running any of them. For example, print the
 argument arrays for tools that can produce JSON and whose examples leave

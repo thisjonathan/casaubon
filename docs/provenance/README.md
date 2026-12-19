@@ -74,9 +74,9 @@ say, withholding Leo’s sole grant removes proof 3. Proof 2 survives because
 Cyril still supplies crucifixion. The pool remains **SUPPORTED** with three
 trees, while Leo alone goes from **SUPPORTED** to **OPEN**. Neither sign
 then follows in that fragment. Withholding a premise adds no denial.
-Alternatively, counting the following suffering phrase as an additional
-direct assertion would give Leo two routes and the pool five, again
-without changing the verdict.
+Alternatively, a reader might count the following suffering phrase as
+a direct assertion as well as a clue to the human respect. The trial
+below adds that assertion as a local assumption.
 
 ## Reproduction
 
@@ -105,6 +105,21 @@ python3.12 -B -m casaubon.provenance 431 'suffered(word,human)'
 python3.12 -B -m casaubon.provenance Cyril12 431 'suffered(word,human)'
 python3.12 -B -m casaubon.provenance none 'suffered(word,human)'
 ```
+
+To try the **hypothetical stronger reading**, keep Leo’s crucifixion
+grant and supply the suffering claim yourself.
+
+```sh
+python3.12 -B -m casaubon.provenance Leo28 'suffered(word,human)' --local 'suffered(word,human)'
+python3.12 -B -m casaubon.provenance Cyril12 Leo28 431 'suffered(word,human)' --local 'suffered(word,human)'
+```
+
+Both answers stay **SUPPORTED**. Look under `suffered(word,human)` for
+`local · command line`. With Leo28 alone, this direct step and the
+inference by `cross` give **two** affirmative trees. In the pool, the
+local step appears alongside Cyril12’s direct grant, bringing the total
+to **five**. Leo28 still grants only `crucified(word,human)`. Omit
+`--local` and its argument to recover **one** and **four** trees respectively.
 
 The [original exchange](../../sources/04-ephesus/dialogue.txt) runs with
 `python3.12 -B -m casaubon run 04`. Lines 2, 15 and 16 suffice for C’s
