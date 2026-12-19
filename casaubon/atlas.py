@@ -82,10 +82,16 @@ def build_data():
         doc["coverage"] = coverage
     # Keep every candidate last step for absent signs, including alternative rules.
     rules = {}
+    steps = []
     for name, rule in RULES.items():
-        rules.setdefault(rule.conclusion, []).append(
-            dict(name=name, reason=rule.reason, premises=rule.premises))
-    return dict(start=["431", "Nestorius"], documents=documents, questions=choices, rules=rules)
+        alternatives = rules.setdefault(rule.conclusion, [])
+        # Replay in close() order even when alternatives are interleaved.
+        steps.append((rule.conclusion, len(alternatives)))
+        alternatives.append(dict(name=name, reason=rule.reason, premises=rule.premises))
+    atoms = sorted({q["formula"] for q in choices if "formula" in q})
+    trial = dict(steps=steps, choices=[p for a in atoms for p in (a, dialogue.flip(a))])
+    return dict(start=["431", "Nestorius"], documents=documents, questions=choices,
+                rules=rules, trial=trial)
 
 
 def render():
@@ -122,6 +128,13 @@ summary { cursor:pointer }
 code { font-size:.96rem; margin:.35rem 0 }
 strong { display:inline-block; color:#125648; letter-spacing:.04em; margin-bottom:.4rem }
 .error { color:#942f10 }
+.trial { margin-top:1rem; padding:.8rem; border-radius:.4rem; background:#faf0dc }
+.trial button { font:inherit; cursor:pointer; padding:.35rem .6rem; margin:0 .5rem .5rem 0;
+                color:#fff; background:#704015; border:0; border-radius:.3rem }
+.trial strong { color:#704015 }
+.trial ul { margin:.4rem 0; padding-left:1.2rem }
+.trial .selection { display:none }
+@media(max-width:56rem) { .trial .selection { display:block } }
 .branch { margin:.65rem 0 .65rem .25rem; border-left:2px solid #91ada8; padding-left:.65rem }
 .uncovered-only .covered { display:none }
 .filter { cursor:pointer; padding:.5rem 0 }
@@ -135,7 +148,8 @@ small,footer { color:#485661; font-size:.92rem }
 <strong>CASAUBON / SOURCE ATLAS</strong>
 <h1>One question, two documents</h1>
 <p>Choose a reading of “God suffered” or inspect a formula. Both sides ask the same
-question, each with its own document. Expand either sign to trace the argument.</p>
+question, each with its own document. Expand either sign to trace the argument.
+Try hypothetical grants below each published answer.</p>
 </header>
 <noscript>Enable JavaScript to explore the embedded results offline.</noscript>
 <section aria-label="Question">
@@ -148,8 +162,8 @@ question, each with its own document. Expand either sign to trace the argument.<
 <p>OPEN means neither sign follows in this fragment. A denial (!) is a separate claim.
 Missing evidence never supplies a denial. An ill-typed question receives no verdict.</p>
 <p>Passage locators and grants reflect the local interpretation. Edition addresses are
-provided for reference. Python computes these results. Agda checks separately emitted
-contexts only.</p>
+provided for reference. Python computes published answers. Browser trials use the same
+rules and have no certificates. Agda checks separately emitted contexts only.</p>
 </footer>
 <script type="application/json" id="atlas">@DATA@</script>
 <script>
@@ -218,8 +232,8 @@ function trace(parent, doc, literal, context, role) {
   add(branch, "small", role);
   add(branch, "code", literal);
   if (proof) {
-    const counts = doc.coverage[literal];
-    if (counts.covered === counts.total) branch.classList.add("covered");
+    const counts = doc.coverage?.[literal];
+    if (counts && counts.covered === counts.total) branch.classList.add("covered");
     add(branch, "div", proof.kind + " · " + proof.origin);
     if (proof.kind === "Direct grant") {
       transcriptions(branch, doc.passages[literal] || [], context + " · " + role +
@@ -238,6 +252,109 @@ function trace(parent, doc, literal, context, role) {
     for (const p of rule.premises) trace(branch, doc, p, context, "Candidate premise for " + rule.name);
   }
 }
+function signs(parent, doc, q, side, index) {
+  for (const [sign, p] of [["Affirmation", q.formula], ["Denial", q.opposite]]) {
+    const proof = doc.proofs[p];
+    const context = side + " · " + sign + " · " + p;
+    const box = disclosure(parent, sign + " · " + (proof ? proof.kind : "No proof"), side + " · " + p);
+    if (doc.coverage) {
+      if (proof) coverageControl(box, doc.coverage[p], context, "filter" + index + sign);
+      else add(box, "small", "No proof to audit. Coverage does not apply.");
+    }
+    trace(box, doc, p, context, proof ? "Local conclusion" : "Unproved target");
+  }
+}
+// Start from grants, not published conclusions. A local premise can replace
+// a derivation, but a duplicate document grant keeps its original locator.
+function trialProofs(doc, local) {
+  const proofs = Object.create(null);
+  for (const p of Object.keys(doc.grants)) proofs[p] = doc.proofs[p];
+  for (const p of local) {
+    proofs[p] ??= {kind:"Hypothetical grant", origin:"This trial only", premises:[]};
+  }
+  let changed;
+  do {
+    changed = false;
+    for (const [p, i] of data.trial.steps) {
+      const rule = data.rules[p][i];
+      if (!proofs[p] && rule.premises.every(x => proofs[x])) {
+        proofs[p] = {kind:"Derived", origin:rule.name + " · " + rule.reason, premises:rule.premises};
+        changed = true;
+      }
+    }
+  } while (changed);
+  return proofs;
+}
+function trialPanel(card, index, select) {
+  const local = new Set();
+  const box = add(card, "div");
+  box.className = "trial";
+  add(box, "h2", "What if?");
+  add(box, "small", "This panel only. ! marks a denial. Changing this document clears the trial.");
+  const label = add(box, "label", "Hypothetical grant");
+  const picker = add(box, "select");
+  label.htmlFor = picker.id = "grant" + index;
+  for (const p of data.trial.choices) picker.add(new Option(p, p));
+  // Native selects can clip the distinguishing argument on narrow screens.
+  const selection = add(box, "code");
+  selection.className = "selection";
+  function preview() {
+    selection.textContent = "Selected · " + picker.value;
+  }
+  picker.addEventListener("change", preview);
+  const commit = add(box, "button", "Add grant");
+  commit.id = "add" + index;
+  const reset = add(box, "button", "Reset trial");
+  reset.id = "reset" + index;
+  const output = add(box, "div");
+  output.setAttribute("aria-live", "polite");
+  function update() {
+    preview();
+    const doc = data.documents[select.value];
+    const side = (index ? "Second" : "First") + " document · " + select.value + " · hypothetical";
+    for (const control of [picker, commit, reset]) {
+      control.setAttribute("aria-label", (control === picker ? label : control).textContent + " · " + side);
+    }
+    output.replaceChildren();
+    if (!local.size) {
+      add(output, "small", "No hypothetical grants.");
+      return;
+    }
+    add(output, "b", "Hypothetical grants (" + local.size + ")");
+    const list = add(output, "ul");
+    for (const p of local) add(list, "li", p + (Object.hasOwn(doc.grants, p) ? " · already granted" : ""));
+    const proofs = trialProofs(doc, local);
+    function verdict(p) {
+      const denial = proofs["!" + p];
+      return proofs[p] ? (denial ? "BOTH" : "SUPPORTED") : (denial ? "OPPOSED" : "OPEN");
+    }
+    const q = data.questions[choice.selectedIndex];
+    if (q.error) {
+      add(output, "strong", "Hypothetical · " + q.error + " · no verdict");
+    } else {
+      add(output, "code", q.formula);
+      add(output, "strong", "Hypothetical · " + verdict(q.formula));
+      add(output, "div", "Published · " + doc.statuses[q.formula]);
+      signs(output, {proofs, passages:doc.passages}, q, side, index);
+    }
+    const changes = Object.entries(doc.statuses).filter(([p, old]) => verdict(p) !== old);
+    add(output, "b", "Changed answers (" + changes.length + ") · published → hypothetical");
+    const delta = add(output, "ul");
+    for (const [p, old] of changes) add(delta, "li", p + " · " + old + " → " + verdict(p));
+  }
+  function clear() {
+    local.clear();
+    picker.selectedIndex = 0;
+    update();
+  }
+  commit.addEventListener("click", () => {
+    local.add(picker.value);
+    update();
+  });
+  reset.addEventListener("click", clear);
+  select.addEventListener("change", clear);
+  return update;
+}
 function panel(key, index) {
   const card = add(document.querySelector("main"), "article");
   const label = add(card, "label", index ? "Second document" : "First document");
@@ -249,27 +366,19 @@ function panel(key, index) {
   select.value = key;
   const result = add(card, "div");
   result.setAttribute("aria-live", "polite");
+  const updateTrial = trialPanel(card, index, select);
   function update() {
     const doc = data.documents[select.value];
     const side = label.textContent + " · " + select.value;
     const q = data.questions[choice.selectedIndex];
     result.replaceChildren();
     add(result, "h2", doc.title);
+    add(result, "div", "Published answer");
     if (q.error) {
       add(result, "strong", q.error + " · no verdict").className = "error";
     } else {
       add(result, "strong", doc.statuses[q.formula]);
-      for (const [sign, p] of [["Affirmation", q.formula], ["Denial", q.opposite]]) {
-        const proof = doc.proofs[p];
-        const context = side + " · " + sign + " · " + p;
-        const box = disclosure(result, sign + " · " + (proof ? proof.kind : "No proof"), side + " · " + p);
-        if (proof) {
-          coverageControl(box, doc.coverage[p], context, "filter" + index + sign);
-        } else {
-          add(box, "small", "No proof to audit. Coverage does not apply.");
-        }
-        trace(box, doc, p, context, proof ? "Local conclusion" : "Unproved target");
-      }
+      signs(result, doc, q, side, index);
     }
     const source = disclosure(result, "Passages and direct grants (" +
                               Object.keys(doc.grants).length + ")", side);
@@ -283,7 +392,7 @@ function panel(key, index) {
     }
   }
   select.addEventListener("change", update);
-  return update;
+  return () => { update(); updateTrial(); };
 }
 for (const q of data.questions) choice.add(new Option(q.label));
 choice.selectedIndex = 0;
