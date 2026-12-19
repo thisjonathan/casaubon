@@ -100,3 +100,67 @@ def dependencies(rules, query: str) -> RuleGraph:
     layers = tuple(tuple(sorted(group)) for group in buckets)
     routes = {q: incoming[q] for layer in layers[1:] for q in layer}
     return RuleGraph(routes, layers)
+
+
+@dataclass
+class RuleAudit:
+    """Shared bodies and replayable rule labels for each independent trial."""
+
+    duplicate_bodies: dict[tuple[str, ...], tuple[str, ...]]
+    redundant_premises: dict[tuple[str, str], tuple[str, ...]]
+    alternatives: dict[str, tuple[str, ...]]
+
+
+def diagnose_rules(rules) -> RuleAudit:
+    """Audit a validated DAG without changing rules or selecting documents.
+
+    Group equal sets of signed premises across labels. With each label disabled,
+    try deriving its conclusion from its body, then each premise from the rest.
+    Each success records one prerequisite-first sequence of other labels.
+    """
+    order = validate_rules(rules)
+    incoming = {literal: [] for literal in order}
+    groups = {}
+    labels = sorted(rules)
+    for label in labels:
+        rule = rules[label]
+        incoming[rule.conclusion].append(label)
+        groups.setdefault(tuple(sorted(rule.premises)), []).append(label)
+
+    def witness(goal, seeds, excluded):
+        if not seeds or not any(k != excluded for k in incoming[goal]):
+            return ()
+        known = set(seeds)
+        chosen = {}
+        # All possible prerequisites have been settled at each step.
+        for literal, choices in incoming.items():
+            if literal in known:
+                continue
+            for key in choices:
+                if key != excluded and known.issuperset(rules[key].premises):
+                    known.add(literal)
+                    chosen[literal] = key
+                    break
+            if literal == goal:
+                break
+        # Keep just the ancestors of the goal, once per derived literal.
+        needed = {goal}
+        steps = []
+        for literal, key in reversed(chosen.items()):
+            if literal in needed:
+                steps.append(key)
+                needed.update(rules[key].premises)
+        return tuple(reversed(steps))
+
+    duplicates = {body: tuple(keys) for body, keys in groups.items() if len(keys) > 1}
+    redundant = {}
+    alternatives = {}
+    for label in labels:
+        rule = rules[label]
+        body = set(rule.premises)
+        if path := witness(rule.conclusion, body, label):
+            alternatives[label] = path
+        for premise in rule.premises:
+            if incoming[premise] and (path := witness(premise, body - {premise}, label)):
+                redundant[label, premise] = path
+    return RuleAudit(duplicates, redundant, alternatives)
