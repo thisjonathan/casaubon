@@ -1,0 +1,23 @@
+# Does the relative clause settle an exclusive reading?
+J uses John1526
+J ? proceeds(spirit,father)
+J ? soleorigin(spirit,father)
+J ? proceeds(spirit,word)
+
+# Two relations leave the count open.
+Q uses Quicumque
+Q ? proceeds(spirit,word)
+Q ? jointorigin(spirit,father,word)
+Q ? count(principles,one)
+Q ? count(principles,two)
+
+# One count and a collective reading supply different evidence.
+A uses Augustine5
+A ? proceeds(spirit,word)
+A ? count(principles,one)
+A ? count(principles,two)
+push
+Q + count(principles,two)
+Q&A ? count(principles,two)
+pop
+Q&A ? count(principles,two)

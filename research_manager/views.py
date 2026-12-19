@@ -178,6 +178,13 @@ def show(s, tid):
     )
     for a in t["attempts"]:
         a["evidence"] = str(s.folder(a["id"]))
+        a["browser_reports"] = [
+            str(s.folder(a["id"]) / row["relative_path"])
+            for row in s.rows(
+                "SELECT relative_path FROM artifacts WHERE attempt=? AND relative_path GLOB 'browser/*/report.json' ORDER BY relative_path",
+                a["id"],
+            )
+        ]
     t["decisions"] = s.rows("SELECT * FROM decisions WHERE task=?", tid)
     t["budget"] = summary(s, t["campaign"])
     t["suggestions"] = s.rows(
@@ -323,6 +330,8 @@ def plan(s, cid):
         dag.append(
             {
                 "id": t["id"],
+                "seed": t["seed"],
+                "allowed_edits": parse(t["scope"]),
                 "role": t["role"],
                 "priority": t["priority"],
                 "question": t["question"],

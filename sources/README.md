@@ -41,6 +41,42 @@ The council numbers follow the conventional sequence from Nicaea I to Nicaea II.
 | [10 · A proof distributed across two speakers](10-premises/README.md) | Constructed exercise | A pooled context can prove a claim neither speaker establishes alone. |
 | [11 · Heresies and other counterpositions](11-counterpositions/README.md) | Reuses earlier documents | Locate clashes with ten specific theses. Separate an attribution from a trial objection. |
 | [12 · Gregory of Nazianzus](12-gregory/README.md) | `Gregory101` | Compare what the maxim yields with what the writer expressly affirms. |
+| [13 · Latin accounts of procession](13-procession/README.md) | `John1526`, `Quicumque`, `Augustine5` | Separate naming both Father and Son from counting principles. |
+
+## Historical catalog
+
+The [catalog](catalog.json) contains short transcriptions from linked digital texts,
+including Latin translations. Each record gives its own edition, locator and URL.
+The English gloss and interpretive note are local. A passage can contain words
+the author rejects. Compare the two results of the first search below.
+
+```sh
+python3 -m casaubon catalog 'ουκ ην'
+python3 -m casaubon catalog --grant '!created(word)'
+python3 -m casaubon catalog --case procession --json
+python3 -m casaubon catalog --language la 'unum'
+```
+
+Search ignores case, accents and the difference between the two lowercase
+forms of sigma. The output preserves the transcribed text in Unicode NFC.
+Queries match passages, identifiers, works, editions, locators, glosses and
+notes. Filters combine. The case filter uses the folder defining a document.
+The JSON output adds that folder name as `case`.
+
+An excerpt can illustrate a premise without supplying its whole context.
+For example, compare Gregory's language of capacity with the event described by
+the mapped predicate. A Greek and a Latin text linked to the same key
+share one formal interpretation. Catalog-only entries such as Tertullian
+and Vincent have no effect on dialogue judgments.
+
+To add a transcription, give it a stable lowercase hyphenated ID and follow
+the record format in the catalog. Use `grc` for Greek or `la` for Latin.
+Preserve wording, identify the translation or edition actually consulted,
+and flag any limits on access. Use `null` for an unlinked document and
+an empty grant list. Otherwise link only exact direct grants from that key's
+`case.json`. The registry supplies their locators. Run `python3 -m casaubon check`
+to catch stale links and duplicate IDs. It cannot check the transcription
+against the edition or decide whether the reading is justified.
 
 ## Where the interpretation enters
 
@@ -70,7 +106,7 @@ The intermediate proof depends on the identity claim. After `pop` the question i
 
 ## Add a case
 
-Create a new folder under `sources/` using an unused two-digit number and a lowercase slug. For example, a minimal experiment in `13-shared-worship/` could start with this `case.json`.
+Create a new folder under `sources/` using an unused two-digit number and a lowercase slug. For example, a minimal experiment in `14-shared-worship/` could start with this `case.json`.
 
 ```json
 {
@@ -96,7 +132,7 @@ For a new historical witness, follow [the single-document example](02-hypostasis
 From the root, replay, regenerate, inspect the changed proofs and verify.
 
 ```sh
-python3 -m casaubon run 13
+python3 -m casaubon run 14
 python3 -m casaubon generate
 python3 -m unittest -v
 (cd agda && agda --no-libraries All.agda)

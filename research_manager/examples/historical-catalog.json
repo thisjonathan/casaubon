@@ -1,0 +1,617 @@
+{
+  "id": "historical-catalog",
+  "base": "HEAD",
+  "autonomy": "patch",
+  "limits": {
+    "jobs": 4,
+    "wall_minutes": 4320,
+    "attempt_minutes": 60,
+    "calls": 384,
+    "max_tasks": 176,
+    "max_depth": 3,
+    "max_children": 2,
+    "retries": 1
+  },
+  "objective": "Build a usable offline historical catalog and a more reliable typed comparison engine. Each initial task must stand alone on its pinned checkout. Use the documents, transcriptions and local notes actually present. Do not invent citations, attribute a gloss to a witness, fill gaps from memory, silently introduce rules or claim to have consulted external editions. Preserve all prior grants, transcripts, verdicts, defaults and command output unless this task explicitly extends them. Separate transcription, interpretation, direct signed grant, deduction and Agda coverage. Use only the Python 3.10+ standard library in the product. Use python3.12 -B if available. Keep command errors concise and handle Unicode deterministically. For each product change include a small focused unittest which fails by assertion on the original checkout, without import errors or skips, and passes on the candidate. For new modules guard availability with an assertion inside the test before importing. Standalone tests-only seeds instead preserve existing behavior and must pass on the base. Run the product suite, replay and generator check. For Agda changes regenerate the required pair together if inputs change and type-check All.agda with --no-libraries in a disposable copy. Use the supplied browser capability for UI changes when available. Give the critic specific commands, examples, results and limits. Propose implementation follow-ups only for a distinct demonstrated gap in the assigned files. Avoid marginal variations of previous searches and return no proposals when the task is complete.",
+  "paths": [
+    "casaubon",
+    "tests",
+    "docs",
+    "README.md",
+    "sources/README.md",
+    "sources/catalog.json",
+    "sources/02-hypostasis",
+    "sources/05-chalcedon",
+    "agda/Councils.agda",
+    "agda/Sessions.agda",
+    "agda/All.agda",
+    "agda/KnowledgeOrder.agda",
+    "agda/README.md"
+  ],
+  "seeds": [
+    {
+      "key": "reader",
+      "role": "implement",
+      "priority": 100,
+      "question": "Build a self-contained, offline bilingual reading desk with python -m casaubon.reader --output FILE. Use the validated catalog and registry. Make it useful for reading the original wording alongside the editorial decisions.",
+      "inputs": [
+        "casaubon/catalog.py",
+        "sources/catalog.json",
+        "casaubon/atlas.py",
+        "docs/atlas/README.md"
+      ],
+      "paths": [
+        "casaubon/reader.py",
+        "docs/reader/README.md",
+        "tests/test_reader.py"
+      ],
+      "accept": [
+        "Search Greek with or without accents, filter by language and document, open any passage by a stable fragment identifier and compare two selections side by side. Provide clear empty and reset states.",
+        "Show language-tagged transcription, gloss, reading, edition and locator, grant links and mapping separately. Preserve unlinked entries. Keep all text safe, fetch nothing and refuse to overwrite an existing file.",
+        "Check keyboard interaction and wrapping at 320 and 1280 CSS pixels. Include a reproducible pair of browser plans in the guide and test embedded data against catalog.load()."
+      ]
+    },
+    {
+      "key": "atlas-passages",
+      "role": "implement",
+      "priority": 100,
+      "question": "Connect the existing proof atlas to the catalog. Let a reader expand a direct proof leaf to see the transcriptions that illustrate its exact signed grant.",
+      "inputs": [
+        "casaubon/atlas.py",
+        "casaubon/catalog.py",
+        "tests/test_atlas.py",
+        "research_manager/examples/atlas-browser.json"
+      ],
+      "paths": [
+        "casaubon/atlas.py",
+        "docs/atlas/README.md",
+        "tests/test_atlas_passages.py"
+      ],
+      "accept": [
+        "Index on document and signed grant, never on text resemblance. Show both Nicaea languages, trace Leo through cross and keep the Cyril12 direct proof distinct. Explain a missing transcription without inventing a denial.",
+        "Keep the initial comparison, existing keyboard sequence, proof data and no-network policy. Test hostile markup, an unlinked excerpt and a document with no excerpts. Check the narrow keyboard plan and one desktop flow."
+      ]
+    },
+    {
+      "key": "latin-comparisons",
+      "role": "implement",
+      "priority": 100,
+      "question": "Turn the supplied tertullian-unity and vincent-union entries into deliberately narrow comparison keys Tert25 in case 02 and Vincent14 in case 05. Use only these local excerpts and their supplied links. Record the following as proposed readings, including what the words leave open.",
+      "inputs": [
+        "sources/catalog.json",
+        "sources/02-hypostasis",
+        "sources/05-chalcedon",
+        "sources/README.md",
+        "casaubon/corpus.py",
+        "casaubon/make_cases.py"
+      ],
+      "paths": [
+        "sources/02-hypostasis/case.json",
+        "sources/02-hypostasis/README.md",
+        "sources/05-chalcedon/case.json",
+        "sources/05-chalcedon/README.md",
+        "sources/README.md",
+        "sources/catalog.json",
+        "README.md",
+        "agda/Councils.agda",
+        "agda/Sessions.agda",
+        "tests/test_latin_comparisons.py"
+      ],
+      "accept": [
+        "For Tert25 map the stated unity of substance to count(essences,one), leaving the technical hypostasis count open. For Vincent14 grant union, !changed and !fusion, leaving count(natures,two) and !divided open. Contrast a plausible less committal reading for each.",
+        "Keep text, gloss and edition provenance intact. Update catalog links and any stale inventory or catalog-only examples. Compare to 362 and 451 via source queries. Preserve the seven, all existing keys and every transcript.",
+        "Regenerate both Agda files together, compile All and add regression tests for direct grants, open queries, catalog attribution and certificates. Never hand-edit the generated pair."
+      ]
+    },
+    {
+      "key": "registry",
+      "role": "implement",
+      "priority": 100,
+      "question": "Harden registry discovery and lookup on malformed or ambiguous source collections without changing valid mappings.",
+      "inputs": [
+        "casaubon/registry.py",
+        "sources/README.md",
+        "tests/test_sources.py"
+      ],
+      "paths": [
+        "casaubon/registry.py",
+        "tests/test_registry_validation.py"
+      ],
+      "accept": [
+        "Validate the exact object and scalar types before accessing fields. Reject invalid passages, whitespace-only metadata, duplicate keys at each level, malformed HTTPS authorities, controls, credentials and invalid ports. Preserve real paths and useful context in errors.",
+        "Reject ambiguous slug aliases and collisions with reserved run selectors. Test temporary trees and valid Unicode metadata, case numbers, full names and slugs. Preserve current discovery order."
+      ]
+    },
+    {
+      "key": "concordance",
+      "role": "implement",
+      "priority": 100,
+      "question": "Add a concordance mode to the existing catalog parser. Provide a query for a whole Greek or Latin word in excerpt text and a frequency index with stable passage references.",
+      "inputs": [
+        "casaubon/catalog.py",
+        "sources/catalog.json",
+        "tests/test_catalog.py"
+      ],
+      "paths": [
+        "casaubon/catalog.py",
+        "docs/concordance/README.md",
+        "tests/test_concordance.py"
+      ],
+      "accept": [
+        "Preserve exactly the displayed spelling and recover offsets into the original string, including combining marks. Use the existing search folding semantics, distinguish word boundaries from substring matches and never match a gloss in this mode.",
+        "Combine with existing filters, provide deterministic text and JSON results, and leave ordinary catalog output unchanged. Test repeated words, punctuation, final sigma and no hits."
+      ]
+    },
+    {
+      "key": "provenance",
+      "role": "implement",
+      "priority": 100,
+      "question": "Implement a bounded alternative-proof explorer, usable as an API and via python -m casaubon.provenance. Explain every available route to either sign in a selected context while retaining the default dialogue proof.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "casaubon/corpus.py",
+        "casaubon/catalog.py",
+        "sources/04-ephesus"
+      ],
+      "paths": [
+        "casaubon/provenance.py",
+        "docs/provenance/README.md",
+        "tests/test_provenance.py"
+      ],
+      "accept": [
+        "Represent proofs as a shared acyclic graph with every document locator and valid rule application. Handle simultaneous direct and derived evidence, identical grants from several witnesses, and alternative paths through nested rules.",
+        "Offer deterministic text and JSON, a documented positive expansion limit and explicit truncation. Compare reachable signs to close(). Exercise Cyril12, Leo28, 431 together and the conflict between 325 and Arius. Distinguish proof order from logical support."
+      ]
+    },
+    {
+      "key": "comparison",
+      "role": "implement",
+      "priority": 100,
+      "question": "Create python -m casaubon.compare LEFT RIGHT with optional signed query, plus a reusable structured comparison API. Make agreement, conflict and the effect of pooling inspectable together.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "casaubon/registry.py",
+        "sources/10-premises",
+        "sources/13-procession"
+      ],
+      "paths": [
+        "casaubon/compare.py",
+        "docs/compare/README.md",
+        "tests/test_compare.py"
+      ],
+      "accept": [
+        "Compute both closures independently, their signed intersection and differences, then separately compute pooled closure and newly available conclusions. Report both opposing signs with origins and preserve conflicts without explosion.",
+        "Support deterministic JSON and readable text. Test order symmetry of membership, 325 versus Arius, John1526 versus Quicumque, identical inputs and a constructed split-premise example via the API. Use the interpreter for all verdicts."
+      ]
+    },
+    {
+      "key": "session-errors",
+      "role": "implement",
+      "priority": 100,
+      "question": "Make failed dialogue commands atomic with respect to semantic state. In particular an invalid first uses, read or by currently leaves a newly declared speaker eligible for pooling.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "docs/dialogues/README.md",
+        "tests/test_dialogue.py",
+        "tests/test_typed_terms.py"
+      ],
+      "paths": [
+        "casaubon/dialogue.py",
+        "tests/test_session_errors.py",
+        "docs/dialogues/README.md"
+      ],
+      "accept": [
+        "Show a minimal failing transcript. Preserve the line counter for diagnostics but do not create voices, grants, readings, samples or frames on rejected commands. Preserve established semantics for well-formed reports, queries and commitments.",
+        "Define and test the distinction between rejected commands and displayed AMBIGUOUS or ILL-TYPED answers. Respect current tests that inspect voices after such answers. Cover nested frames and failed changes to existing voices."
+      ]
+    },
+    {
+      "key": "cli-json",
+      "role": "implement",
+      "priority": 100,
+      "question": "Give the list, source and run commands an opt-in --json mode for clients building their own catalog or checking transcripts. Specify a compact versioned schema with stable field names.",
+      "inputs": [
+        "casaubon/__main__.py",
+        "casaubon/dialogue.py",
+        "tests/test_sources.py"
+      ],
+      "paths": [
+        "casaubon/__main__.py",
+        "tests/test_cli_json.py",
+        "docs/cli/README.md"
+      ],
+      "accept": [
+        "Preserve default output and existing catalog behavior. Include registry identities, ordered locators and direct grants, selected proof trees for available signs, and explicit missing premises for open source queries.",
+        "Represent run samples with the exact ordered documents, local literals, query, verdict and line provenance. Keep human text out of JSON stdout including quiet or emit combinations. Test against replay, status, errors and Unicode."
+      ]
+    },
+    {
+      "key": "certificate-input",
+      "role": "implement",
+      "priority": 100,
+      "question": "Harden the public certificate boundary for programmatic use, keeping its parser and backward search independent from the interpreter.",
+      "inputs": [
+        "casaubon/certify.py",
+        "casaubon/dialogue.py",
+        "tests/test_dialogue.py"
+      ],
+      "paths": [
+        "casaubon/certify.py",
+        "tests/test_certificate_inputs.py",
+        "docs/certificates/README.md"
+      ],
+      "accept": [
+        "Reject malformed sample records, bare strings masquerading as grant collections, unknown documents, non-string atoms, noncanonical literals, invalid verdicts and unsafe module labels with actionable ValueError messages and sample positions.",
+        "Keep valid duplicate grants and context sharing deterministic. Test both signs, mismatched verdicts, iterators, Unicode notes and generated byte identity. Do not perturb the valid kernel or example output."
+      ]
+    },
+    {
+      "key": "rule-integrity",
+      "role": "implement",
+      "priority": 100,
+      "question": "Add an import-time integrity check for the shared ground rule graph and a callable validator usable on temporary rule dictionaries. A cycle must be caught even when a grant would mask it in proof search.",
+      "inputs": [
+        "casaubon/corpus.py",
+        "casaubon/certify.py",
+        "casaubon/dialogue.py"
+      ],
+      "paths": [
+        "casaubon/corpus.py",
+        "casaubon/rulecheck.py",
+        "tests/test_rulecheck.py",
+        "docs/rules/README.md"
+      ],
+      "accept": [
+        "Distinguish signed vertices and multiple rules for a conclusion. Return a deterministic dependency order or a concrete cycle with rule labels. Validate rule identifiers, nonempty explanations, duplicate premises and missing or empty antecedent lists. Avoid import cycles.",
+        "Verify all current rules, a diamond, a cycle through only one alternative, a self-loop, opposite signs and a long chain. Preserve the existing ground rules, order and Agda output."
+      ]
+    },
+    {
+      "key": "term-errors",
+      "role": "implement",
+      "priority": 100,
+      "question": "Make typed term diagnostics consistent for inputs with several bad arguments. Validate left to right after syntax and arity and expose structured error details while preserving SortError and human-readable messages.",
+      "inputs": [
+        "casaubon/terms.py",
+        "tests/test_typed_terms.py",
+        "casaubon/certify.py"
+      ],
+      "paths": [
+        "casaubon/terms.py",
+        "tests/test_term_errors.py",
+        "docs/terms/README.md"
+      ],
+      "accept": [
+        "A registered term of the wrong sort at position one must not be masked by an unknown later argument. Cover binary and ternary predicates, both signs, unknown symbols, wrong arity, non-string input, constructor and parser calls.",
+        "Keep valid nullary spellings, canonical string conversion and the independent certificate parser. Exhaustively round-trip the finite valid signature and state exactly which invalid cases were checked."
+      ]
+    },
+    {
+      "key": "knowledge-order",
+      "role": "implement",
+      "priority": 100,
+      "question": "Formalize the information ordering on the four verdicts in Agda. Give a theorem relating transport of signed derivations to the possible change of status.",
+      "inputs": [
+        "agda/StatusLaws.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda",
+        "agda/All.agda"
+      ],
+      "paths": [
+        "agda/KnowledgeOrder.agda",
+        "agda/All.agda",
+        "agda/README.md",
+        "tests/test_knowledge_order.py"
+      ],
+      "accept": [
+        "Define the order by inclusion of positive and negative evidence. Prove reflexivity, transitivity, antisymmetry, compatibility with taking the opposite, and monotonicity given a transport of derivations. Explicitly distinguish this hypothesis from proving the transport itself.",
+        "Use --safe --without-K and built-ins only. Import from All, compile in scratch and give a small Python test of every ordered verdict pair plus reachability of the new proof module. Include an example where supported becomes both."
+      ]
+    },
+    {
+      "key": "catalog-coverage",
+      "role": "implement",
+      "priority": 100,
+      "question": "Add python -m casaubon.coverage to audit how much of each formal document has a linked transcription and how much still needs editorial work.",
+      "inputs": [
+        "casaubon/catalog.py",
+        "casaubon/registry.py",
+        "sources/catalog.json"
+      ],
+      "paths": [
+        "casaubon/coverage.py",
+        "tests/test_passage_coverage.py",
+        "docs/coverage/README.md"
+      ],
+      "accept": [
+        "Inventory every document, passage locator and signed grant in registry order. Distinguish zero, one and multiple linked excerpts with languages and IDs. List catalog-only passages independently. Do not count inferred claims.",
+        "Emit deterministic text and JSON with totals and explicit denominators. Test the parallel Greek and Latin Nicaea excerpts count as one covered grant, a completely uncovered document, a partial mapping and synthetic unlinked text."
+      ]
+    },
+    {
+      "key": "catalog-export",
+      "role": "implement",
+      "priority": 100,
+      "question": "Create a small documented TEI P5 XML export profile for the catalog, runnable with python -m casaubon.tei. Export editorial data for reuse without introducing an XML dependency.",
+      "inputs": [
+        "casaubon/catalog.py",
+        "sources/catalog.json",
+        "sources/README.md"
+      ],
+      "paths": [
+        "casaubon/tei.py",
+        "docs/tei/README.md",
+        "tests/test_tei.py"
+      ],
+      "accept": [
+        "Preserve stable identifiers, language tags, source links, locators and exact transcriptions. Keep local glosses, interpretation and signed grant references identifiable separately. Handle unlinked material without fake citations.",
+        "Round-trip the selected information with ElementTree and compare to the full catalog. Test escaping, non-ASCII text, uniqueness, internal references and safe output creation. Explicitly identify checks short of external schema validation."
+      ]
+    },
+    {
+      "key": "timeline",
+      "role": "implement",
+      "priority": 100,
+      "question": "Build a transcript debugger via python -m casaubon.timeline CASE. Trace the cause of changes to an explicit signed question from the perspective of one named speaker or a pool.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "sources/07-wills/dialogue.txt",
+        "sources/10-premises/dialogue.txt",
+        "sources/13-procession/dialogue.txt"
+      ],
+      "paths": [
+        "casaubon/timeline.py",
+        "tests/test_timeline.py",
+        "docs/timeline/README.md"
+      ],
+      "accept": [
+        "Use actual Session turns. Record before and after grants, local commitments with attribution, readings, scope depth and signed evidence changes. Distinguish a changed selected proof from a changed verdict. Do not append synthetic samples.",
+        "Produce stable text and JSON, include source line numbers and diagnose malformed transcripts. Check nested push/pop, a no-op report, case 07 readings, case 13 pooled restoration and parity with a normal replay."
+      ]
+    },
+    {
+      "key": "completions",
+      "role": "implement",
+      "priority": 100,
+      "question": "Build a bounded missing-premise analyzer for an open or opposed query. Enumerate inclusion-minimal sets of additional local grants that would prove a requested sign under explicitly specified assumptions.",
+      "inputs": [
+        "casaubon/corpus.py",
+        "casaubon/dialogue.py",
+        "sources/04-ephesus",
+        "sources/10-premises"
+      ],
+      "paths": [
+        "casaubon/completions.py",
+        "docs/completions/README.md",
+        "tests/test_completions.py"
+      ],
+      "accept": [
+        "Use a caller-supplied finite candidate list. Never assume the target itself. Respect both signs, exact counts, shared subgoals and alternative rules. Distinguish a sufficient hypothetical addition from documentary evidence.",
+        "Check each reported set and its minimality against close(). Show the title with Nestorius, multiple routes to suffering, an already supported claim, a conflict and no solution. Bound search, report truncation, and provide a documented CLI with JSON."
+      ]
+    },
+    {
+      "key": "model-schema",
+      "role": "implement",
+      "priority": 100,
+      "question": "Let finite relational models declare relation arities explicitly, including empty tables. Preserve the current inferred-arity constructor for existing callers.",
+      "inputs": [
+        "casaubon/explore.py",
+        "tests/test_explore.py",
+        "docs/patterns/README.md"
+      ],
+      "paths": [
+        "casaubon/explore.py",
+        "tests/test_model_schema.py",
+        "docs/patterns/README.md"
+      ],
+      "accept": [
+        "Validate declared arities, relation names, row lengths and vertices. Distinguish a zero-ary relation from unknown arity. Reject incompatible products even when one table is empty.",
+        "Carry declared signatures through products and induced cores. Test empty and nullary tables, mixed explicit and inferred arities and every existing alignment and example."
+      ]
+    },
+    {
+      "key": "witness-checker",
+      "role": "implement",
+      "priority": 100,
+      "question": "Build an independent verifier for proposed homomorphisms and core retractions and expose a readable certificate for each bundled finite example via python -m casaubon.witness.",
+      "inputs": [
+        "casaubon/explore.py",
+        "tests/test_explore.py",
+        "docs/patterns/README.md"
+      ],
+      "paths": [
+        "casaubon/witness.py",
+        "tests/test_witness.py",
+        "docs/witness/README.md"
+      ],
+      "accept": [
+        "Check domain totality, image membership, named constants, every positive tuple and fixed image points. Identify a concrete failed obligation for a bad map. Report separately whether minimality is checked.",
+        "Check returned projections for the shipped examples and alignments. Include corrupt maps, non-injective valid examples, higher arity and a name-only obstruction. Verify small core minimality independently by bounded exhaustive enumeration."
+      ]
+    },
+    {
+      "key": "pattern-atlas",
+      "role": "implement",
+      "priority": 100,
+      "question": "Render the fourth witness as an accessible self-contained interactive diagram via python -m casaubon.pattern_atlas --output FILE. Let readers inspect a named fork, a chain, their product and the reduction.",
+      "inputs": [
+        "casaubon/explore.py",
+        "docs/patterns/README.md",
+        "tests/test_explore.py"
+      ],
+      "paths": [
+        "casaubon/pattern_atlas.py",
+        "tests/test_pattern_atlas.py",
+        "docs/pattern-atlas/README.md"
+      ],
+      "accept": [
+        "Compute all data from explore. Trace a selected vertex to both projections and its image, identify fixed names and retained edges, and allow the six alignments and the reachability choice. Show numeric counts in text.",
+        "Include an equivalent table, keyboard operation, narrow and desktop browser checks, safe embedding and a no-overwrite test. Cross-check every displayed map and edge against the model."
+      ]
+    },
+    {
+      "key": "dialogue-lint",
+      "role": "implement",
+      "priority": 100,
+      "question": "Add a read-only transcript linter that processes stdin or files through the existing language. Give concise diagnostics before a reader attempts to emit certificates.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "docs/dialogues/README.md",
+        "sources/08-images/dialogue.txt"
+      ],
+      "paths": [
+        "casaubon/lint.py",
+        "docs/lint/README.md",
+        "tests/test_dialogue_lint.py"
+      ],
+      "accept": [
+        "Report file and physical line for malformed turns, bad document codes, mismatched supposition frames, unresolved phrases and type issues. Distinguish deliberate AMBIGUOUS and ILL-TYPED demonstrations from fatal syntax errors, with optional strict mode.",
+        "Do not corrupt later diagnoses after an invalid move. Test comments, blank lines, nested frames, multiple files and all shipped transcripts. Emit deterministic human and JSON diagnostics with meaningful exit codes."
+      ]
+    },
+    {
+      "key": "generator-safety",
+      "role": "implement",
+      "priority": 100,
+      "question": "Make generating the two Agda modules resilient to ordinary file errors. Prepare both outputs before replacement, preserve existing modes where possible and avoid touching already identical files.",
+      "inputs": [
+        "casaubon/make_cases.py",
+        "casaubon/certify.py",
+        "casaubon/registry.py"
+      ],
+      "paths": [
+        "casaubon/make_cases.py",
+        "docs/regeneration/README.md",
+        "tests/test_generation_safety.py"
+      ],
+      "accept": [
+        "Validate before writing and reject symlink destinations. Exercise a failure during preparation and one during the second replacement in temporary directories. Restore the old pair on recoverable errors, surface any recovery failure, and clean up temporary files.",
+        "Keep --check read-only, generated bytes stable, catalog validation and existing CLI behavior intact. Explain the limit of guarantees for a hard interruption between two renames."
+      ]
+    },
+    {
+      "key": "reading-table",
+      "role": "implement",
+      "priority": 100,
+      "question": "Add a reusable reading table and python -m casaubon.readings for comparing every registered sense of a surface phrase across selected documents.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "casaubon/corpus.py",
+        "sources/02-hypostasis",
+        "sources/06-one-nature",
+        "sources/07-wills"
+      ],
+      "paths": [
+        "casaubon/readings.py",
+        "docs/readings/README.md",
+        "tests/test_reading_table.py"
+      ],
+      "accept": [
+        "Derive options from PHRASES and READINGS using elaborate, close and status. Preserve ambiguity without a reading and display both signed formula and evidence origins for each sense. Never silently choose the best-supported interpretation.",
+        "Handle both polarities, missing readings, unknown phrases, repeated keys and JSON output. Cross-check the one will, one nature and suffering examples against live Session queries. Keep personal and natural counting axes distinct."
+      ]
+    },
+    {
+      "key": "inconsistencies",
+      "role": "implement",
+      "priority": 100,
+      "question": "Provide python -m casaubon.conflicts to find minimal sets of selected documents and optional named assumptions supporting both signs of a query.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "casaubon/registry.py",
+        "sources/11-counterpositions",
+        "sources/01-nicaea"
+      ],
+      "paths": [
+        "casaubon/conflicts.py",
+        "docs/conflicts/README.md",
+        "tests/test_conflicts.py"
+      ],
+      "accept": [
+        "Require an explicit finite domain and work limit. Report inclusion-minimal conflicts with the two proof traces and actual source locators, distinguish direct and rule-mediated clashes and label incomplete search explicitly.",
+        "Verify witnesses and proper-subset minimality independently. Exercise Nicaea with Arius, a hypothetical count conflict, a redundant book, an unrelated open formula and a clean context. Do not attribute a trial assumption to a historical speaker."
+      ]
+    },
+    {
+      "key": "transcript-reader",
+      "role": "implement",
+      "priority": 100,
+      "question": "Create python -m casaubon.replay_html CASE --output FILE for an offline step-by-step annotated transcript. Use Session.turn to compute the state at each physical line.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "sources/10-premises",
+        "sources/13-procession",
+        "docs/dialogues/README.md"
+      ],
+      "paths": [
+        "casaubon/replay_html.py",
+        "docs/replay-html/README.md",
+        "tests/test_replay_html.py"
+      ],
+      "accept": [
+        "Show a current move, speaker grants, local claims, scope depth, pre-commitment judgment and first proof for each available sign. Allow previous, next and arbitrary line jumps. Mark a report or ambiguous reading distinctly.",
+        "Test all recorded samples against replay and a case with multiple answers on one turn. Exercise keyboard use at two viewport sizes, escaped hostile labels and rollback. Provide a non-script transcript fallback and exclusive output creation."
+      ]
+    },
+    {
+      "key": "source-index",
+      "role": "implement",
+      "priority": 100,
+      "question": "Build an offline Markdown reference index via python -m casaubon.index. Organize by case, document, passage anchor and signed predicate using stable navigable fragment identifiers.",
+      "inputs": [
+        "casaubon/catalog.py",
+        "casaubon/registry.py",
+        "casaubon/dialogue.py",
+        "sources/README.md"
+      ],
+      "paths": [
+        "casaubon/index.py",
+        "docs/index/README.md",
+        "tests/test_source_index.py"
+      ],
+      "accept": [
+        "Include title, case question, registry locator, edition URL, direct grants and catalog excerpt IDs. Index reused documents in the cases that cite them, distinguishing definitions from use and exercises from documents.",
+        "Provide deterministic stdout, no writes by default, escaping and collision checks. Verify every internal link and source grant. Show 381 being reused and ensure commentary and derived claims cannot be mistaken for documentary use."
+      ]
+    },
+    {
+      "key": "certificate-parity",
+      "role": "implement",
+      "priority": 100,
+      "question": "Add a durable, fast, tests-only differential check between forward closure and independent backward certificate search. Use a fresh standalone unittest file and require it to pass on the current code.",
+      "inputs": [
+        "casaubon/certify.py",
+        "casaubon/dialogue.py",
+        "casaubon/corpus.py",
+        "tests/test_typed_terms.py"
+      ],
+      "paths": [
+        "tests/test_certificate_parity.py"
+      ],
+      "accept": [
+        "Exercise the empty context, all singleton and unordered document pairs, and both polarities for every atom used in grants or rules. Reuse scopes to keep the test efficient, include the exact offending context in a failure, and show all four verdicts occur.",
+        "Confirm an intentionally corrupted sample is rejected, avoid hardcoded document counts and report measured runtime. Keep the ordinary suite independent of an installed Agda compiler and distinguish proof generation from type-checking."
+      ]
+    },
+    {
+      "key": "session-laws",
+      "role": "implement",
+      "priority": 100,
+      "question": "Add a fast deterministic tests-only suite for session isolation and restoration using an independent small reference model. Keep the new standalone tests passing on the current code.",
+      "inputs": [
+        "casaubon/dialogue.py",
+        "docs/dialogues/README.md",
+        "sources/07-wills",
+        "sources/13-procession"
+      ],
+      "paths": [
+        "tests/test_session_laws.py"
+      ],
+      "accept": [
+        "Exercise two speakers, shared and private document changes, trial commitments of both signs, reports and nested frames up to two levels. Compare context membership, reading state, provenance and retained historical samples against the oracle after every move.",
+        "Include case 13 and the natural/personal distinction, state the finite bound, avoid unbounded search and include a minimal readable witness in assertion failures. Keep runtime suitable for the regular suite."
+      ]
+    }
+  ]
+}

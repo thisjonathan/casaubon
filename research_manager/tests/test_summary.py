@@ -44,6 +44,28 @@ class Summary(Repo):
         self.assertFalse(any("finding" in t for t in second["tasks"]))
         self.assertEqual(second["tasks"][1]["state"], "stale")
 
+    def test_full_task_budget_with_calls_left_and_a_blocked_experiment(self):
+        a = self.demo["seeds"][0]
+        b = dict(a, key="b", role="experiment", question="Can we open the page?")
+        self.add(dict(self.demo, seeds=[a, b], limits={"max_tasks": 2, "calls": 7}))
+        followup = {
+            "role": "experiment",
+            "question": "Try again?",
+            "accept": ["Count"],
+            "why": "New unit",
+        }
+        result = dict(negative(), followups=[followup])
+        text = self.cli("run", "demo", *self.script({"a/work": {"result": result}}))
+        self.assertIn("campaign 3/7 · tasks 2/2", text)
+        self.assertIn("1 declined (task limit)", text)
+        self.assertIn("Task limit reached · 4 calls left", text)
+        self.assertIn("reuses its slot", text)
+        self.cli("decide", "T002", "revise", "--revision", "1", "--note", "Browser available")
+        self.assertEqual(self.cli("summary", "demo"), text)
+        resumed = parse(self.cli("run", "demo", "--json"))
+        self.assertEqual(resumed["task_count"], 2)
+        self.assertEqual(resumed["campaign_calls"], 4)
+
     def test_retry_and_call_limit(self):
         self.add()
         script = {"work": [{"raw": "[]"}, {"kind": "negative"}]}

@@ -9,7 +9,7 @@ import time
 import uuid
 
 from . import adapter as codex
-from . import evidence, integrate, policy, process, protocol, verify
+from . import browser, evidence, integrate, policy, process, protocol, verify
 from .store import Conflict, encode, git, lock, parse, sha, utc
 from .supervisor import author, discard_scratch
 
@@ -121,7 +121,7 @@ def roll_base(s, c, t):
     return s.task(tid)
 
 
-def claim(s, cid, now, *, rolling_head=False, implementation_followups=False):
+def claim(s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False):
     with s.write():
         c = s.campaign(cid)
         limits = parse(c["limits"])
@@ -187,6 +187,8 @@ def claim(s, cid, now, *, rolling_head=False, implementation_followups=False):
             utc(),
         ).lastrowid
         tree = s.state / "trees" / str(aid)
+        if allow_browser and purpose in ("work", "critic"):
+            s.event(cid, "browser_enabled", tid, aid)
         if implementation_followups and purpose == "work":
             paths = policy.implementation_scope(s, c, t)
             if paths:
@@ -460,6 +462,7 @@ def configure(s, cid, args, now, fast=None):
         adapter = encode(existing or {"worker": "fake", "script": {}})
     if existing and (existing["worker"] != requested or original["adapter"] != adapter):
         raise Conflict("worker is pinned")
+    browser_info = browser.check() if getattr(args, "browser", False) else None
     with s.write():
         c = s.campaign(cid)
         limits = parse(c["limits"])
@@ -509,6 +512,7 @@ def configure(s, cid, args, now, fast=None):
             deadline=end,
             rolling_head=getattr(args, "rolling_head", False),
             implementation_followups=getattr(args, "implementation_followups", False),
+            browser=browser_info,
             fast_n_loose={"branch": fast.branch, "rollback": fast.start} if fast else None,
         )
         return end
@@ -559,6 +563,7 @@ def run(s, args):
                     time.time(),
                     rolling_head=args.rolling_head,
                     implementation_followups=args.implementation_followups,
+                    allow_browser=getattr(args, "browser", False),
                 )
                 if job:
                     aid, nonce = job

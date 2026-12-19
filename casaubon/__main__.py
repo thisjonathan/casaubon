@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from . import dialogue, explore, make_cases
+from . import catalog, dialogue, explore, make_cases
 from .registry import CASES, DOCS, get_case
 
 
@@ -41,6 +41,7 @@ def main():
     parser = argparse.ArgumentParser(prog="python3 -m casaubon", description=__doc__)
     commands = parser.add_subparsers(dest="action", metavar="command")
     commands.add_parser("list", help="list cases and the source keys they define")
+    catalog.configure(commands.add_parser("catalog", help="search Greek and Latin excerpts"))
     play = commands.add_parser("run", help="replay one or more cases, e.g. run 01 04")
     play.add_argument("cases", nargs="+", metavar="CASE", help="number, slug or all")
     play.add_argument("--quiet", action="store_true", help="print totals only")
@@ -60,7 +61,9 @@ def main():
     if args.action in ("generate", "check"):
         return make_cases.main(["--check"] if args.action == "check" else [])
     dialogue.validate()
-    if args.action == "list":
+    if args.action == "catalog":
+        catalog.show(args)
+    elif args.action == "list":
         for case in CASES.values():
             print(f"{case.name:<24} {', '.join(case.books) or 'exercise':<24} {case.question}")
     elif args.action == "source":

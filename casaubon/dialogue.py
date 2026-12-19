@@ -124,6 +124,8 @@ def close(docs=(), local=None):
 
 
 def status(known, p):
+    """Return the verdict for a canonical signed literal in a closure."""
+    require_canonical(p)
     return { (True, False): "supported", (False, True): "opposed",
              (False, False): "open", (True, True): "both" }[p in known, flip(p) in known]
 

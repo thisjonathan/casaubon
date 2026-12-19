@@ -79,7 +79,7 @@ def preflight(s, c):
     return dict(worker="codex", **cap, binary_hash=sha(Path(cap["executable"]).read_bytes()))
 
 
-def sandbox_settings(tree, scratch, *, implement=False, artifacts=False):
+def sandbox_settings(tree, scratch, *, implement=False, artifacts=False, browser=False):
     """Reopen just this attempt inside otherwise inaccessible manager state."""
     state = tree.parent.parent
     if (
@@ -102,6 +102,8 @@ def sandbox_settings(tree, scratch, *, implement=False, artifacts=False):
             access[str(tree / path)] = "read"
     elif artifacts:
         access[str(tree / ".rmgr-scratch")] = "write"
+    if browser:
+        access[str(state / "evidence" / tree.name / "browser")] = "read"
     # One inline TOML table preserves literal path keys, including dots and spaces.
     fs = ", ".join(f"{encode(k)}={encode(v)}" for k, v in access.items())
     return [
@@ -115,7 +117,7 @@ def sandbox_settings(tree, scratch, *, implement=False, artifacts=False):
     ]
 
 
-def argv(adapter, tree, purpose, write, output, *, scratch=None, artifacts=False):
+def argv(adapter, tree, purpose, write, output, *, scratch=None, artifacts=False, browser=False):
     cli = adapter["executable"]
     if sha(Path(cli).read_bytes()) != adapter["binary_hash"]:
         raise Conflict("Codex executable changed")
@@ -135,7 +137,9 @@ def argv(adapter, tree, purpose, write, output, *, scratch=None, artifacts=False
     else:
         if purpose != "work" and (write or artifacts):
             raise Conflict("only authors can write sources or evidence")
-        for setting in sandbox_settings(tree, scratch, implement=write, artifacts=artifacts):
+        for setting in sandbox_settings(
+            tree, scratch, implement=write, artifacts=artifacts, browser=browser
+        ):
             args.extend(["-c", setting])
     for feature in DISABLE:
         args.extend(["--disable", feature])

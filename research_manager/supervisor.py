@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from . import adapter as codex
-from . import evidence, policy, process, protocol
+from . import browser, evidence, policy, process, protocol
 from .store import PACKAGE, Conflict, Store, atomic, encode, git, lock, parse, sha
 
 
@@ -60,7 +60,7 @@ def prior(s, dependency, campaign):
     return dict(context, artifact_excerpts=excerpts)
 
 
-def prompt(s, a, t, c, scratch, followup_paths=()):
+def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
     purpose = a["purpose"]
     info = {
         "role": purpose if purpose != "work" else t["role"],
@@ -111,7 +111,11 @@ def prompt(s, a, t, c, scratch, followup_paths=()):
             purpose,
             a["ordinal"] - 1,
         )
-    return (PACKAGE / "guidance.md").read_text() + "\n" + encode(info)
+    guide = (PACKAGE / "guidance.md").read_text()
+    if session:
+        info["browser_results"] = str(session.output)
+        guide += "\n" + browser.GUIDE
+    return guide + "\n" + encode(info)
 
 
 def author(s, t):
@@ -134,7 +138,7 @@ def author(s, t):
     return saved["author"]
 
 
-def command(s, a, t, folder, adapter, scratch):
+def command(s, a, t, folder, adapter, scratch, session=None):
     purpose = a["purpose"]
     if adapter["worker"] == "codex":
         return codex.argv(
@@ -145,6 +149,7 @@ def command(s, a, t, folder, adapter, scratch):
             folder / "final",
             scratch=scratch,
             artifacts=purpose == "work" and t["role"] == "experiment",
+            browser=session is not None,
         )
     script = adapter["script"]
     key = t["seed"] or t["id"]
@@ -188,6 +193,7 @@ def supervise(s, a, t, receipt):
     adapter = parse(c["adapter"])
     end = time.monotonic() + a["deadline"] - time.time()
     last = 0
+    session = None
 
     def stop():
         nonlocal last
@@ -207,6 +213,8 @@ def supervise(s, a, t, receipt):
             s.sql("UPDATE attempts SET heartbeat=? WHERE id=?", time.time(), aid)
             if process.size(s.state) > process.DISK or shutil.disk_usage(s.state).free < process.BUNDLE:
                 return "disk limit"
+            if session:
+                session.poll()
         return None
 
     git(s.root, "worktree", "add", "--detach", str(tree), a["base_oid"])
@@ -225,8 +233,13 @@ def supervise(s, a, t, receipt):
     receipt.update(worker=adapter["worker"], version=adapter.get("version", "fixture"))
     paths = policy.followup_paths(s, t, (prior or a)["id"])
     with private_scratch(s, aid) as scratch:
-        atomic(folder / "prompt", prompt(s, a, t, c, scratch, paths))
-        argv = command(s, a, t, folder, adapter, scratch)
+        if s.rows(
+            "SELECT 1 FROM events WHERE kind='browser_enabled' AND attempt=? AND task=?", aid, t["id"]
+        ):
+            session = browser.Session(scratch, folder / "browser")
+            receipt["browser"] = session.results
+        atomic(folder / "prompt", prompt(s, a, t, c, scratch, paths, session))
+        argv = command(s, a, t, folder, adapter, scratch, session)
         receipt.update(argv=argv, usage=None, model=None)
         receipt["reason"] = stop()
         if not receipt["reason"]:
@@ -236,6 +249,8 @@ def supervise(s, a, t, receipt):
                     process.capture(argv, tree, folder, folder / "prompt", stop, activity=activity)
                 )
             finally:
+                if session:
+                    session.close()
                 with contextlib.suppress(OSError):
                     activity.unlink()
             process.outcome(folder, receipt)

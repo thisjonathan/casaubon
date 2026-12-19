@@ -251,6 +251,7 @@ module Scope-7 where
   absent-4 : Derive Grants (deny (p-created t-spirit)) → ⊥
   absent-4 (given ())
   absent-4 (from-382-3 ())
+  absent-4 (from-Quicumque-3 ())
 
   -- 03-constantinople/dialogue.txt line 4, A
   answer-16 : Status Grants (affirm (p-created t-spirit)) unsettled
@@ -272,6 +273,7 @@ module Scope-7 where
   absent-8 : Derive Grants (affirm (p-jointorigin t-spirit t-father t-word)) → ⊥
   absent-8 (given ())
   absent-8 (from-1439-1 ())
+  absent-8 (from-Augustine5-2 ())
 
   absent-9 : Derive Grants (deny (p-soleorigin t-spirit t-father)) → ⊥
   absent-9 (given ())
@@ -299,6 +301,7 @@ module Scope-7 where
 
   absent-11 : Derive Grants (affirm (p-proceeds t-spirit t-word)) → ⊥
   absent-11 (given ())
+  absent-11 (from-Quicumque-2 ())
   absent-11 (rule-jointson h) = absent-8 h
 
   absent-12 : Derive Grants (deny (p-proceeds t-spirit t-word)) → ⊥
@@ -1132,6 +1135,7 @@ module Scope-21 where
   absent-10 : Derive Grants (deny (p-created t-spirit)) → ⊥
   absent-10 (given ())
   absent-10 (from-382-3 ())
+  absent-10 (from-Quicumque-3 ())
 
   -- 11-counterpositions/dialogue.txt line 21, Creature
   answer-104 : Status Grants (affirm (p-created t-spirit)) unsettled
@@ -1882,3 +1886,193 @@ module Scope-45 where
   -- 12-gregory/dialogue.txt line 19, Reader & Author
   answer-137 : Status Grants (affirm (p-mind t-word)) supported
   answer-137 = proof-1 , absent-2
+
+module Scope-46 where
+  data Grants : Grant → Set where
+    read-John1526 : Grants (book d-John1526)
+
+  proof-1 : Derive Grants (affirm (p-proceeds t-spirit t-father))
+  proof-1 = from-John1526-1 read-John1526
+
+  absent-2 : Derive Grants (deny (p-proceeds t-spirit t-father)) → ⊥
+  absent-2 (given ())
+
+  -- 13-procession/dialogue.txt line 3, J
+  answer-138 : Status Grants (affirm (p-proceeds t-spirit t-father)) supported
+  answer-138 = proof-1 , absent-2
+
+  absent-3 : Derive Grants (affirm (p-soleorigin t-spirit t-father)) → ⊥
+  absent-3 (given ())
+
+  absent-4 : Derive Grants (affirm (p-jointorigin t-spirit t-father t-word)) → ⊥
+  absent-4 (given ())
+  absent-4 (from-1439-1 ())
+  absent-4 (from-Augustine5-2 ())
+
+  absent-5 : Derive Grants (deny (p-soleorigin t-spirit t-father)) → ⊥
+  absent-5 (given ())
+  absent-5 (rule-jointnotsole h) = absent-4 h
+
+  -- 13-procession/dialogue.txt line 4, J
+  answer-139 : Status Grants (affirm (p-soleorigin t-spirit t-father)) unsettled
+  answer-139 = absent-3 , absent-5
+
+  absent-6 : Derive Grants (affirm (p-proceeds t-spirit t-word)) → ⊥
+  absent-6 (given ())
+  absent-6 (from-Quicumque-2 ())
+  absent-6 (rule-jointson h) = absent-4 h
+
+  absent-7 : Derive Grants (deny (p-proceeds t-spirit t-word)) → ⊥
+  absent-7 (given ())
+  absent-7 (rule-solenotson h) = absent-3 h
+
+  -- 13-procession/dialogue.txt line 5, J
+  answer-140 : Status Grants (affirm (p-proceeds t-spirit t-word)) unsettled
+  answer-140 = absent-6 , absent-7
+
+module Scope-47 where
+  data Grants : Grant → Set where
+    read-Quicumque : Grants (book d-Quicumque)
+
+  proof-1 : Derive Grants (affirm (p-proceeds t-spirit t-word))
+  proof-1 = from-Quicumque-2 read-Quicumque
+
+  absent-2 : Derive Grants (affirm (p-soleorigin t-spirit t-father)) → ⊥
+  absent-2 (given ())
+
+  absent-3 : Derive Grants (deny (p-proceeds t-spirit t-word)) → ⊥
+  absent-3 (given ())
+  absent-3 (rule-solenotson h) = absent-2 h
+
+  -- 13-procession/dialogue.txt line 9, Q
+  answer-141 : Status Grants (affirm (p-proceeds t-spirit t-word)) supported
+  answer-141 = proof-1 , absent-3
+
+  absent-4 : Derive Grants (affirm (p-jointorigin t-spirit t-father t-word)) → ⊥
+  absent-4 (given ())
+  absent-4 (from-1439-1 ())
+  absent-4 (from-Augustine5-2 ())
+
+  absent-5 : Derive Grants (deny (p-jointorigin t-spirit t-father t-word)) → ⊥
+  absent-5 (given ())
+  absent-5 (rule-solejoint h) = absent-2 h
+
+  -- 13-procession/dialogue.txt line 10, Q
+  answer-142 : Status Grants (affirm (p-jointorigin t-spirit t-father t-word)) unsettled
+  answer-142 = absent-4 , absent-5
+
+  absent-6 : Derive Grants (affirm (p-count t-principles t-one)) → ⊥
+  absent-6 (given ())
+  absent-6 (from-1439-2 ())
+  absent-6 (from-Augustine5-1 ())
+
+  absent-7 : Derive Grants (affirm (p-count t-principles t-two)) → ⊥
+  absent-7 (given ())
+
+  absent-8 : Derive Grants (affirm (p-count t-principles t-three)) → ⊥
+  absent-8 (given ())
+
+  absent-9 : Derive Grants (deny (p-count t-principles t-one)) → ⊥
+  absent-9 (given ())
+  absent-9 (rule-principlesTwoExcludesOne h) = absent-7 h
+  absent-9 (rule-principlesThreeExcludesOne h) = absent-8 h
+
+  -- 13-procession/dialogue.txt line 11, Q
+  answer-143 : Status Grants (affirm (p-count t-principles t-one)) unsettled
+  answer-143 = absent-6 , absent-9
+
+  absent-10 : Derive Grants (deny (p-count t-principles t-two)) → ⊥
+  absent-10 (given ())
+  absent-10 (rule-principlesOneExcludesTwo h) = absent-6 h
+  absent-10 (rule-principlesThreeExcludesTwo h) = absent-8 h
+
+  -- 13-procession/dialogue.txt line 12, Q
+  answer-144 : Status Grants (affirm (p-count t-principles t-two)) unsettled
+  answer-144 = absent-7 , absent-10
+
+  -- 13-procession/dialogue.txt line 20, Q
+  answer-148 : Status Grants (affirm (p-count t-principles t-two)) unsettled
+  answer-148 = absent-7 , absent-10
+
+module Scope-48 where
+  data Grants : Grant → Set where
+    read-Augustine5 : Grants (book d-Augustine5)
+
+  proof-1 : Derive Grants (affirm (p-jointorigin t-spirit t-father t-word))
+  proof-1 = from-Augustine5-2 read-Augustine5
+
+  proof-2 : Derive Grants (affirm (p-proceeds t-spirit t-word))
+  proof-2 = rule-jointson proof-1
+
+  absent-3 : Derive Grants (affirm (p-soleorigin t-spirit t-father)) → ⊥
+  absent-3 (given ())
+
+  absent-4 : Derive Grants (deny (p-proceeds t-spirit t-word)) → ⊥
+  absent-4 (given ())
+  absent-4 (rule-solenotson h) = absent-3 h
+
+  -- 13-procession/dialogue.txt line 16, A
+  answer-145 : Status Grants (affirm (p-proceeds t-spirit t-word)) supported
+  answer-145 = proof-2 , absent-4
+
+  proof-5 : Derive Grants (affirm (p-count t-principles t-one))
+  proof-5 = from-Augustine5-1 read-Augustine5
+
+  absent-6 : Derive Grants (affirm (p-count t-principles t-two)) → ⊥
+  absent-6 (given ())
+
+  absent-7 : Derive Grants (affirm (p-count t-principles t-three)) → ⊥
+  absent-7 (given ())
+
+  absent-8 : Derive Grants (deny (p-count t-principles t-one)) → ⊥
+  absent-8 (given ())
+  absent-8 (rule-principlesTwoExcludesOne h) = absent-6 h
+  absent-8 (rule-principlesThreeExcludesOne h) = absent-7 h
+
+  -- 13-procession/dialogue.txt line 17, A
+  answer-146 : Status Grants (affirm (p-count t-principles t-one)) supported
+  answer-146 = proof-5 , absent-8
+
+  proof-9 : Derive Grants (deny (p-count t-principles t-two))
+  proof-9 = rule-principlesOneExcludesTwo proof-5
+
+  -- 13-procession/dialogue.txt line 18, A
+  answer-147 : Status Grants (affirm (p-count t-principles t-two)) opposed
+  answer-147 = absent-6 , proof-9
+
+module Scope-49 where
+  data Grants : Grant → Set where
+    read-Augustine5 : Grants (book d-Augustine5)
+    read-Quicumque : Grants (book d-Quicumque)
+    input-1 : Grants (local (affirm (p-count t-principles t-two)))
+
+  proof-1 : Derive Grants (affirm (p-count t-principles t-two))
+  proof-1 = given input-1
+
+  proof-2 : Derive Grants (affirm (p-count t-principles t-one))
+  proof-2 = from-Augustine5-1 read-Augustine5
+
+  proof-3 : Derive Grants (deny (p-count t-principles t-two))
+  proof-3 = rule-principlesOneExcludesTwo proof-2
+
+  -- 13-procession/dialogue.txt line 21, Q & A
+  answer-149 : Status Grants (affirm (p-count t-principles t-two)) both
+  answer-149 = proof-1 , proof-3
+
+module Scope-50 where
+  data Grants : Grant → Set where
+    read-Augustine5 : Grants (book d-Augustine5)
+    read-Quicumque : Grants (book d-Quicumque)
+
+  absent-1 : Derive Grants (affirm (p-count t-principles t-two)) → ⊥
+  absent-1 (given ())
+
+  proof-2 : Derive Grants (affirm (p-count t-principles t-one))
+  proof-2 = from-Augustine5-1 read-Augustine5
+
+  proof-3 : Derive Grants (deny (p-count t-principles t-two))
+  proof-3 = rule-principlesOneExcludesTwo proof-2
+
+  -- 13-procession/dialogue.txt line 23, Q & A
+  answer-150 : Status Grants (affirm (p-count t-principles t-two)) opposed
+  answer-150 = absent-1 , proof-3
