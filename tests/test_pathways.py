@@ -1,0 +1,89 @@
+"""Compare occurrences in complete trees, independently of graph numbering."""
+import json
+import unittest
+from unittest.mock import patch
+
+from casaubon import provenance
+from casaubon.corpus import Rule
+from tests.test_sources import invoke
+
+
+TITLE = "theotokos(mary)"
+HUMAN = "suffered(word,human)"
+BOOKS = ("Cyril12", "Leo28", "431")
+CLI = ("-B", "-m", "casaubon.provenance")
+
+
+class PathwayTests(unittest.TestCase):
+    def test_shared_birth_and_distinct_witnesses(self):
+        self.assertTrue(hasattr(provenance, "compare_proofs"))
+        report = provenance.explore(TITLE, ("431", "1994"))
+        before = json.dumps(report)
+        pair = provenance.compare_proofs(report, TITLE, 3, 4)
+        self.assertEqual(json.dumps(report), before)
+        self.assertEqual([(r["path"], r["relation"]) for r in pair["rows"]], [
+            ([], "same rule"), ([0], "common"), ([0, 0], "common"),
+            ([0, 1], "common"), ([1], "first difference")])
+        last = pair["rows"][-1]
+        self.assertEqual(last["claim"], "god(word)")
+        self.assertEqual([report["graph"]["god(word)"][last[k]]["document"]
+                          for k in ("left", "right")], ["431", "1994"])
+        other = provenance.compare_proofs(report, TITLE, 1, 4)
+        self.assertEqual([r["path"] for r in other["rows"]
+                          if r["relation"] == "first difference"], [[0], [1]])
+
+    def test_same_rule_different_sources_and_different_rules(self):
+        self.assertTrue(hasattr(provenance, "compare_proofs"))
+        args = (*CLI, *BOOKS, HUMAN, "--compare", "2", "3")
+        output = invoke(*args)
+        row = next(line for line in output.splitlines() if "first difference" in line)
+        self.assertIn("crucified(word,human)", row)
+        self.assertLess(row.index("Cyril12"), row.index("Leo28"))
+        data = json.loads(invoke(*args, "--json"))
+        pair = data.pop("comparison")
+        self.assertEqual(data, provenance.explore(HUMAN, BOOKS))
+        self.assertEqual(pair, provenance.compare_proofs(data, HUMAN, 2, 3))
+        split = provenance.compare_proofs(data, HUMAN, 1, 2)["rows"]
+        self.assertEqual([r["relation"] for r in split],
+                         ["first difference", "left only", "left only", "right only"])
+        self.assertEqual((split[0]["left"], split[0]["right"]), (1, 2))
+
+    def test_reused_premises_after_a_rule_split(self):
+        self.assertTrue(hasattr(provenance, "compare_proofs"))
+        # Hypothetical second rule with the same grounds in reverse order.
+        trial = Rule(("god(word)", "born(word,mary,human)"), TITLE, "Trial only")
+        with patch.dict(provenance.RULES, trial=trial):
+            report = provenance.explore(TITLE, ("431",), limit=2)
+        pair = provenance.compare_proofs(report, TITLE, 0, 1)
+        self.assertFalse(pair["truncated"])
+        root, *children = pair["rows"]
+        self.assertEqual(root["relation"], "first difference")
+        self.assertEqual([r["relation"] for r in children], ["shared elsewhere"] * 8)
+        self.assertEqual([(r["path"], r["left"], r["right"]) for r in children
+                          if r["claim"] == "god(word)"], [([1], 0, None), ([0], None, 0)])
+
+    def test_signed_selection_and_capped_indices(self):
+        self.assertTrue(hasattr(provenance, "compare_proofs"))
+        query = "suffered(word,divine)"
+        denial = "!" + query
+        docs = ("431", "Nestorius")
+        report = provenance.explore(query, docs, {denial: "trial"}, limit=2)
+        pair = provenance.compare_proofs(report, denial, 1, 0)
+        self.assertTrue(pair["truncated"])
+        self.assertEqual(pair["rows"][0]["left"], 1)
+        text = invoke(*CLI, *docs, denial, "--local", denial, "--limit", "2",
+                      "--compare", "1", "0")
+        self.assertIn(f"Comparing {denial} · TRUNCATED", text)
+        full = provenance.explore(query, docs, {denial: "trial"}, limit=3)
+        local = provenance.compare_proofs(full, denial, 0, 2)
+        self.assertFalse(local["truncated"])
+        self.assertEqual(full["graph"][denial][local["rows"][0]["right"]], {"local": "trial"})
+        for sign, index in [(query, 1), (HUMAN, 1), (denial, -1), (denial, True),
+                            (denial, 1.0), (denial, 0)]:
+            with self.assertRaises(ValueError):
+                provenance.compare_proofs(report, sign, 0, index)
+        error = invoke(*CLI, *docs, denial, "--limit", "1", "--compare", "0", "1",
+                       ok=False)
+        self.assertIn("TRUNCATED", error)
+        self.assertIn("--limit", error)
+        self.assertNotIn("Traceback", error)
