@@ -78,12 +78,15 @@ def _passage(row):
 def load(path=SOURCES / "catalog.json"):
     """Validate all links even if the caller will display only a subset."""
     try:
-        rows = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+        # Keep object pairs distinct from JSON arrays until we know the entry number.
+        rows = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=tuple)
         if not isinstance(rows, list) or not rows:
             raise ValueError("expected a nonempty passage list")
         result = {}
         for index, row in enumerate(rows, 1):
             try:
+                if isinstance(row, tuple):
+                    row = _unique(row)
                 passage = _passage(row)
                 if passage.id in result:
                     raise ValueError(f"duplicate passage {passage.id}")
