@@ -188,7 +188,47 @@ supports both attributions through `jointfather` and `jointson` and yields
 `!soleorigin(spirit,father)` through [jointnotsole](../../casaubon/corpus.py#L82-L83).
 That signed denial explains why C answers **OPPOSED** where Q answers **OPEN**.
 
-The [Python test](../../tests/test_study_13.py) replays all three blocks.
+## Can Q accept an OPEN claim without a clash?
+
+Start a fresh `python3.12 -B dialogue.py`. Give each voice the same
+**hypothetical** commitment to the Father as sole origin. Neither reading
+takes that claim from the Latin. The two `+` moves inside `push` keep the
+voices separate. Read the `BEFORE COMMITMENT` line first, then count the
+`BOTH` lines printed by that move before asking about joint origin.
+
+```text
+Q uses Quicumque
+C + !created(spirit)                 # BEFORE COMMITMENT  OPEN  !created(spirit)
+C + jointorigin(spirit,father,word)  # BEFORE COMMITMENT  OPEN  jointorigin(spirit,father,word)
+push
+Q + soleorigin(spirit,father)        # BEFORE COMMITMENT  OPEN  soleorigin(spirit,father)
+C + soleorigin(spirit,father)        # BEFORE COMMITMENT  OPPOSED  soleorigin(spirit,father)
+Q ? jointorigin(spirit,father,word)  # OPPOSED  jointorigin(spirit,father,word)
+C ? jointorigin(spirit,father,word)  # BOTH  jointorigin(spirit,father,word)
+pop
+Q ? jointorigin(spirit,father,word)  # OPEN  jointorigin(spirit,father,word)
+C ? jointorigin(spirit,father,word)  # SUPPORTED  jointorigin(spirit,father,word)
+```
+
+The [procession rules](../../casaubon/corpus.py#L78-L89) explain the difference.
+
+* **Q reports one clash**, `proceeds(spirit,word)`. The creed grants it
+  directly and `solenotson` derives its denial from sole origin.
+  `solejoint` also denies joint origin, but Q has no positive grant or
+  inference for it. That makes the joint question **OPPOSED**.
+* **C reports three clashes**. The same Son clash now gets its positive
+  side from `jointson`. C’s grant of `jointorigin(spirit,father,word)`
+  clashes with the denial from `solejoint`, so the joint answer is **BOTH**.
+  That grant already yielded a denial through `jointnotsole`, making
+  `soleorigin(spirit,father)` itself the third clash.
+
+Q’s initial **OPEN** tells us only that neither sign of sole origin
+followed in this fragment. Adding it can still contradict another claim.
+After `pop`, Q retains just the creed. C still denies creation and affirms
+joint origin. The temporary denials of joint origin disappear,
+leaving Q at **OPEN** and C at **SUPPORTED**.
+
+The [Python test](../../tests/test_study_13.py) replays all four blocks.
 The [case certificates](../../agda/Sessions.agda#L1901-L2079) cover the
 original judgments. The extra questions and reduced trials are Python
 checks only. [Forward closure and backward search](../../agda/README.md#what-the-check-establishes)

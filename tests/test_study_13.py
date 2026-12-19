@@ -50,9 +50,13 @@ class ProcessionStudyTests(unittest.TestCase):
         self.assertEqual(session.snapshot().depth, 0)
         return [row[:4] for row in session.samples]
 
-    def test_document_readings(self):
+    def transcripts(self):
         blocks = re.findall(r"^```text\n(.*?)^```$", self.guide(), re.M | re.S)
-        self.assertEqual(len(blocks), 3)
+        self.assertEqual(len(blocks), 4)
+        return blocks
+
+    def test_document_readings(self):
+        blocks = self.transcripts()
         john, creed, augustine = ("John1526",), ("Quicumque",), ("Augustine5",)
         pool = creed + augustine
         self.assertEqual(self.replay(blocks[0]), [
@@ -113,3 +117,38 @@ class ProcessionStudyTests(unittest.TestCase):
                             ("!" + SOLE, "jointnotsole")):
             self.assertEqual(known[claim].origin.split(" · ")[0], rule)
             self.assertEqual(known[claim].premises, (known[JOINT],))
+
+    def test_reversible_exclusivity(self):
+        session = dialogue.Session()
+        lines = (line for line in self.transcripts()[3].splitlines()
+                 if line.partition("#")[0].strip())
+
+        def turn(expected, judgment=None):
+            line = next(lines, "")
+            move, _, comment = line.partition("#")
+            self.assertEqual(move.strip(), expected)
+            reply = session.turn(line)
+            if judgment:
+                self.assertEqual(reply[0], judgment)
+                self.assertEqual(comment.strip(), judgment)
+            return [r for r in reply if r.startswith("BOTH  ")]
+
+        turn("Q uses Quicumque")
+        turn("C + !created(spirit)", "BEFORE COMMITMENT  OPEN  !created(spirit)")
+        turn(f"C + {JOINT}", f"BEFORE COMMITMENT  OPEN  {JOINT}")
+        before = session.snapshot()
+        turn("push")
+        q = turn(f"Q + {SOLE}", f"BEFORE COMMITMENT  OPEN  {SOLE}")
+        c = turn(f"C + {SOLE}", f"BEFORE COMMITMENT  OPPOSED  {SOLE}")
+        self.assertEqual(q, [f"BOTH  {SON}"])
+        self.assertCountEqual(c, [f"BOTH  {p}" for p in (SON, JOINT, SOLE)])
+        turn(f"Q ? {JOINT}", f"OPPOSED  {JOINT}")
+        turn(f"C ? {JOINT}", f"BOTH  {JOINT}")
+        turn("pop")
+        after = session.snapshot()
+        self.assertEqual(after.depth, 0)
+        self.assertEqual(after.books, before.books)
+        self.assertEqual(after.voices, before.voices)
+        turn(f"Q ? {JOINT}", f"OPEN  {JOINT}")
+        turn(f"C ? {JOINT}", f"SUPPORTED  {JOINT}")
+        self.assertIsNone(next(lines, None))
