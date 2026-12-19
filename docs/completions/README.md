@@ -76,8 +76,57 @@ search pool. Both `baseline` and each solution give a lowercase `status`,
 `clashes` and `proof` lines keyed by available sign. Each solution also gives
 the sorted `add` list and `without` verdicts for individual deletions. A
 solution with `add: []` means the baseline already proves the sign, including
-when both signs hold. An empty `solutions` list establishes absence of a
-solution only when `truncated` is false.
+when both signs hold. An empty `solutions` list on its own establishes absence
+of a solution only when `truncated` is false.
+
+## Why can’t these grants complete the proof?
+
+Try the blocked `title` step in [case 04](../../sources/04-ephesus/dialogue.txt)
+with the child's human birth as the only hypothetical addition.
+
+```sh
+python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
+  --candidate 'born(child,mary,human)' --explain-blocks
+```
+
+The baseline is OPEN. Even with the child's birth, `birth` lacks
+`sameperson(child,word)`. Thus `title` still lacks `born(word,mary,human)`.
+The reply already grants `god(word)`. The denial `!theotokos(mary)` is
+itself an unreachable leaf because no rule concludes it. Add
+`--candidate 'sameperson(child,word)'` to reach the title. The denial
+remains unreachable in this fragment.
+
+```python
+from casaubon.completions import analyze
+
+title = "theotokos(mary)"
+report = analyze(title, ["born(child,mary,human)"], docs=["Nestorius"],
+                 max_checks=0, explain_blocks=True)
+assert report["truncated"] and report["checked"] == 0
+assert not report["blocks"][title]["reachable"]
+assert report["blocks"][title]["leaves"] == ["sameperson(child,word)"]
+assert report["blocks"]["!" + title]["leaves"] == ["!" + title]
+```
+
+The optional `blocks` field in Python and `--json` treats each sign as a
+separate completion question with the same documents, locals and candidate
+list. Each excludes itself as an addition and computes its own `eligible`
+list. A fixed grant of either sign always stands. The two answers need
+not describe a single trial.
+
+For each sign, grant all its eligible candidates together. Adding grants
+preserves derivations, so if this fails, every subset fails. When
+`reachable` is true, `leaves` and `rules` are empty. Otherwise follow
+every rule for the missing sign and recursively follow only its unmet
+premises. Each rule appears once in declaration order with its `rule`
+key, `conclusion` and `missing` premises. Sorted `leaves` are distinct
+missing signs without a producing rule. Alternative routes may need
+different leaves. The list is no prescription to grant them all.
+
+This check uses at most two extra closures outside `max_checks`, even
+at zero. It leaves `checked`, `truncated`, solutions and cost ranking
+unchanged. Reachability alone gives no minimum or price. Failure supplies
+neither a signed denial nor an Agda proof of non-derivability.
 
 ## Which explanation costs least?
 

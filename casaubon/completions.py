@@ -53,8 +53,28 @@ def _prices(candidates, costs):
     return {p: prices.get(p, 1) for p in candidates}
 
 
-def analyze(target, candidates, *, docs=(), local=(), max_checks=DEFAULT_CHECKS, costs=None):
-    """Count nonempty subset closures. Optional signed candidate costs default to one."""
+def _blocks(goal, pool, docs, initial, known):
+    """Trace only premises still missing after granting every eligible candidate."""
+    trial = known
+    if pool:
+        trial = close(docs, initial | dict.fromkeys(pool, "hypothetical local grant"))
+    rules = []
+    leaves = set()
+    if goal not in trial:
+        missing = {goal} | _premises(goal, trial)
+        leaves = missing.copy()
+        for key, rule in RULES.items():
+            if rule.conclusion in missing:
+                leaves.discard(rule.conclusion)
+                rules.append({"rule": key, "conclusion": rule.conclusion,
+                              "missing": [p for p in rule.premises if p not in trial]})
+    return {"eligible": pool, "reachable": goal in trial,
+            "leaves": sorted(leaves), "rules": rules}
+
+
+def analyze(target, candidates, *, docs=(), local=(), max_checks=DEFAULT_CHECKS, costs=None,
+            explain_blocks=False):
+    """Search minimal completions, optionally checking full-pool reachability per sign."""
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
     docs = list(dict.fromkeys(docs))
@@ -80,6 +100,13 @@ def analyze(target, candidates, *, docs=(), local=(), max_checks=DEFAULT_CHECKS,
         solutions.append(dict(baseline, add=[], without={}))
     else:
         _search(report, initial)
+    if explain_blocks:
+        opposite = flip(target)
+        other_pool = sorted(_premises(opposite, known).intersection(candidates))
+        report["blocks"] = {
+            target: _blocks(target, pool, docs, initial, known),
+            opposite: _blocks(opposite, other_pool, docs, initial, known),
+        }
     if costs is not None:
         report["costs"] = costs
         for solution in solutions:
@@ -148,9 +175,20 @@ def _display(report):
             print(f"  Without {p}: {verdict.upper()}")
     print(f"Checked {report['checked']} nonempty subsets (limit {report['max_checks']}).")
     if report["truncated"]:
-        print("TRUNCATED. Further solutions may exist.")
+        if "blocks" in report and not report["blocks"][report["target"]]["reachable"]:
+            print("TRUNCATED. The full pool cannot reach the target.")
+        else:
+            print("TRUNCATED. Further solutions may exist.")
     elif not report["solutions"]:
         print("No solution with the supplied candidates.")
+    for sign, detail in report.get("blocks", {}).items():
+        print(f"Hypothetical pool for {sign}:", ", ".join(detail["eligible"]) or "none")
+        if detail["reachable"]:
+            print("  Reachable.")
+            continue
+        print("  Unreachable leaves:", ", ".join(detail["leaves"]))
+        for rule in detail["rules"]:
+            print(f"  {rule['conclusion']} via {rule['rule']} needs {', '.join(rule['missing'])}")
 
 
 def _parse_costs(items):
@@ -176,11 +214,15 @@ def main(argv=None):
                         help="rank by nonnegative candidate costs (repeatable, others cost 1)")
     parser.add_argument("--max-checks", type=int, default=DEFAULT_CHECKS,
                         help="limit nonempty subset checks (default %(default)s)")
+    parser.add_argument("--explain-blocks", action="store_true",
+                        help="show unreachable leaves and blocked rules for each sign "
+                             "(up to two extra closures outside the subset limit)")
     parser.add_argument("--json", action="store_true", help="print the full report as JSON")
     args = parser.parse_args(argv)
     try:
         report = analyze(args.target, args.candidate, docs=args.doc, local=args.local,
-                         max_checks=args.max_checks, costs=_parse_costs(args.cost) if args.cost else None)
+                         max_checks=args.max_checks, costs=_parse_costs(args.cost) if args.cost else None,
+                         explain_blocks=args.explain_blocks)
     except ValueError as error:
         parser.error(str(error))
     if args.cost and report["solutions"]:
