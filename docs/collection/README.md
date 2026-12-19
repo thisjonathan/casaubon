@@ -42,6 +42,43 @@ as condemned, giving 325 the opposite sign in *Closing anathemas §2*.
 Use the other-sign link to compare the grants. These are local readings.
 No external editions were consulted.
 
+## Follow and print a reading tour
+
+Open `collection.html#tours` or choose **Reading tours**. Each path holds
+one typed question fixed. Follow a work title to its original transcription
+and editorial gloss, a document key to its grants and proofs, or the question
+to the collection-wide claim card. Select the **#stop-…** link before leaving
+a stop to bookmark it or return there with Back. Use the browser’s Print
+command on the outline to print all three paths, including the stop IDs,
+excerpts, locators and questions. Printing a linked card gives that card.
+
+| Start | Question | What changes along the path |
+| --- | --- | --- |
+| `collection.html#tour-person` | `suffered(word,human)` | Nestorius’s denial concerns divinity. Cyril12 grants human suffering directly. Leo28 reaches it through crucifixion. |
+| `collection.html#tour-nature` | `count(natures,two)` | Vincent14 grants union without fixing a number. The Definition under 451 supplies the count. |
+| `collection.html#tour-procession` | `proceeds(spirit,word)` | John1526 leaves this open. Quicumque grants it directly. Augustine5 reaches it by `jointson`. |
+
+Try `collection.html#stop-augustine-principle`. Compare the last two
+answers independently from the checkout root.
+
+```sh
+python3.12 -B -m casaubon source Quicumque 'proceeds(spirit,word)'
+python3.12 -B -m casaubon source Augustine5 'proceeds(spirit,word)'
+python3.12 -B -m unittest tests.test_collection_tours
+```
+
+The [procession guide](../../sources/13-procession/README.md) explains
+why the joint reading matters. Restricting Augustine V.14.15 to the count
+alone would remove the premise for `jointson`. Compare the [person](../../sources/04-ephesus/README.md)
+and [nature](../../sources/05-chalcedon/README.md) readings in their case guides.
+
+These eight editorial stops use catalog IDs, independent of display order.
+A missing or unmapped original shows **Unavailable**. The four list filters
+do not affect the outline. Each answer uses the whole mapped document
+alone, with no speaker commitments or pooling. A direct grant can also
+have an alternative proof. OPEN is local to the fragment and rules.
+The outline adds no transcript turns or Agda certificates.
+
 ## Navigate and check the scope
 
 Tab to a list or link and press Enter. On a list, filter by a substring
