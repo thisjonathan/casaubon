@@ -38,11 +38,28 @@ python3 -m casaubon source Cyril12 'suffered(word,human)'
 python3 -m casaubon source Leo28 'suffered(word,human)'
 ```
 
+## Search the historical catalog
+
+Search the [Greek and Latin excerpts](sources/README.md#historical-catalog)
+offline, with or without accents. Follow a passage to the signed premises
+it helps interpret. Compare the last two commands to see how a premise
+in one reading becomes a conclusion in another.
+
+```sh
+python3 -m casaubon catalog ομοουσιον
+python3 -m casaubon catalog --document 325 --language la
+python3 -m casaubon catalog --case 13
+python3 -m casaubon source Quicumque 'proceeds(spirit,word)'
+python3 -m casaubon source Augustine5 'proceeds(spirit,word)'
+```
+
 ## Where to go next
 
 | Goal | Start here |
 | --- | --- |
-| Read the original passages, inspect their formalization and run the examples | [Source index](sources/README.md) · 12 cases and 17 document keys |
+| Read the original passages, inspect their formalization and run the examples | [Source index](sources/README.md) · 13 cases and 20 document keys |
+| Compare the Latin readings of procession | [John, the Quicumque and Augustine](sources/13-procession/README.md) · run `python3 -m casaubon run 13` |
+| Inspect two proofs side by side in a browser | [Offline atlas](docs/atlas/README.md) |
 | Try an objection or temporarily adopt someone else’s assumptions | [Dialogue language](docs/dialogues/README.md) · run `python3 dialogue.py` |
 | Find which claim in a disputed position actually clashes | [Counterpositions](sources/11-counterpositions/README.md) · run `python3 -m casaubon run 11` |
 | Distinguish signed denial from constructive negation | [Gregory on healing](sources/12-gregory/README.md) · run `python3 -m casaubon run 12` |
@@ -67,6 +84,6 @@ python3 -m unittest -v
 (cd agda && agda --no-libraries All.agda)
 ```
 
-The first command replays 137 judgments. The second checks the generated Agda text against the inputs. The final command type-checks the proofs with Agda, tested on 2.6.4.3 with built-ins only. Read the [proof boundary](agda/README.md#what-the-check-establishes) before drawing historical conclusions.
+The first command replays 150 judgments. The second validates catalog links to direct grants and checks the generated Agda text against the inputs. The final command type-checks the proofs with Agda using built-ins only. Read the [proof boundary](agda/README.md#what-the-check-establishes) before drawing historical conclusions.
 
 With Make installed, `make test` runs the Python checks and `make verify` adds Agda. Run `make dist` to build `dist/Casaubon.zip` from the project files. The archive omits compiler caches and build outputs.

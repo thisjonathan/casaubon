@@ -65,7 +65,7 @@ data Claim : Set where
   p-honourreaches : Ty-Image → Ty-Person → Claim
 
 data Doc : Set where
-  d-325 d-Arius d-362 d-381 d-382 d-431 d-Nestorius d-1994 d-Cyril12 d-Leo28 d-451 d-553 d-681 d-2014 d-787 d-1439 d-Gregory101 : Doc
+  d-325 d-Arius d-362 d-381 d-382 d-431 d-Nestorius d-1994 d-Cyril12 d-Leo28 d-451 d-553 d-681 d-2014 d-787 d-1439 d-Gregory101 d-John1526 d-Quicumque d-Augustine5 : Doc
 
 -- An explicit denial is a signed judgment. It is distinct from
 -- a proof that a judgment has no derivation.
@@ -292,6 +292,18 @@ data Derive (Γ : Grant → Set) : Signed → Set where
   from-Gregory101-4 : Γ (book d-Gregory101) → Derive Γ (deny (p-suffered t-word t-divine))
   -- Ep. CI, attribution of the passion and the Marian title
   from-Gregory101-5 : Γ (book d-Gregory101) → Derive Γ (affirm (p-theotokos t-mary))
+  -- John 15:26, relative clause on the Spirit of truth
+  from-John1526-1 : Γ (book d-John1526) → Derive Γ (affirm (p-proceeds t-spirit t-father))
+  -- Latin version, Spiritus Sanctus a Patre et Filio
+  from-Quicumque-1 : Γ (book d-Quicumque) → Derive Γ (affirm (p-proceeds t-spirit t-father))
+  -- Latin version, Spiritus Sanctus a Patre et Filio
+  from-Quicumque-2 : Γ (book d-Quicumque) → Derive Γ (affirm (p-proceeds t-spirit t-word))
+  -- Latin version, Spiritus Sanctus a Patre et Filio
+  from-Quicumque-3 : Γ (book d-Quicumque) → Derive Γ (deny (p-created t-spirit))
+  -- V.14.15, Father and Son relative to the Spirit
+  from-Augustine5-1 : Γ (book d-Augustine5) → Derive Γ (affirm (p-count t-principles t-one))
+  -- V.14.15, Father and Son relative to the Spirit
+  from-Augustine5-2 : Γ (book d-Augustine5) → Derive Γ (affirm (p-jointorigin t-spirit t-father t-word))
 
   -- Gregory’s conditional, specialized to the human mind.
   rule-healing : Derive Γ (affirm (p-requires t-intellect)) →

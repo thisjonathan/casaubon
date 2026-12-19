@@ -1,5 +1,6 @@
 """Regenerate the two proof modules or check them for drift."""
 import argparse
+from . import catalog
 from .registry import AGDA
 from .certify import kernel, sessions
 from .dialogue import examples, validate
@@ -10,6 +11,7 @@ def main(argv=None):
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     validate()
+    catalog.load()
     cases = examples()
     files = {"Councils.agda": kernel(), "Sessions.agda": sessions(cases)}
     for filename, text in files.items():

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "arius-ages",
+    "language": "grc",
+    "work": "Arius, Letter to Eusebius of Nicomedia",
+    "edition": "Fourth Century Christianity · Urkunde 1, Theodoret column (GCS 44, pp. 25–26)",
+    "url": "https://www.fourthcentury.com/urkunde-1/",
+    "locator": "§3, Arius states his own position",
+    "excerpt": "ὑπέστη πρὸ χρόνων καὶ πρὸ αἰώνων",
+    "gloss": "He came to be before times and before ages.",
+    "reading": "A priority claim. The text leaves the kind of priority open in our model.",
+    "document": "Arius",
+    "grants": [
+      "beforeages(word)"
+    ]
+  },
+  {
+    "id": "arius-before",
+    "language": "grc",
+    "work": "Arius, Letter to Eusebius of Nicomedia",
+    "edition": "Fourth Century Christianity · Urkunde 1, Theodoret column (GCS 44, pp. 25–26)",
+    "url": "https://www.fourthcentury.com/urkunde-1/",
+    "locator": "§4, opening clause",
+    "excerpt": "καὶ πρὶν γεννηθῇ ἤτοι κτισθῇ ἢ ὁρισθῇ ἢ θεμελιωθῇ, οὐκ ἦν",
+    "gloss": "And before he was begotten or created or appointed or established, he was not.",
+    "reading": "We isolate the first alternative. The second Greek column has variant wording. Compare the condemned proposition in nicaea-before.",
+    "document": "Arius",
+    "grants": [
+      "priorabsence(word)"
+    ]
+  },
+  {
+    "id": "nicaea-son",
+    "language": "grc",
+    "work": "Nicaea I, Creed (325)",
+    "edition": "Fourth Century Christianity · Urkunde 24, Greek text after Dossetti",
+    "url": "https://www.fourthcentury.com/urkunde-24/",
+    "locator": "Profession, clause on the Son",
+    "excerpt": "γεννηθέντα οὐ ποιηθέντα, ὁμοούσιον τῷ πατρὶ",
+    "gloss": "Begotten, not made, of the same substance as the Father.",
+    "reading": "The mapping treats making as creation and reads the last expression as shared essence.",
+    "document": "325",
+    "grants": [
+      "!created(word)",
+      "sameessence(word,father)"
+    ]
+  },
+  {
+    "id": "nicaea-latin",
+    "language": "la",
+    "work": "Nicaea I, Creed (325)",
+    "edition": "Early Church Texts · Latin rendering",
+    "url": "https://earlychurchtexts.com/public/creed_of_nicaea_325.htm",
+    "locator": "Latin profession, clause on the Son",
+    "excerpt": "natum non factum, unius substantiae cum Patre",
+    "gloss": "Born, not made, of one substance with the Father.",
+    "reading": "A Latin rendering of the same clause. It contributes no second vote or independent set of premises.",
+    "document": "325",
+    "grants": [
+      "!created(word)",
+      "sameessence(word,father)"
+    ]
+  },
+  {
+    "id": "nicaea-before",
+    "language": "grc",
+    "work": "Nicaea I, Creed (325)",
+    "edition": "Fourth Century Christianity · Urkunde 24, Greek text after Dossetti",
+    "url": "https://www.fourthcentury.com/urkunde-24/",
+    "locator": "Closing anathemas, second reported proposition",
+    "excerpt": "πρὶν γεννηθῆναι οὐκ ἦν",
+    "gloss": "Before he was begotten he was not.",
+    "reading": "The council condemns the quoted proposition. The sign follows the framing of the quotation, which this short excerpt omits.",
+    "document": "325",
+    "grants": [
+      "!priorabsence(word)"
+    ]
+  },
+  {
+    "id": "constantinople-spirit",
+    "language": "grc",
+    "work": "Creed attributed to Constantinople I (381)",
+    "edition": "Fourth Century Christianity · parallel creeds",
+    "url": "https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/",
+    "locator": "381 column, Spirit clause",
+    "excerpt": "τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον, τὸ σὺν πατρὶ καὶ υἱῷ συμπροσκυνούμενον",
+    "gloss": "Who proceeds from the Father, who is worshipped together with Father and Son.",
+    "reading": "The shared worship clause names the Son. We leave the exclusivity of procession undecided.",
+    "document": "381",
+    "grants": [
+      "proceeds(spirit,father)",
+      "coworship(spirit)"
+    ]
+  },
+  {
+    "id": "cyril-birth",
+    "language": "grc",
+    "work": "Cyril of Alexandria, Second letter to Nestorius",
+    "edition": "Early Church Texts · indexed excerpt",
+    "url": "https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml",
+    "locator": "Closing explanation of the title Theotokos",
+    "excerpt": "οὐχ ὡς τῆς τοῦ Λόγου φύσεως, ἤτοι τῆς θεότητος αὐτοῦ τὴν ἀρχὴν τοῦ εἶναι λαβούσης ἐκ τῆς ἁγίας Παρθένου",
+    "gloss": "Not as though the nature of the Word, that is, his divinity, took its beginning from the holy Virgin.",
+    "reading": "The denial concerns the origin of divinity. The mapping reconstructs the title separately. Only the indexed passage was accessible.",
+    "document": "431",
+    "grants": [
+      "!originates(mary,divine)"
+    ]
+  },
+  {
+    "id": "nestorius-passion",
+    "language": "grc",
+    "work": "Nestorius, Second letter to Cyril",
+    "edition": "Early Church Texts · Greek text",
+    "url": "https://earlychurchtexts.com/main/nestorius/second_letter_to_cyril.shtml",
+    "locator": "After the citations on Christ suffering in the flesh",
+    "excerpt": "μὴ τὴν τοῦ Υἱοῦ νομίζειν θεότητα πρόσφατον, ἢ πάθους σωματικοῦ δεκτικήν",
+    "gloss": "Do not think the divinity of the Son recent or susceptible to bodily suffering.",
+    "reading": "We restrict the denial to the divine respect. This excerpt cannot decide every way of naming the sufferer.",
+    "document": "Nestorius",
+    "grants": [
+      "!suffered(word,divine)"
+    ]
+  },
+  {
+    "id": "cyril-cross",
+    "language": "grc",
+    "work": "Cyril of Alexandria, Twelve Anathemas",
+    "edition": "Early Church Texts · Greek text",
+    "url": "https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml",
+    "locator": "Anathema 12, object of the required confession",
+    "excerpt": "τὸν τοῦ Θεοῦ Λόγον παθόντα σαρκὶ, καὶ ἐσταυρωμένον σαρκὶ",
+    "gloss": "The Word of God having suffered in flesh and been crucified in flesh.",
+    "reading": "We supply both as direct grants. Reading flesh as the human respect is a choice of vocabulary.",
+    "document": "Cyril12",
+    "grants": [
+      "suffered(word,human)",
+      "crucified(word,human)"
+    ]
+  },
+  {
+    "id": "leo-cross",
+    "language": "la",
+    "work": "Leo I, Epistola ad Flavianum",
+    "edition": "Latin Wikisource · Letter 28",
+    "url": "https://la.wikisource.org/wiki/Epistola_ad_Flavianum",
+    "locator": "V, opening paragraph",
+    "excerpt": "Et rursum Filius Dei crucifixus dicitur ac sepultus",
+    "gloss": "And again the Son of God is said to have been crucified and buried.",
+    "reading": "The following contrast supplies the human respect. We identify the Son with the Word. The rule cross adds suffering.",
+    "document": "Leo28",
+    "grants": [
+      "crucified(word,human)"
+    ]
+  },
+  {
+    "id": "chalcedon-natures",
+    "language": "grc",
+    "work": "Chalcedon, Definition (451)",
+    "edition": "Early Church Texts · Greek text",
+    "url": "https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml",
+    "locator": "Final confession, four adverbs",
+    "excerpt": "ἐν δύο φύσεσιν ἀσυγχύτως ἀτρέπτως, ἀδιαιρέτως, ἀχωρίστως γνωριζόμενον",
+    "gloss": "Recognized in two natures without confusion, change, division or separation.",
+    "reading": "Each adverb constrains the union independently of the count. This is the wording of the cited text.",
+    "document": "451",
+    "grants": [
+      "count(natures,two)",
+      "!fusion",
+      "!changed",
+      "!divided",
+      "!separated"
+    ]
+  },
+  {
+    "id": "gregory-passion",
+    "language": "grc",
+    "work": "Gregory of Nazianzus, Letter 101 to Cledonius",
+    "edition": "Early Church Texts · extract from PG 37, cols. 177–189",
+    "url": "https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml",
+    "locator": "Contrast of flesh and divinity",
+    "excerpt": "παθητὸν σαρκί, ἀπαθῆ θεότητι",
+    "gloss": "Capable of suffering in flesh, impassible in divinity.",
+    "reading": "These adjectives concern capacity. The case makes the stronger attribution of an event in its reading of the letter.",
+    "document": "Gregory101",
+    "grants": [
+      "suffered(word,human)",
+      "!suffered(word,divine)"
+    ]
+  },
+  {
+    "id": "gregory-healing",
+    "language": "grc",
+    "work": "Gregory of Nazianzus, Letter 101 to Cledonius",
+    "edition": "Early Church Texts · extract from PG 37, cols. 177–189",
+    "url": "https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml",
+    "locator": "Maxim following the objection about a mindless human",
+    "excerpt": "Τὸ γὰρ ἀπρόσληπτον, ἀθεράπευτον",
+    "gloss": "For what is unassumed is unhealed.",
+    "reading": "The exercise specializes the maxim to intellect. It leaves the fact of healing open.",
+    "document": "Gregory101",
+    "grants": [
+      "requires(intellect)"
+    ]
+  },
+  {
+    "id": "john-spirit",
+    "language": "la",
+    "work": "Gospel according to John",
+    "edition": "Vatican · Nova Vulgata, Latin translation",
+    "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html",
+    "locator": "15:26, relative clause",
+    "excerpt": "Spiritum veritatis, qui a Patre procedit",
+    "gloss": "The Spirit of truth, who proceeds from the Father.",
+    "reading": "The relative clause supplies a relation. The distinct sending verb earlier in the verse supplies no second premise.",
+    "document": "John1526",
+    "grants": [
+      "proceeds(spirit,father)"
+    ]
+  },
+  {
+    "id": "quicumque-spirit",
+    "language": "la",
+    "work": "Quicumque vult",
+    "edition": "Fordham Internet Medieval Sourcebook · Latin version",
+    "url": "https://sourcebooks.fordham.edu/source/quicumque.asp",
+    "locator": "Spirit clause following Filius a Patre solo",
+    "excerpt": "Spiritus Sanctus a Patre et Filio: non factus, nec creatus, nec genitus, sed procedens.",
+    "gloss": "The Holy Spirit is from Father and Son, neither made nor created nor begotten, but proceeding.",
+    "reading": "Read the two complements distributively. A collective reading would change the premises. The count of principles remains a separate question.",
+    "document": "Quicumque",
+    "grants": [
+      "proceeds(spirit,father)",
+      "proceeds(spirit,word)",
+      "!created(spirit)"
+    ]
+  },
+  {
+    "id": "augustine-principle",
+    "language": "la",
+    "work": "Augustine, De Trinitate",
+    "edition": "Augustinus.it · Liber V, Latin text",
+    "url": "https://www.augustinus.it/latino/trinita/trinita_05_libro.htm",
+    "locator": "V.14.15, conclusion on Father and Son",
+    "excerpt": "sic relative ad Spiritum Sanctum unum principium",
+    "gloss": "So in relation to the Holy Spirit, one principle.",
+    "reading": "The preceding argument identifies Father and Son together. Restricting the extract to the count alone would remove the premise for jointson.",
+    "document": "Augustine5",
+    "grants": [
+      "count(principles,one)",
+      "jointorigin(spirit,father,word)"
+    ]
+  },
+  {
+    "id": "florence-principle",
+    "language": "la",
+    "work": "Florence, Laetentur caeli (1439)",
+    "edition": "Clerus.org · Denzinger 1300",
+    "url": "https://www.clerus.org/bibliaclerusonline/en/dvr.htm",
+    "locator": "Definition on the procession of the Holy Spirit, concluding clause of §1300",
+    "excerpt": "et ex utroque aeternaliter tamquam ab uno principio et unica spiratione procedit",
+    "gloss": "And he proceeds eternally from both as from one principle and by a single spiration.",
+    "reading": "The preceding clause identifies Father and Son. We record the joint origin and principle count separately. The vocabulary leaves the manner of spiration unmodeled.",
+    "document": "1439",
+    "grants": [
+      "jointorigin(spirit,father,word)",
+      "count(principles,one)"
+    ]
+  },
+  {
+    "id": "tertullian-unity",
+    "language": "la",
+    "work": "Tertullian, Adversus Praxean",
+    "edition": "The Latin Library",
+    "url": "https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml",
+    "locator": "25.1, gloss on John 10:30",
+    "excerpt": "qui tres unum sunt, non unus, quomodo dictum est, Ego et pater unum sumus, ad substantiae unitatem non ad numeri singularitatem",
+    "gloss": "The three are one thing, not one person. As in ‘I and the Father are one’, this concerns unity of substance rather than numerical singularity.",
+    "reading": "The gloss supplies person for the masculine form. Compare the choice of counting axis in case 02 before equating the vocabularies.",
+    "document": null,
+    "grants": []
+  },
+  {
+    "id": "vincent-union",
+    "language": "la",
+    "work": "Vincent of Lérins, Commonitorium",
+    "edition": "The Latin Library",
+    "url": "https://thelatinlibrary.com/vicentius.html",
+    "locator": "XIV, analogy of soul and flesh",
+    "excerpt": "Verbum Deus, absque ulla sui conversione, uniendo se homini, non confundendo, non imitando factus est homo, sed subsistendo",
+    "gloss": "God the Word became human without any change of himself, uniting himself to humanity, without confusion or imitation, by subsisting.",
+    "reading": "Compare the exclusions in case 05. This clause alone supplies no numerical count of natures.",
+    "document": null,
+    "grants": []
+  }
+]

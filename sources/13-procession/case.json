@@ -1,0 +1,35 @@
+{
+  "question": "Does naming two sources of procession count two principles?",
+  "documents": {
+    "John1526": {
+      "title": "John 15:26 · Nova Vulgata",
+      "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html",
+      "passages": {
+        "John 15:26, relative clause on the Spirit of truth": [
+          "proceeds(spirit,father)"
+        ]
+      }
+    },
+    "Quicumque": {
+      "title": "Quicumque vult · Latin creed",
+      "url": "https://sourcebooks.fordham.edu/source/quicumque.asp",
+      "passages": {
+        "Latin version, Spiritus Sanctus a Patre et Filio": [
+          "proceeds(spirit,father)",
+          "proceeds(spirit,word)",
+          "!created(spirit)"
+        ]
+      }
+    },
+    "Augustine5": {
+      "title": "Augustine · De Trinitate V",
+      "url": "https://www.augustinus.it/latino/trinita/trinita_05_libro.htm",
+      "passages": {
+        "V.14.15, Father and Son relative to the Spirit": [
+          "count(principles,one)",
+          "jointorigin(spirit,father,word)"
+        ]
+      }
+    }
+  }
+}
