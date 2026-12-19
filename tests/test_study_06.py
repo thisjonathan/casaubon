@@ -48,6 +48,29 @@ class OneNatureStudyTests(unittest.TestCase):
         self.assertEqual(known["!fusion"].origin, "553 · Anathemas 7–8")
         self.assertIn(known["!fusion"], known["united"].premises)
 
+    def test_hypothetical_fusion_denial_changes_two_answers(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        block = re.search(r"^```dialogue\n(T .*?)^```$", guide, re.M | re.S)
+        self.assertIsNotNone(block, "Missing hypothetical trial of the fusion denial")
+        lines = [line for line in block[1].splitlines() if line.strip()]
+        questions = ["T ? united", "T ? fusion", "T ? count(natures,one)"]
+        self.assertEqual([line.partition("#")[0].strip() for line in lines], [
+            "T + union", "T - divided", "T + count(natures,two)",
+            *questions, "T - fusion", *questions,
+        ])
+
+        session = dialogue.Session()
+        answers = []
+        for line in lines:
+            reply = session.turn(line)
+            if " ? " in line:
+                verdict = reply[0].split()[0]
+                self.assertEqual(verdict, line.partition("#")[2].strip(), line)
+                answers.append(verdict)
+        self.assertEqual(answers[:3], ["OPEN", "OPEN", "OPPOSED"])
+        self.assertEqual(answers[3:], ["SUPPORTED", "OPPOSED", "OPPOSED"])
+
     def test_local_evidence(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")

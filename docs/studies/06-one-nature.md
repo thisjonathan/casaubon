@@ -144,6 +144,30 @@ from `OPPOSED` under `553` alone to `BOTH`. The denial remains available
 to prove `united`. The pooled result gives no evidence that the speakers
 independently agree.
 
+### What changes when T denies fusion?
+
+In a fresh session, T makes three hypothetical local commitments.
+Using `553` would supply `!fusion` from the outset. Here T adds it only
+after asking all three questions once.
+
+```dialogue
+T + union
+T - divided
+T + count(natures,two)
+T ? united                  # OPEN
+T ? fusion                  # OPEN
+T ? count(natures,one)      # OPPOSED
+
+T - fusion
+T ? united                  # SUPPORTED
+T ? fusion                  # OPPOSED
+T ? count(natures,one)      # OPPOSED
+```
+
+At first neither sign of `united` or `fusion` follows from these grants
+and rules. The denial supplies the missing premise for `united` and
+directly opposes `fusion`. The count of two rules out one throughout.
+
 <a id="check-the-proof-boundary"></a>
 
 ## What the certificates establish
