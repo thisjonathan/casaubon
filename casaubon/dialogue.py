@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
 import sys
+from types import MappingProxyType
 
 from .registry import CASES, SOURCES
 from .terms import TERM_SORT, SortError, _display, parse_claim, require_canonical
@@ -162,6 +164,24 @@ class Speaker:
     claims: dict[str, str] = field(default_factory=dict)
 
 
+@dataclass(frozen=True, slots=True)
+class SpeakerSnapshot:
+    """Supplementary documents, current readings and signed local origins."""
+    books: tuple[str, ...]
+    lexicon: Mapping[str, str]
+    claims: Mapping[str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class SessionSnapshot:
+    """Shared documents and declared speakers in the active scope."""
+    label: str
+    line: int
+    depth: int
+    books: tuple[str, ...]
+    voices: Mapping[str, SpeakerSnapshot]
+
+
 @dataclass
 class Session:
     books: tuple[str, ...] = ()
@@ -170,6 +190,17 @@ class Session:
     samples: list = field(default_factory=list)
     line: int = 0
     label: str = "session"
+
+    def snapshot(self) -> SessionSnapshot:
+        """Capture the current scope without taking a turn or recording a judgment."""
+        voices = {
+            name: SpeakerSnapshot(tuple(voice.books),
+                                  MappingProxyType(voice.lexicon.copy()),
+                                  MappingProxyType(voice.claims.copy()))
+            for name, voice in self.voices.items()
+        }
+        return SessionSnapshot(self.label, self.line, len(self.stack),
+                               tuple(self.books), MappingProxyType(voices))
 
     def context(self, people):
         docs, local = dict.fromkeys(self.books), {}
