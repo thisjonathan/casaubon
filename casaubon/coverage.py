@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+from itertools import combinations
 
 
 def _summary(rows):
@@ -19,15 +20,23 @@ def _summary(rows):
     }
 
 
-def audit(documents, passages):
-    """Join validated catalog entries to registry grants without taking closure."""
+def audit(documents, passages, *, include_empty_grants=False):
+    """Join validated catalog entries to registry grants without taking closure.
+
+    Use audit(documents, passages, include_empty_grants=True)["empty_grants"]
+    for document-linked excerpts listing no direct grants, in catalog order.
+    These entries contribute only to the excerpt total. No links are inferred.
+    """
     links = defaultdict(list)
     catalog_only = []
+    empty_grants = []
     for passage in passages:
         ref = dict(id=passage.id, language=passage.language,
                    work=passage.work, locator=passage.locator)
         if passage.document is None:
             catalog_only.append(ref)
+        elif include_empty_grants and not passage.grants:
+            empty_grants.append(dict(document=passage.document, **ref))
         for grant in passage.grants:
             links[passage.document, grant].append(ref)
 
@@ -42,7 +51,48 @@ def audit(documents, passages):
 
     totals = _summary(row for doc in inventory for row in doc["grants"])
     totals.update(documents=len(inventory), excerpts=len(passages), catalog_only=len(catalog_only))
-    return dict(totals=totals, documents=inventory, catalog_only=catalog_only)
+    report = dict(totals=totals, documents=inventory, catalog_only=catalog_only)
+    if include_empty_grants:
+        report["empty_grants"] = empty_grants
+    return report
+
+
+def intersections(documents, passages, *, include_empty_grants=False):
+    """Extend the audit with language and exact bibliography citation overlaps."""
+    report = audit(documents, passages, include_empty_grants=include_empty_grants)
+    report["intersections"] = _overlaps(documents, passages, report)
+    return report
+
+
+def _overlaps(documents, passages, report):
+    from . import bibliography
+
+    editions = {}
+    by_id = {}
+    for citation in bibliography.build(documents, passages)["editions"]:
+        key = citation["key"]
+        editions[key] = {k: citation[k] for k in ("work", "language", "edition", "url")}
+        for excerpt in citation["excerpts"]:
+            by_id[excerpt["id"]] = key
+    languages = {p.language: {} for p in passages}
+
+    def section(labels, identify):
+        groups = {key: dict(labels[key], covered=0) for key in sorted(labels)}
+        pairs = defaultdict(list)
+        # Each inventory row already represents one document and signed grant.
+        for doc in report["documents"]:
+            for row in doc["grants"]:
+                members = sorted({identify(ref) for ref in row["excerpts"]})
+                for key in members:
+                    groups[key]["covered"] += 1
+                for pair in combinations(members, 2):
+                    pairs[pair].append(dict(document=doc["key"], grant=row["grant"]))
+        return dict(groups=groups, pairs=[
+            dict(left=a, right=b, grants=grants) for (a, b), grants in sorted(pairs.items())
+        ])
+
+    return dict(languages=section(languages, lambda ref: ref["language"]),
+                editions=section(editions, lambda ref: by_id[ref["id"]]))
 
 
 def _paths(proof, rules=()):
@@ -55,13 +105,14 @@ def _paths(proof, rules=()):
         yield from _paths(child, rules + (name,))
 
 
-def worklist(passages, samples):
+def worklist(passages, samples, *, include_empty_grants=False):
     """Extend the registry audit with gaps ranked by usage in Session.samples."""
     from . import dialogue, registry
 
-    report = audit(registry.DOCS, passages)
+    report = audit(registry.DOCS, passages, include_empty_grants=include_empty_grants)
     gaps = {(doc["key"], row["grant"]): {} for doc in report["documents"]
             for row in doc["grants"] if not row["count"]}
+    alternatives = defaultdict(dict)
     for number, (docs, local, query, verdict, source) in enumerate(samples, 1):
         known = dialogue.close(docs, dict.fromkeys(local, "local"))
         use = dict(sample=number, source=source, query=query, verdict=verdict)
@@ -70,10 +121,15 @@ def worklist(passages, samples):
                 continue
             for grant, rules in _paths(known[root]):
                 # close seeds the first granting book before any local claims.
-                key = next((k for k in docs if grant in registry.DOCS[k].claims), None)
+                witnesses = (k for k in docs if grant in registry.DOCS[k].claims)
+                key = next(witnesses, None)
                 routes = gaps.get((key, grant))
                 if routes is not None:
                     routes.setdefault((root, rules), {})[number] = use
+                # Even a covered first witness can hide an uncovered one.
+                for other in witnesses:
+                    if (other, grant) in gaps:
+                        alternatives[other, grant][number] = dict(use, selected_document=key)
 
     rows = []
     for (key, grant), paths in gaps.items():
@@ -81,13 +137,15 @@ def worklist(passages, samples):
         routes = [dict(root=root, rules=list(rules), uses=list(uses.values()))
                   for (root, rules), uses in paths.items()]
         rows.append(dict(document=key, grant=grant, locator=registry.DOCS[key].claims[grant],
-                         judgments=len(judgments), proof_routes=len(routes), routes=routes))
+                         judgments=len(judgments), proof_routes=len(routes), routes=routes,
+                         alternative_witnesses=list(alternatives[key, grant].values())))
     rows.sort(key=lambda r: (-r["judgments"], -r["proof_routes"]))
     report["worklist"] = rows
     report["policy"] = (
         "Unlinked grants by descending judgment count, then distinct proof routes, "
         "then registry order. Proof-selection bias applies. Forward closure keeps "
         "one proof per sign. Document and rule order can hide other witnesses. "
+        "Alternative direct witnesses for selected leaves do not affect ranking. "
         "Local commitments are hypothetical. Counts do not establish necessity."
     )
     return report
@@ -107,6 +165,11 @@ def _priorities(report):
             for use in route["uses"]:
                 yield (f"    #{use['sample']} {use['source']} · "
                        f"{use['verdict'].upper()} {use['query']}")
+        if row["alternative_witnesses"]:
+            yield f"  Alternative direct witnesses ({len(row['alternative_witnesses'])})"
+            for ref in row["alternative_witnesses"]:
+                yield (f"    #{ref['sample']} {ref['source']} · selected [{ref['selected_document']}]"
+                       f" · {ref['verdict'].upper()} {ref['query']}")
     yield "\nCoverage inventory"
 
 
@@ -120,6 +183,18 @@ def format_text(report):
     lines = list(_priorities(report)) if "worklist" in report else []
     lines.extend(["Overall · " + _fraction(totals),
                   "{documents} documents · {excerpts} catalog excerpts".format(**totals)])
+    for axis, section in report.get("intersections", {}).items():
+        lines.append(f"\n{axis.title()} · direct grants covered")
+        for key, group in section["groups"].items():
+            label = f"  {key} · {group['covered']}/{totals['grants']}"
+            if axis == "editions":
+                label += " · {work} ({language}) · {edition} · {url}".format(**group)
+            lines.append(label)
+        lines.append("  Shared direct grants (unlisted pairs share none)")
+        for pair in section["pairs"]:
+            lines.append(f"  {pair['left']} ∩ {pair['right']} · {len(pair['grants'])}")
+            for grant in pair["grants"]:
+                lines.append("    [{document}] {grant}".format(**grant))
     for doc in report["documents"]:
         lines.extend(["", f"[{doc['key']}] {doc['title']} · {doc['case']}",
                       "  " + _fraction(doc["totals"])])
@@ -130,23 +205,35 @@ def format_text(report):
     lines.extend(["", "Catalog only · {catalog_only}/{excerpts} excerpts".format(**totals)])
     for p in report["catalog_only"]:
         lines.append(f"  {p['id']} ({p['language']}) · {p['work']} · {p['locator']}")
+    if "empty_grants" in report:
+        lines.extend(["", f"Document-linked excerpts without grants · {len(report['empty_grants'])}"])
+        for p in report["empty_grants"]:
+            lines.append("  [{document}] {id} ({language}) · {work} · {locator}".format(**p))
     return "\n".join(lines)
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Example: python3.12 -B -m casaubon.coverage --empty-grants --json")
     parser.add_argument("--json", action="store_true", help="emit the inventory as JSON")
     parser.add_argument("--worklist", action="store_true",
                         help="rank uncovered grants by replay judgments and proof routes")
+    parser.add_argument("--intersections", action="store_true",
+                        help="show direct grant overlaps by language and edition citation")
+    parser.add_argument("--empty-grants", action="store_true",
+                        help="list document-linked excerpts with no direct grant links "
+                             "in catalog order, without changing coverage")
     args = parser.parse_args(argv)
     try:
         from . import catalog, registry
         passages = catalog.load()
         if args.worklist:
             from . import dialogue
-            report = worklist(passages, dialogue.examples())
+            report = worklist(passages, dialogue.examples(), include_empty_grants=args.empty_grants)
         else:
-            report = audit(registry.DOCS, passages)
+            report = audit(registry.DOCS, passages, include_empty_grants=args.empty_grants)
+        if args.intersections:
+            report["intersections"] = _overlaps(registry.DOCS, passages, report)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     output = json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report)

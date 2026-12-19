@@ -111,6 +111,106 @@ def _view_context(state, name, pool):
     return list(dict.fromkeys(state["shared"] + voice["documents"])), voice["claims"]
 
 
+def _leaves(proof):
+    if not proof.premises:
+        yield proof.claim, proof.origin
+    for premise in proof.premises:
+        yield from _leaves(premise)
+
+
+def _direct(claim, docs, local, origin=None):
+    if claim in local and (origin is None or local[claim] == origin):
+        return True
+    for key in docs:
+        locator = dialogue.DOCS[key].claims.get(claim)
+        if locator is not None and (origin is None or key + " · " + locator == origin):
+            return True
+    return False
+
+
+def _additions(context, sign, leaves):
+    """Delete redundant leaves in canonical order. Closure is monotone."""
+    docs, local = context
+    needed = leaves.copy()
+    for claim in sorted(leaves):
+        origin = needed.pop(claim)
+        if sign not in dialogue.close(docs, local | needed):
+            needed[claim] = origin
+    return sorted(needed)
+
+
+def compare(record):
+    """Compare each member with the ordered pool after every recorded move.
+
+    Each distributed sign shows one pooled proof. For each leaf, providers
+    lists all direct holders of the signed claim in pool order. The subset
+    origin_providers has the selected document passage or local commitment
+    turn, even if a member's own proof prefers another source. Shared documents
+    reach every member. Only a newly available direct claim sets new to True.
+    These lists describe current grants and omit inferred agreement and
+    alternative proof trees.
+
+    >>> from casaubon.timeline import compare, trace
+    >>> lines = ["B + god(word)", "A + born(child,mary,human)",
+    ...          "B + sameperson(child,word)", "A uses Nestorius"]
+    >>> _, record = trace(lines, "A&B", "theotokos(mary)")
+    >>> detail = compare(record)[-1]["distributed"]["theotokos(mary)"]
+    >>> grant = next(g for g in detail["grants"] if g["claim"] == "god(word)")
+    >>> grant["providers"], grant["origin_providers"], grant["new"]
+    (['A', 'B'], ['A'], False)
+    """
+    pool = record["perspective"]
+    query = record["question"]
+    first = {}
+    rows = []
+    for turn in record["turns"]:
+        before, state = turn["before"], turn["after"]
+        contexts = {name: _view_context(state, name, pool) for name in state["speakers"]}
+        members = {name: dialogue.close(*context) for name, context in contexts.items()}
+        verdicts = {name: dialogue.status(known, query).upper() for name, known in members.items()}
+        verdicts[pool] = state["verdict"]
+        distributed = {}
+        for sign in (query, dialogue.flip(query)):
+            proof = state["proofs"][sign]
+            if proof is None or any(sign in known for known in members.values()):
+                continue
+            tree = dialogue.close(state["documents"], state["local"])[sign]
+            leaves = dict(_leaves(tree))
+            grants = []
+            for claim, origin in leaves.items():
+                new = not _direct(claim, before["documents"], before["local"])
+                providers = [name for name, context in contexts.items() if _direct(claim, *context)]
+                origin_providers = [name for name in providers
+                                    if _direct(claim, *contexts[name], origin=origin)]
+                grants.append(dict(claim=claim, origin=origin, new=new, providers=providers,
+                                   origin_providers=origin_providers))
+            distributed[sign] = dict(
+                first_line=first.setdefault(sign, turn["line"]),
+                gained=before["proofs"][sign] is None, proof=proof.copy(), grants=grants,
+                additions={name: _additions(context, sign, leaves)
+                           for name, context in contexts.items()})
+        rows.append(dict(line=turn["line"], text=turn["text"], depth=state["depth"],
+                         verdicts=verdicts, distributed=distributed))
+    return rows
+
+
+def _render_comparison(report):
+    lines = [f'{report["source"]}  compare {report["perspective"]} ? {report["question"]}']
+    for row in report["turns"]:
+        lines.append(f'{row["line"]:>3}  {row["text"]}  (depth {row["depth"]})')
+        lines.append("     " + "  ".join(f"{k} {v}" for k, v in row["verdicts"].items()))
+        for sign, detail in row["distributed"].items():
+            change = "gained" if detail["gained"] else "retained"
+            lines.append(f'     pool {change} {sign}  (first distributed at {detail["first_line"]})')
+            lines.extend("       " + step for step in detail["proof"])
+            for grant in detail["grants"]:
+                label = "new grant" if grant["new"] else "grant"
+                lines.append(f'       {label} {grant["claim"]} from {_display(grant["providers"])}')
+            for name, claims in detail["additions"].items():
+                lines.append(f"       {name} would need  {_display(claims)}")
+    return "\n".join(lines)
+
+
 def evidence_history(record, *, speaker=None, kind=None, side=None, first_only=False):
     """List changes for each member and the ordered pool of a trace, in line order."""
     pool = record["perspective"]
@@ -231,7 +331,9 @@ def main(argv=None):
     parser.add_argument("who", metavar="WHO", help="speaker or ordered pool, e.g. 'Q&A'")
     parser.add_argument("question", metavar="QUESTION", help="typed formula, e.g. '!concord'")
     parser.add_argument("--json", action="store_true", help="include complete snapshots and replies")
-    parser.add_argument("--evidence", action="store_true", help="show grounds by member and pool")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--evidence", action="store_true", help="show grounds by member and pool")
+    mode.add_argument("--compare", action="store_true", help="compare verdicts and explain pool-only proofs")
     parser.add_argument("--speaker", help="filter evidence to one member or the ordered pool")
     parser.add_argument("--kind", choices=("direct", "deduction"), help="filter evidence by last step")
     parser.add_argument("--side", choices=("query", "opposite"), help="filter evidence by sign")
@@ -243,7 +345,11 @@ def main(argv=None):
         case = get_case(args.case)
         lines = case.path.read_text(encoding="utf-8").splitlines()
         _, record = trace(lines, args.who, args.question, case.name + "/dialogue.txt")
-        if args.evidence:
+        if args.compare:
+            rows = compare(record)
+            record = {key: record[key] for key in ("source", "perspective", "question")}
+            record["turns"] = rows
+        elif args.evidence:
             events = evidence_history(record, speaker=args.speaker, kind=args.kind,
                                       side=args.side, first_only=args.first)
             record = {key: record[key] for key in ("source", "perspective", "question")}
@@ -252,6 +358,8 @@ def main(argv=None):
         parser.error(str(error))
     if args.json:
         print(json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True))
+    elif args.compare:
+        print(_render_comparison(record))
     else:
         print(_render_evidence(record) if args.evidence else render(record))
 

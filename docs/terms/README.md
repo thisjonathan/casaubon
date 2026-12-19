@@ -48,3 +48,105 @@ Run `python3 -B -m unittest tests.test_term_errors` from the repository
 root. The [tests](../../tests/test_term_errors.py) enumerate both signs of
 every product of the declared argument domains, including the empty product.
 Invalid inputs in the tests are selected examples.
+
+## Suggest spellings without changing a claim
+
+Catch the first error and ask for hints explicitly. Try these misspellings
+of the [case 07](../../sources/07-wills/dialogue.txt) natural-will question
+from the repository root.
+
+```python
+from casaubon.terms import SortError, parse_claim
+
+for text in ("counnt(naturalwills,one)", "count(naturalwills,onee)"):
+    try:
+        parse_claim(text)
+    except SortError as error:
+        hints = error.suggestions(limit=1)
+        print(error.code, hints.names, hints.truncated)
+# unknown_predicate ('count',) False
+# unknown_term ('one',) False
+
+# Only submit a spelling after reviewing it.
+print(parse_claim("count(naturalwills,one)"))
+```
+
+The original input still fails with the same diagnostic. A hint neither
+chooses a reading nor adds a grant. Predicate hints search all `PREDS`
+before any arity or argument check. For an unknown argument, only registered
+names in the required sort's current `SORTS` selection qualify. Request
+hints before changing that selection. An isolated `Term("onee")` lacks a
+required sort. It gets no hints, as do empty names, non-string inputs,
+known names of the wrong sort and other error codes.
+
+The search compares the offending spelling case-sensitively with each
+eligible name. It skips length differences above two and ranks matches
+by one or two single-character insertions, deletions or substitutions,
+then alphabetically. Swapping adjacent distinct letters costs two edits.
+`limit` defaults to 3 and accepts nonnegative integers excluding booleans.
+It caps the returned tuple of names. `truncated` reports whether more
+matches qualified, even at zero. For example, `usion` ties `fusion` and
+`union`, so a limit of one returns only `fusion` with `truncated=True`.
+
+Run `python3.12 -B -m unittest tests.test_typed_hint` to check the examples
+and boundaries.
+
+## List typed questions
+
+Run this example from the repository root with Python 3.10 or newer.
+
+```python
+from casaubon.terms import GroundAtoms
+
+page = GroundAtoms("count", bindings={1: "naturalwills"},
+                   signs=(False, True), limit=3)
+print(page.total, page.truncated)  # 6 True
+for question in page:
+    print("A ?", question)
+```
+
+The three lines after the count can go directly into a dialogue.
+
+```text
+A ? count(naturalwills,one)
+A ? !count(naturalwills,one)
+A ? count(naturalwills,two)
+```
+
+These are candidate questions. In [case 07](../../sources/07-wills/case.json),
+`681` grants two natural wills at “Exposition, natural volitions and action”.
+The exact-count rule infers the denial of one on that axis. Change the
+binding to `{1: "personalwills"}` and the question of one personal will
+is OPEN in that fragment. The mapping for `2014` §8 grants it directly.
+Enumeration chooses no reading, supplies no grants and checks no proofs.
+The `!` asks about a signed denial, distinct from proving impossibility.
+
+* Supply one predicate from [PREDS](../../casaubon/corpus.py). Bind any
+  subset of its one-based positions to exact term names. Omit `bindings`
+  or use `{}` to leave all positions free. Each varies independently in
+  `SORTS` declaration order, rightmost first. An empty domain yields no
+  results. A nullary has one assignment, so
+  `list(map(str, GroundAtoms("fusion", limit=1)))` gives `["fusion"]`.
+* Runtime selections in `SORTS` may reorder or omit names, including
+  selecting an empty domain. Every name must already be registered in
+  `TERM_SORT` for the declared sort. Construction snapshots and checks
+  each argument domain before applying bindings, even at `limit=0`.
+  For example, appending `"four"` to `Number` alone makes
+  `GroundAtoms("count", limit=4)` raise `SortError` for argument 2.
+* Omit `signs` for `Atom` values. A collection of boolean denial flags
+  requests `SignedClaim` values. Use `(True,)` for denials alone or
+  `()` for no results. Each selected sign appears once per atom, with
+  affirmation first when both are selected. Use `str` for canonical text.
+* The required `limit` is a nonnegative integer, excluding booleans.
+  It caps each iteration, even halfway through a pair of signs.
+  `total` counts all matches by multiplying domain sizes and sign choices.
+  `truncated` means `total > limit`. Use zero for a count alone. Each
+  iteration starts over and constructs atoms on demand. Input domains
+  are held in memory and the Cartesian product is never materialized.
+* Filters are validated at construction even for zero results.
+  `SortError` identifies unknown predicates, unknown terms, wrong sorts
+  and invalid positions. For code `position`, `expected` gives the arity
+  and `actual` the supplied index. Invalid limits, binding containers or
+  sign selections raise `ValueError`.
+
+Run `python3.12 -B -m unittest tests.test_grounding` to check enumeration.

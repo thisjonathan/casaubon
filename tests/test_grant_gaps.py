@@ -7,6 +7,46 @@ from tests.test_sources import invoke
 
 
 class GrantGapTests(unittest.TestCase):
+    def test_alternatives_are_separate_from_selected_uses(self):
+        args = ("-B", "-m", "casaubon.coverage", "--worklist")
+        rows = json.loads(invoke(*args, "--json"))["worklist"]
+        gaps = {(r["document"], r["grant"]): r for r in rows}
+        grant = "count(naturalwills,two)"
+        cairo = gaps["2014", grant]
+        self.assertIn("alternative_witnesses", cairo)
+        self.assertEqual((cairo["judgments"], cairo["proof_routes"], cairo["routes"]),
+                         (0, 0, []))
+        council = gaps["681", grant]
+        self.assertEqual(council["alternative_witnesses"], [])
+        direct = next(r for r in council["routes"] if not r["rules"])
+        expected = [dict(use, selected_document="681") for use in direct["uses"]
+                    if use["source"] in ("07-wills/dialogue.txt line 15, B",
+                                         "07-wills/dialogue.txt line 17, A & B")]
+        self.assertEqual(len(expected), 2)
+        self.assertEqual(cairo["alternative_witnesses"], expected)
+        operations = gaps["2014", "count(operations,two)"]
+        self.assertEqual(operations["judgments"], 0)
+        self.assertEqual(operations["alternative_witnesses"], [])
+        text = invoke(*args)
+        self.assertIn("Alternative direct witnesses (2)", text)
+        self.assertIn(f"#{expected[0]['sample']} 07-wills/dialogue.txt line 15, B · "
+                      "selected [681]", text)
+
+    def test_alternative_follows_document_order_even_under_a_rule(self):
+        grant = "count(naturalwills,two)"
+        for first, second in (("681", "2014"), ("2014", "681")):
+            samples = dialogue.run([f"use {first} {second}", f"A ? {grant}",
+                                    "A ? count(naturalwills,one)"], quiet=True).samples
+            rows = coverage.worklist(catalog.load(), samples)["worklist"]
+            gaps = {r["document"]: r for r in rows if r["grant"] == grant}
+            self.assertIn("alternative_witnesses", gaps[second])
+            self.assertEqual(gaps[first]["judgments"], 2)
+            self.assertEqual(gaps[first]["alternative_witnesses"], [])
+            self.assertEqual(gaps[second]["judgments"], 0)
+            self.assertEqual([(a["sample"], a["selected_document"], a["verdict"])
+                              for a in gaps[second]["alternative_witnesses"]],
+                             [(1, first, "supported"), (2, first, "opposed")])
+
     def test_ranked_replay_and_parallel_links(self):
         self.assertTrue(hasattr(coverage, "worklist"))
         args = ("-B", "-m", "casaubon.coverage", "--worklist")

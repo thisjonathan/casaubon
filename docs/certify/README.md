@@ -26,6 +26,52 @@ and compare [431, Cyril II, union and birth](../../sources/04-ephesus/case.json)
 The editors leave the title out of the direct grants to expose the argument.
 Granting it directly would bypass both rules for this answer.
 
+## Check one answer on its own
+
+From the repository root, use a fresh directory for the slice and Agda
+cache. This example copies the checked-in kernel and needs Agda on PATH.
+
+```sh
+python3.12 -B - <<'PY'
+from pathlib import Path
+from shutil import copyfile
+from subprocess import run
+from tempfile import TemporaryDirectory
+from casaubon.certify import session_slice
+from casaubon.dialogue import examples
+
+source = session_slice(examples(), 29, module="Title")
+print(source)
+with TemporaryDirectory() as directory:
+    root = Path(directory)
+    for name in ("Base.agda", "Councils.agda"):
+        copyfile(Path("agda") / name, root / name)
+    (root / "Title.agda").write_text(source, encoding="utf-8")
+    run(["agda", "--no-libraries", "Title.agda"], cwd=root, check=True)
+PY
+```
+
+Expect `Scope-9.answer-29` and six lemmas, including the reused `proof-5`.
+The earlier `answer-28` and its `absent-6` are unnecessary. The module imports
+`Councils` and can be checked without `Sessions`.
+
+`session_slice(samples, number, module="Slice")` returns source text. Use
+the one-based `AnswerTrace.number` from the same ordered input, counting
+judgments across all scopes. A transcript line can yield zero or several
+judgments. Use a fresh iterator if a trace already consumed the rows.
+The [module naming and input rules](../certificates/README.md) apply.
+An invalid index (including a boolean or a missing answer) raises
+`ValueError`. The generator validates the entire finite input once, so
+even a later verdict mismatch fails the call.
+
+Slicing reduces the output only. It keeps the complete grant context,
+the selected comment and answer, and exactly the lemmas reachable from
+either sign in declaration order. Gaps in numbering preserve references
+to the full session. This does not minimize grants or search for a shorter
+proof. For example, answer 66 keeps both absence proofs and their rule
+blockers for [B's OPEN question](../../sources/07-wills/dialogue.txt#L11)
+under 681 alone. Answer 67 also grants 2014 and supports the same question.
+
 ## Reading the records
 
 `session_trace(samples, module="Sessions")` consumes the same finite

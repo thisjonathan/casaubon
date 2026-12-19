@@ -61,6 +61,53 @@ def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
     }
 
 
+def _support(index, claim):
+    """Follow the chosen proof once per signed claim, in premise order."""
+    steps = {}
+    pending = [claim]
+    while pending:
+        p = pending.pop()
+        if p not in steps:
+            proof = index[p]
+            steps[p] = {"claim": p, **proof}
+            pending.extend(reversed(proof["premises"]))
+    return {"status": dialogue.status(index, claim),
+            "kind": "derived" if index[claim]["premises"] else "direct",
+            "steps": list(steps.values())}
+
+
+def proof_diff(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
+               query: str | None = None) -> dict:
+    """Show shared signs granted directly on just one side, optionally for one sign."""
+    result = compare(left, right, query)
+    selected = result["query"]["claim"] if result["query"] else None
+    a, b = result["left"], result["right"]
+    rows = []
+    for claim in result["common"]:
+        if selected is not None and claim != selected:
+            continue
+        if bool(a[claim]["premises"]) != bool(b[claim]["premises"]):
+            rows.append({"claim": claim, "left": _support(a, claim), "right": _support(b, claim)})
+    return {"documents": result["documents"], "query": selected, "rows": rows}
+
+
+def _proof_report(result):
+    docs = result["documents"]
+    yield f"Left = {', '.join(docs['left'])}    Right = {', '.join(docs['right'])}"
+    if result["query"]:
+        yield f"Query  {result['query']}"
+    yield f"Direct versus derived ({len(result['rows'])})"
+    for row in result["rows"]:
+        yield row["claim"]
+        for side in ("left", "right"):
+            support = row[side]
+            yield f"  {side}  {support['status'].upper()}  {support['kind']}"
+            for step in support["steps"]:
+                yield f"    {step['claim']}  ←  {step['origin']}"
+                if step["premises"]:
+                    yield "      from " + " and ".join(step["premises"])
+
+
 def matrix(documents: Sequence[str], claims: Sequence[str]) -> dict:
     """Keep selector order and repetitions. Close each key once and pool grants separately."""
     for name, values in (("documents", documents), ("claims", claims)):
@@ -128,8 +175,11 @@ def main(argv=None):
     parser.add_argument("left", metavar="LEFT", nargs="?", help="left document key")
     parser.add_argument("right", metavar="RIGHT", nargs="?", help="right document key")
     parser.add_argument("query", metavar="QUERY", nargs="?", help="signed formula, e.g. '!created(word)'")
-    parser.add_argument("--matrix", metavar="DOC", nargs="+", action="extend",
-                        help="compare these document keys separately and pooled")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--matrix", metavar="DOC", nargs="+", action="extend",
+                      help="compare these document keys separately and pooled")
+    mode.add_argument("--proof-diff", action="store_true",
+                      help="show direct versus derived support for shared signs, limited to QUERY if given")
     parser.add_argument("--claim", action="append", help="signed matrix row (repeatable)")
     parser.add_argument("--json", action="store_true", help="print the structured comparison")
     args = parser.parse_args(argv)
@@ -138,16 +188,18 @@ def main(argv=None):
             if args.left is not None or not args.claim:
                 parser.error("--matrix requires --claim and no positional arguments")
             result = matrix(args.matrix, args.claim)
+            report = _matrix_report
         else:
             if args.claim or args.right is None:
                 parser.error("give LEFT RIGHT [QUERY] or --matrix DOC ... --claim CLAIM")
-            result = compare(args.left, args.right, args.query)
+            operation = proof_diff if args.proof_diff else compare
+            result = operation(args.left, args.right, args.query)
+            report = _proof_report if args.proof_diff else _report
     except ValueError as error:
         parser.error(str(error))
     if args.json:
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     else:
-        report = _matrix_report if args.matrix else _report
         print("\n".join(report(result)))
 
 

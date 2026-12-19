@@ -10,6 +10,33 @@ from tests.test_source_index import sections
 
 
 class ReaderIndexTests(unittest.TestCase):
+    def test_excerpt_notes_and_direct_grants(self):
+        blocks = sections(index.render())
+        self.assertIn("Editorial reading · The mapping treats making as creation",
+                      blocks["ref-excerpt-nicaea-son"])
+        self.assertIn("It contributes no second vote or independent set of premises.",
+                      blocks["ref-excerpt-nicaea-latin"])
+        for p in catalog.load():
+            with self.subTest(excerpt=p.id):
+                body = blocks["ref-excerpt-" + p.id]
+                self.assertIn(f"Transcription · {p.excerpt}\n\n"
+                              f"Local gloss · {p.gloss}\n\n"
+                              f"Editorial reading · {p.reading}\n\n", body)
+                if p.document:
+                    self.assertIn(f"Direct grants · [`{p.document}`](#ref-doc-{p.document})", body)
+
+    def test_excerpt_notes_are_escaped_even_without_grants(self):
+        attack = "[link](#fake) <b> `x` *word* & |"
+        p = replace(catalog.load()[0], document=None, grants=(),
+                    gloss="G " + attack, reading="R " + attack)
+        with patch.object(catalog, "load", return_value=[p]):
+            body = sections(index.render())["ref-excerpt-" + p.id]
+        escaped = r"\[link\](\#fake) &lt;b&gt; \`x\` \*word\* &amp; \|"
+        self.assertIn("Local gloss · G " + escaped, body)
+        self.assertIn("Editorial reading · R " + escaped, body)
+        self.assertNotIn(attack, body)
+        self.assertNotIn("Direct grants", body)
+
     def test_all_claims_and_single_document_routes(self):
         blocks = sections(index.render())
         self.assertIn("ref-signed-claims", blocks.keys())

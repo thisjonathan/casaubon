@@ -42,6 +42,62 @@ Coverage measures editorial links. It cannot establish how much of an ancient
 work survives, verify a translation or settle a disputed reading. The
 [Agda checks](../../agda/README.md) concern judgments in emitted contexts.
 
+## Compare languages and editions
+
+Add `--intersections` to the inventory or worklist. The ordinary inventory
+still gives the registry locator and excerpt IDs for each shared grant.
+
+```sh
+python3.12 -B -m casaubon.coverage --intersections
+python3.12 -B -m casaubon.coverage --intersections --json
+python3.12 -B -m casaubon catalog --document 325 --grant '!created(word)'
+python3.12 -B -m casaubon source 325 'created(word)'
+```
+
+Greek covers 19 and Latin 15 of the 114 direct grants. The two languages
+share `[325] !created(word)` and `[325] sameessence(word,father)`, so
+their union covers 32. The same two grants connect the Greek and Latin
+Nicaea citations, the only overlapping pair among 19 edition citations.
+The Greek citation also covers `!priorabsence(word)` at Closing anathemas §2.
+
+Follow [the two catalog records](../../sources/catalog.json) to compare
+[οὐ ποιηθέντα](https://www.fourthcentury.com/urkunde-24/) with
+[non factum](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
+The glosses say “not made”. Equating making with creation is an editorial
+choice. A reader who distinguishes them might dispute the link. Removing
+a link changes coverage while the [Profession §1 mapping](../../sources/01-nicaea/case.json)
+still gives OPPOSED for `created(word)`. The signed denial is a direct
+grant. The audit makes no constructive impossibility claim. Edition URLs
+are catalog references and are never fetched.
+
+```python
+from casaubon import catalog, coverage, registry
+
+report = coverage.intersections(registry.DOCS, catalog.load())
+for axis, section in report["intersections"].items():
+    for pair in section["pairs"]:
+        print(axis, pair["left"], pair["right"], pair["grants"])
+```
+
+Supply a validated passage sequence with its matching registry. The API
+and JSON add `intersections.languages` and `intersections.editions`.
+Each has sorted `groups` keyed by language code or
+[bibliography key](../bibliography/README.md). Each group reports
+`covered` out of the common `totals.grants`. An edition also gives its
+exact work, language, edition label and URL. Matching labels alone can
+conflate works, as with “The Latin Library”. Catalog-only citations
+remain visible with zero coverage.
+
+Each unordered pair appears once in key order if it shares any grants.
+Missing pairs have zero overlap. Each `grants` list gives document keys
+and signed grants in registry order. Repeated links count once within a
+group. The same formula under two keys stays separate. A grant in three
+groups appears in all three pairs, so use `totals.covered` for the union.
+The report enumerates all pairs per linked grant without truncation.
+Output can grow quadratically in the number of citations sharing one
+grant. These overlaps compare editorial links only, without pooling
+premises or computing consequences.
+
 ## Prioritize transcription gaps
 
 From the repository root, replay the checked-in dialogues and rank every
@@ -103,15 +159,45 @@ There is no cutoff. The score compares two counts in order, highest first.
    supplies `sameperson(child,word)` via `title` then `birth` when tracing
    `theotokos(mary)` back to its premises.
 
-Ties retain registry order. Unused gaps have two zeros and an empty route list.
+Ties retain registry order. Gaps with no selected uses have two zeros and an
+empty route list.
+
+### Check for alternative direct witnesses
+
+Each worklist row also lists `alternative_witnesses` in sample order. Each
+reference has the same fields as a selected use plus `selected_document`,
+the first document in the sample that directly grants the same signed leaf.
+The row's document could supply that leaf too, even under a rule. Each
+sample appears at most once per row across both signs and all paths. The
+text report shows the count and references only for nonempty lists.
+These references never change scores, ordering or coverage.
+
+```python
+from casaubon import catalog, coverage, dialogue
+
+report = coverage.worklist(catalog.load(), dialogue.examples())
+for row in report["worklist"]:
+    if row["document"] == "2014" and row["judgments"] == 0:
+        refs = row["alternative_witnesses"]
+        print(row["grant"], len(refs))
+        for ref in refs:
+            print(ref["source"], ref["selected_document"])
+```
+
+At [case 07 line 15](../../sources/07-wills/dialogue.txt#L15) and again
+at line 17, shared `681` precedes B's supplementary `2014`. Both grant
+`count(naturalwills,two)`, so the Cairo row has zero selected uses and two
+alternative references naming `681`. Cairo's `count(operations,two)` has
+neither. At line 7 only `681` is available, and the later questions with
+both documents never use that leaf. An empty list concerns only the
+selected leaves in the supplied samples. It says nothing about proofs
+through other rules or documents outside those contexts.
 
 **Proof-selection bias.** The audit follows Python forward closure's first
 proof per available sign, even for a `by` move requesting a particular rule.
 Document order, rule order and the choice of questions affect rankings.
-At case 07 line 15 both documents grant two natural wills. The shared `681`
-comes first, so `2014` gets no credit for that count and has zero uses of it
-in the full replay. Local commitments can enable rules but receive no
-document credit. A pooled question uses its combined context. To compare
+Local commitments can enable rules but receive neither document credit
+nor alternative references. A pooled question uses its combined context. To compare
 witnesses independently, query each document separately. For alternative
 proofs see the [proof explorer](../provenance/README.md). The ranking
 measures selected use only. It cannot establish necessity, historical

@@ -5,15 +5,55 @@ with the standard library. Choose a new file in an existing directory.
 
 ```sh
 python3 -B -m casaubon.tei --output catalog.xml
-python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip
+python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip tests.test_tei_selection
 ```
 
 Without `--output`, the command writes the same UTF-8 XML bytes to standard
-output for piping. Use `--output` for exclusive creation. Shell redirection
-can truncate an existing file before Python starts. The exporter loads the
-whole [catalog](../../sources/catalog.json) and builds the XML before opening
-the file. Existing files and symbolic links are refused. A write failure
-such as a full disk can leave an incomplete new file.
+output for piping. Use `--output` once for exclusive creation. Repeating it,
+even with the same path, exits with status 2 before writing XML or creating
+any file. Shell redirection can truncate an existing file before Python starts.
+
+The exporter loads the whole [catalog](../../sources/catalog.json) and builds
+the XML before opening the file. Existing files and symbolic links are refused.
+A write failure such as a full disk can leave an incomplete new file.
+
+## Export a selection
+
+Use an exact, case-sensitive document key and an excerpt language together
+to export just the Latin rendering of the Nicaea profession. Check the
+result against the local catalog, then ask about the mapped denial.
+
+```sh
+python3.12 -B -m casaubon.tei --document 325 --language la --output nicaea-la.xml
+python3.12 -B -m casaubon.tei --inspect nicaea-la.xml --compare-catalog
+python3.12 -B -m casaubon source 325 'created(word)'
+```
+
+The file contains only `nicaea-latin` and one document record for `325`.
+The source query still uses the full local fragment for `325`. Exporting a
+selection changes neither the grants nor the reading of *non factum*.
+
+```sh
+python3.12 -B -m casaubon.tei --document 325
+python3.12 -B -m casaubon.tei --language la
+python3.12 -B -m casaubon.tei --unlinked --language grc
+```
+
+The first command keeps both languages and shares one bibliography record
+across three passages. The second keeps all Latin passages, including those
+without mappings. The third keeps only unmapped Greek passages and omits
+the back matter. Use `--unlinked` instead of `--document` for these rows.
+
+Filters apply only to export. Use `--document` and `--language` at most
+once each. Repeating either option, even with the same value, exits with
+status 2 before writing XML or creating a file. Choose one language
+(`grc` or `la`) or omit it for both.
+
+The exporter validates the entire catalog, keeps matching
+rows in catalog order and includes only the documents they reference.
+Without filters it exports the full catalog. An unknown key or an empty
+intersection such as `--document Tert25 --language grc` exits with status 2
+before writing XML or creating a file. Inspection requires a nonempty body.
 
 ## Inspect a local export
 
@@ -24,6 +64,10 @@ Nicaea example to a typed question.
 python3.12 -B -m casaubon.tei --inspect catalog.xml
 python3.12 -B -m casaubon source 325 'created(word)'
 ```
+
+Use `--inspect` once per invocation. Repeating it, even with the same path,
+exits with status 2 before reading either file and prints nothing to standard
+output. This also applies with `--compare-catalog`.
 
 Inspection reads the file and local registry without writing files or adding
 grants. It cannot be combined with `--output`. If validation fails, it exits
@@ -49,8 +93,13 @@ rows = tei.parse(Path("catalog.xml").read_bytes())
 assert rows == catalog.load()
 pair = tuple(catalog.search(rows, document="325", grant="!created(word)"))
 assert [p.id for p in pair] == ["nicaea-son", "nicaea-latin"]
-assert tei.parse(tei.render(pair)) == pair
+assert tei.parse(tei.render(iter(pair))) == pair
 ```
+
+`tei.render` preserves input order and requires unique passage IDs within
+each selection. Repeating an ID raises `ValueError` naming that ID before
+any XML is returned. The two passages above have distinct IDs and share
+one bibliography entry for document `325`.
 
 The reader accepts this project's UTF-8 XML 1.0 profile with zero or one
 leading byte order mark (BOM). A second BOM is rejected before checking

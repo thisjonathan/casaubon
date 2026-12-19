@@ -5,7 +5,7 @@ The generator replaces that file.
 
 ```sh
 python3 -B -m casaubon.atlas --output atlas.html
-python3 -B -m unittest tests.test_atlas tests.test_atlas_passages tests.test_reader_alignment
+python3 -B -m unittest tests.test_atlas tests.test_atlas_passages tests.test_reader_alignment tests.test_atlas_local
 ```
 
 Open the HTML file directly with JavaScript enabled. All data, styles and
@@ -31,6 +31,59 @@ and [dialogue commands](../dialogues/README.md) remain separate.
    787) with `honourreaches(icon,word)` (SUPPORTED by `honour`).
 4. Narrow the window to 320 CSS pixels. Check that the panels stack,
    long locators wrap and focus stays visible as you tab through controls.
+
+## Try hypothetical grants
+
+Keep “God suffered · flesh” selected. Under **What if?** in the second
+panel (`Nestorius`), select `crucified(word,human)` and press **Add grant**.
+You can Tab to the selector and type `cru`, then Tab and press Enter.
+The published answer stays OPEN. **Changed answers** lists two changes
+from OPEN to SUPPORTED, crucifixion and suffering. Expand the hypothetical
+Affirmation to see the rule `cross` and its hypothetical premise.
+Add `!suffered(word,human)` to see BOTH. **Reset trial** clears this
+panel's choices, trial proofs and changes, leaving the published proof
+controls alone. Compare the same steps in a fresh dialogue session.
+
+```text
+N uses Nestorius
+N read suffering flesh
+N ? God suffered
+push
+N + crucified(word,human)
+N ? God suffered
+N - God suffered
+N ? God suffered
+pop
+N ? God suffered
+```
+
+Why try this premise? Compare `Leo28`, Letter 28, V, opening paragraph.
+The [Latin excerpt](../../sources/catalog.json) `leo-cross` reads
+“Et rursum Filius Dei crucifixus dicitur ac sepultus”.
+The [local reading](../../sources/04-ephesus/README.md#god-suffered)
+takes the attribution and the surrounding contrast to license crucifixion
+in the human respect. Treating it as a report alone would leave human
+suffering OPEN in that fragment. The [mapping](../../sources/04-ephesus/case.json)
+gives `Nestorius` no such grant at “Reply on impassibility and the Marian title”.
+The trial attributes nothing to the reply and imports no excerpt from Leo.
+The [edition](https://la.wikisource.org/wiki/Epistola_ad_Flavianum) was
+not consulted.
+
+Each panel starts with its own document, even if both select the same key.
+Changing the question retains signed choices. Switching documents clears
+that panel's trial. Reloading starts fresh. Grants are additive and repeated
+selections count once. A matching direct grant keeps its locator. A trial
+grant can replace a derived step without changing the verdict. The list
+counts changed verdicts once per typed formula, across all readings.
+Ambiguous and ill-typed prompts have no verdict and cannot be added.
+
+The menu offers both signs of each distinct valid atlas formula. There is
+no free text, removal of published premises or pooling across panels.
+The browser starts from the direct grants and selected assumptions, then
+applies the finite rules in interpreter order until no sign is added.
+It retains one proof per sign. Hypothetical leaves have no catalog links.
+Coverage fractions and filters apply only to the published proofs.
+Trials stay in memory and produce no transcript or Agda certificates.
 
 ## Follow a grant to the catalog
 
@@ -117,7 +170,7 @@ image for a person. The online editions were not consulted for this page.
 
 The [generator](../../casaubon/atlas.py) discovers documents through the
 registry. It uses the [interpreter](../../casaubon/dialogue.py) to elaborate
-readings and compute each document's closure separately, without personal
+readings and compute each published closure separately, without personal
 commitments or pooling. The shared selector keeps the question fixed
 across documents. It includes the unsigned atoms of grants and rules,
 all person and nature combinations for suffering and selected case 08

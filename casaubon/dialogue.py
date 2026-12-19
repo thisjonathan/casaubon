@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterable, Iterator, Mapping
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
 import sys
+from types import MappingProxyType
 
+from . import certify
 from .registry import CASES, SOURCES
 from .terms import TERM_SORT, SortError, _display, parse_claim, require_canonical
 from .corpus import SORTS, PREDS, DOCS, RULES, SEVEN
@@ -162,6 +165,35 @@ class Speaker:
     claims: dict[str, str] = field(default_factory=dict)
 
 
+@dataclass(frozen=True, slots=True)
+class SpeakerSnapshot:
+    """Supplementary documents, current readings and signed local origins."""
+    books: tuple[str, ...]
+    lexicon: Mapping[str, str]
+    claims: Mapping[str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class SessionSnapshot:
+    """Shared documents and declared speakers in the active scope."""
+    label: str
+    line: int
+    depth: int
+    books: tuple[str, ...]
+    voices: Mapping[str, SpeakerSnapshot]
+
+
+def _context(books, voices, people):
+    docs, local = dict.fromkeys(books), {}
+    for name in people:
+        speaker = voices.get(name)
+        if speaker is not None:
+            docs.update(dict.fromkeys(speaker.books))
+            for p, who in speaker.claims.items():
+                local.setdefault(p, who)
+    return tuple(docs), local
+
+
 @dataclass
 class Session:
     books: tuple[str, ...] = ()
@@ -171,16 +203,22 @@ class Session:
     line: int = 0
     label: str = "session"
 
+    def snapshot(self) -> SessionSnapshot:
+        """Capture the current scope without taking a turn or recording a judgment."""
+        voices = {
+            name: SpeakerSnapshot(tuple(voice.books),
+                                  MappingProxyType(voice.lexicon.copy()),
+                                  MappingProxyType(voice.claims.copy()))
+            for name, voice in self.voices.items()
+        }
+        return SessionSnapshot(self.label, self.line, len(self.stack),
+                               tuple(self.books), MappingProxyType(voices))
+
     def context(self, people):
-        docs, local = dict.fromkeys(self.books), {}
-        for name in people:
-            speaker = self.voices.get(name, Speaker())
-            docs.update(dict.fromkeys(speaker.books))
-            for p, who in speaker.claims.items():
-                local.setdefault(p, who)
-        return tuple(docs), local
+        return _context(self.books, self.voices, people)
 
     def judge(self, people, p, *, detail=True):
+        people = tuple(people)
         docs, local = self.context(people)
         known = close(docs, local)
         verdict = status(known, p)
@@ -275,19 +313,123 @@ class Session:
         return report
 
 
-def run(lines, label="session", quiet=False):
-    session = Session(label=label)
+def _turns(session, lines):
     for s in lines:
         try:
             reply = session.turn(s)
         except ValueError as e:
-            raise ValueError(f"{label}:{session.line} {e}") from e
-        if reply and not quiet:
+            raise ValueError(f"{session.label}:{session.line} {e}") from e
+        if reply:
+            yield s, reply
+    if session.stack:
+        raise ValueError(f"{session.label} has unclosed suppositions")
+
+
+_Sample = tuple[tuple[str, ...], tuple[str, ...], str, str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class HistoryMove:
+    """One accepted command with its original judgments and resulting scope."""
+    text: str
+    op: str
+    actors: tuple[str, ...]
+    reply: tuple[str, ...]
+    samples: tuple[_Sample, ...]
+    after: SessionSnapshot
+
+    @property
+    def line(self) -> int:
+        return self.after.line
+
+    def post_context(
+        self, people: Iterable[str] | None = None
+    ) -> tuple[tuple[str, ...], Mapping[str, str]]:
+        """Return ordered documents and read-only local origins after this move.
+
+        Defaults to the move's actors (shared documents only on use, push
+        and pop). Undeclared names contribute nothing. The first speaker
+        granting each signed literal supplies its latest local origin, even
+        when a document supplies the displayed proof. This inspects only
+        the active scope and records no judgment.
+
+        >>> from casaubon.dialogue import iter_history
+        >>> use, add = iter_history(["use 2014", "A + count(personalwills,one)"])
+        >>> books, local = add.post_context()
+        >>> books, local["count(personalwills,one)"]
+        (('2014',), 'A, turn 2')
+        """
+        if people is None:
+            people = self.actors
+        elif isinstance(people, str):
+            raise TypeError("Pass a sequence of speaker names, e.g. ('Alice',).")
+        docs, local = _context(self.after.books, self.after.voices, people)
+        return docs, MappingProxyType(local)
+
+    def post_status(self, claim: str, people: Iterable[str] | None = None) -> str:
+        """Check a canonical signed literal after this move, defaulting to its actors."""
+        return status(close(*self.post_context(people)), claim)
+
+
+def iter_history(lines: Iterable[str], label: str = "session") -> Iterator[HistoryMove]:
+    """Replay physical lines lazily from an empty session, skipping silent turns."""
+    session = Session(label=label)
+    for text, reply in _turns(session, lines):
+        # Only inspect the operator after turn has accepted the command.
+        command = text.partition("#")[0].strip()
+        if command in ("push", "pop") or command.startswith("use "):
+            actors, op = (), command.split(None, 1)[0]
+        else:
+            name, op, _ = command.split(None, 2)
+            actors = tuple(name.split("&"))
+        samples = tuple(session.samples)
+        session.samples.clear()
+        yield HistoryMove(text, op, actors, tuple(reply), samples, session.snapshot())
+
+
+@dataclass(frozen=True, slots=True)
+class JudgmentTrace:
+    """One original sample, its complete dialogue move and its backward answer."""
+    move: HistoryMove
+    sample: _Sample
+    answer: certify.AnswerTrace
+
+
+def trace_judgments(lines: Iterable[str], label: str = "session") -> tuple[JudgmentTrace, ...]:
+    """Replay a finite transcript from empty and pair judgments in sample order.
+
+    The displayed witness in move.reply can differ from the certificate
+    witness in answer. Here the hypothetical pool lists Quicumque first,
+    while backward search finds John1526 first in the document registry.
+
+    >>> from casaubon.dialogue import trace_judgments
+    >>> rows = trace_judgments(["Q uses Quicumque", "A uses John1526",
+    ...                         "Q&A ? proceeds(spirit,father)"], "trial")
+    >>> row, = rows
+    >>> row.move.line, row.move.reply[1]
+    (3, '  proceeds(spirit,father)  ←  Quicumque · Latin version, Spiritus Sanctus a Patre et Filio')
+    >>> next(s.constructor for s in row.answer.lemmas if s.name == row.answer.left)
+    'from-John1526-1'
+
+    This buffers judgments and generates certificates in memory without
+    running Agda. Equal grants share a scope within this call. Moves with
+    no samples contribute no rows. A commitment and its clashes share the
+    full move reply but each retains its own grants at judgment time.
+    """
+    records = [(move, sample) for move in iter_history(lines, label)
+               for sample in move.samples]
+    _, answers = certify.session_trace(sample for _, sample in records)
+    return tuple(JudgmentTrace(move, sample, answer)
+                 for (move, sample), answer in zip(records, answers, strict=True))
+
+
+def run(lines, label="session", quiet=False):
+    session = Session(label=label)
+    for s, reply in _turns(session, lines):
+        if not quiet:
             print(f"\n{session.line:>3}  {s.strip()}")
             for t in reply:
                 print("     " + t)
-    if session.stack:
-        raise ValueError(f"{label} has unclosed suppositions")
     return session
 
 
@@ -304,10 +446,9 @@ def replay(path, quiet=False):
 
 
 def emit(samples, path):
-    from .certify import sessions
     if path.suffix != ".agda" or not re.fullmatch("[A-Z][A-Za-z0-9]*", path.stem):
         raise ValueError("Choose a fresh module name, e.g. Trial.agda")
-    result = sessions(samples, module=path.stem)
+    result = certify.sessions(samples, module=path.stem)
     with path.open("x", encoding="utf-8") as f:
         f.write(result)
     print(f"Wrote {len(samples)} query certificates to {path}.")

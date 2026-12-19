@@ -7,7 +7,7 @@ empty tables have unknown arity. Homomorphisms preserve names and facts.
 """
 
 from dataclasses import dataclass, field
-from itertools import permutations, product as pairs
+from itertools import combinations, permutations, product as pairs
 
 
 @dataclass
@@ -47,13 +47,17 @@ class Model:
                     raise ValueError(f"unknown vertex in {key}")
 
 
-def product(left: Model, right: Model) -> Model:
-    """Pair vertices, constants and corresponding positions of each fact."""
+def _check_signature(left, right):
     if left.names.keys() != right.names.keys() or left.relations.keys() != right.relations.keys():
         raise ValueError("different signatures")
     for key, arity in left.arities.items():
         if key in right.arities and right.arities[key] != arity:
             raise ValueError(f"different arities for {key}")
+
+
+def product(left: Model, right: Model) -> Model:
+    """Pair vertices, constants and corresponding positions of each fact."""
+    _check_signature(left, right)
     names = {k: (x, right.names[k]) for k, x in left.names.items()}
     tables = {}
     for k, rows in left.relations.items():
@@ -68,13 +72,218 @@ def _same_vertex(x, y):
     return x is y or x == y
 
 
-def proper_retraction(model: Model) -> dict | None:
-    """Search for a nonidentity idempotent endomorphism, fixing every name."""
+@dataclass(frozen=True)
+class Distinction:
+    """Search outcome. Integer terms index the witness, strings denote names."""
+    status: str
+    steps: int
+    side: str | None = None
+    atoms: tuple[tuple[str | None, tuple[int | str, ...]], ...] = ()
+    variable_sorts: tuple[str, ...] = ()
+    witness: tuple = ()
+    failed_maps: int = 0
+
+
+def _domains(models, sorts):
+    """Check the common argument sorts and index each carrier in vertex order."""
+    if sorts is None:
+        sorts = tuple(dict.fromkeys(m.vertices, "vertex") for m in models)
+    if not isinstance(sorts, (tuple, list)) or len(sorts) != 2:
+        raise ValueError("expected two vertex sort dictionaries")
+    ports = {}
+    domains = []
+    for model, kinds in zip(models, sorts):
+        if (not isinstance(kinds, dict) or kinds.keys() != set(model.vertices)
+                or any(not isinstance(s, str) or not s.strip() for s in kinds.values())):
+            raise ValueError("expected one nonblank sort per vertex")
+        domain = {}
+        for x in model.vertices:
+            domain.setdefault(kinds[x], []).append(x)
+        domains.append({kind: tuple(values) for kind, values in domain.items()})
+        for key, rows in model.relations.items():
+            for row in rows:
+                signature = tuple(kinds[x] for x in row)
+                if ports.setdefault(key, signature) != signature:
+                    raise ValueError(f"inconsistent argument sorts for {key}")
+    for name, x in models[0].names.items():
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("expected nonblank constant names")
+        if sorts[0][x] != sorts[1][models[1].names[name]]:
+            raise ValueError(f"different sorts for {name}")
+    return sorts, domains
+
+
+def _facts(model):
+    order = {v: i for i, v in enumerate(model.vertices)}
+    return [(key, row) for key in sorted(model.relations)
+            for row in sorted(model.relations[key], key=lambda r: tuple(order[x] for x in r))]
+
+
+def _patterns(models, domains, max_atoms, max_variables):
+    # An isolated variable can separate only on a missing sort.
+    if max_variables:
+        for i, domain in enumerate(domains):
+            for kind, values in domain.items():
+                if kind not in domains[1 - i]:
+                    yield i, (), (values[0],)
+    if not max_atoms:
+        return
+
+    # Test aliases before replacing each named vertex by its first name.
+    constants = [{}, {}]
+    for i, model in enumerate(models):
+        for name in sorted(model.names):
+            first = constants[i].setdefault(model.names[name], name)
+            if first != name:
+                yield i, ((None, (first, name)),), ()
+
+    facts = [_facts(m) for m in models]
+    for size in range(1, min(max_atoms, max(map(len, facts))) + 1):
+        for i, rows in enumerate(facts):
+            for subset in combinations(rows, size):
+                # Take the image of a satisfying assignment. Shared vertices
+                # get one term even across different facts.
+                variables = {}
+                atoms = []
+                for key, row in subset:
+                    terms = tuple(constants[i][x] if x in constants[i]
+                                  else variables.setdefault(x, len(variables)) for x in row)
+                    atoms.append((key, terms))
+                yield i, tuple(atoms), tuple(variables)
+
+
+def _matches(target, atoms, values):
+    for key, terms in atoms:
+        if key is None:
+            if not _same_vertex(target.names[terms[0]], target.names[terms[1]]):
+                return False
+            continue
+        row = tuple(target.names[t] if isinstance(t, str) else values[t] for t in terms)
+        if row not in target.relations[key]:
+            return False
+    return True
+
+
+def distinguish(left: Model, right: Model, *, sorts=None, max_atoms=3,
+                max_variables=3, limit=100_000) -> Distinction:
+    """Find a minimum-atom existential conjunction true on exactly one side.
+
+    Supply sorts as a pair of vertex-to-sort dictionaries. Charge one step per
+    candidate and per target assignment. See docs/explore for the fragment.
+    """
+    for bound in (max_atoms, max_variables, limit):
+        if type(bound) is not int or bound < 0:
+            raise ValueError("expected nonnegative integer bounds")
+    _check_signature(left, right)
+    models = left, right
+    sorts, domains = _domains(models, sorts)
+    steps = 0
+    for i, atoms, witness in _patterns(models, domains, max_atoms, max_variables):
+        if steps == limit:
+            return Distinction("truncated", steps)
+        steps += 1
+        if len(witness) > max_variables:
+            continue
+        kinds = tuple(sorts[i][x] for x in witness)
+        failed = 0
+        for values in pairs(*(domains[1 - i].get(s, ()) for s in kinds)):
+            if steps == limit:
+                return Distinction("truncated", steps)
+            steps += 1
+            if _matches(models[1 - i], atoms, values):
+                break
+            failed += 1
+        else:
+            return Distinction("found", steps, ("left", "right")[i], atoms,
+                               kinds, witness, failed)
+    return Distinction("exhausted", steps)
+
+
+@dataclass(frozen=True)
+class Homomorphisms:
+    """Accepted total maps, assignments tested and whether candidates remain."""
+    maps: tuple[dict, ...]
+    steps: int
+    truncated: bool
+
+
+def enumerate_homomorphisms(source: Model, target: Model, *, sorts=None,
+                            limit=100_000) -> Homomorphisms:
+    """List total maps preserving sorts, names and positive facts.
+
+    >>> from casaubon.explore import Model, enumerate_homomorphisms
+    >>> m = Model((0, 1, 3), {"E": set()}, {"a": 0, "b": 0}, {"E": 2})
+    >>> kinds = {0: "A", 1: "A", 3: "B"}
+    >>> result = enumerate_homomorphisms(m, m, sorts=(kinds, kinds), limit=4)
+    >>> [tuple(f.values()) for f in result.maps]
+    [(0, 0, 3), (0, 1, 3)]
+    >>> result.steps, result.truncated
+    (4, False)
+
+    Sorts and signatures follow distinguish (one sort by default). Each
+    dictionary follows source vertex order. Images range over matching
+    target vertices in their given order, with repetition, last position
+    varying fastest. Each complete sorted assignment costs one step, even
+    if a name or fact fails. The empty source has one assignment.
+
+    limit must be a nonnegative integer excluding bool. Truncation means
+    untested assignments remain. Use tiny models. Search can be exponential,
+    validation and per-map checks are outside the step count, and all
+    accepted maps within the budget are stored in memory.
+    """
+    if type(limit) is not int or limit < 0:
+        raise ValueError("expected a nonnegative integer limit")
+    _check_signature(source, target)
+    sorts, domains = _domains((source, target), sorts)
+    choices = [domains[1].get(sorts[0][x], ()) for x in source.vertices]
+    maps = []
+    steps = 0
+    for images in pairs(*choices):
+        if steps == limit:
+            return Homomorphisms(tuple(maps), steps, True)
+        steps += 1
+        mapping = dict(zip(source.vertices, images, strict=True))
+        if any(not _same_vertex(mapping[x], target.names[name])
+               for name, x in source.names.items()):
+            continue
+        if all(tuple(mapping[x] for x in row) in target.relations[key]
+               for key, rows in source.relations.items() for row in rows):
+            maps.append(mapping)
+    return Homomorphisms(tuple(maps), steps, False)
+
+
+@dataclass(frozen=True)
+class CoreSearch:
+    """A completed (core, projection) or no result if the search was cut short."""
+    result: tuple[Model, dict] | None
+    steps: int
+    pruned: int
+    retractions: int
+
+    @property
+    def truncated(self) -> bool:
+        return self.result is None
+
+
+@dataclass
+class _Budget:
+    limit: int | None
+    steps: int = 0
+    pruned: int = 0
+    truncated: bool = False
+
+
+def _proper_retraction(model, budget):
     def search(f):
+        if budget.steps == budget.limit:
+            budget.truncated = True
+            return None
+        budget.steps += 1
         # Prune as soon as a fully assigned fact has an impossible image.
         for rows in model.relations.values():
             for row in rows:
                 if all(x in f for x in row) and tuple(f[x] for x in row) not in rows:
+                    budget.pruned += 1
                     return None
         if len(f) == len(model.vertices):
             return f if any(not _same_vertex(x, y) for x, y in f.items()) else None
@@ -84,11 +293,39 @@ def proper_retraction(model: Model) -> dict | None:
                 continue
             # Idempotence requires every image vertex to be fixed.
             answer = search(f | {x: y, y: y})
-            if answer is not None:
+            if answer is not None or budget.truncated:
                 return answer
         return None
 
     return search({x: x for x in model.names.values()})
+
+
+def proper_retraction(model: Model) -> dict | None:
+    """Search for a nonidentity idempotent endomorphism, fixing every name."""
+    return _proper_retraction(model, _Budget(None))
+
+
+def search_core(model: Model, *, limit: int | None = None) -> CoreSearch:
+    """Count search nodes across all folds, including the final minimality check.
+
+    Each visit to a partial or total map costs one step, including each
+    root. Count a visit as pruned if it loses a fact. A nonnegative integer
+    limit stops before the next unpaid visit. None allows exhaustive search.
+    """
+    if limit is not None and (type(limit) is not int or limit < 0):
+        raise ValueError("expected a nonnegative integer limit or None")
+    budget = _Budget(limit)
+    retractions = 0
+    projection = {v: v for v in model.vertices}
+    while (r := _proper_retraction(model, budget)) is not None:
+        retractions += 1
+        projection = {x: r[y] for x, y in projection.items()}
+        keep = tuple(x for x in model.vertices if _same_vertex(r[x], x))
+        tables = {k: {row for row in rows if all(x in keep for x in row)}
+                  for k, rows in model.relations.items()}
+        model = Model(keep, tables, model.names.copy(), arities=model.arities)
+    result = None if budget.truncated else (model, projection)
+    return CoreSearch(result, budget.steps, budget.pruned, retractions)
 
 
 def core(model: Model) -> tuple[Model, dict]:
@@ -99,14 +336,9 @@ def core(model: Model) -> tuple[Model, dict]:
     noninjective endomorphism has a proper retraction as a power.
     Exhaustive search is exponential and intended for small examples.
     """
-    projection = {v: v for v in model.vertices}
-    while (r := proper_retraction(model)) is not None:
-        projection = {x: r[y] for x, y in projection.items()}
-        keep = tuple(x for x in model.vertices if _same_vertex(r[x], x))
-        tables = {k: {row for row in rows if all(x in keep for x in row)}
-                  for k, rows in model.relations.items()}
-        model = Model(keep, tables, model.names.copy(), arities=model.arities)
-    return model, projection
+    result = search_core(model).result
+    assert result is not None
+    return result
 
 
 def closure(edges: set[tuple]) -> set[tuple]:
@@ -126,7 +358,8 @@ INWARD = {("a", "c"), ("b", "c")}
 def graph(edges, *, named=False, apart=False, reach=False):
     """Choose the comparison language on one three-vertex graph."""
     vertices = ("a", "b", "c")
-    tables = {"E": closure(edges) if reach else set(edges)}
+    edges = set(edges)
+    tables = {"E": closure(edges) if reach else edges}
     if apart:
         tables["Apart"] = {(x, y) for x in vertices for y in vertices if x != y}
     names = {x: x for x in vertices} if named else {}

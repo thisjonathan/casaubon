@@ -5,8 +5,8 @@ lists the fixed vertices, any names and all nine assignments from the
 original product. [The search](../../casaubon/explore.py) proposes a
 retraction. The [verifier](../../casaubon/witness.py) checks it independently.
 Use the two functions directly to check your own proposal without a search.
-Each returns `None` on success or raises `ValueError` identifying a failed
-obligation.
+Each returns `None` on success or raises `WitnessError`, a subclass of
+`ValueError`, for the first failed obligation.
 
 ```python
 from casaubon.explore import Model
@@ -19,9 +19,142 @@ verify_homomorphism(p, k, fold)
 verify_retraction(p, k, fold)
 ```
 
+## Check a JSON file
+
+Use `--check TITLE FILE` at most once per invocation. Repeating it, even
+with the same title and file, exits with status 2 before opening any input.
+Run the command separately for each proposal.
+
+Copy a title exactly as printed before the first ` |` in the default report.
+For `Immediate, named`, save this alternative projection as `fold.json`.
+
+```json
+[
+  [["a","a"],["a","a"]], [["a","b"],["a","b"]], [["a","c"],["c","c"]],
+  [["b","a"],["a","a"]], [["b","b"],["b","b"]], [["b","c"],["c","c"]],
+  [["c","a"],["a","a"]], [["c","b"],["b","b"]], [["c","c"],["c","c"]]
+]
+```
+
+```sh
+python3.12 -B -m casaubon.witness --check 'Immediate, named' fold.json
+```
+
+Expect `Immediate, named | retraction verified (minimality unchecked)`.
+The isolated cell (a,c) goes to (c,c) here. The default sends it to (a,a).
+Both preserve the four product arrows and fix all four retained cells.
+Change only the image of (c,b) to (a,a) to see the absent loop described
+below. Invalid input gives a diagnostic on stderr and exit status 2.
+
+Each row is `[source, image]`. Each vertex is an ordered pair of strings
+in fork then partner order. Supply all nine sources exactly once, including
+fixed and isolated vertices, in any row order. Repeated images are allowed.
+Use UTF-8 and at most 65,536 characters including whitespace. Longer inputs
+fail even if the first part contains a complete witness.
+
+```python
+from pathlib import Path
+from casaubon.witness import verify_json
+
+verify_json("Immediate, named", Path("fold.json").read_text(encoding="utf-8"))
+```
+
+`verify_json(title, text)` takes JSON text with the same character limit.
+It returns `None` on success. Catch `ValueError` for invalid titles or data.
+After checking row shapes and duplicate sources, it uses the existing
+`verify_retraction` checks, with structured `WitnessError` details.
+Only the 17 bundled comparisons are available. Search determines the
+retained model for the selected title. The file supplies only the map.
+For a different retained set or signature use the model API above.
+
+## Inspect the first failure
+
+Try changing one assignment in the [named fork and chain](../patterns/README.md#reproduce-the-fourth-witness).
+The changed map needs a loop in the target. Inspect the source edge and
+its required image directly, without parsing the message.
+
+```python
+from casaubon.explore import core, examples
+from casaubon.witness import WitnessError, verify_retraction
+
+_, board = list(examples())[1]
+kept, projection = core(board)
+verify_retraction(board, kept, projection)
+a = ("a", "a")
+try:
+    verify_retraction(board, kept, projection | {("c", "b"): a})
+except WitnessError as error:
+    assert (error.phase, error.code) == ("projection", "lost_tuple")
+    assert (error.symbol, error.row) == ("E", (a, ("c", "b")))
+    assert error.image == (a, a)
+    assert error.image not in kept.relations[error.symbol]
+```
+
+The failed tuple shows which assignments participate. There may be several
+ways to repair the map. The verifier checks one proposal and stops at the
+first failure.
+
+A single map has phase `homomorphism`. A retraction checks `projection`,
+then `inclusion` from retained to original, then `fixed_point` in retained
+vertex order (code `not_fixed`). Each map follows this order.
+
+1. Check the mapping type, signatures, known arities by relation name and
+   optional sort declarations (`mapping`, `signature`, `arity`, `sort_signature`).
+2. Read keys in mapping iteration order (`extra`, `invalid_key`). Use an
+   ordered mapping for reproducible selection among malformed keys.
+3. Visit source vertices in model order. At each vertex check for a
+   `missing` assignment, an image `outside` the target or a wrong `sort`.
+   An unhashable image such as `memoryview(bytearray())` gives `outside`
+   even if a later vertex lacks an assignment.
+4. Check names in lexical order (`moved_name`), then facts by relation
+   name and lexicographic tuples of source vertex indices (`lost_tuple`).
+   Legacy single-sort models with non-string names use name insertion order.
+
+Read `vertex` and `image` for an assignment, `symbol` for a name or
+relation, and `row` and `image` for a fact and its required target tuple.
+For `moved_name` and `not_fixed`, `expected` gives the required vertex.
+For `sort` and `arity`, `expected` and `actual` give the source and target
+labels or arities. Unused fields default to `None`. Branch on `code` since
+`None` can itself be a vertex.
+
+If formatting fails, the message gives the phase and code. The fields
+retain the original objects, even for a tuple containing an integer
+that exceeds Python's decimal conversion limit.
+
+## Check sorts explicitly
+
+Both checks accept the same pair of vertex dictionaries as
+[distinguish](../explore/README.md#specify-sorts). In this trial,
+vertex 2 occurs in no fact. Only its declared sort prevents the merge.
+
+```python
+from casaubon.explore import Model
+from casaubon.witness import WitnessError, verify_homomorphism
+
+m = Model((0, 1, 2), {"R": {(0, 1)}, "S": {(1, 0)}})
+kinds = {0: "person", 1: "text", 2: "person"}
+proposal = {0: 0, 1: 1, 2: 1}
+verify_homomorphism(m, m, proposal)
+try:
+    verify_homomorphism(m, m, proposal, sorts=(kinds, kinds))
+except WitnessError as error:
+    assert (error.code, error.vertex, error.image) == ("sort", 2, 1)
+    assert (error.expected, error.actual) == ("person", "text")
+```
+
+Supply a nonblank string for every vertex on each side. Names must be
+nonblank strings with matching sorts. Each relation position must have
+one sort across all observed rows. Empty tables supply no argument sorts.
+Invalid declarations give `sort_signature` before assignments are checked.
+Inclusion reverses the dictionaries. Omitting `sorts` keeps the single-sort
+check. Product and core search remain single-sort.
+
+Run `python3.12 -B -m unittest tests.test_witness_explain tests.test_witness`
+to check the examples and failure order.
+
 ## What passes
 
-Use valid single-sort [models](../patterns/README.md) and a Python mapping.
+Use valid finite [models](../patterns/README.md) and a Python mapping.
 The relation and constant keys must match across models. Known arities must
 agree, including explicit declarations on empty tables. An undeclared empty
 table leaves the arity unknown.

@@ -1,0 +1,148 @@
+"""Link bundled dialogue turns to their emitted Agda answers and source passages."""
+import argparse
+from collections import Counter, defaultdict
+import json
+
+from . import catalog, certify, dialogue
+from .registry import AGDA, CASES, DOCS, get_case
+from .replay_html import trace
+
+
+def _passage(key, literal):
+    doc = DOCS[key]
+    return dict(document=key, locator=doc.claims[literal], mapping=f"sources/{doc.case}/case.json")
+
+
+def _lemma(step, excerpts, documents):
+    row = dict(name=step.name, literal=step.literal, constructor=step.constructor)
+    if step.constructor is None:
+        row.update(kind="absent", excluded=list(step.excluded),
+                   blocked=[list(pair) for pair in step.blocked])
+    elif step.constructor == "given":
+        row.update(kind="personal", grant=step.grant)
+    elif step.grant:
+        # Use the emitted read grant. Several books can grant the same sign.
+        key = step.grant.removeprefix("read-")
+        row.update(kind="document", grant=step.grant, **_passage(key, step.literal),
+                   url=DOCS[key].url, excerpts=excerpts.get((key, step.literal), []))
+        row["unused_alternatives"] = [
+            _passage(other, step.literal) for other in documents
+            if other != key and step.literal in DOCS[other].claims
+        ]
+    else:
+        row.update(kind="derived", premises=list(step.premises))
+    return row
+
+
+def _turns():
+    for case in CASES.values():
+        label = case.name + "/dialogue.txt"
+        lines = case.path.read_text(encoding="utf-8").splitlines()
+        for step in trace(lines, label):
+            words = step.text.partition("#")[0].split()
+            if len(words) < 2 or words[1] not in ("?", "by", "+", "-", "~"):
+                continue
+            who, op = words[:2]
+            row = dict(case=case.name, line=step.line, text=step.text, op=op,
+                       readings={name: step.voices[name].lexicon for name in who.split("&")},
+                       depth=step.depth, answers=[],
+                       diagnostic=None if step.answers else step.reply[0])
+            yield row, step.answers
+
+
+def _totals(rows):
+    questions = [r for r in rows if r["op"] == "?"]
+    missing = Counter(r["diagnostic"].split()[0] for r in questions if not r["answers"])
+    answers = [a for r in rows for a in r["answers"]]
+    roots = Counter(s["kind"] for a in answers if a["kind"] == "question"
+                    for s in a["lemmas"] if s["name"] in (a["left"], a["right"]))
+    return dict(questions=len(questions), answered=len(questions) - missing.total(),
+                missing=dict(missing), answers=len(answers), question_roots=dict(roots),
+                kinds=dict(Counter(a["kind"] for a in answers)),
+                scopes=len({a["scope"] for a in answers}))
+
+
+def build(case=None):
+    """Return JSON-ready rows. Select a case only after global answer numbering."""
+    selected = get_case(case).name if case is not None else None
+    dialogue.validate()
+    excerpts = defaultdict(list)
+    for passage in catalog.load():
+        for literal in passage.grants:
+            excerpts[passage.document, literal].append(passage.id)
+
+    turns = list(_turns())
+    samples = (record.sample for _, records in turns for record in records)
+    source, answers = certify.session_trace(samples)
+    for filename, generated in (("Councils.agda", certify.kernel()), ("Sessions.agda", source)):
+        if (AGDA / filename).read_bytes() != generated.encode("utf-8"):
+            raise ValueError(f"{filename} differs from bundled replay. Run python3 -m casaubon check.")
+    locations = {line.split()[0]: i for i, line in enumerate(source.splitlines(), 1)
+                 if line.startswith("  answer-") and " : Status " in line}
+
+    rows = []
+    emitted = iter(answers)
+    for row, records in turns:
+        for index in range(len(records)):
+            a = next(emitted)
+            kind = {"?": "question", "by": "rule"}.get(row["op"], "clash" if index else "before")
+            row["answers"].append(dict(
+                kind=kind, scope=a.scope, name=a.name, agda_line=locations[a.name],
+                query=a.query, verdict=a.verdict, note=a.note,
+                documents=list(a.documents), assumptions=list(a.assumptions),
+                left=a.left, right=a.right,
+                lemmas=[_lemma(s, excerpts, a.documents) for s in a.lemmas]))
+        if selected is None or row["case"] == selected:
+            rows.append(row)
+    return dict(totals=_totals(rows), rows=rows)
+
+
+def _text(report):
+    t = report["totals"]
+    yield f"{t['answered']}/{t['questions']} questions answered · {t['answers']} answers in {t['scopes']} scopes"
+    for key, label in (("missing", "Questions without answers"), ("kinds", "Answers by kind"),
+                       ("question_roots", "Question roots across both signs")):
+        if t[key]:
+            yield label + " · " + ", ".join(f"{n} {k}" for k, n in t[key].items())
+    yield "Trials and personal premises are hypothetical. OPEN applies only to this fragment."
+    for r in report["rows"]:
+        yield f"\nsources/{r['case']}/dialogue.txt:{r['line']}  {r['text']}"
+        for name, readings in r["readings"].items():
+            if readings:
+                yield f"  {name} reads " + ", ".join(f"{k}={v}" for k, v in readings.items())
+        if r["diagnostic"]:
+            yield f"  No answer · {r['diagnostic']}"
+        for a in r["answers"]:
+            yield (f"  {a['kind']} · {a['verdict'].upper()} {a['query']} · "
+                   f"agda/Sessions.agda:{a['agda_line']} {a['scope']}.{a['name']} "
+                   f"= {a['left']} , {a['right']}")
+            yield ("  Books " + (", ".join(a["documents"]) or "none") +
+                   " · Personal " + (", ".join(a["assumptions"]) or "none"))
+            for s in a["lemmas"]:
+                if s["kind"] == "absent":
+                    continue
+                args = s["premises"] if s["kind"] == "derived" else [s["grant"]]
+                yield (f"    {s['name']} {s['literal']} · {s['kind']} · "
+                       + " ".join([s["constructor"], *args]))
+                if s["kind"] == "document":
+                    yield f"      {s['document']} · {s['locator']} · {s['mapping']}"
+                    if s["excerpts"]:
+                        yield "      Catalog · " + ", ".join(s["excerpts"])
+                    for alt in s["unused_alternatives"]:
+                        yield f"      Unused alternative · {alt['document']} · {alt['locator']} · {alt['mapping']}"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", help="select a case by number, folder or slug")
+    parser.add_argument("--json", action="store_true", help="include both full dependency traces")
+    args = parser.parse_args(argv)
+    try:
+        report = build(args.case)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else "\n".join(_text(report)))
+
+
+if __name__ == "__main__":
+    main()

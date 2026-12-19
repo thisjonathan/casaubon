@@ -91,6 +91,56 @@ def explore(query, docs=(), local=None, *, limit=DEFAULT_LIMIT):
                 graph=relevant, signs=signs)
 
 
+def _counts(graph, roots, cap=None):
+    counts = {}
+    for claim, steps in graph.items():
+        total = 0
+        for step in steps:
+            ways = 1
+            for premise in step.get("premises", ()):
+                ways *= counts[premise]
+                # Every enabled premise has at least one proof. Further
+                # factors and alternative steps cannot undo an overflow.
+                if cap is not None and ways > cap:
+                    break
+            total += ways
+            if cap is not None and total > cap:
+                total = cap + 1
+                break
+        counts[claim] = total
+    return {sign: counts.get(sign, 0) for sign in roots}
+
+
+def capped_proof_counts(query, docs=(), local=None, *, cap):
+    """Count trees without expanding any, reporting overflow per sign.
+
+    Inputs match explore(). A positive integer cap bounds each returned
+    count. Only a strict excess sets truncated, so an exact fit is visible.
+    """
+    if type(cap) is not int or cap < 1:
+        raise ValueError("The proof count cap must be a positive integer.")
+    query = typed(query)
+    totals = _counts(build_graph(docs, local), (query, flip(query)), cap)
+    return {sign: dict(count=min(n, cap), truncated=n > cap)
+            for sign, n in totals.items()}
+
+
+def proof_counts(report):
+    """Count all complete trees per signed root, including omitted trees.
+
+    Requires the finite acyclic graph from explore() in premises-first order.
+    Each grant contributes one tree. Alternative last steps add, and ordered
+    premise positions choose independently even when they share a subproof.
+    No trees are expanded. The display limit does not bound integer sizes.
+
+    >>> from casaubon.provenance import explore, proof_counts
+    >>> report = explore("count(naturalwills,two)", ("681", "2014"), limit=1)
+    >>> proof_counts(report)
+    {'count(naturalwills,two)': 2, '!count(naturalwills,two)': 0}
+    """
+    return _counts(report["graph"], report["signs"])
+
+
 def compare_proofs(report, sign, left, right):
     """Compare two distinct zero-based tree indices for one sign of explore()."""
     if sign not in report["signs"]:

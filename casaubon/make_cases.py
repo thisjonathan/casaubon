@@ -21,15 +21,23 @@ def _staging():
     failure = None
     try:
         yield directory
-    except OSError as error:
+    except (OSError, KeyboardInterrupt) as error:
         failure = error
         raise
     finally:
         try:
             shutil.rmtree(directory)
         except OSError as cleanup:
+            message = f"Staging cleanup failed at {directory}"
+            if isinstance(failure, KeyboardInterrupt):
+                # Keep the rollback diagnostic when cleanup also fails.
+                if failure.__cause__ is not None:
+                    cleanup.__cause__ = failure.__cause__
+                diagnostic = OSError(message)
+                diagnostic.__cause__ = cleanup
+                raise failure from diagnostic
             prefix = f"{failure}. " if failure is not None else ""
-            raise OSError(f"{prefix}Staging cleanup failed at {directory}: {cleanup}") from cleanup
+            raise OSError(f"{prefix}{message}: {cleanup}") from cleanup
 
 
 def _prepare(path, data, mode):
@@ -60,23 +68,42 @@ def _publish(files, modes):
         if len(changes) == 2 and original is not None:
             _prepare(backup, original, modes[first])
 
-        for path in changes:
-            try:
+        def restore_first():
+            if original is None:
+                first.unlink()
+            else:
+                os.replace(backup, first)
+
+        try:
+            for path in changes:
                 os.replace(stage / path.name, path)
-            except OSError as error:
-                message = f"Could not replace {path.name}: {error}"
-                if path != first:
-                    try:
-                        if original is None:
-                            first.unlink()
-                        else:
-                            os.replace(backup, first)
-                    except OSError as recovery:
-                        raise OSError(
-                            f"{message}. Could not restore {first.name}: {recovery}. "
-                            "The pair may be inconsistent"
-                        ) from recovery
-                raise OSError(message) from error
+        except KeyboardInterrupt as interrupt:
+            # A rename can succeed before Python observes its return. Only
+            # undo the first when its staged source is gone and the second remains.
+            if len(changes) == 2:
+                second = next(reversed(changes))
+                try:
+                    if not (stage / first.name).exists() and (stage / second.name).exists():
+                        restore_first()
+                except OSError as recovery:
+                    diagnostic = OSError(
+                        f"Could not restore {first.name} after interruption. "
+                        f"The {first.name} and {second.name} pair may be inconsistent"
+                    )
+                    diagnostic.__cause__ = recovery
+                    raise interrupt from diagnostic
+            raise
+        except OSError as error:
+            message = f"Could not replace {path.name}: {error}"
+            if path != first:
+                try:
+                    restore_first()
+                except OSError as recovery:
+                    raise OSError(
+                        f"{message}. Could not restore {first.name}: {recovery}. "
+                        "The pair may be inconsistent"
+                    ) from recovery
+            raise OSError(message) from error
 
 
 def main(argv=None):
@@ -101,7 +128,7 @@ def main(argv=None):
         modes[path] = stat.S_IMODE(mode)
     if args.check:
         for path, text in files.items():
-            if path.read_text(encoding="utf-8") != text:
+            if path.read_bytes() != text.encode("utf-8"):
                 raise SystemExit(f"{path.name} is stale. Run python3 -m casaubon generate")
     else:
         _publish(files, modes)

@@ -1,0 +1,120 @@
+"""Compare the offline snapshot with the checked-in sources."""
+
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
+import unittest
+
+from casaubon import catalog, coverage
+from casaubon.corpus import RULES
+from casaubon.registry import DOCS, ROOT
+from tests.test_sources import invoke
+
+
+class SnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue((ROOT / "casaubon/catalog_sqlite.py").is_file())
+        from casaubon import catalog_sqlite
+
+        for name in ("export", "readonly", "BILINGUAL", "MISSING"):
+            self.assertTrue(hasattr(catalog_sqlite, name), name)
+        self.sql = catalog_sqlite
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "Greek #1 ?mode=rwc %.sqlite"
+
+    def test_round_trip(self):
+        self.sql.export(self.path)
+        with self.sql.readonly(self.path) as db:
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+            links = {}
+            for pid, key, literal in db.execute(
+                "SELECT passage, document, literal FROM links ORDER BY passage, position"
+            ):
+                links.setdefault((pid, key), []).append(literal)
+            rows = db.execute("""
+                SELECT id, language, work, edition, url, locator, excerpt, gloss, reading, document
+                FROM passages ORDER BY position
+            """)
+            restored = tuple(catalog.Passage(*row, tuple(links.pop((row[0], row[-1]), ())))
+                             for row in rows)
+            self.assertEqual(restored, catalog.load())
+            self.assertEqual(links, {})
+            self.assertEqual(db.execute("""
+                SELECT document, title, url, case_folder FROM documents ORDER BY position
+            """).fetchall(), [(k, d.title, d.url, d.case) for k, d in DOCS.items()])
+            self.assertCountEqual(db.execute("SELECT document, locator FROM locators"),
+                                  [(k, loc) for k, d in DOCS.items() for loc in set(d.claims.values())])
+            self.assertEqual(db.execute("""
+                SELECT document, literal, locator FROM grants ORDER BY position
+            """).fetchall(), [(k, g, loc) for k, d in DOCS.items() for g, loc in d.claims.items()])
+            self.assertEqual(db.execute("""
+                SELECT rule, conclusion, reason FROM rules ORDER BY position
+            """).fetchall(), [(k, r.conclusion, r.reason) for k, r in RULES.items()])
+            self.assertEqual(db.execute("""
+                SELECT rule, p.position, literal FROM premises p JOIN rules r USING (rule)
+                ORDER BY r.position, p.position
+            """).fetchall(), [(k, i, g) for k, r in RULES.items()
+                              for i, g in enumerate(r.premises, 1)])
+
+    def test_documented_queries(self):
+        guide = ROOT / "docs/catalog-sqlite/README.md"
+        self.assertTrue(guide.is_file())
+        for example in ("BILINGUAL", "MISSING", "!created(word)", "crucified(word,human)"):
+            self.assertIn(example, guide.read_text(encoding="utf-8"))
+        invoke("-B", "-m", "casaubon.catalog_sqlite", str(self.path))
+        audit = coverage.audit(DOCS, catalog.load())
+        with self.sql.readonly(self.path) as db:
+            pairs = db.execute(self.sql.BILINGUAL, ("325", "!created(word)")).fetchall()
+            self.assertEqual(len(pairs), 1)
+            greek, latin, locator = pairs[0]
+            self.assertIn("οὐ ποιηθέντα", greek)
+            self.assertIn("non factum", latin)
+            self.assertEqual(locator, "Profession §1")
+            for grant in ("created(word)", "' OR 1=1 --"):
+                self.assertEqual(db.execute(self.sql.BILINGUAL, ("325", grant)).fetchall(), [])
+            for doc in audit["documents"]:
+                gaps = db.execute(self.sql.MISSING, (doc["key"],)).fetchall()
+                self.assertEqual(gaps, [(g["grant"], g["locator"]) for g in doc["grants"]
+                                        if not g["count"]])
+
+    def test_cross_document_and_inferred_links_fail(self):
+        self.sql.export(self.path)
+        with closing(sqlite3.connect(":memory:")) as db:
+            with self.sql.readonly(self.path) as snapshot:
+                snapshot.backup(db)
+            db.execute("PRAGMA foreign_keys = ON")
+            for key, literal in (("Cyril12", "suffered(word,human)"),
+                                 ("Leo28", "suffered(word,human)")):
+                with self.assertRaisesRegex(sqlite3.IntegrityError, "FOREIGN KEY"):
+                    db.execute("INSERT INTO links(passage, document, literal, position) "
+                               "VALUES ('leo-cross', ?, ?, 2)", (key, literal))
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "FOREIGN KEY"):
+                db.execute("DELETE FROM literals WHERE literal = 'god(word)'")
+
+    def test_exclusive_export_and_readonly(self):
+        with self.assertRaises(sqlite3.OperationalError):
+            with self.sql.readonly(self.path):
+                self.fail("opened missing file")
+        self.assertFalse(self.path.exists())
+        self.path.write_bytes(b"keep")
+        with self.assertRaises(FileExistsError):
+            self.sql.export(self.path)
+        self.assertEqual(self.path.read_bytes(), b"keep")
+        other = self.path.with_name("other")
+        alias = self.path.with_name("dangling")
+        alias.symlink_to(other)
+        with self.assertRaises(FileExistsError):
+            self.sql.export(alias)
+        self.assertFalse(other.exists())
+        self.sql.export(other)
+        before = other.read_bytes()
+        invoke("-B", "-m", "casaubon.catalog_sqlite", str(other), ok=False)
+        with self.sql.readonly(other) as db:
+            self.assertEqual(db.execute("PRAGMA foreign_keys").fetchone(), (1,))
+            self.assertEqual(db.execute("PRAGMA query_only").fetchone(), (1,))
+            with self.assertRaises(sqlite3.OperationalError):
+                db.execute("DELETE FROM grants")
+        self.assertEqual(other.read_bytes(), before)

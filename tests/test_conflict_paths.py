@@ -1,0 +1,113 @@
+"""Compare paired explanations with independently closed subcontexts."""
+from contextlib import redirect_stderr, redirect_stdout
+from inspect import signature
+from io import StringIO
+from itertools import combinations, product
+import json
+import unittest
+from unittest.mock import patch
+
+from casaubon import conflicts
+from casaubon.corpus import DOCS, RULES, Rule
+from casaubon.dialogue import close, flip
+
+
+class ConflictPathTests(unittest.TestCase):
+    def setUp(self):
+        self.assertIn("max_pairs", signature(conflicts.analyze).parameters)
+
+    def test_paired_grounds_against_closure(self):
+        trials = {"Deny": "!theotokos(mary)", "Birth": "born(word,mary,human)"}
+        options = dict(docs=["431", "325", "681"], assumptions=trials.items(),
+                       explain_pooling=True)
+        for query in ("theotokos(mary)", "!theotokos(mary)"):
+            for limit in (5, 26, 32):
+                default = conflicts.analyze(query, max_checks=limit, **options)
+                with patch.object(conflicts, "build_graph", wraps=conflicts.build_graph) as graph:
+                    report = conflicts.analyze(query, max_checks=limit, max_pairs=2, **options)
+                self.assertEqual(graph.call_count, limit)
+                self.assertEqual(report.pop("max_pairs"), 2)
+                for row in report["conflicts"]:
+                    members = row["members"]
+                    known = {}
+                    for size in range(len(members) + 1):
+                        for subset in combinations(members, size):
+                            known[subset] = close(
+                                [m[4:] for m in subset if m.startswith("doc:")],
+                                {trials[m[6:]]: m[6:] for m in subset if m.startswith("trial:")})
+
+                    def minima(sign):
+                        good = [s for s in known if sign in known[s]]
+                        return [s for s in good if not any(set(t) < set(s) for t in good)]
+
+                    pairs = row.pop("pairs")
+                    self.assertFalse(row.pop("pairs_truncated"))
+                    self.assertEqual([(tuple(p["query"]["members"]), tuple(p["opposite"]["members"]))
+                                      for p in pairs], list(product(minima(query), minima(flip(query)))))
+                    for pair in pairs:
+                        self.assertEqual(pair["shared_documents"], [])
+                        self.assertEqual(pair["shared_urls"], [])
+                        for side, sign in (("query", query), ("opposite", flip(query))):
+                            self.assertEqual(pair[side]["proof"]["claim"], sign)
+                self.assertEqual(report, default)
+
+    def test_distinguish_same_page_and_same_key(self):
+        # Synthetic acyclic rules exercise overlap absent from the historical grants.
+        docs = ["Cyril12", "431"]
+        cross = "crucified(word,human)"
+        suffering = "suffered(word,human)"
+        extra = {
+            "testA": Rule((cross,), "!union", "test only"),
+            "testB": Rule((cross, "sameperson(child,word)"), flip(suffering), "test only"),
+        }
+
+        def row(q, limit):
+            return conflicts.analyze(q, docs=docs, max_checks=4, max_pairs=limit)["conflicts"][0]
+
+        with patch.dict(RULES, extra):
+            separate, = row("union", 1)["pairs"]
+            self.assertEqual(separate["shared_urls"], [DOCS["431"].url])
+            self.assertEqual(separate["shared_documents"], [])
+            partial = row(suffering, 1)
+            full = row(suffering, 2)
+            self.assertTrue(partial["pairs_truncated"])
+            self.assertFalse(full["pairs_truncated"])
+            self.assertEqual(partial["pairs"], full["pairs"][:1])
+            first, second = full["pairs"]
+            self.assertEqual(first["shared_documents"], ["431"])
+            self.assertEqual(second["shared_documents"], ["Cyril12"])
+            self.assertEqual(first["shared_grants"], [first["query"]["proof"]["premises"][0]])
+            self.assertEqual(second["shared_grants"], [])
+            self.assertEqual(first["shared_urls"], [DOCS["431"].url])
+            self.assertEqual(first["query"]["proof"]["rule"], "passion")
+            self.assertEqual(second["query"]["proof"]["document"], "Cyril12")
+            self.assertEqual(first["opposite"]["members"], ["doc:431", "doc:Cyril12"])
+
+    def test_cli_and_invalid_limits(self):
+        args = ["--doc", "325", "--doc", "Arius", "--max-checks", "4", "--max-pairs", "1"]
+        query = "priorabsence(word)"
+        output = StringIO()
+        with redirect_stdout(output):
+            conflicts.main([query, *args, "--json"])
+        report = json.loads(output.getvalue())
+        self.assertEqual(report, conflicts.analyze(query, docs=["325", "Arius"],
+                                                   max_checks=4, max_pairs=1))
+        pair, = report["conflicts"][0]["pairs"]
+        self.assertEqual(pair["query"]["members"], ["doc:Arius"])
+        self.assertEqual(pair["opposite"]["members"], ["doc:325"])
+        for limit in (5, 6):
+            partial = conflicts.analyze(query, docs=["325", "Arius", "381"],
+                                        max_checks=limit, max_pairs=1)
+            self.assertTrue(partial["truncated"])
+            self.assertEqual(partial["conflicts"], [] if limit == 5 else report["conflicts"])
+        output = StringIO()
+        with redirect_stdout(output):
+            conflicts.main([query, *args])
+        self.assertIn("Shared URLs: none", output.getvalue())
+        self.assertIn("Shared documents: none", output.getvalue())
+        for bad in (0, -1, True, 1.5):
+            with self.assertRaises(ValueError):
+                conflicts.analyze(query, docs=["325"], max_checks=2, max_pairs=bad)
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as error:
+            conflicts.main(["--repairs", *args])
+        self.assertEqual(error.exception.code, 2)

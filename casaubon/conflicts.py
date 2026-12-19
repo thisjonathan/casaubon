@@ -1,11 +1,11 @@
 """Find inclusion-minimal pooled contexts proving both signs of a typed query."""
 import argparse
-from itertools import combinations
+from itertools import combinations, product
 import json
 import re
 import sys
 
-from .dialogue import flip, status, typed
+from .dialogue import clashes, close, flip, status, typed
 from .provenance import build_graph
 from .registry import DOCS
 
@@ -21,11 +21,9 @@ def _trace(graph, claim):
                 premises=[_trace(graph, p) for p in step["premises"]])
 
 
-def analyze(query, *, docs=(), assumptions=(), max_checks):
-    """One check per subset, including the empty set. Assumptions are (name, literal) pairs."""
+def _inputs(docs, assumptions, max_checks):
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
-    query = typed(query)
     books = sorted(set(docs))
     for code in books:
         if code not in DOCS:
@@ -35,16 +33,66 @@ def analyze(query, *, docs=(), assumptions=(), max_checks):
         if not re.fullmatch("[A-Za-z][A-Za-z0-9]*", name) or name in trials:
             raise ValueError(f"Invalid or repeated assumption name {name!r}.")
         trials[name] = typed(literal)
-    trials = dict(sorted(trials.items()))
+    return books, dict(sorted(trials.items()))
+
+
+def _document_leaves(tree):
+    if "document" in tree:
+        yield tree
+    for premise in tree.get("premises", ()):
+        yield from _document_leaves(premise)
+
+
+def _pair(left, right):
+    # A registry page can host several documents, each with several grants.
+    def links(ground):
+        return {(leaf["document"], leaf["claim"]): leaf
+                for leaf in _document_leaves(ground["proof"])}
+
+    a, b = links(left), links(right)
+    return dict(query=left, opposite=right,
+                shared_documents=sorted({d for d, _ in a} & {d for d, _ in b}),
+                shared_urls=sorted({p["url"] for p in a.values()} &
+                                   {p["url"] for p in b.values()}),
+                shared_grants=[a[key] for key in sorted(a.keys() & b.keys())])
+
+
+def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False,
+            max_pairs=None, full_without=False):
+    """One check per subset, including the empty set. Assumptions are (name, literal) pairs.
+
+    With explain_pooling, each conflict lists signed roots in requires_pooling
+    (query first) that no single member derives alone. A whole document or
+    one named hypothetical grant counts as a member, regardless of speaker.
+    This reuses singleton checks and covers only conflicts reached by max_checks.
+
+    A positive max_pairs adds up to that many pairs of inclusion-minimal
+    grounds per conflict, with one proof per ground and their shared links.
+
+    With full_without=True, full_without maps each member to the verdict
+    after removing it from the entire pool. Each row's without still removes
+    members from that conflict alone. The map is None until all 2**n subsets
+    of n distinct members have been checked. It costs no additional checks.
+    """
+    if max_pairs is not None and (type(max_pairs) is not int or max_pairs < 1):
+        raise ValueError("Give a positive integer for --max-pairs.")
+    query = typed(query)
+    roots = (query, flip(query))
+    books, trials = _inputs(docs, assumptions, max_checks)
     domain = ["doc:" + d for d in books] + ["trial:" + n for n in trials]
     if not domain:
         raise ValueError("Select at least one --doc or --assume.")
     conflicts = []
     report = dict(query=query, documents=books, assumptions=trials, max_checks=max_checks,
                   checked=0, truncated=False, full_status=None, conflicts=conflicts)
+    if full_without:
+        report["full_without"] = None
 
-    # Monotonicity makes one-element deletions sufficient. Keep only the
-    # preceding layer and the one being filled, even for a partial search.
+    # Monotonicity makes one-element deletions sufficient for each sign too.
+    if max_pairs is not None:
+        report["max_pairs"] = max_pairs
+        minima = {p: {} for p in roots}
+    singletons = {}
     previous = {}
     for size in range(len(domain) + 1):
         current = {}
@@ -65,17 +113,106 @@ def analyze(query, *, docs=(), assumptions=(), max_checks):
             members = frozenset(subset)
             verdict = status(graph, query)
             current[members] = verdict
+            if full_without and size == len(domain):
+                report["full_without"] = {m: previous[members - {m}] for m in domain}
+            if explain_pooling and size == 1:
+                singletons[subset[0]] = {p for p in roots if p in graph}
+            if max_pairs is not None:
+                for p, single in zip(roots, ("supported", "opposed")):
+                    if p in graph and all(previous[members - {m}] not in (single, "both")
+                                          for m in subset):
+                        minima[p][members] = dict(members=list(subset), proof=_trace(graph, p))
             if verdict != "both":
                 continue
             without = {m: previous[members - {m}] for m in subset}
             if "both" in without.values():
                 continue
-            proofs = [_trace(graph, p) for p in (query, flip(query))]
+            proofs = [_trace(graph, p) for p in roots]
             kind = "rule-mediated" if any("rule" in p for p in proofs) else "direct"
-            conflicts.append(dict(members=list(subset), kind=kind, proofs=proofs, without=without))
+            row = dict(members=list(subset), kind=kind, proofs=proofs, without=without)
+            if explain_pooling:
+                row["requires_pooling"] = [p for p in roots
+                                           if not any(p in singletons[m] for m in subset)]
+            if max_pairs is not None:
+                # Every such pair covers the conflict, or its union would
+                # be a smaller clash. No further graph checks are needed.
+                sides = [[g for s, g in minima[p].items() if s <= members] for p in roots]
+                row["pairs"] = [_pair(a, b) for _, (a, b) in
+                                zip(range(max_pairs), product(*sides))]
+                row["pairs_truncated"] = len(sides[0]) * len(sides[1]) > max_pairs
+            conflicts.append(row)
         previous = current
     report["full_status"] = previous[frozenset(domain)]
     return report
+
+
+def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
+    """Count nonempty drops after two fixed closures. Explanations cost one
+    extra closure per dropped key in each reported repair, outside max_checks.
+    """
+    if isinstance(docs, str) or isinstance(protected, str):
+        raise ValueError("Pass document keys as collections, not single strings.")
+    books, trials = _inputs(docs, assumptions, max_checks)
+    fixed = sorted(set(protected))
+    if not set(fixed).issubset(books):
+        raise ValueError("Every --protect key must also be selected with --doc.")
+    local = {literal: name for name, literal in trials.items()}
+    baseline = sorted(clashes(close(books, local)))
+    unavoidable = sorted(clashes(close(fixed, local)))
+    rows = []
+    report = dict(documents=books, protected=fixed, assumptions=trials,
+                  baseline=baseline, unavoidable=unavoidable, repairs=rows,
+                  checked=0, max_checks=max_checks, truncated=False)
+
+    def record(drop, keep):
+        row = dict(drop=list(drop), keep=keep)
+        if explain:
+            row["restored"] = {key: sorted(clashes(close(keep + [key], local)))
+                               for key in drop}
+        rows.append(row)
+
+    if not baseline:
+        record((), books)
+        return report
+    if unavoidable:
+        return report
+
+    eligible = sorted(set(books) - set(fixed))
+    # All strict subsets precede a candidate. Every successful nonminimal
+    # drop contains a minimal one already in rows, even at a cutoff.
+    for size in range(1, len(eligible) + 1):
+        for drop in combinations(eligible, size):
+            if report["checked"] == max_checks:
+                report["truncated"] = True
+                return report
+            report["checked"] += 1
+            removed = set(drop)
+            if any(removed.issuperset(row["drop"]) for row in rows):
+                continue
+            keep = [key for key in books if key not in removed]
+            if not clashes(close(keep, local)):
+                record(drop, keep)
+    return report
+
+
+def _display_repairs(report):
+    print("Protected:", ", ".join(report["protected"]) or "none")
+    print("Initial clashes:", ", ".join(report["baseline"]) or "none")
+    print(f"Checked {report['checked']} nonempty drop sets (limit {report['max_checks']}).")
+    if not report["baseline"]:
+        print("Already consistent. Keep all documents.")
+    elif report["unavoidable"]:
+        print("Unavoidable clashes:", ", ".join(report["unavoidable"]))
+    else:
+        for row in report["repairs"]:
+            print("Hypothetically drop", ", ".join(row["drop"]), "→ keep",
+                  ", ".join(row["keep"]) or "none")
+            for key, claims in row.get("restored", {}).items():
+                print(f"  Restore {key} alone → BOTH: {', '.join(claims)}")
+        if report["truncated"]:
+            print("TRUNCATED. Further inclusion-minimal repairs may exist.")
+        else:
+            print("COMPLETE. All inclusion-minimal repairs shown.")
 
 
 def _show(tree, indent="  "):
@@ -91,10 +228,14 @@ def _show(tree, indent="  "):
 
 
 def _display(report):
-    print("Query:", report["query"])
+    if "query" in report:
+        print("Query:", report["query"])
     print("Documents:", ", ".join(report["documents"]) or "none")
     for name, literal in report["assumptions"].items():
         print(f"Hypothetical assumption {name} = {literal}")
+    if "repairs" in report:
+        _display_repairs(report)
+        return
     print(f"Checked {report['checked']} subsets (limit {report['max_checks']}).")
     if report["truncated"]:
         print("INCOMPLETE. Additional minimal conflicts may exist.")
@@ -104,10 +245,30 @@ def _display(report):
             print("No conflict for this query in the selected domain.")
     for row in report["conflicts"]:
         print(f"BOTH ({row['kind']})", ", ".join(row["members"]))
+        if "requires_pooling" in row:
+            print("  Requires pooling:", ", ".join(row["requires_pooling"]) or "none")
         for tree in row["proofs"]:
             _show(tree)
+        for index, pair in enumerate(row.get("pairs", ()), 1):
+            print(f"  Minimal grounds {index}")
+            for side in ("query", "opposite"):
+                ground = pair[side]
+                print(f"    {side}:", ", ".join(ground["members"]) or "(empty)")
+                _show(ground["proof"], "      ")
+            print("    Shared documents:", ", ".join(pair["shared_documents"]) or "none")
+            print("    Shared URLs:", ", ".join(pair["shared_urls"]) or "none")
+            print("    Shared grants:", ", ".join(
+                f"{leaf['document']} {leaf['claim']}" for leaf in pair["shared_grants"]) or "none")
+        if row.get("pairs_truncated"):
+            print("  PAIRS TRUNCATED. Increase --max-pairs for more grounds.")
         for member, verdict in row["without"].items():
             print(f"  Without {member}: {verdict.upper()}")
+    if "full_without" in report:
+        if report["full_without"] is None:
+            print("Full-pool deletions unavailable (incomplete search).")
+        else:
+            for member, verdict in report["full_without"].items():
+                print(f"Full pool without {member}: {verdict.upper()}")
 
 
 def _assumption(text):
@@ -118,19 +279,60 @@ def _assumption(text):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="python3 -m casaubon.conflicts", description=__doc__,
-                                     allow_abbrev=False)
-    parser.add_argument("query", help="signed typed formula")
+    parser = argparse.ArgumentParser(
+        prog="python3 -m casaubon.conflicts", description=__doc__, allow_abbrev=False,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=r"""Example (only the positive title requires pooling):
+  python3.12 -B -m casaubon.conflicts 'theotokos(mary)' \
+    --assume 'Birth=born(word,mary,human)' --assume 'God=god(word)' \
+    --assume 'Deny=!theotokos(mary)' --max-checks 8 --explain-pooling
+
+Full-pool deletions require all 2^n subsets (three members, eight checks):
+  python3.12 -B -m casaubon.conflicts 'count(naturalwills,two)' \
+    --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' \
+    --max-checks 8 --full-without""")
+    parser.add_argument("query", nargs="?", help="signed typed formula (omit for --repairs)")
+    parser.add_argument("--repairs", action="store_true",
+                        help="drop documents to clear all clashes, keeping assumptions fixed")
+    parser.add_argument("--explain", action="store_true",
+                        help="with --repairs, show clashes on restoring each drop individually")
+    parser.add_argument("--explain-pooling", action="store_true",
+                        help="show signs no single document or hypothetical grant in each "
+                             "conflict derives alone, reusing checks within the subset limit")
+    parser.add_argument("--max-pairs", type=int, metavar="N",
+                        help="show up to N minimal ground pairs and shared links per conflict")
+    parser.add_argument("--full-without", action="store_true",
+                        help="show the query verdict after dropping each member separately "
+                             "from the full pool, reusing checks from a complete search")
+    parser.add_argument("--protect", action="append", default=[], metavar="KEY",
+                        help="keep a selected document in every repair (repeatable)")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
     parser.add_argument("--assume", type=_assumption, action="append", default=[],
                         metavar="NAME=FORMULA", help="hypothetical grant (repeatable)")
     parser.add_argument("--max-checks", type=int, required=True,
-                        help="positive subset limit, counting the empty set")
+                        help="positive subset limit, counting the empty set except in repair mode")
     parser.add_argument("--json", action="store_true", help="print structured proofs and verdicts")
     args = parser.parse_args(argv)
     try:
-        report = analyze(args.query, docs=args.doc, assumptions=args.assume,
-                         max_checks=args.max_checks)
+        if args.repairs:
+            if args.full_without:
+                parser.error("--full-without requires a query without --repairs.")
+            if args.max_pairs is not None:
+                parser.error("--max-pairs requires a query without --repairs.")
+            if args.explain_pooling:
+                parser.error("--explain-pooling requires a query without --repairs.")
+            if args.query is not None:
+                parser.error("--repairs checks all clashes. Omit the query.")
+            report = repairs(docs=args.doc, protected=args.protect, assumptions=args.assume,
+                             max_checks=args.max_checks, explain=args.explain)
+        else:
+            if args.explain:
+                parser.error("--explain requires --repairs.")
+            if args.query is None or args.protect:
+                parser.error("Give a query or use --repairs. --protect requires --repairs.")
+            report = analyze(args.query, docs=args.doc, assumptions=args.assume,
+                             max_checks=args.max_checks, explain_pooling=args.explain_pooling,
+                             max_pairs=args.max_pairs, full_without=args.full_without)
     except ValueError as error:
         parser.error(str(error))
     if args.json:

@@ -46,6 +46,100 @@ module Bits {X Y : Set} (E : Rel X) (F : Rel Y) (B : X → Set) (C : Y → Set)
               Incoming (product E F) (rect B C) (x , y)
   combineIn (at u (p , e) , at v (q , f)) = at (u , v) ((p , q) , (e , f))
 
+-- A projection remembers a partner, but the two partners may differ.
+module Boundary {X Y : Set} (D : X × Y → Set) where
+  L : X → Set
+  L u = Exists (λ v → D (u , v))
+
+  R : Y → Set
+  R v = Exists (λ u → D (u , v))
+
+  Rectangle : Set
+  Rectangle = ∀ {u v} → L u → R v → D (u , v)
+
+  projectOut : ∀ {E F x y} → Outgoing (product E F) D (x , y) →
+               Outgoing E L x × Outgoing F R y
+  projectOut (at (u , v) (d , e , f)) = at u (at v d , e) , at v (at u d , f)
+
+  projectIn : ∀ {E F x y} → Incoming (product E F) D (x , y) →
+              Incoming E L x × Incoming F R y
+  projectIn (at (u , v) (d , e , f)) = at u (at v d , e) , at v (at u d , f)
+
+  RebuildOut RebuildIn : Set₁
+  RebuildOut = (E : Rel X) (F : Rel Y) (x : X) (y : Y) →
+               Outgoing E L x × Outgoing F R y → Outgoing (product E F) D (x , y)
+  RebuildIn = (E : Rel X) (F : Rel Y) (x : X) (y : Y) →
+              Incoming E L x × Incoming F R y → Incoming (product E F) D (x , y)
+
+  rebuildOut : Rectangle → RebuildOut
+  rebuildOut join E F x y (at u (p , e) , at v (q , f)) = at (u , v) (join p q , e , f)
+
+  rebuildIn : Rectangle → RebuildIn
+  rebuildIn join E F x y (at u (p , e) , at v (q , f)) = at (u , v) (join p q , e , f)
+
+  -- Equality forces any reconstructed witness to be the queried pair.
+  outForcesRectangle : RebuildOut → Rectangle
+  outForcesRectangle h {u} {v} p q with h _≡_ _≡_ u v (at u (p , refl) , at v (q , refl))
+  ... | at _ (d , refl , refl) = d
+
+  inForcesRectangle : RebuildIn → Rectangle
+  inForcesRectangle h {u} {v} p q with h _≡_ _≡_ u v (at u (p , refl) , at v (q , refl))
+  ... | at _ (d , refl , refl) = d
+
+module Diagonal where
+  D : Three × Three → Set
+  D (u , v) = u ≡ v
+  open Boundary D
+
+  -- The same product edge (a,b) → (b,c) fails at opposite ends.
+  separateOut : Outgoing Chain L a × Outgoing Chain R b
+  separateOut = at b (at b refl , step₁) , at c (at c refl , step₂)
+
+  noOut : Outgoing (product Chain Chain) D (a , b) → ⊥
+  noOut (at _ (() , step₁ , step₂))
+
+  separateIn : Incoming Chain L b × Incoming Chain R c
+  separateIn = at a (at a refl , step₁) , at b (at b refl , step₂)
+
+  noIn : Incoming (product Chain Chain) D (b , c) → ⊥
+  noIn (at _ (() , step₁ , step₂))
+
+-- The missing pair is isolated for these particular product arrows.
+module WithoutAC where
+  D : Three × Three → Set
+  D z = z ≢ (a , c)
+  open Boundary D
+
+  fullLeft : ∀ u → L u
+  fullLeft u = at b (λ ())
+
+  fullRight : ∀ v → R v
+  fullRight v = at b (λ ())
+
+  notRectangle : Rectangle → ⊥
+  notRectangle join = join (fullLeft a) (fullRight c) refl
+
+  -- No arrow ends at a in the first coordinate or starts at c in the second.
+  target : ∀ {x u v} → Chain x u → D (u , v)
+  target () refl
+
+  source : ∀ {y u v} → Chain v y → D (u , v)
+  source () refl
+
+  chainOut : ∀ {x y} → Outgoing Chain L x × Outgoing Chain R y →
+             Outgoing (product Chain Chain) D (x , y)
+  chainOut (at u (_ , e) , at v (_ , f)) = at (u , v) (target e , e , f)
+
+  chainIn : ∀ {x y} → Incoming Chain L x × Incoming Chain R y →
+            Incoming (product Chain Chain) D (x , y)
+  chainIn (at u (_ , e) , at v (_ , f)) = at (u , v) (source f , e , f)
+
+  exampleOut : Outgoing (product Chain Chain) D (a , b)
+  exampleOut = chainOut (at b (fullLeft b , step₁) , at c (fullRight c , step₂))
+
+  exampleIn : Incoming (product Chain Chain) D (b , c)
+  exampleIn = chainIn (at a (fullLeft a , step₁) , at b (fullRight b , step₂))
+
 -- A four-element core need not be a fourfold. No choice of boundary
 -- can supply §7's created-and-creating role for these arrows.
 noMiddle : ∀ {i j k} → N.E i j → N.E j k → ⊥

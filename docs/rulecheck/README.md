@@ -55,3 +55,66 @@ stays the same in both cases. The source commands show the selected proofs.
   no grants, computes no verdict or minimal support, and emits no certificate.
   See [provenance](../provenance/README.md) for enabled proofs and
   [Agda coverage](../../agda/README.md#what-the-check-establishes) for emitted contexts.
+
+## Audit all rules without changing them
+
+Run this from the repository root. The first audit uses the shared rules.
+The second adds a hypothetical rule to a copy. It asks for both the inputs
+of `birth` and the birth that those inputs already establish.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.corpus import RULES, Rule
+from casaubon.rulecheck import diagnose_rules
+
+audit = diagnose_rules(RULES)
+print(audit.duplicate_bodies[("jointorigin(spirit,father,word)",)])
+assert not audit.redundant_premises and not audit.alternatives
+
+birth, title = RULES["birth"], RULES["title"]
+trial = RULES.copy()
+trial["trial"] = Rule((*birth.premises, *title.premises), title.conclusion,
+                      "Hypothetical extra requirements for the title.")
+report = diagnose_rules(trial)
+assert report.redundant_premises["trial", birth.conclusion] == ("birth",)
+assert report.alternatives["trial"] == ("title",)
+PY
+```
+
+Read the three dictionaries in `RuleAudit` independently.
+
+* `duplicate_bodies` maps a sorted tuple of exact premises to all labels
+  sharing it, in lexical order. Premise order and reasons do not affect
+  grouping. Compare conclusions to identify duplicate implications.
+  The 61 corpus rules have 26 shared bodies. For example, `jointfather`,
+  `jointnotsole` and `jointson` intentionally draw three different
+  conclusions from the same [case 13](../../sources/13-procession/README.md)
+  premise. Repeating a premise **inside** a rule still fails validation.
+* `redundant_premises[label, premise]` gives a derivation of that premise
+  assuming just the remaining premises. In the trial, `birth` restores
+  `born(word,mary,human)`. Merely obtaining the conclusion by some other
+  route would leave the missing premise unaccounted for.
+* `alternatives[label]` gives a derivation of the conclusion assuming
+  the entire original body. The trial therefore needs only `title`.
+  In contrast, neither `cross` nor `passion` follows from the other's
+  inputs alone. Use `dependencies` above to see both structural routes.
+
+For either derivation, omit the tested label and start with the specified
+hypothetical assumptions. Read the returned labels in order, checking **all**
+premises before adding each conclusion. A shared step occurs once. Every
+trial starts afresh. Two identical rules can each replace the other, so
+deleting all flagged rules together can lose conclusions.
+
+The audit validates the whole graph and uses no document grants. For
+[431](../../sources/04-ephesus/case.json) the local mapping of Cyril II,
+union and birth, deliberately leaves the title to inference. Granting it
+directly would bypass the two steps in that context without changing the
+audit. The audit changes no proof selection or generated contexts.
+
+Each rule and each premise occurrence costs at most one forward pass in
+validated prerequisite order and a backward pass to retain relevant steps.
+The first enabled label in lexical order wins at each derived literal.
+The finite graph bounds the search. There is no truncation of findings,
+but each success has just one witness, with no shortest-path guarantee.
+A missing key means that trial failed with those exact seeds and rules.
+It gives neither a signed denial nor an Agda impossibility proof.

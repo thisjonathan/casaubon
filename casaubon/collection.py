@@ -24,15 +24,72 @@ def _group(title, items, empty="None"):
     return f"<h3>{title}</h3>{body}"
 
 
-def _cards():
-    dialogue.validate()
+_TOURS = (
+    ("person", "Who suffered in the flesh?", "suffered(word,human)", (
+        ("nestorius-passion", "Does a denial about divinity settle what happened to the Word as human?"),
+        ("cyril-cross", "Read flesh as the human respect. Which two events does the mapping grant?"),
+        ("leo-cross", "Identify the Son with the Word. What follows from crucifixion alone?"),
+    )),
+    ("nature", "Does union count natures?", "count(natures,two)", (
+        ("vincent-union", "Look for union without confusion. Where would a number enter?"),
+        ("chalcedon-natures", "Separate the explicit count from the four qualifications of union."),
+    )),
+    ("procession", "Does the Spirit proceed from the Son?", "proceeds(spirit,word)", (
+        ("john-spirit", "Does naming the Father here exclude another relation?"),
+        ("quicumque-spirit", "Read Father and Son distributively. Does that count principles?"),
+        ("augustine-principle", "Would the count alone suffice without the reading of a joint origin?"),
+    )),
+)
+
+
+def _tours(passages, closures):
+    originals = {p.id: p for p in passages}
+    links, paths = [], []
+    for topic, title, claim, stops in _TOURS:
+        links.append(_link("tour", topic, topic.title()))
+        rows = []
+        for key, prompt in stops:
+            label = _link("stop", key, "#stop-" + key)
+            p = originals.get(key)
+            if p is None:
+                body = "Unavailable · transcription missing."
+            else:
+                body = (
+                    f'{_link("transcription", key, p.work)} · {escape(p.locator)}'
+                    f'<blockquote lang="{p.language}">{escape(p.excerpt)}</blockquote>')
+                if not p.document:
+                    body += "Unavailable · no document mapping."
+            if p and p.document:
+                known = closures[p.document]
+                answer = dialogue.status(known, claim).upper()
+                if claim in DOCS[p.document].claims:
+                    answer += " · direct"
+                elif claim in known:
+                    answer += " · inferred by " + known[claim].origin.partition(" · ")[0]
+                body += (
+                    f'<p>{escape(prompt)}</p>'
+                    f'{_link("document", p.document)} · Reader ? {_link("claim", claim)}'
+                    f' · <strong>{escape(answer)}</strong>')
+            rows.append(f'<li id="stop-{key}" tabindex="-1">{body}<small>{label}</small></li>')
+        paths.append(f'<h3 id="tour-{topic}" tabindex="-1">{topic.title()} · {escape(title)}</h3>'
+                     f'<ol>{"".join(rows)}</ol>')
+    return ('<aside id="tours" hidden aria-labelledby="tour-title">'
+            '<h2 id="tour-title" tabindex="-1">Reading tours</h2>'
+            f'<div>{" · ".join(links)}</div>'
+            '<p class="instructions">Open a work for the transcription, gloss and editorial reading. '
+            'Bookmark a stop with its # link. Print this view for all three outlines.</p>'
+            '<p>Each answer uses one document alone. OPEN applies only to that fragment. '
+            'Questions and prompts are editorial. These Python results add no Agda checks.</p>'
+            + "".join(paths) + "</aside>")
+
+
+def _cards(passages, closures):
     used_in = defaultdict(list)
     judgments = defaultdict(list)
     direct = defaultdict(list)
     inferred = defaultdict(list)
     excerpts = defaultdict(list)
     mapped = defaultdict(list)
-    passages = catalog.load()
     volumes = {key: library.read_book(key) for key in library.BOOKS}
     for p in passages:
         excerpts[p.document].append(_link("transcription", p.id))
@@ -81,7 +138,7 @@ def _cards():
         body += _group("Selected in", used_in[k])
         body += _group("Transcriptions", excerpts[k], "No transcription in this catalog.")
         grants, deductions = [], []
-        for claim, proof in dialogue.close([k]).items():
+        for claim, proof in closures[k].items():
             link = _link("claim", claim)
             if claim in doc.claims:
                 locator = escape(doc.claims[claim])
@@ -134,9 +191,12 @@ def _cards():
 
 def render():
     """Return the complete offline page as Unicode."""
+    dialogue.validate()
+    passages = catalog.load()
+    closures = {k: dialogue.close([k]) for k in DOCS}
     lists = defaultdict(list)
     cards = []
-    for kind, key, title, body in _cards():
+    for kind, key, title, body in _cards(passages, closures):
         lists[kind].append(f"<li>{_link(kind, key, title)}</li>")
         cards.append(f'<article id="{kind}-{escape(key)}" hidden>'
                      f'<h2 tabindex="-1">{escape(title)}</h2>{body}</article>')
@@ -146,8 +206,9 @@ def render():
         nav.append(f'<a href="#{kind}s">{title} ({len(items)})</a>')
         sections.append(f'<section id="{kind}s" hidden><h2 tabindex="-1">{title}</h2>'
                         f'<ul>{"".join(items)}</ul></section>')
+    nav.append('<a href="#tours">Reading tours</a>')
     return (_HEADER + "".join(nav) + _FILTER + "".join(sections) +
-            "".join(cards) + _FOOTER)
+            _tours(passages, closures) + "".join(cards) + _FOOTER)
 
 
 _HEADER = """<!doctype html>
@@ -175,7 +236,7 @@ button,nav a {cursor:pointer; font-weight:600}
 nav a[aria-current] {background:#174f46; color:white}
 a {color:#09574e; text-underline-offset:.18em}
 :focus-visible {outline:3px solid #be500c; outline-offset:3px}
-article,section {background:#fffefa; padding:clamp(1rem,3vw,2rem); border-top:4px solid #246659}
+article,section,aside {background:#fffefa; padding:clamp(1rem,3vw,2rem); border-top:4px solid #246659}
 ul {padding:0; list-style:none; margin:.3rem 0}
 li {padding:.55rem 0; border-bottom:1px solid #dedbd1}
 li[id] {scroll-margin-top:1rem}
@@ -185,6 +246,20 @@ blockquote {margin:1rem 0; color:#174f46; line-height:1.5}
 pre {white-space:pre-wrap; font-size:.92rem; background:#edf3ef; padding:.7rem}
 small,footer {color:#45545b; font-size:.92rem}
 footer {margin-top:1rem}
+aside h3 {font-size:1.2rem; scroll-margin-top:1rem}
+aside ol {padding-left:1.4rem}
+aside blockquote {font-size:1.2rem; margin:.5rem 0}
+aside small {display:block; margin-top:.4rem}
+@media print {
+  body:has(#tours:not([hidden])) :is(nav,footer),aside div,.instructions {display:none}
+  body:has(#tours:not([hidden])),aside {background:white; padding:0; font:10pt/1.3 serif}
+  aside li:target {background:white}
+  aside li {break-inside:avoid}
+  aside h3 {break-after:avoid}
+  aside blockquote {font-size:11pt}
+  aside p,aside blockquote {margin:.25rem 0}
+  aside a {color:black; text-decoration:none}
+}
 </style>
 <header>Casaubon</header>
 <h1>Historical collection</h1>
@@ -215,6 +290,7 @@ const get = id => document.getElementById(id);
 const lists = [...document.querySelectorAll("section")];
 const cards = new Map([...document.querySelectorAll("article")].map(a => [a.id, a]));
 const query = get("query");
+const tours = get("tours");
 const searches = new Map();
 let current;
 function fold(text) {
@@ -238,9 +314,10 @@ function show(initial) {
   if (current) current.hidden = true;
   const turn = get(id)?.matches("article li[id]") ? get(id) : null;
   const card = turn ? turn.closest("article") : cards.get(id);
-  const list = card ? card.id.split("-")[0] + "s" : id;
+  const stop = get(id)?.matches("#tours h3[id], #tours li[id]") ? get(id) : null;
+  const list = stop ? "tours" : card ? card.id.split("-")[0] + "s" : id;
   const section = lists.find(s => s.id === list);
-  current = card || section || get("missing");
+  current = card || section || (list === "tours" ? tours : get("missing"));
   current.hidden = false;
   for (const a of document.querySelectorAll("nav a")) {
     if (a.hash === "#" + list) a.setAttribute("aria-current", "true");
@@ -258,9 +335,10 @@ function show(initial) {
   }
   const heading = current.querySelector("h2") || current;
   document.title = heading.textContent + " · Casaubon";
-  if (turn) {
-    turn.focus({preventScroll:true});
-    turn.scrollIntoView();
+  const target = turn || stop;
+  if (target) {
+    target.focus({preventScroll:true});
+    target.scrollIntoView();
   } else if (!initial || location.hash) {
     (current === section ? query : heading).focus({preventScroll:true});
     window.scrollTo(0, 0);
@@ -272,7 +350,8 @@ for (const a of document.querySelectorAll("nav a")) {
   a.onclick = event => {
     if (a.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
       event.preventDefault();
-      query.focus();
+      if (current === tours) show(false);
+      else query.focus();
     }
   };
 }

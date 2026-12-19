@@ -40,6 +40,84 @@ and `"grants": {}`. The Python equivalent is
 `catalog.phrase_windows(catalog.load(), "Deus erat", with_mapping=True)`.
 Omit the option for the original windows alone.
 
+## Find a Greek iota subscript written out
+
+Uppercasing `τῷ` can turn its subscript into a separate iota in `ΤΩ͂Ι`.
+Default lookup ignores the subscript but keeps a written iota. Use
+`--expand-iota` to match either spelling.
+
+```sh
+python3.12 -B -m casaubon catalog --expand-iota --phrase 'ὉΜΟΟΎΣΙΟΝ ΤΩ͂Ι ΠΑΤΡῚ' --with-mapping --json
+python3.12 -B -m casaubon catalog --expand-iota --word 'ΤΩ͂Ι' --document 325
+python3.12 -B -m casaubon catalog --expand-iota 'γεννηθη ἤτοι ΚΤΙΣΘΗΙ'
+```
+
+The phrase returns only `nicaea-son[25:43]`, **ὁμοούσιον τῷ πατρὶ**.
+The two grants belong to the whole profession excerpt. The reading of
+“made” as creation links `!created(word)` to words before the match.
+The word search keeps `τῷ` at `[35:37]` under the usual key `τω`.
+
+For positional substrings, `--edition` and `--locator`, each subscript
+on either side can independently match a written iota or be omitted.
+The last example finds **γεννηθῇ ἤτοι κτισθῇ** in `arius-before` by
+expanding only the second subscript. Interior spaces and punctuation
+still matter. Whole words and phrase tokens instead try the default
+and fully expanded spellings per token. A plain `τω` does not match
+the whole word `τωι`. Distinct default word keys keep separate rows,
+even for one expanded query. Frequency grouping and original offsets
+stay unchanged. The Python equivalent is `caseless=True` on `search`,
+`concordance` or `phrase_windows`.
+
+## Narrow the passages
+
+Use the edition and passage locator to isolate the quotation under
+condemnation, then inspect its full catalog record by exact ID.
+
+```sh
+python3.12 -B -m casaubon catalog --phrase 'ουκ ην' --edition 'Urkunde 24' --locator 'anathemas' --linked --with-mapping
+python3.12 -B -m casaubon catalog --id nicaea-before
+python3.12 -B -m casaubon source 325 'priorabsence(word)'
+python3.12 -B -m casaubon catalog --unlinked --edition 'Nova Vulgata' --locator 'John 1:1,'
+```
+
+The first command leaves just `nicaea-before[16:22]`. The passage locator
+is “Closing anathemas, second reported proposition”. The grant locator
+“Closing anathemas §2” belongs to the registry. Only the former is searched
+by `--locator`. The last command finds `john-word-la`. The comma keeps
+“John 1:1,” distinct from “John 1:14,” in a substring search.
+
+All filters must hold on the same passage. They apply before substring,
+word, frequency or phrase results are produced, including before the phrase
+limit. Omit a filter to leave that field unrestricted.
+
+* `--edition` searches the edition label only, excluding the URL. It and
+  `--locator` trim surrounding spaces and ignore case and accents like the
+  positional query. Punctuation and interior spacing matter. Neither parses
+  references or follows links.
+* Choose at most one of `--linked` and `--unlinked`. A linked passage has
+  a document key, even if its list of direct grants is empty.
+* `--id` requires a complete, case-sensitive passage ID. For example,
+  `--id john-spirit --unlinked --json` succeeds with `[]` because
+  `john-spirit` has key `John1526`. An unknown ID such as `--id john`,
+  a blank field selector or conflicting link flags give an error on stderr
+  and a nonzero exit. A nonblank substring absent from the field simply
+  gives the usual empty result for that mode.
+
+```python
+from casaubon import catalog
+
+passages = catalog.load()
+selected = catalog.search(passages, edition="Urkunde 24", locator="anathemas",
+                          linked=True, passage_id="nicaea-before")
+print(catalog.phrase_windows(selected, "ουκ ην", with_mapping=True))
+print([p.id for p in catalog.search(passages, linked=False, locator="John 1:1,")])
+```
+
+Use `True`, `False` or `None` (either status) for `linked`. Invalid selectors
+raise `ValueError` during iteration. IDs are checked against the supplied
+finite iterable before other filters exclude passages. If you pass a subset,
+an ID outside it is unknown. Exhaust the iterator to detect an absent ID.
+
 ## Search in order
 
 ```sh
@@ -56,7 +134,7 @@ python3.12 -B -m casaubon catalog --frequencies --l la
   folding, including final sigma. In both query and excerpt a letter starts
   a token and letters or marks continue it. Punctuation and digits separate
   words. Phrase mode also treats the modifier letter apostrophe `ʼ` as a
-  separator. Elision stays as written. There is no expansion, stemming or
+  separator. Elision stays as written. There is no stemming or
   sentence boundary check. The comma in `nicaea-latin[10:23]` (`factum, unius`)
   consumes no gap. This [Latin profession, clause on the Son](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
   shares key `325` with the Greek profession and adds no independent grant.

@@ -1,0 +1,237 @@
+# Case 13 · Does naming Father and Son give us two principles?
+
+The Quicumque and Augustine readings both support procession from the
+Father and from the Son. Only one of them rules out two principles.
+To see why, look for the words that tell us **whom** to name and the
+words that tell us **what** to count.
+
+## Three Latin excerpts
+
+The quotations and English glosses below come from the local catalog.
+The edition links identify its sources. The external texts were not
+consulted. The [case notes](../../sources/13-procession/README.md#L12-L16)
+explain the editorial choices and leave the creed’s authorship open.
+
+### John1526 · Gospel according to John
+
+[john-spirit](../../sources/catalog.json#L206-L220) · 15:26, relative clause  
+[Vatican · Nova Vulgata, Latin translation](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html)
+
+> Spiritum veritatis, qui a Patre procedit
+
+Gloss · The Spirit of truth, who proceeds from the Father.
+
+[John 15:26, relative clause on the Spirit of truth](../../sources/13-procession/case.json#L4-L12)
+grants `proceeds(spirit,father)`. The mapping sets aside the earlier
+verb of sending. To read the Father as the **sole** origin would require
+an extra premise. Try that reading at the end of the second dialogue.
+
+### Quicumque · Quicumque vult
+
+[quicumque-spirit](../../sources/catalog.json#L221-L237) · Spirit clause following Filius a Patre solo  
+[Fordham Internet Medieval Sourcebook · Latin version](https://sourcebooks.fordham.edu/source/quicumque.asp)
+
+> Spiritus Sanctus a Patre et Filio: non factus, nec creatus, nec genitus, sed procedens.
+
+Gloss · The Holy Spirit is from Father and Son, neither made nor created nor begotten, but proceeding.
+
+[Latin version, Spiritus Sanctus a Patre et Filio](../../sources/13-procession/case.json#L13-L23)
+takes the complements distributively. Apply “from” to each in turn and
+you get two direct grants, `proceeds(spirit,father)` and
+`proceeds(spirit,word)`. The third grant, `!created(spirit)`, records
+a signed denial of creation. A collective reading could instead replace
+the two relations with `jointorigin(spirit,father,word)`. Keep the
+denial in either reading. It contributes nothing to the count.
+
+### Augustine5 · Augustine, De Trinitate
+
+[augustine-principle](../../sources/catalog.json#L238-L253) · V.14.15, conclusion on Father and Son  
+[Augustinus.it · Liber V, Latin text](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm)
+
+> sic relative ad Spiritum Sanctum unum principium
+
+Gloss · So in relation to the Holy Spirit, one principle.
+
+[V.14.15, Father and Son relative to the Spirit](../../sources/13-procession/case.json#L24-L33)
+grants `count(principles,one)`. The relation to the Spirit fixes the
+scope of the count. The case notes distinguish a separate question about
+creation. Where are Father and Son in this short quotation? The catalog
+attributes their identification to the preceding argument. The mapping
+uses that context for a second direct grant, `jointorigin(spirit,father,word)`.
+A reader restricting the evidence to the quoted count can withhold it.
+
+## Ask the same questions of the three readings
+
+From the repository root, inspect the records and run the
+[original dialogue](../../sources/13-procession/dialogue.txt#L1-L23).
+
+```sh
+python3.12 -B -m casaubon catalog --case 13
+python3.12 -B -m casaubon run 13
+python3.12 -B dialogue.py --common Quicumque Augustine5
+```
+
+In the [typed vocabulary](../../casaubon/corpus.py#L12-L33), `word` names
+the Son. The two arguments of `proceeds` are persons, first the Spirit,
+then the contributor. The arguments of `count` are an axis and a number.
+Counting the names in the first pair of questions cannot fill in the
+number of principles.
+
+For each block start a fresh `python3.12 -B dialogue.py` at the root.
+Paste the lines, including the comments if you like. Each session begins
+without documents, commitments or lexical readings. Comments give the
+first line of each judgment. [OPEN](../dialogues/README.md#what-the-results-mean)
+means neither sign follows in this fragment. The first block keeps the
+original moves and adds Father questions for Q and A and a joint origin
+question for A. Q’s added count inside `push` is **hypothetical**.
+
+```text
+J uses John1526
+J ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+J ? soleorigin(spirit,father)        # OPEN  soleorigin(spirit,father)
+J ? proceeds(spirit,word)            # OPEN  proceeds(spirit,word)
+
+Q uses Quicumque
+Q ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+Q ? proceeds(spirit,word)            # SUPPORTED  proceeds(spirit,word)
+Q ? jointorigin(spirit,father,word)  # OPEN  jointorigin(spirit,father,word)
+Q ? count(principles,one)            # OPEN  count(principles,one)
+Q ? count(principles,two)            # OPEN  count(principles,two)
+
+A uses Augustine5
+A ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+A ? proceeds(spirit,word)            # SUPPORTED  proceeds(spirit,word)
+A ? jointorigin(spirit,father,word)  # SUPPORTED  jointorigin(spirit,father,word)
+A ? count(principles,one)            # SUPPORTED  count(principles,one)
+A ? count(principles,two)            # OPPOSED  count(principles,two)
+push
+Q + count(principles,two)            # BEFORE COMMITMENT  OPEN  count(principles,two)
+Q&A ? count(principles,two)          # BOTH  count(principles,two)
+pop
+Q&A ? count(principles,two)          # OPPOSED  count(principles,two)
+```
+
+Read the proof lines under the two Son questions. Q cites the creed
+directly. A uses [jointson](../../casaubon/corpus.py#L78-L83) on the
+collective grant. Its companion `jointfather` gives the Father relation.
+Neither rule runs backwards. The separate
+[exact count rule](../../casaubon/corpus.py#L94-L101)
+`principlesOneExcludesTwo` derives `!count(principles,two)` from one.
+
+The `--common` command intersects the separate conclusions and returns
+just the two procession relations. By contrast, `Q&A` pools the grants
+for one question. The `+` move checks Q’s prior position, then adds two
+to Q alone. The pool now has both signs of the **same count claim**.
+After `pop` only A’s grounds for denying two remain.
+
+## Withhold one premise at a time
+
+These **hypothetical** trials reduce the Augustine mapping to one grant
+per voice. Withholding a premise leaves it out. Adding its denial would
+change the experiment. The last voice tests exclusivity in John separately.
+
+```text
+Count + count(principles,one)            # BEFORE COMMITMENT  OPEN  count(principles,one)
+Count ? proceeds(spirit,father)          # OPEN  proceeds(spirit,father)
+Count ? proceeds(spirit,word)            # OPEN  proceeds(spirit,word)
+Count ? jointorigin(spirit,father,word)  # OPEN  jointorigin(spirit,father,word)
+Count ? count(principles,one)            # SUPPORTED  count(principles,one)
+Count ? count(principles,two)            # OPPOSED  count(principles,two)
+
+Joint + jointorigin(spirit,father,word)  # BEFORE COMMITMENT  OPEN  jointorigin(spirit,father,word)
+Joint ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+Joint ? proceeds(spirit,word)            # SUPPORTED  proceeds(spirit,word)
+Joint ? count(principles,one)            # OPEN  count(principles,one)
+Joint ? count(principles,two)            # OPEN  count(principles,two)
+
+J uses John1526
+J + soleorigin(spirit,father)            # BEFORE COMMITMENT  OPEN  soleorigin(spirit,father)
+J ? proceeds(spirit,word)                # OPPOSED  proceeds(spirit,word)
+J ? count(principles,one)                # OPEN  count(principles,one)
+```
+
+Count can exclude two without identifying either contributor. Joint can
+identify both without settling either count. In J’s
+trial [solenotson](../../casaubon/corpus.py#L84-L89) supplies the denial
+that the unextended relative clause lacked. Even exclusivity supplies
+no numerical rule here.
+
+## Does the Quicumque rule out the Father as sole origin?
+
+Read *a Patre et Filio* twice. Q uses the catalog’s distributive reading.
+For the **hypothetical collective reading**, C starts without a document,
+keeps the denial of creation and replaces the two direct procession grants
+with one joint origin. Loading Quicumque for C would keep the original
+grants as well. Start a fresh `python3.12 -B dialogue.py` and paste this block.
+
+```text
+Q uses Quicumque
+Q ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+Q ? proceeds(spirit,word)            # SUPPORTED  proceeds(spirit,word)
+Q ? count(principles,one)            # OPEN  count(principles,one)
+Q ? count(principles,two)            # OPEN  count(principles,two)
+Q ? soleorigin(spirit,father)        # OPEN  soleorigin(spirit,father)
+
+C + !created(spirit)                 # BEFORE COMMITMENT  OPEN  !created(spirit)
+C + jointorigin(spirit,father,word)  # BEFORE COMMITMENT  OPEN  jointorigin(spirit,father,word)
+C ? proceeds(spirit,father)          # SUPPORTED  proceeds(spirit,father)
+C ? proceeds(spirit,word)            # SUPPORTED  proceeds(spirit,word)
+C ? count(principles,one)            # OPEN  count(principles,one)
+C ? count(principles,two)            # OPEN  count(principles,two)
+C ? soleorigin(spirit,father)        # OPPOSED  soleorigin(spirit,father)
+```
+
+Both readings name Father and Son and leave both counts open. Q has no
+rule from the Son’s participation to a denial of sole origin. In particular,
+`solenotson` does not run by contraposition. For C, the same joint premise
+supports both attributions through `jointfather` and `jointson` and yields
+`!soleorigin(spirit,father)` through [jointnotsole](../../casaubon/corpus.py#L82-L83).
+That signed denial explains why C answers **OPPOSED** where Q answers **OPEN**.
+
+## Can Q accept an OPEN claim without a clash?
+
+Start a fresh `python3.12 -B dialogue.py`. Give each voice the same
+**hypothetical** commitment to the Father as sole origin. Neither reading
+takes that claim from the Latin. The two `+` moves inside `push` keep the
+voices separate. Read the `BEFORE COMMITMENT` line first, then count the
+`BOTH` lines printed by that move before asking about joint origin.
+
+```text
+Q uses Quicumque
+C + !created(spirit)                 # BEFORE COMMITMENT  OPEN  !created(spirit)
+C + jointorigin(spirit,father,word)  # BEFORE COMMITMENT  OPEN  jointorigin(spirit,father,word)
+push
+Q + soleorigin(spirit,father)        # BEFORE COMMITMENT  OPEN  soleorigin(spirit,father)
+C + soleorigin(spirit,father)        # BEFORE COMMITMENT  OPPOSED  soleorigin(spirit,father)
+Q ? jointorigin(spirit,father,word)  # OPPOSED  jointorigin(spirit,father,word)
+C ? jointorigin(spirit,father,word)  # BOTH  jointorigin(spirit,father,word)
+pop
+Q ? jointorigin(spirit,father,word)  # OPEN  jointorigin(spirit,father,word)
+C ? jointorigin(spirit,father,word)  # SUPPORTED  jointorigin(spirit,father,word)
+```
+
+The [procession rules](../../casaubon/corpus.py#L78-L89) explain the difference.
+
+* **Q reports one clash**, `proceeds(spirit,word)`. The creed grants it
+  directly and `solenotson` derives its denial from sole origin.
+  `solejoint` also denies joint origin, but Q has no positive grant or
+  inference for it. That makes the joint question **OPPOSED**.
+* **C reports three clashes**. The same Son clash now gets its positive
+  side from `jointson`. C’s grant of `jointorigin(spirit,father,word)`
+  clashes with the denial from `solejoint`, so the joint answer is **BOTH**.
+  That grant already yielded a denial through `jointnotsole`, making
+  `soleorigin(spirit,father)` itself the third clash.
+
+Q’s initial **OPEN** tells us only that neither sign of sole origin
+followed in this fragment. Adding it can still contradict another claim.
+After `pop`, Q retains just the creed. C still denies creation and affirms
+joint origin. The temporary denials of joint origin disappear,
+leaving Q at **OPEN** and C at **SUPPORTED**.
+
+The [Python test](../../tests/test_study_13.py) replays all four blocks.
+The [case certificates](../../agda/Sessions.agda#L1901-L2079) cover the
+original judgments. The extra questions and reduced trials are Python
+checks only. [Forward closure and backward search](../../agda/README.md#what-the-check-establishes)
+share grants and rules. Agda checks the emitted contexts. It cannot decide
+which reading of the Latin to adopt. A signed denial here is a separate
+literal, distinct from a constructive proof that a derivation is impossible.

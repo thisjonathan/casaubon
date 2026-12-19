@@ -3,6 +3,7 @@
 Run these commands from the [repository root](../../README.md) with Python 3.10+.
 
 ```sh
+python3 -m casaubon describe --json
 python3 -m casaubon list --json
 python3 -m casaubon source 2014 --json
 python3 -m casaubon source 431 'theotokos(mary)' --json
@@ -13,11 +14,71 @@ python3 -m casaubon run all --quiet --json
 
 Success writes one compact UTF-8 JSON object followed by a newline. Every
 object at the top level has integer `version` equal to `1` and string `command`
-equal to `list`, `source` or `run`. Check both before reading the fields below.
+equal to `describe`, `list`, `source` or `run`. Check both before reading the fields below.
 Array order matters. Ignore unknown object fields. Errors exit nonzero with a
 diagnostic on stderr and no JSON. Omit `--json` for the usual text output.
 The separate [catalog search](../../sources/README.md#historical-catalog)
 keeps its existing JSON array of transcriptions, glosses and local readings.
+
+## describe
+
+Run `python3 -B -m casaubon describe` for names and summaries. Add `--json`
+to discover examples without running any of them. For example, print the
+argument arrays for tools that can produce JSON and whose examples leave
+files untouched.
+
+```sh
+python3 -B -m casaubon describe --json | python3 -B -c '
+import json, sys
+data = json.load(sys.stdin)
+assert (data["version"], data["command"]) == (1, "describe")
+for row in data["commands"]:
+    if "json" in row["formats"] and row["writes"] == "none":
+        print(row["name"], row["argv"])
+'
+```
+
+`commands` lists main subcommands, separately runnable `casaubon.*`
+modules and Python scripts shipped with the source archive, in that order.
+Use the unique `name` as the key. Each row includes a short `summary` and
+a repository-relative `guide` path. Some entry points share an implementation.
+For example, `dialogue.py` calls `casaubon.dialogue`. Library-only APIs,
+Make targets and external programs are outside this inventory.
+
+* `formats` lists available result formats across modes, including file
+  outputs. Tools have their own schemas. The example selects `--json`
+  wherever supported. Staging emits JSON by default.
+* `argv` is one complete example from the repository root. Each string
+  is one argument, including spaces within a phrase. Review examples as
+  data before use. The inventory neither dispatches commands nor checks
+  local prerequisites. The John importer shows help because its input
+  archives are separate.
+* `writes` describes **that example**. `none` leaves files alone, `create`
+  requires a fresh destination and `replace` can overwrite files. For
+  example, `generate` can replace both Agda modules. The `run` example
+  leaves them alone, though adding `--emit` writes a new module.
+* `exit` is the expected status with the bundled inputs and available
+  destinations. The staging example deliberately submits the existing
+  catalog as a hypothetical batch. Expect exit 1 and duplicate ID errors.
+  The edition comparison uses the same snapshot twice as a no-change control.
+
+Try the `catalog` and `source` examples in sequence.
+
+```sh
+python3 -B -m casaubon catalog crucifixus --json
+python3 -B -m casaubon source Leo28 'suffered(word,human)' --json
+```
+
+The [catalog](../../sources/catalog.json) entry `leo-cross` transcribes
+“Et rursum Filius Dei crucifixus dicitur ac sepultus” from
+[Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
+The gloss and reading are local. The [mapping](../../sources/04-ephesus/case.json)
+identifies the Son with the Word and takes the contrast to specify the
+human respect. It grants `crucified(word,human)` directly. The second
+command shows how `cross` derives `suffered(word,human)`. On a
+[report-only reading](../../sources/04-ephesus/README.md#god-suffered),
+withholding the grant would leave the question OPEN in this fragment.
+Neither discovery nor replay verifies the edition or settles that choice.
 
 ## list
 

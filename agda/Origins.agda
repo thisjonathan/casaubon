@@ -81,3 +81,60 @@ noCommonSource : {P : Set} (f g : P → Three) (s : Source P) →
                  Table jointPrinciple procession (lift g s) c → ⊥
 noCommonSource f g (single x) _ ()
 noCommonSource f g (joint x y) () _
+
+-- Exact image of split, including sources with repeated participants.
+data Shape : Set where unary binary : Shape
+
+shape : {P : Set} → Source P → Shape
+shape (single _) = unary
+shape (joint _ _) = binary
+
+splitShape : {P Q : Set} (s : Source (P × Q)) →
+             shape (fst (split s)) ≡ shape (snd (split s))
+splitShape (single p) = refl
+splitShape (joint p q) = refl
+
+record Preimage {P Q : Set} (x : Source P) (y : Source Q) : Set where
+  constructor preimage
+  field
+    term : Source (P × Q)
+    projects : split term ≡ (x , y)
+
+rebuild : {P Q : Set} (x : Source P) (y : Source Q) →
+          shape x ≡ shape y → Preimage x y
+rebuild (single x) (single y) _ = preimage (single (x , y)) refl
+rebuild (joint x x′) (joint y y′) _ = preimage (joint (x , y) (x′ , y′)) refl
+rebuild (single _) (joint _ _) ()
+rebuild (joint _ _) (single _) ()
+
+-- Expose both coordinates of each slot before eliminating the equality.
+splitInjective : {P Q : Set} (s t : Source (P × Q)) →
+                 split s ≡ split t → s ≡ t
+splitInjective (single (x , y)) (single (u , v)) refl = refl
+splitInjective (single _) (joint _ _) ()
+splitInjective (joint _ _) (single _) ()
+splitInjective (joint (x , y) (x′ , y′)) (joint (u , v) (u′ , v′)) refl = refl
+
+preimageTermUnique : {P Q : Set} {x : Source P} {y : Source Q}
+                     (u v : Preimage x y) → Preimage.term u ≡ Preimage.term v
+preimageTermUnique u v =
+  splitInjective (Preimage.term u) (Preimage.term v)
+    (trans (Preimage.projects u) (sym (Preimage.projects v)))
+
+-- Each projection recovers its own constructor and ordered participants.
+mixedLeft : run (π₁ {A = view sole} {B = view jointPrinciple}) principle mixed ≡ single a
+mixedLeft = refl
+
+mixedRight : run (π₂ {A = view sole} {B = view jointPrinciple}) principle mixed ≡ joint a b
+mixedRight = refl
+
+-- Either constructor graph would give a single term over paired people.
+noSingleRow : (t : (i : Two) → D both (at isSingle i)) →
+              Fact both isSingle t → t right ≢ mixed
+noSingleRow t (p , q) eq =
+  noMixedTerm a a b (single (t left)) (trans (pair≡ p q) eq)
+
+noJointRow : (t : (i : Three) → D both (at isJoint i)) →
+             Fact both isJoint t → t c ≢ mixed
+noJointRow t (p , q) eq =
+  noMixedTerm a a b (joint (t a) (t b)) (trans (pair≡ p q) eq)

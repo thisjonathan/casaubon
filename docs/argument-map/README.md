@@ -1,0 +1,147 @@
+# Trace a signed question offline
+
+From the repository root, find a phrase and follow the mapped grant through a rule.
+The generator replaces the named HTML file. Open it directly in a browser.
+It needs no server, scripts or network. Edition addresses are plain text.
+
+```sh
+python3.12 -B -m casaubon catalog crucifixus
+python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --output passion.html
+python3.12 -B -m casaubon.argument_map Nestorius 'theotokos(mary)' --output title.html
+python3.12 -B -m casaubon.argument_map Quicumque 'proceeds(spirit,word)' --limit 4 --output spirit.html
+python3.12 -B -m casaubon.argument_map 325 Arius '!priorabsence(word)' --output conflict.html
+python3.12 -B -m casaubon.argument_map none '!fusion' --local fusion --limit 1 --output trial.html
+```
+
+Tab to Query or Opposite and press Enter to jump to that panel. Tab and
+Shift+Tab move between controls. Enter or Space toggles a rule or source.
+On a wide screen the query appears on the left. At 320 pixels it comes first
+in a single column. Rules start open. Open a grant to inspect its signed
+formula, mapping and any catalog excerpts linked to that exact document and sign.
+
+## Inspect one passage with several grants
+
+Open `spirit.html` and press Tab three times, then Enter. Scroll down to
+`quicumque-spirit` and press Space to close the source when finished.
+The [catalog](../../sources/catalog.json) maps “a Patre et Filio” distributively.
+The **current ground** for this SUPPORTED query is `proceeds(spirit,word)`.
+**Other editorial mappings** lists the remaining direct grants from this
+excerpt in catalog order, here `proceeds(spirit,father)` and `!created(spirit)`.
+Single-grant excerpts omit the list.
+
+These mappings add no proof branches or nodes. The query uses four nodes
+and its opposite uses three. The [collective reading](../../sources/13-procession/README.md)
+could instead supply `jointorigin(spirit,father,word)`, enabling the blocked
+`jointson` rule. Neither reading alone settles the number of principles.
+
+## Jump from Nestorius to Opposite
+
+Open a fresh `title.html` with focus at the start of the page. Leave both
+rules open and use this sequence without pressing Home.
+
+```text
+Tab Tab Tab Tab Tab Enter Shift+Tab Shift+Tab Shift+Tab Enter
+```
+
+The first five Tabs visit Query, Opposite, `title`, `birth` and the Nestorius
+grant. Enter expands the grant. Three presses of Shift+Tab return to the
+Opposite link. Enter jumps to the panel and outlines it in blue.
+
+At 320×800 in the tested browser, pressing Home immediately before the
+reverse tabs could leave the focused panel off-screen. If you use Home,
+let the page finish scrolling before you press Shift+Tab. That also worked
+in this browser. The test gives no fixed delay to rely on elsewhere.
+
+## Read the map
+
+* **passion.html** shows SUPPORTED. Pick any numbered ground for a claim.
+  A rule needs **all** its premise claims. [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm),
+  Twelve Anathemas, 12, grants human suffering directly. In the same
+  [mapping](../../sources/04-ephesus/case.json), 431 at Cyril II, union and
+  birth, supplies personal identity and Cyril II, suffering, supplies the
+  child's human suffering for `passion`. Under `cross`, the shared premise
+  `crucified(word,human)` has two separate grants from Cyril12 and
+  [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to
+  Flavian, V, opening paragraph. Three final steps give four complete paths.
+* **title.html** shows OPEN. Follow the dashed blocked rules `title` and
+  `birth`. Nestorius at “Reply on impassibility and the Marian title” grants
+  `god(word)` but leaves the required birth and identity premises unavailable.
+  A blocked rule can coexist with another successful ground.
+* **conflict.html** shows BOTH. The [Nicene mapping](../../sources/01-nicaea/case.json)
+  gives the queried denial to [325](https://www.papalencyclicals.net/councils/ecum01.htm),
+  Closing anathemas §2, and the affirmation to [Arius](https://www.newadvent.org/fathers/27021.htm),
+  Church History I.4, close of letter. Each label evaluates its own signed formula.
+* **trial.html** shows OPPOSED. Only the hypothetical opposite has a grant.
+  Its panel says TRUNCATED because the root consumes the only node.
+
+OPEN means neither sign follows within these fragments and rules. Missing
+means this particular sign lacks support, including when its opposite follows.
+A signed denial is separate from constructive exclusion of a derivation.
+The map emits no certificates. [Agda](../../agda/README.md) checks emitted
+contexts. Forward closure and backward certificates share the same inputs.
+
+## Check where the reading matters
+
+The [catalog](../../sources/catalog.json) entry
+[leo-cross](https://la.wikisource.org/wiki/Epistola_ad_Flavianum) transcribes
+“Et rursum Filius Dei crucifixus dicitur ac sepultus”. Its local gloss reads
+“And again the Son of God is said to have been crucified and buried.”
+The [editorial reading](../../sources/04-ephesus/README.md#god-suffered)
+identifies the Son with the Word and uses the contrast to select the human
+respect. Only crucifixion is granted. The rule infers suffering. Reading
+“is said” as mere report would remove Leo's route and leave Leo alone OPEN.
+Granting suffering directly too would add a route. The larger pool stays
+SUPPORTED either way. Only local files were consulted. External editions
+are unconsulted references. Transcriptions and glosses add no grants.
+
+In a fresh [dialogue](../dialogues/README.md) with no grants or readings,
+try the pooled example.
+
+```text
+use 431 Cyril12 Leo28
+A ? God suffered
+A read suffering flesh
+A ? God suffered
+```
+
+Expect AMBIGUOUS then SUPPORTED directly from Cyril12. Reduce to Leo in
+another fresh session to isolate the inference.
+
+```text
+use Leo28
+A read suffering flesh
+A ? God suffered
+```
+
+Expect SUPPORTED by `cross`. Omit the first line for the OPEN baseline.
+
+## API and bounds
+
+```python
+from pathlib import Path
+from casaubon.argument_map import render
+
+page = render("theotokos(mary)", ["431", "1994"], {"god(word)": "trial"}, limit=32)
+Path("map.html").write_text(page, encoding="utf-8")
+```
+
+Pass an explicit typed formula, ordered document keys and optionally one
+hypothetical origin string per canonical signed local grant, as in
+`Session.context`. The CLI also accepts `seven` or `none` and repeatable
+`--local`. Repeated keys count once. Documents are pooled before inference.
+For independent comparison generate one file per document.
+
+The default limit is 64 nodes **per sign**, adjustable from 1 to 256.
+Count each occurrence of a claim, document grant, local grant or rule,
+including blocked rules. Attached catalog text costs no additional nodes.
+Expansion is depth first, with documents in selection order, then the local
+grant, enabled rules and finally blocked rules in declaration order. Premises
+follow rule order. Each panel reports TRUNCATED only when something was
+omitted, possibly inside a rule. The bound applies to displayed occurrences,
+leaving the full [provenance graph](../provenance/README.md), catalog validation
+and verdict unchanged. Alternatives share a claim without multiplying out
+proof combinations. Regenerate after changing inputs.
+
+```sh
+python3.12 -B -m unittest tests.test_argument_map
+```

@@ -1,0 +1,122 @@
+"""Check the browser examples against the desk's actual direct links."""
+import json
+import re
+import unittest
+from html import unescape
+from itertools import product
+
+from casaubon import catalog, dialogue, reader
+from casaubon.registry import DOCS, ROOT
+from tests.test_reader import snapshot
+
+
+class ReaderComparisonTests(unittest.TestCase):
+    def test_signed_grant_filter(self):
+        page = reader.render()
+        control = re.search(r'<select id="grant">(.*?)</select>', page, re.DOTALL)
+        self.assertIsNotNone(control, "missing signed grant filter")
+        self.assertIn('const grant = byId("grant")', page)
+        listener = re.search(
+            r'for \(const input of \[([^\]]+)\]\)\s*input\.addEventListener\("input", search\);',
+            page)
+        self.assertIsNotNone(listener, "missing search input listener")
+        self.assertIn("grant", [name.strip() for name in listener[1].split(",")])
+        options = re.findall(r'<option value="([^"]*)">([^<]*)</option>', control[1])
+        passages = catalog.load()
+        grants = sorted({g for p in passages for g in p.grants})
+        self.assertEqual([(unescape(v), unescape(label)) for v, label in options],
+                         [("", "All")] + [(g, g) for g in grants])
+        self.assertIn("if (grant.value && !p.grants.includes(grant.value)) continue;", page)
+        rows = [r["passage"] for r in snapshot(page)]
+        for grant, expected in (
+            ("priorabsence(word)", ["arius-before"]),
+            ("!priorabsence(word)", ["nicaea-before"]),
+            ("suffered(word,human)", ["cyril-cross", "gregory-passion"]),
+        ):
+            with self.subTest(grant=grant):
+                self.assertEqual([p["id"] for p in rows if grant in p["grants"]], expected)
+
+    def test_emitted_comparison_groups(self):
+        page = reader.render()
+        marker = '<script type="application/json" id="comparisons">'
+        self.assertTrue(marker in page, "missing comparison data")
+        data = json.loads(page.split(marker)[1].split("</script>")[0])
+        rows = snapshot(page)
+        passages = catalog.load()
+        self.assertEqual([r["passage"]["id"] for r in rows], [p.id for p in passages])
+
+        def citation(row, position):
+            passage = row["passage"]
+            grant = passage["grants"][position]
+            return grant, passage["document"], row["mapping"]["locators"][grant]
+
+        def direct(p):
+            return [(g, p.document, DOCS[p.document].claims[g]) for g in p.grants]
+
+        def unmatched(own, peer):
+            return [c for c in own if all(c[0].removeprefix("!") != d[0].removeprefix("!")
+                                          for d in peer)]
+
+        for i, j in product(range(len(rows)), repeat=2):
+            left, right = passages[i], passages[j]
+            with self.subTest(pair=(left.id, right.id)):
+                shared, opposite, only_a, only_b = data["groups"][data["pairs"][i][j]]
+                a, b = direct(left), direct(right)
+                for group, expected in (
+                    (shared, [(x, y) for x in a for y in b if x[0] == y[0]]),
+                    (opposite, [(x, y) for x in a for y in b if x[0] == dialogue.flip(y[0])]),
+                ):
+                    self.assertEqual([(citation(rows[i], x), citation(rows[j], y))
+                                      for x, y in group], expected)
+                self.assertEqual([citation(rows[i], x) for x in only_a], unmatched(a, b))
+                self.assertEqual([citation(rows[j], y) for y in only_b], unmatched(b, a))
+
+    def test_comparison_examples(self):
+        page = reader.render()
+        self.assertIn('id="comparison"', page)
+        self.assertIn("compare(index.get(selected[0]), index.get(selected[1]))", page)
+        rows = {r["passage"]["id"]: r for r in snapshot(page)}
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        plans = re.findall(r"```json\n(\{.*?\})\n```", guide, re.DOTALL)
+        steps = [step for plan in plans for step in json.loads(plan)["steps"]]
+        previews = [step for step in steps if "#comparison code" in step.get("expect", {})
+                    and "#preview" in step["expect"]]
+        self.assertEqual([step.get("focus") for step in previews], ["grant"] * 3 + ["matches"])
+        ids = ("arius-before", "nicaea-before", "cyril-cross", "gregory-passion")
+        for step, pid in zip(previews, ids):
+            passage = rows[pid]["passage"]
+            expected = step["expect"]
+            self.assertEqual(expected["#preview"], [f"Greek · {passage['work']} · {passage['locator']}"])
+            self.assertEqual(expected["article a"], ["#nicaea-son", "#nicaea-latin"])
+            self.assertEqual(expected["#comparison code"], rows["nicaea-son"]["passage"]["grants"])
+        checks = [step["expect"] for step in steps
+                  if "#shared code" in step.get("expect", {})]
+        self.assertTrue({
+            ("#nicaea-son", "#nicaea-latin"),
+            ("#arius-before", "#nicaea-before"),
+            ("#nicaea-before", "#arius-before"),
+            ("#nicaea-son", "#john-flesh-la"),
+        }.issubset(tuple(c["article a"]) for c in checks))
+        passages = {p.id: p for p in catalog.load()}
+        for check in checks:
+            left, right = [passages[name[1:]] for name in check["article a"]]
+            with self.subTest(pair=(left.id, right.id)):
+                a, b = set(left.grants), set(right.grants)
+                self.assertEqual(check["#shared code"], [g for g in left.grants if g in b])
+                opposite = [(g, dialogue.flip(g)) for g in left.grants if dialogue.flip(g) in b]
+                self.assertEqual(check["#opposite code"], [g for pair in opposite for g in pair])
+                citations = {}
+                for side, p, other in (("A", left, b), ("B", right, a)):
+                    unmatched = set(p.grants) - other - set(map(dialogue.flip, other))
+                    self.assertEqual(check[f"#only{side} code"], [g for g in p.grants if g in unmatched])
+                    self.assertEqual(rows[p.id]["passage"]["grants"], list(p.grants))
+                    for g in p.grants:
+                        locator = DOCS[p.document].claims[g]
+                        self.assertEqual(rows[p.id]["mapping"]["locators"][g], locator)
+                        citations[side, g] = f"{side} [{p.document}] · {locator}"
+                ordered = [citations[side, g] for g in check["#shared code"] for side in "AB"]
+                for g, h in opposite:
+                    ordered.extend([citations["A", g], citations["B", h]])
+                for side in "AB":
+                    ordered.extend(citations[side, g] for g in check[f"#only{side} code"])
+                self.assertEqual(check["#comparison small"], ordered)

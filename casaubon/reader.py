@@ -4,7 +4,29 @@ import argparse
 import hashlib
 import json
 from dataclasses import asdict
+from html import escape
 from pathlib import Path
+
+
+def _comparisons(passages):
+    """Index four ordered groups by catalog pair, sharing identical layouts."""
+    from .dialogue import flip
+
+    positions = [{g: i for i, g in enumerate(p.grants)} for p in passages]
+
+    def only(own, peer):
+        return tuple(i for g, i in own.items() if g not in peer and flip(g) not in peer)
+
+    layouts = {}
+
+    def layout(a, b):
+        shared = tuple((i, b[g]) for g, i in a.items() if g in b)
+        opposite = tuple((i, b[flip(g)]) for g, i in a.items() if flip(g) in b)
+        groups = shared, opposite, only(a, b), only(b, a)
+        return layouts.setdefault(groups, len(layouts))
+
+    pairs = [[layout(a, b) for b in positions] for a in positions]
+    return json.dumps(dict(pairs=pairs, groups=list(layouts)), separators=(",", ":"))
 
 
 def render():
@@ -12,7 +34,8 @@ def render():
     from .registry import DOCS
 
     rows = []
-    for p in catalog.load():
+    passages = catalog.load()
+    for p in passages:
         mapping = None
         if p.document is not None:
             doc = DOCS[p.document]
@@ -25,7 +48,10 @@ def render():
     for row in rows:
         data = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         references[row["passage"]["id"]] = hashlib.sha256(data.encode()).hexdigest()
-    return PAGE.replace("@REFS@", json.dumps(references)).replace("@DATA@", payload)
+    grants = sorted({g for p in passages for g in p.grants})
+    options = "".join(f'<option value="{escape(g)}">{escape(g)}</option>' for g in grants)
+    page = PAGE.replace("@GRANTS@", options).replace("@COMPARISONS@", _comparisons(passages))
+    return page.replace("@REFS@", json.dumps(references)).replace("@DATA@", payload)
 
 
 PAGE = r"""<!doctype html>
@@ -49,7 +75,7 @@ section,article {padding:clamp(.85rem,2vw,1.5rem); border-radius:.6rem}
 section {background:#dfebe5}
 .filters,.pick,main {display:grid; gap:1rem; align-items:end}
 .filters {grid-template-columns:2fr 1fr 1fr auto}
-.pick {grid-template-columns:1fr auto auto; margin-top:1rem}
+.pick {grid-template-columns:1fr 1fr auto auto; margin-top:1rem}
 label {font-weight:600; min-width:0}
 input,select,button {border:1px solid #637e77; border-radius:.35rem; padding:.6rem;
                      background:white; color:inherit; font:400 1rem/1.4 system-ui; min-height:2.8rem}
@@ -74,6 +100,11 @@ aside {border-top:1px solid #d9d3c5; margin-top:1rem}
 code,small {display:block}
 code {color:#343032; font-size:.94rem; margin-top:.5rem}
 #notice {color:#8e3513; font-weight:600}
+#comparison {margin-bottom:1rem}
+#comparison h2 {margin-top:0}
+#groups {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem}
+#groups > div {background:#fffefa; padding:.8rem; border-radius:.35rem}
+#groups h3 {margin-top:0}
 #reading {margin-top:1rem}
 #reading fieldset {border:0; padding:0; margin:0; min-width:0}
 #reading button {margin:.3rem .3rem .3rem 0; max-width:100%; overflow-wrap:anywhere}
@@ -86,7 +117,7 @@ code {color:#343032; font-size:.94rem; margin-top:.5rem}
 @media(max-width:46rem) {
   main {grid-template-columns:minmax(0,1fr)}
   .filters,.pick {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem}
-  label:first-child,#reset {grid-column:1/-1}
+  label:first-child,.pick label,#reset {grid-column:1/-1}
   button {padding-inline:.4rem}
 }
 </style>
@@ -109,6 +140,7 @@ Save passages and personal notes in My reading list below the cards.</p>
 <button lang="grc" id="plain">ομοουσιον</button> or
 <button lang="grc" id="accented">ὁμοούσιον</button></div>
 <div class="pick">
+<label>Direct signed grant<select id="grant"><option value="">All</option>@GRANTS@</select></label>
 <label><span id="count" role="status"></span><select id="matches"></select></label>
 <button id="openA">Open A</button><button id="openB">Open B</button>
 </div>
@@ -116,6 +148,11 @@ Save passages and personal notes in My reading list below the cards.</p>
 </section>
 <p role="alert" id="notice"></p>
 <main><article id="A" tabindex="-1"></article><article id="B" tabindex="-1"></article></main>
+<section id="comparison" aria-labelledby="compareTitle">
+<h2 id="compareTitle">Compare direct grants</h2>
+<p id="pair" role="status"></p>
+<div id="groups"></div>
+</section>
 <footer>
 <p>The gloss and reading are local editorial choices. Each grant belongs to the mapped
 document. A leading ! marks a signed denial. Two passages with the same key share one
@@ -142,14 +179,16 @@ Export before closing or reloading this tab. Nothing is stored automatically.</p
 </fieldset>
 </section>
 <script type="application/json" id="references">@REFS@</script>
+<script type="application/json" id="comparisons">@COMPARISONS@</script>
 <script type="application/json" id="catalog">@DATA@</script>
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
 const rows = JSON.parse(byId("catalog").textContent);
+const comparisons = JSON.parse(byId("comparisons").textContent);
 const index = new Map(rows.map(row => [row.passage.id, row]));
 const query = byId("query"), language = byId("language"), doc = byId("document");
-const matches = byId("matches");
+const grant = byId("grant"), matches = byId("matches");
 const names = {grc:"Greek", la:"Latin"};
 const keys = new Set(rows.map(r => r.passage.document));
 for (const key of [...keys].filter(Boolean).sort()) doc.add(new Option(key, key));
@@ -169,6 +208,7 @@ function search() {
   for (const {passage:p} of rows) {
     if (language.value && p.language !== language.value) continue;
     if (doc.value && (p.document ?? "-") !== doc.value) continue;
+    if (grant.value && !p.grants.includes(grant.value)) continue;
     if (![p.id,p.work,p.edition,p.locator,p.excerpt,p.gloss,p.reading]
         .some(field => fold(field).includes(needle))) continue;
     matches.add(new Option(p.id, p.id));
@@ -179,7 +219,7 @@ function search() {
   matches.disabled = byId("openA").disabled = byId("openB").disabled = !n;
   preview();
 }
-for (const input of [query, language, doc]) input.addEventListener("input", search);
+for (const input of [query, language, doc, grant]) input.addEventListener("input", search);
 for (const id of ["plain","accented"]) {
   byId(id).onclick = () => {
     query.value = byId(id).textContent;
@@ -231,6 +271,56 @@ function show(side, id) {
   }
 }
 
+function compare(left, right) {
+  const groups = byId("groups"), pair = byId("pair");
+  groups.replaceChildren();
+  if (!left || !right) {
+    pair.textContent = "Open both A and B to compare their linked grants.";
+    return;
+  }
+  const a = left.passage.grants, b = right.passage.grants;
+  pair.textContent = "A · " + left.passage.id + " / B · " + right.passage.id;
+  if (!a.length) pair.textContent += " · A has no linked grants.";
+  if (!b.length) pair.textContent += " · B has no linked grants.";
+  if (left.mapping && left.passage.document === right.passage.document) {
+    pair.textContent += " · Same document mapping, counted once.";
+  }
+  function group(id, title) {
+    const box = add(groups, "div", "");
+    box.id = id;
+    add(box, "h3", title);
+    return box;
+  }
+  function cite(box, side, row, grant) {
+    add(box, "small", side + " [" + row.passage.document + "] · " + row.mapping.locators[grant]);
+  }
+  const shared = group("shared", "Shared grants"), opposite = group("opposite", "Opposite signs");
+  const onlyA = group("onlyA", "A only"), onlyB = group("onlyB", "B only");
+  const layout = comparisons.pairs[rows.indexOf(left)][rows.indexOf(right)];
+  const [same, opposed, aOnly, bOnly] = comparisons.groups[layout];
+  for (const [i, j] of same) {
+    add(shared, "code", a[i]);
+    cite(shared, "A", left, a[i]);
+    cite(shared, "B", right, b[j]);
+  }
+  for (const [i, j] of opposed) {
+    add(opposite, "code", a[i]);
+    cite(opposite, "A", left, a[i]);
+    add(opposite, "code", b[j]);
+    cite(opposite, "B", right, b[j]);
+  }
+  for (const [box, side, row, positions] of [[onlyA,"A",left,aOnly], [onlyB,"B",right,bOnly]]) {
+    for (const i of positions) {
+      const g = row.passage.grants[i];
+      add(box, "code", g);
+      cite(box, side, row, g);
+    }
+  }
+  for (const box of groups.children) {
+    if (!box.querySelector("code")) add(box, "div", "None");
+  }
+}
+
 const initial = index.has("nicaea-son") && index.has("nicaea-latin")
   ? ["nicaea-son","nicaea-latin"] : [...index.keys()].slice(0,2);
 let selected, focusAfterChange;
@@ -241,6 +331,7 @@ function readAddress() {
   selected = valid ? ids.slice() : [];
   show("A", selected[0]);
   show("B", selected[1]);
+  compare(index.get(selected[0]), index.get(selected[1]));
   for (const [i, side] of ["A","B"].entries()) {
     const button = byId("add" + side);
     button.disabled = !selected[i];
@@ -265,7 +356,7 @@ function openPassage(side) {
 byId("openA").onclick = () => openPassage("A");
 byId("openB").onclick = () => openPassage("B");
 byId("reset").onclick = () => {
-  query.value = language.value = doc.value = "";
+  query.value = language.value = doc.value = grant.value = "";
   search();
   navigate("", "query");
 };

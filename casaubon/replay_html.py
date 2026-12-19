@@ -5,6 +5,7 @@ import argparse
 from copy import deepcopy
 from dataclasses import dataclass, field
 from html import escape
+from itertools import pairwise
 from pathlib import Path
 
 from .dialogue import Proof, Session, Speaker, close, flip
@@ -62,7 +63,13 @@ def _pre(lines):
     return "<pre>" + escape("\n".join(lines)) + "</pre>"
 
 
-def _response(step):
+def _disclosure(label, content, printing):
+    if printing:
+        return f"<h3>{label}</h3>{content}"
+    return f"<details><summary>{label}</summary>{content}</details>"
+
+
+def _response(step, *, printing=False):
     if not step.reply:
         return '<p class="note">Comment</p>' if step.text.strip() else '<p>Blank line</p>'
     first = step.reply[0]
@@ -75,8 +82,8 @@ def _response(step):
     parts = []
     if first.startswith("APPLIES "):
         # The requested rule can differ from closure's first proof.
-        parts.append(f"<details><summary>{escape(first)} · requested rule</summary>"
-                     + _pre(step.reply[1:-1]) + "</details>")
+        parts.append(_disclosure(f"{escape(first)} · requested rule",
+                                 _pre(step.reply[1:-1]), printing))
     committing = first.startswith("BEFORE COMMITMENT ")
     for index, answer in enumerate(step.answers):
         _, _, claim, verdict, _ = answer.sample
@@ -91,11 +98,12 @@ def _response(step):
         if not answer.proofs:
             parts.append("<p>Neither sign follows in this fragment.</p>")
         if committing and not index:
-            parts.append(f"<p>Committed locally · <code>{escape(claim)}</code></p>")
+            label = "Hypothetical local commitment" if printing else "Committed locally"
+            parts.append(f"<p>{label} · <code>{escape(claim)}</code></p>")
     return "".join(parts)
 
 
-def _books(books):
+def _books(books, *, printing=False):
     if not books:
         return "none"
     rows = []
@@ -103,8 +111,8 @@ def _books(books):
         doc = DOCS[key]
         grants = "".join(f"<li><code>{escape(p)}</code> · {escape(anchor)}</li>"
                          for p, anchor in doc.claims.items())
-        rows.append(f"<details><summary>{escape(key)} · {escape(doc.title)}</summary>"
-                    f"<p>Direct signed grants</p><ul>{grants}</ul></details>")
+        rows.append(_disclosure(f"{escape(key)} · {escape(doc.title)}",
+                                f"<p>Direct signed grants</p><ul>{grants}</ul>", printing))
     return "".join(rows)
 
 
@@ -116,7 +124,7 @@ def _evidence(shared, voice):
     return close(shared + voice.books, voice.claims)
 
 
-def _changes(old_shared, shared, old, new):
+def _local_changes(old, new):
     before, after = old or Speaker(), new or Speaker()
     changes = []
     if old is None:
@@ -130,6 +138,12 @@ def _changes(old_shared, shared, old, new):
             if prior.get(key) != current.get(key):
                 changes.append(_change(f"{label} {key}", prior.get(key), current.get(key)))
 
+    return changes
+
+
+def _changes(old_shared, shared, old, new):
+    before, after = old or Speaker(), new or Speaker()
+    changes = _local_changes(old, new)
     # Compare whole first proofs. Even when the last rule is unchanged,
     # a premise may now come from a different document or turn.
     proofs = []
@@ -335,16 +349,118 @@ An &amp; pools speakers for one question.</footer>
 """
 
 
+_PRINT_STYLE = """
+body {max-width:50rem; background:white}
+a {color:#155950; display:inline-block; padding:.6rem 0}
+article,section {display:block; border:0; border-top:1px solid #87a099;
+                 border-radius:0; margin:1rem 0; padding-top:.8rem}
+h2,h3,h4,p {margin:.35em 0}
+article h2 {font-size:1.05rem}
+h3 {text-transform:none; font-size:1rem; letter-spacing:normal}
+#initial,#evidence {border-top:3px solid #155950}
+@media print {
+  body {max-width:none; padding:0; color:black; font-size:10pt}
+  a {display:none}
+  h1 {font-size:17pt}
+  h2,h3,h4,.meta {break-after:avoid; color:black}
+  article,pre,li,.result {break-inside:avoid}
+  pre {font-size:9pt; padding:.3em; margin:.2em 0}
+  strong,.notice b {background:white; color:black; border:1px solid}
+}
+"""
+
+
+def _depth(step):
+    return f"Scope depth {step.depth}" + (" · Hypothetical" if step.depth else "")
+
+
+def _context(step):
+    shared = escape(", ".join(step.shared) or "none")
+    rows = [f"<p>{_depth(step)} · Shared documents · {shared}</p>"]
+    if any(voice.claims for voice in step.voices.values()):
+        rows.append("<p>Trial claims are hypothetical even at depth zero. "
+                    "Speaker names do not establish historical attribution.</p>")
+    if not step.voices:
+        rows.append("<p>No speakers in scope.</p>")
+    for name, voice in step.voices.items():
+        books = ", ".join(voice.books) or "none"
+        readings = ", ".join(f"{k} = {v}" for k, v in voice.lexicon.items()) or "none"
+        claims = ", ".join(f"{p} ({who})" for p, who in voice.claims.items()) or "none"
+        label = "Local claims (hypothetical)" if voice.claims else "Local claims"
+        rows.append(f"<h3>Speaker {escape(name)}</h3>"
+                    f"<p>Supplementary documents · {escape(books)}<br/>"
+                    f"Readings · {escape(readings)}<br/>{label} · {escape(claims)}</p>")
+    return "".join(rows)
+
+
+def _print_move(previous, step):
+    changes = []
+    if previous.shared != step.shared:
+        changes.append("<ul>" + _change("Shared", ", ".join(previous.shared),
+                                         ", ".join(step.shared)) + "</ul>")
+    for name in previous.voices | step.voices:
+        old, new = previous.voices.get(name), step.voices.get(name)
+        items = _local_changes(old, new)
+        if new is None:
+            items.insert(0, "<li>Speaker left scope</li>")
+        if items:
+            changes.append(f"<h3>Speaker {escape(name)}</h3><ul>{''.join(items)}</ul>")
+    return (f'<article id="line-{step.line}">'
+            f'<div class="meta">Line {step.line} · {_depth(step)}</div>'
+            f'<h2><code>{escape(step.text) or "—"}</code></h2>'
+            + _response(step, printing=True) + "".join(changes) + "</article>")
+
+
+def _print_range(name, question, steps, first, last):
+    if not 1 <= first <= last <= len(steps):
+        raise ValueError(f"expected 1 <= FIRST <= LAST <= {len(steps)}")
+    initial = steps[first - 2] if first > 1 else Step(0, "", [], [], (), {}, 0)
+    snapshots = [initial, *steps[first - 1:last]]
+    moves = "".join(_print_move(before, after) for before, after in pairwise(snapshots))
+    # Keep withdrawn documents in the key without adding them to the final context.
+    books = {}
+    for step in snapshots:
+        books.update(dict.fromkeys(step.shared))
+        for voice in step.voices.values():
+            books.update(dict.fromkeys(voice.books))
+    title = f"{escape(name)} · Lines {first}–{last}"
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · {escape(question)}</title><style>{_STYLE}{_PRINT_STYLE}</style></head>
+<body><header><div class="meta">Casaubon · {title}</div>
+<h1>{escape(question)}</h1><a href="#evidence">Jump to evidence key</a></header>
+<main><section id="initial"><h2>Initial context · before line {first}</h2>{_context(initial)}</section>
+{moves}
+<section id="evidence"><h2>Evidence key · after line {last}</h2>{_context(snapshots[-1])}
+<p>Local commitments test hypothetical premises. Scope depth counts open suppositions.
+An &amp; pools speakers for one question. Readings resolve phrases for future moves.</p>
+<p>Each proof shows the conclusion first, then indented premises. A turn marks a local
+origin, a document and passage mark a direct grant, and a rule marks an inference.
+! is signed denial. OPEN means neither sign follows in this fragment.
+Agda checks emitted judgment contexts only.</p>
+<h2>Document mappings across the range</h2>
+<p>Includes initial and withdrawn documents. The final context above lists those still active.</p>
+{_books(books, printing=True)}
+<a href="#initial">Back to initial context</a></section></main></body></html>
+"""
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", metavar="CASE", help="case number or slug")
+    parser.add_argument("--print-range", nargs=2, type=int, metavar=("FIRST", "LAST"),
+                        help="printable excerpt by inclusive physical line numbers (from 1)")
     parser.add_argument("--output", required=True, type=Path, metavar="FILE")
     args = parser.parse_args(argv)
     try:
         case = get_case(args.case)
         lines = case.path.read_text(encoding="utf-8").splitlines()
         steps = trace(lines, case.name + "/dialogue.txt")
-        page = render(case.name, case.question, steps)
+        if args.print_range:
+            page = _print_range(case.name, case.question, steps, *args.print_range)
+        else:
+            page = render(case.name, case.question, steps)
         with args.output.open("x", encoding="utf-8", newline="\n") as output:
             output.write(page)
     except (ValueError, OSError) as error:

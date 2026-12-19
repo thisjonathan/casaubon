@@ -12,6 +12,16 @@ _TEI = "http://www.tei-c.org/ns/1.0"
 _NS = {"": _TEI}
 _XML = "{http://www.w3.org/XML/1998/namespace}"
 _ID = _XML + "id"
+_FORBIDDEN_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _registry_text(value, key, field):
+    """ElementTree can serialize characters forbidden by XML 1.0."""
+    invalid = _FORBIDDEN_XML.search(value)
+    if invalid:
+        raise ValueError(f"TEI — document {key} {field} contains U+{ord(invalid[0]):04X} "
+                         "forbidden by XML 1.0")
+    return value
 
 
 def _header(root):
@@ -45,14 +55,22 @@ def _passage(body, passage, document):
 
     for kind, text in (("gloss", passage.gloss), ("reading", passage.reading)):
         ET.SubElement(paragraph, "note", type=kind, resp="#local.editor").text = text
+    seen_grants = set()
     for grant in passage.grants:
+        if grant in seen_grants:
+            raise ValueError(f"TEI — passage {passage.id!r} has repeated grant {grant!r}")
+        seen_grants.add(grant)
         note = ET.SubElement(paragraph, "note", type="grant", resp="#local.editor")
         ET.SubElement(note, "code").text = grant
-        ET.SubElement(note, "seg", type="locator").text = document.claims[grant]
+        ET.SubElement(note, "seg", type="locator").text = _registry_text(
+            document.claims[grant], passage.document, f"locator for {grant}")
 
 
 def render(passages):
-    """Serialize validated catalog passages in input order to XML bytes."""
+    """Serialize a nonempty iterable of validated passages in input order.
+
+    Reject duplicate passage IDs and repeated grants within a passage.
+    """
     from .registry import DOCS
 
     root = ET.Element("TEI", {"xmlns": _TEI, "xml:lang": "en"})
@@ -60,24 +78,33 @@ def render(passages):
     text = ET.SubElement(root, "text")
     body = ET.SubElement(text, "body")
     documents = {}
+    passage_ids = set()
     for passage in passages:
+        if passage.id in passage_ids:
+            raise ValueError(f"TEI — duplicate xml:id {passage.id!r}")
+        passage_ids.add(passage.id)
         document = None
         if passage.document is not None:
             document = DOCS[passage.document]
             documents[passage.document] = document
         _passage(body, passage, document)
 
+    if not passage_ids:
+        raise ValueError("TEI — expected a nonempty text/body")
+
     if documents:
         back = ET.SubElement(text, "back")
         bibliography = ET.SubElement(ET.SubElement(back, "div", type="documents"), "listBibl")
         for key, doc in documents.items():
             record = ET.SubElement(bibliography, "bibl", {"xml:id": "doc." + key, "n": key})
-            ET.SubElement(record, "title").text = doc.title
-            ET.SubElement(record, "ptr", target=doc.url)
+            ET.SubElement(record, "title").text = _registry_text(doc.title, key, "title")
+            ET.SubElement(record, "ptr", target=_registry_text(doc.url, key, "url"))
             ET.SubElement(record, "note", type="mapping").text = f"sources/{doc.case}/case.json"
 
     ET.indent(root)
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
+    data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    # XML parsers normalize literal CR and CRLF to LF. Escape after markup quoting.
+    return data.replace(b"\r", b"&#13;") + b"\n"
 
 
 class _ProfileBuilder(ET.TreeBuilder):
@@ -200,18 +227,36 @@ def _compare_catalog(rows, catalog_rows):
         raise ValueError("\n".join(differences))
 
 
+class _StoreOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"{option_string} may only be specified once")
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--output", type=Path, metavar="FILE",
+    mode.add_argument("--output", action=_StoreOnce, type=Path, metavar="FILE",
                       help="create a new file (default: standard output)")
-    mode.add_argument("--inspect", type=Path, metavar="FILE",
+    mode.add_argument("--inspect", action=_StoreOnce, type=Path, metavar="FILE",
                       help="validate a local export and print its catalog passages")
     parser.add_argument("--compare-catalog", action="store_true",
                         help="with --inspect, require each passage to match the local catalog by ID")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--document", action=_StoreOnce, metavar="KEY",
+                           help="export passages mapped to KEY")
+    selection.add_argument("--unlinked", action="store_true",
+                           help="export only passages without a document mapping")
+    parser.add_argument("--language", action=_StoreOnce, choices=("grc", "la"),
+                        help="restrict export by excerpt language")
     args = parser.parse_args(argv)
     if args.compare_catalog and args.inspect is None:
         parser.error("--compare-catalog requires --inspect FILE")
+    if args.inspect is not None and (
+        args.document is not None or args.unlinked or args.language is not None
+    ):
+        parser.error("--document, --unlinked and --language cannot be used with --inspect")
     try:
         # Registry discovery also reads source files and may report input errors.
         from . import catalog
@@ -226,7 +271,11 @@ def main(argv=None):
             for row in rows:
                 print(catalog.format_passage(row), end="\n\n")
             return
-        data = render(catalog.load())
+        rows = tuple(catalog.search(catalog.load(), document=args.document,
+                                    language=args.language, linked=False if args.unlinked else None))
+        if not rows:
+            raise ValueError("no matching passages for TEI export")
+        data = render(rows)
         if args.output is None:
             sys.stdout.buffer.write(data)
         else:

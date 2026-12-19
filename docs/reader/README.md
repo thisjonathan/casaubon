@@ -4,7 +4,7 @@ From the repository root, choose a new filename. Python 3.10 or later suffices.
 
 ```sh
 python3 -B -m casaubon.reader --output desk.html
-python3 -B -m unittest tests.test_reader tests.test_reader_notes
+python3 -B -m unittest tests.test_reader tests.test_reader_notes tests.test_reader_compare
 ```
 
 Open the file with JavaScript enabled. Everything travels in the file, including
@@ -35,6 +35,54 @@ Bookmark the address after opening a pair, for example
 open just that passage in A, for example `desk.html#vincent-union`.
 Fragments use exact catalog IDs in order. An unknown ID clears the panels
 and shows a warning. Filters stay local to the page.
+
+## Find a direct signed grant
+
+From a fresh desk, Tab past the Greek examples to **Direct signed grant**.
+Type `pri` to select `priorabsence(word)`. The only result is `arius-before`.
+Tab twice and press Enter to open A. Shift+Tab four times back to the grant
+and type `!p` to select `!priorabsence(word)`. Only `nicaea-before` remains.
+Tab three times and press Enter to open B. Compare the two signs below B.
+
+Use **Back to search** and choose `suffered(word,human)` in the grant list.
+The results are `cyril-cross` and `gregory-passion`. The open pair stays put.
+Leo's `leo-cross` links crucifixion directly and needs a rule for suffering.
+Gregory's [catalog note](../../sources/catalog.json) distinguishes the
+excerpt's capacity to suffer from the event attributed in the local mapping.
+
+The list includes each signed formula linked by an excerpt once. It checks
+one exact grant at a time, excluding inferences and unlinked passages.
+Search still covers the same seven text fields. All active filters must
+match. Try **Greek**, **Gregory101** and `passion` with the suffering grant
+to isolate `gregory-passion`. Switch to **Latin** for no matches. Choose
+**All** under **Direct signed grant** to clear just that filter, or use
+**Reset desk** to restore the opening pair and clear all filters.
+
+## Compare direct grants
+
+Open both cards and scroll below B to **Compare direct grants**. Try these
+addresses with the file generated above.
+
+| Address | Expected comparison |
+| --- | --- |
+| `desk.html#nicaea-son,nicaea-latin` | Two shared grants, including the denial `!created(word)`. Both sides cite [325] Profession §1. |
+| `desk.html#arius-before,nicaea-before` | Opposite signs for `priorabsence(word)`. Compare the letter's close with the condemned quotation below. |
+| `desk.html#cyril-cross,leo-cross` | Both link `crucified(word,human)`. Only A links `suffered(word,human)` directly, even though Leo's document can derive it. |
+| `desk.html#nicaea-son,john-flesh-la` | B has no linked grants. The two grants on A appear under **A only**. |
+
+**Shared grants** requires the same formula including its sign. **Opposite
+signs** pairs the exact same predicate and arguments with and without a
+leading `!`. Each side cites its document key and grant locator. **A only**
+and **B only** list grants for which the other excerpt links neither sign.
+An omission says nothing about the author's position. A single open card
+clears the comparison.
+
+Python compares every ordered pair in catalog order without truncation.
+The page stores one layout number per pair and reuses lists of grant
+positions. The table grows quadratically with the number of passages.
+It excludes other grants of the same document and all inferred consequences.
+See [the dialogue guide](../dialogues/README.md) for comparison after closure.
+The display supplies no judgment or Agda certificate.
 
 ## Keep a personal reading list
 
@@ -120,28 +168,55 @@ supply the literal queries with an ASCII keyboard. Check for visible focus,
 zero horizontal overflow, no script errors and no network requests.
 The [unit tests](../../tests/test_reader.py) compare the embedded records
 against `catalog.load()` and the registry independently of these browser checks.
+The [comparison test](../../tests/test_reader_compare.py) expands the embedded
+layouts for every ordered pair and checks signs, order and both citations.
+It does not run JavaScript. To check rendering, run the plans below in a
+browser and compare each selector's visible texts in order, including repeats.
+As a negative control, insert `return;` immediately after the opening brace
+of `function compare(left, right)` in a disposable HTML copy. The first
+320-pixel step must fail on `#shared code` and `#comparison small` even
+though both article links still match. Discard the copy.
 
 At 320 CSS pixels, Greek and 325 leave two passages. Each spelling narrows
 them to `nicaea-son`. Inspect the stacked cards, wrapping edition URL and
-grants, single-passage link, return to search and reset.
+grants, single-passage link, return to search and reset. Then type ahead
+in the results for Arius and Nicaea. From A, Shift+Tab three times returns
+to the results. Scroll below B to inspect the two signs and their locators.
+Return through **Back to search** and swap the passages. The denial and
+its citation now come first.
 
 ```json
 {"width":320,"height":850,"steps":[
-  {"keys":[],"expect":{"#count":["24 passages"]},"screenshot":true},
+  {"keys":[],"expect":{"#count":["24 passages"],"article a":["#nicaea-son","#nicaea-latin"],"#shared code":["!created(word)","sameessence(word,father)"],"#opposite code":[],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [325] · Profession §1","B [325] · Profession §1","A [325] · Profession §1","B [325] · Profession §1"]},"screenshot":true},
   {"keys":["Tab","Tab","g","Tab","3"],"focus":"document","contains":["2 passages"],"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"plain","contains":["1 passage"]},
   {"keys":["Tab","Enter"],"focus":"accented","contains":["1 passage"],"screenshot":true},
-  {"keys":["Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-son"],"#A code":["!created(word)","sameessence(word,father)"]},"screenshot":true},
-  {"keys":["Tab","Enter"],"focus":"A","contains":["No passage selected"]},
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-son"],"#A code":["!created(word)","sameessence(word,father)"]},"screenshot":true},
+  {"keys":["Tab","Enter"],"focus":"A","contains":["No passage selected"],"expect":{"#pair":["Open both A and B to compare their linked grants."],"#comparison code":[]}},
   {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
   {"keys":["Enter"],"focus":"query"},
-  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true}
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","Tab","a","r","i","u","s","-","b","Tab","Enter"],"focus":"A"},
+  {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","n","i","c","a","e","a","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#arius-before","#nicaea-before"],"#shared code":[],"#opposite code":["priorabsence(word)","!priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [Arius] · Church History I.4, close of letter","B [325] · Closing anathemas §2"]}},
+  {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
+  {"keys":["Enter","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-before"]}},
+  {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","a","r","i","u","s","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#nicaea-before","#arius-before"],"#shared code":[],"#opposite code":["!priorabsence(word)","priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [325] · Closing anathemas §2","B [Arius] · Church History I.4, close of letter"]}}
 ]}
 ```
 
-At 1280 CSS pixels, search for `zzz` and reset. From the search box,
+At 1280 CSS pixels, Tab seven times to **Direct signed grant**. Type
+`pri` for `priorabsence(word)`, `!p` for `!priorabsence(word)` and `suf` for
+`suffered(word,human)`. Between selections, Tab to the results and Shift+Tab
+back to start a fresh type-ahead sequence. Check each preview while the grant
+still has focus. Expect `arius-before`, then `nicaea-before`, then `cyril-cross`.
+Tab and type `g` to preview the second suffering result, `gregory-passion`.
+The opening cards and their two shared grants should stay in place throughout.
+In a disposable copy, removing `grant` from the search listener list should
+leave the count at 24 and fail the first preview check.
+
+Shift+Tab seven times to search for `zzz` and reset. From the search box,
 Tab to **Language** and type `l`, then Tab to **Document** and type `u`.
-Check the John 1:1 preview. Tab four times to the results and type `john-f`
+Check the John 1:1 preview. Tab five times to the results and type `john-f`
 without pausing for John 1:14. Tab twice and press Enter to open it in B. Check the locator
 and **Catalog only** message, then Tab and press Enter to follow its link
 into A alone. Tab three times to **Add or edit A**, press Enter and save
@@ -150,11 +225,16 @@ the blank note with Tab and Enter.
 ```json
 {"width":1280,"height":1000,"steps":[
   {"keys":[],"expect":{"#count":["24 passages"],"article a":["#nicaea-son","#nicaea-latin"]},"screenshot":true},
-  {"keys":["Tab","z","z","z"],"focus":"query","contains":["No matches"],"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","Tab","p","r","i"],"focus":"grant","expect":{"#count":["1 passage"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Arius, Letter to Eusebius of Nicomedia · §4, opening clause"]},"screenshot":true},
+  {"keys":["Tab","Shift+Tab","!","p"],"focus":"grant","expect":{"#count":["1 passage"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Nicaea I, Creed (325) · Closing anathemas, second reported proposition"]},"screenshot":true},
+  {"keys":["Tab","Shift+Tab","s","u","f"],"focus":"grant","expect":{"#count":["2 passages"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Cyril of Alexandria, Twelve Anathemas · Anathema 12, object of the required confession"]},"screenshot":true},
+  {"keys":["Tab","g"],"focus":"matches","expect":{"#count":["2 passages"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Gregory of Nazianzus, Letter 101 to Cledonius · Contrast of flesh and divinity"]},"screenshot":true},
+  {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","z","z","z"],"focus":"query","contains":["No matches"],"screenshot":true},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]}},
   {"keys":["Tab","l","Tab","u"],"focus":"document","expect":{"#count":["2 passages"],"#preview":["Latin · Gospel according to John · John 1:1, final clause"]}},
-  {"keys":["Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"B","expect":{"#A a":["#nicaea-son"],"#B a":["#john-flesh-la"],"#B aside div:nth-of-type(2)":["John 1:14, opening clause"],"#B aside div:last-child":["Catalog only · no document or direct grants"]},"screenshot":true},
+  {"keys":[],"expect":{"article a":["#nicaea-son","#john-flesh-la"],"#shared code":[],"#opposite code":[],"#onlyA code":["!created(word)","sameessence(word,father)"],"#onlyB code":[],"#comparison small":["A [325] · Profession §1","A [325] · Profession §1"]}},
   {"keys":["Tab","Enter"],"focus":"A","expect":{"article a":["#john-flesh-la"],"#B h2":["B · No passage selected"]},"screenshot":true},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"note","contains":["Personal note for john-flesh-la"]},
   {"keys":["Tab","Enter"],"focus":"listStatus","expect":{"#entries b":["john-flesh-la"],"#listStatus":["Saved john-flesh-la. Saved passages: 1"]},"screenshot":true}

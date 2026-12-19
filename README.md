@@ -4,6 +4,15 @@
 
 Casaubon is an experiment in typed comparison. The dialogue interpreter tracks a speaker’s sources, readings and commitments. A second experiment looks for the smallest relational structure preserving the patterns shared by several models. The Agda modules give precise statements and proofs for both experiments.
 
+## Choose a reading route
+
+Open the [study and tool directory](docs/studies/README.md) for the full
+index, or follow one question from a local transcription to a verdict.
+
+* [What does οὐ ποιηθέντα deny?](docs/studies/README.md#route-1-from-greek-to-a-certificate) Follow a Greek clause through a signed grant to an Agda certificate.
+* [Who can prove the title Theotokos?](docs/studies/README.md#route-2-who-can-prove-the-title) Compare two letters, then split the premises between speakers.
+* [What does unum principium count?](docs/studies/README.md#route-3-what-does-the-latin-count) Find the different grounds for two matching answers.
+
 ## Start with a disagreement
 
 Extract the repo, change into `Casaubon/` and run these commands with Python 3.10 or newer. They need only the standard library. The program runs offline.
@@ -61,7 +70,7 @@ python3 -m casaubon source Augustine5 'proceeds(spirit,word)'
 
 | Goal | Start here |
 | --- | --- |
-| Read the original passages, inspect their formalization and run the examples | [Source index](sources/README.md) · 13 cases and 22 document keys |
+| Find a case or document key | [Source index](sources/README.md) · [tested inventory](tests/test_passion_sources.py) of 13 cases and 22 document keys. Run `python3 -m casaubon list` for your checkout. |
 | Compare the Latin readings of procession | [John, the Quicumque and Augustine](sources/13-procession/README.md) · run `python3 -m casaubon run 13` |
 | Inspect two proofs side by side in a browser | [Offline atlas](docs/atlas/README.md) |
 | Try an objection or temporarily adopt someone else’s assumptions | [Dialogue language](docs/dialogues/README.md) · run `python3 dialogue.py` |
@@ -88,6 +97,6 @@ python3 -m unittest -v
 (cd agda && agda --no-libraries All.agda)
 ```
 
-The first command replays 150 judgments. The second validates catalog links to direct grants and checks the generated Agda text against the inputs. The final command type-checks the proofs with Agda using built-ins only. Read the [proof boundary](agda/README.md#what-the-check-establishes) before drawing historical conclusions.
+The first command replays the dialogues and reports the judgment count. The second validates catalog links to direct grants and checks the generated Agda text against the inputs. The final command type-checks the proofs with Agda using built-ins only. Read the [proof boundary](agda/README.md#what-the-check-establishes) before drawing historical conclusions.
 
 With Make installed, `make test` runs the Python checks and `make verify` adds Agda. Run `make dist` to build `dist/Casaubon.zip` from the project files. The archive omits compiler caches and build outputs.

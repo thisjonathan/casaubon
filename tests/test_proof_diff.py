@@ -1,0 +1,68 @@
+import json
+import subprocess
+import sys
+import unittest
+
+from casaubon import compare, dialogue
+from casaubon.registry import DOCS, ROOT
+
+
+class ProofDiffTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(hasattr(compare, "proof_diff"))
+        self.diff = compare.proof_diff
+
+    def cli(self, *args):
+        return subprocess.run([sys.executable, "-B", "-m", "casaubon.compare",
+                               "--proof-diff", *args], cwd=ROOT,
+                              capture_output=True, encoding="utf-8")
+
+    def test_case_13(self):
+        args = ("Quicumque", "Augustine5", "proceeds(spirit, word)")
+        default = compare.compare(*args)
+        result = self.diff(*args)
+        claim = "proceeds(spirit,word)"
+        self.assertEqual(result["query"], claim)
+        self.assertEqual([r["claim"] for r in result["rows"]], [claim])
+        row = result["rows"][0]
+        for side, kind in (("left", "direct"), ("right", "derived")):
+            self.assertEqual(row[side]["kind"], kind)
+            self.assertEqual(row[side]["status"], default["query"][side])
+            self.assertEqual(row[side]["steps"][0], {"claim": claim, **default[side][claim]})
+        self.assertEqual(row["right"]["steps"][1]["claim"], "jointorigin(spirit,father,word)")
+        report = self.cli(*args)
+        self.assertEqual(report.returncode, 0, report.stderr)
+        for part in ("direct", "derived", "SUPPORTED", "Quicumque · Latin version",
+                     "jointson ·", "Augustine5 · V.14.15"):
+            self.assertIn(part, report.stdout)
+        self.assertNotIn("jointfather", report.stdout)
+        self.assertEqual(json.loads(self.cli(*args, "--json").stdout), result)
+
+    def test_document_pairs_against_original_grants(self):
+        known = {key: set(dialogue.close((key,))) for key in DOCS}
+        for a in DOCS:
+            for b in DOCS:
+                expected = sorted((known[a] & known[b]) &
+                                  (DOCS[a].claims.keys() ^ DOCS[b].claims.keys()))
+                self.assertEqual([r["claim"] for r in self.diff(a, b)["rows"]], expected, (a, b))
+
+    def test_signed_local_and_multiple_steps(self):
+        p = "!count(naturalwills,one)"
+        trial = dialogue.Speaker(claims={p: "trial · A", p[1:]: "trial · B"})
+        row, = self.diff("681", trial, p)["rows"]
+        self.assertEqual((row["left"]["status"], row["right"]["status"]), ("supported", "both"))
+        self.assertEqual(row["right"]["kind"], "direct")
+        self.assertEqual(self.diff("681", trial, p[1:])["rows"], [])
+        trial = dialogue.Speaker(claims={"theotokos(mary)": "trial"})
+        row, = self.diff(trial, "431")["rows"]
+        steps = row["right"]["steps"]
+        self.assertEqual([s["origin"].split(" · ")[0] for s in steps],
+                         ["title", "birth", "431", "431", "431"])
+
+    def test_empty_and_invalid(self):
+        self.assertEqual(self.diff("John1526", "Quicumque")["rows"], [])
+        for args in [("325", "Arius", "god(icon)"), ("--matrix", "325", "--claim", "union")]:
+            report = self.cli(*args)
+            self.assertEqual(report.returncode, 2)
+            self.assertEqual(report.stdout, "")
+            self.assertNotIn("Traceback", report.stderr)

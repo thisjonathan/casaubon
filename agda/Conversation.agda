@@ -6,6 +6,7 @@ module Conversation where
 -- states exactly what the audience can use before and after the exchange.
 open import Councils
 open import Base using (_≡_; refl; ⊥-elim)
+open import KnowledgeOrder using (Inclusion; Transport; transport)
 
 data Voice : Set where A B : Voice
 
@@ -34,6 +35,33 @@ data Script : World → World → Set₁ where
   joint  : ∀ {Γ} (p : Signed) → Derive (Pool Γ) p → Script Γ Γ
   within : ∀ {Γ Δ} → Script Γ Δ → Script Γ Γ
   _then_ : ∀ {Γ Δ Θ} → Script Γ Δ → Script Δ Θ → Script Γ Θ
+
+-- Only the endpoints matter. A discharged subscript exports no grants.
+scriptInclusion : ∀ {Γ Δ} → Script Γ Δ → (s : Voice) → Inclusion (Γ s) (Δ s)
+scriptInclusion (commit _ _) s = old
+scriptInclusion (adopt _ _) s = old
+scriptInclusion (report _ _) s g = g
+scriptInclusion (answer _ _ _ _) s g = g
+scriptInclusion (joint _ _) s g = g
+scriptInclusion (within _) s g = g
+scriptInclusion (x then y) s g = scriptInclusion y s (scriptInclusion x s g)
+
+preserveSpeaker : ∀ {Γ Δ} → Script Γ Δ → (s : Voice) → Transport (Γ s) (Δ s)
+preserveSpeaker x s = transport (scriptInclusion x s)
+
+-- Compare conclusions after deriving separately. Proofs may differ by voice.
+Shared : World → Signed → Set
+Shared Γ p = (s : Voice) → Derive (Γ s) p
+
+preserveShared : ∀ {Γ Δ p} → Script Γ Δ → Shared Γ p → Shared Δ p
+preserveShared x proofs s = preserveSpeaker x s (proofs s)
+
+-- In a pooled proof, each leaf retains its own supplying voice.
+preservePool : ∀ {Γ Δ} → Script Γ Δ → Transport (Pool Γ) (Pool Δ)
+preservePool x = transport λ { (via s g) → via s (scriptInclusion x s g) }
+
+sharedToPool : ∀ {Γ p} → Shared Γ p → Derive (Pool Γ) p
+sharedToPool proofs = transport (via A) (proofs A)
 
 -- The same sound can elaborate to two claims. The explicit sense is
 -- part of the typing judgment and has no dependence on success of a proof.
@@ -113,3 +141,62 @@ neither _ (from-1994-5 d) = noBook d
 neither _ (from-Gregory101-5 d) = noBook d
 neither A (rule-title _ q) = leftMissing q
 neither B (rule-title p _) = rightMissing′ p
+
+noSharedTitle : Shared Γ₃ title → ⊥
+noSharedTitle proofs = neither A (proofs A)
+
+-- Both speakers can deny the title without losing the pooled proof.
+Γ₅ : World
+Γ₅ = Extend (Extend Γ₃ A (local (opposite title))) B (local (opposite title))
+
+objections : Script Γ₃ Γ₅
+objections = commit A (opposite title) then commit B (opposite title)
+
+sharedDenial : Shared Γ₅ (opposite title)
+sharedDenial A = given (old (new refl))
+sharedDenial B = given (new refl)
+
+jointConflict : Status (Pool Γ₅) title both
+jointConflict = preservePool objections pooled , sharedToPool sharedDenial
+
+-- A fresh hypothetical exchange. Only A adopts the book.
+Δ₁ Δ₂ Δ₃ : World
+Δ₁ = Extend Empty A (book d-431)
+Δ₂ = Extend Δ₁ B (local title)
+Δ₃ = Extend Δ₂ B (local (opposite title))
+
+agreement : Script Empty Δ₂
+agreement = adopt A d-431 then commit B title
+
+sharedTitle : Shared Δ₂ title
+sharedTitle A = rule-title (rule-birth (from-431-1 bookA) (from-431-3 bookA))
+                           (from-431-2 bookA)
+  where
+  bookA : Δ₂ A (book d-431)
+  bookA = old (new refl)
+sharedTitle B = given (new refl)
+
+noDenial : (s : Voice) → Derive (Δ₂ s) (opposite title) → ⊥
+noDenial _ (given (old (old ())))
+
+initialSupport : (s : Voice) → Status (Δ₂ s) title supported
+initialSupport s = sharedTitle s , noDenial s
+
+initialPool : Status (Pool Δ₂) title supported
+initialPool = sharedToPool sharedTitle , λ { (given (via s g)) → noDenial s (given g) }
+
+objection : Script Δ₂ Δ₃
+objection = commit B (opposite title)
+
+retainedTitle : Shared Δ₃ title
+retainedTitle = preserveShared objection sharedTitle
+
+stillSupported : Status (Δ₃ A) title supported
+stillSupported = retainedTitle A , λ { (given g) →
+  noDenial A (given (privateToSpeaker (λ ()) g)) }
+
+localConflict : Status (Δ₃ B) title both
+localConflict = retainedTitle B , given (new refl)
+
+pooledConflict : Status (Pool Δ₃) title both
+pooledConflict = sharedToPool retainedTitle , given (via B (new refl))

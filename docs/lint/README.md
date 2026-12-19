@@ -44,6 +44,59 @@ By default a clean check prints nothing in human mode and `[]` in JSON.
   `--strict`. Strict mode leaves the diagnostics unchanged.
 * Exit 2 means an input or command-line error and takes precedence over 1.
 
+## Select a turn in an editor
+
+```sh
+python3.12 -B -m casaubon.lint --ranges sources/07-wills/dialogue.txt
+python3.12 -B -m casaubon.lint --ranges --bindings sources/02-hypostasis/dialogue.txt
+printf '  use 681 ξ  # trial\n\tA ? ONE   WILL\npop\n' | python3.12 -B -m casaubon.lint --ranges
+```
+
+`--ranges` implies `--json`. It keeps every existing field, the diagnostic
+order and the exit status. Python callers can use `check_input(path, ranges=True)`
+or `lint(lines, "trial", ranges=True)` with one original turn per string.
+Both accept `bindings=True` too.
+
+In [case 07](../../sources/07-wills/dialogue.txt) the warning on line 3
+selects `A ? one will`. The extra fields are
+
+```json
+{
+  "reason": "ambiguous",
+  "range": {
+    "start": {"line": 2, "character": 0},
+    "end": {"line": 2, "character": 12}
+  }
+}
+```
+
+Keep the top-level one-based `line` for display. Inside `range` both
+coordinates start at zero and the end is exclusive. Count UTF-16 code
+units from the original line start. A tab, a Greek letter in the BMP and
+a combining mark each count as one, a supplementary character as two.
+Use the [same line breaks as replay](#matching-replay) when indexing a buffer.
+
+The selection covers the whole command, excluding indentation, trailing
+whitespace and the first `#` and everything after it. It preserves case and
+internal spacing. An unclosed frame selects its opening `push`, a binding
+its definition. The hypothetical pipe above exits 1 and selects
+`use 681 ξ` at offsets [2, 11), `A ? ONE   WILL` at [1, 15) and `pop` at
+[0, 3). Lint reports the first problem per turn and continues on later turns.
+
+Use the stable pair `code` and `reason` for dispatch. Messages are for readers.
+
+| Code | Reasons |
+| --- | --- |
+| `AMBIGUOUS`, `UNCLOSED`, `BINDING` | `ambiguous`, `unclosed`, `binding` respectively |
+| `REJECTED` | `syntax`, `unmatched_pop`, `unknown_source`, `unknown_reading`, `unknown_rule`, `invalid_pool`, `pooled_phrase` |
+| `ILL-TYPED` or a rejected pooled formula | [Parser codes](../terms/README.md) `syntax`, `unknown_predicate`, `arity`, `unknown_term`, `wrong_sort`. The fallback for an unclassified type warning is `ill_typed`. |
+| `INPUT` | `unreadable` or `invalid_utf8` |
+
+Both input failures have a null `range`. Only `invalid_utf8` adds
+`byte_range` with zero-based `start` and exclusive `end` in the original
+byte stream. It covers the first sequence rejected by the decoder.
+The message still counts bytes from one. The entire input is skipped.
+
 ## Trace readings and commitments
 
 ```sh
