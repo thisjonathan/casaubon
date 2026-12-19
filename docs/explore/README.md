@@ -106,3 +106,53 @@ Use an explicit positive relation such as `Apart` when appropriate.
 Run `python3.12 -B -m unittest tests.test_countermodels` for the examples,
 budget boundaries and a brute-force comparison over all pairs of
 two-vertex directed graphs with and without a fixed root.
+
+## Limit a core search
+
+To keep the existential conjunctions shared by the fork and chain, form
+their product and search for a smallest retract. In this hypothetical
+comparison, both graphs use one binary relation `E` and three fixed names.
+Run from the repository root.
+
+```python
+from casaubon.explore import CHAIN, FORK, core, graph, product, search_core
+
+p = product(graph(FORK, named=True), graph(CHAIN, named=True))
+trial = search_core(p, limit=25)
+assert trial.truncated and trial.result is None
+assert (trial.steps, trial.pruned, trial.retractions) == (25, 12, 2)
+
+done = search_core(p, limit=26)
+assert not done.truncated and done.result == core(p)
+assert (done.steps, done.pruned, done.retractions) == (26, 13, 2)
+k, projection = done.result
+w = ("a", "b")
+assert len(k.vertices) == 4 and projection[w] == w
+assert (w, k.names["c"]) in k.relations["E"]
+```
+
+The fork uses `a` and the chain uses `b` to witness an arrow into `c`.
+The pair survives alongside the three names. The core preserves existence
+of witnesses. Keep the product for the unique pairing of maps.
+
+`search_core(p)` and `limit=None` run exhaustively, as do the unchanged
+`core(p)` and `proper_retraction(p)` calls. A limit must otherwise be a
+nonnegative integer excluding booleans. Zero stops before the first visit.
+Each call starts fresh.
+
+* `steps` counts visited partial and total maps in depth-first vertex
+  order, including the root fixing the names in every round. Choosing an
+  image also fixes it in the same step. Skipped images already mapped
+  elsewhere cost no visit.
+* `pruned` counts visits rejected for losing at least one fact.
+  `retractions` counts completed proper folds. All rounds share the limit.
+* `truncated` means another visit was required. Even after two folds at
+  step 25, minimality is undecided. Only an exhaustive final round with
+  no proper retraction returns a core and the composed map from the input.
+  Finishing exactly at the limit succeeds.
+
+Use tiny single-sort models. Search can be exponential and recursion depth
+depends on the vertex count. The limit bounds visits, leaving tuple checks,
+map copies and induced model construction outside the count. These Python
+diagnostics have no Agda certificate. Run
+`python3.12 -B -m unittest tests.test_pattern_search` to check the boundaries.

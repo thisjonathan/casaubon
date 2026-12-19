@@ -252,13 +252,38 @@ def enumerate_homomorphisms(source: Model, target: Model, *, sorts=None,
     return Homomorphisms(tuple(maps), steps, False)
 
 
-def proper_retraction(model: Model) -> dict | None:
-    """Search for a nonidentity idempotent endomorphism, fixing every name."""
+@dataclass(frozen=True)
+class CoreSearch:
+    """A completed (core, projection) or no result if the search was cut short."""
+    result: tuple[Model, dict] | None
+    steps: int
+    pruned: int
+    retractions: int
+
+    @property
+    def truncated(self) -> bool:
+        return self.result is None
+
+
+@dataclass
+class _Budget:
+    limit: int | None
+    steps: int = 0
+    pruned: int = 0
+    truncated: bool = False
+
+
+def _proper_retraction(model, budget):
     def search(f):
+        if budget.steps == budget.limit:
+            budget.truncated = True
+            return None
+        budget.steps += 1
         # Prune as soon as a fully assigned fact has an impossible image.
         for rows in model.relations.values():
             for row in rows:
                 if all(x in f for x in row) and tuple(f[x] for x in row) not in rows:
+                    budget.pruned += 1
                     return None
         if len(f) == len(model.vertices):
             return f if any(not _same_vertex(x, y) for x, y in f.items()) else None
@@ -268,11 +293,39 @@ def proper_retraction(model: Model) -> dict | None:
                 continue
             # Idempotence requires every image vertex to be fixed.
             answer = search(f | {x: y, y: y})
-            if answer is not None:
+            if answer is not None or budget.truncated:
                 return answer
         return None
 
     return search({x: x for x in model.names.values()})
+
+
+def proper_retraction(model: Model) -> dict | None:
+    """Search for a nonidentity idempotent endomorphism, fixing every name."""
+    return _proper_retraction(model, _Budget(None))
+
+
+def search_core(model: Model, *, limit: int | None = None) -> CoreSearch:
+    """Count search nodes across all folds, including the final minimality check.
+
+    Each visit to a partial or total map costs one step, including each
+    root. Count a visit as pruned if it loses a fact. A nonnegative integer
+    limit stops before the next unpaid visit. None allows exhaustive search.
+    """
+    if limit is not None and (type(limit) is not int or limit < 0):
+        raise ValueError("expected a nonnegative integer limit or None")
+    budget = _Budget(limit)
+    retractions = 0
+    projection = {v: v for v in model.vertices}
+    while (r := _proper_retraction(model, budget)) is not None:
+        retractions += 1
+        projection = {x: r[y] for x, y in projection.items()}
+        keep = tuple(x for x in model.vertices if _same_vertex(r[x], x))
+        tables = {k: {row for row in rows if all(x in keep for x in row)}
+                  for k, rows in model.relations.items()}
+        model = Model(keep, tables, model.names.copy(), arities=model.arities)
+    result = None if budget.truncated else (model, projection)
+    return CoreSearch(result, budget.steps, budget.pruned, retractions)
 
 
 def core(model: Model) -> tuple[Model, dict]:
@@ -283,14 +336,9 @@ def core(model: Model) -> tuple[Model, dict]:
     noninjective endomorphism has a proper retraction as a power.
     Exhaustive search is exponential and intended for small examples.
     """
-    projection = {v: v for v in model.vertices}
-    while (r := proper_retraction(model)) is not None:
-        projection = {x: r[y] for x, y in projection.items()}
-        keep = tuple(x for x in model.vertices if _same_vertex(r[x], x))
-        tables = {k: {row for row in rows if all(x in keep for x in row)}
-                  for k, rows in model.relations.items()}
-        model = Model(keep, tables, model.names.copy(), arities=model.arities)
-    return model, projection
+    result = search_core(model).result
+    assert result is not None
+    return result
 
 
 def closure(edges: set[tuple]) -> set[tuple]:
