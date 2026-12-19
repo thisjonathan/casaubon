@@ -199,6 +199,59 @@ def distinguish(left: Model, right: Model, *, sorts=None, max_atoms=3,
     return Distinction("exhausted", steps)
 
 
+@dataclass(frozen=True)
+class Homomorphisms:
+    """Accepted total maps, assignments tested and whether candidates remain."""
+    maps: tuple[dict, ...]
+    steps: int
+    truncated: bool
+
+
+def enumerate_homomorphisms(source: Model, target: Model, *, sorts=None,
+                            limit=100_000) -> Homomorphisms:
+    """List total maps preserving sorts, names and positive facts.
+
+    >>> from casaubon.explore import Model, enumerate_homomorphisms
+    >>> m = Model((0, 1, 3), {"E": set()}, {"a": 0, "b": 0}, {"E": 2})
+    >>> kinds = {0: "A", 1: "A", 3: "B"}
+    >>> result = enumerate_homomorphisms(m, m, sorts=(kinds, kinds), limit=4)
+    >>> [tuple(f.values()) for f in result.maps]
+    [(0, 0, 3), (0, 1, 3)]
+    >>> result.steps, result.truncated
+    (4, False)
+
+    Sorts and signatures follow distinguish (one sort by default). Each
+    dictionary follows source vertex order. Images range over matching
+    target vertices in their given order, with repetition, last position
+    varying fastest. Each complete sorted assignment costs one step, even
+    if a name or fact fails. The empty source has one assignment.
+
+    limit must be a nonnegative integer excluding bool. Truncation means
+    untested assignments remain. Use tiny models. Search can be exponential,
+    validation and per-map checks are outside the step count, and all
+    accepted maps within the budget are stored in memory.
+    """
+    if type(limit) is not int or limit < 0:
+        raise ValueError("expected a nonnegative integer limit")
+    _check_signature(source, target)
+    sorts, domains = _domains((source, target), sorts)
+    choices = [domains[1].get(sorts[0][x], ()) for x in source.vertices]
+    maps = []
+    steps = 0
+    for images in pairs(*choices):
+        if steps == limit:
+            return Homomorphisms(tuple(maps), steps, True)
+        steps += 1
+        mapping = dict(zip(source.vertices, images, strict=True))
+        if any(not _same_vertex(mapping[x], target.names[name])
+               for name, x in source.names.items()):
+            continue
+        if all(tuple(mapping[x] for x in row) in target.relations[key]
+               for key, rows in source.relations.items() for row in rows):
+            maps.append(mapping)
+    return Homomorphisms(tuple(maps), steps, False)
+
+
 def proper_retraction(model: Model) -> dict | None:
     """Search for a nonidentity idempotent endomorphism, fixing every name."""
     def search(f):
