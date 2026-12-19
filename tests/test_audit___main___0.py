@@ -15,14 +15,14 @@ from casaubon.registry import CASES, ROOT
 
 
 class PublicationTests(unittest.TestCase):
-    def invoke(self, *args):
+    def invoke(self, *args, encoding="utf-8"):
         return subprocess.run(
             [sys.executable, "-B", "-m", "casaubon", *args], cwd=ROOT,
-            capture_output=True, env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            capture_output=True, env={**os.environ, "PYTHONIOENCODING": encoding},
         )
 
-    def rejected(self, diagnostic, *args):
-        result = self.invoke(*args)
+    def rejected(self, diagnostic, *args, encoding="utf-8"):
+        result = self.invoke(*args, encoding=encoding)
         self.assertEqual(result.returncode, 1)
         self.assertIn(diagnostic, result.stderr)
         self.assertNotIn(b"Traceback", result.stderr)
@@ -58,6 +58,13 @@ class PublicationTests(unittest.TestCase):
                     with self.subTest(name=name, flags=flags):
                         self.rejected(diagnostic, "run", "07", "--emit", path, *flags)
                         self.assertFalse(path.exists())
+
+    def test_unencodable_replay_leaves_destination_fresh(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "Ascii.agda"
+            self.rejected(b"'ascii' codec can't encode", "run", "07", "--emit", path,
+                          encoding="ascii")
+            self.assertFalse(path.exists())
 
     def test_replay_and_fresh_emission(self):
         with redirect_stdout(StringIO()) as transcript:

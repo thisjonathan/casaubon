@@ -109,6 +109,7 @@ def main():
         samples = []
         quiet = args.quiet or args.json
         # Publish replay and notice together only after a successful write.
+        output = sys.stdout
         pending = StringIO() if args.emit and not args.json else None
         with redirect_stdout(pending) if args.emit else nullcontext():
             for case in cases:
@@ -116,9 +117,12 @@ def main():
                     print(f"\n{case.name} · {case.question}")
                 samples.extend(dialogue.replay(case.path, quiet=quiet).samples)
             if args.emit:
+                # Detect an unprintable replay before creating the certificate.
+                if pending is not None and not quiet and output.encoding:
+                    pending.getvalue().encode(output.encoding, output.errors or "strict")
                 dialogue.emit(samples, args.emit)
         if pending is not None:
-            sys.stdout.write(pending.getvalue())
+            output.write(pending.getvalue())
         if args.json:
             return write_json("run", cases=[case.name for case in cases], samples=[
                 dict(documents=docs, local=local, query=p, verdict=v, provenance=label)
