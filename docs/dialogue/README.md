@@ -88,3 +88,62 @@ no speaker, advances no line and records no judgment. A rejected command
 still consumes its own line. `depth` counts open suppositions from zero.
 Only the active scope is captured. Saved frames, judgment history, document
 contents and inferred proofs are outside the view.
+
+## Follow questions through a transcript
+
+Use `iter_history` to read [case 07](../../sources/07-wills/dialogue.txt)
+one accepted move at a time. This example selects explicit questions and
+shows the readings of each participant in transcript order.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.dialogue import CASES, iter_history
+
+with CASES["07"].path.open(encoding="utf-8") as lines:
+    for move in iter_history(lines, "07-wills/dialogue.txt"):
+        if move.op != "?":
+            continue
+        readings = [(n, dict(move.after.voices[n].lexicon)) for n in move.actors]
+        print(move.line, move.text.strip(), readings, move.reply[0])
+        for docs, local, claim, verdict, location in move.samples:
+            assert move.post_status(claim) == verdict
+        if move.line == 16:
+            assert move.post_status("count(personalwills,one)", ("A",)) == "open"
+PY
+```
+
+On lines 3, 5, 11 and 14, “one will” gives AMBIGUOUS, OPPOSED, OPEN
+and SUPPORTED. Line 16 pools A and B for one typed question. B brings
+the direct 2014 §8 grant to the pool. A alone still has neither sign
+in this fragment. Pooling leaves both speakers' readings intact.
+
+Each `HistoryMove` keeps the input string as supplied, the operator,
+ordered actor names, reply lines, original judgment samples and a read-only
+post-move snapshot. Blank and comment-only lines count toward the one-based
+line number but yield nothing. AMBIGUOUS, ILL-TYPED, REPORTED and BLOCKED
+are displayed moves with empty samples. A successful `by` has a judgment
+even though its operator differs from `?`.
+
+For a hypothetical commitment, compare the first sample with the new scope.
+
+```python
+from casaubon.dialogue import iter_history
+
+add, deny = iter_history(["A + fusion", "A - fusion"])
+assert deny.samples[0][2:4] == ("!fusion", "opposed")
+assert deny.post_status("!fusion") == "both"
+assert deny.samples[1][2:4] == ("fusion", "both")  # new clash
+```
+
+`post_status` recomputes closure for a canonical signed formula without
+recording a judgment. Its default group is empty on `use`, `push` and
+`pop`, so only shared documents count. Pass a tuple of names to watch
+another group. Undeclared names contribute no personal grants. This
+observation cannot declare a speaker or authorize a pooled command.
+Only the original samples supply transcript judgments for certificates.
+
+Each iteration starts with an empty session. Consume the stream fully to
+validate the transcript. As in `run`, a rejected move raises a labeled
+`ValueError` at that line and unclosed suppositions raise at exhaustion.
+Earlier moves remain available if saved. The iterator keeps active state
+and saved scopes. Retaining every move also retains a snapshot per move.

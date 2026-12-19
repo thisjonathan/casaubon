@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -182,6 +182,17 @@ class SessionSnapshot:
     voices: Mapping[str, SpeakerSnapshot]
 
 
+def _context(books, voices, people):
+    docs, local = dict.fromkeys(books), {}
+    for name in people:
+        speaker = voices.get(name)
+        if speaker is not None:
+            docs.update(dict.fromkeys(speaker.books))
+            for p, who in speaker.claims.items():
+                local.setdefault(p, who)
+    return tuple(docs), local
+
+
 @dataclass
 class Session:
     books: tuple[str, ...] = ()
@@ -203,13 +214,7 @@ class Session:
                                tuple(self.books), MappingProxyType(voices))
 
     def context(self, people):
-        docs, local = dict.fromkeys(self.books), {}
-        for name in people:
-            speaker = self.voices.get(name, Speaker())
-            docs.update(dict.fromkeys(speaker.books))
-            for p, who in speaker.claims.items():
-                local.setdefault(p, who)
-        return tuple(docs), local
+        return _context(self.books, self.voices, people)
 
     def judge(self, people, p, *, detail=True):
         people = tuple(people)
@@ -307,19 +312,65 @@ class Session:
         return report
 
 
-def run(lines, label="session", quiet=False):
-    session = Session(label=label)
+def _turns(session, lines):
     for s in lines:
         try:
             reply = session.turn(s)
         except ValueError as e:
-            raise ValueError(f"{label}:{session.line} {e}") from e
-        if reply and not quiet:
+            raise ValueError(f"{session.label}:{session.line} {e}") from e
+        if reply:
+            yield s, reply
+    if session.stack:
+        raise ValueError(f"{session.label} has unclosed suppositions")
+
+
+@dataclass(frozen=True, slots=True)
+class HistoryMove:
+    """One accepted command with its original judgments and resulting scope."""
+    text: str
+    op: str
+    actors: tuple[str, ...]
+    reply: tuple[str, ...]
+    samples: tuple[tuple[tuple[str, ...], tuple[str, ...], str, str, str], ...]
+    after: SessionSnapshot
+
+    @property
+    def line(self) -> int:
+        return self.after.line
+
+    def post_status(self, claim: str, people: Iterable[str] | None = None) -> str:
+        """Check a canonical signed literal after this move, defaulting to its actors."""
+        if people is None:
+            people = self.actors
+        elif isinstance(people, str):
+            raise TypeError("Pass a sequence of speaker names, e.g. ('Alice',).")
+        context = _context(self.after.books, self.after.voices, people)
+        return status(close(*context), claim)
+
+
+def iter_history(lines: Iterable[str], label: str = "session") -> Iterator[HistoryMove]:
+    """Replay physical lines lazily from an empty session, skipping silent turns."""
+    session = Session(label=label)
+    for text, reply in _turns(session, lines):
+        # Only inspect the operator after turn has accepted the command.
+        command = text.partition("#")[0].strip()
+        if command in ("push", "pop") or command.startswith("use "):
+            actors, op = (), command.split(None, 1)[0]
+        else:
+            name, op, _ = command.split(None, 2)
+            actors = tuple(name.split("&"))
+        samples = tuple(session.samples)
+        session.samples.clear()
+        yield HistoryMove(text, op, actors, tuple(reply), samples, session.snapshot())
+
+
+def run(lines, label="session", quiet=False):
+    session = Session(label=label)
+    for s, reply in _turns(session, lines):
+        if not quiet:
             print(f"\n{session.line:>3}  {s.strip()}")
             for t in reply:
                 print("     " + t)
-    if session.stack:
-        raise ValueError(f"{label} has unclosed suppositions")
     return session
 
 
