@@ -8,6 +8,7 @@ This backend takes no proofs from the dialogue engine.
 
 from collections import defaultdict
 from collections.abc import Mapping, Set
+from dataclasses import dataclass
 import re
 
 from .corpus import SORTS, PREDS, DOCS, RULES
@@ -162,10 +163,42 @@ Status Γ p both      = Derive Γ p × Derive Γ (opposite p)
     return "\n".join(out) + "\n"
 
 
+@dataclass(frozen=True, slots=True)
+class LemmaTrace:
+    """One scope-local declaration and the names referenced by its body."""
+
+    name: str
+    literal: str
+    constructor: str | None
+    grant: str | None = None
+    premises: tuple[str, ...] = ()
+    excluded: tuple[str, ...] = ()
+    blocked: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class AnswerTrace:
+    """Normalized sample and its two roots in a shared Agda scope."""
+
+    number: int
+    scope: str
+    name: str
+    documents: tuple[str, ...]
+    assumptions: tuple[str, ...]
+    query: str
+    verdict: str
+    note: str
+    left: str
+    right: str
+    lemmas: tuple[LemmaTrace, ...]
+
+
 class _Scope:
     """Share proof dependencies between questions with identical grants."""
 
-    def __init__(self, docs, assumptions):
+    def __init__(self, name, docs, assumptions):
+        self.name = name
+        self.declarations = {}
         self.lines = ["data Grants : Grant → Set where"]
         self.direct = {}
         self.memo = {}
@@ -179,11 +212,11 @@ class _Scope:
         for n, lit in enumerate(assumptions, 1):
             signed = _sample_literal(lit, "assumption")
             self.lines.append(f"  input-{n} : Grants (local {signed})")
-            self.direct[lit] = f"given input-{n}"
+            self.direct[lit] = ("given", f"input-{n}")
         for key, lit, label, _ in _sources():
             self.sources[lit].append(label)
             if key in docs:
-                self.direct.setdefault(lit, f"{label} read-{key}")
+                self.direct.setdefault(lit, (label, f"read-{key}"))
         for label, rule in RULES.items():
             self.rules[rule.conclusion].append(("rule-" + _name(label), rule.premises))
 
@@ -194,9 +227,11 @@ class _Scope:
         if lit in self.active:
             raise ValueError(f"cyclic rule dependency at {lit!r}")
         self.active.add(lit)
-        term = self.direct.get(lit)
-        exclusions = ["(given ())"] + [f"({s} ())" for s in self.sources[lit]]
-        if term is None:
+        constructor, grant = self.direct.get(lit, (None, None))
+        dependencies = ()
+        blocked = []
+        exclusions = []
+        if constructor is None:
             for label, premises in self.rules[lit]:
                 # One impossible premise blocks a rule. To apply it we
                 # instead need a positive proof of every premise.
@@ -207,23 +242,45 @@ class _Scope:
                         pattern = ["_"] * len(premises)
                         pattern[i] = "h"
                         exclusions.append(f"({label} {' '.join(pattern)}) = {lemma} h")
+                        blocked.append((label, lemma))
                         break
                     arguments.append(lemma)
                 else:
-                    term = " ".join([label, *arguments])
+                    constructor = label
+                    dependencies = tuple(arguments)
                     break
         self.active.remove(lit)
         typ = f"Derive Grants {_signed(lit)}"
         seq = len(self.memo) + 1
-        if term is not None:
+        if constructor is not None:
             name = f"proof-{seq}"
+            step = LemmaTrace(name, lit, constructor, grant, dependencies)
+            term = " ".join((constructor, grant) if grant else (constructor, *dependencies))
             self.lines += ["", f"{name} : {typ}", f"{name} = {term}"]
         else:
             name = f"absent-{seq}"
+            excluded = ("given", *self.sources[lit])
+            step = LemmaTrace(name, lit, None, excluded=excluded, blocked=tuple(blocked))
             self.lines += ["", f"{name} : {typ} → ⊥"]
+            self.lines += [f"{name} ({label} ())" for label in excluded]
             self.lines += [f"{name} {case}" for case in exclusions]
-        self.memo[lit] = (term is not None, name)
+        self.declarations[name] = step
+        self.memo[lit] = (constructor is not None, name)
         return self.memo[lit]
+
+    def required(self, left, right):
+        # Search can emit unused lemmas before another alternative succeeds.
+        pending = [left, right]
+        seen = set()
+        while pending:
+            name = pending.pop()
+            if name in seen:
+                continue
+            seen.add(name)
+            step = self.declarations[name]
+            pending.extend(step.premises)
+            pending.extend(lemma for _, lemma in step.blocked)
+        return tuple(step for name, step in self.declarations.items() if name in seen)
 
     def answer(self, n, query, verdict, description):
         signed = _sample_literal(query, "query")
@@ -235,13 +292,26 @@ class _Scope:
         if result != verdict:
             raise ValueError(f"{query!r}: expected {verdict!r}, derived {result!r}")
         tag = "unsettled" if verdict == "open" else result
+        name = f"answer-{n}"
         self.lines += ["", f"-- {_comment(description)}",
-                       f"answer-{n} : Status Grants {signed} {tag}",
-                       f"answer-{n} = {left} , {right}"]
+                       f"{name} : Status Grants {signed} {tag}",
+                       f"{name} = {left} , {right}"]
+        return name, left, right
 
 
 def sessions(samples, module="Sessions") -> str:
     """Generate Agda results for (docs, assumptions, literal, verdict, note) rows."""
+    return _sessions(samples, module, None)
+
+
+def session_trace(samples, module="Sessions") -> tuple[str, tuple[AnswerTrace, ...]]:
+    """Emit sessions and return their dependencies in sample order in one pass."""
+    answers = []
+    source = _sessions(samples, module, answers)
+    return source, tuple(answers)
+
+
+def _sessions(samples, module, answers):
     module = _text(module, "Agda module name")
     if module.casefold() in ("base", "councils"):
         raise ValueError(f"Agda module name {module!r} conflicts with Base or Councils")
@@ -251,14 +321,18 @@ def sessions(samples, module="Sessions") -> str:
         try:
             key, query, verdict, description = _sample(row)
             if key not in scopes:
-                scopes[key] = _Scope(*key)
-            scopes[key].answer(n, query, verdict, description)
+                scopes[key] = _Scope(f"Scope-{len(scopes) + 1}", *key)
+            scope = scopes[key]
+            name, left, right = scope.answer(n, query, verdict, description)
+            if answers is not None:
+                answers.append(AnswerTrace(n, scope.name, name, *key, query, verdict,
+                                           description, left, right, scope.required(left, right)))
         except ValueError as error:
             raise ValueError(f"sample {n}: {error}") from error
     out += ["-- Generated by certify.py. Each scope lists every grant it permits.",
             "-- Answer numbers follow the input order, even when scopes are shared.",
             "open import Councils"]
-    for i, scope in enumerate(scopes.values(), 1):
-        out += ["", f"module Scope-{i} where"]
+    for scope in scopes.values():
+        out += ["", f"module {scope.name} where"]
         out += ["  " + line if line else "" for line in scope.lines]
     return "\n".join(out) + "\n"
