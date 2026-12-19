@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict, namedtuple
 from graphlib import TopologicalSorter
 import json
+from math import prod
 import sys
 
 from .corpus import DOCS, RULES
@@ -89,6 +90,28 @@ def explore(query, docs=(), local=None, *, limit=DEFAULT_LIMIT):
         signs[claim] = dict(proofs=proofs, truncated=next(trees, None) is not None)
     return dict(query=query, status=status(graph, query), limit=limit,
                 graph=relevant, signs=signs)
+
+
+def proof_counts(report):
+    """Count all complete trees per signed root, including omitted trees.
+
+    Requires the finite acyclic graph from explore() in premises-first order.
+    Each grant contributes one tree. Alternative last steps add, and ordered
+    premise positions choose independently even when they share a subproof.
+    No trees are expanded. The display limit does not bound integer sizes.
+
+    >>> from casaubon.provenance import explore, proof_counts
+    >>> report = explore("count(naturalwills,two)", ("681", "2014"), limit=1)
+    >>> proof_counts(report)
+    {'count(naturalwills,two)': 2, '!count(naturalwills,two)': 0}
+    """
+    counts = {}
+    for claim, steps in report["graph"].items():
+        counts[claim] = sum(
+            prod(counts[p] for p in step.get("premises", ()))
+            for step in steps
+        )
+    return {sign: counts.get(sign, 0) for sign in report["signs"]}
 
 
 def compare_proofs(report, sign, left, right):
