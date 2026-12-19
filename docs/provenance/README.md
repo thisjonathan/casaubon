@@ -1,9 +1,89 @@
 # Explore alternative proofs
 
-Run these commands from the repository root with Python 3.10 or newer.
-Give one or more document keys followed by a signed formula. Use `seven`
-for the council set or `none` for an empty document list. Repeat `--local`
-to add assumptions. Quote formulas to protect punctuation from the shell.
+**Who says that the Word suffered in the flesh?** Of the three texts
+compared here from the [Ephesus study](../studies/04-ephesus.md), only
+Cyril’s twelfth anathema grants `suffered(word,human)` directly. All three
+support it independently. The pool yields four proofs because Cyril’s
+confession supplies grounds for an inference as well as a direct grant.
+
+## Two verbs in Cyril, one inference in Leo
+
+**Cyril12** · [cyril-cross](../../sources/catalog.json#L125-L140) ·
+Anathema 12, object of the required confession
+
+> τὸν τοῦ Θεοῦ Λόγον παθόντα σαρκὶ, καὶ ἐσταυρωμένον σαρκὶ
+
+Local gloss · The Word of God having suffered in flesh and been crucified in flesh.
+
+The repetition of σαρκὶ matters. The [excerpt reading](../../sources/04-ephesus/README.md#god-suffered)
+takes the content of the required confession as given and reads “in flesh”
+as the human respect in each clause. Thus παθόντα supplies suffering even
+if the argument from crucifixion is set aside. Conversely, **if the direct
+suffering grant were withheld**, ἐσταυρωμένον would still supply
+`crucified(word,human)`. The [rule `cross`](../../casaubon/corpus.py#L70-L73)
+would recover suffering. A narrower reading of flesh as bodily tissue
+alone would require a distinction the vocabulary lacks.
+
+**Leo28** · [leo-cross](../../sources/catalog.json#L141-L155) ·
+Letter 28 to Flavian, V, opening paragraph
+
+> Et rursum Filius Dei crucifixus dicitur ac sepultus
+
+Local gloss · And again the Son of God is said to have been crucified and buried.
+
+Here the second event is burial, for which the model has no predicate.
+The [case notes](../../sources/04-ephesus/README.md#god-suffered) identify
+the Son with `word` and take the human respect from the following contrast.
+The quoted Latin alone leaves that respect unspecified. On the reading
+that “is said” (*dicitur*) licenses attribution, Leo contributes just
+crucifixion. The inference to suffering belongs to the model. Leo’s letter
+is a later comparison, separate from the proceedings at Ephesus.
+
+The transcriptions and English glosses above come from the local catalog.
+The mappings use the supplied English excerpts and description of Leo’s
+contrast. Neither transcriptions nor glosses add grants. Rule reasons are
+editorial explanations. The linked editions were not consulted.
+
+## Four proofs of one affirmation
+
+With `Cyril12 Leo28 431` in that order, the explorer finds four trees for
+`suffered(word,human)` and none for `!suffered(word,human)`. The verdict
+is **SUPPORTED**. The default limit of ten complete trees per sign omits
+nothing here.
+
+| Proof | Last step | Grounds in the [local mapping](../../sources/04-ephesus/case.json) |
+| --- | --- | --- |
+| 0 | Direct | [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm), Twelve Anathemas, 12, grants human suffering. |
+| 1 | `passion` | [431](https://www.papalencyclicals.net/councils/ecum03.htm), Cyril II, union and birth, supplies personal identity. Cyril II, suffering, supplies the child's human suffering. |
+| 2 | `cross` | Cyril12, Twelve Anathemas, 12, grants human crucifixion. |
+| 3 | `cross` | [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to Flavian, V, opening paragraph, also grants human crucifixion. |
+
+Proof 1 reconstructs Cyril’s second letter. From `sameperson(child,word)`
+and `suffered(child,human)`, `passion` changes the name of the sufferer
+while keeping the respect human. The letter’s denial
+`!suffered(word,divine)` concerns a different question.
+
+Proofs 2 and 3 share one crucifixion node in the graph. The first
+difference lies one step below the conclusion, at premise path `0`.
+Changing the witness there changes whose words warrant the premise.
+Comparing proofs 0 and 2 does the reverse. The passage stays fixed
+while the grounds change from a direct grant to an inference.
+
+**Counterfactual readings of Leo.** If *dicitur* merely reports what others
+say, withholding Leo’s sole grant removes proof 3. Proof 2 survives because
+Cyril still supplies crucifixion. The pool remains **SUPPORTED** with three
+trees, while Leo alone goes from **SUPPORTED** to **OPEN**. Neither sign
+then follows in that fragment. Withholding a premise adds no denial.
+Alternatively, counting the following suffering phrase as an additional
+direct assertion would give Leo two routes and the pool five, again
+without changing the verdict.
+
+## Reproduction
+
+The commands run offline from the repository root with Python 3.10 or
+newer. Give one or more document keys followed by a quoted signed formula.
+Use `seven` for the council set or `none` for an empty document list.
+Repeat `--local` to add assumptions.
 
 ```sh
 python3 -B -m casaubon.provenance Cyril12 Leo28 431 'suffered(word,human)'
@@ -12,41 +92,53 @@ python3 -B -m casaubon.provenance 325 Arius 'priorabsence(word)' --limit 1
 python3 -B -m casaubon.provenance none '!union' --local union
 ```
 
-The first command pools the three documents. To compare their independent
-support, run the query once per document. The ordinary [dialogue](../dialogues/README.md)
-continues to show one proof per available sign. In a fresh session try
+The first command above pools the documents. Below, the three individual
+queries yield two, one and one affirmative trees respectively. The last
+two reproduce the hypothetical withdrawal from the pool and from Leo
+alone. Omitting `Leo28` suffices because it has
+only one grant.
+
+```sh
+python3.12 -B -m casaubon.provenance Cyril12 'suffered(word,human)'
+python3.12 -B -m casaubon.provenance Leo28 'suffered(word,human)'
+python3.12 -B -m casaubon.provenance 431 'suffered(word,human)'
+python3.12 -B -m casaubon.provenance Cyril12 431 'suffered(word,human)'
+python3.12 -B -m casaubon.provenance none 'suffered(word,human)'
+```
+
+The [original exchange](../../sources/04-ephesus/dialogue.txt) runs with
+`python3.12 -B -m casaubon run 04`. Lines 2, 15 and 16 suffice for C’s
+judgment in a fresh [dialogue](../dialogues/README.md) with no initial
+documents, commitments or readings.
+
+```text
+C uses 431
+C read suffering flesh
+C ? God suffered
+```
+
+[Answer 32](../../agda/Sessions.agda#L427-L438) pairs the `passion` proof
+with a constructive exclusion of a derivation of the opposite. Forward
+closure and backward certificate search share grants and rules. Agda
+checks the emitted context for C. The following pooled trial starts in
+another fresh session and lies outside that answer.
 
 ```text
 use Cyril12 Leo28 431
 A ? suffered(word,human)
 ```
 
-The dialogue shows the direct grant from Cyril12. The explorer finds four
-proofs of the same sign and none of its opposite. Each number in brackets
-selects a last step for the preceding formula. Braces contain premise proofs.
-For example, `suffered(word,human)[2] {crucified(word,human)[1]}` applies
-`cross` to Leo's grant. Both applications of `cross` refer to the same
-crucifixion node, which has two alternative witnesses.
-
-| Last step | Grounds in the [local mapping](../../sources/04-ephesus/case.json) |
-| --- | --- |
-| Direct | [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm), Twelve Anathemas, 12, grants human suffering. |
-| `passion` | [431](https://www.papalencyclicals.net/councils/ecum03.htm), Cyril II, union and birth, supplies personal identity. Cyril II, suffering, supplies the child's human suffering. |
-| `cross` | Cyril12, Twelve Anathemas, 12, grants human crucifixion. |
-| `cross` | [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to Flavian, V, opening paragraph, also grants human crucifixion. |
-
-These are the repository's [excerpt readings](../../sources/04-ephesus/README.md#god-suffered).
-The linked editions were not consulted for this guide. Reading Leo's “is said”
-as mere report would remove his route. Counting his suffering phrase as an
-additional direct grant would add a route. Neither change would alter the
-pooled verdict. Rule reasons are editorial explanations. Catalog transcriptions
-and glosses never add grants here.
+The dialogue keeps one proof per available sign, here the direct grant
+from Cyril12. In the explorer each bracketed number selects a last step
+for the preceding formula. Braces contain premise proofs. For example,
+`suffered(word,human)[2] {crucified(word,human)[1]}` applies `cross` to
+Leo’s grant in proof 3.
 
 ## Count without expanding trees
 
-Use `capped_proof_counts` to check how many alternatives a pooled context
-offers before choosing a display limit. It accepts the same signed query,
-documents and local origins as `explore`. Give a positive integer `cap`.
+`capped_proof_counts` counts alternatives before any trees are displayed.
+It accepts the same signed query, documents and local origins as `explore`
+plus a positive integer `cap`.
 
 ```python
 from casaubon.provenance import capped_proof_counts, explore, proof_counts
@@ -85,10 +177,10 @@ Agda certificates.
 
 ## Compare two proofs of one sign
 
-Run the explorer first and count complete trees from zero under the sign
-you want. Keep the documents in the same order. Give that signed formula
-as the query and pass two distinct tree indices to `--compare`. The numbers
-in square brackets still select steps within a single literal.
+For a fixed document order, complete trees under each sign are numbered
+from zero. `--compare` takes two distinct tree indices for the signed
+query. The numbers in square brackets still select steps within a single
+literal.
 
 ```sh
 python3.12 -B -m casaubon.provenance Cyril12 Leo28 431 'suffered(word,human)' --compare 2 3
@@ -97,18 +189,20 @@ python3.12 -B -m casaubon.provenance 431 1994 'theotokos(mary)' --compare 3 4
 python3.12 -B -m casaubon.provenance 431 Nestorius '!suffered(word,divine)' --compare 0 1 --json
 ```
 
-The first pair uses `cross` on both sides. Read across path `0` to see
-the **first difference**. Both need `crucified(word,human)`, but Cyril12
+The first pair uses `cross` on both sides. Path `0` shows the
+**first difference**. Both need `crucified(word,human)`, but Cyril12
 and Leo28 supply distinct grants. The second pair splits at the root
 between `passion` and `cross`. The third pair shares the whole `birth`
 argument from 431 and differs only in the witness for `god(word)`.
+Proof 3 draws both premises of `title` from 431, one by inference.
+Proof 4 takes divinity from 1994. Although each document independently
+supports the title, that mixed argument belongs to neither document alone.
 The last command compares two direct denials in the
 [case 04 mapping](../../sources/04-ephesus/case.json), from 431 at
 “Cyril II, suffering” and Nestorius at “Reply on impassibility and the Marian title”.
 
-These are pairs within one pooled context. A proof can draw on more than
-one document. To compare what the documents establish independently,
-explore each separately.
+Each pair compares proofs within a single pool. Separate queries establish
+which conclusions the documents support independently.
 
 ### Read the table or JSON
 
@@ -160,13 +254,13 @@ distinguish an exact fit from truncation. Text marks omitted trees with
 `TRUNCATED`. JSON gives each side a `truncated` boolean. The complete graph
 for both roots and the verdict are independent of this limit.
 
-For the second command, [1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
+In the limit-2 example under [Reproduction](#reproduction), [1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
 “Union and Marian titles”, grants the title directly. The rule `title`
 also combines two ways of establishing birth (1994 directly or `birth`
 from 431) with two witnesses for `god(word)` (431 and 1994). Limit 2 shows
 two of five trees. Limit 5 shows all five.
 
-The third command gives **BOTH** even at limit 1. In the
+The `325 Arius` query gives **BOTH** even at limit 1. In the
 [Nicene mapping](../../sources/01-nicaea/case.json),
 [Arius](https://www.newadvent.org/fathers/27021.htm), Church History I.4,
 close of letter, grants prior absence. [325](https://www.papalencyclicals.net/councils/ecum01.htm),
