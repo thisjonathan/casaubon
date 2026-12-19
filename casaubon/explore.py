@@ -7,7 +7,7 @@ empty tables have unknown arity. Homomorphisms preserve names and facts.
 """
 
 from dataclasses import dataclass, field
-from itertools import permutations, product as pairs
+from itertools import combinations, permutations, product as pairs
 
 
 @dataclass
@@ -47,13 +47,17 @@ class Model:
                     raise ValueError(f"unknown vertex in {key}")
 
 
-def product(left: Model, right: Model) -> Model:
-    """Pair vertices, constants and corresponding positions of each fact."""
+def _check_signature(left, right):
     if left.names.keys() != right.names.keys() or left.relations.keys() != right.relations.keys():
         raise ValueError("different signatures")
     for key, arity in left.arities.items():
         if key in right.arities and right.arities[key] != arity:
             raise ValueError(f"different arities for {key}")
+
+
+def product(left: Model, right: Model) -> Model:
+    """Pair vertices, constants and corresponding positions of each fact."""
+    _check_signature(left, right)
     names = {k: (x, right.names[k]) for k, x in left.names.items()}
     tables = {}
     for k, rows in left.relations.items():
@@ -66,6 +70,133 @@ def product(left: Model, right: Model) -> Model:
 def _same_vertex(x, y):
     """Match set and dict membership even when a vertex is unequal to itself."""
     return x is y or x == y
+
+
+@dataclass(frozen=True)
+class Distinction:
+    """Search outcome. Integer terms index the witness, strings denote names."""
+    status: str
+    steps: int
+    side: str | None = None
+    atoms: tuple[tuple[str | None, tuple[int | str, ...]], ...] = ()
+    variable_sorts: tuple[str, ...] = ()
+    witness: tuple = ()
+    failed_maps: int = 0
+
+
+def _domains(models, sorts):
+    """Check the common argument sorts and index each carrier in vertex order."""
+    if sorts is None:
+        sorts = tuple(dict.fromkeys(m.vertices, "vertex") for m in models)
+    if not isinstance(sorts, (tuple, list)) or len(sorts) != 2:
+        raise ValueError("expected two vertex sort dictionaries")
+    ports = {}
+    domains = []
+    for model, kinds in zip(models, sorts):
+        if (not isinstance(kinds, dict) or kinds.keys() != set(model.vertices)
+                or any(not isinstance(s, str) or not s.strip() for s in kinds.values())):
+            raise ValueError("expected one nonblank sort per vertex")
+        domain = {}
+        for x in model.vertices:
+            domain.setdefault(kinds[x], []).append(x)
+        domains.append({kind: tuple(values) for kind, values in domain.items()})
+        for key, rows in model.relations.items():
+            for row in rows:
+                signature = tuple(kinds[x] for x in row)
+                if ports.setdefault(key, signature) != signature:
+                    raise ValueError(f"inconsistent argument sorts for {key}")
+    for name, x in models[0].names.items():
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("expected nonblank constant names")
+        if sorts[0][x] != sorts[1][models[1].names[name]]:
+            raise ValueError(f"different sorts for {name}")
+    return sorts, domains
+
+
+def _facts(model):
+    order = {v: i for i, v in enumerate(model.vertices)}
+    return [(key, row) for key in sorted(model.relations)
+            for row in sorted(model.relations[key], key=lambda r: tuple(order[x] for x in r))]
+
+
+def _patterns(models, domains, max_atoms, max_variables):
+    # An isolated variable can separate only on a missing sort.
+    if max_variables:
+        for i, domain in enumerate(domains):
+            for kind, values in domain.items():
+                if kind not in domains[1 - i]:
+                    yield i, (), (values[0],)
+    if not max_atoms:
+        return
+
+    # Test aliases before replacing each named vertex by its first name.
+    constants = [{}, {}]
+    for i, model in enumerate(models):
+        for name in sorted(model.names):
+            first = constants[i].setdefault(model.names[name], name)
+            if first != name:
+                yield i, ((None, (first, name)),), ()
+
+    facts = [_facts(m) for m in models]
+    for size in range(1, min(max_atoms, max(map(len, facts))) + 1):
+        for i, rows in enumerate(facts):
+            for subset in combinations(rows, size):
+                # Take the image of a satisfying assignment. Shared vertices
+                # get one term even across different facts.
+                variables = {}
+                atoms = []
+                for key, row in subset:
+                    terms = tuple(constants[i][x] if x in constants[i]
+                                  else variables.setdefault(x, len(variables)) for x in row)
+                    atoms.append((key, terms))
+                yield i, tuple(atoms), tuple(variables)
+
+
+def _matches(target, atoms, values):
+    for key, terms in atoms:
+        if key is None:
+            if not _same_vertex(target.names[terms[0]], target.names[terms[1]]):
+                return False
+            continue
+        row = tuple(target.names[t] if isinstance(t, str) else values[t] for t in terms)
+        if row not in target.relations[key]:
+            return False
+    return True
+
+
+def distinguish(left: Model, right: Model, *, sorts=None, max_atoms=3,
+                max_variables=3, limit=100_000) -> Distinction:
+    """Find a minimum-atom existential conjunction true on exactly one side.
+
+    Supply sorts as a pair of vertex-to-sort dictionaries. Charge one step per
+    candidate and per target assignment. See docs/explore for the fragment.
+    """
+    for bound in (max_atoms, max_variables, limit):
+        if type(bound) is not int or bound < 0:
+            raise ValueError("expected nonnegative integer bounds")
+    _check_signature(left, right)
+    models = left, right
+    sorts, domains = _domains(models, sorts)
+    steps = 0
+    for i, atoms, witness in _patterns(models, domains, max_atoms, max_variables):
+        if steps == limit:
+            return Distinction("truncated", steps)
+        steps += 1
+        if len(witness) > max_variables:
+            continue
+        kinds = tuple(sorts[i][x] for x in witness)
+        failed = 0
+        for values in pairs(*(domains[1 - i].get(s, ()) for s in kinds)):
+            if steps == limit:
+                return Distinction("truncated", steps)
+            steps += 1
+            if _matches(models[1 - i], atoms, values):
+                break
+            failed += 1
+        else:
+            return Distinction("found", steps, ("left", "right")[i], atoms,
+                               kinds, witness, failed)
+    return Distinction("exhausted", steps)
 
 
 def proper_retraction(model: Model) -> dict | None:
