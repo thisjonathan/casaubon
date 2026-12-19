@@ -1,0 +1,80 @@
+"""Exercise discovery through the public process boundary."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class InventoryTests(unittest.TestCase):
+    def invoke(self, *args, encoding="utf-8"):
+        return subprocess.run(
+            [sys.executable, "-B", "-m", "casaubon", *args], cwd=ROOT,
+            capture_output=True, env={**os.environ, "PYTHONIOENCODING": encoding},
+        )
+
+    def inventory(self):
+        result = self.invoke("describe", "--json", encoding="ascii")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, b"")
+        self.assertEqual(result.stdout.count(b"\n"), 1)
+        data = json.loads(result.stdout.decode("utf-8"))
+        self.assertEqual((data["version"], data["command"]), (1, "describe"))
+        entries = {row["name"]: row for row in data["commands"]}
+        self.assertEqual(len(entries), len(data["commands"]))
+        return entries
+
+    def test_entry_points_and_capabilities(self):
+        entries = self.inventory()
+        self.assertEqual(list(entries.items()), list(self.inventory().items()))
+        listing = self.invoke("describe")
+        self.assertEqual(listing.returncode, 0, listing.stderr)
+        self.assertEqual(listing.stdout.decode().splitlines(),
+                         [f"{name:<26} {row['summary']}" for name, row in entries.items()])
+        modules = {f"casaubon.{p.stem}": p.read_text(encoding="utf-8")
+                   for p in (ROOT / "casaubon").glob("*.py") if p.stem != "__main__"}
+        expected = {name for name, code in modules.items() if 'if __name__ == "__main__"' in code}
+        expected.update(("list", "catalog", "run", "source", "explore", "generate", "check",
+                         "describe", "dialogue.py", "scripts/import_john.py", "scripts/package.py"))
+        self.assertEqual(set(entries), expected)
+        for name, row in entries.items():
+            with self.subTest(name=name):
+                self.assertTrue((ROOT / row["guide"]).is_file())
+                self.assertTrue(row["summary"])
+                argv = row["argv"]
+                self.assertEqual(argv[:2], ["python3", "-B"])
+                if name in modules:
+                    self.assertEqual(argv[2:4], ["-m", name])
+                    self.assertEqual("--json" in argv, '"--json"' in modules[name])
+                elif name.endswith(".py"):
+                    self.assertEqual(argv[2], name)
+                else:
+                    self.assertEqual(argv[2:5], ["-m", "casaubon", name])
+                self.assertEqual("json" in row["formats"],
+                                 "--json" in argv or name == "casaubon.staging")
+        self.assertEqual(entries["casaubon.staging"]["exit"], 1)
+        self.assertEqual(entries["casaubon.atlas"]["writes"], "replace")
+        self.assertEqual(entries["casaubon.reader"]["writes"], "create")
+        self.assertEqual(entries["generate"]["writes"], "replace")
+        self.assertEqual(entries["check"]["writes"], "none")
+
+    def test_from_catalog_to_source(self):
+        entries = self.inventory()
+        self.assertEqual(entries["catalog"]["argv"][5:], ["crucifixus", "--json"])
+        self.assertEqual(entries["source"]["argv"][5:], ["Leo28", "suffered(word,human)", "--json"])
+        passage, = json.loads(self.invoke("catalog", "crucifixus", "--json").stdout)
+        self.assertEqual((passage["id"], passage["grants"]), ("leo-cross", ["crucified(word,human)"]))
+        result = self.invoke("source", passage["document"], "suffered(word,human)", "--json")
+        report = json.loads(result.stdout)
+        self.assertEqual(report["verdict"], "supported")
+        self.assertEqual(report["proofs"][0]["premises"][0]["claim"], passage["grants"][0])
+
+    def test_no_dispatch(self):
+        self.inventory()
+        result = self.invoke("describe", "--json", "generate")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, b"")
+        self.assertIn(b"unrecognized arguments", result.stderr)
