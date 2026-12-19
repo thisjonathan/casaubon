@@ -1,0 +1,71 @@
+# Reuse the historical catalog as TEI P5 XML
+
+From the repository root, use Python 3.10 or later. The exporter runs offline
+with the standard library. Choose a new file in an existing directory.
+
+```sh
+python3 -B -m casaubon.tei --output catalog.xml
+python3 -B -m unittest -v tests.test_tei
+```
+
+Without `--output`, the command writes the same UTF-8 XML bytes to standard
+output for piping. Use `--output` for exclusive creation. Shell redirection
+can truncate an existing file before Python starts. The exporter loads the
+whole [catalog](../../sources/catalog.json) and builds the XML before opening
+the file. Existing files and symbolic links are refused. A write failure
+such as a full disk can leave an incomplete new file.
+
+## Reading the profile
+
+The default namespace is `http://www.tei-c.org/ns/1.0`. English is the
+default language for the editorial apparatus. The header records the title,
+local editorial responsibility, publication status and source description.
+Each `text/body/div[@type='passage']` represents one row in catalog order.
+Read the following paths relative to that division.
+
+| Path | Meaning |
+| --- | --- |
+| `@xml:id` | Stable catalog ID, unchanged |
+| `p/cit/quote` | Exact transcription as character data, with `xml:lang` set to `grc` or `la` |
+| `p/cit/bibl/title`, `edition`, `citedRange`, `ptr/@target` | Work, edition, passage locator and edition URL, all within the citation's `bibl` |
+| `p/note[@type='gloss']` | Local English gloss |
+| `p/note[@type='reading']` | Local interpretation, including qualifications |
+| `@corresp` | Optional fragment link to the mapped document |
+| `p/note[@type='grant']` | One per selected direct grant in order. Read the signed formula from `code` and its registry locator from `seg[@type='locator']` |
+
+All three note types point to the header's `#local.editor` via `resp`.
+The document for every grant comes from the containing division.
+Resolve `#doc.KEY` against `text/back/div/listBibl/bibl`. Each referenced
+document appears once in first-use order, with the original key in `n`,
+registry title in `title`, registry URL in `ptr/@target` and repository path
+in `note[@type='mapping']`. The dots keep generated IDs distinct from catalog
+IDs and the prefix accommodates numeric keys. Catalog-only entries such as
+`tertullian-unity` retain their own citations and editorial notes but have
+no `corresp` or grant notes. An entirely unlinked selection has no back matter.
+
+For example, `nicaea-son` and `nicaea-latin` cite different editions in
+different languages. Both point to `#doc.325` and carry `!created(word)` at
+`Profession §1` in the [local mapping](../../sources/01-nicaea/case.json).
+The shared reading treats making as creation. The two citations do not
+establish independent formal premises. A leading `!` records signed denial.
+The export adds no constructive negations, deductions, verdicts or Agda
+certificates. Absence of a grant says nothing about the author's position.
+
+## Read a transcription with ElementTree
+
+```python
+import xml.etree.ElementTree as ET
+
+ns = {"t": "http://www.tei-c.org/ns/1.0", "xml": "http://www.w3.org/XML/1998/namespace"}
+tree = ET.parse("catalog.xml")
+entry = tree.find("./t:text/t:body/t:div[@xml:id='nicaea-son']", ns)
+print(entry.findtext("t:p/t:cit/t:quote", namespaces=ns))
+```
+
+Read the parsed text without trimming or folding accents. XML escaping
+changes the serialized spelling of special characters. The tests parse
+the export, compare the fields against every validated row and registry
+mapping, check unique IDs and internal references, and exercise escaping,
+Unicode and file creation. These are XML well-formedness and local profile
+checks only. No external TEI schema or Schematron validation was performed.
+The exporter never fetches URLs or verifies editions, translations or readings.
