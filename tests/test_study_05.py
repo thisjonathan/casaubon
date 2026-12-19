@@ -65,6 +65,30 @@ class ChalcedonStudyTests(unittest.TestCase):
         self.assertEqual([sample[:4] for sample in session.samples[-6:]], expected)
         self.assertEqual([result for _, result in rows], [row[3].upper() for row in expected])
 
+    def test_interpreter_vocabulary_citation(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        link = re.search(
+            r"\[interpreter’s vocabulary\]\(\.\./\.\./casaubon/dialogue\.py#L(\d+)-L(\d+)\)",
+            guide,
+        )
+        self.assertIsNotNone(link)
+        first, last = map(int, link.groups())
+        source = ROOT / "casaubon/dialogue.py"
+        self.assertTrue(source.is_file(), source)
+        lines = source.read_text(encoding="utf-8").splitlines()
+        self.assertTrue(1 <= first <= last <= len(lines))
+        cited = [line.strip() for line in lines[first - 1:last]]
+        for entry in (
+            '"nature": {',
+            '"union": "united",',
+            '"number": "count(natures,one)",',
+            '"fusion": "fusion",',
+            '"one nature": ("nature", "one"),',
+            '"one incarnate nature": ("nature", "one"),',
+        ):
+            self.assertIn(entry, cited)
+
     def test_printed_readings_and_trials(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")
