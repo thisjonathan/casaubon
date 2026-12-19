@@ -89,7 +89,24 @@ where an arrow means that a homomorphism exists. Individual realizations can mer
 
 To prove minimality, take any noninjective endomorphism of a finite structure. Raise it to a sufficiently large multiple of its cycle lengths. Every element then lands on a cycle and every cycle point is fixed. This gives a proper retraction. Hence every endomorphism of a finite core is injective and therefore an automorphism. If two finite cores admit maps both ways, both composites are automorphisms, so the maps are isomorphisms. This proves uniqueness up to isomorphism.
 
-[explore.py](../../casaubon/explore.py) searches directly for proper idempotent endomorphisms. It fixes names, prunes assignments as soon as an assigned fact would be lost, and composes successive retractions. The search is exponential. For new small examples use `Model(vertices, relations, names)` with distinct hashable vertices, sets of tuples of fixed arity for each relation, and a dictionary from names to vertices. Match signatures in both inputs. Empty tables carry no arity metadata. The Python search has one sort. The Agda product supports many.
+[explore.py](../../casaubon/explore.py) searches directly for proper idempotent endomorphisms. It fixes names, prunes assignments as soon as an assigned fact would be lost, and composes successive retractions. The search is exponential. The Python search has one sort. The Agda product supports many.
+
+### Declare the arity of an empty table
+
+`Model(vertices, relations, names)` still infers arities from rows. Use distinct hashable vertices, a set of tuples per relation and an optional dictionary from constant names to vertices. Relation names must be nonblank strings. The optional `arities` dictionary can specify any subset of the relations, including empty ones. Each declared arity must be a nonnegative integer (booleans are rejected). Every row must have the required length and use only model vertices.
+
+```python
+from casaubon.explore import Model, core, product
+
+a = Model((0, 1), {"E": set(), "Ready": {()}}, arities={"E": 2})
+b = Model((0,), {"E": {(0, 0)}, "Ready": set()}, arities={"Ready": 0})
+p = product(a, b)
+k, retract = core(p)
+assert p.arities == k.arities == {"E": 2, "Ready": 0}
+assert k.relations == {"E": set(), "Ready": set()}
+```
+
+The nullary relation `Ready` is true in `a` and false in `b`, so it is false in the product. Its arity stays zero. An undeclared empty table has **unknown** arity and its key is absent from `model.arities`. Products require matching relation and constant names. They retain the known arity from either factor and raise `ValueError` if two known arities disagree, even on empty tables. Two unknowns stay unknown. Declare every empty table when you need a fully specified signature.
 
 ### A disjunction breaks the construction
 
