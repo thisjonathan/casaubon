@@ -67,6 +67,16 @@ class Rolling(StubRepo):
         self.assertEqual(self.db("SELECT reason FROM suggestions"), [{"reason": "requires authority"}])
         self.assertFalse(self.db("SELECT 1 FROM tasks WHERE parent IS NOT NULL"))
 
+    def test_seed_paths_bound_author_critic_and_followups(self):
+        paths = ["new.py", "tests/test_seed.py"]
+        self.patch["seeds"][0]["paths"] = paths
+        self.pending_patch()
+        self.assertEqual(parse(self.show("T002")["scope"]), paths)
+        for aid in (1, 2):
+            prompt = parse((self.state / "evidence" / str(aid) / "prompt").read_text().splitlines()[-1])
+            self.assertEqual(prompt["allowed_edits"], paths if aid == 1 else [])
+            self.assertCountEqual(prompt["implementation_followup_paths"], paths)
+
     def pending_patch(self):
         self.add(self.patch)
         self.run_campaign(

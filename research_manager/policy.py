@@ -82,17 +82,22 @@ def normalized(question):
     return " ".join(unicodedata.normalize("NFKC", question).casefold().split())
 
 
-def validate_seeds(seeds, limits, authorized=False):
+def validate_seeds(seeds, limits, campaign_paths=()):
     require(isinstance(seeds, list) and len(seeds) <= limits["max_tasks"], "seed limit")
     edges = {}
     for seed in seeds:
-        fields(seed, ("key", "question", "role", "accept"), ("priority", "inputs", "depends_on"))
+        fields(seed, ("key", "question", "role", "accept"),
+               ("priority", "inputs", "depends_on", "paths"))
         key = identifier(seed["key"])
         require(key not in edges, "duplicate seed")
         require(
-            seed["role"] in ROLES and (authorized or seed["role"] != "implement"),
+            seed["role"] in ROLES and (campaign_paths or seed["role"] != "implement"),
             "invalid or unauthorized role",
         )
+        if "paths" in seed:
+            require(seed["role"] == "implement", "seed paths require implement role")
+            for path in scope(seed["paths"]):
+                require(permits(campaign_paths, path), f"seed {key} exceeds campaign paths")
         string(seed["question"])
         strings(seed["accept"], 1)
         for path in strings(seed.get("inputs", [])):
@@ -143,7 +148,7 @@ def validate(d):
         scope(d.get("paths"))
     else:
         require("paths" not in d, "paths require patch mode")
-    validate_seeds(d.get("seeds", []), limits, mode == "patch")
+    validate_seeds(d.get("seeds", []), limits, d.get("paths", ()))
     return limits
 
 
@@ -179,7 +184,9 @@ def insert(s, c, seed, parent=None, paths=(), base=None):
 def seeds(s, c, items, promotions=None):
     paths = parse(c["definition"]).get("paths", [])
     ids = {
-        seed["key"]: insert(s, c, seed, paths=paths if seed["role"] == "implement" else [])
+        seed["key"]: insert(
+            s, c, seed, paths=seed.get("paths", paths) if seed["role"] == "implement" else []
+        )
         for seed in items
     }
     for seed in items:

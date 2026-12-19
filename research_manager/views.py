@@ -330,6 +330,8 @@ def plan(s, cid):
         dag.append(
             {
                 "id": t["id"],
+                "seed": t["seed"],
+                "allowed_edits": parse(t["scope"]),
                 "role": t["role"],
                 "priority": t["priority"],
                 "question": t["question"],

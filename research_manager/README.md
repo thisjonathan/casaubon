@@ -106,7 +106,14 @@ investigations. For example, save this as a new JSON file and import it with
 
 For product changes, start with [feature.json](examples/feature.json). Set
 `autonomy` to `patch`, list the permitted source and test files in `paths`, and
-give each `implement` seed a specific change and acceptance criteria. The planner
+give each `implement` seed a specific change and acceptance criteria. An optional
+`paths` array on an implementation seed narrows the campaign's permissions to
+that file list or those directory prefixes. Every path must fall within the
+campaign's list. For example, a campaign allowing `tests` can assign one seed
+`"paths": ["tests/test_catalog.py"]`. Omission keeps the campaign's full scope.
+Inspect each task's `allowed_edits` with `./rmgr plan ID --dry-run --json`.
+The manager checks candidate changes against this list. Workers still have a
+writable worktree during implementation. The planner
 cannot grant editing authority. A `regression-test` promotion restricts each
 worker to one test file. `--fast-n-loose` changes how patches land and grants
 no additional edit permissions.
@@ -127,7 +134,56 @@ Changing the file leaves the imported campaign and its history intact. For
 promotions, the database separately tracks evidence dependencies and each
 task's file permissions. Use `promote` again with a fresh ID to preserve those
 links. Reimporting a JSON copy alone gives all implementation seeds the
-campaign's full set of paths.
+campaign's full set of paths unless a seed explicitly narrows its own scope.
+
+## Historical catalog campaign
+
+[historical-catalog.json](examples/historical-catalog.json) starts with 28
+implementation tasks. Each has a separate file list and can start on the same
+commit. All have the same priority, putting the initial work ahead of proposed
+children. The first four cover a bilingual reader, the proof atlas, two Latin
+comparisons and registry validation. Later tasks cover search and export,
+alternative proofs, dialogue debugging, typed inputs, Agda and finite models.
+
+The campaign needs the commit containing [the catalog](../sources/catalog.json)
+and [case 13](../sources/13-procession/README.md). Use a clean local branch.
+On a fresh clone run `./rmgr init` first. Reimporting an identical definition
+keeps its original commit and budget.
+
+```sh
+./rmgr doctor
+./rmgr browser --check
+./rmgr campaign add research_manager/examples/historical-catalog.json
+./rmgr plan historical-catalog --dry-run --json
+```
+
+The following command **starts paid workers**. The ceiling is four concurrent
+jobs, 72 hours from first start, 384 calls and 176 total tasks, including
+follow-ups. Calls include critics and retries. Credit consumption varies by
+call. A first pass with one author and critic per task would use 56 calls.
+The queue can stop much earlier than the deadline for review. On macOS,
+prefix the command with `caffeinate -i` to prevent idle sleep while it runs.
+
+```sh
+./rmgr run historical-catalog --worker codex --browser --rolling-head --implementation-followups
+```
+
+This keeps patches for [review and local verification](#review-and-integrate-a-batch-in-one-command).
+Check progress in a second terminal. After the runner stops, preview the batch
+and inspect any skipped tasks. Use smaller selections for unrelated changes.
+
+```sh
+./rmgr monitor historical-catalog --once
+./rmgr summary historical-catalog
+./rmgr integrate --campaign historical-catalog --dry-run
+```
+
+Run the integration command without `--dry-run` in a terminal for the two
+review prompts. After integration, repeat the paid command with the same flags
+to pick up admitted follow-ups. Keep the original deadline in mind. Inspect
+the intervening changes before using `--onto-head` for older patches. Use
+`./rmgr pause historical-catalog` to stop dispatch and
+`./rmgr resume historical-catalog` to clear the pause.
 
 ## How a search advances
 
@@ -606,7 +662,7 @@ assessment without unresolved objections. Normal duplicate, task, depth,
 fan-out and call limits apply. The manager intersects the original campaign
 paths with any narrower implementation scopes along the dependency chain.
 Worker text cannot expand those permissions. A file assignment written only
-in the question is guidance. The enforced boundary is the stored path list.
+in the question is guidance. Use seed `paths` to enforce a narrower boundary.
 
 The permission is recorded for work dispatched with the flag. It survives
 later critique or approval of that work. It does not authorize earlier
