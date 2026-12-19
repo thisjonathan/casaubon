@@ -82,7 +82,9 @@ def validate():
                 require_canonical(literal)
             except SortError as error:
                 path = SOURCES / doc.case / "case.json"
-                rendered = str.__repr__(literal) if isinstance(literal, str) else _display(literal, repr)
+                # A proxy can pass isinstance without the storage str.__repr__ needs.
+                render = str.__repr__ if issubclass(type(literal), str) else repr
+                rendered = _display(literal, render)
                 raise ValueError(
                     f"{path} — {key} passage {locator!r} has invalid literal {rendered}: {error}"
                 ) from error

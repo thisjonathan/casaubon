@@ -29,8 +29,11 @@ so a lone `!` in JSON fails during loading. For documents already in
 invalid grant as a `ValueError` with the original `SortError` in `__cause__`.
 For string subclasses, the diagnostic quotes the underlying text using
 Python's built-in string representation. Even if a subclass overrides
-`__repr__` to raise an exception, a lone `!` appears as `'!'`. For a non-string
-grant, validation shows `repr` when available and `<unprintable>` if it raises.
+`__repr__` to raise an exception, a lone `!` appears as `'!'`. A proxy such as
+`MagicMock(spec=str)` can pass `isinstance(value, str)` without storing string
+data. For these proxies and other non-strings, validation shows `repr` when
+available and `<unprintable>` if it raises. This affects only how validation
+displays the grant. The parser's original error code stays intact.
 
 `validate()` checks canonical spelling without rewriting grants. The path uses the
 document's case folder name under the repository's `sources/` directory.

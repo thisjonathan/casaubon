@@ -1,6 +1,6 @@
 """Typed grants retain their source even when discovery is bypassed."""
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from casaubon import dialogue, registry, terms
 from casaubon.corpus import Rule
@@ -38,8 +38,13 @@ class GrantDiagnostics(unittest.TestCase):
         class UnprintableString(Unprintable, str):
             pass
 
+        proxy = MagicMock(spec=str)
+        proxy.lower.return_value = "!"
+        proxy.__repr__ = MagicMock(side_effect=RuntimeError("cannot render"))
+
         for literal, rendered, code in (
             (UnprintableString("!"), "'!'", "syntax"),
+            (proxy, "<unprintable>", "syntax"),
             (Unprintable(), "<unprintable>", "non_string"),
             ("!", "'!'", "syntax"),
             (42, "42", "non_string"),
@@ -53,6 +58,7 @@ class GrantDiagnostics(unittest.TestCase):
                 error = caught.exception
                 self.assertIsInstance(error, ValueError)
                 self.assertIsInstance(error.__cause__, terms.SortError)
+                self.assertIs(error.__cause__, error.__context__)
                 self.assertEqual(error.__cause__.code, code)
                 path = registry.SOURCES / doc.case / "case.json"
                 self.assertEqual(str(error), f"{path} — Trial passage '§8' has invalid "
