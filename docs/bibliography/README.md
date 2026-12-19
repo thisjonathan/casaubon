@@ -86,7 +86,15 @@ describe only the supplied inputs. Paths identify the repository layout.
 Markdown grant rows begin with a fixed label so locators such as
 `+ Profession §1`, `- Profession §1` and `1. Introduction` stay literal
 inside the row. Leading spaces use nonbreaking space references.
-Nonprintable characters appear as escapes. Use JSON for exact strings.
+
+In rendered Markdown, a single backslash introduces a nonprintable
+character escape and each literal backslash appears twice. For example,
+a tab before `- Section` displays as `\t- Section`. A literal backslash
+and the letter t before the same suffix display as `\\t- Section`.
+In a URL, a zero-width space (U+200B) displays as `\u200b` and the literal
+sequence displays as `\\u200b`. In the Markdown source, ordinary text
+doubles each displayed backslash again for CommonMark. URL code spans
+need no extra escaping. Use `--json` for exact strings.
 
 The export reads both inputs into memory without truncation. It preserves
 supplied labels without deriving authors, dates or publishers. Neither

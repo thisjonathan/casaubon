@@ -62,8 +62,8 @@ def build(documents, passages):
 
 
 def _visible(text):
-    # Registry titles and locators can contain line breaks and other controls.
-    return "".join(c if c.isprintable() else ascii(c)[1:-1] for c in text)
+    # Escape literal backslashes too, so they cannot mimic a control escape.
+    return "".join(c if c.isprintable() and c != "\\" else ascii(c)[1:-1] for c in text)
 
 
 def _inline(text):

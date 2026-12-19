@@ -76,6 +76,34 @@ class BibliographyTests(unittest.TestCase):
                 self.assertIn(f"- Locator · {visible} · `!created(word)` · No excerpt link",
                               self.bib.format_markdown(data).splitlines())
 
+    def test_literal_backslashes_and_nonprintable_characters(self):
+        def export(locator="Profession §1", url=DOCS["325"].url):
+            record = dict(title=DOCS["325"].title, url=url,
+                          passages={locator: ["!created(word)"]})
+            doc = registry._document("325", record, registry.CASES["01"].folder)
+            data = self.bib.build({"325": doc}, [])
+            lines = self.bib.format_markdown(data).splitlines()
+            decoded = json.loads(json.dumps(data))["documents"][0]
+            self.assertEqual(decoded["grants"][0]["locator"], locator)
+            self.assertEqual(decoded["url"], url)
+            return lines
+
+        with self.subTest(field="locator"):
+            rows = [next(line for line in export(locator=value) if line.startswith("- Locator · "))
+                    for value in ("\t- Section", r"\t- Section")]
+            self.assertNotEqual(*rows)
+            self.assertIn(r"· \\t- Section ·", rows[0])
+            self.assertIn(r"· \\\\t- Section ·", rows[1])
+
+        with self.subTest(field="url"):
+            prefix = "https://example.org/a``"
+            rows = [next(line for line in export(url=prefix + value + "`")
+                         if line.startswith("Document URL · "))
+                    for value in ("\u200b", r"\u200b")]
+            self.assertNotEqual(*rows)
+            self.assertEqual(rows, [f"Document URL · ``` {prefix}{value}` ```"
+                                    for value in (r"\u200b", r"\\u200b")])
+
     def test_identity_gaps_and_escaping(self):
         p = catalog.load()[0]
         hostile = 'ἄλφα <img src=x> & [link](x) | **bold** ``'
