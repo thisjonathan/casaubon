@@ -1,10 +1,14 @@
 # Case 12 · Does healing establish that the Word took a human mind?
 
-If you grant Gregory’s maxim and add that the intellect is healed, the
-dialogue leaves `mind(word)` **OPEN**. Load the letter instead and the
-answer is **SUPPORTED**. Which words account for the difference?
+Can a clash over healing tell us what the objector denied? In the dialogue
+on Gregory’s Letter 101, two objections give the same answer, **BOTH**.
+One denies that the Word assumed a human mind. The other disputes the
+healing of the intellect itself and leaves the question of assumption
+**OPEN**. The difference appears in the grounds for denying healing.
 
-## Read the maxim
+<a id="read-the-maxim"></a>
+
+## The maxim and the letter
 
 **Gregory101 · Gregory of Nazianzus, Letter 101 to Cledonius**  
 [gregory-healing](../../sources/catalog.json#L191-L205) · Maxim following the objection about a mindless human  
@@ -20,8 +24,89 @@ of the argument here come from the local records. The edition above and
 [the linked letter](https://www.newadvent.org/fathers/3103a.htm) were
 not consulted.
 
-From the repository root, follow the phrase to its grant and then query
-the wider fragment.
+Which faculty is at issue? The catalog’s choice of the intellect rests
+on that surrounding argument. Its sole grant for the maxim is
+`requires(intellect)`. In the
+[typed vocabulary](../../casaubon/corpus.py#L12-L36), `requires` and
+`healed` concern a Faculty (`intellect`), while `mind` concerns a Person
+(`word`). The [healing rule](../../casaubon/corpus.py#L63-L67) takes the
+maxim and a signed denial of assumption, `!mind(word)`, to
+`!healed(intellect)`. It has no reverse step from healing to assumption.
+
+The wider mapping answers the question of assumption directly.
+[Ep. CI, against a Christ without a human mind](../../sources/12-gregory/case.json#L8-L11)
+grants `mind(word)` alongside the maxim. The case notes attribute
+that affirmation to Gregory’s surrounding argument. The catalog gives no
+separate Greek quotation for it. Neither the objection nor either sign of
+healing belongs to the letter’s grants.
+
+## Two objections, one clash
+
+Reader grants the maxim and, hypothetically, the healing of the intellect.
+An objector might accept the demand for complete assumption yet dispute
+whether the intellect was healed. That objection challenges Reader’s
+second premise directly. The original trial instead challenges the
+completeness of the humanity assumed.
+
+| Hypothetical addition to Reader | Healing | Human mind | Ground for denying healing |
+| --- | --- | --- | --- |
+| None | SUPPORTED | OPEN | None |
+| Denial of assumption | BOTH | OPPOSED | Maxim and objection |
+| Denial of healing | BOTH | OPEN | Direct grant |
+| Both denials | BOTH | OPPOSED | Direct grant and an available rule |
+
+The [Healing proof note](../laws/Healing.md) asks exactly when the negative
+half of the clash warrants a denial of assumption. For any fixed grants
+in this calculus, [`invert` and `necessary`](../../agda/Healing.agda#L84-L104)
+give a necessary and sufficient condition. **Every local grant denying
+healing must yield a derivation denying assumption in that context.**
+A proof by the healing rule already contains the objection. The only
+other way to deny healing is by a local grant, to which any proposed
+reverse inference must also apply. Neither positive healing nor the maxim
+is a separate premise of this reverse inference.
+
+In the original trial there is no such local grant. In the
+[direct counterfactual](../../agda/Healing.agda#L106-L118),
+`directConflict` establishes the clash and `noDenial` rules out the
+objection to assumption. The last row shows why excluding all direct
+denials would be too strong. Reader can now supply the objection, even
+though the [interpreter](../../casaubon/dialogue.py#L112-L134) still
+displays the direct grant. Recovering a premise does not identify which
+proof a speaker used.
+
+<a id="change-the-meaning-of-negation"></a>
+
+## What changes with constructive negation?
+
+In [Reports](../../agda/Healing.agda#L9-L46), `undecided` excludes proofs
+of either sign of the mind claim in Reader’s initial context. This absence
+cannot supply the signed denial. In the trial, `denyMind` supplies it and
+`conflict` pairs the healing proofs. In the letter, `author` uses the
+direct affirmation.
+
+In [Constructive](../../agda/Healing.agda#L48-L65), A means assumption of
+the human intellect and H its healing. A negation ¬A is a function A → ⊥,
+where ⊥ is empty. Given a maxim m of type ¬A → ¬H and a witness h of H,
+any n of type ¬A yields m(n)(h) of type ⊥. Thus `cannotOmit` gives **¬¬A**.
+Unlike the two signed reports about the mind in the Author trial below,
+a witness of A and a function A → ⊥ would produce an inhabitant of ⊥.
+
+Could A and H simply mean affirmative derivability in Reader’s initial
+context? [`noConstructiveMaxim`](../../agda/Healing.agda#L120-L124)
+rules this out for the proposed maxim. Reader already has a proof of H
+and a proof that A is impossible there. Applying m would produce ⊥ even
+before an objection, although Reader grants the signed maxim.
+
+A decision for A suffices to recover A by `recover`. Recovering A uniformly
+for arbitrary A and H is [equivalent to double-negation elimination](../../agda/Healing.agda#L67-L82).
+One direction applies elimination to ¬¬A. In the other, H is the unit
+type. Ignoring the unit argument turns any proof of ¬¬A into a maxim.
+This comparison leaves Gregory’s own logical commitments open.
+
+## Replay the argument
+
+From the repository root, the catalog search identifies the grant. The
+two source queries return `SUPPORTED` and `OPEN` respectively.
 
 ```sh
 python3.12 -B -m casaubon catalog --document Gregory101 'ἀπρόσληπτον'
@@ -30,33 +115,15 @@ python3.12 -B -m casaubon source Gregory101 'healed(intellect)'
 python3.12 -B -m casaubon run 12
 ```
 
-1. **Maxim.** The catalog links just `requires(intellect)`. Specializing
-   the maxim to this faculty is an editorial choice. The [healing rule](../../casaubon/corpus.py#L63-L67)
-   needs that grant **and** `!mind(word)` to infer `!healed(intellect)`.
-   It has no reverse step from healing to assumption.
-2. **Express affirmation.** At [Ep. CI, against a Christ without a human mind](../../sources/12-gregory/case.json#L8-L11)
-   the case also grants `mind(word)` directly. The notes attribute this
-   position to Gregory in the surrounding argument. The catalog supplies
-   no separate Greek quotation for that affirmation.
-3. **Hypothetical denial.** The reader can try `!mind(word)` as an objection.
-   Neither this denial nor either sign of healing belongs to the letter’s
-   grants. In the [typed vocabulary](../../casaubon/corpus.py#L12-L36),
-   `mind` takes a Person (`word`), while `requires` and `healed` take a
-   Faculty (`intellect`).
-
-## Replay the argument
-
 The [original dialogue](../../sources/12-gregory/dialogue.txt#L1-L19)
-starts without documents, commitments or lexical readings. For each block
-below start a fresh `python3.12 -B dialogue.py` at the root and paste the
-lines. Comments give the first response, omitting the
-`BEFORE COMMITMENT` prefix on `+` and `-`. Those moves check the proposed
-sign **before** adding it. [OPEN](../dialogues/README.md#what-the-results-mean)
-means neither sign follows in the current fragment.
+and each replay begin without documents, commitments or lexical readings.
+For each block, start a fresh `python3.12 -B dialogue.py` at the root.
+Comments give first responses, omitting `BEFORE COMMITMENT` on `+` and
+`-`. These moves check the proposed sign before adding it.
+[OPEN](../dialogues/README.md#what-the-results-mean) means neither sign
+follows in the current fragment.
 
-Keep original lines 3–13 and 15–17. The fresh session already has no
-shared documents. Reader supplies healing hypothetically. Author selects
-the full mapped fragment.
+### Original trial, lines 3–13 and 15–17
 
 ```text
 Reader + requires(intellect)    # OPEN  requires(intellect)
@@ -75,10 +142,8 @@ Author ? mind(word)             # SUPPORTED  mind(word)
 Author ? healed(intellect)      # OPEN  healed(intellect)
 ```
 
-The missing premise at the first rule check matters. Silence about a mind
-cannot supply its denial. Adding the denial immediately reports a clash
-on healing. Reader retains the positive premise and derives the negative
-one. The second rule check therefore also reports `BOTH  !healed(intellect)`.
+The first rule check lacks the objection. Adding it immediately reports
+the healing clash. The second check also reports `BOTH  !healed(intellect)`.
 After `pop` only the positive report of healing survives.
 
 The original ends with two more `SUPPORTED` answers. Author’s
@@ -89,11 +154,30 @@ capacity from the stronger event attribution in the mapping.
 Author supplies the proof. Intersecting the separate conclusions would
 omit it because Reader still lacks it.
 
-## What if the denial meets an affirmation?
+### Counterfactual · a direct denial of healing
 
-In this **hypothetical** variation, put the objection in the same context
-as the letter. The name Author identifies a dialogue voice. The added
-objection is ours.
+```
+Reader + requires(intellect)
+Reader + healed(intellect)
+push
+Reader - healed(intellect)
+Reader ? healed(intellect)
+Reader ? mind(word)
+Reader - mind(word)
+Reader ? healed(intellect)
+Reader ? mind(word)
+Reader by healing
+pop
+```
+
+The direct denial is `OPPOSED` before commitment. The two pairs of
+questions reproduce the last two rows of the table. The final rule check
+shows the second route to the same denial.
+
+### What if the denial meets an affirmation?
+
+This counterfactual adds our objection to the letter’s grants. Author
+names a dialogue voice.
 
 ```text
 Author uses Gregory101
@@ -113,31 +197,16 @@ with the letter’s affirmation and still activate the rule. Without
 Reader’s extra premise only the negative sign of healing follows.
 Neither clash settles the unrelated creation question.
 
-## Change the meaning of negation
+The [NoMind trial in case 11](11-counterpositions.md#index-by-signed-objection)
+tests whether the mind clash depends on Gregory’s maxim. There the
+objection meets the affirmation from `382` or `451` in separate pools.
+Each gives `BOTH` on the mind without invoking healing.
 
-In [Reports](../../agda/Healing.agda#L9-L46), `undecided` rules out
-derivations of both signs of the mind claim in Reader’s initial trial.
-That proof of absence cannot serve as the signed denial. The constructor
-`denyMind` supplies it in the extended trial. `conflict` pairs the two
-healing proofs, and `author` uses the letter directly.
-
-In [Constructive](../../agda/Healing.agda#L48-L65), let A mean that the
-Word assumed the human intellect and H that it is healed. Now ¬A means
-a function A → ⊥, where ⊥ is empty. Given the maxim m of type ¬A → ¬H
-and a witness h of H, a proposed n of type ¬A yields m(n)(h) of type ⊥.
-Thus `cannotOmit` gives **¬¬A**. In the second dialogue the two signs
-of A can stand together. Here a witness of A and a function A → ⊥
-would yield an inhabitant of the empty type.
-
-A decision for A suffices to recover A by `recover`. Recovering A uniformly
-for arbitrary A and H is [equivalent to double-negation elimination](../../agda/Healing.agda#L67-L82).
-One direction applies elimination to ¬¬A. In the other, take H to be the
-unit type and turn any proof of ¬¬A into a maxim by ignoring the unit
-argument. This comparison leaves Gregory’s own logical commitments open.
+## Verification
 
 The [original certificates](../../agda/Sessions.agda#L1773-L1863)
 cover the mind question, clash, restoration and letter answers.
 [Forward closure and backward search](../../agda/README.md#what-the-check-establishes)
 share inputs. Agda checks the emitted contexts. The [Python test](../../tests/test_study_12.py)
-replays both blocks, including the new variation. It cannot verify the
-constructive theorem or the historical attribution.
+replays the three blocks. It cannot verify the constructive theorem or
+the historical attribution.
