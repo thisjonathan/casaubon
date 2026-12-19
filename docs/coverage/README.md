@@ -103,15 +103,45 @@ There is no cutoff. The score compares two counts in order, highest first.
    supplies `sameperson(child,word)` via `title` then `birth` when tracing
    `theotokos(mary)` back to its premises.
 
-Ties retain registry order. Unused gaps have two zeros and an empty route list.
+Ties retain registry order. Gaps with no selected uses have two zeros and an
+empty route list.
+
+### Check for alternative direct witnesses
+
+Each worklist row also lists `alternative_witnesses` in sample order. Each
+reference has the same fields as a selected use plus `selected_document`,
+the first document in the sample that directly grants the same signed leaf.
+The row's document could supply that leaf too, even under a rule. Each
+sample appears at most once per row across both signs and all paths. The
+text report shows the count and references only for nonempty lists.
+These references never change scores, ordering or coverage.
+
+```python
+from casaubon import catalog, coverage, dialogue
+
+report = coverage.worklist(catalog.load(), dialogue.examples())
+for row in report["worklist"]:
+    if row["document"] == "2014" and row["judgments"] == 0:
+        refs = row["alternative_witnesses"]
+        print(row["grant"], len(refs))
+        for ref in refs:
+            print(ref["source"], ref["selected_document"])
+```
+
+At [case 07 line 15](../../sources/07-wills/dialogue.txt#L15) and again
+at line 17, shared `681` precedes B's supplementary `2014`. Both grant
+`count(naturalwills,two)`, so the Cairo row has zero selected uses and two
+alternative references naming `681`. Cairo's `count(operations,two)` has
+neither. At line 7 only `681` is available, and the later questions with
+both documents never use that leaf. An empty list concerns only the
+selected leaves in the supplied samples. It says nothing about proofs
+through other rules or documents outside those contexts.
 
 **Proof-selection bias.** The audit follows Python forward closure's first
 proof per available sign, even for a `by` move requesting a particular rule.
 Document order, rule order and the choice of questions affect rankings.
-At case 07 line 15 both documents grant two natural wills. The shared `681`
-comes first, so `2014` gets no credit for that count and has zero uses of it
-in the full replay. Local commitments can enable rules but receive no
-document credit. A pooled question uses its combined context. To compare
+Local commitments can enable rules but receive neither document credit
+nor alternative references. A pooled question uses its combined context. To compare
 witnesses independently, query each document separately. For alternative
 proofs see the [proof explorer](../provenance/README.md). The ranking
 measures selected use only. It cannot establish necessity, historical

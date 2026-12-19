@@ -62,6 +62,7 @@ def worklist(passages, samples):
     report = audit(registry.DOCS, passages)
     gaps = {(doc["key"], row["grant"]): {} for doc in report["documents"]
             for row in doc["grants"] if not row["count"]}
+    alternatives = defaultdict(dict)
     for number, (docs, local, query, verdict, source) in enumerate(samples, 1):
         known = dialogue.close(docs, dict.fromkeys(local, "local"))
         use = dict(sample=number, source=source, query=query, verdict=verdict)
@@ -70,10 +71,15 @@ def worklist(passages, samples):
                 continue
             for grant, rules in _paths(known[root]):
                 # close seeds the first granting book before any local claims.
-                key = next((k for k in docs if grant in registry.DOCS[k].claims), None)
+                witnesses = (k for k in docs if grant in registry.DOCS[k].claims)
+                key = next(witnesses, None)
                 routes = gaps.get((key, grant))
                 if routes is not None:
                     routes.setdefault((root, rules), {})[number] = use
+                # Even a covered first witness can hide an uncovered one.
+                for other in witnesses:
+                    if (other, grant) in gaps:
+                        alternatives[other, grant][number] = dict(use, selected_document=key)
 
     rows = []
     for (key, grant), paths in gaps.items():
@@ -81,13 +87,15 @@ def worklist(passages, samples):
         routes = [dict(root=root, rules=list(rules), uses=list(uses.values()))
                   for (root, rules), uses in paths.items()]
         rows.append(dict(document=key, grant=grant, locator=registry.DOCS[key].claims[grant],
-                         judgments=len(judgments), proof_routes=len(routes), routes=routes))
+                         judgments=len(judgments), proof_routes=len(routes), routes=routes,
+                         alternative_witnesses=list(alternatives[key, grant].values())))
     rows.sort(key=lambda r: (-r["judgments"], -r["proof_routes"]))
     report["worklist"] = rows
     report["policy"] = (
         "Unlinked grants by descending judgment count, then distinct proof routes, "
         "then registry order. Proof-selection bias applies. Forward closure keeps "
         "one proof per sign. Document and rule order can hide other witnesses. "
+        "Alternative direct witnesses for selected leaves do not affect ranking. "
         "Local commitments are hypothetical. Counts do not establish necessity."
     )
     return report
@@ -107,6 +115,11 @@ def _priorities(report):
             for use in route["uses"]:
                 yield (f"    #{use['sample']} {use['source']} · "
                        f"{use['verdict'].upper()} {use['query']}")
+        if row["alternative_witnesses"]:
+            yield f"  Alternative direct witnesses ({len(row['alternative_witnesses'])})"
+            for ref in row["alternative_witnesses"]:
+                yield (f"    #{ref['sample']} {ref['source']} · selected [{ref['selected_document']}]"
+                       f" · {ref['verdict'].upper()} {ref['query']}")
     yield "\nCoverage inventory"
 
 
