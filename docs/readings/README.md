@@ -70,3 +70,47 @@ return value. It includes the normalized `phrase`, reading `key`, ordered
 when omitted) and `rows` in registry order. Each cell also contains `proofs`,
 one tree per available sign, question first. A tree has `claim`, `origin`
 and nested `premises`. An open cell has an empty proof list.
+
+## Which questions change when the readings change?
+
+Use `reading_delta` from Python to hold one document fixed and vary the
+readings. Pass the original question bodies, without speaker names or `?`.
+
+```python
+from casaubon.readings import reading_delta
+
+questions = ["one will", "count(naturalwills,two)", "one nature"]
+for row in reading_delta(questions, "681", {"will": "natural"}, {"will": "personal"}):
+    print(row["position"], row["question"], row["left"], row["right"])
+
+print(reading_delta(["one will"], "681", {}, {"will": "personal"}))
+print(reading_delta(["one nature"], "553", {"nature": "fusion"}, {"nature": "number"}))
+```
+
+Only position 1 changes in the first comparison. Under the
+[681 Exposition](../../sources/07-wills/case.json), `count(naturalwills,one)`
+is **OPPOSED** and `count(personalwills,one)` is **OPEN**. The explicit
+formula stays fixed and both sides leave “one nature” ambiguous. In the
+second comparison the left side has `ambiguous=True` and both `claim` and
+`verdict` are `None`. The right side has a resolved claim and verdict
+`open`. Adding Cairo §8 as in case 07 would change the evidence. To inspect
+Cairo alone, repeat the call with document `"2014"`.
+
+The last comparison keeps **two different claims with the same verdict**.
+[553, anathemas 7–8](../../sources/06-one-nature/case.json) grants
+`!fusion` directly. The count of two rules out `count(natures,one)` by
+inference. Both questions are **OPPOSED**. Use `reading_table` above to
+trace the two derivations.
+
+The result is a JSON-ready list in input order. Each changed occurrence
+keeps its original `question` spelling and one-based `position`, including
+repetitions. Each side has `claim`, `verdict` and `ambiguous`. Identical
+answers disappear, so an empty list means no changes among the questions
+asked. Both sides use the same document closure without local commitments
+or pooling. This comparison produces no certificates.
+
+Supply a list or tuple of signed phrases or typed formulas. Each environment
+maps case-sensitive reading axes to senses as in `A read will natural`.
+Omit an axis to leave it unresolved. Invalid axes or senses on either side
+raise `ValueError` even when unused, as do unknown document keys and invalid
+questions. An ill-typed question stops the comparison.
