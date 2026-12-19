@@ -48,3 +48,23 @@ class ConstantinopleStudyTests(unittest.TestCase):
         comments = [line.partition("#")[2].strip() for line in lines
                     if " ? " in line or " + " in line]
         self.assertEqual(comments, [row[3].upper() for row in expected])
+
+    def test_early_denial_changes_first_answer(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        blocks = re.findall(r"^```plaintext\n(.*?)^```$", guide, re.M | re.S)
+        self.assertEqual(len(blocks), 2)
+        baseline, trial = (dialogue.run(block.splitlines(), quiet=True).samples
+                           for block in blocks)
+        claim = "created(spirit)"
+        creed, both = ("381",), ("381", "382")
+        self.assertEqual([s[:4] for s in baseline], [
+            (creed, (), claim, "open"),
+            (both, (), claim, "opposed"),
+        ])
+        denial = ("!" + claim,)
+        self.assertEqual([s[:4] for s in trial], [
+            (creed, (), denial[0], "open"),
+            (creed, denial, claim, "opposed"),
+            (both, denial, claim, "opposed"),
+        ])
