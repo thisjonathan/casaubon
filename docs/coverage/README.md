@@ -41,3 +41,78 @@ The UTF-8 JSON report has three fields.
 Coverage measures editorial links. It cannot establish how much of an ancient
 work survives, verify a translation or settle a disputed reading. The
 [Agda checks](../../agda/README.md) concern judgments in emitted contexts.
+
+## Prioritize transcription gaps
+
+From the repository root, replay the checked-in dialogues and rank every
+document–grant pair with zero links. The text appends the full inventory.
+JSON keeps the three inventory fields above and adds `policy` and an ordered
+`worklist`. Without `--worklist` neither command runs the dialogues.
+
+```sh
+python3.12 -B -m casaubon.coverage --worklist
+python3.12 -B -m casaubon.coverage --worklist --json
+python3.12 -B -m casaubon run 07
+python3.12 -B -m casaubon source 681 'count(naturalwills,one)'
+```
+
+Start at the top of the list. Follow the document and locator to the
+[`681` mapping](../../sources/07-wills/case.json), “Exposition, natural
+volitions and action”. Its `count(naturalwills,two)` has six judgments
+and two routes. At [line 5](../../sources/07-wills/dialogue.txt#L5),
+`naturalwillsTwoExcludesOne` derives the opposite of A's question.
+Lines 6, 15 and 17 and [case 11 lines 40 and 42](../../sources/11-counterpositions/dialogue.txt#L40)
+use the grant directly. The objections in case 11 are hypothetical.
+The denial of one natural will leaves the personal reading OPEN in the
+selected council fragment. [Cairo §8](../../sources/07-wills/README.md)
+supplies the personal count at line 14. Importing that reading into
+`681` would obscure the change of source.
+
+Check the local reading and any existing excerpt before proposing a
+[catalog link](../../sources/README.md#historical-catalog). A gap means
+no explicit link for this signed grant. Greek and Latin links to the
+same grant, as with `325` above, keep it out of the queue together.
+After a catalog edit, run `python3.12 -B -m casaubon check` and repeat the audit.
+
+### Check a score
+
+```python
+from casaubon import catalog, coverage, dialogue
+
+report = coverage.worklist(catalog.load(), dialogue.examples())
+for row in report["worklist"][:3]:
+    print(row["document"], row["locator"], row["grant"],
+          row["judgments"], row["proof_routes"])
+    for route in row["routes"]:
+        print(route["root"], route["rules"], route["uses"])
+```
+
+Pass validated catalog entries and ordered `Session.samples` from this
+registry. The CLI uses every sample from every case, each starting empty.
+There is no cutoff. The score compares two counts in order, highest first.
+
+1. `judgments` counts distinct one-based `sample` numbers across the row's
+   routes. Each use gives the transcript `source` (including line and voices),
+   signed `query` and `verdict`. A judgment before commitment and a new clash
+   on the same line count separately. BOTH checks both signs. OPEN contributes
+   no path. Ambiguous readings produce no sample.
+2. `proof_routes` counts distinct pairs of signed proof `root` and ordered
+   `rules` from that root down to this grant. An empty list means direct use.
+   Repeated uses of a route share one entry in `routes`. For example,
+   [431, Cyril II, union and birth](../../sources/04-ephesus/dialogue.txt#L10)
+   supplies `sameperson(child,word)` via `title` then `birth` when tracing
+   `theotokos(mary)` back to its premises.
+
+Ties retain registry order. Unused gaps have two zeros and an empty route list.
+
+**Proof-selection bias.** The audit follows Python forward closure's first
+proof per available sign, even for a `by` move requesting a particular rule.
+Document order, rule order and the choice of questions affect rankings.
+At case 07 line 15 both documents grant two natural wills. The shared `681`
+comes first, so `2014` gets no credit for that count and has zero uses of it
+in the full replay. Local commitments can enable rules but receive no
+document credit. A pooled question uses its combined context. To compare
+witnesses independently, query each document separately. For alternative
+proofs see the [proof explorer](../provenance/README.md). The ranking
+measures selected use only. It cannot establish necessity, historical
+importance or which proof the Agda generator chose.

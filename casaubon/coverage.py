@@ -45,6 +45,71 @@ def audit(documents, passages):
     return dict(totals=totals, documents=inventory, catalog_only=catalog_only)
 
 
+def _paths(proof, rules=()):
+    """Yield signed leaves with their ordered rule paths from a selected root."""
+    if not proof.premises:
+        yield proof.claim, rules
+        return
+    name = proof.origin.partition(" · ")[0]
+    for child in proof.premises:
+        yield from _paths(child, rules + (name,))
+
+
+def worklist(passages, samples):
+    """Extend the registry audit with gaps ranked by usage in Session.samples."""
+    from . import dialogue, registry
+
+    report = audit(registry.DOCS, passages)
+    gaps = {(doc["key"], row["grant"]): {} for doc in report["documents"]
+            for row in doc["grants"] if not row["count"]}
+    for number, (docs, local, query, verdict, source) in enumerate(samples, 1):
+        known = dialogue.close(docs, dict.fromkeys(local, "local"))
+        use = dict(sample=number, source=source, query=query, verdict=verdict)
+        for root in (query, dialogue.flip(query)):
+            if root not in known:
+                continue
+            for grant, rules in _paths(known[root]):
+                # close seeds the first granting book before any local claims.
+                key = next((k for k in docs if grant in registry.DOCS[k].claims), None)
+                routes = gaps.get((key, grant))
+                if routes is not None:
+                    routes.setdefault((root, rules), {})[number] = use
+
+    rows = []
+    for (key, grant), paths in gaps.items():
+        judgments = {n for uses in paths.values() for n in uses}
+        routes = [dict(root=root, rules=list(rules), uses=list(uses.values()))
+                  for (root, rules), uses in paths.items()]
+        rows.append(dict(document=key, grant=grant, locator=registry.DOCS[key].claims[grant],
+                         judgments=len(judgments), proof_routes=len(routes), routes=routes))
+    rows.sort(key=lambda r: (-r["judgments"], -r["proof_routes"]))
+    report["worklist"] = rows
+    report["policy"] = (
+        "Unlinked grants by descending judgment count, then distinct proof routes, "
+        "then registry order. Proof-selection bias applies. Forward closure keeps "
+        "one proof per sign. Document and rule order can hide other witnesses. "
+        "Local commitments are hypothetical. Counts do not establish necessity."
+    )
+    return report
+
+
+def _priorities(report):
+    yield "Transcription worklist · " + _fraction(report["totals"])
+    yield report["policy"]
+    for rank, row in enumerate(report["worklist"], 1):
+        yield (f"\n{rank}. [{row['document']}] {row['locator']} · {row['grant']} · "
+               f"judgments {row['judgments']} · distinct routes {row['proof_routes']}")
+        if not row["routes"]:
+            yield "  No selected proof uses this grant."
+        for route in row["routes"]:
+            steps = " → ".join(route["rules"]) or "direct"
+            yield f"  {route['root']} · {steps}"
+            for use in route["uses"]:
+                yield (f"    #{use['sample']} {use['source']} · "
+                       f"{use['verdict'].upper()} {use['query']}")
+    yield "\nCoverage inventory"
+
+
 def _fraction(totals):
     return ("{covered}/{grants} direct grants covered · {zero} without excerpts, "
             "{one} with one, {multiple} with multiple").format(**totals)
@@ -52,8 +117,9 @@ def _fraction(totals):
 
 def format_text(report):
     totals = report["totals"]
-    lines = ["Overall · " + _fraction(totals),
-             "{documents} documents · {excerpts} catalog excerpts".format(**totals)]
+    lines = list(_priorities(report)) if "worklist" in report else []
+    lines.extend(["Overall · " + _fraction(totals),
+                  "{documents} documents · {excerpts} catalog excerpts".format(**totals)])
     for doc in report["documents"]:
         lines.extend(["", f"[{doc['key']}] {doc['title']} · {doc['case']}",
                       "  " + _fraction(doc["totals"])])
@@ -70,10 +136,17 @@ def format_text(report):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="emit the inventory as JSON")
+    parser.add_argument("--worklist", action="store_true",
+                        help="rank uncovered grants by replay judgments and proof routes")
     args = parser.parse_args(argv)
     try:
         from . import catalog, registry
-        report = audit(registry.DOCS, catalog.load())
+        passages = catalog.load()
+        if args.worklist:
+            from . import dialogue
+            report = worklist(passages, dialogue.examples())
+        else:
+            report = audit(registry.DOCS, passages)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     output = json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report)
