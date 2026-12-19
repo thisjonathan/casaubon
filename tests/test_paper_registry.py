@@ -16,8 +16,8 @@ class RegistryGuideTests(unittest.TestCase):
         self.assertEqual(case.books, ("681", "2014"))
         self.assertFalse(any(p.document in case.books for p in catalog.load()))
 
-        questions = [m for m in dialogue.iter_history(trial.group(1).splitlines())
-                     if m.op == "?"]
+        moves = list(dialogue.iter_history(trial.group(1).splitlines()))
+        questions = [m for m in moves if m.op == "?"]
         self.assertEqual([m.actors for m in questions], [("A",), ("A",), ("B",), ("B",)])
         self.assertEqual(questions[0].reply[0].split()[0], "AMBIGUOUS")
         self.assertEqual(questions[0].samples, ())
@@ -29,3 +29,8 @@ class RegistryGuideTests(unittest.TestCase):
         ])
         self.assertEqual(registry.DOCS["2014"].claims[personal],
                          "§8, natural faculties and personal will")
+
+        final = moves[-1]
+        self.assertEqual(final.after.books, ("681",))
+        self.assertEqual(final.after.voices["B"].books, ("2014",))
+        self.assertEqual(final.post_status(personal, ("A",)), "open")
