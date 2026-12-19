@@ -80,3 +80,45 @@ converseImpliesDNE f A nn = f A ⊤ (λ n _ → nn n) tt
 
 dneImpliesConverse : DNE → Converse
 dneImpliesConverse f A H r h = f A (Constructive.cannotOmit A H r h)
+
+module Inversion where
+  open Reports
+  open import Base using (snd)
+
+  -- Can every denial of healing be traced back to a denial of assumption?
+  Reverse : (Grant → Set) → Set
+  Reverse Γ = Derive Γ (opposite healing) → Derive Γ (opposite mind)
+
+  -- Only the local leaf needs an extra explanation.
+  LocalCase : (Grant → Set) → Set
+  LocalCase Γ = Γ (local (opposite healing)) → Derive Γ (opposite mind)
+
+  invert : ∀ {Γ} → LocalCase Γ → Reverse Γ
+  invert explain (given g) = explain g
+  invert _ (rule-healing _ objection) = objection
+
+  necessary : ∀ {Γ} → Reverse Γ → LocalCase Γ
+  necessary reverse g = reverse (given g)
+
+  trialDenial : Derive Trial (opposite mind)
+  trialDenial = invert (λ { (keep ()) }) (snd conflict)
+
+  -- Keep the same reader but deny healing directly instead.
+  data Direct : Grant → Set where
+    retain : ∀ {g} → Reader g → Direct g
+    denyHealing : Direct (local (opposite healing))
+
+  directConflict : Status Direct healing both
+  directConflict = given (retain hope) , given denyHealing
+
+  noDenial : Derive Direct (opposite mind) → ⊥
+  noDenial (given (retain ()))
+
+  noReverse : Reverse Direct → ⊥
+  noReverse reverse = noDenial (necessary reverse denyHealing)
+
+  -- Interpreting A and H as affirmative derivability already fails
+  -- in Reader, before either objection. Reader grants the signed maxim.
+  noConstructiveMaxim :
+    Constructive.Maxim (Derive Reader mind) (Derive Reader healing) → ⊥
+  noConstructiveMaxim m = m noAffirmation (given hope)
