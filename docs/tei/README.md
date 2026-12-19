@@ -65,6 +65,10 @@ python3.12 -B -m casaubon.tei --inspect catalog.xml
 python3.12 -B -m casaubon source 325 'created(word)'
 ```
 
+Use `--inspect` once per invocation. Repeating it, even with the same path,
+exits with status 2 before reading either file and prints nothing to standard
+output. This also applies with `--compare-catalog`.
+
 Inspection reads the file and local registry without writing files or adding
 grants. It cannot be combined with `--output`. If validation fails, it exits
 with status 2, reports the filename and context, and prints no passages.

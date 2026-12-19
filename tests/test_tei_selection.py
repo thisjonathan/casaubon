@@ -5,6 +5,7 @@ from io import BytesIO, StringIO, TextIOWrapper
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from casaubon import catalog, tei
@@ -65,6 +66,25 @@ class SelectionTests(unittest.TestCase):
             latin = next(p for p in catalog.load() if p.id == "nicaea-latin")
             self.assertEqual(data.decode(), catalog.format_passage(latin) + "\n\n")
             self.assertEqual(self.run_cli("--inspect", path, "--language", "la")[:2], (2, b""))
+
+    def test_repeated_inspect_rejected_before_reading(self):
+        with TemporaryDirectory() as folder:
+            valid = Path(folder) / "valid.xml"
+            latin = next(p for p in catalog.load() if p.id == "nicaea-latin")
+            valid.write_bytes(tei.render((latin,)))
+            for options in ((), ("--compare-catalog",)):
+                for first in (Path(folder) / "missing.xml", valid):
+                    with self.subTest(first=first, options=options):
+                        with patch.object(Path, "read_bytes", autospec=True,
+                                          side_effect=Path.read_bytes) as read:
+                            status, data, errors = self.run_cli(
+                                "--inspect", str(first), "--inspect", str(valid), *options)
+                        self.assertEqual(status, 2)
+                        self.assertEqual(data, b"")
+                        self.assertIn("--inspect may only be specified once", errors)
+                        read.assert_not_called()
+                self.assertEqual(self.run_cli("--inspect", str(valid), *options),
+                                 (0, (catalog.format_passage(latin) + "\n\n").encode(), ""))
 
     def test_repeated_output_creates_neither_file(self):
         for destination in ("second.xml", "first.xml"):
