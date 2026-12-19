@@ -47,6 +47,31 @@ class NicaeaStudyTests(unittest.TestCase):
             self.assertEqual(gloss, passage.gloss, key)
             self.assertIn(passage.url, guide)
 
+    def test_report_assent_and_denial(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        trial = re.search(r"^```plaintext\n(.*?)^```$", guide, re.MULTILINE | re.DOTALL)
+        self.assertIsNotNone(trial, "Missing trial of the quoted proposition")
+        session = dialogue.Session()
+        claim = "priorabsence(word)"
+        reports = []
+        for line in trial.group(1).splitlines():
+            move, _, expected = line.partition("#")
+            reply = session.turn(move)
+            if reply and reply[0].startswith("REPORTED "):
+                reports.append(reply[0].split()[1])
+            if expected.strip():
+                self.assertEqual(reply[0].removeprefix("BEFORE COMMITMENT  ").split()[0],
+                                 expected.strip(), move)
+        self.assertEqual(reports, [claim])
+        self.assertEqual([s[:4] for s in session.samples], [
+            ((), (), claim, "open"),
+            ((), (), claim, "open"),
+            ((), (claim,), claim, "supported"),
+            ((), (), "!" + claim, "open"),
+            ((), ("!" + claim,), claim, "opposed"),
+        ])
+
     def test_worked_dialogue(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")

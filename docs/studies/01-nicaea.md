@@ -1,26 +1,24 @@
 # Nicaea I and Arius · Before what?
 
-Search for **οὐκ ἦν** from the repository root.
+Why do Arius and Nicaea both say **οὐκ ἦν**, “he was not”?
+In the letter Arius speaks for himself. In the anathema the words
+belong to the position under judgment. What Arius affirms about the
+Son’s absence before generation, the council quotes in order to reject.
 
-```sh
-python3.12 -B -m casaubon catalog --case 01 'οὐκ ἦν'
-```
+The [local catalog](../../sources/catalog.json) supplies the transcriptions,
+English glosses and reading notes. The glosses and mappings are editorial.
+Edition links record provenance. No external edition or variant was consulted.
 
-Two passages end with the same words. Arius gives his own account in one.
-The council reports a position it condemns in the other. To decide what to
-ask, first identify what **before** refers to, then ask who accepts the claim.
+<a id="read-the-letter-in-two-steps"></a>
 
-The transcriptions and English glosses below come from the [local catalog](../../sources/catalog.json).
-The glosses and mappings are editorial. The edition links identify the catalog's
-sources. No external edition or variant was consulted for this guide.
-
-## Read the letter in two steps
+## Two points of reference in the letter
 
 For `Arius`, the [case mapping](../../sources/01-nicaea/case.json#L19-L28)
 uses *Church History* I.4, close of letter. The [case notes](../../sources/01-nicaea/README.md)
-distinguish this passage from the earlier report of an opponent's teaching.
-Both excerpts are from the letter to Eusebius of Nicomedia, [Urkunde 1,
-Theodoret column](https://www.fourthcentury.com/urkunde-1/) (GCS 44, pp. 25–26).
+distinguish Arius’s own account here from his earlier report of an opponent’s
+teaching. Both excerpts come from the letter to Eusebius of Nicomedia,
+[Urkunde 1, Theodoret column](https://www.fourthcentury.com/urkunde-1/)
+(GCS 44, pp. 25–26).
 
 **[arius-ages](../../sources/catalog.json#L3) · §3, Arius states his own position**
 
@@ -28,9 +26,10 @@ Theodoret column](https://www.fourthcentury.com/urkunde-1/) (GCS 44, pp. 25–26
 >
 > He came to be before times and before ages.
 
-Ask `beforeages(word)`. The Son exists before the ages. A reader might take
-this priority to exclude any beginning. The model leaves the kind of priority
-undecided. Now change the point of reference from the ages to generation.
+A reader might take priority to the ages to exclude any beginning.
+Yet “came to be” in the gloss allows a beginning before the ages.
+The grant `beforeages(word)` leaves the kind of priority undecided.
+In §4 the point of reference shifts to the Son’s own generation.
 
 **[arius-before](../../sources/catalog.json#L18) · §4, opening clause**
 
@@ -38,13 +37,41 @@ undecided. Now change the point of reference from the ages to generation.
 >
 > And before he was begotten or created or appointed or established, he was not.
 
-Ask `priorabsence(word)`. The proposition itself says that the Son was absent
-before generation, so accepting it takes a **positive** sign. The mapping
-selects the first alternative. Treating “created” as a separate assertion
-would also support `created(word)`, which stays open here. The catalog flags
-variant wording in another Greek column. It supplies no second transcription here.
+The mapping takes the first alternative, “begotten.” On this reading
+Arius affirms an absence, so `priorabsence(word)` takes a positive sign.
+The negative force of οὐκ is already in the predicate. Reading §3 as
+excluding any beginning would put it in tension with §4.
 
-## Compare the two languages of the profession
+Treating “created” as a separate assertion would also support
+`created(word)`, which stays open here. The catalog flags variant
+wording in another Greek column but supplies no second transcription.
+
+<a id="read-the-quoted-proposition-in-its-frame"></a>
+
+## The voice in the anathema
+
+**[nicaea-before](../../sources/catalog.json#L65) · Closing anathemas, second reported proposition**
+([Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/))
+
+> πρὶν γεννηθῆναι οὐκ ἦν
+>
+> Before he was begotten he was not.
+
+The Nicene excerpt has πρὶν γεννηθῆναι where the letter has πρὶν γεννηθῇ
+and a series of alternatives. The common ending supports a comparison
+of claims. It cannot establish that the council quoted this letter verbatim.
+
+In isolation, **πρὶν γεννηθῆναι οὐκ ἦν** gives the quoted position,
+`priorabsence(word)`. Attributing it to the council would make the two
+witnesses agree. Treating it simply as a report would leave the council’s
+position open on this evidence alone. The [catalog note](../../sources/catalog.json#L73)
+identifies what the excerpt omits. The council condemns the proposition
+it quotes. On that evidence [`325`, Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16)
+grants **`!priorabsence(word)`** directly.
+
+<a id="compare-the-two-languages-of-the-profession"></a>
+
+## What the profession contributes
 
 **[nicaea-son](../../sources/catalog.json#L33) · Profession, clause on the Son**
 ([Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/))
@@ -60,36 +87,62 @@ variant wording in another Greek column. It supplies no second transcription her
 >
 > Born, not made, of one substance with the Father.
 
-Compare “Begotten” with “Born.” Despite the difference in gloss, both records
-point to the same two grants under [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L13).
+“Begotten” and “Born” differ in the glosses. Both records link the same
+two grants under [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L13).
 Reading making as creation gives `!created(word)`. Reading the substance
 clause as shared essence gives `sameessence(word,father)`. The Latin rendering
-adds no independent vote. The wider profession also grants `god(word)` and
-`begotten(word,father)`. The latter is shared with the letter. Neither short
-catalog record lists it among its two links.
+adds no independent vote. Neither grant yields the denial of prior absence
+by any rule in this fragment.
 
-## Read the quoted proposition in its frame
+The wider profession also grants `god(word)` and `begotten(word,father)`.
+Neither short record links the latter, yet it is precisely where the
+letter and the council agree. Both attribute begetting to the Father.
+They divide over what can be said of the Son before he was begotten.
 
-**[nicaea-before](../../sources/catalog.json#L65) · Closing anathemas, second reported proposition**
-([Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/))
+<a id="try-the-two-questions-side-by-side"></a>
 
-> πρὶν γεννηθῆναι οὐκ ἦν
->
-> Before he was begotten he was not.
+## Reproduction
 
-Taken as the council's own assertion, the isolated words would give the same
-sign as Arius §4. The catalog note supplies the missing frame of condemnation.
-[`325`, Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16)
-therefore grants **`!priorabsence(word)`** directly. No inference from shared
-essence or from the denial of making is needed.
+From the repository root, the search returns `arius-before` and
+`nicaea-before`. The [canonical dialogue](../../sources/01-nicaea/dialogue.txt)
+has eight judgments. Its final question about two natural wills stays
+`OPEN` even after pooling the conflicting grants.
 
-## Try the two questions side by side
+```sh
+python3.12 -B -m casaubon catalog --case 01 'οὐκ ἦν'
+python3.12 -B -m casaubon run 01
+python3.12 -B dialogue.py --common Arius 325
+```
 
-Run `python3.12 -B dialogue.py` from the root and paste this block into a fresh
-[session](../dialogues/README.md). The readers are invented. Start with no
-shared documents, commitments or readings. The formulas use the [person names](../../casaubon/corpus.py#L12-L27)
-`word` for the Son and `father` for the Father, with the recipient first in
-`begotten`. Comments give expected verdicts.
+For each block below, start a fresh [session](../dialogues/README.md)
+with `python3.12 -B dialogue.py` at the root and paste the block.
+The invented speakers begin without documents, commitments or readings.
+Comments give expected responses. On `+` and `-` the verdict precedes
+the commitment. `OPEN` means neither sign follows in the current fragment.
+
+### Hypothetical trial of the quotation
+
+With no documents, `~` reports the proposition. The two branches then
+test assent and denial separately. Each `pop` restores the context after
+the report.
+
+```plaintext
+Voice ~ priorabsence(word)  # REPORTED
+Voice ? priorabsence(word)  # OPEN
+push
+Voice + priorabsence(word)  # OPEN
+Voice ? priorabsence(word)  # SUPPORTED
+pop
+push
+Voice - priorabsence(word)  # OPEN
+Voice ? priorabsence(word)  # OPPOSED
+pop
+```
+
+### The two documents side by side
+
+The [person names](../../casaubon/corpus.py#L12-L27) are `word` for the Son
+and `father` for the Father, with the recipient first in `begotten`.
 
 ```text
 Reader uses Arius
@@ -110,22 +163,30 @@ Trial + beforeages(word)             # OPEN
 Trial ? priorabsence(word)           # OPEN
 ```
 
-- **Separate readings.** The letter supplies both claims directly. The council
-  opposes prior absence while leaving existence before the ages open. `OPEN`
-  means neither sign follows from this fragment and its rules.
-- **Agreement and conflict.** `python3.12 -B dialogue.py --common Arius 325`
-  intersects separate closures and returns only `begotten(word,father)`.
-  The pooled question temporarily combines grants and finds both signs of
-  prior absence. Neither reader alone gives that answer.
-- **Test the stronger reading.** The first trial verdict checks the empty
-  context before `+` adds the assumption. The second shows that priority alone
-  yields neither sign of prior absence. If priority entailed a denial of
-  prior absence, the second answer would be `OPPOSED`.
+The letter supplies both claims directly. The council opposes prior
+absence while leaving existence before the ages open. In the hypothetical
+trial at the end, priority alone yields neither sign of prior absence.
+A rule excluding a beginning on that basis would change the last answer
+to `OPPOSED`.
 
-The [canonical dialogue](../../sources/01-nicaea/dialogue.txt) has eight judgments.
-[Sessions.agda](../../agda/Sessions.agda#L8) records their certificates.
-For example, [answer 5](../../agda/Sessions.agda#L57-L66) needs both a derivation
-of the signed denial and a separate constructive proof that any derivation of
-the affirmation in that context leads to the empty type. The [Agda check](../../agda/README.md#what-the-check-establishes)
-covers emitted contexts. The extended dialogue above runs in Python. Neither
+The `--common` comparison intersects separate closures and returns only
+`begotten(word,father)`. The pooled question temporarily combines grants
+and finds both signs of prior absence. Neither reader alone gives that answer.
+
+### What the certificates check
+
+[Sessions.agda](../../agda/Sessions.agda#L8) records the canonical judgments.
+For [answer 5](../../agda/Sessions.agda#L57-L66), the signed denial comes
+from `325`. A separate constructive proof maps any derivation of the
+affirmation in that context to the empty type.
+
+The [proof note on changing the sign of a question](../../agda/README.md#changing-the-sign-of-a-question)
+tests a different explanation for the change of verdict. With `325`
+fixed, asking about `!priorabsence(word)` exchanges the two obligations.
+Defender moves from `OPPOSED` to `SUPPORTED` with exactly the same evidence.
+Moving from Reader to Defender on the original question changes the evidence.
+
+Forward closure and backward certificate search share inputs.
+The [Agda check](../../agda/README.md#what-the-check-establishes) covers
+emitted contexts. The extended examples above run in Python. Neither
 check settles the historical interpretation.
