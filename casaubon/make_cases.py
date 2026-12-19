@@ -29,6 +29,9 @@ def _staging():
             shutil.rmtree(directory)
         except OSError as cleanup:
             if isinstance(failure, KeyboardInterrupt):
+                # Keep the rollback diagnostic when cleanup also fails.
+                if failure.__cause__ is not None:
+                    cleanup.__cause__ = failure.__cause__
                 raise failure from cleanup
             prefix = f"{failure}. " if failure is not None else ""
             raise OSError(f"{prefix}Staging cleanup failed at {directory}: {cleanup}") from cleanup
@@ -80,7 +83,12 @@ def _publish(files, modes):
                     if not (stage / first.name).exists() and (stage / second.name).exists():
                         restore_first()
                 except OSError as recovery:
-                    raise interrupt from recovery
+                    diagnostic = OSError(
+                        f"Could not restore {first.name} after interruption. "
+                        f"The {first.name} and {second.name} pair may be inconsistent"
+                    )
+                    diagnostic.__cause__ = recovery
+                    raise interrupt from diagnostic
             raise
         except OSError as error:
             message = f"Could not replace {path.name}: {error}"
