@@ -370,7 +370,14 @@ function update() {
   });
 }
 function navigate(control,change) {
-  control.onchange=change;
+  function keepVisible() {
+    const bounds = control.getBoundingClientRect();
+    if (bounds.top < 6 || bounds.bottom > innerHeight-6) control.scrollIntoView({block:"center"});
+  }
+  control.onchange = () => {
+    change();
+    keepVisible();
+  };
   // Closed native selects handle these keys differently across platforms.
   control.onkeydown = event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -380,8 +387,7 @@ function navigate(control,change) {
     event.preventDefault();
     control.selectedIndex = Math.max(0, Math.min(target,last));
     if (control.selectedIndex !== i) change();
-    const bounds = control.getBoundingClientRect();
-    if (bounds.top < 6 || bounds.bottom > innerHeight-6) control.scrollIntoView({block:"center"});
+    keepVisible();
   };
 }
 for (const control of [alignment,relation,vertex]) navigate(control,update);

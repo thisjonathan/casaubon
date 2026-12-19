@@ -53,6 +53,14 @@ there is only one legal choice. If PageDown scrolls a focused selector out
 of view, Home, End, Up or Down brings it back into view. These keys keep
 edits when the selection stays put.
 
+Native type-ahead also brings the focused selector back into view when
+it changes the selection. On a fresh page, press Tab four times, PageDown,
+then `r`. **Trial** should be visible with **Rooted loop** selected.
+Press Up to choose **Person and text**, then Tab twice to **Target image**.
+Press PageDown and type `2`. The selector returns to view with `0 → 2`
+and the missing image `R(0, 1) → R(2, 1)` in the verdict. Matching depends
+on the browser. Typing without a selection change may leave the page scrolled.
+
 Tracing another pair preserves edits. Changing alignment or arrow mode
 restarts the product trial. Switching trials starts a fresh map. The two
 smaller examples are independent of the diagrams.

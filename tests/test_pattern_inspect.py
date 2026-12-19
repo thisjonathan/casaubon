@@ -37,8 +37,15 @@ class MapTests(unittest.TestCase):
 
     def test_edit_after_page_down_restores_visibility(self):
         handler = self.page.partition("control.onkeydown =")[2].partition("};\n}")[0]
-        self.assertIn('control.scrollIntoView({block:"center"})', handler)
+        self.assertIn("keepVisible()", handler)
+        visibility = self.page.partition("function keepVisible() {")[2].partition("\n  }")[0]
+        self.assertIn('control.scrollIntoView({block:"center"})', visibility)
         self.assertIn("navigate(imageSelect,", self.page)
+
+    def test_native_type_ahead_restores_visibility_after_change(self):
+        # Native type-ahead bypasses the Home/End and arrow-key handler.
+        native = self.page.partition("control.onchange")[2].partition("control.onkeydown")[0]
+        self.assertRegex(native, r"^\s*=\s*\(\) => \{\s*change\(\);\s*keepVisible\(\);")
 
     def test_product_assignments(self):
         self.assertEqual(self.page, pattern_atlas.render())
