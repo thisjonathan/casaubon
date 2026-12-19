@@ -1,0 +1,117 @@
+"""Inspect failed obligations without parsing diagnostic messages."""
+
+import unittest
+
+from casaubon import witness
+from casaubon.explore import Model, core, examples
+
+
+class WitnessExplanationTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(hasattr(witness, "WitnessError"))
+        self.error = witness.WitnessError
+        self.assertTrue(issubclass(self.error, ValueError))
+
+    def failure(self, check, *args, **kwargs):
+        with self.assertRaises(ValueError) as caught:
+            check(*args, **kwargs)
+        self.assertIsInstance(caught.exception, self.error)
+        return caught.exception
+
+    def test_named_product(self):
+        _, board = list(examples())[1]
+        kept, projection = core(board)
+        self.assertIsNone(witness.verify_retraction(board, kept, projection))
+        a = ("a", "a")
+        e = self.failure(witness.verify_retraction, board, kept, projection | {("c", "b"): a})
+        self.assertEqual((e.phase, e.code, e.symbol), ("projection", "lost_tuple", "E"))
+        self.assertEqual((e.row, e.image), ((a, ("c", "b")), (a, a)))
+        self.assertNotIn(e.image, kept.relations[e.symbol])
+
+    def test_writable_view_before_later_missing_assignment(self):
+        y = memoryview(bytearray())
+        for vertices in ((0,), (0, 1)):
+            m = Model(vertices, {})
+            for check, phase in [(witness.verify_homomorphism, "homomorphism"),
+                                 (witness.verify_retraction, "projection")]:
+                with self.subTest(vertices=vertices, phase=phase):
+                    self.assertIsNone(check(m, m, {x: x for x in vertices}))
+                    e = self.failure(check, m, m, {0: y})
+                    self.assertEqual((e.phase, e.code, e.vertex), (phase, "outside", 0))
+                    self.assertIs(e.image, y)
+
+    def test_assignment_before_name_before_fact(self):
+        m = Model((0, 1, 2), {"E": {(0, 1), (0, 2)}}, {"z": 0, "a": 0})
+        for proposal, code in [({0: 1, 2: []}, "missing"), ({0: 1, 1: [], 2: 2}, "outside")]:
+            e = self.failure(witness.verify_homomorphism, m, m, proposal)
+            self.assertEqual((e.code, e.vertex), (code, 1))
+        e = self.failure(witness.verify_homomorphism, m, m, {2: 2, 1: 1, 0: 1})
+        self.assertEqual((e.code, e.symbol, e.vertex, e.image, e.expected),
+                         ("moved_name", "a", 0, 1, 0))
+
+    def test_sort_and_reverse_inclusion(self):
+        m = Model((0, 1, 2), {"R": {(0, 1)}, "S": {(1, 0)}})
+        kinds = {0: "person", 1: "text", 2: "person"}
+        fold = {0: 0, 1: 1, 2: 1}
+        self.assertIsNone(witness.verify_homomorphism(m, m, fold))
+        e = self.failure(witness.verify_homomorphism, m, m, fold, sorts=(kinds, kinds))
+        self.assertEqual((e.code, e.vertex, e.image, e.expected, e.actual),
+                         ("sort", 2, 1, "person", "text"))
+        k = Model((0, 1), m.relations)
+        sorts = kinds, {0: "person", 1: "text"}
+        self.assertIsNone(witness.verify_retraction(m, k, fold | {2: 0}, sorts=sorts))
+        e = self.failure(witness.verify_retraction, m, k, fold,
+                         sorts=(kinds, {0: "text", 1: "text"}))
+        self.assertEqual(e.code, "sort_signature")
+
+    def test_first_fact_by_symbol_then_vertex_index(self):
+        vertices = ("z", 0, "a")
+        rows = {(0, "a"), ("z", 0), ("z", "z")}
+        for keys in ("ZA", "AZ"):
+            p = Model(vertices, {key: rows for key in keys})
+            k = Model(vertices, {key: set() for key in keys})
+            e = self.failure(witness.verify_homomorphism, p, k, {x: x for x in reversed(vertices)})
+            self.assertEqual((e.phase, e.symbol, e.row), ("homomorphism", "A", ("z", "z")))
+
+    def test_inclusion_and_fixed_point(self):
+        m = Model((0, 1), {"P": set()})
+        k = Model((0,), {"P": {()}})
+        e = self.failure(witness.verify_retraction, m, k, {0: 0, 1: 0})
+        self.assertEqual((e.phase, e.code, e.row, e.image), ("inclusion", "lost_tuple", (), ()))
+        e = self.failure(witness.verify_retraction, m, m, {0: 1, 1: 0})
+        self.assertEqual((e.phase, e.code, e.vertex, e.image, e.expected),
+                         ("fixed_point", "not_fixed", 0, 1, 0))
+
+    def test_unprintable_vertices(self):
+        class Unprintable:
+            def __repr__(self):
+                raise RuntimeError("no representation")
+
+        for x in (0, 10**4300, Unprintable()):
+            singleton = Model((x,), {})
+            self.assertIsNone(witness.verify_retraction(singleton, singleton, {x: x}))
+            e = self.failure(witness.verify_homomorphism, singleton, singleton, {})
+            self.assertEqual((e.phase, e.code), ("homomorphism", "missing"))
+            self.assertIs(e.vertex, x)
+            if x == 0:
+                self.assertEqual(str(e), "missing image for 0")
+            elif isinstance(x, Unprintable):
+                self.assertIn("missing", str(e))
+
+            m = Model((x, 1, 2), {"E": {(x, 1), (x, 2)}}, {"z": x, "a": x})
+            kinds = {x: "P", 1: "T", 2: "T"}
+            move = {x: 1, 1: 1, 2: 2}
+            for code, mapping, sorts in [
+                ("sort", move, (kinds, kinds)),
+                ("moved_name", move, None),
+                ("lost_tuple", {x: x, 1: x, 2: x}, None),
+            ]:
+                e = self.failure(witness.verify_homomorphism, m, m, mapping, sorts=sorts)
+                self.assertEqual((e.phase, e.code), ("homomorphism", code))
+                if code == "lost_tuple":
+                    self.assertEqual((e.symbol, e.row, e.image), ("E", (x, 1), (x, x)))
+                    if x == 0:
+                        self.assertEqual(str(e), "E(0, 1) maps to absent E(0, 0)")
+                else:
+                    self.assertIs(e.vertex, x)
+                    self.assertEqual(e.image, 1)
