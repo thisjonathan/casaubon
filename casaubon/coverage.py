@@ -20,15 +20,23 @@ def _summary(rows):
     }
 
 
-def audit(documents, passages):
-    """Join validated catalog entries to registry grants without taking closure."""
+def audit(documents, passages, *, include_empty_grants=False):
+    """Join validated catalog entries to registry grants without taking closure.
+
+    Use audit(documents, passages, include_empty_grants=True)["empty_grants"]
+    for document-linked excerpts listing no direct grants, in catalog order.
+    These entries contribute only to the excerpt total. No links are inferred.
+    """
     links = defaultdict(list)
     catalog_only = []
+    empty_grants = []
     for passage in passages:
         ref = dict(id=passage.id, language=passage.language,
                    work=passage.work, locator=passage.locator)
         if passage.document is None:
             catalog_only.append(ref)
+        elif include_empty_grants and not passage.grants:
+            empty_grants.append(dict(document=passage.document, **ref))
         for grant in passage.grants:
             links[passage.document, grant].append(ref)
 
@@ -43,12 +51,15 @@ def audit(documents, passages):
 
     totals = _summary(row for doc in inventory for row in doc["grants"])
     totals.update(documents=len(inventory), excerpts=len(passages), catalog_only=len(catalog_only))
-    return dict(totals=totals, documents=inventory, catalog_only=catalog_only)
+    report = dict(totals=totals, documents=inventory, catalog_only=catalog_only)
+    if include_empty_grants:
+        report["empty_grants"] = empty_grants
+    return report
 
 
-def intersections(documents, passages):
+def intersections(documents, passages, *, include_empty_grants=False):
     """Extend the audit with language and exact bibliography citation overlaps."""
-    report = audit(documents, passages)
+    report = audit(documents, passages, include_empty_grants=include_empty_grants)
     report["intersections"] = _overlaps(documents, passages, report)
     return report
 
@@ -94,11 +105,11 @@ def _paths(proof, rules=()):
         yield from _paths(child, rules + (name,))
 
 
-def worklist(passages, samples):
+def worklist(passages, samples, *, include_empty_grants=False):
     """Extend the registry audit with gaps ranked by usage in Session.samples."""
     from . import dialogue, registry
 
-    report = audit(registry.DOCS, passages)
+    report = audit(registry.DOCS, passages, include_empty_grants=include_empty_grants)
     gaps = {(doc["key"], row["grant"]): {} for doc in report["documents"]
             for row in doc["grants"] if not row["count"]}
     alternatives = defaultdict(dict)
@@ -194,25 +205,33 @@ def format_text(report):
     lines.extend(["", "Catalog only · {catalog_only}/{excerpts} excerpts".format(**totals)])
     for p in report["catalog_only"]:
         lines.append(f"  {p['id']} ({p['language']}) · {p['work']} · {p['locator']}")
+    if "empty_grants" in report:
+        lines.extend(["", f"Document-linked excerpts without grants · {len(report['empty_grants'])}"])
+        for p in report["empty_grants"]:
+            lines.append("  [{document}] {id} ({language}) · {work} · {locator}".format(**p))
     return "\n".join(lines)
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Example: python3.12 -B -m casaubon.coverage --empty-grants --json")
     parser.add_argument("--json", action="store_true", help="emit the inventory as JSON")
     parser.add_argument("--worklist", action="store_true",
                         help="rank uncovered grants by replay judgments and proof routes")
     parser.add_argument("--intersections", action="store_true",
                         help="show direct grant overlaps by language and edition citation")
+    parser.add_argument("--empty-grants", action="store_true",
+                        help="list document-linked excerpts with no direct grant links "
+                             "in catalog order, without changing coverage")
     args = parser.parse_args(argv)
     try:
         from . import catalog, registry
         passages = catalog.load()
         if args.worklist:
             from . import dialogue
-            report = worklist(passages, dialogue.examples())
+            report = worklist(passages, dialogue.examples(), include_empty_grants=args.empty_grants)
         else:
-            report = audit(registry.DOCS, passages)
+            report = audit(registry.DOCS, passages, include_empty_grants=args.empty_grants)
         if args.intersections:
             report["intersections"] = _overlaps(registry.DOCS, passages, report)
     except (OSError, ValueError) as error:
