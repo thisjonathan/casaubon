@@ -77,3 +77,34 @@ class HypostasisStudy(unittest.TestCase):
             (("Tert25",), (three,), three, "supported"),
             (("Tert25",), (three,), one, "opposed"),
         ])
+
+    def test_non_unus_denies_one_only(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        trials = [part.partition("\n```") for part in guide.split("```dialogue\n")[1:]]
+        denials = [trial for trial in trials if "T - count(hypostases,one)" in trial[0]]
+        self.assertEqual(len(denials), 1, "Expected one denial-only trial")
+        block, end, _ = denials[0]
+        self.assertTrue(end)
+        session = Session()
+        for line in block.splitlines():
+            reply = session.turn(line)
+            if "?" in line:
+                self.assertEqual(reply[0].split()[0], line.partition("#")[2].strip(), line)
+
+        docs = ("Tert25",)
+        one = "count(hypostases,one)"
+        denial = "!" + one
+        self.assertEqual([row[:4] for row in session.samples], [
+            (docs, (), one, "open"),
+            (docs, (), denial, "open"),  # Before commitment
+            (docs, (denial,), one, "opposed"),
+            (docs, (denial,), "count(hypostases,two)", "open"),
+            (docs, (denial,), "count(hypostases,three)", "open"),
+            (docs, (denial,), "count(essences,one)", "supported"),
+        ])
+        self.assertFalse(session.stack)
+        speaker = session.voices["T"]
+        self.assertEqual(speaker.books, docs)
+        self.assertFalse(speaker.lexicon)
+        self.assertEqual(tuple(speaker.claims), (denial,))
