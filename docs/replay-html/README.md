@@ -18,6 +18,43 @@ and End for the first and last lines. Tab to a document and press Enter to
 inspect its direct signed grants and passage labels. With scripts disabled,
 scroll through the complete annotated transcript. Disclosures still work.
 
+## Inspect one speaker
+
+Open `wills.html#line-11` by appending `#line-11` to the file's address.
+The line menu gets focus. Tab to **Speaker** and use Up or Down to switch
+between **All speakers**, A and B. Home and End select the first and last
+options. A counts natural wills and B counts personal wills. The recorded
+question stays B's and the answer stays OPEN whichever speaker you inspect.
+Choose B, press Shift+Tab and step down twice to line 13. Open **Evidence
+changed** with Enter to find the first proof of `count(personalwills,one)`
+from 2014 §8. Line 14 asks the question again.
+
+Copy **Link to line** or the address after stepping. For example,
+`wills.html#line-3` returns to the ambiguous question before A chose a
+reading. A link saves the physical line only. Unknown fragments start at
+the first line. Each move replaces the address, so use Previous to step
+back. The speaker menu lists only voices in scope after that line. If a
+selection goes out of scope the menu returns to **All speakers**, where
+you can also see which voices left. Filtering keeps shared documents and
+the original response visible, including any pooled proof.
+
+**Changes on this line** compares the preceding physical line with the
+current one, even after a jump. The arrows show old and new readings,
+ordered document lists and origins of signed commitments. Repeating a
+commitment can change its turn number. A reading affects future utterances
+and leaves earlier commitments intact.
+
+**Evidence changed** compares the first proof of each sign for this speaker
+alone, including changes inside premises. **Before only** marks a lost proof
+and **After only** a gained one. A pair of proofs shows a changed derivation.
+When a voice enters or leaves, the comparison uses shared documents alone
+on the side without that voice, holding the shared list fixed at the side
+where the voice exists. This isolates local contributions. An ambiguous
+question can introduce a speaker without adding evidence. These comparisons
+are Python calculations and create no new transcript judgments or Agda
+certificates. Alternative proofs may be absent from the display. The file
+contains every snapshot, so filtering provides no confidentiality.
+
 ## What changes on a line?
 
 Each case starts empty, with no documents, speakers, readings, local claims
@@ -85,6 +122,15 @@ B ? fusion
 
 Line 16 of the original shows OPPOSED before B commits and BOTH for
 the new clash. After discharge the last answer is OPPOSED again.
+Try the following export and open `chalcedon.html#line-21`.
+
+```sh
+python3.12 -B -m casaubon.replay_html 05 --output chalcedon.html
+```
+
+Select B and step backward to line 20. The change shows B's hypothetical
+`fusion` removed, and Local claims is empty. At line 16 the commitment
+appears again. At line 14, before the supposition, there is no such claim.
 
 [10 · Premises](../../sources/10-premises/dialogue.txt), lines 9–11,
 shows two individual OPEN answers and a pooled SUPPORTED answer.

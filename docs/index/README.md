@@ -48,16 +48,55 @@ of a grant. Catalog glosses and readings are local commentary. Use
 `python3 -B -m casaubon catalog constantinople-spirit` to read the transcription
 alongside those notes.
 
+## Look up an exact signed claim
+
+Search the exported Markdown for `γεννηθέντα οὐ ποιηθέντα` or `natum non factum`.
+In either excerpt, follow **Claim** beside `!created(word)` to **Signed claims**.
+The formula itself returns to the registry passage. The Greek `nicaea-son`
+and Latin `nicaea-latin` transcriptions share one editorial mapping under
+`325`, **Profession §1**. The separate grant from `381` has its own locator.
+The denial records a reading of “not made” as “not created”. It is distinct
+from a proof that creation cannot be derived.
+
+To compare a direct grant with a rule conclusion, try
+
+```sh
+python3 -B -m casaubon.index > reference.md
+python3 -B -m casaubon source 381 'proceeds(spirit,father)'
+python3 -B -m casaubon source 1439 'proceeds(spirit,father)'
+```
+
+Open `#ref-claim-affirm-proceeds-spirit-father` in the reference. **Direct grants**
+links each document to its registry locator and lists only excerpts mapped to
+that exact grant there. **Possible rules** lists every rule with that signed
+conclusion. Follow the premise of `jointfather` to Florence’s joint origin.
+This step reads “from” inclusively. The alternative `solefather` would require
+exclusive origin, a hypothetical assumption in case 09.
+
+**Applies in** checks every premise against each document’s forward closure
+separately, even when the conclusion is also a grant. **None** means no single
+document enables that rule. The index does not pool documents, adopt speaker
+assumptions or decide a query’s verdict. An `OPEN` verdict in the CLI concerns
+only the selected fragment. Agda checks emitted contexts, not these listings.
+
+The entries cover direct grants and rule conclusions. Premises outside that
+set appear as plain code. For example, `!count(naturalwills,one)` has a rule
+from `count(naturalwills,two)` in `681` and `2014`. This leaves the personal
+axis untouched. Only `2014` directly grants `count(personalwills,one)`.
+
 ## Stable links and checks
 
 Case numbers, case-sensitive document keys, excerpt IDs and signed predicate
 heads determine their fragments, for example `#ref-case-09`, `#ref-doc-381`,
 `#ref-excerpt-constantinople-spirit` and `#ref-predicate-deny-created`.
+Claim fragments join the sign, predicate and ordered arguments with hyphens,
+as in `#ref-claim-deny-count-naturalwills-one`. They survive locator edits.
 Passage fragments use the document key, a readable slug and the first twelve
 hex digits of the SHA-256 digest of the exact UTF-8 registry locator. Reordering
 records leaves these links intact. Editing the locator changes its fragment.
 Duplicate targets and unresolved links stop generation before output.
 
-Run `python3 -B -m unittest tests.test_source_index` to check the links, direct
-grants in both directions, transcript selections, escaping and deterministic
-output. These checks do not verify external editions or historical attribution.
+Run `python3 -B -m unittest tests.test_source_index tests.test_reader_index`
+to check links, grants, rule applicability, transcript selections, escaping
+and deterministic output. These checks do not verify external editions or
+historical attribution.

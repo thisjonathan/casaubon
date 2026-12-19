@@ -108,30 +108,95 @@ def _books(books):
     return "".join(rows)
 
 
-def _state(step):
-    rows = [f"<h3>Shared documents</h3>{_books(step.shared)}"]
+def _change(label, before, after):
+    return f"<li>{escape(label)} · {escape(before or 'none')} → {escape(after or 'none')}</li>"
+
+
+def _evidence(shared, voice):
+    return close(shared + voice.books, voice.claims)
+
+
+def _changes(old_shared, shared, old, new):
+    before, after = old or Speaker(), new or Speaker()
+    changes = []
+    if old is None:
+        changes.append("<li>Speaker declared</li>")
+    if before.books != after.books:
+        changes.append(_change("Supplementary documents", ", ".join(before.books),
+                               ", ".join(after.books)))
+    for label, prior, current in (("Reading", before.lexicon, after.lexicon),
+                                  ("Commitment", before.claims, after.claims)):
+        for key in prior | current:
+            if prior.get(key) != current.get(key):
+                changes.append(_change(f"{label} {key}", prior.get(key), current.get(key)))
+
+    # Compare whole first proofs. Even when the last rule is unchanged,
+    # a premise may now come from a different document or turn.
+    proofs = []
+    # At entry and exit isolate the local contribution against the
+    # shared documents in force while the speaker exists.
+    if old is None:
+        old_shared = shared
+    if new is None:
+        shared = old_shared
+    if old_shared != shared or before.books != after.books or before.claims != after.claims:
+        left = _evidence(old_shared, before)
+        right = _evidence(shared, after)
+        for claim in left | right:
+            if left.get(claim) == right.get(claim):
+                continue
+            if claim in left:
+                label = "Before" if claim in right else "Before only"
+                proofs.append(f"<b>{label}</b>" + _pre(left[claim].lines()))
+            if claim in right:
+                label = "After" if claim in left else "After only"
+                proofs.append(f"<b>{label}</b>" + _pre(right[claim].lines()))
+    if not changes and not proofs:
+        return '<p class="quiet">No local changes.</p>'
+    rows = "<ul>" + "".join(changes) + "</ul>" if changes else ""
+    if proofs:
+        rows += ("<details><summary>Evidence changed · first proofs</summary>"
+                 + "".join(proofs) + "</details>")
+    return '<div class="changes"><b>Changes on this line</b>' + rows + "</div>"
+
+
+def _state(step, previous):
+    # A standalone article may have no predecessor to compare with.
+    compare = previous is not None or step.line == 1
+    old_shared = previous.shared if previous else ()
+    old_voices = previous.voices if previous else {}
+    rows = ["<h3>Shared documents</h3>"]
+    if compare and old_shared != step.shared:
+        rows.append("<ul>" + _change("Shared", ", ".join(old_shared),
+                                     ", ".join(step.shared)) + "</ul>")
+    rows.append(_books(step.shared))
     if not step.voices:
-        rows.append("<p>No speakers yet.</p>")
+        rows.append("<p>No speakers in scope.</p>")
     for name, speaker in step.voices.items():
         readings = ", ".join(f"{k} = {v}" for k, v in speaker.lexicon.items())
         claims = "".join(f"<li><code>{escape(p)}</code> · {escape(who)}</li>"
                          for p, who in speaker.claims.items())
         local = f"<ul>{claims}</ul>" if claims else "none"
+        changes = _changes(old_shared, step.shared, old_voices.get(name), speaker) if compare else ""
         rows.append(f'<section><h3>Speaker <span class="speaker-id">{escape(name)}</span></h3>'
-                    f'<b>Supplementary documents</b> {_books(speaker.books)}'
+                    f'{changes}<b>Supplementary documents</b> {_books(speaker.books)}'
                     f'<p><b>Readings</b> {escape(readings) or "none"}</p>'
                     f'<b>Local claims</b> {local}</section>')
+    for name, speaker in old_voices.items():
+        if name not in step.voices:
+            rows.append(f'<div class="departed"><h3>Speaker {escape(name)} left scope</h3>'
+                        + _changes(old_shared, step.shared, speaker, None) + "</div>")
     return "".join(rows)
 
 
-def article(step):
+def article(step, previous=None):
     return f"""<article id="line-{step.line}">
 <div class="move">
 <div class="meta">Line {step.line} · Scope depth {step.depth}</div>
 <h2><code>{escape(step.text) or "—"}</code></h2>
 {_response(step)}
 </div>
-<aside><div class="meta">After this line</div>{_state(step)}</aside>
+<aside><div class="meta">After this line</div>{_state(step, previous)}</aside>
 </article>"""
 
 
@@ -145,19 +210,24 @@ h2 {font-size:1.18rem; margin:.6em 0; white-space:pre-wrap}
 .meta,h3,h4 {font:bold .8rem/1.5 system-ui,sans-serif; letter-spacing:.07em;
              text-transform:uppercase; color:#236358}
 .speaker-id {text-transform:none}
+.departed h3 {text-transform:none}
 h3,h4,p {margin:.8rem 0 .35rem}
 nav {display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem}
 button,select {font:inherit; font-weight:600; color:white; background:#155950;
                border:1px solid #155950; border-radius:.4rem; padding:.55em .85em;
                min-height:44px; cursor:pointer}
 button[aria-disabled=true] {background:#e2e7e4; color:#495955; border-color:#c3ccc7}
-select {color:#192e37; background:white}
+nav label {display:flex; align-items:center; gap:.5rem; max-width:100%}
+select {min-width:0; color:#192e37; background:white}
+nav a {color:#155950; padding:.55rem .25rem}
 :focus-visible {outline:3px solid #a64112; outline-offset:3px}
 article {display:grid; grid-template-columns:3fr 2fr; background:white;
          border:1px solid #d4dcd7; border-radius:.6rem; margin-bottom:1rem}
 .move,aside {min-width:0; padding:clamp(1rem,2.6vw,1.6rem)}
 aside {background:#e8efeb; font-size:.94rem; border-radius:.6rem}
-section {border-top:1px solid #becfc8; margin-top:1rem}
+section,.departed {border-top:1px solid #becfc8; margin-top:1rem}
+.changes {background:white; padding:.75rem; border-radius:.4rem; margin:.5rem 0 .9rem}
+.quiet {color:#425760; margin:.3rem 0 .8rem}
 summary {cursor:pointer; padding:.4rem 0; color:#174f50}
 ul {padding-left:1.25rem; margin:.4rem 0}
 code,pre {font-family:ui-monospace,monospace}
@@ -180,36 +250,70 @@ const pages = document.querySelectorAll('article');
 const jump = document.getElementById('jump');
 const prev = document.getElementById('previous');
 const next = document.getElementById('next');
-function show(i) {
+const speaker = document.getElementById('speaker');
+const link = document.getElementById('permalink');
+function inspect() {
+  const page = pages[jump.selectedIndex];
+  for (const section of page.querySelectorAll('section')) {
+    section.hidden = !!speaker.value &&
+      section.querySelector('.speaker-id').textContent !== speaker.value;
+  }
+  for (const row of page.querySelectorAll('.departed')) row.hidden = !!speaker.value;
+}
+speaker.onchange = inspect;
+function show(i, update = true) {
   if (i < 0 || i >= pages.length) return;
   pages.forEach((page, index) => page.hidden = index !== i);
   jump.selectedIndex = i;
   prev.setAttribute('aria-disabled', i === 0);
   next.setAttribute('aria-disabled', i === pages.length - 1);
+  const selected = speaker.value;
+  speaker.replaceChildren(new Option('All speakers', ''));
+  for (const name of pages[i].querySelectorAll('.speaker-id')) {
+    speaker.add(new Option(name.textContent, name.textContent));
+  }
+  speaker.value = selected;
+  if (speaker.selectedIndex < 0) speaker.selectedIndex = 0;
+  inspect();
+  const fragment = '#' + pages[i].id;
+  link.setAttribute('href', fragment);
+  if (update && location.hash !== fragment) history.replaceState(null, '', fragment);
 }
 prev.onclick = () => show(jump.selectedIndex - 1);
 next.onclick = () => show(jump.selectedIndex + 1);
 jump.onchange = () => show(jump.selectedIndex);
 // Some native menus scroll the page or open a popup on these keys.
-jump.onkeydown = event => {
+function navigate(event) {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  const i = jump.selectedIndex;
-  const targets = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: pages.length - 1};
+  const menu = event.currentTarget;
+  const i = menu.selectedIndex;
+  const targets = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: menu.length - 1};
   if (Object.hasOwn(targets, event.key)) {
     event.preventDefault();
-    show(targets[event.key]);
+    const target = targets[event.key];
+    if (target < 0 || target >= menu.length) return;
+    menu.selectedIndex = target;
+    menu.onchange();
   }
-};
+}
+jump.onkeydown = speaker.onkeydown = navigate;
+function fromHash() {
+  const index = Array.from(pages).findIndex(page => '#' + page.id === location.hash);
+  show(Math.max(0, index), false);
+  // Let native fragment navigation finish before restoring keyboard access.
+  if (index >= 0) requestAnimationFrame(() => jump.focus());
+}
 if (pages.length) {
-  show(0);
   document.querySelector('nav').hidden = false;
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 }
 """
 
 
 def render(name, question, steps):
     options = "".join(f"<option>{s.line}</option>" for s in steps)
-    pages = "\n".join(article(s) for s in steps)
+    pages = "\n".join(article(s, steps[i - 1] if i else None) for i, s in enumerate(steps))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -220,6 +324,8 @@ def render(name, question, steps):
 <button id="previous">Previous</button>
 <button id="next">Next</button>
 <label>Line <select id="jump">{options}</select> of {len(steps)}</label>
+<label>Speaker <select id="speaker"></select></label>
+<a id="permalink" href="#line-1">Link to line</a>
 </nav>
 <main aria-live="polite">{pages or "<p>Empty transcript.</p>"}</main>
 <footer>Each proof starts with its conclusion. Indented lines give its premises.

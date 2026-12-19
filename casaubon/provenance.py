@@ -1,6 +1,6 @@
 """Explore alternative proofs of a signed formula and its opposite."""
 import argparse
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 from graphlib import TopologicalSorter
 import json
 import sys
@@ -11,6 +11,7 @@ from .terms import require_canonical
 
 
 DEFAULT_LIMIT = 10
+_Branch = namedtuple("_Branch", "claim choice children")
 
 
 def build_graph(docs=(), local=None):
@@ -90,12 +91,89 @@ def explore(query, docs=(), local=None, *, limit=DEFAULT_LIMIT):
                 graph=relevant, signs=signs)
 
 
+def compare_proofs(report, sign, left, right):
+    """Compare two distinct zero-based tree indices for one sign of explore()."""
+    if sign not in report["signs"]:
+        raise ValueError("Select the query or its signed opposite.")
+    side = report["signs"][sign]
+    proofs = side["proofs"]
+    if any(type(i) is not int or i < 0 for i in (left, right)) or left == right:
+        raise ValueError("Select two distinct nonnegative integer proof indices.")
+    if max(left, right) >= len(proofs):
+        hint = " TRUNCATED. Increase --limit to see more." if side["truncated"] else ""
+        raise ValueError(f"Proof index outside the {len(proofs)} shown for {sign}.{hint}")
+
+    # Index complete subtrees independent of where a rule uses them. Keep
+    # every occurrence, even when a premise appears under different parents.
+    def index(node, seen):
+        children = tuple(index(child, seen) for child in node["premises"])
+        branch = _Branch(node["claim"], node["choice"], children)
+        seen.add(branch)
+        return branch
+
+    left_seen, right_seen = set(), set()
+    a = index(proofs[left], left_seen)
+    b = index(proofs[right], right_seen)
+    shared = left_seen & right_seen
+    rows = []
+
+    def walk(path, x, y):
+        if x is None or y is None:
+            key = x or y
+            relation = "left only" if x else "right only"
+            if key in shared:
+                relation = "shared elsewhere"
+        elif x == y:
+            relation = "common"
+        elif x.choice == y.choice:
+            relation = "same rule"
+        else:
+            relation = "first difference"
+        rows.append(dict(path=list(path), claim=(x or y).claim, relation=relation,
+                         left=x and x.choice, right=y and y.choice))
+        # Only the same rule establishes correspondence between child slots.
+        if x and y and x.choice == y.choice:
+            for i, (u, v) in enumerate(zip(x.children, y.children, strict=True)):
+                walk(path + (i,), u, v)
+        else:
+            for i, u in enumerate(x.children if x else ()):
+                walk(path + (i,), u, None)
+            for i, v in enumerate(y.children if y else ()):
+                walk(path + (i,), None, v)
+
+    walk((), a, b)
+    return dict(sign=sign, left=left, right=right, truncated=side["truncated"], rows=rows)
+
+
 def _label(step):
     if "document" in step:
         return f"{step['document']} · {step['locator']}"
     if "local" in step:
         return f"local · {step['local']}"
     return f"{step['rule']} ← {', '.join(step['premises'])} · {step['reason']}"
+
+
+def _comparison_lines(report):
+    pair = report["comparison"]
+    marker = " · TRUNCATED" if pair["truncated"] else ""
+    yield f"Comparing {pair['sign']}{marker}"
+    table = [("Path", "Claim", f"Proof {pair['left']}", f"Proof {pair['right']}", "Relation")]
+    for row in pair["rows"]:
+        claim = row["claim"]
+        cells = []
+        for side in ("left", "right"):
+            choice = row[side]
+            if choice is None:
+                cells.append("—")
+            else:
+                step = report["graph"][claim][choice]
+                label = step["rule"] if "rule" in step else _label(step)
+                cells.append(f"[{choice}] {label}")
+        path = ".".join(map(str, row["path"])) or "root"
+        table.append((path, claim, *cells, row["relation"]))
+    widths = [max(map(len, column)) for column in zip(*table)]
+    for row in table:
+        yield " | ".join(cell.ljust(width) for cell, width in zip(row, widths)).rstrip()
 
 
 def format_text(report):
@@ -116,7 +194,11 @@ def format_text(report):
     for claim, side in report["signs"].items():
         marker = " · TRUNCATED" if side["truncated"] else ""
         lines.append(f"{claim} · {len(side['proofs'])} shown{marker}")
-        lines.extend("  " + trace(tree) for tree in side["proofs"])
+        for i, tree in enumerate(side["proofs"]):
+            prefix = f"Proof {i}  " if "comparison" in report else ""
+            lines.append("  " + prefix + trace(tree))
+    if "comparison" in report:
+        lines.extend(_comparison_lines(report))
     return "\n".join(lines)
 
 
@@ -129,11 +211,15 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
                         help=f"positive expansion limit per sign (default {DEFAULT_LIMIT})")
     parser.add_argument("--json", action="store_true", help="show the graph and trees as JSON")
+    parser.add_argument("--compare", type=int, nargs=2, metavar=("LEFT", "RIGHT"),
+                        help="compare two zero-based proof indices for the signed query")
     args = parser.parse_args(argv)
     try:
         docs = documents(" ".join(args.docs))
         local = {typed(p): "command line" for p in args.local}
         report = explore(args.query, docs, local, limit=args.limit)
+        if args.compare:
+            report["comparison"] = compare_proofs(report, report["query"], *args.compare)
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report))

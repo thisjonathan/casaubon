@@ -5,6 +5,7 @@ import re
 import sys
 
 from . import dialogue
+from .provenance import build_graph
 from .registry import get_case
 
 
@@ -84,6 +85,105 @@ def trace(lines, who, question, label="session"):
     return session, record
 
 
+def _grounds(documents, local, signs):
+    """One witness per available last step, even under a direct grant."""
+    graph = build_graph(documents, local)
+    known = dialogue.close(documents, local)
+    grounds = {}
+    for sign in signs:
+        for step in graph.get(sign, ()):
+            if "rule" in step:
+                key = step["rule"]
+                proof = dialogue.Proof(sign, key + " · " + step["reason"],
+                                       tuple(known[p] for p in step["premises"]))
+                grounds[sign, "deduction", key] = list(proof.lines())
+            else:
+                origin = (step["document"] + " · " + step["locator"]
+                          if "document" in step else step["local"])
+                grounds[sign, "direct", origin] = list(dialogue.Proof(sign, origin).lines())
+    return grounds
+
+
+def _view_context(state, name, pool):
+    if name == pool:
+        return state["documents"], state["local"]
+    voice = state["speakers"][name]
+    return list(dict.fromkeys(state["shared"] + voice["documents"])), voice["claims"]
+
+
+def evidence_history(record, *, speaker=None, kind=None, side=None, first_only=False):
+    """List changes for each member and the ordered pool of a trace, in line order."""
+    pool = record["perspective"]
+    views = list(dict.fromkeys([*pool.split("&"), pool]))
+    if speaker is not None:
+        if speaker not in views:
+            raise ValueError(f"Expected one of {', '.join(views)}.")
+        views = [speaker]
+    if kind not in (None, "direct", "deduction"):
+        raise ValueError("Expected direct or deduction.")
+    if side not in (None, "query", "opposite"):
+        raise ValueError("Expected query or opposite.")
+    query = record["question"]
+    signs = (query, dialogue.flip(query))
+    events = []
+    previous = {}
+    first = {}
+    for turn in record["turns"]:
+        state = turn["after"]
+        restoring = state["depth"] < turn["before"]["depth"]
+        for name in views:
+            context = _view_context(state, name, pool)
+            prior_context, old = previous.get(name, (None, {}))
+            if context == prior_context:
+                continue
+            new = _grounds(*context, signs)
+            previous[name] = context, new
+            supported = {key[0] for key in new}
+            verdict = dialogue.status(supported, query).upper()
+            for key in dict.fromkeys([*old, *new]):
+                if old.get(key) == new.get(key):
+                    continue
+                sign, category, _ = key
+                role = "query" if sign == query else "opposite"
+                if (kind and kind != category) or (side and side != role):
+                    continue
+                if key not in new:
+                    change = "retracted"
+                elif restoring:
+                    change = "restored"
+                elif key in old:
+                    change = "replaced"
+                else:
+                    change = "gained"
+                line = turn["line"]
+                is_first = first.setdefault((name, sign, category), line) == line
+                if first_only and not is_first:
+                    continue
+                events.append(dict(line=line, text=turn["text"], depth=state["depth"],
+                                   speaker=name, sign=sign, side=role, kind=category,
+                                   change=change, first=is_first, verdict=verdict,
+                                   previous_proof=old[key].copy() if key in old and key in new else None,
+                                   proof=(new if key in new else old)[key].copy()))
+    return events
+
+
+def _render_evidence(report):
+    lines = [f'{report["source"]}  evidence for {report["perspective"]} ? {report["question"]}']
+    for row in report["events"]:
+        first = "first " if row["first"] else ""
+        lines.append(f'{row["line"]:>3}  {row["text"]}  (depth {row["depth"]})')
+        lines.append(f'     {row["speaker"]}  {row["verdict"]}  {row["change"]}  '
+                     f'{first}{row["kind"]}  {row["side"]} {row["sign"]}')
+        if row["previous_proof"]:
+            lines.append("       before")
+            lines.extend("         " + step for step in row["previous_proof"])
+            lines.append("       after")
+        lines.extend("         " + step for step in row["proof"])
+    if not report["events"]:
+        lines.append("No matching evidence changes.")
+    return "\n".join(lines)
+
+
 def _context(state):
     yield "shared", state["shared"]
     for name, speaker in state["speakers"].items():
@@ -131,15 +231,29 @@ def main(argv=None):
     parser.add_argument("who", metavar="WHO", help="speaker or ordered pool, e.g. 'Q&A'")
     parser.add_argument("question", metavar="QUESTION", help="typed formula, e.g. '!concord'")
     parser.add_argument("--json", action="store_true", help="include complete snapshots and replies")
+    parser.add_argument("--evidence", action="store_true", help="show grounds by member and pool")
+    parser.add_argument("--speaker", help="filter evidence to one member or the ordered pool")
+    parser.add_argument("--kind", choices=("direct", "deduction"), help="filter evidence by last step")
+    parser.add_argument("--side", choices=("query", "opposite"), help="filter evidence by sign")
+    parser.add_argument("--first", action="store_true", help="first evidence per speaker, sign and kind")
     args = parser.parse_args(argv)
+    if not args.evidence and (args.speaker is not None or args.kind or args.side or args.first):
+        parser.error("Evidence filters require --evidence.")
     try:
         case = get_case(args.case)
         lines = case.path.read_text(encoding="utf-8").splitlines()
         _, record = trace(lines, args.who, args.question, case.name + "/dialogue.txt")
+        if args.evidence:
+            events = evidence_history(record, speaker=args.speaker, kind=args.kind,
+                                      side=args.side, first_only=args.first)
+            record = {key: record[key] for key in ("source", "perspective", "question")}
+            record["events"] = events
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    print(json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True)
-          if args.json else render(record))
+    if args.json:
+        print(json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(_render_evidence(record) if args.evidence else render(record))
 
 
 if __name__ == "__main__":

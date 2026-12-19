@@ -42,6 +42,75 @@ additional direct grant would add a route. Neither change would alter the
 pooled verdict. Rule reasons are editorial explanations. Catalog transcriptions
 and glosses never add grants here.
 
+## Compare two proofs of one sign
+
+Run the explorer first and count complete trees from zero under the sign
+you want. Keep the documents in the same order. Give that signed formula
+as the query and pass two distinct tree indices to `--compare`. The numbers
+in square brackets still select steps within a single literal.
+
+```sh
+python3.12 -B -m casaubon.provenance Cyril12 Leo28 431 'suffered(word,human)' --compare 2 3
+python3.12 -B -m casaubon.provenance Cyril12 Leo28 431 'suffered(word,human)' --compare 1 2
+python3.12 -B -m casaubon.provenance 431 1994 'theotokos(mary)' --compare 3 4
+python3.12 -B -m casaubon.provenance 431 Nestorius '!suffered(word,divine)' --compare 0 1 --json
+```
+
+The first pair uses `cross` on both sides. Read across path `0` to see
+the **first difference**. Both need `crucified(word,human)`, but Cyril12
+and Leo28 supply distinct grants. The second pair splits at the root
+between `passion` and `cross`. The third pair shares the whole `birth`
+argument from 431 and differs only in the witness for `god(word)`.
+The last command compares two direct denials in the
+[case 04 mapping](../../sources/04-ephesus/case.json), from 431 at
+“Cyril II, suffering” and Nestorius at “Reply on impassibility and the Marian title”.
+
+These are pairs within one pooled context. A proof can draw on more than
+one document. To compare what the documents establish independently,
+explore each separately.
+
+### Read the table or JSON
+
+Paths count premise positions from zero, starting at the conclusion.
+For example, `0.1` selects the second premise of the first premise.
+The table follows rule order. Each row shows the claim and the selected
+step on each side. Look up a rule's reason in the graph above the table.
+
+| Relation | Meaning |
+| --- | --- |
+| common | The same grant or the same rule with identical ordered subproofs. |
+| same rule | The rule agrees and some premise proof differs. Follow the children. |
+| first difference | The first unequal step on this branch, including a grant versus a rule. Several branches can split. |
+| left only / right only | Below a split, this subproof occurs on just one side. |
+| shared elsewhere | Below a split, the same complete subproof also occurs in the other tree. Each occurrence keeps its own path. |
+
+After a split the rules can require unrelated premises. The table shows
+their descendants on separate rows even if the paths happen to match.
+A dash marks an unpaired cell. It says nothing about derivability.
+
+```python
+from casaubon.provenance import compare_proofs, explore, format_text
+
+report = explore("theotokos(mary)", ("431", "1994"), limit=5)
+pair = compare_proofs(report, report["query"], 3, 4)
+assert [r["path"] for r in pair["rows"] if r["relation"] == "first difference"] == [[1]]
+print(format_text({**report, "comparison": pair}))
+```
+
+`compare_proofs(report, sign, left, right)` accepts either signed key in
+`report["signs"]` and leaves the report unchanged. Its result is the
+`comparison` object added by `--compare … --json`. It records the sign,
+two tree indices, that sign's `truncated` flag and ordered `rows`.
+Each row gives a path list (empty at the root), claim, relation and
+`left` and `right` choice indices into `report["graph"][claim]`, or
+`null` for an unpaired cell.
+
+Only the selected trees are compared. The comparison never expands
+omitted trees. For example, adding `--limit 1` to the first command above
+reports `TRUNCATED` and rejects the selection. Use at least 4 for that
+pair. Invalid selections raise `ValueError` in Python. A common premise
+in one pair need not appear in every proof, even when the list is complete.
+
 ## Limits and order
 
 `--limit` accepts a positive integer and defaults to **10 complete trees per

@@ -1,0 +1,62 @@
+"""Inspect consecutive snapshots, including the transition out of a scope."""
+import unittest
+
+from casaubon import replay_html
+from casaubon.registry import CASES
+
+
+class ReplayScrubTests(unittest.TestCase):
+    def pages(self, lines):
+        steps = replay_html.trace(lines)
+        html = replay_html.render("trial", "What changed?", steps)
+        nav = html.split("<nav")[-1].split("</nav>")[0]
+        self.assertIn('id="speaker"', nav)
+        self.assertIn('href="#line-1"', nav)
+        return [part.split("</article>")[0] for part in html.split("<article ")[1:]]
+
+    def test_wills(self):
+        pages = self.pages(CASES["07"].path.read_text(encoding="utf-8").splitlines())
+        self.assertIn("AMBIGUOUS", pages[2])
+        self.assertNotIn("Evidence changed", pages[2])
+        self.assertNotIn("will = natural", pages[2])
+        self.assertIn("Reading will · none → natural", pages[3])
+        self.assertNotIn("2014", pages[10])
+        self.assertIn("OPEN", pages[10])
+        a, b = pages[12].split("<section>")[1:]
+        self.assertNotIn("2014", a)
+        self.assertIn("Supplementary documents · none → 2014", b)
+        self.assertIn("count(personalwills,one)  ←  2014 · §8", b)
+        self.assertIn("SUPPORTED", pages[13])
+        self.assertNotIn("Evidence changed", pages[13])
+
+    def test_nested_restoration(self):
+        pages = self.pages(["A read will natural", "A - fusion", "push",
+                            "A read will personal", "A - fusion", "push",
+                            "a + fusion", "pop", "pop", "A ~ fusion"])
+        self.assertNotIn("turn 5", "".join(pages[:4]))
+        self.assertIn("Commitment !fusion · A, turn 2 → A, turn 5", pages[4])
+        self.assertIn("Speaker a left scope", pages[7])
+        self.assertIn("Commitment fusion · a, turn 7 → none", pages[7])
+        self.assertIn("Reading will · personal → natural", pages[8])
+        self.assertIn("Commitment !fusion · A, turn 5 → A, turn 2", pages[8])
+        self.assertIn("!fusion  ←  A, turn 2", pages[8])
+        self.assertNotIn("turn 5", pages[9])
+        self.assertNotIn("Evidence changed", pages[9])
+
+    def test_shared_order_changes_premise_without_changing_rule(self):
+        pages = self.pages(["A ~ union", "use 681 2014", "use 2014 681", "use none"])
+        self.assertIn("Shared · 681, 2014 → 2014, 681", pages[2])
+        proofs = pages[2].split("<section>")[1]
+        self.assertEqual(proofs.count("united  ←  united ·"), 2)
+        self.assertLess(proofs.index("\n  union  ←  681"), proofs.index("\n  union  ←  2014"))
+        self.assertIn("Before only", pages[3])
+        self.assertNotIn("After only", pages[3])
+
+    def test_no_judgments_and_no_future_speaker(self):
+        pages = self.pages(["", "A by title", "A ~ fusion", "A ? one will", "B + fusion"])
+        for page in pages[:4]:
+            self.assertNotIn("<strong>", page)
+            self.assertNotIn("B, turn", page)
+            self.assertNotIn('class="speaker-id">B', page)
+            self.assertNotIn("Evidence changed", page)
+        self.assertIn("After only", pages[4])
