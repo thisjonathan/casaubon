@@ -1,8 +1,11 @@
 """Verify finite maps independently of search and print bundled retractions."""
 
+import argparse
 from collections.abc import Mapping
 from functools import partial
 from itertools import permutations
+import json
+import sys
 
 from .explore import CHAIN, FORK, Model, _domains, _facts, core, examples, graph, product
 
@@ -134,7 +137,58 @@ def certificates():
         yield title, source, retained, mapping
 
 
-def main():
+_MAX_CHARS = 65536
+
+
+def verify_json(title: str, text: str) -> None:
+    """Check JSON [source, image] rows against the named comparison's retained model."""
+    source = next((board for name, board in _comparisons() if name == title), None)
+    if source is None:
+        raise ValueError(f"unknown comparison {title!r}")
+    if not isinstance(text, str):
+        raise ValueError("expected JSON text")
+    if len(text) > _MAX_CHARS:
+        raise ValueError(f"witness exceeds {_MAX_CHARS} characters")
+    try:
+        rows = json.loads(text)
+    except RecursionError as error:
+        raise ValueError("JSON nested too deeply") from error
+    if not isinstance(rows, list):
+        raise ValueError("expected an array of assignments")
+
+    def is_vertex(value):
+        return (isinstance(value, list) and len(value) == 2
+                and all(isinstance(c, str) for c in value))
+
+    mapping = {}
+    for index, row in enumerate(rows, 1):
+        if not isinstance(row, list) or len(row) != 2 or not all(map(is_vertex, row)):
+            raise ValueError(f"assignment {index}: expected two pairs of strings")
+        vertex, image = map(tuple, row)
+        if vertex in mapping:
+            raise ValueError(f"assignment {index}: duplicate source {vertex!r}")
+        mapping[vertex] = image
+
+    retained, _ = core(source)
+    verify_retraction(source, retained, mapping)
+
+
+def main(argv=()):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--check", nargs=2, metavar=("TITLE", "FILE"),
+                        help="verify a JSON projection using an exact title from the default report")
+    args = parser.parse_args(argv)
+    if args.check:
+        title, path = args.check
+        try:
+            with open(path, encoding="utf-8", newline="") as stream:
+                text = stream.read(_MAX_CHARS + 1)
+            verify_json(title, text)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        print(f"{title} | retraction verified (minimality unchecked)")
+        return
+
     def label(pair):
         return f"({pair[0]},{pair[1]})"
 
@@ -151,6 +205,6 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        main(sys.argv[1:])
     except ValueError as error:
         raise SystemExit(str(error)) from None

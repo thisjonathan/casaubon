@@ -19,6 +19,50 @@ verify_homomorphism(p, k, fold)
 verify_retraction(p, k, fold)
 ```
 
+## Check a JSON file
+
+Copy a title exactly as printed before the first ` |` in the default report.
+For `Immediate, named`, save this alternative projection as `fold.json`.
+
+```json
+[
+  [["a","a"],["a","a"]], [["a","b"],["a","b"]], [["a","c"],["c","c"]],
+  [["b","a"],["a","a"]], [["b","b"],["b","b"]], [["b","c"],["c","c"]],
+  [["c","a"],["a","a"]], [["c","b"],["b","b"]], [["c","c"],["c","c"]]
+]
+```
+
+```sh
+python3.12 -B -m casaubon.witness --check 'Immediate, named' fold.json
+```
+
+Expect `Immediate, named | retraction verified (minimality unchecked)`.
+The isolated cell (a,c) goes to (c,c) here. The default sends it to (a,a).
+Both preserve the four product arrows and fix all four retained cells.
+Change only the image of (c,b) to (a,a) to see the absent loop described
+below. Invalid input gives a diagnostic on stderr and exit status 2.
+
+Each row is `[source, image]`. Each vertex is an ordered pair of strings
+in fork then partner order. Supply all nine sources exactly once, including
+fixed and isolated vertices, in any row order. Repeated images are allowed.
+Use UTF-8 and at most 65,536 characters including whitespace. Longer inputs
+fail even if the first part contains a complete witness.
+
+```python
+from pathlib import Path
+from casaubon.witness import verify_json
+
+verify_json("Immediate, named", Path("fold.json").read_text(encoding="utf-8"))
+```
+
+`verify_json(title, text)` takes JSON text with the same character limit.
+It returns `None` on success. Catch `ValueError` for invalid titles or data.
+After checking row shapes and duplicate sources, it uses the existing
+`verify_retraction` checks, with structured `WitnessError` details.
+Only the 17 bundled comparisons are available. Search determines the
+retained model for the selected title. The file supplies only the map.
+For a different retained set or signature use the model API above.
+
 ## Inspect the first failure
 
 Try changing one assignment in the [named fork and chain](../patterns/README.md#reproduce-the-fourth-witness).
