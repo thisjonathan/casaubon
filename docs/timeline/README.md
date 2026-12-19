@@ -144,3 +144,64 @@ The [provenance graph](../provenance/README.md) supplies every enabled last
 step for the two signs. Each deduction shows one forward proof per premise.
 Alternative internal trees are outside this view. The history scans the
 complete trace without truncation and adds no judgment or Agda certificate.
+
+## Compare each speaker with the pool
+
+Use `--compare` to see the same signed question after every move, including
+questions and reports. Each speaker gets the shared documents plus their own
+supplements and commitments. The ordered pool combines grants before closure.
+A **distributed** sign is present in that closure and absent from every
+individual closure. Test the two signs separately. A pool can reach BOTH
+through two speakers taking opposite sides without either sign being distributed.
+
+```sh
+python3.12 -B -m casaubon.timeline 10 'A&B' '!theotokos(mary)' --compare
+python3.12 -B -m casaubon.timeline 07 'A&B' 'count(personalwills,one)' --compare --json
+```
+
+In the [hypothetical trial](../../sources/10-premises/dialogue.txt) the two
+speakers start empty. A grants a human birth at line 3 and B grants divinity
+at 4. B's temporary identity grant at 8 lets the pool apply `birth`, then
+`title`. Both speakers still see OPEN in this fragment. The pool sees OPPOSED
+for the denial, BOTH after A's denial at 12 and OPEN after line 15 discharges
+the supposition. Giving A the full [431 mapping](../../sources/04-ephesus/case.json)
+instead would let A infer the title alone. In 07 B's 2014 supplement already
+suffices for B, so the pool's support at line 13 is also individual.
+
+Here is the trial reduced to its three commitments. Removing any one loses
+the proof. This reduction tests sufficiency outside the original scope.
+
+```python
+from casaubon.timeline import compare, trace
+
+lines = ["A + born(child,mary,human)", "B + god(word)", "B + sameperson(child,word)"]
+_, record = trace(lines, "A&B", "theotokos(mary)")
+rows = compare(record)
+detail = rows[-1]["distributed"]["theotokos(mary)"]
+assert detail["first_line"] == 3
+assert [g["claim"] for g in detail["grants"] if g["new"]] == ["sameperson(child,word)"]
+assert detail["additions"] == {
+    "A": ["god(word)", "sameperson(child,word)"], "B": ["born(child,mary,human)"]}
+```
+
+`compare(record)` returns the comparison JSON's `turns` list. The envelope
+keeps `source`, `perspective` and `question`. Each row has `line`, `text`,
+post-turn `depth`, `verdicts` by name and pool, and `distributed` keyed by
+signed formula. A single speaker has no distributed signs. Use the default
+trace for replies and readings or `--evidence` separately for changes of ground.
+
+* `first_line` remembers the first distributed occurrence across scopes.
+  `gained` means the preceding pool lacked the sign. A withdrawal can remove
+  an individual route while the pooled proof survives.
+* `proof` is the default pooled witness. Its distinct direct `grants` give the
+  signed `claim`, selected `origin`, all members holding that direct claim
+  (`providers`, including shared sources), and whether the claim is `new`
+  among pooled direct grants since the previous move. Changing attribution
+  alone adds nothing.
+* `additions` gives one inclusion-minimal set of hypothetical extra signed
+  grants per member. Starting with the witness leaves, try deleting each
+  once in sorted formula order, keeping the deletion if the member can still
+  derive the sign. This takes one closure check per distinct leaf per member.
+  Removing further grants cannot make a failed deletion succeed. Other
+  proofs or smaller sets outside that witness are not enumerated. No grants,
+  samples or certificates are added to the dialogue.
