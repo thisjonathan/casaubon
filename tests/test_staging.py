@@ -46,6 +46,25 @@ class StagingTests(unittest.TestCase):
         self.assertEqual(len(catalog.load(self.path)), 3)
         self.assertTrue(all(not r["errors"] for r in report["records"]))
 
+    def test_numeric_locator_keeps_later_records(self):
+        rows = [dict(self.leo, locator="TOKEN"),
+                dict(self.leo, id="trial-text", document=None, grants=[])]
+        template = json.dumps(rows).encode()
+        sources = {p: p.read_bytes() for p in SOURCES.rglob("*.json")}
+        for digits in (4300, 4301):
+            with self.subTest(digits=digits):
+                data = template.replace(b'"TOKEN"', b"9" * digits)
+                report = self.run_cli(data, 1)
+                self.assertEqual(report, self.preview(self.path))
+                self.assertEqual(report["records"], [
+                    dict(record=1, id="trial-leo",
+                         errors=[dict(field="locator", message="invalid locator")]),
+                    dict(record=2, id="trial-text", errors=[])])
+                self.assertEqual(report["additions"], ["trial-text"])
+                self.assertEqual(report["projected"], len(self.rows) + 1)
+                self.assertEqual(self.path.read_bytes(), data)
+        self.assertEqual({p: p.read_bytes() for p in SOURCES.rglob("*.json")}, sources)
+
     def test_independent_excerpt_errors(self):
         greek = self.rows["nicaea-son"]
         original = greek["excerpt"]

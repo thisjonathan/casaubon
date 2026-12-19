@@ -69,6 +69,10 @@ denial. It supplies no constructive proof that the opposite is underivable.
   insertion even for an identical row. All rows sharing a proposed ID
   are excluded, even when one already has other errors. Distinct IDs
   may share a document, excerpt or grant.
+* JSON numbers cannot fill text fields. For example, `"locator": 123`
+  reports `invalid locator` on that record. Even an unquoted integer
+  with 4,301 digits leaves later records available for review. The checker
+  keeps the value numeric and leaves Python's integer conversion limit unchanged.
 * Exit 2 with an `error` means the file could not be read or decoded as a
   batch. Examples include an empty array, malformed JSON and bare `NaN`
   or infinity tokens. The API raises `OSError` or `ValueError`. The checker

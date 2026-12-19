@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from dataclasses import fields
+from decimal import Decimal
 import json
 from pathlib import Path
 import re
@@ -18,6 +19,15 @@ _FIELDS = frozenset(f.name for f in fields(catalog.Passage))
 
 class _Object(tuple):
     """Preserve repeated JSON members and distinguish objects from arrays."""
+
+
+def _parse_integer(token):
+    try:
+        return int(token)
+    except ValueError:
+        # JSON already checked the syntax. Keep over-limit integers numeric
+        # so field validation can reject them without losing the batch.
+        return Decimal(token)
 
 
 def _reject_constant(token):
@@ -139,7 +149,8 @@ def preview(path):
     """Return a JSON-ready report. File and batch errors raise OSError or ValueError."""
     try:
         rows = json.loads(Path(path).read_text(encoding="utf-8"),
-                          object_pairs_hook=_Object, parse_constant=_reject_constant)
+                          object_pairs_hook=_Object, parse_int=_parse_integer,
+                          parse_constant=_reject_constant)
         if not isinstance(rows, list) or not rows:
             raise ValueError("expected a nonempty passage list")
         existing = {p.id for p in catalog.load()}
