@@ -63,8 +63,30 @@ The reader applies the catalog rules, then compares the entire tree with
 a fresh export of the recovered rows. This checks the header, note order,
 references, grant locators and document list against the current registry.
 Stale mappings can raise `ValueError`. Use local catalog-sized files because
-both trees must fit in memory. Valid editorial changes can pass. Compare
-against expected rows to detect changes to wording, links or grant selection.
+both trees must fit in memory. Valid editorial changes can pass ordinary
+inspection.
+
+## Compare a selection with the checked-in catalog
+
+To check the records in a local export against [sources/catalog.json](../../sources/catalog.json),
+add `--compare-catalog` to `--inspect`.
+
+```sh
+python3.12 -B -m casaubon.tei --inspect catalog.xml --compare-catalog
+```
+
+After profile validation, the command looks up each passage by ID and
+compares every recovered field exactly, including spaces and grant order.
+A nonempty subset in any passage order is fine. On success it prints the
+usual inspection output in file order. Unknown IDs and changed fields are
+reported by passage on standard error with exit status 2 and no passage
+output. Neither input is modified.
+
+For example, hypothetically deleting `non` from `natum non factum` while
+keeping the gloss and grants would pass ordinary inspection. Comparison
+would flag `nicaea-latin` and `excerpt`. A match establishes agreement with
+the current local records only. It cannot establish completeness, verify
+the cited edition or justify the editorial reading.
 
 ## Reading the profile
 

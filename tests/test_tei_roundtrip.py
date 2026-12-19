@@ -118,3 +118,48 @@ class RoundTripTests(unittest.TestCase):
             self.assertEqual(list(path.parent.iterdir()), [path])
             self.assertEqual(path.read_bytes(), data)
             self.check_invalid_file(path, data.replace(b"</TEI>", b""))
+
+    def test_compare_catalog(self):
+        command = [sys.executable, "-B", "-m", "casaubon.tei"]
+        help_result = subprocess.run([*command, "--help"], cwd=ROOT, capture_output=True)
+        self.assertIn(b"--compare-catalog", help_result.stdout)
+
+        latin = self.by_id["nicaea-latin"]
+        greek = self.by_id["nicaea-son"]
+        changed = replace(latin, excerpt=latin.excerpt.replace("non factum", "factum"))
+        unknown = replace(latin, id="trial-latin")
+        edited = replace(greek, gloss=greek.gloss + "?", grants=greek.grants[::-1])
+        source = ROOT / "sources" / "catalog.json"
+        original = source.read_bytes()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "selection.xml"
+            for rows, errors in (
+                ((latin, greek), ()),
+                ((greek, changed), ("nicaea-latin", "excerpt")),
+                ((unknown,), ("trial-latin", "unknown")),
+                ((changed, edited), ("nicaea-latin", "excerpt", "nicaea-son", "gloss", "grants")),
+            ):
+                with self.subTest(errors=errors):
+                    data = tei.render(rows)
+                    path.write_bytes(data)
+                    ordinary = self.inspect_file(path)
+                    self.assertEqual(ordinary.returncode, 0, ordinary.stderr)
+                    self.assertEqual(ordinary.stdout.decode(), "".join(
+                        catalog.format_passage(p) + "\n\n" for p in rows))
+                    result = self.inspect_file(path, "--compare-catalog")
+                    if errors:
+                        self.assertEqual(result.returncode, 2)
+                        self.assertEqual(result.stdout, b"")
+                        for fragment in (path.name, *errors):
+                            self.assertIn(fragment.encode(), result.stderr)
+                    else:
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(result.stdout, ordinary.stdout)
+                    self.assertEqual(path.read_bytes(), data)
+                    self.assertEqual(source.read_bytes(), original)
+            output = path.with_suffix(".out")
+            invalid = subprocess.run([*command, "--compare-catalog", "--output", output],
+                                     cwd=ROOT, capture_output=True)
+            self.assertEqual(invalid.returncode, 2)
+            self.assertIn(b"--inspect", invalid.stderr)
+            self.assertEqual(list(path.parent.iterdir()), [path])

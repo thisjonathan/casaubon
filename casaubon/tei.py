@@ -1,6 +1,7 @@
 """Export or inspect the historical catalog's UTF-8 TEI P5 profile."""
 
 import argparse
+from dataclasses import fields
 from pathlib import Path
 import re
 import sys
@@ -183,6 +184,22 @@ def parse(data: bytes):
     return tuple(rows)
 
 
+def _compare_catalog(rows, catalog_rows):
+    by_id = {row.id: row for row in catalog_rows}
+    differences = []
+    for row in rows:
+        expected = by_id.get(row.id)
+        if expected is None:
+            differences.append(f"{row.id} — unknown catalog ID")
+            continue
+        changed = [f.name for f in fields(row)
+                   if getattr(row, f.name) != getattr(expected, f.name)]
+        if changed:
+            differences.append(f"{row.id} — changed fields: {', '.join(changed)}")
+    if differences:
+        raise ValueError("\n".join(differences))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -190,7 +207,11 @@ def main(argv=None):
                       help="create a new file (default: standard output)")
     mode.add_argument("--inspect", type=Path, metavar="FILE",
                       help="validate a local export and print its catalog passages")
+    parser.add_argument("--compare-catalog", action="store_true",
+                        help="with --inspect, require each passage to match the local catalog by ID")
     args = parser.parse_args(argv)
+    if args.compare_catalog and args.inspect is None:
+        parser.error("--compare-catalog requires --inspect FILE")
     try:
         # Registry discovery also reads source files and may report input errors.
         from . import catalog
@@ -198,6 +219,8 @@ def main(argv=None):
         if args.inspect is not None:
             try:
                 rows = parse(args.inspect.read_bytes())
+                if args.compare_catalog:
+                    _compare_catalog(rows, catalog.load())
             except ValueError as error:
                 raise ValueError(f"{args.inspect} — {error}") from error
             for row in rows:
