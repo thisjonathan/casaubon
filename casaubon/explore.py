@@ -63,6 +63,11 @@ def product(left: Model, right: Model) -> Model:
                  arities=left.arities | right.arities)
 
 
+def _same_vertex(x, y):
+    """Match set and dict membership even when a vertex is unequal to itself."""
+    return x is y or x == y
+
+
 def proper_retraction(model: Model) -> dict | None:
     """Search for a nonidentity idempotent endomorphism, fixing every name."""
     def search(f):
@@ -72,10 +77,10 @@ def proper_retraction(model: Model) -> dict | None:
                 if all(x in f for x in row) and tuple(f[x] for x in row) not in rows:
                     return None
         if len(f) == len(model.vertices):
-            return f if any(x != y for x, y in f.items()) else None
+            return f if any(not _same_vertex(x, y) for x, y in f.items()) else None
         x = next(v for v in model.vertices if v not in f)
         for y in model.vertices:
-            if f.get(y, y) != y:
+            if not _same_vertex(f.get(y, y), y):
                 continue
             # Idempotence requires every image vertex to be fixed.
             answer = search(f | {x: y, y: y})
@@ -97,7 +102,7 @@ def core(model: Model) -> tuple[Model, dict]:
     projection = {v: v for v in model.vertices}
     while (r := proper_retraction(model)) is not None:
         projection = {x: r[y] for x, y in projection.items()}
-        keep = tuple(x for x in model.vertices if r[x] == x)
+        keep = tuple(x for x in model.vertices if _same_vertex(r[x], x))
         tables = {k: {row for row in rows if all(x in keep for x in row)}
                   for k, rows in model.relations.items()}
         model = Model(keep, tables, model.names.copy(), arities=model.arities)
@@ -107,7 +112,7 @@ def core(model: Model) -> tuple[Model, dict]:
 def closure(edges: set[tuple]) -> set[tuple]:
     """Reachability by paths of positive length, including actual cycles."""
     while True:
-        more = {(x, z) for x, y in edges for u, z in edges if y == u}
+        more = {(x, z) for x, y in edges for u, z in edges if _same_vertex(y, u)}
         if more <= edges:
             return edges
         edges = edges | more

@@ -3,10 +3,40 @@
 import unittest
 from itertools import permutations
 
-from casaubon.explore import Model, alignments, core, examples, graph, product
+from casaubon.explore import (
+    Model, alignments, closure, core, examples, graph, product, proper_retraction,
+)
 
 
 class ModelSchemaTests(unittest.TestCase):
+    def test_named_nan_is_fixed(self):
+        v = float("nan")
+        for rows, arities in ((set(), {"R": 0}), (set(), {}), ({()}, {}),
+                              (set(), {"R": 2}), ({(v, v)}, {})):
+            with self.subTest(rows=rows, arities=arities):
+                model = Model((v,), {"R": rows}, {"a": v}, arities=arities)
+                self.assertIsNone(proper_retraction(model))
+                k, r = core(model)
+                self.assertIs(k.vertices[0], v)
+                self.assertIs(k.names["a"], v)
+                self.assertIs(r[v], v)
+                self.assertEqual(k.arities, model.arities)
+                self.assertEqual(k.relations["R"], rows)
+
+    def test_distinct_nan_vertices_can_fold_onto_a_name(self):
+        v, w = float("nan"), float("nan")
+        model = Model((v, w), {"R": {(v,), (w,)}}, {"a": v})
+        k, r = core(model)
+        self.assertEqual(k.vertices, (v,))
+        self.assertEqual(k.relations["R"], {(v,)})
+        self.assertIs(r[v], v)
+        self.assertIs(r[w], v)
+
+    def test_closure_joins_only_the_same_nan(self):
+        v, w = float("nan"), float("nan")
+        edges = {(0, v), (v, 1), (w, 2)}
+        self.assertEqual(closure(edges), edges | {(0, 1)})
+
     def test_empty_product_remembers_inferred_zero(self):
         unknown = Model((1,), {"R": set()})
         true = Model((1,), {"R": {()}})
