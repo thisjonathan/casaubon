@@ -10,6 +10,28 @@ GUIDE = ROOT / "docs/studies/07-wills.md"
 
 
 class WillsStudyTests(unittest.TestCase):
+    def test_dialogue_phrase_citation(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        link = re.search(
+            r"\[dialogue phrases\]\((\.\./\.\./casaubon/dialogue\.py)#L(\d+)-L(\d+)\)",
+            GUIDE.read_text(encoding="utf-8"),
+        )
+        self.assertIsNotNone(link, "Missing dialogue phrase citation")
+        target = GUIDE.parent / link[1]
+        self.assertTrue(target.is_file(), target)
+        lines = target.read_text(encoding="utf-8").splitlines()
+        start, end = int(link[2]), int(link[3])
+        self.assertTrue(1 <= start <= end <= len(lines), link[0])
+        cited = [line.strip() for line in lines[start - 1:end]]
+        for entry in (
+            '"will": {',
+            '"natural": "count(naturalwills,{n})",',
+            '"personal": "count(personalwills,{n})",',
+            '"one will": ("will", "one"),',
+            '"two wills": ("will", "two"),',
+        ):
+            self.assertIn(entry, cited, link[0])
+
     def test_chalcedon_comparison(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         study = GUIDE.with_name("05-chalcedon.md")

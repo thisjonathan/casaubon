@@ -37,7 +37,7 @@ distinct wills. That hypothetical argument concerns natural faculties alone.
 The catalog has no transcription or gloss for either case 07 document.
 The evidence here consists of the [local summaries](../../sources/07-wills/README.md#L5-L14)
 and their [editorial mapping](../../sources/07-wills/case.json).
-“One will” and “two wills” are English [dialogue phrases](../../casaubon/dialogue.py#L36-L54).
+“One will” and “two wills” are English [dialogue phrases](../../casaubon/dialogue.py#L39-L57).
 The external links identify editions that were not consulted.
 
 **`681` · [Constantinople III (680–681)](https://www.papalencyclicals.net/councils/ecum06.htm).**
