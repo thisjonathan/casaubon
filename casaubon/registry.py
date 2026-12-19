@@ -5,6 +5,7 @@ import json
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from ipaddress import IPv4Address, IPv6Address
 from pathlib import Path
 from types import MappingProxyType
 from urllib.parse import urlsplit
@@ -69,14 +70,43 @@ def _require_text(value, location):
         raise ValueError(f"{location} contains an unpaired surrogate, invalid in UTF-8") from err
 
 
+def _source_host(host):
+    if host.startswith("[") and host.endswith("]"):
+        IPv6Address(host[1:-1])
+        return True
+    if len(host) > 253:
+        return False
+    labels = host.lower().split(".")
+    # Browsers try IPv4 even for abbreviated, octal and hex spellings.
+    if re.fullmatch(r"[0-9]+|0x[0-9a-f]*", labels[-1]):
+        return str(IPv4Address(host)) == host
+    for label in labels:
+        if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label):
+            return False
+        if label.startswith("xn--"):
+            # Limit A-labels to a small repertoire. The stdlib IDNA codec
+            # alone can round-trip characters that browsers discard.
+            decoded = label.encode("ascii").decode("idna")
+            if decoded.startswith("-") or decoded.endswith("-"):
+                return False
+            if not re.fullmatch(r"[a-z0-9à-öø-ÿ-]+", decoded):
+                return False
+    return True
+
+
 def _https(value):
-    if any(c.isspace() or ord(c) < 32 for c in value):
+    if any(c.isspace() or ord(c) < 32 or 127 <= ord(c) <= 159 for c in value):
         return False
     try:
         url = urlsplit(value)
-        # Reading port also checks the syntax and range of an explicit port.
-        _ = url.port
-        return url.scheme == "https" and bool(url.hostname)
+        # Inspect the original authority before hostname lowercasing or IDNA.
+        if url.scheme != "https":
+            return False
+        match = re.fullmatch(r"(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+)(?::([0-9]{1,5}))?", url.netloc)
+        if not match:
+            return False
+        host, port = match.groups()
+        return (port is None or 1 <= int(port) <= 65535) and _source_host(host)
     except ValueError:
         return False
 
@@ -139,7 +169,12 @@ def discover(directory=SOURCES):
             for code, record in data["documents"].items():
                 if code in books:
                     raise ValueError(f"duplicate document {code} from {books[code].case}")
-                books[code] = _document(code, record, folder)
+                document = _document(code, record, folder)
+                # Bibliography formatting also handles literal backslashes in
+                # in-memory paths. Never admit them from a source file.
+                if "\\" in document.url:
+                    raise ValueError(f"{code} field 'url' must not contain backslashes")
+                books[code] = document
         except (ValueError, OSError, RecursionError) as err:
             raise ValueError(f"{path} — {err}") from err
     if not cases:

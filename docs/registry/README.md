@@ -65,6 +65,49 @@ python3 -m casaubon check
 The comparison does not type-check proofs. See the
 [Agda guide](../../agda/README.md#what-the-check-establishes) for that step.
 
+## Check a source link
+
+Run this from the repository root to compare the stored link with the
+decoded JSON for [681](../../sources/07-wills/case.json).
+
+```python
+import json
+from casaubon.registry import SOURCES, discover
+
+cases, books = discover(SOURCES)
+path = cases["07"].folder / "case.json"
+record = json.loads(path.read_text(encoding="utf-8"))["documents"]["681"]
+assert books["681"].url == record["url"]
+print(books["681"].url)
+```
+
+For a draft, pass its collection directory to `discover`. A rejected link
+raises `ValueError` with the case file, document key and field. Discovery
+keeps the spelling of accepted links, including case, explicit ports and
+Unicode path text. For example, the hypothetical
+`HTTPS://ExAmPle.org:443/θέλημα` stays exactly as written. A browser may
+display the host in lowercase and omit the default port.
+
+* Use HTTPS with a host and an optional port of one to five ASCII digits
+  valued 1–65535. Omit credentials and percent escapes from the authority.
+  Whitespace, backslashes and control characters (U+0000–001F and
+  U+007F–009F) are forbidden throughout the URL.
+* Write DNS names in ASCII, up to 253 characters. Each dot-separated label
+  has 1–63 letters, digits or internal hyphens. Omit the trailing dot.
+  Raw Unicode hosts, including `xn--bß.example` and hosts containing
+  U+115F, fail before case conversion. For `xn--` labels such as
+  `xn--bcher-kva`, the standard library IDNA round trip must succeed.
+  The decoded label may add only lowercase Latin-1 letters à–ö and ø–ÿ
+  to the ASCII repertoire. This conservative subset excludes many valid
+  international names and avoids relying on browser Unicode mappings.
+* Use canonical dotted decimal IPv4 or bracketed IPv6 without a zone.
+  A final decimal or hexadecimal label (including bare `0x`) triggers
+  the IPv4 check because browsers can interpret such names as addresses.
+  For example, `127.1` and `0177.0.0.1` fail.
+
+This offline check leaves titles untouched. It does not verify DNS, site
+ownership, reachability or the meaning of a path, query or fragment.
+
 ## Find where a document is selected
 
 From the repository root, compare the defining case with each explicit
