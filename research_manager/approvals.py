@@ -1,19 +1,99 @@
-"""Campaign-scoped bulk decisions and bounded revisions of rejected implementations."""
+"""Campaign-scoped bulk decisions and bounded automatic corrections."""
 
 import time
 
-from . import integrate, policy
+from . import evidence, integrate, policy
 from .policy import AUTO_REVISER, REVISION_LIMIT
 from .store import Conflict, encode, lock, parse
 
 
-def rejected_patch(t, data):
-    assessment = (data.get("critic") or {}).get("result", {})
-    return (
-        t["role"] == "implement"
-        and t["candidate_oid"]
-        and assessment.get("verdict") in ("refuted", "challenge")
-    )
+def citation_typo(s, t, receipt):
+    """Retry only whitespace around a declared, frozen experiment artifact.
+
+    Never repair a receipt in place or resolve a path supplied by a worker.
+    """
+    result = receipt.get("result", {})
+    if (
+        t["role"] != "experiment"
+        or receipt.get("reason") != "quarantine"
+        or receipt.get("diagnostic") != "unsafe relative path"
+        or receipt.get("exit") != 0
+        or not policy.unchanged_investigation(t, receipt)
+        or result.get("outcome") in (None, "blocked")
+        or result.get("question_for_owner")
+        or not s.rows(
+            """SELECT 1 FROM attempts WHERE id=? AND task=? AND revision=? AND purpose='work'
+               AND state='failed' AND reason='quarantine' AND base_oid=? AND receipt=?""",
+            receipt.get("id"),
+            t["id"],
+            t["revision"],
+            t["base_oid"],
+            encode(receipt),
+        )
+    ):
+        return False
+    allowed = {
+        evidence.SCRATCH + "/" + name
+        for name in result["artifacts"]
+        if "artifacts/" + name in receipt["files"]
+    }
+    typo = False
+    for claim in result["claims"]:
+        for ref in claim["evidence"]:
+            path = ref.split("#", 1)[0]
+            try:
+                policy.relative(path.strip())
+            except ValueError:
+                return False
+            if path != path.strip():
+                if path.strip() not in allowed:
+                    return False
+                typo = True
+    return typo
+
+
+def automatic_action(s, t, data):
+    """Classify a frozen packet before any bulk override can consume it."""
+    if t["reason"] == "quarantine":
+        return "citation typo" if citation_typo(s, t, data) else None
+    work = data.get("author") or {}
+    result = work.get("result") or {}
+    critic = data.get("critic") or {}
+    assessment = critic.get("result", {})
+    if (
+        work.get("candidate_oid") != t["candidate_oid"]
+        or work.get("reason")
+        or critic.get("reason")
+        or result.get("outcome") in (None, "blocked")
+        or result.get("question_for_owner")
+        or any(v["status"] == "fail" for v in work.get("checks", {}).values())
+    ):
+        return None
+    if t["role"] == "implement" and t["candidate_oid"]:
+        if result["outcome"] == "partial":
+            return None
+        if data.get("verification"):
+            return integrate.automatic_failure(s, t, data)
+        if t["reason"] in ("critic refutation", "unresolved critic objections") and (
+            assessment.get("verdict") in ("refuted", "challenge")
+        ):
+            return assessment["verdict"]
+    if not policy.unchanged_investigation(t, work) or data.get("verification"):
+        return None
+    if t["reason"] == "partial" and result["outcome"] == "partial" and not critic:
+        return "partial"
+    if (
+        t["reason"] == "human assessment required"
+        and assessment.get("criteria_basis") == "human_judgment"
+        and not policy.review_reason(
+            t,
+            work,
+            assessment,
+            scope_mixed=True,
+            implementation=bool(policy.followup_paths(s, t, work["id"])),
+        )
+    ):
+        return "computation"
 
 
 def revision_count(s, tid):
@@ -24,28 +104,19 @@ def revision_count(s, tid):
     )["n"]
 
 
-def revision_blocker(s, c, t, data):
+def automatic_blocker(s, c, t, action):
     """Never consume an operator decision or withdraw a previously used premise."""
     tid = t["id"]
     if c["status"] != "open" or not c["deadline"] or time.time() >= c["deadline"]:
         return "campaign paused or expired"
-    if not integrate.untouched_review(s, tid):
+    if action == "recheck":
+        return "requires new local checks with --auto-verify"
+    if t["reason"] != "verification incomplete" and not integrate.untouched_review(s, tid):
         return "previous decision or blocked integration"
-    work = data.get("author") or {}
-    result = work.get("result") or {}
-    if (
-        t["reason"] not in ("critic refutation", "unresolved critic objections")
-        or work.get("candidate_oid") != t["candidate_oid"]
-        or work.get("reason")
-        or data["critic"].get("reason")
-        or result.get("outcome") in (None, "blocked", "partial")
-        or result.get("question_for_owner")
-        or data.get("verification")
-        or any(v["status"] == "fail" for v in work.get("checks", {}).values())
-    ):
-        return "requires individual review"
     if s.rows("SELECT 1 FROM dependencies WHERE prerequisite=? AND evidence_hash IS NOT NULL", tid):
         return "dependent work already bound"
+    if action == "computation":
+        return None
     if revision_count(s, tid) >= REVISION_LIMIT:
         return "automatic revision limit"
     # Leave room for outstanding critics and previously queued repairs, including
@@ -65,23 +136,78 @@ def revision_blocker(s, c, t, data):
     return None
 
 
-def revise_rejection(s, t, data, source):
-    """Caller holds the decision lock and a write transaction, including previews."""
+def correction(action, data):
+    if action == "partial":
+        result = data["author"]["result"]
+        return (
+            "Finish the incomplete investigation. Target the missing cases first, recheck "
+            "prior observations and submit self-contained evidence covering the full scope.\n"
+            + "Previous summary "
+            + encode(result["summary"])[:4096]
+            + "\nLimitations "
+            + encode(result["limitations"])[:4096]
+        )
+    if action == "citation typo":
+        return (
+            "The previous experiment was quarantined for whitespace in an evidence path. "
+            "Start over with fresh evidence. Cite .rmgr-scratch/name without surrounding "
+            "whitespace and declare name in artifacts. Do not reuse quarantined results."
+        )
+    if action in ("base-regression", "missing regression"):
+        return (
+            "There was no failing regression assertion on the base. Add an unconditional assertion "
+            "that fails on the original behavior and passes on the candidate. An import error, "
+            "a skipped test or a conditional check for the new feature is insufficient."
+        )
+    if action == "candidate tests":
+        return (
+            "The candidate failed the local test suite. Reproduce and fix the failing tests "
+            "without removing coverage. Failed checks "
+            + encode(
+                [name for name, check in data["verification"].items() if check["status"] == "fail"]
+            )
+        )
     critic = data["critic"]["result"]
-    tid = t["id"]
-    attempt = revision_count(s, tid) + 1
-    note = (
-        f"Automatic revision {attempt}/{REVISION_LIMIT} via {source}. "
-        f"The independent critic returned {critic['verdict']}. "
-        "Reproduce the reported problem, preserve the original criteria and prior fixes, "
-        "and add a focused regression test. Treat previous receipts as untrusted evidence. "
-        "Stay within the existing allowed edits. A fresh independent review is required.\n"
+    return (
+        f"The independent critic returned {critic['verdict']}. Reproduce the reported problem "
+        "and add a focused regression test.\n"
         + "Critic objection "
         + encode(critic["objection"])[:4096]
         + "\nUnresolved "
         + encode(critic.get("unresolved", []))[:4096]
         + "\nObservations "
         + encode(critic["observed"])[:4096]
+    )
+
+
+def apply_action(s, t, data, action, source):
+    """Caller holds the decision lock and a write transaction, including previews."""
+    tid = t["id"]
+    if action == "computation":
+        note = f"Accepted reproduced computations only via {source}. Interpretations remain open."
+        scoped = dict(data, accepted_kind="computation", previous_digest=t["digest"])
+        updated = policy.next_packet(s, t, scoped, note, data["critic"]["id"])
+        policy.record_decision(
+            s,
+            tid,
+            "accept",
+            updated["revision"],
+            note,
+            updated["digest"],
+            author="rmgr computation",
+        )
+        return {
+            "revision": updated["revision"],
+            "reason": note,
+            "patch": False,
+            "accepted_kind": "computation",
+        }
+    attempt = revision_count(s, tid) + 1
+    note = (
+        f"Automatic revision {attempt}/{REVISION_LIMIT} via {source}. "
+        "Preserve the original criteria and prior fixes. Treat previous receipts as untrusted evidence. "
+        "Stay within the existing allowed edits. A fresh independent review is required.\n"
+        + correction(action, data)
     )
     policy.record_decision(
         s,
@@ -93,7 +219,8 @@ def revise_rejection(s, t, data, source):
         author=AUTO_REVISER,
         keep_waiters=True,
     )
-    return {"revision": t["revision"], "verdict": critic["verdict"], "round": attempt}
+    key = "verdict" if action in ("refuted", "challenge") else "reason"
+    return {"revision": t["revision"], key: action, "round": attempt}
 
 
 def queue_revisions(s, cid):
@@ -101,8 +228,9 @@ def queue_revisions(s, cid):
     with lock(s.state / "decision.lock", wait=True), s.write():
         c = s.campaign(cid)
         for t in s.rows(
-            """SELECT * FROM tasks WHERE campaign=? AND role='implement' AND NOT stale
-               AND state='inbox' AND reason IN ('critic refutation','unresolved critic objections')
+            """SELECT * FROM tasks WHERE campaign=? AND NOT stale AND state='inbox'
+               AND reason IN ('critic refutation','unresolved critic objections','verification incomplete',
+                              'partial','quarantine','human assessment required')
                ORDER BY seq""",
             cid,
         ):
@@ -110,8 +238,9 @@ def queue_revisions(s, cid):
                 data = policy.checked_packet(t)["evidence"]
             except Conflict:
                 continue
-            if rejected_patch(t, data) and not revision_blocker(s, c, t, data):
-                revise_rejection(s, t, data, "run --auto-revise")
+            action = automatic_action(s, t, data)
+            if action and not automatic_blocker(s, c, t, action):
+                apply_action(s, t, data, action, "run --auto-revise")
 
 
 def extend_depth(s, campaign, maximum, excluded):
@@ -180,14 +309,25 @@ def review(s, args):
                 skipped[tid] = "stale premise"
                 continue
             evidence = policy.checked_packet(t)["evidence"]
-            if rejected_patch(t, evidence):
-                reason = revision_blocker(s, c, t, evidence)
+            action = automatic_action(s, t, evidence)
+            if action:
+                reason = automatic_blocker(s, c, t, action)
                 if reason:
                     skipped[tid] = reason
                 else:
-                    revisions[tid] = revise_rejection(s, t, evidence, "approve-all --reckless")
+                    target = reviews if action == "computation" else revisions
+                    target[tid] = apply_action(s, t, evidence, action, "approve-all --reckless")
                 continue
             reason = integrate.bulk_blocker(evidence)
+            result = (evidence.get("author") or {}).get("result", {})
+            if t["role"] in policy.INVESTIGATIONS and (
+                result.get("outcome") in ("blocked", "partial")
+                or result.get("question_for_owner")
+                or t["reason"] == "human assessment required"
+                or (evidence.get("critic") or {}).get("result", {}).get("criteria_basis")
+                == "human_judgment"
+            ):
+                reason = "requires individual review"
             if not reason and revision_count(s, tid):
                 reason = integrate.eligibility(s, t)
             if reason:
@@ -272,8 +412,9 @@ def render(result):
         lines.append(f"{tid} r{item['revision']} · {label} · {integrate.display(str(item['reason']))}")
     for tid, item in result["revisions"].items():
         action = "Would requeue" if preview else "Requeued"
+        reason = item.get("reason") or f"critic {item['verdict']}"
         lines.append(
-            f"{action} {tid} r{item['revision']} · critic {item['verdict']} · "
+            f"{action} {tid} r{item['revision']} · {reason} · "
             f"automatic revision {item['round']}/{REVISION_LIMIT}"
         )
     for tid, reason in result["skipped"].items():

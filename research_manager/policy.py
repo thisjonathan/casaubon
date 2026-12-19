@@ -275,6 +275,20 @@ def packet(s, t, data, reason, aid, state="inbox"):
     s.transition(t["id"], state, reason, aid)
 
 
+def next_packet(s, t, data, reason, aid):
+    """Preserve the previous packet and advance only unbound waiters."""
+    tid = t["id"]
+    s.sql("UPDATE tasks SET revision=revision+1 WHERE id=?", tid)
+    s.sql(
+        """UPDATE dependencies SET required_revision=?
+           WHERE prerequisite=? AND evidence_hash IS NULL""",
+        t["revision"] + 1,
+        tid,
+    )
+    packet(s, s.task(tid), data, reason, aid)
+    return s.task(tid)
+
+
 def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=None):
     with lock(s.state / "decision.lock"), s.write():
         record_decision(s, tid, action, revision, note, digest, paths, behavior)
@@ -523,7 +537,7 @@ def computational_result(result):
     )
 
 
-def review_reason(t, work, assessment, *, implementation=False):
+def review_reason(t, work, assessment, *, implementation=False, scope_mixed=False):
     """Return the blocking reason, or None for a verified computational result."""
     r = work["result"]
     if assessment["verdict"] == "refuted":
@@ -536,7 +550,14 @@ def review_reason(t, work, assessment, *, implementation=False):
         return "independent reproduction required"
     if any(v["status"] != "pass" for v in work.get("checks", {}).values()):
         return "verification required"
-    if not unchanged_investigation(t, work) or assessment.get("criteria_basis") != "computation":
+    mixed = (
+        scope_mixed
+        and assessment.get("criteria_basis") == "human_judgment"
+        and any(claim["kind"] != "computation" for claim in r["claims"])
+    )
+    if not unchanged_investigation(t, work) or (
+        assessment.get("criteria_basis") != "computation" and not mixed
+    ):
         return "human assessment required"
     if not r["claims"] or not r["reproduction"]:
         return "insufficient evidence"

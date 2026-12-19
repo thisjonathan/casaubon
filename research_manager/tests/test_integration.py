@@ -6,6 +6,7 @@ from pathlib import Path
 
 from test_evidence import StubRepo
 
+from research_manager import verify
 from research_manager.fake import negative
 from research_manager.store import encode, parse
 
@@ -638,6 +639,137 @@ builtins.input = change"""
         self.assertEqual(self.show()["decisions"][0]["note"], "Earlier approval")
         self.assertEqual(self.show()["revision"], 1)
         self.assertEqual(len(self.db("SELECT * FROM events WHERE kind='integrated'")), 1)
+
+    def test_auto_recheck_previous_coverage_failure_without_another_call(self):
+        stronger = TEST + '        self.assertTrue(Path("README.md").is_file())\n'
+        self.launch(dict(self.patch, limits={"calls": 2}), write={"tests/test_existing.py": stronger})
+        # Run the pre-update policy in the fixture to produce a real failed
+        # verification packet and integration_blocked event.
+        proc = self.start(
+            "--auto-verify",
+            inject="""
+import sys
+from research_manager import policy, verify
+verify.coverage_only = lambda *args: False
+original = policy.next_packet
+def legacy(s, t, data, reason, aid):
+    data.pop('verification_policy')
+    return original(s, t, data, reason, aid)
+policy.next_packet = legacy
+""",
+        )
+        self.assertEqual(proc.wait(timeout=30), 0)
+        self.assertEqual(self.show()["reason"], "verification incomplete")
+        self.assertIn("--auto-verify", self.cli("approve-all", "demo", "--reckless"))
+        run = parse(self.cli("run", "demo", "--auto-verify", "--auto-revise", "--json"))
+        self.assertEqual(run["calls"], 0)
+        self.assertEqual(list(run["integrated"]), ["T001"])
+        self.assertEqual(self.show()["revision"], 3)
+        self.assertEqual((self.repo / "tests/test_existing.py").read_text(), stronger)
+
+    def test_removing_or_skipping_cases_cannot_count_as_coverage(self):
+        more = TEST + '        self.assertTrue(Path("README.md").is_file())\n'
+        self.launch(
+            write={"tests/test_existing.py": more.replace("test_observation", "test_other")}
+        )
+        self.cli("run", "demo", "--auto-verify", "--auto-revise")
+        self.assertEqual(self.show()["reason"], "verification incomplete")
+        self.assertFalse(self.show()["decisions"])
+        self.launch(
+            dict(self.patch, id="skip"),
+            write={
+                "tests/test_existing.py": more
+                + '\n    @unittest.skip("later")\n    def test_skip(self): pass\n'
+            },
+        )
+        self.cli("run", "skip", "--auto-verify")
+        self.assertEqual(self.show("T002")["reason"], "verification incomplete")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_verification_repair_preserves_the_reviewed_patch_and_full_checks(self):
+        self.launch(write={"tests/test_behavior.py": TEST, "new.py": "value = 1\n"})
+        self.cli("run", "demo", "--auto-verify")
+        old = self.show()
+        self.assertEqual(old["reason"], "verification incomplete")
+        self.assertIn("base-regression", self.cli("approve-all", "demo"))
+        fixed = TEST + '        self.assertTrue(Path("new.py").is_file())\n'
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "write": {"tests/test_behavior.py": fixed, "new.py": "value = 1\n"},
+                }
+            )
+        )
+        run = parse(self.cli("run", "demo", "--auto-verify", "--auto-revise", "--json"))
+        self.assertEqual(run["revisions"], [{"id": "T001", "revision": 2}])
+        self.assertEqual(run["by_purpose"], {"work": 1, "critic": 1})
+        self.assertEqual(list(run["integrated"]), ["T001"])
+        self.assertEqual(self.show()["decisions"][0]["packet_digest"], old["digest"])
+        context = parse((self.state / "evidence/3/prompt").read_text().splitlines()[-1])
+        self.assertIn("value = 1", context["previous_patch"])
+        self.assertEqual(len(context["previous"]), 2)
+        self.assertIn("unconditional assertion", context["history"][0]["note"])
+        checks = self.show()["packet"]["evidence"]["verification"]
+        self.assertEqual(checks["base-regression"]["exit"], 1)
+        self.assertEqual(checks["candidate-regression"]["exit"], 0)
+
+    def test_fresh_verification_failure_is_repaired_before_runner_drains(self):
+        self.launch(
+            dict(self.patch, limits={"calls": 4}),
+            write={"tests/test_behavior.py": TEST, "new.py": "# change\n"},
+        )
+        run = parse(self.cli("run", "demo", "--auto-verify", "--auto-revise", "--json"))
+        self.assertEqual(run["revisions"], [{"id": "T001", "revision": 2}])
+        self.assertEqual(run["by_purpose"], {"work": 1, "critic": 1})
+        self.assertFalse(run["integrated"])
+        self.assertEqual(self.show()["reason"], "verification incomplete")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_only_actionable_unattended_test_failures_are_returned(self):
+        first = self.patch["seeds"][0]
+        second = dict(first, key="b", question="Break a focused test")
+        third = dict(first, key="c", question="Defer a broken patch")
+        self.launch(
+            dict(self.patch, seeds=[first, second, third]),
+            by_question={
+                first["question"]: {"new.py": "# missing a test\n"},
+                second["question"]: {"tests/test_bad.py": TEST + "        self.fail()\n"},
+                third["question"]: {"new.py": "# deferred\n"},
+            },
+        )
+        self.cli("run", "demo", "--auto-verify")
+        self.cli("decide", "T003", "defer", "--revision", "2", "--note", "Wait")
+        result = parse(self.cli("approve-all", "demo", "--reckless", "--merge", "--json"))
+        self.assertEqual(
+            {tid: entry["reason"] for tid, entry in result["revisions"].items()},
+            {"T001": "missing regression", "T002": "candidate tests"},
+        )
+        self.assertEqual(self.show("T003")["state"], "inbox")
+        self.assertFalse(result["reviews"] or result["merged"])
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+
+    def test_proof_policy_distinguishes_prose_from_holes(self):
+        folder = self.repo / "agda"
+        folder.mkdir()
+        (folder / "All.agda").write_text("import Healing\n")
+        source = "{-# OPTIONS --safe --without-K #-}\nmodule Healing where\n"
+        path = folder / "Healing.agda"
+        for suffix, expected in (
+            ("  -- Can we prove this?\n", "pass"),
+            ("  proof = tt  -- What about the converse?\n", "pass"),
+            ("  proof = ?  -- Missing proof\n", "fail"),
+            ("  -- --safe\n  proof = ?\n", "fail"),
+            ("  postulate forbidden : Set\n", "fail"),
+            ("  {-# TERMINATING #-}\n", "fail"),
+        ):
+            path.write_text(source + suffix)
+            self.assertEqual(
+                verify.proof_policy(self.repo, ["agda/Healing.agda"])["status"], expected
+            )
+        (folder / "All.agda").write_text("-- import Healing\n")
+        path.write_text(source)
+        self.assertEqual(verify.proof_policy(self.repo, ["agda/Healing.agda"])["status"], "fail")
 
     def test_implementation_still_needs_a_failing_assertion(self):
         self.launch(write={"tests/test_behavior.py": TEST, "new.py": "# change\n"})

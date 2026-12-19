@@ -57,6 +57,7 @@ def build(s, cid, stop_seq=None):
             decision = parse(row["payload"])
             if decision["action"] == "revise" and decision.get("author") == policy.AUTO_REVISER:
                 revisions.append({"id": tid, "revision": decision["revision"]})
+                blocked.pop(tid, None)
         if current and kind == "integrated":
             integrated[tid] = parse(row["payload"])["commit"]
         if current and kind == "integration_blocked":

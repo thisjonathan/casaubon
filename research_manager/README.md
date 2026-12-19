@@ -177,8 +177,8 @@ prefix the command with `caffeinate -i` to prevent idle sleep while it runs.
 This keeps patches for [review and local verification](#review-and-integrate-a-batch-in-one-command).
 To authorize local checks and integration during a run instead, read
 [unattended integration](#unattended-integration) before adding `--auto-verify`.
-Add [`--auto-revise`](#automatic-revisions) to send rejected implementations back
-for correction and independent review within the same call budget.
+Add [`--auto-revise`](#automatic-revisions) to return eligible patches and incomplete
+investigations for correction and accept reproduced computations from mixed reports.
 Check progress in a second terminal. After the runner stops, preview the batch
 and inspect any skipped tasks. Use smaller selections for unrelated changes.
 
@@ -285,7 +285,9 @@ an author refuting a hypothesis, which can itself be a reproducible finding.
 Automatic acceptance requires a research or experiment task, a pass, independent
 reproduction over the stated scope, observations covering the criteria, and no
 unresolved issues, pending or failed checks, edits or authority requests. The critic
-must report `reproduction_status` as `reproduced` and `criteria_basis` as `computation`.
+must report `reproduction_status` as `reproduced`. By default the critic must also
+report `criteria_basis` as `computation`. [Automatic revisions](#automatic-revisions)
+can scope a mixed report to its reproduced computations.
 A bounded negative needs a domain, enumeration strategy and stopping condition.
 For supported results, refuted hypotheses and bounded negatives on an unchanged
 tree, reading a source file does not trigger the change verification profiles
@@ -596,12 +598,13 @@ decisions and attempts the merges without further prompts.
 ./rmgr approve-all typed-explorer --extend-depth 6 --merge --reckless
 ```
 
-**`--reckless` accepts partial work and missing or incomplete independent
-assessments.** Each invocation selects the current inbox afresh. The manager
-records each approved revision and packet digest. It sends eligible refuted
-or challenged patches back for [automatic revision](#automatic-revisions).
-It skips stale tasks, missing author results, other unresolved objections
-and failed verification. Repeat `--exclude TASK` to omit specific tasks.
+**`--reckless` can accept partial implementations and missing or incomplete
+independent assessments.** Each invocation selects the current inbox afresh.
+The manager records each approved revision and packet digest. It first applies
+the [automatic revision rules](#automatic-revisions), including computation-only
+acceptance. Incomplete investigations, owner questions on findings, failed checks,
+unresolved objections, stale tasks and missing author results cannot receive
+bulk approval. Repeat `--exclude TASK` to omit specific tasks.
 Without `--reckless`, the command previews both approvals and revisions.
 The JSON output separates `reviews` from `revisions`. A revision reuses the
 same task ID. Only newly created tasks appear in `queued`.
@@ -675,6 +678,10 @@ of a promotion inherits its restricted file scope.
 
 Each regression task may add one dedicated file, such as `tests/test_rmgr_t009.py`.
 New standalone coverage must pass on both the original code and the candidate.
+For test-only edits to existing `tests/test_*.py` files, the same rule applies
+when each file keeps its original named test methods and gains explicit assertions.
+This structural check cannot measure assertion quality. Independent review and
+the full suite still apply. Skips and expected failures fail the focused check.
 A behavior change still requires a focused assertion failure on the original code
 and a pass on the candidate. For a fix, select one source and specify the intended
 behavior and every authorized path, including a focused test.
@@ -776,29 +783,44 @@ them for newly dispatched work. Existing budgets and deadlines still apply.
 
 ### Automatic revisions
 
-`approve-all --reckless` queues a correction for each eligible rejected patch
-in the selected inbox. It never starts a worker. For continuous correction,
-add `--auto-revise` to `run`. The runner checks for outstanding rejections at
-startup and new ones as workers finish. It can **spend additional paid calls**
-within the existing deadline and budget. The flag alone grants no approval,
-execution of local checks or permission to merge.
+`approve-all --reckless` queues eligible corrections in the selected inbox
+without starting workers. For continuous correction, add `--auto-revise` to
+`run`. The runner checks at startup and as workers finish. It can **spend
+additional paid calls** within the existing deadline and budget. The flag alone
+grants no permission to run local checks, approve patches or merge.
 
-* Only an implementation with a frozen patch and an explicit `refuted` or
-  `challenge` verdict qualifies. An inconclusive review, a pass with unresolved
-  issues, a research finding, a deferral or a failed check stays in review.
+* A frozen patch can return to the author after an explicit `refuted` or
+  `challenge` verdict. After unattended verification, a passing baseline and
+  an isolated candidate test failure, missing authorized regression test or
+  regression that passes on the original product can trigger a correction.
+  Manual verification, conflicts, combined failures, inconclusive critiques
+  and unavailable tools remain in review.
+* Partial research and experiments without an owner question can retry.
+  An experiment quarantined for whitespace around a declared artifact citation
+  can start over. It receives no quarantined receipt or files. Other quarantines,
+  blocked reports, deferrals and already consumed premises stay in review.
 * Each task can receive **two automatic revisions** in total across both
   commands and all restarts. Manual revisions and infrastructure retries have
   separate accounting. A third rejection remains in the inbox. The manager
   skips automatic revision while paused or expired, or if the remaining call
   budget cannot cover an author and critic.
-* The decision records the rejected revision and digest under `rmgr --auto-revise`.
-  The author receives the critic's observations, prior receipts and the prior
-  diff when it fits in 64 KiB. The base, allowed files and acceptance criteria
+* The decision records the superseded revision and digest under `rmgr --auto-revise`.
+  The author receives correction instructions, completed receipts and the prior
+  diff if present and within 64 KiB. The base, allowed files and acceptance criteria
   stay fixed. Unstarted dependents wait for the replacement. A task already
   used as evidence needs individual review.
 * The replacement requires a fresh, passing independent review, including
   when subsequently selected by `approve-all --reckless`. No rejected version
   is merged. Use `./rmgr log TASK` to inspect the revision history.
+
+Both modes can also accept **only the reproduced computations** in a mixed
+investigation marked `human_judgment`. This requires a complete independent
+pass, observations covering all criteria, no objections left open, no edits,
+no pending checks and no owner question. A new packet records the scope and
+links to the original digest. Later tasks receive only the computational
+claims, limitations, reproduction notes and qualifications. Interpretations,
+proofs and design preferences remain unapproved. Follow-up proposals still
+need the original path grants, budget and their own review.
 
 ### Unattended integration
 
@@ -835,9 +857,11 @@ requires a passing independent reproduction, checks the frozen diff and scope,
 and runs the same local checks as verified batch integration. It checks the
 combined result again when the branch has advanced relative to the candidate.
 Each success lands separately. The decision and integration event record
-`rmgr --auto-verify` and `auto-verified`. With `--auto-revise`, eligible critic
-rejections return to the author. Other objections, deferred packets, failed
-checks and conflicts stay in review. Use `./rmgr show TASK` and
+`rmgr --auto-verify` and `auto-verified`. The runner also rechecks an untouched
+patch once if the previous unattended verifier only objected to test-only
+coverage on the base or Agda reachability. Prose questions in Agda line
+comments no longer count as proof holes. All required checks run again.
+With `--auto-revise`, eligible failures return to the author. Use `./rmgr show TASK` and
 `./rmgr monitor historical-catalog --once` to investigate them.
 
 The two integration flags `--auto-verify` and `--fast-n-loose` are mutually

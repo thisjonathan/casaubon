@@ -590,14 +590,18 @@ def run(s, args):
         end = configure(s, cid, args, time.time(), fast)
         storage = process.Storage(s.state, parse(s.campaign(cid)["limits"]))
         mono = time.monotonic() + end - time.time()
-        backlog = [t["id"] for t in integrate.pending_verification(s, cid)] if verify_run else []
+        backlog, rechecks = [], []
+        if verify_run:
+            for task in integrate.pending_verification(s, cid):
+                queue = rechecks if task["reason"] == "verification incomplete" else backlog
+                queue.append(task["id"])
         revise = getattr(args, "auto_revise", False)
         first = True
         while True:
             completed = reconcile(s, children)
-            if revise and (first or completed) and time.monotonic() < mono:
+            review = revise and (first or bool(completed))
+            if review and not verify_run and time.monotonic() < mono:
                 approvals.queue_revisions(s, cid)
-            first = False
             if fast:
                 for tid in dict.fromkeys(backlog + completed):
                     t = s.task(tid)
@@ -608,17 +612,22 @@ def run(s, args):
                         elif tid in fast.blocked:
                             print(f"Blocked {tid} · {fast.blocked[tid]}", file=sys.stderr, flush=True)
                 backlog.clear()
+            # A local check can itself create a repairable inbox packet. Process
+            # it before deciding whether the queue has drained.
+            if review and verify_run and time.monotonic() < mono:
+                approvals.queue_revisions(s, cid)
+            first = False
             c = s.one("SELECT status,stop_reason,calls_reserved,limits FROM campaigns WHERE id=?", cid)
             limits = parse(c["limits"])
             if c["status"] == "paused":
                 reason = c["stop_reason"] or "paused"
             elif time.time() >= end or time.monotonic() >= mono:
                 reason = "deadline"
-            elif c["calls_reserved"] >= limits["calls"]:
+            elif not rechecks and c["calls_reserved"] >= limits["calls"]:
                 reason = "call limit"
             elif storage.full():
                 reason = "disk limit"
-            elif len(active(s)) >= limits["jobs"]:
+            elif not rechecks and len(active(s)) >= limits["jobs"]:
                 # Avoid opening a write transaction and loading a large campaign
                 # definition on every tick while all slots are already occupied.
                 time.sleep(0.08)
@@ -649,6 +658,11 @@ def run(s, args):
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
                     )
+                    continue
+                # Fill worker slots first. Recheck old packets one at a time,
+                # reconciling finished jobs between local checks. No call needed.
+                if rechecks:
+                    backlog.append(rechecks.pop(0))
                     continue
                 if s.rows(
                     "SELECT 1 FROM tasks WHERE campaign=? AND state IN ('ready','awaiting_critic') AND NOT stale LIMIT 1",

@@ -299,7 +299,10 @@ def snapshot(s, cid):
         elif status in ("inbox", "failed"):
             if (
                 revisions.get(t["id"], 0) >= policy.REVISION_LIMIT
-                and t["reason"] in ("critic refutation", "unresolved critic objections")
+                and t["reason"] in (
+                    "critic refutation", "unresolved critic objections", "verification incomplete",
+                    "quarantine", "partial",
+                )
             ):
                 task["reason"] += " · automatic revision limit reached"
             if status == "inbox" and t["id"] in blocked and t["id"] not in landed:

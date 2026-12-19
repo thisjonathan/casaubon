@@ -121,7 +121,8 @@ def parser():
             mode.add_argument(
                 "--reckless",
                 action="store_true",
-                help="Apply bulk approvals without verification and requeue eligible critic rejections",
+                help="Apply bulk approvals without verification, scope mixed findings to computations "
+                "and requeue eligible corrections",
             )
             cmd.add_argument(
                 "--merge",
@@ -239,8 +240,8 @@ def parser():
             cmd.add_argument(
                 "--auto-revise",
                 action="store_true",
-                help="Return refuted or challenged patches to the author for correction and fresh "
-                "review, at most twice per task within the existing campaign budget",
+                help="Retry eligible patch and investigation failures with fresh review, at most "
+                "twice per task within budget. Accept reproduced computations from mixed findings",
             )
             cmd.add_argument(
                 "--browser",
