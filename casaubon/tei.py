@@ -12,6 +12,16 @@ _TEI = "http://www.tei-c.org/ns/1.0"
 _NS = {"": _TEI}
 _XML = "{http://www.w3.org/XML/1998/namespace}"
 _ID = _XML + "id"
+_FORBIDDEN_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _registry_text(value, key, field):
+    """ElementTree can serialize characters forbidden by XML 1.0."""
+    invalid = _FORBIDDEN_XML.search(value)
+    if invalid:
+        raise ValueError(f"TEI — document {key} {field} contains U+{ord(invalid[0]):04X} "
+                         "forbidden by XML 1.0")
+    return value
 
 
 def _header(root):
@@ -48,7 +58,8 @@ def _passage(body, passage, document):
     for grant in passage.grants:
         note = ET.SubElement(paragraph, "note", type="grant", resp="#local.editor")
         ET.SubElement(note, "code").text = grant
-        ET.SubElement(note, "seg", type="locator").text = document.claims[grant]
+        ET.SubElement(note, "seg", type="locator").text = _registry_text(
+            document.claims[grant], passage.document, f"locator for {grant}")
 
 
 def render(passages):
@@ -76,12 +87,14 @@ def render(passages):
         bibliography = ET.SubElement(ET.SubElement(back, "div", type="documents"), "listBibl")
         for key, doc in documents.items():
             record = ET.SubElement(bibliography, "bibl", {"xml:id": "doc." + key, "n": key})
-            ET.SubElement(record, "title").text = doc.title
-            ET.SubElement(record, "ptr", target=doc.url)
+            ET.SubElement(record, "title").text = _registry_text(doc.title, key, "title")
+            ET.SubElement(record, "ptr", target=_registry_text(doc.url, key, "url"))
             ET.SubElement(record, "note", type="mapping").text = f"sources/{doc.case}/case.json"
 
     ET.indent(root)
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
+    data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    # XML parsers normalize literal CR and CRLF to LF. Escape after markup quoting.
+    return data.replace(b"\r", b"&#13;") + b"\n"
 
 
 class _ProfileBuilder(ET.TreeBuilder):
