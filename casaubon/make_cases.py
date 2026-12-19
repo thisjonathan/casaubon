@@ -101,7 +101,7 @@ def main(argv=None):
         modes[path] = stat.S_IMODE(mode)
     if args.check:
         for path, text in files.items():
-            if path.read_text(encoding="utf-8") != text:
+            if path.read_bytes() != text.encode("utf-8"):
                 raise SystemExit(f"{path.name} is stale. Run python3 -m casaubon generate")
     else:
         _publish(files, modes)
