@@ -40,6 +40,27 @@ class ProcessionStudyTests(unittest.TestCase):
             self.assertEqual(augustine[claim].premises, (augustine[JOINT],))
         self.assertEqual(augustine["!" + TWO].premises, (augustine[ONE],))
 
+    def test_florence_comparison(self):
+        guide = self.guide()
+        target = "09-florence.md"
+        self.assertIn(target, re.findall(r"\]\(([^)]+)\)", guide))
+        study = GUIDE.with_name(target)
+        self.assertTrue(study.is_file(), study)
+        passages = {p.id: p for p in catalog.load()}
+        self.assertIn("florence-principle", passages)
+        florence = passages["florence-principle"]
+        self.assertIn(florence.excerpt, study.read_text(encoding="utf-8"))
+        for phrase in ("ex utroque", "tamquam ab uno principio"):
+            self.assertIn(phrase, florence.excerpt)
+            self.assertIn(phrase, guide)
+        self.assertEqual(florence.document, "1439")
+        self.assertEqual(set(florence.grants), {JOINT, ONE})
+        for key in (florence.document, "Augustine5"):
+            self.assertEqual(set(DOCS[key].claims), {JOINT, ONE})
+            known = dialogue.close((key,))
+            self.assertEqual(known[SON].premises, (known[JOINT],))
+            self.assertEqual(known["!" + TWO].premises, (known[ONE],))
+
     def replay(self, block):
         session = dialogue.Session()
         for line in block.splitlines():
