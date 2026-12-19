@@ -112,6 +112,12 @@ that file list or those directory prefixes. Every path must fall within the
 campaign's list. For example, a campaign allowing `tests` can assign one seed
 `"paths": ["tests/test_catalog.py"]`. Omission keeps the campaign's full scope.
 Inspect each task's `allowed_edits` with `./rmgr plan ID --dry-run --json`.
+In a patch campaign, a research or experiment seed can constrain future fixes with
+`"followup_paths": ["casaubon/catalog.py", "tests/test_catalog_fix.py"]`.
+The investigation itself keeps an empty edit list. With `--implementation-followups`,
+the scheduler intersects these paths with every applicable grant on the prerequisite
+chain, even across intermediate investigations. An empty intersection prevents an
+automatic implementation proposal. The plan displays explicit seed restrictions.
 The manager checks candidate changes against this list. Workers still have a
 writable worktree during implementation. The planner
 cannot grant editing authority. A `regression-test` promotion restricts each
@@ -189,6 +195,43 @@ the intervening changes before using `--onto-head` for older patches. Use
 `./rmgr pause historical-catalog` to stop dispatch and
 `./rmgr resume historical-catalog` to clear the pause.
 
+### A longer catalog campaign
+
+The [continuation planner](catalog_program.py) reads the [work list](catalog_work.json),
+the cases and the catalog on disk. Generate from a clean checkout on the local
+campaign branch after the previous manager stops. The following example plans a
+36-hour run with two slots. Generating and inspecting the plan uses no paid calls.
+
+```sh
+plan=$(mktemp)
+python3.12 -B -m research_manager.catalog_program --id catalog-continuation \
+  --hours 36 --jobs 2 --calls 1000 > "$plan"
+./rmgr campaign add "$plan"
+./rmgr plan catalog-continuation --dry-run --json
+```
+
+The first assignments include [five short readings from John](examples/john-passages.md),
+a collection browser, collation and proof support. The work list also includes studies
+of each case, proof development and regression tests. Later experiments can propose a
+fix for an independently reproduced gap. Each task has room for one child, up to three
+generations. Critiques and revisions share the call limit. A 1,000-call definition
+starts with 500 assignments. A revision or follow-up may displace a lower priority
+assignment. The planner uses only available questions, so a larger cap may go unused.
+
+The following command **starts paid workers and authorizes local execution of candidate
+code during verification**. Read [unattended integration](#unattended-integration).
+Use the same options on restart. Keep the branch checked out for the duration.
+The campaign stops at the first applicable limit or when no work can advance.
+There is no automatic budget renewal or remote push.
+
+```sh
+./rmgr run catalog-continuation --worker codex --browser --rolling-head \
+  --implementation-followups --auto-verify --auto-revise
+```
+
+Use `./rmgr monitor catalog-continuation --once` for progress and
+`./rmgr pause catalog-continuation --wait` to stop dispatch and wait for active jobs.
+
 ## How a search advances
 
 The critic always records the strongest plausible objection. That commentary and
@@ -249,9 +292,14 @@ and spend survive reboot, pause and retry. Each reservation charges a call, incl
 planning, critiques, retries, failed and uncertain launches. Inspect usage in the packet
 when the provider reports it. Unknown usage is null. Calls and time never guarantee
 a dollar ceiling. The process monitor caps each stream at 10 MiB and the evidence
-bundle at 25 MiB excluding streams. It samples managed disk use with a 2 GiB ceiling
-excluding Git objects and stops dispatch below 25 MiB free. A fast writer can overshoot
-between samples. Use a local disk with headroom.
+bundle at 25 MiB excluding streams. It samples managed disk use with a default 2 GiB
+ceiling excluding Git objects and stops dispatch below 25 MiB free. Set
+`limits.state_mib` in a new campaign to specify a positive integer up to 32768 MiB.
+This covers all retained campaigns in the same repository state directory. The
+continuation planner budgets 2048 MiB plus 8 MiB per call. With a ceiling above
+2 GiB and more than 250 MiB of headroom, a process reuses its state size sample
+for up to 15 seconds. Free space is still checked at every poll. A fast writer
+can overshoot between samples. Use a local disk with headroom.
 
 ### Automatic call budgets
 

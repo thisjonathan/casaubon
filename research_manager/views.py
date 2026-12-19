@@ -3,7 +3,7 @@
 import time
 from datetime import datetime
 
-from . import integrate, verify
+from . import integrate, policy, verify
 from .store import atomic, git, parse
 
 
@@ -346,6 +346,7 @@ def report(s, cid):
 
 def plan(s, cid):
     c = s.campaign(cid)
+    grants = policy.seed_grants(parse(c["definition"]))
     tasks = s.rows("SELECT * FROM tasks WHERE campaign=? ORDER BY priority DESC,seq", cid)
     baseline = set(git(s.root, "ls-tree", "-r", "--name-only", c["base_oid"]).splitlines())
     dag = []
@@ -363,6 +364,7 @@ def plan(s, cid):
                 "id": t["id"],
                 "seed": t["seed"],
                 "allowed_edits": parse(t["scope"]),
+                **({"followup_paths": grants[t["seed"]]} if t["seed"] in grants else {}),
                 "role": t["role"],
                 "priority": t["priority"],
                 "question": t["question"],

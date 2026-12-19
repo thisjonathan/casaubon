@@ -215,6 +215,7 @@ def supervise(s, a, t, receipt):
     tree = Path(a["worktree"])
     c = s.campaign(t["campaign"])
     adapter = parse(c["adapter"])
+    storage = process.Storage(s.state, parse(c["limits"]))
     end = time.monotonic() + a["deadline"] - time.time()
     last = 0
     session = None
@@ -235,7 +236,7 @@ def supervise(s, a, t, receipt):
             ):
                 return "deadline"
             s.sql("UPDATE attempts SET heartbeat=? WHERE id=?", time.time(), aid)
-            if process.size(s.state) > process.DISK or shutil.disk_usage(s.state).free < process.BUNDLE:
+            if storage.full():
                 return "disk limit"
             if session:
                 session.poll()

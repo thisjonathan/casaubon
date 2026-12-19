@@ -2,7 +2,6 @@
 
 import contextlib
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -21,6 +20,7 @@ def active(s):
 
 
 def ready(s, cid):
+    base = s.one("SELECT base_oid FROM campaigns WHERE id=?", cid)["base_oid"]
     for t in s.rows("SELECT * FROM tasks WHERE campaign=? AND state='queued' AND NOT stale", cid):
         deps = s.rows(
             """SELECT d.*,t.campaign,t.state,t.revision,t.digest,t.stale,t.candidate_oid,t.base_oid
@@ -43,7 +43,6 @@ def ready(s, cid):
             if reason != t["reason"]:
                 s.transition(t["id"], "queued", reason)
             continue
-        base = s.campaign(cid)["base_oid"]
         # A promotion imports evidence across campaigns, keeping the new checkout pinned.
         oids = {d["candidate_oid"] or d["base_oid"] for d in deps if d["campaign"] == cid} - {base}
         if len(oids) > 1:
@@ -135,7 +134,7 @@ def claim(s, cid, now, *, rolling_head=False, implementation_followups=False, al
         tasks = s.rows(
             """SELECT * FROM tasks WHERE campaign=? AND NOT stale AND
                state IN ('ready','awaiting_critic') AND (retry_at IS NULL OR retry_at<=?)
-               ORDER BY state='awaiting_critic' DESC,priority DESC,seq""",
+               ORDER BY state='awaiting_critic' DESC,priority DESC,seq LIMIT 1""",
             cid,
             now,
         )
@@ -541,6 +540,7 @@ def run(s, args):
                 flush=True,
             )
         end = configure(s, cid, args, time.time(), fast)
+        storage = process.Storage(s.state, parse(s.campaign(cid)["limits"]))
         mono = time.monotonic() + end - time.time()
         backlog = [t["id"] for t in integrate.pending_verification(s, cid)] if verify_run else []
         revise = getattr(args, "auto_revise", False)
@@ -560,7 +560,7 @@ def run(s, args):
                         elif tid in fast.blocked:
                             print(f"Blocked {tid} · {fast.blocked[tid]}", file=sys.stderr, flush=True)
                 backlog.clear()
-            c = s.campaign(cid)
+            c = s.one("SELECT status,stop_reason,calls_reserved,limits FROM campaigns WHERE id=?", cid)
             limits = parse(c["limits"])
             if c["status"] == "paused":
                 reason = c["stop_reason"] or "paused"
@@ -568,10 +568,13 @@ def run(s, args):
                 reason = "deadline"
             elif c["calls_reserved"] >= limits["calls"]:
                 reason = "call limit"
-            elif (
-                shutil.disk_usage(s.state).free < process.BUNDLE or process.size(s.state) >= process.DISK
-            ):
+            elif storage.full():
                 reason = "disk limit"
+            elif len(active(s)) >= limits["jobs"]:
+                # Avoid opening a write transaction and loading a large campaign
+                # definition on every tick while all slots are already occupied.
+                time.sleep(0.08)
+                continue
             else:
                 job = claim(
                     s,
@@ -599,7 +602,7 @@ def run(s, args):
                     )
                     continue
                 if s.rows(
-                    "SELECT id FROM tasks WHERE campaign=? AND state IN ('ready','awaiting_critic') AND NOT stale",
+                    "SELECT 1 FROM tasks WHERE campaign=? AND state IN ('ready','awaiting_critic') AND NOT stale LIMIT 1",
                     cid,
                 ):
                     time.sleep(0.08)
