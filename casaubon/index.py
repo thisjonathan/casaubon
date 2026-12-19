@@ -33,6 +33,26 @@ def _text(value):
     return re.sub(r"([\\`*_\[\]|~#])", r"\\\1", plain)
 
 
+def _passage_labels(locators):
+    """Number only ambiguous labels, independent of passage order."""
+    groups = defaultdict(list)
+    for locator in locators:
+        groups[_text(locator)].append(locator)
+    labels = {}
+    for label, group in groups.items():
+        if len(group) == 1:
+            labels[group[0]] = label
+            continue
+        number = 1
+        for locator in sorted(group):
+            # A literal locator may already use a numbered suffix.
+            while f"{label} (passage {number})" in groups:
+                number += 1
+            labels[locator] = f"{label} (passage {number})"
+            number += 1
+    return labels
+
+
 def _edition(url):
     parts = urlsplit(url)
     if (not url.lower().startswith("https://") or not parts.hostname
@@ -115,15 +135,16 @@ def render():
         passages = defaultdict(list)
         for grant, locator in doc.claims.items():
             passages[locator].append(grant)
-        lines.extend([" · ".join(link(_text(loc), passage_id(key, loc)) for loc in passages), ""])
+        labels = _passage_labels(passages)
+        lines.extend([" · ".join(link(labels[loc], passage_id(key, loc)) for loc in passages), ""])
         for locator, grants in passages.items():
             anchor = passage_id(key, locator)
-            heading(4, anchor, _text(locator))
+            heading(4, anchor, labels[locator])
             lines.extend([f"Direct grants · {documents([key])}", ""])
             for grant in sorted(grants):
                 predicate = grant.partition("(")[0]
                 predicates[predicate].append((grant, key, anchor))
-                direct[grant].append((key, locator))
+                direct[grant].append((key, labels[locator], anchor))
                 row = link(f"`{grant}`", _predicate_id(predicate))
                 row += " · " + link("Claim", _claim_id(grant))
                 for pid in by_grant[key, grant]:
@@ -160,8 +181,8 @@ def render():
     for claim in ordered_claims:
         heading(3, _claim_id(claim), f"`{claim}`")
         lines.extend(["**Direct grants**" + ("" if claim in direct else " · none"), ""])
-        for key, locator in direct.get(claim, ()):
-            row = link(f"`{key}` · {_text(locator)}", passage_id(key, locator))
+        for key, label, anchor in direct.get(claim, ()):
+            row = link(f"`{key}` · {label}", anchor)
             for pid in by_grant[key, claim]:
                 row += " · " + link(pid, f"ref-excerpt-{pid}")
             lines.append("- " + row)
