@@ -21,6 +21,32 @@ class ChalcedonStudyTests(unittest.TestCase):
                 self.assertIn(detail, guide)
         self.assertIn("Definition, final confession", guide)
 
+    def assert_greek_grants(self, table):
+        pairs = []
+        for row in table.splitlines()[2:]:
+            cells = row.split("|")
+            self.assertEqual(len(cells), 5, row)
+            pairs.append((cells[1].strip(), cells[2].strip()))
+        self.assertCountEqual(pairs, [
+            ("ἐν δύο φύσεσιν", "`count(natures,two)`"),
+            ("ἀσυγχύτως", "`!fusion`"),
+            ("ἀτρέπτως", "`!changed`"),
+            ("ἀδιαιρέτως", "`!divided`"),
+            ("ἀχωρίστως", "`!separated`"),
+        ])
+
+    def test_greek_grants(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        table = guide.partition("\n| Greek |")[2].partition("\n\n")[0]
+        self.assert_greek_grants(table)
+
+        exchange = {"!divided": "!separated", "!separated": "!divided"}
+        swapped, changes = re.subn(r"!divided|!separated", lambda m: exchange[m[0]], table)
+        self.assertEqual(changes, 2)
+        with self.assertRaises(AssertionError):
+            self.assert_greek_grants(swapped)
+
     def test_printed_readings_and_trials(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")
