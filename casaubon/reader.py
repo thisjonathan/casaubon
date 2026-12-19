@@ -74,6 +74,11 @@ aside {border-top:1px solid #d9d3c5; margin-top:1rem}
 code,small {display:block}
 code {color:#343032; font-size:.94rem; margin-top:.5rem}
 #notice {color:#8e3513; font-weight:600}
+#comparison {margin-bottom:1rem}
+#comparison h2 {margin-top:0}
+#groups {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem}
+#groups > div {background:#fffefa; padding:.8rem; border-radius:.35rem}
+#groups h3 {margin-top:0}
 #reading {margin-top:1rem}
 #reading fieldset {border:0; padding:0; margin:0; min-width:0}
 #reading button {margin:.3rem .3rem .3rem 0; max-width:100%; overflow-wrap:anywhere}
@@ -116,6 +121,11 @@ Save passages and personal notes in My reading list below the cards.</p>
 </section>
 <p role="alert" id="notice"></p>
 <main><article id="A" tabindex="-1"></article><article id="B" tabindex="-1"></article></main>
+<section id="comparison" aria-labelledby="compareTitle">
+<h2 id="compareTitle">Compare direct grants</h2>
+<p id="pair" role="status"></p>
+<div id="groups"></div>
+</section>
 <footer>
 <p>The gloss and reading are local editorial choices. Each grant belongs to the mapped
 document. A leading ! marks a signed denial. Two passages with the same key share one
@@ -231,6 +241,58 @@ function show(side, id) {
   }
 }
 
+function compare(left, right) {
+  const groups = byId("groups"), pair = byId("pair");
+  groups.replaceChildren();
+  if (!left || !right) {
+    pair.textContent = "Open both A and B to compare their linked grants.";
+    return;
+  }
+  const a = new Set(left.passage.grants), b = new Set(right.passage.grants);
+  pair.textContent = "A · " + left.passage.id + " / B · " + right.passage.id;
+  if (!a.size) pair.textContent += " · A has no linked grants.";
+  if (!b.size) pair.textContent += " · B has no linked grants.";
+  if (left.mapping && left.passage.document === right.passage.document) {
+    pair.textContent += " · Same document mapping, counted once.";
+  }
+  function group(id, title) {
+    const box = add(groups, "div", "");
+    box.id = id;
+    add(box, "h3", title);
+    return box;
+  }
+  function cite(box, side, row, grant) {
+    add(box, "small", side + " [" + row.passage.document + "] · " + row.mapping.locators[grant]);
+  }
+  const shared = group("shared", "Shared grants"), opposite = group("opposite", "Opposite signs");
+  const onlyA = group("onlyA", "A only"), onlyB = group("onlyB", "B only");
+  const flip = g => g.startsWith("!") ? g.slice(1) : "!" + g;
+  for (const g of a) {
+    if (b.has(g)) {
+      add(shared, "code", g);
+      cite(shared, "A", left, g);
+      cite(shared, "B", right, g);
+    }
+    const other = flip(g);
+    if (b.has(other)) {
+      add(opposite, "code", g);
+      cite(opposite, "A", left, g);
+      add(opposite, "code", other);
+      cite(opposite, "B", right, other);
+    }
+  }
+  for (const [box, side, row, own, peer] of [[onlyA,"A",left,a,b], [onlyB,"B",right,b,a]]) {
+    for (const g of own) {
+      if (peer.has(g) || peer.has(flip(g))) continue;
+      add(box, "code", g);
+      cite(box, side, row, g);
+    }
+  }
+  for (const box of groups.children) {
+    if (!box.querySelector("code")) add(box, "div", "None");
+  }
+}
+
 const initial = index.has("nicaea-son") && index.has("nicaea-latin")
   ? ["nicaea-son","nicaea-latin"] : [...index.keys()].slice(0,2);
 let selected, focusAfterChange;
@@ -241,6 +303,7 @@ function readAddress() {
   selected = valid ? ids.slice() : [];
   show("A", selected[0]);
   show("B", selected[1]);
+  compare(index.get(selected[0]), index.get(selected[1]));
   for (const [i, side] of ["A","B"].entries()) {
     const button = byId("add" + side);
     button.disabled = !selected[i];

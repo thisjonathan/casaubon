@@ -36,6 +36,30 @@ open just that passage in A, for example `desk.html#vincent-union`.
 Fragments use exact catalog IDs in order. An unknown ID clears the panels
 and shows a warning. Filters stay local to the page.
 
+## Compare direct grants
+
+Open both cards and scroll below B to **Compare direct grants**. Try these
+addresses with the file generated above.
+
+| Address | Expected comparison |
+| --- | --- |
+| `desk.html#nicaea-son,nicaea-latin` | Two shared grants, including the denial `!created(word)`. Both sides cite [325] Profession §1. |
+| `desk.html#arius-before,nicaea-before` | Opposite signs for `priorabsence(word)`. Compare the letter's close with the condemned quotation below. |
+| `desk.html#cyril-cross,leo-cross` | Both link `crucified(word,human)`. Only A links `suffered(word,human)` directly, even though Leo's document can derive it. |
+| `desk.html#nicaea-son,john-flesh-la` | B has no linked grants. The two grants on A appear under **A only**. |
+
+**Shared grants** requires the same formula including its sign. **Opposite
+signs** pairs the exact same predicate and arguments with and without a
+leading `!`. Each side cites its document key and grant locator. **A only**
+and **B only** list grants for which the other excerpt links neither sign.
+An omission says nothing about the author's position. A single open card
+clears the comparison.
+
+The desk scans the two grant lists in catalog order without truncation.
+It excludes other grants of the same document and all inferred consequences.
+See [the dialogue guide](../dialogues/README.md) for comparison after closure.
+The display supplies no judgment or Agda certificate.
+
 ## Keep a personal reading list
 
 1. From the opening pair, Tab past **Back to search** to **Add or edit A**
@@ -123,19 +147,24 @@ against `catalog.load()` and the registry independently of these browser checks.
 
 At 320 CSS pixels, Greek and 325 leave two passages. Each spelling narrows
 them to `nicaea-son`. Inspect the stacked cards, wrapping edition URL and
-grants, single-passage link, return to search and reset.
+grants, single-passage link, return to search and reset. Then type ahead
+in the results for Arius and Nicaea. From A, Shift+Tab three times returns
+to the results. Scroll below B to inspect the two signs and their locators.
 
 ```json
 {"width":320,"height":850,"steps":[
-  {"keys":[],"expect":{"#count":["24 passages"]},"screenshot":true},
+  {"keys":[],"expect":{"#count":["24 passages"],"article a":["#nicaea-son","#nicaea-latin"],"#shared code":["!created(word)","sameessence(word,father)"],"#opposite code":[],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [325] · Profession §1","B [325] · Profession §1","A [325] · Profession §1","B [325] · Profession §1"]},"screenshot":true},
   {"keys":["Tab","Tab","g","Tab","3"],"focus":"document","contains":["2 passages"],"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"plain","contains":["1 passage"]},
   {"keys":["Tab","Enter"],"focus":"accented","contains":["1 passage"],"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-son"],"#A code":["!created(word)","sameessence(word,father)"]},"screenshot":true},
-  {"keys":["Tab","Enter"],"focus":"A","contains":["No passage selected"]},
+  {"keys":["Tab","Enter"],"focus":"A","contains":["No passage selected"],"expect":{"#pair":["Open both A and B to compare their linked grants."],"#comparison code":[]}},
   {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
   {"keys":["Enter"],"focus":"query"},
-  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true}
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","a","r","i","u","s","-","b","Tab","Enter"],"focus":"A"},
+  {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","n","i","c","a","e","a","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#arius-before","#nicaea-before"],"#shared code":[],"#opposite code":["priorabsence(word)","!priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [Arius] · Church History I.4, close of letter","B [325] · Closing anathemas §2"]}},
+  {"keys":["Tab","Tab"],"focus":"back","screenshot":true}
 ]}
 ```
 
@@ -154,7 +183,7 @@ the blank note with Tab and Enter.
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]}},
   {"keys":["Tab","l","Tab","u"],"focus":"document","expect":{"#count":["2 passages"],"#preview":["Latin · Gospel according to John · John 1:1, final clause"]}},
   {"keys":["Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
-  {"keys":["Tab","Tab","Enter"],"focus":"B","expect":{"#A a":["#nicaea-son"],"#B a":["#john-flesh-la"],"#B aside div:nth-of-type(2)":["John 1:14, opening clause"],"#B aside div:last-child":["Catalog only · no document or direct grants"]},"screenshot":true},
+  {"keys":["Tab","Tab","Enter"],"focus":"B","expect":{"#A a":["#nicaea-son"],"#B a":["#john-flesh-la"],"#B aside div:nth-of-type(2)":["John 1:14, opening clause"],"#B aside div:last-child":["Catalog only · no document or direct grants"],"article a":["#nicaea-son","#john-flesh-la"],"#shared code":[],"#opposite code":[],"#onlyA code":["!created(word)","sameessence(word,father)"],"#onlyB code":[],"#comparison small":["A [325] · Profession §1","A [325] · Profession §1"]},"screenshot":true},
   {"keys":["Tab","Enter"],"focus":"A","expect":{"article a":["#john-flesh-la"],"#B h2":["B · No passage selected"]},"screenshot":true},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"note","contains":["Personal note for john-flesh-la"]},
   {"keys":["Tab","Enter"],"focus":"listStatus","expect":{"#entries b":["john-flesh-la"],"#listStatus":["Saved john-flesh-la. Saved passages: 1"]},"screenshot":true}
