@@ -1,8 +1,9 @@
 # Chalcedon · How far does “without confusion” take us?
 
-Vincent and the Definition both give us grounds to deny fusion. Can we
-also deny division? Start with the two passages side by side. From the
-repository root run `python3.12 -B -m casaubon catalog --case 05`.
+Whose change does “without confusion” exclude? The refusal of confusion
+alone settles no question of change. In Vincent it is *sui* (“of himself”)
+that tells us who remains unchanged. In the Definition, change has its
+own adverb. The shared denial `!changed` obscures this difference.
 
 ## Vincent14 · Who remains unchanged?
 
@@ -16,14 +17,21 @@ Local English gloss
 
 > God the Word became human without any change of himself, uniting himself to humanity, without confusion or imitation, by subsisting.
 
-Follow *se* and *sui* back to the Word. The [three direct grants](../../sources/05-chalcedon/case.json#L28-L37)
-take *uniendo se homini* as `union`, *non confundendo* as `!fusion`
-and *absque ulla sui conversione* as `!changed`. The gloss says “of
-himself”. The [predicate](../../casaubon/corpus.py#L45) has no slot for
-whose change is excluded. A [narrower reading](../../sources/05-chalcedon/README.md#L21-L30)
-could keep the first two grants and withhold the third. Try that below.
-Neither *non imitando* nor the analogy in the locator supplies a numerical
-premise in this mapping.
+The Word who became human (*factus est homo*) is the one who unites
+himself to humanity (*uniendo se homini*). The reflexive *sui* in
+*absque ulla sui conversione* limits the denial to that same Word.
+*Non confundendo* describes how he unites
+himself to humanity. Neither *non imitando* nor the analogy in the
+locator supplies a count of natures.
+
+The [three direct grants](../../sources/05-chalcedon/case.json#L28-L37)
+render *uniendo se homini* as `union`, *non confundendo* as `!fusion`
+and *absque ulla sui conversione* as `!changed`. The last choice works
+if the question concerns the Word himself throughout. But the
+[predicate](../../casaubon/corpus.py#L45) has no argument for who changes.
+A [narrower reading](../../sources/05-chalcedon/README.md#L21-L30)
+therefore withholds that grant while retaining Vincent’s qualification
+in the gloss.
 
 ## 451 · Count first, then read each adverb
 
@@ -45,24 +53,59 @@ Local English gloss
 | ἀδιαιρέτως | `!divided` | No corresponding grant |
 | ἀχωρίστως | `!separated` | No corresponding grant |
 
+The adverbs qualify *γνωριζόμενον* (“Recognized”). In the
+[case notes](../../sources/05-chalcedon/README.md#L3-L12), the two
+natures retain their properties. Could Vincent’s words guarantee as
+much? Only if we assume that the loss of a property by either nature
+in the union would itself constitute a change in the Word.
+Neither the refusal of confusion nor the count supplies that premise.
+
 The [wider mapping](../../sources/05-chalcedon/case.json#L4-L25) places
-all five under **Definition, final confession** alongside `union` and
-`count(subjects,one)`. Those last two come from the wider reading of
-[one Son and the union](../../sources/05-chalcedon/README.md#L3-L12).
-The separate heading **Definition, exclusions** supplies
-`!suffered(word,divine)`. The [case’s link to the Definition](https://www.papalencyclicals.net/councils/ecum04.htm)
+all five grants under **Definition, final confession**. Its `union` and
+`count(subjects,one)` draw on the wider account of one Son and the union.
+**Definition, exclusions** separately supplies `!suffered(word,divine)`.
+Here the [Ephesus study](04-ephesus.md) offers a test of what the
+notation preserves. Under `431`, the model derives `suffered(word,human)`
+while the mapping grants `!suffered(word,divine)`. The subject stays
+fixed as the respect varies. With `changed` there is no way to make
+that comparison.
+
+The [case’s link to the Definition](https://www.papalencyclicals.net/councils/ecum04.htm)
 differs from the catalog’s Greek source. Only local records were consulted.
-All external links here identify sources for further checking.
+External links give the recorded attributions.
 
 ## Ask the same question twice
 
-Run `python3.12 -B dialogue.py` at the repository root and paste this
-[dialogue](../dialogues/README.md) into a fresh session. Begin without
-documents, commitments or readings. Each hypothetical reader selects
-one fragment privately. “One nature” is a trial question in the
-[interpreter’s vocabulary](../../casaubon/dialogue.py#L40-L55).
-The comments give expected answers. On a `+` line the answer precedes
-the commitment.
+Two hypothetical readers, V for Vincent and C for Chalcedon, accept
+the full mappings. A third, Trial, isolates the disputed step. With just
+`union` and `!fusion`, both `changed` and its signed denial `!changed`
+remain `OPEN`. V and C both oppose the
+affirmation and support the denial. The identical verdicts conceal
+the difference in scope. An `OPEN` answer means neither sign follows
+in the selected fragment under these rules.
+
+Division provides a second test. The [rule for `united`](../../casaubon/corpus.py#L74-L75)
+reads “one nature” weakly as union without fusion or division.
+Only C has the third premise, `!divided`. Adding two natures to V leaves
+the gap intact. Adding just the denial of division closes it while
+leaving the count open. Neither `!changed` nor `!separated` is required.
+The gap tells us nothing about whether Vincent accepted division.
+
+C’s other two readings of “one nature” both meet opposition. The
+[exact count rule](../../casaubon/corpus.py#L94-L101) excludes
+`count(natures,one)` given two natures. Counting one subject poses no
+conflict. The fusion reading meets a direct denial. Only the question
+changes across these three readings.
+
+### Reproduction
+
+From the repository root, `python3.12 -B -m casaubon catalog --case 05`
+lists the two passages. The following [dialogue](../dialogues/README.md)
+runs in a fresh `python3.12 -B dialogue.py` session without documents,
+commitments or readings. V and C select private fragments. “One nature”
+is a trial question in the [interpreter’s vocabulary](../../casaubon/dialogue.py#L40-L55).
+Comments give expected answers. A `+` line reports the verdict before
+commitment. Each `pop` restores V’s original grants.
 
 ```text
 V uses Vincent14
@@ -107,42 +150,41 @@ Trial + !fusion          # OPEN
 Trial ? !changed         # OPEN
 ```
 
-**Find the missing premise.** The [rule for `united`](../../casaubon/corpus.py#L74-L75)
-reads “one nature” weakly as union without fusion or division. Both
-readers have `union` and `!fusion`. Only C has `!divided`. Adding two
-natures to V leaves the gap intact. Adding just the denial of division
-closes it while leaving the count open. Neither `!changed` nor
-`!separated` is required by this rule. Each `pop` restores V’s original
-grants. Trial withholds the broad denial of change. Its `!changed`
-is now `OPEN` where V’s was `SUPPORTED`.
+These paired questions continue the same session.
 
-**Hold the document fixed.** C’s numerical question is
-`count(natures,one)`. The [exact count rule](../../casaubon/corpus.py#L94-L101)
-excludes one on the same axis as two. Counting one subject poses no
-conflict. C’s fusion question is also opposed, this time by a direct
-denial. The three readings change the question while keeping every
-grant fixed.
+| Move | Expected answer |
+| --- | --- |
+| `V ? changed` | `OPPOSED` |
+| `V ? !changed` | `SUPPORTED` |
+| `C ? changed` | `OPPOSED` |
+| `C ? !changed` | `SUPPORTED` |
+| `Trial ? changed` | `OPEN` |
+| `Trial ? !changed` | `OPEN` |
 
-**Check the boundary.** Run `python3.12 -B dialogue.py --common Vincent14 451`.
-The separate closures intersect in just `!changed`, `!fusion` and `union`.
-Pooling with `V&C ? united` would let C supply the missing premise.
-An `OPEN` answer means neither sign follows in the selected fragment
-under these rules. It cannot tell us whether Vincent accepted division.
+The command `python3.12 -B dialogue.py --common Vincent14 451`
+intersects the separate closures, yielding just `!changed`, `!fusion`
+and `union`. A pooled query `V&C ? united` returns `SUPPORTED` because
+C supplies the missing premise.
 
 ## Return to the canonical exchange
 
-Run `python3.12 -B -m casaubon run 05` for the [original transcript](../../sources/05-chalcedon/dialogue.txt).
-To isolate division, keep only lines 2 and 7 in a fresh session.
+The [original transcript](../../sources/05-chalcedon/dialogue.txt)
+runs with `python3.12 -B -m casaubon run 05`. Its line 6 asks
+`A ? changed`. In [answer 39](../../agda/Sessions.agda#L561-L569),
+`proof-11` derives the denial from `451`. A separate proof, `absent-10`,
+maps any derivation of the affirmation to the empty type. This is
+constructive negation of derivability.
+
+Lines 2 and 7 isolate division in a fresh session.
 
 ```text
 use 451
 A ? divided
 ```
 
-Here `451` is shared. Expect `OPPOSED` for the affirmation, matching
-C’s `SUPPORTED` for the denial. In [answer 40](../../agda/Sessions.agda#L571-L579)
-`proof-13` derives the signed denial and `absent-12` separately takes
-any derivation of the affirmation to the empty type. The latter is
-constructive negation of derivability. [Agda checks emitted contexts](../../agda/README.md#what-the-check-establishes).
-The expanded dialogue above runs in Python. Its historical readings
-remain editorial judgments.
+Here `451` is shared. The affirmation is `OPPOSED`, matching C’s
+`SUPPORTED` for the denial. [Answer 40](../../agda/Sessions.agda#L571-L579)
+pairs `absent-12` with `proof-13` in the same way.
+[Agda checks emitted contexts](../../agda/README.md#what-the-check-establishes).
+The expanded dialogue runs in Python. Its historical readings remain
+editorial judgments.
