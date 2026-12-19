@@ -1,60 +1,97 @@
 # Nicaea II · Where does the honour go?
 
-Suppose veneration of a Christ icon is permitted. What reaches the Word?
-Try changing just one argument in `permitted(veneration,icon)`. Replacing
-`icon` with `word` makes the question ill-typed. To ask where the honour
-goes, we need a different predicate that keeps **both** the image and its
-prototype in view.
+What is the object of honour when someone venerates an image of Christ?
+In the local reading of Nicaea II, the icon is the object of the permitted
+act. The honour reaches the Word, whom the icon depicts. The image still
+has a place in the conclusion, for it identifies the person honoured.
 
-## Read the two passages separately
+<a id="read-the-two-passages-separately"></a>
+
+## Two grounds for opposition
 
 For **Nicaea II, document `787`**, the [local account](../../sources/08-images/README.md#L5-L15)
-points to the [Definition and the first of the Anathemas concerning holy images](https://www.papalencyclicals.net/councils/ecum07.htm).
-The external text was not consulted. The [catalog](../../sources/catalog.json) supplies no Greek or
-Latin transcription or accompanying gloss for this document. You can check
-with `python3.12 -B -m casaubon catalog --case 08`. The terms below are
-the editor’s vocabulary.
+identifies the [Definition and the first of the Anathemas concerning holy images](https://www.papalencyclicals.net/councils/ecum07.htm).
+The external edition was not consulted. The [catalog](../../sources/catalog.json)
+has no Greek or Latin transcription or accompanying gloss for this key.
+The distinctions below come from the local summary and its editorial mapping.
 
 | Local locator | Reading | Direct signed grants |
 | --- | --- | --- |
-| [Images, anathema 1](../../sources/08-images/case.json#L13-L15) | The local summary concerns Christ’s depictability in his humanity. The mapping records the positive claim. | `depictable(word,human)` |
-| [Definition, honour of a Christ icon](../../sources/08-images/case.json#L8-L12) | Read from the list of figures through the discussion of honour. The summary reserves adoration for the divine nature. The editor chooses one representative image of Christ. | `represents(icon,word)`, `permitted(veneration,icon)`, `!permitted(latria,icon)` |
+| [Images, anathema 1](../../sources/08-images/case.json#L13-L15) | Christ can be depicted in his humanity. | `depictable(word,human)` |
+| [Definition, honour of a Christ icon](../../sources/08-images/case.json#L8-L12) | The summary follows the list of figures through the discussion of honour and reserves adoration for the divine nature. The editor selects one representative image of Christ. | `represents(icon,word)`, `permitted(veneration,icon)`, `!permitted(latria,icon)` |
 
-Run `python3.12 -B -m casaubon source 787` from the repository root.
-Look below the four grants for the one additional consequence.
-The [rule `honour`](../../casaubon/corpus.py#L90-L92) combines
-`represents(icon,word)` with `permitted(veneration,icon)` to derive
-`honourreaches(icon,word)`. Neither depictability nor the denial of
-adoration is a premise of this inference.
+Twice the dialogue answers **OPPOSED**. Where does the denial occur?
+In `!depictable(word,human)` it belongs to the question. The anathema
+mapping supplies an affirmation about a person, the Word, in a specified
+respect, his humanity. In `permitted(latria,icon)` the questioner asks
+for an affirmation. Here the Definition mapping supplies the denial,
+and the proposed act concerns the image. Christ’s depictability alone
+settles neither which act the image may receive nor where the honour goes.
 
-## Follow the argument places
+<a id="follow-the-argument-places"></a>
 
-The [signature](../../casaubon/corpus.py#L12-L50) distinguishes three roles.
+## The icon changes places
 
-* `icon` has sort `Image`. It occupies the second place in `permitted(Cult,Image)`.
-* `veneration` and `latria` have sort `Cult`. They name kinds of act.
-  Permission alone supplies no evidence that anyone performed an act.
-* `word` has sort `Person` and plays the role of prototype. Both
-  `represents(Image,Person)` and `honourreaches(Image,Person)` keep the
-  image first and the person second. The conclusion gives the direction
-  of the honour.
+In `permitted(veneration,icon)` the second argument names the image.
+Changing only the first argument from veneration to adoration reverses
+the verdict. Both acts belong to the sort `Cult`. Changing the second
+argument to `word` has a different effect. The [signature](../../casaubon/corpus.py#L12-L50)
+requires an `Image` there, so `permitted(veneration,word)` fails before
+either sign can be considered.
 
-An identity reading would let the image stand in for the person depicted.
-But `sameperson(Person,Person)` needs two people, and
-`suffered(Person,Nature)` needs a person as its subject. Even with
-`human` correctly placed as a `Nature`, the icon cannot fill that slot.
-In the other direction, moving permission itself to the Word puts a
-`Person` where `permitted` requires an `Image`. All three attempts fail
-before the checker can ask for evidence on either side.
+The [rule `honour`](../../casaubon/corpus.py#L90-L92) takes that same
+icon in **first** place in `represents(icon,word)`. The second place
+now names a `Person`, the prototype. With permission to venerate this
+very image, the rule preserves both places in `honourreaches(icon,word)`.
+Neither depictability nor the exclusion of *latria* enters the inference.
+Permission supplies no evidence that anyone performed the act.
 
-## Replay and test a broader reading
+Could representation license a change of subject? In the
+[Ephesus study](04-ephesus.md), the reading of Cyril’s second letter
+(`431`) joins `sameperson(child,word)` to `suffered(child,human)`.
+The rule `passion` yields `suffered(word,human)`. Two names pick out
+one sufferer and the human respect stays fixed. The corresponding
+attempt here fails twice. Neither `sameperson(icon,word)` nor
+`suffered(icon,human)` admits an image as its first argument, even
+with `human` correctly placed as a `Nature` in the latter. The model
+can trace honour to the sufferer without making the icon a sufferer.
 
-Run `python3.12 -B -m casaubon run 08` for the [original exchange](../../sources/08-images/dialogue.txt).
-For the exercise, start `python3.12 -B dialogue.py` at the repository root
-with no documents, commitments or private readings. Paste these lines.
-The first eight moves reproduce lines 2–9. The rest are hypothetical.
-Comments give the expected replies. Each `APPLIES` ends with
-`SUPPORTED  honourreaches(icon,word)`.
+<a id="replay-and-test-a-broader-reading"></a>
+
+## Would the honour reach any prototype?
+
+The local account speaks of the depicted person. A broader reading
+would take the Word as an example and allow **any** represented person
+to fill both occurrences of the prototype in the rule. The original
+**OPEN** answer about the Father hardly tests this reading. Nothing
+yet says that the icon depicts the Father.
+
+In a **counterfactual** [supposition](../dialogues/README.md#commands),
+A adds `represents(icon,father)` while retaining permission to venerate
+the icon. The broader rule would now support `honourreaches(icon,father)`.
+The actual answer remains **OPEN**. Neither sign follows in this fragment.
+The rule names the Word in both premise and conclusion. This counterexample
+limits what the implemented rule can establish. It leaves the historical
+reach of the Definition undecided.
+
+## Reproduction
+
+From the repository root, these commands show the empty catalog result,
+the four grants and one inference, and the five judgments of the
+[original exchange](../../sources/08-images/dialogue.txt). The last
+command checks the separate Ephesus inference.
+
+```sh
+python3.12 -B -m casaubon catalog --case 08
+python3.12 -B -m casaubon source 787
+python3.12 -B -m casaubon run 08
+python3.12 -B -m casaubon source 431 'suffered(word,human)'
+```
+
+A fresh `python3.12 -B dialogue.py` session starts without documents,
+commitments or private readings. The first eight moves reproduce lines
+2–9. The rest are hypothetical. Comments give expected replies. Each
+`APPLIES` ends with `SUPPORTED  honourreaches(icon,word)`.
 
 ```text
 use 787
@@ -74,19 +111,9 @@ A by honour                      # APPLIES
 pop
 ```
 
-The first question denies what the anathema mapping affirms. The third
-asks for a permission the Definition mapping expressly denies. Both
-receive **OPPOSED**, for opposite reasons.
-
-Why ask about the Father twice? A broader reading might direct honour to
-**any** person the icon represents. The first **OPEN** could be explained
-by the absence of `represents(icon,father)`. Inside the
-[supposition](../dialogues/README.md#commands), A adds exactly that premise
-alongside the original grants. The broader rule would now give support.
-The second **OPEN** shows that neither sign follows even here. The actual
-rule names the Word throughout. This tests the limits of the fragment
-without attributing the added premise or rejecting the broader historical
-reading on the council’s behalf. `pop` removes A’s trial commitment.
+For a reduced comparison, only `use 787`, the first Father question
+and the block from `push` through `pop` are needed. The `+` move reports
+the premise’s status before adding it. `pop` removes the trial commitment.
 
 ## What the certificate covers
 
