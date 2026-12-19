@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,6 +148,44 @@ def discover(directory=SOURCES):
 
 
 CASES, DOCS = discover()
+
+
+@dataclass(frozen=True, slots=True)
+class DocumentReference:
+    """One selector occurrence in a transcript. Shared selections have no speaker."""
+    case: str
+    line: int
+    speaker: str | None
+    selector: str
+
+
+def document_references(
+    cases: Iterable[Case] | None = None,
+) -> Mapping[str, tuple[DocumentReference, ...]]:
+    """Index explicit selections against DOCS in case, line and token order."""
+    # Discovery must finish before the dialogue engine imports the registry.
+    from .dialogue import documents, run
+
+    refs: dict[str, list[DocumentReference]] = {key: [] for key in DOCS}
+    for case in CASES.values() if cases is None else cases:
+        lines = case.path.read_text(encoding="utf-8").splitlines()
+        run(lines, f"{case.name}/dialogue.txt", quiet=True)
+        # Replay validates whole moves. Its session state loses repeated
+        # selections and the spelling of aliases, so revisit the same lines.
+        for number, line in enumerate(lines, 1):
+            command = line.partition("#")[0].strip()
+            words = command.split()
+            if command.startswith("use "):
+                speaker, selectors = None, words[1:]
+            elif words[1:2] == ["uses"]:
+                speaker, selectors = words[0], words[2:]
+            else:
+                continue
+            for selector in selectors:
+                ref = DocumentReference(case.name, number, speaker, selector)
+                for key in documents(selector):
+                    refs[key].append(ref)
+    return MappingProxyType({key: tuple(rows) for key, rows in refs.items()})
 
 
 def get_case(key):

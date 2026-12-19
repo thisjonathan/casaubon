@@ -64,3 +64,49 @@ python3 -m casaubon check
 
 The comparison does not type-check proofs. See the
 [Agda guide](../../agda/README.md#what-the-check-establishes) for that step.
+
+## Find where a document is selected
+
+From the repository root, compare the defining case with each explicit
+selection in the [dialogue language](../dialogues/README.md).
+
+```python
+from casaubon.registry import DOCS, document_references, get_case
+
+refs = document_references()
+print(DOCS["681"].case)
+for ref in refs["681"]:
+    print(ref.case, ref.line, ref.speaker or "shared", ref.selector)
+assert refs["Cyril12"] == ()
+assert document_references([get_case("11")])["681"] == refs["681"][1:]
+```
+
+```text
+07-wills
+07-wills 2 shared 681
+11-counterpositions 9 Third 681
+```
+
+[Case 07](../../sources/07-wills/dialogue.txt#L2) selects 681 for everyone.
+[Case 11](../../sources/11-counterpositions/dialogue.txt#L9) reuses it for
+the speaker Third in a hypothetical exercise. The definition stays in
+[case 07](../../sources/07-wills/case.json). A selection alone tells you
+neither which grants a proof used nor what a historical speaker believed.
+
+Each call returns a read-only snapshot keyed by every loaded document code.
+The tuples contain frozen records in case order (by default, discovery
+order), then one-based line and token order. Blank lines and comments count
+toward line numbers. A shared `use` has `speaker=None`. A personal `uses`
+keeps the speaker's spelling. A hypothetical `use seven 681` adds a record
+with `selector="seven"` under each of 325, 381, 431, 451, 553, 681 and 787,
+then a second record under 681 with `selector="681"`. Repetition preserves
+the written history even though the session deduplicates grants. Clearing
+with `none`, replacing a list or leaving a supposition keeps earlier records.
+Restoration and pooled questions add no selections.
+
+Pass an iterable of `Case` objects to restrict the scan or try draft
+transcripts against the loaded `DOCS`. This does not install draft document
+definitions. Each selected file is replayed from an empty session. A rejected
+command raises `ValueError` with the transcript and line, even if only one
+code in a list is invalid. An unclosed supposition also fails the lookup.
+Reuse the snapshot for multiple keys to avoid replaying the files again.
