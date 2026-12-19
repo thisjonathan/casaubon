@@ -128,6 +128,33 @@ at zero. It leaves `checked`, `truncated`, solutions and cost ranking
 unchanged. Reachability alone gives no minimum or price. Failure supplies
 neither a signed denial nor an Agda proof of non-derivability.
 
+## Is a missing premise opposed?
+
+```sh
+python3.12 -B -m casaubon.completions '!healed(intellect)' \
+  --candidate 'requires(intellect)' --doc 681 --explain-leaves
+```
+
+Run again without `--doc 681`. Both runs start with the target **OPEN**
+and check one unsuccessful subset. The hypothetical maxim still needs
+`!mind(word)` to apply [the healing rule](../../sources/12-gregory/README.md).
+Without documents this leaf is **OPEN** in the selected fragment. With
+[681](../../sources/07-wills/case.json) it is **OPPOSED**. The proof shows
+the direct grant `mind(word)` from “Exposition, following the five synods”.
+
+Opposing evidence neither prevents a hypothetical contradictory grant
+nor establishes constructive impossibility. Add `--candidate '!mind(word)'`
+to the command with 681. Granting both candidates derives `!healed(intellect)`
+and leaves a clash on `mind(word)`. The denial is a trial assumption.
+
+`--explain-leaves` includes `--explain-blocks`. In Python, pass
+`explain_leaves=True` to `analyze`. Each Python or JSON block gains a
+`leaf_evidence` mapping keyed by the missing signed formulas. Each entry
+has `status` (`open` or `opposed`) and `opposite_proof` (one derivation as
+lines, empty for `open`). Reachable signs have an empty mapping. Evidence
+uses that sign’s full hypothetical pool, even at zero budget, without
+additional closures or subset checks beyond the block explanation.
+
 ## Which explanation costs least?
 
 For a hypothetical trial, price the Word's human birth at 5 and leave the

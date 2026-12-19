@@ -5,6 +5,7 @@ from io import StringIO
 from itertools import combinations
 import json
 import unittest
+from unittest.mock import patch
 
 from casaubon import completions
 from casaubon.dialogue import close, flip
@@ -17,6 +18,59 @@ IDENTITY = "sameperson(child,word)"
 
 
 class CompletionBlockTests(unittest.TestCase):
+    def test_leaf_evidence_with_and_without_681(self):
+        self.assertIn("explain_leaves", signature(completions.analyze).parameters)
+        target, candidate = "!healed(intellect)", "requires(intellect)"
+        citation = "mind(word)  ←  681 · Exposition, following the five synods"
+        for docs, verdict, proof in [([], "open", []), (["681"], "opposed", [citation])]:
+            old = completions.analyze(target, [candidate], docs=docs, explain_blocks=True)
+            self.assertEqual(old["checked"], 1)
+            self.assertEqual(old["solutions"], [])
+            with patch.object(completions, "close", wraps=close) as closure:
+                report = completions.analyze(target, [candidate], docs=docs, explain_leaves=True)
+            self.assertEqual(closure.call_count, 3)  # baseline, subset, full target pool
+            blocks = report["blocks"]
+            self.assertEqual(blocks[target].pop("leaf_evidence"), {
+                "!mind(word)": {"status": verdict, "opposite_proof": proof},
+            })
+            self.assertEqual(blocks[flip(target)].pop("leaf_evidence"), {
+                flip(target): {"status": "open", "opposite_proof": []},
+            })
+            self.assertEqual(report, old)
+        args = [target, "--candidate", candidate, "--doc", "681", "--explain-leaves"]
+        with redirect_stdout(StringIO()) as output:
+            completions.main(args)
+        self.assertIn("!mind(word): OPPOSED", output.getvalue())
+        self.assertIn(citation, output.getvalue())
+        with redirect_stdout(StringIO()) as output:
+            completions.main([*args, "--json"])
+        self.assertEqual(json.loads(output.getvalue()),
+                         completions.analyze(target, [candidate], docs=["681"], explain_leaves=True))
+
+    def test_leaf_evidence_for_reverse_sign_and_separate_pools(self):
+        self.assertIn("explain_leaves", signature(completions.analyze).parameters)
+        one = "count(naturalwills,one)"
+        two = "count(naturalwills,two)"
+        report = completions.analyze(one, [], local=[one], explain_leaves=True,
+                                     explain_blocks=True)
+        self.assertEqual(report["blocks"][one]["leaf_evidence"], {})
+        evidence = report["blocks"][flip(one)]["leaf_evidence"][two]
+        self.assertEqual(evidence["status"], "opposed")
+        known = close((), {one: "initial local grant"})
+        self.assertEqual(evidence["opposite_proof"], list(known[flip(two)].lines()))
+
+        target = "!healed(intellect)"
+        pool = ["requires(intellect)", "!mind(word)"]
+        report = completions.analyze(target, pool, docs=["681"], explain_leaves=True,
+                                     max_checks=0, costs={})
+        self.assertTrue(report["truncated"])
+        self.assertEqual(report["checked"], 0)
+        self.assertTrue(report["blocks"][target]["reachable"])
+        # The denial follows only in its own pool, so it cannot oppose the other leaf.
+        self.assertEqual(report["blocks"][flip(target)]["leaf_evidence"], {
+            flip(target): {"status": "open", "opposite_proof": []},
+        })
+
     def explain(self, target, candidates, **options):
         self.assertIn("explain_blocks", signature(completions.analyze).parameters)
         plain = completions.analyze(target, candidates, **options)

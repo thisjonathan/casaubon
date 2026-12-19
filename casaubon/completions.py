@@ -53,7 +53,7 @@ def _prices(candidates, costs):
     return {p: prices.get(p, 1) for p in candidates}
 
 
-def _blocks(goal, pool, docs, initial, known):
+def _blocks(goal, pool, docs, initial, known, explain_leaves):
     """Trace only premises still missing after granting every eligible candidate."""
     trial = known
     if pool:
@@ -68,12 +68,22 @@ def _blocks(goal, pool, docs, initial, known):
                 leaves.discard(rule.conclusion)
                 rules.append({"rule": key, "conclusion": rule.conclusion,
                               "missing": [p for p in rule.premises if p not in trial]})
-    return {"eligible": pool, "reachable": goal in trial,
-            "leaves": sorted(leaves), "rules": rules}
+    detail = {"eligible": pool, "reachable": goal in trial,
+              "leaves": sorted(leaves), "rules": rules}
+    if explain_leaves:
+        evidence = {}
+        for leaf in detail["leaves"]:
+            opposite = trial.get(flip(leaf))
+            evidence[leaf] = {
+                "status": status(trial, leaf),
+                "opposite_proof": list(opposite.lines()) if opposite else [],
+            }
+        detail["leaf_evidence"] = evidence
+    return detail
 
 
 def analyze(target, candidates, *, docs=(), local=(), max_checks=DEFAULT_CHECKS, costs=None,
-            explain_blocks=False):
+            explain_blocks=False, explain_leaves=False):
     """Search minimal completions, optionally checking full-pool reachability per sign."""
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
@@ -100,12 +110,12 @@ def analyze(target, candidates, *, docs=(), local=(), max_checks=DEFAULT_CHECKS,
         solutions.append(dict(baseline, add=[], without={}))
     else:
         _search(report, initial)
-    if explain_blocks:
+    if explain_blocks or explain_leaves:
         opposite = flip(target)
         other_pool = sorted(_premises(opposite, known).intersection(candidates))
         report["blocks"] = {
-            target: _blocks(target, pool, docs, initial, known),
-            opposite: _blocks(opposite, other_pool, docs, initial, known),
+            target: _blocks(target, pool, docs, initial, known, explain_leaves),
+            opposite: _blocks(opposite, other_pool, docs, initial, known, explain_leaves),
         }
     if costs is not None:
         report["costs"] = costs
@@ -187,6 +197,10 @@ def _display(report):
             print("  Reachable.")
             continue
         print("  Unreachable leaves:", ", ".join(detail["leaves"]))
+        for leaf, evidence in detail.get("leaf_evidence", {}).items():
+            print(f"    {leaf}: {evidence['status'].upper()}")
+            for line in evidence["opposite_proof"]:
+                print("      " + line)
         for rule in detail["rules"]:
             print(f"  {rule['conclusion']} via {rule['rule']} needs {', '.join(rule['missing'])}")
 
@@ -217,12 +231,15 @@ def main(argv=None):
     parser.add_argument("--explain-blocks", action="store_true",
                         help="show unreachable leaves and blocked rules for each sign "
                              "(up to two extra closures outside the subset limit)")
+    parser.add_argument("--explain-leaves", action="store_true",
+                        help="include --explain-blocks and show OPEN or OPPOSED with "
+                             "any opposite proof for each missing leaf")
     parser.add_argument("--json", action="store_true", help="print the full report as JSON")
     args = parser.parse_args(argv)
     try:
         report = analyze(args.target, args.candidate, docs=args.doc, local=args.local,
                          max_checks=args.max_checks, costs=_parse_costs(args.cost) if args.cost else None,
-                         explain_blocks=args.explain_blocks)
+                         explain_blocks=args.explain_blocks, explain_leaves=args.explain_leaves)
     except ValueError as error:
         parser.error(str(error))
     if args.cost and report["solutions"]:
