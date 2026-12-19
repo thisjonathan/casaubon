@@ -58,7 +58,7 @@ def _pair(left, right):
 
 
 def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False,
-            max_pairs=None):
+            max_pairs=None, full_without=False):
     """One check per subset, including the empty set. Assumptions are (name, literal) pairs.
 
     With explain_pooling, each conflict lists signed roots in requires_pooling
@@ -68,6 +68,11 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
 
     A positive max_pairs adds up to that many pairs of inclusion-minimal
     grounds per conflict, with one proof per ground and their shared links.
+
+    With full_without=True, full_without maps each member to the verdict
+    after removing it from the entire pool. Each row's without still removes
+    members from that conflict alone. The map is None until all 2**n subsets
+    of n distinct members have been checked. It costs no additional checks.
     """
     if max_pairs is not None and (type(max_pairs) is not int or max_pairs < 1):
         raise ValueError("Give a positive integer for --max-pairs.")
@@ -80,6 +85,8 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
     conflicts = []
     report = dict(query=query, documents=books, assumptions=trials, max_checks=max_checks,
                   checked=0, truncated=False, full_status=None, conflicts=conflicts)
+    if full_without:
+        report["full_without"] = None
 
     # Monotonicity makes one-element deletions sufficient for each sign too.
     if max_pairs is not None:
@@ -106,6 +113,8 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
             members = frozenset(subset)
             verdict = status(graph, query)
             current[members] = verdict
+            if full_without and size == len(domain):
+                report["full_without"] = {m: previous[members - {m}] for m in domain}
             if explain_pooling and size == 1:
                 singletons[subset[0]] = {p for p in roots if p in graph}
             if max_pairs is not None:
@@ -254,6 +263,12 @@ def _display(report):
             print("  PAIRS TRUNCATED. Increase --max-pairs for more grounds.")
         for member, verdict in row["without"].items():
             print(f"  Without {member}: {verdict.upper()}")
+    if "full_without" in report:
+        if report["full_without"] is None:
+            print("Full-pool deletions unavailable (incomplete search).")
+        else:
+            for member, verdict in report["full_without"].items():
+                print(f"Full pool without {member}: {verdict.upper()}")
 
 
 def _assumption(text):
@@ -270,7 +285,12 @@ def main(argv=None):
         epilog=r"""Example (only the positive title requires pooling):
   python3.12 -B -m casaubon.conflicts 'theotokos(mary)' \
     --assume 'Birth=born(word,mary,human)' --assume 'God=god(word)' \
-    --assume 'Deny=!theotokos(mary)' --max-checks 8 --explain-pooling""")
+    --assume 'Deny=!theotokos(mary)' --max-checks 8 --explain-pooling
+
+Full-pool deletions require all 2^n subsets (three members, eight checks):
+  python3.12 -B -m casaubon.conflicts 'count(naturalwills,two)' \
+    --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' \
+    --max-checks 8 --full-without""")
     parser.add_argument("query", nargs="?", help="signed typed formula (omit for --repairs)")
     parser.add_argument("--repairs", action="store_true",
                         help="drop documents to clear all clashes, keeping assumptions fixed")
@@ -281,6 +301,9 @@ def main(argv=None):
                              "conflict derives alone, reusing checks within the subset limit")
     parser.add_argument("--max-pairs", type=int, metavar="N",
                         help="show up to N minimal ground pairs and shared links per conflict")
+    parser.add_argument("--full-without", action="store_true",
+                        help="show the query verdict after dropping each member separately "
+                             "from the full pool, reusing checks from a complete search")
     parser.add_argument("--protect", action="append", default=[], metavar="KEY",
                         help="keep a selected document in every repair (repeatable)")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
@@ -292,6 +315,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.repairs:
+            if args.full_without:
+                parser.error("--full-without requires a query without --repairs.")
             if args.max_pairs is not None:
                 parser.error("--max-pairs requires a query without --repairs.")
             if args.explain_pooling:
@@ -307,7 +332,7 @@ def main(argv=None):
                 parser.error("Give a query or use --repairs. --protect requires --repairs.")
             report = analyze(args.query, docs=args.doc, assumptions=args.assume,
                              max_checks=args.max_checks, explain_pooling=args.explain_pooling,
-                             max_pairs=args.max_pairs)
+                             max_pairs=args.max_pairs, full_without=args.full_without)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
