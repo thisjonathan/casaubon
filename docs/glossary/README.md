@@ -24,8 +24,10 @@ page = render()
 1. Find **crucifixus dicitur** in the [catalog](../../sources/catalog.json)
    transcription `leo-cross` (Leo28, Letter 28, V, opening paragraph).
    Read the local gloss and editorial reading separately. Follow the grant
-   `crucified(word,human)` to [case 04](../../sources/04-ephesus/case.json).
-   Follow the premise link named **cross** to its conclusion, then follow
+   `crucified(word,human)` to Leo28’s direct example in [case 04](../../sources/04-ephesus/case.json).
+   Press Tab and Enter on **Predicate crucified**. At the predicate heading,
+   Tab past **1 · Person** and **2 · Nature** to **cross** and press Enter.
+   This rule uses that particular grant as a premise. Follow its conclusion
    `suffered(word,human)` to the predicate. The first argument is a Person,
    the second a Nature. Select either sort to see its terms and other uses.
 2. Compare Leo28’s derived example with Cyril12’s direct grant at Twelve

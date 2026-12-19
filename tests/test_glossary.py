@@ -45,6 +45,15 @@ class GlossaryTests(unittest.TestCase):
         self.assertIn("12-gregory/dialogue.txt line 17", page)
         self.assertIn("!fusion", literals)
 
+    def test_leo_grant_to_predicate_and_rule(self):
+        page = self.render()
+        grant = '<strong>Direct</strong> · Leo28 · <code class="claim">crucified(word,human)</code>'
+        self.assertIn(grant, page)
+        links = re.findall(r'<a href="#([^"]+)"', page.split(grant)[1].split("</li>")[0])
+        self.assertEqual(links, ["pred-crucified", "text-leo-cross"])
+        predicate = page.split('id="pred-crucified"')[1].split("<ul>")[0]
+        self.assertIn('<a href="#rule-cross">cross</a>', predicate)
+
     def test_direct_and_derived_by_document(self):
         page = self.render()
         rows = re.findall(r'<li id="(fact-\d+)" tabindex="-1"><strong>(\w+)</strong> · (\w+) · '
@@ -55,6 +64,8 @@ class GlossaryTests(unittest.TestCase):
         passages = catalog.load()
         for anchor, kind, key, p, body in rows:
             doc = DOCS[key]
+            self.assertEqual(re.findall(r'<a href="#pred-([^"]+)"', body),
+                             [parse_claim(p).atom.head], (key, p))
             self.assertIn(doc.case, body)
             self.assertCountEqual(re.findall(r'href="#text-([^"]+)"', body),
                                   [x.id for x in passages if x.document == key and p in x.grants])
