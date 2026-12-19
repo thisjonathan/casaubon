@@ -154,3 +154,56 @@ maps case-sensitive reading axes to senses as in `A read will natural`.
 Omit an axis to leave it unresolved. Invalid axes or senses on either side
 raise `ValueError` even when unused, as do unknown document keys and invalid
 questions. An ill-typed question stops the comparison.
+
+## How many documents separate the readings?
+
+Use `reading_cost` to find the smallest set of columns that keeps every
+distinction visible in the full table. Each document costs one. The search
+compares verdicts alone, so different formulas or proofs can still tie.
+
+```python
+from casaubon.readings import reading_cost, reading_table
+
+result = reading_cost("one nature", ["553", "681"])
+for row in result["rows"]:
+    print(row["sense"], row["claim"], row["vector"])
+print(result["minimum"])                                  # ['553', '681']
+print(reading_cost("one nature", "553")["indistinguishable"])  # [['fusion', 'number']]
+print(reading_cost("one nature", ["553", "681", "2014"])["minimum"])  # ['2014']
+print(reading_cost("one nature", ["553", "681"], max_checks=2)["truncated"])  # True
+print(reading_table(result["phrase"], result["minimum"])["rows"][0]["cells"])
+```
+
+| Sense | 553 | 681 |
+| --- | --- | --- |
+| union | supported | open |
+| fusion | opposed | open |
+| number | opposed | opposed |
+
+[553, anathemas 4–5 and 7–8](../../sources/06-one-nature/case.json)
+supports the weak union reading but leaves fusion and number tied.
+[681, Exposition following the five synods](../../sources/07-wills/case.json)
+grants two natures. That excludes one, while neither sign follows for
+`fusion` or `united` in this fragment. Together the columns separate all
+three rows. If Cairo is available, its §§4–5 supply the premises for
+`united` and deny fusion, while the numerical reading stays open.
+Each column uses its own grants. The search neither pools them nor chooses
+a preferred sense.
+
+Omit `documents` for all keys in registry order. Otherwise use the same
+signed phrase and nonempty key input as `reading_table`. The JSON-ready
+result gives the normalized `phrase`, axis `key` and each typed row's
+`vector` in `documents` order. Groups in `indistinguishable` have identical
+full vectors. No subset can separate their members. In that case `minimum`
+separates the groups, and is `[]` if all readings tie. For a nonempty
+minimum, use `reading_table` as above to inspect the proofs.
+
+The search tries the empty set first, then larger subsets in input order
+within each size. It stops at the first success. With *n* distinct keys
+there are at most 2ⁿ subsets. `max_checks` defaults to 10,000 and must be
+a nonnegative integer. It limits only subset checks, after the full table
+is built. If the next check exceeds the budget, `truncated` is true and
+`minimum` is `None`. The full vectors and ties remain available.
+`checked` counts attempted subsets. The inclusive `lower_bound` and
+`upper_bound` give the current size and full document count on cutoff
+(1 and 2 in the limited example). Both equal the minimum size on success.

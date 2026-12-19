@@ -1,6 +1,7 @@
 """Compare every reading of a signed phrase in separate document fragments."""
 import argparse
 from collections.abc import Iterable, Mapping, Sequence
+from itertools import combinations
 import json
 import sys
 
@@ -68,6 +69,46 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         "status": "ambiguous" if reading is None else "resolved",
         "reading": reading, "rows": rows,
     }
+
+
+def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
+                 max_checks: int = 10_000) -> dict:
+    """Find the first smallest subset preserving every available verdict distinction.
+
+    reading_cost("one nature", ["553", "681"]) needs both documents.
+    Omit documents for the full registry. The budget counts subsets, including
+    the empty set. On truncation the full vectors and their ties remain exact.
+    """
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+    table = reading_table(phrase, dialogue.DOCS if documents is None else documents)
+    keys = table["documents"]
+    rows = []
+    groups = {}
+    for row in table["rows"]:
+        vector = [cell["verdict"] for cell in row["cells"]]
+        rows.append({"sense": row["sense"], "claim": row["claim"], "vector": vector})
+        groups.setdefault(tuple(vector), []).append(row["sense"])
+
+    report = {
+        "phrase": table["phrase"], "key": table["key"], "documents": keys, "rows": rows,
+        "indistinguishable": [group for group in groups.values() if len(group) > 1],
+        "max_checks": max_checks, "checked": 0, "truncated": False, "minimum": None,
+        "lower_bound": 0, "upper_bound": len(keys),
+    }
+    for size in range(len(keys) + 1):
+        report["lower_bound"] = size
+        for indices in combinations(range(len(keys)), size):
+            if report["checked"] == max_checks:
+                report["truncated"] = True
+                return report
+            report["checked"] += 1
+            # Projection can merge full vectors but can never split a tie.
+            if len({tuple(v[i] for i in indices) for v in groups}) == len(groups):
+                report["minimum"] = [keys[i] for i in indices]
+                report["upper_bound"] = size
+                return report
+    raise AssertionError("The full set must preserve every distinction.")
 
 
 def _environment(side, choices):
