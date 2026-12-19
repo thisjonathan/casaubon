@@ -117,9 +117,11 @@ def main():
                     print(f"\n{case.name} · {case.question}")
                 samples.extend(dialogue.replay(case.path, quiet=quiet).samples)
             if args.emit:
-                # Detect an unprintable replay before creating the certificate.
-                if pending is not None and not quiet and output.encoding:
-                    pending.getvalue().encode(output.encoding, output.errors or "strict")
+                # Even quiet runs print the destination in the emission notice.
+                if pending is not None and output.encoding:
+                    errors = output.errors or "strict"
+                    pending.getvalue().encode(output.encoding, errors)
+                    str(args.emit).encode(output.encoding, errors)
                 dialogue.emit(samples, args.emit)
         if pending is not None:
             output.write(pending.getvalue())

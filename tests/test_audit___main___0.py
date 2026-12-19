@@ -28,8 +28,8 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn(b"Traceback", result.stderr)
         self.assertEqual(result.stdout, b"")
 
-    def successful(self, *args):
-        result = self.invoke(*args)
+    def successful(self, *args, encoding="utf-8"):
+        result = self.invoke(*args, encoding=encoding)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stderr, b"")
         return result.stdout
@@ -65,6 +65,27 @@ class PublicationTests(unittest.TestCase):
             self.rejected(b"'ascii' codec can't encode", "run", "07", "--emit", path,
                           encoding="ascii")
             self.assertFalse(path.exists())
+
+    def test_unencodable_notice_leaves_destination_fresh(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "é" / "Quiet.agda"
+            path.parent.mkdir()
+            args = ("run", "07", "--quiet", "--emit", path)
+            self.rejected(b"'ascii' codec can't encode", *args, encoding="ascii")
+            self.assertFalse(path.exists())
+
+            expected = f"Wrote 10 query certificates to {path}.\n10 judgments in 1 case.\n"
+            self.assertEqual(self.successful(*args), expected.encode())
+            certificate = path.read_bytes()
+            self.assertIn(b"module Quiet where", certificate)
+            path.unlink()
+            self.assertEqual(self.successful(*args, encoding="ascii:replace"),
+                             expected.encode("ascii", "replace"))
+            self.assertEqual(path.read_bytes(), certificate)
+            path.unlink()
+            self.assertEqual(self.successful(*args, "--json", encoding="ascii"),
+                             self.successful("run", "07", "--json"))
+            self.assertEqual(path.read_bytes(), certificate)
 
     def test_replay_and_fresh_emission(self):
         with redirect_stdout(StringIO()) as transcript:
