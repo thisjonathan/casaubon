@@ -186,7 +186,7 @@ class Session:
         return report
 
     def turn(self, text):
-        """A failed elaboration adds no premise. A query never asserts its result."""
+        """Rejected commands advance only the line. Displayed answers can declare a speaker."""
         self.line += 1
         text = text.partition("#")[0].strip()
         if not text:
@@ -215,20 +215,21 @@ class Session:
             if body.lower().lstrip("!") in PHRASES:
                 raise ValueError("Use an explicit typed formula when pooling speakers.")
             return self.judge(people, typed(body))
-        voice = self.voices.setdefault(name, Speaker())
         if op == "uses":
-            voice.books = documents(body)
-            return [name + " uses supplementary documents = " + (", ".join(voice.books) or "none")]
+            books = documents(body)
+            self.voices.setdefault(name, Speaker()).books = books
+            return [name + " uses supplementary documents = " + (", ".join(books) or "none")]
         if op == "read":
             parts = body.split()
             if len(parts) != 2 or parts[1] not in READINGS.get(parts[0], {}):
                 raise ValueError("Unknown reading. See --language.")
             key, sense = parts
-            voice.lexicon[key] = sense
+            self.voices.setdefault(name, Speaker()).lexicon[key] = sense
             return [f"{name} reads {key} as {sense} from here on."]
         if op == "by":
             if body not in RULES:
                 raise ValueError(f"Unknown rule {body}. See --rules.")
+            self.voices.setdefault(name, Speaker())
             rule = RULES[body]
             docs, local = self.context(people)
             known = close(docs, local)
@@ -239,6 +240,8 @@ class Session:
                          tuple(known[p] for p in rule.premises))
             return ["APPLIES  " + body, *tree.lines(1),
                     *self.judge(people, rule.conclusion, detail=False)]
+        # An ambiguous or ill-typed utterance still names a participant.
+        voice = self.voices.setdefault(name, Speaker())
         try:
             p = elaborate(body, voice.lexicon)
         except Ambiguous as e:
