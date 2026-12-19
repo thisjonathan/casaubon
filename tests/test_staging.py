@@ -1,0 +1,135 @@
+"""Read-only catalog accession previews."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unicodedata
+import unittest
+
+from casaubon import catalog
+from casaubon.registry import ROOT, SOURCES
+
+
+class StagingTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue((ROOT / "casaubon/staging.py").is_file(), "missing accession checker")
+        from casaubon import staging
+        self.assertTrue(hasattr(staging, "preview"))
+        self.preview = staging.preview
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "draft.json"
+        self.source = SOURCES / "catalog.json"
+        self.original = self.source.read_bytes()
+        self.rows = {row["id"]: row for row in json.loads(self.original)}
+        self.leo = dict(self.rows["leo-cross"], id="trial-leo")
+
+    def run_cli(self, data, status):
+        self.path.write_bytes(data)
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "casaubon.staging", str(self.path)],
+            cwd=ROOT, capture_output=True)
+        self.assertEqual((result.returncode, result.stderr), (status, b""))
+        self.assertEqual(self.path.read_bytes(), data)
+        self.assertEqual(self.source.read_bytes(), self.original)
+        return json.loads(result.stdout)
+
+    def test_unlinked_and_direct(self):
+        rows = [dict(self.leo, id="trial-text", document=None, grants=[]), self.leo,
+                dict(self.rows["nicaea-son"], id="trial-greek")]
+        report = self.run_cli(json.dumps(rows).encode(), 0)
+        self.assertEqual(report, self.preview(self.path))
+        self.assertEqual(report["additions"], [row["id"] for row in rows])
+        self.assertEqual(report["current"], len(self.rows))
+        self.assertEqual(report["projected"], len(self.rows) + 3)
+        self.assertEqual(len(catalog.load(self.path)), 3)
+        self.assertTrue(all(not r["errors"] for r in report["records"]))
+
+    def test_independent_excerpt_errors(self):
+        greek = self.rows["nicaea-son"]
+        original = greek["excerpt"]
+        decomposed = unicodedata.normalize("NFD", original)
+        variants = [decomposed + "\n", decomposed, original + "\n", original]
+        rows = [dict(greek, id=f"trial-{i}", excerpt=s) for i, s in enumerate(variants)]
+        report = self.run_cli(json.dumps(rows, ensure_ascii=False).encode(), 1)
+        invalid = dict(field="excerpt", message="invalid excerpt")
+        nfc = dict(field="excerpt", message="expected NFC excerpt")
+        self.assertEqual([r["errors"] for r in report["records"]],
+                         [[invalid, nfc], [nfc], [invalid], []])
+        self.assertEqual(report["additions"], ["trial-3"])
+        self.assertEqual(report["projected"], len(self.rows) + 1)
+
+    def test_mixed_batch(self):
+        greek = self.rows["nicaea-son"]
+        bad = dict(greek, extra=True, excerpt=unicodedata.normalize("NFD", greek["excerpt"]),
+                   url="https://host:99999", language=[], gloss=" ", grants=[
+                       "created(word)", "mind(icon)", "!Created(word)", {}, "created(word)"])
+        del bad["locator"]
+        rows = [self.leo, bad, dict(self.leo, id="shared"),
+                dict(self.leo, id="shared", document=None, locator=" "),
+                dict(self.leo, id="inferred", grants=["suffered(word,human)"]),
+                None, dict(self.leo, id="wrong", document=[], grants=["mind(icon)"]),
+                dict(self.leo, id="last", document=None, grants=[])]
+        report = self.run_cli(json.dumps(rows).encode(), 1)
+        self.assertEqual(report["additions"], ["trial-leo", "last"])
+        self.assertEqual(report["projected"], len(self.rows) + 2)
+        self.assertEqual([r["record"] for r in report["records"]], list(range(1, 9)))
+        errors = [r["errors"] for r in report["records"]]
+        self.assertEqual([{e["field"] for e in group} for group in errors], [
+            set(), {"id", "extra", "excerpt", "url", "language", "gloss", "locator",
+                    "grants[0]", "grants[1]", "grants[2]", "grants[3]", "grants[4]"},
+            {"id"}, {"id", "grants", "locator"}, {"grants[0]"}, {"$"},
+            {"document", "grants[0]"}, set()])
+        for message in ("NFC", "Noncanonical", "repeated grant", "catalog", "missing"):
+            self.assertIn(message, str(errors[1]))
+        self.assertIn("not a direct grant of Leo28", str(errors[4]))
+
+    def test_spelling_does_not_hide_link_errors(self):
+        row = dict(self.leo, grants=["crucified(word,human)", "Crucified(word,human)",
+                                     "Suffered(word,human)"])
+        errors = self.run_cli(json.dumps([row]).encode(), 1)["records"][0]["errors"]
+        self.assertEqual([e["field"] for e in errors], ["grants[1]"] * 2 + ["grants[2]"] * 2)
+        self.assertIn("repeated grant", errors[1]["message"])
+        self.assertIn("not a direct grant of Leo28", errors[3]["message"])
+
+    def test_catalog_field_agreement(self):
+        for change in ({"id": "bad id"}, {"language": "en"}, {"edition": ""},
+                       {"work": None}, {"locator": "\t"}, {"reading": []},
+                       {"url": "http://user@host:99999"}, {"url": "https://bad host"},
+                       {"document": "unknown"}, {"grants": {}}, {"excerpt": 1},
+                       {"gloss": " "}, {"document": None, "grants": []}, {"grants": []}):
+            with self.subTest(change=change):
+                self.path.write_text(json.dumps([{**self.leo, **change}]), encoding="utf-8")
+                try:
+                    catalog.load(self.path)
+                except ValueError:
+                    accepted = False
+                else:
+                    accepted = True
+                self.assertEqual(bool(self.preview(self.path)["additions"]), accepted)
+
+    def test_duplicate_keys_survive_decoding(self):
+        data = ('[{"id":"leo-cross","locator":" ","extra":{"x":1,"x":2},'
+                + json.dumps(self.leo)[1:] + ',' + json.dumps(dict(self.leo, id="next")) + ']')
+        report = self.run_cli(data.encode(), 1)
+        self.assertEqual(report["additions"], ["next"])
+        self.assertIsNone(report["records"][0]["id"])
+        errors = report["records"][0]["errors"]
+        self.assertEqual([e["field"] for e in errors if "duplicate JSON key" in e["message"]],
+                         ["extra.x", "id", "locator"])
+        self.assertIn("catalog", str(errors))
+        self.assertIn("invalid locator", str(errors))
+
+    def test_existing_catalog_is_all_conflicts(self):
+        report = self.preview(self.source)
+        self.assertEqual(report["additions"], [])
+        self.assertEqual([r["id"] for r in report["records"]], list(self.rows))
+        for record in report["records"]:
+            self.assertEqual([e["field"] for e in record["errors"]], ["id"])
+        self.assertEqual(self.source.read_bytes(), self.original)
+
+    def test_bad_file(self):
+        for data in (b"[]", b"{}", b"[", b"\xff", b"[NaN]", b"[Infinity]", b"[-Infinity]"):
+            with self.subTest(data=data):
+                self.assertTrue(self.run_cli(data, 2)["error"])
