@@ -276,9 +276,11 @@
     "locator": "25.1, gloss on John 10:30",
     "excerpt": "qui tres unum sunt, non unus, quomodo dictum est, Ego et pater unum sumus, ad substantiae unitatem non ad numeri singularitatem",
     "gloss": "The three are one thing, not one person. As in ‘I and the Father are one’, this concerns unity of substance rather than numerical singularity.",
-    "reading": "The gloss supplies person for the masculine form. Compare the choice of counting axis in case 02 before equating the vocabularies.",
-    "document": null,
-    "grants": []
+    "reading": "We read unity of substance as one essence in case 02. The gloss supplies person for the masculine form. We leave the technical count of hypostases open.",
+    "document": "Tert25",
+    "grants": [
+      "count(essences,one)"
+    ]
   },
   {
     "id": "vincent-union",
@@ -289,8 +291,12 @@
     "locator": "XIV, analogy of soul and flesh",
     "excerpt": "Verbum Deus, absque ulla sui conversione, uniendo se homini, non confundendo, non imitando factus est homo, sed subsistendo",
     "gloss": "God the Word became human without any change of himself, uniting himself to humanity, without confusion or imitation, by subsisting.",
-    "reading": "Compare the exclusions in case 05. This clause alone supplies no numerical count of natures.",
-    "document": null,
-    "grants": []
+    "reading": "We read union, no change of the Word himself and no confusion as three separate grants in case 05. This clause leaves the count of natures and the question of division open.",
+    "document": "Vincent14",
+    "grants": [
+      "union",
+      "!changed",
+      "!fusion"
+    ]
   }
 ]

@@ -1186,6 +1186,7 @@ module Scope-21 where
   absent-18 : Derive Grants (deny p-fusion) → ⊥
   absent-18 (given ())
   absent-18 (from-451-11 ())
+  absent-18 (from-Vincent14-3 ())
   absent-18 (from-553-11 ())
   absent-18 (from-2014-2 ())
 

@@ -57,7 +57,7 @@ python3 -m casaubon source Augustine5 'proceeds(spirit,word)'
 
 | Goal | Start here |
 | --- | --- |
-| Read the original passages, inspect their formalization and run the examples | [Source index](sources/README.md) · 13 cases and 20 document keys |
+| Read the original passages, inspect their formalization and run the examples | [Source index](sources/README.md) · 13 cases and 22 document keys |
 | Compare the Latin readings of procession | [John, the Quicumque and Augustine](sources/13-procession/README.md) · run `python3 -m casaubon run 13` |
 | Inspect two proofs side by side in a browser | [Offline atlas](docs/atlas/README.md) |
 | Try an objection or temporarily adopt someone else’s assumptions | [Dialogue language](docs/dialogues/README.md) · run `python3 dialogue.py` |
