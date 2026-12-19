@@ -7,7 +7,31 @@ from .corpus import PREDS, SORTS
 
 
 class SortError(ValueError):
-    pass
+    """A readable diagnostic with optional details for programmatic use."""
+
+    def __init__(self, message, *, code=None, head=None, position=None,
+                 expected=None, actual=None, value=None):
+        super().__init__(message)
+        self.code = code
+        self.head = head
+        self.position = position
+        self.expected = expected
+        self.actual = actual
+        self.value = value
+
+
+def _display(value, render=str):
+    # Even a built-in integer can exceed Python's decimal conversion limit.
+    try:
+        return str.__str__(render(value))
+    except Exception:
+        return "<unprintable>"
+
+
+def _check_string(text):
+    if not isinstance(text, str):
+        raise SortError(f"Expected a signed literal string, got {_display(text, repr)}.",
+                        code="non_string", expected="str", actual=type(text).__name__, value=text)
 
 
 TERM_SORT = MappingProxyType({name: sort for sort, names in SORTS.items() for name in names})
@@ -20,7 +44,10 @@ class Term:
 
     def __post_init__(self):
         if not isinstance(self.name, str) or self.name not in TERM_SORT:
-            raise SortError(f"Unknown term {self.name!r}.")
+            is_string = isinstance(self.name, str)
+            raise SortError(f"Unknown term {_display(self.name, repr)}.", code="unknown_term",
+                            expected=None if is_string else "str",
+                            actual=None if is_string else type(self.name).__name__, value=self.name)
         object.__setattr__(self, "sort", TERM_SORT[self.name])
 
     def __str__(self):
@@ -29,16 +56,41 @@ class Term:
 
 def _domain(head, args):
     if not isinstance(head, str) or head not in PREDS:
-        raise SortError(f"Unknown predicate {head}. See --language.")
+        is_string = isinstance(head, str)
+        raise SortError(f"Unknown predicate {_display(head)}. See --language.",
+                        code="unknown_predicate", head=head, value=head,
+                        expected=None if is_string else "str",
+                        actual=None if is_string else type(head).__name__)
     domain = PREDS[head]
     if len(args) != len(domain):
-        message = f"{head} expects ({', '.join(domain)}), got {len(args)} arguments."
+        position = min(len(domain), len(args)) + 1
+        message = f"{_display(head)} expects ({', '.join(domain)}), got {len(args)} arguments."
         if len(args) > len(domain):
-            message += f" Unexpected argument {len(domain) + 1}: {args[len(domain)]}."
+            value = args[len(domain)]
+            message += f" Unexpected argument {position}: {_display(value)}."
         else:
-            message += f" Missing argument {len(args) + 1} of sort {domain[len(args)]}."
-        raise SortError(message)
+            value = None
+            message += f" Missing argument {position} of sort {domain[len(args)]}."
+        raise SortError(message, code="arity", head=head, position=position,
+                        expected=len(domain), actual=len(args), value=value)
     return domain
+
+
+def _check_argument(head, position, expected, value, *, parsed=False):
+    if not parsed and not isinstance(value, Term):
+        actual = type(value).__name__
+        detail = "expected a Term"
+        code = "not_term"
+    else:
+        actual = TERM_SORT.get(value) if parsed else value.sort
+        if actual == expected:
+            return
+        detail = "unknown term" if actual is None else _display(actual)
+        code = "unknown_term" if actual is None else "wrong_sort"
+    raise SortError(f"{_display(head)} argument {position} needs {expected}, "
+                    f"got {_display(value)} ({detail}).",
+                    code=code, head=head, position=position, expected=expected,
+                    actual=actual, value=value)
 
 
 @dataclass(frozen=True)
@@ -48,12 +100,11 @@ class Atom:
 
     def __post_init__(self):
         if not isinstance(self.args, tuple):
-            raise SortError("Expected a tuple of ground terms.")
+            raise SortError("Expected a tuple of ground terms.", code="not_tuple", head=self.head,
+                            expected="tuple", actual=type(self.args).__name__, value=self.args)
         domain = _domain(self.head, self.args)
         for i, (term, expected) in enumerate(zip(self.args, domain), 1):
-            if not isinstance(term, Term) or term.sort != expected:
-                actual = term.sort if isinstance(term, Term) else "expected a Term"
-                raise SortError(f"{self.head} argument {i} needs {expected}, got {term} ({actual}).")
+            _check_argument(self.head, i, expected, term)
 
     def __str__(self):
         return self.head + ("(" + ",".join(map(str, self.args)) + ")" if self.args else "")
@@ -65,33 +116,38 @@ class SignedClaim:
     denied: bool = False
 
     def __post_init__(self):
-        if not isinstance(self.atom, Atom) or not isinstance(self.denied, bool):
-            raise SortError("Expected an atom and a boolean denial flag.")
+        message = "Expected an atom and a boolean denial flag."
+        if not isinstance(self.atom, Atom):
+            raise SortError(message, code="not_atom", expected="Atom",
+                            actual=type(self.atom).__name__, value=self.atom)
+        if not isinstance(self.denied, bool):
+            raise SortError(message, code="not_bool", head=self.atom.head, expected="bool",
+                            actual=type(self.denied).__name__, value=self.denied)
 
     def __str__(self):
         return ("!" if self.denied else "") + str(self.atom)
 
 
 def parse_claim(text: str) -> SignedClaim:
+    _check_string(text)
     match = re.fullmatch(r"(!?)([a-z][a-z0-9]*)(?:\(([^()]*)\))?", text.strip())
     if not match:
-        raise SortError("Expected a predicate with typed arguments, or a registered phrase.")
+        raise SortError("Expected a predicate with typed arguments, or a registered phrase.",
+                        code="syntax", value=text)
     sign, head, raw = match.groups()
     names = [name.strip() for name in raw.split(",")] if raw else []
     domain = _domain(head, names)
     terms = []
     for i, (name, expected) in enumerate(zip(names, domain), 1):
-        try:
-            terms.append(Term(name))
-        except SortError as error:
-            raise SortError(f"{head} argument {i} needs {expected}, got {name} (unknown term).") from error
+        _check_argument(head, i, expected, name, parsed=True)
+        terms.append(Term(name))
     return SignedClaim(Atom(head, tuple(terms)), denied=bool(sign))
 
 
 def require_canonical(text: str) -> None:
     """Check a literal used as a shared closure and certificate key."""
-    if not isinstance(text, str):
-        raise SortError(f"Expected a signed literal string, got {text!r}.")
+    _check_string(text)
     canonical = str(parse_claim(text.lower()))
     if text != canonical:
-        raise SortError(f"Noncanonical literal {text!r}. Use {canonical!r}.")
+        raise SortError(f"Noncanonical literal {_display(text, repr)}. Use {canonical!r}.",
+                        code="noncanonical", expected=canonical, actual=text, value=text)

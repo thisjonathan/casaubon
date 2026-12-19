@@ -8,6 +8,7 @@ import unicodedata
 from collections import Counter
 from datetime import datetime
 
+from . import integrate, policy
 from .evidence import safe_read
 from .store import Conflict, parse
 
@@ -98,8 +99,12 @@ def event_info(row):
     if kind == "run":
         limits = p["limits"]
         detail = f"{limits['jobs']} jobs · {limits['calls']} calls"
+        if p.get("auto_revise"):
+            detail += " · auto-revise"
         if p.get("fast_n_loose"):
             detail += " · fast-n-loose · " + p["fast_n_loose"]["branch"]
+        if p.get("auto_verify"):
+            detail += " · auto-verify · " + p["auto_verify"]["branch"]
         if p.get("rolling_head"):
             detail += " · rolling HEAD"
         if p.get("implementation_followups"):
@@ -117,16 +122,21 @@ def event_info(row):
         detail = f"→ {p['child']} · follow-up admitted"
     elif kind == "decision":
         detail = f"{p['action']} · revision {p['revision']}"
+        if p.get("author") == policy.AUTO_REVISER:
+            detail = f"auto-revise · revision {p['revision']} returned for correction"
     elif kind == "promoted":
         detail = f"from {p['source']} r{p['revision']} · {', '.join(p['paths'])}"
     elif kind == "bytecode_recovered":
         detail = f"r{p['revision']} · {p['author']['candidate_oid'][:12]} · awaiting critic"
     elif kind == "integration_ready":
-        detail = f"{len(p['tasks'])} verified · {p['branch']} · {p['commit'][:12]} · awaiting approval"
+        next_step = "auto-verify" if "auto_since" in p else "awaiting approval"
+        detail = f"{len(p['tasks'])} verified · {p['branch']} · {p['commit'][:12]} · {next_step}"
     elif kind == "integrated":
         detail = f"r{p['revision']} · {p['commit'][:12]}"
         if p.get("mode") == "fast-n-loose":
             detail += " · fast-n-loose"
+        elif p.get("mode") == "auto-verified":
+            detail += " · auto-verified"
         elif p.get("mode") == "reckless":
             detail += " · reckless bulk approval"
     elif kind == "depth_extended":
@@ -225,6 +235,15 @@ def snapshot(s, cid):
         cid,
     )
     landed, blocked = {}, {}
+    revisions = {
+        row["task"]: row["n"]
+        for row in s.rows(
+            """SELECT d.task,count(*) n FROM decisions d JOIN tasks t ON t.id=d.task
+               WHERE t.campaign=? AND d.action='revise' AND d.author=? GROUP BY d.task""",
+            cid,
+            policy.AUTO_REVISER,
+        )
+    }
     for row in changes:
         tid = row["task"]
         if row["kind"] == "integrated":
@@ -274,6 +293,11 @@ def snapshot(s, cid):
                 )
             )
         elif status in ("inbox", "failed"):
+            if (
+                revisions.get(t["id"], 0) >= policy.REVISION_LIMIT
+                and t["reason"] in ("critic refutation", "unresolved critic objections")
+            ):
+                task["reason"] += " · automatic revision limit reached"
             if status == "inbox" and t["id"] in blocked and t["id"] not in landed:
                 task["integration_blocked"] = fit(blocked[t["id"]], 256)
             attention.append(task)
@@ -281,6 +305,7 @@ def snapshot(s, cid):
             if t["retry_at"] and t["retry_at"] > now:
                 task["reason"] = f"retry in {duration(t['retry_at'] - now)}"
             queue.append(task)
+    run, pending = integrate.verification_queue(s, cid)
     return {
         "campaign": cid,
         "worker": parse(c["adapter"])["worker"] if c["adapter"] else "unselected",
@@ -299,6 +324,10 @@ def snapshot(s, cid):
         "patch_campaign": c["policy"] == "patch",
         "active": active,
         "attention": attention,
+        "auto_verify": run.get("auto_verify", False),
+        "auto_revise": run.get("auto_revise", False),
+        "automatic_revisions": revisions,
+        "pending_verification": list(pending),
         "queue": queue,
         "events": [event_info(row) for row in events(s, cid)],
     }
@@ -332,7 +361,12 @@ def render(data, color=False, width=100, height=40):
     if data["deadline"] and not stop:
         budget += "    Deadline in " + duration(data["deadline"] - now)
     line(budget)
+    pending = set(data.get("pending_verification", ()))
+    auto = data.get("auto_verify")
     counts = data["counts"]
+    in_checks = len(pending) if auto else 0
+    if auto:
+        counts = dict(counts, inbox=max(0, counts.get("inbox", 0) - in_checks))
     line(
         "    ".join(
             f"{counts.get(k, 0)} {k.replace('_', ' ')}"
@@ -343,10 +377,22 @@ def render(data, color=False, width=100, height=40):
         impl = data["implementations"]
         queued = sum(impl.get(k, 0) for k in ("ready", "queued"))
         working = sum(impl.get(k, 0) for k in ("running", "awaiting_critic", "critiquing"))
+        review = max(0, impl.get("inbox", 0) - in_checks)
         commits = len(set(data["integrated"].values()))
         line(
-            f"Commits {commits} · Patches {working} active, {queued} queued, {impl.get('inbox', 0)} in review"
+            f"Commits {commits} · Patches {working} active, {queued} queued, {review} in review"
             f" · Tasks {data['task_count']}/{data['task_limit']}"
+        )
+    if auto:
+        line(
+            f"Auto-verify active · {in_checks} in local checks or queued · passing patches commit automatically",
+            "active",
+        )
+    if data.get("auto_revise"):
+        total = sum(data["automatic_revisions"].values())
+        line(
+            f"Auto-revise active · corrections requested {total} · limit {policy.REVISION_LIMIT} per task",
+            "active",
         )
     if left == 0 and (active or data["queue"]):
         line("Call limit reached · no further dispatch", "stopped")
@@ -384,7 +430,10 @@ def render(data, color=False, width=100, height=40):
                     f"      Worker output · {output['records']} lines · last received {output['age']}s ago"
                 )
 
-    for title, items in (("NEEDS ATTENTION", data["attention"]), ("QUEUE", data["queue"])):
+    attention = [t for t in data["attention"] if t["id"] not in pending]
+    if pending and not auto:
+        line(f"{len(pending)} awaiting local checks and approval · ./rmgr inbox", "heading")
+    for title, items in (("NEEDS ATTENTION", attention), ("QUEUE", data["queue"])):
         if not items:
             continue
         section(f"{title}  {len(items)}")
@@ -404,7 +453,13 @@ def render(data, color=False, width=100, height=40):
 
     if data["events"] and len(lines) + 2 < height:
         section("RECENT ACTIVITY  /  newest first")
-        for event in data["events"][: height - len(lines)]:
+        for event in data["events"]:
+            if (
+                auto
+                and event["kind"] == "inbox"
+                and event["message"] in ("verification required", "verification complete")
+            ):
+                continue
             lines.append(event_line(event, color, width, compact=True))
     return "\n".join(lines[:height])
 

@@ -97,11 +97,35 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
         ]
         if t["parent"]:
             info["justification"] = s.rows("SELECT proposal FROM suggestions WHERE child=?", t["id"])
-        info["history"] = s.rows("SELECT note FROM decisions WHERE task=? ORDER BY revision", t["id"])
+        info["history"] = s.rows(
+            "SELECT note FROM decisions WHERE task=? ORDER BY revision", t["id"]
+        )
         if t["revision"] > 1:
             info["previous"] = s.rows(
-                "SELECT receipt FROM attempts WHERE task=? AND revision=?", t["id"], t["revision"] - 1
+                "SELECT receipt FROM attempts WHERE task=? AND revision=?",
+                t["id"],
+                t["revision"] - 1,
             )
+            # Revisions start from the original base. Supply the prior patch as
+            # bounded reference material to the author only, without applying it.
+            prior_patch = s.rows(
+                """SELECT p.body,d.packet_digest FROM packets p JOIN decisions d
+                   ON d.task=p.task AND d.revision=p.revision
+                   WHERE d.task=? AND d.revision=? AND d.action='revise' AND d.author=?""",
+                t["id"],
+                t["revision"] - 1,
+                policy.AUTO_REVISER,
+            )
+            if prior_patch:
+                row = prior_patch[0]
+                if sha(row["body"].encode()) != row["packet_digest"]:
+                    raise Conflict("previous revision packet changed")
+                work = parse(row["body"])["evidence"]["author"]
+                diff = evidence.safe_read(s.folder(work["id"]), "candidate.diff")
+                if sha(diff) != work["diff_hash"]:
+                    raise Conflict("previous revision diff changed")
+                if len(diff) <= 64 * 1024:
+                    info["previous_patch"] = diff.decode()
     if a["ordinal"] > 1:
         info["repair"] = s.one(
             """SELECT reason FROM attempts WHERE task=? AND revision=?
@@ -191,6 +215,7 @@ def supervise(s, a, t, receipt):
     tree = Path(a["worktree"])
     c = s.campaign(t["campaign"])
     adapter = parse(c["adapter"])
+    storage = process.Storage(s.state, parse(c["limits"]))
     end = time.monotonic() + a["deadline"] - time.time()
     last = 0
     session = None
@@ -211,7 +236,7 @@ def supervise(s, a, t, receipt):
             ):
                 return "deadline"
             s.sql("UPDATE attempts SET heartbeat=? WHERE id=?", time.time(), aid)
-            if process.size(s.state) > process.DISK or shutil.disk_usage(s.state).free < process.BUNDLE:
+            if storage.full():
                 return "disk limit"
             if session:
                 session.poll()

@@ -85,11 +85,17 @@ def git(path, *args, raw=False, env=None, data=None):
 
 
 @contextlib.contextmanager
-def lock(path):
+def lock(path, *, wait=False):
     with path.open("a+b") as f:
         try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(f, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
+            if path.name == "scheduler.lock":
+                raise Conflict(
+                    "busy scheduler.lock · wait for the runner or verification to finish. "
+                    "To stop dispatch and wait, use ./rmgr pause CAMPAIGN --wait. "
+                    "Leave the lock file in place."
+                ) from exc
             raise Conflict(f"busy {path.name}") from exc
         yield
 

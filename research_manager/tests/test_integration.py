@@ -54,7 +54,7 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
             check=False,
         )
         self.assertEqual(proc.returncode, code, proc.stderr)
-        return proc.stdout
+        return proc.stdout + proc.stderr if code else proc.stdout
 
     def check_batch(self, *args, code=0):
         batch = self.preview(*args)
@@ -196,6 +196,235 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
         self.assertEqual(len(self.db("SELECT * FROM events WHERE kind='integrated'")), 2)
         self.assertFalse(self.preview(*args)["tasks"])
 
+    def test_inbox_groups_checks_but_keeps_deferred_and_disputed_tasks_visible(self):
+        self.pair()
+        self.launch(
+            write={"tests/test_disputed.py": TEST},
+            campaign=dict(self.patch, id="dispute"),
+            critic={"verdict": "refuted", "reproduction_status": "not_reproduced"},
+        )
+        before = self.db("SELECT * FROM events")
+        text = self.cli("inbox")
+        self.assertIn("night · 2 awaiting local checks and approval · T003, T004", text)
+        self.assertIn("./rmgr integrate T003 T004 --dry-run", text)
+        self.assertIn("critic refutation", text)
+        self.assertNotIn("verification required", text)
+        self.assertEqual(len(parse(self.cli("inbox", "--json"))["tasks"]), 3)
+        self.assertEqual(before, self.db("SELECT * FROM events"))
+        self.cli("decide", "T003", "defer", "--revision", "1", "--note", "Inspect later")
+        self.assertIn("./rmgr review T003", self.cli("inbox"))
+        screen = self.cli("monitor", "night", "--once")
+        self.assertIn("1 awaiting local checks", screen)
+        self.assertIn("./rmgr review T003", screen)
+        self.assertNotIn("./rmgr review T004", screen)
+
+    def test_auto_verify_backlog_checks_combined_tree_and_uses_no_model_calls(self):
+        self.pair()
+        result = parse(self.cli("run", "night", "--auto-verify", "--json"))
+        self.assertEqual(result["auto_verify"]["rollback"], self.head)
+        self.assertIsNone(result["fast_n_loose"])
+        self.assertEqual(result["calls"], 0)
+        self.assertEqual(list(result["integrated"]), ["T003", "T004"])
+        self.assertEqual(self.git("rev-parse", "HEAD~2"), self.head)
+        self.assertIn("Auto-verify", self.cli("summary", "night"))
+        for tid in result["integrated"]:
+            task = self.show(tid)
+            self.assertEqual(task["state"], "accepted")
+            self.assertEqual(task["revision"], 2)
+            self.assertEqual(task["decisions"][0]["author"], "rmgr --auto-verify")
+            self.assertEqual(task["decisions"][0]["packet_digest"], task["digest"])
+            self.assertEqual(task["integration"]["mode"], "auto-verified")
+            checks = task["packet"]["evidence"]["verification"]
+            self.assertTrue(checks and all(c["status"] == "pass" for c in checks.values()))
+        plans = self.db("SELECT payload FROM events WHERE kind='integration_ready' ORDER BY seq")
+        self.assertIn("combined", parse(plans[1]["payload"])["checks"])
+        self.assertFalse(parse(self.cli("run", "night", "--auto-verify", "--json"))["integrated"])
+
+    def test_auto_verify_new_work_and_followups(self):
+        self.add(self.patch)
+        a = self.patch["seeds"][0]
+        child = {
+            "role": "implement",
+            "question": "More tests?",
+            "why": "Another case",
+            "accept": ["Cover"],
+        }
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "result_by_question": {a["question"]: dict(negative(), followups=[child])},
+                    "by_question": {
+                        a["question"]: {"tests/test_a.py": TEST},
+                        child["question"]: {"tests/test_b.py": TEST},
+                    },
+                }
+            )
+        )
+        result = parse(
+            self.cli(
+                "run",
+                "demo",
+                "--worker",
+                "codex",
+                "--auto-verify",
+                "--implementation-followups",
+                "--rolling-head",
+                "--json",
+            )
+        )
+        self.assertEqual(result["calls"], 4)
+        self.assertEqual(list(result["integrated"]), ["T001", "T002"])
+        self.assertEqual(self.show("T002")["base_oid"], result["integrated"]["T001"])
+        self.assertEqual(result["stop_reason"], "drained")
+
+    def test_auto_revise_backlog_then_verify_only_the_corrected_patch(self):
+        a = self.patch["seeds"][0]
+        b = dict(a, key="b", question="Downstream coverage", depends_on=[a["key"]])
+        self.launch(
+            dict(self.patch, seeds=[a, b]),
+            write={"tests/test_repair.py": "# previous attempt\n"},
+            critic={"verdict": "refuted", "unresolved": ["Counterexample"]},
+        )
+        old = self.show()
+        Path(self.env["FAKE"]).write_text(
+            encode(
+                {
+                    "result": negative(),
+                    "by_question": {
+                        a["question"]: {"tests/test_repair.py": TEST},
+                        b["question"]: {"tests/test_child.py": TEST},
+                    },
+                }
+            )
+        )
+        run = parse(self.cli("run", "demo", "--auto-verify", "--auto-revise", "--json"))
+        self.assertEqual(run["revisions"], [{"id": "T001", "revision": 1}])
+        self.assertEqual(run["by_purpose"], {"work": 2, "critic": 2})
+        self.assertEqual(list(run["integrated"]), ["T001", "T002"])
+        t = self.show()
+        self.assertEqual([d["action"] for d in t["decisions"]], ["revise", "accept"])
+        self.assertEqual(t["integration"]["mode"], "auto-verified")
+        self.assertNotEqual(t["candidate_oid"], old["candidate_oid"])
+        self.assertEqual(t["base_oid"], old["base_oid"])
+        self.assertEqual((self.repo / "tests/test_repair.py").read_text(), TEST)
+        author = parse((self.state / "evidence/3/prompt").read_text().splitlines()[-1])
+        critic = parse((self.state / "evidence/4/prompt").read_text().splitlines()[-1])
+        self.assertIn("Counterexample", author["history"][0]["note"])
+        self.assertIn("# previous attempt", author["previous_patch"])
+        self.assertEqual(author["allowed_edits"], self.patch["paths"])
+        self.assertNotIn("previous_patch", critic)
+        self.assertNotIn("history", critic)
+        self.assertFalse(critic["allowed_edits"])
+        self.assertFalse(self.show("T002")["stale"])
+
+    def test_auto_verify_skips_failed_deferred_disputed_and_other_campaigns(self):
+        self.pair()
+        self.cli("decide", "T003", "defer", "--revision", "1", "--note", "Later")
+        self.launch(dict(self.patch, id="other"), write={"tests/test_other.py": TEST})
+        result = parse(self.cli("run", "night", "--auto-verify", "--json"))
+        self.assertEqual(list(result["integrated"]), ["T004"])
+        for tid in ("T003", "T005"):
+            self.assertEqual(self.show(tid)["revision"], 1)
+            self.assertEqual(self.show(tid)["state"], "inbox")
+        self.launch(
+            dict(self.patch, id="bad"), write={"tests/test_bad.py": TEST, "new.py": "# change\n"}
+        )
+        self.launch(
+            dict(self.patch, id="dispute"),
+            write={"tests/test_c.py": TEST},
+            critic={"unresolved": ["counterexample"]},
+        )
+        before = self.git("rev-parse", "HEAD")
+        for cid in ("bad", "dispute", "bad"):
+            result = parse(self.cli("run", cid, "--auto-verify", "--json"))
+            self.assertFalse(result["integrated"])
+        self.assertEqual(self.git("rev-parse", "HEAD"), before)
+        self.assertEqual(self.show("T006")["reason"], "verification incomplete")
+        self.assertEqual(self.show("T006")["revision"], 2)
+        self.assertEqual(self.show("T007")["revision"], 1)
+
+    def test_auto_verify_refuses_different_target_or_bypass(self):
+        self.add(self.patch)
+        self.cli("run", "demo", "--auto-verify", "--fast-n-loose", code=2)
+        branch = self.git("branch", "--show-current")
+        self.git("checkout", "-qb", "unrelated")
+        self.cli("run", "demo", "--auto-verify", code=3)
+        self.git("checkout", "-q", branch)
+        self.git("commit", "--allow-empty", "-qm", "unexpected commit")
+        self.cli("run", "demo", "--auto-verify", code=3)
+        self.assertFalse(self.db("SELECT * FROM attempts"))
+
+    def test_auto_verify_combined_failure_leaves_second_patch_for_review(self):
+        self.pair(TEST + '        self.assertFalse(Path("tests/test_rmgr_t001.py").exists())\n')
+        result = parse(self.cli("run", "night", "--auto-verify", "--json"))
+        self.assertEqual(list(result["integrated"]), ["T003"])
+        self.assertIn("combined verification incomplete", result["integration_blocked"]["T004"])
+        self.assertEqual(self.git("rev-parse", "HEAD"), result["integrated"]["T003"])
+        self.assertEqual(self.show("T004")["state"], "inbox")
+        self.assertIn("./rmgr review T004", self.cli("inbox"))
+        self.assertIn("combined verification incomplete", self.cli("inbox"))
+        self.assertIn("combined verification incomplete", self.cli("monitor", "night", "--once"))
+
+    def test_auto_verify_respects_deferral_during_checks(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        proc = self.start(
+            "--auto-verify",
+            inject="""
+import sys
+from research_manager import policy, verify
+original = verify.verify_packet
+def postpone(s, t):
+    policy.decide(s, t['id'], 'defer', t['revision'], 'Wait for review')
+    return original(s, t)
+verify.verify_packet = postpone
+""",
+        )
+        self.assertEqual(proc.wait(timeout=30), 0)
+        self.assertEqual(self.show()["state"], "inbox")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+        self.assertIn("operator decision during verification", self.cli("summary", "demo"))
+
+    def test_auto_verify_displays_progress_instead_of_requesting_manual_checks(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        self.env["GATE"] = str(self.tmp / "gate")
+        proc = self.start(
+            "--auto-verify",
+            "--auto-revise",
+            inject="""
+import os, sys, time
+from pathlib import Path
+from research_manager import verify
+original = verify.verify_packet
+def wait_after_checks(s, t):
+    checks = original(s, t)
+    while not Path(os.environ["GATE"]).exists():
+        time.sleep(0.03)
+    return checks
+verify.verify_packet = wait_after_checks
+""",
+        )
+        self.until(lambda: self.db("SELECT 1 FROM tasks WHERE reason='verification complete'"))
+        screen = self.cli("monitor", "demo", "--once")
+        self.assertIn("Auto-verify active", screen)
+        self.assertIn("Auto-revise active", screen)
+        self.assertIn("0 inbox", screen)
+        self.assertIn("0 in review", screen)
+        self.assertIn("1 in local checks", screen)
+        self.assertNotIn("./rmgr review T001", screen)
+        inbox = self.cli("inbox")
+        self.assertIn("auto-verify active", inbox)
+        self.assertNotIn("./rmgr integrate", inbox)
+        message = self.terminal("", "--campaign", "demo", code=3)
+        self.assertIn("Auto-verify holds scheduler.lock", message)
+        self.assertIn("./rmgr monitor demo --once", message)
+        self.assertNotIn("Trust the code", message)
+        self.assertIn("T001", self.cli("integrate", "--campaign", "demo", "--dry-run"))
+        (self.tmp / "gate").touch()
+        self.assertEqual(proc.wait(timeout=15), 0)
+        self.assertNotIn("Auto-verify active", self.cli("monitor", "demo", "--once"))
+        self.assertEqual(self.show()["state"], "accepted")
+
     def test_terminal_one_command_for_batch(self):
         args = self.pair()
         text = self.terminal("yes\ny\n", *args)
@@ -316,6 +545,7 @@ builtins.input = change"""
     def test_implementation_still_needs_a_failing_assertion(self):
         self.launch(write={"tests/test_behavior.py": TEST, "new.py": "# change\n"})
         self.check_batch("T001", code=3)
+        self.assertIn("verification incomplete", self.cli("inbox"))
         checks = self.show()["packet"]["evidence"]["verification"]
         self.assertEqual(checks["base-regression"]["status"], "fail")
         self.assertEqual(checks["candidate-regression"]["status"], "pass")

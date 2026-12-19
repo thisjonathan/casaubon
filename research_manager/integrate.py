@@ -1,8 +1,10 @@
 """Inspect frozen patches, test a private combined tree, then explicitly fast-forward."""
 
+import fcntl
 import re
 import sys
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
@@ -85,6 +87,90 @@ def eligibility(s, t, *, reckless=False):
     ):
         return "author needs review"
     return None
+
+
+def untouched_review(s, tid):
+    rows = s.rows(
+        """SELECT seq,kind FROM events WHERE task=?
+           AND kind IN ('inbox', 'decision', 'integration_blocked')
+           ORDER BY seq DESC LIMIT 1""",
+        tid,
+    )
+    if rows and rows[0]["kind"] == "inbox":
+        return rows[0]["seq"]
+
+
+def pending_verification(s, cid=None):
+    """Identify fresh, critic-passed patches awaiting the initial local checks."""
+    rows = s.rows(
+        """SELECT * FROM tasks t WHERE state='inbox' AND NOT stale AND role='implement'
+           AND reason='verification required' AND candidate_oid IS NOT NULL
+           AND (? IS NULL OR campaign=?) ORDER BY seq""",
+        cid,
+        cid,
+    )
+    for task in rows:
+        try:
+            if untouched_review(s, task["id"]) and not eligibility(s, task):
+                yield task
+        except Conflict:
+            # A damaged packet needs individual review. Never group it or run its checks.
+            continue
+
+
+def active_auto_run(s):
+    """For display only. A killed scheduler can leave a run without a stop event."""
+    rows = s.rows(
+        """SELECT seq,campaign,kind,payload FROM events
+           WHERE kind IN ('run','stopped') ORDER BY seq DESC LIMIT 1"""
+    )
+    if not rows or rows[0]["kind"] != "run":
+        return None
+    run = rows[0]
+    settings = parse(run["payload"])
+    run["auto_verify"] = bool(settings.get("auto_verify"))
+    run["auto_revise"] = bool(settings.get("auto_revise"))
+    if not (run["auto_verify"] or run["auto_revise"]):
+        return None
+    if s.campaign(run["campaign"])["status"] != "open":
+        return None
+    try:
+        with (s.state / "scheduler.lock").open("rb") as f:
+            fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return run
+    except FileNotFoundError:
+        pass
+    return None
+
+
+def verification_queue(s, cid=None):
+    """Include the interval between individual and combined checks in the live view."""
+    run = active_auto_run(s)
+    pending = {t["id"]: t for t in pending_verification(s, cid)}
+    if not run or cid not in (None, run["campaign"]):
+        return {}, pending
+    if not run["auto_verify"]:
+        return run, pending
+    for task in s.rows(
+        """SELECT * FROM tasks WHERE campaign=? AND state='inbox' AND NOT stale
+           AND role='implement' AND reason='verification complete'""",
+        run["campaign"],
+    ):
+        if (untouched_review(s, task["id"]) or 0) > run["seq"]:
+            pending[task["id"]] = task
+    return run, pending
+
+
+def check_scheduler(s):
+    if run := active_auto_run(s):
+        cid = run["campaign"]
+        detail = (
+            f"Auto-verify holds scheduler.lock for {cid}. Passing patches commit automatically."
+            if run["auto_verify"]
+            else f"Auto-revise holds scheduler.lock for {cid}. Eligible rejections return to the author."
+        )
+        raise Conflict(f"{detail} Follow progress with ./rmgr monitor {cid} --once")
 
 
 def inspect_candidate(s, t):
@@ -259,9 +345,23 @@ def current(s, item, *, reckless=False):
 def prepare(s, batch, token):
     if batch.get("preview") != token or target(s, batch) != batch["head"]:
         raise Conflict("selection or target changed. Preview again.")
+    plan, key = verify_batch(s, batch)
+    return {
+        **plan,
+        "confirmation": key,
+        "next": f"./rmgr integrate --confirm {key}",
+        "diff": evidence.candidate_diff(s, plan["head"], plan["commit"]).decode(),
+        "skipped": batch["skipped"],
+    }
+
+
+def verify_batch(s, batch, *, auto_since=None):
+    """Run the same fixed profiles for explicitly trusted batches and unattended checks."""
     oid = combine(s, batch)
     root = s.state / "integration" / uuid.uuid4().hex
     plan = {"head": batch["head"], "branch": batch["branch"], "commit": oid, "tasks": [], "checks": {}}
+    if auto_since is not None:
+        plan["auto_since"] = auto_since
     profiles = {}
     paths = set()
     for item in batch["tasks"]:
@@ -304,14 +404,7 @@ def prepare(s, batch, token):
         for item in plan["tasks"]:
             current(s, item)
         seq = s.event(plan["tasks"][0]["campaign"], "integration_ready", **plan)
-    key = f"{seq}-{fingerprint(plan)}"
-    return {
-        **plan,
-        "confirmation": key,
-        "next": f"./rmgr integrate --confirm {key}",
-        "diff": evidence.candidate_diff(s, plan["head"], oid).decode(),
-        "skipped": batch["skipped"],
-    }
+    return plan, f"{seq}-{fingerprint(plan)}"
 
 
 def confirm(s, key, note):
@@ -331,6 +424,13 @@ def land(s, plan, key, note, *, automatic=False, audit_only=False):
     """Serialize the branch update and approval, keeping Git outside SQLite transactions."""
     oid = plan["commit"]
     reckless = automatic and plan.get("reckless", False)
+    verified = automatic and "auto_since" in plan
+    mode, author = "verified", None
+    if automatic:
+        if verified:
+            mode, author = "auto-verified", "rmgr --auto-verify"
+        else:
+            mode, author = "reckless" if reckless else "fast-n-loose", "rmgr --fast-n-loose"
     result = {
         "commit": oid,
         "branch": plan["branch"],
@@ -346,12 +446,22 @@ def land(s, plan, key, note, *, automatic=False, audit_only=False):
             return dict(result, already_integrated=True)
         for item in plan["tasks"]:
             inspect_candidate(s, current(s, item, reckless=reckless))
-        head = target(s, plan, automatic=automatic)
+        head = target(s, plan, automatic=automatic and not verified)
         if head == plan["head"] and not audit_only:
             if automatic:
                 t = plan["tasks"][0]
-                if s.campaign(t["campaign"])["status"] != "open":
+                campaign = s.campaign(t["campaign"])
+                if campaign["status"] != "open":
                     raise Conflict("campaign paused")
+                if verified:
+                    if time.time() >= campaign["deadline"]:
+                        raise Conflict("deadline reached during verification")
+                    if s.rows(
+                        "SELECT 1 FROM events WHERE task=? AND kind='decision' AND seq>?",
+                        t["id"],
+                        plan["auto_since"],
+                    ):
+                        raise Conflict("operator decision during verification")
                 s.event(t["campaign"], "fast_pending", t["id"], plan=plan, batch=key, note=note)
             git(s.root, "merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", oid)
         elif head != oid:
@@ -370,7 +480,7 @@ def land(s, plan, key, note, *, automatic=False, audit_only=False):
                         t["revision"],
                         note,
                         t["digest"],
-                        author="rmgr --fast-n-loose" if automatic else None,
+                        author=author,
                     )
                 s.event(
                     t["campaign"],
@@ -382,7 +492,7 @@ def land(s, plan, key, note, *, automatic=False, audit_only=False):
                     revision=t["revision"],
                     digest=t["digest"],
                     candidate=t["candidate_oid"],
-                    mode="reckless" if reckless else "fast-n-loose" if automatic else "verified",
+                    mode=mode,
                     note=note,
                 )
     return result
@@ -405,19 +515,52 @@ def recover_fast(s, campaign=None):
 class FastForward:
     """One explicit invocation, one target branch, one rollback point."""
 
-    def __init__(self, s):
+    def __init__(self, s, *, verify_campaign=None):
+        self.verify_campaign = verify_campaign
         self.branch = git(s.root, "branch", "--show-current")
-        self.head = target(s, {"branch": self.branch}, automatic=True)
+        self.head = target(s, {"branch": self.branch}, automatic=not verify_campaign)
         if self.head != s.head:
-            raise Conflict("HEAD changed before starting fast-n-loose")
+            raise Conflict("HEAD changed before starting automatic integration")
+        if verify_campaign:
+            c = s.campaign(verify_campaign)
+            policy.require(c["policy"] == "patch", "--auto-verify requires a patch campaign")
+            events = s.rows(
+                "SELECT payload FROM events WHERE campaign=? AND kind='integrated' ORDER BY seq DESC LIMIT 1",
+                verify_campaign,
+            )
+            expected = parse(events[0]["payload"])["commit"] if events else c["base_oid"]
+            if self.branch != c["branch"] or self.head != expected:
+                raise Conflict(
+                    "--auto-verify requires the campaign branch at its last integrated commit or initial base"
+                )
         self.start = self.head
         self.commits = {}
         self.blocked = {}
 
     def apply(self, s, t, *, reckless=False):
         tid = t["id"]
-        if t["role"] != "implement" or not t["candidate_oid"] or t["state"] not in ("accepted", "inbox"):
+        if (
+            t["role"] != "implement"
+            or not t["candidate_oid"]
+            or t["state"] not in ("accepted", "inbox")
+        ):
             return
+        if self.verify_campaign:
+            if (
+                reckless
+                or t["campaign"] != self.verify_campaign
+                or t["reason"] != "verification required"
+            ):
+                return
+            since = untouched_review(s, tid)
+            c = s.campaign(self.verify_campaign)
+            if (
+                not since
+                or t["state"] != "inbox"
+                or c["status"] != "open"
+                or time.time() >= c["deadline"]
+            ):
+                return
         try:
             reason = eligibility(s, t, reckless=reckless)
             if reason:
@@ -444,11 +587,15 @@ class FastForward:
             plan = {"branch": self.branch, "head": self.head, "tasks": [snapshot(t)]}
             if reckless:
                 plan["reckless"] = True
-            if target(s, plan, automatic=True) != self.head:
-                raise Conflict("HEAD moved outside fast-n-loose")
-            plan["commit"] = combine(s, dict(plan, tasks=[item]))
-            key = "fast-" + fingerprint(plan)
-            note = "Automatic integration via --fast-n-loose. Local verification bypassed."
+            if target(s, plan, automatic=not self.verify_campaign) != self.head:
+                raise Conflict("HEAD moved outside automatic integration")
+            if self.verify_campaign:
+                plan, key = verify_batch(s, dict(plan, tasks=[item]), auto_since=since)
+                note = "Automatic integration via --auto-verify after independent review and local checks."
+            else:
+                plan["commit"] = combine(s, dict(plan, tasks=[item]))
+                key = "fast-" + fingerprint(plan)
+                note = "Automatic integration via --fast-n-loose. Local verification bypassed."
             if reckless:
                 note = (
                     "Explicit bulk approval and merge. Independent assessment and local tests bypassed."
@@ -486,6 +633,9 @@ def review_batch(s, args, batch):
 
 
 def integrate(s, args):
+    interactive = not args.dry_run and not args.json and sys.stdin.isatty() and sys.stdout.isatty()
+    if interactive or args.fast_n_loose or args.confirm is not None or args.trusted is not None:
+        check_scheduler(s)
     if args.fast_n_loose:
         if args.note is not None:
             raise ValueError("--note requires --confirm")
@@ -514,13 +664,7 @@ def integrate(s, args):
         raise ValueError("--note requires --confirm")
     batch = preview(s, args)
     if args.trusted is None:
-        if (
-            batch["tasks"]
-            and not args.dry_run
-            and not args.json
-            and sys.stdin.isatty()
-            and sys.stdout.isatty()
-        ):
+        if batch["tasks"] and interactive:
             return review_batch(s, args, batch)
         return batch
     with lock(s.state / "scheduler.lock"):

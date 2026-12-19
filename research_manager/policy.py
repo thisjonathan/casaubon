@@ -15,6 +15,8 @@ DEFAULTS = {
 }
 PAIR_SECONDS = 30 * 60
 MAX_AUTO_PAIRS = 48
+AUTO_REVISER = "rmgr --auto-revise"
+REVISION_LIMIT = 2
 INVESTIGATIONS = ("research", "experiment")
 ROLES = (*INVESTIGATIONS, "implement", "synthesize")
 
@@ -87,16 +89,18 @@ def validate_seeds(seeds, limits, campaign_paths=()):
     edges = {}
     for seed in seeds:
         fields(seed, ("key", "question", "role", "accept"),
-               ("priority", "inputs", "depends_on", "paths"))
+               ("priority", "inputs", "depends_on", "paths", "followup_paths"))
         key = identifier(seed["key"])
         require(key not in edges, "duplicate seed")
         require(
             seed["role"] in ROLES and (campaign_paths or seed["role"] != "implement"),
             "invalid or unauthorized role",
         )
-        if "paths" in seed:
-            require(seed["role"] == "implement", "seed paths require implement role")
-            for path in scope(seed["paths"]):
+        for field, roles in (("paths", ("implement",)), ("followup_paths", INVESTIGATIONS)):
+            if field not in seed:
+                continue
+            require(seed["role"] in roles, f"seed {field} require {' or '.join(roles)} role")
+            for path in scope(seed[field]):
                 require(permits(campaign_paths, path), f"seed {key} exceeds campaign paths")
         string(seed["question"])
         strings(seed["accept"], 1)
@@ -116,9 +120,10 @@ def validate_seeds(seeds, limits, campaign_paths=()):
 
 def campaign_limits(d, seconds=None):
     supplied = d.get("limits", {})
-    fields(supplied, (), (*DEFAULTS, "calls", "max_tasks", "max_depth"))
+    fields(supplied, (), (*DEFAULTS, "calls", "max_tasks", "max_depth", "state_mib"))
     limits = {**DEFAULTS, **supplied}
     require(all(type(n) is int and 0 < n <= 1000000 for n in limits.values()), "invalid limit")
+    require(limits.get("state_mib", 1) <= 32768, "state_mib exceeds 32 GiB")
     seeds = d.get("seeds", [])
     require(isinstance(seeds, list) and len(seeds) <= 1000000, "seed limit")
 
@@ -275,7 +280,19 @@ def decide(s, tid, action, revision, note, digest=None, paths=None, behavior=Non
         record_decision(s, tid, action, revision, note, digest, paths, behavior)
 
 
-def record_decision(s, tid, action, revision, note, digest, paths=None, behavior=None, *, author=None):
+def record_decision(
+    s,
+    tid,
+    action,
+    revision,
+    note,
+    digest,
+    paths=None,
+    behavior=None,
+    *,
+    author=None,
+    keep_waiters=False,
+):
     """Caller holds the decision lock and a write transaction."""
     string(note, 16000)
     author = author or getpass.getuser()
@@ -290,7 +307,9 @@ def record_decision(s, tid, action, revision, note, digest, paths=None, behavior
     if action == "accept" and "author" not in parse(t["packet"])["evidence"]:
         raise Conflict("unresolved infrastructure issue. Reject or revise after inspection")
     if paths or behavior:
-        require(action == "accept" and paths and behavior, "accept with paths and intended behavior")
+        require(
+            action == "accept" and paths and behavior, "accept with paths and intended behavior"
+        )
         scope(paths)
         string(behavior)
     s.event(
@@ -318,7 +337,20 @@ def record_decision(s, tid, action, revision, note, digest, paths=None, behavior
         utc(),
     )
     if action == "revise":
-        invalidate(s, tid)
+        if keep_waiters:
+            # An unstarted seed is waiting for its first accepted premise. A
+            # revision may never silently rebind work that consumed evidence.
+            if s.rows(
+                "SELECT 1 FROM dependencies WHERE prerequisite=? AND evidence_hash IS NOT NULL", tid
+            ):
+                raise Conflict("dependent work already bound")
+            s.sql(
+                "UPDATE dependencies SET required_revision=? WHERE prerequisite=?",
+                revision + 1,
+                tid,
+            )
+        else:
+            invalidate(s, tid)
         s.sql(
             "UPDATE tasks SET revision=revision+1,packet=NULL,digest=NULL,candidate_oid=NULL,retry_at=NULL WHERE id=?",
             tid,
@@ -360,7 +392,7 @@ def lineage(s, t):
                SELECT d.prerequisite FROM chain JOIN dependencies d ON d.task=chain.id
                JOIN tasks p ON p.id=d.prerequisite WHERE p.campaign=?
            )
-           SELECT t.id,t.role,t.scope,t.candidate_oid,t.revision,t.digest,
+           SELECT t.id,t.seed,t.role,t.scope,t.candidate_oid,t.revision,t.digest,
              EXISTS(SELECT 1 FROM dependencies d WHERE d.task=t.id
                     AND d.prerequisite IS NOT t.parent) AS explicit
            FROM chain JOIN tasks t ON t.id=chain.id""",
@@ -369,14 +401,26 @@ def lineage(s, t):
     )
 
 
+def seed_grants(definition):
+    return {
+        seed["key"]: seed["followup_paths"]
+        for seed in definition.get("seeds", [])
+        if "followup_paths" in seed
+    }
+
+
 def implementation_scope(s, c, t):
     """Intersect campaign authority with every narrower grant on the dependency chain."""
     if c["policy"] != "patch" or t["role"] not in (*INVESTIGATIONS, "implement"):
         return []
-    paths = scope(parse(c["definition"])["paths"])
+    definition = parse(c["definition"])
+    paths = scope(definition["paths"])
+    grants = seed_grants(definition)
     for item in lineage(s, t):
-        narrower = parse(item["scope"])
-        if item["role"] == "implement":
+        narrower = (
+            parse(item["scope"]) if item["role"] == "implement" else grants.get(item["seed"])
+        )
+        if narrower is not None:
             paths = [
                 p for p in dict.fromkeys(paths + narrower) if permits(paths, p) and permits(narrower, p)
             ]

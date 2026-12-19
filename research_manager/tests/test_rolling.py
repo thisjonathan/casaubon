@@ -173,6 +173,27 @@ class Rolling(StubRepo):
         self.cli("integrate", "T003", LAND)
         self.assertIn("depth limit", str(self.db("SELECT reason FROM suggestions")))
 
+    def test_scoped_investigation_stays_read_only_and_bounds_descendants(self):
+        paths = ["new.py", "tests/test_fix.py"]
+        a = dict(self.demo["seeds"][0], followup_paths=paths)
+        self.add(dict(self.patch, seeds=[a]))
+        self.run_campaign(
+            CHILDREN,
+            result_by_question={
+                a["question"]: dict(negative(), followups=[proposal("Probe", "experiment")]),
+                "Probe": dict(negative(), followups=[proposal("Fix")]),
+            },
+            by_question={"Fix": {"new.py": "value = 42\n"}},
+        )
+        for tid in ("T001", "T002"):
+            self.assertEqual(parse(self.show(tid)["scope"]), [])
+        for aid in range(1, 5):
+            prompt = parse((self.state / "evidence" / str(aid) / "prompt").read_text().splitlines()[-1])
+            self.assertEqual(prompt["allowed_edits"], [])
+            self.assertEqual(prompt["implementation_followup_paths"], paths)
+        self.assertEqual(parse(self.show("T003")["scope"]), paths)
+        self.assertEqual(self.show("T003")["state"], "inbox")
+
     def test_narrow_promotion_scope_survives_research_hop(self):
         self.add()
         self.cli("run", "demo", *self.script({"work": {"kind": "negative"}}))

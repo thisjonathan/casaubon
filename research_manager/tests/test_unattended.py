@@ -185,6 +185,8 @@ class Unattended(StubRepo):
         self.assertEqual(len(run["integrated"]), 1)
         self.assertEqual(len(run["integration_blocked"]), 1)
         self.assertIn("Patch conflict", self.cli("monitor", "demo", "--once"))
+        blocked = next(iter(run["integration_blocked"]))
+        self.assertIn("./rmgr review " + blocked, self.cli("inbox"))
         self.assertEqual(self.git("rev-parse", "HEAD^"), self.head)
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.show(next(iter(run["integration_blocked"])))["state"], "inbox")

@@ -3,10 +3,10 @@
 import contextlib
 import os
 import selectors
+import shutil
 import signal
 import subprocess
 import time
-from pathlib import Path
 
 from .store import atomic, encode, parse
 
@@ -17,15 +17,44 @@ DISK = 2 << 30
 
 def size(root, limit=DISK):
     total = 0
-    for folder, dirs, files in os.walk(root):
-        for name in files:
-            try:
-                total += (Path(folder) / name).lstat().st_size
-            except FileNotFoundError:
-                pass
-            if total > limit:
-                return total
+    folders = [root]
+    while folders:
+        try:
+            with os.scandir(folders.pop()) as entries:
+                for entry in entries:
+                    try:
+                        if entry.is_dir(follow_symlinks=False):
+                            folders.append(entry.path)
+                        else:
+                            total += entry.stat(follow_symlinks=False).st_size
+                            if total >= limit:
+                                return total
+                    except FileNotFoundError:
+                        pass
+        except FileNotFoundError:
+            pass
     return total
+
+
+class Storage:
+    """Keep the free-space guard live even between expensive state scans."""
+
+    def __init__(self, state, limits):
+        self.state = state
+        self.limit = limits["state_mib"] << 20 if "state_mib" in limits else DISK
+        self.scan_at = 0
+        self.used = 0
+
+    def full(self):
+        if shutil.disk_usage(self.state).free < BUNDLE:
+            return True
+        if time.monotonic() >= self.scan_at:
+            self.used = size(self.state, self.limit)
+            # A multi-day run retains thousands of trees. Avoid walking every
+            # historical checkout at every heartbeat while there is ample room.
+            if self.limit > DISK and self.limit - self.used > 10 * BUNDLE:
+                self.scan_at = time.monotonic() + 15
+        return self.used >= self.limit
 
 
 def terminate(p):

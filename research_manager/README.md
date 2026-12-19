@@ -112,6 +112,12 @@ that file list or those directory prefixes. Every path must fall within the
 campaign's list. For example, a campaign allowing `tests` can assign one seed
 `"paths": ["tests/test_catalog.py"]`. Omission keeps the campaign's full scope.
 Inspect each task's `allowed_edits` with `./rmgr plan ID --dry-run --json`.
+In a patch campaign, a research or experiment seed can constrain future fixes with
+`"followup_paths": ["casaubon/catalog.py", "tests/test_catalog_fix.py"]`.
+The investigation itself keeps an empty edit list. With `--implementation-followups`,
+the scheduler intersects these paths with every applicable grant on the prerequisite
+chain, even across intermediate investigations. An empty intersection prevents an
+automatic implementation proposal. The plan displays explicit seed restrictions.
 The manager checks candidate changes against this list. Workers still have a
 writable worktree during implementation. The planner
 cannot grant editing authority. A `regression-test` promotion restricts each
@@ -169,6 +175,10 @@ prefix the command with `caffeinate -i` to prevent idle sleep while it runs.
 ```
 
 This keeps patches for [review and local verification](#review-and-integrate-a-batch-in-one-command).
+To authorize local checks and integration during a run instead, read
+[unattended integration](#unattended-integration) before adding `--auto-verify`.
+Add [`--auto-revise`](#automatic-revisions) to send rejected implementations back
+for correction and independent review within the same call budget.
 Check progress in a second terminal. After the runner stops, preview the batch
 and inspect any skipped tasks. Use smaller selections for unrelated changes.
 
@@ -185,13 +195,50 @@ the intervening changes before using `--onto-head` for older patches. Use
 `./rmgr pause historical-catalog` to stop dispatch and
 `./rmgr resume historical-catalog` to clear the pause.
 
+### A longer catalog campaign
+
+The [continuation planner](catalog_program.py) reads the [work list](catalog_work.json),
+the cases and the catalog on disk. Generate from a clean checkout on the local
+campaign branch after the previous manager stops. The following example plans a
+36-hour run with two slots. Generating and inspecting the plan uses no paid calls.
+
+```sh
+plan=$(mktemp)
+python3.12 -B -m research_manager.catalog_program --id catalog-continuation \
+  --hours 36 --jobs 2 --calls 1000 > "$plan"
+./rmgr campaign add "$plan"
+./rmgr plan catalog-continuation --dry-run --json
+```
+
+The first assignments include [five short readings from John](examples/john-passages.md),
+a collection browser, collation and proof support. The work list also includes studies
+of each case, proof development and regression tests. Later experiments can propose a
+fix for an independently reproduced gap. Each task has room for one child, up to three
+generations. Critiques and revisions share the call limit. A 1,000-call definition
+starts with 500 assignments. A revision or follow-up may displace a lower priority
+assignment. The planner uses only available questions, so a larger cap may go unused.
+
+The following command **starts paid workers and authorizes local execution of candidate
+code during verification**. Read [unattended integration](#unattended-integration).
+Use the same options on restart. Keep the branch checked out for the duration.
+The campaign stops at the first applicable limit or when no work can advance.
+There is no automatic budget renewal or remote push.
+
+```sh
+./rmgr run catalog-continuation --worker codex --browser --rolling-head \
+  --implementation-followups --auto-verify --auto-revise
+```
+
+Use `./rmgr monitor catalog-continuation --once` for progress and
+`./rmgr pause catalog-continuation --wait` to stop dispatch and wait for active jobs.
+
 ## How a search advances
 
 The critic always records the strongest plausible objection. That commentary and
 `qualifications` describe the limits of a finding. For example, a change to global
 turn numbers can qualify a finding about solo verdicts without contradicting it.
 An untested sequence **inside** the declared search goes in `unresolved` and blocks
-acceptance even on a pass. A `challenge` or `inconclusive` verdict also needs review.
+acceptance even on a pass. A `challenge` or `inconclusive` verdict also blocks acceptance.
 Use `refuted` for a counterexample to the finding within its scope. This differs from
 an author refuting a hypothesis, which can itself be a reproducible finding.
 
@@ -245,9 +292,14 @@ and spend survive reboot, pause and retry. Each reservation charges a call, incl
 planning, critiques, retries, failed and uncertain launches. Inspect usage in the packet
 when the provider reports it. Unknown usage is null. Calls and time never guarantee
 a dollar ceiling. The process monitor caps each stream at 10 MiB and the evidence
-bundle at 25 MiB excluding streams. It samples managed disk use with a 2 GiB ceiling
-excluding Git objects and stops dispatch below 25 MiB free. A fast writer can overshoot
-between samples. Use a local disk with headroom.
+bundle at 25 MiB excluding streams. It samples managed disk use with a default 2 GiB
+ceiling excluding Git objects and stops dispatch below 25 MiB free. Set
+`limits.state_mib` in a new campaign to specify a positive integer up to 32768 MiB.
+This covers all retained campaigns in the same repository state directory. The
+continuation planner budgets 2048 MiB plus 8 MiB per call. With a ceiling above
+2 GiB and more than 250 MiB of headroom, a process reuses its state size sample
+for up to 15 seconds. Free space is still checked at every poll. A fast writer
+can overshoot between samples. Use a local disk with headroom.
 
 ### Automatic call budgets
 
@@ -383,8 +435,9 @@ against the task's allowed paths before creating a candidate.
 
 Use trusted repositories and trusted tool installations only. Worktrees share Git metadata.
 OS sandboxing, prompt separation and path checks cannot protect against every hostile
-repository or compromised binary. Repository code can run during checks. Checks stay
-pending until the operator explicitly trusts an exact packet revision. The manager
+repository or compromised binary. Repository code can run during checks. By default
+checks wait until the operator explicitly trusts an exact packet revision. The
+`--auto-verify` run flag grants advance trust to eligible campaign patches. The manager
 never runs reproduction strings. Logs and prompts are private. Known environment secrets
 are filtered from streams, but arbitrary sensitive content may remain. Inspect all exports.
 
@@ -461,6 +514,13 @@ These browser controls provide no OS-level network isolation.
 
 ## Morning review
 
+The human-readable `./rmgr inbox` groups implementation patches awaiting their
+initial checks by campaign. The group includes the IDs and a read-only preview
+command for those exact tasks. The monitor lists the count separately so that
+objections remain visible. A deferral, failed check or blocked merge keeps the
+individual task in view. Use `./rmgr inbox --json` or `./rmgr status` for the
+full task list. Grouping changes no packets or decisions.
+
 ```sh
 ./rmgr report wills
 ./rmgr show T003
@@ -498,10 +558,13 @@ decisions and attempts the merges without further prompts.
 
 **`--reckless` accepts partial work and missing or incomplete independent
 assessments.** Each invocation selects the current inbox afresh. The manager
-records each approved revision and packet digest. It skips stale tasks,
-missing author results, critic refutations, challenges, unresolved objections
+records each approved revision and packet digest. It sends eligible refuted
+or challenged patches back for [automatic revision](#automatic-revisions).
+It skips stale tasks, missing author results, other unresolved objections
 and failed verification. Repeat `--exclude TASK` to omit specific tasks.
-Without `--reckless`, the command only previews changes.
+Without `--reckless`, the command previews both approvals and revisions.
+The JSON output separates `reviews` from `revisions`. A revision reuses the
+same task ID. Only newly created tasks appear in `queued`.
 
 * Omit `--merge` to record approvals without touching Git. With this option,
   the manager also tries to land any outstanding patches approved this way on
@@ -632,7 +695,7 @@ fast-forward is safe. The log and `show TASK --json` record the landed commit.
 
 ### Building on integrated work
 
-Three independent `run` flags control when to advance the snapshot, what work
+`run` flags control when to advance the snapshot, what work
 agents can propose and when to land it. For example, on a dedicated branch
 with an imported patch campaign, this command starts paid workers and can
 change that branch without confirmation.
@@ -667,11 +730,78 @@ in the question is guidance. Use seed `paths` to enforce a narrower boundary.
 The permission is recorded for work dispatched with the flag. It survives
 later critique or approval of that work. It does not authorize earlier
 packets or reopen a stopped queue. A child is a normal implementation task
-with its own critique and integration checks. Without `--fast-n-loose`,
-patches still await review. Repeat the flags on subsequent runs to enable
+with its own critique and integration checks. By default, patches await review.
+Repeat the flags on subsequent runs to enable
 them for newly dispatched work. Existing budgets and deadlines still apply.
 
+### Automatic revisions
+
+`approve-all --reckless` queues a correction for each eligible rejected patch
+in the selected inbox. It never starts a worker. For continuous correction,
+add `--auto-revise` to `run`. The runner checks for outstanding rejections at
+startup and new ones as workers finish. It can **spend additional paid calls**
+within the existing deadline and budget. The flag alone grants no approval,
+execution of local checks or permission to merge.
+
+* Only an implementation with a frozen patch and an explicit `refuted` or
+  `challenge` verdict qualifies. An inconclusive review, a pass with unresolved
+  issues, a research finding, a deferral or a failed check stays in review.
+* Each task can receive **two automatic revisions** in total across both
+  commands and all restarts. Manual revisions and infrastructure retries have
+  separate accounting. A third rejection remains in the inbox. The manager
+  skips automatic revision while paused or expired, or if the remaining call
+  budget cannot cover an author and critic.
+* The decision records the rejected revision and digest under `rmgr --auto-revise`.
+  The author receives the critic's observations, prior receipts and the prior
+  diff when it fits in 64 KiB. The base, allowed files and acceptance criteria
+  stay fixed. Unstarted dependents wait for the replacement. A task already
+  used as evidence needs individual review.
+* The replacement requires a fresh, passing independent review, including
+  when subsequently selected by `approve-all --reckless`. No rejected version
+  is merged. Use `./rmgr log TASK` to inspect the revision history.
+
 ### Unattended integration
+
+**`--auto-verify` authorizes local execution of candidate code outside the
+worker sandbox and local commits without further confirmation.** Use only on
+a trusted patch campaign and a dedicated branch. The flag covers both existing
+untouched patches awaiting their first checks and newly completed ones for this
+campaign. It lasts for this invocation. No push occurs.
+
+While auto-verify is active the runner owns `scheduler.lock`. Leave it running.
+The monitor and inbox group work in progress, including checks on the combined
+tree. New workers may wait while the existing queue is checked. Read progress
+with `./rmgr monitor historical-catalog --once`. A second integration command
+is unnecessary.
+
+```sh
+./rmgr run historical-catalog --worker codex --browser --rolling-head \
+  --implementation-followups --auto-verify --auto-revise
+```
+
+To verify a batch or change modes during a run, use
+`./rmgr pause historical-catalog --wait`. Active workers can finish. This
+waits for the repository scheduler lock to become free. Leave the lock file
+in place. To verify without landing, run `./rmgr integrate --campaign historical-catalog`
+in a terminal, review the selection and answer yes to trusted checks and no
+to the commit prompt. To restart dispatch, use
+`./rmgr resume historical-catalog` and run the command above. The existing
+deadline and call cap still apply. Local checks consume wall time and no
+model calls. Workers and critics can use the remaining calls.
+
+Start on the branch recorded at import, at the original base or the most
+recent commit integrated by this campaign. Keep the index clear. The manager
+requires a passing independent reproduction, checks the frozen diff and scope,
+and runs the same local checks as verified batch integration. It checks the
+combined result again when the branch has advanced relative to the candidate.
+Each success lands separately. The decision and integration event record
+`rmgr --auto-verify` and `auto-verified`. With `--auto-revise`, eligible critic
+rejections return to the author. Other objections, deferred packets, failed
+checks and conflicts stay in review. Use `./rmgr show TASK` and
+`./rmgr monitor historical-catalog --once` to investigate them.
+
+The two integration flags `--auto-verify` and `--fast-n-loose` are mutually
+exclusive. Either can be paired with `--auto-revise`.
 
 **`--fast-n-loose` changes the checked-out branch immediately.** Start from a clean
 branch dedicated to the run. For example, after creating a patch campaign, run

@@ -121,7 +121,7 @@ def parser():
             mode.add_argument(
                 "--reckless",
                 action="store_true",
-                help="Accept the selected reviews without individual confirmation or verification",
+                help="Apply bulk approvals without verification and requeue eligible critic rejections",
             )
             cmd.add_argument(
                 "--merge",
@@ -233,6 +233,12 @@ def parser():
             cmd.add_argument("--check", action="store_true", help="Test browser availability only")
         if op == "run":
             cmd.add_argument(
+                "--auto-revise",
+                action="store_true",
+                help="Return refuted or challenged patches to the author for correction and fresh "
+                "review, at most twice per task within the existing campaign budget",
+            )
+            cmd.add_argument(
                 "--browser",
                 action="store_true",
                 help="Allow independent offline browser tests on this run",
@@ -247,7 +253,14 @@ def parser():
                 action="store_true",
                 help="Let accepted work propose new patches inside the existing patch campaign's paths",
             )
-            cmd.add_argument(
+            landing = cmd.add_mutually_exclusive_group()
+            landing.add_argument(
+                "--auto-verify",
+                action="store_true",
+                help="Trust pending and new critic-passed patches for local execution outside "
+                "the sandbox and integrate each that passes verification on the campaign branch",
+            )
+            landing.add_argument(
                 "--fast-n-loose",
                 action="store_true",
                 help="Land each new critic-passed patch on this branch without local tests or confirmation",
@@ -262,6 +275,11 @@ def parser():
             cmd.add_argument("--script", type=Path)
         if op == "retry":
             cmd.add_argument("--reason", required=True)
+        if op == "pause":
+            cmd.add_argument(
+                "--wait", action="store_true",
+                help="Wait for the repository scheduler lock after pausing dispatch",
+            )
         if op == "campaign":
             cmd.add_argument(
                 "action", choices=["add", "show"], help="Import a file or print the original JSON"
@@ -280,6 +298,8 @@ def parser():
 
 
 def execute(s, a):
+    if a.op in ("run", "verify"):
+        integrate.check_scheduler(s)
     if a.op == "init":
         return str(s.state)
     if a.op == "doctor":
@@ -339,6 +359,17 @@ def execute(s, a):
         return data if a.json else run_summary.render(data, monitor.use_color(a.no_color))
     if a.op in ("pause", "resume", "cancel", "retry"):
         cid = runner.control(s, a.op, a.id, getattr(a, "reason", None))
+        if a.op == "pause":
+            if not a.wait:
+                return f"Paused {cid}. Active jobs can finish. Wait for runner exit before verification."
+            from .store import lock
+
+            # Never wait while holding the decision lock or a database transaction.
+            print(f"Paused {cid}. Waiting for the scheduler lock…", file=sys.stderr, flush=True)
+            with lock(s.state / "scheduler.lock", wait=True):
+                if s.campaign(cid)["status"] != "paused":
+                    raise Conflict(f"{cid} resumed while waiting")
+            return f"Paused {cid}. Scheduler lock released."
         return f"{a.op} recorded. Runner command ./rmgr run {cid}"
     if a.op == "recover":
         from .store import lock
@@ -359,6 +390,8 @@ def execute(s, a):
             return f"{warning}Preview ./rmgr integrate --campaign {t['campaign']} or manually git cherry-pick {t['candidate_oid']}"
         return t["state"]
     data = views.overview(s, inbox=a.op == "inbox")
+    if a.op == "inbox" and not a.json:
+        return views.inbox_text(s, data)
     return data if a.json else views.status(data)
 
 
@@ -378,7 +411,7 @@ def main():
         finally:
             s.db.close()
     except KeyboardInterrupt:
-        return 0
+        return 130 if a.op == "pause" and a.wait else 0
     except BrokenPipeError:
         # A reader such as head intentionally stopped consuming a feed.
         with open(os.devnull, "w") as sink:

@@ -5,7 +5,7 @@ import textwrap
 from collections import Counter
 from datetime import datetime
 
-from . import monitor
+from . import monitor, policy
 from .store import Conflict, parse
 
 
@@ -40,6 +40,7 @@ def build(s, cid, stop_seq=None):
     children = []
     integrated = {}
     blocked = {}
+    revisions = []
     declined = Counter()
     # The latest task rows may have changed since this stop. Replay transitions,
     # including earlier runs for outstanding work and cumulative reservations.
@@ -52,6 +53,10 @@ def build(s, cid, stop_seq=None):
     ):
         tid, kind = row["task"], row["kind"]
         current = row["seq"] > start["seq"]
+        if current and kind == "decision":
+            decision = parse(row["payload"])
+            if decision["action"] == "revise" and decision.get("author") == policy.AUTO_REVISER:
+                revisions.append({"id": tid, "revision": decision["revision"]})
         if current and kind == "integrated":
             integrated[tid] = parse(row["payload"])["commit"]
         if current and kind == "integration_blocked":
@@ -123,6 +128,9 @@ def build(s, cid, stop_seq=None):
         "task_count": sum(t["role"] != "planner" for t in tasks.values()),
         "task_limit": settings["limits"]["max_tasks"],
         "fast_n_loose": settings.get("fast_n_loose"),
+        "auto_verify": settings.get("auto_verify"),
+        "auto_revise": settings.get("auto_revise", False),
+        "revisions": revisions,
         "rolling_head": settings.get("rolling_head", False),
         "implementation_followups": settings.get("implementation_followups", False),
         "browser": settings.get("browser"),
@@ -159,10 +167,19 @@ def render(data, color=False):
         lines.append("Rolling HEAD · fresh work follows campaign integrations")
     if data.get("implementation_followups"):
         lines.append("Implementation follow-ups enabled within existing patch permissions")
+    if data.get("auto_revise"):
+        revised = data["revisions"]
+        ids = ", ".join(f"{item['id']} r{item['revision']}" for item in revised)
+        lines.append(
+            f"Auto-revise · {len(revised)} sent back for correction" + (f" · {ids}" if ids else "")
+        )
     if fast := data.get("fast_n_loose"):
         lines.append(
             f"Fast-n-loose · {fast['branch']} · local checks bypassed · starting HEAD {fast['rollback']}"
         )
+    if checked := data.get("auto_verify"):
+        lines.append(f"Auto-verify · {checked['branch']} · starting HEAD {checked['rollback']}")
+    if fast or checked:
         for tid, commit in data["integrated"].items():
             lines.append(f"Integrated {tid} · {commit}")
         for tid, why in data["integration_blocked"].items():

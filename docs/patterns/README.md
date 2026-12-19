@@ -91,9 +91,17 @@ To prove minimality, take any noninjective endomorphism of a finite structure. R
 
 [explore.py](../../casaubon/explore.py) searches directly for proper idempotent endomorphisms. It fixes names, prunes assignments as soon as an assigned fact would be lost, and composes successive retractions. The search is exponential. The Python search has one sort. The Agda product supports many.
 
+### Identify vertices
+
+Use distinct hashable vertices. As with Python dictionary keys, two references
+denote the same vertex when `x is y or x == y`. This applies to names, facts,
+path joins and fixed points of a retraction. For example, if `v = float("nan")`,
+reuse `v` wherever that vertex occurs. A fresh `float("nan")` is a distinct
+vertex. The map sending `v` to itself fixes it even though `v == v` is false.
+
 ### Declare the arity of an empty table
 
-`Model(vertices, relations, names)` still infers arities from rows. Use distinct hashable vertices, a set of tuples per relation and an optional dictionary from constant names to vertices. Relation names must be nonblank strings. The optional `arities` dictionary can specify any subset of the relations, including empty ones. Each declared arity must be a nonnegative integer (booleans are rejected). Every row must have the required length and use only model vertices.
+`Model(vertices, relations, names)` still infers arities from rows. Use a set of tuples per relation and an optional dictionary from constant names to vertices. Relation names must be nonblank strings. The optional `arities` dictionary can specify any subset of the relations, including empty ones. Each declared arity must be a nonnegative integer (booleans are rejected). Every row must have the required length and use only model vertices.
 
 ```python
 from casaubon.explore import Model, core, product

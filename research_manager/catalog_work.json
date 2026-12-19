@@ -1,0 +1,596 @@
+{
+  "features": [
+    [
+      "collection",
+      "",
+      "Build a single offline HTML entry point to the historical collection. Provide browsable case, document, transcription and claim views with reciprocal links.",
+      "Every real item is reachable, including untranscribed documents and constructed exercises. Support deep links, history, keyboard navigation and empty filters. Check links in a browser."
+    ],
+    [
+      "collation",
+      "",
+      "Implement an offline Greek and Latin parallel passage collation report. Choose passages by ID, group exact shared grant links, and align same-language word sequences.",
+      "Show original tokens, punctuation, repeated words and unmatched text. Cross-language juxtaposition must never imply word translation. Test a bilingual pair and an insertion in a repeated phrase."
+    ],
+    [
+      "supports",
+      "",
+      "Compute the minimal sets of named documents supporting either sign of a query. Expose a reusable API and a text/JSON command with an explicit document pool and search bound.",
+      "Return all inclusion-minimal sets within bounds with replayable proof routes. Independently enumerate small pools including alternative routes, empty support, opposing evidence and truncation."
+    ],
+    [
+      "reader_notes",
+      "reader",
+      "Add optional local annotations and a portable reading list to the existing offline desk. Export and import a versioned JSON file without a server.",
+      "Preserve passage IDs and Unicode. Detect stale references and duplicate records, reject malformed imports atomically, render notes as text and support editing, deletion and keyboard access."
+    ],
+    [
+      "registry_structure",
+      "registry",
+      "Harden source discovery against malformed case collections. Focus on structural validation and unique lookup. Check nested types, nonempty metadata, duplicate JSON keys, passage lists, reserved aliases and slug collisions before use. Leave vocabulary and term sorts to dialogue.validate.",
+      "Exercise temporary case trees. Reject empty and malformed literal syntax such as a lone ! at discovery with case path, document and passage context. Preserve valid Unicode, real cases, order and selectors. Keep structure checks independent of corpus imports."
+    ],
+    [
+      "staging",
+      "",
+      "Build a read-only accession checker for candidate catalog entries supplied as a separate JSON file. Preview a proposed merge against the local registry and catalog.",
+      "Report all actionable errors by record and field, duplicate keys and conflicting IDs, missing locators, normalization and direct-grant mismatches. Never modify the collection. Test valid unlinked text and a staged batch containing both acceptable and bad rows."
+    ],
+    [
+      "grant_diagnostics",
+      "dialogue",
+      "Give actionable diagnostics when validating typed document grants. Use the originating case.json path, document key, passage locator and failing literal, retaining the parser's error as context. Validate through dialogue.validate even for synthetic in-memory documents.",
+      "Exercise a lone !, an unknown predicate, a wrong sort and a noncanonical grant with independent injected document fixtures. Confirm current valid sources and rule diagnostics are unchanged. Keep the existing registry and parser APIs."
+    ],
+    [
+      "retractions",
+      "",
+      "Find minimal sets of direct grants whose withdrawal changes a selected signed verdict. Provide bounded text and JSON reports with document and locator identities.",
+      "Withdrawing one duplicate attribution must leave another intact. Replay each survivor set from scratch, handle BOTH and multiple independent proof routes and report incomplete searches."
+    ],
+    [
+      "reader_alignment",
+      "atlas",
+      "Link the comparison atlas back to transcriptions in place. Let a reader trace each proof leaf to all linked excerpts and isolate uncovered leaves.",
+      "Preserve signed identity and individual witnesses, label local premises and conclusions, distinguish empty coverage from missing data and test screen reader labels and keyboard use."
+    ],
+    [
+      "phrase",
+      "catalog",
+      "Extend the concordance with positional phrase windows in the original Greek or Latin. Add optional whole-token proximity, deterministic context and offsets in JSON.",
+      "Exercise repeated hits, elision, final sigma, combining marks, punctuation and start/end windows. Offsets must extract actual substrings. Preserve ordinary catalog queries and frequency output."
+    ],
+    [
+      "bibliography",
+      "",
+      "Generate an edition and locator bibliography from the local catalog and registry. Offer a human Markdown view and a structured offline interchange format.",
+      "Keep multiple editions, translation witnesses and document URLs separate. Show excerpt IDs and provenance gaps without guessing authorship, dates or publisher. Check escaping and stable keys."
+    ],
+    [
+      "dialogue_diff",
+      "",
+      "Build a transcript comparison tool for two legal transcripts. Align queries by actor and typed meaning while retaining source lines and original readings.",
+      "Separate changed meanings, verdict changes, changed grounds, insertion and deletion. Repeated questions, ambiguous lines, push/pop and rejected input must be explained without silent pairing."
+    ],
+    [
+      "rule_graph",
+      "rulecheck",
+      "Expose a query-focused dependency analysis for the signed rule DAG. Include reachable rules, alternative routes, leaf requirements and deterministic depth layers.",
+      "Validate before slicing, keep signs distinct, support a literal with no rule and exercise diamond-shaped dependencies, alternative conclusions, cycles and a long chain."
+    ],
+    [
+      "tei_roundtrip",
+      "tei",
+      "Add a strict reader for the project's own TEI export subset which round-trips to validated catalog records. Give a non-writing inspection command.",
+      "Recover ordering, language, original wording, edition links and grant targets. Reject broken references, duplicate identifiers, unsupported structures and malformed input with context."
+    ],
+    [
+      "glossary",
+      "",
+      "Create a browsable predicate and sort reference derived from the live signature. Connect each predicate to concrete signed examples, case locators and rules.",
+      "Show arities including nullaries, typed argument positions, count axes, unused entries and direct versus derived examples. Verify all documented examples against the parser."
+    ],
+    [
+      "source_matrix",
+      "compare",
+      "Extend comparison to a matrix for a selected group of documents and claims. Compute each document separately and display a clearly labelled pooled column.",
+      "Check all four statuses, negative query orientation, repeated selectors and order. Demonstrate the difference between shared support and a pooled derivation without altering two-way mode."
+    ],
+    [
+      "timeline_evidence",
+      "timeline",
+      "Add a filterable history of evidence for one signed query through a transcript, showing first direct grounds and first deductions by speaker.",
+      "Use actual line numbers. Represent retractions, restored evidence after pop and later denials explicitly. Do not confuse the sequence of turns with historical influence."
+    ],
+    [
+      "replay_scrub",
+      "replay_html",
+      "Add an accessible move-by-move inspector to replay HTML. Show actor-local changes in readings, signed commitments and evidence at the selected move.",
+      "Scrub backward across push/pop, change speakers and deep-link a move. Test zero-result and ambiguous steps and ensure the inspector never leaks future state into earlier snapshots."
+    ],
+    [
+      "diagnose",
+      "lint",
+      "Add an opt-in explanation for unused or shadowed readings and commitments in a dialogue. Track each binding's lifetime and cite affected query lines.",
+      "Distinguish never queried, superseded, popped and active bindings. Include nested scopes and independent speakers. Avoid unsupported warnings when earlier lines could not be parsed."
+    ],
+    [
+      "pathways",
+      "provenance",
+      "Support side-by-side explanation of two proofs for a chosen sign. Highlight their common premises and the first diverging sources or rule applications.",
+      "Retain distinct witnesses for the same literal, alternative proof trees and reused subproofs. Avoid claiming uniqueness or absence when enumeration has been capped."
+    ],
+    [
+      "reader_index",
+      "index",
+      "Add a reverse index from signed claims to all direct locators, linked excerpts and possible rule conclusions in the offline Markdown index.",
+      "Keep grants distinct from reachable conclusions. Verify stable anchors, Markdown escaping and links for repeated claims, negation, count axes and passages in two languages."
+    ],
+    [
+      "grant_gaps",
+      "coverage",
+      "Add a prioritized transcription worklist using the number of judgments and proof routes relying on an uncovered grant. Include a machine-readable report.",
+      "Give checkable scoring components, document, locator and reasons. Include zero-use grants and multiple linked languages. Label proof-selection bias and preserve the existing totals."
+    ],
+    [
+      "rule_trace",
+      "certify",
+      "Add a diagnostic API mapping emitted session answers back to their sample, selected rules and required declarations, without changing the generated modules.",
+      "Cross-check declaration names against actual output. Exercise both signs, local grants, repeated queries, OPEN, and shared prerequisites. Describe the limits of this trace."
+    ],
+    [
+      "countermodels",
+      "explore",
+      "Add a bounded search for a smallest existential conjunction distinguishing two finite relational examples under supplied names and sorts.",
+      "Produce a witness on one side and a checked failed match on the other. Compare with brute force on tiny models. Report bounds, symmetry choices and incomplete results honestly."
+    ],
+    [
+      "reading_delta",
+      "readings",
+      "Support controlled comparisons of two reading environments on the same list of original questions, with only changed elaborations and verdicts shown.",
+      "Expose resolved claims and per-side ambiguity. Exercise the will and nature examples, invalid axes, and cases where the meaning changes but the four-valued status stays the same."
+    ],
+    [
+      "pattern_inspect",
+      "pattern_atlas",
+      "Extend the finite pattern viewer with a custom map checker. Show the images of vertices and incident tuples as a reader changes one assignment at a time.",
+      "Preserve distinguished names, repeated coordinates and types. Display failed mappings with a concrete offending tuple. Check keyboard navigation and deterministic offline rendering."
+    ],
+    [
+      "local_conflicts",
+      "conflicts",
+      "Show a bounded set of minimal ways to repair clashes by dropping selected documents, with protected documents kept fixed.",
+      "Verify survivors against fresh closure. Distinguish subset minimal from minimum size, unavoidable clashes from truncation and already consistent inputs from empty results."
+    ],
+    [
+      "grounding",
+      "terms",
+      "Expose a lazy, bounded enumeration of well-typed ground atoms by predicate, partial argument bindings and optional signs for use in interactive tools.",
+      "Respect the live sorts, canonical spelling and deterministic order. Cover nullaries, empty filters, wrong positions, count axes and a strict limit without building a huge product."
+    ],
+    [
+      "witness_explain",
+      "witness",
+      "Add structured diagnostics for failed witness checks. Identify the first invalid component of a proposed map and its effect on the target structure.",
+      "Distinguish missing assignments, sort errors, moved names and lost relation tuples. Preserve the checker result on valid examples and give deterministic diagnostics for multiple faults."
+    ],
+    [
+      "completion_cost",
+      "completions",
+      "Add optional costs on candidate assumptions to distinguish cheap sufficient explanations from fewest assumptions. Keep the original mode intact.",
+      "Handle ties, invalid costs, alternative proof routes, signed conflicts and check bounds. Use a brute-force oracle to show when a larger set is cheaper. Identify unproven optima."
+    ],
+    [
+      "registry_refs",
+      "registry",
+      "Expose a read-only reverse lookup of document references in case transcripts. Retain line, case, speaker and explicitly expanded collection aliases.",
+      "Follow the dialogue grammar. Distinguish defining case from reuse. Test comments, malformed selectors, repeated imports and constructed examples without mutating the default registry."
+    ],
+    [
+      "session_snapshot",
+      "dialogue",
+      "Expose a detached immutable session snapshot API for downstream viewers. Include actor state, current readings, grounds and scope depth.",
+      "Taking a snapshot must not create speakers or affect turn numbering. Check nested scopes, failed commands, isolation between sessions and immunity to later mutations."
+    ],
+    [
+      "crosswalk",
+      "",
+      "Build a source-to-proof crosswalk over the bundled replay. Map actual question lines to the formal declarations they generate and the contributing document locators.",
+      "Show which questions have no emitted answer and why. Reconcile totals with replay and Agda output, keeping direct grants, derived answers and personal premises separate."
+    ],
+    [
+      "edition_diff",
+      "",
+      "Compare two user-supplied catalog snapshots by stable passage ID. Produce a reviewable text or JSON diff separating transcription, gloss, provenance and mappings.",
+      "Show exact changed spans, added and removed IDs, field-only changes and grant sign reversals. Handle Unicode consistently, reject invalid snapshots and never rewrite either input."
+    ],
+    [
+      "sensitivity",
+      "",
+      "Produce a bounded rule sensitivity report for a collection of source documents. Measure what ceases to follow if one selected rule is withheld at a time.",
+      "Compute both signs and changed proof grounds even when status stays fixed. Verify alternate proofs and direct support survive. Leave the module-level rule set unchanged."
+    ],
+    [
+      "citation_export",
+      "",
+      "Produce portable source citation cards for a chosen claim in one document. Export a print layout and plain text with traceable proof steps and excerpts.",
+      "Keep exact locators, editions, URLs, languages and IDs. Provide explicit uncovered and OPEN states. Check safe text rendering and multi-page printing without a network."
+    ],
+    [
+      "catalog_sqlite",
+      "",
+      "Add a reproducible read-only query workflow over an exported SQLite snapshot of the catalog, documents, locators, signed grants, rules and their links.",
+      "Enforce referential integrity, never overwrite existing files, and demonstrate parameterized queries for bilingual evidence and missing grants. Round-trip every excerpt and signed link."
+    ],
+    [
+      "argument_map",
+      "",
+      "Render a self-contained, keyboard-accessible argument map for a signed query with source and rule nodes, visibly separated opposing grounds and alternative paths.",
+      "Keep leaves identifiable, show OPEN premises and avoid merging distinct evidence for a shared literal. Bound graph expansion, test malicious text as data and check small and large layouts."
+    ]
+  ],
+  "extensions": [
+    [
+      "catalog_filters",
+      "catalog",
+      "Add composable filters for edition, locator, linked and unlinked status and exact passage ID. Distinguish no matches from an invalid selector."
+    ],
+    [
+      "reader_compare",
+      "reader",
+      "Add a shared-grants and differences view for two selected excerpts. Show exact signed intersections and opposite signs with document locators."
+    ],
+    [
+      "atlas_local",
+      "atlas",
+      "Support hypothetical grants as an isolated what-if overlay in the atlas. Mark them, show changed answers, reset completely and preserve published judgments."
+    ],
+    [
+      "tei_selection",
+      "tei",
+      "Allow selective TEI export by document and language. Ensure the result has no dangling internal references. Check empty, mixed and unlinked selections."
+    ],
+    [
+      "proof_count",
+      "provenance",
+      "Count alternative proof trees without enumerating them. Use shared subproblems and a cap. Cross-check counts against exhaustive small enumerations."
+    ],
+    [
+      "conflict_paths",
+      "conflicts",
+      "Explain each conflict with paired minimal grounds and highlight exactly which document links are shared between the opposing explanations."
+    ],
+    [
+      "trace_export",
+      "replay_html",
+      "Add a print-friendly selected range of transcript turns including initial context, speaker changes, readings and an end-of-range evidence key."
+    ],
+    [
+      "case_links",
+      "index",
+      "Add an index by transcript question and its different readings. Link to case and original line, preserve repetitions and identify multi-speaker questions."
+    ],
+    [
+      "typed_hint",
+      "terms",
+      "Offer bounded, deterministic typo suggestions for unknown predicates and argument names constrained to the required sort. Never silently correct input."
+    ],
+    [
+      "proof_diff",
+      "compare",
+      "Let users restrict the comparison to differences in direct versus derived support even when the status agrees. Include source locators and rule names."
+    ],
+    [
+      "source_authority",
+      "registry",
+      "Document and enforce a conservative HTTPS authority policy for source URLs. Preserve the stored spelling. Reject controls, credentials, invalid ports, malformed numeric hosts, empty labels, backslashes and lossy Unicode host transformations. It is fine to require canonical ASCII DNS or punycode hostnames. Check https://xn--bß.example/ and U+115F as explicit invalid cases. Preserve Unicode titles and path text. Use the offline browser to check accepted controls."
+    ],
+    [
+      "lint_json",
+      "lint",
+      "Produce editor-friendly diagnostics with exact original line ranges and stable machine codes. Check leading whitespace, Greek, bad input and multiple independent errors."
+    ],
+    [
+      "reading_cost",
+      "readings",
+      "Compute the smallest set of available documents distinguishing the readings of a phrase by status vectors, exposing indistinguishable alternatives and bounds."
+    ],
+    [
+      "timeline_compare",
+      "timeline",
+      "Compare actor-local versus pooled judgments at each move and expose exactly which additional grants first enable a distributed proof."
+    ],
+    [
+      "coverage_language",
+      "coverage",
+      "Show per-language and per-edition intersections of direct grant coverage. Deduplicate shared grants without merging distinct document keys."
+    ],
+    [
+      "diagnose_rules",
+      "rulecheck",
+      "Add a non-mutating audit for duplicate rule bodies, redundant premises and alternative derivable paths. Demonstrate soundness on small independent graphs."
+    ],
+    [
+      "certificate_slices",
+      "certify",
+      "Expose the dependency slice of a selected session answer as a standalone module against the existing kernel. Compile representative slices in scratch."
+    ],
+    [
+      "source_describe",
+      "__main__",
+      "Add an opt-in machine-readable command inventory to the main CLI covering the shipped offline tools, capabilities and actual invocation examples."
+    ],
+    [
+      "pattern_search",
+      "explore",
+      "Expose an optional bound and diagnostic counts for a costly finite model search. Keep exhaustive defaults and distinguish exhaustion from impossibility."
+    ],
+    [
+      "witness_files",
+      "witness",
+      "Allow validation of a supplied JSON witness against a named bundled comparison. Check malformed mappings, missing assignments and exact tuple preservation."
+    ],
+    [
+      "session_history",
+      "dialogue",
+      "Provide an opt-in library iterator over successful transcript moves and queries with original line numbers, actor groups, readings and post-move statuses."
+    ],
+    [
+      "completion_blocks",
+      "completions",
+      "Explain an impossible completion relative to a finite assumption pool by exposing unreachable leaves and rules with unmet premises for each sign."
+    ],
+    [
+      "collection_tours",
+      "collection",
+      "Add curated paths through the existing collection for person, nature and procession with stable stop IDs, original links and a printable outline."
+    ]
+  ],
+  "studies": {
+    "01": "Contrast existence before the ages with absence before generation. Compare the Arius excerpt, both Nicene languages and the denial in the anathema.",
+    "02": "Test what unity of substance entails about the number of hypostases. Compare Tertullian and the Alexandrian terminology under explicit competing readings.",
+    "03": "Trace shared worship versus explicit denial of creation. Distinguish the Constantinopolitan creed from the statement in the next synod's fragment.",
+    "04": "Reconstruct the title through birth and identity and the passion through crucifixion. Contrast direct grants, the Leo route and a missing premise in the reply.",
+    "05": "Compare Vincent's union language with the count and four exclusions in Chalcedon. Find an actual point at which shared language no longer settles a query.",
+    "06": "Evaluate all three readings of one nature under the same grants. Identify the exact places where changing the sense changes the answer to an anathema.",
+    "07": "Track natural and personal wills through both speakers and compare the 681 and 2014 contexts. Distinguish absence of a count from an opposing count.",
+    "08": "Inspect types for image, prototype and act of honour. Show precisely which transfer the rule licenses and a nearby ill-typed move it excludes.",
+    "09": "Compare inclusive procession and hypothetical exclusivity with the Florence mapping. Separate the number of principles from the number of terms in a phrase.",
+    "10": "Minimize a proof distributed across speakers. Provide a constructed control where intersection and pooled closure agree and one where they differ.",
+    "11": "Index the counterpositions by the exact clashing claim. Distinguish documentary attribution from a trial objection and demonstrate restoration after pop.",
+    "12": "Separate Gregory's maxim, an express affirmation and a hypothetical denial. Test the distinction between a signed denial and constructive negation.",
+    "13": "Present the Latin procession excerpts together. Test attribution to both Father and Son separately from the number of principles, including withheld premises."
+  },
+  "proofs": [
+    [
+      "KnowledgeOrder",
+      "Construct Transport from inclusion of grants by recursion on Derive, then discharge the transport hypothesis of status-monotone. Leave the generator untouched."
+    ],
+    [
+      "Conversation",
+      "Prove a reusable preservation lemma for extending speaker contexts. Show how it specializes to shared versus pooled evidence without adding any new inference rule."
+    ],
+    [
+      "Fourfold",
+      "Prove a converse or precise failure of reconstruction for incoming and outgoing bits on nonrectangular boundaries. Supply a finite example or a precise needed hypothesis."
+    ],
+    [
+      "Patterns",
+      "Give a compositional law for the existing structure-preserving maps and an application to moving a witness through a product or retraction. Check every name and sort."
+    ],
+    [
+      "Healing",
+      "Prove a precise separation or entailment left implicit in the healing example. Expose the weakest extra premise used and a constructive boundary case."
+    ],
+    [
+      "Origins",
+      "Extend the single and joint source analysis to a mixed product example. Specify which constructor information survives projection and prove any claimed obstruction."
+    ]
+  ],
+  "audits": {
+    "catalog": [
+      "canonical versus decomposed Greek, accents, casefold expansions and sigma",
+      "reordered JSON fields, duplicate IDs, broken grant links and catalog-only records",
+      "intersections of search terms, document aliases, language and exact negative grants"
+    ],
+    "registry": [
+      "invalid case directories, slug collisions, reserved selectors and hidden entries",
+      "URL authority boundaries, nonprinting metadata and type errors in nested JSON",
+      "unknown or repeated grants, duplicate keys and the path reported by each error"
+    ],
+    "dialogue": [
+      "nested branching and speaker-local versus shared premises",
+      "state before and after failed commands, including turn numbers and stack depth",
+      "a fresh fixed-point oracle versus backward reasoning across all bundled examples"
+    ],
+    "certify": [
+      "collisions among emitted names, comments and Unicode input",
+      "answer parity for both signs and contradictions across multiple actor groups",
+      "declaration order and dependency closure after reordering independent samples"
+    ],
+    "terms": [
+      "round trips for all typed heads and one representative of each argument sort",
+      "single token mutations, invalid types and precise blame positions",
+      "empty arguments, delimiters, unexpected whitespace and confusing Unicode lookalikes"
+    ],
+    "reader": [
+      "filter changes followed by deep links, back, forward and reset",
+      "tab order, focus recovery, live feedback and narrow viewport overflow",
+      "text round-trip and markup escaping with hostile synthetic catalog metadata"
+    ],
+    "atlas": [
+      "per-leaf citations in overlapping proofs for opposite signed queries",
+      "keyboard navigation through proof comparisons at narrow and wide widths",
+      "synchronization of URL fragments, selections, reset and visible grant links"
+    ],
+    "tei": [
+      "XML escaping, language tags, NFC, mixed direction text and control characters",
+      "uniqueness and referential integrity after input reordering and repeated grant links",
+      "the exported edition and locator information versus the original catalog records"
+    ],
+    "provenance": [
+      "repeated subproofs and alternative sources for an identical grant",
+      "caps immediately before, at and after the final proof",
+      "independent proof-tree verification for both signs under inconsistent contexts"
+    ],
+    "completions": [
+      "small complete powersets compared with the optimized minimal search",
+      "a bound reached at each enumeration frontier including zero-cost premises",
+      "contradictory assumptions, duplicate candidates and an already supported target"
+    ],
+    "conflicts": [
+      "direct disagreements versus conflicts introduced only after pooled inference",
+      "redundant documents and alternative supports for each conflicting sign",
+      "completeness and monotonicity as signed evidence is added in different orders"
+    ],
+    "explore": [
+      "direct versus transitive edges under all named alignments",
+      "enumeration of maps on tiny sorted structures with repeated names and empty relations",
+      "independent brute-force lower bounds on the cardinality of a retract"
+    ],
+    "witness": [
+      "preservation of each name, sort and relation under single-coordinate edits",
+      "whether true retractions fix every retained vertex and preserve all tuples",
+      "mismatched signatures, malformed domains and aliasing of source and target data"
+    ],
+    "rulecheck": [
+      "alternative derivations that conceal a cycle behind a direct grant",
+      "topological ordering of deep chains, diamonds and disconnected components",
+      "stability of cycle witnesses and errors under rule and premise permutations"
+    ],
+    "compare": [
+      "left-right reversal and negation of a query in four-valued comparison",
+      "loss of provenance when two different documents share an identical signed grant",
+      "pooling versus intersection where neither speaker alone supplies enough premises"
+    ],
+    "readings": [
+      "every phrase under each available reading and its signed reversal",
+      "document reordering, repeated inputs, invalid selectors and preservation of labels",
+      "consistency of reading cells with fresh sessions and independent direct-grant closure"
+    ],
+    "lint": [
+      "parser and linter agreement on invalid command boundaries",
+      "stack balance and actor state after several successive failed moves",
+      "recovery locations for whitespace, CRLF, comments and malformed Unicode input"
+    ],
+    "timeline": [
+      "whether an intermediate snapshot changes after later moves or pop",
+      "speaker versus group attribution when adding a shared premise",
+      "agreement of transitions with replay from every possible prefix of real cases"
+    ],
+    "coverage": [
+      "document-local grant identity when the same literal has many sources",
+      "catalog-only records, unrepresented grants and repeated language witnesses",
+      "reconciliation of summaries and exact links after removing one excerpt at a time"
+    ],
+    "index": [
+      "link targets after changing heading order, duplicate labels and punctuation",
+      "relative path correctness when rendered from a different working directory",
+      "display of titles and exact locator values containing Markdown control characters"
+    ],
+    "pattern_atlas": [
+      "rendered map data versus independently recomputed products and retracts",
+      "tab navigation, focus persistence and trace highlighting at 320px width",
+      "selection changes across every alignment and relation mode in both directions"
+    ],
+    "replay_html": [
+      "visible judgments versus the original line, actor and query across all cases",
+      "state restoration after moving across nested branches in both directions",
+      "keyboard reachability, print visibility and escaped user-visible input"
+    ],
+    "__main__": [
+      "stdout and stderr separation for invalid selectors, claims and CLI combinations",
+      "equivalence of JSON and plain output for the replay, source and catalog commands",
+      "invocation from an unrelated working directory, no bytecode writes and UTF-8 output"
+    ],
+    "make_cases": [
+      "reproducibility of both generated modules in clean temporary copies",
+      "interrupted regeneration and preserving preexisting data after a write failure",
+      "exact detection of one stale answer, declaration or source link at a time"
+    ]
+  },
+  "case_probes": [
+    [
+      "branch",
+      "dialogue",
+      "Insert each legal local objection to a sign queried in this case inside a fresh push/pop at every query. Compare restored grants, readings, answers and proof origins with unmodified replay. Account for turn numbers."
+    ],
+    [
+      "answer",
+      "certify",
+      "Independently construct the actor contexts from the transcript, check each query against its emitted session declaration and compile a scratch variant with one premise removed. Explain affected answers and the boundary of the proof."
+    ],
+    [
+      "meaning",
+      "readings",
+      "For each question, distinguish what a change in readings alone could affect from the consequences of varying one local premise. Include the unchanged typed questions as controls. Compare both signs and all available senses."
+    ],
+    [
+      "reduce",
+      "lint",
+      "Minimize the original legal transcript for each distinct final verdict with deletion and replay. Keep actor and resolved question fixed. Compare independent reduction orders and check linter acceptance of the reduced transcripts."
+    ]
+  ],
+  "document_probes": [
+    [
+      "dependence",
+      "provenance",
+      "Remove each direct grant singly and in pairs from this fragment in scratch. Which inferences lose their last support, which retain an alternative, and which proof witnesses change? Compare to an independently implemented closure."
+    ],
+    [
+      "pooled",
+      "compare",
+      "Pair this fragment with all other documents and find every signed consequence that pooling adds to its own closure. Classify imports versus genuinely distributed derivations. Minimize each novel route and check the comparison API."
+    ],
+    [
+      "coverage",
+      "coverage",
+      "Reconstruct this fragment's direct coverage from raw case and catalog data. In scratch add or remove each applicable excerpt link, including a wrong sign and a grant from another source. Compare validation and summary changes."
+    ],
+    [
+      "objections",
+      "conflicts",
+      "Determine which single local objections create a clash with this source, directly or by inference. Use all signed premises in the rule graph and this fragment. Independently check the minimal grounds of each reported conflict."
+    ],
+    [
+      "needs",
+      "completions",
+      "For each unresolved rule goal touching this fragment, compare minimal missing premises with an exhaustive powerset of its relevant rule leaves. Keep the target out of the pool. Include achieved goals as controls and bound the search."
+    ]
+  ],
+  "passage_probes": [
+    [
+      "search",
+      "catalog",
+      "Reconstruct every token position in the excerpt and derive a search oracle for all present words and adjacent phrases. Compare original, decomposed and accent-insensitive queries, with document and language filters and near-miss controls."
+    ],
+    [
+      "export",
+      "tei",
+      "Trace every field of this witness and its signed links through the interchange export. In scratch vary punctuation, linking, edition and locator independently. Parse the XML independently and identify information loss or broken references."
+    ],
+    [
+      "display",
+      "reader",
+      "Follow this entry from search to deep link to comparison and back. Check original text, exact locator and distinct gloss, reading and grant sections in the rendered DOM. Compare a related entry and an unrelated language or unlinked control."
+    ]
+  ],
+  "review": [
+    [
+      "oracle",
+      "Construct an independent reference result from raw local inputs and compare the public behavior on the complete small domain or a justified finite subset."
+    ],
+    [
+      "errors",
+      "Probe realistic malformed inputs at its public boundaries, including two simultaneous errors and a valid recovery. Check diagnostics, exit behavior and partial writes."
+    ],
+    [
+      "scale",
+      "Measure the first practical scaling bottleneck on small, medium and larger legal fixtures. Explain the growth using work counts, result sizes and a predicted bound. Keep each run under 30 seconds and each generated fixture under 5 MiB."
+    ],
+    [
+      "portability",
+      "Reproduce the documented workflow from another working directory and a clean copy. Check deterministic results under input reordering, Unicode paths, different hash seeds and repeated invocation. Distinguish intentionally ordered output."
+    ]
+  ]
+}
