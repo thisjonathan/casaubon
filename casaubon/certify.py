@@ -20,9 +20,15 @@ def _name(value):
     return value
 
 
+# Unicode Bidi_Control characters can reorder the displayed source locator.
+_BIDI_ESCAPES = {code: f"\\u{code:04X}" for code in (
+    0x061C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)
+)}
+
+
 def _comment(value):
     # Descriptions and source locators are data, confined to a line comment.
-    return " ".join(str(value).split())
+    return " ".join(str(value).split()).translate(_BIDI_ESCAPES)
 
 
 def _text(value, field):
