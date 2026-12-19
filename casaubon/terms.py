@@ -1,5 +1,8 @@
 """Immutable ground syntax for dialogue input. Certificates parse independently."""
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass, field
+from itertools import product
+from math import prod
 import re
 from types import MappingProxyType
 
@@ -54,14 +57,18 @@ class Term:
         return self.name
 
 
-def _domain(head, args):
+def _signature(head):
     if not isinstance(head, str) or head not in PREDS:
         is_string = isinstance(head, str)
         raise SortError(f"Unknown predicate {_display(head)}. See --language.",
                         code="unknown_predicate", head=head, value=head,
                         expected=None if is_string else "str",
                         actual=None if is_string else type(head).__name__)
-    domain = PREDS[head]
+    return PREDS[head]
+
+
+def _domain(head, args):
+    domain = _signature(head)
     if len(args) != len(domain):
         position = min(len(domain), len(args)) + 1
         message = f"{_display(head)} expects ({', '.join(domain)}), got {len(args)} arguments."
@@ -126,6 +133,61 @@ class SignedClaim:
 
     def __str__(self):
         return ("!" if self.denied else "") + str(self.atom)
+
+
+class GroundAtoms:
+    """A repeatable, bounded prefix of one predicate's ground questions.
+
+    Bind one-based positions to names. Omit signs for Atom values or select
+    SignedClaim.denied flags. The limit counts individual output values.
+    """
+
+    def __init__(self, head: str, *, limit: int, bindings: Mapping[int, str] | None = None,
+                 signs: Collection[bool] | None = None):
+        if type(limit) is not int or limit < 0:
+            raise ValueError("limit must be a nonnegative integer.")
+        domain = _signature(head)
+        pools = [SORTS[sort] for sort in domain]
+        if bindings is not None:
+            if not isinstance(bindings, Mapping):
+                raise ValueError("bindings must map argument positions to term names.")
+            for position, name in bindings.items():
+                if type(position) is not int or not 1 <= position <= len(domain):
+                    raise SortError(f"{head} has no argument at position {_display(position)}.",
+                                    code="position", head=head, position=position,
+                                    expected=len(domain), actual=position, value=position)
+                sort = domain[position - 1]
+                if not isinstance(name, str):
+                    raise SortError(f"{head} argument {position} needs a term name.",
+                                    code="unknown_term", head=head, position=position,
+                                    expected="str", actual=type(name).__name__, value=name)
+                _check_argument(head, position, sort, name, parsed=True)
+                pools[position - 1] = (name,) if name in pools[position - 1] else ()
+
+        if signs is None:
+            self._signs = (None,)
+        else:
+            if (not isinstance(signs, Collection) or isinstance(signs, (str, bytes))
+                    or any(type(flag) is not bool for flag in signs)):
+                raise ValueError("signs must be a collection of boolean denial flags.")
+            self._signs = tuple(flag for flag in (False, True) if flag in signs)
+        self._head = head
+        self._pools = pools
+        self._limit = limit
+        self.total = len(self._signs) * prod(map(len, pools))
+        self.truncated = self.total > limit
+
+    def __iter__(self) -> Iterator[Atom | SignedClaim]:
+        remaining = min(self.total, self._limit)
+        if not remaining:
+            return
+        for names in product(*self._pools):
+            atom = Atom(self._head, tuple(map(Term, names)))
+            for flag in self._signs:
+                yield atom if flag is None else SignedClaim(atom, flag)
+                remaining -= 1
+                if not remaining:
+                    return
 
 
 def parse_claim(text: str) -> SignedClaim:

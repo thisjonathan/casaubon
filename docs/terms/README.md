@@ -48,3 +48,57 @@ Run `python3 -B -m unittest tests.test_term_errors` from the repository
 root. The [tests](../../tests/test_term_errors.py) enumerate both signs of
 every product of the declared argument domains, including the empty product.
 Invalid inputs in the tests are selected examples.
+
+## List typed questions
+
+Run this example from the repository root with Python 3.10 or newer.
+
+```python
+from casaubon.terms import GroundAtoms
+
+page = GroundAtoms("count", bindings={1: "naturalwills"},
+                   signs=(False, True), limit=3)
+print(page.total, page.truncated)  # 6 True
+for question in page:
+    print("A ?", question)
+```
+
+The three lines after the count can go directly into a dialogue.
+
+```text
+A ? count(naturalwills,one)
+A ? !count(naturalwills,one)
+A ? count(naturalwills,two)
+```
+
+These are candidate questions. In [case 07](../../sources/07-wills/case.json),
+`681` grants two natural wills at “Exposition, natural volitions and action”.
+The exact-count rule infers the denial of one on that axis. Change the
+binding to `{1: "personalwills"}` and the question of one personal will
+is OPEN in that fragment. The mapping for `2014` §8 grants it directly.
+Enumeration chooses no reading, supplies no grants and checks no proofs.
+The `!` asks about a signed denial, distinct from proving impossibility.
+
+* Supply one predicate from [PREDS](../../casaubon/corpus.py). Bind any
+  subset of its one-based positions to exact term names. Omit `bindings`
+  or use `{}` to leave all positions free. Each varies independently in
+  `SORTS` declaration order, rightmost first. An empty domain yields no
+  results. A nullary has one assignment, so
+  `list(map(str, GroundAtoms("fusion", limit=1)))` gives `["fusion"]`.
+* Omit `signs` for `Atom` values. A collection of boolean denial flags
+  requests `SignedClaim` values. Use `(True,)` for denials alone or
+  `()` for no results. Each selected sign appears once per atom, with
+  affirmation first when both are selected. Use `str` for canonical text.
+* The required `limit` is a nonnegative integer, excluding booleans.
+  It caps each iteration, even halfway through a pair of signs.
+  `total` counts all matches by multiplying domain sizes and sign choices.
+  `truncated` means `total > limit`. Use zero for a count alone. Each
+  iteration starts over and constructs atoms on demand. Input domains
+  are held in memory and the Cartesian product is never materialized.
+* Filters are validated at construction even for zero results.
+  `SortError` identifies unknown predicates, unknown terms, wrong sorts
+  and invalid positions. For code `position`, `expected` gives the arity
+  and `actual` the supplied index. Invalid limits, binding containers or
+  sign selections raise `ValueError`.
+
+Run `python3.12 -B -m unittest tests.test_grounding` to check enumeration.
