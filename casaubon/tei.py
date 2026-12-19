@@ -1,9 +1,16 @@
-"""Export the historical catalog as UTF-8 TEI P5 XML."""
+"""Export or inspect the historical catalog's UTF-8 TEI P5 profile."""
 
 import argparse
 from pathlib import Path
+import re
 import sys
 from xml.etree import ElementTree as ET
+
+
+_TEI = "http://www.tei-c.org/ns/1.0"
+_NS = {"": _TEI}
+_XML = "{http://www.w3.org/XML/1998/namespace}"
+_ID = _XML + "id"
 
 
 def _header(root):
@@ -47,7 +54,7 @@ def render(passages):
     """Serialize validated catalog passages in input order to XML bytes."""
     from .registry import DOCS
 
-    root = ET.Element("TEI", {"xmlns": "http://www.tei-c.org/ns/1.0", "xml:lang": "en"})
+    root = ET.Element("TEI", {"xmlns": _TEI, "xml:lang": "en"})
     _header(root)
     text = ET.SubElement(root, "text")
     body = ET.SubElement(text, "body")
@@ -72,15 +79,130 @@ def render(passages):
     return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"
 
 
+class _ProfileBuilder(ET.TreeBuilder):
+    # Reject constructs that the default parser would discard or expand.
+    def doctype(self, name, pubid, system):
+        raise ValueError("TEI XML — unsupported DOCTYPE")
+
+    def comment(self, text):
+        raise ValueError("TEI XML — unsupported comment")
+
+    def pi(self, target, text):
+        raise ValueError("TEI XML — unsupported processing instruction")
+
+
+def _record(entry):
+    from .catalog import _passage
+
+    def required(path):
+        node = entry.find(path, _NS)
+        if node is None:
+            raise ValueError(f"missing {path}")
+        return node
+
+    link = entry.get("corresp")
+    if link is not None and not link.startswith("#doc."):
+        raise ValueError("expected corresp='#doc.KEY'")
+    quote = required("p/cit/quote")
+    return _passage({
+        "id": entry.get(_ID),
+        "language": quote.get(_XML + "lang"),
+        "excerpt": quote.text,
+        "work": required("p/cit/bibl/title").text,
+        "edition": required("p/cit/bibl/edition").text,
+        "locator": required("p/cit/bibl/citedRange").text,
+        "url": required("p/cit/bibl/ptr").get("target"),
+        "gloss": required("p/note[@type='gloss']").text,
+        "reading": required("p/note[@type='reading']").text,
+        "document": link.removeprefix("#doc.") if link is not None else None,
+        "grants": [note.findtext("code", namespaces=_NS)
+                   for note in entry.findall("p/note[@type='grant']", _NS)],
+    })
+
+
+def _compare(node, expected, path):
+    """Check the complete structure and registry data against a fresh export."""
+    if node.tag != expected.tag:
+        raise ValueError(f"{path} — unexpected element {node.tag!r}")
+    if node.attrib != expected.attrib:
+        raise ValueError(f"{path} — expected attributes {expected.attrib!r}")
+    if len(node) != len(expected):
+        raise ValueError(f"{path} — expected {len(expected)} children, found {len(node)}")
+    if len(node):
+        if (node.text or "").strip(" \t\r\n"):
+            raise ValueError(f"{path} — unexpected mixed content")
+    elif node.text != expected.text:
+        raise ValueError(f"{path} — expected {expected.text!r}")
+    if (node.tail or "").strip(" \t\r\n"):
+        raise ValueError(f"{path} — unexpected trailing text")
+    for i, (child, ref) in enumerate(zip(node, expected), 1):
+        name = ref.tag.removeprefix("{" + _TEI + "}")
+        _compare(child, ref, f"{path}/{name}[{ref.get(_ID, i)}]")
+
+
+def parse(data: bytes):
+    """Recover a nonempty tuple of validated catalog passages from UTF-8 XML bytes."""
+    try:
+        xml = data.decode("utf-8").removeprefix("\ufeff")
+    except UnicodeDecodeError as error:
+        raise ValueError(f"TEI XML — invalid UTF-8 at byte {error.start}") from error
+    # ElementTree would consume a second BOM after the declaration check.
+    if xml.startswith("\ufeff"):
+        raise ValueError("TEI XML — duplicate UTF-8 BOM")
+    if "\0" in xml:
+        raise ValueError("TEI XML — expected UTF-8 without NUL")
+    if re.match(r"<\?xml\s", xml):
+        declaration = xml.partition("?>")[0]
+        if not re.match(r"""<\?xml\s+version\s*=\s*['"]1\.0['"]""", declaration):
+            raise ValueError("TEI XML — expected XML 1.0 declaration")
+        encoding = re.search(r"""encoding\s*=\s*['"]([^'"]+)['"]""", declaration)
+        if encoding and encoding[1].lower() != "utf-8":
+            raise ValueError("TEI XML — expected UTF-8 declaration")
+    try:
+        root = ET.fromstring(xml, parser=ET.XMLParser(target=_ProfileBuilder()))
+    except ET.ParseError as error:
+        raise ValueError(f"TEI XML — {error}") from error
+
+    ids = set()
+    for node in root.iter():
+        key = node.get(_ID)
+        if key is not None:
+            if key in ids:
+                raise ValueError(f"TEI — duplicate xml:id {key!r}")
+            ids.add(key)
+    body = root.find("text/body", _NS)
+    if root.tag != f"{{{_TEI}}}TEI" or body is None or not len(body):
+        raise ValueError("expected a TEI document with a nonempty text/body")
+    rows = []
+    for i, entry in enumerate(body, 1):
+        try:
+            rows.append(_record(entry))
+        except ValueError as error:
+            raise ValueError(f"body entry {i} ({entry.get(_ID)!r}) — {error}") from error
+    _compare(root, ET.fromstring(render(rows)), "TEI")
+    return tuple(rows)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, metavar="FILE",
-                        help="create a new file (default: standard output)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--output", type=Path, metavar="FILE",
+                      help="create a new file (default: standard output)")
+    mode.add_argument("--inspect", type=Path, metavar="FILE",
+                      help="validate a local export and print its catalog passages")
     args = parser.parse_args(argv)
     try:
         # Registry discovery also reads source files and may report input errors.
         from . import catalog
 
+        if args.inspect is not None:
+            try:
+                rows = parse(args.inspect.read_bytes())
+            except ValueError as error:
+                raise ValueError(f"{args.inspect} — {error}") from error
+            for row in rows:
+                print(catalog.format_passage(row), end="\n\n")
+            return
         data = render(catalog.load())
         if args.output is None:
             sys.stdout.buffer.write(data)

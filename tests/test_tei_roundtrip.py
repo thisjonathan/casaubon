@@ -1,0 +1,120 @@
+"""Read the local TEI profile without changing the catalog."""
+
+from codecs import BOM_UTF8
+from dataclasses import replace
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from xml.etree import ElementTree as ET
+
+from casaubon import catalog, tei
+from casaubon.registry import ROOT
+
+
+class RoundTripTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(callable(getattr(tei, "parse", None)), "missing TEI reader")
+        self.rows = catalog.load()
+        self.by_id = {p.id: p for p in self.rows}
+
+    def test_records_and_order(self):
+        self.assertEqual(tei.parse(tei.render(self.rows)), self.rows)
+        greek = self.by_id["nicaea-son"]
+        latin = self.by_id["nicaea-latin"]
+        alone = self.by_id["tertullian-unity"]
+        edited = replace(greek, excerpt="  " + greek.excerpt + " & < >  ",
+                         grants=greek.grants[::-1], url=greek.url + "?a=1&b=2")
+        for rows in ((alone,), (latin, alone, edited), (replace(greek, grants=()),)):
+            tree = ET.fromstring(tei.render(rows))
+            ET.indent(tree, space="    ")
+            self.assertEqual(tei.parse(ET.tostring(tree, encoding="utf-8")), rows)
+
+    def test_reject_inconsistent_profile(self):
+        xml = tei.render((self.by_id["nicaea-son"], self.by_id["nicaea-latin"])).decode()
+        for old, new, context in (
+            ("nicaea-latin", "nicaea-son", "duplicate"),
+            ('xml:id="doc.325"', 'xml:id="local.editor"', "duplicate"),
+            ("#doc.325", "#doc.999", "nicaea-son"),
+            ("#doc.325", "doc.325", "corresp"),
+            ('xml:id="doc.325"', 'xml:id="doc.999"', "bibl"),
+            (' corresp="#doc.325"', "", "unlinked"),
+            ("#local.editor", "#other", "note"),
+            ("Profession §1", "Profession §2", "seg"),
+            ("!created(word)", "created(word)", "nicaea-son"),
+            ("!created(word)", "sameessence(word,father)", "repeated grant"),
+            ("01-nicaea", "wrong", "mapping|note"),
+            ('n="325"', 'n="other"', "bibl"),
+            ("grc", "en", "nicaea-son"),
+            ("https://", "http://", "nicaea-son"),
+            ("ὁμοούσιον", "ο\u0314μοούσιον", "NFC"),
+            ("</quote>", "<hi/></quote>", "quote"),
+            ("</cit>", "</cit>extra", "cit"),
+            ("<p>", '<p extra="1">', "p"),
+            ("<text>", "<text><!--extra-->", "comment"),
+            ("<body>", "<?test x?><body>", "instruction"),
+            ("<TEI ", "<!DOCTYPE TEI><TEI ", "DOCTYPE"),
+            ("version='1.0'", "version='1.1'", "XML 1.0"),
+            ("encoding='utf-8'", "encoding='latin-1'", "UTF-8"),
+            ("http://www.tei-c.org/ns/1.0", "urn:other", "TEI"),
+            ("</back>", "</back><back/>", "text"),
+            ("</TEI>", "", "line"),
+        ):
+            with self.subTest(old=old, new=new):
+                self.assertIn(old, xml)
+                with self.assertRaisesRegex(ValueError, context):
+                    tei.parse(xml.replace(old, new, 1).encode())
+        with self.assertRaisesRegex(ValueError, "body"):
+            tei.parse(tei.render([]))
+        with self.assertRaisesRegex(ValueError, "UTF-8"):
+            tei.parse(b"\xff")
+        with self.assertRaisesRegex(ValueError, "text"):
+            tei.parse((xml.split("<back>")[0] + "</text></TEI>").encode())
+
+    def inspect_file(self, path, *args):
+        return subprocess.run([sys.executable, "-B", "-m", "casaubon.tei",
+                               "--inspect", path, *args], cwd=ROOT, capture_output=True)
+
+    def check_invalid_file(self, path, data):
+        path.write_bytes(data)
+        failed = self.inspect_file(path)
+        self.assertEqual(failed.returncode, 2, failed.stderr)
+        self.assertEqual(failed.stdout, b"")
+        self.assertIn(path.name.encode(), failed.stderr)
+        self.assertNotIn(b"Traceback", failed.stderr)
+        self.assertEqual(path.read_bytes(), data)
+
+    def test_utf8_bom_and_declaration(self):
+        rows = (self.by_id["tertullian-unity"],)
+        data = tei.render(rows)
+        self.assertEqual(tei.parse(data), rows)
+        self.assertEqual(tei.parse(BOM_UTF8 + data), rows)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "duplicate-bom.xml"
+            for xml in (data, data.replace(b"1.0", b"1.1", 1),
+                        data.replace(b"utf-8", b"latin-1", 1)):
+                with self.subTest(declaration=xml.splitlines()[0]):
+                    if xml != data:
+                        with self.assertRaisesRegex(ValueError, "declaration"):
+                            tei.parse(BOM_UTF8 + xml)
+                    invalid = BOM_UTF8 * 2 + xml
+                    self.check_invalid_file(path, invalid)
+                    with self.assertRaisesRegex(ValueError, "BOM"):
+                        tei.parse(invalid)
+
+    def test_inspect_is_read_only_and_atomic(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "selection.xml"
+            rows = self.rows[:2][::-1]
+            data = tei.render(rows)
+            path.write_bytes(data)
+            result = self.inspect_file(path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.decode(), "".join(
+                catalog.format_passage(p) + "\n\n" for p in rows))
+            conflict = self.inspect_file(path, "--output", path.with_suffix(".out"))
+            self.assertNotEqual(conflict.returncode, 0)
+            self.assertEqual(list(path.parent.iterdir()), [path])
+            self.assertEqual(path.read_bytes(), data)
+            self.check_invalid_file(path, data.replace(b"</TEI>", b""))

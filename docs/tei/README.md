@@ -5,7 +5,7 @@ with the standard library. Choose a new file in an existing directory.
 
 ```sh
 python3 -B -m casaubon.tei --output catalog.xml
-python3 -B -m unittest -v tests.test_tei
+python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip
 ```
 
 Without `--output`, the command writes the same UTF-8 XML bytes to standard
@@ -14,6 +14,57 @@ can truncate an existing file before Python starts. The exporter loads the
 whole [catalog](../../sources/catalog.json) and builds the XML before opening
 the file. Existing files and symbolic links are refused. A write failure
 such as a full disk can leave an incomplete new file.
+
+## Inspect a local export
+
+After exporting above, inspect the passages in file order and follow the
+Nicaea example to a typed question.
+
+```sh
+python3.12 -B -m casaubon.tei --inspect catalog.xml
+python3.12 -B -m casaubon source 325 'created(word)'
+```
+
+Inspection reads the file and local registry without writing files or adding
+grants. It cannot be combined with `--output`. If validation fails, it exits
+with status 2, reports the filename and context, and prints no passages.
+
+Look for **οὐ ποιηθέντα** and **non factum** in the
+[local catalog](../../sources/catalog.json). The
+[Greek edition](https://www.fourthcentury.com/urkunde-24/) and
+[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
+are cited separately. The second command returns `OPPOSED` because document
+325 directly denies creation at Profession §1. If making and creation are
+distinguished, these phrases alone would no longer justify that mapping.
+
+Use `tei.parse` on bytes to recover a tuple of validated `catalog.Passage`
+records. Compare every field of a fresh full export, then round-trip a
+selection in its own order.
+
+```python
+from pathlib import Path
+from casaubon import catalog, tei
+
+rows = tei.parse(Path("catalog.xml").read_bytes())
+assert rows == catalog.load()
+pair = tuple(catalog.search(rows, document="325", grant="!created(word)"))
+assert [p.id for p in pair] == ["nicaea-son", "nicaea-latin"]
+assert tei.parse(tei.render(pair)) == pair
+```
+
+The reader accepts this project's UTF-8 XML 1.0 profile with zero or one
+leading byte order mark (BOM). A second BOM is rejected before checking
+the optional XML declaration. Namespace prefixes, attribute order and
+indentation between elements may vary. Leaf text retains its spaces.
+DTDs, comments, processing instructions, extra markup, duplicate IDs and
+empty catalogs are rejected.
+
+The reader applies the catalog rules, then compares the entire tree with
+a fresh export of the recovered rows. This checks the header, note order,
+references, grant locators and document list against the current registry.
+Stale mappings can raise `ValueError`. Use local catalog-sized files because
+both trees must fit in memory. Valid editorial changes can pass. Compare
+against expected rows to detect changes to wording, links or grant selection.
 
 ## Reading the profile
 
