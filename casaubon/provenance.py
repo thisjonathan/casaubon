@@ -91,6 +91,49 @@ def explore(query, docs=(), local=None, *, limit=DEFAULT_LIMIT):
                 graph=relevant, signs=signs)
 
 
+def verify_tree(tree, sign, graph, docs=(), local=None):
+    """Check one explore() tree against an independently supplied signed root.
+
+    Pass the canonical sign, trusted document sequence in its original order
+    and trusted local origins. Return None on success or raise ValueError.
+    Rebuild enabled steps from DOCS and RULES without expanding other trees.
+    Only selected choices are checked, even for a truncated report. Report
+    completeness, status and historical readings remain unchecked.
+
+    >>> from casaubon.provenance import explore, verify_tree
+    >>> sign, docs = "!priorabsence(word)", ("325", "Arius")
+    >>> report = explore(sign, docs, limit=1)
+    >>> tree = report["signs"][sign]["proofs"][0]
+    >>> verify_tree(tree, sign, report["graph"], docs)
+    """
+    require_canonical(sign)
+    if not isinstance(graph, dict):
+        raise ValueError("Expected a proof graph.")
+    trusted = build_graph(docs, local)
+
+    def check(node, claim):
+        if (not isinstance(node, dict) or node.keys() != {"claim", "choice", "premises"}
+                or node["claim"] != claim):
+            raise ValueError(f"Expected a proof node for {claim}.")
+        choice = node["choice"]
+        steps = trusted.get(claim, ())
+        shown = graph.get(claim)
+        if (type(choice) is not int or not 0 <= choice < len(steps)
+                or not isinstance(shown, list) or choice >= len(shown)):
+            raise ValueError(f"Invalid proof choice for {claim}.")
+        step = steps[choice]
+        if shown[choice] != step:
+            raise ValueError(f"Incorrect witness for {claim} at choice {choice}.")
+        premises = step.get("premises", ())
+        children = node["premises"]
+        if not isinstance(children, list) or len(children) != len(premises):
+            raise ValueError(f"Wrong premise count for {claim}.")
+        for child, expected in zip(children, premises, strict=True):
+            check(child, expected)
+
+    check(tree, sign)
+
+
 def _counts(graph, roots, cap=None):
     counts = {}
     for claim, steps in graph.items():
