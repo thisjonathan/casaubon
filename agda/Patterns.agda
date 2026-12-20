@@ -122,3 +122,46 @@ record CoreOf {Σ : Signature} (C M : Model Σ) : Set where
   compress-expand f =
     ∘ᵐ-cong {g = reduce ∘ᵐ embed} {g′ = idᵐ} {f = f} {f′ = f}
             retract (λ _ _ → refl)
+
+module ProductRetract where
+  -- The first three fields of CoreOf suffice, even for infinite models.
+  record Retract {Σ : Signature} (C A : Model Σ) : Set where
+    constructor split
+    field
+      include : C ⇒ A
+      project : A ⇒ C
+      round-trip : (project ∘ᵐ include) ≈ idᵐ
+
+    fold : A ⇒ A
+    fold = include ∘ᵐ project
+
+    idempotent : (fold ∘ᵐ fold) ≈ fold
+    idempotent s x = cong (run include s) (round-trip s (run project s x))
+
+  open Retract
+
+  from-core : CoreOf C A → Retract C A
+  from-core k = split (CoreOf.embed k) (CoreOf.reduce k) (CoreOf.retract k)
+
+  combine : {L R A B : Model Σ} →
+            Retract L A → Retract R B → Retract (L ⊗ R) (A ⊗ B)
+  combine {L = L} {R} {A} {B} l r = split up down back
+    where
+      up : L ⊗ R ⇒ A ⊗ B
+      up = pair (include l ∘ᵐ π₁ {B = R}) (include r ∘ᵐ π₂ {A = L})
+
+      down : A ⊗ B ⇒ L ⊗ R
+      down = pair (project l ∘ᵐ π₁ {B = B}) (project r ∘ᵐ π₂ {A = A})
+
+      back : (down ∘ᵐ up) ≈ idᵐ
+      back s (x , y) = pair≡ (round-trip l s x) (round-trip r s y)
+
+  -- A square also retracts along its diagonal, ignoring the second input.
+  diagonal : Retract A (A ⊗ A)
+  diagonal {A = A} = split (pair idᵐ idᵐ) (π₁ {B = A}) (λ _ _ → refl)
+
+  square-not-core : {A : Model Σ} (s : Sort Σ) {x y : D A s} →
+                    x ≢ y → CoreOf (A ⊗ A) (A ⊗ A) → ⊥
+  square-not-core {A = A} s {x} {y} distinct k =
+    distinct (cong snd (CoreOf.minimal k (fold (diagonal {A = A}))
+                          s {x , x} {x , y} refl))

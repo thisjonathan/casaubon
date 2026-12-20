@@ -97,3 +97,88 @@ in this example. Python uses tuple membership for facts and computes a
 retraction with [core](../../casaubon/explore.py). Agda checks a supplied
 certificate. The correspondence between the two representations and
 the correctness of the Python search remain informal.
+
+## Can each side be reduced before comparison?
+
+Suppose a pattern Q asks for a predecessor of c. If each side has a
+witness, can reducing the two models separately lose the shared answer?
+For a fixed signature, [`ProductRetract.combine`](../../agda/Patterns.agda)
+gives the following construction.
+
+```text
+Retract L A → Retract R B → Retract (L ⊗ R) (A ⊗ B)
+```
+
+Each input supplies two homomorphisms and one pointwise law. On the
+left these are an inclusion i from L to A and a projection p back,
+with p(i(x)) = x. On the right they are j and q with q(j(y)) = y.
+No literal subset, strict decrease in size, finiteness or minimality
+is required. `ProductRetract.from-core` takes just this data from a
+`CoreOf` certificate.
+
+| Map | Value at one sort |
+| --- | --- |
+| Inclusion up | (x, y) ↦ (i(x), j(y)) |
+| Projection down | (a, b) ↦ (p(a), q(b)) |
+
+Pairing the composites with the two product projections preserves names
+and facts at every port. The two input equations give
+`down (up (x , y)) ≡ (x , y)` by `pair≡`. In the opposite direction
+the fold up after down is idempotent. A second pass contains down
+after up at the projected pair, so `Retract.idempotent` removes it.
+
+Composing a map from Q with down transports its witnesses to the
+smaller product and may merge distinct choices. Composing with up
+returns a witness in the original product. Thus for finite existential conjunctions we can
+reduce first when asking about existence. The smaller product uniquely
+pairs assignments into L and R. It need not recover a specified pair
+of assignments into A and B.
+
+## Is the product of two cores a core?
+
+Consider two copies of the [named fork](../patterns/README.md#from-a-clause-to-an-arrow).
+In the local mapping of [381, Exposition of the 150, Son and Spirit](../../sources/03-constantinople/case.json#L8-L18),
+generation and procession are different predicates. The comparison
+reads both as a single immediate arrow from source to recipient.
+This hypothetical choice gives a → b and a → c. Naming all three
+vertices forces every endomorphism of the fork to be the identity.
+
+In the square only the diagonal pairs carry names. The map
+(x,y) ↦ (x,x) fixes those names and preserves each edge by repeating
+its first projection. It identifies (a,a) and (a,b). More generally,
+`ProductRetract.square-not-core` rules out a core certificate for the
+square itself whenever one sort contains two provably distinct elements.
+The two factors can each satisfy `CoreOf.minimal` while their product fails it.
+
+The following example checks both claims about the fork as
+`ForkSquare.agda` beside the copied modules with
+`agda --no-libraries ForkSquare.agda`.
+
+```agda
+{-# OPTIONS --safe --without-K #-}
+module ForkSquare where
+
+open import Base
+open import Patterns
+open import Comparisons using (namedFork)
+
+forkCore : CoreOf namedFork namedFork
+forkCore = certificate idᵐ idᵐ (λ _ _ → refl) injective
+  where
+    injective : (e : namedFork ⇒ namedFork) → Injective e
+    injective e tt {x} {y} eq = trans (sym (fixed e x)) (trans eq (fixed e y))
+
+square = namedFork ⊗ namedFork
+
+fails : CoreOf square square → ⊥
+fails = ProductRetract.square-not-core {A = namedFork} tt {a} {b} (λ ())
+```
+
+The [independent Python test](../../tests/test_theorem_product_retract.py)
+adds an unnamed leaf d with a → d on each side. The left fold sends d
+to b and the right fold sends d to c. Both fix a,b,c. The product
+therefore sends (d,d) to (b,c), one of nine retained pairs among
+sixteen. The diagonal fold then leaves just three. The test checks
+all vertices and edges of these maps and all 27 functions on the
+three-vertex factor. It runs from the root with
+`python3.12 -B -m unittest tests.test_theorem_product_retract`.
