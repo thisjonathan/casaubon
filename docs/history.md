@@ -22,6 +22,8 @@ generation. In the anathema the council quotes a position it condemns.
 The mapping therefore gives the same proposition opposite signs.
 Even a perfect concordance would leave the speaker’s attitude to be explained.
 
+[Who speaks to Nicomedia in *De decretis*?](history/nicomedia.md)
+
 At [Alexandria in 362](studies/02-hypostasis.md) the difficulty runs the
 other way. The speakers can account for the difference between one and
 three *hypostases* by distinguishing essence from personal subsistence.
