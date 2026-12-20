@@ -6,6 +6,9 @@ interpretation of every name and preserves facts at all typed argument
 positions. Write `f ≈ f′` when the two assignments agree on every element
 of every sort. Their proofs of preservation may differ.
 
+The [two-recipient example](#do-two-recipient-variables-require-two-recipients)
+asks which existential conjunctions survive when choices merge.
+
 For `f f′ : A ⇒ B` and `g g′ : B ⇒ C`, `∘ᵐ-cong` gives
 
 ```text
@@ -273,4 +276,125 @@ from an isomorphism alone.
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_associate_product
+```
+
+## Do two recipient variables require two recipients?
+
+In the [381 column, Spirit clause](../../sources/catalog.json#L79-L94),
+the catalog gloss names the Father as the source of procession. It
+mentions the Son in the clause about worship. Reading “from the Father”
+as exclusive would add `soleorigin(spirit,father)`, which remains
+`OPEN` in the selected fragment of `381`. The [Exposition of the
+150, Son and Spirit clauses](../../sources/03-constantinople/case.json#L8-L18)
+gives two separate direct grants, `begotten(word,father)` and
+`proceeds(spirit,father)`. The [catalog edition](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/)
+and [case reference](https://www.papalencyclicals.net/councils/ecum02.htm)
+identify the sources. This argument uses the local mapping alone.
+
+As in [the fork](../patterns/README.md#from-a-clause-to-an-arrow), the
+experiment reverses the arguments and combines generation and procession
+in one binary relation E from source to recipient. Here only the source
+a carries a constant. The letters b and c label the two other vertices.
+Keeping both recipient names would fix them under every endomorphism.
+Keeping the two predicates separate would likewise prevent folding the
+procession edge onto the generation edge. The passage stays fixed. The
+choice of what to forget determines which assignments remain admissible.
+
+The [map argument above](#which-assignments-survive-a-round-trip)
+starts with an entire pattern model Q. How does the same reasoning
+apply to individual atoms that share a variable? In
+[`SourceFork.fork`](../../agda/Patterns.agda) the question is
+
+```text
+∃ x y z. x = source ∧ E(x,y) ∧ E(x,z)
+```
+
+The same x fills both source ports. Nothing requires y and z to differ.
+The fork has edges (a,b) and (a,c). The smaller graph has one edge
+from root to leaf. Inclusion sends root to a and leaf to b. Projection
+sends a to root and both b and c to leaf.
+
+| Additional condition | Assignments on the fork | Assignments on the edge |
+| --- | --- | --- |
+| None | (a,b,b), (a,b,c), (a,c,b), (a,c,c) | (root,leaf,leaf) |
+| y = z | (a,b,b), (a,c,c) | (root,leaf,leaf) |
+| y ≠ z | (a,b,c), (a,c,b) | none |
+
+`original` chooses (a,b,c). Projection gives `compressed`, whose
+assignment even satisfies the extra equality in `merged`. Inclusion
+then gives (a,b,b), losing the original z as proved by `lost`.
+In the last row `distinct` separates the original recipients, while
+`no-distinct` refutes every proposed distinct pair on the edge because
+each target equals leaf. This constructive refutation supplies no signed
+denial in a dialogue.
+
+### Which sentences does the proof cover?
+
+For a fixed signature S, `Conjunctive` takes a set V of variables for
+each sort. A `Witness` assigns **every** variable, even an unused one,
+and proves the query under that assignment. For a finite existential
+conjunction V contains the quantified variables by sort and the relations
+used have finite arity. Agda also permits infinite variable or port sets.
+The syntax tree is finite.
+
+* `truth` imposes no condition. An `atom` fills each port with a variable
+  of the required sort. Several ports may share a variable.
+* `equal` compares variables of one sort. `named` equates a variable to a
+  constant of that sort. A fresh variable with a name equation can thus
+  stand for a constant in a tuple.
+* Conjunction uses one environment for both branches. `preserve` maps
+  facts by `keep`, equalities by congruence and name equations by
+  congruence followed by `fixed`. Both recursive calls use the same
+  image environment.
+
+Thus `transport` works along any homomorphism. Maps both ways suffice
+for the two implications about existence in `equivalent`. The retraction
+equation additionally gives `returns`, pointwise recovery of variables
+starting on the smaller side. This argument also applies to the
+[fourth witness](#check-the-fourth-witness) via `ProductRetract.from-core`.
+Existence of shared patterns neither pools grants nor recovers the
+product’s universal mapping property. The inequality example rules out
+an unrestricted extension. Some individual inequalities may still survive.
+
+Every model retracts onto itself. The identity retraction on the fork
+leaves room for the noninjective endomorphism sending c to b and fixing
+a and b. For `SourceFork.core`, minimality needs a separate proof.
+Every endomorphism of the edge fixes the named root and the only possible
+target, hence is injective. By `CoreOf.bound`, every presentation admitting
+maps both ways with this edge has at least two vertices.
+
+### Reproducing the query check
+
+From the root, `python3.12 -B -m unittest tests.test_foundations_cores`
+runs the [regressions](../../tests/test_foundations_cores.py). They check
+the declarations and example, independently enumerate 27 and 8 assignments
+and try all 27, 8, 9 and 4 functions for fork to fork, fork to edge, edge
+to fork and edge to edge respectively. Python labels root and leaf a and b.
+The tests compare the projection with Python’s search and repeat the
+distinctness check with all three vertices named.
+
+In a disposable copy of `agda/`, `agda --no-libraries --safe --without-K All.agda`
+checks the development. Save the following as `Recipients.agda` there and
+run `agda --no-libraries --safe --without-K Recipients.agda`.
+
+```agda
+{-# OPTIONS --safe --without-K #-}
+module Recipients where
+
+open import Base
+open import Patterns
+open SourceFork
+open Q
+
+back : Witness large (fork ∧ equal {tt} y z)
+back = transport up merged
+
+same : assign back tt y ≡ assign back tt z
+same = snd (valid back)
+
+returned : ∀ v → assign (transport down back) tt v ≡ assign merged tt v
+returned = returns (ProductRetract.from-core core) merged tt
+
+failure : (w : Witness small fork) → assign w tt y ≢ assign w tt z → ⊥
+failure = no-distinct
 ```

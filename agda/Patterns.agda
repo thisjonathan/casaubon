@@ -209,3 +209,136 @@ module AssociateProduct {Σ : Signature} (A B C : Model Σ) where
 
   observe-C : ((rightC ∘ᵐ forward) ≈ leftC) × ((leftC ∘ᵐ backward) ≈ rightC)
   observe-C = right-law leftB leftC , right-law (pair rightA rightB) rightC
+
+-- One assignment supplies every occurrence of each variable.
+module Conjunctive (S : Signature) (V : Sort S → Set) where
+  infixr 4 _∧_
+  data Query : Set where
+    truth : Query
+    atom  : (r : Rel S) → ((i : Port S r) → V (sortAt S r i)) → Query
+    equal : {s : Sort S} → V s → V s → Query
+    named : (n : Name S) → V (kind S n) → Query
+    _∧_   : Query → Query → Query
+
+  Env : Model S → Set
+  Env M = (s : Sort S) → V s → D M s
+
+  Holds : (M : Model S) → Env M → Query → Set
+  Holds M ρ truth = ⊤
+  Holds M ρ (atom r xs) = Fact M r (λ i → ρ (sortAt S r i) (xs i))
+  Holds M ρ (equal {s} x y) = ρ s x ≡ ρ s y
+  Holds M ρ (named n x) = ρ (kind S n) x ≡ val M n
+  Holds M ρ (p ∧ q) = Holds M ρ p × Holds M ρ q
+
+  record Witness (M : Model S) (q : Query) : Set where
+    constructor witness
+    field
+      assign : Env M
+      valid  : Holds M assign q
+  open Witness public
+
+  private
+    variable
+      M N : Model S
+
+  image : (M ⇒ N) → Env M → Env N
+  image f ρ s x = run f s (ρ s x)
+
+  preserve : (f : M ⇒ N) (ρ : Env M) (q : Query) →
+             Holds M ρ q → Holds N (image f ρ) q
+  preserve f ρ truth h = tt
+  preserve f ρ (atom r xs) h = keep f r (λ i → ρ (sortAt S r i) (xs i)) h
+  preserve f ρ (equal {s} x y) h = cong (run f s) h
+  preserve f ρ (named n x) h = trans (cong (run f _) h) (fixed f n)
+  preserve f ρ (p ∧ q) (u , v) = preserve f ρ p u , preserve f ρ q v
+
+  transport : (M ⇒ N) → {q : Query} → Witness M q → Witness N q
+  transport f {q} (witness ρ h) = witness (image f ρ) (preserve f ρ q h)
+
+  open ProductRetract.Retract
+
+  -- Only the return law needs the equation between the maps.
+  equivalent : ProductRetract.Retract N M → (q : Query) →
+               (Witness M q → Witness N q) × (Witness N q → Witness M q)
+  equivalent k q = transport (project k) , transport (include k)
+
+  returns : (k : ProductRetract.Retract N M) {q : Query} (w : Witness N q) →
+            ∀ s x → assign (transport (project k) (transport (include k) w)) s x
+                  ≡ assign w s x
+  returns k w s x = round-trip k s (assign w s x)
+
+-- Both arrows have the same predicate. Only the source has a name.
+module SourceFork where
+  data Side : Set where src dst : Side
+  S : Signature
+  S = record { Sort = ⊤ ; Name = ⊤ ; kind = λ _ → tt
+             ; Rel = ⊤ ; Port = λ _ → Side ; sortAt = λ _ _ → tt }
+
+  data Two : Set where root leaf : Two
+  data Edge : Two → Two → Set where edge : Edge root leaf
+
+  large small : Model S
+  large = model (λ _ → Three) (λ _ → a) (λ _ t → Fork (t src) (t dst))
+  small = model (λ _ → Two) (λ _ → root) (λ _ t → Edge (t src) (t dst))
+
+  up : small ⇒ large
+  run up _ root = a
+  run up _ leaf = b
+  fixed up _ = refl
+  keep up _ t h = lift h
+    where
+      lift : ∀ {x y} → Edge x y → Fork (run up tt x) (run up tt y)
+      lift edge = ab
+
+  down : large ⇒ small
+  run down _ a = root
+  run down _ b = leaf
+  run down _ c = leaf
+  fixed down _ = refl
+  keep down _ t h = lower h
+    where
+      lower : ∀ {x y} → Fork x y → Edge (run down tt x) (run down tt y)
+      lower ab = edge
+      lower ac = edge
+
+  ends : {X : Set} → X → X → Side → X
+  ends x y src = x
+  ends x y dst = y
+
+  target : ∀ {x y} → Edge x y → y ≡ leaf
+  target edge = refl
+
+  core : CoreOf small large
+  core = certificate up down (λ { _ root → refl ; _ leaf → refl }) minimal
+    where
+      fixes : (e : small ⇒ small) → e ≈ idᵐ
+      fixes e tt root = fixed e tt
+      fixes e tt leaf = target (keep e tt (ends root leaf) edge)
+
+      minimal : (e : small ⇒ small) → Injective e
+      minimal e s {x} {y} eq = trans (sym (fixes e s x)) (trans eq (fixes e s y))
+
+  data Var : Set where x y z : Var
+  module Q = Conjunctive S (λ _ → Var)
+  open Q
+
+  fork : Query
+  fork = named tt x ∧ atom tt (ends x y) ∧ atom tt (ends x z)
+
+  original : Witness large fork
+  original = witness (λ { _ x → a ; _ y → b ; _ z → c }) (refl , ab , ac)
+
+  compressed : Witness small fork
+  compressed = fst (equivalent (ProductRetract.from-core core) fork) original
+
+  merged : Witness small (fork ∧ equal {tt} y z)
+  merged = witness (assign compressed) (valid compressed , refl)
+
+  distinct : assign original tt y ≢ assign original tt z
+  distinct ()
+
+  no-distinct : (w : Witness small fork) → assign w tt y ≢ assign w tt z → ⊥
+  no-distinct (witness ρ (_ , p , q)) neq = neq (trans (target p) (sym (target q)))
+
+  lost : assign (transport up compressed) tt z ≢ assign original tt z
+  lost = distinct
