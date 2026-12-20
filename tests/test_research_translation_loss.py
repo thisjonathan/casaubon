@@ -1,0 +1,134 @@
+"""Rebuild the signed table, then compare every pair within each fixed trial."""
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
+import unittest
+
+from casaubon import dialogue
+from casaubon.language import parse_phrase
+
+
+RESEARCH = Path(__file__).resolve().parents[1] / "docs/research"
+SYMBOL = {"open": ".", "opposed": "-", "supported": "+", "both": "B"}
+CODES = ("+", "-", "B", "+-", "+B", "-B", "+-B")  # OPEN always maps to no
+
+
+def backwards(grants, questions):
+    def proves(sign):
+        return sign in grants or any(
+            all(proves(p) for p in rule.premises)
+            for rule in dialogue.RULES.values() if rule.conclusion == sign
+        )
+
+    return {q: ".+-B"[proves(q) + 2 * proves("!" + q)] for q in questions}
+
+
+def missed(pairs, yes):
+    return sum(n for (a, b), n in pairs.items() if (a in yes) == (b in yes))
+
+
+class TranslationLossTests(unittest.TestCase):
+    def setUp(self):
+        article = RESEARCH / "translation-loss.md"
+        self.assertTrue(article.is_file(), article)
+        self.paper = article.read_text(encoding="utf-8")
+
+    def test_every_panel_and_binary_partition(self):
+        phrases = [[str(q) for q in parse_phrase(t).readings.values()]
+                   for t in dialogue.PHRASES]
+        questions = list(dict.fromkeys(q for group in phrases for q in group))
+        readings = [pair for group in phrases for pair in combinations(group, 2)]
+        docs = dialogue.DOCS
+        self.assertEqual((len(docs), len(phrases), sum(map(len, phrases)),
+                          len(questions), len(readings)), (22, 7, 16, 13, 11))
+        base = {key: backwards(doc.claims, questions) for key, doc in docs.items()}
+        for q in questions:
+            columns = [", ".join(k for k in docs if base[k][q] == s) or "—"
+                       for s in "+-"]
+            self.assertIn(f"| `{q}` | {columns[0]} | {columns[1]} |", self.paper)
+
+        # Each denial is a real move. Compare post-move closure with two
+        # predictions, backward proof search and a change to one column only.
+        for label, targets, expected in (
+            ("Shipped", [None], (247, 21, 18, 0)),
+            ("Trial", questions, (2964, 520, 216, 18)),
+        ):
+            counts = Counter()
+            pairs = {kind: Counter() for kind in ("Any", "Fixed question", "Same phrase")}
+            for target in targets:
+                rows = {}
+                for key, doc in docs.items():
+                    session = dialogue.Session()
+                    session.turn(f"use {key}")
+                    grants = set(doc.claims)
+                    predicted = base[key].copy()
+                    if target:
+                        session.turn(f"A - {target}")
+                        grants.add("!" + target)
+                        predicted[target] = {".": "-", "-": "-", "+": "B"}[predicted[target]]
+                    books, local = session.context(("A",))
+                    self.assertEqual((tuple(books), set(local)),
+                                     ((key,), {"!" + target} if target else set()))
+                    known = dialogue.close(books, local)
+                    row = {q: SYMBOL[dialogue.status(known, q)] for q in questions}
+                    self.assertEqual(row, backwards(grants, questions))
+                    self.assertEqual(row, predicted)
+                    rows[key] = row
+                    counts.update(row.values())
+
+                cells = [s for row in rows.values() for s in row.values()]
+                groups = {
+                    "Any": combinations(cells, 2),
+                    "Fixed question": ((rows[a][q], rows[b][q]) for q in questions
+                                       for a, b in combinations(docs, 2)),
+                    "Same phrase": ((r[a], r[b]) for r in rows.values() for a, b in readings),
+                }
+                for kind, comparisons in groups.items():
+                    pairs[kind].update(tuple(sorted((a, b))) for a, b in comparisons if a != b)
+
+            self.assertEqual(tuple(counts[s] for s in ".-+B"), expected)
+            for kind, counter in pairs.items():
+                losses = {code: missed(counter, code) for code in CODES}
+                best = min(losses.values())
+                winners = ", ".join(code for code in CODES if losses[code] == best)
+                silence, clash = counter["-", "."], counter["+", "B"]
+                self.assertEqual(losses["+B"], silence + clash)
+                self.assertIn(f"| {label} | {kind} | {silence} | {clash} | "
+                              f"{losses['+']} | {best} | `{winners}` |", self.paper)
+                if label == "Trial" and kind == "Fixed question":
+                    self.assertEqual([k for k in CODES if not losses[k]], ["+-"])
+                    self.assertEqual(losses["+-B"], 332)
+                if label == "Shipped" and kind == "Same phrase":
+                    self.assertEqual((silence, best), (14, 7))
+
+    def test_leo_and_controls(self):
+        transcript = """use Leo28
+A ? suffered(word,human)
+A ? suffered(word,divine)
+A - suffered(word,human)
+A ? suffered(word,human)
+A ? suffered(word,divine)"""
+        self.assertIn(transcript, self.paper)
+        session = dialogue.run(transcript.splitlines(), quiet=True)
+        self.assertEqual([s[3] for s in session.samples],
+                         ["supported", "open", "opposed", "both", "both", "open"])
+        reduced = [line for line in transcript.splitlines() if "divine" not in line]
+        for keep, expected in ((True, "both"), (False, "supported")):
+            moves = [line for line in reduced if keep or " - " not in line]
+            samples = dialogue.run(moves, quiet=True).samples
+            self.assertEqual((samples[0][3], samples[-1][3]), ("supported", expected))
+        human, divine = "suffered(word,human)", "suffered(word,divine)"
+        self.assertEqual(set(dialogue.DOCS["Leo28"].claims), {"crucified(word,human)"})
+        # Withhold the sole grant, then separately strengthen the contrast.
+        self.assertEqual([dialogue.status(dialogue.close(), q) for q in (human, divine)],
+                         ["open", "open"])
+        rival = dialogue.close(["Leo28"], {"!" + divine: "trial"})
+        self.assertEqual([dialogue.status(rival, q) for q in (human, divine)],
+                         ["supported", "opposed"])
+        # Unequal objections break the fixed-question binary code.
+        other = dialogue.close(["Nestorius"], {"!" + human: "trial"})
+        self.assertEqual(dialogue.status(other, human), "opposed")
+        self.assertEqual(missed({("+", "-"): 1}, "+-"), 1)
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("(translation-loss.md)", index)
+        self.assertIn("(../../tests/test_research_translation_loss.py)", index)
