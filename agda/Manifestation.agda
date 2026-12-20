@@ -163,7 +163,10 @@ module Minimal where
     recover : (o : O) → project (encode o) ≡ Presentation.encode twoStates o
     recover o = exact o hi
 
-    onto : (b : Bit) → project (encode (representative b)) ≡ b
+    section : Bit → L
+    section b = encode (representative b)
+
+    onto : (b : Bit) → project (section b) ≡ b
     onto b = trans (recover (representative b)) (atHi b)
 
     unique : (f : L → Bit) →
@@ -174,3 +177,33 @@ module Minimal where
     noSingleton : ((s t : L) → s ≡ t) → ⊥
     noSingleton collapse =
       Example.visible (sound (collapse (encode (lo , lo)) (encode (hi , lo))))
+
+    ReachableInverse : Set
+    ReachableInverse = (o : O) → section (project (encode o)) ≡ encode o
+
+    RespectsSame : Set
+    RespectsSame = (x y : O) → Same x y → encode x ≡ encode y
+
+    inverseCriterion : (ReachableInverse → RespectsSame) ×
+                       (RespectsSame → ReachableInverse)
+    inverseCriterion = forward , backward
+      where
+      forward : ReachableInverse → RespectsSame
+      forward fixes x y same =
+        trans (sym (fixes x))
+          (trans (cong section (trans (recover x) (trans (same hi) (sym (recover y)))))
+                 (fixes y))
+
+      backward : RespectsSame → ReachableInverse
+      backward respects o =
+        trans (cong section (recover o))
+              (respects (representative (law o hi)) o (Presentation.exact twoStates o))
+
+  -- Identity encoding reaches every state, including both hidden variants.
+  bothBits : Presentation
+  bothBits = record
+    { L = O ; encode = λ o → o ; eval = law ; exact = λ _ _ → refl }
+
+  hiddenFails : From.ReachableInverse bothBits → ⊥
+  hiddenFails fixes with fixes (hi , hi)
+  ... | ()

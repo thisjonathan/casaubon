@@ -319,9 +319,31 @@ What determines a map from its states to these two rows?
 [Minimal.From.noSingleton](Manifestation.agda) rules out a single state.
 It would identify the encodings of `(lo , lo)` and `(hi , lo)`, forcing
 their different answers at `hi` to agree. Two states therefore suffice
-and are necessary. A larger presentation may retain the hidden second
-bit or contain unused states. The recovery equation leaves values on
-unused states free, and the two rows alone cannot recover the hidden bit.
+and are necessary.
+
+### When does the row recover the encoded state?
+
+[Minimal.From.section](Manifestation.agda) sends `b` to `encode (b , lo)`.
+By `onto`, projecting this state always returns `b`. In the other direction,
+[Minimal.From.inverseCriterion](Manifestation.agda) proves that the following
+conditions are equivalent for any exact presentation of `demo` at `tt`.
+
+* For every origin `o`, `section (project (encode o)) ≡ encode o`.
+* For all origins `x` and `y`, `Same x y` implies `encode x ≡ encode y`.
+
+Origins with the same responses project to the same bit. If the round
+trip fixes both encodings, both equal the state chosen for that bit.
+Conversely, the chosen representative agrees with the origin at `hi`
+and hence everywhere. The second condition then identifies their encodings.
+These equations are pointwise on reachable states. They require neither
+equality of functions nor any equation at an unused state.
+
+What if the encoder keeps both bits? [Minimal.bothBits](Manifestation.agda)
+stores the origin itself, so every state is reachable and evaluation
+is exact. Yet `(hi , hi)` projects to `hi` and returns as `(hi , lo)`.
+[Minimal.hiddenFails](Manifestation.agda) refutes the inverse in this case.
+By contrast, adding an unused third label to the two-state presentation
+leaves both reachable states fixed, whatever responses that label gives.
 
 The [independent Python check](../tests/test_theorem_finite_adequacy.py)
 uses bit multiplication and compares all 16 ordered pairs on every list
@@ -329,6 +351,10 @@ of length zero through three. The Agda proof allows any finite length.
 The test also enumerates every encoder and decoder for one and two
 labeled states. None of the four one-state candidates is exact. The two
 exact pairs among 256 two-state candidates exchange the state labels.
+With three labels the test checks all 81 encoders against all 64 decoders.
+Of 5,184 pairs, 36 are exact. The 24 using two labels satisfy both
+conditions. The 12 using all three distinguish two origins in one row
+and fail both conditions.
 From the repository root the two checks run with
 
 ```sh
