@@ -58,7 +58,7 @@ def _pair(left, right):
 
 
 def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False,
-            max_pairs=None, full_without=False):
+            max_pairs=None, full_without=False, known_signs=False):
     """One check per subset, including the empty set. Assumptions are (name, literal) pairs.
 
     With explain_pooling, each conflict lists signed roots in requires_pooling
@@ -73,6 +73,10 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
     after removing it from the entire pool. Each row's without still removes
     members from that conflict alone. The map is None until all 2**n subsets
     of n distinct members have been checked. It costs no additional checks.
+
+    With known_signs=True, list the query and its opposite, query first,
+    whenever witnessed in any checked subset. They may come from different
+    subsets. An absent sign remains unresolved until the search is complete.
     """
     if max_pairs is not None and (type(max_pairs) is not int or max_pairs < 1):
         raise ValueError("Give a positive integer for --max-pairs.")
@@ -87,6 +91,8 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
                   checked=0, truncated=False, full_status=None, conflicts=conflicts)
     if full_without:
         report["full_without"] = None
+    if known_signs:
+        report["known_signs"] = []
 
     # Monotonicity makes one-element deletions sufficient for each sign too.
     if max_pairs is not None:
@@ -110,6 +116,9 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
                     local.setdefault(trials[key], key)
             graph = build_graph(selected, local)
             report["checked"] += 1
+            if known_signs and len(report["known_signs"]) < 2:
+                seen = report["known_signs"]
+                report["known_signs"] = [p for p in roots if p in seen or p in graph]
             members = frozenset(subset)
             verdict = status(graph, query)
             current[members] = verdict
@@ -237,6 +246,10 @@ def _display(report):
         _display_repairs(report)
         return
     print(f"Checked {report['checked']} subsets (limit {report['max_checks']}).")
+    if "known_signs" in report:
+        print("Known signs:", ", ".join(report["known_signs"]) or "none witnessed")
+        if report["truncated"] and len(report["known_signs"]) < 2:
+            print("Unwitnessed signs remain unresolved until the search is complete.")
     if report["truncated"]:
         print("INCOMPLETE. Additional minimal conflicts may exist.")
     else:
@@ -290,7 +303,11 @@ def main(argv=None):
 Full-pool deletions require all 2^n subsets (three members, eight checks):
   python3.12 -B -m casaubon.conflicts 'count(naturalwills,two)' \
     --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' \
-    --max-checks 8 --full-without""")
+    --max-checks 8 --full-without
+
+Both signs are witnessed separately before the fourth check tests the pair:
+  python3.12 -B -m casaubon.conflicts 'priorabsence(word)' \
+    --doc 325 --doc Arius --max-checks 3 --known-signs""")
     parser.add_argument("query", nargs="?", help="signed typed formula (omit for --repairs)")
     parser.add_argument("--repairs", action="store_true",
                         help="drop documents to clear all clashes, keeping assumptions fixed")
@@ -304,6 +321,9 @@ Full-pool deletions require all 2^n subsets (three members, eight checks):
     parser.add_argument("--full-without", action="store_true",
                         help="show the query verdict after dropping each member separately "
                              "from the full pool, reusing checks from a complete search")
+    parser.add_argument("--known-signs", action="store_true",
+                        help="list signs witnessed in checked subsets, query first. "
+                             "Unwitnessed signs remain unresolved until exhaustion.")
     parser.add_argument("--protect", action="append", default=[], metavar="KEY",
                         help="keep a selected document in every repair (repeatable)")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
@@ -315,6 +335,8 @@ Full-pool deletions require all 2^n subsets (three members, eight checks):
     args = parser.parse_args(argv)
     try:
         if args.repairs:
+            if args.known_signs:
+                parser.error("--known-signs requires a query without --repairs.")
             if args.full_without:
                 parser.error("--full-without requires a query without --repairs.")
             if args.max_pairs is not None:
@@ -332,7 +354,8 @@ Full-pool deletions require all 2^n subsets (three members, eight checks):
                 parser.error("Give a query or use --repairs. --protect requires --repairs.")
             report = analyze(args.query, docs=args.doc, assumptions=args.assume,
                              max_checks=args.max_checks, explain_pooling=args.explain_pooling,
-                             max_pairs=args.max_pairs, full_without=args.full_without)
+                             max_pairs=args.max_pairs, full_without=args.full_without,
+                             known_signs=args.known_signs)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
