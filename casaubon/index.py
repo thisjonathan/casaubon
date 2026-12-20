@@ -27,7 +27,8 @@ class _Question:
 
 
 def _replay(lines, label):
-    from .dialogue import PHRASES, Session
+    from .dialogue import Session
+    from .language import lookup_phrase
 
     questions = []
     session = Session(label=label)
@@ -48,12 +49,11 @@ def _replay(lines, label):
             continue
         speakers = words[0]
         text = " ".join(words[2:]).lower()
-        phrase = PHRASES.get(text.removeprefix("!").strip())
         reading = claim = None
         if len(session.samples) > before:
             docs, _, claim, answer, _ = session.samples[-1]
-            if phrase:
-                axis = phrase[0]
+            if phrase := lookup_phrase(text):
+                axis = phrase.key
                 reading = f"{axis}={session.voices[speakers].lexicon[axis]}"
         else:
             docs = ()
@@ -121,6 +121,7 @@ def _question_id(text):
 
 def render():
     from . import catalog, dialogue
+    from .language import lookup_phrase
     from .registry import CASES, DOCS
 
     dialogue.validate()
@@ -243,13 +244,11 @@ def render():
     lines.extend([" · ".join(map(question_link, sorted(questions))), ""])
     for text, turns in sorted(questions.items()):
         heading(3, _question_id(text), _text(text))
-        phrase = dialogue.PHRASES.get(text.removeprefix("!").strip())
-        if phrase:
-            axis = phrase[0]
-            alternatives = []
-            for sense in dialogue.READINGS[axis]:
-                claim = dialogue.elaborate(text, {axis: sense})
-                alternatives.append(f"`{axis}={sense}` → {claim_link(claim)}")
+        if phrase := lookup_phrase(text):
+            alternatives = [
+                f"`{phrase.key}={sense}` → {claim_link(str(claim))}"
+                for sense, claim in phrase.readings.items()
+            ]
             lines.extend(["Readings · " + " · ".join(alternatives), ""])
         voices = defaultdict(set)
         for number, turn in turns:

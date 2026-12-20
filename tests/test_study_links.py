@@ -23,10 +23,19 @@ class StudyLinksTests(unittest.TestCase):
             self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), link)
         for case in CASES.values():
             self.assertIn(f"{case.name}.md", links)
-        for path in (ROOT / "docs").glob("*/README.md"):
-            if path != DIRECTORY:
-                self.assertIn(f"../{path.parent.name}/README.md", links)
+        self.assertIn("../README.md", links)
+        guides = ROOT / "docs/README.md"
+        targets = set(re.findall(r"\]\(([^)#]+)", guides.read_text(encoding="utf-8")))
+        for path in guides.parent.glob("*/README.md"):
+            self.assertIn(path.relative_to(guides.parent).as_posix(), targets)
+        for path in (guides.parent / "laws").glob("*.md"):
+            self.assertIn(path.relative_to(guides.parent).as_posix(), targets)
         self.assertIn("../../agda/README.md", links)
+
+    def test_historical_sequence_includes_the_whole_collection(self):
+        guide = (ROOT / "docs/history.md").read_text(encoding="utf-8")
+        articles = set(re.findall(r"\]\(studies/([0-9]{2}-[^)]+\.md)\)", guide))
+        self.assertEqual(articles, {f"{case.name}.md" for case in CASES.values()})
 
     def test_routes_distinguish_grants_from_inferences(self):
         guide = self.directory()

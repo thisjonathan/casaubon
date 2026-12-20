@@ -28,19 +28,42 @@ def _proofs(known):
     }
 
 
+def _direct_origins(books):
+    """Use provenance.build_graph's document records without expanding rules."""
+    origins = {}
+    for key in books:
+        doc = DOCS[key]
+        for claim, locator in doc.claims.items():
+            origins.setdefault(claim, []).append(dict(document=key, locator=locator, url=doc.url))
+    return origins
+
+
 def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
-            query: str | None = None) -> dict:
+            query: str | None = None, *, direct_origins: bool = False) -> dict:
     """Return JSON-ready signed consequences for two keys or speaker contexts.
 
     A query must be an explicit formula. Each speaker supplies their own books
     and canonical local grants. No readings or commitments are changed.
+
+    Set direct_origins=True to add a signed claim index for each of left,
+    right and pooled. Lists contain one document, locator and URL record per
+    granting book in first-use order. The index covers all direct document
+    grants regardless of query. It omits local grants and rule steps and
+    leaves the selected proof for each sign unchanged.
+
+    >>> from casaubon.compare import compare
+    >>> from casaubon.dialogue import Speaker
+    >>> left = Speaker(books=("325", "381"))
+    >>> result = compare(left, Speaker(), "!created(word)", direct_origins=True)
+    >>> [r["document"] for r in result["direct_origins"]["left"]["!created(word)"]]
+    ['325', '381']
     """
     voices = {"left": _speaker(left), "right": _speaker(right)}
     session = dialogue.Session(voices=voices)
-    a = dialogue.close(*session.context(("left",)))
-    b = dialogue.close(*session.context(("right",)))
-    pooled = dialogue.close(*session.context(("left", "right")))
-    contexts = {"left": a, "right": b, "pooled": pooled}
+    inputs = {"left": session.context(("left",)), "right": session.context(("right",)),
+              "pooled": session.context(("left", "right"))}
+    contexts = {name: dialogue.close(*context) for name, context in inputs.items()}
+    a, b, pooled = contexts["left"], contexts["right"], contexts["pooled"]
 
     answer = None
     if query is not None:
@@ -49,7 +72,7 @@ def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
         for name, known in contexts.items():
             answer[name] = dialogue.status(known, p)
 
-    return {
+    result = {
         "documents": {name: list(voice.books) for name, voice in voices.items()},
         **{name: _proofs(known) for name, known in contexts.items()},
         "common": sorted(a.keys() & b.keys()),
@@ -59,6 +82,10 @@ def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
         "conflicts": [[p, dialogue.flip(p)] for p in sorted(dialogue.clashes(pooled))],
         "query": answer,
     }
+    if direct_origins:
+        result["direct_origins"] = {name: _direct_origins(books)
+                                    for name, (books, _) in inputs.items()}
+    return result
 
 
 def _support(index, claim):

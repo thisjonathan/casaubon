@@ -6,10 +6,9 @@ import json
 import re
 import unicodedata
 from dataclasses import asdict, dataclass, fields
-from urllib.parse import urlsplit
 
 from .matching import _contains, _keys, _matches, _substring_key, fold
-from .registry import DOCS, SOURCES, _unique, get_case
+from .registry import DOCS, SOURCES, _https, _unique, get_case
 from .terms import require_canonical
 
 
@@ -49,14 +48,7 @@ def _passage(row):
         raise ValueError("expected grc or la")
     if not unicodedata.is_normalized("NFC", row["excerpt"]):
         raise ValueError("expected NFC excerpt")
-    url = urlsplit(row["url"])
-    if (
-        url.scheme != "https"
-        or not url.hostname
-        or url.username is not None
-        or url.port == 0
-        or any(c.isspace() or c == "\\" for c in row["url"])
-    ):
+    if not _https(row["url"]) or "\\" in row["url"]:
         raise ValueError("expected a public HTTPS edition URL")
     key, grants = row["document"], row["grants"]
     if not isinstance(grants, list) or not all(isinstance(g, str) for g in grants):

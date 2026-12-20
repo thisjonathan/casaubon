@@ -20,6 +20,19 @@ diagnostic on stderr and no JSON. Omit `--json` for the usual text output.
 The separate [catalog search](../../sources/README.md#historical-catalog)
 keeps its existing JSON array of transcriptions, glosses and local readings.
 
+## Top-level help
+
+These commands print the same list of subcommands without loading the
+catalog, registry or dialogue interpreter. They work even if `sources/` is missing.
+
+```sh
+python3 -B -m casaubon --help
+python3 -B -m casaubon
+```
+
+The short form `-h` also works. This applies only to top-level help.
+For example, `catalog --help` loads the catalog to describe its search options.
+
 ## describe
 
 To inspect the same catalog from Python without loading the CLI parser,
@@ -41,9 +54,13 @@ The API supplies metadata only. It skips corpus validation, leaves examples
 unexecuted and omits the CLI's `version` and `command` fields.
 
 Run `python3 -B -m casaubon describe` for names and summaries. Add `--json`
-to discover examples without running any of them. For example, print the
-argument arrays for tools that can produce JSON and whose examples leave
-files untouched.
+to discover examples without running any of them. Both forms work without
+loading the dialogue interpreter or discovering the corpus, even if the
+`sources/` directory is missing. A listing does not verify that a command's
+inputs are available or valid.
+
+For example, print the argument arrays for tools that can produce JSON
+and whose examples leave files untouched.
 
 ```sh
 python3 -B -m casaubon describe --json | python3 -B -c '

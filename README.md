@@ -1,19 +1,26 @@
 # Casaubon
 
-**What would it mean for two texts to agree that Christ has “one will”?**
-The [study of Constantinople III and Cairo](docs/studies/07-wills.md) turns on
-what each text counts. Both readings allow two natural wills. The Cairo
-statement also assigns one personal will to the acting subject. The selected
-clauses from Constantinople III leave that second count open.
+**When a theologian says “one,” what is being counted?** At Alexandria
+in 362, speakers could defend both one and three *hypostases*. In one
+usage the word named an essence. In the other it named a personal
+subsistence. The [Alexandrian exchange](docs/studies/02-hypostasis.md)
+turns on the speakers explaining what they mean.
 
-Casaubon studies how the interpretation of a passage affects what follows
-from it. Each case pairs a historical question with an executable dialogue.
-The dialogue records which sources a speaker accepts, how the speaker reads
-a disputed term and which assumptions are in force. Agda certificates check
-conclusions within that model. The choice of how to represent a passage
-remains open to historical argument.
+Casaubon uses a **type system for reading theological arguments**. When a
+writer uses a term without defining it, what would each reading commit
+them to? An executable dialogue makes those readings explicit. The type
+system checks what kind of thing each predicate can describe. A proof
+shows what follows from the chosen premises. Which reading the passage
+warrants remains a historical question.
 
-[All thirteen studies](docs/studies/README.md) · [Source index](sources/README.md) · [Research map](docs/README.md) · [Changelog](CHANGELOG.md)
+| A way in | Where it leads |
+| --- | --- |
+| [The type system](docs/language.md) | Hypostasis, nature, will and suffering. Why does “one nature” have three readings? |
+| [A history of the questions](docs/history.md) | Thirteen studies from Nicaea to Cairo, with two constructed dialogues outside the chronology. |
+| [The research guides](docs/README.md) | A directory by question, from finding a Greek phrase to tracing its proof. |
+| [The Python package](casaubon/README.md) | The objects and modules behind the examples, starting with a typed claim. |
+
+[Studies by question](docs/studies/README.md) · [Source index](sources/README.md) · [Agda proofs](agda/README.md) · [Changelog](CHANGELOG.md)
 
 ## Selected studies
 
@@ -25,6 +32,8 @@ remains open to historical argument.
 
 ## One question, four answers
 
+In the [study of Constantinople III and Cairo](docs/studies/07-wills.md),
+“one will” can count natural faculties or the will of the acting subject.
 In the [wills dialogue](sources/07-wills/dialogue.txt), A and B begin with
 the same [council clauses](sources/07-wills/README.md). A changes the
 meaning of the question. B then holds a different meaning fixed while
@@ -40,6 +49,15 @@ adding a second document. The two moves have different effects.
 The distinction matters for historical attribution. A finding of `OPEN`
 concerns the selected passages, vocabulary and rules. It leaves the
 writer’s views outside that fragment undecided.
+
+The first command compares the two meanings against the documents
+separately. The second replays how the speakers choose a reading and add evidence.
+Both run offline with Python 3.10 or later.
+
+```sh
+python3 -m casaubon.readings 'one will' 681 2014
+python3 -m casaubon run 07
+```
 
 ## Agreement and its grounds
 

@@ -1,11 +1,40 @@
-# How does evidence travel from a passage to a proof?
+# A guide to Casaubon
+
+| Question | First example | Further reading |
+| --- | --- | --- |
+| What could a disputed term mean? | [Three readings of “one nature”](language.md) | [Typed vocabulary](glossary/README.md) · [Comparing readings](readings/README.md) |
+| How did the question change over time? | [From Nicaea to Cairo](history.md) | [Thirteen studies by question](studies/README.md) · [Historical sources](../sources/README.md) |
+| What did a particular witness say? | [John in Greek and Latin](john/README.md) | [Reading desk](reader/README.md) · [Collection browser](collection/README.md) |
+| What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |
+| How can I check an answer? | [From a passage to a certificate](crosswalk/README.md) | [Python modules](../casaubon/README.md) · [Verification](verification.md) · [Agda](../agda/README.md) |
+
+## Tools by task
+
+The guides below describe individual investigations. The
+[command reference](cli/README.md) and `python3 -m casaubon describe --json`
+give runnable examples and file effects.
+
+| Research task | Guides |
+| --- | --- |
+| **Language** · Form a precise question | [Argument types and errors](terms/README.md) · [Ground rules](rules/README.md) · [Rule dependencies](rulecheck/README.md) |
+| **Texts** · Find the words and their edition | [Source index](index/README.md) · [Phrase windows](catalog/README.md) · [Concordance](concordance/README.md) · [Collation](collation/README.md) · [Bibliography](bibliography/README.md) |
+| **Texts** · Inspect the editorial mapping | [Registry](registry/README.md) · [Invalid grants](dialogue/README.md) · [Transcription coverage](coverage/README.md) · [Edition changes](edition-diff/README.md) |
+| **Texts** · Contribute or reuse material | [Preview additions](staging/README.md) · [TEI](tei/README.md) · [SQLite](catalog-sqlite/README.md) |
+| **Arguments** · Follow a speaker | [Replay](replay-html/README.md) · [One claim over time](timeline/README.md) · [Transcript differences](dialogue-diff/README.md) · [Check a transcript](lint/README.md) |
+| **Arguments** · Explain an answer | [Argument map](argument-map/README.md) · [Two proofs side by side](atlas/README.md) · [Alternative proofs](provenance/README.md) · [Supporting documents](supports/README.md) · [Clashes](conflicts/README.md) |
+| **Arguments** · Change one assumption | [Add grants](completions/README.md) · [Withdraw grants](retractions/README.md) · [Vary rules](sensitivity/README.md) |
+| **Proofs** · Reconstruct a certificate | [Generation](certificates/README.md) · [Trace one answer](certify/README.md) · [Rebuild the checked modules](regeneration/README.md) |
+| **Proofs** · Study the formal laws | [Conversation](laws/Conversation.md) · [Four outcomes](laws/Fourfold.md) · [Knowledge order](laws/KnowledgeOrder.md) · [Healing](laws/Healing.md) · [Origins](laws/Origins.md) |
+| **Patterns** · Compare models with different witnesses | [Products and cores](patterns/README.md) · [Pattern atlas](pattern-atlas/README.md) · [Distinguishing questions](explore/README.md) · [Check a map](witness/README.md) · [Composition](laws/Patterns.md) |
+
+## How does evidence travel from a passage to a proof?
 
 Does Augustine’s *unum principium* tell us that the Spirit proceeds from
 the Son? In [case 13](studies/13-procession.md), the count alone rules out
 two principles. The argument for the Son’s participation depends on whom
 we take that one principle to include.
 
-## What belongs to the excerpt?
+### What belongs to the excerpt?
 
 The catalog entry [augustine-principle](../sources/catalog.json#L238-L253)
 locates the passage in Augustine, *De Trinitate* V.14.15, conclusion on
@@ -29,7 +58,7 @@ relative to the Spirit”. Each does different work.
 | `count(principles,one)` | Exact counts exclude alternatives on the same axis, giving `!count(principles,two)`. |
 | `jointorigin(spirit,father,word)` | `jointson` yields `proceeds(spirit,word)`. The [vocabulary](../casaubon/corpus.py#L12-L33) assigns both arguments the sort Person. Here `word` names the Son. |
 
-## Who supplies each step?
+### Who supplies each step?
 
 1. **Editor.** The [registry](../casaubon/registry.py) reads document keys,
    locators and signed grants from each case’s `case.json`. The
@@ -54,14 +83,14 @@ relative to the Spirit”. Each does different work.
    the answer in its emitted context. The transcription, reading and
    translation of dialogue moves into that context remain open to review.
 
-## What changes if only the count is admitted?
+### What changes if only the count is admitted?
 
 A narrower reading confines the evidence to the quoted words. In this
 hypothetical trial the Son question becomes `OPEN` (neither sign follows
 in this fragment), while two principles remain `OPPOSED`. The trial
 withholds joint origin without denying it.
 
-### Offline reproduction
+#### Offline reproduction
 
 From the [project root](../README.md) with Python 3.10+ and the standard
 library, replay the original before starting a fresh prompt.

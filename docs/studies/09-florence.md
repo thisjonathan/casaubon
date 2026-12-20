@@ -82,6 +82,15 @@ Hence `BOTH` during the trial and `SUPPORTED` on either side of it.
 The reverse trial grants `!soleorigin(spirit,father)`. Joint origin
 stays `OPEN` for the creed reader because `jointnotsole` has no converse.
 
+What if GreekText denies only procession from the Son? This **hypothetical**
+denial, `!proceeds(spirit,word)`, leaves both exclusive and joint origin
+`OPEN` for GreekText. Even with procession from the Father granted,
+the rules do not run `solenotson` backwards to infer “alone”. In the pool,
+Florence’s `jointson` inference meets the denial, so procession from the
+Son is `BOTH`. Joint origin stays `SUPPORTED` because the rules allow
+no contraposition from the denial to a denial of joint origin.
+After `pop`, procession from the Son is `OPEN` again for GreekText.
+
 Does the contrast depend on the adjacent worship clause?
 [Case 13’s trial with John](13-procession.md#withhold-one-premise-at-a-time)
 isolates *a Patre* in the [Nova Vulgata relative clause at John 15:26](../../sources/catalog.json#L206-L220).
@@ -145,6 +154,17 @@ push
 GreekText - soleorigin(spirit,father)            # OPEN
 GreekText ? jointorigin(spirit,father,word)      # OPEN
 pop
+
+# Hypothetical denial of procession from the Son
+push
+GreekText - proceeds(spirit,word)                # OPEN
+GreekText ? proceeds(spirit,word)                # OPPOSED
+GreekText ? soleorigin(spirit,father)            # OPEN
+GreekText ? jointorigin(spirit,father,word)      # OPEN
+GreekText&UnionText ? proceeds(spirit,word)      # BOTH
+GreekText&UnionText ? jointorigin(spirit,father,word)  # SUPPORTED
+pop
+GreekText ? proceeds(spirit,word)                # OPEN
 
 # Hypothetical joint origin alone, with no document
 Trial + jointorigin(spirit,father,word)          # OPEN

@@ -7,9 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import catalog, dialogue, explore, make_cases
 from .commands import command_inventory
-from .registry import CASES, DOCS, get_case
 
 
 def write_json(command, **fields):
@@ -19,6 +17,9 @@ def write_json(command, **fields):
 
 
 def show_source(code, query, *, as_json=False):
+    from . import dialogue
+    from .registry import DOCS
+
     if code not in DOCS:
         raise ValueError(f"Unknown document {code!r}. Run python3 -m casaubon list.")
     doc = DOCS[code]
@@ -71,7 +72,11 @@ def main():
     parser = argparse.ArgumentParser(prog="python3 -m casaubon", description=__doc__)
     commands = parser.add_subparsers(dest="action", metavar="command")
     listing = commands.add_parser("list", help="list cases and the source keys they define")
-    catalog.configure(commands.add_parser("catalog", help="search Greek and Latin excerpts"))
+    search = commands.add_parser("catalog", help="search Greek and Latin excerpts")
+    # Top-level help and describe need only the entry, without registry discovery.
+    if len(sys.argv) > 1 and sys.argv[1] not in ("-h", "--help", "describe"):
+        from . import catalog
+        catalog.configure(search)
     play = commands.add_parser("run", help="replay one or more cases, e.g. run 01 04")
     play.add_argument("cases", nargs="+", metavar="CASE", help="number, slug or all")
     play.add_argument("--quiet", action="store_true", help="print totals only")
@@ -98,9 +103,14 @@ def main():
             print(f"{row['name']:<26} {row['summary']}")
         return
     if args.action == "explore":
+        from . import explore
         return explore.main()
     if args.action in ("generate", "check"):
+        from . import make_cases
         return make_cases.main(["--check"] if args.action == "check" else [])
+    from . import dialogue
+    from .registry import CASES, get_case
+
     dialogue.validate()
     if args.action == "catalog":
         if args.json:

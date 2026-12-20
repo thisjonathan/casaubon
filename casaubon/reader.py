@@ -91,7 +91,8 @@ a {color:#165751; text-underline-offset:.2em}
 .examples button {background:none; border:none; padding:.25rem; min-height:2rem;
                   text-decoration:underline; text-underline-offset:.2em; color:#164841}
 main {grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; margin:1.25rem 0}
-article {background:#fffefa; border:1px solid #d9d3c5; border-top:4px solid #176055}
+article {background:#fffefa; border:1px solid #d9d3c5; border-top:4px solid #176055;
+         scroll-margin-top:.5rem}
 article + article {border-top-color:#a75630}
 article + article strong {color:#903e1f}
 blockquote {margin:1rem 0; font-size:1.4rem; line-height:1.55; color:#183f3b}
@@ -324,7 +325,7 @@ function compare(left, right) {
 const initial = index.has("nicaea-son") && index.has("nicaea-latin")
   ? ["nicaea-son","nicaea-latin"] : [...index.keys()].slice(0,2);
 let selected, focusAfterChange;
-function readAddress() {
+function readAddress(hashChange) {
   const ids = location.hash ? location.hash.slice(1).split(",") : initial;
   const valid = ids.length <= 2 && ids.every(id => index.has(id));
   byId("notice").textContent = valid ? "" : "Unknown passage address. Reset or choose a result.";
@@ -338,8 +339,10 @@ function readAddress() {
     button.textContent = "Add or edit " + side + " · " + (selected[i] || "empty");
     button.onclick = () => editNote(selected[i]);
   }
-  if (focusAfterChange || location.hash) {
-    byId(focusAfterChange || (valid ? "A" : "query")).focus();
+  if (hashChange || focusAfterChange || location.hash) {
+    byId(focusAfterChange || (location.hash && valid ? "A" : "query")).focus();
+    // History can restore a different scroll position without changing focus.
+    if (location.hash && valid) document.activeElement.scrollIntoView();
   }
   focusAfterChange = null;
 }

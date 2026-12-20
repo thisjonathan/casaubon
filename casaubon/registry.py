@@ -170,10 +170,12 @@ def discover(directory=SOURCES):
                 if code in books:
                     raise ValueError(f"duplicate document {code} from {books[code].case}")
                 document = _document(code, record, folder)
-                # Bibliography formatting also handles literal backslashes in
-                # in-memory paths. Never admit them from a source file.
+                # The bibliography escapes these in memory, but the Markdown
+                # index requires printable source URLs without backslashes.
                 if "\\" in document.url:
                     raise ValueError(f"{code} field 'url' must not contain backslashes")
+                if not document.url.isprintable():
+                    raise ValueError(f"{code} field 'url' must be printable")
                 books[code] = document
         except (ValueError, OSError, RecursionError) as err:
             raise ValueError(f"{path} — {err}") from err

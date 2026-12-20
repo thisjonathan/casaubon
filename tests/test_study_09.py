@@ -88,6 +88,13 @@ class FlorenceStudyTests(unittest.TestCase):
             (pool, (), joint, "supported"),
             (creed, (), "!" + sole, "open"),
             (creed, ("!" + sole,), joint, "open"),
+            (creed, (), "!" + son, "open"),
+            (creed, ("!" + son,), son, "opposed"),
+            (creed, ("!" + son,), sole, "open"),
+            (creed, ("!" + son,), joint, "open"),
+            (pool, ("!" + son,), son, "both"),
+            (pool, ("!" + son,), joint, "supported"),
+            (creed, (), son, "open"),
             ((), (), joint, "open"),
             ((), (joint,), son, "supported"),
             ((), (joint,), one, "open"),
@@ -96,5 +103,7 @@ class FlorenceStudyTests(unittest.TestCase):
             ((), (one,), joint, "open"),
             ((), (one,), two, "opposed"),
         ])
+        self.assertEqual(session.context(("GreekText",)), (creed, {}))
+        self.assertEqual(session.context(("UnionText",)), (union, {}))
         self.assertEqual(tuple(session.context(("CountOnly",))[1]), (one,))
         self.assertEqual(session.stack, [])

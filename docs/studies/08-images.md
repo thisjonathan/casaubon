@@ -115,6 +115,34 @@ For a reduced comparison, only `use 787`, the first Father question
 and the block from `push` through `pop` are needed. The `+` move reports
 the premise’s status before adding it. `pop` removes the trial commitment.
 
+### Does depictability identify this icon’s prototype?
+
+The Father trial keeps all four grants of `787`, including the editor’s
+choice of a Christ icon. Start a **fresh** `python3.12 -B dialogue.py`
+session with no documents or private readings for this hypothetical
+control. Each `+` is A’s own commitment. A grants that Christ can be
+depicted and that this icon may be venerated. Does that tell us whom
+it depicts?
+
+```dialogue
+A + permitted(veneration,icon)
+A + depictable(word,human)
+A by honour
+A ? honourreaches(icon,word)
+push
+A + represents(icon,word)
+A by honour
+pop
+A ? honourreaches(icon,word)
+```
+
+If those two commitments identified the Word as the prototype, the first
+attempt would succeed. Instead it reports `BLOCKED  honour needs represents(icon,word)`.
+The separate question returns **OPEN**. Neither sign follows in this
+fragment. Once A supplies that identification, `honour` **APPLIES** and
+`honourreaches(icon,word)` is **SUPPORTED**. After `pop`, permission and
+depictability remain, and the answer returns to **OPEN**.
+
 ## What the certificate covers
 
 [Answers 71–75](../../agda/Sessions.agda#L936-L991) cover the five typed

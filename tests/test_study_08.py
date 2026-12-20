@@ -10,6 +10,32 @@ GUIDE = ROOT / "docs/studies/08-images.md"
 
 
 class ImagesStudyTests(unittest.TestCase):
+    def test_hypothetical_prototype_control(self):
+        self.assertTrue(GUIDE.is_file(), GUIDE)
+        guide = GUIDE.read_text(encoding="utf-8")
+        blocks = re.findall(r"^```dialogue\n(.*?)^```$", guide, re.M | re.S)
+        self.assertEqual(len(blocks), 1)
+        session = dialogue.Session()
+        replies = [session.turn(line) for line in blocks[0].splitlines() if line.strip()]
+        base = ("permitted(veneration,icon)", "depictable(word,human)")
+        representation = "represents(icon,word)"
+        conclusion = "honourreaches(icon,word)"
+        self.assertEqual(len(replies), 9)
+        self.assertEqual(replies[2], [f"BLOCKED  honour needs {representation}"])
+        self.assertEqual(replies[3], [f"OPEN  {conclusion}"])
+        self.assertEqual(replies[6][0], "APPLIES  honour")
+        self.assertEqual(replies[6][-1], f"SUPPORTED  {conclusion}")
+        self.assertEqual(replies[8], [f"OPEN  {conclusion}"])
+        self.assertEqual([row[:4] for row in session.samples], [
+            ((), (), base[0], "open"),
+            ((), base[:1], base[1], "open"),
+            ((), base, conclusion, "open"),
+            ((), base, representation, "open"),
+            ((), base + (representation,), conclusion, "supported"),
+            ((), base, conclusion, "open"),
+        ])
+        self.assertFalse(session.stack)
+
     def test_representation_and_personal_identity(self):
         self.assertTrue(GUIDE.is_file(), GUIDE)
         guide = GUIDE.read_text(encoding="utf-8")

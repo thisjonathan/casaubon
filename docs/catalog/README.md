@@ -40,6 +40,21 @@ and `"grants": {}`. The Python equivalent is
 `catalog.phrase_windows(catalog.load(), "Deus erat", with_mapping=True)`.
 Omit the option for the original windows alone.
 
+## Check edition URLs offline
+
+Run `python3.12 -B -m casaubon check` to validate every passage.
+`catalog.load()` checks each edition URL against the
+[registry’s HTTPS authority rules](../registry/README.md#check-a-source-link).
+Use an ASCII hostname with nonempty labels, canonical dotted decimal IPv4
+or bracketed IPv6. Omit credentials. An explicit port must have one to
+five ASCII digits and a value of 1–65535. Whitespace and backslashes
+are forbidden anywhere in the URL. Errors identify the file and one-based
+entry number.
+
+The loader keeps the exact spelling, including host case, explicit ports
+and Unicode path text. It never fetches the edition, checks DNS or verifies
+that a path, query or fragment identifies the quoted passage.
+
 ## Find a Greek iota subscript written out
 
 The loader checks that each excerpt is already in NFC. It keeps the

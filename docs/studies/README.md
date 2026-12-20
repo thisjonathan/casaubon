@@ -1,5 +1,7 @@
 # Studies and tools
 
+[Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
+
 When two texts say *οὐκ ἦν* (glossed “he was not”), do they agree? In
 [the letter and the anathema](01-nicaea.md) the same words put the
 witnesses on opposite sides. Arius speaks for himself. Nicaea quotes
@@ -139,25 +141,7 @@ is hypothetical.
 
 ## Tools by task
 
-`python3.12 -B -m casaubon describe --json` lists command examples and
-file effects. The linked guides also cover Python APIs and proof modules.
-
-| Task | Guides |
-| --- | --- |
-| Browse offline | [Collection](../collection/README.md) · [Reader](../reader/README.md) · [John](../john/README.md) · [Source index](../index/README.md) · [Glossary](../glossary/README.md) |
-| Locate wording | [Phrase windows](../catalog/README.md) · [Concordance](../concordance/README.md) · [Collation](../collation/README.md) · [Bibliography](../bibliography/README.md) |
-| Audit and exchange records | [Coverage](../coverage/README.md) · [Edition differences](../edition-diff/README.md) · [Staging](../staging/README.md) · [TEI](../tei/README.md) · [SQLite](../catalog-sqlite/README.md) |
-| Compare separate fragments | [Readings](../readings/README.md) · [Comparison](../compare/README.md) · [Atlas](../atlas/README.md) |
-| Follow a dialogue | [Language](../dialogues/README.md) · [Replay](../replay-html/README.md) · [Timeline](../timeline/README.md) · [Transcript differences](../dialogue-diff/README.md) |
-| Explain an answer | [Argument map](../argument-map/README.md) · [Alternative proofs](../provenance/README.md) · [Rule dependencies](../rulecheck/README.md) · [Supporting documents](../supports/README.md) · [Clashes](../conflicts/README.md) |
-| Test hypothetical changes | [Add grants](../completions/README.md) · [Withdraw grants](../retractions/README.md) · [Vary rules](../sensitivity/README.md) |
-| Validate inputs | [Registry](../registry/README.md) · [Grant errors](../dialogue/README.md) · [Typed terms](../terms/README.md) · [Acyclic rules](../rules/README.md) · [Transcript lint](../lint/README.md) · [JSON CLI](../cli/README.md) |
-| Check certificates | [Trace an answer](../certify/README.md) · [Python inputs](../certificates/README.md) · [Regenerate the pair](../regeneration/README.md) · [Agda modules](../../agda/README.md) |
-| Compare finite models | [Products and cores](../patterns/README.md) · [Pattern atlas](../pattern-atlas/README.md) · [Distinguishing questions](../explore/README.md) · [Check a map](../witness/README.md) |
-| Read individual laws | [Conversation](../laws/Conversation.md) · [Knowledge order](../laws/KnowledgeOrder.md) · [Origins](../laws/Origins.md) · [Fourfold](../laws/Fourfold.md) |
-
-Coverage counts explicit links to direct signed grants. A missing link
-does not settle a question. A truncated search leaves unexamined
-possibilities. Forward closure and backward certificates share inputs.
-Agda checks the emitted contexts and leaves
-the historical reading and transcript translation to review.
+The [research guides](../README.md) group the tools by the questions
+they answer. The [Python map](../../casaubon/README.md) connects each
+investigation to its implementation. The [Agda guide](../../agda/README.md)
+explains which steps have certificates.

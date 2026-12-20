@@ -8,7 +8,59 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+OFFLINE_PROBE = """
+import runpy, sys
+
+for name in ("registry", "dialogue", "catalog", "explore", "make_cases"):
+    sys.modules["casaubon." + name] = None
+runpy.run_module("casaubon", run_name="__main__", alter_sys=True)
+"""
+
+
 class CommandInventoryTests(unittest.TestCase):
+    def test_help_without_execution_modules(self):
+        ordinary = subprocess.run(
+            [sys.executable, "-B", "-m", "casaubon", "--help"],
+            cwd=ROOT, capture_output=True,
+        )
+        self.assertEqual(ordinary.returncode, 0, ordinary.stderr)
+        self.assertEqual(ordinary.stderr, b"")
+        first_words = [line.split()[0] for line in ordinary.stdout.splitlines() if line.strip()]
+        for name in (b"list", b"catalog", b"run", b"source", b"explore",
+                     b"generate", b"check", b"describe"):
+            self.assertIn(name, first_words)
+        for flags in ([], ["--help"], ["-h"]):
+            with self.subTest(flags=flags):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c", OFFLINE_PROBE, *flags],
+                    cwd=ROOT, capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                self.assertEqual(result.stdout, ordinary.stdout)
+
+    def test_describe_without_execution_modules(self):
+        from casaubon.commands import command_inventory
+
+        rows = command_inventory()
+        for flags in ([], ["--json"]):
+            with self.subTest(flags=flags):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c", OFFLINE_PROBE, "describe", *flags],
+                    cwd=ROOT, capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                if flags:
+                    self.assertEqual(json.loads(result.stdout), {
+                        "version": 1, "command": "describe",
+                        "commands": json.loads(json.dumps(rows)),
+                    })
+                else:
+                    self.assertEqual(result.stdout.decode().splitlines(), [
+                        f"{row['name']:<26} {row['summary']}" for row in rows
+                    ])
+
     def test_offline_inventory_matches_describe(self):
         self.assertTrue((ROOT / "casaubon/commands.py").is_file())
         probe = """
