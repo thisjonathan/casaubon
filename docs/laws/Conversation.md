@@ -203,16 +203,34 @@ earlier answers unchanged. Only B’s divinity answer is positive among
 them. Both personal titles stay OPEN, but the pool now has no birth
 proof and leaves the title OPEN in this fragment.
 
-What does a positive answer to the new question tell us? A speaker
-may have inferred the Word’s birth. `Invert.fromAnswer` transports the
-proof into the pool and distinguishes a local grant from an application
-of `birth`. Conversely, when the child’s birth and identity are split
-between speakers as in Γ₃, both can leave the Word’s birth OPEN.
-The earlier rows still detect that argument.
+Can the eight answers tell us whether A granted the Word’s birth?
+Suppose instead that A grants the child’s human birth and identity
+with the Word, while B grants divinity. A can now infer the Word’s
+birth. Adding `A + born(word,mary,human)` changes none of the eight
+answers or the three title verdicts. The answers alone cannot reveal
+that additional commitment.
+
+[WordBirthObservations.predict](../../agda/Pooling.agda) shows why
+the eight answers still suffice for the pooled verdict. It takes a
+decision on each individual affirmation, as supplied by `fromStatus`.
+Given a positive answer about the Word’s birth, `Invert.fromAnswer`
+transports its proof into the pool. Either route suffices. If both
+voices lack a proof, neither could have granted that birth directly.
+The pool can still derive it when A supplies the child’s birth and B
+supplies the identity, as in Γ₃.
+
+With divinity and a birth route, the result certifies SUPPORTED.
+If either is missing, any title proof would recover the missing
+evidence. The restriction separately excludes a signed denial, so
+the result certifies OPEN in this fragment. The decisions are inputs
+to the theorem. It assumes no procedure for inspecting arbitrary worlds.
 
 The [test](../../tests/test_theorem_title_observations.py) compares the
 eight individual answers with the grants and the three title verdicts
 for all 256 distributions. It finds 171 SUPPORTED pools and 85 OPEN.
+In six of the 171, both speakers leave the Word’s birth OPEN. There
+are two ways to split the child’s birth and identity between them
+and three ways to supply divinity (A, B or both).
 
 ## Two routes to the title
 

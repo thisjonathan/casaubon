@@ -76,6 +76,7 @@ class TitleObservationsTests(unittest.TestCase):
     def test_all_distributions_with_word_birth(self):
         child, identity, deity = PREMISES
         counts = Counter()
+        split_only = 0
         for mask in product((False, True), repeat=len(EXTENDED)):
             grants = {q for q, include in zip(EXTENDED, mask) if include}
             answers, titles = observe(sorted(grants), EXTENDED)
@@ -94,7 +95,10 @@ class TitleObservationsTests(unittest.TestCase):
             sufficient = deity in seen and (WORD_BIRTH in seen or {child, identity} <= seen)
             self.assertEqual(titles[2], "supported" if sufficient else "open", grants)
             counts[titles[2]] += 1
+            if titles[2] == "supported" and WORD_BIRTH not in seen:
+                split_only += 1
         self.assertEqual(counts, {"supported": 171, "open": 85})
+        self.assertEqual(split_only, 6)
 
     def test_word_birth_reconstruction_declaration(self):
         module = ROOT / "agda/Pooling.agda"
@@ -103,6 +107,29 @@ class TitleObservationsTests(unittest.TestCase):
         namespace = "module WordBirthObservations where"
         self.assertIn(namespace, source.splitlines())
         self.assertIn("\n  reconstruct :", source.partition(namespace)[2])
+
+    def test_word_birth_prediction_from_answers(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition("module WordBirthObservations where")[2]
+        self.assertIn("\n  predict :", body)
+        self.assertIn("[WordBirthObservations.predict](../../agda/Pooling.agda)",
+                      guide.read_text(encoding="utf-8"))
+
+    def test_word_birth_answers_do_not_identify_grants(self):
+        child, identity, deity = PREMISES
+        grants = [("A", child), ("A", identity), ("B", deity)]
+        inferred = observe(grants, EXTENDED)
+        self.assertEqual(inferred[0]["A", WORD_BIRTH], "supported")
+        self.assertEqual(inferred[1], ("open", "open", "supported"))
+        self.assertEqual(observe(grants + [("A", WORD_BIRTH)], EXTENDED), inferred)
+
+        # Moving identity to B leaves neither speaker able to prove Word birth.
+        split, titles = observe([("A", child), ("B", identity), ("B", deity)], EXTENDED)
+        self.assertEqual([split[s, WORD_BIRTH] for s in ("A", "B")], ["open", "open"])
+        self.assertEqual(titles, inferred[1])
 
     def test_word_birth_article_trial(self):
         guide = ROOT / "docs/laws/Conversation.md"

@@ -213,7 +213,7 @@ module TitleObservations where
 
 -- The Word's human birth may now be a grant as well as a conclusion.
 module WordBirthObservations where
-  open import Base using (fst; ⊥-elim)
+  open import Base using (fst; snd; ⊥-elim)
   open TitleObservations using (Allowed; childBorn; sameChild; divine; Seen; at; module Bookless)
 
   wordBirth : Signed
@@ -275,3 +275,31 @@ module WordBirthObservations where
   reconstruct only =
     (λ obs → combine obs , Invert.noPooledDenial only) ,
     (λ status → Invert.recover only (fst status))
+
+  open TitleObservations using (Decision; yes; no; eitherVoice; Result; found; absent)
+
+  -- Any direct grant would give its supplier a positive individual answer.
+  decideRoute : ∀ {Γ} → Only Γ → Decision (Seen Γ wordBirth) →
+                Decision (Seen Γ birth) → Decision (Seen Γ identity) →
+                Decision (Route Γ)
+  decideRoute only (yes w) _ _ = yes (Invert.fromAnswer only w)
+  decideRoute _ (no _) (yes b) (yes i) = yes (identified b i)
+  decideRoute _ (no w) (no b) _ = no λ
+    { (direct (via s g)) → w (at s (given g))
+    ; (identified h _) → b h }
+  decideRoute _ (no w) (yes _) (no i) = no λ
+    { (direct (via s g)) → w (at s (given g))
+    ; (identified _ h) → i h }
+
+  predict : ∀ {Γ} → Only Γ →
+            (∀ {p} → Permitted (local p) → (s : Voice) → Decision (Derive (Γ s) p)) →
+            Result Γ
+  predict {Γ} only ask with eitherVoice {Γ} (ask (original divine))
+                         | decideRoute only (eitherVoice {Γ} (ask wordBorn))
+                             (eitherVoice {Γ} (ask (original childBorn)))
+                             (eitherVoice {Γ} (ask (original sameChild)))
+  ... | yes d | yes r = found (fst (reconstruct only) (d , r))
+  ... | no d | _ = absent ((λ h → d (fst (Invert.recover only h))) ,
+                           Invert.noPooledDenial only)
+  ... | yes _ | no r = absent ((λ h → r (snd (Invert.recover only h))) ,
+                               Invert.noPooledDenial only)
