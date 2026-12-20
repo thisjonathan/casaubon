@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --without-K #-}
 module Separation where
 
-open import Base hiding (a; b; c)
+open import Base hiding (a; b; c; ab; ac)
 open import Agda.Builtin.List using (List; []; _∷_)
 
 infix 4 _∈_
@@ -49,6 +49,47 @@ module ResilientObservations {Reading Observer Answer : Set}
 
   Twice : Set
   Twice = (p : Pair) → Two p
+
+  data Triple (p : Pair) : Set where
+    triple : (a b c : Witness p) →
+             key a ≢ key b → key a ≢ key c → key b ≢ key c → Triple p
+
+  -- Two discrepancies must be at the same key, even if it occurs twice.
+  Compatible : (Observer → Answer) → Reading → Set
+  Compatible copy r = ∀ {i j} → i ∈ selected → j ∈ selected →
+    observe i r ≢ copy i → observe j r ≢ copy j → i ≡ j
+
+  -- A match on the right at any witness forces a mismatch on the left.
+  -- Hence the right cannot match at two distinct witnesses. With three,
+  -- even one match would leave two errors on the right.
+  incompatible : (p : Pair) {copy : Observer → Answer} →
+                 Compatible copy (left p) → Compatible copy (right p) → Triple p → ⊥
+  incompatible p {copy} fitsLeft fitsRight (triple a b c ab ac bc) =
+    ab (fitsRight (chosen a) (chosen b)
+          (wrong a b c ab ac bc) (wrong b a c (λ e → ab (sym e)) bc ac))
+    where
+    Match : Witness p → Set
+    Match w = observe (key w) (right p) ≡ copy (key w)
+
+    mismatch : (w : Witness p) → Match w → observe (key w) (left p) ≢ copy (key w)
+    mismatch w eq h = distinguishes w (trans h (sym eq))
+
+    otherWrong : (x y : Witness p) → key x ≢ key y → Match x → Match y → ⊥
+    otherWrong x y apart mx my =
+      apart (fitsLeft (chosen x) (chosen y) (mismatch x mx) (mismatch y my))
+
+    wrong : (x y z : Witness p) → key x ≢ key y → key x ≢ key z →
+            key y ≢ key z → Match x → ⊥
+    wrong x y z xy xz yz mx = yz (fitsRight (chosen y) (chosen z)
+      (otherWrong x y xy mx) (otherWrong x z xz mx))
+
+  uniqueReading : ((x y : Reading) → Decide (x ≡ y)) → ((p : Pair) → Triple p) →
+                  {copy : Observer → Answer} {x y : Reading} →
+                  x ∈ readings → y ∈ readings → Compatible copy x → Compatible copy y → x ≡ y
+  uniqueReading equal triples {copy} {x} {y} rx ry fx fy with equal x y
+  ... | yes same = same
+  ... | no apart = ⊥-elim (incompatible p {copy} fx fy (triples p))
+    where p = pair x y rx ry apart
 
   recover : Separates → Survives → Twice
   recover initial after p with initial p
@@ -134,6 +175,29 @@ module OneWill where
 
   resilient : Survives
   resilient = Deletion.delete equal witnesses
+
+  copied : Document → Verdict
+  copied council = opposed
+  copied cairo = supported
+
+  Explanation : Sense → Document → Set
+  Explanation s error = (s ∈ senses) ×
+    ((d : Document) → C.Status (Alone d) (question s) (verdict d s)) ×
+    Compatible copied s × (verdict error s ≢ copied error)
+
+  collision : Explanation natural cairo × Explanation personal council
+  collision = (here , (λ d → certified d natural) , naturalFits , (λ ())) ,
+              (there here , (λ d → certified d personal) , personalFits , (λ ()))
+    where
+    naturalFits : Compatible copied natural
+    naturalFits {council} _ _ wrong _ = ⊥-elim (wrong refl)
+    naturalFits {cairo} {council} _ _ _ wrong = ⊥-elim (wrong refl)
+    naturalFits {cairo} {cairo} _ _ _ _ = refl
+
+    personalFits : Compatible copied personal
+    personalFits {cairo} _ _ wrong _ = ⊥-elim (wrong refl)
+    personalFits {council} {cairo} _ _ _ wrong = ⊥-elim (wrong refl)
+    personalFits {council} {council} _ _ _ _ = refl
 
   module Empty = ResilientObservations senses [] verdict
 
