@@ -130,6 +130,16 @@ module StableAssumption where
   Stable : Set → Set
   Stable A = ((A → ⊥) → ⊥) → A
 
+  FixedRecovery : Set → Set → Set
+  FixedRecovery A H = Constructive.Maxim A H → H → A
+
+  conditionalStableImpliesFixedRecovery : ∀ {A H} → (H → Stable A) → FixedRecovery A H
+  conditionalStableImpliesFixedRecovery {A} {H} stable rule h =
+    stable h (Constructive.cannotOmit A H rule h)
+
+  fixedRecoveryImpliesConditionalStable : ∀ {A H} → FixedRecovery A H → H → Stable A
+  fixedRecoveryImpliesConditionalStable recover h nn = recover (λ n _ → nn n) h
+
   Recovery : Set → Set₁
   Recovery A = (H : Set) → Constructive.Maxim A H → H → A
 
