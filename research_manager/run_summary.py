@@ -133,6 +133,8 @@ def build(s, cid, stop_seq=None):
         "auto_revise": settings.get("auto_revise", False),
         "avoid_overlap": settings.get("avoid_overlap", False),
         "editorial_minutes": settings.get("editorial_minutes"),
+        "historian_every": settings.get("historian_every"),
+        "synthesis_every": settings.get("synthesis_every"),
         "revisions": revisions,
         "rolling_head": settings.get("rolling_head", False),
         "implementation_followups": settings.get("implementation_followups", False),
@@ -170,6 +172,10 @@ def render(data, color=False):
         lines.append("Rolling HEAD · fresh work follows campaign integrations")
     if data.get("avoid_overlap"):
         lines.append("Concurrent implementations used disjoint edit scopes")
+    for kind in ("historian", "synthesis"):
+        if data.get(kind + "_every"):
+            lines.append(f"{kind.title()} · {data['by_purpose'].get(kind, 0)} calls"
+                         f" · ./rmgr {kind} {cid} --history")
     if data.get("editorial_minutes"):
         lines.append(f"Editorial reviews · {data['by_purpose'].get('editorial', 0)} calls"
                      f" · ./rmgr editorial {cid} --history")

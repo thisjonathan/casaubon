@@ -76,6 +76,10 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
         "allowed_edits": parse(t["scope"]) if purpose == "work" else [],
         "implementation_followup_paths": list(followup_paths),
     }
+    if purpose in ("historian", "synthesis"):
+        from . import synthesis
+
+        return synthesis.prompt(s, a, info)
     if purpose == "critic":
         work = author(s, t)
         result = work["result"]

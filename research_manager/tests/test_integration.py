@@ -241,6 +241,66 @@ sys.stdin.isatty = sys.stdout.isatty = lambda: True
         self.assertIn("combined", parse(plans[1]["payload"])["checks"])
         self.assertFalse(parse(self.cli("run", "night", "--auto-verify", "--json"))["integrated"])
 
+    def test_blind_reading_and_synthesis_share_the_budget(self):
+        catalog = self.repo / "sources/catalog.json"
+        catalog.parent.mkdir()
+        catalog.write_text(encode([dict(id="augustine-principle", language="la",
+            excerpt="unum principium", document="Augustine5", gloss="one principle",
+            grants=["secret-grant"])]))
+        self.git("add", ".")
+        self.git("commit", "-qm", "local excerpt")
+        seeds = [dict(self.patch["seeds"][0], key=f"k{i}", question=f"test {i}",
+                      paths=[f"tests/test_check{i}.py"]) for i in (1, 2)]
+        self.add(dict(self.patch, seeds=seeds, paths=["tests"], limits={"calls": 8, "jobs": 1}))
+        historian = dict(quotation="unum", minimal_reading="A count", rival_reading="A label",
+                         missing_evidence="The subject")
+        finding = dict(task="T001", finding="A repeatable check", limitation="Small domain")
+        review = dict(results=[finding], common_theorem="Not established",
+                      duplicate_definitions="None", modeling_choices="A single fixture",
+                      historical_objection="Which subject?", retire="Repeats", next_result="A rival")
+        Path(self.env["FAKE"]).write_text(encode(dict(
+            result=negative(), by_question={f"test {i}": {f"tests/test_check{i}.py": TEST}
+                                            for i in (1, 2)},
+            result_by_question={
+                "Read-only historian review after 2 calls.": historian,
+                "Read-only synthesis review after 3 calls.": review,
+                "Read-only historian review after 6 calls.": dict(historian, quotation="invented"),
+                "Read-only synthesis review after 7 calls.": dict(review, results=[dict(finding, task="T999")]),
+            })))
+        options = ("--worker", "codex", "--auto-verify", "--rolling-head",
+                   "--historian-every", "1", "--synthesis-every", "1", "--json")
+        run = parse(self.cli("run", "demo", *options))
+        self.assertEqual(run["by_purpose"], {"work": 2, "critic": 2, "historian": 2, "synthesis": 2})
+        self.assertEqual(run["calls"], 8)
+        self.assertEqual(run["task_count"], 2)
+        def prompt(aid):
+            return parse((self.state / f"evidence/{aid}/prompt").read_text().splitlines()[-1])
+        initial = prompt(3)
+        self.assertEqual(initial["excerpt"], "unum principium")
+        self.assertEqual(set(initial), {"role", "question", "allowed_edits", "scratch_dir",
+                                       "language", "excerpt"})
+        self.assertEqual(initial["allowed_edits"], [])
+        self.assertEqual(prompt(4)["allowed_edits"], [])
+        self.assertEqual(prompt(4)["changes"][0]["task"], "T001")
+        self.assertEqual(prompt(4)["historians"][0]["report"], historian)
+        self.assertEqual(prompt(8)["previous"][0]["report"], review)
+        self.assertEqual([e["task"] for e in prompt(8)["changes"]], ["T002"])
+        for kind, result in (("historian", historian), ("synthesis", review)):
+            failed, passed = parse(self.cli(kind, "demo", "--history", "--json"))
+            self.assertEqual(failed["state"], "failed")
+            self.assertIsNone(failed["report"])
+            self.assertEqual(passed["report"], result)
+            self.assertIn("verified integrations", self.cli(kind, "demo", "--history"))
+        self.assertFalse(self.db("SELECT * FROM suggestions"))
+        self.assertEqual(parse(self.cli("run", "demo", *options))["calls"], 0)
+
+    def test_synthesis_options_require_verified_rolling_head(self):
+        self.add(self.patch)
+        for flag in ("--synthesis-every", "--historian-every"):
+            self.cli("run", "demo", flag, "1", code=2)
+            self.cli("run", "demo", "--auto-verify", "--rolling-head", flag, "0", code=2)
+        self.assertFalse(self.db("SELECT * FROM attempts"))
+
     def test_editorial_reviews_follow_changed_verified_studies(self):
         paths = [f"docs/studies/0{i}-example.md" for i in (1, 2, 3)]
         seeds, changes = [], {}

@@ -209,3 +209,84 @@ The [Python check](../../tests/test_theorem_join.py) runs with
 `python3.12 -B -m unittest tests.test_theorem_join`. It checks all 16
 ordered pairs of direct sign sets against the four candidate bounds,
 reverses the question and replays the split trial and its deletions.
+
+## Can two letters agree without sharing a premise?
+
+Did the Word suffer in his humanity? The [catalog](../../sources/catalog.json)
+preserves two different starting points for this question. The excerpts,
+editorial glosses and case mappings were consulted locally. The linked
+editions and translations were not consulted.
+
+* **Gregory101.** In Letter 101 to Cledonius, the contrast of flesh and
+  divinity (`gregory-passion`, [Early Church Texts, extract from PG 37,
+  cols. 177–189](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml))
+  reads “παθητὸν σαρκί, ἀπαθῆ θεότητι”. The catalog gloss concerns
+  capacity. The [mapping of Ep. CI, attribution of the passion and the
+  Marian title](../../sources/12-gregory/case.json) takes a further step.
+  It directly grants the event `suffered(word,human)` and separately
+  denies suffering in divinity. On a capacity reading, withholding just
+  the human event grant leaves that question **OPEN** even with the
+  other four grants. A denial about divinity cannot supply a human event.
+* **Leo28.** In Letter 28 to Flavian, V, opening paragraph
+  (`leo-cross`, [Latin Wikisource](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)),
+  “Filius Dei crucifixus dicitur” names the Son. The [source notes](../../sources/04-ephesus/README.md#god-suffered)
+  take *dicitur* to license attribution to the Son, identified with the
+  Word, and locate the event in humanity from the following contrast.
+  The [mapping](../../sources/04-ephesus/case.json) grants only
+  `crucified(word,human)`. The [rule `cross`](../../casaubon/corpus.py)
+  derives suffering. A report-only reading would withhold crucifixion
+  and leave the question **OPEN**. Granting suffering directly as well
+  would preserve the answer but give the letters a common premise.
+
+The hypothetical trial below starts in a fresh `python3.12 -B dialogue.py`
+session with no commitments or readings. C has the empty set of grants
+common to A and B. C supplies a control for this particular pair.
+
+```text
+use none
+A uses Gregory101
+B uses Leo28
+A ? suffered(word,human)
+B ? suffered(word,human)
+C ? suffered(word,human)
+```
+
+A and B each get **SUPPORTED**. Deleting either book selection changes
+only its reader’s answer to **OPEN**. C always gets **OPEN**, meaning
+neither sign follows within this fragment. With both selections present,
+`python3.12 -B dialogue.py --common Gregory101 Leo28` returns exactly
+`suffered(word,human)`. It closes each fragment separately before
+intersecting the signed conclusions. Intersecting the five direct claims
+with the one direct claim first leaves nothing to close. Pooling would
+also retain Leo’s crucifixion premise, which Gregory’s fragment lacks.
+
+### Which signs do the answers share?
+
+For a fixed signed question, `VerdictMeet.meet` keeps a sign exactly
+when both verdicts contain it. Comparable verdicts give the smaller one.
+For `supported` and `opposed`, neither sign survives, giving `unsettled`.
+The [proof](../../agda/KnowledgeOrder.agda) makes this the greatest
+lower bound in the knowledge order.
+
+| Declaration | Result |
+| --- | --- |
+| `VerdictMeet.left` | `meet v w ⊑ v` |
+| `VerdictMeet.right` | `meet v w ⊑ w` |
+| `VerdictMeet.greatest` | `u ⊑ v → u ⊑ w → u ⊑ meet v w` |
+| `VerdictMeet.swap-meet` | `swap (meet v w) ≡ meet (swap v) (swap w)` |
+
+Reversing the question exchanges the signs and preserves both inclusions.
+Applying the exchange twice gives the converse bound. For certificates
+of the same question in Γ, Δ and Ω with verdicts v, w and u,
+`VerdictMeet.common-bound` uses inclusions Ω into Γ and Ω into Δ to
+obtain `u ⊑ meet v w` by monotonicity and greatestness.
+
+In `VerdictMeet.Passion`, `direct` and `inferred` certify the two singleton
+book contexts. Their meet reduces to `supported`. A grant in `Common`
+would have to be the very same book on both sides. The proof `disjoint`
+rules that out, and `empty` eliminates every possible derivation of
+either sign. Thus `lower` holds and `strict` refutes its converse.
+The [regression tests](../../tests/test_theorem_join.py) separately
+check disjointness of the mapped claims, which does not follow from
+distinct book keys alone. They test comparison against all four
+candidate lower bounds for each of the 16 ordered verdict pairs.

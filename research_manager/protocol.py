@@ -96,6 +96,24 @@ SCHEMAS["editorial"] = obj(
 )
 
 
+NOTE = {"type": "string", "minLength": 1, "maxLength": 1200}
+SCHEMAS["historian"] = obj(
+    quotation={"type": "string", "minLength": 1, "maxLength": 300},
+    minimal_reading=NOTE, rival_reading=NOTE, missing_evidence=NOTE,
+)
+SCHEMAS["synthesis"] = obj(
+    results={
+        "type": "array",
+        "items": obj(task={"type": "string", "minLength": 1, "maxLength": 32},
+                     finding=NOTE, limitation=NOTE),
+        "minItems": 0,
+        "maxItems": 5,
+    },
+    common_theorem=NOTE, duplicate_definitions=NOTE, modeling_choices=NOTE,
+    historical_objection=NOTE, retire=NOTE, next_result=NOTE,
+)
+
+
 def check(schema, value):
     kind = schema["type"]
     if kind == "object":

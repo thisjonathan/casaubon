@@ -18,6 +18,7 @@ from . import (
     process,
     protocol,
     replan,
+    synthesis,
     verify,
 )
 from .store import Conflict, encode, git, lock, parse, sha, utc
@@ -184,6 +185,7 @@ def next_ready(s, cid, now, avoid_overlap):
 def claim(
     s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False,
     replan_minutes=None, editorial_minutes=None, avoid_overlap=False,
+    synthesis_every=None, historian_every=None,
 ):
     with s.write():
         c = s.campaign(cid)
@@ -205,8 +207,10 @@ def claim(
             )["n"]
             if remaining <= reviews:
                 return
-            planned = editorial.schedule(s, c, now, editorial_minutes)
-            purpose = "editorial"
+            purpose, planned = synthesis.schedule(s, c, synthesis_every, historian_every)
+            if not planned:
+                planned = editorial.schedule(s, c, now, editorial_minutes)
+                purpose = "editorial"
             if not planned:
                 planned = replan.schedule(
                     s, c, now, replan_minutes, remaining - reviews, not task and not n
@@ -226,7 +230,7 @@ def claim(
                 pause(s, cid, f"cannot confirm rolling HEAD: {exc}")
                 t = None
             if t is None:
-                if purpose in ("replan", "editorial"):
+                if purpose in ("replan", "editorial", "synthesis", "historian"):
                     s.transition(planned["id"], "cancelled", "rolling head unavailable")
                 return
         tid = t["id"]
@@ -320,7 +324,9 @@ def imported(s, a, r):
         t = s.task(tid)
     verify.save(s, aid, r.get("checks", {}))
     s.transition(tid, "checking", aid=aid)
-    if a["purpose"] == "editorial":
+    if a["purpose"] in ("synthesis", "historian"):
+        synthesis.record(s, c, a, r["result"])
+    elif a["purpose"] == "editorial":
         editorial.record(s, c, a, r["result"])
     elif a["purpose"] == "replan":
         replan.admit(s, c, a, r["result"])
@@ -536,6 +542,11 @@ def control(s, op, key, reason=None):
 
 def configure(s, cid, args, now, fast=None):
     original = s.campaign(cid)
+    for kind in ("synthesis", "historian"):
+        every = getattr(args, kind + "_every", None)
+        if every is not None:
+            policy.require(1 <= every <= 100 and args.rolling_head and args.auto_verify,
+                           f"--{kind}-every needs 1 to 100 integrations, --rolling-head and --auto-verify")
     editorial_interval = getattr(args, "editorial_minutes", None)
     if editorial_interval is not None:
         policy.require(
@@ -617,6 +628,8 @@ def configure(s, cid, args, now, fast=None):
             deadline=end,
             replan_minutes=interval,
             editorial_minutes=editorial_interval,
+            synthesis_every=getattr(args, "synthesis_every", None),
+            historian_every=getattr(args, "historian_every", None),
             rolling_head=getattr(args, "rolling_head", False),
             implementation_followups=getattr(args, "implementation_followups", False),
             browser=browser_info,
@@ -702,6 +715,8 @@ def run(s, args):
                     allow_browser=getattr(args, "browser", False),
                     replan_minutes=getattr(args, "replan_minutes", None),
                     editorial_minutes=getattr(args, "editorial_minutes", None),
+                    synthesis_every=getattr(args, "synthesis_every", None),
+                    historian_every=getattr(args, "historian_every", None),
                     avoid_overlap=getattr(args, "avoid_overlap", False),
                 )
                 if job:

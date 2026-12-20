@@ -2,6 +2,7 @@
 module All where
 
 import Trinity
+import Observations
 import Patterns
 import Origins
 import Comparisons

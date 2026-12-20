@@ -221,6 +221,8 @@ def active_auto_run(s):
     settings = parse(run["payload"])
     run["replan_minutes"] = settings.get("replan_minutes")
     run["editorial_minutes"] = settings.get("editorial_minutes")
+    for key in ("synthesis_every", "historian_every"):
+        run[key] = settings.get(key)
     run["auto_verify"] = bool(settings.get("auto_verify"))
     run["auto_revise"] = bool(settings.get("auto_revise"))
     run["avoid_overlap"] = bool(settings.get("avoid_overlap"))

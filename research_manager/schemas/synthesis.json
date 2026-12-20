@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "finding": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "limitation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          }
+        },
+        "required": [
+          "task",
+          "finding",
+          "limitation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 5
+    },
+    "common_theorem": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "duplicate_definitions": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "modeling_choices": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "historical_objection": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "retire": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "next_result": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    }
+  },
+  "required": [
+    "results",
+    "common_theorem",
+    "duplicate_definitions",
+    "modeling_choices",
+    "historical_objection",
+    "retire",
+    "next_result"
+  ],
+  "additionalProperties": false
+}

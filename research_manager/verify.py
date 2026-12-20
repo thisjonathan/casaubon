@@ -11,13 +11,14 @@ from contextlib import contextmanager
 from itertools import zip_longest
 from pathlib import Path
 
-from . import evidence, policy, process
+from . import evidence, policy, process, semantics
 from .store import Conflict, atomic, encode, git, lock, parse
 
 SUPPORTED = sys.version_info >= (3, 10)
 PY = [sys.executable, "-m", "casaubon"]
 MAKE_PYTHON = "PYTHON=" + shlex.quote(sys.executable)
 COMMANDS = {
+    "semantics": semantics.COMMAND,
     "replay": PY + ["run", "all", "--quiet"],
     "verdicts": PY + ["run", "all"],
     "tests": ["make", "test", MAKE_PYTHON],
@@ -230,6 +231,10 @@ def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
 
     checks = {}
     verdicts = {}
+    snapshots = {}
+    # Apply even to older receipts and to the combined integration tree.
+    if candidate_oid and semantics.affected(paths):
+        profiles = {**profiles, "semantics": {"argv": semantics.COMMAND}}
     sides = {"base": base_oid}
     if candidate_oid:
         sides["candidate"] = candidate_oid
@@ -253,6 +258,11 @@ def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
                     continue
                 result = run_check(tree, logs / key, argv, stop)
                 checks[key] = result
+                if name == "semantics" and result["status"] == "pass":
+                    try:
+                        snapshots[side] = parse(Path(result["stdout"]).read_bytes())
+                    except (OSError, ValueError):
+                        result.update(status="fail", reason="invalid semantic inventory")
                 if name == "verdicts" and "stdout" in result:
                     verdicts[side] = Path(result["stdout"]).read_text(errors="replace")
                 if name == "regenerate" and not all((tree / p).is_file() for p in GENERATED):
@@ -261,6 +271,15 @@ def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
                 if dirty:
                     result.update(status="fail", reason="verification changed checkout", changes=dirty)
                     break
+    if len(snapshots) == 2:
+        result = checks["candidate-semantics"]
+        try:
+            changes = semantics.delta(snapshots["base"], snapshots["candidate"])
+        except ValueError as exc:
+            result.update(status="fail", reason=str(exc))
+        else:
+            if changes:
+                result.update(status="fail", reason="changed language or consequences", delta=changes)
     if len(verdicts) == 2:
         delta = verdict_changes(verdicts["base"], verdicts["candidate"])
         if delta:
