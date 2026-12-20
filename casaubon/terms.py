@@ -173,7 +173,7 @@ class SignedClaim:
         if not isinstance(self.atom, Atom):
             raise SortError(message, code="not_atom", expected="Atom",
                             actual=type(self.atom).__name__, value=self.atom)
-        if not isinstance(self.denied, bool):
+        if type(self.denied) is not bool:
             raise SortError(message, code="not_bool", head=self.atom.head, expected="bool",
                             actual=type(self.denied).__name__, value=self.denied)
 
