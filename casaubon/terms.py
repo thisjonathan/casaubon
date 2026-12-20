@@ -88,8 +88,8 @@ class Term:
     sort: str = field(init=False)
 
     def __post_init__(self):
-        if not isinstance(self.name, str) or self.name not in TERM_SORT:
-            is_string = isinstance(self.name, str)
+        is_string = issubclass(type(self.name), str)
+        if not is_string or self.name not in TERM_SORT:
             raise SortError(f"Unknown term {_display(self.name, repr)}.", code="unknown_term",
                             expected=None if is_string else "str",
                             actual=None if is_string else type(self.name).__name__, value=self.name)
@@ -100,8 +100,8 @@ class Term:
 
 
 def _signature(head):
-    if not isinstance(head, str) or head not in PREDS:
-        is_string = isinstance(head, str)
+    is_string = issubclass(type(head), str)
+    if not is_string or head not in PREDS:
         raise SortError(f"Unknown predicate {_display(head)}. See --language.",
                         code="unknown_predicate", head=head, value=head,
                         expected=None if is_string else "str",

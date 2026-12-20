@@ -5,6 +5,34 @@ from casaubon.terms import Atom, SignedClaim, SortError, Term, parse_claim, requ
 
 
 class AtomTests(unittest.TestCase):
+    def test_string_mocks_rejected_before_name_lookup(self):
+        for name, constructor, args, code in (
+            ("word", Term, (), "unknown_term"),
+            ("mind", Atom, ((Term("word"),),), "unknown_predicate"),
+        ):
+            with self.subTest(name=name):
+                value = MagicMock(spec=str)
+                value.__hash__.return_value = hash(name)
+                value.__eq__.return_value = True
+                with self.assertRaises(SortError) as caught:
+                    constructor(value, *args)
+                error = caught.exception
+                self.assertEqual((error.code, error.expected, error.actual),
+                                 (code, "str", "MagicMock"))
+                self.assertIs(error.value, value)
+                value.__hash__.assert_not_called()
+                value.__eq__.assert_not_called()
+
+    def test_string_subclasses_as_names(self):
+        class Name(str):
+            pass
+
+        name, head = Name("word"), Name("mind")
+        term = Term(name)
+        self.assertIs(term.name, name)
+        self.assertEqual(term.sort, "Person")
+        self.assertIs(Atom(head, (term,)).head, head)
+
     def test_tuple_mocks_rejected_before_arity_and_iteration(self):
         configured = MagicMock(spec=tuple)
         configured.__len__.return_value = 1
