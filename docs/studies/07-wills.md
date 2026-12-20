@@ -285,6 +285,92 @@ excludes other numbers only for the same thing counted. No rule carries
 a count from subjects to wills. The distinctive evidence in §8 is the
 direct attribution of one personal will.
 
+## Must the unit change between witnesses?
+
+No. Cairo alone supports both counts. A reader can also ask the same
+personal question of both witnesses and see what §8 adds. What **does**
+require a change of unit is the apparent reversal from rejection of
+“one will” in the council to affirmation in Cairo.
+
+[OneWill.certified](../../agda/Separation.agda#L81-L115) already gives
+the four separate answers for “one will”. The [comparison of signs](../research/translation-loss.md#which-pairs-disappear)
+also gives the cells for “two wills”. Which cells can a reader cite
+together? A **linked** comparison uses one sense throughout, as when
+asking whether the witnesses disagree on a single proposition. An
+**independent** comparison lets the local wording select the unit in
+each document. Within each document the unit stays fixed as the numeral
+changes. Each column uses the full grants of its own document alone,
+without speaker commitments. The two sense columns describe the questions.
+They leave the grants intact.
+
+| 681 sense | Cairo sense | Admitted by | One in 681 | One in Cairo | Two in 681 | Two in Cairo |
+| --- | --- | --- | --- | --- | --- | --- |
+| natural | natural | Both | OPPOSED | OPPOSED | SUPPORTED | SUPPORTED |
+| natural | personal | Independent only | OPPOSED | SUPPORTED | SUPPORTED | OPPOSED |
+| personal | natural | Independent only | OPEN | OPPOSED | OPEN | SUPPORTED |
+| personal | personal | Both | OPEN | SUPPORTED | OPEN | OPPOSED |
+
+Only the second row gives support for both “two” in the council and
+“one” in Cairo. The qualifiers in the local account already direct the
+reader to those units, natural for the first and personal for the second.
+Explicitly typed, the two claims can stand together even in Cairo alone.
+Citing the first two answers in that row as a contradiction
+would switch propositions halfway through the argument. The reverse
+crossing tests the boundary. It asks the council a personal question
+for which the selected clauses supply no answer, then passes over the
+very attribution in §8 that would answer it.
+
+### When can separate answers be combined?
+
+For each document take the set of senses that give its requested
+answers. Independent choices work exactly when each set has a member.
+This is an instance of
+[Independent.combine and project](../../agda/Observations.agda#L67-L79)
+with the local condition “yields these answers”. A linked choice works
+exactly when the sets intersect. A common sense belongs to every set,
+and any member of the intersection supplies that sense. This argument
+applies to any list of questions under a shared vocabulary, including
+the [local ties](../research/observations.md#when-do-local-ties-combine)
+in the observations guide. Here the supposed reversal requires
+{natural} and {personal}. Their intersection is empty.
+
+What if a reader records only whether an affirmation follows? For
+“one will” the council then gives the same **no** for opposition and
+silence. Both policies yield just (no, no) and (no, yes). Adding
+“two wills” restores the difference even on this reduced record.
+The council affirms two only on the natural reading, and Cairo’s
+affirmation of one already identifies the personal reading. Together
+they recover both choices, hence all four independent rows and just two
+linked rows.
+
+### Would unity of agency suffice?
+
+The rival reading takes a single acting subject to have exactly one
+personal will. It has a foothold in the council’s one subject and the
+agreement of the wills. Yet agreement describes how the two wills
+relate. Even the singular in Constantine’s address above designates
+the Son as the Father’s will, leaving the number he possesses unstated.
+Likewise the numeral in *ἐν δύο φύσεσιν* counts natures. Neither
+passage supplies the missing premise.
+
+The [offline test](../../tests/test_foundations_faculties.py) uses
+[`assess`](../../casaubon/observations.py) on separate named mappings.
+**Council** and **Cairo** retain all registered grants. **Unity** adds
+only `count(personalwills,one)` to Council as a hypothetical commitment.
+This makes the personal answer SUPPORTED in both witnesses. **Withheld**
+removes only that grant from Cairo as a stress test. Its answer becomes
+OPEN despite the remaining one subject. One natural will stays OPPOSED
+in all four mappings. No bridge rule enters the calculus.
+
+The decisive wording to check in the *Exposition* would explicitly
+count the personal will of the single agent, beyond saying that the
+human will follows the divine. For §8 the question is whether “one”
+qualifies the will itself or only its bearer. The local summary expressly
+favours the former. Withholding the count tests dependence on that
+attribution. No local transcription of either passage lets us check
+the syntax against the linked editions. The proof about compatible
+choices cannot decide which wording a witness used.
+
 ## Replay the two readings
 
 A and B are trial readers. They deliberately share all the grants of
@@ -308,8 +394,8 @@ while `concord` has its own positive grant.
 
 From the repository root, the first two queries check the wider
 Chalcedon reading outside the dialogue. The catalog search returns no
-excerpts. The final commands replay the [original dialogue](../../sources/07-wills/dialogue.txt#L2-L17)
-and compare the documents independently.
+excerpts. The remaining commands replay the [original dialogue](../../sources/07-wills/dialogue.txt#L2-L17),
+compare the documents independently and check the table and rival reading.
 
 ```sh
 python3.12 -B -m casaubon source 451 'count(naturalwills,two)'
@@ -317,6 +403,7 @@ python3.12 -B -m casaubon source 451 'count(personalwills,one)'
 python3.12 -B -m casaubon catalog --case 07
 python3.12 -B -m casaubon run 07
 python3.12 -B dialogue.py --common 681 2014
+python3.12 -B -m unittest -v tests.test_foundations_faculties
 ```
 
 For the shorter replay, start `python3.12 -B dialogue.py` with no
