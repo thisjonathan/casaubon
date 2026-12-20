@@ -63,6 +63,134 @@ checks the emitted contexts and these general laws. The passage mapping,
 transcript elaboration and correspondence of Python closure to Agda
 derivability remain outside the proof.
 
+## Which valuations count as models?
+
+Does a reader of Leo have to accept everything a reader of Cyril can
+derive? The [local catalog](../../sources/catalog.json#L126-L155) gives
+two different grounds for human suffering.
+
+* In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+  (`Cyril12`, `cyril-cross`), the required confession includes both
+  *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ*. The mapping takes both events
+  directly, with flesh specifying the human respect.
+* In [Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+  (`Leo28`, `leo-cross`), *Filius Dei crucifixus dicitur* supplies the
+  attribution on the catalog reading. The [source notes](../../sources/04-ephesus/README.md#god-suffered)
+  draw the human respect from the ensuing contrast. The [mapping](../../sources/04-ephesus/case.json)
+  supplies crucifixion alone. The rule `cross` supplies suffering.
+
+The evidence here is the catalog and the local notes. The linked editions
+were not consulted. On these readings **the two books have the same models
+for every signed question**. A proof can still tell us which route a
+reader took.
+
+### From one step to all consequences
+
+[Semantics](../../agda/KnowledgeOrder.agda) takes any grant predicate Γ
+and any valuation V assigning a type of evidence to each signed claim.
+An affirmation and its denial have separate entries. Both may be inhabited
+or both empty. A model supplies a function for each sign s.
+
+```agda
+Model Γ V = ∀ {s} → Step Γ V s → V s
+Entails Γ s = (V : Valuation) → Model Γ V → V s
+```
+
+A step either uses a grant in Γ or fires a rule. `Fact` relates a local
+grant to its sign and each book to its mapped clauses. `Enabled` asks V
+for each signed premise of a declared rule. This defines satisfaction
+without asking whether anyone can derive the premises. A model can
+contain additional signs.
+
+* **Soundness.** `least` interprets every [Derive](../../agda/Councils.agda)
+  constructor. A leaf gives a grant step. At a rule the induction
+  hypotheses supply its premises in V. Applying the model function gives
+  its head. Thus `sound` sends a derivation to evidence in every model.
+* **Completeness.** For every Γ, `canonical` makes `Derive Γ` itself a
+  model. Each grant step yields the corresponding leaf and each enabled
+  rule builds the corresponding derivation. By soundness this model is
+  least under pointwise implication. Applying universal evidence to this
+  one model gives `complete`.
+
+These are constructive implications for arbitrary predicates, with no
+decision procedure or consistency assumption. Universal evidence is
+uniform in V. The argument establishes neither uniqueness of proofs nor
+a decision for every question. The [general Horn theorem](../research/theory.md)
+studies when whole-document closure distributes over pooling. Its
+[proof type](../../agda/Closure.agda) is separate. Here the induction
+covers the actual generated judgment.
+
+### When can one book replace another?
+
+`Transport Γ Δ` holds exactly when every model of Δ is a model of Γ.
+For `restrict`, a Γ grant yields a derivation that transports to Δ and
+therefore holds in its models. Rule steps are unchanged. Conversely,
+`preserve` interprets Γ proofs in the canonical Δ model. Grant inclusion
+is one sufficient condition, recovering `transport` above. The same
+criterion applies to [substitution](../../agda/Attribution.agda) even
+when a local premise is replaced by a proof.
+
+In `Letters.leo-model`, Cyril already supplies Leo’s crucifixion.
+In `Letters.cyril-model`, Leo supplies Cyril’s other clause by `cross`.
+Neither reader needs the other's book key. `Letters.changed-proof`
+checks by reduction that replacing Cyril with Leo turns the direct
+suffering leaf into that inference. The conclusion concerns closure.
+It leaves the source attribution and the choice of reading intact.
+
+Taking *dicitur* as report alone would withhold Leo’s only premise.
+With no other grants the empty valuation then satisfies every rule,
+since every body is nonempty. It fails Cyril’s requirements. Human
+suffering would be **OPEN** in that fragment. Conversely, counting
+Leo’s suffering phrase as an additional direct assertion would change
+the available proof without changing the models. Neither hypothetical
+assignment changes the registry.
+
+### Why allow a model to contain both signs?
+
+In a fresh `python3.12 -B dialogue.py` session with no grants or readings,
+A adds a hypothetical objection to the human event.
+
+```text
+use Leo28
+A ? suffered(word,human)
+A - suffered(word,human)
+A ? suffered(word,human)
+A ? suffered(word,divine)
+```
+
+The first answer is **SUPPORTED**. The proposed denial is **OPPOSED**
+before commitment. The clash and repeated human question give **BOTH**.
+The divine question stays **OPEN** in this fragment. Deleting the two
+human queries preserves the clash and the final question.
+
+```text
+use Leo28
+A - suffered(word,human)
+A ? suffered(word,divine)
+```
+
+`ChallengedLeo.no-consistent-model` uses both proofs of the human conflict.
+Any valuation forbidding simultaneous signs would exclude every model of
+these grants. Under that restriction even divine suffering follows
+vacuously. Yet `ChallengedLeo.unrelated` excludes derivations of both
+divine signs, so the least model lacks both. A signed objection to human
+suffering is distinct from a function ruling out its derivation.
+
+The [offline test](../../tests/test_foundations_models.py) compares the
+one-step types against one local schema, 114 book clauses and 61 rules.
+It also checks all 64 subsets of the six signs for human crucifixion,
+human suffering and divine suffering, holding all other signs absent.
+For either book 16 valuations satisfy the rules and grants, falling to
+8 with the objection. Requiring consistency reduces these counts to
+3 and 0. These finite counts check a slice of the semantics. The general
+proof uses no such bound. The Python engines share the registry and Agda
+checks the emitted contexts. Their correspondence remains outside this law.
+
+From the root, the focused check is
+`python3.12 -B -m unittest tests.test_foundations_models`.
+In a disposable copy of the [Agda directory](../../agda/README.md),
+`agda --no-libraries --safe --without-K All.agda` checks the proofs.
+
 ## When does a verdict certificate exist?
 
 Does Leo deny that the Word suffered in his divinity? The [local notes
