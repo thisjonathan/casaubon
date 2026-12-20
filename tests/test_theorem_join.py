@@ -1,9 +1,11 @@
-"""Check the knowledge join against signed closures and a split rule."""
+"""Check the knowledge bounds against pooling and comparison."""
 import unittest
 from itertools import product
 from pathlib import Path
 
-from casaubon.dialogue import close, run, status
+from casaubon.compare import compare
+from casaubon.dialogue import Speaker, close, run, status
+from casaubon.registry import DOCS
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,3 +69,72 @@ class VerdictJoinTests(unittest.TestCase):
             self.assertEqual((a, b), ("open", "open"))
             self.assertEqual(SIGNS[a] | SIGNS[b], set())
             self.assertEqual(pool, "open" if omitted else "supported", omitted)
+
+
+class VerdictMeetTests(unittest.TestCase):
+    def test_greatest_bound_and_reversal(self):
+        for a, b in product(SIGNS.values(), repeat=2):
+            with self.subTest(a=a, b=b):
+                left = Speaker(claims=dict.fromkeys(a, "A"))
+                right = Speaker(claims=dict.fromkeys(b, "B"))
+                result = compare(left, right)
+                common = result["common"]
+                meet = SIGNS[status(common, QUESTION)]
+                self.assertEqual(meet, a & b)
+                self.assertLessEqual(meet, a)
+                self.assertLessEqual(meet, b)
+                for bound in SIGNS.values():
+                    self.assertEqual(bound <= meet, bound <= a and bound <= b)
+                self.assertEqual(SIGNS[status(common, DENIAL)],
+                                 SIGNS[status(result["left"], DENIAL)] &
+                                 SIGNS[status(result["right"], DENIAL)])
+
+    def test_common_conclusion_without_common_direct_claim(self):
+        question = "suffered(word,human)"
+        gregory = DOCS["Gregory101"].claims.keys()
+        leo = DOCS["Leo28"].claims.keys()
+        self.assertEqual(gregory & leo, set())
+        initial = close(local=dict.fromkeys(gregory & leo, "C"))
+        self.assertEqual(status(initial, question), "open")
+        result = compare("Gregory101", "Leo28", question)
+        self.assertEqual(result["common"], [question])
+        self.assertEqual(result["left"].keys() & result["right"].keys(), {question})
+        for side in ("left", "right"):
+            self.assertEqual(result["query"][side], "supported")
+        self.assertIn(question, gregory)
+        self.assertEqual(result["left"][question]["premises"], [])
+        self.assertEqual(result["right"][question]["origin"].split()[0], "cross")
+        self.assertEqual(result["right"][question]["premises"], ["crucified(word,human)"])
+        # Withhold the event attribution while retaining Gregory's other grants.
+        capacity = close(local=dict.fromkeys(gregory - {question}, "A"))
+        self.assertEqual(status(capacity, question), "open")
+
+    def test_meet_laws_and_documented_trial(self):
+        module = ROOT / "agda/KnowledgeOrder.agda"
+        guide = ROOT / "docs/laws/KnowledgeOrder.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        _, namespace, body = module.read_text(encoding="utf-8").partition("module VerdictMeet where")
+        self.assertTrue(namespace, "missing VerdictMeet")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("meet", "left", "right", "greatest", "swap-meet", "common-bound"):
+            self.assertIn(f"\n  {name} :", body)
+            self.assertIn(f"`VerdictMeet.{name}`", article)
+        self.assertIn("\n  module Passion where", body)
+        self.assertIn("\n    strict : meet supported supported ⊑ unsettled → ⊥", body)
+        _, heading, section = article.partition("## Can two letters agree without sharing a premise?")
+        self.assertTrue(heading)
+        _, fence, tail = section.partition("```text\n")
+        self.assertTrue(fence)
+        trial, end, _ = tail.partition("```")
+        self.assertTrue(end)
+        lines = trial.splitlines()
+        question = "suffered(word,human)"
+        books = ["A uses Gregory101", "B uses Leo28"]
+        self.assertEqual(lines, ["use none", *books, *[f"{v} ? {question}" for v in "ABC"]])
+        for omitted in (None, *books):
+            rows = run([line for line in lines if line != omitted], quiet=True).samples
+            expected = [() if line == omitted else (line.split()[-1],) for line in books] + [()]
+            self.assertEqual([row[:4] for row in rows], [
+                (docs, (), question, "supported" if docs else "open") for docs in expected
+            ])

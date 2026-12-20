@@ -461,3 +461,116 @@ module VerdictJoin where
 
     strict : supported ⊑ join unsettled unsettled → ⊥
     strict (include f _) = f tt
+
+module VerdictMeet where
+  private
+    record Bound (v w : Verdict) : Set where
+      constructor glb
+      field
+        value : Verdict
+        first : value ⊑ v
+        second : value ⊑ w
+        maximal : ∀ {u} → u ⊑ v → u ⊑ w → u ⊑ value
+
+    bottom : ∀ {v} → unsettled ⊑ v
+    bottom = include (λ ()) (λ ())
+
+    top : ∀ {v} → v ⊑ both
+    top = include (λ _ → tt) (λ _ → tt)
+
+    reverse : ∀ {v w} → Bound v w → Bound w v
+    reverse (glb x p q greatest′) = glb x q p (λ a b → greatest′ b a)
+
+    -- A common lower bound has no affirmation by the second inclusion
+    -- and no denial by the first.
+    clash : Bound supported opposed
+    clash = glb unsettled bottom bottom (λ { (include _ g) (include f _) → include f g })
+
+    smaller : ∀ {v w} → v ⊑ w → Bound v w
+    smaller p = glb _ ⊑-refl p (λ q _ → q)
+
+    bound : ∀ v w → Bound v w
+    bound unsettled w = smaller bottom
+    bound both w = reverse (smaller top)
+    bound supported unsettled = reverse (smaller bottom)
+    bound supported supported = smaller ⊑-refl
+    bound supported opposed = clash
+    bound supported both = smaller top
+    bound opposed unsettled = reverse (smaller bottom)
+    bound opposed supported = reverse clash
+    bound opposed opposed = smaller ⊑-refl
+    bound opposed both = smaller top
+
+  meet : Verdict → Verdict → Verdict
+  meet v w = Bound.value (bound v w)
+
+  left : ∀ v w → meet v w ⊑ v
+  left v w = Bound.first (bound v w)
+
+  right : ∀ v w → meet v w ⊑ w
+  right v w = Bound.second (bound v w)
+
+  greatest : ∀ {u v w} → u ⊑ v → u ⊑ w → u ⊑ meet v w
+  greatest {v = v} {w} = Bound.maximal (bound v w)
+
+  private
+    swapped-bound : ∀ v w → swap (meet v w) ⊑ meet (swap v) (swap w)
+    swapped-bound v w = greatest (⊑-opposite (left v w)) (⊑-opposite (right v w))
+
+    swap-back : ∀ v w → meet (swap v) (swap w) ⊑ swap (meet v w)
+    swap-back v w with ⊑-opposite (swapped-bound (swap v) (swap w))
+    ... | p rewrite swap-involutive v | swap-involutive w
+                  | swap-involutive (meet (swap v) (swap w)) = p
+
+  swap-meet : ∀ v w → swap (meet v w) ≡ meet (swap v) (swap w)
+  swap-meet v w = ⊑-antisym (swapped-bound v w) (swap-back v w)
+
+  common-bound : ∀ {Γ Δ Ω} (s : Signed) (v w u : Verdict) →
+                 Inclusion Ω Γ → Inclusion Ω Δ →
+                 Status Γ s v → Status Δ s w → Status Ω s u → u ⊑ meet v w
+  common-bound s v w u f g a b c =
+    greatest (status-monotone-inclusion s u v f c a)
+             (status-monotone-inclusion s u w g c b)
+
+  module Passion where
+    open import Base using (fst; snd)
+    question = affirm (p-suffered t-word t-human)
+
+    data Gregory : Grant → Set where
+      letter101 : Gregory (book d-Gregory101)
+
+    data Leo : Grant → Set where
+      letter28 : Leo (book d-Leo28)
+
+    Common : Grant → Set
+    Common g = Gregory g × Leo g
+
+    disjoint : ∀ {g} → Common g → ⊥
+    disjoint (letter101 , ())
+
+    direct : Status Gregory question supported
+    direct = from-Gregory101-3 letter101 , λ { (given ()) }
+
+    inferred : Status Leo question supported
+    inferred = rule-cross (from-Leo28-1 letter28) , λ { (given ()) }
+
+    empty : Status Common question unsettled
+    empty = absent , λ { (given g) → disjoint g }
+      where
+      absent : Derive Common question → ⊥
+      absent (given g) = disjoint g
+      absent (from-Cyril12-1 g) = disjoint g
+      absent (from-Gregory101-3 g) = disjoint g
+      absent (rule-passion _ (given g)) = disjoint g
+      absent (rule-passion _ (from-431-7 g)) = disjoint g
+      absent (rule-cross (given g)) = disjoint g
+      absent (rule-cross (from-Cyril12-2 g)) = disjoint g
+      absent (rule-cross (from-Leo28-1 g)) = disjoint g
+      absent (rule-cross (from-553-14 g)) = disjoint g
+
+    lower : unsettled ⊑ meet supported supported
+    lower = common-bound question supported supported unsettled
+                         fst snd direct inferred empty
+
+    strict : meet supported supported ⊑ unsettled → ⊥
+    strict (include f _) = f tt
