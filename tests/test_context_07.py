@@ -53,21 +53,42 @@ class NicomediaTests(unittest.TestCase):
                     self.assertIn(excerpt, page.tail)
                     self.assertIn(f"“{excerpt}”", self.study)
 
-    def test_will_and_action_in_chapter_one_section_two(self):
+    def _action_comparison(self):
         heading = "## Does one agent imply one operation?"
         self.assertIn(heading, self.study)
-        comparison = self.study.split(heading)[1].split("\n## ")[0]
+        return self.study.split(heading)[1].split("\n## ")[0]
+
+    ACTION_PASSAGES = (
+        ("decrees-grc", "edition", "L141-L148",
+         ("ἀμερίστῳ προελεύσει", "ἡ γὰρ βούλησις", "πράττει τε καὶ διοικεῖ")),
+        ("decrees-lat", "translation", "L125-L132",
+         ("individua proeessione", "Voluntas enim", "et agit et administrat")),
+    )
+
+    def _action_rows(self):
+        return [[cell.strip() for cell in line.split("|")[1:-1]]
+                for line in self._action_comparison().splitlines()
+                if line.startswith("| [`decrees-")]
+
+    def _assert_action_rows(self, rows):
+        base = ROOT / "sources/_texts/first1k"
+        manifest = json.loads((base / "editions.json").read_text(encoding="utf-8"))
+        expected = []
+        for key, _, lines, excerpts in self.ACTION_PASSAGES:
+            filename = manifest["editions"][key]["file"]
+            label = f"[`{key}` 1.2](../../sources/_texts/first1k/{filename}#{lines})"
+            expected.append([label, *(f"“{excerpt}”" for excerpt in excerpts)])
+        self.assertCountEqual(rows, expected, "Misattributed section 1.2 quotations")
+
+    def test_will_and_action_in_chapter_one_section_two(self):
+        comparison = self._action_comparison()
         base = ROOT / "sources/_texts/first1k"
         manifest = json.loads((base / "editions.json").read_text(encoding="utf-8"))
         ns = {"": "http://www.tei-c.org/ns/1.0"}
-        for key, kind, excerpts in (
-            ("decrees-grc", "edition",
-             ("ἀμερίστῳ προελεύσει", "ἡ γὰρ βούλησις", "πράττει τε καὶ διοικεῖ")),
-            ("decrees-lat", "translation",
-             ("individua proeessione", "Voluntas enim", "et agit et administrat")),
-        ):
+        for key, kind, _, excerpts in self.ACTION_PASSAGES:
             with self.subTest(key=key):
-                root = ET.parse(base / manifest["editions"][key]["file"])
+                filename = manifest["editions"][key]["file"]
+                root = ET.parse(base / filename)
                 paragraph = root.find(
                     f"text/body/div[@type='{kind}']/div[@subtype='chapter'][@n='1']"
                     "/div[@subtype='section'][@n='2']/p", ns)
@@ -78,6 +99,15 @@ class NicomediaTests(unittest.TestCase):
                 for excerpt in excerpts:
                     self.assertIn(excerpt, text)
                     self.assertIn(f"“{excerpt}”", comparison)
+        self._assert_action_rows(self._action_rows())
+
+    def test_section_two_rejects_swapped_quotation_cells(self):
+        rows = self._action_rows()
+        self._assert_action_rows(rows)
+        first, second = rows
+        swapped = [[first[0], *second[1:]], [second[0], *first[1:]]]
+        with self.assertRaisesRegex(AssertionError, "Misattributed section 1.2 quotations"):
+            self._assert_action_rows(swapped)
 
     def test_from_action_to_command_in_sections_two_and_three(self):
         base = ROOT / "sources/_texts/first1k"
