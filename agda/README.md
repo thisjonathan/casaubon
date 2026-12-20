@@ -12,6 +12,7 @@ they can prove together has a precise form in Agda.
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Who keeps which grants?](../docs/laws/Conversation.md) |
 | Do the separate answers predict the joint verdict? | [Pooling](Pooling.agda) | [Two open questions](../docs/laws/Conversation.md#can-two-open-answers-predict-a-joint-verdict) |
+| Which readings remain distinguishable after a loss? | [Separation](Separation.agda) | [One will, two witnesses](#which-distinctions-survive-one-loss) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
@@ -95,6 +96,65 @@ grant inclusion or establish that every dialogue move preserves evidence.
 For instance, replacing the shared documents can remove a premise.
 The [Python test](../tests/test_knowledge_order.py) checks all 16 ordered
 pairs using local grants independently of the Agda proof.
+
+### Which distinctions survive one loss?
+
+Could either of two documents disappear without obscuring the difference
+between the readings of “one will”? The [local mapping](../sources/07-wills/case.json)
+gives two natural wills in both the Exposition on natural volitions
+(`681`) and Cairo §8 (`2014`). The exact count rule therefore opposes
+one natural will in each fragment. Only Cairo grants one personal will.
+
+| Observer taken alone | Natural | Personal |
+| --- | --- | --- |
+| `681` | OPPOSED | OPEN |
+| `2014` | OPPOSED | SUPPORTED |
+
+Either row distinguishes the readings if any difference in verdict counts.
+If we require explicit opposition against support, only Cairo qualifies.
+OPEN records the absence of both signs in the selected fragment. It leaves
+the council’s position on the personal count undecided.
+
+[ResilientObservations.Deletion.classification](Separation.agda) proves the
+criterion used in [Which witnesses distinguish the readings?](../docs/research/witnesses.md).
+For one phrase, fix finite lists of readings and selected observers and a
+function giving each observer’s answer to each reading. With decidable
+equality of observer keys, the following conditions are equivalent.
+
+* Every pair of distinct readings has a distinguishing observer initially
+  and after deletion of any one selected key.
+* Every such pair has two distinguishing observers with distinct keys.
+
+The two witnesses can vary by pair. Repeating a key adds no protection
+because deletion excludes all its occurrences. Given an initial witness,
+`recover` deletes its key and takes the survivor as the second witness.
+This direction needs no decision procedure. Conversely, `delete` compares
+the first key with the lost key and uses the second if they coincide.
+Neither direction tests equality of readings or answers. The caller supplies
+the inequalities as evidence.
+
+For a nonempty selection, `inhabited` recovers initial separation from
+the survivors of any one deletion. With no observers there is no deletion
+to try. [OneWill.vacuous and OneWill.missing](Separation.agda) show why the
+deletion test alone then fails to guarantee two witnesses. With zero or
+one distinct reading there are no pairs to separate, so both conditions hold.
+
+`OneWill.certified` proves a `Status` for each cell from the corresponding
+book alone. This distinction matters because B’s final context in
+[case 07](../sources/07-wills/dialogue.txt) includes both books.
+`OneWill.resilient` uses the table to exhibit a survivor for either loss. The
+[Python test](../tests/test_theorem_resilient_observations.py) recomputes
+the rows from separate closures and checks the equivalence on all binary
+tables with zero through three readings and zero through three observers.
+Applying the theorem phrase by phrase keeps the same selection throughout.
+The [search for five documents](../tests/test_research_witnesses.py)
+is a separate finite calculation. The proof neither certifies that minimum
+nor predicts what pooling the grants would derive.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_resilient_observations
+(cd agda && agda --no-libraries Separation.agda)
+```
 
 ### Gregory’s maxim
 
