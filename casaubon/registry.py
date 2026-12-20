@@ -51,13 +51,27 @@ def _selectors(case):
     return case.number, str(int(case.number)), case.name, case.name[3:]
 
 
-def _unique(rows):
+def _unique(rows, path=""):
     result = {}
     for key, value in rows:
         if key in result:
-            raise ValueError(f"duplicate JSON key {key!r}")
+            location = f" in {path}" if path else ""
+            raise ValueError(f"duplicate JSON key {key!r}{location}")
         result[key] = value
     return result
+
+
+def _case_value(value, path="$"):
+    # The decoder visits children first. Keep object pairs distinct from
+    # arrays until we can check them with the full path from the root.
+    if isinstance(value, tuple):
+        record = _unique(value, path)
+        for key, child in record.items():
+            record[key] = _case_value(child, f"{path}[{key!r}]")
+        return record
+    if isinstance(value, list):
+        return [_case_value(child, f"{path}[{i}]") for i, child in enumerate(value)]
+    return value
 
 
 def _require_text(value, location):
@@ -148,7 +162,8 @@ def discover(directory=SOURCES):
         try:
             if not re.fullmatch(r"[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*", folder.name):
                 raise ValueError("case name must look like 01-nicaea")
-            data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+            pairs = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=tuple)
+            data = _case_value(pairs)
             if not isinstance(data, dict) or set(data) != {"question", "documents"}:
                 raise ValueError("expected an object with exactly question and documents")
             _require_text(data["question"], "question")

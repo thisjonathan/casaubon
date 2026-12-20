@@ -156,7 +156,7 @@ Try hypothetical grants below each published answer.</p>
 <label for="question">Reading or formula</label>
 <select id="question" aria-describedby="question-hint"></select>
 <p id="question-hint">If the arrow keys don’t work, type <kbd>g</kbd> repeatedly to cycle
-through the “God suffered” readings.</p>
+through the three “God suffered” options, then the formula god(word).</p>
 <div id="types" aria-live="polite"></div>
 </section>
 <main></main>

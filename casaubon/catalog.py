@@ -8,6 +8,7 @@ import re
 import unicodedata
 from dataclasses import asdict, dataclass, fields
 
+from .corpus import SEVEN
 from .matching import _contains, _keys, _matches, _substring_key, fold
 from .registry import DOCS, SOURCES, _https, _unique, get_case
 from .terms import require_canonical
@@ -112,7 +113,13 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
     selects by document presence. An exact passage_id must exist in the
     supplied passages before filtering. Errors surface during iteration.
 
+    Omit document to include all passages, even unlinked excerpts. Supply
+    one exact key, "seven" for the seven councils in catalog order, or
+    "none" for no passages. All filters apply to the same passage.
+
     >>> from casaubon import catalog
+    >>> [p.id for p in catalog.search(catalog.load(), "ουκ ην", document="seven")]
+    ['nicaea-before']
     >>> [p.id for p in catalog.search(catalog.load(), "γεννηθη ἤτοι ΚΤΙΣΘΗΙ", caseless=True)]
     ['arius-before']
 
@@ -125,8 +132,15 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
     searching for τωι misses plain τω, including substrings such as τω in τως.
     """
     folder = get_case(case).name if case is not None else None
-    if document is not None and document not in DOCS:
-        raise ValueError(f"unknown document {document!r}")
+    documents = None
+    if document == "seven":
+        documents = SEVEN
+    elif document == "none":
+        documents = ()
+    elif document is not None:
+        if document not in DOCS:
+            raise ValueError(f"unknown document {document!r}")
+        documents = (document,)
     if grant is not None:
         require_canonical(grant)
     if linked is not None and type(linked) is not bool:
@@ -153,7 +167,7 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
             continue
         if language is not None and p.language != language:
             continue
-        if document is not None and p.document != document:
+        if documents is not None and p.document not in documents:
             continue
         if folder is not None and p.case != folder:
             continue
@@ -239,8 +253,30 @@ def _positions(words, terms, gap, prefix=()):
             yield from _positions(words, terms, remaining, prefix + (i,))
 
 
+def _answer(passage, claim, closures):
+    from . import dialogue
+
+    key = passage.document
+    answer = {
+        "claim": claim, "direct": dialogue.status(passage.grants, claim).upper(),
+        "key": key, "document": None, "grounds": {},
+    }
+    if key is not None:
+        if key not in closures:
+            closures[key] = dialogue.close((key,))
+        known = closures[key]
+        answer["document"] = dialogue.status(known, claim).upper()
+        for sign in (claim, dialogue.flip(claim)):
+            if sign in known:
+                proof = known[sign]
+                answer["grounds"][sign] = {
+                    "origin": proof.origin, "premises": [p.claim for p in proof.premises],
+                }
+    return answer
+
+
 def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mapping=False,
-                   caseless=False):
+                   caseless=False, question=None):
     """Find ordered whole words with half-open offsets in original excerpts.
 
     >>> from casaubon import catalog
@@ -250,6 +286,9 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
     caseless=True also tries casefolding before accent removal per token.
     Written and expanded iotas can coincide. Each matching position counts
     once regardless of how many keys match. Token boundaries stay fixed.
+
+    question accepts a canonical signed literal. Compare direct grants of
+    the entire excerpt with the linked document's closure, if available.
     """
     for name, value, low, high in (
         ("gap", gap, 0, 8), ("context", context, 0, 50), ("limit", limit, 1, 1000)
@@ -260,6 +299,9 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
     if not 1 <= len(terms) <= 8:
         raise ValueError("--phrase expects 1 to 8 words")
 
+    if question is not None:
+        require_canonical(question)
+    closures = {}
     hits = []
     for passage in passages:
         text = passage.excerpt
@@ -287,6 +329,8 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
                     "url": passage.url, "reading": passage.reading,
                     "grants": {g: DOCS[passage.document].claims[g] for g in passage.grants},
                 }
+            if question is not None:
+                hit["question"] = _answer(passage, question, closures)
             hits.append(hit)
     return {"hits": hits, "truncated": False}
 
@@ -311,9 +355,13 @@ def configure(parser):
     parser.add_argument("--limit", "--li", type=int, help="maximum --phrase hits (1–1000, default 100)")
     parser.add_argument("--with-mapping", action="store_true",
                         help="show excerpt readings and direct grants for --phrase hits")
+    parser.add_argument("--question", metavar="CLAIM",
+                        help="compare direct excerpt grants and document closure for a signed --phrase question")
     # Keep the formerly unique abbreviations when adding phrase options.
     parser.add_argument("--language", "--l", choices=("grc", "la"))
-    parser.add_argument("--document", metavar="KEY")
+    parser.add_argument("--document", metavar="KEY",
+                        help="exact key, seven (seven councils) or none (no passages). "
+                             "Omit to include unlinked excerpts too.")
     parser.add_argument("--case", "--c", help="case number or slug")
     parser.add_argument("--grant", "--g", help="exact direct signed formula")
     parser.add_argument("--edition", "--e", help="substring of the edition label")
@@ -344,6 +392,8 @@ def format_passage(p):
 
 
 def show(args):
+    if args.question is not None and args.phrase is None:
+        raise ValueError("--question requires --phrase")
     if args.with_mapping and args.phrase is None:
         raise ValueError("--with-mapping requires --phrase")
     options = {k: v for k, v in vars(args).items()
@@ -367,7 +417,7 @@ def show(args):
     )
     if args.phrase is not None:
         result = phrase_windows(matches, args.phrase, with_mapping=args.with_mapping,
-                                caseless=args.expand_iota, **options)
+                                caseless=args.expand_iota, question=args.question, **options)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif not result["hits"]:
@@ -387,6 +437,19 @@ def show(args):
                         print(f"    Direct grant · {claim}  ←  {locator}")
                     if not mapping["grants"]:
                         print("    No linked direct grants")
+                if "question" in hit:
+                    answer = hit["question"]
+                    print(f"  Question · {answer['claim']}")
+                    print(f"    Direct excerpt grants · {answer['direct']}")
+                    if answer["document"] is None:
+                        print("    No document judgment available")
+                    else:
+                        print(f"    Document [{answer['key']}] · {answer['document']}")
+                        for sign, ground in answer["grounds"].items():
+                            label = "Inference" if ground["premises"] else "Document grant"
+                            print(f"      {label} · {sign}  ←  {ground['origin']}")
+                            for premise in ground["premises"]:
+                                print(f"        Premise · {premise}")
             if result["truncated"]:
                 print("Results truncated.")
         return

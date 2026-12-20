@@ -22,3 +22,4 @@ class AtlasKeyboardTests(unittest.TestCase):
         self.assertNotEqual(hint.get("aria-hidden"), "true")
         text = " ".join("".join(hint.itertext()).split())
         self.assertRegex(text, r"(?i)type g\b.*cycle.*God suffered")
+        self.assertIn("three “God suffered” options, then the formula god(word)", text)

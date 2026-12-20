@@ -95,7 +95,7 @@ article {background:#fffefa; border:1px solid #d9d3c5; border-top:4px solid #176
          scroll-margin-top:.5rem}
 article + article {border-top-color:#a75630}
 article + article strong {color:#903e1f}
-blockquote {margin:1rem 0; font-size:1.4rem; line-height:1.55; color:#183f3b}
+blockquote {margin:1rem 0; font-size:1.4rem; line-height:1.55; color:#183f3b; white-space:pre-wrap}
 aside,footer,small {font-size:.92rem; color:#465557}
 aside {border-top:1px solid #d9d3c5; margin-top:1rem}
 code,small {display:block}
