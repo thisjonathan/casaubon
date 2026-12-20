@@ -44,3 +44,64 @@ status-opposite (deny _) supported (p , noQ) = noQ , p
 status-opposite (deny _) opposed (noP , q) = q , noP
 status-opposite (deny _) unsettled (noP , noQ) = noQ , noP
 status-opposite (deny _) both (p , q) = q , p
+
+module VerdictDecisions where
+  data Decision (P : Set) : Set where
+    yes : P → Decision P
+    no  : (P → ⊥) → Decision P
+
+  Decisions : (Grant → Set) → Signed → Set
+  Decisions Γ s = Decision (Derive Γ s) × Decision (Derive Γ (opposite s))
+
+  record Certificate (Γ : Grant → Set) (s : Signed) : Set where
+    constructor certify
+    field
+      verdict : Verdict
+      evidence : Status Γ s verdict
+  open Certificate public
+
+  toCertificate : ∀ {Γ s} → Decisions Γ s → Certificate Γ s
+  toCertificate (yes p , no nq)  = certify supported (p , nq)
+  toCertificate (no np , yes q)  = certify opposed (np , q)
+  toCertificate (no np , no nq)  = certify unsettled (np , nq)
+  toCertificate (yes p , yes q)  = certify both (p , q)
+
+  fromCertificate : ∀ {Γ s} → Certificate Γ s → Decisions Γ s
+  fromCertificate (certify supported (p , nq))  = yes p , no nq
+  fromCertificate (certify opposed (np , q))   = no np , yes q
+  fromCertificate (certify unsettled (np , nq)) = no np , no nq
+  fromCertificate (certify both (p , q))       = yes p , yes q
+
+  agrees : ∀ {Γ s} (d : Decisions Γ s) (c : Certificate Γ s) →
+           verdict (toCertificate d) ≡ verdict c
+  agrees d c = status-unique _ _ (evidence (toCertificate d)) (evidence c)
+
+  roundTrip : ∀ {Γ s} (c : Certificate Γ s) →
+              verdict (toCertificate (fromCertificate c)) ≡ verdict c
+  roundTrip c = agrees (fromCertificate c) c
+
+  -- Even with the first sign impossible, the second can encode any P.
+  question : Signed
+  question = affirm (p-suffered t-word t-divine)
+
+  data Trial (P : Set) : Grant → Set where
+    object : P → Trial P (local (opposite question))
+
+  noAffirmation : ∀ {P} → Derive (Trial P) question → ⊥
+  noAffirmation (given ())
+
+  recover : ∀ {P} → Derive (Trial P) (opposite question) → P
+  recover (given (object p)) = p
+  recover (from-431-8 ())
+  recover (from-Nestorius-2 ())
+  recover (from-451-1 ())
+  recover (from-Gregory101-4 ())
+
+  decideGrant : ∀ {P} → Certificate (Trial P) question → Decision P
+  decideGrant c with fromCertificate c
+  ... | _ , yes q = yes (recover q)
+  ... | _ , no nq = no (λ p → nq (given (object p)))
+
+  trialCertificate : ∀ {P} → Decision P → Certificate (Trial P) question
+  trialCertificate (yes p) = toCertificate (no noAffirmation , yes (given (object p)))
+  trialCertificate (no np) = toCertificate (no noAffirmation , no (λ q → np (recover q)))

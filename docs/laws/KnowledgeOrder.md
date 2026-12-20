@@ -63,6 +63,81 @@ checks the emitted contexts and these general laws. The passage mapping,
 transcript elaboration and correspondence of Python closure to Agda
 derivability remain outside the proof.
 
+## When does a verdict certificate exist?
+
+Does Leo deny that the Word suffered in his divinity? The [local notes
+on `Leo28`](../../sources/04-ephesus/README.md#god-suffered) read the
+contrast in [Letter 28 to Flavian, V, opening paragraph](https://www.newadvent.org/fathers/3604028.htm)
+as locating the crucifixion in the human nature. The [mapping](../../sources/04-ephesus/case.json)
+grants only `crucified(word,human)`. The rule `cross` yields human
+suffering. A stronger reading would also exclude divine suffering.
+Here A tries that denial as a local commitment. The linked edition
+was not consulted.
+
+This hypothetical session starts in `python3.12 -B dialogue.py` with no
+local commitments or phrase readings.
+
+```text
+use Leo28
+A ? suffered(word,divine)
+A - suffered(word,divine)
+A ? suffered(word,divine)
+```
+
+The first question is **OPEN** in this fragment. The denial itself is
+also **OPEN** before commitment. The last answer is **OPPOSED**.
+Deleting the commitment leaves both questions **OPEN**. The affirmation
+has no derivation in either context. That fact alone cannot distinguish
+the answers.
+
+### What must a caller supply?
+
+In [StatusLaws.VerdictDecisions](../../agda/StatusLaws.agda), fix any
+`Γ : Grant → Set` and `s : Signed`. A `Certificate Γ s` packages a verdict
+`v` with a witness of `Status Γ s v`. Such a package exists exactly when
+both `Derive Γ s` and `Derive Γ (opposite s)` admit constructive decisions.
+For each type `P`, a decision carries either a term of `P` or a function
+`P → ⊥`. A derivation of a signed denial can coexist with a derivation
+of the affirmation. A function from the latter to ⊥ cannot.
+
+| Decision for s | Decision for its opposite | Verdict |
+| --- | --- | --- |
+| yes | no | `supported` |
+| no | yes | `opposed` |
+| no | no | `unsettled` (OPEN) |
+| yes | yes | `both` |
+
+`VerdictDecisions.toCertificate` reads each row from left to right,
+retaining the witnesses. `VerdictDecisions.fromCertificate` recovers
+the decisions from the verdict and its evidence. Given *any* such pair
+of decisions and any certificate for the same Γ and s,
+`VerdictDecisions.agrees` applies `status-unique` to their evidence.
+In particular, `VerdictDecisions.roundTrip` recovers the original verdict.
+This equality says nothing about equality of proof terms.
+
+### Could one decision always suffice?
+
+The Agda example `Trial P` isolates A’s move by omitting **all** books.
+Its only grant is the local denial, available exactly given a term of
+an arbitrary `P : Set`. The affirmation is impossible (`noAffirmation`).
+Every proof of the denial must use the grant, since the four possible
+document clauses all require absent books. Thus `VerdictDecisions.decideGrant`
+extracts a decision of P from a certificate. Conversely,
+`VerdictDecisions.trialCertificate` takes a witness of P to an opposed
+certificate and a refutation of P to an unsettled one. A uniform way to
+finish from the first decision alone would decide every P. The conversions
+assume no such principle and require no general test for grant membership.
+
+The [Python check](../../tests/test_theorem_decisions.py) runs with
+`python3.12 -B -m unittest tests.test_theorem_decisions`. It checks all
+four local sign combinations over `Leo28` and the trial above. Separately,
+it models constructive evidence at two ordered worlds. If the denial
+holds only later, the earlier world can neither establish it nor rule it
+out. Even with the affirmation impossible, no verdict is available there.
+This differs from **OPEN**, which requires two refutations. The worlds
+model logical information, not dialogue moves. Agda checks the abstract
+trial and the general laws. The Leo session is a Python illustration.
+
 ## Can two open answers settle where honour goes?
 
 Does honour directed to an icon reach the Word? The [local mapping for
