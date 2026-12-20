@@ -41,9 +41,13 @@ The API supplies metadata only. It skips corpus validation, leaves examples
 unexecuted and omits the CLI's `version` and `command` fields.
 
 Run `python3 -B -m casaubon describe` for names and summaries. Add `--json`
-to discover examples without running any of them. For example, print the
-argument arrays for tools that can produce JSON and whose examples leave
-files untouched.
+to discover examples without running any of them. Both forms work without
+loading the dialogue interpreter or discovering the corpus, even if the
+`sources/` directory is missing. A listing does not verify that a command's
+inputs are available or valid.
+
+For example, print the argument arrays for tools that can produce JSON
+and whose examples leave files untouched.
 
 ```sh
 python3 -B -m casaubon describe --json | python3 -B -c '

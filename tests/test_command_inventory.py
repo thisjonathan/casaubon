@@ -9,6 +9,35 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CommandInventoryTests(unittest.TestCase):
+    def test_describe_without_execution_modules(self):
+        from casaubon.commands import command_inventory
+
+        rows = command_inventory()
+        probe = """
+import runpy, sys
+
+for name in ("registry", "dialogue", "catalog", "explore", "make_cases"):
+    sys.modules["casaubon." + name] = None
+runpy.run_module("casaubon", run_name="__main__", alter_sys=True)
+"""
+        for flags in ([], ["--json"]):
+            with self.subTest(flags=flags):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c", probe, "describe", *flags],
+                    cwd=ROOT, capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                if flags:
+                    self.assertEqual(json.loads(result.stdout), {
+                        "version": 1, "command": "describe",
+                        "commands": json.loads(json.dumps(rows)),
+                    })
+                else:
+                    self.assertEqual(result.stdout.decode().splitlines(), [
+                        f"{row['name']:<26} {row['summary']}" for row in rows
+                    ])
+
     def test_offline_inventory_matches_describe(self):
         self.assertTrue((ROOT / "casaubon/commands.py").is_file())
         probe = """
