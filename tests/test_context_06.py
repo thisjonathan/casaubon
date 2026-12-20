@@ -82,3 +82,31 @@ class OneNatureContextTests(unittest.TestCase):
         self.assertEqual([line.partition("#")[2].strip() for line in lines if " ? " in line],
                          ["OPEN", "OPEN", "OPEN", "OPEN", "OPPOSED", "OPEN"])
         self.assertFalse(session.stack)
+
+    def test_one_essence_and_one_nature_in_separate_suppositions(self):
+        relation = "sameessence(word,father)"
+        essence, nature = "count(essences,one)", "count(natures,one)"
+        two = "count(natures,two)"
+        self.assertEqual(DOCS["553"].claims[essence], "Anathema 1")
+        self.assertEqual(DOCS["553"].claims[two], "Anathemas 7–8")
+        self.assertNotIn(nature, DOCS["553"].claims)
+
+        blocks = re.findall(r"```dialogue\n(.*?)\n```", self.section, re.S)
+        controls = [block for block in blocks if essence in block]
+        self.assertEqual(len(controls), 1, "Expected a separate one-essence control")
+        moves = list(dialogue.iter_history(controls[0].splitlines()))
+        questions = [move for move in moves if move.op == "?"]
+        self.assertEqual([row[:4] for move in questions for row in move.samples], [
+            ((), (relation, essence), two, "open"),
+            ((), (relation, nature), two, "opposed"),
+            ((), (relation,), two, "open"),
+        ])
+        self.assertEqual([move.text.partition("#")[2].strip() for move in questions],
+                         ["OPEN", "OPPOSED", "OPEN"])
+        restored = [move.after for move in moves if move.op == "pop"]
+        self.assertEqual(len(restored), 2)
+        for state in restored:
+            self.assertEqual(state.depth, 0)
+            self.assertEqual(state.books, ())
+            self.assertEqual(state.voices, moves[0].after.voices)
+            self.assertEqual(tuple(state.voices["R"].claims), (relation,))

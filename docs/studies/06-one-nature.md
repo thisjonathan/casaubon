@@ -230,6 +230,33 @@ Christ’s natures triggers the count rule against two. Discharging that
 premise restores `OPEN`. Under `553` the rule runs in the other direction
 because the editors grant two.
 
+### Would one essence also exclude two natures?
+
+What if R gives the unity of essence in §3 an explicit count? In a
+fresh session R makes a hypothetical selection from the existing
+[`553` mapping of Anathema 1](../../sources/06-one-nature/case.json#L8-L11).
+R borrows only `count(essences,one)`, leaving aside the count of three
+hypostases. Using all of `553` would already supply two natures from
+Anathemas 7–8.
+
+```dialogue
+R + sameessence(word,father)
+push
+R + count(essences,one)
+R ? count(natures,two)       # OPEN
+pop
+push
+R + count(natures,one)
+R ? count(natures,two)       # OPPOSED
+pop
+R ? count(natures,two)       # OPEN
+```
+
+The numeral stays fixed. One essence excludes two essences. Neither
+sign of `count(natures,two)` follows in this fragment until R counts
+one nature instead. That premise yields `!count(natures,two)`.
+Each `pop` leaves R with the relation alone.
+
 ### Edition and wording
 
 The XML attributes *Oratio III contra Arianos* to Athanasius. William
