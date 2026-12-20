@@ -175,6 +175,145 @@ distinguish the pair if a single convention must govern both. The
 silently allowed different conventions at the two passages would lose
 a guaranteed distinction.
 
+## What wording would distinguish all three readings for Vincent?
+
+The [Chalcedon study](../studies/05-chalcedon.md#ask-the-same-question-twice)
+finds that a denial of division would complete the weak union reading
+for `Vincent14`. Would that still work for a reader who hesitates over
+*non confundendo*? And would completing the proof leave three different
+answers to “one nature”?
+
+In Vincent of Lérins, *Commonitorium* XIV, analogy of soul and flesh,
+the [local excerpt](../../sources/catalog.json#L285-L301) credited to
+[The Latin Library](https://thelatinlibrary.com/vicentius.html) reads
+*uniendo se homini, non confundendo*. The catalog gloss gives “uniting
+himself to humanity, without confusion”. All four trial mappings retain
+`union`. Two editorial choices vary independently.
+
+* Does “without confusion” warrant the technical denial `!fusion`?
+  The [error-correction study](error-correction.md#what-does-one-latin-clause-contribute)
+  considers keeping the description while withholding that grant.
+* Does *absque ulla sui conversione* warrant `!changed`? The
+  [source note](../../sources/05-chalcedon/README.md#compare-vincent-on-union)
+  points out that *sui* limits the denial to the Word himself. The
+  predicate has no place to record that restriction.
+
+Keeping both grants gives the [registered mapping](../../sources/05-chalcedon/case.json#L28-L37).
+With or without `!changed`, the initial answers for U (`united`),
+F (`fusion`) and N (`count(natures,one)`) are OPEN, OPPOSED, OPEN
+when `!fusion` is retained and OPEN, OPEN, OPEN when it is withheld.
+“One nature” is our trial question. OPEN describes only this fragment
+under the current rules.
+
+### What could an additional clause supply?
+
+The five candidates are exactly the grants linked to
+[`chalcedon-natures`](../../sources/catalog.json#L156-L174), `451`,
+Definition, final confession, four adverbs
+([Early Church Texts, Greek text](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)).
+This gives a finite comparison in which the count and each qualification
+can be tested separately. Only the local catalog and studies were consulted
+for these excerpts. The links identify the editions.
+
+| Label | Wording in the comparison | Hypothetical grant |
+| --- | --- | --- |
+| f | ἀσυγχύτως | `!fusion` |
+| d | ἀδιαιρέτως | `!divided` |
+| t | ἐν δύο φύσεσιν | `count(natures,two)` |
+| c | ἀτρέπτως | `!changed` |
+| s | ἀχωρίστως | `!separated` |
+
+Each subset represents additional evidence that **all four editors**
+would accept on the stated terms. A repeated grant costs one place in
+the proposed set and leaves an existing answer unchanged. Each mapping
+is closed separately. No trial imports the document `451` or pools
+the editors' grants. The [single-target search](../completions/README.md)
+asks when a sign follows. Here a set succeeds if verdicts differ within
+every mapping. More evidence can erase a difference.
+
+The [finite check](../../tests/test_foundations_target.py) covers all
+32 subsets, including the empty set, across four mappings. Adjacent
+letters mean joint additions. Commas separate inclusion-minimal alternatives.
+
+| Readings distinguished | Minimal additions | Successful subsets out of 32 |
+| --- | --- | ---: |
+| U–F | f | 16 |
+| U–N | t, fd | 20 |
+| F–N | f | 8 |
+| All three | fd | 4 |
+
+### Why are two grants necessary?
+
+Without f, the editor retaining only `union` leaves U and F tied at
+OPEN whatever else is offered. With f, F is OPPOSED and U is either
+OPEN or SUPPORTED. For F and N, t always makes both OPPOSED under
+the registered mapping. Without t, N stays OPEN, so f is necessary
+and sufficient to separate F from N across the family.
+
+For U and N alone, t suffices because U never receives a denial here.
+Without t the only way to separate them is to support U. The sole
+[rule for U](../../casaubon/corpus.py#L74-L75) needs `union`,
+`!fusion` and `!divided`. The editor starting with `union` alone
+therefore needs both f and d. Neither c nor s supplies either premise.
+Thus all three differ **exactly when f and d are present and t is
+absent**. The two optional qualifications give four successes. The
+unique smallest set gives SUPPORTED, OPPOSED, OPEN in every mapping.
+
+For a historian the two conditions ask whether Vincent, in his own
+voice, explicitly excludes both a blending of what is united and a
+division of Christ in that same union. A refusal of separation alone
+would leave the second question unanswered in this vocabulary. The
+test assumes independent grounds for reading the first exclusion as
+a denial of fusion. Repeating the disputed words may leave that very
+choice open. No such additional passage is asserted here. A clear
+count of two would itself be valuable evidence even though it would
+make two readings equally opposed. The calculation distinguishes
+answers without deciding Vincent's intended sense.
+
+### Can the distinction disappear in one move?
+
+This hypothetical [dialogue](../dialogues/README.md) begins in a fresh
+`python3.12 -B dialogue.py` session with no documents, grants or readings.
+T uses explicit formulas for the most cautious mapping. The comments
+give the observed answers.
+
+```text
+T + union
+T - divided
+T ? united                # OPEN
+T - fusion
+T ? united                # SUPPORTED
+T ? fusion                # OPPOSED
+T ? count(natures,one)    # OPEN
+T + count(natures,two)
+T ? fusion                # OPPOSED
+T ? count(natures,one)    # OPPOSED
+```
+
+Deleting moves 1–3 and 5 isolates the loss of the F–N distinction
+in a fresh session. Both questions are still asked before and after
+the count.
+
+```text
+T - fusion
+T ? fusion
+T ? count(natures,one)
+T + count(natures,two)
+T ? fusion
+T ? count(natures,one)
+```
+
+The denial of fusion persists. Exact-count exclusion adds a denial
+of one nature. In [Agda answer 40](../../agda/Sessions.agda#L571-L579)
+for `451`, the signed denial of division and constructive proof that
+its affirmation cannot be derived are separate terms. Agda checks
+that emitted context. The Vincent trials are Python computations and
+the minimality argument above depends on the specified candidates.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_target
+```
+
 ## Reproduction
 
 ```sh
