@@ -201,6 +201,69 @@ B's denial reaches the pool through B alone. `stillSupported` uses
 judgments before commitments and when a clash appears. The table counts
 only the six explicit questions.
 
+## Does the speaker endorse the quotation?
+
+Who says that the Son once lacked existence? The [catalog](../../sources/catalog.json#L65-L77)
+identifies *πρὶν γεννηθῆναι οὐκ ἦν* as the second proposition quoted
+in the [Nicene anathemas](https://www.fourthcentury.com/urkunde-24/).
+The excerpt omits the condemnation. That frame accounts for the direct
+denial in `325`, Closing anathemas §2. In the [letter to Eusebius](https://www.fourthcentury.com/urkunde-1/),
+§4, the editor isolates begetting from several alternatives and reads
+the close of the letter as Arius speaking for himself. Hence the affirmation
+under `Arius` in the [case mapping](../../sources/01-nicaea/case.json).
+The [attribution study](../research/attribution.md) gives both catalog
+excerpts. The external editions were not consulted.
+
+The same four words occur inside a rhetorical question in [Athanasius,
+*Against the Arians* I.12, ed. William Bright](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L584-L590).
+On a tentative reading, the speaker asks who has ever seen light
+without radiance. Extracting the clause would lose that challenge.
+This parallel supplies no grant and establishes no line of borrowing.
+The Greek above follows the catalog and matches the words in
+[Open Greek and Latin’s First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg130/tlg2035.tlg130.1st1K-grc1.xml)
+without surrounding punctuation ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+
+What would change if a reader counted a quotation as assent as well
+as recording the condemnation? This hypothetical trial starts in a fresh
+`python3.12 -B dialogue.py` session without books, commitments or readings.
+A and B are invented voices. The trial isolates the two signs from
+[case 01](../../sources/01-nicaea/dialogue.txt).
+
+```text
+B + priorabsence(word)
+A - priorabsence(word)
+A ~ priorabsence(word)
+A&B ? priorabsence(word)
+A ? priorabsence(word)
+```
+
+| Third line | Who affirms? | Who denies? | Pool | A |
+| --- | --- | --- | --- | --- |
+| Report (`~`) | B | A | BOTH | OPPOSED |
+| Commitment (`+`) | A and B | A | BOTH | BOTH |
+
+The second run changes only `~` to `+`. In [PriorAbsence.separation](../../agda/Attribution.agda),
+the report leaves A’s grants intact. Taking the proposition as one’s
+own uses `commit` (`adopt` takes a whole book). A retains the denial.
+The proof that A lacks an affirmation in the first run separately
+excludes a local grant and the letter. The denial alone could never
+prove that absence, as the second run shows.
+
+Could another pooled question expose the change?
+[RepeatedGrant.sameVerdict](../../agda/Attribution.agda) covers any world,
+speaker and signed commitment already present **as a local grant at some
+voice**. Every pooled proof survives the addition. In reverse, a proof
+using the new grant can use the earlier supplier instead. Thus any two
+certified pooled verdicts for the same signed question agree. Proof
+labels can still reveal the supplier. Comparing separate conclusions
+also detects the change here, since only in the second run do both
+voices affirm. A private answer distinguishes these endpoints but
+cannot tell a report from silence.
+
+If B also merely reports (first line `B ~ priorabsence(word)`), the
+two pooled answers become OPPOSED and BOTH. The [four trials](../../tests/test_theorem_quote_voice.py)
+run with `python3.12 -B -m unittest tests.test_theorem_quote_voice`.
+
 ## Limits and checks
 
 A proof of absence can cease to hold as grants grow. The theorem concerns
