@@ -69,6 +69,43 @@ identifies what the excerpt omits. The council condemns the proposition
 it quotes. On that evidence [`325`, Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16)
 grants **`!priorabsence(word)`** directly.
 
+## What does Athanasius hear in “before”?
+
+In [*Against the Arians* I, §11](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L508-L530),
+whose words are **οὐκ ἦν ὁ Υἱὸς πρὶν γεννηθῇ** (“the Son was not before
+he was begotten”)? Just before them Athanasius writes **γράφοντες εἰρήκατε**
+(“you said in writing”). The plural “you” addresses his opponents.
+He attributes the words to them without endorsing them or identifying
+this sentence as a quotation from Arius’s letter.
+
+The page turns in mid-sentence. Still in §11, **ταὐτόν ἐστι λέγειν ὑμᾶς**
+(“it amounts to your saying the same thing”) introduces a second formula,
+**ἦν ποτε ὅτε οὐκ ἦν** (“there once was when he was not”). Athanasius
+argues that both formulas imply time before the Word. Yet if the Son
+came to be before times and ages, as Arius says in §3, a reader might
+take “before” in §4 to mark an order of origin without an elapsed interval.
+That reading can still grant `priorabsence(word)`. The predicate records
+absence before generation but cannot decide whether time preceded the Son.
+
+The report shares πρὶν γεννηθῇ with the letter, puts the negative first
+and names the Son. Within §11 a search for οὐκ ἦν finds seven occurrences.
+The whole Nicene clause finds none. A short match leaves the speaker
+undecided, while the longer search misses a comparison Athanasius makes
+explicitly. The [reader guide](../../sources/_texts/first1k/README.md)
+lists `arians-1` as an edition key. It adds no document or grant to case 01.
+
+```sh
+python3.12 -B -m casaubon.patristics arians-1 11
+```
+
+The [XML header](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L6-L64)
+attributes *Oratio I contra Arianos* to Athanasius. William Bright’s
+printed edition dates to 1884 and the digital publication to 2018.
+Neither dates the oration. The short Greek excerpts here are unchanged
+from [Open Greek and Latin, First1KGreek, I §11](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg130/tlg2035.tlg130.1st1K-grc1.xml#L508-L530)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+The English renderings here are tentative local glosses.
+
 <a id="compare-the-two-languages-of-the-profession"></a>
 
 ## What the profession contributes
@@ -138,6 +175,28 @@ Voice - priorabsence(word)  # OPEN
 Voice ? priorabsence(word)  # OPPOSED
 pop
 ```
+
+### What if a reader mistakes the report for assent?
+
+This hypothetical reader already accepts `325`. Reporting the proposition
+from §11 leaves the council’s denial unopposed. What changes if the reader
+also affirms it?
+
+```plaintext
+Defender uses 325
+Defender ~ priorabsence(word)  # REPORTED
+Defender ? priorabsence(word)  # OPPOSED
+push
+Defender + priorabsence(word)  # OPPOSED
+Defender ? priorabsence(word)  # BOTH
+pop
+Defender ? priorabsence(word)  # OPPOSED
+```
+
+The `+` turn first gives the prior verdict `OPPOSED`, then reports the
+new conflict, `BOTH`. Only the invented reader supplies the affirmation.
+It disappears at `pop`. In the canonical pool below the affirmation
+comes from the letter itself.
 
 ### The two documents side by side
 
