@@ -24,6 +24,12 @@ warrants remains a historical question.
 
 ## Selected studies
 
+Across all 22 fragments, [which witnesses distinguish the readings?](docs/research/witnesses.md)
+Two documents suffice to distinguish every pair of meanings of the same
+phrase. Five are needed if the selection must survive a single loss.
+The [research series](docs/research/README.md) examines how such results
+depend on the choice of evidence.
+
 | Study | Finding | From text to proof |
 | --- | --- | --- |
 | [Nicaea and Arius](docs/studies/01-nicaea.md) | A proposition in Arius’s letter reappears under condemnation. A word search alone cannot establish who endorses it. | [What does οὐ ποιηθέντα deny?](docs/studies/README.md#route-1-from-greek-to-a-certificate) |

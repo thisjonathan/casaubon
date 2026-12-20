@@ -13,6 +13,7 @@ RECONNECT = {
     "message": "Reconnecting... 2/5 (stream disconnected before completion: idle timeout waiting for websocket)",
 }
 COMPLETE = {"type": "turn.completed", "usage": {"total_tokens": 17}}
+WAITING = {"type": "error", "message": "Reconnecting... waiting for network (Connection failed)"}
 OUTPUT = {
     "type": "item.completed",
     "item": {
@@ -52,6 +53,13 @@ class OutcomeTests(unittest.TestCase):
             with self.subTest(events=events):
                 self.assertEqual(self.outcome(*events)["reason"], "transient")
         self.assertEqual(self.outcome(RECONNECT, OUTPUT, COMPLETE, exit_code=1)["reason"], "transient")
+
+    def test_numbered_retries_can_lead_to_a_network_wait(self):
+        stream = [RECONNECT, WAITING, WAITING]
+        self.assertIsNone(self.outcome(*stream, COMPLETE)["reason"])
+        self.assertEqual(self.outcome(*stream)["reason"], "transient")
+        terminal = {"type": "turn.failed", "error": {"message": "quota exhausted"}}
+        self.assertEqual(self.outcome(*stream, terminal)["reason"], "provider quota")
 
     def test_only_provider_diagnostics_classify_a_failure(self):
         for event, reason in (

@@ -211,7 +211,7 @@ def outcome(folder, receipt):
                 # can resolve it, and terminal failures remain sticky.
                 message = event.get("message")
                 if kind == "error" and isinstance(message, str) and re.match(
-                    r"Reconnecting\.\.\. \d+/\d+\b", message
+                    r"Reconnecting\.\.\. (?:\d+/\d+|waiting for network)\b", message
                 ):
                     completed = False
                 else:

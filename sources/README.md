@@ -1,17 +1,36 @@
-# Sources and experiments
+# From a passage to a theological claim
 
-Each directory is a small reading exercise. Start with the linked passage in its README. Compare the interpretation with `case.json`, then run `dialogue.txt`. The links lead to online editions and translations. The short readings and all the inputs needed to run the checker are local.
+**What does a citation establish?** In John 15:26, the phrase
+*qui a Patre procedit* names the Father. The [Latin excerpt](13-procession/README.md)
+does not say *alone*. Reading that restriction into the clause would
+decide the question of the Son's participation before the comparison
+with [Florence](09-florence/README.md) had begun.
+
+| Reader's question | Evidence in this directory | Further analysis |
+| --- | --- | --- |
+| Which words survive here? | [Greek and Latin catalog](catalog.json) and [two editions of John](_texts/README.md) | [Text and translation](../docs/john/README.md) |
+| What did the editor infer? | [The two letters](04-ephesus/README.md#L3) and [signed premises](04-ephesus/case.json) | [Ephesus and the Marian title](../docs/studies/04-ephesus.md) |
+| Which reading did a speaker adopt? | [Dialogue on the wills](07-wills/dialogue.txt) | [The type system](../docs/language.md) |
+| Which texts distinguish the readings? | [Anathemas of 553](06-one-nature/README.md) and [the two accounts of will](07-wills/README.md) | [A comparison of all 22 fragments](../docs/research/witnesses.md) |
+
+Each numbered directory pairs a source note with a mapping in
+`case.json` and a constructed exchange in `dialogue.txt`. The
+[historical sequence](../docs/history.md) relates the cases to one
+another. Edition links lead outside this repository. The included
+readings and the inputs to the checker are available offline.
 
 ## Run an example in place
 
-From the [repo root](../README.md) try
+The [Ephesus study](../docs/studies/04-ephesus.md) asks whom Mary bore.
+The transcript runs in its own directory, starting at the [project root](../README.md).
 
 ```sh
 cd sources/04-ephesus
 python3 ../../dialogue.py dialogue.txt
 ```
 
-Or stay at the root and use the command line below. The two ways of running a case have identical judgments. The CLI also accepts a case slug such as `ephesus`.
+The following commands run from the root. Both routes produce the same
+judgments. The CLI also accepts a case slug such as `ephesus`.
 
 ```sh
 python3 -m casaubon run 04
@@ -45,8 +64,8 @@ The council numbers follow the conventional sequence from Nicaea I to Nicaea II.
 
 ## Historical catalog
 
-Read [John in Greek and Latin](_texts/README.md) from the included files.
-Try `python3 -m casaubon.library 15:26` to compare the surrounding text.
+The [Greek and Latin texts of John](_texts/README.md) include the surrounding
+verse, available with `python3 -m casaubon.library 15:26`.
 The full Latin volume is the Clementine Vulgate. Each catalog excerpt retains
 the attribution of its own edition.
 

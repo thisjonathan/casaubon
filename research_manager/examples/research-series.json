@@ -1,0 +1,91 @@
+{
+  "name": "research-series-v1",
+  "spacing_calls": 8,
+  "criteria": [
+    "Investigate the conjecture before writing the conclusion. Aim for a result new to this repository. Check for related local analyses and name the extra question this work answers. A bounded negative, counterexample or non-identifiability result is welcome. Make no claim of priority in the literature.",
+    "Write a concise paper at the assigned docs/research path and link its question, finding and reproduction test from the investigations table in docs/research/README.md. Use a documented witness and explicit editorial premises, a falsifiable alternative, a method, a result and its limits. Include an offline command. Leave the corpus, rules, existing examples and canonical proofs unchanged.",
+    "Use the named test module as a fast executable companion. Check a substantive computed result against an independent construction, including a negative control. Guard the article and its verified table or witness with assertions that fail on the base. Keep exhaustive bounds and stopping conditions explicit. The critic should rederive the result independently and try to falsify the generalization."
+  ],
+  "seeds": [
+    {
+      "key": "inquiry_silent_pairs",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can two fragments that are indistinguishable on every registered phrase become distinguishable when each is read alongside the same third witness?",
+      "paths": [
+        "docs/research/silent-pairs.md",
+        "docs/research/README.md",
+        "tests/test_research_silent_pairs.py"
+      ],
+      "inputs": [
+        "docs/research/witnesses.md",
+        "docs/language.md",
+        "casaubon/compare.py"
+      ],
+      "accept": [
+        "Group the 22 keys by their full verdict vectors on all readings. For every distinct tied pair and every third key, compare the two pooled closures. Report the number of ties broken, a reproducible witness and a reason for any stable ties.",
+        "Isolate a smallest set of grants responsible for a split, or explain why none can split under this intervention. Distinguish joint inference from merely exposing a grant already in the third text."
+      ]
+    },
+    {
+      "key": "inquiry_hidden_bridges",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can a new conclusion require three witnesses even though every two-witness comparison misses it?",
+      "paths": [
+        "docs/research/hidden-bridges.md",
+        "docs/research/README.md",
+        "tests/test_research_hidden_bridges.py"
+      ],
+      "inputs": [
+        "docs/research/witnesses.md",
+        "docs/language.md",
+        "casaubon/supports.py"
+      ],
+      "accept": [
+        "Find the maximum size of an inclusion-minimal document set that establishes a signed conclusion absent from each proper subset. Give the full domain and separate direct grants, inferred conclusions and sign conflicts.",
+        "Use the acyclic rule graph to derive a finite bound or enumerate minimal support sets independently of brute force. Verify the extremal example by deleting each member and contrast it with a constructed dialogue."
+      ]
+    },
+    {
+      "key": "inquiry_attribution",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can the pattern of verdicts identify which speaker is quoting a view and which is endorsing it?",
+      "paths": [
+        "docs/research/attribution.md",
+        "docs/research/README.md",
+        "tests/test_research_attribution.py"
+      ],
+      "inputs": [
+        "docs/research/witnesses.md",
+        "docs/language.md",
+        "docs/studies/01-nicaea.md"
+      ],
+      "accept": [
+        "On the case of Arius and Nicaea, reverse or suppress only the signed premise for prior absence, explicitly as a counterfactual. Compare the original and altered assignments under separate, shared and pooled observations. Is the source of the conflict identifiable?",
+        "Give the smallest observation set distinguishing every distinguishable assignment, with a matching lower bound or indistinguishable pair. Preserve source attribution and compare with the two local Greek passages."
+      ]
+    },
+    {
+      "key": "inquiry_translation_loss",
+      "role": "implement",
+      "priority": 100,
+      "question": "What is lost when a reader records only affirmation, or only a yes/no answer, instead of preserving all four verdicts?",
+      "paths": [
+        "docs/research/translation-loss.md",
+        "docs/research/README.md",
+        "tests/test_research_translation_loss.py"
+      ],
+      "inputs": [
+        "docs/research/witnesses.md",
+        "docs/language.md",
+        "docs/laws/Fourfold.md"
+      ],
+      "accept": [
+        "Compute which pairs of meaning and document can first be separated by retaining the negative coordinate as well as the positive one. Compare the shipped fragments with a clearly separated set of legal single-objection trials.",
+        "Give an exact finite domain, a smallest counterexample to sufficiency or an exhaustive negative result, and identify whether a clash adds information even when positive support is unchanged. Include a historical reading and a rival interpretation."
+      ]
+    }
+  ]
+}

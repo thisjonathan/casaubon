@@ -1,10 +1,32 @@
-# Checking the proofs
+# What does a proof establish?
 
-In this directory, run `agda --no-libraries All.agda`. We tested Agda 2.6.4.3. Every module specifies `--safe --without-K` and only uses Agda’s built-ins and the files here. [All.agda](All.agda) imports both studies. To check just one argument, substitute the relevant filename.
+Two speakers can each lack a proof of *Theotokos* while their combined
+premises suffice. In [the distributed argument](../docs/studies/10-premises.md),
+A supplies the child's human birth. B identifies the child with the Word
+and calls the Word divine. The distinction between what each can prove and what
+they can prove together has a precise form in Agda.
+
+| Question | Formal development | Reading guide |
+| --- | --- | --- |
+| What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
+| How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
+| Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Who keeps which grants?](../docs/laws/Conversation.md) |
+| Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
+| What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
+
+The [boundary of the check](#what-the-check-establishes) matters for
+historical claims. A certificate depends on the editorial premises
+chosen for a passage. The type checker cannot choose the best reading.
+
+From this directory, `agda --no-libraries All.agda` checks the
+[collection](All.agda). A single module name limits the check to that
+argument and its imports. The modules use `--safe --without-K`, Agda's
+built-ins and local files. The original examples were tested with Agda 2.6.4.3.
 
 ## From a sentence to a proof
 
-For a small example, start with [case 10](../sources/10-premises/README.md) and [Conversation.agda](Conversation.agda).
+The [case 10 transcript](../sources/10-premises/dialogue.txt) distributes
+the grants that [Conversation.agda](Conversation.agda) treats separately.
 
 * `Scope = Grant → Set` classifies the available documents and local commitments. A world assigns a scope to each speaker.
 * `Script Γ Δ` records a transition between worlds. Committing a claim extends a speaker’s grants. Reporting it leaves the world unchanged. `within` discharges a local change.

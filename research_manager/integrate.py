@@ -164,6 +164,25 @@ def automatic_failure(s, t, data):
 def verification_start(s, task):
     if task["reason"] == "verification required":
         return untouched_review(s, task["id"])
+    if task["reason"] == "verification complete":
+        # A pause between the checks and fast-forward consumes no review.
+        # Any intervening decision (even a deferral) cancels this exception.
+        recent = s.rows(
+            """SELECT seq,kind,payload FROM events WHERE task=?
+               AND kind IN ('inbox','decision','integration_blocked') ORDER BY seq DESC LIMIT 3""",
+            task["id"],
+        )
+        if [event["kind"] for event in recent] == ["integration_blocked", "inbox", "inbox"]:
+            blocked, checked, pending = (parse(event["payload"]) for event in recent)
+            if (
+                blocked.get("reason") == "campaign paused"
+                and checked.get("reason") == "verification complete"
+                and checked.get("revision") == task["revision"]
+                and pending.get("reason") == "verification required"
+                and pending.get("revision") == task["revision"] - 1
+            ):
+                return recent[-1]["seq"]
+        return None
     data = policy.checked_packet(task)["evidence"]
     if automatic_failure(s, task, data) == "recheck":
         return s.one(
@@ -175,7 +194,8 @@ def pending_verification(s, cid=None):
     """Include one fresh check for patches affected by a corrected verification rule."""
     rows = s.rows(
         """SELECT * FROM tasks t WHERE state='inbox' AND NOT stale AND role='implement'
-           AND reason IN ('verification required','verification incomplete') AND candidate_oid IS NOT NULL
+           AND reason IN ('verification required','verification incomplete','verification complete')
+           AND candidate_oid IS NOT NULL
            AND (? IS NULL OR campaign=?) ORDER BY seq""",
         cid,
         cid,

@@ -9,6 +9,11 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [Which witnesses distinguish the readings?](docs/research/witnesses.md)
+  compares all 22 fragments and asks what happens when a witness is lost.
+  The [source guide](sources/README.md) and the [proof guide](agda/README.md)
+  connect the readings to their premises and certificates.
+
 * [The type system](docs/language.md) introduces the difference between
   an ambiguous phrase, a type error and an open question. The
   [historical narrative](docs/history.md) connects the thirteen studies

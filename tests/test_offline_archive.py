@@ -17,7 +17,7 @@ class OfflineArchiveTests(unittest.TestCase):
             package.build(target)
             with ZipFile(target) as archive:
                 files = set(archive.namelist())
-                for group in ("studies", "laws"):
+                for group in ("studies", "laws", "research"):
                     pages = list((package.ROOT / "docs" / group).glob("*.md"))
                     self.assertTrue(pages)
                     for page in pages:
@@ -27,7 +27,8 @@ class OfflineArchiveTests(unittest.TestCase):
                     name = "Casaubon/" + module.relative_to(package.ROOT).as_posix()
                     self.assertEqual(archive.read(name), module.read_bytes(), name)
                 for page in ("README.md", "CHANGELOG.md", "docs/README.md", "docs/history.md",
-                             "docs/language.md", "docs/studies/README.md", "casaubon/README.md"):
+                             "docs/language.md", "docs/studies/README.md", "casaubon/README.md",
+                             "docs/research/README.md", "docs/research/witnesses.md"):
                     text = archive.read("Casaubon/" + page).decode("utf-8")
                     for link in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", text):
                         if "://" not in link:

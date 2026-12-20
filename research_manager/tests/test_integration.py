@@ -636,6 +636,30 @@ verify.verify_packet = postpone
         self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
         self.assertIn("operator decision during verification", self.cli("summary", "demo"))
 
+    def test_pausing_between_verification_and_landing_rechecks_after_resume(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        proc = self.start(
+            "--auto-verify",
+            inject="""
+import sys
+from research_manager import runner, verify
+original = verify.verify_packet
+def pause_after_checks(s, t):
+    checks = original(s, t)
+    runner.control(s, 'pause', t['campaign'])
+    return checks
+verify.verify_packet = pause_after_checks
+""",
+        )
+        self.assertEqual(proc.wait(timeout=30), 0)
+        self.assertEqual(self.show()["state"], "inbox")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+        self.cli("resume", "demo")
+        result = parse(self.cli("run", "demo", "--auto-verify", "--json"))
+        self.assertEqual(list(result["integrated"]), ["T001"])
+        self.assertEqual(self.show()["revision"], 3)
+        self.assertEqual(len(self.db("SELECT * FROM attempts")), 2)
+
     def test_auto_verify_displays_progress_instead_of_requesting_manual_checks(self):
         self.launch(write={"tests/test_extra.py": TEST})
         self.env["GATE"] = str(self.tmp / "gate")
