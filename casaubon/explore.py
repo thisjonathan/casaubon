@@ -253,6 +253,64 @@ def enumerate_homomorphisms(source: Model, target: Model, *, sorts=None,
 
 
 @dataclass(frozen=True)
+class RetractionSearch:
+    """Complete maps tested and the first successful projection, if any."""
+    status: str
+    steps: int
+    witness: dict | None = None
+
+
+def find_retraction(model: Model, k: int, *, limit=100_000) -> RetractionSearch:
+    """Decide whether a single-sort model retracts onto at most k vertices.
+
+    >>> from casaubon.explore import CHAIN, FORK, find_retraction, graph, product
+    >>> p = product(graph(FORK, named=True), graph(CHAIN, named=True))
+    >>> find_retraction(p, 3, limit=728).status
+    'truncated'
+    >>> find_retraction(p, 3, limit=729).status
+    'exhausted'
+    >>> result = find_retraction(p, 4)
+    >>> result.status, len(set(result.witness.values()))
+    ('found', 4)
+
+    Both bounds must be nonnegative integers excluding bool. Try images
+    in increasing size, breaking ties by combinations of unnamed vertices
+    in model order. Fix the image and vary the remaining assignments in
+    vertex order, last position fastest. Each complete map costs one step,
+    including a failed map, the identity or the sole empty map.
+
+    Found returns a projection onto its induced image. Exhausted rules out
+    every image through k. Truncated leaves the question undecided because
+    another candidate would exceed limit. Both leave witness as None.
+
+    For n vertices and m distinct named vertices, each size s from m to
+    min(k, n) contributes C(n-m, s-m) * s**(n-s) candidates before early
+    stopping (0**0 = 1). Use tiny models. This can grow superexponentially.
+    The limit counts maps only, excluding setup and individual fact checks.
+    """
+    for bound in (k, limit):
+        if type(bound) is not int or bound < 0:
+            raise ValueError("expected nonnegative integer bounds")
+    named = set(model.names.values())
+    unnamed = tuple(x for x in model.vertices if x not in named)
+    steps = 0
+    for size in range(len(named), min(k, len(model.vertices)) + 1):
+        for extra in combinations(unnamed, size - len(named)):
+            fixed = named.union(extra)
+            image = tuple(x for x in model.vertices if x in fixed)
+            choices = [(x,) if x in fixed else image for x in model.vertices]
+            for values in pairs(*choices):
+                if steps == limit:
+                    return RetractionSearch("truncated", steps)
+                steps += 1
+                mapping = dict(zip(model.vertices, values, strict=True))
+                if all(tuple(mapping[x] for x in row) in rows
+                       for rows in model.relations.values() for row in rows):
+                    return RetractionSearch("found", steps, mapping)
+    return RetractionSearch("exhausted", steps)
+
+
+@dataclass(frozen=True)
 class CoreSearch:
     """A completed (core, projection) or no result if the search was cut short."""
     result: tuple[Model, dict] | None
