@@ -76,6 +76,66 @@ B ? count(naturalwills,one)
 END
 ```
 
+## Does one agent imply one operation?
+
+In 1.1 Constantine calls the Son the Father’s will. In 1.2 that will
+becomes the grammatical subject of verbs of action. What could a reader
+now count?
+
+| Passage | How the Son comes forth | Subject | Coordinated verbs |
+| --- | --- | --- | --- |
+| [`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L141-L148) | “ἀμερίστῳ προελεύσει” | “ἡ γὰρ βούλησις” | “πράττει τε καὶ διοικεῖ” |
+| [`decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L125-L132) | “individua proeessione” | “Voluntas enim” | “et agit et administrat” |
+
+My tentative local glosses for the corresponding phrases are “by an
+undivided coming forth”, “for the will” and “both acts and governs”.
+The Latin translation retains the Greek pairing. In both, the intervening
+words describe things requiring different care according to the character
+of each (also a tentative gloss).
+
+One might read governing as a description of how the will acts. The two
+verbs then describe one sustained activity across diverse objects. The
+singular subject supports that reading, and the preceding language of
+indivisibility makes it attractive. Yet “undivided” qualifies the coming
+forth. The verbs tell us what the same agent does. Even if they describe
+a single undertaking, why must it draw on exactly one natural principle
+of action? That further premise would turn unity of agency into
+`count(operations,one)`. Neither the number of subjects nor the number
+of verbs settles that count. The [case mapping](../../sources/07-wills/case.json#L8-L21)
+illustrates the alternative with one subject and two natural operations.
+
+This hypothetical trial starts afresh with shared `681`, no readings and
+no commitments. The explicit questions keep the three counts separate.
+B alone accepts the proposed inference on turn 5. Neither reader key
+enters the grants.
+
+```sh
+python3.12 -B -m casaubon.patristics decrees-grc 1.2
+python3.12 -B -m casaubon.patristics decrees-lat 1.2
+python3.12 -B dialogue.py <<'OPERATIONS'
+use 681
+B ? count(operations,one)
+B ? count(personalwills,one)
+B ? count(naturalwills,one)
+B + count(operations,one)
+B ? count(operations,one)
+B ? count(personalwills,one)
+B ? count(naturalwills,one)
+OPERATIONS
+```
+
+One operation moves from **OPPOSED** to **BOTH**. B supplies its only
+affirmation. The direct grant of two operations from `681` still yields
+the denial through `operationsTwoExcludesOne`. The commitment also
+triggers a conflict over two operations because one excludes two in
+return. One personal will stays **OPEN** in this fragment. One natural
+will stays **OPPOSED** by `naturalwillsTwoExcludesOne` from the separate
+grant of two natural wills. [Agda answer 63](../../agda/Sessions.agda#L835-L846)
+checks the original opposition under `681`. The added commitment and
+its consequences belong to the Python trial.
+
+### Editions for both Nicomedia passages
+
 The [reader guide](../../sources/_texts/first1k/README.md) identifies
 Loeschke and Heinemann’s *Gelasius Kirchengeschichte* (1918). The XML
 publication statements date to 2016. Neither date belongs to the address.
@@ -83,9 +143,11 @@ The [manifest](../../sources/_texts/first1k/editions.json) supplies the revision
 for these short excerpts from Open Greek and Latin’s First1KGreek
 [Greek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-grc1.xml)
 and [Latin](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml)
-texts, 1.1, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-The two Greek snippets omit the intervening line break and `>` marker.
-Spelling is unchanged.
+texts, 1.1–1.2, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The two Greek snippets in 1.1 omit the intervening line break and `>`
+marker. The table extracts separate phrases without intervening text.
+Spelling is unchanged, including Latin *proeessione*. I consulted the
+local XML only, without checking the printed pages or manuscripts.
 
 ## What each document contributes
 

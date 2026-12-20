@@ -53,6 +53,58 @@ class NicomediaTests(unittest.TestCase):
                     self.assertIn(excerpt, page.tail)
                     self.assertIn(f"“{excerpt}”", self.study)
 
+    def test_will_and_action_in_chapter_one_section_two(self):
+        heading = "## Does one agent imply one operation?"
+        self.assertIn(heading, self.study)
+        comparison = self.study.split(heading)[1].split("\n## ")[0]
+        base = ROOT / "sources/_texts/first1k"
+        manifest = json.loads((base / "editions.json").read_text(encoding="utf-8"))
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        for key, kind, excerpts in (
+            ("decrees-grc", "edition",
+             ("ἀμερίστῳ προελεύσει", "ἡ γὰρ βούλησις", "πράττει τε καὶ διοικεῖ")),
+            ("decrees-lat", "translation",
+             ("individua proeessione", "Voluntas enim", "et agit et administrat")),
+        ):
+            with self.subTest(key=key):
+                root = ET.parse(base / manifest["editions"][key]["file"])
+                paragraph = root.find(
+                    f"text/body/div[@type='{kind}']/div[@subtype='chapter'][@n='1']"
+                    "/div[@subtype='section'][@n='2']/p", ns)
+                self.assertIsNotNone(paragraph)
+                text = "".join(paragraph.itertext())
+                self.assertNotIn(key, DOCS)
+                self.assertIn(f"casaubon.patristics {key} 1.2", comparison)
+                for excerpt in excerpts:
+                    self.assertIn(excerpt, text)
+                    self.assertIn(f"“{excerpt}”", comparison)
+
+    def test_operations_trial_and_sources(self):
+        trial = re.search(r"^python3\.12 -B dialogue\.py <<'OPERATIONS'\n(.*?)^OPERATIONS$",
+                          self.study, re.MULTILINE | re.DOTALL)
+        self.assertIsNotNone(trial, "Missing Nicomedia operations trial")
+        moves = trial[1].splitlines()
+        operation = "count(operations,one)"
+        personal = "count(personalwills,one)"
+        natural = "count(naturalwills,one)"
+        questions = [f"B ? {claim}" for claim in (operation, personal, natural)]
+        self.assertEqual(moves, ["use 681", *questions, f"B + {operation}", *questions])
+        session = Session()
+        replies = [session.turn(move) for move in moves]
+        self.assertEqual(session.books, ("681",))
+        self.assertEqual(replies[4][0], f"BEFORE COMMITMENT  OPPOSED  {operation}")
+        for start, verdict in ((1, "OPPOSED"), (5, "BOTH")):
+            actions, person, faculties = replies[start:start + 3]
+            self.assertEqual(actions[0], f"{verdict}  {operation}")
+            self.assertEqual(person, [f"OPEN  {personal}"])
+            self.assertEqual(faculties[0], f"OPPOSED  {natural}")
+            for axis, answer in (("operations", actions), ("naturalwills", faculties)):
+                self.assertTrue(answer[-2].strip().startswith(
+                    f"!count({axis},one)  ←  {axis}TwoExcludesOne · "))
+                self.assertEqual(answer[-1].strip(),
+                                 f"count({axis},two)  ←  681 · Exposition, natural volitions and action")
+        self.assertEqual(replies[5][1].strip(), f"{operation}  ←  B, turn 5")
+
     def test_report_and_commitment(self):
         trial = re.search(r"^python3\.12 -B dialogue\.py <<'END'\n(.*?)^END$",
                           self.study, re.MULTILINE | re.DOTALL)
