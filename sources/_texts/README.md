@@ -1,5 +1,8 @@
 # John in Greek and Latin
 
+Gregory quotes the procession clause in [Oration 31, section 8](first1k/README.md).
+His argument gives a second context for reading John 15:26.
+
 Read the two local texts directly or search them from the repository root.
 Each file has one numbered record per line, including the Greek marker at 5:4.
 No server, download, database or installation is needed.

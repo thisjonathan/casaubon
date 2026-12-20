@@ -8,6 +8,8 @@ PATTERNS = (
     ".gitignore", "Makefile", "README.md", "CHANGELOG.md", "dialogue.py",
     "casaubon/README.md", "casaubon/**/*.py", "scripts/*.py", "tests/*.py", "docs/**/*.md",
     "sources/_texts/README.md", "sources/_texts/john-wh.txt", "sources/_texts/john-clementine.txt",
+    "sources/_texts/first1k/README.md", "sources/_texts/first1k/editions.json",
+    "sources/_texts/first1k/*.xml",
     "sources/README.md", "sources/catalog.json", "sources/[0-9][0-9]-*/README.md",
     "sources/[0-9][0-9]-*/case.json", "sources/[0-9][0-9]-*/dialogue.txt",
     "agda/README.md", "agda/*.agda",

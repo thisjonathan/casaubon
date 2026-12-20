@@ -111,3 +111,76 @@ module At (T : Tri) where
 
   reject21 : BothDistinct two one → ⊥
   reject21 (_ , e) = e (counts activity one)
+
+  module FacultyMap where
+    private
+      variable
+        i j : Faculty
+        A : Quotient i
+        B : Quotient j
+
+    image : (Q : Quotient i) → Nature C → Carrier Q
+    image {i} Q n = send Q (at i n)
+
+    -- Each carrier element is represented by a nature, even when both
+    -- natures have the same image. The section chooses one of them.
+    origin : (Q : Quotient i) → Carrier Q → Nature C
+    origin Q x = tag (pick Q x)
+
+    represents : (Q : Quotient i) (x : Carrier Q) → image Q (origin Q x) ≡ x
+    represents {volition} Q x with pick Q x | onto Q x
+    ... | occ n tt | p = p
+    represents {activity} Q x with pick Q x | onto Q x
+    ... | occ n tt | p = p
+
+    record Map (A : Quotient i) (B : Quotient j) : Set where
+      constructor mapping
+      field
+        apply : Carrier A → Carrier B
+        respects : (n : Nature C) → apply (image A n) ≡ image B n
+    open Map
+
+    -- Any such map is already onto, with a specified right inverse.
+    split : (f : Map A B) (y : Carrier B) →
+            apply f (image A (origin B y)) ≡ y
+    split {B = B} f y = trans (respects f (origin B y)) (represents B y)
+
+    preserves : Map A B → Has one A → Has one B
+    preserves f p = trans (sym (respects f divine))
+                          (trans (cong (apply f) p) (respects f human))
+
+    reflectsTwo : Map A B → Has two B → Has two A
+    reflectsTwo f distinct p = distinct (preserves f p)
+
+    -- The only possible ambiguity in choosing an input representative
+    -- is the identification of divine and human. This premise resolves it.
+    factor : (Has one A → Has one B) → Map A B
+    factor {A = A} {B = B} keep =
+      mapping (λ x → image B (origin A x))
+              (λ n → transport (origin A (image A n)) n (represents A (image A n)))
+      where
+        transport : (m n : Nature C) → image A m ≡ image A n → image B m ≡ image B n
+        transport divine divine _ = refl
+        transport human human _ = refl
+        transport divine human p = keep p
+        transport human divine p = sym (keep (sym p))
+
+    roundTrip : (f : Map A B) (g : Map B A) (x : Carrier A) →
+                apply g (apply f x) ≡ x
+    roundTrip {A = A} f g x =
+      trans (cong (apply g) (trans (cong (apply f) (sym (represents A x)))
+                                   (respects f (origin A x))))
+            (split g x)
+
+    -- Counts are in source, target order. Exchange i and j for the converse.
+    CountMap : Faculty → Faculty → Count → Count → Set
+    CountMap i j m n = Map (quotient i m) (quotient j n)
+
+    classification : (i j : Faculty) →
+      CountMap i j one one × (CountMap i j one two → ⊥) ×
+      CountMap i j two one × CountMap i j two two
+    classification i j =
+      factor (λ _ → counts j one) ,
+      (λ f → reflectsTwo f (counts j two) (counts i one)) ,
+      factor (λ _ → counts j one) ,
+      factor (λ p → ⊥-elim (counts i two p))

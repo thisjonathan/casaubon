@@ -24,6 +24,20 @@ rebuilds each derivation using the retained grants and the same rules.
   voices. To move a shared conclusion into the pool, either proof suffices.
   `sharedToPool` chooses A.
 
+## Can two open answers predict a joint verdict?
+
+Imagine a reader who sees only A's and B's answers on the Marian title.
+With no grants, both answers are open. The joint answer is open too.
+After A supplies the birth and B supplies the identity and divinity,
+the reader still sees two open answers. Now the pool proves the title.
+
+[Pooling.noVerdictCombiner](../../agda/Pooling.agda) rules out **every**
+function of those two verdicts. On the same input it would have to return
+both `unsettled` in the empty world and `supported` in the second world.
+The uniqueness of a [certified verdict](../../agda/StatusLaws.agda)
+makes the two requirements incompatible. A reader who sees the underlying
+grants has more information and can recompute the joint closure.
+
 ## Try the strict inclusion
 
 Start `python3.12 -B dialogue.py` at the repository root in a fresh session.

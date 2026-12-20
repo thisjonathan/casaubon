@@ -76,6 +76,60 @@ witness of H, so `noConstructiveMaxim` refutes that instance of the
 constructive maxim even though `given premise` supplies the signed maxim.
 This separates the readings without attributing a logic to Gregory.
 
+## Does one assumption require a general classical principle?
+
+Suppose A means that the Word assumed a human intellect. What would
+justify recovering **this A** from the constructive maxim and healing,
+whatever proposition H expresses healing? In
+[Healing.StableAssumption](../../agda/Healing.agda), the two conditions are
+
+* `Stable A` means ¬¬A → A.
+* `Recovery A` means that for every H in `Set`, (¬A → ¬H) → H → A.
+
+Here ¬P abbreviates P → ⊥. Given a maxim m and healing h, any refutation
+n of A would yield the contradiction m n h. Thus `cannotOmit` gives ¬¬A,
+and `stableImpliesRecovery` applies stability once, at A alone.
+
+Why is stability necessary? The quantifier over H includes the unit type
+with its witness `tt`. Given d of type ¬¬A, the function sending n and
+any unit witness to d n serves as the maxim. Recovery applied to this
+function and `tt` yields A. This is `recoveryImpliesStable`. A single
+fixed H need not allow this argument. For example, with H empty,
+recovery follows by eliminating the impossible healing witness for any A.
+Only requiring recovery uniformly in A as well gives the earlier `DNE` law.
+
+A constructive example is A = ¬P. Given ¬¬¬P and a proposed p of type P,
+evaluation at p refutes ¬P, contradicting ¬¬¬P. This proves
+`stableNegation`, so `recoverNegation` works for every P without a
+decision procedure. For example, if B means assumption and P = ¬B,
+the conclusion is ¬¬B. Recovering B from that conclusion would still
+require stability of B.
+
+### What if the reader's target is already stable?
+
+In the original trial, `readerStable` proves stability for
+A = `Derive Reader mind`. Any ¬¬A contradicts `noAffirmation`, so the
+empty type eliminates into A. Yet the reader has the signed maxim and
+healing while the mind question stays **OPEN**. Applying a proposed
+`SignedRecovery` to these very witnesses contradicts `noAffirmation`
+again. This is `noSignedRecovery`. The missing premise is precisely the
+constructive maxim ruled out above. A signed denial would be a separate
+piece of evidence. The wider letter mapping supplies the affirmation
+directly, leaving healing **OPEN** for the author alone.
+
+An independent [Python check](../../tests/test_theorem_stable_assumption.py)
+uses two ordered worlds. A proposition holds nowhere (0), only later (1)
+or everywhere (2). Implication x → y takes the greatest z with
+min(x, z) ≤ y. For each A the minimum recovery value over all three H
+agrees with stability and with recovery at H = 2. At A = 1 and H = 2,
+the maxim and healing hold everywhere, while A holds only later. This
+finite countercase illustrates why the stability hypothesis matters.
+The signed trial uses the dialogue engine separately.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_stable_assumption
+```
+
 Run `python3.12 -B -m unittest tests.test_law_healing` for the transcript
 and all 16 subsets of the two starting grants and two denials, without
 documents. Run `agda --no-libraries All.agda` in a clean Agda copy for

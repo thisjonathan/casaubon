@@ -32,6 +32,61 @@ illustrates a possible extra premise. If each nature has a will and
 the will identifies its nature of origin, the two natures must have
 distinct wills. That hypothetical argument concerns natural faculties alone.
 
+## Whose will at Nicomedia?
+
+What if “will” names the Son himself? In chapter 1, section 1 of the
+[Greek edition](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
+(`decrees-grc` 1.1), Constantine writes to the church at Nicomedia.
+After speaking of the Father he turns to the Son, “υἱὸν δέ, τοῦτ᾿”,
+then “τὴν τοῦ πατρὸς βούλησιν”. The
+[Latin translation](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml)
+(`decrees-lat` 1.1) makes the connection explicit with *hoc est* in
+“filium autem, hoc est voluntatem patris”. My tentative local gloss
+of the Latin is “the Son, that is, the Father’s will”. The Greek
+genitive *τοῦ πατρὸς* likewise answers “whose?”
+
+Both XML headers list Athanasius of Alexandria under
+*De decretis Nicaenae synodi (Chapters 41 and 42)*. The salutations
+identify Constantine as the speaker. Transmission of his words gives
+us no separate endorsement by Athanasius. The translation helps us
+read the Greek but adds no independent vote for a count.
+
+One might hear a personal count here because the singular “will”
+designates one person. But “the Son is called the Father’s will”
+and “the Son has one will” reverse the Son’s role in the sentence.
+The latter makes him the bearer of what we count. Neither version
+enumerates the wills of the acting Christ or distributes faculties
+between his natures. Neither reader key supplies a case grant.
+
+In this hypothetical trial B first reports that proposed personal
+count (`~`), then accepts it (`+`). With only `681` shared, the report
+leaves the personal question **OPEN**. B’s commitment alone makes it
+**SUPPORTED**. One natural will remains **OPPOSED** throughout.
+
+```sh
+python3.12 -B -m casaubon.patristics decrees-grc 1.1
+python3.12 -B -m casaubon.patristics decrees-lat 1.1
+python3.12 -B dialogue.py <<'END'
+use 681
+B ~ count(personalwills,one)
+B ? count(personalwills,one)
+B + count(personalwills,one)
+B ? count(personalwills,one)
+B ? count(naturalwills,one)
+END
+```
+
+The [reader guide](../../sources/_texts/first1k/README.md) identifies
+Loeschke and Heinemann’s *Gelasius Kirchengeschichte* (1918). The XML
+publication statements date to 2016. Neither date belongs to the address.
+The [manifest](../../sources/_texts/first1k/editions.json) supplies the revision
+for these short excerpts from Open Greek and Latin’s First1KGreek
+[Greek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-grc1.xml)
+and [Latin](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml)
+texts, 1.1, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The two Greek snippets omit the intervening line break and `>` marker.
+Spelling is unchanged.
+
 ## What each document contributes
 
 The catalog has no transcription or gloss for either case 07 document.
