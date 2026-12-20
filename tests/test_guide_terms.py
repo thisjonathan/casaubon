@@ -17,14 +17,23 @@ class TermsGuideTests(unittest.TestCase):
         self.assertTrue(sessions, "Missing dialogue with Leo28")
         session = Session()
         answers = {}
+        readings = []
         for line in sessions[0].splitlines():
             move, _, expected = line.partition("#")
+            before = len(session.samples)
             reply = session.turn(move)
-            if "?" in move:
+            speaker, question, phrase = move.partition("?")
+            if question:
                 verdict = reply[0].split()[0]
                 self.assertEqual(expected.strip(), verdict, move)
-                answers[verdict] = move.split("?", 1)[1].strip()
+                answers[verdict] = phrase.strip()
+            if len(session.samples) > before:
+                self.assertEqual(speaker.strip(), "A")
+                sense = session.voices["A"].lexicon.get("suffering")
+                readings.append((phrase.strip(), sense))
 
+        self.assertEqual(readings, [("God suffered", "flesh"),
+                                    ("God suffered", "divinity")])
         self.assertEqual(answers.get("AMBIGUOUS"), "God suffered")
         self.assertEqual(answers.get("ILL-TYPED"), "suffered(icon,human)")
         with self.assertRaises(SortError) as caught:
@@ -33,6 +42,12 @@ class TermsGuideTests(unittest.TestCase):
         for field in ("code", "head", "position", "expected", "actual", "value"):
             self.assertIn(f"`{field}={getattr(error, field)!r}`", text)
         self.assertEqual(error.suggestions().names, ())
+        typo = "suffered(wrod,human)"
+        self.assertIn(f"`{typo}`", text)
+        with self.assertRaises(SortError) as unknown:
+            parse_claim(typo)
+        self.assertEqual(unknown.exception.code, "unknown_term")
+        self.assertEqual(unknown.exception.suggestions().names, ("word",))
         self.assertEqual([(docs, local, claim, verdict)
                           for docs, local, claim, verdict, _ in session.samples], [
             (("Leo28",), (), "suffered(word,human)", "supported"),
