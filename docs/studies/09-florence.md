@@ -6,7 +6,7 @@ the clause as naming the Father without settling the Son’s part. Adding
 “alone” rules out the Son, yet even then the count of principles stays
 open. Florence can name both and count one.
 
-The transcriptions and English glosses below come from the local catalog.
+The creed and decree transcriptions and glosses come from the local catalog.
 The external links identify the editions and council pages recorded in
 the repository. I did not consult those pages.
 
@@ -66,10 +66,79 @@ The [rules](../../casaubon/corpus.py#L78-L101) read joint origin inclusively.
 two principles by `principlesOneExcludesTwo`. The mapping leaves the
 manner of spiration and the meaning of “through the Son” outside the test.
 
+## Oration 31 · If the Spirit comes from the Father, why isn't he a second Son?
+
+Gregory of Nazianzus gives his opponent the first move in
+[§7](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L663-L672).
+The dilemma is *ἢ ἀγέννητον πάντως, ἢ γεννητόν* (“necessarily either
+unbegotten or begotten”). On the second branch, generation from the Father would
+give two sons. Gregory rejects the division itself in
+[§8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L802).
+He endorses the Saviour’s words *ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται*
+(“who proceeds from the Father”), identified as John 15:26 in the
+[edition’s note](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L786-L787).
+Procession gives Gregory a third possibility. In his own argument,
+proceeding from there excludes
+creaturehood. *οὐ γεννητόν, οὐχ υἱός* (“not begotten, not a son”)
+answers the objection about brothers. He calls the Spirit who stands
+between the terms of the dilemma God.
+
+What, then, does the Spirit lack?
+[§9](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L805-L872)
+answers that question with a comparison. The Son lacks nothing by
+being other than the Father. Likewise *τὸ γεγεννῆσθαι, καὶ τὸ ἐκπορεύεσθαι*
+(“having been begotten, and proceeding”) distinguish the Son and Spirit
+by their relations within one divine nature. Gregory leaves the manner
+of both mysterious at the close of §8.
+
+The strongest case for finding Florence’s “one” here comes later.
+In [§14](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1257-L1320)
+Gregory sees one when he considers the Godhead, *τὴν πρώτην αἰτίαν, καὶ τὴν μοναρχίαν*
+(“the first cause and the monarchy”). A reader might count that first
+cause as the one principle. But Gregory is explaining how three can be
+worshipped while God is one. Florence counts Father and Son together
+as one principle **of the Spirit’s procession**. Identifying the
+first cause with that joint principle would require a further argument.
+The analogy between unity and distinction supplies neither that count
+nor an exclusion of the Son.
+
+The [reader guide](../../sources/_texts/first1k/README.md) lists
+`oration-31` as an edition key. It adds no document or grant. The Greek
+above comes from Open Greek and Latin’s [First1KGreek XML](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+The [header](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L6-L80)
+dates Arthur James Mason’s print source to 1899 and the digital publication
+to 2014. Neither dates the oration. I omit markup and intervening notes,
+collapse whitespace and retain the Greek spelling. English renderings
+here are my tentative local glosses.
+
+### How much of the distinction survives in the grants?
+
+The [creed mapping](../../sources/03-constantinople/case.json#L8-L18)
+gives generation of the Word and procession of the Spirit from the
+same Father. It leaves generation of the Spirit `OPEN` where Gregory
+explicitly rejects it. Even the [382 letter’s express count of one
+essence](../../sources/03-constantinople/case.json#L25-L30) leaves the
+count of principles `OPEN`. This control changes what is counted.
+Only `1439` among these three fragments grants one principle.
+
+```sh
+python3.12 -B -m casaubon.patristics oration-31 7
+python3.12 -B -m casaubon.patristics oration-31 8
+python3.12 -B -m casaubon.patristics oration-31 9
+python3.12 -B -m casaubon.patristics oration-31 14
+python3.12 -B -m casaubon source 381 'begotten(word,father)'  # SUPPORTED
+python3.12 -B -m casaubon source 381 'begotten(spirit,father)'  # OPEN
+python3.12 -B -m casaubon source 381 'count(principles,one)'  # OPEN
+python3.12 -B -m casaubon source 382 'count(essences,one)'  # SUPPORTED
+python3.12 -B -m casaubon source 382 'count(principles,one)'  # OPEN
+python3.12 -B -m casaubon source 1439 'count(principles,one)'  # SUPPORTED
+```
+
 ## Try the rival readings
 
-Only `proceeds(spirit,father)` survives comparison of the two fragments’
-separate conclusions. The creed grants it directly and Florence entails
+Only `proceeds(spirit,father)` survives comparison of the separate
+conclusions of `381` and `1439`. The creed grants it directly and Florence entails
 it. Even the exclusive reading yields it by `solefather`. The question
 that distinguishes the readings concerns the Son.
 
