@@ -63,6 +63,117 @@ checks the emitted contexts and these general laws. The passage mapping,
 transcript elaboration and correspondence of Python closure to Agda
 derivability remain outside the proof.
 
+## Can a new count change an old answer?
+
+If Cairo distinguishes a personal will, does that change the count of
+natural wills? [Case 07](../../sources/07-wills/dialogue.txt) deliberately
+gives both speakers the same council clauses. From a fresh session with
+no grants or readings, these eight moves retain the four questions about
+“one will” in the original order.
+
+```text
+use 681
+A ? one will
+A read will natural
+A ? one will
+B read will personal
+B ? one will
+B uses 2014
+B ? one will
+```
+
+Both transcripts give **AMBIGUOUS** before a reading, **OPPOSED** for A,
+then **OPEN** and **SUPPORTED** for B. The first response asks for a
+reading. The [certificates](../../agda/Sessions.agda#L819-L908) cover the
+three typed answers. Only B adds Cairo. The personal question already
+exists in the registered language, so its change of answer rules out
+conservativity over that *whole* language.
+
+The [local notes](../../sources/07-wills/README.md) and
+[mapping](../../sources/07-wills/case.json) distinguish two direct grants.
+The [Exposition on natural volitions and action](https://www.papalencyclicals.net/councils/ecum06.htm)
+(`681`) gives two natural wills. [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
+(`2014`) repeats that count and gives the acting subject one personal will.
+The linked editions were not consulted. OPEN leaves the personal count
+undecided within the selected council fragment.
+
+### Which rules can reach the old language?
+
+[Grant inclusion](../../agda/KnowledgeOrder.agda) gives the forward
+implication in a fixed calculus. For a change of terms and rules,
+[Ground.Retract](Fourfold.md#what-has-to-move-with-a-term) gives both
+implications if the entire target maps back and the composite fixes old
+terms. A genuinely new grant can prevent that return. Can we check just
+the ways a proof of an old conclusion could end?
+
+[Interpretations.Extension](../../agda/Interpretations.agda) uses the
+same `Ground` presentations. Sorts, predicates, argument sorts and signs
+stay fixed. Write $i$ for a sort-preserving map on terms, extended
+argument by argument to literals. An embedding is injective on each
+sort. The proof works even without injectivity if the following checks
+hold **for every preimage**.
+
+1. A `Map` carries each initial grant to a grant and every rule to a
+   rule with its head and ordered premise list translated together.
+2. For each old signed literal $p$, every target grant of $i(p)$ comes
+   from a grant of $p$ (`oldGrant`).
+3. For each target rule concluding $i(p)$, some source rule concluding
+   $p$ has every translated premise in that target body (`oldRule`).
+   A `Cover` gives the rule and an occurrence for each premise. Extra
+   premises, reordering and reuse are harmless. An empty target body
+   requires an empty source body. Heads outside the image are unrestricted.
+
+These are checks on declarations alone for finite decidable tables.
+`conservative` pairs forward transport with `reflect`. Transport rebuilds
+each proof using the translated declarations. In reverse, a grant uses
+the second check. At an inference, `select` follows the indicated
+occurrences into the premise proofs and recursively reflects them.
+`assemble` restores the source order. Applying the covering rule finishes
+the proof. This induction on finite proof trees needs no search bound.
+Applying both maps to both signs carries every status certificate either
+way. A signed denial supplies evidence for the opposite. An impossibility
+proof instead takes a putative derivation to the empty type.
+
+The conditions suffice without being necessary. For example, adding a
+direct grant of an old derived conclusion can fail `oldGrant` even when
+each use of that grant can be replaced by its original proof.
+
+### Where would a rival reading enter?
+
+In the hypothetical `Wills` projection, the only predicate is
+`count(axis, number)`. The sole old axis maps to natural, and one and
+two map to themselves. The old grant is two natural wills. The old rule
+uses it to deny one natural will. The extension adds the personal axis,
+grants one personal will and uses it to deny two personal wills.
+Even a further rule requiring **both** grants to deny one natural will
+passes the test. Its second premise already suffices. The old answer
+remains **OPPOSED**. Yet `noRetraction` shows why the earlier theorem
+cannot supply this result. Sending the personal axis back to the only
+old axis while fixing one would require a grant of one natural will.
+
+A rival interpretation might let the unity of personal willing in §8
+settle the number of natural faculties. Adding just the hypothetical
+rule “one personal implies one natural” keeps the embedding, grants and
+old rules intact. No old rule concludes that affirmation. Now the old
+denial survives alongside a new affirmation, giving **BOTH**
+(`failsReflection`). Neither this bridge nor the redundant two-premise
+rule belongs to the registry. The proof concerns signed closure for a
+chosen mapping. It cannot decide which readings are admissible, and
+agreement on one observed answer would not establish the theorem.
+
+The [offline test](../../tests/test_foundations_conservative.py) compares
+all four old signs for each of 256 subsets of the eight signed literals,
+restricting initial grants to the old axis on the source side. All agree
+without the bridge. With it, precisely the 64 selections containing one
+personal will and lacking the affirmation of one natural will gain that
+affirmation. This finite check is independent of the Agda induction.
+
+```sh
+python3.12 -B -m casaubon run 07
+python3.12 -B -m unittest tests.test_foundations_conservative
+(cd agda && agda --no-libraries --safe --without-K All.agda)
+```
+
 ## Which valuations count as models?
 
 Does a reader of Leo have to accept everything a reader of Cyril can
