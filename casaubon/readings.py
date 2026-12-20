@@ -32,10 +32,18 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     reading_table("one hypostasis", "Tert25", credits=True) includes passages
     with their catalog work and edition. Unlinked grants keep an empty list.
     """
+    selections = () if reading is None else (reading,)
+    return _reading_table(phrase, documents, selections, with_passages, credits)
+
+
+def _reading_table(phrase, documents, selections, with_passages, credits):
     parsed = parse_phrase(phrase)
     key, senses = parsed.key, parsed.readings
-    if reading is not None and reading not in senses:
-        raise ValueError(f"Unknown reading {reading!r} for {key}. Choose from {', '.join(senses)}.")
+    reading = None
+    for sense in selections:
+        if sense not in senses:
+            raise ValueError(f"Unknown reading {sense!r} for {key}. Choose from {', '.join(senses)}.")
+        reading = sense
 
     keys = list(dict.fromkeys([documents] if isinstance(documents, str) else documents))
     if not keys:
@@ -175,7 +183,9 @@ def main(argv=None):
     parser.add_argument("phrase", help="quoted phrase, e.g. 'one will' or '!God suffered'")
     parser.add_argument("documents", metavar="DOCUMENT", nargs="*",
                         help="case-sensitive keys (omit with --cost for all documents)")
-    parser.add_argument("--reading", metavar="SENSE", help="mark a sense without hiding the others")
+    parser.add_argument("--reading", metavar="SENSE", action="append",
+                        help="mark a sense without hiding the others. If repeated, all senses "
+                             "must be valid and the last is selected")
     parser.add_argument("--with-passages", action="store_true",
                         help="show catalog excerpts and editorial readings for direct grants")
     # Keep the former unambiguous abbreviation when adding --cost.
@@ -201,8 +211,8 @@ def main(argv=None):
             result = reading_cost(args.phrase, args.documents or None, max_checks=limit,
                                   all_minima=args.all_minima)
         else:
-            result = reading_table(args.phrase, args.documents, reading=args.reading,
-                                   with_passages=args.with_passages, credits=args.credits)
+            result = _reading_table(args.phrase, args.documents, args.reading or (),
+                                    args.with_passages, args.credits)
     except ValueError as error:
         parser.error(str(error))
     if args.json:
