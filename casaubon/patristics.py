@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from unicodedata import combining
 from xml.etree import ElementTree as ET
 
 from .matching import fold
@@ -53,6 +54,49 @@ def read_edition(key):
     return title, body.attrib["n"], sections
 
 
+def concordance(term, *, limit=20, width=80):
+    """Find overlapping substrings in manifest, section and occurrence order.
+
+    Offsets are half-open Python indices into read_edition section text.
+    Width includes the match. One further occurrence establishes truncation.
+    """
+    for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
+        if type(value) is not int or not 1 <= value <= maximum:
+            raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
+    needle = fold(term.strip())
+    if not needle or len(needle) > width:
+        raise ValueError("Concordance requires a nonempty folded term within --width.")
+    hits = []
+    for key in editions():
+        _, urn, sections = read_edition(key)
+        for ref, text in sections.items():
+            folded = fold(text)
+            pos = folded.find(needle)
+            if pos < 0:
+                continue
+            # Dropped marks belong to the preceding letter. Map only sections
+            # with hits, keeping indices in the unmodified reading text.
+            offsets = [i for i, char in enumerate(text) for _ in fold(char)]
+            offsets.append(len(text))
+            while pos >= 0:
+                if len(hits) == limit:
+                    return {"hits": hits, "truncated": True}
+                start, end = offsets[pos], offsets[pos + len(needle)]
+                spare = width - (end - start)
+                if spare < 0:
+                    raise ValueError("The original match exceeds --width. Increase the width.")
+                left = max(0, min(start - spare // 2, len(text) - width))
+                while left < start and combining(text[left]):
+                    left += 1
+                right = min(len(text), left + width)
+                while end < right < len(text) and combining(text[right]):
+                    right -= 1
+                hits.append(dict(edition=key, urn=urn, reference=ref, start=start,
+                                 end=end, form=text[start:end], context=text[left:right]))
+                pos = folded.find(needle, pos + 1)
+    return {"hits": hits, "truncated": False}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -60,12 +104,34 @@ def main(argv=None):
     )
     parser.add_argument("edition", nargs="?")
     parser.add_argument("reference", nargs="?", help="Exact section, e.g. 8 or 1.1")
-    parser.add_argument("--search", help="Find a substring, ignoring case and accents")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--search", help="Find a substring, ignoring case and accents")
+    mode.add_argument("--concordance", metavar="TERM",
+                      help="Find a substring across editions, ignoring case and accents")
+    parser.add_argument("--limit", type=int, help="Concordance matches (1–1000, default 20)")
+    parser.add_argument("--width", type=int, help="Concordance context length (1–240, default 80)")
     args = parser.parse_args(argv)
+    bounds = {k: v for k, v in vars(args).items() if k in ("limit", "width") and v is not None}
+    if bounds and args.concordance is None:
+        parser.error("--limit and --width require --concordance.")
     needle = fold(args.search.strip()) if args.search is not None else None
     if needle == "" or (needle and not args.edition):
         parser.error("Search requires an edition and a nonempty term.")
     try:
+        if args.concordance is not None:
+            if args.edition is not None:
+                parser.error("--concordance takes no edition or reference.")
+            result = concordance(args.concordance, **bounds)
+            print("Reading text includes quotations and may include editorial prose.")
+            for hit in result["hits"]:
+                context = hit["context"].replace("\n", " ")
+                print(f"{hit['edition']} [{hit['reference']}] {hit['urn']} "
+                      f"[{hit['start']}:{hit['end']}] {context}")
+            if result["truncated"]:
+                print(f"Truncated after {len(result['hits'])} matches.")
+            if not result["hits"]:
+                print("No matches.")
+            return
         if not args.edition:
             for key in editions():
                 title, _, sections = read_edition(key)
