@@ -1,4 +1,5 @@
 """Distinguish direct agreement from access to the pooled proof's origin."""
+import json
 import unittest
 
 from casaubon import timeline
@@ -29,6 +30,20 @@ class OriginProviderTests(unittest.TestCase):
                 self.assertIs(god["new"], False)
                 self.assertEqual(grants["born(child,mary,human)"]["origin_providers"], ["A"])
                 self.assertEqual(grants["sameperson(child,word)"]["origin_providers"], ["B"])
+
+    def test_sorted_json_preserves_declared_pool_order(self):
+        lines = ["A + born(child,mary,human)", "B + sameperson(child,word)", "use Nestorius"]
+        _, record = timeline.trace(lines, "B&A", self.title)
+        live = timeline.compare(record)
+        restored = timeline.compare(json.loads(json.dumps(record, sort_keys=True)))
+        self.assertEqual(live, restored)
+        row = restored[-1]
+        self.assertEqual(row["verdicts"], {"B": "OPEN", "A": "OPEN", "B&A": "SUPPORTED"})
+        grants = row["distributed"][self.title]["grants"]
+        god = next(g for g in grants if g["claim"] == "god(word)")
+        self.assertEqual(god["origin"], "Nestorius · Reply on impassibility and the Marian title")
+        self.assertEqual(god["providers"], ["B", "A"])
+        self.assertEqual(god["origin_providers"], ["B", "A"])
 
     def test_duplicate_local_commitments_follow_pool_order(self):
         for pool, origin in [("A&B", "A, turn 4"), ("B&A", "B, turn 1")]:
