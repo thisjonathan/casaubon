@@ -15,6 +15,7 @@ they can prove together has a precise form in Agda.
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
+| Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 
 The [boundary of the check](#what-the-check-establishes) matters for
 historical claims. A certificate depends on the editorial premises
@@ -202,6 +203,48 @@ The [mathematical study](../docs/patterns/README.md) works through the examples.
 | [Nine](Nine.agda) | Injectivity lemma for the product with coordinatewise apartness |
 | [Fourfold](Fourfold.agda) | Boundary witnesses and the missing middle role |
 | [Manifestation](Manifestation.agda) | Factorization through response laws and a limit on recovering origins |
+
+## Which single context suffices?
+
+In the [two-bit example](../docs/patterns/README.md#a-different-universal-question),
+an origin is a pair of bits. At ground `tt` in `demo`, the first bit
+chooses a response law. The second bit can vary freely in either row.
+
+| First bit | Response at `lo` | Response at `hi` |
+| --- | --- | --- |
+| `lo` | `lo` | `lo` |
+| `hi` | `lo` | `hi` |
+
+Suppose two origins give the same answer at `hi`. They must then agree
+everywhere, since every origin answers `lo` at `lo`. This is the argument
+of `fromHi`. Conversely, `restrict` takes pointwise agreement (`Same`)
+to agreement on any finite list of contexts (`Agree`).
+
+[FiniteAdequacy.classification](Manifestation.agda) proves that a list
+is adequate for **every pair of origins** exactly when it contains
+`hi`. In the necessity proof, each leading `lo` can be discarded because
+its equality holds for every pair. If the list runs out, the origins
+`(lo , lo)` and `(hi , lo)` agree on every listed observation yet differ
+at `hi`. The same pair witnesses both
+[FiniteAdequacy.emptyFails](Manifestation.agda) and
+[FiniteAdequacy.loFails](Manifestation.agda).
+
+Thus [FiniteAdequacy.singleton](Manifestation.agda) gives the unique
+shortest test. For instance, a reader comparing two records of responses
+can decide `Same` from the `hi` column alone. Even a complete record
+leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`).
+This result depends on the displayed response table. It gives no such
+test for arbitrary `Lambda` systems or historical documents.
+
+The [independent Python check](../tests/test_theorem_finite_adequacy.py)
+uses bit multiplication and compares all 16 ordered pairs on every list
+of length zero through three. The Agda proof allows any finite length.
+From the repository root the two checks run with
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_finite_adequacy
+(cd agda && agda --no-libraries Manifestation.agda)
+```
 
 ## What the check establishes
 

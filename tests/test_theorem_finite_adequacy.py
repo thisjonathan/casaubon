@@ -1,0 +1,49 @@
+"""Finite observations of the two-bit manifestation demo."""
+
+from itertools import product
+from pathlib import Path
+import unittest
+
+
+BITS = (0, 1)
+ORIGINS = tuple(product(BITS, repeat=2))
+
+
+def responses(origin, contexts):
+    x, _ = origin
+    return tuple(x * c for c in contexts)
+
+
+class FiniteAdequacyTests(unittest.TestCase):
+    def test_observations(self):
+        pairs = tuple(product(ORIGINS, repeat=2))
+        same = {(x, y) for x, y in pairs if responses(x, BITS) == responses(y, BITS)}
+        self.assertEqual(same, {(x, y) for x, y in pairs if x[0] == y[0]})
+        for size in range(4):
+            for contexts in product(BITS, repeat=size):
+                with self.subTest(contexts=contexts):
+                    agreeing = {(x, y) for x, y in pairs
+                                if responses(x, contexts) == responses(y, contexts)}
+                    self.assertEqual(agreeing, same if 1 in contexts else set(pairs))
+
+    def test_missed_difference(self):
+        x, y = (0, 0), (1, 0)
+        for contexts in ((), (0,)):
+            self.assertEqual(responses(x, contexts), responses(y, contexts))
+        self.assertNotEqual(responses(x, (1,)), responses(y, (1,)))
+        self.assertEqual(responses(y, BITS), responses((1, 1), BITS))
+
+    def test_guide_links_checked_results(self):
+        agda = Path(__file__).resolve().parents[1] / "agda"
+        for name in ("All.agda", "Manifestation.agda", "README.md"):
+            self.assertTrue((agda / name).is_file(), name)
+        self.assertIn("import Manifestation",
+                      (agda / "All.agda").read_text(encoding="utf-8").splitlines())
+        source = (agda / "Manifestation.agda").read_text(encoding="utf-8")
+        guide = (agda / "README.md").read_text(encoding="utf-8")
+        namespace = "module FiniteAdequacy where"
+        self.assertIn(namespace, source.splitlines())
+        body = source.partition(namespace)[2]
+        for name in ("classification", "singleton", "loFails", "emptyFails"):
+            self.assertIn(f"\n  {name} :", body)
+            self.assertIn(f"[FiniteAdequacy.{name}](Manifestation.agda)", guide)

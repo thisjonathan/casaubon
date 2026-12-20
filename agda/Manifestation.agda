@@ -82,3 +82,55 @@ module Example where
   visible : Same (lo , lo) (hi , lo) → ⊥
   visible h with h hi
   ... | ()
+
+module FiniteAdequacy where
+  open At demo tt
+  open List using ([]; _∷_)
+
+  Agree : List Bit → O → O → Set
+  Agree [] x y = ⊤
+  Agree (c ∷ cs) x y = law x c ≡ law y c × Agree cs x y
+
+  restrict : (cs : List Bit) {x y : O} → Same x y → Agree cs x y
+  restrict [] h = tt
+  restrict (c ∷ cs) h = h c , restrict cs h
+
+  Adequate : List Bit → Set
+  Adequate cs = {x y : O} → Agree cs x y → Same x y
+
+  atLo : (x : O) → law x lo ≡ lo
+  atLo (lo , _) = refl
+  atLo (hi , _) = refl
+
+  fromHi : {x y : O} → law x hi ≡ law y hi → Same x y
+  fromHi {x} {y} eq lo = trans (atLo x) (sym (atLo y))
+  fromHi eq hi = eq
+
+  singleton : Adequate (hi ∷ [])
+  singleton h = fromHi (fst h)
+
+  loFails : Adequate (lo ∷ []) → ⊥
+  loFails test = Example.visible (test {lo , lo} {hi , lo} (refl , tt))
+
+  emptyFails : Adequate [] → ⊥
+  emptyFails test = Example.visible (test {lo , lo} {hi , lo} tt)
+
+  data HasHi : List Bit → Set where
+    here : ∀ {cs} → HasHi (hi ∷ cs)
+    later : ∀ {c cs} → HasHi cs → HasHi (c ∷ cs)
+
+  sufficient : ∀ {cs} → HasHi cs → Adequate cs
+  sufficient here h = fromHi (fst h)
+  sufficient (later p) h = sufficient p (snd h)
+
+  -- A leading lo adds no constraint, so an adequate tail is forced.
+  necessary : (cs : List Bit) → Adequate cs → HasHi cs
+  necessary [] test = ⊥-elim (emptyFails test)
+  necessary (hi ∷ cs) test = here
+  necessary (lo ∷ cs) test =
+    later (necessary cs (λ {x} {y} h →
+      test (trans (atLo x) (sym (atLo y)) , h)))
+
+  classification : (cs : List Bit) →
+                   (Adequate cs → HasHi cs) × (HasHi cs → Adequate cs)
+  classification cs = necessary cs , sufficient
