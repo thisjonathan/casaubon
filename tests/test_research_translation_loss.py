@@ -101,6 +101,77 @@ class TranslationLossTests(unittest.TestCase):
                 if label == "Shipped" and kind == "Same phrase":
                     self.assertEqual((silence, best), (14, 7))
 
+    def test_common_signed_trials(self):
+        self.assertIn("## What changes when A asserts two personal wills?", self.paper)
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("(translation-loss.md#what-changes-when-a-asserts-two-personal-wills)", index)
+        questions = list(dict.fromkeys(
+            str(q) for phrase in dialogue.PHRASES for q in parse_phrase(phrase).readings.values()
+        ))
+        baseline = {key: dialogue.close([key]) for key in dialogue.DOCS}
+        self.assertEqual((len(questions), len(baseline)), (13, 22))
+        pairs = Counter()
+        for op, prefix, expected, additions in (
+            ("-", "!", (2964, 520, 216, 18), (265, 0, 0, 0)),
+            ("+", "", (2808, 408, 471, 31), (268, 166, 197, 0)),
+        ):
+            counts = Counter()
+            changes = Counter()
+            for target in questions:
+                signed = prefix + target
+                rows = []
+                for key, before in baseline.items():
+                    session = dialogue.run([f"use {key}", f"A {op} {target}"], quiet=True)
+                    books, local = session.context(("A",))
+                    self.assertEqual((tuple(books), set(local)), ((key,), {signed}))
+                    known = dialogue.close(books, local)
+                    grants = set(dialogue.DOCS[key].claims) | {signed}
+                    row = {q: SYMBOL[dialogue.status(known, q)] for q in questions}
+                    self.assertEqual(row, backwards(grants, questions))
+                    rows.append(row)
+                    counts.update(row.values())
+
+                    # Include signs beyond the thirteen questions, once per trial.
+                    for claim in known.keys() - before.keys():
+                        proof = known[claim]
+                        if claim == signed:
+                            self.assertFalse(proof.premises)
+                            changes["direct"] += 1
+                        elif "Excludes" in proof.origin and claim.startswith("!count("):
+                            self.assertEqual(proof.premises, (known[signed],))
+                            changes["inside" if claim[1:] in questions else "outside"] += 1
+                        else:
+                            changes["other"] += 1
+                pairs.update((a[q], b[q]) for a, b in combinations(rows, 2)
+                             for q in questions if a[q] != b[q])
+            self.assertEqual(tuple(counts[s] for s in ".-+B"), expected)
+            self.assertEqual(tuple(changes[k] for k in ("direct", "inside", "outside", "other")),
+                             additions)
+            label = "Assertion" if op == "+" else "Denial"
+            self.assertIn(f"| {label} | " + " | ".join(map(str, additions)) + " |", self.paper)
+        losses = [missed(pairs, code) for code in CODES]
+        self.assertEqual(losses, [9716, 8169, 16972, 0, 9585, 8300, 913])
+        self.assertIn("| Lost pairs | " + " | ".join(map(str, losses)) + " |", self.paper)
+
+    def test_two_personal_wills(self):
+        one, two = "count(personalwills,one)", "count(personalwills,two)"
+        self.assertIn("| One | OPEN | SUPPORTED | OPPOSED | BOTH |\n"
+                      "| Two | OPEN | OPPOSED | SUPPORTED | BOTH |", self.paper)
+        for key, before, after in (
+            ("681", ("open", "open"), ("opposed", "supported")),
+            ("2014", ("supported", "opposed"), ("both", "both")),
+        ):
+            moves = [f"use {key}", f"A ? {one}", f"A ? {two}", f"A + {two}",
+                     f"A ? {one}", f"A ? {two}"]
+            self.assertIn("\n".join(moves), self.paper)
+            samples = dialogue.run(moves, quiet=True).samples
+            self.assertEqual(tuple(s[3] for s in samples[:2]), before)
+            self.assertEqual(samples[2][:4], ((key,), (), two, before[1]))
+            for q, verdict, sample in zip((one, two), after, samples[-2:], strict=True):
+                self.assertEqual(sample[:4], ((key,), (two,), q, verdict))
+                reduced = [moves[0], moves[3], f"A ? {q}"]
+                self.assertEqual(dialogue.run(reduced, quiet=True).samples[-1][:4], sample[:4])
+
     def test_one_denial_per_document_with_different_targets(self):
         human = "suffered(word,human)"
         answers = []

@@ -6,7 +6,7 @@ Does the Word suffer in divinity? A reader looking only for affirmation
 gets the same answer from Leo and Gregory. Yet only one of the two
 fragments supplies a denial. Could a different yes/no question preserve
 **every difference** between documents? And would it still work if a
-speaker objected?
+speaker denied a claim or asserted a rival count?
 
 ## What the reader records
 
@@ -145,6 +145,87 @@ queries preserves the change. Removing the one commitment loses it.
 The move first displays OPPOSED for the
 proposed denial **before** recording it. The clash belongs to the trial.
 
+## What changes when A asserts two personal wills?
+
+The [local mapping](../../sources/07-wills/case.json) of the
+[*Exposition* of Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm)
+(`681`, natural volitions and action) counts two natural wills.
+Does the agreement of those wills also settle the personal count?
+The [source note](../../sources/07-wills/README.md) locates the explicit
+count of one personal will in [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
+(`2014`). Reading that count back into `681` would make the two fragments
+agree on both personal questions even before the trial. The comparison
+uses the local records only. The linked editions were unconsulted.
+
+Here A tries the same hypothetical claim in two **separate sessions**.
+Each starts with just the named document, no readings and no local
+commitments. The explicit formulas keep the personal reading fixed.
+
+```text
+use 681
+A ? count(personalwills,one)
+A ? count(personalwills,two)
+A + count(personalwills,two)
+A ? count(personalwills,one)
+A ? count(personalwills,two)
+```
+
+```text
+use 2014
+A ? count(personalwills,one)
+A ? count(personalwills,two)
+A + count(personalwills,two)
+A ? count(personalwills,one)
+A ? count(personalwills,two)
+```
+
+| Personal wills | `681` before | `2014` before | `681` after | `2014` after |
+| --- | --- | --- | --- | --- |
+| One | OPEN | SUPPORTED | OPPOSED | BOTH |
+| Two | OPEN | OPPOSED | SUPPORTED | BOTH |
+
+In `681` A supplies two and [exact-count exclusion](../../casaubon/corpus.py#L94-L100)
+rules out one. In `2014` the document already supplies one and thereby
+rules out two. Both arguments survive A's move. The commitment line
+reports the prior verdict on two, then the two new clashes in `2014`.
+The last two queries give the post-commitment answers. Either comparison
+survives with just the `use`, the assertion and the relevant final query.
+Deleting the assertion restores the baseline.
+
+### Does the same bit still work?
+
+The denial trials changed only the targeted question. Across the 286
+positive moves, 18 affirmations already followed. The other 268 add
+the asserted sign. Counting new signs against each document's original
+closure gives the following totals, counting a consequence again in
+each trial where it arises.
+
+| Move | New direct signs | Exact-count denials among the 13 questions | Exact-count denials outside them | Other rules |
+| --- | ---: | ---: | ---: | ---: |
+| Denial | 265 | 0 | 0 | 0 |
+| Assertion | 268 | 166 | 197 | 0 |
+
+For example, asserting two personal wills also excludes three, a count absent
+from the question list. The 13 positive tables contain 2,808 OPEN,
+408 OPPOSED, 471 SUPPORTED and 31 BOTH cells.
+
+For each of the 26 tables and each of the 13 questions, the test
+compares all 231 unordered document pairs. Among these 78,078 pairs,
+how often do unequal verdicts receive the same bit? Each heading lists
+the verdicts coded yes, with OPEN always coded no.
+
+| Yes set | `+` | `-` | `B` | `+-` | `+B` | `-B` | `+-B` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lost pairs | 9716 | 8169 | 16972 | 0 | 9585 | 8300 | 913 |
+
+Only **exactly one sign** preserves every distinction up to reversal.
+Within a fixed question and trial, SUPPORTED never faces OPPOSED,
+and OPEN never faces BOTH. Those are precisely the two pairs the bit
+merges. In the example it says yes twice for `681` and no twice for
+`2014`. It separates the documents on each question while giving no
+clue which count `681` supports in the trial. Comparing the two questions
+to each other would lose that difference.
+
 ## Does one objection per document suffice?
 
 The comparison with Nestorius left Leo unchallenged. What if A makes
@@ -210,6 +291,9 @@ It exhausts the indicated pairs and codes without early stopping.
 [Agda's transcript certificates](../../agda/Sessions.agda#L819-L908)
 cover the original wills judgments. A separate disposable Agda check
 covered the six judgments emitted for the Leo block, including the
-pre-commitment and clash reports. Neither check certifies the enumeration
-or the historical readings. Other formulas, positive counterclaims and
-sequences of objections lie outside this comparison.
+pre-commitment and clash reports. A disposable `PersonalTrials` module
+checked the 12 judgments emitted for the two personal-will transcripts
+(five for `681`, seven for `2014`). Agda checks verdicts in the emitted
+contexts. The enumeration of tables, pairs and codes is a finite Python
+computation. Neither check settles the historical readings. Other
+formulas and sequences of commitments lie outside this comparison.
