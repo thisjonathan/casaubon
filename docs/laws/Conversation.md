@@ -269,6 +269,78 @@ B's denial reaches the pool through B alone. `stillSupported` uses
 judgments before commitments and when a clash appears. The table counts
 only the six explicit questions.
 
+## Can the final verdict tell us who spoke first?
+
+Suppose A adopts Cyril’s second letter and B affirms the Marian title.
+When could B first defend the title? This hypothetical trial starts in
+a fresh `python3.12 -B dialogue.py` session without documents, commitments
+or readings. A alone adopts [`431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+
+```text
+A uses 431
+B ? theotokos(mary)
+B + theotokos(mary)
+B ? theotokos(mary)
+```
+
+| Order of the grants | B after one grant | B after both | A after both |
+| --- | --- | --- | --- |
+| Book first | OPEN | SUPPORTED | SUPPORTED |
+| Commitment first (lines 1 and 3 exchanged) | SUPPORTED | SUPPORTED | SUPPORTED |
+
+After the book alone, B has no premises. Neither sign follows for B
+in this fragment. A can already infer the title by `birth` and `title`.
+Treating A’s book as shared (`use 431`) would give B that argument too
+and erase the difference. The two intermediate certificates are
+`ExtensionExchange.afterBook` and `afterCommit`. The witness
+`reversedSupport` carries `initialSupport` from Δ₂ to the other endpoint
+at each voice. An `answer` between the moves needs its own certificate.
+
+Why do the final answers agree? For **any** starting world Γ and two
+fixed speaker–grant pairs (s, g) and (t, h), the endpoints are
+
+```agda
+first  = Extend (Extend Γ s g) t h
+second = Extend (Extend Γ t h) s g
+```
+
+At each voice u, [ExtensionExchange.For.forward](../../agda/Conversation.agda)
+and [ExtensionExchange.For.backward](../../agda/Conversation.agda) give
+grant inclusions in both directions. A starting grant stays under two
+`old` constructors. The two new positions, `old (new e)` and `new e`,
+exchange places with the same evidence e identifying the speaker.
+The speakers may coincide, the grants may coincide, and either grant
+may already be present. Both books and local grants qualify.
+
+For a fixed signed question p and verdict v,
+[ExtensionExchange.For.statusForward](../../agda/Conversation.agda) takes
+`Status (first u) p v` to `Status (second u) p v`.
+[ExtensionExchange.For.statusBackward](../../agda/Conversation.agda)
+returns a certificate in the other direction. Each derivation travels
+with the inclusion. To rule out a derivation at the destination, the
+proof sends any proposed derivation **back** to the original impossibility
+proof. A signed denial travels as a derivation. The same argument works
+in the pool (`pooledForward`, `pooledBackward`) because each leaf keeps
+its supplier. This requires a starting certificate and asserts no
+equality of proof terms or transcript histories.
+
+Even B alone can produce different intermediate answers. With only
+`B + theotokos(mary)` and `B - theotokos(mary)`, the first answer is
+SUPPORTED or OPPOSED and the last is BOTH. There is a further limit in
+Python. Two successive `B uses` commands **replace** B’s list. With
+`431` followed by [`Nestorius`, reply on the Marian title](../../sources/04-ephesus/case.json#L25-L35),
+the last answer is OPEN. Reversing them gives SUPPORTED. The reply
+supplies `christotokos(mary)` and leaves the required birth unproved.
+These trials use the local mappings. The [linked letters](https://www.papalencyclicals.net/councils/ecum03.htm)
+were not consulted.
+
+The [Python check](../../tests/test_theorem_commutation.py) compares
+endpoint grants and signed closures for A, B and the pool across all
+36 ordered pairs drawn from either voice adopting `431`, affirming the
+title or denying it. It also checks the intermediate answers and the
+replacement example. It runs with
+`python3.12 -B -m unittest tests.test_theorem_commutation`.
+
 ## Does the speaker endorse the quotation?
 
 Who says that the Son once lacked existence? The [catalog](../../sources/catalog.json#L65-L77)

@@ -200,3 +200,69 @@ localConflict = retainedTitle B , given (new refl)
 
 pooledConflict : Status (Pool Δ₃) title both
 pooledConflict = sharedToPool retainedTitle , given (via B (new refl))
+
+module ExtensionExchange where
+  private
+    exchange : ∀ {Γ s g t h u} →
+      Inclusion (Extend (Extend Γ s g) t h u) (Extend (Extend Γ t h) s g u)
+    exchange (old (old p)) = old (old p)
+    exchange (old (new e)) = new e
+    exchange (new e)       = old (new e)
+
+    -- An impossibility proof consumes a derivation from the target.
+    carry : ∀ {C D} → Inclusion C D → Inclusion D C →
+            (p : Signed) (v : Verdict) → Status C p v → Status D p v
+    carry f b p supported (yes , no) = transport f yes , λ q → no (transport b q)
+    carry f b p opposed (no , yes) = (λ q → no (transport b q)) , transport f yes
+    carry f b p unsettled (no , none) =
+      (λ q → no (transport b q)) , (λ q → none (transport b q))
+    carry f b p both (yes , also) = transport f yes , transport f also
+
+  module For (Γ : World) (s : Voice) (g : Grant) (t : Voice) (h : Grant) where
+    first second : World
+    first  = Extend (Extend Γ s g) t h
+    second = Extend (Extend Γ t h) s g
+
+    forward : (u : Voice) → Inclusion (first u) (second u)
+    forward u = exchange
+
+    backward : (u : Voice) → Inclusion (second u) (first u)
+    backward u = exchange
+
+    statusForward : (u : Voice) (p : Signed) (v : Verdict) →
+                    Status (first u) p v → Status (second u) p v
+    statusForward u = carry (forward u) (backward u)
+
+    statusBackward : (u : Voice) (p : Signed) (v : Verdict) →
+                     Status (second u) p v → Status (first u) p v
+    statusBackward u = carry (backward u) (forward u)
+
+    poolForward : Inclusion (Pool first) (Pool second)
+    poolForward (via u k) = via u (forward u k)
+
+    poolBackward : Inclusion (Pool second) (Pool first)
+    poolBackward (via u k) = via u (backward u k)
+
+    pooledForward : (p : Signed) (v : Verdict) →
+                    Status (Pool first) p v → Status (Pool second) p v
+    pooledForward = carry poolForward poolBackward
+
+    pooledBackward : (p : Signed) (v : Verdict) →
+                     Status (Pool second) p v → Status (Pool first) p v
+    pooledBackward = carry poolBackward poolForward
+
+  -- The two orders of agreement have different answers halfway through.
+  module Agreement = For Empty A (book d-431) B (local title)
+
+  afterBook : Status (Δ₁ B) title unsettled
+  afterBook = (λ p → neither B (transport intoΓ₃ p)) , λ { (given (old ())) }
+    where
+    intoΓ₃ : Inclusion (Δ₁ B) (Γ₃ B)
+    intoΓ₃ (old ())
+    intoΓ₃ (new ())
+
+  afterCommit : Status (Extend Empty B (local title) B) title supported
+  afterCommit = given (new refl) , λ { (given (old ())) }
+
+  reversedSupport : (u : Voice) → Status (Agreement.second u) title supported
+  reversedSupport u = Agreement.statusForward u title supported (initialSupport u)
