@@ -64,6 +64,8 @@ who agrees with A that union excludes fusion could insist that “one”
 counts distinguishable natures. That reading still conflicts with two.
 A alone can affirm both “one nature” and “two natures” here because
 the weak union rule leaves the number unspecified.
+What if a writer explicitly counts **one nature**? [Athanasius’s example](#what-does-athanasius-count)
+turns on whose nature he counts.
 
 The distinction also matters for anathema 7. Two natures are supported,
 but two subjects are opposed. The count rule excludes two subjects
@@ -167,6 +169,81 @@ T ? count(natures,one)      # OPPOSED
 At first neither sign of `united` or `fusion` follows from these grants
 and rules. The denial supplies the missing premise for `united` and
 directly opposes `fusion`. The count of two rules out one throughout.
+
+## What does Athanasius count?
+
+In *Against the Arians* III,
+[`arians-3` §3](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L211-L214),
+the Son speaks in a quotation marked John 10:30 in the margin.
+“ἐγὼ καὶ ὁ Πατὴρ ἕν ἐσμεν” (“I and the Father are one”) leaves the
+plural verb in place. Athanasius reads this saying alongside the language
+of each being in the other (John 14:10). He takes the pair to show
+identity of divinity and “ἑνότητα τῆς οὐσίας” (“unity of essence”).
+
+If the same things can be said of Father and Son, could one individual
+simply bear two names? In
+[`arians-3` §4](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L218-L243)
+Athanasius rejects that inference. He makes a telling exception among
+the predicates the Son shares with the Father. The Son cannot be called
+Father. Athanasius’s own explanation pairs
+“δύο μέν εἰσιν” (“they are two”) with “Μία δὲ ἡ φύσις” (“yet the nature
+is one”). The Father begets and the Son is begotten. The distinction
+persists even as Athanasius denies that the Son is another God.
+Sun and radiance are two in his analogy, yet the light shining in the
+radiance is one.
+
+C’s `number` reading has the strongest verbal claim here. The numeral
+really does qualify *nature*. But C counts the distinguishable natures
+of the incarnate Christ. Substituting that count for the divine nature
+shared by Father and Son changes the question. A’s `union` preserves
+distinction too, though A needs premises about the union of divinity
+and humanity. B’s `fusion` would require their mixture. Neither follows
+from the relation of begetter to begotten. These three readings belong
+to the modern dialogue about `553`. The analogy establishes no historical
+influence on the council.
+
+### Which extra premise would exclude two?
+
+In a fresh [dialogue](../dialogues/README.md), trial reader R uses
+`sameessence(word,father)` as a tentative rendering of the relation in §3.
+It retains both names and leaves the manner of generation unspecified.
+The [reader key](../../sources/_texts/first1k/README.md) supplies no
+document or grant. R starts without documents, commitments or readings.
+
+```dialogue
+R + sameessence(word,father)
+R ? united                   # OPEN
+R ? fusion                   # OPEN
+R read nature number
+R ? one nature               # OPEN
+R ? count(natures,two)       # OPEN
+push
+R + count(natures,one)
+R ? count(natures,two)       # OPPOSED
+pop
+R ? count(natures,two)       # OPEN
+```
+
+Neither sign of any of the three readings follows from the relation
+alone in this fragment. Only the hypothetical transfer of “one” to
+Christ’s natures triggers the count rule against two. Discharging that
+premise restores `OPEN`. Under `553` the rule runs in the other direction
+because the editors grant two.
+
+### Edition and wording
+
+The XML attributes *Oratio III contra Arianos* to Athanasius. William
+Bright’s printed edition dates to 1884 and the digital publication to
+2018. Both dates concern editions. The short Greek excerpts above retain
+the wording and accents unchanged, with surrounding punctuation omitted.
+The English renderings are tentative local glosses.
+Open Greek and Latin, [First1KGreek upstream XML](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg132/tlg2035.tlg132.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+```sh
+python3.12 -B -m casaubon.patristics arians-3 3
+python3.12 -B -m casaubon.patristics arians-3 4
+```
 
 <a id="check-the-proof-boundary"></a>
 
