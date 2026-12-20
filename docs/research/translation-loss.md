@@ -173,6 +173,31 @@ Thus even the best code loses **two of six**. These four sessions
 compare rows drawn from two different trials. They leave the totals
 for comparisons within each common-denial trial unchanged.
 
+### Does capacity alone give the fourth verdict?
+
+The [catalog gloss of Letter 101](../../sources/catalog.json#L175-L190)
+describes a capacity to suffer in the flesh. What happens if we stop
+short of attributing an actual human passion to the Word?
+
+This hypothetical weakening of the editorial mapping changes only
+Gregory's row. The test copies the [registered grants](../../sources/12-gregory/case.json)
+into a fresh local context, withholding only `suffered(word,human)`.
+It retains `mind(word)`, `requires(intellect)`, `theotokos(mary)` and
+`!suffered(word,divine)`. It adds no reading or predicate for capacity.
+Loading `Gregory101` itself would restore the event grant.
+
+| Gregory's premises | Baseline | After `A - suffered(word,human)` | Distinct final verdicts across four sessions |
+| --- | --- | --- | ---: |
+| Registered grants | SUPPORTED | BOTH | 4 |
+| Human event withheld | OPEN | OPPOSED | 3 |
+
+Neither `cross` nor `passion` recovers the event from the retained
+grants. The fragment therefore leaves the human question OPEN until
+A supplies the hypothetical denial. Gregory's answer then coincides
+with Nestorius's. The fourth verdict depends on the event attribution
+in this comparison. Whether the letter warrants it remains a textual
+question.
+
 ## Reproduction and scope
 
 ```sh

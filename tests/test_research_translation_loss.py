@@ -128,6 +128,39 @@ class TranslationLossTests(unittest.TestCase):
                          [2, 2, 2, 3, 3, 3, 3])
         self.assertIn("\n".join(rows), self.paper)
 
+    def test_gregory_without_the_human_event_grant(self):
+        human = "suffered(word,human)"
+        retained = dict(dialogue.DOCS["Gregory101"].claims)
+        del retained[human]
+        self.assertEqual(set(retained), {
+            "mind(word)", "requires(intellect)", "!suffered(word,divine)", "theotokos(mary)",
+        })
+        # Loading the registered document would restore the withheld grant.
+        trial = dialogue.Session(voices={"A": dialogue.Speaker(claims=retained.copy())})
+        trial.turn(f"A ? {human}")
+        trial.turn(f"A - {human}")
+        trial.turn(f"A ? {human}")
+        self.assertEqual(trial.voices["A"].lexicon, {})
+        before, after = trial.samples[0], trial.samples[-1]
+        for sample, grants, expected in (
+            (before, set(retained), "open"),
+            (after, set(retained) | {"!" + human}, "opposed"),
+        ):
+            books, local, query, verdict, _ = sample
+            self.assertEqual((books, set(local), query, verdict), ((), grants, human, expected))
+            self.assertEqual(backwards(grants, [human])[human], SYMBOL[verdict])
+
+        finals = [
+            dialogue.run([f"use {key}", f"A - {target}", f"A ? {human}"],
+                         quiet=True).samples[-1][3]
+            for key, target in (("Leo28", "fusion"), ("681", "fusion"), ("Nestorius", human))
+        ]
+        finals.append(after[3])
+        self.assertEqual(finals, ["supported", "open", "opposed", "opposed"])
+        self.assertEqual(len(set(finals)), 3)
+        self.assertIn(f"| Human event withheld | {before[3].upper()} | {after[3].upper()} | "
+                      f"{len(set(finals))} |", self.paper)
+
     def test_leo_and_controls(self):
         transcript = """use Leo28
 A ? suffered(word,human)
