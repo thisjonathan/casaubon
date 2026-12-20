@@ -144,6 +144,90 @@ admit a one-error collision on the very same two keys as the wills.
 This sensitivity concerns an editorial choice made before any copying
 error. It supplies no estimate of how often readers make mistakes.
 
+## Which withdrawals reduce the correction radius?
+
+How much depends on *non confundendo* in particular? `Vincent14` without
+`!changed` gives exactly the original answers for all 16 readings. The
+denial of change matters to a question about change, but none of these
+readings needs it. The denial of fusion itself answers one of them.
+
+Across the collection, **seven** of 114 single withdrawals reduce the
+guarantee. Each hypothetical trial starts afresh, withholds one signed
+grant from one key and recomputes that fragment alone. All 22 keys,
+the other grants, the readings and the rules stay fixed. The comparison
+uses separate closures throughout. No passage has been emended. The
+evidence here is the local mapping in each case, with external editions
+unconsulted.
+
+### When do fusion and number become confusable?
+
+“One nature” and “one incarnate nature” share all three readings. For
+each phrase the original distances are 4, 4, 3 in the order union–fusion,
+union–number, fusion–number. In each trial below the minimum falls from
+3 to 2 and the radius from 1 to 0.
+
+* `Vincent14` without `!fusion` gives 3, 4, 2.
+* `681` without `count(natures,two)` gives 4, 3, 2.
+* `2014` without `!fusion` gives 3, 3, 2.
+
+The [Exposition following the five synods and Cairo §§4–5](../../sources/07-wills/case.json)
+distinguish the pair in opposite ways. At `681` two excludes one and
+fusion is OPEN. At `2014` fusion is OPPOSED and the count is OPEN.
+Cairo also supplies the other two premises of [the rule for `united`](../../casaubon/corpus.py#L74-L75),
+`union` and `!divided`. Losing `!fusion` there costs the union reading
+its support as well.
+
+After the Vincent withdrawal, suppose `681` and `2014` both read OPPOSED
+and the twenty common answers are copied faithfully. Fusion requires
+one correction at `681`, number one at `2014`. Neither can be preferred
+on distance alone.
+
+Why can a withdrawal also *increase* separation? In the
+[final confession at `451`](../../sources/05-chalcedon/README.md),
+fusion and number are both OPPOSED. Without `count(natures,two)`,
+number becomes OPEN while fusion remains OPPOSED. A new difference
+appears. For both phrases the minimum rises from 3 to 4 but the radius
+stays at 1. Two errors can still split four differences evenly.
+
+### Why does Leo’s crucifixion grant matter more than Cyril’s?
+
+For “God suffered” the only pair is flesh–divinity. Both readings keep
+the Word as subject. In each of these trials the minimum falls from
+7 to 6 and the radius from 3 to 2.
+
+* `Nestorius` without `!suffered(word,divine)` gives 6.
+* `Leo28` without `crucified(word,human)` gives 6.
+* `451` without `!suffered(word,divine)` gives 6.
+* `553` without `crucified(word,human)` gives 6.
+
+The [reply on impassibility](../../sources/04-ephesus/case.json#L25-L35)
+and the [Definition’s exclusions](../../sources/05-chalcedon/case.json#L4-L10)
+each oppose the divine reading directly. Withholding that denial leaves
+both readings OPEN in the selected fragment. A signed denial supplies
+evidence against a claim. A proof that the claim cannot be derived
+from the retained grants answers a different question.
+
+At [`553`, Anathema 10](../../sources/06-one-nature/case.json#L31-L34)
+and [`Leo28`, Letter 28 to Flavian, V, opening paragraph](../../sources/04-ephesus/README.md#god-suffered),
+the lost distinction comes from support for the flesh reading. The
+[rule `cross`](../../casaubon/corpus.py#L72-L73) derives
+`suffered(word,human)` from `crucified(word,human)`. Reading Leo’s
+“is said” as a report alone would withhold his sole grant. Counting
+suffering as a separate assertion would preserve support even then.
+That second route is available in the [mapping of `Cyril12`, Anathema 12](../../sources/04-ephesus/case.json#L51-L60).
+The confession supplies both events. Without crucifixion the direct
+suffering grant remains. Without the direct suffering grant, `cross`
+recovers the same answer.
+
+After the Leo withdrawal, a copy with OPPOSED at `431` and `Nestorius`,
+SUPPORTED at `553` and `Gregory101`, and OPEN everywhere else lies three
+errors from either reading. It differs from flesh at `431`, `Nestorius`
+and `Cyril12`, and from divinity at `451`, `553` and `Gregory101`.
+
+The three nature withdrawals each affect two phrases. The four
+suffering withdrawals each affect one. That makes ten losses of
+correction capacity across the seven trials.
+
 ## Offline reproduction
 
 ```sh

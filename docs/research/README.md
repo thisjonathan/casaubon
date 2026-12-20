@@ -15,6 +15,11 @@ about crucifixion that changes the minimum selection from two to three.
 It also asks which conclusions about Augustine survive two readings
 of *unum principium*.
 
+[Which withdrawals reduce the correction radius?](error-correction.md#which-withdrawals-reduce-the-correction-radius)
+Seven of 114 single withdrawals do so. Three affect both nature phrases
+and four affect “God suffered”. Leo and Cyril both support suffering in
+the flesh, but only Cyril retains that answer without crucifixion.
+
 What counts as one copying error? When a reader
 [records both will questions](error-correction.md#does-recording-both-will-questions-help)
 in one fixed sense, the 44 answers have distance 4 and correction radius 1.
