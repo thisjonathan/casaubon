@@ -478,3 +478,40 @@ of direct claims. Inserting `A + suffered(word,human)` before
 `B uses Leo28` restores the five mapped claims locally. Only A’s human
 answer changes among the four questions, and the shared conclusion
 returns. That single attribution accounts for strictness in this pair.
+
+### Does impassibility supply a denial of the event?
+
+The [catalog entry for Gregory101](../../sources/catalog.json) treats
+both adjectives as descriptions of capacity. A reader might take
+*ἀπαθῆ θεότητι* as sufficient grounds to deny that the Word suffered
+in divinity, as the four-grant trial does. What if the reader withholds
+both judgments about the event?
+
+In this hypothetical reading, `VerdictMeet.Passion.WithoutPassion`,
+the only further deletion is `A - suffered(word,divine)`. A fresh
+session starts without grants or readings. A keeps the human mind,
+the maxim about healing and the Marian title.
+
+```text
+use none
+A + mind(word)
+A + requires(intellect)
+A + theotokos(mary)
+B uses Leo28
+A ? suffered(word,human)
+A ? suffered(word,divine)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+Only A’s divine answer changes, from **OPPOSED** to **OPEN**.
+Any proof from these three grants would also work in the four-grant
+context. Thus `without-human` rules out both signs as before, and
+`without-divine` rules out the affirmation. The latter proof checks
+the denial separately. A has neither a local denial nor a book that
+supplies one. Both questions are open within this fragment.
+
+Leo’s crucifixion premise still gives B and the pool **SUPPORTED**
+through `cross`. The two readers share no signed conclusion in either
+trial. The calculus has no predicate for capacity, so these trials
+leave the force of Gregory’s adjective to the reader.

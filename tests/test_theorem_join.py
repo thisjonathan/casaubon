@@ -181,3 +181,38 @@ class VerdictMeetTests(unittest.TestCase):
             self.assertEqual([row[3] for row in session.samples[-4:]],
                              [expected, "opposed", "supported", "supported"])
             self.assertEqual(status(compare(a, b)["common"], human), expected)
+
+    def test_gregory_without_either_passion_grant(self):
+        source = (ROOT / "agda/KnowledgeOrder.agda").read_text(encoding="utf-8")
+        passion = source.partition("module Passion where")[2]
+        _, declaration, body = passion.partition("data WithoutPassion : Grant → Set where")
+        self.assertTrue(declaration, "missing Passion.WithoutPassion")
+        grants = body.split("\n\n", 1)[0].strip().splitlines()
+        self.assertCountEqual([line.split(" : ")[-1] for line in grants], [
+            "WithoutPassion (local (affirm (p-mind t-word)))",
+            "WithoutPassion (local (affirm (p-requires t-intellect)))",
+            "WithoutPassion (local (affirm (p-theotokos t-mary)))",
+        ])
+        self.assertIn("without-human : Status WithoutPassion question unsettled", body)
+        self.assertIn("without-divine : Status WithoutPassion "
+                      "(affirm (p-suffered t-word t-divine)) unsettled", body)
+
+        article = (ROOT / "docs/laws/KnowledgeOrder.md").read_text(encoding="utf-8")
+
+        def trial(context):
+            _, marker, section = article.partition(f"`VerdictMeet.Passion.{context}`")
+            self.assertTrue(marker)
+            text, end, _ = section.partition("```text\n")[2].partition("```")
+            self.assertTrue(end)
+            return text.splitlines()
+
+        original = trial("Capacity")
+        reduced = trial("WithoutPassion")
+        denial = "A - suffered(word,divine)"
+        self.assertEqual(original.count(denial), 1)
+        self.assertEqual(reduced, [line for line in original if line != denial])
+        for lines, divine in ((original, "opposed"), (reduced, "open")):
+            session = run(lines, quiet=True)
+            self.assertEqual([row[3] for row in session.samples[-4:]],
+                             ["open", divine, "supported", "supported"])
+            self.assertEqual(compare(session.voices["A"], session.voices["B"])["common"], [])

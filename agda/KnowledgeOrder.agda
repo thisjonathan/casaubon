@@ -732,3 +732,28 @@ module VerdictMeet where
 
     capacity-meet : meet unsettled supported ≡ unsettled
     capacity-meet = refl
+
+    -- Withhold clause 4 as well. Only Gregory101 clauses 1, 2 and 5 remain.
+    data WithoutPassion : Grant → Set where
+      keep-mind : WithoutPassion (local (affirm (p-mind t-word)))
+      keep-maxim : WithoutPassion (local (affirm (p-requires t-intellect)))
+      keep-title : WithoutPassion (local (affirm (p-theotokos t-mary)))
+
+    into-capacity : Inclusion WithoutPassion Capacity
+    into-capacity keep-mind = mind
+    into-capacity keep-maxim = maxim
+    into-capacity keep-title = title
+
+    without-human : Status WithoutPassion question unsettled
+    without-human = (λ p → fst capacity-human (transport into-capacity p)) ,
+                    (λ n → snd capacity-human (transport into-capacity n))
+
+    without-divine : Status WithoutPassion (affirm (p-suffered t-word t-divine)) unsettled
+    without-divine = (λ p → fst capacity-divine (transport into-capacity p)) , absent
+      where
+      absent : Derive WithoutPassion (deny (p-suffered t-word t-divine)) → ⊥
+      absent (given ())
+      absent (from-431-8 ())
+      absent (from-Nestorius-2 ())
+      absent (from-451-1 ())
+      absent (from-Gregory101-4 ())
