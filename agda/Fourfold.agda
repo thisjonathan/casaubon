@@ -159,3 +159,68 @@ obstruction f h e g = blocked (h e) (h g)
     blocked : ∀ {i j k} → Fork i j → Fork j k → ⊥
     blocked ab ()
     blocked ac ()
+
+-- Only the far endpoint needs new membership evidence.
+module BoundaryGrowth {X : Set} (E : Rel X) where
+  Includes : (X → Set) → (X → Set) → Set
+  Includes C B = ∀ {u} → B u → C u
+
+  incoming : ∀ {B C x} → Includes C B → Incoming E B x → Incoming E C x
+  incoming grow (at u (p , e)) = at u (grow p , e)
+
+  outgoing : ∀ {B C x} → Includes C B → Outgoing E B x → Outgoing E C x
+  outgoing grow (at v (q , f)) = at v (grow q , f)
+
+  Middle : (X → Set) → X → Set
+  Middle B x = Incoming E B x × Outgoing E B x
+
+  -- Absence at every extension of B is equivalent to a local obstruction.
+  AbsentAbove : (X → Set) → X → Set₁
+  AbsentAbove B x = (C : X → Set) → Includes C B → Middle C x → ⊥
+
+  NoWalkThrough : X → Set
+  NoWalkThrough x = ∀ {u v} → E u x → E x v → ⊥
+
+  stable : ∀ {B x} → NoWalkThrough x → AbsentAbove B x
+  stable block C grow (at u (_ , e) , at v (_ , f)) = block e f
+
+  forcesNoWalk : ∀ {B x} → AbsentAbove B x → NoWalkThrough x
+  forcesNoWalk absent {u} {v} e f =
+    absent (λ _ → ⊤) (λ _ → tt) (at u (tt , e) , at v (tt , f))
+
+module ChainGrowth where
+  open BoundaryGrowth Chain
+
+  Small Full : Three → Set
+  Small u = u ≡ b
+  Full _ = ⊤
+
+  expand : Includes Full Small
+  expand _ = tt
+
+  noSmallIn : Incoming Chain Small b → ⊥
+  noSmallIn (at _ (() , step₁))
+
+  noSmallOut : Outgoing Chain Small b → ⊥
+  noSmallOut (at _ (() , step₂))
+
+  noSmallMiddle : ∀ x → Middle Small x → ⊥
+  noSmallMiddle a (at _ (_ , ()) , _)
+  noSmallMiddle b (i , _) = noSmallIn i
+  noSmallMiddle c (_ , at _ (_ , ()))
+
+  fullMiddle : Middle Full b
+  fullMiddle = at a (tt , step₁) , at c (tt , step₂)
+
+  notStable : AbsentAbove Small b → ⊥
+  notStable absent = absent Full expand fullMiddle
+
+  -- A separate change keeps Full fixed and adds the second arrow.
+  data Single : Rel Three where
+    only : Single a b
+
+  addStep : ∀ {u v} → Single u v → Chain u v
+  addStep only = step₁
+
+  noSingleMiddle : ∀ x → BoundaryGrowth.Middle Single Full x → ⊥
+  noSingleMiddle _ (at _ (_ , only) , at _ (_ , ()))

@@ -4,6 +4,57 @@ In the [fourfold comparison](../patterns/README.md#does-the-fourth-witness-yield
 an outgoing bit asks for an arrow **to** the boundary. An incoming bit asks
 for an arrow **from** it. The query point itself can lie outside the boundary.
 
+## Can a larger boundary reveal a middle?
+
+Who receives and also produces? In the hypothetical chain a → b → c,
+the answer depends on which endpoints count. With only b in the boundary,
+neither neighbour counts. With all three vertices admitted, b receives
+from a and produces c. Both arrows were present throughout.
+
+| Boundary | Incoming witnesses at b | Outgoing witnesses at b |
+| --- | --- | --- |
+| {b} | none | none |
+| {a,b} | a | none |
+| {a,b,c} | a | c |
+| {a,c} | a | c |
+
+The last row shows why the question concerns the two neighbours. A middle
+need not belong to the boundary itself. In [Fourfold.agda](../../agda/Fourfold.agda),
+`ChainGrowth.noSmallMiddle` excludes a middle **anywhere** for {b}.
+`ChainGrowth.fullMiddle` supplies both witnesses at b for the full boundary.
+`ChainGrowth.notStable` uses the inclusion of the first boundary in the
+full one to refute persistence of absence at b.
+
+For any type X in `Set`, fix a binary relation E on X and a query x.
+An inclusion B ⊆ C supplies a function from B(u) to C(u) at every u.
+`BoundaryGrowth.incoming` carries a witness u → x across that inclusion.
+`BoundaryGrowth.outgoing` does the same for x → v. Each keeps the endpoint
+and arrow and applies the function only to the membership proof. Hence a
+middle persists upwards, and its absence passes downwards by composition.
+
+**When does absence persist upwards?** For a given B, every C containing B
+lacks a middle at x exactly when no two-step walk u → x → v exists in E.
+`BoundaryGrowth.stable` forgets the boundary memberships and applies the
+obstruction to the two arrows. Conversely, `BoundaryGrowth.forcesNoWalk`
+tests the full boundary, which contains B and admits both endpoints of
+any proposed walk. The endpoints may coincide. No finiteness or decision
+procedure is required. Absence here means a function to the empty type.
+
+This explains the stronger conclusion for the named four-vertex example
+in the [comparison](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold).
+Its `noMiddle` excludes the walk itself, so every boundary fails to supply
+the role. Enlarging **E** changes that premise. At the full boundary,
+`ChainGrowth.noSingleMiddle` rules out a middle for the sole arrow a → b.
+`addStep` embeds that relation in the chain on the same vertices. Adding
+b → c supplies the missing arrow at b even though c already counted.
+These are tests of immediate arrows under a chosen interpretation.
+They assert neither a signed denial nor uniqueness of a map.
+
+The [independent Python check](../../tests/test_theorem_boundary_growth.py)
+compares endpoint sets at all three vertices for all 27 inclusions among
+the eight boundaries, separately for each relation. Each vertex can be
+outside both sets, in the larger alone, or in both.
+
 ## A converse for either bit
 
 Fix types X and Y in Agda's `Set` and a predicate D on X × Y.
@@ -72,7 +123,7 @@ quantifies over relations even when the fixed chain has real witnesses.
 Run from the repository root.
 
 ```sh
-python3.12 -B -m unittest tests.test_law_fourfold
+python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_growth
 (cd agda && agda --no-libraries All.agda)
 ```
 
