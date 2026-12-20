@@ -115,7 +115,7 @@ def main(argv=None):
     if bounds and args.concordance is None:
         parser.error("--limit and --width require --concordance.")
     needle = fold(args.search.strip()) if args.search is not None else None
-    if needle == "" or (needle and not args.edition):
+    if needle is not None and (not args.edition or not needle.strip()):
         parser.error("Search requires an edition and a nonempty term.")
     try:
         if args.concordance is not None:

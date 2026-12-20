@@ -130,11 +130,32 @@ class ConcordanceTests(unittest.TestCase):
                 self.assertEqual(error.exception.code, 2)
             editions.assert_not_called()
 
+    def test_single_edition_rejects_folded_whitespace_before_reading(self):
+        for key in ("oration-31", "decrees-lat"):
+            out = io.StringIO()
+            with (
+                self.subTest(edition=key),
+                patch.object(patristics, "read_edition", wraps=patristics.read_edition) as read,
+                redirect_stdout(out),
+                redirect_stderr(io.StringIO()),
+            ):
+                with self.assertRaises(SystemExit) as error:
+                    patristics.main([key, "--search", "\u0301 \u0301"])
+                self.assertEqual(error.exception.code, 2)
+                read.assert_not_called()
+                self.assertEqual(out.getvalue(), "")
+
     def test_accented_phrase_preserves_internal_space(self):
         phrase = "πατρὸς ἐκπορεύεται"
-        result = patristics.concordance(unicodedata.normalize("NFD", phrase), width=len(phrase))
+        term = unicodedata.normalize("NFD", phrase)
+        result = patristics.concordance(term, width=len(phrase))
         self.assertEqual([(h["edition"], h["reference"], h["start"], h["end"], h["form"])
                           for h in result["hits"]], [("oration-31", "8", 539, 557, phrase)])
+        out = io.StringIO()
+        with redirect_stdout(out):
+            patristics.main(["oration-31", "--search", term])
+        self.assertEqual(re.findall(r"^\[(.*?)\]", out.getvalue(), re.MULTILINE), ["8"])
+        self.assertIn(phrase, out.getvalue())
 
     def test_invalid_modes_and_bounds(self):
         for options in ({"limit": 0}, {"limit": 1001}, {"width": 0}, {"width": 241},
