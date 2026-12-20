@@ -56,6 +56,62 @@ attempt here fails twice. Neither `sameperson(icon,word)` nor
 with `human` correctly placed as a `Nature` in the latter. The model
 can trace honour to the sufferer without making the icon a sufferer.
 
+## If the Son is the Father’s image, does the honour go further?
+
+Who comes to sit for the portrait? In [*On the Incarnation* §14.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L269-L271)
+dirt has obscured a likeness painted on wood. The person depicted must
+come again so that the image can be renewed on the same material.
+In [§14.2](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L272-L273)
+Athanasius of Alexandria gives the corresponding role to the Son.
+
+> Υἱός, εἰκὼν ὦν τοῦ Πατρός, παρεγένετο
+
+My tentative local gloss is “the Son, being the image of the Father,
+came.” The clause belongs to Athanasius’s argument, before the two
+sayings he attributes to Christ and the XML marks as quotations.
+The striking turn is that the one called **image** takes the sitter’s
+part. He comes to renew the human being made after him. The portrait
+analogy explains why his presence matters.
+
+A reader might follow both relations in succession. If honour passes
+from a painting to the one it images, why stop at the Son when he in
+turn images the Father? As a **hypothetical** test, I take the Son as
+`word` and try to express both links with the same predicate. This
+fresh session uses only the four grants of `787`, with no private
+readings or commitments.
+
+```sh
+python3.12 -B -m casaubon.patristics incarnation 14.2
+python3.12 -B dialogue.py <<'IMAGE'
+use 787
+A ? represents(icon,word)
+A ? represents(word,father)
+A ? represents(icon,father)
+A ? honourreaches(icon,word)
+A ? honourreaches(icon,father)
+IMAGE
+```
+
+The first link is **SUPPORTED**. The second is **ILL-TYPED** because
+`represents(Image,Person)` requires an image where `word` is a person.
+Keeping the Father in second place and restoring `icon` in first place
+gives a valid question, **OPEN** in this fragment. It now asks whom
+the painting depicts. Honour reaching the Word is **SUPPORTED** and
+honour reaching the Father remains **OPEN**. Extending the analogy
+would require a further argument that honour follows the relation by
+which the Son images the Father. The type error settles nothing about
+the truth of Athanasius’s description or its influence on the council.
+
+The [reader guide](../../sources/_texts/first1k/README.md) lists
+`incarnation` as a reader key. It adds no document or grant.
+The [XML header](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L6-L51)
+attributes *De Incarnatione Verbi* to Athanasius. It dates Archibald
+Robertson’s second edition to 1893 and the digital publication to
+2021-07-01. Neither date is a date of composition. The excerpt retains
+`ὦν` and all other characters unchanged from Open Greek and Latin’s
+[First1KGreek XML](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg002/tlg2035.tlg002.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 <a id="replay-and-test-a-broader-reading"></a>
 
 ## Would the honour reach any prototype?
