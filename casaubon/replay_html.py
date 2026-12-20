@@ -98,8 +98,7 @@ def _response(step, *, printing=False):
         if not answer.proofs:
             parts.append("<p>Neither sign follows in this fragment.</p>")
         if committing and not index:
-            label = "Hypothetical local commitment" if printing else "Committed locally"
-            parts.append(f"<p>{label} · <code>{escape(claim)}</code></p>")
+            parts.append(f"<p>Hypothetical local commitment · <code>{escape(claim)}</code></p>")
     return "".join(parts)
 
 
@@ -174,6 +173,10 @@ def _changes(old_shared, shared, old, new):
     return '<div class="changes"><b>Changes on this line</b>' + rows + "</div>"
 
 
+def _claims_label(voice):
+    return "Local claims (hypothetical)" if voice.claims else "Local claims"
+
+
 def _state(step, previous):
     # A standalone article may have no predecessor to compare with.
     compare = previous is not None or step.line == 1
@@ -195,7 +198,7 @@ def _state(step, previous):
         rows.append(f'<section><h3>Speaker <span class="speaker-id">{escape(name)}</span></h3>'
                     f'{changes}<b>Supplementary documents</b> {_books(speaker.books)}'
                     f'<p><b>Readings</b> {escape(readings) or "none"}</p>'
-                    f'<b>Local claims</b> {local}</section>')
+                    f'<b>{_claims_label(speaker)}</b> {local}</section>')
     for name, speaker in old_voices.items():
         if name not in step.voices:
             rows.append(f'<div class="departed"><h3>Speaker {escape(name)} left scope</h3>'
@@ -386,10 +389,9 @@ def _context(step):
         books = ", ".join(voice.books) or "none"
         readings = ", ".join(f"{k} = {v}" for k, v in voice.lexicon.items()) or "none"
         claims = ", ".join(f"{p} ({who})" for p, who in voice.claims.items()) or "none"
-        label = "Local claims (hypothetical)" if voice.claims else "Local claims"
         rows.append(f"<h3>Speaker {escape(name)}</h3>"
                     f"<p>Supplementary documents · {escape(books)}<br/>"
-                    f"Readings · {escape(readings)}<br/>{label} · {escape(claims)}</p>")
+                    f"Readings · {escape(readings)}<br/>{_claims_label(voice)} · {escape(claims)}</p>")
     return "".join(rows)
 
 
