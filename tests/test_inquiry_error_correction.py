@@ -1,6 +1,6 @@
 """Check the full answer vectors and the error bounds in error-correction.md."""
 from functools import cache
-from itertools import combinations
+from itertools import combinations, product
 import unittest
 
 from casaubon import dialogue
@@ -40,16 +40,16 @@ def vectors(phrase):
 
 
 def differences(a, b):
-    return [i for i in range(len(KEYS)) if a[i] != b[i]]
+    return [i for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y]
 
 
 def replace(word, i, value):
     return word[:i] + (value,) + word[i + 1:]
 
 
-def substitutions(word):
+def substitutions(word, alphabet=VERDICTS):
     return {replace(word, i, value) for i, old in enumerate(word)
-            for value in VERDICTS if old != value}
+            for value in alphabet if old != value}
 
 
 class ErrorCorrectionTests(unittest.TestCase):
@@ -96,6 +96,54 @@ class ErrorCorrectionTests(unittest.TestCase):
             "one will": {("open", "opposed"), ("opposed", "supported")},
             "two wills": {("open", "supported"), ("supported", "opposed")},
         })
+
+    def test_joint_will_records(self):
+        self.assertEqual(len(KEYS), 22)
+        for phrase in ("one will", "two wills"):
+            table = reading_table(phrase, KEYS)
+            self.assertEqual(table["key"], "will")
+            self.assertEqual(table["documents"], list(KEYS))
+            self.assertEqual([row["sense"] for row in table["rows"]], ["natural", "personal"])
+
+        one, two = vectors("one will"), vectors("two wills")
+        natural, personal = (tuple(zip(one[s], two[s], strict=True))
+                             for s in ("natural", "personal"))
+        neither = ("open", "open")
+        faculties = ("opposed", "supported")
+        subject = ("supported", "opposed")
+        self.assertEqual(natural, tuple(faculties if k in ("681", "2014") else neither
+                                        for k in KEYS))
+        self.assertEqual(personal, tuple(subject if k == "2014" else neither for k in KEYS))
+
+        a, b = (tuple(answer for pair in record for answer in pair)
+                for record in (natural, personal))
+        self.assertEqual((len(a), len(b)), (44, 44))
+        self.assertEqual(len(differences(a, b)), 4)
+        left, right = substitutions(a), substitutions(b)
+        self.assertEqual((len(left), len(right)), (132, 132))
+        self.assertTrue(left.isdisjoint(right))
+
+        self.assertEqual([KEYS[i] for i in differences(natural, personal)], ["681", "2014"])
+        pairs = tuple(product(VERDICTS, repeat=2))
+        left, right = substitutions(natural, pairs), substitutions(personal, pairs)
+        self.assertEqual((len(left), len(right)), (330, 330))
+        self.assertEqual(left & right, {
+            replace(natural, KEYS.index("681"), neither),
+            replace(natural, KEYS.index("2014"), subject),
+        })
+
+    def test_joint_recording_section(self):
+        path = RESEARCH / "error-correction.md"
+        self.assertTrue(path.is_file(), path)
+        paper = path.read_text(encoding="utf-8")
+        heading = "## Does recording both will questions help?"
+        self.assertIn(heading, paper)
+        section = " ".join(paper.partition(heading)[2].partition("\n## ")[0].split())
+        self.assertIn("44 answers differ in 4 positions", section)
+        self.assertIn("22 blocks differ in 2 positions", section)
+        self.assertIn("`681` (OPEN, OPEN) and `2014` (OPPOSED, SUPPORTED)", section)
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("](error-correction.md#does-recording-both-will-questions-help)", index)
 
     def test_withholding_vincents_denial(self):
         grants = set(DOCS["Vincent14"].claims)

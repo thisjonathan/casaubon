@@ -15,6 +15,12 @@ about crucifixion that changes the minimum selection from two to three.
 It also asks which conclusions about Augustine survive two readings
 of *unum principium*.
 
+What counts as one copying error? When a reader
+[records both will questions](error-correction.md#does-recording-both-will-questions-help),
+the readings differ in four of 44 answers but only two of 22 document
+pairs. One wrong answer can always be corrected. A single miscopied
+pair can leave the reading undecided.
+
 ## Investigations
 
 | Question | Finding | Reproduction |
