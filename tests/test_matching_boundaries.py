@@ -36,6 +36,25 @@ class MatchingBoundaryTests(unittest.TestCase):
         self.assertEqual((answer["direct"], answer["document"]), ("OPPOSED", "OPPOSED"))
         self.assertEqual(short, catalog.phrase_windows(passages, "ουκ ην", **options))
 
+    def test_phrase_question_uses_grants_outside_zero_context(self):
+        self.assertIn("question", inspect.signature(catalog.phrase_windows).parameters)
+        passages = catalog.load()
+        phrase = "ομοουσιον"
+        plain = catalog.phrase_windows(passages, phrase, context=0)
+        (hit,) = plain["hits"]
+        self.assertEqual((hit["id"], hit["form"], hit["start"], hit["end"]),
+                         ("nicaea-son", "ὁμοούσιον", 25, 34))
+        self.assertEqual((hit["context"], hit["context_start"], hit["context_end"]),
+                         ("ὁμοούσιον", 25, 34))
+
+        # The excerpt maps the earlier οὐ ποιηθέντα to !created(word).
+        for claim, expected in (("!created(word)", "SUPPORTED"), ("created(word)", "OPPOSED")):
+            with self.subTest(claim=claim):
+                result = catalog.phrase_windows(passages, phrase, context=0, question=claim)
+                answer = result["hits"][0].pop("question")
+                self.assertEqual((answer["direct"], answer["document"]), (expected, expected))
+                self.assertEqual(result, plain)
+
     def test_phrase_question_inference_and_missing_document(self):
         self.assertIn("question", inspect.signature(catalog.phrase_windows).parameters)
         claim = "suffered(word,human)"
