@@ -76,6 +76,11 @@ def _reading_table(phrase, documents, selections, with_passages, credits):
     }
 
 
+def _validate_budget(max_checks):
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+
+
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
                  max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False) -> dict:
     """Find a smallest subset preserving every available verdict distinction.
@@ -86,8 +91,7 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
     With all_minima=True, collect every success at the first winning size in
     minima. If truncated, this list can be incomplete even with a known minimum.
     """
-    if type(max_checks) is not int or max_checks < 0:
-        raise ValueError("max_checks must be a nonnegative integer.")
+    _validate_budget(max_checks)
     table = reading_table(phrase, dialogue.DOCS if documents is None else documents)
     keys = table["documents"]
     rows = []
@@ -195,8 +199,9 @@ def main(argv=None):
                         help="find the fewest documents preserving all verdict distinctions")
     parser.add_argument("--all-minima", action="store_true",
                         help="with --cost, list every smallest set within the check budget")
-    parser.add_argument("--max-checks", type=int, metavar="N",
-                        help=f"limit --cost to N subset checks (default {_DEFAULT_CHECKS})")
+    parser.add_argument("--max-checks", type=int, action="append", metavar="N",
+                        help=f"limit --cost to N subset checks (default {_DEFAULT_CHECKS}). "
+                             "Each N must be nonnegative. The last value applies")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
     args = parser.parse_intermixed_args(argv)
     if args.cost and (args.reading is not None or args.with_passages or args.credits):
@@ -207,7 +212,10 @@ def main(argv=None):
         parser.error("--all-minima requires --cost")
     try:
         if args.cost:
-            limit = _DEFAULT_CHECKS if args.max_checks is None else args.max_checks
+            limit = _DEFAULT_CHECKS
+            for budget in args.max_checks or ():
+                _validate_budget(budget)
+                limit = budget
             result = reading_cost(args.phrase, args.documents or None, max_checks=limit,
                                   all_minima=args.all_minima)
         else:

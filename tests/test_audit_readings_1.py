@@ -55,3 +55,36 @@ class RepeatedReadingTests(unittest.TestCase):
                       "suffered(word,human)  ←  cross ·", "[leo-cross · la]", "[cyril-cross · grc]",
                       "Work ·", "Edition ·", "Gloss ·", "Editorial reading ·"):
             self.assertIn(label, report)
+
+
+class RepeatedBudgetTests(unittest.TestCase):
+    args = ("one nature", "553", "681", "--cost")
+
+    def test_negative_budget_before_valid_budget(self):
+        for prefix in ((), ("--max-checks", "2")):
+            for invalid in (("--max-checks", "-1"), ("--max-checks=-1",)):
+                for mode in ((), ("--json",)):
+                    with self.subTest(prefix=prefix, invalid=invalid, mode=mode):
+                        out, err = io.StringIO(), io.StringIO()
+                        with (redirect_stdout(out), redirect_stderr(err),
+                              self.assertRaises(SystemExit) as caught):
+                            readings.main([*self.args, *prefix, *invalid, "--max-checks", "4", *mode])
+                        self.assertEqual(caught.exception.code, 2)
+                        self.assertEqual(out.getvalue(), "")
+                        self.assertIn("nonnegative integer", err.getvalue())
+
+    def test_last_valid_budget_including_zero(self):
+        def report(*options):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                readings.main([*self.args, *options, "--json"])
+            return json.loads(out.getvalue())
+
+        for limit in (2, 0):
+            with self.subTest(limit=limit):
+                result = report("--max-checks", "4", "--max-checks", str(limit))
+                self.assertEqual(result, report("--max-checks", str(limit)))
+                self.assertEqual(result["max_checks"], limit)
+                self.assertEqual(result["checked"], limit)
+                self.assertIs(result["truncated"], True)
+                self.assertIsNone(result["minimum"])
