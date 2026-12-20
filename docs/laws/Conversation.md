@@ -404,6 +404,45 @@ If B also merely reports (first line `B ~ priorabsence(word)`), the
 two pooled answers become OPPOSED and BOTH. The [four trials](../../tests/test_theorem_quote_voice.py)
 run with `python3.12 -B -m unittest tests.test_theorem_quote_voice`.
 
+### Can the letter supply the affirmation on its own?
+
+What if B accepts the letter and A accepts the creed, as the two readers
+do in case 01? In a fresh session the hypothetical readers now take on
+all the mapped claims of their respective documents.
+
+```text
+B uses Arius
+A uses 325
+A ~ priorabsence(word)
+A&B ? priorabsence(word)
+A ? priorabsence(word)
+```
+
+The pool answers BOTH and A answers OPPOSED. In a second fresh session
+with `A + priorabsence(word)` on the third line, both answers are BOTH.
+Only then can each reader separately affirm prior absence. The trial
+adds A’s assent while keeping the council’s condemnation in force.
+
+[Documentary.documentarySeparation](../../agda/Attribution.agda) traces
+the affirmation to B’s copy of the letter (`from-Arius-2`) and the denial
+to A’s anathemas (`from-325-5`). Before commitment A has neither a local
+affirmation nor access to B’s letter in a private proof. These exhaust
+the ways to derive the affirmation in this fragment.
+
+Why does `RepeatedGrant` fail to apply? The pool
+initially contains two book grants. `Documentary.noLocal` excludes a
+local grant of the affirmation at either voice. Consequently no inclusion
+can take every grant back after A commits (`Documentary.noReverseInclusion`).
+Pooled proofs still travel forward under commitment. The checked verdicts
+here concern prior absence alone. Whether every pooled proof can travel
+back by substituting a derivation for a grant is a separate question.
+
+The [Python regression](../../tests/test_theorem_quote_voice.py) compares
+the entire pooled closures in these two runs. They contain the same seven
+signs. The five claims of `325` and three of `Arius` overlap on
+`begotten(word,father)`, and A’s new affirmation already follows from
+the letter.
+
 ## Limits and checks
 
 A proof of absence can cease to hold as grants grow. The theorem concerns

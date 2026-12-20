@@ -35,6 +35,32 @@ class QuoteVoiceTests(unittest.TestCase):
                     answers.append(session.samples[-1][3])
                 self.assertEqual(tuple(answers), expected)
 
+    def test_document_backed_prior_absence(self):
+        pools = []
+        for move, private in [("~", "opposed"), ("+", "both")]:
+            session = Session()
+            session.turn("B uses Arius")
+            session.turn("A uses 325")
+            docs, local = session.context(("A", "B"))
+            self.assertEqual(set(docs), {"Arius", "325"})
+            self.assertEqual(local, {})
+            self.assertEqual(close(*session.context(("B",)))[P].origin,
+                             "Arius · Church History I.4, close of letter")
+            session.turn(f"A {move} {P}")
+            session.turn(f"A&B ? {P}")
+            self.assertEqual(session.samples[-1][3], "both")
+            pools.append(set(close(*session.context(("A", "B")))))
+            session.turn(f"A ? {P}")
+            self.assertEqual(session.samples[-1][:4],
+                             (("325",), () if move == "~" else (P,), P, private))
+            shared = (close(*session.context(("A",))).keys()
+                      & close(*session.context(("B",))).keys())
+            self.assertEqual(P in shared, move == "+")
+        self.assertEqual(pools[0], pools[1])
+        self.assertEqual(len(pools[0]), 7)
+        self.assertEqual(pools[0], {P, N, "begotten(word,father)", "beforeages(word)",
+                                    "!created(word)", "sameessence(word,father)", "god(word)"})
+
     def test_article_and_proof(self):
         module = ROOT / "agda/Attribution.agda"
         guide = ROOT / "docs/laws/Conversation.md"
@@ -50,3 +76,7 @@ class QuoteVoiceTests(unittest.TestCase):
         self.assertIn("  separation :", source.splitlines())
         self.assertIn("[PriorAbsence.separation](../../agda/Attribution.agda)", article)
         self.assertIn(f"B + {P}\nA - {P}\nA ~ {P}\nA&B ? {P}\nA ? {P}\n", article)
+        self.assertIn("module Documentary where", source.splitlines())
+        self.assertIn("  documentarySeparation :", source.splitlines())
+        self.assertIn("[Documentary.documentarySeparation](../../agda/Attribution.agda)", article)
+        self.assertIn(f"B uses Arius\nA uses 325\nA ~ {P}\nA&B ? {P}\nA ? {P}\n", article)
