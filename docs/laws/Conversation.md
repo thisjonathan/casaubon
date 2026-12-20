@@ -639,6 +639,108 @@ seven query contexts and repeats the change with just B’s question,
 affirmation and question in an empty session. It runs with
 `python3.12 -B -m unittest tests.test_theorem_private_path`.
 
+## Does a new turn number change the proof?
+
+If B adopts Cyril’s letter, whose account of the birth appears in A’s
+argument? In these hypothetical sessions A supplies all three premises
+of the [title argument](../../sources/04-ephesus/README.md). Each starts
+in `python3.12 -B dialogue.py` without books, commitments or readings.
+
+```text
+A + born(child,mary,human)
+A + sameperson(child,word)
+A + god(word)
+A ? theotokos(mary)
+```
+
+```text
+B uses 431
+A + born(child,mary,human)
+B + theotokos(mary)
+A + sameperson(child,word)
+A + god(word)
+A ? theotokos(mary)
+```
+
+Both replies are SUPPORTED. Under `title`, the `birth` rule cites the
+identity and then the child’s birth. The other branch cites divinity.
+In that proof order A’s turns **2, 1, 3** become **4, 2, 5**. Even a
+single offset would give the wrong answer. A’s five signed consequences
+stay fixed. Neither B’s book nor B’s direct affirmation supplies a leaf.
+
+[PrivatePath](#can-b-try-both-sides-without-keeping-either) already handles
+a bystander’s endpoint verdict. Here A also speaks between B’s moves.
+Exchanging two grants preserves availability, but what identifies the
+same occurrence throughout a longer exchange?
+
+### Which numbers can disappear?
+
+For one fixed speaker, `Trace xs` counts one grant per turn before a fixed
+signed question. A `see` contributes a grant to the ordered list xs.
+An `other` records another voice’s private grant and leaves xs alone.
+Two traces with the same index allow arbitrary insertions, deletions and
+reordering of those hidden turns. Shared books count as visible.
+A prefix ending at each corresponding question gives the same argument.
+
+A leaf in `At` points to a visible grant by counting past both kinds of
+turn. [Renumber.project](../../agda/Conversation.agda) replaces each
+pointer by its position among visible grants. It retains the signed
+claim, documentary clause, rule and order of premises. Even two grants
+of the same sign have distinct positions. `Related` means equality of
+these projected derivations. The speaker is fixed throughout.
+
+The two inverse laws for `rank` and `locate` let a leaf travel through
+its visible position to the corresponding global turn in either trace.
+Why does this suffice for nested proofs? `Triangle.lift` proves a more
+general fact. Whenever two successive maps of grants agree pointwise
+with a direct map, the two transports of **any derivation** equal the
+direct transport. Each leaf uses the assumed equality. Each inference
+uses the equalities for all its premises.
+
+Thus [Renumber.invariant](../../agda/Conversation.agda) identifies the
+projection after renumbering with the original projection.
+[Renumber.example](../../agda/Conversation.agda) checks the two explicit
+trees above. [Renumber.sameVerdict](../../agda/Conversation.agda)
+also compares independently certified answers. It carries evidence in
+both directions and uses verdict uniqueness. This last result allows
+different proofs. A signed denial travels like any other derivation.
+Constructive absence consumes a derivation carried back.
+
+### What if A can use the letter?
+
+Changing only `B uses 431` to `use 431` deliberately shares the book.
+A still gets SUPPORTED, now with all three leaves from
+[`431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+The interpreter considers documents before local commitments. These are
+different grounds even though A’s own lines have identical numbers.
+Deleting B’s affirmation on both sides preserves this difference alone.
+Deleting any one of A’s three premises as well changes the private
+answer to OPEN while the shared book still suffices.
+
+Deleting all four commitments leaves `B uses 431` followed by
+`A ? theotokos(mary)`, against `use 431` followed by that question.
+The first answer is OPEN in this fragment and the second SUPPORTED.
+Deleting the book move on both sides leaves OPEN twice. Deleting the
+question removes the observation. [Renumber.sharing](../../agda/Conversation.agda)
+rules out sending every proof from the shared context back to the
+private one. The query still concerns A alone. No pooling occurs.
+
+The local reading identifies Mary’s child with the Word. Treating that
+identity as a report would break the birth inference from the other two
+premises alone. Moving the citation leaves the reading fixed and gives
+no reason to choose it over that alternative. The
+[external edition](https://www.papalencyclicals.net/councils/ecum03.htm)
+was not consulted.
+
+The [regression](../../tests/test_foundations_renumber.py) runs with
+`python3.12 -B -m unittest tests.test_foundations_renumber`. It also
+checks both signs after repeated assent. Python keeps the latest local
+origin for a repeated sign. The [transcript comparison](../dialogue-diff/README.md)
+ignores local turn numbers altogether, a coarser observation than visible
+position. Agda models cumulative grant occurrences. It does not verify
+Python’s choice among proofs, classify commands as private, or cover
+document replacement, changing readings or scope restoration in this model.
+
 ## Limits and checks
 
 A proof of absence can cease to hold as grants grow. The theorem concerns

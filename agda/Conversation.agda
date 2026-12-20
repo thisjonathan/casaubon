@@ -322,3 +322,302 @@ module PrivatePath where
     where
     fromA : Derive (Pool Δ₁) title
     fromA = transport (via A) (transport (privateToSpeaker (λ ())) (sharedTitle A))
+
+-- A prefix before one fixed private question. Read from the first turn.
+-- The index lists the grants visible to that speaker, including shared books.
+module Renumber where
+  open import Agda.Builtin.List using (List; []; _∷_)
+  open import Agda.Builtin.Nat using (Nat; suc)
+  open import Base using (cong; sym)
+  open import StatusLaws using (status-unique)
+
+  data Trace : List Grant → Set where
+    end : Trace []
+    see : ∀ {xs} (g : Grant) → Trace xs → Trace (g ∷ xs)
+    other : ∀ {xs} (g : Grant) → Trace xs → Trace xs
+
+  -- A leaf names an actual global occurrence. No leaf can cite a hidden turn.
+  data At : ∀ {xs} → Trace xs → Scope where
+    here : ∀ {xs g} {t : Trace xs} → At (see g t) g
+    later : ∀ {xs g h} {t : Trace xs} → At t g → At (see h t) g
+    skip : ∀ {xs g h} {t : Trace xs} → At t g → At (other h t) g
+
+  turn : ∀ {xs g} {t : Trace xs} → At t g → Nat
+  turn here = 1
+  turn (later i) = suc (turn i)
+  turn (skip i) = suc (turn i)
+
+  -- Even repeated grants keep distinct positions in the speaker's list.
+  data Slot : List Grant → Scope where
+    first : ∀ {xs g} → Slot (g ∷ xs) g
+    next : ∀ {xs g h} → Slot xs g → Slot (h ∷ xs) g
+
+  rank : ∀ {xs} {t : Trace xs} → Inclusion (At t) (Slot xs)
+  rank here = first
+  rank (later i) = next (rank i)
+  rank (skip i) = rank i
+
+  locate : ∀ {xs} (t : Trace xs) → Inclusion (Slot xs) (At t)
+  locate (see _ _) first = here
+  locate (see _ t) (next i) = later (locate t i)
+  locate (other _ t) i = skip (locate t i)
+
+  rank-locate : ∀ {xs g} (t : Trace xs) (i : Slot xs g) → rank (locate t i) ≡ i
+  rank-locate (see _ _) first = refl
+  rank-locate (see _ t) (next i) = cong next (rank-locate t i)
+  rank-locate (other _ t) i = rank-locate t i
+
+  locate-rank : ∀ {xs g} {t : Trace xs} (i : At t g) → locate t (rank i) ≡ i
+  locate-rank here = refl
+  locate-rank (later i) = cong later (locate-rank i)
+  locate-rank (skip i) = cong skip (locate-rank i)
+
+  move : ∀ {xs} {s : Trace xs} (t : Trace xs) → Inclusion (At s) (At t)
+  move t i = locate t (rank i)
+
+  project : ∀ {xs} {s : Trace xs} → Transport (At s) (Slot xs)
+  project = transport rank
+
+  renumber : ∀ {xs} {s : Trace xs} (t : Trace xs) → Transport (At s) (At t)
+  renumber t = transport (move t)
+
+  Related : ∀ {xs p} {s t : Trace xs} → Derive (At s) p → Derive (At t) p → Set
+  Related d e = project d ≡ project e
+
+  -- A commuting triangle of grant maps lifts to equality of complete trees.
+  -- Documentary constructors retain their clause, rules their ordered children.
+  module Triangle {C D E : Scope} (f : Inclusion C D) (k : Inclusion D E)
+                  (h : Inclusion C E) (commute : ∀ {g} (i : C g) → k (f i) ≡ h i) where
+    lift : ∀ {p} (d : Derive C p) → transport k (transport f d) ≡ transport h d
+    lift (given i) = cong given (commute i)
+    lift (from-325-1 i) = cong from-325-1 (commute i)
+    lift (from-325-2 i) = cong from-325-2 (commute i)
+    lift (from-325-3 i) = cong from-325-3 (commute i)
+    lift (from-325-4 i) = cong from-325-4 (commute i)
+    lift (from-325-5 i) = cong from-325-5 (commute i)
+    lift (from-Arius-1 i) = cong from-Arius-1 (commute i)
+    lift (from-Arius-2 i) = cong from-Arius-2 (commute i)
+    lift (from-Arius-3 i) = cong from-Arius-3 (commute i)
+    lift (from-362-1 i) = cong from-362-1 (commute i)
+    lift (from-362-2 i) = cong from-362-2 (commute i)
+    lift (from-362-3 i) = cong from-362-3 (commute i)
+    lift (from-Tert25-1 i) = cong from-Tert25-1 (commute i)
+    lift (from-381-1 i) = cong from-381-1 (commute i)
+    lift (from-381-2 i) = cong from-381-2 (commute i)
+    lift (from-381-3 i) = cong from-381-3 (commute i)
+    lift (from-381-4 i) = cong from-381-4 (commute i)
+    lift (from-381-5 i) = cong from-381-5 (commute i)
+    lift (from-381-6 i) = cong from-381-6 (commute i)
+    lift (from-381-7 i) = cong from-381-7 (commute i)
+    lift (from-382-1 i) = cong from-382-1 (commute i)
+    lift (from-382-2 i) = cong from-382-2 (commute i)
+    lift (from-382-3 i) = cong from-382-3 (commute i)
+    lift (from-382-4 i) = cong from-382-4 (commute i)
+    lift (from-382-5 i) = cong from-382-5 (commute i)
+    lift (from-382-6 i) = cong from-382-6 (commute i)
+    lift (from-431-1 i) = cong from-431-1 (commute i)
+    lift (from-431-2 i) = cong from-431-2 (commute i)
+    lift (from-431-3 i) = cong from-431-3 (commute i)
+    lift (from-431-4 i) = cong from-431-4 (commute i)
+    lift (from-431-5 i) = cong from-431-5 (commute i)
+    lift (from-431-6 i) = cong from-431-6 (commute i)
+    lift (from-431-7 i) = cong from-431-7 (commute i)
+    lift (from-431-8 i) = cong from-431-8 (commute i)
+    lift (from-431-9 i) = cong from-431-9 (commute i)
+    lift (from-Nestorius-1 i) = cong from-Nestorius-1 (commute i)
+    lift (from-Nestorius-2 i) = cong from-Nestorius-2 (commute i)
+    lift (from-Nestorius-3 i) = cong from-Nestorius-3 (commute i)
+    lift (from-Nestorius-4 i) = cong from-Nestorius-4 (commute i)
+    lift (from-1994-1 i) = cong from-1994-1 (commute i)
+    lift (from-1994-2 i) = cong from-1994-2 (commute i)
+    lift (from-1994-3 i) = cong from-1994-3 (commute i)
+    lift (from-1994-4 i) = cong from-1994-4 (commute i)
+    lift (from-1994-5 i) = cong from-1994-5 (commute i)
+    lift (from-1994-6 i) = cong from-1994-6 (commute i)
+    lift (from-Cyril12-1 i) = cong from-Cyril12-1 (commute i)
+    lift (from-Cyril12-2 i) = cong from-Cyril12-2 (commute i)
+    lift (from-Leo28-1 i) = cong from-Leo28-1 (commute i)
+    lift (from-451-1 i) = cong from-451-1 (commute i)
+    lift (from-451-2 i) = cong from-451-2 (commute i)
+    lift (from-451-3 i) = cong from-451-3 (commute i)
+    lift (from-451-4 i) = cong from-451-4 (commute i)
+    lift (from-451-5 i) = cong from-451-5 (commute i)
+    lift (from-451-6 i) = cong from-451-6 (commute i)
+    lift (from-451-7 i) = cong from-451-7 (commute i)
+    lift (from-451-8 i) = cong from-451-8 (commute i)
+    lift (from-451-9 i) = cong from-451-9 (commute i)
+    lift (from-451-10 i) = cong from-451-10 (commute i)
+    lift (from-451-11 i) = cong from-451-11 (commute i)
+    lift (from-451-12 i) = cong from-451-12 (commute i)
+    lift (from-451-13 i) = cong from-451-13 (commute i)
+    lift (from-451-14 i) = cong from-451-14 (commute i)
+    lift (from-Vincent14-1 i) = cong from-Vincent14-1 (commute i)
+    lift (from-Vincent14-2 i) = cong from-Vincent14-2 (commute i)
+    lift (from-Vincent14-3 i) = cong from-Vincent14-3 (commute i)
+    lift (from-553-1 i) = cong from-553-1 (commute i)
+    lift (from-553-2 i) = cong from-553-2 (commute i)
+    lift (from-553-3 i) = cong from-553-3 (commute i)
+    lift (from-553-4 i) = cong from-553-4 (commute i)
+    lift (from-553-5 i) = cong from-553-5 (commute i)
+    lift (from-553-6 i) = cong from-553-6 (commute i)
+    lift (from-553-7 i) = cong from-553-7 (commute i)
+    lift (from-553-8 i) = cong from-553-8 (commute i)
+    lift (from-553-9 i) = cong from-553-9 (commute i)
+    lift (from-553-10 i) = cong from-553-10 (commute i)
+    lift (from-553-11 i) = cong from-553-11 (commute i)
+    lift (from-553-12 i) = cong from-553-12 (commute i)
+    lift (from-553-13 i) = cong from-553-13 (commute i)
+    lift (from-553-14 i) = cong from-553-14 (commute i)
+    lift (from-553-15 i) = cong from-553-15 (commute i)
+    lift (from-681-1 i) = cong from-681-1 (commute i)
+    lift (from-681-2 i) = cong from-681-2 (commute i)
+    lift (from-681-3 i) = cong from-681-3 (commute i)
+    lift (from-681-4 i) = cong from-681-4 (commute i)
+    lift (from-681-5 i) = cong from-681-5 (commute i)
+    lift (from-681-6 i) = cong from-681-6 (commute i)
+    lift (from-681-7 i) = cong from-681-7 (commute i)
+    lift (from-681-8 i) = cong from-681-8 (commute i)
+    lift (from-681-9 i) = cong from-681-9 (commute i)
+    lift (from-681-10 i) = cong from-681-10 (commute i)
+    lift (from-2014-1 i) = cong from-2014-1 (commute i)
+    lift (from-2014-2 i) = cong from-2014-2 (commute i)
+    lift (from-2014-3 i) = cong from-2014-3 (commute i)
+    lift (from-2014-4 i) = cong from-2014-4 (commute i)
+    lift (from-2014-5 i) = cong from-2014-5 (commute i)
+    lift (from-2014-6 i) = cong from-2014-6 (commute i)
+    lift (from-2014-7 i) = cong from-2014-7 (commute i)
+    lift (from-2014-8 i) = cong from-2014-8 (commute i)
+    lift (from-787-1 i) = cong from-787-1 (commute i)
+    lift (from-787-2 i) = cong from-787-2 (commute i)
+    lift (from-787-3 i) = cong from-787-3 (commute i)
+    lift (from-787-4 i) = cong from-787-4 (commute i)
+    lift (from-1439-1 i) = cong from-1439-1 (commute i)
+    lift (from-1439-2 i) = cong from-1439-2 (commute i)
+    lift (from-Gregory101-1 i) = cong from-Gregory101-1 (commute i)
+    lift (from-Gregory101-2 i) = cong from-Gregory101-2 (commute i)
+    lift (from-Gregory101-3 i) = cong from-Gregory101-3 (commute i)
+    lift (from-Gregory101-4 i) = cong from-Gregory101-4 (commute i)
+    lift (from-Gregory101-5 i) = cong from-Gregory101-5 (commute i)
+    lift (from-John1526-1 i) = cong from-John1526-1 (commute i)
+    lift (from-Quicumque-1 i) = cong from-Quicumque-1 (commute i)
+    lift (from-Quicumque-2 i) = cong from-Quicumque-2 (commute i)
+    lift (from-Quicumque-3 i) = cong from-Quicumque-3 (commute i)
+    lift (from-Augustine5-1 i) = cong from-Augustine5-1 (commute i)
+    lift (from-Augustine5-2 i) = cong from-Augustine5-2 (commute i)
+    lift (rule-healing p q) rewrite lift p | lift q = refl
+    lift (rule-birth p q) rewrite lift p | lift q = refl
+    lift (rule-passion p q) rewrite lift p | lift q = refl
+    lift (rule-cross p) rewrite lift p = refl
+    lift (rule-united p q r) rewrite lift p | lift q | lift r = refl
+    lift (rule-title p q) rewrite lift p | lift q = refl
+    lift (rule-jointfather p) rewrite lift p = refl
+    lift (rule-jointson p) rewrite lift p = refl
+    lift (rule-jointnotsole p) rewrite lift p = refl
+    lift (rule-solefather p) rewrite lift p = refl
+    lift (rule-solenotson p) rewrite lift p = refl
+    lift (rule-solejoint p) rewrite lift p = refl
+    lift (rule-honour p q) rewrite lift p | lift q = refl
+    lift (rule-essencesOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-essencesOneExcludesThree p) rewrite lift p = refl
+    lift (rule-essencesTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-essencesTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-essencesThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-essencesThreeExcludesTwo p) rewrite lift p = refl
+    lift (rule-hypostasesOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-hypostasesOneExcludesThree p) rewrite lift p = refl
+    lift (rule-hypostasesTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-hypostasesTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-hypostasesThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-hypostasesThreeExcludesTwo p) rewrite lift p = refl
+    lift (rule-subjectsOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-subjectsOneExcludesThree p) rewrite lift p = refl
+    lift (rule-subjectsTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-subjectsTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-subjectsThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-subjectsThreeExcludesTwo p) rewrite lift p = refl
+    lift (rule-naturesOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-naturesOneExcludesThree p) rewrite lift p = refl
+    lift (rule-naturesTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-naturesTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-naturesThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-naturesThreeExcludesTwo p) rewrite lift p = refl
+    lift (rule-naturalwillsOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-naturalwillsOneExcludesThree p) rewrite lift p = refl
+    lift (rule-naturalwillsTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-naturalwillsTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-naturalwillsThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-naturalwillsThreeExcludesTwo p) rewrite lift p = refl
+    lift (rule-personalwillsOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-personalwillsOneExcludesThree p) rewrite lift p = refl
+    lift (rule-personalwillsTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-personalwillsTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-personalwillsThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-personalwillsThreeExcludesTwo p) rewrite lift p = refl
+    lift (rule-operationsOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-operationsOneExcludesThree p) rewrite lift p = refl
+    lift (rule-operationsTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-operationsTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-operationsThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-operationsThreeExcludesTwo p) rewrite lift p = refl
+    lift (rule-principlesOneExcludesTwo p) rewrite lift p = refl
+    lift (rule-principlesOneExcludesThree p) rewrite lift p = refl
+    lift (rule-principlesTwoExcludesOne p) rewrite lift p = refl
+    lift (rule-principlesTwoExcludesThree p) rewrite lift p = refl
+    lift (rule-principlesThreeExcludesOne p) rewrite lift p = refl
+    lift (rule-principlesThreeExcludesTwo p) rewrite lift p = refl
+
+  invariant : ∀ {xs p} {s : Trace xs} (t : Trace xs) (d : Derive (At s) p) →
+              Related d (renumber t d)
+  invariant t d = sym (Triangle.lift (move t) rank rank (λ i → rank-locate t (rank i)) d)
+
+  sameVerdict : ∀ {xs p v w} {s t : Trace xs} →
+                Status (At s) p v → Status (At t) p w → v ≡ w
+  sameVerdict {p = p} {v} {w} {s} {t} a b =
+    status-unique v w (ExtensionExchange.carry (move t) (move s) p v a) b
+
+  plain shifted : Trace (local birth ∷ local identity ∷ local deity ∷ [])
+  plain = see (local birth) (see (local identity) (see (local deity) end))
+  shifted = other (book d-431) (see (local birth) (other (local title)
+              (see (local identity) (see (local deity) end))))
+
+  argument : Derive (At plain) title
+  argument = rule-title (rule-birth (given (later here)) (given here))
+                        (given (later (later here)))
+
+  shiftedArgument : Derive (At shifted) title
+  shiftedArgument = rule-title
+    (rule-birth (given (skip (later (skip here)))) (given (skip here)))
+    (given (skip (later (skip (later here)))))
+
+  example : Related argument shiftedArgument
+  example = invariant shifted argument
+
+  birthTurn : At plain (local birth)
+  birthTurn = here
+
+  identityTurn : At plain (local identity)
+  identityTurn = later here
+
+  numbers : (turn (move shifted birthTurn) ≡ 2) × (turn (move shifted identityTurn) ≡ 4)
+  numbers = refl , refl
+
+  -- A shared book must be visible. Treating it as another private
+  -- insertion would require the following impossible reverse transport.
+  privateBook : Trace []
+  privateBook = other (book d-431) end
+
+  sharedBook : Trace (book d-431 ∷ [])
+  sharedBook = see (book d-431) end
+
+  fromShared : Derive (At sharedBook) title
+  fromShared = rule-title (rule-birth (from-431-1 here) (from-431-3 here))
+                          (from-431-2 here)
+
+  noPrivate : Derive (At privateBook) title → ⊥
+  noPrivate d = Base.fst PrivatePath.before (transport empty d)
+    where
+    empty : Inclusion (At privateBook) (Empty B)
+    empty (skip ())
+
+  sharing : Transport (At sharedBook) (At privateBook) → ⊥
+  sharing back = noPrivate (back fromShared)
