@@ -64,7 +64,7 @@ def concordance(term, *, limit=20, width=80):
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
     needle = fold(term.strip())
-    if not needle or len(needle) > width:
+    if not needle or needle.isspace() or len(needle) > width:
         raise ValueError("Concordance requires a nonempty folded term within --width.")
     hits = []
     for key in editions():

@@ -119,6 +119,23 @@ class ConcordanceTests(unittest.TestCase):
             overlaps = patristics.concordance("aa", width=2)["hits"]
             self.assertEqual([h["start"] for h in overlaps], [0, 1, 2])
 
+    def test_whitespace_after_folding_is_rejected_before_lookup(self):
+        term = "\u0301 \u0301"
+        with patch.object(patristics, "editions", return_value={}) as editions:
+            with self.subTest(entry="API"), self.assertRaises(ValueError):
+                patristics.concordance(term)
+            with self.subTest(entry="CLI"), redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+                with self.assertRaises(SystemExit) as error:
+                    patristics.main(["--concordance", term])
+                self.assertEqual(error.exception.code, 2)
+            editions.assert_not_called()
+
+    def test_accented_phrase_preserves_internal_space(self):
+        phrase = "πατρὸς ἐκπορεύεται"
+        result = patristics.concordance(unicodedata.normalize("NFD", phrase), width=len(phrase))
+        self.assertEqual([(h["edition"], h["reference"], h["start"], h["end"], h["form"])
+                          for h in result["hits"]], [("oration-31", "8", 539, 557, phrase)])
+
     def test_invalid_modes_and_bounds(self):
         for options in ({"limit": 0}, {"limit": 1001}, {"width": 0}, {"width": 241},
                         {"width": 2}, {"width": True}):
