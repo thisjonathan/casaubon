@@ -20,6 +20,19 @@ diagnostic on stderr and no JSON. Omit `--json` for the usual text output.
 The separate [catalog search](../../sources/README.md#historical-catalog)
 keeps its existing JSON array of transcriptions, glosses and local readings.
 
+## Top-level help
+
+These commands print the same list of subcommands without loading the
+catalog, registry or dialogue interpreter. They work even if `sources/` is missing.
+
+```sh
+python3 -B -m casaubon --help
+python3 -B -m casaubon
+```
+
+The short form `-h` also works. This applies only to top-level help.
+For example, `catalog --help` loads the catalog to describe its search options.
+
 ## describe
 
 To inspect the same catalog from Python without loading the CLI parser,

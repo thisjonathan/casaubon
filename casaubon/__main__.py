@@ -73,8 +73,8 @@ def main():
     commands = parser.add_subparsers(dest="action", metavar="command")
     listing = commands.add_parser("list", help="list cases and the source keys they define")
     search = commands.add_parser("catalog", help="search Greek and Latin excerpts")
-    # Configuring search imports the registry. Discovery needs only its help entry.
-    if sys.argv[1:2] != ["describe"]:
+    # Top-level help and describe need only the entry, without registry discovery.
+    if len(sys.argv) > 1 and sys.argv[1] not in ("-h", "--help", "describe"):
         from . import catalog
         catalog.configure(search)
     play = commands.add_parser("run", help="replay one or more cases, e.g. run 01 04")
