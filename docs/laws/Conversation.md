@@ -203,7 +203,26 @@ earlier answers unchanged. Only B’s divinity answer is positive among
 them. Both personal titles stay OPEN, but the pool now has no birth
 proof and leaves the title OPEN in this fragment.
 
-Can the eight answers tell us whether A granted the Word’s birth?
+Could the two personal title verdicts replace the questions about the
+Word’s birth? [WordBirthObservations.noOriginalPredictor](../../agda/Pooling.agda)
+rules this out. In `Trial.deityOnly` B grants divinity. In `Trial.withBirth`
+A also grants the Word’s human birth. Both worlds satisfy
+`WordBirthObservations.Only`. The proof `Trial.sameAnswers` certifies
+the same table in both worlds.
+
+| Voice | Child’s human birth | Child is the Word | Word is divine | *Theotokos* |
+| --- | --- | --- | --- | --- |
+| A | OPEN | OPEN | OPEN | OPEN |
+| B | OPEN | OPEN | SUPPORTED | OPEN |
+
+Any function of this table must return the same verdict twice. Yet
+`Trial.baseline` certifies OPEN and `Trial.extended` certifies SUPPORTED
+for the pool. A’s answer about the Word’s birth distinguishes the trials.
+This necessity result concerns the chosen observation scheme. Other
+questions or encodings might also distinguish them.
+
+What if the last column records the Word’s human birth in place of the
+title? Can those eight answers tell us whether A granted the Word’s birth?
 Suppose instead that A grants the child’s human birth and identity
 with the Word, while B grants divinity. A can now infer the Word’s
 birth. Adding `A + born(word,mary,human)` changes none of the eight
@@ -211,7 +230,7 @@ answers or the three title verdicts. The answers alone cannot reveal
 that additional commitment.
 
 [WordBirthObservations.predict](../../agda/Pooling.agda) shows why
-the eight answers still suffice for the pooled verdict. It takes a
+the eight premise answers suffice for the pooled verdict. It takes a
 decision on each individual affirmation, as supplied by `fromStatus`.
 Given a positive answer about the Word’s birth, `Invert.fromAnswer`
 transports its proof into the pool. Either route suffices. If both

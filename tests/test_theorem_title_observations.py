@@ -73,6 +73,16 @@ class TitleObservationsTests(unittest.TestCase):
         self.assertEqual(baseline, answers)
         self.assertEqual(before, ("open", "open", "open"))
 
+    def test_word_birth_observation_is_needed(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition("module WordBirthObservations where")[2]
+        self.assertIn("\n  noOriginalPredictor :", body)
+        self.assertIn("[WordBirthObservations.noOriginalPredictor](../../agda/Pooling.agda)",
+                      guide.read_text(encoding="utf-8"))
+
     def test_all_distributions_with_word_birth(self):
         child, identity, deity = PREMISES
         counts = Counter()

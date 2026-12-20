@@ -303,3 +303,89 @@ module WordBirthObservations where
                            Invert.noPooledDenial only)
   ... | yes _ | no r = absent ((λ h → r (snd (Invert.recover only h))) ,
                                Invert.noPooledDenial only)
+
+  -- Each voice reports child birth, identity, deity and the title, in order.
+  Table = Voice → Verdict × Verdict × Verdict × Verdict
+
+  Matches : World → Table → Set
+  Matches Γ table = (s : Voice) → row (Γ s) (table s)
+    where
+    row : Scope → Verdict × Verdict × Verdict × Verdict → Set
+    row C (b , i , d , t) =
+      Status C birth b × Status C identity i × Status C deity d × Status C title t
+
+  module Trial where
+    open import Base using (⊤; tt)
+
+    -- P controls only A's grant. B's grant is present in both worlds.
+    data Grants (P : Set) : World where
+      byB : Grants P B (local deity)
+      byA : P → Grants P A (local wordBirth)
+
+    deityOnly withBirth : World
+    deityOnly = Grants ⊥
+    withBirth = Grants ⊤
+
+    permitted : ∀ {P} → Only (Grants P)
+    permitted byB = original divine
+    permitted (byA _) = wordBorn
+
+    module Individual {P : Set} (s : Voice) where
+      open Bookless {Grants P s} (λ ()) public
+
+      noChild : Derive (Grants P s) birth → ⊥
+      noChild h with leaf childBorn h
+      ... | ()
+
+      noIdentity : Derive (Grants P s) identity → ⊥
+      noIdentity h with leaf sameChild h
+      ... | ()
+
+    noRoute : Route deityOnly → ⊥
+    noRoute (direct (via _ (byA ())))
+    noRoute (identified (at s h) _) = Individual.noChild s h
+
+    baseline : Status (Pool deityOnly) title unsettled
+    baseline = (λ h → noRoute (snd (Invert.recover permitted h))) ,
+               Invert.noPooledDenial permitted
+
+    extended : Status (Pool withBirth) title supported
+    extended = fst (reconstruct permitted) (at B (given byB) , direct (via A (byA tt)))
+
+    noDeityA : ∀ {P} → Derive (Grants P A) deity → ⊥
+    noDeityA {P} h with Individual.leaf {P} A divine h
+    ... | ()
+
+    -- A lacks deity. B's grants all survive in the baseline pool.
+    noTitleA : ∀ {P} → Derive (Grants P A) title → ⊥
+    noTitleA (rule-title _ d) = noDeityA d
+
+    noTitleB : ∀ {P} → Derive (Grants P B) title → ⊥
+    noTitleB {P} h = fst baseline (transport {Grants P B} {Pool deityOnly}
+                                     (λ { byB → via B byB }) h)
+
+    answers : Table
+    answers A = unsettled , unsettled , unsettled , unsettled
+    answers B = unsettled , unsettled , supported  , unsettled
+
+    sameAnswers : ∀ {P} → Matches (Grants P) answers
+    sameAnswers A = (Individual.noChild A , (λ { (given ()) })) ,
+                    (Individual.noIdentity A , (λ { (given ()) })) ,
+                    (noDeityA , (λ { (given ()) })) ,
+                    (noTitleA , (λ { (given ()) }))
+    sameAnswers B = (Individual.noChild B , (λ { (given ()) })) ,
+                    (Individual.noIdentity B , (λ { (given ()) })) ,
+                    (given byB , (λ { (given ()) })) ,
+                    (noTitleB , (λ { (given ()) }))
+
+  noOriginalPredictor : (f : Table → Verdict) →
+    (∀ {Γ} → Only Γ → (t : Table) → Matches Γ t → Status (Pool Γ) title (f t)) → ⊥
+  noOriginalPredictor f correct = distinct (trans first (sym second))
+    where
+    open Trial
+    first = status-unique unsettled (f answers) baseline
+              (correct {deityOnly} permitted answers sameAnswers)
+    second = status-unique supported (f answers) extended
+               (correct {withBirth} permitted answers sameAnswers)
+    distinct : unsettled ≡ supported → ⊥
+    distinct ()
