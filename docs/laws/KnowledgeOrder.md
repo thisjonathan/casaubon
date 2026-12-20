@@ -406,12 +406,28 @@ the same grant must occur on both sides. Neither book qualifies.
 grant. `VerdictMeet.Passion.cyril-opposed` supplies it from the two
 objections and excludes every proof of the event in that intersection.
 
-The second row is a [Python calculation](../../tests/test_theorem_greatest_lower.py).
-The five Gregory claims and the two Cyril claims share exactly
-`suffered(word,human)`. Expanding the books before intersection keeps
-that event even when neither book key survives. Deleting either denial
+Why does the second row recover the event? `VerdictMeet.Passion.Expanded`
+replaces each book with its direct claims as local premises, adds each
+reader’s objection and pairs grants at the same index. Of Cyril’s two
+claims, only `suffered(word,human)` occurs among Gregory’s five.
+Crucifixion has no match. Gregory’s own denial concerns divinity.
+
+`VerdictMeet.Passion.only-signs` therefore maps every shared grant into
+`Example.Extended`, the context containing just the human event and its
+denial. In the other direction, `VerdictMeet.Passion.both-signs` pairs
+the two direct attributions and pairs the two readers’ objections.
+`VerdictMeet.Passion.expanded-both` uses those pairs to derive both
+signs directly.
+
+The [Python test](../../tests/test_theorem_greatest_lower.py) checks the
+two Agda premise lists against the registry. Agda checks the specified
+contexts. A hypothetical deletion shows why the order matters. If B
+retains only crucifixion and the objection, `cross` still gives B the
+event. The second row falls to **OPPOSED** while the third stays **BOTH**.
+
+With the registered claims restored, deleting either reader’s objection
 leaves the first row **OPEN** in this fragment and the next two
-**SUPPORTED**. The pool still gives **BOTH** until both denials are gone.
+**SUPPORTED**. The pool still gives **BOTH** until both objections are gone.
 
 The result depends on two editorial choices. A reading of flesh as
 bodily tissue alone could withhold both Cyril grants because the language

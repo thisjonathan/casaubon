@@ -676,6 +676,35 @@ module VerdictMeet where
     cyril-opposed : Status CyrilChallenge question opposed
     cyril-opposed = objection-alone cyril-only-objection (object , object)
 
+    -- Replace each book by its direct signed premises before adding objections.
+    data GregoryClaims : Grant → Set where
+      gregory-mind : GregoryClaims (local (affirm (p-mind t-word)))
+      gregory-maxim : GregoryClaims (local (affirm (p-requires t-intellect)))
+      gregory-event : GregoryClaims (local (affirm (p-suffered t-word t-human)))
+      gregory-denial : GregoryClaims (local (deny (p-suffered t-word t-divine)))
+      gregory-title : GregoryClaims (local (affirm (p-theotokos t-mary)))
+
+    data CyrilClaims : Grant → Set where
+      cyril-event : CyrilClaims (local (affirm (p-suffered t-word t-human)))
+      crucifixion : CyrilClaims (local (affirm (p-crucified t-word t-human)))
+
+    Expanded : Grant → Set
+    Expanded g = Challenged GregoryClaims g × Challenged CyrilClaims g
+
+    -- Example.Extended contains just the local event and its opposite.
+    only-signs : Inclusion Expanded Example.Extended
+    only-signs (_ , retain cyril-event) = Example.keep Example.yes
+    only-signs (retain () , retain crucifixion)
+    only-signs (_ , object) = Example.objection
+
+    both-signs : Inclusion Example.Extended Expanded
+    both-signs (Example.keep Example.yes) = retain gregory-event , retain cyril-event
+    both-signs Example.objection = object , object
+
+    expanded-both : Status Expanded question both
+    expanded-both = given (both-signs (Example.keep Example.yes)) ,
+                    given (both-signs Example.objection)
+
     -- Keep Gregory101 clauses 1, 2, 4 and 5 locally. A book grant
     -- would also restore clause 3, the human event under examination.
     data Capacity : Grant → Set where

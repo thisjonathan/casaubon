@@ -2,6 +2,7 @@
 import unittest
 from pathlib import Path
 
+from casaubon import certify
 from casaubon.compare import compare
 from casaubon.dialogue import close, run, status
 from casaubon.registry import DOCS
@@ -100,6 +101,47 @@ class SharedEvidenceTests(unittest.TestCase):
         trial, end, _ = section.partition("```text\n")[2].partition("```")
         self.assertTrue(end)
         self.assertEqual(trial.splitlines(), CYRIL_TRIAL)
+
+    def test_expanded_cyril_intersection_certificate(self):
+        module = ROOT / "agda/KnowledgeOrder.agda"
+        guide = ROOT / "docs/laws/KnowledgeOrder.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        meet = module.read_text(encoding="utf-8").partition("module VerdictMeet where")[2]
+        passion = meet.partition("  module Passion where")[2]
+        section = guide.read_text(encoding="utf-8").partition(
+            "### Can different books grant the same event directly?"
+        )[2].split("\n### ", 1)[0]
+        for key, context, count in (("Gregory101", "GregoryClaims", 5),
+                                    ("Cyril12", "CyrilClaims", 2)):
+            claims = DOCS[key].claims
+            self.assertEqual(len(claims), count)
+            header = f"    data {context} : Grant → Set where\n"
+            _, found, body = passion.partition(header)
+            self.assertTrue(found, header)
+            signatures = [line.partition(" : ")[2] for line in body.split("\n\n", 1)[0].splitlines()]
+            self.assertCountEqual(signatures, [
+                f"{context} (local {certify._signed(claim)})" for claim in claims
+            ])
+
+        for declaration in (
+            "Expanded g = Challenged GregoryClaims g × Challenged CyrilClaims g",
+            "only-signs : Inclusion Expanded Example.Extended",
+            "both-signs : Inclusion Example.Extended Expanded",
+            "expanded-both : Status Expanded question both",
+        ):
+            self.assertIn("    " + declaration, passion.splitlines())
+            self.assertIn(f"`VerdictMeet.Passion.{declaration.split()[0]}`", section)
+
+        # Losing the direct event leaves Cyril's inference intact.
+        cross_only = DOCS["Cyril12"].claims.keys() - {QUESTION}
+        self.assertEqual(cross_only, {"crucified(word,human)"})
+        objection = {"!" + QUESTION}
+        b = cross_only | objection
+        shared = (DOCS["Gregory101"].claims.keys() | objection) & b
+        self.assertEqual(status(close(local=dict.fromkeys(b, "B")), QUESTION), "both")
+        self.assertEqual(shared, objection)
+        self.assertEqual(status(close(local=dict.fromkeys(shared, "C")), QUESTION), "opposed")
 
     def test_shared_denial_with_distinct_affirmation_proofs(self):
         def grants(voice):
