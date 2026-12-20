@@ -8,6 +8,9 @@ from casaubon.dialogue import Session, close
 ROOT = Path(__file__).resolve().parents[1]
 P = "priorabsence(word)"
 N = "!" + P
+TITLE = "theotokos(mary)"
+WORD_BIRTH = "born(word,mary,human)"
+GAMMA3 = ("A + born(child,mary,human)", "B + god(word)", "B + sameperson(child,word)")
 
 
 class QuoteVoiceTests(unittest.TestCase):
@@ -44,12 +47,14 @@ class QuoteVoiceTests(unittest.TestCase):
             docs, local = session.context(("A", "B"))
             self.assertEqual(set(docs), {"Arius", "325"})
             self.assertEqual(local, {})
+            initial = set(close(docs, local))
             self.assertEqual(close(*session.context(("B",)))[P].origin,
                              "Arius · Church History I.4, close of letter")
             session.turn(f"A {move} {P}")
             session.turn(f"A&B ? {P}")
             self.assertEqual(session.samples[-1][3], "both")
             pools.append(set(close(*session.context(("A", "B")))))
+            self.assertEqual(pools[-1], initial)
             session.turn(f"A ? {P}")
             self.assertEqual(session.samples[-1][:4],
                              (("325",), () if move == "~" else (P,), P, private))
@@ -60,6 +65,78 @@ class QuoteVoiceTests(unittest.TestCase):
         self.assertEqual(len(pools[0]), 7)
         self.assertEqual(pools[0], {P, N, "begotten(word,father)", "beforeages(word)",
                                     "!created(word)", "sameessence(word,father)", "god(word)"})
+
+    def test_distributed_title_and_birth(self):
+        expected = {"born(child,mary,human)", "god(word)", "sameperson(child,word)",
+                    WORD_BIRTH, TITLE}
+        for claim in (TITLE, WORD_BIRTH):
+            for move in ("~", "+"):
+                with self.subTest(claim=claim, move=move):
+                    session = Session()
+                    for line in GAMMA3:
+                        session.turn(line)
+                    docs, local = session.context(("A", "B"))
+                    self.assertEqual(docs, ())
+                    self.assertEqual(set(local), expected - {WORD_BIRTH, TITLE})
+                    self.assertEqual(set(close(docs, local)), expected)
+                    session.turn(f"A {move} {claim}")
+                    pool = close(*session.context(("A", "B")))
+                    self.assertEqual(set(pool), expected)
+                    session.turn(f"A&B ? {TITLE}")
+                    self.assertEqual(session.samples[-1][3], "supported")
+                    session.turn(f"A ? {TITLE}")
+                    direct = move == "+" and claim == TITLE
+                    self.assertEqual(session.samples[-1][3], "supported" if direct else "open")
+                    session.turn(f"B ? {TITLE}")
+                    self.assertEqual(session.samples[-1][3], "open")
+                    if direct:
+                        self.assertEqual(pool[TITLE].origin, "A, turn 4")
+                    else:
+                        self.assertTrue(pool[TITLE].origin.startswith("title · "))
+                        birth, deity = pool[TITLE].premises
+                        self.assertEqual((birth.claim, deity.claim), (WORD_BIRTH, "god(word)"))
+                        if move == "+":
+                            self.assertEqual(birth.origin, "A, turn 4")
+                            self.assertEqual(birth.premises, ())
+                        else:
+                            self.assertTrue(birth.origin.startswith("birth · "))
+
+    def test_without_prior_derivation(self):
+        for setup, claim, before, after in [
+            ((f"B ~ {P}", "A uses 325"), P, "opposed", "both"),
+            (GAMMA3[:-1], TITLE, "open", "supported"),
+        ]:
+            pools = []
+            for move, expected in [("~", before), ("+", after)]:
+                with self.subTest(claim=claim, move=move):
+                    session = Session()
+                    for line in setup:
+                        session.turn(line)
+                    session.turn(f"A {move} {claim}")
+                    session.turn(f"A&B ? {claim}")
+                    self.assertEqual(session.samples[-1][3], expected)
+                    pools.append(set(close(*session.context(("A", "B")))))
+            self.assertNotIn(claim, pools[0])
+            self.assertEqual(pools[1], pools[0] | {claim})
+
+    def test_prior_derivability_law(self):
+        module = ROOT / "agda/Attribution.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        for path in (module, guide):
+            self.assertTrue(path.is_file(), path)
+        source = module.read_text(encoding="utf-8")
+        article = guide.read_text(encoding="utf-8")
+        for theorem in ("PriorDerivation.equivalence", "PriorDerivation.forwardStatus",
+                        "PriorDerivation.backwardStatus", "Documentary.backward",
+                        "Distributed.collapse", "Distributed.nested"):
+            name, lemma = theorem.split(".")
+            with self.subTest(theorem=theorem):
+                _, marker, body = source.partition(f"module {name} ")
+                self.assertTrue(marker, name)
+                self.assertIn(f"  {lemma} :", body.partition("\nmodule ")[0])
+                self.assertIn(f"[{theorem}](../../agda/Attribution.agda)", article)
+        trial = (*GAMMA3, f"A ~ {TITLE}", f"A&B ? {TITLE}", f"A ? {TITLE}")
+        self.assertIn("\n".join(trial), article)
 
     def test_article_and_proof(self):
         module = ROOT / "agda/Attribution.agda"

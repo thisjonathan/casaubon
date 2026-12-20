@@ -452,15 +452,70 @@ Why does `RepeatedGrant` fail to apply? The pool
 initially contains two book grants. `Documentary.noLocal` excludes a
 local grant of the affirmation at either voice. Consequently no inclusion
 can take every grant back after A commits (`Documentary.noReverseInclusion`).
-Pooled proofs still travel forward under commitment. The checked verdicts
-here concern prior absence alone. Whether every pooled proof can travel
-back by substituting a derivation for a grant is a separate question.
 
-The [Python regression](../../tests/test_theorem_quote_voice.py) compares
-the entire pooled closures in these two runs. They contain the same seven
-signs. The five claims of `325` and three of `Arius` overlap on
-`begotten(word,father)`, and A’s new affirmation already follows from
-the letter.
+### When can every pooled proof go back?
+
+[PriorDerivation.equivalence](../../agda/Attribution.agda) gives an exact
+condition for a single cumulative commitment of a signed claim p at either
+voice. **Every pooled derivation goes back exactly when the earlier pool
+already derives p.** For necessity, the later pool has a one-step proof of
+p from the new grant. Any backward map must take that proof to an earlier
+proof of p.
+
+For sufficiency, a proof tree can use the new grant many times. At each
+such leaf, `substitute` inserts the earlier proof of p. Each old local
+grant keeps its voice, each documentary clause keeps its book, and each
+inference is rebuilt from its premises. [Documentary.backward](../../agda/Attribution.agda)
+uses B’s letter in place of A’s new affirmation. An earlier local grant
+as in `RepeatedGrant` is one way to supply the required proof.
+
+[PriorDerivation.forwardStatus](../../agda/Attribution.agda) and
+[PriorDerivation.backwardStatus](../../agda/Attribution.agda) carry a
+certificate of SUPPORTED, OPPOSED, OPEN or BOTH for any fixed signed
+question in either direction. A derivation of the opposite sign travels
+like any other proof. Evidence of absence runs the other way. To exclude
+a later proof, for example, the earlier refutation consumes its backward
+image. OPEN excludes both signs in this fragment.
+
+The [Python regression](../../tests/test_theorem_quote_voice.py) finds
+the same seven pooled signs in the two documentary trials. The five
+claims of `325` and three of `Arius` overlap on `begotten(word,father)`.
+With `B ~ priorabsence(word)` in place of `B uses Arius`, B remains a
+participant but the letter drops out. Now A’s report leaves the pool
+OPPOSED and A’s commitment makes it BOTH.
+
+### What if neither reader can supply the proof alone?
+
+In this hypothetical variation on [case 10](../../sources/10-premises/dialogue.txt),
+the first three moves build Γ₃ in a fresh `python3.12 -B dialogue.py`
+session without books, grants or readings.
+
+```text
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+A ~ theotokos(mary)
+A&B ? theotokos(mary)
+A ? theotokos(mary)
+```
+
+The pool supports the title while A leaves it OPEN. With `A + theotokos(mary)`
+on line four, A also answers SUPPORTED. B still lacks the child’s birth.
+Both pools contain exactly the three starting signs, the Word’s human
+birth and the title. Removing the identity on line three breaks the
+inference. The two pooled answers then diverge, OPEN and SUPPORTED.
+
+Which proof survives? In the extended pool the direct commitment and
+the older argument by `rule-title` have distinct last steps.
+[Distributed.collapse](../../agda/Attribution.agda) shows that substitution
+takes both to the same earlier proof. The backward map can erase provenance.
+
+A second pair of runs replaces the title on line four alone with
+`born(word,mary,human)`, again comparing `~` and `+`. The five signs
+remain the same. A still lacks divinity and leaves the title OPEN.
+[Distributed.nested](../../agda/Attribution.agda) checks the change
+inside the proof. Under `rule-title`, A’s new birth leaf expands to
+`rule-birth` using B’s identification and A’s account of the child’s birth.
 
 ## Limits and checks
 

@@ -4,7 +4,293 @@ module Attribution where
 open import Base using (_≡_; refl; fst; snd)
 open import Councils
 open import Conversation
+open import Pooling using (separate; together)
 open import KnowledgeOrder using (Inclusion; Transport; transport; status-monotone; ⊑-antisym)
+
+-- Unlike inclusion, substitution can replace a local leaf by a whole proof.
+-- Documentary constructors still require the corresponding book.
+module _ {C D : Scope}
+         (books : ∀ {d} → C (book d) → D (book d))
+         (locals : ∀ {q} → C (local q) → Derive D q) where
+  substitute : Transport C D
+  substitute (given g) = locals g
+  substitute (from-325-1 g) = from-325-1 (books g)
+  substitute (from-325-2 g) = from-325-2 (books g)
+  substitute (from-325-3 g) = from-325-3 (books g)
+  substitute (from-325-4 g) = from-325-4 (books g)
+  substitute (from-325-5 g) = from-325-5 (books g)
+  substitute (from-Arius-1 g) = from-Arius-1 (books g)
+  substitute (from-Arius-2 g) = from-Arius-2 (books g)
+  substitute (from-Arius-3 g) = from-Arius-3 (books g)
+  substitute (from-362-1 g) = from-362-1 (books g)
+  substitute (from-362-2 g) = from-362-2 (books g)
+  substitute (from-362-3 g) = from-362-3 (books g)
+  substitute (from-Tert25-1 g) = from-Tert25-1 (books g)
+  substitute (from-381-1 g) = from-381-1 (books g)
+  substitute (from-381-2 g) = from-381-2 (books g)
+  substitute (from-381-3 g) = from-381-3 (books g)
+  substitute (from-381-4 g) = from-381-4 (books g)
+  substitute (from-381-5 g) = from-381-5 (books g)
+  substitute (from-381-6 g) = from-381-6 (books g)
+  substitute (from-381-7 g) = from-381-7 (books g)
+  substitute (from-382-1 g) = from-382-1 (books g)
+  substitute (from-382-2 g) = from-382-2 (books g)
+  substitute (from-382-3 g) = from-382-3 (books g)
+  substitute (from-382-4 g) = from-382-4 (books g)
+  substitute (from-382-5 g) = from-382-5 (books g)
+  substitute (from-382-6 g) = from-382-6 (books g)
+  substitute (from-431-1 g) = from-431-1 (books g)
+  substitute (from-431-2 g) = from-431-2 (books g)
+  substitute (from-431-3 g) = from-431-3 (books g)
+  substitute (from-431-4 g) = from-431-4 (books g)
+  substitute (from-431-5 g) = from-431-5 (books g)
+  substitute (from-431-6 g) = from-431-6 (books g)
+  substitute (from-431-7 g) = from-431-7 (books g)
+  substitute (from-431-8 g) = from-431-8 (books g)
+  substitute (from-431-9 g) = from-431-9 (books g)
+  substitute (from-Nestorius-1 g) = from-Nestorius-1 (books g)
+  substitute (from-Nestorius-2 g) = from-Nestorius-2 (books g)
+  substitute (from-Nestorius-3 g) = from-Nestorius-3 (books g)
+  substitute (from-Nestorius-4 g) = from-Nestorius-4 (books g)
+  substitute (from-1994-1 g) = from-1994-1 (books g)
+  substitute (from-1994-2 g) = from-1994-2 (books g)
+  substitute (from-1994-3 g) = from-1994-3 (books g)
+  substitute (from-1994-4 g) = from-1994-4 (books g)
+  substitute (from-1994-5 g) = from-1994-5 (books g)
+  substitute (from-1994-6 g) = from-1994-6 (books g)
+  substitute (from-Cyril12-1 g) = from-Cyril12-1 (books g)
+  substitute (from-Cyril12-2 g) = from-Cyril12-2 (books g)
+  substitute (from-Leo28-1 g) = from-Leo28-1 (books g)
+  substitute (from-451-1 g) = from-451-1 (books g)
+  substitute (from-451-2 g) = from-451-2 (books g)
+  substitute (from-451-3 g) = from-451-3 (books g)
+  substitute (from-451-4 g) = from-451-4 (books g)
+  substitute (from-451-5 g) = from-451-5 (books g)
+  substitute (from-451-6 g) = from-451-6 (books g)
+  substitute (from-451-7 g) = from-451-7 (books g)
+  substitute (from-451-8 g) = from-451-8 (books g)
+  substitute (from-451-9 g) = from-451-9 (books g)
+  substitute (from-451-10 g) = from-451-10 (books g)
+  substitute (from-451-11 g) = from-451-11 (books g)
+  substitute (from-451-12 g) = from-451-12 (books g)
+  substitute (from-451-13 g) = from-451-13 (books g)
+  substitute (from-451-14 g) = from-451-14 (books g)
+  substitute (from-Vincent14-1 g) = from-Vincent14-1 (books g)
+  substitute (from-Vincent14-2 g) = from-Vincent14-2 (books g)
+  substitute (from-Vincent14-3 g) = from-Vincent14-3 (books g)
+  substitute (from-553-1 g) = from-553-1 (books g)
+  substitute (from-553-2 g) = from-553-2 (books g)
+  substitute (from-553-3 g) = from-553-3 (books g)
+  substitute (from-553-4 g) = from-553-4 (books g)
+  substitute (from-553-5 g) = from-553-5 (books g)
+  substitute (from-553-6 g) = from-553-6 (books g)
+  substitute (from-553-7 g) = from-553-7 (books g)
+  substitute (from-553-8 g) = from-553-8 (books g)
+  substitute (from-553-9 g) = from-553-9 (books g)
+  substitute (from-553-10 g) = from-553-10 (books g)
+  substitute (from-553-11 g) = from-553-11 (books g)
+  substitute (from-553-12 g) = from-553-12 (books g)
+  substitute (from-553-13 g) = from-553-13 (books g)
+  substitute (from-553-14 g) = from-553-14 (books g)
+  substitute (from-553-15 g) = from-553-15 (books g)
+  substitute (from-681-1 g) = from-681-1 (books g)
+  substitute (from-681-2 g) = from-681-2 (books g)
+  substitute (from-681-3 g) = from-681-3 (books g)
+  substitute (from-681-4 g) = from-681-4 (books g)
+  substitute (from-681-5 g) = from-681-5 (books g)
+  substitute (from-681-6 g) = from-681-6 (books g)
+  substitute (from-681-7 g) = from-681-7 (books g)
+  substitute (from-681-8 g) = from-681-8 (books g)
+  substitute (from-681-9 g) = from-681-9 (books g)
+  substitute (from-681-10 g) = from-681-10 (books g)
+  substitute (from-2014-1 g) = from-2014-1 (books g)
+  substitute (from-2014-2 g) = from-2014-2 (books g)
+  substitute (from-2014-3 g) = from-2014-3 (books g)
+  substitute (from-2014-4 g) = from-2014-4 (books g)
+  substitute (from-2014-5 g) = from-2014-5 (books g)
+  substitute (from-2014-6 g) = from-2014-6 (books g)
+  substitute (from-2014-7 g) = from-2014-7 (books g)
+  substitute (from-2014-8 g) = from-2014-8 (books g)
+  substitute (from-787-1 g) = from-787-1 (books g)
+  substitute (from-787-2 g) = from-787-2 (books g)
+  substitute (from-787-3 g) = from-787-3 (books g)
+  substitute (from-787-4 g) = from-787-4 (books g)
+  substitute (from-1439-1 g) = from-1439-1 (books g)
+  substitute (from-1439-2 g) = from-1439-2 (books g)
+  substitute (from-Gregory101-1 g) = from-Gregory101-1 (books g)
+  substitute (from-Gregory101-2 g) = from-Gregory101-2 (books g)
+  substitute (from-Gregory101-3 g) = from-Gregory101-3 (books g)
+  substitute (from-Gregory101-4 g) = from-Gregory101-4 (books g)
+  substitute (from-Gregory101-5 g) = from-Gregory101-5 (books g)
+  substitute (from-John1526-1 g) = from-John1526-1 (books g)
+  substitute (from-Quicumque-1 g) = from-Quicumque-1 (books g)
+  substitute (from-Quicumque-2 g) = from-Quicumque-2 (books g)
+  substitute (from-Quicumque-3 g) = from-Quicumque-3 (books g)
+  substitute (from-Augustine5-1 g) = from-Augustine5-1 (books g)
+  substitute (from-Augustine5-2 g) = from-Augustine5-2 (books g)
+
+  substitute (rule-healing p q) =
+    rule-healing (substitute p) (substitute q)
+  substitute (rule-birth p q) =
+    rule-birth (substitute p) (substitute q)
+  substitute (rule-passion p q) =
+    rule-passion (substitute p) (substitute q)
+  substitute (rule-cross p) =
+    rule-cross (substitute p)
+  substitute (rule-united p q r) =
+    rule-united (substitute p) (substitute q) (substitute r)
+  substitute (rule-title p q) =
+    rule-title (substitute p) (substitute q)
+  substitute (rule-jointfather p) =
+    rule-jointfather (substitute p)
+  substitute (rule-jointson p) =
+    rule-jointson (substitute p)
+  substitute (rule-jointnotsole p) =
+    rule-jointnotsole (substitute p)
+  substitute (rule-solefather p) =
+    rule-solefather (substitute p)
+  substitute (rule-solenotson p) =
+    rule-solenotson (substitute p)
+  substitute (rule-solejoint p) =
+    rule-solejoint (substitute p)
+  substitute (rule-honour p q) =
+    rule-honour (substitute p) (substitute q)
+
+  substitute (rule-essencesOneExcludesTwo p) =
+    rule-essencesOneExcludesTwo (substitute p)
+  substitute (rule-essencesOneExcludesThree p) =
+    rule-essencesOneExcludesThree (substitute p)
+  substitute (rule-essencesTwoExcludesOne p) =
+    rule-essencesTwoExcludesOne (substitute p)
+  substitute (rule-essencesTwoExcludesThree p) =
+    rule-essencesTwoExcludesThree (substitute p)
+  substitute (rule-essencesThreeExcludesOne p) =
+    rule-essencesThreeExcludesOne (substitute p)
+  substitute (rule-essencesThreeExcludesTwo p) =
+    rule-essencesThreeExcludesTwo (substitute p)
+  substitute (rule-hypostasesOneExcludesTwo p) =
+    rule-hypostasesOneExcludesTwo (substitute p)
+  substitute (rule-hypostasesOneExcludesThree p) =
+    rule-hypostasesOneExcludesThree (substitute p)
+  substitute (rule-hypostasesTwoExcludesOne p) =
+    rule-hypostasesTwoExcludesOne (substitute p)
+  substitute (rule-hypostasesTwoExcludesThree p) =
+    rule-hypostasesTwoExcludesThree (substitute p)
+  substitute (rule-hypostasesThreeExcludesOne p) =
+    rule-hypostasesThreeExcludesOne (substitute p)
+  substitute (rule-hypostasesThreeExcludesTwo p) =
+    rule-hypostasesThreeExcludesTwo (substitute p)
+  substitute (rule-subjectsOneExcludesTwo p) =
+    rule-subjectsOneExcludesTwo (substitute p)
+  substitute (rule-subjectsOneExcludesThree p) =
+    rule-subjectsOneExcludesThree (substitute p)
+  substitute (rule-subjectsTwoExcludesOne p) =
+    rule-subjectsTwoExcludesOne (substitute p)
+  substitute (rule-subjectsTwoExcludesThree p) =
+    rule-subjectsTwoExcludesThree (substitute p)
+  substitute (rule-subjectsThreeExcludesOne p) =
+    rule-subjectsThreeExcludesOne (substitute p)
+  substitute (rule-subjectsThreeExcludesTwo p) =
+    rule-subjectsThreeExcludesTwo (substitute p)
+  substitute (rule-naturesOneExcludesTwo p) =
+    rule-naturesOneExcludesTwo (substitute p)
+  substitute (rule-naturesOneExcludesThree p) =
+    rule-naturesOneExcludesThree (substitute p)
+  substitute (rule-naturesTwoExcludesOne p) =
+    rule-naturesTwoExcludesOne (substitute p)
+  substitute (rule-naturesTwoExcludesThree p) =
+    rule-naturesTwoExcludesThree (substitute p)
+  substitute (rule-naturesThreeExcludesOne p) =
+    rule-naturesThreeExcludesOne (substitute p)
+  substitute (rule-naturesThreeExcludesTwo p) =
+    rule-naturesThreeExcludesTwo (substitute p)
+  substitute (rule-naturalwillsOneExcludesTwo p) =
+    rule-naturalwillsOneExcludesTwo (substitute p)
+  substitute (rule-naturalwillsOneExcludesThree p) =
+    rule-naturalwillsOneExcludesThree (substitute p)
+  substitute (rule-naturalwillsTwoExcludesOne p) =
+    rule-naturalwillsTwoExcludesOne (substitute p)
+  substitute (rule-naturalwillsTwoExcludesThree p) =
+    rule-naturalwillsTwoExcludesThree (substitute p)
+  substitute (rule-naturalwillsThreeExcludesOne p) =
+    rule-naturalwillsThreeExcludesOne (substitute p)
+  substitute (rule-naturalwillsThreeExcludesTwo p) =
+    rule-naturalwillsThreeExcludesTwo (substitute p)
+  substitute (rule-personalwillsOneExcludesTwo p) =
+    rule-personalwillsOneExcludesTwo (substitute p)
+  substitute (rule-personalwillsOneExcludesThree p) =
+    rule-personalwillsOneExcludesThree (substitute p)
+  substitute (rule-personalwillsTwoExcludesOne p) =
+    rule-personalwillsTwoExcludesOne (substitute p)
+  substitute (rule-personalwillsTwoExcludesThree p) =
+    rule-personalwillsTwoExcludesThree (substitute p)
+  substitute (rule-personalwillsThreeExcludesOne p) =
+    rule-personalwillsThreeExcludesOne (substitute p)
+  substitute (rule-personalwillsThreeExcludesTwo p) =
+    rule-personalwillsThreeExcludesTwo (substitute p)
+  substitute (rule-operationsOneExcludesTwo p) =
+    rule-operationsOneExcludesTwo (substitute p)
+  substitute (rule-operationsOneExcludesThree p) =
+    rule-operationsOneExcludesThree (substitute p)
+  substitute (rule-operationsTwoExcludesOne p) =
+    rule-operationsTwoExcludesOne (substitute p)
+  substitute (rule-operationsTwoExcludesThree p) =
+    rule-operationsTwoExcludesThree (substitute p)
+  substitute (rule-operationsThreeExcludesOne p) =
+    rule-operationsThreeExcludesOne (substitute p)
+  substitute (rule-operationsThreeExcludesTwo p) =
+    rule-operationsThreeExcludesTwo (substitute p)
+  substitute (rule-principlesOneExcludesTwo p) =
+    rule-principlesOneExcludesTwo (substitute p)
+  substitute (rule-principlesOneExcludesThree p) =
+    rule-principlesOneExcludesThree (substitute p)
+  substitute (rule-principlesTwoExcludesOne p) =
+    rule-principlesTwoExcludesOne (substitute p)
+  substitute (rule-principlesTwoExcludesThree p) =
+    rule-principlesTwoExcludesThree (substitute p)
+  substitute (rule-principlesThreeExcludesOne p) =
+    rule-principlesThreeExcludesOne (substitute p)
+  substitute (rule-principlesThreeExcludesTwo p) =
+    rule-principlesThreeExcludesTwo (substitute p)
+
+-- A refutation consumes a proof, so it travels against the proof map.
+transferStatus : ∀ {C D} → Transport C D → Transport D C →
+                 (q : Signed) (v : Verdict) → Status C q v → Status D q v
+transferStatus f b q supported (yes , no) = f yes , (λ h → no (b h))
+transferStatus f b q opposed (no , yes) = (λ h → no (b h)) , f yes
+transferStatus f b q unsettled (l , r) = (λ h → l (b h)) , (λ h → r (b h))
+transferStatus f b q both (l , r) = f l , f r
+
+module PriorDerivation (Γ : World) (s : Voice) (p : Signed) where
+  Δ = Extend Γ s (local p)
+
+  forward : Transport (Pool Γ) (Pool Δ)
+  forward = preservePool (commit s p)
+
+  necessary : Transport (Pool Δ) (Pool Γ) → Derive (Pool Γ) p
+  necessary back = back (given (via s (new refl)))
+
+  backward : Derive (Pool Γ) p → Transport (Pool Δ) (Pool Γ)
+  backward prior = substitute books locals
+    where
+    books : ∀ {d} → Pool Δ (book d) → Pool Γ (book d)
+    books (via t (old g)) = via t g
+
+    locals : ∀ {q} → Pool Δ (local q) → Derive (Pool Γ) q
+    locals (via t (old g)) = given (via t g)
+    locals (via t (new _)) = prior
+
+  equivalence : (Transport (Pool Δ) (Pool Γ) → Derive (Pool Γ) p) ×
+                (Derive (Pool Γ) p → Transport (Pool Δ) (Pool Γ))
+  equivalence = necessary , backward
+
+  forwardStatus : Derive (Pool Γ) p → (q : Signed) (v : Verdict) →
+                  Status (Pool Γ) q v → Status (Pool Δ) q v
+  forwardStatus prior = transferStatus forward (backward prior)
+
+  backwardStatus : Derive (Pool Γ) p → (q : Signed) (v : Verdict) →
+                   Status (Pool Δ) q v → Status (Pool Γ) q v
+  backwardStatus prior = transferStatus (backward prior) forward
 
 -- The pool already has the very grant that the speaker adds.
 module RepeatedGrant (Γ : World) (s : Voice) (p : Signed)
@@ -107,9 +393,13 @@ module Documentary where
   quotedPool : Status (Pool quoted) p both
   quotedPool = transport (via B) letter , transport (via A) (snd quotedAnswer)
 
+  module Letter = PriorDerivation quoted A p
+
+  backward : Transport (Pool accepted) (Pool quoted)
+  backward = Letter.backward (fst quotedPool)
+
   acceptedPool : Status (Pool accepted) p both
-  acceptedPool = preservePool (commit A p) (fst quotedPool) ,
-                 preservePool (commit A p) (snd quotedPool)
+  acceptedPool = Letter.forwardStatus (fst quotedPool) p both quotedPool
 
   quotation : Script Empty quoted
   quotation = start then report A p then joint p (fst quotedPool) then
@@ -129,3 +419,46 @@ module Documentary where
     sharedAfter : Shared accepted p
     sharedAfter A = fst acceptedAnswer
     sharedAfter B = preserveSpeaker (commit A p) B letter
+
+-- Case 10 with the identity still in scope. The two commitments below
+-- are separate extensions of Γ₃, each with no earlier local supplier.
+module Distributed where
+  wordBirth = affirm (p-born t-word t-mary t-human)
+  module Title = PriorDerivation Γ₃ A title
+  module Birth = PriorDerivation Γ₃ A wordBirth
+
+  noTitle : Pool Γ₃ (local title) → ⊥
+  noTitle (via s g) = neither s (given g)
+
+  noBirth : Pool Γ₃ (local wordBirth) → ⊥
+  noBirth (via _ (old (old (old ()))))
+
+  before : Status (Γ₃ A) title unsettled
+  before = separate A
+
+  after : Status (Title.Δ A) title supported
+  after = given (new refl) , (λ { (given (old g)) → snd before (given g) })
+
+  unchanged : Status (Pool Title.Δ) title supported
+  unchanged = Title.forwardStatus pooled title supported together
+
+  direct inferred : Derive (Pool Title.Δ) title
+  direct = given (via A (new refl))
+  inferred = Title.forward pooled
+
+  distinct : direct ≡ inferred → ⊥
+  distinct ()
+
+  collapse : Title.backward pooled direct ≡ Title.backward pooled inferred
+  collapse = refl
+
+  earlierBirth : Derive (Pool Γ₃) wordBirth
+  earlierBirth = rule-birth (given (via B (new refl)))
+                            (given (via A (old (old (new refl)))))
+
+  usingNewBirth : Derive (Pool Birth.Δ) title
+  usingNewBirth = rule-title (given (via A (new refl)))
+                             (Birth.forward (given (via B (old (new refl)))))
+
+  nested : Birth.backward earlierBirth usingNewBirth ≡ pooled
+  nested = refl
