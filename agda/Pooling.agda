@@ -68,14 +68,8 @@ module TitleObservations where
     lift : ∀ {p} → Seen Γ p → Derive (Pool Γ) p
     lift (at s h) = transport (via s) h
 
-  -- These inversions apply both to a single voice and to the pool.
-  module Invert {C : Scope} (only : ∀ {g} → C g → Allowed g) where
-    excluded : ∀ {g} {X : Set} → (Allowed g → ⊥) → C g → X
-    excluded reject h = ⊥-elim (reject (only h))
-
-    bookImpossible : ∀ {d} {X : Set} → C (book d) → X
-    bookImpossible = excluded (λ ())
-
+  -- The three original leaves need only the exclusion of books.
+  module Bookless {C : Scope} (bookImpossible : ∀ {d} {X : Set} → C (book d) → X) where
     leaf : ∀ {p} → Allowed (local p) → Derive C p → C (local p)
     leaf _ (given g) = g
     leaf childBorn (from-431-3 g) = bookImpossible g
@@ -91,6 +85,16 @@ module TitleObservations where
     leaf divine (from-451-2 g) = bookImpossible g
     leaf divine (from-553-15 g) = bookImpossible g
     leaf divine (from-681-5 g) = bookImpossible g
+
+  -- These inversions apply both to a single voice and to the pool.
+  module Invert {C : Scope} (only : ∀ {g} → C g → Allowed g) where
+    excluded : ∀ {g} {X : Set} → (Allowed g → ⊥) → C g → X
+    excluded reject h = ⊥-elim (reject (only h))
+
+    bookImpossible : ∀ {d} {X : Set} → C (book d) → X
+    bookImpossible = excluded (λ ())
+
+    open Bookless {C} bookImpossible public
 
     bornWord : Derive C (affirm (p-born t-word t-mary t-human)) →
                Derive C birth × Derive C identity
@@ -206,3 +210,68 @@ module TitleObservations where
   module NoBirth = Omit birth childBorn fst
   module NoIdentity = Omit identity sameChild (λ x → fst (snd x))
   module NoDeity = Omit deity divine (λ x → snd (snd x))
+
+-- The Word's human birth may now be a grant as well as a conclusion.
+module WordBirthObservations where
+  open import Base using (fst; ⊥-elim)
+  open TitleObservations using (Allowed; childBorn; sameChild; divine; Seen; at; module Bookless)
+
+  wordBirth : Signed
+  wordBirth = affirm (p-born t-word t-mary t-human)
+
+  data Permitted : Scope where
+    original : ∀ {g} → Allowed g → Permitted g
+    wordBorn : Permitted (local wordBirth)
+
+  Only : World → Set
+  Only Γ = ∀ {s g} → Γ s g → Permitted g
+
+  data Route (Γ : World) : Set where
+    direct : Pool Γ (local wordBirth) → Route Γ
+    identified : Seen Γ birth → Seen Γ identity → Route Γ
+
+  Observations : World → Set
+  Observations Γ = Seen Γ deity × Route Γ
+
+  combine : ∀ {Γ} → Observations Γ → Derive (Pool Γ) title
+  combine (at s d , direct g) = rule-title (given g) (transport (via s) d)
+  combine (d , identified b i) = TitleObservations.combine (b , i , d)
+
+  module Invert {Γ : World} (only : Only Γ) where
+    excluded : ∀ {g} {X : Set} → (Permitted g → ⊥) → Pool Γ g → X
+    excluded reject (via s g) = ⊥-elim (reject (only g))
+
+    bookImpossible : ∀ {d} {X : Set} → Pool Γ (book d) → X
+    bookImpossible = excluded λ { (original ()) }
+
+    observe : ∀ {p} → Allowed (local p) → Derive (Pool Γ) p → Seen Γ p
+    observe q h with Bookless.leaf {Pool Γ} bookImpossible q h
+    ... | via s g = at s (given g)
+
+    route : Derive (Pool Γ) wordBirth → Route Γ
+    route (given g) = direct g
+    route (from-553-3 g) = bookImpossible g
+    route (from-1994-4 g) = bookImpossible g
+    route (rule-birth i b) = identified (observe childBorn b) (observe sameChild i)
+
+    -- An individual yes need not disclose whether the birth was granted.
+    fromAnswer : Seen Γ wordBirth → Route Γ
+    fromAnswer (at s h) = route (transport (via s) h)
+
+    recover : Derive (Pool Γ) title → Observations Γ
+    recover (given g) = excluded (λ { (original ()) }) g
+    recover (from-1994-5 g) = bookImpossible g
+    recover (from-553-9 g) = bookImpossible g
+    recover (from-681-6 g) = bookImpossible g
+    recover (from-Gregory101-5 g) = bookImpossible g
+    recover (rule-title w d) = observe divine d , route w
+
+    noPooledDenial : Derive (Pool Γ) (opposite title) → ⊥
+    noPooledDenial (given g) = excluded (λ { (original ()) }) g
+
+  reconstruct : ∀ {Γ} → Only Γ →
+                (Observations Γ → Status (Pool Γ) title supported) ×
+                (Status (Pool Γ) title supported → Observations Γ)
+  reconstruct only =
+    (λ obs → combine obs , Invert.noPooledDenial only) ,
+    (λ status → Invert.recover only (fst status))

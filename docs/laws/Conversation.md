@@ -164,6 +164,56 @@ the other voice and checks both direct-grant counterexamples.
 Run `python3.12 -B -m unittest tests.test_theorem_title_observations`
 from the repository root.
 
+## What if the Word’s birth is a premise?
+
+Why ask who the child is if a speaker already affirms that Mary bore
+the Word in his humanity? The [mapping for `431`](../../sources/04-ephesus/case.json#L8-L15)
+leaves that birth to inference. The same file records it directly under
+[`1994`, Union and Marian titles](../../sources/04-ephesus/case.json#L41-L48).
+The latter entry also grants the title itself. Adopting the whole
+[Catholic–Assyrian declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
+would therefore hide the effect of the birth premise. Only the local
+mapping and [source notes](../../sources/04-ephesus/README.md) were consulted.
+
+[WordBirthObservations.reconstruct](../../agda/Pooling.agda) allows a
+fourth local affirmation, `born(word,mary,human)`. Books, denials and
+all other grants remain excluded. The pool supports the title exactly
+when **someone supplies divinity** and **either** someone grants the
+Word’s human birth directly **or** the speakers supply the child’s
+human birth and identity with the Word. Both routes can be available.
+The three suppliers in the second argument need not coincide.
+
+This hypothetical trial in a fresh `python3.12 -B dialogue.py` session
+starts without books, commitments or readings.
+
+```text
+use none
+A + born(word,mary,human)
+B + god(word)
+A ? born(word,mary,human)
+B ? born(word,mary,human)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+A alone supports the Word’s birth. Both personal titles are OPEN and
+the pooled title is SUPPORTED. Deleting A’s commitment leaves the six
+earlier answers unchanged. Only B’s divinity answer is positive among
+them. Both personal titles stay OPEN, but the pool now has no birth
+proof and leaves the title OPEN in this fragment.
+
+What does a positive answer to the new question tell us? A speaker
+may have inferred the Word’s birth. `Invert.fromAnswer` transports the
+proof into the pool and distinguishes a local grant from an application
+of `birth`. Conversely, when the child’s birth and identity are split
+between speakers as in Γ₃, both can leave the Word’s birth OPEN.
+The earlier rows still detect that argument.
+
+The [test](../../tests/test_theorem_title_observations.py) compares the
+eight individual answers with the grants and the three title verdicts
+for all 256 distributions. It finds 171 SUPPORTED pools and 85 OPEN.
+
 ## Two routes to the title
 
 Start a fresh `python3.12 -B dialogue.py` session with no commitments or

@@ -1,4 +1,4 @@
-"""Compare six individual answers with a fresh pooled title query."""
+"""Compare individual premise answers with a fresh pooled title query."""
 
 import unittest
 from collections import Counter
@@ -12,9 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 TITLE = "theotokos(mary)"
 PREMISES = ("born(child,mary,human)", "sameperson(child,word)", "god(word)")
 QUESTIONS = tuple(product(("A", "B"), PREMISES))
+WORD_BIRTH = "born(word,mary,human)"
+EXTENDED = QUESTIONS + (("A", WORD_BIRTH), ("B", WORD_BIRTH))
 
 
-def observe(grants):
+def observe(grants, questions=QUESTIONS):
     session = Session()
     session.turn("use none")
     for speaker, claim in grants:
@@ -24,7 +26,7 @@ def observe(grants):
         session.turn(f"{speaker} ? {claim}")
         return session.samples[-1][3]
 
-    answers = {key: ask(*key) for key in QUESTIONS}
+    answers = {key: ask(*key) for key in questions}
     titles = tuple(ask(s, TITLE) for s in ("A", "B", "A&B"))
     return answers, titles
 
@@ -67,6 +69,66 @@ class TitleObservationsTests(unittest.TestCase):
         self.assertEqual(answers, {q: "supported" if q == ("B", "god(word)") else "open"
                                    for q in QUESTIONS})
         self.assertEqual(titles, ("open", "open", "supported"))
+        baseline, before = observe([("B", "god(word)")])
+        self.assertEqual(baseline, answers)
+        self.assertEqual(before, ("open", "open", "open"))
+
+    def test_all_distributions_with_word_birth(self):
+        child, identity, deity = PREMISES
+        counts = Counter()
+        for mask in product((False, True), repeat=len(EXTENDED)):
+            grants = {q for q, include in zip(EXTENDED, mask) if include}
+            answers, titles = observe(sorted(grants), EXTENDED)
+            for speaker, title in zip(("A", "B", "A&B"), titles):
+                local = {p for s, p in grants if s in speaker.split("&")}
+                born = WORD_BIRTH in local or {child, identity} <= local
+                if speaker != "A&B":
+                    for p in PREMISES:
+                        self.assertEqual(answers[speaker, p],
+                                         "supported" if p in local else "open", grants)
+                    self.assertEqual(answers[speaker, WORD_BIRTH],
+                                     "supported" if born else "open", grants)
+                self.assertEqual(title, "supported" if born and deity in local else "open",
+                                 grants)
+            seen = {p for (_, p), v in answers.items() if v == "supported"}
+            sufficient = deity in seen and (WORD_BIRTH in seen or {child, identity} <= seen)
+            self.assertEqual(titles[2], "supported" if sufficient else "open", grants)
+            counts[titles[2]] += 1
+        self.assertEqual(counts, {"supported": 171, "open": 85})
+
+    def test_word_birth_reconstruction_declaration(self):
+        module = ROOT / "agda/Pooling.agda"
+        self.assertTrue(module.is_file())
+        source = module.read_text(encoding="utf-8")
+        namespace = "module WordBirthObservations where"
+        self.assertIn(namespace, source.splitlines())
+        self.assertIn("\n  reconstruct :", source.partition(namespace)[2])
+
+    def test_word_birth_article_trial(self):
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(guide.is_file())
+        article = guide.read_text(encoding="utf-8")
+        link = "[WordBirthObservations.reconstruct](../../agda/Pooling.agda)"
+        self.assertIn(link, article)
+        section = article.partition(link)[2].partition("\n## ")[0]
+        _, fence, rest = section.partition("```text\n")
+        self.assertTrue(fence)
+        trial, end, _ = rest.partition("```")
+        self.assertTrue(end)
+        lines = trial.splitlines()
+        self.assertEqual(lines, ["use none", f"A + {WORD_BIRTH}", "B + god(word)",
+                                 f"A ? {WORD_BIRTH}", f"B ? {WORD_BIRTH}",
+                                 f"A ? {TITLE}", f"B ? {TITLE}", f"A&B ? {TITLE}"])
+        for omitted in (None, lines[1], lines[2]):
+            session = Session()
+            actual = []
+            for line in lines:
+                if line != omitted:
+                    session.turn(line)
+                    if " ? " in line:
+                        actual.append(session.samples[-1][3])
+            self.assertEqual(actual, ["open" if omitted == lines[1] else "supported",
+                                      "open", "open", "open", "open" if omitted else "supported"])
 
     def test_article_tracks_pooling_declarations(self):
         module = ROOT / "agda/Pooling.agda"
