@@ -134,6 +134,49 @@ reduce first when asking about existence. The smaller product uniquely
 pairs assignments into L and R. It need not recover a specified pair
 of assignments into A and B.
 
+### What happens to the fourth witness when the other factor folds differently?
+
+On the left, [`Comparisons.Named.four`](../../agda/Comparisons.agda)
+reduces the fork times the chain to four vertices. On the right, the
+diagonal retraction keeps the first vertex of a pair of fork vertices
+and repeats it on inclusion. Both sides use the same three names and
+one binary edge relation. The combined inclusion sends (w,c) to
+((a,b),(c,c)), so projection recovers (w,c).
+
+The opposite trip can change both coordinates. On the left, (b,c)
+projects to γ and returns as (c,c). On the right, (a,b) projects to
+a and returns as (a,a). A second fold leaves the result fixed.
+
+The argument `{A = namedFork}` specifies which model the diagonal
+repeats. Without it, Agda 2.9.0 leaves the model’s fact relation
+undetermined even with the type of `mixed` given below. The example
+checks as `MixedRetract.agda` beside the copied modules with
+`agda --no-libraries MixedRetract.agda`.
+
+```agda
+{-# OPTIONS --safe --without-K #-}
+module MixedRetract where
+
+open import Base
+open import Patterns
+open import Comparisons using (namedFork)
+open Comparisons.Named using (C; M; four; w)
+open ProductRetract using (Retract; from-core; diagonal)
+
+mixed : Retract (C ⊗ namedFork) (M ⊗ (namedFork ⊗ namedFork))
+mixed = ProductRetract.combine (from-core four) (diagonal {A = namedFork})
+module R = Retract mixed
+
+back : run R.project tt (run R.include tt (w , c)) ≡ (w , c)
+back = R.round-trip tt (w , c)
+
+stable : (R.fold ∘ᵐ R.fold) ≈ R.fold
+stable = R.idempotent
+
+changed : run R.fold tt ((b , c) , (a , b)) ≡ ((c , c) , (a , a))
+changed = refl
+```
+
 ## Is the product of two cores a core?
 
 Consider two copies of the [named fork](../patterns/README.md#from-a-clause-to-an-arrow).

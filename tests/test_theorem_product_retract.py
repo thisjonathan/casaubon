@@ -1,5 +1,6 @@
 """Independent finite check with one vertex sort, names a,b,c and binary E."""
 
+import re
 import unittest
 from itertools import product
 from pathlib import Path
@@ -60,3 +61,21 @@ class ProductRetractTests(unittest.TestCase):
         for name in ("combine", "square-not-core"):
             self.assertRegex(source, rf"(?m)^  {name} : ")
             self.assertIn(f"`ProductRetract.{name}`", article)
+
+    def test_mixed_retract_example(self):
+        guide = Path(__file__).resolve().parents[1] / "docs/laws/Patterns.md"
+        self.assertTrue(guide.is_file())
+        article = guide.read_text(encoding="utf-8")
+        examples = re.findall(r"^```agda\n(.*?)^```$", article, re.MULTILINE | re.DOTALL)
+        blocks = [block for block in examples if "module MixedRetract where" in block]
+        self.assertEqual(len(blocks), 1)
+        example = " ".join(blocks[0].split())
+        self.assertIn("{-# OPTIONS --safe --without-K #-}", example)
+        self.assertIn("ProductRetract.combine (from-core four) (diagonal {A = namedFork})",
+                      example)
+        self.assertIn("run R.project tt (run R.include tt (w , c)) ≡ (w , c)", example)
+        self.assertIn("R.round-trip tt (w , c)", example)
+        self.assertIn("(R.fold ∘ᵐ R.fold) ≈ R.fold", example)
+        self.assertIn("stable = R.idempotent", example)
+        self.assertIn("run R.fold tt ((b , c) , (a , b)) ≡ ((c , c) , (a , a))", example)
+        self.assertIn("changed = refl", example)
