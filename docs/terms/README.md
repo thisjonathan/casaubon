@@ -1,17 +1,77 @@
-# Typed claim diagnostics
+# When does a phrase need a definition?
+
+“God suffered” leaves a question unanswered. In which nature did the
+Word suffer? Both readings in the [language guide](../language.md#what-a-document-can-settle)
+name the same person. **A definition chooses between two well-formed
+questions.** The proposed formula `suffered(icon,human)` fails earlier.
+No choice of nature can make an image a person.
+
+In this [dialogue](../dialogues/README.md#a-first-session), A starts with
+the selected passage from Leo alone, no local claims and no reading.
+The comments give the interpreter’s answers.
+
+```text
+use Leo28
+A ? God suffered           # AMBIGUOUS
+A ? suffered(icon,human)   # ILL-TYPED
+A read suffering flesh
+A ? God suffered           # SUPPORTED
+A read suffering divinity
+A ? God suffered           # OPEN
+```
+
+The [vocabulary](../../casaubon/corpus.py#L12-L50) gives `suffered` two
+places. The first takes a `Person`, the second a `Nature`. The image
+`icon` belongs in the first place of `represents(icon,word)`. In
+`suffered(icon,human)`, [the parser](../../casaubon/terms.py) stops at
+the first argument and reports these fields on `SortError`.
+
+| Failure | Where | Required and supplied | Offending name |
+| --- | --- | --- | --- |
+| `code='wrong_sort'` | `head='suffered'`, `position=1` | `expected='Person'`, `actual='Image'` | `value='icon'` |
+
+For `suffered(wrod,human)`, the name is unknown. A spelling suggestion
+offers `word` for review. For `icon` there is no suggestion. Replacing
+the image with the Word changes whom the question concerns.
+
+## What does Leo’s fragment settle?
+
+Only the last two questions reach the evidence. For *Letter 28 to
+Flavian*, V, opening paragraph, the [editorial mapping](../../sources/04-ephesus/case.json#L61-L69)
+grants just `crucified(word,human)`. On the `flesh` reading, the
+[`cross` rule](../../casaubon/corpus.py#L72-L73) derives
+`suffered(word,human)`. On the `divinity` reading, `suffered(word,divine)`
+passes both argument checks. Neither it nor its denial follows in this
+fragment. That is what `OPEN` records.
+
+The [source note](../../sources/04-ephesus/README.md#god-suffered)
+reads “in His weak human nature” as locating the crucifixion.
+Reading the contrast as excluding divine suffering would add
+`!suffered(word,divine)` and change the answer to `OPPOSED`. The
+[Cyril mapping](../../sources/04-ephesus/case.json#L16-L19) already
+grants that denial under `431`, “Cyril II, suffering”. The two documents
+can thus give different answers to exactly the same typed question.
+The [proof guide](../../agda/README.md#what-the-check-establishes)
+distinguishes a signed denial from a proof that no derivation exists.
+The case 04 transcript omits `Leo28`, so its certificates do not cover
+this example.
+
+## Typed claim diagnostics
+
+The examples and checks below run from the repository root with Python
+3.10 or newer and the standard library.
 
 [`parse_claim`](../../casaubon/terms.py) accepts a string such as
 `!suffered(word, human)`. Calling `str` on the result gives
 `!suffered(word,human)`. Both `fusion` and `fusion()` parse, with or without
-`!`. Only the bare spelling is canonical. Use `require_canonical` to check
+`!`. Only the bare spelling is canonical. `require_canonical` checks
 keys for closure. The [certificate generator](../../casaubon/certify.py)
 checks canonical inputs with its own parser.
 
-Catch `SortError` (a `ValueError`) and use `str(error)` for display. For
-example, both signs of `born(icon,mary,mystery)` give
-`born argument 1 needs Person, got icon (Image).` The fields are
-`code="wrong_sort"`, `head="born"`, `position=1`, `expected="Person"`,
-`actual="Image"` and `value="icon"`.
+For a `SortError` (a `ValueError`), `str(error)` gives the message for
+display. Both signs of `born(icon,mary,mystery)` give
+`born argument 1 needs Person, got icon (Image).` Only `head` changes
+from the fields above, to `'born'`.
 
 The parser checks the input type, outer syntax, predicate and arity before
 checking arguments from left to right. It resolves each name and checks
@@ -24,7 +84,7 @@ must contain a `Term`. For example, `Atom("suffered", (Term("icon"), "mystery"))
 reports the first sort mismatch. Python evaluates a nested `Term("mystery")`
 before calling `Atom`, so that separate failure has no predicate or position.
 
-## Reading the fields
+### Reading the fields
 
 `head` holds the predicate when available. `position` counts from one.
 `value` retains the offending object, including a supplied `Term`, or the
@@ -44,16 +104,10 @@ original object remains available in `value`. Rendering it again can fail.
 | `not_tuple`, `not_atom`, `not_bool` | Required and supplied Python type names |
 | `noncanonical` | Canonical spelling and original input |
 
-Run `python3 -B -m unittest tests.test_term_errors` from the repository
-root. The [tests](../../tests/test_term_errors.py) enumerate both signs of
-every product of the declared argument domains, including the empty product.
-Invalid inputs in the tests are selected examples.
+### Suggest spellings without changing a claim
 
-## Suggest spellings without changing a claim
-
-Catch the first error and ask for hints explicitly. Try these misspellings
-of the [case 07](../../sources/07-wills/dialogue.txt) natural-will question
-from the repository root.
+These two misspellings of the [case 07](../../sources/07-wills/dialogue.txt)
+natural-will question differ in which vocabulary the search can use.
 
 ```python
 from casaubon.terms import SortError, parse_claim
@@ -67,15 +121,15 @@ for text in ("counnt(naturalwills,one)", "count(naturalwills,onee)"):
 # unknown_predicate ('count',) False
 # unknown_term ('one',) False
 
-# Only submit a spelling after reviewing it.
+# A separate call checks the reviewed spelling.
 print(parse_claim("count(naturalwills,one)"))
 ```
 
 The original input still fails with the same diagnostic. A hint neither
 chooses a reading nor adds a grant. Predicate hints search all `PREDS`
 before any arity or argument check. For an unknown argument, only registered
-names in the required sort's current `SORTS` selection qualify. Request
-hints before changing that selection. An isolated `Term("onee")` lacks a
+names in the required sort's `SORTS` selection at the time of the hint
+request qualify. An isolated `Term("onee")` lacks a
 required sort. It gets no hints, as do empty names, non-string inputs,
 known names of the wrong sort and other error codes.
 
@@ -88,12 +142,10 @@ It caps the returned tuple of names. `truncated` reports whether more
 matches qualified, even at zero. For example, `usion` ties `fusion` and
 `union`, so a limit of one returns only `fusion` with `truncated=True`.
 
-Run `python3.12 -B -m unittest tests.test_typed_hint` to check the examples
-and boundaries.
+### List typed questions
 
-## List typed questions
-
-Run this example from the repository root with Python 3.10 or newer.
+`GroundAtoms` can hold the natural-will axis fixed while varying the
+number and the sign.
 
 ```python
 from casaubon.terms import GroundAtoms
@@ -115,15 +167,15 @@ A ? count(naturalwills,two)
 
 These are candidate questions. In [case 07](../../sources/07-wills/case.json),
 `681` grants two natural wills at “Exposition, natural volitions and action”.
-The exact-count rule infers the denial of one on that axis. Change the
-binding to `{1: "personalwills"}` and the question of one personal will
-is OPEN in that fragment. The mapping for `2014` §8 grants it directly.
+The exact-count rule infers the denial of one on that axis. With
+`{1: "personalwills"}`, the question of one personal will
+is `OPEN` in that fragment. The mapping for `2014` §8 grants it directly.
 Enumeration chooses no reading, supplies no grants and checks no proofs.
 The `!` asks about a signed denial, distinct from proving impossibility.
 
-* Supply one predicate from [PREDS](../../casaubon/corpus.py). Bind any
-  subset of its one-based positions to exact term names. Omit `bindings`
-  or use `{}` to leave all positions free. Each varies independently in
+* Each predicate in [PREDS](../../casaubon/corpus.py) admits bindings
+  from one-based positions to exact term names. Omitting `bindings`
+  or passing `{}` leaves all positions free. Each varies independently in
   `SORTS` declaration order, rightmost first. An empty domain yields no
   results. A nullary has one assignment, so
   `list(map(str, GroundAtoms("fusion", limit=1)))` gives `["fusion"]`.
@@ -133,14 +185,14 @@ The `!` asks about a signed denial, distinct from proving impossibility.
   each argument domain before applying bindings, even at `limit=0`.
   For example, appending `"four"` to `Number` alone makes
   `GroundAtoms("count", limit=4)` raise `SortError` for argument 2.
-* Omit `signs` for `Atom` values. A collection of boolean denial flags
-  requests `SignedClaim` values. Use `(True,)` for denials alone or
+* Omitting `signs` yields `Atom` values. A collection of boolean denial
+  flags requests `SignedClaim` values, with `(True,)` for denials alone or
   `()` for no results. Each selected sign appears once per atom, with
-  affirmation first when both are selected. Use `str` for canonical text.
+  affirmation first when both are selected. `str` gives canonical text.
 * The required `limit` is a nonnegative integer, excluding booleans.
   It caps each iteration, even halfway through a pair of signs.
   `total` counts all matches by multiplying domain sizes and sign choices.
-  `truncated` means `total > limit`. Use zero for a count alone. Each
+  `truncated` means `total > limit`. Zero gives a count alone. Each
   iteration starts over and constructs atoms on demand. Input domains
   are held in memory and the Cartesian product is never materialized.
 * Filters are validated at construction even for zero results.
@@ -149,4 +201,17 @@ The `!` asks about a signed denial, distinct from proving impossibility.
   and `actual` the supplied index. Invalid limits, binding containers or
   sign selections raise `ValueError`.
 
-Run `python3.12 -B -m unittest tests.test_grounding` to check enumeration.
+### Offline checks
+
+The [dialogue test](../../tests/test_guide_terms.py) replays the questions
+about Leo. The [parser tests](../../tests/test_term_errors.py) enumerate
+both signs of every product of the declared argument domains, including
+the empty product. Invalid inputs are selected examples. The final two
+commands check spelling suggestions and enumeration.
+
+```sh
+python3.12 -B -m unittest tests.test_guide_terms
+python3 -B -m unittest tests.test_term_errors
+python3.12 -B -m unittest tests.test_typed_hint
+python3.12 -B -m unittest tests.test_grounding
+```
