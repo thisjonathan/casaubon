@@ -74,7 +74,7 @@ def _display(value, render=str):
 
 
 def _check_string(text):
-    if not isinstance(text, str):
+    if not issubclass(type(text), str):
         raise SortError(f"Expected a signed literal string, got {_display(text, repr)}.",
                         code="non_string", expected="str", actual=type(text).__name__, value=text)
 
@@ -170,7 +170,7 @@ class SignedClaim:
 
     def __post_init__(self):
         message = "Expected an atom and a boolean denial flag."
-        if not isinstance(self.atom, Atom):
+        if not issubclass(type(self.atom), Atom):
             raise SortError(message, code="not_atom", expected="Atom",
                             actual=type(self.atom).__name__, value=self.atom)
         if type(self.denied) is not bool:
