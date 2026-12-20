@@ -182,3 +182,52 @@ sixteen. The diagonal fold then leaves just three. The test checks
 all vertices and edges of these maps and all 27 functions on the
 three-vertex factor. It runs from the root with
 `python3.12 -B -m unittest tests.test_theorem_product_retract`.
+
+## Does it matter which two witnesses we compare first?
+
+Suppose we compare the named fork, the chain and a second copy of the
+fork. The two copies let us distinguish two choices of recipient for
+the same source. As [in the original comparison](../patterns/README.md#from-a-clause-to-an-arrow),
+the fork treats generation and procession in `381` as instances of one
+arrow E. Keeping the predicates separate would ask a different question.
+The chain and the repetition of the fork are hypothetical.
+
+From the named triple a, one edge ends at ((b,b),c). The first fork
+reports b and the last reports c. Grouping the chain with the last fork
+first gives (b,(b,c)). Could we equally well use (c,(b,b))? Exchanging
+the two forks preserves every name and edge and can be undone. But it
+attributes the last choice to the first fork.
+
+[`AssociateProduct`](../../agda/Patterns.agda) keeps the observations
+in order. For any three models A, B, C of one signature, write
+L = (A ⊗ B) ⊗ C and R = A ⊗ (B ⊗ C).
+
+| Homomorphism | Assignment at each sort | Round trip |
+| --- | --- | --- |
+| `forward` from L to R | ((x,y),z) ↦ (x,(y,z)) | `back-forward` returns every input in L |
+| `backward` from R to L | (x,(y,z)) ↦ ((x,y),z) | `forward-back` returns every input in R |
+
+A name has three interpretations paired in the indicated order. A fact
+has three pieces of evidence, one for each model on its own projection
+of the tuple. Pairing the projections regroups both the names and the
+evidence, leaving each argument at its original port and sort. The laws
+`observe-A`, `observe-B` and `observe-C` give agreement in both directions.
+For example, the middle observation reads y by taking the second
+coordinate of the first pair in L or the first coordinate of the
+second pair in R.
+
+Thus an assignment from any pattern Q can change brackets and recover
+each of its three component assignments pointwise. This is stronger
+than retaining the existence of a shared witness after compression.
+It requires neither finite carriers nor a core certificate. The inverse
+laws use `≈` and make no claim that proof records are equal.
+
+The [finite check](../../tests/test_theorem_associate_product.py) covers
+one vertex sort, the names a,b,c and the two ordered ports of E. It
+checks all 27 vertices and eight edges in each grouping and tests the
+exchange of the forks as a counterexample to inferring ordered agreement
+from an isomorphism alone.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_associate_product
+```

@@ -165,3 +165,47 @@ module ProductRetract where
   square-not-core {A = A} s {x} {y} distinct k =
     distinct (cong snd (CoreOf.minimal k (fold (diagonal {A = A}))
                           s {x , x} {x , y} refl))
+
+-- A change of brackets keeps the three observations in their original order.
+module AssociateProduct {Σ : Signature} (A B C : Model Σ) where
+  L = (A ⊗ B) ⊗ C
+  R = A ⊗ (B ⊗ C)
+
+  leftA : L ⇒ A
+  leftA = π₁ {B = B} ∘ᵐ π₁ {B = C}
+
+  leftB : L ⇒ B
+  leftB = π₂ {A = A} ∘ᵐ π₁ {B = C}
+
+  leftC : L ⇒ C
+  leftC = π₂ {A = A ⊗ B}
+
+  rightA : R ⇒ A
+  rightA = π₁ {B = B ⊗ C}
+
+  rightB : R ⇒ B
+  rightB = π₁ {B = C} ∘ᵐ π₂ {A = A}
+
+  rightC : R ⇒ C
+  rightC = π₂ {A = B} ∘ᵐ π₂ {A = A}
+
+  forward : L ⇒ R
+  forward = pair leftA (pair leftB leftC)
+
+  backward : R ⇒ L
+  backward = pair (pair rightA rightB) rightC
+
+  back-forward : (backward ∘ᵐ forward) ≈ idᵐ
+  back-forward s x = refl
+
+  forward-back : (forward ∘ᵐ backward) ≈ idᵐ
+  forward-back s x = refl
+
+  observe-A : ((rightA ∘ᵐ forward) ≈ leftA) × ((leftA ∘ᵐ backward) ≈ rightA)
+  observe-A = left-law leftA (pair leftB leftC) , left-law rightA rightB
+
+  observe-B : ((rightB ∘ᵐ forward) ≈ leftB) × ((leftB ∘ᵐ backward) ≈ rightB)
+  observe-B = left-law leftB leftC , right-law rightA rightB
+
+  observe-C : ((rightC ∘ᵐ forward) ≈ leftC) × ((leftC ∘ᵐ backward) ≈ rightC)
+  observe-C = right-law leftB leftC , right-law (pair rightA rightB) rightC
