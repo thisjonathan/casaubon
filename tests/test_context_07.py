@@ -79,6 +79,80 @@ class NicomediaTests(unittest.TestCase):
                     self.assertIn(excerpt, text)
                     self.assertIn(f"“{excerpt}”", comparison)
 
+    def test_from_action_to_command_in_sections_two_and_three(self):
+        base = ROOT / "sources/_texts/first1k"
+        manifest = json.loads((base / "editions.json").read_text(encoding="utf-8"))
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        heading = "## Whose command does creation receive?"
+        self.assertIn(heading, self.study)
+        comparison = self.study.split(heading, 1)[1].split("\n## ", 1)[0]
+        for key, kind, subject, action in (
+            ("decrees-grc", "edition", "ἡ γὰρ βούλησις", "πράττει τε καὶ διοικεῖ"),
+            ("decrees-lat", "translation", "Voluntas enim", "et agit et administrat"),
+        ):
+            with self.subTest(key=key):
+                filename = manifest["editions"][key]["file"]
+                root = ET.parse(base / filename)
+                chapter = root.find(
+                    f"text/body/div[@type='{kind}']/div[@subtype='chapter'][@n='1']", ns)
+                self.assertIsNotNone(chapter)
+                second, third = (chapter.find(f"div[@subtype='section'][@n='{n}']/p", ns)
+                                 for n in (2, 3))
+                self.assertIsNotNone(second)
+                self.assertIsNotNone(third)
+                text = "".join(second.itertext())
+                self.assertIn(subject, text)
+                self.assertIn(action, text.split(subject, 1)[1])
+                if kind == "edition":
+                    line = third.find("lb[@n='15']", ns)
+                    self.assertIsNotNone(line)
+                    start = "παρείληφε τὸ τῆς βουλήσεως πρόσ-\n"
+                    self.assertTrue(third.text.endswith(start))
+                    self.assertTrue(line.tail.startswith(" >ταγμα,"))
+                    ending = "ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν\n>διέστησεν."
+                    self.assertIn(ending, line.tail)
+                    excerpt = start + line.tail.partition(ending)[0] + ending
+                    self.assertIn(f"```grc\n{excerpt}\n```", comparison)
+                else:
+                    line = third.find("lb[@n='3']", ns)
+                    self.assertIsNotNone(line)
+                    for excerpt in ("rerum plenitudo sensu accepit voluntatis praeceptum",
+                                    "non autem divisam ex patris substantia voluntatem separavit"):
+                        self.assertIn(excerpt, line.tail)
+                        self.assertIn(excerpt, comparison)
+                self.assertIn(f"casaubon.patristics {key} 1.3", comparison)
+                upstream = ("https://github.com/OpenGreekAndLatin/First1KGreek/blob/"
+                            f"{manifest['commit']}/data/tlg2035/tlg003/{filename}")
+                self.assertIn(f"]({upstream})", comparison)
+        for detail in ("In 1.2 the will acts and governs", "Creation receives the will’s command",
+                       "Open Greek and Latin", "1.1–1.3, p. 193", "omits the XML line tag",
+                       "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)",
+                       "analogy", "contextual inference"):
+            self.assertIn(detail, comparison)
+
+    def test_hypothetical_natural_will(self):
+        trial = re.search(r"^python3\.12 -B dialogue\.py <<'NATURAL'\n(.*?)^NATURAL$",
+                          self.study, re.MULTILINE | re.DOTALL)
+        self.assertIsNotNone(trial, "Missing Nicomedia natural will trial")
+        natural = "count(naturalwills,one)"
+        personal = "count(personalwills,one)"
+        questions = [f"B ? {natural}", f"B ? {personal}"]
+        moves = trial[1].splitlines()
+        self.assertEqual(moves, ["use 681", f"B ~ {natural}", *questions,
+                                 f"B + {natural}", *questions])
+        session = Session()
+        replies = [session.turn(move) for move in moves]
+        self.assertEqual(replies[1], [f"REPORTED  {natural}  (no commitment)"])
+        self.assertEqual(replies[2][0], f"OPPOSED  {natural}")
+        self.assertEqual(replies[4][0], f"BEFORE COMMITMENT  OPPOSED  {natural}")
+        self.assertEqual(replies[5][0], f"BOTH  {natural}")
+        self.assertEqual(replies[5][1].strip(), f"{natural}  ←  B, turn 5")
+        self.assertEqual(replies[5][2:], replies[2][1:])
+        self.assertIn("naturalwillsTwoExcludesOne", replies[2][1])
+        self.assertIn("681 · Exposition, natural volitions and action", replies[2][2])
+        for turn in (3, 6):
+            self.assertEqual(replies[turn], [f"OPEN  {personal}"])
+
     def test_operations_trial_and_sources(self):
         trial = re.search(r"^python3\.12 -B dialogue\.py <<'OPERATIONS'\n(.*?)^OPERATIONS$",
                           self.study, re.MULTILINE | re.DOTALL)

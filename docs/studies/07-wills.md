@@ -134,7 +134,72 @@ grant of two natural wills. [Agda answer 63](../../agda/Sessions.agda#L835-L846)
 checks the original opposition under `681`. The added commitment and
 its consequences belong to the Python trial.
 
-### Editions for both Nicomedia passages
+## Whose command does creation receive?
+
+In 1.2 the will acts and governs. In 1.3 Constantine asks whether
+anything stands between Father and Son. His answer is “nothing”, and
+the subject now changes. Creation receives the will’s command. These
+are my tentative local glosses. The shift is clearest in the
+[Latin translation, `decrees-lat` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139).
+In “rerum plenitudo sensu accepit voluntatis praeceptum” it is the
+fullness of things that receives, and *voluntatis* tells us whose
+command it receives.
+
+What does the translation make explicit? The corresponding lines in
+[`decrees-grc` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
+break twice at crucial points.
+
+```grc
+παρείληφε τὸ τῆς βουλήσεως πρόσ-
+ >ταγμα, οὐχὶ δὲ μερισθεῖσαν ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν
+>διέστησεν.
+```
+
+The first break divides the word for command. At the second, the
+article *τὴν* is followed across the line by the verb *διέστησεν*.
+The Latin reads “non autem divisam ex patris substantia voluntatem separavit”.
+My tentative gloss is “but it did not separate off a will divided
+from the Father’s substance”. Latin names the object *voluntatem*.
+The Greek paragraph has no second noun for will at that point.
+
+Whose will? In 1.1 the genitive explicitly names the Father as its
+possessor. The subject “the will” in 1.2 leaves the possessor unnamed.
+In 1.3 “the Father’s” qualifies substance, and “the will’s” qualifies
+command. Identifying the commanding will with the Son of 1.1 is a
+contextual inference.
+The question about Father and Son and the denial of separation favour
+that continuity. On an analogy reading, a will can govern what lies
+outside it while remaining with its bearer. That would illustrate how
+the Son acts in creation while remaining in the Father. Neither reading
+requires Constantine to attribute a distinct faculty to the Son, much
+less to count the natural wills of the incarnate Christ.
+
+What if a reader nevertheless took the single commanding will to exhaust
+Christ’s natural wills? This hypothetical trial starts with no readings
+or commitments and shares only `681`.
+
+```sh
+python3.12 -B -m casaubon.patristics decrees-grc 1.3
+python3.12 -B -m casaubon.patristics decrees-lat 1.3
+python3.12 -B dialogue.py <<'NATURAL'
+use 681
+B ~ count(naturalwills,one)
+B ? count(naturalwills,one)
+B ? count(personalwills,one)
+B + count(naturalwills,one)
+B ? count(naturalwills,one)
+B ? count(personalwills,one)
+NATURAL
+```
+
+Reporting one natural will leaves it **OPPOSED**. Accepting it yields
+**BOTH**. B supplies the affirmation while the council’s grant of two
+still yields the signed denial by `naturalwillsTwoExcludesOne`.
+One personal will remains **OPEN** in this fragment before and after
+the commitment. In the 1.1 trial B filled that gap. Here B introduces
+a conflict on the natural count alone.
+
+### Editions for the Nicomedia passages
 
 The [reader guide](../../sources/_texts/first1k/README.md) identifies
 Loeschke and Heinemann’s *Gelasius Kirchengeschichte* (1918). The XML
@@ -143,11 +208,13 @@ The [manifest](../../sources/_texts/first1k/editions.json) supplies the revision
 for these short excerpts from Open Greek and Latin’s First1KGreek
 [Greek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-grc1.xml)
 and [Latin](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml)
-texts, 1.1–1.2, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+texts, 1.1–1.3, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The two Greek snippets in 1.1 omit the intervening line break and `>`
 marker. The table extracts separate phrases without intervening text.
-Spelling is unchanged, including Latin *proeessione*. I consulted the
-local XML only, without checking the printed pages or manuscripts.
+The Greek block in 1.3 omits the XML line tag and displays `&gt;` as
+`>`, retaining the line breaks. Spelling is unchanged, including Latin
+*proeessione*. I consulted the local XML only, without checking the
+printed pages or manuscripts.
 
 ## What each document contributes
 
