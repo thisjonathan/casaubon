@@ -8,6 +8,7 @@ import re
 import unicodedata
 from dataclasses import asdict, dataclass, fields
 
+from .corpus import SEVEN
 from .matching import _contains, _keys, _matches, _substring_key, fold
 from .registry import DOCS, SOURCES, _https, _unique, get_case
 from .terms import require_canonical
@@ -112,7 +113,13 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
     selects by document presence. An exact passage_id must exist in the
     supplied passages before filtering. Errors surface during iteration.
 
+    Omit document to include all passages, even unlinked excerpts. Supply
+    one exact key, "seven" for the seven councils in catalog order, or
+    "none" for no passages. All filters apply to the same passage.
+
     >>> from casaubon import catalog
+    >>> [p.id for p in catalog.search(catalog.load(), "ουκ ην", document="seven")]
+    ['nicaea-before']
     >>> [p.id for p in catalog.search(catalog.load(), "γεννηθη ἤτοι ΚΤΙΣΘΗΙ", caseless=True)]
     ['arius-before']
 
@@ -125,8 +132,15 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
     searching for τωι misses plain τω, including substrings such as τω in τως.
     """
     folder = get_case(case).name if case is not None else None
-    if document is not None and document not in DOCS:
-        raise ValueError(f"unknown document {document!r}")
+    documents = None
+    if document == "seven":
+        documents = SEVEN
+    elif document == "none":
+        documents = ()
+    elif document is not None:
+        if document not in DOCS:
+            raise ValueError(f"unknown document {document!r}")
+        documents = (document,)
     if grant is not None:
         require_canonical(grant)
     if linked is not None and type(linked) is not bool:
@@ -153,7 +167,7 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
             continue
         if language is not None and p.language != language:
             continue
-        if document is not None and p.document != document:
+        if documents is not None and p.document not in documents:
             continue
         if folder is not None and p.case != folder:
             continue
@@ -345,7 +359,9 @@ def configure(parser):
                         help="compare direct excerpt grants and document closure for a signed --phrase question")
     # Keep the formerly unique abbreviations when adding phrase options.
     parser.add_argument("--language", "--l", choices=("grc", "la"))
-    parser.add_argument("--document", metavar="KEY")
+    parser.add_argument("--document", metavar="KEY",
+                        help="exact key, seven (seven councils) or none (no passages). "
+                             "Omit to include unlinked excerpts too.")
     parser.add_argument("--case", "--c", help="case number or slug")
     parser.add_argument("--grant", "--g", help="exact direct signed formula")
     parser.add_argument("--edition", "--e", help="substring of the edition label")
