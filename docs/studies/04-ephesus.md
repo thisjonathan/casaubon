@@ -1,25 +1,17 @@
 # Ephesus · Whom did Mary bear, and who suffered?
 
-Cyril denies that Mary gave divinity its beginning. How can his argument
-still yield *Theotokos*? Follow the name of the person through two events,
-birth and suffering. In each case keep track of the respect in which the
-event is predicated.
-
-From the repository root, find the four transcriptions and compare the title
-in the two letters.
-
-```sh
-python3.12 -B -m casaubon catalog --case 04
-python3.12 -B -m casaubon source 431 'theotokos(mary)'
-python3.12 -B -m casaubon source Nestorius 'theotokos(mary)'
-```
+Why does *Theotokos* follow in Cyril’s second letter while the reply
+leaves it open? Both letters, as mapped here, affirm the Word’s divinity.
+Only Cyril identifies the child Mary bore with the Word. That identification
+lets him attribute human birth and suffering to the Word while denying
+that Mary gave divinity its beginning.
 
 The transcriptions and English glosses below come from the local catalog.
 The [case notes](../../sources/04-ephesus/README.md#L3-L10) and
 [case mapping](../../sources/04-ephesus/case.json) supply the wider readings.
 The notes distinguish Cyril’s received second letter from the condemned
 reply in the [Ephesus collection](https://www.papalencyclicals.net/councils/ecum03.htm).
-External links identify sources. No external edition was consulted for this guide.
+External links identify sources. No external edition was consulted for this study.
 
 ## 431 · Cyril’s second letter to Nestorius
 
@@ -30,16 +22,20 @@ External links identify sources. No external edition was consulted for this guid
 
 **Local gloss** · Not as though the nature of the Word, that is, his divinity, took its beginning from the holy Virgin.
 
-The catalog reports access only to the indexed passage. It links this clause
-to one signed grant, `!originates(mary,divine)`. If the title meant that
-Mary brought divinity into existence, this clause would oppose that reading.
-The [editorial reconstruction](../../sources/README.md#where-the-interpretation-enters)
-instead asks whom she bore. It deliberately leaves the title out of the
-premises even though Cyril discusses it.
+The catalog reports access only to the indexed passage. The phrase
+τὴν ἀρχὴν τοῦ εἶναι concerns a beginning. The catalog links the clause to
+one signed grant, `!originates(mary,divine)`. If *Theotokos* meant that
+Mary brought divinity into existence, Cyril’s own words would count
+against it.
 
-Start with [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-Read `born(Person,Person,Nature)` in the order child, mother, respect.
-The [rules](../../casaubon/corpus.py#L68-L77) give two steps.
+The [editorial reconstruction](../../sources/README.md#where-the-interpretation-enters)
+takes the title to answer a different question. Whom did Mary bear?
+Though Cyril discusses the title, the editors leave it out of the grants.
+The positive premises come from the wider mapping of
+[Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+In `born(Person,Person,Nature)` the arguments give child, mother and
+respect in that order. Two [rules](../../casaubon/corpus.py#L68-L77)
+carry the argument.
 
 1. **birth** combines `sameperson(child,word)` with `born(child,mary,human)`
    to obtain `born(word,mary,human)`. The subject’s name changes. The
@@ -48,13 +44,13 @@ The [rules](../../casaubon/corpus.py#L68-L77) give two steps.
    `theotokos(mary)`. The separate denial `!born(word,mary,divine)`
    remains in force.
 
-Now read §2 through [Cyril II, suffering](../../sources/04-ephesus/case.json#L16-L19).
-The same identity premise and the direct grant `suffered(child,human)`
-give `suffered(word,human)` by **passion**. The mapping also grants
-`!suffered(word,divine)`. These are different questions. In
+In the reading of §2, [Cyril II, suffering](../../sources/04-ephesus/case.json#L16-L19),
+**passion** combines that same identity premise with the direct grant
+`suffered(child,human)` to yield `suffered(word,human)`. The mapping also grants
+`!suffered(word,divine)`. In
 [`suffered(Person,Nature)`](../../casaubon/corpus.py#L37-L43), the first
 slot names the sufferer and the second gives the respect. Identity licenses
-these two specific transfers. Neither rule runs backwards.
+just these two transfers, **birth** and **passion**. Neither runs backwards.
 
 ## Nestorius · Second letter to Cyril
 
@@ -73,11 +69,19 @@ needed by `passion` nor the crucifixion needed by `cross` is available.
 
 The wider [Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L36)
 also grants `god(word)`, `!born(word,mary,divine)` and `christotokos(mary)`.
-Preferring *Christotokos* supplies neither a denial of *Theotokos* nor a
-count of two subjects. **What does title lack?** Only `born(word,mary,human)`.
-Trying `birth` one step earlier exposes two gaps, the identity and the
-child’s human birth. The hypothetical trial below supplies just the
-intermediate result.
+Thus **title** lacks just `born(word,mary,human)`. One step earlier,
+**birth** lacks both the child’s human birth and the identification with
+the Word. The preference for *Christotokos* supplies neither a count of
+two subjects nor a denial of *Theotokos*. The title remains `OPEN` in
+this fragment. The gap cannot establish that Nestorius rejected it.
+
+The [reduced dialogue in case 10](10-premises.md#reduce-the-proof-by-deletion)
+tests whether Cyril’s denial about origins does any work in the proof.
+In this constructed example A grants the child’s human birth, B the
+identity and the Word’s divinity. Neither can prove the title alone.
+Pooling their premises for one question recovers both steps of Cyril’s
+argument while the origin question stays `OPEN`. Comparing what each
+can prove independently would miss that proof.
 
 ## Cyril12 and Leo28 · Two routes from crucifixion
 
@@ -115,18 +119,29 @@ The mapping identifies the Son with `word` and takes *dicitur* as licensing
 attribution. Burial has no predicate. The sole grant is
 `crucified(word,human)`, so **cross** supplies `suffered(word,human)`.
 
-Read *dicitur* as mere report and the grant disappears, leaving suffering
-`OPEN`. Count the following suffering language as a direct assertion and
-the same `SUPPORTED` answer would have a different trace. Neither excerpt
-key grants a denial of divine suffering. Both are separate from `431`.
+If *dicitur* merely reports what others say, the grant falls away and
+suffering remains `OPEN`. If the following language of suffering counts
+as a direct assertion, the answer stays `SUPPORTED` but the trace changes.
+Neither excerpt key grants a denial of divine suffering. Both are
+separate from `431`.
 
 ## Try the readings side by side
 
-Run `python3.12 -B dialogue.py` in the repository root. Paste this block
-into a [fresh session](../dialogues/README.md) with no shared grants,
-commitments or readings. These are hypothetical readers. Each selects
-one document independently. Comments give expected answers. A successful
-`by` prints `APPLIES` and then the judgment.
+### Reproduction from the repository root
+
+These commands display the four catalog records and compare the title
+in the two letters.
+
+```sh
+python3.12 -B -m casaubon catalog --case 04
+python3.12 -B -m casaubon source 431 'theotokos(mary)'
+python3.12 -B -m casaubon source Nestorius 'theotokos(mary)'
+```
+
+The command `python3.12 -B dialogue.py` opens a [fresh session](../dialogues/README.md)
+with no shared grants, commitments or readings. Each hypothetical reader
+selects one document independently. Comments give expected answers.
+A successful `by` prints `APPLIES` and then the judgment.
 
 ```text
 C uses 431
@@ -171,19 +186,21 @@ R ? christotokos(mary)         # SUPPORTED
 R ? theotokos(mary)            # SUPPORTED
 ```
 
-**Compare like with like.** C’s `flesh` selects `suffered(word,human)`.
-N’s `divinity` selects `suffered(word,divine)`. Compare the explicit
-questions with those readings. Both letters oppose divine suffering.
-Only C supports human suffering among the two. No speaker borrows another’s
-premises.
+### Reading the results
 
-**Check the missing premise.** `BLOCKED` describes one rule. Ask the
-title separately to check both signs. The `+` line reports the birth’s
-status **before** adding it. The title then follows until `pop`.
-Each `OPEN` means neither sign follows from the selected fragment, local
-commitments and rules. It leaves the writer’s wider position undecided.
+“God suffered” looks like a disagreement until the questions are set
+side by side. C’s `flesh` selects `suffered(word,human)`. N’s `divinity`
+selects `suffered(word,divine)`. On the explicit questions both letters
+oppose divine suffering. Only C supports human suffering. No speaker
+borrows another’s premises.
 
-**Check a direct title.** The [1994 Catholic–Assyrian declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
+`BLOCKED` describes one rule. The separate title question tests both
+signs. The `+` line reports the birth’s status **before** adding it.
+With that hypothetical birth, N can prove the title until `pop` restores
+the earlier grants. Each `OPEN` means neither sign follows from the
+selected fragment, local commitments and rules.
+
+The [1994 Catholic–Assyrian declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
 paragraphs on Christ’s birth and Marian titles, is a later comparison.
 [Union and Marian titles](../../sources/04-ephesus/case.json#L37-L50)
 grants both titles directly. The catalog gives no transcription for this
@@ -191,9 +208,12 @@ key. Nothing here adds either title to the earlier letters.
 
 ## Check the original exchange
 
-Run `python3.12 -B -m casaubon run 04` for the [original 12 judgments](../../sources/04-ephesus/dialogue.txt).
-For the shortest replay of the blocked step, keep lines 3 and 8 alone in
-a fresh session. Expect `BLOCKED  title needs born(word,mary,human)`.
+From the repository root, `python3.12 -B -m casaubon run 04` replays the
+[original 12 judgments](../../sources/04-ephesus/dialogue.txt).
+Lines 3 and 8 alone reproduce the precise gap in an empty session.
+`N uses Nestorius` followed by `N by title` gives
+`BLOCKED  title needs born(word,mary,human)`. Without the selection,
+`god(word)` would also be missing.
 
 [Answers 28–32](../../agda/Sessions.agda#L377-L438) include Cyril’s birth,
 title and passion. [Answer 33](../../agda/Sessions.agda#L440-L490) pairs a
