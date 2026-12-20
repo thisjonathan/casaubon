@@ -64,6 +64,11 @@ The council numbers follow the conventional sequence from Nicaea I to Nicaea II.
 
 ## Historical catalog
 
+In [Gregory's Oration 31](_texts/first1k/README.md), what argument
+surrounds the procession clause? Thirteen local editions include the five
+theological orations, the three orations against the Arians and two
+witnesses to a letter addressed to Nicomedia.
+
 The [Greek and Latin texts of John](_texts/README.md) include the surrounding
 verse, available with `python3 -m casaubon.library 15:26`.
 The full Latin volume is the Clementine Vulgate. Each catalog excerpt retains

@@ -99,9 +99,10 @@ existential conjunctions but can lose uniqueness of the maps.
 ## Evidence and reproducibility
 
 The [historical catalog](sources/README.md#historical-catalog) links Greek
-and Latin excerpts to editorial glosses and signed premises. The
-[complete Greek and Latin texts of John](sources/_texts/README.md) are also
-available offline. The Westcott–Hort text and the Clementine Vulgate have
+and Latin excerpts to editorial glosses and signed premises.
+[Gregory, Athanasius and Eusebius](sources/_texts/first1k/README.md)
+can be read alongside the [Greek and Latin texts of John](sources/_texts/README.md)
+offline. The Westcott–Hort text and the Clementine Vulgate have
 their own provenance, distinct from the editions cited by individual
 catalog entries.
 

@@ -1,0 +1,57 @@
+{
+  "commit": "7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888",
+  "editions": {
+    "marcellus": {
+      "file": "tlg2018.tlg007.1st1K-grc1.xml",
+      "sha256": "83a88b3a33d0a448b48822772c25fb8ea868dd7f174334a2e96c13261d5588ed"
+    },
+    "flacillus": {
+      "file": "tlg2018.tlg008.1st1K-grc1.xml",
+      "sha256": "38df7377f1adb9cff40dfa19da72ee1b32838e0fbb0fea8e00ead1febd21f704"
+    },
+    "oration-27": {
+      "file": "tlg2022.tlg007.1st1K-grc1.xml",
+      "sha256": "79402f377facd3c3b48c65a10c69743e5d23c87076650f85af4b91389e7ab07f"
+    },
+    "oration-28": {
+      "file": "tlg2022.tlg008.1st1K-grc1.xml",
+      "sha256": "79b956726dc1aab5136467c0682241e6b1dd435f956c498b224647cb904a7ea9"
+    },
+    "oration-29": {
+      "file": "tlg2022.tlg009.1st1K-grc1.xml",
+      "sha256": "67003661788c7231331838563489c90cdea899c9ee1a69a9f877262990536ee6"
+    },
+    "oration-30": {
+      "file": "tlg2022.tlg010.1st1K-grc1.xml",
+      "sha256": "5231a422100008fc91090e4b39f2563958173c255971ea45ad22bdfb1d335bd5"
+    },
+    "oration-31": {
+      "file": "tlg2022.tlg011.1st1K-grc1.xml",
+      "sha256": "aa5a3d1ea337680e3d63ebb7d6db0c1ffbc58df12327ad2e62ce3145cf923c40"
+    },
+    "incarnation": {
+      "file": "tlg2035.tlg002.1st1K-grc1.xml",
+      "sha256": "458efe0f1655cc5d9a52222bea50d9efcb037fa2888af4f611ef53bec27f4914"
+    },
+    "decrees-grc": {
+      "file": "tlg2035.tlg003.1st1K-grc1.xml",
+      "sha256": "6ea30be3f2cd5391869b90afb11b972a662057bba1591d9bdb079b6cfab7fb76"
+    },
+    "decrees-lat": {
+      "file": "tlg2035.tlg003.1st1K-lat1.xml",
+      "sha256": "ee11e6fd0bce4ddacf0c1e4cbff0c5d9c197498e26527015bf5d4e672ec38fb2"
+    },
+    "arians-1": {
+      "file": "tlg2035.tlg130.1st1K-grc1.xml",
+      "sha256": "449db9a8701edcba4ee4e672c41fa3ed0a6328e05a12679ace554f9b7ca6fe7f"
+    },
+    "arians-2": {
+      "file": "tlg2035.tlg131.1st1K-grc1.xml",
+      "sha256": "414547f2d9ef58d3d218a6c1d4db2eb24dfa9f5a924e2ca765875436037a8324"
+    },
+    "arians-3": {
+      "file": "tlg2035.tlg132.1st1K-grc1.xml",
+      "sha256": "85dfcce50727e188e756faac7c216caf64cce1acadf9cd175090f77fa5550e94"
+    }
+  }
+}

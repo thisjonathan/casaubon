@@ -11,6 +11,7 @@ they can prove together has a precise form in Agda.
 | What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Who keeps which grants?](../docs/laws/Conversation.md) |
+| Do the separate answers predict the joint verdict? | [Pooling](Pooling.agda) | [Two open questions](../docs/laws/Conversation.md#can-two-open-answers-predict-a-joint-verdict) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 

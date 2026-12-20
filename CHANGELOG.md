@@ -9,6 +9,12 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [Thirteen patristic editions](sources/_texts/first1k/README.md) put
+  Gregory's account of procession and the Nicomedia letter in reach
+  offline. The reader keeps edition references separate from case keys.
+* [Pooling](agda/Pooling.agda) proves that the two speakers' answers
+  about *Theotokos* cannot in general predict their joint answer.
+
 * [Which witnesses distinguish the readings?](docs/research/witnesses.md)
   compares all 22 fragments and asks what happens when a witness is lost.
   The [source guide](sources/README.md) and the [proof guide](agda/README.md)

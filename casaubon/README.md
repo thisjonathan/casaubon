@@ -34,7 +34,7 @@ with Python 3.10 or later and the standard library.
 | Question | Starting point | Related modules |
 | --- | --- | --- |
 | What can a claim say? | [Vocabulary and rules](corpus.py) | [Typed terms and errors](terms.py) · [Phrase readings](language/phrases.py) · [Rule validation](rulecheck.py) |
-| What evidence is available? | [Case and document registry](registry.py) | [Passages](catalog.py) · [Text matching](matching.py) · [John](library.py) |
+| What evidence is available? | [Case and document registry](registry.py) | [Passages](catalog.py) · [Text matching](matching.py) · [John](library.py) · [Patristic texts](patristics.py) |
 | How does a speaker get an answer? | [Session, elaboration and closure](dialogue.py) | [Changing a reading](language/comparison.py) · [Reading tables](readings.py) · [Transcript checks](lint.py) · [Turns](timeline.py) · [Transcript differences](dialogue_diff.py) |
 | What would change the answer? | [Separate closures](compare.py) | [Supporting sets](supports.py) · [Conflicts](conflicts.py) · [Additions](completions.py) · [Withdrawals](retractions.py) · [Rule sensitivity](sensitivity.py) |
 | Where does the proof come from? | [Backward search and certificates](certify.py) | [Alternative proofs](provenance.py) · [Passage to certificate](crosswalk.py) · [Agda generation](make_cases.py) |
