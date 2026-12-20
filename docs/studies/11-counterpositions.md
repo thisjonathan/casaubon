@@ -110,6 +110,80 @@ Recorded source pages for the index · [325](https://www.papalencyclicals.net/co
 · [681](https://www.papalencyclicals.net/councils/ecum06.htm)
 · [787](https://www.papalencyclicals.net/councils/ecum07.htm)
 
+## Does Marcellus supply Collapse’s premise?
+
+In the [Letter to Flacillus, 1](../../sources/_texts/first1k/tlg2018.tlg008.1st1K-grc1.xml#L129-L134)
+(`flacillus`), the salutation names Eusebius as writer and Flacillus
+as recipient. Eusebius says that in the first two books he let his
+opponent’s words refute themselves. He quotes Marcellus’s reason for
+writing (Nr. 115), **διὰ τὸ ἕνα γνωρίζειν θεόν,** “because he acknowledges
+one God.” The suggestion that even dividing the work might leave room
+for the Son’s subsistence comes from Eusebius **after** the quotation.
+
+In [Against Marcellus, 2.2.40–42](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L793-L800)
+(`marcellus`), the distinction turns on two small words.
+At 2.2.40 Eusebius quotes Marcellus (Nr. 54), **πρὸ γὰρ τοῦ τὸν κόσμον εἶναι ἦν ὁ λόγος ἐν τῷ πατρί.**
+“For before the world existed the Word was **in** the Father.”
+After the next quotation closes at 2.2.41, Eusebius accuses Marcellus
+of denying the Son of God. His argument at 2.2.42 begins **εἰ γὰρ ἓν καὶ ταὐτὸν ἦν ὁ θεὸς καὶ ὁ ἐν αὐτῷ λόγος,**
+“For **if** God and the Word in him were one and the same,” and turns
+on the impossibility of being one’s own father. The conditional gives
+us Eusebius’s objection. It cannot establish that Marcellus granted its
+antecedent.
+
+Taking God here as the Father and sameness as personal identity gives
+Collapse’s hypothetical `sameperson(word,father)`. A reader could instead
+take the language of unity to concern shared essence while leaving the
+personal relation undecided. Neither reading follows from “in” alone.
+The predicate also loses the qualification “before the world existed.”
+Neither reader key supplies a document or a grant.
+
+The [reader guide](../../sources/_texts/first1k/README.md) describes the
+reading view. Both XML headers credit Eusebius of Caesarea. **1906**
+dates Erich Klostermann’s *Eusebius Werke* 4 and **2021** the digital
+publication. Neither dates the ancient works. Greek excerpts retain
+the XML wording and punctuation with markup and labels removed. English
+renderings here are tentative local glosses. Open Greek and Latin,
+First1KGreek, [letter](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2018/tlg008/tlg2018.tlg008.1st1K-grc1.xml)
+and [polemic](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2018/tlg007/tlg2018.tlg007.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Only the local XML was consulted for these passages.
+
+```sh
+python3.12 -B -m casaubon.patristics flacillus 1
+python3.12 -B -m casaubon.patristics marcellus 2.2.40
+python3.12 -B -m casaubon.patristics marcellus 2.2.41
+python3.12 -B -m casaubon.patristics marcellus 2.2.42
+```
+
+### Which move makes the clash?
+
+[Lines 5, 19 and 20](../../sources/11-counterpositions/dialogue.txt#L5-L20)
+alone reproduce the original clash. The first and last two moves below
+are those three lines. The intervening moves test a report in the same
+fresh session, with no prior grants or readings.
+
+```sh
+python3.12 -B dialogue.py <<'END'
+Synod uses 382
+Collapse ~ sameperson(word,father)
+Collapse ? sameperson(word,father)
+Synod&Collapse ? sameperson(word,father)
+Collapse + sameperson(word,father)
+Synod&Collapse ? sameperson(word,father)
+END
+```
+
+The report leaves identity `OPEN` for Collapse and `OPPOSED` in the
+pool. The `+` move first prints `OPEN`, then supplies the affirmation.
+The pool now gives `BOTH`. The [382 confession](../../sources/03-constantinople/case.json#L25-L31)
+directly grants both `!sameperson(word,father)` and `sameessence(word,father)`.
+Replacing only the commitment with `Collapse + sameessence(word,father)`
+therefore leaves identity `OPPOSED` in the pool. The [Python test](../../tests/test_context_11.py)
+checks both readings. [Agda answer 103](../../agda/Sessions.agda#L1525-L1536)
+pairs the original local affirmation with the denial from `382`. It
+covers the original clash alone.
+
 ## Can a reader supply the missing objection?
 
 The [Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L35)
