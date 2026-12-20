@@ -368,6 +368,57 @@ The mapped claims would then share the event even though the Agda
 book grants would still have different keys. The three trials run with
 `python3.12 -B -m unittest tests.test_theorem_greatest_lower`.
 
+### Can different books grant the same event directly?
+
+What changes if B keeps the objection but reads Cyril instead of Leo?
+In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml),
+the [catalog entry `cyril-cross`](../../sources/catalog.json#L126-L139)
+places both *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ* in the required
+confession about the Word. The [local reading](../../sources/04-ephesus/README.md#god-suffered)
+takes flesh as the human respect in each phrase. Thus `Cyril12` grants
+suffering directly, even though its crucifixion grant would also suffice
+by `cross`. The linked edition was not consulted.
+
+In a fresh hypothetical session with no grants or readings, only B’s
+book selection changes from the preceding trial.
+
+```text
+use none
+A uses Gregory101
+B uses Cyril12
+A - suffered(word,human)
+B - suffered(word,human)
+A ? suffered(word,human)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+| What is intersected? | Shared evidence for the question | Verdict |
+| --- | --- | --- |
+| Book keys and local commitments | Only the readers’ denial | **OPPOSED** |
+| Mapped direct claims and local commitments | Human suffering and its denial | **BOTH** |
+| Consequences after each reader reasons separately | Both signs | **BOTH** |
+
+`VerdictMeet.Passion.gregory-both` and `VerdictMeet.Passion.cyril-both`
+certify the individual answers. In `VerdictMeet.Passion.CyrilChallenge`
+the same grant must occur on both sides. Neither book qualifies.
+`VerdictMeet.Passion.cyril-only-objection` identifies the sole possible
+grant. `VerdictMeet.Passion.cyril-opposed` supplies it from the two
+objections and excludes every proof of the event in that intersection.
+
+The second row is a [Python calculation](../../tests/test_theorem_greatest_lower.py).
+The five Gregory claims and the two Cyril claims share exactly
+`suffered(word,human)`. Expanding the books before intersection keeps
+that event even when neither book key survives. Deleting either denial
+leaves the first row **OPEN** in this fragment and the next two
+**SUPPORTED**. The pool still gives **BOTH** until both denials are gone.
+
+The result depends on two editorial choices. A reading of flesh as
+bodily tissue alone could withhold both Cyril grants because the language
+lacks that distinction. Or Gregory’s capacity reading below could withhold
+the event. Either change removes the shared direct claim, leaving just
+the readers’ denial in the second row with both objections present.
+
 ### Does capacity alone establish that the Word suffered?
 
 The catalog gloss of *παθητὸν σαρκί* concerns what the Word could

@@ -583,7 +583,7 @@ module VerdictMeet where
     inferred = rule-cross (from-Leo28-1 letter28) , λ { (given ()) }
 
     private
-      -- Both intersections lack books and local affirmations.
+      -- No route to the event survives without books or local affirmations.
       no-event : ∀ {Γ : Grant → Set} →
                  (∀ {d} → Γ (book d) → ⊥) →
                  (∀ {p} → Γ (local (affirm p)) → ⊥) →
@@ -632,16 +632,22 @@ module VerdictMeet where
     only-objection (retain letter101 , retain ())
     only-objection (object , _) = refl
 
-    common-opposed : Status CommonChallenge question opposed
-    common-opposed = no-event no-book no-affirmation , given (object , object)
-      where
-      no-book : ∀ {d} → CommonChallenge (book d) → ⊥
-      no-book g with only-objection g
-      ... | ()
+    private
+      objection-alone : ∀ {Γ : Grant → Set} →
+                        (∀ {g} → Γ g → g ≡ local (opposite question)) →
+                        Γ (local (opposite question)) → Status Γ question opposed
+      objection-alone {Γ} unique objection = no-event no-book no-affirmation , given objection
+        where
+        no-book : ∀ {d} → Γ (book d) → ⊥
+        no-book g with unique g
+        ... | ()
 
-      no-affirmation : ∀ {p} → CommonChallenge (local (affirm p)) → ⊥
-      no-affirmation g with only-objection g
-      ... | ()
+        no-affirmation : ∀ {p} → Γ (local (affirm p)) → ⊥
+        no-affirmation g with unique g
+        ... | ()
+
+    common-opposed : Status CommonChallenge question opposed
+    common-opposed = objection-alone only-objection (object , object)
 
     challenged-lower : opposed ⊑ meet both both
     challenged-lower = common-bound question both both opposed fst snd
@@ -649,6 +655,26 @@ module VerdictMeet where
 
     challenged-strict : meet both both ⊑ opposed → ⊥
     challenged-strict (include f _) = f tt
+
+    -- Cyril and Gregory grant the event directly under different book keys.
+    data Cyril : Grant → Set where
+      anathema12 : Cyril (book d-Cyril12)
+
+    gregory-both : Status (Challenged Gregory) question both
+    gregory-both = challenge direct
+
+    cyril-both : Status (Challenged Cyril) question both
+    cyril-both = from-Cyril12-1 (retain anathema12) , given object
+
+    CyrilChallenge : Grant → Set
+    CyrilChallenge g = Challenged Gregory g × Challenged Cyril g
+
+    cyril-only-objection : ∀ {g} → CyrilChallenge g → g ≡ local (opposite question)
+    cyril-only-objection (retain letter101 , retain ())
+    cyril-only-objection (object , _) = refl
+
+    cyril-opposed : Status CyrilChallenge question opposed
+    cyril-opposed = objection-alone cyril-only-objection (object , object)
 
     -- Keep Gregory101 clauses 1, 2, 4 and 5 locally. A book grant
     -- would also restore clause 3, the human event under examination.
