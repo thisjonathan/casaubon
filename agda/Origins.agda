@@ -138,3 +138,69 @@ noJointRow : (t : (i : Three) → D both (at isJoint i)) →
              Fact both isJoint t → t c ≢ mixed
 noJointRow t (p , q) eq =
   noMixedTerm a a b (joint (t a) (t b)) (trans (pair≡ p q) eq)
+
+module ThreeViews where
+  private
+    variable
+      P Q R : Set
+
+  split₃ : Source (P × Q × R) → Source P × Source Q × Source R
+  split₃ s = lift fst s , lift (λ p → fst (snd p)) s , lift (λ p → snd (snd p)) s
+
+  record Preimage₃ {P Q R : Set} (x : Source P) (y : Source Q) (z : Source R) : Set where
+    constructor witness
+    field
+      term : Source (P × Q × R)
+      projects : split₃ term ≡ (x , y , z)
+
+  SameShape : Source P → Source Q → Source R → Set
+  SameShape x y z = (shape x ≡ shape y) × (shape y ≡ shape z)
+
+  necessary : {x : Source P} {y : Source Q} {z : Source R} →
+              Preimage₃ x y z → SameShape x y z
+  necessary (witness (single p) refl) = refl , refl
+  necessary (witness (joint p q) refl) = refl , refl
+
+  rebuild₃ : (x : Source P) (y : Source Q) (z : Source R) →
+             SameShape x y z → Preimage₃ x y z
+  rebuild₃ (single x) (single y) (single z) _ = witness (single (x , y , z)) refl
+  rebuild₃ (joint x u) (joint y v) (joint z w) _ =
+    witness (joint (x , y , z) (u , v , w)) refl
+  rebuild₃ (single _) (joint _ _) _ (() , _)
+  rebuild₃ (joint _ _) (single _) _ (() , _)
+  rebuild₃ (single _) (single _) (joint _ _) (_ , ())
+  rebuild₃ (joint _ _) (joint _ _) (single _) (_ , ())
+
+  split₃Injective : (s t : Source (P × Q × R)) → split₃ s ≡ split₃ t → s ≡ t
+  split₃Injective (single (x , y , z)) (single (u , v , w)) refl = refl
+  split₃Injective (single _) (joint _ _) ()
+  split₃Injective (joint _ _) (single _) ()
+  split₃Injective (joint (x , y , z) (x′ , y′ , z′))
+                  (joint (u , v , w) (u′ , v′ , w′)) refl = refl
+
+  preimage₃TermUnique : {x : Source P} {y : Source Q} {z : Source R}
+                        (u v : Preimage₃ x y z) → Preimage₃.term u ≡ Preimage₃.term v
+  preimage₃TermUnique u v =
+    split₃Injective (Preimage₃.term u) (Preimage₃.term v)
+      (trans (Preimage₃.projects u) (sym (Preimage₃.projects v)))
+
+  -- Repeat sole to keep the first pair compatible.
+  firstPair : Preimage (single a) (single a)
+  firstPair = preimage (single (a , a)) refl
+
+  comparison : Model Σ₀
+  comparison = view sole ⊗ view sole ⊗ view jointPrinciple
+
+  processionWitness : ToSpirit comparison (single a , single a , joint a b)
+  processionWitness = proceeds , proceeds , together
+
+  thirdObstruction : Preimage₃ (single a) (single a) (joint a b) → ⊥
+  thirdObstruction u with snd (necessary u)
+  ... | ()
+
+  noUniform₃ : (s : Source (D comparison person)) → ToSpirit comparison (split₃ s) → ⊥
+  noUniform₃ s h = thirdObstruction (witness s (forced _ h))
+    where
+      forced : (t : D comparison principle) → ToSpirit comparison t →
+               t ≡ (single a , single a , joint a b)
+      forced _ (proceeds , proceeds , together) = refl

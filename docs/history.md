@@ -15,12 +15,32 @@ carry no claim about the order of composition or historical influence.
 
 ## 325–382 · Who affirms the words?
 
-The words *οὐκ ἦν*, “he was not,” appear both in the letter of Arius and
-in the anathema at [Nicaea in 325](studies/01-nicaea.md).
-In the letter they belong to the writer’s claim about the Son before
-generation. In the anathema the council quotes a position it condemns.
-The mapping therefore gives the same proposition opposite signs.
-Even a perfect concordance would leave the speaker’s attitude to be explained.
+Who speaks for [Nicaea in 325](studies/01-nicaea.md)? In case 01 the
+words *οὐκ ἦν*, “he was not,” belong to two different acts of speech.
+[Arius to Eusebius of Nicomedia, §4](../sources/catalog.json#L18-L31)
+affirms the Son’s absence before generation. The council condemns the
+position it quotes. Hence `priorabsence(word)` for `Arius` and
+`!priorabsence(word)` for [`325`, Closing anathemas §2](../sources/01-nicaea/case.json#L14-L16).
+
+Who addresses [the church at Nicomedia](history/nicomedia.md)?
+Both *De decretis* headers name Athanasius and chapters 41 and 42.
+The divisions inside the files tell a different story. In
+[Greek 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
+and [Latin 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L112-L118)
+the sender is Constantine. After his farewell,
+[Latin 1.17](../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L269-L281)
+ends with a notice about two letters. It leaves their recipients unnamed.
+Only the Greek continues to [2.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L368-L378),
+where Constantine invokes conciliar agreement in a warning to Theodotus.
+What did the council agree to? For `sameessence(word,father)` case 01
+depends on the [profession §1](../sources/01-nicaea/case.json#L8-L13).
+
+Even where Athanasius speaks in his own name, whose claim follows?
+In [*Against the Arians* I §11](../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L508-L530)
+he introduces the Son’s prior absence with *γράφοντες εἰρήκατε*
+(“you said in writing”). The plural assigns the claim to his opponents.
+Mistaking the report for assent would put Athanasius on Arius’s side.
+The plural alone cannot identify his source as Arius’s letter.
 
 At [Alexandria in 362](studies/02-hypostasis.md) the difficulty runs the
 other way. The speakers can account for the difference between one and
@@ -38,11 +58,47 @@ would already decide a further question.
 python3 -m casaubon.readings 'three hypostases' Tert25 362
 ```
 
-What if the term seems clear but the passage remains silent?
-[Constantinople in 381 and the letter of 382](studies/03-constantinople.md)
-provide a control. The creed’s shared worship does not, under these rules,
-settle whether the Spirit is created. The letter supplies the denial.
-Here it takes another witness to change the answer.
+Can a speaker endorse a quotation and still say more than it does?
+In [Oration 31 §8](../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L744)
+Gregory of Nazianzus appeals to the Saviour’s words about procession
+from the Father. Where [John 15:26](../sources/_texts/john-wh.txt#L681)
+goes on to testimony, Gregory draws a conclusion from the source of
+procession, *οὐ κτίσμα* (“no creature”). The printed text repeats the
+verb of procession at that turn. The apparatus records its omission in *f*.
+
+That boundary matters for [Constantinople, case 03](studies/03-constantinople.md).
+The [`381` Spirit clause](../sources/03-constantinople/case.json#L15-L18)
+grants `proceeds(spirit,father)` and `coworship(spirit)`. Neither yields
+Gregory’s conclusion under these rules. In this fragment `created(spirit)`
+is `OPEN`. Adding [`382`, the letter’s Trinitarian confession](../sources/03-constantinople/case.json#L21-L31)
+makes it `OPPOSED` through the direct grant `!created(spirit)` in the
+editorial paraphrase. Reading Gregory’s inference into the creed would
+give that answer a step too soon. These passages leave the sequence of
+the oration and the creed uncertain and establish no borrowing.
+
+### Reading the passages offline
+
+The [reader keys](../sources/_texts/first1k/README.md) open local divisions
+without adding documents or grants. The last command replays the change
+of evidence in [the dialogue](../sources/03-constantinople/dialogue.txt).
+
+```sh
+python3.12 -B -m casaubon.patristics decrees-grc 1.1
+python3.12 -B -m casaubon.patristics decrees-lat 1.1
+python3.12 -B -m casaubon.patristics decrees-lat 1.17
+python3.12 -B -m casaubon.patristics decrees-grc 2.1
+python3.12 -B -m casaubon.patristics arians-1 11
+python3.12 -B -m casaubon.patristics oration-31 8
+python3.12 -B -m casaubon run 03
+```
+
+The [local editions](../sources/_texts/first1k/README.md#editions-and-reuse)
+follow Loeschke and Heinemann (1918) for the pair, Bright (1884) for
+Athanasius and Mason (1899) for Gregory. The two short oration excerpts
+are unchanged from Open Greek and Latin’s [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/tree/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+The English renderings are tentative local glosses. Only local files
+were consulted.
 
 ## 431–553 · Who was born, and in what respect?
 

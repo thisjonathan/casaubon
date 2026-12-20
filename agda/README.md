@@ -15,6 +15,7 @@ they can prove together has a precise form in Agda.
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
+| Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 
 The [boundary of the check](#what-the-check-establishes) matters for
 historical claims. A certificate depends on the editorial premises
@@ -147,7 +148,17 @@ That choice can fail to respect both natures, as the third row shows.
 When compatible maps exist both ways, `roundTrip` proves they are inverse
 on each element. Even one will and one activity pass that stronger test.
 
-For example, these projections select the third row in the two directions.
+Could two compatible maps disagree somewhere else? For any source value
+$x$, the section picks a nature $n$ with $W(n)=x$ (`represents`). Both
+maps must therefore send $x$ to $E(n)$. If both natures represent $x$,
+compatibility forces $E(D)=E(H)$, so either choice gives the same value.
+`FacultyMap.unique` proves this pointwise agreement for arbitrary split
+quotients of these slots. It asserts no equality of functions or of the
+proof records that carry their compatibility laws. The proof needs
+neither function extensionality nor proof irrelevance.
+
+In the third row every compatible map agrees with `merge` even though
+there is no compatible return map.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -164,10 +175,16 @@ merge = fst (snd (snd (classification volition activity)))
 
 noReturn : CountMap activity volition one two → ⊥
 noReturn = fst (snd (classification activity volition))
+
+agrees : (f : CountMap volition activity two one) (x : Occ volition) →
+         Map.apply f x ≡ Map.apply merge x
+agrees f = unique f merge
 ```
 
 The [Python check](../tests/test_theorem_faculty_map.py) enumerates every
-function on the four pairs of image sets in both directions. The subject
+function on the four pairs of image sets in both directions. It also
+varies the representative of each shared image and the labeling of each
+two-element carrier in the forward direction. The subject
 is fixed throughout the Agda argument. Neither its unity nor the agreement
 of the wills supplies the hypothetical function. The [personal will in
 Cairo §8](../docs/studies/07-wills.md) belongs to a separate count.
@@ -186,6 +203,48 @@ The [mathematical study](../docs/patterns/README.md) works through the examples.
 | [Nine](Nine.agda) | Injectivity lemma for the product with coordinatewise apartness |
 | [Fourfold](Fourfold.agda) | Boundary witnesses and the missing middle role |
 | [Manifestation](Manifestation.agda) | Factorization through response laws and a limit on recovering origins |
+
+## Which single context suffices?
+
+In the [two-bit example](../docs/patterns/README.md#a-different-universal-question),
+an origin is a pair of bits. At ground `tt` in `demo`, the first bit
+chooses a response law. The second bit can vary freely in either row.
+
+| First bit | Response at `lo` | Response at `hi` |
+| --- | --- | --- |
+| `lo` | `lo` | `lo` |
+| `hi` | `lo` | `hi` |
+
+Suppose two origins give the same answer at `hi`. They must then agree
+everywhere, since every origin answers `lo` at `lo`. This is the argument
+of `fromHi`. Conversely, `restrict` takes pointwise agreement (`Same`)
+to agreement on any finite list of contexts (`Agree`).
+
+[FiniteAdequacy.classification](Manifestation.agda) proves that a list
+is adequate for **every pair of origins** exactly when it contains
+`hi`. In the necessity proof, each leading `lo` can be discarded because
+its equality holds for every pair. If the list runs out, the origins
+`(lo , lo)` and `(hi , lo)` agree on every listed observation yet differ
+at `hi`. The same pair witnesses both
+[FiniteAdequacy.emptyFails](Manifestation.agda) and
+[FiniteAdequacy.loFails](Manifestation.agda).
+
+Thus [FiniteAdequacy.singleton](Manifestation.agda) gives the unique
+shortest test. For instance, a reader comparing two records of responses
+can decide `Same` from the `hi` column alone. Even a complete record
+leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`).
+This result depends on the displayed response table. It gives no such
+test for arbitrary `Lambda` systems or historical documents.
+
+The [independent Python check](../tests/test_theorem_finite_adequacy.py)
+uses bit multiplication and compares all 16 ordered pairs on every list
+of length zero through three. The Agda proof allows any finite length.
+From the repository root the two checks run with
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_finite_adequacy
+(cd agda && agda --no-libraries Manifestation.agda)
+```
 
 ## What the check establishes
 

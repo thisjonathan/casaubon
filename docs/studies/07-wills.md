@@ -76,6 +76,162 @@ B ? count(naturalwills,one)
 END
 ```
 
+## Does one agent imply one operation?
+
+In 1.1 Constantine calls the Son the Father’s will. In 1.2 that will
+becomes the grammatical subject of verbs of action. What could a reader
+now count?
+
+| Passage | How the Son comes forth | Subject | Coordinated verbs |
+| --- | --- | --- | --- |
+| [`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L141-L148) | “ἀμερίστῳ προελεύσει” | “ἡ γὰρ βούλησις” | “πράττει τε καὶ διοικεῖ” |
+| [`decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L125-L132) | “individua proeessione” | “Voluntas enim” | “et agit et administrat” |
+
+My tentative local glosses for the corresponding phrases are “by an
+undivided coming forth”, “for the will” and “both acts and governs”.
+The Latin translation retains the Greek pairing. In both, the intervening
+words describe things requiring different care according to the character
+of each (also a tentative gloss).
+
+One might read governing as a description of how the will acts. The two
+verbs then describe one sustained activity across diverse objects. The
+singular subject supports that reading, and the preceding language of
+indivisibility makes it attractive. Yet “undivided” qualifies the coming
+forth. The verbs tell us what the same agent does. Even if they describe
+a single undertaking, why must it draw on exactly one natural principle
+of action? That further premise would turn unity of agency into
+`count(operations,one)`. Neither the number of subjects nor the number
+of verbs settles that count. The [case mapping](../../sources/07-wills/case.json#L8-L21)
+illustrates the alternative with one subject and two natural operations.
+
+This hypothetical trial starts afresh with shared `681`, no readings and
+no commitments. The explicit questions keep the three counts separate.
+B alone accepts the proposed inference on turn 5. Neither reader key
+enters the grants.
+
+```sh
+python3.12 -B -m casaubon.patristics decrees-grc 1.2
+python3.12 -B -m casaubon.patristics decrees-lat 1.2
+python3.12 -B dialogue.py <<'OPERATIONS'
+use 681
+B ? count(operations,one)
+B ? count(personalwills,one)
+B ? count(naturalwills,one)
+B + count(operations,one)
+B ? count(operations,one)
+B ? count(personalwills,one)
+B ? count(naturalwills,one)
+OPERATIONS
+```
+
+One operation moves from **OPPOSED** to **BOTH**. B supplies its only
+affirmation. The direct grant of two operations from `681` still yields
+the denial through `operationsTwoExcludesOne`. The commitment also
+triggers a conflict over two operations because one excludes two in
+return. One personal will stays **OPEN** in this fragment. One natural
+will stays **OPPOSED** by `naturalwillsTwoExcludesOne` from the separate
+grant of two natural wills. [Agda answer 63](../../agda/Sessions.agda#L835-L846)
+checks the original opposition under `681`. The added commitment and
+its consequences belong to the Python trial.
+
+## Whose command does creation receive?
+
+In 1.2 the will acts and governs. Where does it remain while it acts?
+In [`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L146-L148)
+the line breaks after *τῷ*.
+
+```grc
+ἡ γὰρ βούλησις ὁμοῦ καὶ τῷ
+>αὐτῆς ἐμπέπηγε
+```
+
+The [Latin translation, `decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L130-L132)
+reads “in habitaculo suo simul fixa est”. My tentative local gloss is
+“at the same time it is fixed in its own dwelling”. The dwelling belongs
+to the will. The Latin gives us an image for how the Son can come forth
+and remain in the Father. It gives us no warrant to insert a noun after
+*τῷ* in the Greek or to make the Son the possessor of a faculty.
+
+In 1.3 Constantine asks whether anything stands between Father and Son.
+His answer is “nothing” in my tentative gloss. Who now receives the command? In
+[`decrees-grc` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L151-L152)
+the subject of *παρείληφε* is
+
+```grc
+αὕτη γὰρ ἡ τῶν
+πραγμάτων συμπλήρωσις
+```
+
+My tentative local gloss is “for this fullness of things”.
+Creation receives the will’s command. The same shift appears in the
+[Latin translation, `decrees-lat` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139).
+In “rerum plenitudo sensu accepit voluntatis praeceptum” it is the
+fullness of things that receives, and *voluntatis* tells us whose
+command it receives.
+
+What does the translation make explicit? The corresponding lines in
+[`decrees-grc` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
+break twice at crucial points.
+
+```grc
+παρείληφε τὸ τῆς βουλήσεως πρόσ-
+ >ταγμα, οὐχὶ δὲ μερισθεῖσαν ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν
+>διέστησεν.
+```
+
+The first break divides the word for command. At the second, the
+article *τὴν* is followed across the line by the verb *διέστησεν*.
+The Latin reads “non autem divisam ex patris substantia voluntatem separavit”.
+My tentative gloss is “but it did not separate off a will divided
+from the Father’s substance”. Latin names the object *voluntatem*.
+The Greek paragraph has no second noun for will at that point.
+
+Whose will? In 1.1 the genitive explicitly names the Father as its
+possessor. The subject “the will” in 1.2 leaves the possessor unnamed.
+In 1.3 “the Father’s” qualifies substance, and “the will’s” qualifies
+command. Identifying the commanding will with the Son of 1.1 is a
+contextual inference. The question about Father and Son and the denial
+of separation favour that continuity. On an analogy reading, a will can
+govern what lies outside it while remaining with its bearer. That would illustrate how
+the Son acts in creation while remaining in the Father. Neither reading
+requires Constantine to attribute a distinct faculty to the Son, much
+less to count the natural wills of the incarnate Christ. Even if the
+command identifies a single speaker, the personal count asks how many
+wills that speaker has. Neither count enters the grants.
+
+What if a reader nevertheless took the single commanding will to exhaust
+Christ’s natural wills? This hypothetical trial starts with no readings
+or commitments and shares only `681`.
+
+```sh
+python3.12 -B -m casaubon.patristics decrees-grc 1.3
+python3.12 -B -m casaubon.patristics decrees-lat 1.3
+python3.12 -B dialogue.py <<'NATURAL'
+use 681
+B ~ count(naturalwills,one)
+B ? count(naturalwills,one)
+B ? count(personalwills,one)
+B + count(naturalwills,one)
+B ? count(naturalwills,one)
+B ? count(personalwills,one)
+NATURAL
+```
+
+Reporting one natural will leaves it **OPPOSED**. Accepting it yields
+**BOTH**. B supplies the affirmation while the council’s grant of two
+still yields the signed denial by `naturalwillsTwoExcludesOne`.
+One personal will remains **OPEN** in this fragment before and after
+the commitment. In the 1.1 trial B filled that gap. Here B introduces
+a conflict on the natural count alone.
+
+What if B only reports the proposed count? With the `B +` line omitted
+from each will trial, the final questions give the same pair in both
+sessions. One personal will is **OPEN** and one natural will is
+**OPPOSED**. The difference between the trials depends on which claim
+B accepts.
+
+### Editions for the Nicomedia passages
+
 The [reader guide](../../sources/_texts/first1k/README.md) identifies
 Loeschke and Heinemann’s *Gelasius Kirchengeschichte* (1918). The XML
 publication statements date to 2016. Neither date belongs to the address.
@@ -83,9 +239,14 @@ The [manifest](../../sources/_texts/first1k/editions.json) supplies the revision
 for these short excerpts from Open Greek and Latin’s First1KGreek
 [Greek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-grc1.xml)
 and [Latin](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml)
-texts, 1.1, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-The two Greek snippets omit the intervening line break and `>` marker.
-Spelling is unchanged.
+texts, 1.1–1.3, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The two Greek snippets in 1.1 omit the intervening line break and `>`
+marker. The table extracts separate phrases without intervening text.
+The Greek blocks retain line breaks and display `&gt;` as `>`.
+The command excerpt in 1.3 omits the XML line tag. The Latin dwelling
+excerpt joins two lines with a space. Spelling is unchanged, including Latin
+*proeessione*. I consulted the local XML only, without checking the
+printed pages or manuscripts.
 
 ## What each document contributes
 

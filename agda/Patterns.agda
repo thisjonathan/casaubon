@@ -122,3 +122,90 @@ record CoreOf {Σ : Signature} (C M : Model Σ) : Set where
   compress-expand f =
     ∘ᵐ-cong {g = reduce ∘ᵐ embed} {g′ = idᵐ} {f = f} {f′ = f}
             retract (λ _ _ → refl)
+
+module ProductRetract where
+  -- The first three fields of CoreOf suffice, even for infinite models.
+  record Retract {Σ : Signature} (C A : Model Σ) : Set where
+    constructor split
+    field
+      include : C ⇒ A
+      project : A ⇒ C
+      round-trip : (project ∘ᵐ include) ≈ idᵐ
+
+    fold : A ⇒ A
+    fold = include ∘ᵐ project
+
+    idempotent : (fold ∘ᵐ fold) ≈ fold
+    idempotent s x = cong (run include s) (round-trip s (run project s x))
+
+  open Retract
+
+  from-core : CoreOf C A → Retract C A
+  from-core k = split (CoreOf.embed k) (CoreOf.reduce k) (CoreOf.retract k)
+
+  combine : {L R A B : Model Σ} →
+            Retract L A → Retract R B → Retract (L ⊗ R) (A ⊗ B)
+  combine {L = L} {R} {A} {B} l r = split up down back
+    where
+      up : L ⊗ R ⇒ A ⊗ B
+      up = pair (include l ∘ᵐ π₁ {B = R}) (include r ∘ᵐ π₂ {A = L})
+
+      down : A ⊗ B ⇒ L ⊗ R
+      down = pair (project l ∘ᵐ π₁ {B = B}) (project r ∘ᵐ π₂ {A = A})
+
+      back : (down ∘ᵐ up) ≈ idᵐ
+      back s (x , y) = pair≡ (round-trip l s x) (round-trip r s y)
+
+  -- A square also retracts along its diagonal, ignoring the second input.
+  diagonal : Retract A (A ⊗ A)
+  diagonal {A = A} = split (pair idᵐ idᵐ) (π₁ {B = A}) (λ _ _ → refl)
+
+  square-not-core : {A : Model Σ} (s : Sort Σ) {x y : D A s} →
+                    x ≢ y → CoreOf (A ⊗ A) (A ⊗ A) → ⊥
+  square-not-core {A = A} s {x} {y} distinct k =
+    distinct (cong snd (CoreOf.minimal k (fold (diagonal {A = A}))
+                          s {x , x} {x , y} refl))
+
+-- A change of brackets keeps the three observations in their original order.
+module AssociateProduct {Σ : Signature} (A B C : Model Σ) where
+  L = (A ⊗ B) ⊗ C
+  R = A ⊗ (B ⊗ C)
+
+  leftA : L ⇒ A
+  leftA = π₁ {B = B} ∘ᵐ π₁ {B = C}
+
+  leftB : L ⇒ B
+  leftB = π₂ {A = A} ∘ᵐ π₁ {B = C}
+
+  leftC : L ⇒ C
+  leftC = π₂ {A = A ⊗ B}
+
+  rightA : R ⇒ A
+  rightA = π₁ {B = B ⊗ C}
+
+  rightB : R ⇒ B
+  rightB = π₁ {B = C} ∘ᵐ π₂ {A = A}
+
+  rightC : R ⇒ C
+  rightC = π₂ {A = B} ∘ᵐ π₂ {A = A}
+
+  forward : L ⇒ R
+  forward = pair leftA (pair leftB leftC)
+
+  backward : R ⇒ L
+  backward = pair (pair rightA rightB) rightC
+
+  back-forward : (backward ∘ᵐ forward) ≈ idᵐ
+  back-forward s x = refl
+
+  forward-back : (forward ∘ᵐ backward) ≈ idᵐ
+  forward-back s x = refl
+
+  observe-A : ((rightA ∘ᵐ forward) ≈ leftA) × ((leftA ∘ᵐ backward) ≈ rightA)
+  observe-A = left-law leftA (pair leftB leftC) , left-law rightA rightB
+
+  observe-B : ((rightB ∘ᵐ forward) ≈ leftB) × ((leftB ∘ᵐ backward) ≈ rightB)
+  observe-B = left-law leftB leftC , right-law rightA rightB
+
+  observe-C : ((rightC ∘ᵐ forward) ≈ leftC) × ((leftC ∘ᵐ backward) ≈ rightC)
+  observe-C = right-law leftB leftC , right-law (pair rightA rightB) rightC

@@ -62,3 +62,150 @@ Forward closure and backward certificates share the mapped inputs. Agda
 checks the emitted contexts and these general laws. The passage mapping,
 transcript elaboration and correspondence of Python closure to Agda
 derivability remain outside the proof.
+
+## When does a verdict certificate exist?
+
+Does Leo deny that the Word suffered in his divinity? The [local notes
+on `Leo28`](../../sources/04-ephesus/README.md#god-suffered) read the
+contrast in [Letter 28 to Flavian, V, opening paragraph](https://www.newadvent.org/fathers/3604028.htm)
+as locating the crucifixion in the human nature. The [mapping](../../sources/04-ephesus/case.json)
+grants only `crucified(word,human)`. The rule `cross` yields human
+suffering. A stronger reading would also exclude divine suffering.
+Here A tries that denial as a local commitment. The linked edition
+was not consulted.
+
+This hypothetical session starts in `python3.12 -B dialogue.py` with no
+local commitments or phrase readings.
+
+```text
+use Leo28
+A ? suffered(word,divine)
+A - suffered(word,divine)
+A ? suffered(word,divine)
+```
+
+The first question is **OPEN** in this fragment. The denial itself is
+also **OPEN** before commitment. The last answer is **OPPOSED**.
+Deleting the commitment leaves both questions **OPEN**. The affirmation
+has no derivation in either context. That fact alone cannot distinguish
+the answers.
+
+### What must a caller supply?
+
+In [StatusLaws.VerdictDecisions](../../agda/StatusLaws.agda), fix any
+`Γ : Grant → Set` and `s : Signed`. A `Certificate Γ s` packages a verdict
+`v` with a witness of `Status Γ s v`. Such a package exists exactly when
+both `Derive Γ s` and `Derive Γ (opposite s)` admit constructive decisions.
+For each type `P`, a decision carries either a term of `P` or a function
+`P → ⊥`. A derivation of a signed denial can coexist with a derivation
+of the affirmation. A function from the latter to ⊥ cannot.
+
+| Decision for s | Decision for its opposite | Verdict |
+| --- | --- | --- |
+| yes | no | `supported` |
+| no | yes | `opposed` |
+| no | no | `unsettled` (OPEN) |
+| yes | yes | `both` |
+
+`VerdictDecisions.toCertificate` reads each row from left to right,
+retaining the witnesses. `VerdictDecisions.fromCertificate` recovers
+the decisions from the verdict and its evidence. Given *any* such pair
+of decisions and any certificate for the same Γ and s,
+`VerdictDecisions.agrees` applies `status-unique` to their evidence.
+In particular, `VerdictDecisions.roundTrip` recovers the original verdict.
+This equality says nothing about equality of proof terms.
+
+### Could one decision always suffice?
+
+The Agda example `Trial P` isolates A’s move by omitting **all** books.
+Its only grant is the local denial, available exactly given a term of
+an arbitrary `P : Set`. The affirmation is impossible (`noAffirmation`).
+Every proof of the denial must use the grant, since the four possible
+document clauses all require absent books. Thus `VerdictDecisions.decideGrant`
+extracts a decision of P from a certificate. Conversely,
+`VerdictDecisions.trialCertificate` takes a witness of P to an opposed
+certificate and a refutation of P to an unsettled one. A uniform way to
+finish from the first decision alone would decide every P. The conversions
+assume no such principle and require no general test for grant membership.
+
+The [Python check](../../tests/test_theorem_decisions.py) runs with
+`python3.12 -B -m unittest tests.test_theorem_decisions`. It checks all
+four local sign combinations over `Leo28` and the trial above. Separately,
+it models constructive evidence at two ordered worlds. If the denial
+holds only later, the earlier world can neither establish it nor rule it
+out. Even with the affirmation impossible, no verdict is available there.
+This differs from **OPEN**, which requires two refutations. The worlds
+model logical information, not dialogue moves. Agda checks the abstract
+trial and the general laws. The Leo session is a Python illustration.
+
+## Can two open answers settle where honour goes?
+
+Does honour directed to an icon reach the Word? The [local mapping for
+`787`](../../sources/08-images/case.json) puts two premises together under
+[Definition, honour of a Christ icon](https://www.papalencyclicals.net/councils/ecum07.htm).
+The editor chooses an image of the Word and records permission to venerate
+it. The [rule `honour`](../../casaubon/corpus.py) uses both premises.
+Permission alone leaves the identity of the prototype unspecified.
+Neither premise reports an act of veneration. Only the repository mapping
+and [source notes](../../sources/08-images/README.md) were consulted here.
+
+What if each speaker grants just one premise? This hypothetical trial runs
+in a fresh `python3.12 -B dialogue.py` session without books or readings.
+
+```text
+use none
+A + represents(icon,word)
+B + permitted(veneration,icon)
+A ? honourreaches(icon,word)
+B ? honourreaches(icon,word)
+A&B ? honourreaches(icon,word)
+```
+
+A and B each get **OPEN** in this fragment. Neither can supply both
+premises, and neither has a denial. Their joint answer is **SUPPORTED**.
+Deleting either commitment leaves all three answers **OPEN**. The two
+individual questions still declare the speakers, so the pool remains legal.
+
+### What information survives in the two answers?
+
+For one fixed signed question, `VerdictJoin.join` retains every sign
+derivable by **either** speaker. A comparison for common conclusions
+retains only signs derivable by **each**. For example, if A supports
+the question and B opposes it, their join is `both` and they share no sign.
+A denial supplies the opposite sign. A proof that a derivation is
+impossible contributes no sign.
+
+In [KnowledgeOrder.agda](../../agda/KnowledgeOrder.agda), the following
+laws hold for arbitrary verdicts, independently of any grants.
+
+| Declaration | Result |
+| --- | --- |
+| `VerdictJoin.left` | `v ⊑ join v w` |
+| `VerdictJoin.right` | `w ⊑ join v w` |
+| `VerdictJoin.least` | `v ⊑ u → w ⊑ u → join v w ⊑ u` |
+| `VerdictJoin.swap-join` | `swap (join v w) ≡ join (swap v) (swap w)` |
+
+Comparable answers have the larger answer as their join. For the
+incomparable pair, any upper bound must retain the affirmation from
+one and the denial from the other. This forces `both`. Reversing the
+question exchanges the two coordinates by [`status-opposite`](../../agda/StatusLaws.agda).
+Since this exchange preserves inclusion and is its own inverse, the
+least upper bound goes to the least upper bound. Changing a reading
+can change the underlying claim and falls outside this argument.
+
+`VerdictJoin.joint-bound` requires certificates for the same signed
+question in Γ, Δ and Ω, with verdicts v, w and u respectively, and
+grant inclusions from Γ and Δ into Ω. Monotonicity makes u an upper
+bound, so `join v w ⊑ u`. Even when Ω contains exactly the pooled grants,
+equality can fail. In `VerdictJoin.SplitHonour`, `alone₁` and `alone₂`
+certify the separate answers. Their join reduces to `unsettled`.
+The proof `pooled` uses one grant from each side in a single application
+of `rule-honour`. The terms `lower` and `strict` establish the inclusion
+and rule out its converse. Joining answers loses the premises needed to
+reconstruct that step. The [title example](Conversation.md#can-two-open-answers-predict-a-joint-verdict)
+shows why changing the function on verdict pairs cannot solve this problem.
+
+The [Python check](../../tests/test_theorem_join.py) runs with
+`python3.12 -B -m unittest tests.test_theorem_join`. It checks all 16
+ordered pairs of direct sign sets against the four candidate bounds,
+reverses the question and replays the split trial and its deletions.

@@ -93,3 +93,71 @@ denial of joint origin via `solejoint` and makes the pooled answer BOTH
 until discharge. Neither that denial nor the closed `sole` table follows
 from the missing clause. The Agda obstruction concerns the chosen tables
 and constructor graphs, independently of these dialogue judgments.
+
+## Can the first pair settle a comparison of three readings?
+
+What does Florence count in *ex utroque ... ab uno principio*? The
+[local catalog](../../sources/catalog.json#L255) records the phrases
+under `florence-principle`, document `1439`, *Laetentur caeli*
+([Clerus.org, Denzinger §1300, concluding clause](https://www.clerus.org/bibliaclerusonline/en/dvr.htm)).
+A tentative local gloss is “from both ... from one principle.” The
+[case mapping](../../sources/09-florence/case.json) lets a single
+principle have two participants. Counting participants instead would
+change what the numeral measures. Only the local excerpt and mapping
+were consulted for this reading.
+
+In [`ThreeViews`](../../agda/Origins.agda#L142), the first two factors
+both use the closed `sole` table. Repeating it holds the first pair
+fixed while we vary the third reading. These are three positions in
+a comparison of two tables. Neither copy attributes exclusivity to
+the Spirit clause of `381`.
+
+| First two sources | Third source | One term over triples of people? |
+| --- | --- | --- |
+| `single a`, `single a` | `single a` | `single (a , a , a)` |
+| `single a`, `single a` | `joint a b` | Impossible |
+
+In both rows `firstPair` supplies `single (a , a)`. In the second,
+`processionWitness` combines two copies of `proceeds` with `together`.
+Thus the product has a principle related to the Spirit even though
+`thirdObstruction` rules out a source term projecting to that principle.
+Could another principle work? The closed tables force exactly those
+three sources for procession to c. Hence `noUniform₃` rules out every
+such term. This constructive impossibility supplies no signed denial
+to the dialogue.
+
+### Which comparisons suffice?
+
+For arbitrary P, Q and R in `Set`, `split₃` projects each participant
+of a source over P × (Q × R) onto each coordinate. A `Preimage₃` of
+(x,y,z) consists of a term and its projection equation. It exists
+**exactly when** `SameShape` holds, meaning shape x = shape y and
+shape y = shape z. The second comparison already detects the failure
+in the table. There can be no further obstruction once both pass.
+
+* `necessary` uses the projection equation. Each constructor projects
+  to three sources with that constructor.
+* `rebuild₃` gathers the participants of three singles into one triple.
+  For three joints it gathers the first slots into one triple and the
+  second slots into another. A change of constructor contradicts one
+  of the two shape equalities.
+* `split₃Injective` recovers every coordinate of each ordered slot.
+  For example, `joint a a`, `joint b b` and `joint a b` determine
+  `joint (a , b , a) (a , b , b)`. Reversing the last source alone
+  reverses the two triples. By `preimage₃TermUnique`, any two witnesses
+  for the same projections have equal terms. Equality of their equation
+  proofs or of the complete records remains unclaimed.
+
+The criterion requires neither finiteness nor origin facts. Whether a
+term witnesses procession depends on the tables. The product law still
+determines maps pointwise from their projections in both rows.
+
+The [finite check](../../tests/test_theorem_three_views.py) projects
+27 singles and 729 ordered joints over triples of people. Of the 1,728
+source triples on a, b, c, exactly 756 occur, each once. Checking only
+the first pair would admit 324 more, including the second row above.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_three_views
+(cd agda && agda --no-libraries Origins.agda)
+```

@@ -93,9 +93,7 @@ and `stableImpliesRecovery` applies stability once, at A alone.
 Why is stability necessary? The quantifier over H includes the unit type
 with its witness `tt`. Given d of type ¬¬A, the function sending n and
 any unit witness to d n serves as the maxim. Recovery applied to this
-function and `tt` yields A. This is `recoveryImpliesStable`. A single
-fixed H need not allow this argument. For example, with H empty,
-recovery follows by eliminating the impossible healing witness for any A.
+function and `tt` yields A. This is `recoveryImpliesStable`.
 Only requiring recovery uniformly in A as well gives the earlier `DNE` law.
 
 A constructive example is A = ¬P. Given ¬¬¬P and a proposed p of type P,
@@ -104,6 +102,24 @@ evaluation at p refutes ¬P, contradicting ¬¬¬P. This proves
 decision procedure. For example, if B means assumption and P = ¬B,
 the conclusion is ¬¬B. Recovering B from that conclusion would still
 require stability of B.
+
+### What if healing means just the healing of the intellect?
+
+With both A and H fixed, `FixedRecovery` takes the form
+(¬A → ¬H) → H → A. Its exact condition is `H → Stable A`.
+
+* Given h of type H, `conditionalStableImpliesFixedRecovery` uses h
+  twice. It obtains stability at A from the condition and ¬¬A from
+  the maxim by `cannotOmit`. Applying the first to the second yields A.
+* Conversely, `fixedRecoveryImpliesConditionalStable` takes h and a
+  proof d of ¬¬A. For any refutation n of A, d n is already a
+  contradiction, so `λ n _ → d n` serves as the maxim. Recovery with
+  this maxim and h yields A.
+
+If H is inhabited, applying the condition to its witness gives
+`Stable A` outright. If H is empty, recovery holds vacuously for any A
+because the required h is impossible. The reader's signed grant of
+healing raises a further question about which maxim is available.
 
 ### What if the reader's target is already stable?
 
@@ -120,7 +136,10 @@ directly, leaving healing **OPEN** for the author alone.
 An independent [Python check](../../tests/test_theorem_stable_assumption.py)
 uses two ordered worlds. A proposition holds nowhere (0), only later (1)
 or everywhere (2). Implication x → y takes the greatest z with
-min(x, z) ≤ y. For each A the minimum recovery value over all three H
+min(x, z) ≤ y. On all nine assignments fixed recovery agrees with
+`H → Stable A`. At A = 1, stability has value 1, while recovery has
+values 2, 2, 1 as H ranges over 0, 1, 2. At H = 1 healing holds only
+later, where A already holds. For each A the minimum recovery value over all three H
 agrees with stability and with recovery at H = 2. At A = 1 and H = 2,
 the maxim and healing hold everywhere, while A holds only later. This
 finite countercase illustrates why the stability hypothesis matters.

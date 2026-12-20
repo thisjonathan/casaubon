@@ -74,6 +74,45 @@ Spirit clause following Filius a Patre solo), *nec creatus* applies to
 The same signed grant in `382` rests on the local paraphrase. Identical
 verdicts conceal that difference in evidence.
 
+## Where does Gregory’s inference begin?
+
+In [Oration 31 §8, *De Spiritu Sancto*](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L744),
+Gregory of Nazianzus challenges an interlocutor who allows nothing
+between unbegotten and begotten. Where, then, would he put the Spirit
+who proceeds? Gregory appeals to the Saviour’s words.
+
+> ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται· ὃ καθ’ ὅσον μὲν ἐκεῖθεν ἐκπορεύεται, οὐ κτίσμα·
+
+My tentative local gloss is “who proceeds from the Father. Insofar as
+he proceeds from there, he is no creature.” The [edition’s note](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L786-L792)
+identifies John 15:26. In the [local Greek verse](../../sources/_texts/john-wh.txt#L681)
+the procession clause leads into testimony. Gregory endorses that clause.
+With the second ὃ he begins his own argument. “From there” points back
+to the Father and makes the source of procession a reason to exclude
+creaturehood. The next “insofar as” answers a different objection.
+Since the Spirit is not begotten, Gregory can exclude a second son too.
+
+The creed uses ἐκ with a participle where the Gospel quotation uses
+παρὰ with a finite verb. The shared commitment in this comparison is
+the relation of origin. A reader might take procession from such a
+source to exclude creation by its very meaning. Gregory’s emphasis on
+“from there” gives that reading force. It would take an additional rule
+from `proceeds(spirit,father)` to `!created(spirit)` to carry his inference
+into every fragment with that premise. As mapped, `381` gives Gregory’s
+starting point and `382` gives his conclusion directly. The letter’s
+mapping leaves the starting point open. Shared language cannot establish
+that the bishops borrowed Gregory’s argument.
+
+The [reader guide](../../sources/_texts/first1k/README.md) gives the key
+`oration-31`. It selects a comparison text and adds no grant.
+The [TEI header](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L54-L81)
+dates Arthur James Mason’s printed volume to 1899 and the digital
+publication to 2014. Neither date belongs to the oration. The excerpt
+follows the main text of Open Greek and Latin’s [First1KGreek XML](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)),
+with one line break replaced by a space. The apparatus records that
+witness *f* omits the repeated verb.
+
 ## Reproduction
 
 From the repository root the search finds `constantinople-spirit`.
@@ -85,6 +124,27 @@ python3.12 -B -m casaubon catalog --case 03 'συμπροσκυνούμενον'
 python3.12 -B -m casaubon run 03
 python3.12 -B -m casaubon source Quicumque 'created(spirit)'
 ```
+
+### Does procession alone suffice?
+
+The [case 13 mapping](../../sources/13-procession/case.json#L4-L11)
+isolates the relation. The sole grant of `John1526` comes from the Latin
+Nova Vulgata relative clause. The [Greek catalog parallel](../../sources/catalog.json#L355-L365)
+has no grants. Each query uses one document independently.
+
+```sh
+python3.12 -B -m casaubon.patristics oration-31 8
+python3.12 -B -m casaubon source John1526 'proceeds(spirit,father)'
+python3.12 -B -m casaubon source John1526 'created(spirit)'
+python3.12 -B -m casaubon source 382 'proceeds(spirit,father)'
+```
+
+For `John1526`, procession is `SUPPORTED` and creation stays `OPEN`.
+Adding Gregory’s inference as a hypothetical rule would make the
+second answer `OPPOSED`. For `382`, procession stays `OPEN` even though
+the mapping directly denies creation.
+
+### Dialogue setup
 
 For each block below, start a [fresh session](../dialogues/README.md)
 with `python3.12 -B dialogue.py` at the root. The hypothetical speakers

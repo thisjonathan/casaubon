@@ -21,12 +21,16 @@ class StableAssumptionTests(unittest.TestCase):
 
         for a in values:
             stable = implies(neg(neg(a)), a)
+            for h in values:
+                with self.subTest(a=a, h=h):
+                    self.assertEqual(recovery(a, h), implies(h, stable))
             self.assertEqual(min(recovery(a, h) for h in values), stable)
             self.assertEqual(recovery(a, 2), stable)
             self.assertEqual(neg(neg(neg(a))), neg(a))
         # At the earlier world the maxim and healing hold but A does not.
         self.assertEqual(implies(neg(1), neg(2)), 2)
         self.assertEqual(neg(neg(1)), 2)
+        self.assertEqual(recovery(1, 0), 2)
         self.assertEqual(recovery(1, 2), 1)
 
     def test_signed_reader_and_letter(self):
@@ -50,6 +54,9 @@ class StableAssumptionTests(unittest.TestCase):
         self.assertIn("module StableAssumption where", source)
         self.assertIn("Healing.StableAssumption", guide)
         for name in ("stableImpliesRecovery", "recoveryImpliesStable",
+                     "FixedRecovery", "conditionalStableImpliesFixedRecovery",
+                     "fixedRecoveryImpliesConditionalStable",
                      "recoverNegation", "readerStable", "noSignedRecovery"):
             self.assertRegex(source, rf"(?m)^  {name} :")
             self.assertIn(f"`{name}`", guide)
+        self.assertIn("`H → Stable A`", guide)

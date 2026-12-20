@@ -73,7 +73,7 @@ def command_inventory():
     add("casaubon.lint", "Check transcript syntax and bindings", wills)
     add("casaubon.make_cases", "Check or regenerate both Agda modules", "--check",
         formats=("text", "agda"), guide=regeneration)
-    add("casaubon.patristics", "Read a Greek or Latin patristic text", "oration-31", "8",
+    add("casaubon.patristics", "Read Greek or Latin editions or search their concordance", "oration-31", "8",
         formats=text, guide="sources/_texts/first1k/README.md")
     add("casaubon.pattern_atlas", "Explore fork and chain comparisons", "--output", "patterns.html",
         formats=html, writes="create")

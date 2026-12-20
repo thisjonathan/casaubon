@@ -165,12 +165,18 @@ module At (T : Tri) where
         transport divine human p = keep p
         transport human divine p = sym (keep (sym p))
 
+    private
+      determined : (f : Map A B) (x : Carrier A) →
+                   apply f x ≡ image B (origin A x)
+      determined {A = A} f x =
+        trans (cong (apply f) (sym (represents A x))) (respects f (origin A x))
+
+    unique : (f g : Map A B) (x : Carrier A) → apply f x ≡ apply g x
+    unique f g x = trans (determined f x) (sym (determined g x))
+
     roundTrip : (f : Map A B) (g : Map B A) (x : Carrier A) →
                 apply g (apply f x) ≡ x
-    roundTrip {A = A} f g x =
-      trans (cong (apply g) (trans (cong (apply f) (sym (represents A x)))
-                                   (respects f (origin A x))))
-            (split g x)
+    roundTrip f g x = trans (cong (apply g) (determined f x)) (split g x)
 
     -- Counts are in source, target order. Exchange i and j for the converse.
     CountMap : Faculty → Faculty → Count → Count → Set
