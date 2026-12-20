@@ -342,9 +342,31 @@ function `Derive Γ s → ⊥` rules out such a proof in Γ.
 
 In `VerdictMeet.Passion`, `shared-event` recovers both event proofs and
 `shared-objection` takes the two local denials back to the second sign.
-The [Python check](../../tests/test_theorem_greatest_lower.py) compares
-the three trials with closure of the intersected direct claims. It runs
-with `python3.12 -B -m unittest tests.test_theorem_greatest_lower`.
+
+**What survives if we intersect the grants first?** In the first row,
+`VerdictMeet.Passion.CommonChallenge` pairs evidence for the same grant
+in `Challenged Gregory` and `Challenged Leo`. The books have different
+keys. By `VerdictMeet.Passion.only-objection`, any shared grant must
+therefore be the local denial of human suffering. Both readers supply it.
+
+`VerdictMeet.Passion.common-opposed` derives that denial from the pair
+of objections. It separately rules out the affirmation. Without a book
+or a local affirmation, there is no direct route to the event, no
+suffering of the child for `passion` and no crucifixion for `cross`.
+Projecting the pair into each reader’s context lets `VerdictMeet.common-bound`
+give `VerdictMeet.Passion.challenged-lower`, or `opposed ⊑ meet both both`.
+The converse would carry the affirmation into `opposed`, which
+`VerdictMeet.Passion.challenged-strict` rules out.
+
+The [Python check](../../tests/test_theorem_greatest_lower.py) expands
+each book into its mapped direct claims, adds that reader’s local
+commitments, then intersects the two sets before closure. The five
+Gregory claims and the one Leo claim are disjoint, so this calculation
+also leaves just the denial in the first row. The distinction matters
+on the alternative reading that grants suffering directly in Leo.
+The mapped claims would then share the event even though the Agda
+book grants would still have different keys. The three trials run with
+`python3.12 -B -m unittest tests.test_theorem_greatest_lower`.
 
 ### Does capacity alone establish that the Word suffered?
 

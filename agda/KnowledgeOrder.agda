@@ -582,19 +582,24 @@ module VerdictMeet where
     inferred : Status Leo question supported
     inferred = rule-cross (from-Leo28-1 letter28) , λ { (given ()) }
 
+    private
+      -- Both intersections lack books and local affirmations.
+      no-event : ∀ {Γ : Grant → Set} →
+                 (∀ {d} → Γ (book d) → ⊥) →
+                 (∀ {p} → Γ (local (affirm p)) → ⊥) →
+                 Derive Γ question → ⊥
+      no-event books locals (given g) = locals g
+      no-event books locals (from-Cyril12-1 g) = books g
+      no-event books locals (from-Gregory101-3 g) = books g
+      no-event books locals (rule-passion _ (given g)) = locals g
+      no-event books locals (rule-passion _ (from-431-7 g)) = books g
+      no-event books locals (rule-cross (given g)) = locals g
+      no-event books locals (rule-cross (from-Cyril12-2 g)) = books g
+      no-event books locals (rule-cross (from-Leo28-1 g)) = books g
+      no-event books locals (rule-cross (from-553-14 g)) = books g
+
     empty : Status Common question unsettled
-    empty = absent , λ { (given g) → disjoint g }
-      where
-      absent : Derive Common question → ⊥
-      absent (given g) = disjoint g
-      absent (from-Cyril12-1 g) = disjoint g
-      absent (from-Gregory101-3 g) = disjoint g
-      absent (rule-passion _ (given g)) = disjoint g
-      absent (rule-passion _ (from-431-7 g)) = disjoint g
-      absent (rule-cross (given g)) = disjoint g
-      absent (rule-cross (from-Cyril12-2 g)) = disjoint g
-      absent (rule-cross (from-Leo28-1 g)) = disjoint g
-      absent (rule-cross (from-553-14 g)) = disjoint g
+    empty = no-event disjoint disjoint , λ { (given g) → disjoint g }
 
     lower : unsettled ⊑ meet supported supported
     lower = common-bound question supported supported unsettled
@@ -619,6 +624,31 @@ module VerdictMeet where
     shared-event : Derive (Challenged Gregory) question × Derive (Challenged Leo) question
     shared-event =
       fst (shared-sign question both both (challenge direct) (challenge inferred)) tt
+
+    CommonChallenge : Grant → Set
+    CommonChallenge g = Challenged Gregory g × Challenged Leo g
+
+    only-objection : ∀ {g} → CommonChallenge g → g ≡ local (opposite question)
+    only-objection (retain letter101 , retain ())
+    only-objection (object , _) = refl
+
+    common-opposed : Status CommonChallenge question opposed
+    common-opposed = no-event no-book no-affirmation , given (object , object)
+      where
+      no-book : ∀ {d} → CommonChallenge (book d) → ⊥
+      no-book g with only-objection g
+      ... | ()
+
+      no-affirmation : ∀ {p} → CommonChallenge (local (affirm p)) → ⊥
+      no-affirmation g with only-objection g
+      ... | ()
+
+    challenged-lower : opposed ⊑ meet both both
+    challenged-lower = common-bound question both both opposed fst snd
+                         (challenge direct) (challenge inferred) common-opposed
+
+    challenged-strict : meet both both ⊑ opposed → ⊥
+    challenged-strict (include f _) = f tt
 
     -- Keep Gregory101 clauses 1, 2, 4 and 5 locally. A book grant
     -- would also restore clause 3, the human event under examination.

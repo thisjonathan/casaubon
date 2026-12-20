@@ -33,6 +33,27 @@ class SharedEvidenceTests(unittest.TestCase):
         self.assertTrue(end)
         self.assertEqual(trial.splitlines(), TRIAL)
 
+    def test_challenged_intersection_certificate(self):
+        module = ROOT / "agda/KnowledgeOrder.agda"
+        guide = ROOT / "docs/laws/KnowledgeOrder.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        meet = module.read_text(encoding="utf-8").partition("module VerdictMeet where")[2]
+        passion = meet.partition("  module Passion where")[2].splitlines()
+        section = guide.read_text(encoding="utf-8").partition(
+            "### Can both signs survive comparison?"
+        )[2].split("\n### ", 1)[0]
+        for name, signature in (
+            ("CommonChallenge", "Grant → Set"),
+            ("only-objection", "∀ {g} → CommonChallenge g → g ≡ local (opposite question)"),
+            ("common-opposed", "Status CommonChallenge question opposed"),
+            ("challenged-lower", "opposed ⊑ meet both both"),
+            ("challenged-strict", "meet both both ⊑ opposed → ⊥"),
+        ):
+            self.assertIn(f"    {name} : {signature}", passion)
+            self.assertIn(f"`VerdictMeet.Passion.{name}`", section)
+        self.assertIn("    CommonChallenge g = Challenged Gregory g × Challenged Leo g", passion)
+
     def test_shared_denial_with_distinct_affirmation_proofs(self):
         def grants(voice):
             return DOCS[voice.books[0]].claims.keys() | voice.claims.keys()
