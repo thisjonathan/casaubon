@@ -1,4 +1,4 @@
-"""Check Gregory's words in the TEI body and replay the study's count trial."""
+"""Check Gregory's words against the TEI body and replay both trials."""
 
 import json
 import re
@@ -59,6 +59,29 @@ class ChalcedonContextTests(unittest.TestCase):
                     self.assertIn(phrase, cited)
                     self.assertIn(f"“{phrase}”", paragraph)
 
+    def test_new_adam_continuation_and_masons_note(self):
+        filename = "tlg2022.tlg010.1st1K-grc1.xml"
+        source = (ROOT / "sources/_texts/first1k" / filename).read_text(encoding="utf-8")
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        paragraph = ET.fromstring(source).find(
+            "text/body/div[@type='edition']/div[@subtype='chapter'][@n='1']/p", ns)
+        self.assertIsNotNone(paragraph)
+        raw = (paragraph.text or "") + "".join(child.tail or "" for child in paragraph)
+        # Oration 30 §1, same edition and license as above. The page breaks after κατὰ.
+        continuation = "καὶ θεῷ παθητῷ κατὰ τῆς ἁμαρτίας"
+        self.assertIn("τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ " + continuation, " ".join(raw.split()))
+        notes = [n.text for n in paragraph.findall("note[@type='footnote']", ns)
+                 if n.text.startswith("ib. θεῷ παθητῷ]")]
+        self.assertEqual(len(notes), 1)
+        self.assertIn(notes[0], "\n".join(source.splitlines()[151:157]))
+        self.assertIn("the Godhead of Christ", notes[0])
+        self.assertIn("the Divine Person", notes[0])
+        self.assertNotIn("the Divine Person", raw)
+        self.assertIn(f"“{continuation}”", self.section)
+        self.assertIn(f"{filename}#L160)", self.section)
+        self.assertIn(f"[Mason’s note](../../sources/_texts/first1k/{filename}#L152-L157)",
+                      self.section)
+
     def test_count_requires_an_extra_premise(self):
         block = re.search(r"```dialogue\n(.*?)\n```", self.section, re.S)
         self.assertIsNotNone(block)
@@ -79,4 +102,30 @@ class ChalcedonContextTests(unittest.TestCase):
         ])
         self.assertEqual([s[:4] for s in samples], expected)
         self.assertEqual([line.split("#")[1].strip() for line in lines if "#" in line],
+                         [row[3].upper() for row in expected])
+
+    def test_divine_person_and_respect(self):
+        blocks = re.findall(r"```dialogue\n(.*?)\n```", self.section, re.S)
+        self.assertEqual(len(blocks), 2, "Expected a continuation of the count trial")
+        first, trial = (block.splitlines() for block in blocks)
+        session = dialogue.run(first, quiet=True)
+        start = len(session.samples)
+        for line in trial:
+            session.turn(line)
+        grants = ("crucified(word,human)", "god(word)", "count(subjects,one)")
+        claim = "suffered(word,divine)"
+        added = grants + (claim,)
+        council = ("451",)
+        expected = [
+            ((), grants, claim, "open"),
+            (council, (), claim, "opposed"),
+            ((), grants, claim, "open"),
+            ((), added, claim, "supported"),
+            ((), added, "count(natures,two)", "open"),
+            (council, added, claim, "both"),
+            ((), grants, claim, "open"),
+            (council, grants, claim, "opposed"),
+        ]
+        self.assertEqual([s[:4] for s in session.samples[start:]], expected)
+        self.assertEqual([line.partition("#")[2].strip() for line in trial if "#" in line],
                          [row[3].upper() for row in expected])

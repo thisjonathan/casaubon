@@ -92,7 +92,18 @@ two parallel labels might supply “humanity”.
 
 In [`oration-30` §1](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L118)
 Gregory recalls assigning the lower sayings “τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ”
-(to the new Adam for our sake).
+(to the new Adam for our sake). The sentence continues across the
+[page break](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L160)
+with “καὶ θεῷ παθητῷ κατὰ τῆς ἁμαρτίας” (and to God capable of suffering
+against sin). The adjective *παθητῷ* agrees with *θεῷ*. Does naming
+God as the one capable of suffering also tell us in what respect he suffers?
+
+[Mason’s note](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L152-L157)
+answers that the divine person suffered by virtue of the nature he
+assumed. Mason takes Gregory to exclude suffering in the Godhead.
+That exclusion belongs to the editor’s explanation. Gregory’s phrase
+describes a capacity. The nailing in §20 of the preceding oration
+supplies the event.
 
 Does the distinction nevertheless presuppose two natures? In
 [`oration-30` §8](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L941-L951)
@@ -137,8 +148,46 @@ in the human respect. Neither nature count follows. Only while P adds
 the proposed count from §8 does one nature meet opposition. Each `+`
 shows the verdict before commitment. C independently has the count
 by direct grant. [Answer 37](../../agda/Sessions.agda#L533-L549)
-certifies that result for line 4 of the canonical exchange. P’s trial
-runs only in Python. Its `OPEN` concerns this fragment alone.
+certifies that result for line 4 of the canonical exchange. P’s
+`OPEN` concerns this fragment alone.
+
+### Does the Word suffer in the divine respect?
+
+P’s `god(word)` and `suffered(word,human)` together identify the sufferer
+as God while locating the suffering in his humanity. This much fits
+Mason’s reading. P has supplied no denial of suffering in the divine
+respect. C has one directly from [`451`, Definition, exclusions](../../sources/05-chalcedon/case.json#L8-L10).
+
+A rival reading takes the adjective attached to *θεῷ* to specify the
+respect as well as the bearer. Continuing the same session, P tries
+that extra premise for the suffering on the tree. C retains `451` privately.
+
+```dialogue
+P ? suffered(word,divine)    # OPEN
+C ? suffered(word,divine)    # OPPOSED
+push
+P + suffered(word,divine)    # OPEN
+P ? suffered(word,divine)    # SUPPORTED
+P ? count(natures,two)       # OPEN
+P&C ? suffered(word,divine)  # BOTH
+pop
+P ? suffered(word,divine)    # OPEN
+P&C ? suffered(word,divine)  # OPPOSED
+```
+
+Even attributing suffering in both respects leaves P’s count open.
+The pooled question brings P’s hypothetical affirmation together with
+C’s signed denial. `BOTH` records their conflict. A comparison of their
+separate conclusions would find neither sign in common. After `pop`,
+P’s question is open again and C’s denial still determines the pooled
+answer.
+
+The checked-in certificates cover the canonical exchange. With both
+Gregory blocks in order in one file, the [dialogue emitter](../dialogues/README.md#produce-and-verify-proofs)
+produces 19 judgments for a separate Agda check. For the pooled
+`BOTH`, the two derivations use P’s local premise and C’s document.
+For P’s `OPEN` after discharge, the certificate rules out derivations
+of either sign in P’s restored context.
 
 ### Texts and references
 
@@ -146,8 +195,10 @@ The XML headers give *De Filio (Orat. 29)* under Gregory of Nazianzus
 and *De Filio (Orat. 30)* under Gregorius Nazianzenus. The dates
 refer to Arthur James Mason’s print edition (1899) and Leipzig’s
 electronic publication (2014). The speeches remain undated here. The
-short Greek excerpts are unchanged. English renderings here are tentative local
-glosses. The [reader guide](../../sources/_texts/first1k/README.md)
+short Greek excerpts retain the XML wording. The §1 continuation joins
+the text across the notes and page break with a single space.
+English renderings here are tentative local glosses.
+The [reader guide](../../sources/_texts/first1k/README.md)
 documents Open Greek and Latin’s First1KGreek editions of
 [29](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg009/tlg2022.tlg009.1st1K-grc1.xml)
 and [30](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml)
