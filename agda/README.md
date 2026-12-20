@@ -13,6 +13,7 @@ they can prove together has a precise form in Agda.
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Who keeps which grants?](../docs/laws/Conversation.md) |
 | Do the separate answers predict the joint verdict? | [Pooling](Pooling.agda) | [Two open questions](../docs/laws/Conversation.md#can-two-open-answers-predict-a-joint-verdict) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
+| Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 
 The [boundary of the check](#what-the-check-establishes) matters for
@@ -108,6 +109,68 @@ q(D)\ne q(H)\quad\Longleftrightarrow\quad
 $$
 
 The section of the surjection supplies a preimage for the reverse construction of a reader. With just the subject and natures fixed, `allFour` realizes all four pairs of counts for wills and activities. Recoverability for both leaves only $(2,2)$. This tests a possible bridge between the numerical fragments in [Chalcedon](../sources/05-chalcedon/README.md) and [Constantinople III](../sources/07-wills/README.md). Agreement of the wills requires separate data.
+
+### Do two activities require two wills?
+
+The [mapping of Constantinople III](../sources/07-wills/case.json#L16-L21)
+(`681`, *Exposition*, natural volitions and action) grants both counts
+directly. Suppose we knew only the activity count. What extra premise
+would let us recover the will count?
+
+Write $W(n)$ and $E(n)$ for the images of the will and activity slots
+of nature $n$. The proposed premise is a function on **will images** with
+$f(W(n)) = E(n)$ for each of the divine and human inputs. Pairing the
+raw slots by nature is always possible. After identification, a shared
+will must have a single output. Thus two distinct activities force two
+distinct wills (`reflectsTwo`). Two wills can still map to one activity.
+
+In [Independence.At](Independence.agda), `FacultyMap.classification` gives
+the witnesses and obstruction for the canonical quotients. Its arguments
+are the source and target faculties. The table keeps the counts in the
+same order even when the arrow reverses.
+
+| Natural wills | Activities | Will → activity | Activity → will |
+| --- | --- | --- | --- |
+| 1 | 1 | yes | yes |
+| 1 | 2 | no | yes |
+| 2 | 1 | yes | no |
+| 2 | 2 | yes | yes |
+
+The criterion also works for arbitrary split quotients of these slots.
+`preserves` and `factor` give both directions. A map exists exactly when
+identifying the source images implies identifying the target images.
+Each nature has one occurrence per faculty, so the source section picks
+a representative whose nature determines the output. If the other nature
+represents the same input, the implication makes the outputs equal.
+The target section supplies a preimage for every output (`split`).
+That choice can fail to respect both natures, as the third row shows.
+When compatible maps exist both ways, `roundTrip` proves they are inverse
+on each element. Even one will and one activity pass that stronger test.
+
+For example, these projections select the third row in the two directions.
+
+```agda
+{-# OPTIONS --safe --without-K #-}
+module FacultyExample where
+
+open import Base
+open import Trinity
+open import Independence
+open At (standard sole)
+open FacultyMap
+
+merge : CountMap volition activity two one
+merge = fst (snd (snd (classification volition activity)))
+
+noReturn : CountMap activity volition one two → ⊥
+noReturn = fst (snd (classification activity volition))
+```
+
+The [Python check](../tests/test_theorem_faculty_map.py) enumerates every
+function on the four pairs of image sets in both directions. The subject
+is fixed throughout the Agda argument. Neither its unity nor the agreement
+of the wills supplies the hypothetical function. The [personal will in
+Cairo §8](../docs/studies/07-wills.md) belongs to a separate count.
 
 ## Relational comparison
 
