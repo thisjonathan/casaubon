@@ -141,6 +141,8 @@ def argv(adapter, tree, purpose, write, output, *, scratch=None, artifacts=False
             tree, scratch, implement=write, artifacts=artifacts, browser=browser
         ):
             args.extend(["-c", setting])
+    if purpose == "historian":
+        args.extend(["--disable", "shell_tool", "--disable", "unified_exec"])
     for feature in DISABLE:
         args.extend(["--disable", feature])
     for setting in (

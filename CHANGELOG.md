@@ -9,6 +9,13 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [When editors disagree](docs/research/observations.md) compares named
+  grant assignments and studies the lattice of distinctions that the
+  corpus realizes. The [Python API](casaubon/observations.py) keeps
+  alternatives separate from each other and from the case registry.
+  [Observations](agda/Observations.agda) proves the lattice bounds
+  and shows when local ties can hold simultaneously.
+
 * [Thirteen patristic editions](sources/_texts/first1k/README.md) put
   Gregory's account of procession and the Nicomedia letter in reach
   offline. The reader keeps edition references separate from case keys.
@@ -56,6 +63,10 @@ the canonical judgments.
 
 ### Distribution and maintenance
 
+* The research manager can commission independent readings of excerpts
+  and syntheses of verified findings. Local verification now compares
+  the rule vocabulary and all single-document answers before integrating
+  changes to the calculus or case mappings.
 * The offline ZIP now includes the individual studies and proof notes.
   Previously it contained the study directory but omitted the articles
   linked from it.

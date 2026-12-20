@@ -9,6 +9,12 @@ of any one fragment needs five. The gap depends on a curious feature
 of the model. Sometimes the only way to tell two readings apart is
 that a text rules out one and leaves the other open.
 
+What happens if the editor changes a premise inside a document?
+[An alternative mapping study](observations.md) identifies one grant
+about crucifixion that changes the minimum selection from two to three.
+It also asks which conclusions about Augustine survive two readings
+of *unum principium*.
+
 ## Investigations
 
 | Question | Finding | Reproduction |

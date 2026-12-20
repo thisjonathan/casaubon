@@ -22,6 +22,7 @@ from . import (
     run_summary,
     runner,
     smoke,
+    synthesis,
     terminal,
     verify,
     views,
@@ -65,6 +66,8 @@ def parser():
         "approve-all",
         "enqueue",
         "editorial",
+        "synthesis",
+        "historian",
         "run",
         "show",
         "decide",
@@ -119,8 +122,8 @@ def parser():
             cmd.add_argument("id")
         elif op == "inbox":
             cmd.add_argument("id", nargs="?", help="Show just this campaign's reviews")
-        if op == "editorial":
-            cmd.description = "Read the latest cross-study review for this campaign."
+        if op in ("editorial", "synthesis", "historian"):
+            cmd.description = f"Read the latest {op} review for this campaign."
             cmd.add_argument("--history", action="store_true", help="Include all earlier reviews")
         if op == "enqueue":
             cmd.description = "Preview a named batch of scoped implementation tasks for a patch campaign."
@@ -246,6 +249,9 @@ def parser():
             cmd.add_argument("--output", type=Path, help="New directory for the report and screenshots")
             cmd.add_argument("--check", action="store_true", help="Test browser availability only")
         if op == "run":
+            for kind in ("synthesis", "historian"):
+                cmd.add_argument("--" + kind + "-every", type=int, metavar="N",
+                                 help=f"Read-only {kind} review every N verified integrations (1–100)")
             cmd.add_argument(
                 "--editorial-minutes", type=int,
                 help="Compare changed verified studies at this interval with --rolling-head and --auto-verify",
@@ -351,6 +357,9 @@ def execute(s, a):
         }
     if a.op == "enqueue":
         return policy.enqueue(s, a.id, parse(a.file.read_bytes()), jobs=a.jobs, apply=a.apply)
+    if a.op in ("synthesis", "historian"):
+        rows = synthesis.reports(s, a.id, a.op, a.history)
+        return rows if a.json else synthesis.render(rows)
     if a.op == "editorial":
         rows = editorial.reports(s, a.id, a.history)
         return rows if a.json else editorial.render(rows)

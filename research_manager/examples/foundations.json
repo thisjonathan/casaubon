@@ -1,0 +1,443 @@
+{
+  "name": "foundations-v1",
+  "criteria": [
+    "Consolidate an existing argument. Check the latest checkout for prior work and name the remaining gap. Keep the corpus, generated modules, rule vocabulary and historical verdicts fixed. Use only local evidence. State the exact scope and an informative failure case. A bounded negative result is welcome.",
+    "Include a focused offline unittest that fails on the previous checkout and checks the substance independently, with a negative control. Link the result to the existing guide in the assigned scope and give its reproduction command. Distinguish what a proof establishes from what a historical witness warrants."
+  ],
+  "seeds": [
+    {
+      "key": "foundations_augustine",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which claims hold throughout a defensible family of readings of Augustine V.14.15?",
+      "paths": [
+        "docs/studies/13-procession.md",
+        "tests/test_foundations_augustine.py"
+      ],
+      "inputs": [
+        "sources/13-procession/README.md",
+        "sources/13-procession/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Distinguish what the numeral counts, who participates, and the kind of relation asserted. Use the larger Latin context where locally available. Explain exclusions from the family and identify the weakest textual commitments that force each invariant beyond the two trial mappings in observations.md.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_cross",
+      "role": "implement",
+      "priority": 100,
+      "question": "Does the wording of anathema 10 warrant the grant that changes the minimum witness count?",
+      "paths": [
+        "docs/studies/06-one-nature.md",
+        "tests/test_foundations_cross.py"
+      ],
+      "inputs": [
+        "sources/06-one-nature/README.md",
+        "sources/06-one-nature/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Reconstruct predication, subject and qualification in the local original. Compare a conservative translation with the mapping of 553. Test whether a rival preserves human suffering by another route. A mechanical single deletion alone is insufficient.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_models",
+      "role": "implement",
+      "priority": 100,
+      "question": "Does the actual signed judgment Derive coincide with truth in every valuation containing a context and closed under the declared rules?",
+      "paths": [
+        "agda/KnowledgeOrder.agda",
+        "docs/laws/KnowledgeOrder.md",
+        "tests/test_foundations_models.py"
+      ],
+      "inputs": [
+        "agda/README.md",
+        "agda/All.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda"
+      ],
+      "accept": [
+        "Define model satisfaction independently of proof existence, with local facts, book clauses, and distinct signs. Prove soundness by induction and completeness by a canonical least model. Check coverage against the generated constructors and show why requiring consistent valuations would be too strong.",
+        "Extend or create the assigned module, preserve existing names and import new modules from All. Type-check with --safe --without-K, with no holes or postulates. State all hypotheses and demonstrate that they can actually hold."
+      ]
+    },
+    {
+      "key": "foundations_conservative",
+      "role": "implement",
+      "priority": 100,
+      "question": "What hypotheses on a typed extension guarantee preservation and reflection of every old signed consequence?",
+      "paths": [
+        "agda/Interpretations.agda",
+        "agda/All.agda",
+        "docs/laws/KnowledgeOrder.md",
+        "tests/test_foundations_conservative.py"
+      ],
+      "inputs": [
+        "agda/README.md",
+        "agda/All.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda"
+      ],
+      "accept": [
+        "State checkable structural conditions on the embedding, initial grants, and rule heads and bodies. Prove both directions by transport and inversion. Exhibit a small extension that breaks reflection when one condition is dropped. Avoid assuming reflection as a premise.",
+        "Extend or create the assigned module, preserve existing names and import new modules from All. Type-check with --safe --without-K, with no holes or postulates. State all hypotheses and demonstrate that they can actually hold."
+      ]
+    },
+    {
+      "key": "foundations_coalitions",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can we distinguish collaboration between witnesses from contributions by a single editor in the minimal supports of the Marian title?",
+      "paths": [
+        "docs/studies/10-premises.md",
+        "tests/test_foundations_coalitions.py"
+      ],
+      "inputs": [
+        "casaubon/supports.py",
+        "docs/research/hidden-bridges.md",
+        "agda/Pooling.agda"
+      ],
+      "accept": [
+        "Enumerate all inclusion-minimal coalitions for an explicitly delimited dialogue with authors and bridges labeled independently. Validate by exhaustive subsets. Separate common grants, common consequences, unilateral conclusions and pooled-only consequences. Do not conflate the dialogue with the 22 documents."
+      ]
+    },
+    {
+      "key": "foundations_target",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which additional evidence would resolve each remaining ambiguity for a chosen historical witness?",
+      "paths": [
+        "docs/research/observations.md",
+        "tests/test_foundations_target.py"
+      ],
+      "inputs": [
+        "casaubon/observations.py",
+        "casaubon/completions.py",
+        "docs/research/witnesses.md"
+      ],
+      "accept": [
+        "Pick one documented unresolved phrase and a justified finite set of candidate grants. Compute minimal additions that force a distinction across a family of editorial mappings, and prove no smaller addition works. Translate a surviving condition into the wording a historian should seek. Do not imply such a passage exists."
+      ]
+    },
+    {
+      "key": "foundations_erasure",
+      "role": "implement",
+      "priority": 100,
+      "question": "How much erasure tolerance is guaranteed across admissible editorial choices?",
+      "paths": [
+        "docs/research/error-correction.md",
+        "tests/test_foundations_erasure.py"
+      ],
+      "inputs": [
+        "docs/research/observations.md",
+        "casaubon/observations.py",
+        "docs/research/witnesses.md"
+      ],
+      "accept": [
+        "Relate worst-case pairwise Hamming distance to arbitrary known deletions and distinguish it from counting documents that separate under every assignment. Exhibit a strict gap or give hypotheses for equality, with exhaustive tests on a bounded case."
+      ]
+    },
+    {
+      "key": "foundations_certificates",
+      "role": "implement",
+      "priority": 100,
+      "question": "When do forward rounds give exactly the same answers as finite backward proof trees?",
+      "paths": [
+        "agda/Recovery.agda",
+        "agda/All.agda",
+        "docs/laws/Conversation.md",
+        "tests/test_foundations_certificates.py"
+      ],
+      "inputs": [
+        "agda/README.md",
+        "agda/All.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda"
+      ],
+      "accept": [
+        "Give constructive translations both ways for an explicit signed rule fragment, with a depth or round bound that accounts for branching premises. Show a nontrivial instance drawn from the shipped rules and what an unsupported cycle cannot establish. Specify any remaining gap to the Python checker.",
+        "Extend or create the assigned module, preserve existing names and import new modules from All. Type-check with --safe --without-K, with no holes or postulates. State all hypotheses and demonstrate that they can actually hold."
+      ]
+    },
+    {
+      "key": "foundations_renumber",
+      "role": "implement",
+      "priority": 100,
+      "question": "Does speaker noninterference survive changes to global provenance numbers in dialogue traces?",
+      "paths": [
+        "agda/Conversation.agda",
+        "docs/laws/Conversation.md",
+        "tests/test_foundations_renumber.py"
+      ],
+      "inputs": [
+        "agda/README.md",
+        "agda/All.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda"
+      ],
+      "accept": [
+        "Define the observable projection of a derivation and its renumbering relation. Prove invariance for explicit allowed interleavings that leave the speaker projection unchanged. Test real traces with shifted identifiers and show why speaker-visible sharing invalidates the naive claim.",
+        "Extend or create the assigned module, preserve existing names and import new modules from All. Type-check with --safe --without-K, with no holes or postulates. State all hypotheses and demonstrate that they can actually hold."
+      ]
+    },
+    {
+      "key": "foundations_rename",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which changes of names preserve all four signed verdicts across typed presentations?",
+      "paths": [
+        "agda/SignSymmetry.agda",
+        "agda/All.agda",
+        "docs/laws/Fourfold.md",
+        "tests/test_foundations_rename.py"
+      ],
+      "inputs": [
+        "agda/README.md",
+        "agda/All.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda"
+      ],
+      "accept": [
+        "Prove transport under an explicit typed isomorphism acting on terms, grants and rules. Derive preservation and reflection for both signs and include an example where a noninjective map coalesces two claims. Avoid postulating preservation of consequences.",
+        "Extend or create the assigned module, preserve existing names and import new modules from All. Type-check with --safe --without-K, with no holes or postulates. State all hypotheses and demonstrate that they can actually hold."
+      ]
+    },
+    {
+      "key": "foundations_supports",
+      "role": "implement",
+      "priority": 100,
+      "question": "How are inclusion-minimal premise sets related to the sets of leaves of finite derivations?",
+      "paths": [
+        "agda/GrantSupports.agda",
+        "agda/All.agda",
+        "docs/laws/KnowledgeOrder.md",
+        "tests/test_foundations_supports.py"
+      ],
+      "inputs": [
+        "agda/README.md",
+        "agda/All.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda"
+      ],
+      "accept": [
+        "Prove the two directions relating minimal premise sets and minimal realized leaf sets. Account for contraction, distinct proofs sharing a support and irrelevant premises. Compare the theorem to a finite calculation with alternative proofs and redundant leaves.",
+        "Extend or create the assigned module, preserve existing names and import new modules from All. Type-check with --safe --without-K, with no holes or postulates. State all hypotheses and demonstrate that they can actually hold."
+      ]
+    },
+    {
+      "key": "foundations_cores",
+      "role": "implement",
+      "priority": 100,
+      "question": "Exactly which existential conjunctions survive passage from a finite relational presentation to a core?",
+      "paths": [
+        "agda/Patterns.agda",
+        "docs/laws/Patterns.md",
+        "tests/test_foundations_cores.py"
+      ],
+      "inputs": [
+        "agda/README.md",
+        "agda/All.agda",
+        "agda/Councils.agda",
+        "agda/Base.agda"
+      ],
+      "accept": [
+        "Prove transport of witnesses for a schema of positive conjunctive queries along homomorphisms, then equivalence along a retraction. Use a concrete local example and a counterexample for an added inequality or negative atom. Explain the difference between a retraction and a proof of minimality.",
+        "Extend or create the assigned module, preserve existing names and import new modules from All. Type-check with --safe --without-K, with no holes or postulates. State all hypotheses and demonstrate that they can actually hold."
+      ]
+    },
+    {
+      "key": "foundations_hypostasis",
+      "role": "implement",
+      "priority": 100,
+      "question": "Do the minimum distinguishing witnesses survive rival readings of what counts as a hypostasis in 362 and Tertullian?",
+      "paths": [
+        "docs/studies/02-hypostasis.md",
+        "tests/test_foundations_hypostasis.py"
+      ],
+      "inputs": [
+        "sources/02-hypostasis/README.md",
+        "sources/02-hypostasis/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Contrast verbal accommodation and ontological counting. Justify joint choices of mappings from the local languages. Compute the effect on the hypostasis comparisons and the availability of a separating subcorpus.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_birth",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which part of the argument for the Marian title survives alternative resolutions of the subject of birth?",
+      "paths": [
+        "docs/studies/04-ephesus.md",
+        "tests/test_foundations_birth.py"
+      ],
+      "inputs": [
+        "sources/04-ephesus/README.md",
+        "sources/04-ephesus/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Separate explicit identity from editorial co-reference. Contrast Cyril and the reply without treating silence as opposition. Trace the indispensable bridge for each surviving proof.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_faculties",
+      "role": "implement",
+      "priority": 100,
+      "question": "Does the contrast between two natural wills and one personal will require independent decisions about the unit counted in each witness?",
+      "paths": [
+        "docs/studies/07-wills.md",
+        "tests/test_foundations_faculties.py"
+      ],
+      "inputs": [
+        "sources/07-wills/README.md",
+        "sources/07-wills/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Compare defensible linked and independent reading choices across 681 and Cairo. Compute the attainable verdict vectors, highlight any artifact of crossing incompatible assignments, and identify which wording could settle the difference.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_gregory",
+      "role": "implement",
+      "priority": 100,
+      "question": "Is the step from healing to assumption a commitment of the passage, an editor or the logic?",
+      "paths": [
+        "docs/studies/12-gregory.md",
+        "tests/test_foundations_gregory.py"
+      ],
+      "inputs": [
+        "sources/12-gregory/README.md",
+        "sources/12-gregory/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Distinguish the maxim from the application to the intellect. Compare defensible mappings of the original clause with the conditional inference held fixed. If a rival cannot be encoded, expose what the current vocabulary loses.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_attribution",
+      "role": "implement",
+      "priority": 100,
+      "question": "How much of the contrast on prior absence can be recovered from quoted Greek without editorial attribution?",
+      "paths": [
+        "docs/studies/01-nicaea.md",
+        "tests/test_foundations_attribution.py"
+      ],
+      "inputs": [
+        "sources/01-nicaea/README.md",
+        "sources/01-nicaea/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Read quotation boundaries, negation and anathema separately in the two passages. Contrast a reconstruction from the excerpt with one that uses the framing clauses. Identify exactly which additional evidence licenses an attribution.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_change",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can a single signed predicate for change faithfully preserve both the Latin restriction and the Greek qualification?",
+      "paths": [
+        "docs/studies/05-chalcedon.md",
+        "tests/test_foundations_change.py"
+      ],
+      "inputs": [
+        "sources/05-chalcedon/README.md",
+        "sources/05-chalcedon/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Trace the subject and scope of each qualification locally. Identify a rival formalization or demonstrate a collision in the existing vocabulary. Compare the resulting distinctions without projecting a modern sense of change onto the text.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_honour",
+      "role": "implement",
+      "priority": 100,
+      "question": "How far can the transfer of honour at Nicaea II be reconstructed without an editorial choice of prototype?",
+      "paths": [
+        "docs/studies/08-images.md",
+        "tests/test_foundations_honour.py"
+      ],
+      "inputs": [
+        "sources/08-images/README.md",
+        "sources/08-images/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Compare what the quoted clauses require with an assignment that identifies a particular prototype. Trace permission and attribution separately and test the limits of the bridge.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_origin",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which apparent agreements over procession survive a consistent policy for interpreting silence across the creed and Florence?",
+      "paths": [
+        "docs/studies/09-florence.md",
+        "tests/test_foundations_origin.py"
+      ],
+      "inputs": [
+        "sources/09-florence/README.md",
+        "sources/09-florence/case.json",
+        "sources/catalog.json",
+        "casaubon/observations.py",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "Ground the rival policies in the supplied text and distinguish a named participant from an exhaustive list. Test the effect on joint origin and count separately, including any divergent conclusions from applying one policy to both witnesses.",
+        "Pin a short original-language phrase to its local record and label every extra commitment. Use assess or distinctions for named alternatives, keep the alternatives separate, and test a serious rival. Distinguish plausible readings from stress tests. If the local record is inadequate, make that limit explicit."
+      ]
+    },
+    {
+      "key": "foundations_synthesis",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which of the current studies amount to the same separation theorem, and which depend on different kinds of evidence?",
+      "paths": [
+        "docs/research/README.md",
+        "tests/test_foundations_synthesis.py"
+      ],
+      "inputs": [
+        "docs/research/observations.md",
+        "docs/research/error-correction.md",
+        "docs/research/witnesses.md",
+        "docs/research/hidden-bridges.md"
+      ],
+      "accept": [
+        "Restructure the existing guide around at most five substantive findings. Derive a common statement about at least two studies and identify a boundary where transfer fails. Preserve discoverability of all papers. Check the central consequence on actual data rather than just testing hyperlinks."
+      ]
+    }
+  ]
+}

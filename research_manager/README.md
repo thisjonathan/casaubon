@@ -1,5 +1,7 @@
 # Casaubon research manager
 
+[Original implementation brief](SPECIFICATION.md) · [Synthesis and historical criticism](#synthesis-and-historical-criticism)
+
 | Question | Where to look |
 | --- | --- |
 | What is running now? | `./rmgr monitor catalog-continuation --once` shows active jobs, local checks and the remaining budget. |
@@ -355,6 +357,65 @@ historical interpretation remains open to review.
 
 Reports stay in local campaign history. They create no edits, follow-up
 assignments, research premises or approval requests.
+
+### Synthesis and historical criticism
+
+The options `--synthesis-every 40 --historian-every 20` reserve one call
+per review, after each specified number of verified integrations in the
+campaign. Each option works independently with `--rolling-head` and
+`--auto-verify`. The interval can range from 1 to 100. Critics have
+priority. These rounds take turns with editorial review and planning.
+Their cursors survive a restart. A missed interval triggers one review
+of the most recent window. A failed report stays visible and consumes
+its slot in the sequence.
+
+The historian sees a Greek or Latin excerpt and its language without the
+catalog ID, gloss, attribution, rule choices, campaign objective or the
+ordinary worker guide. Shell and unified execution are disabled for this
+role. The first choice is the Augustine excerpt if available, followed
+by the other linked records in catalog order. A report must quote the
+supplied text exactly. This exercise tests what the words alone warrant.
+It cannot establish authorship, recover missing context or exclude
+familiarity with a passage from prior training.
+
+A synthesis compares the recent verified integrations with the two
+previous recorded syntheses and the two latest historian reports. It can
+retain up to five results, identify redundant definitions and modeling
+assumptions, and suggest work to retire. The manager checks task
+references against the supplied work and earlier shortlists. Both
+reviewers are read-only. Reports are advisory. They do not approve
+results, grant paths or add tasks. A later planner sees the most recent
+synthesis when assessing eligible follow-ups.
+
+```sh
+./rmgr historian texts-and-proofs --history
+./rmgr synthesis texts-and-proofs --history --json
+```
+
+The [foundations batch](examples/foundations.json) focuses on alternative
+mappings, formal results and synthesis using the current corpus. Its
+assignments require the `texts-and-proofs` campaign's file permissions.
+The batch can be inspected with
+`./rmgr enqueue texts-and-proofs research_manager/examples/foundations.json`
+before applying it with `--apply`.
+
+### What would change an earlier answer?
+
+Trusted verification compares a [semantic inventory](semantics.py)
+between the two disposable checkouts for changes to Casaubon Python
+modules, case mappings or `agda/Councils.agda`. It checks all declared
+sorts, predicates, rule premises and conclusions, rule order, council
+defaults, phrase readings and signed document grants. It also records
+the closure and both query orientations of every ground atom for each
+document in isolation. The absence of an answer row means OPEN on
+both orientations. Each changed entry appears in the verification
+delta. A difference fails verification even if the example dialogues
+are unchanged. An integration onto a newer tip repeats the check there.
+
+This protects the declared fragment during a campaign. It does not
+prove conservative extension for every possible combination of
+hypothetical premises or test every possible user program. Explicit
+modes that bypass local verification also bypass this check.
 
 ### Bring a reviewed local commit into a paused campaign
 

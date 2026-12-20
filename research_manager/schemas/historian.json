@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "quotation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "minimal_reading": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "rival_reading": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "missing_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    }
+  },
+  "required": [
+    "quotation",
+    "minimal_reading",
+    "rival_reading",
+    "missing_evidence"
+  ],
+  "additionalProperties": false
+}

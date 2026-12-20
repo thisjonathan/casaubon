@@ -21,6 +21,8 @@ MILESTONES = (
     "planning_round",
     "editorial_round",
     "editorial_report",
+    "synthesis_report",
+    "historian_report",
     "launched",
     "accepted",
     "inbox",
@@ -122,6 +124,8 @@ def event_info(row):
         detail = f"{p['name']} · {len(p['tasks'])} tasks · {p['jobs']} jobs"
     elif kind == "planning_round":
         detail = f"planner · {len(p['eligible'])} verified tasks available"
+    elif kind in ("synthesis_report", "historian_report"):
+        detail = f"{p['count']} verified integrations · ./rmgr {kind.split('_')[0]} {row['campaign']}"
     elif kind == "editorial_round":
         detail = f"editorial review · {len(p['studies'])} studies · {len(p['changed'])} changed"
     elif kind == "editorial_report":
@@ -133,7 +137,7 @@ def event_info(row):
     elif kind == "followup_scope":
         detail = "implementation follow-ups · " + ", ".join(p["paths"])
     elif kind == "launched":
-        role = p["purpose"] if p["purpose"] in ("critic", "editorial") else row["role"]
+        role = p["purpose"] if p["purpose"] in ("critic", "editorial", "synthesis", "historian") else row["role"]
         detail = f"{role} · {row['question']}"
     elif kind == "suggestion" and p.get("child"):
         detail = f"→ {p['child']} · follow-up admitted"
@@ -349,6 +353,8 @@ def snapshot(s, cid):
         "avoid_overlap": run.get("avoid_overlap", False),
         "replan_minutes": run.get("replan_minutes"),
         "editorial_minutes": run.get("editorial_minutes"),
+        "synthesis_every": run.get("synthesis_every"),
+        "historian_every": run.get("historian_every"),
         "automatic_revisions": revisions,
         "pending_verification": list(pending),
         "queue": queue,
@@ -419,6 +425,11 @@ def render(data, color=False, width=100, height=40):
         )
     if data.get("replan_minutes"):
         line(f"Planner active · every {data['replan_minutes']} min after new integrations", "active")
+    for kind in ("synthesis", "historian"):
+        every = data.get(kind + "_every")
+        if every:
+            line(f"{kind.title()} · every {every} verified integrations · ./rmgr {kind} "
+                 f"{data['campaign']}", "active")
     if data.get("editorial_minutes"):
         line(f"Editorial review · every {data['editorial_minutes']} min after study changes"
              f" · ./rmgr editorial {data['campaign']}", "active")
@@ -440,8 +451,8 @@ def render(data, color=False, width=100, height=40):
         for job in active:
             critic = job["purpose"] == "critic"
             role = "critic / " + job["role"] if critic else job["role"]
-            if job["purpose"] == "editorial":
-                role = "editorial"
+            if job["purpose"] in ("editorial", "synthesis", "historian"):
+                role = job["purpose"]
             age = job["heartbeat_age"]
             pulse = "pending" if age is None else f"{age}s ago"
             phase = "" if job["phase"] == "running" else " · " + job["phase"]

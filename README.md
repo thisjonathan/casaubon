@@ -13,6 +13,12 @@ system checks what kind of thing each predicate can describe. A proof
 shows what follows from the chosen premises. Which reading the passage
 warrants remains a historical question.
 
+The same dispute raises three questions. **A typed language** separates
+what “one” could count. **A calculus of disagreement** distinguishes
+[what two speakers share from what they can prove together](docs/studies/10-premises.md).
+**The mathematics of historical evidence** asks [which witnesses would
+still distinguish the readings if an editor withheld a premise](docs/research/observations.md).
+
 | A way in | Where it leads |
 | --- | --- |
 | [The type system](docs/language.md) | Hypostasis, nature, will and suffering. Why does “one nature” have three readings? |

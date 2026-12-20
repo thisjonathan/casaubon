@@ -82,6 +82,14 @@ if __name__ == "__main__":
     if step["kind"] == "editorial" and "result" not in step:
         studies = json.loads(prompt.splitlines()[-1])["inputs"]
         step["result"] = dict(answer("editorial"), reviewed=studies)
+    if step["kind"] == "historian" and "result" not in step:
+        excerpt = json.loads(prompt.splitlines()[-1])["excerpt"]
+        step["result"] = dict(quotation=excerpt[:200], minimal_reading="Fixture",
+                              rival_reading="Alternative", missing_evidence="Context")
+    if step["kind"] == "synthesis" and "result" not in step:
+        step["result"] = dict(results=[], common_theorem="None", duplicate_definitions="None",
+                              modeling_choices="Fixture", historical_objection="None",
+                              retire="Repetition", next_result="Check coverage")
     if step.get("grandchild"):
         child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
         print(json.dumps({"pid": child.pid}), flush=True)
