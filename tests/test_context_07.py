@@ -104,6 +104,12 @@ class NicomediaTests(unittest.TestCase):
                 self.assertIn(subject, text)
                 self.assertIn(action, text.split(subject, 1)[1])
                 if kind == "edition":
+                    ten = second.find("lb[@n='10']", ns)
+                    self.assertIsNotNone(ten)
+                    dwelling = "ἡ γὰρ βούλησις ὁμοῦ καὶ τῷ\n>αὐτῆς ἐμπέπηγε"
+                    self.assertIn(dwelling, ten.tail)
+                    receiver = "αὕτη γὰρ ἡ τῶν\nπραγμάτων συμπλήρωσις"
+                    self.assertIn(receiver + " αἰσθήσει παρείληφε", third.text)
                     line = third.find("lb[@n='15']", ns)
                     self.assertIsNotNone(line)
                     start = "παρείληφε τὸ τῆς βουλήσεως πρόσ-\n"
@@ -113,22 +119,53 @@ class NicomediaTests(unittest.TestCase):
                     self.assertIn(ending, line.tail)
                     excerpt = start + line.tail.partition(ending)[0] + ending
                     self.assertIn(f"```grc\n{excerpt}\n```", comparison)
+                    for phrase in (dwelling, receiver):
+                        self.assertIn(f"```grc\n{phrase}\n```", comparison)
                 else:
+                    dwelling = "in habitaculo suo\nsimul fixa est"
+                    self.assertIn(dwelling, text.split(subject, 1)[1].split(action, 1)[0])
                     line = third.find("lb[@n='3']", ns)
                     self.assertIsNotNone(line)
                     for excerpt in ("rerum plenitudo sensu accepit voluntatis praeceptum",
                                     "non autem divisam ex patris substantia voluntatem separavit"):
                         self.assertIn(excerpt, line.tail)
                         self.assertIn(excerpt, comparison)
+                    self.assertIn("“" + dwelling.replace("\n", " ") + "”", comparison)
                 self.assertIn(f"casaubon.patristics {key} 1.3", comparison)
                 upstream = ("https://github.com/OpenGreekAndLatin/First1KGreek/blob/"
                             f"{manifest['commit']}/data/tlg2035/tlg003/{filename}")
                 self.assertIn(f"]({upstream})", comparison)
         for detail in ("In 1.2 the will acts and governs", "Creation receives the will’s command",
+                       "fixed in its own dwelling", "for this fullness of things",
+                       "article *τὴν*", "Latin names the object *voluntatem*",
                        "Open Greek and Latin", "1.1–1.3, p. 193", "omits the XML line tag",
                        "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)",
                        "analogy", "contextual inference"):
             self.assertIn(detail, comparison)
+
+    def test_each_trial_without_the_commitment(self):
+        personal = "count(personalwills,one)"
+        natural = "count(naturalwills,one)"
+        for marker, claim, committed in (
+            ("END", personal, ("SUPPORTED", "OPPOSED")),
+            ("NATURAL", natural, ("OPEN", "BOTH")),
+        ):
+            trial = re.search(rf"^python3\.12 -B dialogue\.py <<'{marker}'\n(.*?)^{marker}$",
+                              self.study, re.MULTILINE | re.DOTALL)
+            self.assertIsNotNone(trial)
+            moves = trial[1].splitlines()
+            self.assertEqual(moves.count(f"B + {claim}"), 1)
+            for accept, expected in ((False, ("OPEN", "OPPOSED")), (True, committed)):
+                with self.subTest(claim=claim, accept=accept):
+                    session = Session()
+                    for move in moves:
+                        if accept or move != f"B + {claim}":
+                            session.turn(move)
+                    local = (claim,) if accept else ()
+                    self.assertCountEqual([row[:4] for row in session.samples[-2:]], [
+                        (("681",), local, personal, expected[0].lower()),
+                        (("681",), local, natural, expected[1].lower()),
+                    ])
 
     def test_hypothetical_natural_will(self):
         trial = re.search(r"^python3\.12 -B dialogue\.py <<'NATURAL'\n(.*?)^NATURAL$",

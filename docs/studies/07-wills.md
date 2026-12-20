@@ -136,10 +136,34 @@ its consequences belong to the Python trial.
 
 ## Whose command does creation receive?
 
-In 1.2 the will acts and governs. In 1.3 Constantine asks whether
-anything stands between Father and Son. His answer is “nothing”, and
-the subject now changes. Creation receives the will’s command. These
-are my tentative local glosses. The shift is clearest in the
+In 1.2 the will acts and governs. Where does it remain while it acts?
+In [`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L146-L148)
+the line breaks after *τῷ*.
+
+```grc
+ἡ γὰρ βούλησις ὁμοῦ καὶ τῷ
+>αὐτῆς ἐμπέπηγε
+```
+
+The [Latin translation, `decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L130-L132)
+reads “in habitaculo suo simul fixa est”. My tentative local gloss is
+“at the same time it is fixed in its own dwelling”. The dwelling belongs
+to the will. The Latin gives us an image for how the Son can come forth
+and remain in the Father. It gives us no warrant to insert a noun after
+*τῷ* in the Greek or to make the Son the possessor of a faculty.
+
+In 1.3 Constantine asks whether anything stands between Father and Son.
+His answer is “nothing” in my tentative gloss. Who now receives the command? In
+[`decrees-grc` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L151-L152)
+the subject of *παρείληφε* is
+
+```grc
+αὕτη γὰρ ἡ τῶν
+πραγμάτων συμπλήρωσις
+```
+
+My tentative local gloss is “for this fullness of things”.
+Creation receives the will’s command. The same shift appears in the
 [Latin translation, `decrees-lat` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139).
 In “rerum plenitudo sensu accepit voluntatis praeceptum” it is the
 fullness of things that receives, and *voluntatis* tells us whose
@@ -166,13 +190,14 @@ Whose will? In 1.1 the genitive explicitly names the Father as its
 possessor. The subject “the will” in 1.2 leaves the possessor unnamed.
 In 1.3 “the Father’s” qualifies substance, and “the will’s” qualifies
 command. Identifying the commanding will with the Son of 1.1 is a
-contextual inference.
-The question about Father and Son and the denial of separation favour
-that continuity. On an analogy reading, a will can govern what lies
-outside it while remaining with its bearer. That would illustrate how
+contextual inference. The question about Father and Son and the denial
+of separation favour that continuity. On an analogy reading, a will can
+govern what lies outside it while remaining with its bearer. That would illustrate how
 the Son acts in creation while remaining in the Father. Neither reading
 requires Constantine to attribute a distinct faculty to the Son, much
-less to count the natural wills of the incarnate Christ.
+less to count the natural wills of the incarnate Christ. Even if the
+command identifies a single speaker, the personal count asks how many
+wills that speaker has. Neither count enters the grants.
 
 What if a reader nevertheless took the single commanding will to exhaust
 Christ’s natural wills? This hypothetical trial starts with no readings
@@ -199,6 +224,12 @@ One personal will remains **OPEN** in this fragment before and after
 the commitment. In the 1.1 trial B filled that gap. Here B introduces
 a conflict on the natural count alone.
 
+What if B only reports the proposed count? With the `B +` line omitted
+from each will trial, the final questions give the same pair in both
+sessions. One personal will is **OPEN** and one natural will is
+**OPPOSED**. The difference between the trials depends on which claim
+B accepts.
+
 ### Editions for the Nicomedia passages
 
 The [reader guide](../../sources/_texts/first1k/README.md) identifies
@@ -211,8 +242,9 @@ and [Latin](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3
 texts, 1.1–1.3, p. 193, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The two Greek snippets in 1.1 omit the intervening line break and `>`
 marker. The table extracts separate phrases without intervening text.
-The Greek block in 1.3 omits the XML line tag and displays `&gt;` as
-`>`, retaining the line breaks. Spelling is unchanged, including Latin
+The Greek blocks retain line breaks and display `&gt;` as `>`.
+The command excerpt in 1.3 omits the XML line tag. The Latin dwelling
+excerpt joins two lines with a space. Spelling is unchanged, including Latin
 *proeessione*. I consulted the local XML only, without checking the
 printed pages or manuscripts.
 
