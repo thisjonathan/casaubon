@@ -130,7 +130,7 @@ def _check_argument(head, position, expected, value, *, parsed=False):
         raise SortError(f"{head} argument {position} needs a term name.",
                         code="unknown_term", head=head, position=position,
                         expected="str", actual=type(value).__name__, value=value)
-    if not parsed and not isinstance(value, Term):
+    if not parsed and not issubclass(type(value), Term):
         actual = type(value).__name__
         detail = "expected a Term"
         code = "not_term"

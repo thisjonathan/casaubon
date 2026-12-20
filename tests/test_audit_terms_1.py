@@ -1,7 +1,38 @@
 import unittest
 from unittest.mock import Mock
 
-from casaubon.terms import Atom, SignedClaim, SortError, parse_claim, require_canonical
+from casaubon.terms import Atom, SignedClaim, SortError, Term, parse_claim, require_canonical
+
+
+class AtomTests(unittest.TestCase):
+    def test_mock_term_rejected_before_sort_check(self):
+        for configured in (False, True):
+            with self.subTest(configured=configured):
+                term = Mock(spec=Term)
+                if configured:
+                    term.sort = "Person"
+                with self.assertRaises((SortError, AttributeError)) as caught:
+                    Atom("mind", (term,))
+                error = caught.exception
+                self.assertIsInstance(error, SortError)
+                self.assertEqual((error.code, error.head, error.position, error.expected, error.actual),
+                                 ("not_term", "mind", 1, "Person", "Mock"))
+                self.assertIs(error.value, term)
+
+    def test_term_subclass_keeps_sort_checks(self):
+        class Name(Term):
+            pass
+
+        word = Name("word")
+        self.assertIs(Atom("mind", (word,)).args[0], word)
+        icon = Name("icon")
+        with self.assertRaises(SortError) as caught:
+            Atom("mind", (icon,))
+        error = caught.exception
+        self.assertEqual((error.code, error.head, error.position, error.expected, error.actual),
+                         ("wrong_sort", "mind", 1, "Person", "Image"))
+        self.assertIs(error.value, icon)
+        self.assertEqual(str(error), "mind argument 1 needs Person, got icon (Image).")
 
 
 class SignedClaimTests(unittest.TestCase):
