@@ -437,8 +437,17 @@ A&B ? priorabsence(word)
 A ? priorabsence(word)
 ```
 
-The pool answers BOTH and A answers OPPOSED. In a second fresh session
-with `A + priorabsence(word)` on the third line, both answers are BOTH.
+The pool answers BOTH and A answers OPPOSED. What if A endorses the
+quoted proposition? In a second fresh session both answers are BOTH.
+
+```text
+B uses Arius
+A uses 325
+A + priorabsence(word)
+A&B ? priorabsence(word)
+A ? priorabsence(word)
+```
+
 Only then can each reader separately affirm prior absence. The trial
 adds A’s assent while keeping the council’s condemnation in force.
 
@@ -477,6 +486,25 @@ like any other proof. Evidence of absence runs the other way. To exclude
 a later proof, for example, the earlier refutation consumes its backward
 image. OPEN excludes both signs in this fragment.
 
+Could an independently constructed certificate give a different verdict?
+[PriorDerivation.sameVerdict](../../agda/Attribution.agda) takes an earlier
+pooled proof of p and two certificates for a question q, one at each
+endpoint. It carries the later certificate back and applies
+[status-unique](../../agda/StatusLaws.agda) in the earlier pool. The
+verdicts must agree even when q differs from p. This establishes equality
+of verdicts only. The proof terms and their suppliers can differ.
+
+For example, [Documentary.letterVerdict](../../agda/Attribution.agda)
+uses the letter to fix the pooled verdict on prior absence at BOTH.
+These further questions can follow either documentary transcript.
+They give SUPPORTED, OPPOSED and OPEN respectively.
+
+```text
+A&B ? beforeages(word)
+A&B ? created(word)
+A&B ? theotokos(mary)
+```
+
 The [Python regression](../../tests/test_theorem_quote_voice.py) finds
 the same seven pooled signs in the two documentary trials. The five
 claims of `325` and three of `Arius` overlap on `begotten(word,father)`.
@@ -499,8 +527,20 @@ A&B ? theotokos(mary)
 A ? theotokos(mary)
 ```
 
-The pool supports the title while A leaves it OPEN. With `A + theotokos(mary)`
-on line four, A also answers SUPPORTED. B still lacks the child’s birth.
+The pool supports the title while A leaves it OPEN. In a second fresh
+session A also answers SUPPORTED.
+
+```text
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+A + theotokos(mary)
+A&B ? theotokos(mary)
+A ? theotokos(mary)
+```
+
+[Distributed.titleVerdict](../../agda/Attribution.agda) uses the earlier
+joint argument to fix the pooled answer at SUPPORTED. B still lacks the child’s birth.
 Both pools contain exactly the three starting signs, the Word’s human
 birth and the title. Removing the identity on line three breaks the
 inference. The two pooled answers then diverge, OPEN and SUPPORTED.
@@ -513,6 +553,8 @@ takes both to the same earlier proof. The backward map can erase provenance.
 A second pair of runs replaces the title on line four alone with
 `born(word,mary,human)`, again comparing `~` and `+`. The five signs
 remain the same. A still lacks divinity and leaves the title OPEN.
+[Distributed.titleAfterBirth](../../agda/Attribution.agda) applies the
+verdict theorem to the title using the earlier proof of the Word’s birth.
 [Distributed.nested](../../agda/Attribution.agda) checks the change
 inside the proof. Under `rule-title`, A’s new birth leaf expands to
 `rule-birth` using B’s identification and A’s account of the child’s birth.

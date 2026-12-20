@@ -5,6 +5,7 @@ open import Base using (_≡_; refl; fst; snd)
 open import Councils
 open import Conversation
 open import Pooling using (separate; together)
+open import StatusLaws using (status-unique)
 open import KnowledgeOrder using (Inclusion; Transport; transport; status-monotone; ⊑-antisym)
 
 -- Unlike inclusion, substitution can replace a local leaf by a whole proof.
@@ -292,6 +293,11 @@ module PriorDerivation (Γ : World) (s : Voice) (p : Signed) where
                    Status (Pool Δ) q v → Status (Pool Γ) q v
   backwardStatus prior = transferStatus (backward prior) forward
 
+  sameVerdict : Derive (Pool Γ) p → (q : Signed) (v w : Verdict) →
+                Status (Pool Γ) q v → Status (Pool Δ) q w → v ≡ w
+  sameVerdict prior q v w before after =
+    status-unique v w before (backwardStatus prior q w after)
+
 -- The pool already has the very grant that the speaker adds.
 module RepeatedGrant (Γ : World) (s : Voice) (p : Signed)
                      (supplier : Pool Γ (local p)) where
@@ -401,6 +407,9 @@ module Documentary where
   acceptedPool : Status (Pool accepted) p both
   acceptedPool = Letter.forwardStatus (fst quotedPool) p both quotedPool
 
+  letterVerdict : (w : Verdict) → Status (Pool accepted) p w → both ≡ w
+  letterVerdict w = Letter.sameVerdict (fst quotedPool) p both w quotedPool
+
   quotation : Script Empty quoted
   quotation = start then report A p then joint p (fst quotedPool) then
               joint (opposite p) (snd quotedPool) then answer A p opposed quotedAnswer
@@ -442,6 +451,9 @@ module Distributed where
   unchanged : Status (Pool Title.Δ) title supported
   unchanged = Title.forwardStatus pooled title supported together
 
+  titleVerdict : (w : Verdict) → Status (Pool Title.Δ) title w → supported ≡ w
+  titleVerdict w = Title.sameVerdict pooled title supported w together
+
   direct inferred : Derive (Pool Title.Δ) title
   direct = given (via A (new refl))
   inferred = Title.forward pooled
@@ -455,6 +467,10 @@ module Distributed where
   earlierBirth : Derive (Pool Γ₃) wordBirth
   earlierBirth = rule-birth (given (via B (new refl)))
                             (given (via A (old (old (new refl)))))
+
+  -- The question can differ from the commitment.
+  titleAfterBirth : (w : Verdict) → Status (Pool Birth.Δ) title w → supported ≡ w
+  titleAfterBirth w = Birth.sameVerdict earlierBirth title supported w together
 
   usingNewBirth : Derive (Pool Birth.Δ) title
   usingNewBirth = rule-title (given (via A (new refl)))
