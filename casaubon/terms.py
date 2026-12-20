@@ -152,7 +152,7 @@ class Atom:
     args: tuple[Term, ...] = ()
 
     def __post_init__(self):
-        if not isinstance(self.args, tuple):
+        if not issubclass(type(self.args), tuple):
             raise SortError("Expected a tuple of ground terms.", code="not_tuple", head=self.head,
                             expected="tuple", actual=type(self.args).__name__, value=self.args)
         domain = _domain(self.head, self.args)

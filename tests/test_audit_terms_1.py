@@ -1,10 +1,33 @@
 import unittest
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 from casaubon.terms import Atom, SignedClaim, SortError, Term, parse_claim, require_canonical
 
 
 class AtomTests(unittest.TestCase):
+    def test_tuple_mocks_rejected_before_arity_and_iteration(self):
+        configured = MagicMock(spec=tuple)
+        configured.__len__.return_value = 1
+        configured.__iter__.return_value = (Term("word"),)
+        for args, actual in ((Mock(spec=tuple), "Mock"), (configured, "MagicMock")):
+            with self.subTest(actual=actual):
+                with self.assertRaises((SortError, TypeError)) as caught:
+                    Atom("mind", args)
+                error = caught.exception
+                self.assertIsInstance(error, SortError)
+                self.assertEqual((error.code, error.head, error.expected, error.actual),
+                                 ("not_tuple", "mind", "tuple", actual))
+                self.assertIs(error.value, args)
+        configured.__len__.assert_not_called()
+        configured.__iter__.assert_not_called()
+
+    def test_tuple_subclass_accepted(self):
+        class Arguments(tuple):
+            pass
+
+        args = Arguments((Term("word"),))
+        self.assertIs(Atom("mind", args).args, args)
+
     def test_mock_term_rejected_before_sort_check(self):
         for configured in (False, True):
             with self.subTest(configured=configured):
