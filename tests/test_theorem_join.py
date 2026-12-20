@@ -138,3 +138,46 @@ class VerdictMeetTests(unittest.TestCase):
             self.assertEqual([row[:4] for row in rows], [
                 (docs, (), question, "supported" if docs else "open") for docs in expected
             ])
+
+    def test_gregory_capacity_reading(self):
+        module = ROOT / "agda/KnowledgeOrder.agda"
+        guide = ROOT / "docs/laws/KnowledgeOrder.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        passion = module.read_text(encoding="utf-8").partition("module Passion where")[2]
+        _, declaration, body = passion.partition("data Capacity : Grant → Set where")
+        self.assertTrue(declaration, "missing Passion.Capacity")
+        grants = body.split("\n\n", 1)[0].strip().splitlines()
+        self.assertCountEqual([line.split(" : ")[-1] for line in grants], [
+            "Capacity (local (affirm (p-mind t-word)))",
+            "Capacity (local (affirm (p-requires t-intellect)))",
+            "Capacity (local (deny (p-suffered t-word t-divine)))",
+            "Capacity (local (affirm (p-theotokos t-mary)))",
+        ])
+        for signature in (
+            "capacity-human : Status Capacity question unsettled",
+            "capacity-divine : Status Capacity (affirm (p-suffered t-word t-divine)) opposed",
+            "capacity-meet : meet unsettled supported ≡ unsettled",
+        ):
+            self.assertIn(signature, body)
+
+        article = guide.read_text(encoding="utf-8")
+        _, marker, section = article.partition("`VerdictMeet.Passion.Capacity`")
+        self.assertTrue(marker)
+        trial, end, _ = section.partition("```text\n")[2].partition("```")
+        self.assertTrue(end)
+        lines = trial.splitlines()
+        human, divine = "suffered(word,human)", "suffered(word,divine)"
+        retained = DOCS["Gregory101"].claims.keys() - {human}
+        self.assertEqual(len(retained), 4)
+        self.assertEqual(lines[0], "use none")
+        self.assertEqual(lines[5:], ["B uses Leo28", f"A ? {human}", f"A ? {divine}",
+                                     f"B ? {human}", f"A&B ? {human}"])
+        for extra, expected in (([f"A + {human}"], "supported"), ([], "open")):
+            session = run(lines[:5] + extra + lines[5:], quiet=True)
+            a, b = session.voices["A"], session.voices["B"]
+            self.assertEqual(session.context(("A",))[0], ())
+            self.assertEqual(set(a.claims), retained | ({human} if extra else set()))
+            self.assertEqual([row[3] for row in session.samples[-4:]],
+                             [expected, "opposed", "supported", "supported"])
+            self.assertEqual(status(compare(a, b)["common"], human), expected)

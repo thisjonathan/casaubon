@@ -40,6 +40,71 @@ that affirmation to Gregory’s surrounding argument. The catalog gives no
 separate Greek quotation for it. Neither the objection nor either sign of
 healing belongs to the letter’s grants.
 
+## Does Oration 30 give the same argument?
+
+**§1** Which sayings belong to whom? Gregory assigns the higher sayings
+*τῇ θεότητι* (“to the divinity”) and the more human ones
+*τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ* (“to the new Adam for our sake”).
+The distinction helps explain why the letter’s mapping can keep one
+subject in `suffered(word,human)` and `!suffered(word,divine)` while
+varying the respect. It cannot by itself establish that an event occurred.
+
+**§15** Does ignorance of the last day settle the question of a mind?
+*Δέκατον αὐτοῖς* (“tenth for them”) introduces the opponents’ objection.
+Gregory’s reply turns on a change of verb in
+*γινώσκει μέν, ὡς θεός, ἀγνοεῖν δέ φησιν, ὡς ἄνθρωπος*
+(“he knows as God, but says he does not know as man”). Reading the
+reported saying as Gregory’s unqualified denial that the Son knows
+would erase that change. Even if speaking of ignorance in human terms
+presupposes a human mind, what would follow about its healing?
+
+**§21** Gregory gives a stronger reason to grant `mind(word)`. Explaining
+the name “man”, he includes *σῶμα, ψυχή, νοῦς* (“body, soul, mind”) in
+what the Son became, sin excepted. He joins to himself
+*τὸ κατακριθὲν ὅλον* (“the whole that was condemned”) to release it
+from condemnation. A reader might hear the letter’s maxim here already.
+If the mind too came under death, how could it be left out of that union?
+Yet describing how the whole is restored leaves a further step to the
+claim that **any faculty left unassumed would remain unhealed**.
+That reading takes release from condemnation as healing and makes
+union necessary for each faculty. It would justify adding
+`requires(intellect)` separately.
+
+The [local XML](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml)
+attributes *De Filio (Orat. 30)* to Gregorius Nazianzenus (Gregory of
+Nazianzus). The dates 1899 and 2014 belong to Arthur James Mason’s print
+edition and the digital publication respectively. Neither dates the speech.
+The short extracts above follow its numbered chapters, with line breaks
+collapsed and apparatus omitted. The English glosses are tentative local
+renderings. Open Greek and Latin, [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+`oration-30` is an [offline reader key](../../sources/_texts/first1k/README.md).
+It supplies no document grants.
+
+```sh
+python3.12 -B -m casaubon.patristics oration-30 1
+python3.12 -B -m casaubon.patristics oration-30 15
+python3.12 -B -m casaubon.patristics oration-30 21
+```
+
+In a fresh `python3.12 -B dialogue.py` session with no documents, grants
+or readings, Trial provisionally accepts the §21 reading and adds the
+same hypothetical objection as Reader below.
+
+```dialogue
+Trial + mind(word)
+Trial - mind(word)
+Trial ? healed(intellect)
+Trial + requires(intellect)
+Trial ? healed(intellect)
+```
+
+The mind clash gives **BOTH** on assumption while healing stays **OPEN**.
+Adding the maxim makes healing **OPPOSED**. Without the second move,
+both healing answers are **OPEN**. The rule needs the objection even
+when the reader accepts both the mind and the maxim.
+
 ## Two objections, one clash
 
 Reader grants the maxim and, hypothetically, the healing of the intellect.
@@ -209,4 +274,6 @@ cover the mind question, clash, restoration and letter answers.
 [Forward closure and backward search](../../agda/README.md#what-the-check-establishes)
 share inputs. Agda checks the emitted contexts. The [Python test](../../tests/test_study_12.py)
 replays the three blocks. It cannot verify the constructive theorem or
-the historical attribution.
+the historical attribution. The [Oration 30 test](../../tests/test_context_12.py)
+checks the excerpts against the XML and replays Trial with and without
+the objection. Trial is outside the checked-in session certificates.

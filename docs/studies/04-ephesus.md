@@ -6,7 +6,8 @@ Only Cyril identifies the child Mary bore with the Word. That identification
 lets him attribute human birth and suffering to the Word while denying
 that Mary gave divinity its beginning.
 
-The transcriptions and English glosses below come from the local catalog.
+The local catalog supplies four excerpts and their English glosses.
+The comparison with Athanasius uses the Greek XML directly.
 The [case notes](../../sources/04-ephesus/README.md#L3-L10) and
 [case mapping](../../sources/04-ephesus/case.json) supply the wider readings.
 The notes distinguish Cyril’s received second letter from the condemned
@@ -51,6 +52,59 @@ In the reading of §2, [Cyril II, suffering](../../sources/04-ephesus/case.json#
 [`suffered(Person,Nature)`](../../casaubon/corpus.py#L37-L43), the first
 slot names the sufferer and the second gives the respect. Identity licenses
 just these two transfers, **birth** and **passion**. Neither runs backwards.
+
+## Athanasius · Why speak of the Word’s birth if the body was born?
+
+In [*On the Incarnation* §18.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L331-L333)
+Athanasius of Alexandria reports that theologians speak of the Word eating,
+drinking and being born. Athanasius himself distinguishes the body, born
+and nourished as a body, from the Word who orders all things. Why does
+he then defend speaking this way about the Word?
+
+> λέγεται δὲ περὶ αὐτοῦ ταῦτα, ἐπειδὴ καὶ τὸ σῶμα ἐσθίον καὶ τικτόμενον καὶ πάσχον, οὐχ ἑτέρου τινός, ἀλλὰ τοῦ Κυρίου ἦν·
+
+**Tentative local gloss** · These things are said of him because the body
+that ate, was born and suffered belonged to no one else but the Lord.
+
+The explanation is Athanasius’s own. Suffering joins the list precisely
+where he gives the reason. A reader might take the personal language as
+shorthand for what happened to the body alone. Yet the close of §18.1
+calls such speech fitting once he became human. It shows that he truly
+had a body. On this reading the Word can be named as sufferer while the
+body accounts for the respect in which he suffered.
+
+How far does that take us toward Cyril’s title? The body belongs to
+the Lord. Cyril’s mapped `sameperson(child,word)` identifies two personal
+names. The body is no second name for Mary’s child in the calculus, and
+§18.1 names no mother. Even granting `suffered(word,human)` directly
+alongside `god(word)` leaves the mother’s place in `born` unfilled.
+
+This hypothetical trial starts in a fresh `python3.12 -B dialogue.py`
+session with no documents, commitments or readings. The [reader guide](../../sources/_texts/first1k/README.md)
+gives `incarnation` as a reader key only. The passage adds no case grant.
+
+```
+T + god(word)
+T + suffered(word,human)
+T ? sameperson(child,word)
+T ? born(word,mary,human)
+T ? theotokos(mary)
+T + born(word,mary,human)
+T ? theotokos(mary)
+```
+
+The first three questions return `OPEN` in this fragment. Only the last
+returns `SUPPORTED`. T supplies the human birth from Mary directly where
+Cyril’s reconstruction derives it by **birth**. The **title** proof uses
+that birth and divinity alone. The comparison establishes no dependence
+between the authors.
+
+**Edition** · `python3.12 -B -m casaubon.patristics incarnation 18.1`
+opens *De Incarnatione Verbi*. The [XML header](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L6-L51)
+dates Archibald Robertson’s second edition to 1893 and the digital
+publication to 2021-07-01. Neither dates the treatise. The Greek clause
+is unchanged from Open Greek and Latin’s [First1KGreek XML](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg002/tlg2035.tlg002.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Nestorius · Second letter to Cyril
 
@@ -221,6 +275,6 @@ derivation of the signed denial with a separate constructive proof that
 any derivation of the affirmation leads to the empty type. Python forward
 closure and backward certificate search share grants and rules.
 [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
-The blocked move has no judgment certificate. The extended Python trial,
-including the two excerpt keys, and the historical readings lie outside
-those original answers.
+The blocked move has no judgment certificate. T’s hypothetical trial,
+the extended Python dialogue with the two excerpt keys and the historical
+readings lie outside those original answers.

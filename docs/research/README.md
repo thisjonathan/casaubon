@@ -15,6 +15,16 @@ about crucifixion that changes the minimum selection from two to three.
 It also asks which conclusions about Augustine survive two readings
 of *unum principium*.
 
+What counts as one copying error? When a reader
+[records both will questions](error-correction.md#does-recording-both-will-questions-help)
+in one fixed sense, the 44 answers have distance 4 and correction radius 1.
+The 22 document pairs have distance 2 and correction radius 0.
+In the order (one will, two wills), a copy might show
+`681` (OPPOSED, SUPPORTED) and `2014` (SUPPORTED, OPPOSED).
+The council fits the natural reading and Cairo fits the personal reading.
+If one pair was copied wrongly, either reading could be the original.
+The other twenty fragments leave both questions open.
+
 ## Investigations
 
 | Question | Finding | Reproduction |
@@ -26,6 +36,7 @@ of *unum principium*.
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 | [Can three documents establish what every pair misses?](hidden-bridges.md) | All 177 minimal signed supports are singletons. | [Exhaustive check](../../tests/test_research_hidden_bridges.py) |
 | [Who endorses prior absence?](attribution.md) | Shared and pooled verdicts divide nine assignments into six classes. | [Exhaustive check](../../tests/test_research_attribution.py) |
+| [How much must each speaker report for the pooled Marian title?](minimal-pool.md) | 8 messages each, even with a direct birth of the Word. Allowing denial raises the minimum to 16. | [Exhaustive check](../../tests/test_inquiry_minimal_pool.py) |
 
 These studies compare witnesses across the collection or within a case. Each
 identifies a domain, a way to test an alternative explanation and a

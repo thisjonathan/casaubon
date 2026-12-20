@@ -47,6 +47,48 @@ without fixing the sense of every occurrence of *hypostasis*. The
 reason to count three subsistences comes from §5. It would disappear
 if all we retained were the count of essences.
 
+## Does counting things together tell us their nature?
+
+In [Oration 31 §18](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1537)
+Gregory of Nazianzus gives his interlocutor the first word. The English
+renderings here are tentative local glosses.
+
+> Συναριθμεῖται, φής, τὰ ὁμοούσια·
+
+“Things of the same essence, you say, are counted together.” The
+“you say” marks the rule Gregory is about to challenge. His interlocutor
+reserves separate enumeration for things unlike in essence. On that
+account, the choice between “three” and “one, one, one” would reveal
+what the speaker believed about essence. Gregory asks where this rule
+came from. Has his opponent forgotten what number indicates?
+
+> πᾶς ἀριθμὸς τῆς ποσότητος τῶν ὕπο κε ὑποκειμένων μέν ὢν ἐστὶ δηλωτικός, οὐ τῆς φύσεως τῶν πραγμάτων ;
+
+“Every number indicates the quantity of the things in question,
+not their nature?” The awkward sequence *ὕπο κε ὑποκειμένων* stands
+as transmitted in the XML. The gloss follows the contrast between
+quantity and nature. Gregory counts a lion, a goat and a cock together
+as three despite their differences. Conversely, he finds two cherubim
+counted singly despite their likeness.
+
+At Alexandria the speakers have to explain what they count *as a
+hypostasis*. If the term always meant essence, §5’s three would
+contradict §6’s one. The reported explanations give grounds for
+distinguishing the two counts. Gregory’s examples show why a numeral
+alone cannot supply those grounds. His “one, one, one” enumerates
+units separately, whereas the Alexandrian “one” gives a total on
+the essence reading. The comparison establishes no dependence between
+the texts. Gregory supplies neither a definition for the parties nor
+a grant in case 02.
+
+The [reader guide](../../sources/_texts/first1k/README.md) identifies
+the key in `python3.12 -B -m casaubon.patristics oration-31 18`.
+The XML header dates Arthur James Mason’s printed source to 1899 and
+the digital publication to 2014. Neither dates the oration. The two
+Greek extracts reproduce the local §18 with whitespace collapsed,
+from [Open Greek and Latin, First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml)
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Change the question, then change the evidence
 
 Changing the sense of “three hypostases” changes the question. Holding
@@ -118,6 +160,29 @@ The `-` move checks `!count(hypostases,one)` (`OPEN`) before adding it
 as T’s sole hypothetical commitment. Both trials rule out one person.
 Only the first picks three. In both, `Tert25` still supplies one essence.
 
+### Reproduction · can the other two Alexandrian grants recover three?
+
+In a fresh `python3.12 -B dialogue.py` session A begins without documents,
+commitments or readings. Two hypothetical commitments retain everything
+in `362` except the personal count. Both additions report `OPEN` before
+commitment. The reading then stays fixed.
+
+```dialogue
+A + count(essences,one)
+A + sameessence(word,father)
+A read hypostasis person
+A ? three hypostases # OPEN
+A ? one hypostasis   # OPEN
+A uses 362
+A ? three hypostases # SUPPORTED
+A ? one hypostasis   # OPPOSED
+```
+
+Even with the Word and Father explicitly of the same essence, neither
+personal count follows in this fragment. Adding `362` supplies just one
+new formula. Three is now a direct grant and the denial of one follows
+by `hypostasesThreeExcludesOne`.
+
 ### Reproduction · the two witnesses separately
 
 In another fresh session, hypothetical readers T and A begin with no
@@ -154,12 +219,17 @@ essence becomes open, as on the cautious reading of *unitatem*. This
 trial cannot express the positive idea of sharing. The
 [scope commands](../dialogues/README.md#commands) restore T’s source on `pop`.
 
+In this same two-witness session, immediately after T’s final question,
+`T&A ? count(hypostases,three)` pools the premises for one turn.
+Its `SUPPORTED` comes from A’s document alone. Asked separately again,
+`T ? three hypostases` still returns `OPEN` and `A ? three hypostases`
+returns `SUPPORTED`.
+
 ### Reference · common conclusions and the original exchange
 
-`python3.12 -B dialogue.py --common Tert25 362` returns one essence and
-the denials of two and three essences. After the preceding dialogue,
-`T&A ? count(hypostases,three)` pools the premises for one turn.
-Its `SUPPORTED` comes from A’s document alone and hides the difference.
+`python3.12 -B dialogue.py --common Tert25 362` compares the witnesses
+independently. Only one essence and the denials of two and three essences
+follow from each document.
 
 `python3.12 -B -m casaubon run 02` replays the
 [original exchange](../../sources/02-hypostasis/dialogue.txt).

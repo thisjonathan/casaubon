@@ -30,6 +30,78 @@ excerpt. The clause leaves both the Son’s participation and the Father’s
 exclusive role open in this fragment. Neither later account supplies
 premises for John.
 
+#### What does Gregory take from John 15:26?
+
+In [Oration 31 §8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L789)
+Gregory of Nazianzus challenges a division that leaves nothing between
+unbegotten and begotten. Where would his interlocutor put what proceeds?
+Gregory attributes the saying to *τοῦ σωτῆρος ἡμῶν* (“of our Saviour”).
+The edition’s footnote identifies “John xv 26”. The English renderings
+here are tentative local glosses.
+
+| Witness | Sending | Spirit and procession |
+| --- | --- | --- |
+| [Westcott and Hort, 15:26](../../sources/_texts/john-wh.txt#L681) | ον εγω πεμψω υμιν παρα του πατρος | το πνευμα της αληθειας ο παρα του πατρος εκπορευεται |
+| [Clementine Vulgate, 15:26](../../sources/_texts/john-clementine.txt#L681) | quem ego mittam vobis a Patre | Spiritum veritatis, qui a Patre procedit |
+| Gregory’s citation, §8 | Outside the citation | Τὸ πνεῦμα τὸ ἅγιον, ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται |
+
+In both [Gospel volumes](../../sources/_texts/README.md) “from the Father”
+occurs twice. The speaker says “I shall send” in the first clause.
+In the second the Spirit proceeds. Treating the sender as a second
+source of procession would require a bridge between the verbs. Gregory
+keeps the second clause but says “the Holy Spirit” where both volumes
+have “the Spirit of truth”. The comparison cannot identify his exemplar.
+The Clementine wording matches the catalog excerpt here, but only the
+Nova Vulgata excerpt supplies the case reading.
+
+How far does Gregory endorse the saying? He repeats the verb in his
+own argument, *ὃ καθ’ ὅσον μὲν ἐκεῖθεν ἐκπορεύεται, οὐ κτίσμα*
+(“which, insofar as it proceeds from there, is no creature”). The
+[apparatus](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L741-L744)
+reports omission of the second occurrence of *ἐκπορεύεται* in *f*.
+On the reading in the XML body,
+“from there” takes up the Father. Gregory uses that origin to deny creaturehood.
+A rival might take the return to the one named source as exhaustive.
+Yet the contrast concerns how to classify the Spirit. Neither the
+relative clause nor “from there” says “alone”.
+
+In a fresh `python3.12 -B dialogue.py` session the **hypothetical** trial
+first records Gregory’s conclusion as a signed denial, then adds the
+exclusive reading. Neither addition belongs to `John1526`.
+
+```dialogue
+Trial uses John1526
+Trial + !created(spirit)
+Trial ? proceeds(spirit,word)
+Trial + soleorigin(spirit,father)
+Trial ? proceeds(spirit,word)
+Trial ? count(principles,one)
+```
+
+Both additions are **OPEN** at the check before commitment. The Son
+question stays **OPEN** after the denial. Only “alone” makes it
+**OPPOSED** through `solenotson`. The [test](../../tests/test_context_13.py)
+also drops each addition separately. Dropping the denial preserves
+**OPPOSED**. Dropping exclusivity restores **OPEN**. One principle stays
+**OPEN** in all four combinations. A restriction on who contributes
+supplies no exact count of principles. Augustine’s *unum* below supplies
+the missing numerical premise in a separate reading.
+
+The [reader guide](../../sources/_texts/first1k/README.md) links
+`oration-31` to *De Spiritu Sancto (Orat. 31)*. The XML gives 1899 for
+Arthur James Mason’s printed volume and 2014 for the digital edition.
+Like 1881 for Westcott and Hort, these dates belong to the editions.
+The short Greek extracts from §8 retain the wording with markup omitted
+and whitespace collapsed. Open Greek and Latin, [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The reader omits the notes. Neither reader adds a document or grant.
+
+```sh
+python3.12 -B -m casaubon.patristics oration-31 8
+python3.12 -B -m casaubon.library 15:26
+python3.12 -B -m unittest tests.test_context_13
+```
+
 ### Quicumque · Quicumque vult
 
 [quicumque-spirit](../../sources/catalog.json#L221-L237) · Spirit clause following Filius a Patre solo  
@@ -59,9 +131,10 @@ Gloss · So in relation to the Holy Spirit, one principle.
 
 The mapping of [V.14.15, Father and Son relative to the Spirit](../../sources/13-procession/case.json#L24-L33)
 grants `count(principles,one)`. The singular *unum* qualifies *principium*.
-The words *relative ad Spiritum Sanctum* limit the count to the Spirit’s
-procession. The case notes distinguish a separate question about a
-principle relative to creation.
+The words *relative ad Spiritum Sanctum* specify the term of the
+relation. The case notes distinguish a principle relative to creation.
+Taking the relation to the Spirit as one of processional origin is an
+editorial step. The excerpt contains no verb of procession.
 
 Where are Father and Son in this short quotation? The catalog identifies
 them from the preceding argument. That editorial choice supplies a second
@@ -84,6 +157,95 @@ while both counts stay open. Florence and Augustine thus yield the same
 two grants on different textual grounds. Their formal agreement leaves
 textual dependence and reception undecided.
 
+## Can both persons participate without a grant of joint origin?
+
+The [two trials in the observations guide](../research/observations.md#a-family-of-mappings-for-augustine)
+move from the count alone to the registered context. In that comparison
+the Son’s participation, joint origin and the denial of the Father’s
+exclusive role all appear at once. Which of them requires the others?
+
+The difficulty lies in *sic*. The catalog gloss begins “So”, pointing
+back to an argument whose Latin is absent from the local record. The
+[editor’s note](../../sources/catalog.json#L245-L247) identifies Father
+and Son together. The excerpt itself names only the Spirit. We can ask
+how much of the note to encode, but cannot check the antecedent or the
+force of the comparison against the preceding sentences here.
+
+All four readings take *unum principium* as **exactly one principle**
+relative to the Spirit. This fixes both the unit and the respect in
+which it is counted. The type `count(Axis,Number)` has no place for a
+person or a respect. The editor supplies that restriction when choosing
+the `principles` axis. Counting persons or importing the relation to
+creation would change the question.
+
+* **Count** takes only that numerical commitment (**N**). A reader can
+  accept the catalog’s identification of the subject yet hesitate to
+  translate a relative predication into separate “from” statements.
+* **Participants** also takes Father and Son as contributors to the
+  Spirit’s procession (**F**, **S**). This hypothetical rival to the
+  registered reading records what can be said of each while reserving
+  judgment on how they act together. Each attribution is a direct
+  grant in this trial. The warrant for naming both comes from the
+  note. Reading their inclusion as a contribution by each goes
+  beyond the wording of the excerpt.
+* **Exclusion** adds **D**, an explicit denial of sole origin. A reader
+  who takes the Son’s contribution to exclude “Father alone” can record
+  that incompatibility without specifying a joint mode. This is a
+  hypothetical semantic commitment. There is no explicit denial in
+  the excerpt and the rules do not infer D from S.
+* **Context** is the registered `Augustine5` mapping. It gives “together”
+  its full force as **J**, one ternary relation linking the Spirit to
+  both contributors. It derives F, S and D. The other readings withhold
+  J without denying it.
+
+Here F and S abbreviate `proceeds(spirit,father)` and
+`proceeds(spirit,word)`, D abbreviates `!soleorigin(spirit,father)`,
+and J abbreviates `jointorigin(spirit,father,word)`. N is
+`count(principles,one)`. Each row lists **all** its direct grants.
+[assess](../../casaubon/observations.py) closes the rows separately.
+The questions use the affirmative sign, including Sole for the Father
+and Created for the Spirit.
+
+| Reading | Grants | One | Two | Three | Father | Son | Sole | Joint | Created |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Count | N | SUPPORTED | OPPOSED | OPPOSED | OPEN | OPEN | OPEN | OPEN | OPEN |
+| Participants | N F S | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED | SUPPORTED | OPEN | OPEN | OPEN |
+| Exclusion | N F S D | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED | SUPPORTED | OPPOSED | OPEN | OPEN |
+| Context | N J | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED | SUPPORTED | OPPOSED | SUPPORTED | OPEN |
+
+**Exactly three signed conclusions survive all four readings.** N
+alone yields the count and the denials of two and three by exact
+counting. Count has no further consequences. The exclusion of three
+comes from the rule for the third available number. It supplies no
+evidence that Augustine was answering a proposal of three principles.
+Neither sign of `created(spirit)` follows anywhere in this family.
+The creed’s denial belongs to another document.
+
+Among the last three readings both contributions survive. Among the
+last two even D survives, while J remains OPEN in Exclusion. Why
+record D separately? In Participants the OPEN for Sole
+records a missing inference even though adding sole origin would clash
+with S through `solenotson`. The [creed trial below](#can-q-accept-an-open-claim-without-a-clash)
+exhibits that clash.
+
+### How much depends on exact counting?
+
+The [offline test](../../tests/test_foundations_augustine.py) also
+checks all 32 subsets of N, F, S, D and J, including the empty set.
+These are **stress tests**. The family keeps the names together because
+the note identifies them as a pair. The subset check allows even a
+single contributor or the loss of the numeral. Neither the excerpt nor
+the note supplies a competing count or a claim of exclusive origin, so
+both stay outside the test.
+
+Within that bound each numerical conclusion above needs N. The only
+minimal grounds for F are F itself or J, for S they are S or J, and
+for D they are D or J. Only J supplies J. Thus even a reader convinced
+by the collective attribution loses **all three** numerical verdicts
+on withholding N. The [Joint trial](#withhold-one-premise-at-a-time)
+below isolates this failure. A reading of unity that stops short of
+an exact count would need a separate account of what *unum* contributes.
+
 ## Reproduction
 
 The commands run offline from the repository root. The
@@ -94,6 +256,7 @@ contains thirteen judgments.
 python3.12 -B -m casaubon catalog --case 13
 python3.12 -B -m casaubon run 13
 python3.12 -B dialogue.py --common Quicumque Augustine5
+python3.12 -B -m unittest tests.test_foundations_augustine tests.test_study_13
 ```
 
 Each block below runs in a fresh `python3.12 -B dialogue.py` session
@@ -247,11 +410,19 @@ leaving Q at **OPEN** and C at **SUPPORTED**.
 
 ## Proof scope
 
-The [Python test](../../tests/test_study_13.py) replays all four blocks.
+The [Python test](../../tests/test_study_13.py) replays the four annotated
+blocks. The Gregory trial above is a separate Python check.
+In [answers 138–140](../../agda/Sessions.agda#L1891-L1932)
+John’s grant supports procession from the Father while neither sign of
+exclusive origin or of the Son’s participation is derivable.
 The [case certificates](../../agda/Sessions.agda#L1901-L2079) cover the
 original judgments. Answers 144 and 148 share the same two absence
 proofs because Q’s grants are unchanged at the check before commitment.
-The extra questions and reduced trials are Python checks only.
+In [Scope-48](../../agda/Sessions.agda#L1998-L2042), answer 145 uses
+`jointson` and excludes a derivation of its opposite. Answer 147
+derives the denial of two from one and separately excludes a derivation
+of two. The extra questions, family comparison and reduced trials are
+Python checks only.
 
 [Forward closure and backward search](../../agda/README.md#what-the-check-establishes)
 share grants and rules. Agda checks the emitted contexts. It cannot decide

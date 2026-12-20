@@ -134,3 +134,76 @@ module FiniteAdequacy where
   classification : (cs : List Bit) →
                    (Adequate cs → HasHi cs) × (HasHi cs → Adequate cs)
   classification cs = necessary cs , sufficient
+
+module Minimal where
+  open At demo tt
+
+  -- Each bit names a row of the response table. Choose one origin per row.
+  representative : Bit → O
+  representative b = b , lo
+
+  atHi : (b : Bit) → law (representative b) hi ≡ b
+  atHi lo = refl
+  atHi hi = refl
+
+  twoStates : Presentation
+  twoStates = record
+    { L = Bit
+    ; encode = λ o → law o hi
+    ; eval = λ b → law (representative b)
+    ; exact = λ o → FiniteAdequacy.fromHi {representative (law o hi)} {o}
+                                           (atHi (law o hi)) }
+
+  module From (P : Presentation) where
+    open Presentation P
+
+    project : L → Bit
+    project s = eval s hi
+
+    recover : (o : O) → project (encode o) ≡ Presentation.encode twoStates o
+    recover o = exact o hi
+
+    section : Bit → L
+    section b = encode (representative b)
+
+    onto : (b : Bit) → project (section b) ≡ b
+    onto b = trans (recover (representative b)) (atHi b)
+
+    unique : (f : L → Bit) →
+             ((o : O) → f (encode o) ≡ Presentation.encode twoStates o) →
+             (o : O) → f (encode o) ≡ project (encode o)
+    unique f h o = trans (h o) (sym (recover o))
+
+    noSingleton : ((s t : L) → s ≡ t) → ⊥
+    noSingleton collapse =
+      Example.visible (sound (collapse (encode (lo , lo)) (encode (hi , lo))))
+
+    ReachableInverse : Set
+    ReachableInverse = (o : O) → section (project (encode o)) ≡ encode o
+
+    RespectsSame : Set
+    RespectsSame = (x y : O) → Same x y → encode x ≡ encode y
+
+    inverseCriterion : (ReachableInverse → RespectsSame) ×
+                       (RespectsSame → ReachableInverse)
+    inverseCriterion = forward , backward
+      where
+      forward : ReachableInverse → RespectsSame
+      forward fixes x y same =
+        trans (sym (fixes x))
+          (trans (cong section (trans (recover x) (trans (same hi) (sym (recover y)))))
+                 (fixes y))
+
+      backward : RespectsSame → ReachableInverse
+      backward respects o =
+        trans (cong section (recover o))
+              (respects (representative (law o hi)) o (Presentation.exact twoStates o))
+
+  -- Identity encoding reaches every state, including both hidden variants.
+  bothBits : Presentation
+  bothBits = record
+    { L = O ; encode = λ o → o ; eval = law ; exact = λ _ _ → refl }
+
+  hiddenFails : From.ReachableInverse bothBits → ⊥
+  hiddenFails fixes with fixes (hi , hi)
+  ... | ()

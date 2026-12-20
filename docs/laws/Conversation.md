@@ -203,7 +203,26 @@ earlier answers unchanged. Only B’s divinity answer is positive among
 them. Both personal titles stay OPEN, but the pool now has no birth
 proof and leaves the title OPEN in this fragment.
 
-Can the eight answers tell us whether A granted the Word’s birth?
+Could the two personal title verdicts replace the questions about the
+Word’s birth? [WordBirthObservations.noOriginalPredictor](../../agda/Pooling.agda)
+rules this out. In `Trial.deityOnly` B grants divinity. In `Trial.withBirth`
+A also grants the Word’s human birth. Both worlds satisfy
+`WordBirthObservations.Only`. The proof `Trial.sameAnswers` certifies
+the same table in both worlds.
+
+| Voice | Child’s human birth | Child is the Word | Word is divine | *Theotokos* |
+| --- | --- | --- | --- | --- |
+| A | OPEN | OPEN | OPEN | OPEN |
+| B | OPEN | OPEN | SUPPORTED | OPEN |
+
+Any function of this table must return the same verdict twice. Yet
+`Trial.baseline` certifies OPEN and `Trial.extended` certifies SUPPORTED
+for the pool. A’s answer about the Word’s birth distinguishes the trials.
+This necessity result concerns the chosen observation scheme. Other
+questions or encodings might also distinguish them.
+
+What if the last column records the Word’s human birth in place of the
+title? Can those eight answers tell us whether A granted the Word’s birth?
 Suppose instead that A grants the child’s human birth and identity
 with the Word, while B grants divinity. A can now infer the Word’s
 birth. Adding `A + born(word,mary,human)` changes none of the eight
@@ -211,7 +230,7 @@ answers or the three title verdicts. The answers alone cannot reveal
 that additional commitment.
 
 [WordBirthObservations.predict](../../agda/Pooling.agda) shows why
-the eight answers still suffice for the pooled verdict. It takes a
+the eight premise answers suffice for the pooled verdict. It takes a
 decision on each individual affirmation, as supplied by `fromStatus`.
 Given a positive answer about the Word’s birth, `Invert.fromAnswer`
 transports its proof into the pool. Either route suffices. If both
@@ -403,6 +422,100 @@ cannot tell a report from silence.
 If B also merely reports (first line `B ~ priorabsence(word)`), the
 two pooled answers become OPPOSED and BOTH. The [four trials](../../tests/test_theorem_quote_voice.py)
 run with `python3.12 -B -m unittest tests.test_theorem_quote_voice`.
+
+### Can the letter supply the affirmation on its own?
+
+What if B accepts the letter and A accepts the creed, as the two readers
+do in case 01? In a fresh session the hypothetical readers now take on
+all the mapped claims of their respective documents.
+
+```text
+B uses Arius
+A uses 325
+A ~ priorabsence(word)
+A&B ? priorabsence(word)
+A ? priorabsence(word)
+```
+
+The pool answers BOTH and A answers OPPOSED. In a second fresh session
+with `A + priorabsence(word)` on the third line, both answers are BOTH.
+Only then can each reader separately affirm prior absence. The trial
+adds A’s assent while keeping the council’s condemnation in force.
+
+[Documentary.documentarySeparation](../../agda/Attribution.agda) traces
+the affirmation to B’s copy of the letter (`from-Arius-2`) and the denial
+to A’s anathemas (`from-325-5`). Before commitment A has neither a local
+affirmation nor access to B’s letter in a private proof. These exhaust
+the ways to derive the affirmation in this fragment.
+
+Why does `RepeatedGrant` fail to apply? The pool
+initially contains two book grants. `Documentary.noLocal` excludes a
+local grant of the affirmation at either voice. Consequently no inclusion
+can take every grant back after A commits (`Documentary.noReverseInclusion`).
+
+### When can every pooled proof go back?
+
+[PriorDerivation.equivalence](../../agda/Attribution.agda) gives an exact
+condition for a single cumulative commitment of a signed claim p at either
+voice. **Every pooled derivation goes back exactly when the earlier pool
+already derives p.** For necessity, the later pool has a one-step proof of
+p from the new grant. Any backward map must take that proof to an earlier
+proof of p.
+
+For sufficiency, a proof tree can use the new grant many times. At each
+such leaf, `substitute` inserts the earlier proof of p. Each old local
+grant keeps its voice, each documentary clause keeps its book, and each
+inference is rebuilt from its premises. [Documentary.backward](../../agda/Attribution.agda)
+uses B’s letter in place of A’s new affirmation. An earlier local grant
+as in `RepeatedGrant` is one way to supply the required proof.
+
+[PriorDerivation.forwardStatus](../../agda/Attribution.agda) and
+[PriorDerivation.backwardStatus](../../agda/Attribution.agda) carry a
+certificate of SUPPORTED, OPPOSED, OPEN or BOTH for any fixed signed
+question in either direction. A derivation of the opposite sign travels
+like any other proof. Evidence of absence runs the other way. To exclude
+a later proof, for example, the earlier refutation consumes its backward
+image. OPEN excludes both signs in this fragment.
+
+The [Python regression](../../tests/test_theorem_quote_voice.py) finds
+the same seven pooled signs in the two documentary trials. The five
+claims of `325` and three of `Arius` overlap on `begotten(word,father)`.
+With `B ~ priorabsence(word)` in place of `B uses Arius`, B remains a
+participant but the letter drops out. Now A’s report leaves the pool
+OPPOSED and A’s commitment makes it BOTH.
+
+### What if neither reader can supply the proof alone?
+
+In this hypothetical variation on [case 10](../../sources/10-premises/dialogue.txt),
+the first three moves build Γ₃ in a fresh `python3.12 -B dialogue.py`
+session without books, grants or readings.
+
+```text
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+A ~ theotokos(mary)
+A&B ? theotokos(mary)
+A ? theotokos(mary)
+```
+
+The pool supports the title while A leaves it OPEN. With `A + theotokos(mary)`
+on line four, A also answers SUPPORTED. B still lacks the child’s birth.
+Both pools contain exactly the three starting signs, the Word’s human
+birth and the title. Removing the identity on line three breaks the
+inference. The two pooled answers then diverge, OPEN and SUPPORTED.
+
+Which proof survives? In the extended pool the direct commitment and
+the older argument by `rule-title` have distinct last steps.
+[Distributed.collapse](../../agda/Attribution.agda) shows that substitution
+takes both to the same earlier proof. The backward map can erase provenance.
+
+A second pair of runs replaces the title on line four alone with
+`born(word,mary,human)`, again comparing `~` and `+`. The five signs
+remain the same. A still lacks divinity and leaves the title OPEN.
+[Distributed.nested](../../agda/Attribution.agda) checks the change
+inside the proof. Under `rule-title`, A’s new birth leaf expands to
+`rule-birth` using B’s identification and A’s account of the child’s birth.
 
 ## Limits and checks
 

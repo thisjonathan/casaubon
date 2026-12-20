@@ -74,6 +74,92 @@ The [case’s link to the Definition](https://www.papalencyclicals.net/councils/
 differs from the catalog’s Greek source. Only local records were consulted.
 External links give the recorded attributions.
 
+## Does Gregory count natures when he pairs predicates?
+
+Who acts on the tree? In [`oration-29` §20](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L2324-L2326)
+Gregory of Nazianzus says of the Son “προσπήγνυται” (he is nailed fast),
+then “ἀλλὰ τῷ ξύλῳ τῆς ζωῆς ἀποκαθίστησιν” (but by the tree of life
+he restores). The Son suffers on the tree and acts through the tree
+of life. The verb changes from passive to active without a change of
+subject.
+
+How does he distribute the predicates? In [`oration-29` §18](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L2047-L2049)
+Gregory answers the objections he has invited his interlocutor to list.
+He assigns the higher sayings “τῇ θεότητι” (to the Godhead) and the
+lower “τῷ συνθέτῳ” (to the composite). The second term matters. It
+names the incarnate bearer of the suffering where a reader expecting
+two parallel labels might supply “humanity”.
+
+In [`oration-30` §1](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L118)
+Gregory recalls assigning the lower sayings “τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ”
+(to the new Adam for our sake).
+
+Does the distinction nevertheless presuppose two natures? In
+[`oration-30` §8](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L941-L951)
+Gregory calls the Son “διπλοῦς” (twofold) and speaks of “αἱ φύσεις”
+(the natures) in explaining how the names are distinguished. These are
+Gregory’s words. “Παύλου λέγοντος ἄκουσον” (hear Paul speaking)
+introduces Paul’s words about God and Father. Gregory then locates the
+oneness of the two in their coming together. A reader could infer two natures
+from that argument. The contrast of high and low alone gives a rule
+for attributing sayings. Chalcedon’s *ἐν δύο φύσεσιν* supplies the
+number and the noun together. This comparison establishes no borrowing.
+
+### What would the stronger reading change?
+
+In a fresh `python3.12 -B dialogue.py` session P tries a hypothetical
+reading with no documents, prior grants or lexical choices. P takes
+the nailing as human crucifixion of the Word and the restoring act as
+divine, granting even an explicit count of one subject. The
+[vocabulary](../../casaubon/corpus.py#L22-L50) has no predicate for
+restoring. `god(word)` expresses P’s judgment about the agent alone.
+Neither reader key supplies a document or a grant.
+
+```dialogue
+P + crucified(word,human)  # OPEN
+P + god(word)              # OPEN
+P + count(subjects,one)    # OPEN
+P ? suffered(word,human)   # SUPPORTED
+P ? count(natures,two)     # OPEN
+P ? count(natures,one)     # OPEN
+push
+P + count(natures,two)     # OPEN
+P ? count(natures,one)     # OPPOSED
+pop
+P ? count(natures,one)     # OPEN
+C uses 451
+C ? count(natures,two)     # SUPPORTED
+C ? count(natures,one)     # OPPOSED
+```
+
+The [`cross` rule](../../casaubon/corpus.py#L72-L73) yields suffering
+in the human respect. Neither nature count follows. Only while P adds
+the proposed count from §8 does one nature meet opposition. Each `+`
+shows the verdict before commitment. C independently has the count
+by direct grant. [Answer 37](../../agda/Sessions.agda#L533-L549)
+certifies that result for line 4 of the canonical exchange. P’s trial
+runs only in Python. Its `OPEN` concerns this fragment alone.
+
+### Texts and references
+
+The XML headers give *De Filio (Orat. 29)* under Gregory of Nazianzus
+and *De Filio (Orat. 30)* under Gregorius Nazianzenus. The dates
+refer to Arthur James Mason’s print edition (1899) and Leipzig’s
+electronic publication (2014). The speeches remain undated here. The
+short Greek excerpts are unchanged. English renderings here are tentative local
+glosses. The [reader guide](../../sources/_texts/first1k/README.md)
+documents Open Greek and Latin’s First1KGreek editions of
+[29](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg009/tlg2022.tlg009.1st1K-grc1.xml)
+and [30](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml)
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+```sh
+python3.12 -B -m casaubon.patristics oration-29 20
+python3.12 -B -m casaubon.patristics oration-29 18
+python3.12 -B -m casaubon.patristics oration-30 1
+python3.12 -B -m casaubon.patristics oration-30 8
+```
+
 ## Ask the same question twice
 
 Two hypothetical readers, V for Vincent and C for Chalcedon, accept

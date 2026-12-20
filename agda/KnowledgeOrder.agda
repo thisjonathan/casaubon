@@ -525,6 +525,34 @@ module VerdictMeet where
   swap-meet : ∀ v w → swap (meet v w) ≡ meet (swap v) (swap w)
   swap-meet v w = ⊑-antisym (swapped-bound v w) (swap-back v w)
 
+  infix 2 _↔_
+  _↔_ : Set → Set → Set
+  P ↔ Q = (P → Q) × (Q → P)
+
+  shared-sign :
+    ∀ {Γ Δ} (s : Signed) (v w : Verdict) → Status Γ s v → Status Δ s w →
+    Positive (meet v w) ↔ (Derive Γ s × Derive Δ s)
+  shared-sign {Γ} {Δ} s v w a b = split , combine
+    where
+    split : Positive (meet v w) → Derive Γ s × Derive Δ s
+    split p = witness v a (_⊑_.positive (left v w) p) ,
+              witness w b (_⊑_.positive (right v w) p)
+
+    -- A single sign already gives a lower bound.
+    single : ∀ {u} → Positive u → supported ⊑ u
+    single p = include (λ _ → p) (λ ())
+
+    combine : Derive Γ s × Derive Δ s → Positive (meet v w)
+    combine (p , q) = _⊑_.positive
+      (greatest (single (classify v a p)) (single (classify w b q))) tt
+
+  shared-opposite :
+    ∀ {Γ Δ} (s : Signed) (v w : Verdict) → Status Γ s v → Status Δ s w →
+    Positive (swap (meet v w)) ↔ (Derive Γ (opposite s) × Derive Δ (opposite s))
+  shared-opposite s v w a b rewrite swap-meet v w =
+    shared-sign (opposite s) (swap v) (swap w)
+                (status-opposite s v a) (status-opposite s w b)
+
   common-bound : ∀ {Γ Δ Ω} (s : Signed) (v w u : Verdict) →
                  Inclusion Ω Γ → Inclusion Ω Δ →
                  Status Γ s v → Status Δ s w → Status Ω s u → u ⊑ meet v w
@@ -554,19 +582,24 @@ module VerdictMeet where
     inferred : Status Leo question supported
     inferred = rule-cross (from-Leo28-1 letter28) , λ { (given ()) }
 
+    private
+      -- Both intersections lack books and local affirmations.
+      no-event : ∀ {Γ : Grant → Set} →
+                 (∀ {d} → Γ (book d) → ⊥) →
+                 (∀ {p} → Γ (local (affirm p)) → ⊥) →
+                 Derive Γ question → ⊥
+      no-event books locals (given g) = locals g
+      no-event books locals (from-Cyril12-1 g) = books g
+      no-event books locals (from-Gregory101-3 g) = books g
+      no-event books locals (rule-passion _ (given g)) = locals g
+      no-event books locals (rule-passion _ (from-431-7 g)) = books g
+      no-event books locals (rule-cross (given g)) = locals g
+      no-event books locals (rule-cross (from-Cyril12-2 g)) = books g
+      no-event books locals (rule-cross (from-Leo28-1 g)) = books g
+      no-event books locals (rule-cross (from-553-14 g)) = books g
+
     empty : Status Common question unsettled
-    empty = absent , λ { (given g) → disjoint g }
-      where
-      absent : Derive Common question → ⊥
-      absent (given g) = disjoint g
-      absent (from-Cyril12-1 g) = disjoint g
-      absent (from-Gregory101-3 g) = disjoint g
-      absent (rule-passion _ (given g)) = disjoint g
-      absent (rule-passion _ (from-431-7 g)) = disjoint g
-      absent (rule-cross (given g)) = disjoint g
-      absent (rule-cross (from-Cyril12-2 g)) = disjoint g
-      absent (rule-cross (from-Leo28-1 g)) = disjoint g
-      absent (rule-cross (from-553-14 g)) = disjoint g
+    empty = no-event disjoint disjoint , λ { (given g) → disjoint g }
 
     lower : unsettled ⊑ meet supported supported
     lower = common-bound question supported supported unsettled
@@ -574,3 +607,73 @@ module VerdictMeet where
 
     strict : meet supported supported ⊑ unsettled → ⊥
     strict (include f _) = f tt
+
+    -- The objection belongs to each reader, independently of the letters.
+    data Challenged (Γ : Grant → Set) : Grant → Set where
+      retain : ∀ {g} → Γ g → Challenged Γ g
+      object : Challenged Γ (local (opposite question))
+
+    challenge : ∀ {Γ} → Status Γ question supported → Status (Challenged Γ) question both
+    challenge (p , _) = transport retain p , given object
+
+    shared-objection : Positive (swap (meet both both))
+    shared-objection =
+      snd (shared-opposite question both both (challenge direct) (challenge inferred))
+          (given object , given object)
+
+    shared-event : Derive (Challenged Gregory) question × Derive (Challenged Leo) question
+    shared-event =
+      fst (shared-sign question both both (challenge direct) (challenge inferred)) tt
+
+    CommonChallenge : Grant → Set
+    CommonChallenge g = Challenged Gregory g × Challenged Leo g
+
+    only-objection : ∀ {g} → CommonChallenge g → g ≡ local (opposite question)
+    only-objection (retain letter101 , retain ())
+    only-objection (object , _) = refl
+
+    common-opposed : Status CommonChallenge question opposed
+    common-opposed = no-event no-book no-affirmation , given (object , object)
+      where
+      no-book : ∀ {d} → CommonChallenge (book d) → ⊥
+      no-book g with only-objection g
+      ... | ()
+
+      no-affirmation : ∀ {p} → CommonChallenge (local (affirm p)) → ⊥
+      no-affirmation g with only-objection g
+      ... | ()
+
+    challenged-lower : opposed ⊑ meet both both
+    challenged-lower = common-bound question both both opposed fst snd
+                         (challenge direct) (challenge inferred) common-opposed
+
+    challenged-strict : meet both both ⊑ opposed → ⊥
+    challenged-strict (include f _) = f tt
+
+    -- Keep Gregory101 clauses 1, 2, 4 and 5 locally. A book grant
+    -- would also restore clause 3, the human event under examination.
+    data Capacity : Grant → Set where
+      mind : Capacity (local (affirm (p-mind t-word)))
+      maxim : Capacity (local (affirm (p-requires t-intellect)))
+      impassible : Capacity (local (deny (p-suffered t-word t-divine)))
+      title : Capacity (local (affirm (p-theotokos t-mary)))
+
+    capacity-human : Status Capacity question unsettled
+    capacity-human = absent , λ { (given ()) }
+      where
+      absent : Derive Capacity question → ⊥
+      absent (given ())
+      absent (from-Cyril12-1 ())
+      absent (from-Gregory101-3 ())
+      absent (rule-passion _ (given ()))
+      absent (rule-passion _ (from-431-7 ()))
+      absent (rule-cross (given ()))
+      absent (rule-cross (from-Cyril12-2 ()))
+      absent (rule-cross (from-Leo28-1 ()))
+      absent (rule-cross (from-553-14 ()))
+
+    capacity-divine : Status Capacity (affirm (p-suffered t-word t-divine)) opposed
+    capacity-divine = (λ { (given ()) }) , given impassible
+
+    capacity-meet : meet unsettled supported ≡ unsettled
+    capacity-meet = refl

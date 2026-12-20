@@ -176,6 +176,80 @@ They share no grant, yet the title belongs to the intersection. In
 the original dialogue neither rule applies until the premises are pooled.
 In the note each already has a complete proof.
 
+## How many witnesses does a coalition need?
+
+Two contributions can come from one hand. The
+[document search](../research/hidden-bridges.md) keeps each of the 22
+mappings intact. The deletion test above separates three premises.
+Neither count tells us which minimal arguments survive if one editor
+owns several independently removable premises.
+
+In this hypothetical trial A and B keep their parts of the reduced
+dialogue. Each letter after `#` names a unit we can withdraw. B's two
+grants travel together. One editor E can supply identity (I), divinity
+(D) and the Word’s human birth (W) separately. I and D deliberately
+repeat B's grants so we can test whether the proof needs B as their
+supplier. W bypasses the identification. It follows the example of
+[`1994`, Union and Marian titles](../../sources/04-ephesus/case.json#L41-L48)
+in granting that birth directly. Importing the whole
+[declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
+would also grant the title. Only the local mapping was consulted.
+
+```dialogue
+use none
+A uses none
+B uses none
+E uses none
+A + born(child,mary,human)    # A
+B + god(word)                 # B
+B + sameperson(child,word)    # B
+E + sameperson(child,word)    # I
+E + god(word)                 # D
+E + born(word,mary,human)     # W
+A&B&E ? theotokos(mary)
+```
+
+Each subset starts afresh. The declarations keep the question legal
+even with all six commitments deleted. The full pool gives SUPPORTED.
+We retain a successful set only if **every proper subset** fails.
+In the second row E supplies all three editorial grants or none.
+
+| Units | Subsets | SUPPORTED | All minimal coalitions |
+| --- | ---: | ---: | --- |
+| ABIDW | 32 | 17 | AB, BW, DW, AID |
+| ABE | 8 | 5 | E, AB |
+
+All other pools give OPEN in this fragment. No subset supplies a denial.
+AB needs both witnesses without editorial help. BW uses B’s divinity
+with the editor’s direct birth. DW needs the editor alone. AID still
+needs A’s child premise and both editorial contributions, even though
+a shorter proof exists elsewhere. Removing W leaves E with just I and D,
+so E loses the title while AB still proves it. Counting DW as two
+witnesses would mistake the number of premises for the number of people.
+
+What disappears when we compare the two sides? Here C means the child’s
+human birth and T the title. Each side first pools its own grants.
+The common consequences include any common grants. The last column
+contains only signs absent from **both** separate closures.
+
+| Left and right | Common grants | Common consequences | Left alone | Right alone | Pooled only |
+| --- | --- | --- | --- | --- | --- |
+| A and B | ∅ | ∅ | C | I, D | W, T |
+| AB and E | I, D | I, D, W, T | C | ∅ | ∅ |
+
+AB infers W where E grants it. Their agreement on T conceals that
+difference. [WordBirthObservations.reconstruct](../../agda/Pooling.agda)
+explains the two routes for **two** voices restricted to these four
+positive premises. Divinity must accompany either W or the pair C and I.
+The theorem does not assign the grants to authors. The three-voice
+[subset check](../../tests/test_foundations_coalitions.py) compares
+each Python replay with that condition and checks the complete signed
+closures. It exhausts both rows without truncation.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_coalitions
+```
+
 ## What the proofs cover
 
 In [Conversation.agda](../../agda/Conversation.agda#L84-L145), `pooled`

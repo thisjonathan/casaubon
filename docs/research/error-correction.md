@@ -79,6 +79,52 @@ of a closest pair as evenly as possible between their two answers gives
 a record within budget of both. For erasures every difference must be
 hidden. Erasing exactly those *d* positions suffices.
 
+## Does recording both will questions help?
+
+If a reader also copied the answers to “two wills”, could we now
+identify the reading after one mistake? Both questions use the same
+[`will` key](../../casaubon/dialogue.py#L53-L57). The reader fixes one
+sense for both counts throughout the collection. Choosing a sense
+afresh for each question would leave two labels to recover.
+
+Each fragment stands alone. In the order **(one will, two wills)**,
+the natural reading gives (OPPOSED, SUPPORTED) at both `681` and
+`2014`. The personal reading gives (OPEN, OPEN) at `681` and
+(SUPPORTED, OPPOSED) at `2014`. Cairo’s grant of one personal will
+excludes two on that same axis. The other twenty fragments give
+(OPEN, OPEN) under either reading.
+
+**One wrong answer.** The two records of 44 answers differ in 4 positions.
+After one substitution the original reading still agrees in at least
+three of those four places, while its rival agrees in at most one.
+The correction radius is **one answer**. Trying all three alternative
+verdicts at each position, including BOTH, gives 132 substitutions per
+reading and no collision.
+
+**One wrong document pair.** If a copying error can replace a whole
+pair, the two records of 22 blocks differ in 2 positions. Each block
+has 15 alternative pairs, giving 330 substitutions per reading.
+Exactly two records can arise from either reading after one such error.
+With the other twenty pairs unchanged, they give
+
+* `681` (OPEN, OPEN) and `2014` (OPPOSED, SUPPORTED)
+* `681` (OPPOSED, SUPPORTED) and `2014` (SUPPORTED, OPPOSED)
+
+The first combines the personal answers for the council with the
+natural answers for Cairo. Either the natural reader miscopied the
+council or the personal reader miscopied Cairo. The second reverses
+the assignments. The correction radius is **zero blocks**. Each mix
+also lies two individual answers from either original, showing why
+the guarantee for individual answers stops at one.
+
+**What if the copyist marked the damaged pair?** In the second
+record, a mark at `681` leaves Cairo’s (SUPPORTED, OPPOSED) intact,
+so the reading was personal. A mark at `2014` leaves the council’s
+(OPPOSED, SUPPORTED) intact, so the reading was natural. All 22
+single-block erasures leave at least one of these two witnesses.
+Asking a second question doubles the number of distinguishing answers
+without adding a third distinguishing document.
+
 ## What does one Latin clause contribute?
 
 For both nature phrases, fusion and an exact count of one differ only

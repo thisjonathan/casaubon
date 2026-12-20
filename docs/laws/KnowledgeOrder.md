@@ -290,3 +290,124 @@ The [regression tests](../../tests/test_theorem_join.py) separately
 check disjointness of the mapped claims, which does not follow from
 distinct book keys alone. They test comparison against all four
 candidate lower bounds for each of the 16 ordered verdict pairs.
+
+### Can both signs survive comparison?
+
+Suppose each reader objects to the attribution of human suffering while
+keeping the selected letter. The objections in this hypothetical trial
+belong to the readers. Gregory’s mapped denial concerns **divinity**.
+Neither letter supplies the denial below.
+
+```text
+use none
+A uses Gregory101
+B uses Leo28
+A - suffered(word,human)
+B - suffered(word,human)
+A ? suffered(word,human)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+Each denial is **OPPOSED** before commitment. The three final answers
+are **BOTH**. To see what the pool conceals, each row below starts a
+fresh session without grants or readings and keeps both book selections.
+
+| Local objections | A | B | Comparison | Common grants closed | Pool |
+| --- | --- | --- | --- | --- | --- |
+| Both | BOTH | BOTH | BOTH | OPPOSED | BOTH |
+| Delete A’s | SUPPORTED | BOTH | SUPPORTED | OPEN | BOTH |
+| Delete B’s | BOTH | SUPPORTED | SUPPORTED | OPEN | BOTH |
+
+The readers share the event through different proofs. Only the denial
+can be a common initial grant, and it takes **two** commitments to make
+it common. One suffices for the pool. With either deletion, the common
+grants leave both signs underivable in this fragment.
+
+For arbitrary grant predicates Γ and Δ, the only inputs beyond a fixed
+signed question s and verdicts v and w are `Status Γ s v` and
+`Status Δ s w`. Each row gives implications in both directions.
+
+| Theorem | Sign present | Independent evidence |
+| --- | --- | --- |
+| `VerdictMeet.shared-sign` | `Positive (meet v w)` | `Derive Γ s × Derive Δ s` |
+| `VerdictMeet.shared-opposite` | `Positive (swap (meet v w))` | One derivation of `opposite s` in each context |
+
+The projections recover the two witnesses using the certificates.
+Conversely, two proofs of s make `supported` a lower bound, so the
+greatest lower bound contains that sign. Reversing s gives the second
+row. Neither implication requires identical proofs or a common premise.
+A derivation of the opposite can coexist with a proof of s, whereas a
+function `Derive Γ s → ⊥` rules out such a proof in Γ.
+
+In `VerdictMeet.Passion`, `shared-event` recovers both event proofs and
+`shared-objection` takes the two local denials back to the second sign.
+
+**What survives if we intersect the grants first?** In the first row,
+`VerdictMeet.Passion.CommonChallenge` pairs evidence for the same grant
+in `Challenged Gregory` and `Challenged Leo`. The books have different
+keys. By `VerdictMeet.Passion.only-objection`, any shared grant must
+therefore be the local denial of human suffering. Both readers supply it.
+
+`VerdictMeet.Passion.common-opposed` derives that denial from the pair
+of objections. It separately rules out the affirmation. Without a book
+or a local affirmation, there is no direct route to the event, no
+suffering of the child for `passion` and no crucifixion for `cross`.
+Projecting the pair into each reader’s context lets `VerdictMeet.common-bound`
+give `VerdictMeet.Passion.challenged-lower`, or `opposed ⊑ meet both both`.
+The converse would carry the affirmation into `opposed`, which
+`VerdictMeet.Passion.challenged-strict` rules out.
+
+The [Python check](../../tests/test_theorem_greatest_lower.py) expands
+each book into its mapped direct claims, adds that reader’s local
+commitments, then intersects the two sets before closure. The five
+Gregory claims and the one Leo claim are disjoint, so this calculation
+also leaves just the denial in the first row. The distinction matters
+on the alternative reading that grants suffering directly in Leo.
+The mapped claims would then share the event even though the Agda
+book grants would still have different keys. The three trials run with
+`python3.12 -B -m unittest tests.test_theorem_greatest_lower`.
+
+### Does capacity alone establish that the Word suffered?
+
+The catalog gloss of *παθητὸν σαρκί* concerns what the Word could
+undergo. What changes if the reader stops short of affirming the event?
+`VerdictMeet.Passion.Capacity` keeps four [Gregory101 grants](../../sources/12-gregory/case.json)
+as local hypotheses. The mind and the maxim come from the argument
+against a Christ without a human mind. The divine denial and the Marian
+title remain as mapped. Retaining the denial is a separate editorial
+choice. This trial changes only the human attribution and introduces
+no predicate for capacity.
+
+In a fresh `python3.12 -B dialogue.py` session with no grants or readings,
+A supplies the four hypotheses individually. Selecting the whole letter
+would restore the very premise at issue.
+
+```text
+use none
+A + mind(word)
+A + requires(intellect)
+A - suffered(word,divine)
+A + theotokos(mary)
+B uses Leo28
+A ? suffered(word,human)
+A ? suffered(word,divine)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+The first two questions give **OPEN** and **OPPOSED**. In
+`capacity-human`, neither sign follows in A’s fragment. The rule
+`passion` would need the child’s suffering and `cross` would need
+crucifixion. Neither premise is available. In `capacity-divine`,
+the minus move supplies a signed denial. The proof separately excludes
+a derivation of the affirmation.
+
+B still gets **SUPPORTED** by `inferred`. The pooled question also
+gets **SUPPORTED** because it can use Leo’s premise. Comparison gives
+a different answer. By `capacity-meet`, the meet of A’s `unsettled`
+and B’s `supported` is `unsettled`, matching the empty intersection
+of direct claims. Inserting `A + suffered(word,human)` before
+`B uses Leo28` restores the five mapped claims locally. Only A’s human
+answer changes among the four questions, and the shared conclusion
+returns. That single attribution accounts for strictness in this pair.
