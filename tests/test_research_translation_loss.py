@@ -101,6 +101,33 @@ class TranslationLossTests(unittest.TestCase):
                 if label == "Shipped" and kind == "Same phrase":
                     self.assertEqual((silence, best), (14, 7))
 
+    def test_one_denial_per_document_with_different_targets(self):
+        human = "suffered(word,human)"
+        answers = []
+        rows = []
+        for key, target, before, after in (
+            ("Leo28", "fusion", "supported", "supported"),
+            ("681", "fusion", "open", "open"),
+            ("Nestorius", human, "open", "opposed"),
+            ("Gregory101", human, "supported", "both"),
+        ):
+            moves = [f"use {key}", f"A - {target}", f"A ? {human}"]
+            session = dialogue.run(moves, quiet=True)
+            self.assertEqual(dialogue.status(dialogue.close([key]), human), before)
+            self.assertEqual(session.samples[-1][:4], ((key,), ("!" + target,), human, after))
+            grants = set(dialogue.DOCS[key].claims) | {"!" + target}
+            self.assertEqual(backwards(grants, [human])[human], SYMBOL[after])
+            answers.append(SYMBOL[after])
+            rows.append(f"| `{moves[0]}` | `{moves[1]}` | `{moves[2]}` | "
+                        f"{before.upper()} | {after.upper()} |")
+
+        pairs = Counter(combinations(answers, 2))
+        self.assertEqual(len(set(answers)), 4)
+        self.assertEqual(sum(pairs.values()), 6)
+        self.assertEqual(sorted(missed(pairs, code) for code in CODES),
+                         [2, 2, 2, 3, 3, 3, 3])
+        self.assertIn("\n".join(rows), self.paper)
+
     def test_leo_and_controls(self):
         transcript = """use Leo28
 A ? suffered(word,human)

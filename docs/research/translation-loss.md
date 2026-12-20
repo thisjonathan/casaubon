@@ -145,6 +145,34 @@ queries preserves the change. Removing the one commitment loses it.
 The move first displays OPPOSED for the
 proposed denial **before** recording it. The clash belongs to the trial.
 
+## Does one objection per document suffice?
+
+The comparison with Nestorius left Leo unchallenged. What if A makes
+exactly one hypothetical denial in each session, but varies its target?
+Each row below gives three moves in a fresh session. The baseline is
+the answer from the document alone. The final column records the
+explicit query after A's move.
+
+| Document | Local denial | Query | Baseline | After denial |
+| --- | --- | --- | --- | --- |
+| `use Leo28` | `A - fusion` | `A ? suffered(word,human)` | SUPPORTED | SUPPORTED |
+| `use 681` | `A - fusion` | `A ? suffered(word,human)` | OPEN | OPEN |
+| `use Nestorius` | `A - suffered(word,human)` | `A ? suffered(word,human)` | OPEN | OPPOSED |
+| `use Gregory101` | `A - suffered(word,human)` | `A ? suffered(word,human)` | SUPPORTED | BOTH |
+
+Denying fusion leaves Leo's inference by `cross` intact and supplies
+neither sign of human suffering in the [Exposition](../../sources/07-wills/case.json).
+[Nestorius's reply](../../sources/04-ephesus/case.json) denies suffering
+in divinity. A alone supplies the human denial there. In Gregory's case
+the same move clashes with the direct grant of the human event.
+
+All six pairs now differ on one question. A binary code that splits
+the four answers two against two loses one pair on each side. A split
+of one against three loses all three pairs within the larger group.
+Thus even the best code loses **two of six**. These four sessions
+compare rows drawn from two different trials. They leave the totals
+for comparisons within each common-denial trial unchanged.
+
 ## Reproduction and scope
 
 ```sh
