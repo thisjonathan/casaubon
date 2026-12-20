@@ -8,10 +8,45 @@ from contextlib import redirect_stdout
 from io import StringIO
 
 from casaubon import catalog, dialogue
-from casaubon.registry import ROOT
+from casaubon.registry import DOCS, ROOT
 
 
 class ReaderGuideTests(unittest.TestCase):
+    def assert_case_citation(self, guide, document, grant):
+        book = DOCS[document]
+        locator = book.claims[grant]
+        path = ROOT / "sources" / book.case / "case.json"
+        target = re.escape("../../" + path.relative_to(ROOT).as_posix())
+        # Arius's locator follows the link. The council's is in the link label.
+        citation = f"`{document}`, {locator}"
+        pattern = re.compile(r"\[([^\]]+)\]\(" + target + r"#L(\d+)-L(\d+)\)")
+        links = []
+        for paragraph in guide.split("\n\n"):
+            paragraph = " ".join(paragraph.split())
+            for match in pattern.finditer(paragraph):
+                label, start, end = match.groups()
+                if label == citation or citation in paragraph[match.end():]:
+                    links.append((int(start), int(end)))
+        self.assertEqual(len(links), 1, f"Expected one case link for {citation}")
+        start, end = links[0]
+        lines = path.read_text(encoding="utf-8").splitlines()
+        self.assertTrue(1 <= start <= end <= len(lines), (start, end))
+        cited = [line.strip().removesuffix(",") for line in lines[start - 1:end]]
+        self.assertIn(f'{json.dumps(locator, ensure_ascii=False)}: [', cited, citation)
+        self.assertIn(json.dumps(grant), cited, citation)
+
+    def test_rejects_nicene_denial_redirected_to_profession(self):
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        for original, replacement in (
+            ("[`325`, Closing anathemas §2]", "[`325`, Profession §1]"),
+            ("case.json#L14-L16", "case.json#L8-L13"),
+        ):
+            with self.subTest(redirect=replacement):
+                redirected = guide.replace(original, replacement, 1)
+                self.assertNotEqual(redirected, guide)
+                with self.assertRaisesRegex(AssertionError, "Closing anathemas §2"):
+                    self.assert_case_citation(redirected, "325", "!priorabsence(word)")
+
     def test_prior_absence_from_phrase_to_judgments(self):
         guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
         # Parse the documented arguments as data, without executing shell text.
@@ -47,3 +82,4 @@ class ReaderGuideTests(unittest.TestCase):
                 self.assertEqual(hit["question"]["direct"], verdict)
                 for value in (mapping["locator"], f"`{grant}`", f"`{verdict}`"):
                     self.assertIn(value, link[2])
+                self.assert_case_citation(guide, mapping["document"], grant)
