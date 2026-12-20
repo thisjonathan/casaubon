@@ -324,7 +324,7 @@ function compare(left, right) {
 const initial = index.has("nicaea-son") && index.has("nicaea-latin")
   ? ["nicaea-son","nicaea-latin"] : [...index.keys()].slice(0,2);
 let selected, focusAfterChange;
-function readAddress() {
+function readAddress(hashChange) {
   const ids = location.hash ? location.hash.slice(1).split(",") : initial;
   const valid = ids.length <= 2 && ids.every(id => index.has(id));
   byId("notice").textContent = valid ? "" : "Unknown passage address. Reset or choose a result.";
@@ -338,8 +338,8 @@ function readAddress() {
     button.textContent = "Add or edit " + side + " · " + (selected[i] || "empty");
     button.onclick = () => editNote(selected[i]);
   }
-  if (focusAfterChange || location.hash) {
-    byId(focusAfterChange || (valid ? "A" : "query")).focus();
+  if (hashChange || focusAfterChange || location.hash) {
+    byId(focusAfterChange || (location.hash && valid ? "A" : "query")).focus();
   }
   focusAfterChange = null;
 }
