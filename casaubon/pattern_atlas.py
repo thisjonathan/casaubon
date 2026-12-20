@@ -374,11 +374,18 @@ function navigate(control,change) {
     const bounds = control.getBoundingClientRect();
     if (bounds.top < 6 || bounds.bottom > innerHeight-6) control.scrollIntoView({block:"center"});
   }
+  // A new navigation gesture supersedes any pending reveal.
+  const cancelReveal = () => document.removeEventListener("scrollend",keepVisible);
+  control.addEventListener("keydown",cancelReveal);
+  control.addEventListener("blur",cancelReveal);
+  document.addEventListener("wheel",cancelReveal,{passive:true});
+  document.addEventListener("pointerdown",cancelReveal);
   control.onchange = () => {
     change();
     keepVisible();
   };
   // Closed native selects handle these keys differently across platforms.
+  // A preceding PageDown may finish scrolling after the first measurement.
   control.onkeydown = event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const i = control.selectedIndex, last = control.options.length-1;
@@ -388,6 +395,7 @@ function navigate(control,change) {
     control.selectedIndex = Math.max(0, Math.min(target,last));
     if (control.selectedIndex !== i) change();
     keepVisible();
+    if (control.selectedIndex !== i) document.addEventListener("scrollend",keepVisible,{once:true});
   };
 }
 for (const control of [alignment,relation,vertex]) navigate(control,update);
