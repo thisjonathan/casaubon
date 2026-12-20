@@ -125,8 +125,9 @@ In [Against Marcellus, 2.2.39–43](../../sources/_texts/first1k/tlg2018.tlg007.
 Eusebius quotes Marcellus (Nr. 108), **προῆλθεν ὁ λόγος δραστικῇ ἐνεργείᾳ**,
 “the Word went forth in effective action.” The Word goes forth so
 that all things may come to be through him. The quotation also looks
-ahead to a return after judgment and the restoration of all things.
-The Word is to be in God as he was before the world existed.
+ahead to a return after judgment, the restoration of all things and
+the end of all opposing activity. The Word is then to be in God as
+he was before the world existed.
 
 At 2.2.40 the next quotation (Nr. 54) begins **πρὸ γὰρ τοῦ τὸν κόσμον εἶναι ἦν ὁ λόγος ἐν τῷ πατρί.**
 “For before the world existed the Word was **in** the Father.”
@@ -149,8 +150,9 @@ us Eusebius’s objection. It cannot establish that Marcellus granted its
 antecedent.
 
 At 2.2.43 Eusebius sums up what he takes his opponent to have said.
-He attributes to Marcellus a denial of both the existence and the prior
-subsistence of the Son of God. In the Son’s place he finds
+Whose prior subsistence is at issue? **μήτε εἶναι μήτε προϋφεστάναι τὸν τοῦ θεοῦ υἱόν**,
+“that the Son of God neither exists nor subsisted beforehand.”
+In the Son’s place Eusebius finds
 **ψιλὸν δὲ λόγον ἔνδον**, “but a mere Word within,” now at rest,
 now active in God. A rival reading of the quotations asks when
 sonship belongs to the human being. That question leaves undecided
@@ -213,15 +215,19 @@ covers the original clash alone.
 
 ### Does the Word’s existence before the world produce either clash?
 
-The [vocabulary](../../casaubon/corpus.py#L12-L30) has no separate
-term `son`. Asking `Trial ? priorabsence(son)` gives `ILL-TYPED`.
-Substituting `word` would ask whether the Word was absent before
-generation. It would lose the very distinction at issue in 2.2.43.
+In the [dialogue language](../dialogues/README.md#what-the-results-mean)
+`word` already names the Son. The [vocabulary](../../casaubon/corpus.py#L12-L30)
+has no separate term `son`. Asking `Trial ? priorabsence(son)` gives
+`ILL-TYPED`. Substituting `word` would ask whether the Word was absent
+before generation. That substitution would assume the identification
+at issue in 2.2.43 and supply a reference point for “beforehand.”
 
 This hypothetical trial takes only the Word’s pre-world existence in
 Nr. 54 and approximates it by `beforeages(word)`. “Before the world”
-and “before the ages” have different reference points. The trial
-starts in a fresh session with no documents, grants or readings.
+and “before the ages” have different reference points. The predicate
+also leaves out the move from inward preparation to outward action.
+It cannot say when the Word subsists as Son. Each run starts in a
+fresh session with no documents, grants or readings.
 
 ```sh
 python3.12 -B dialogue.py <<'END'
@@ -236,18 +242,24 @@ Synod&Trial ? sameperson(word,father)
 END
 ```
 
-The commitment prints `OPEN` before adding the premise. Priority before
-the ages is now `SUPPORTED` for Trial. Neither sign of either disputed
-claim follows for Trial, so both questions remain `OPEN`
-in this fragment. Each pool adds its own document’s direct denial.
-Both answers are `OPPOSED`.
+What changes if Trial merely reports the proposed reading? Only the
+third move varies between runs. A commitment prints `OPEN` before
+adding the premise. A report prints `REPORTED` and adds no premise.
+The five columns of answers follow the five questions in order.
 
-Changing only the third move to `Trial + priorabsence(word)` gives
-`BOTH` with Nicaea and `OPPOSED` with Synod. With
-`Trial + sameperson(word,father)` the answers reverse. Each clash
-requires a further interpretive choice. These three runs are
-[Python controls](../../tests/test_context_11.py) outside the original
-Agda transcript.
+| Third move | Trial · priority | Trial · absence | Trial · identity | With 325 · absence | With 382 · identity |
+| --- | --- | --- | --- | --- | --- |
+| Affirm `Trial + beforeages(word)` | SUPPORTED | OPEN | OPEN | OPPOSED | OPPOSED |
+| Report `Trial ~ beforeages(word)` | OPEN | OPEN | OPEN | OPPOSED | OPPOSED |
+| Affirm `Trial + priorabsence(word)` | OPEN | SUPPORTED | OPEN | BOTH | OPPOSED |
+| Affirm `Trial + sameperson(word,father)` | OPEN | OPEN | SUPPORTED | OPPOSED | BOTH |
+
+Endorsing priority changes only Trial’s first answer. Neither sign of
+absence or identity follows from priority in this fragment. Each pool
+brings in a direct denial, from the anathemas of `325` for absence and
+the letter of `382` for identity. Each clash therefore requires its own
+affirmation. These four [Python controls](../../tests/test_context_11.py)
+fall outside the original Agda transcript.
 
 ## Can a reader supply the missing objection?
 
