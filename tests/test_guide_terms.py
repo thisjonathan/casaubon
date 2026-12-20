@@ -48,6 +48,10 @@ class TermsGuideTests(unittest.TestCase):
             parse_claim(typo)
         self.assertEqual(unknown.exception.code, "unknown_term")
         self.assertEqual(unknown.exception.suggestions().names, ("word",))
+        offered = re.findall(
+            rf"`{re.escape(typo)}`, the name is unknown\. A spelling suggestion "
+            r"offers `([^`]+)` for review\.", " ".join(text.split()))
+        self.assertEqual(tuple(offered), unknown.exception.suggestions().names)
         self.assertEqual([(docs, local, claim, verdict)
                           for docs, local, claim, verdict, _ in session.samples], [
             (("Leo28",), (), "suffered(word,human)", "supported"),
