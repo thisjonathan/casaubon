@@ -1,0 +1,156 @@
+"""Compare the two orders of intersection by forward and backward search."""
+from collections import Counter
+from functools import cache
+from itertools import combinations, product
+from pathlib import Path
+import unittest
+
+from casaubon import dialogue
+from casaubon.compare import proof_diff
+from casaubon.corpus import DOCS, RULES
+
+
+RESEARCH = Path(__file__).resolve().parents[1] / "docs/research"
+GRANTS = {key: frozenset(doc.claims) for key, doc in DOCS.items()}
+LEAVES = frozenset.union(*GRANTS.values())
+FATHER = "proceeds(spirit,father)"
+SON = "proceeds(spirit,word)"
+JOINT = "jointorigin(spirit,father,word)"
+COUNT = "count(principles,one)"
+EVENT = "suffered(word,human)"
+BIRTH = "born(word,mary,human)"
+TITLE = "theotokos(mary)"
+
+
+@cache
+def routes(sign):
+    """All (last step, direct leaf set) alternatives in the acyclic rules."""
+    ways = set()
+    if sign in LEAVES:
+        ways.add(("given", frozenset([sign])))
+    for name, rule in RULES.items():
+        if rule.conclusion == sign:
+            for parts in product(*(routes(p) for p in rule.premises)):
+                ways.add((name, frozenset.union(*(leaves for _, leaves in parts))))
+    return ways
+
+
+def local(grants):
+    return dialogue.close([], dict.fromkeys(grants, "trial"))
+
+
+def pairs(left, right):
+    return {frozenset(pair) for pair in product(left, right)}
+
+
+class CommonGroundTests(unittest.TestCase):
+    def setUp(self):
+        paper = RESEARCH / "common-ground.md"
+        self.assertTrue(paper.is_file(), paper)
+        self.paper = paper.read_text(encoding="utf-8")
+
+    def test_all_pairs(self):
+        self.assertEqual((len(DOCS), len(RULES), len(LEAVES)), (22, 61, 46))
+        # No other sign can enter a closure. Keep alternatives even at direct grants.
+        domain = LEAVES | {r.conclusion for r in RULES.values()}
+        proofs = {k: {p: {way for way in routes(p) if way[1] <= grants}
+                      for p in domain} for k, grants in GRANTS.items()}
+        single = {k: dialogue.close([k]) for k in DOCS}
+        for k in DOCS:
+            self.assertEqual(single[k].keys(), {p for p in domain if proofs[k][p]}, k)
+
+        births = pairs(["431", "451"], ["1994", "553"])
+        expected = {
+            FATHER: pairs(["381", "John1526", "Quicumque"], ["1439", "Augustine5"]),
+            SON: pairs(["Quicumque"], ["1439", "Augustine5"]),
+            BIRTH: births,
+            TITLE: births | pairs(["431", "451"], ["681", "Gregory101"]),
+            EVENT: (pairs(["431"], ["Cyril12", "Gregory101", "Leo28", "553"])
+                    | pairs(["Gregory101"], ["Leo28", "553"])),
+        }
+        gaps = {}
+        same_rule = set()
+        different_rules = set()
+        differences = set()
+        sizes, outcomes, counts = Counter(), Counter(), Counter()
+        for a, b in combinations(DOCS, 2):
+            pair = frozenset([a, b])
+            common = GRANTS[a] & GRANTS[b]
+            shared = single[a].keys() & single[b].keys()
+            kept = local(common).keys()
+            self.assertLessEqual(kept, shared)
+            self.assertEqual(kept, {p for p in domain if proofs[a][p] & proofs[b][p]}, pair)
+            outcomes[bool(shared), kept != shared] += 1
+            differences.update((pair, row["claim"]) for row in proof_diff(a, b)["rows"])
+            for p in shared:
+                direct = sum(p in GRANTS[k] for k in pair)
+                counts[direct, p in kept, p.startswith("!")] += 1
+                left, right = proofs[a][p], proofs[b][p]
+                if p in kept:
+                    continue
+                gaps.setdefault(p, set()).add(pair)
+                left_rules = {r for r, _ in left} - {"given"}
+                right_rules = {r for r, _ in right} - {"given"}
+                if left_rules & right_rules:
+                    same_rule.add((pair, p))
+                if any(x != y for x, y in product(left_rules, right_rules)):
+                    different_rules.add((pair, p))
+                sizes[min(len(x) + len(y) for (_, x), (_, y) in product(left, right))] += 1
+
+        self.assertEqual(outcomes, {(False, False): 152, (True, False): 61, (True, True): 18})
+        self.assertEqual(gaps, expected)
+        self.assertEqual(sizes, {2: 10, 3: 8, 4: 8})
+        self.assertEqual(same_rule, {(pair, TITLE) for pair in births})
+        self.assertEqual(different_rules,
+                         {(pair, EVENT) for pair in pairs(["431"], ["Leo28", "553", "Cyril12"])})
+        lost = {(pair, p) for p, group in gaps.items() for pair in group}
+        self.assertEqual(differences - lost,
+                         {(pair, EVENT) for pair in pairs(["Cyril12"], ["Leo28", "553"])})
+        self.assertEqual(lost - differences,
+                         {(pair, EVENT) for pair in pairs(["431"], ["Leo28", "553"])})
+        costs = {pair: sum(len(GRANTS[k]) for k in pair) for pair, _ in lost}
+        self.assertEqual(min(costs.values()), 3)
+        self.assertEqual({pair for pair, cost in costs.items() if cost == 3},
+                         pairs(["John1526"], ["1439", "Augustine5"]))
+        rows = []
+        for n in (2, 1, 0):
+            values = [counts[n, kept, denial] for kept in (True, False) for denial in (False, True)]
+            rows.append(f"| {n} | " + " | ".join(map(str, values)) + " |")
+        self.assertEqual(rows, ["| 2 | 123 | 24 | 0 | 0 |", "| 1 | 2 | 0 | 24 | 0 |",
+                                "| 0 | 8 | 61 | 2 | 0 |"])
+        self.assertEqual([line for line in self.paper.splitlines() if line.startswith("|")], [
+            "| Direct sides | Kept + | Kept ! | Lost + | Lost ! |",
+            "| ---: | ---: | ---: | ---: | ---: |", *rows])
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| [When does agreement survive intersecting grants first?](common-ground.md) "
+                      "| 18 of 231 pairs lose agreement on at least one sign. Four losses share "
+                      "a final rule. | [Exhaustive check](../../tests/test_inquiry_common_ground.py) |", index)
+
+    def test_minimum_and_count_only_control(self):
+        self.assertEqual(GRANTS["John1526"], {FATHER})
+        self.assertEqual(GRANTS["Augustine5"], {COUNT, JOINT})
+        self.assertEqual(dialogue.close(["John1526"]).keys() & dialogue.close(["Augustine5"]).keys(),
+                         {FATHER})
+        self.assertFalse(local(GRANTS["John1526"] & GRANTS["Augustine5"]))
+        self.assertEqual(dialogue.status(local([COUNT]), FATHER), "open")
+        blocks = [s.split("\n```", 1)[0].splitlines() for s in self.paper.split("```text\n")[1:]]
+        inputs = ["J + " + FATHER, "A + " + COUNT, "A + " + JOINT]
+        questions = [k + " ? " + FATHER for k in ("J", "A", "C")]
+        self.assertEqual(blocks, [["use none", *grants, *questions]
+                                  for grants in (inputs, inputs[::2])])
+        for size in range(4):
+            for subset in combinations(inputs, size):
+                samples = dialogue.run(["use none", *subset, *questions], quiet=True).samples
+                self.assertEqual([s[3] for s in samples[-3:]],
+                                 ["supported" if move in subset else "open" for move in inputs[::2]]
+                                 + ["open"])
+
+    def test_first_origins_can_mislead(self):
+        left = dialogue.close(["Cyril12"])[EVENT]
+        right = dialogue.close(["Leo28"])[EVENT]
+        self.assertFalse(left.premises)
+        self.assertEqual(right.origin.split()[0], "cross")
+        shared = GRANTS["Cyril12"] & GRANTS["Leo28"]
+        self.assertEqual(shared, {"crucified(word,human)"})
+        self.assertEqual(local(shared)[EVENT].origin.split()[0], "cross")
+        self.assertEqual(dialogue.status(local([]), EVENT), "open")
