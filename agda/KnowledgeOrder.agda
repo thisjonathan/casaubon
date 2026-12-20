@@ -574,3 +574,31 @@ module VerdictMeet where
 
     strict : meet supported supported ⊑ unsettled → ⊥
     strict (include f _) = f tt
+
+    -- Keep Gregory101 clauses 1, 2, 4 and 5 locally. A book grant
+    -- would also restore clause 3, the human event under examination.
+    data Capacity : Grant → Set where
+      mind : Capacity (local (affirm (p-mind t-word)))
+      maxim : Capacity (local (affirm (p-requires t-intellect)))
+      impassible : Capacity (local (deny (p-suffered t-word t-divine)))
+      title : Capacity (local (affirm (p-theotokos t-mary)))
+
+    capacity-human : Status Capacity question unsettled
+    capacity-human = absent , λ { (given ()) }
+      where
+      absent : Derive Capacity question → ⊥
+      absent (given ())
+      absent (from-Cyril12-1 ())
+      absent (from-Gregory101-3 ())
+      absent (rule-passion _ (given ()))
+      absent (rule-passion _ (from-431-7 ()))
+      absent (rule-cross (given ()))
+      absent (rule-cross (from-Cyril12-2 ()))
+      absent (rule-cross (from-Leo28-1 ()))
+      absent (rule-cross (from-553-14 ()))
+
+    capacity-divine : Status Capacity (affirm (p-suffered t-word t-divine)) opposed
+    capacity-divine = (λ { (given ()) }) , given impassible
+
+    capacity-meet : meet unsettled supported ≡ unsettled
+    capacity-meet = refl

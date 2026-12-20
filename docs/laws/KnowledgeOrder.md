@@ -290,3 +290,47 @@ The [regression tests](../../tests/test_theorem_join.py) separately
 check disjointness of the mapped claims, which does not follow from
 distinct book keys alone. They test comparison against all four
 candidate lower bounds for each of the 16 ordered verdict pairs.
+
+### Does capacity alone establish that the Word suffered?
+
+The catalog gloss of *παθητὸν σαρκί* concerns what the Word could
+undergo. What changes if the reader stops short of affirming the event?
+`VerdictMeet.Passion.Capacity` keeps four [Gregory101 grants](../../sources/12-gregory/case.json)
+as local hypotheses. The mind and the maxim come from the argument
+against a Christ without a human mind. The divine denial and the Marian
+title remain as mapped. Retaining the denial is a separate editorial
+choice. This trial changes only the human attribution and introduces
+no predicate for capacity.
+
+In a fresh `python3.12 -B dialogue.py` session with no grants or readings,
+A supplies the four hypotheses individually. Selecting the whole letter
+would restore the very premise at issue.
+
+```text
+use none
+A + mind(word)
+A + requires(intellect)
+A - suffered(word,divine)
+A + theotokos(mary)
+B uses Leo28
+A ? suffered(word,human)
+A ? suffered(word,divine)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+The first two questions give **OPEN** and **OPPOSED**. In
+`capacity-human`, neither sign follows in A’s fragment. The rule
+`passion` would need the child’s suffering and `cross` would need
+crucifixion. Neither premise is available. In `capacity-divine`,
+the minus move supplies a signed denial. The proof separately excludes
+a derivation of the affirmation.
+
+B still gets **SUPPORTED** by `inferred`. The pooled question also
+gets **SUPPORTED** because it can use Leo’s premise. Comparison gives
+a different answer. By `capacity-meet`, the meet of A’s `unsettled`
+and B’s `supported` is `unsettled`, matching the empty intersection
+of direct claims. Inserting `A + suffered(word,human)` before
+`B uses Leo28` restores the five mapped claims locally. Only A’s human
+answer changes among the four questions, and the shared conclusion
+returns. That single attribution accounts for strictness in this pair.
