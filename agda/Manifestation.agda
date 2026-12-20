@@ -134,3 +134,43 @@ module FiniteAdequacy where
   classification : (cs : List Bit) →
                    (Adequate cs → HasHi cs) × (HasHi cs → Adequate cs)
   classification cs = necessary cs , sufficient
+
+module Minimal where
+  open At demo tt
+
+  -- Each bit names a row of the response table. Choose one origin per row.
+  representative : Bit → O
+  representative b = b , lo
+
+  atHi : (b : Bit) → law (representative b) hi ≡ b
+  atHi lo = refl
+  atHi hi = refl
+
+  twoStates : Presentation
+  twoStates = record
+    { L = Bit
+    ; encode = λ o → law o hi
+    ; eval = λ b → law (representative b)
+    ; exact = λ o → FiniteAdequacy.fromHi {representative (law o hi)} {o}
+                                           (atHi (law o hi)) }
+
+  module From (P : Presentation) where
+    open Presentation P
+
+    project : L → Bit
+    project s = eval s hi
+
+    recover : (o : O) → project (encode o) ≡ Presentation.encode twoStates o
+    recover o = exact o hi
+
+    onto : (b : Bit) → project (encode (representative b)) ≡ b
+    onto b = trans (recover (representative b)) (atHi b)
+
+    unique : (f : L → Bit) →
+             ((o : O) → f (encode o) ≡ Presentation.encode twoStates o) →
+             (o : O) → f (encode o) ≡ project (encode o)
+    unique f h o = trans (h o) (sym (recover o))
+
+    noSingleton : ((s t : L) → s ≡ t) → ⊥
+    noSingleton collapse =
+      Example.visible (sound (collapse (encode (lo , lo)) (encode (hi , lo))))

@@ -296,9 +296,39 @@ leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`).
 This result depends on the displayed response table. It gives no such
 test for arbitrary `Lambda` systems or historical documents.
 
+### How many states must a record distinguish?
+
+[Minimal.twoStates](Manifestation.agda) stores the response at `hi` as
+a single bit. To answer a later question at context `c`, the decoder
+returns the response of `(b , lo)` at `c`, where `b` is the stored bit.
+This representative agrees with the original at `hi`, so `fromHi`
+proves the decoder exact at both contexts.
+
+Suppose another exact presentation encodes origins in a type `L`.
+What determines a map from its states to these two rows?
+
+* [Minimal.From.recover](Manifestation.agda) shows that evaluating a
+  reachable state `encode o` at `hi` gives exactly the bit stored by
+  `twoStates`.
+* [Minimal.From.onto](Manifestation.agda) gives a preimage for each bit
+  `b`, namely `encode (b , lo)`.
+* [Minimal.From.unique](Manifestation.agda) proves that every map
+  satisfying the recovery equation agrees pointwise with evaluation
+  at `hi` on those states reached by **any** origin.
+
+[Minimal.From.noSingleton](Manifestation.agda) rules out a single state.
+It would identify the encodings of `(lo , lo)` and `(hi , lo)`, forcing
+their different answers at `hi` to agree. Two states therefore suffice
+and are necessary. A larger presentation may retain the hidden second
+bit or contain unused states. The recovery equation leaves values on
+unused states free, and the two rows alone cannot recover the hidden bit.
+
 The [independent Python check](../tests/test_theorem_finite_adequacy.py)
 uses bit multiplication and compares all 16 ordered pairs on every list
 of length zero through three. The Agda proof allows any finite length.
+The test also enumerates every encoder and decoder for one and two
+labeled states. None of the four one-state candidates is exact. The two
+exact pairs among 256 two-state candidates exchange the state labels.
 From the repository root the two checks run with
 
 ```sh

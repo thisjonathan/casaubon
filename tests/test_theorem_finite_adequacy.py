@@ -33,6 +33,27 @@ class FiniteAdequacyTests(unittest.TestCase):
         self.assertNotEqual(responses(x, (1,)), responses(y, (1,)))
         self.assertEqual(responses(y, BITS), responses((1, 1), BITS))
 
+    def test_minimal_presentations(self):
+        laws = tuple(responses(o, BITS) for o in ORIGINS)
+        rows = tuple(product(BITS, repeat=len(BITS)))
+        for size, total in ((1, 4), (2, 256)):
+            with self.subTest(states=size):
+                exact = []
+                checked = 0
+                for encode in product(range(size), repeat=len(ORIGINS)):
+                    for decode in product(rows, repeat=size):
+                        checked += 1
+                        if tuple(decode[s] for s in encode) == laws:
+                            exact.append((encode, decode))
+                self.assertEqual(checked, total)
+                if size == 1:
+                    self.assertEqual(exact, [])
+                else:
+                    canonical = ((0, 0, 1, 1), ((0, 0), (0, 1)))
+                    encode, decode = canonical
+                    swapped = (tuple(1 - s for s in encode), decode[::-1])
+                    self.assertCountEqual(exact, [canonical, swapped])
+
     def test_guide_links_checked_results(self):
         agda = Path(__file__).resolve().parents[1] / "agda"
         for name in ("All.agda", "Manifestation.agda", "README.md"):
@@ -47,3 +68,12 @@ class FiniteAdequacyTests(unittest.TestCase):
         for name in ("classification", "singleton", "loFails", "emptyFails"):
             self.assertIn(f"\n  {name} :", body)
             self.assertIn(f"[FiniteAdequacy.{name}](Manifestation.agda)", guide)
+
+        namespace = "module Minimal where"
+        self.assertIn(namespace, source.splitlines())
+        body = source.partition(namespace)[2]
+        self.assertIn("\n  twoStates : Presentation", body)
+        self.assertIn("[Minimal.twoStates](Manifestation.agda)", guide)
+        for name in ("recover", "onto", "unique", "noSingleton"):
+            self.assertIn(f"\n    {name} :", body)
+            self.assertIn(f"[Minimal.From.{name}](Manifestation.agda)", guide)
