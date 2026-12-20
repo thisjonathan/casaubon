@@ -53,12 +53,26 @@ varying the respect. It cannot by itself establish that an event occurred.
 *Δέκατον αὐτοῖς* (“tenth for them”) introduces the opponents’ objection.
 Gregory’s reply turns on a change of verb in
 *γινώσκει μέν, ὡς θεός, ἀγνοεῖν δέ φησιν, ὡς ἄνθρωπος*
-(“he knows as God, but says he does not know as man”). Reading the
-reported saying as Gregory’s unqualified denial that the Son knows
-would erase that change. Even if speaking of ignorance in human terms
-presupposes a human mind, what would follow about its healing?
+(“he knows as God, but says he does not know as man”). He adds a condition,
+*ἄν τις τὸ φαινόμενον χωρίσῃ τοῦ νοουμένου* (“if one distinguishes
+what appears from what is understood”). At the close of §15 he assigns
+the ignorance *τῷ ἀνθρωπίνῳ, μὴ τῷ θείῳ* (“to the human, not the divine”).
 
-**§21** Gregory gives a stronger reason to grant `mind(word)`. Explaining
+What does the condition distinguish? [Mason’s editorial footnote on line 11](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1820-L1834)
+favours the Lord’s human nature as what is seen and his divine nature
+as what is unseen. Mason reports that Elias reads it this way too.
+Gregory’s closing words favour this reading. To infer a human mind
+one must also take the ignorance as a limitation of a human intellect
+the Son assumed. The verb “says” leaves room to ask whether the saying
+describes such a limitation.
+
+The note’s alternative distinguishes the appearance of the saying from
+its meaning. A casual reader might hear an assertion of absolute ignorance.
+Closer attention to “as man” limits the claim without specifying which
+faculties the Son assumed. Neither reading alone warrants `mind(word)`.
+What evidence for the trial premise survives either reading?
+
+**§21** Gregory gives an independent reason to grant `mind(word)`. Explaining
 the name “man”, he includes *σῶμα, ψυχή, νοῦς* (“body, soul, mind”) in
 what the Son became, sin excepted. He joins to himself
 *τὸ κατακριθὲν ὅλον* (“the whole that was condemned”) to release it
@@ -75,7 +89,9 @@ attributes *De Filio (Orat. 30)* to Gregorius Nazianzenus (Gregory of
 Nazianzus). The dates 1899 and 2014 belong to Arthur James Mason’s print
 edition and the digital publication respectively. Neither dates the speech.
 The short extracts above follow its numbered chapters, with line breaks
-collapsed and apparatus omitted. The English glosses are tentative local
+collapsed and apparatus omitted. The discussion of §15 separately paraphrases
+the editorial note omitted by the offline reader. Neither Elias’s own text
+nor the printed pages were consulted. The English glosses are tentative local
 renderings. Open Greek and Latin, [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

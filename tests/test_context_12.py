@@ -56,6 +56,40 @@ class GregoryContextTests(unittest.TestCase):
                 self.assertIn(phrase, prose)
                 self.assertIn(phrase, paragraph)
 
+    def test_section_15_reply_and_editorial_readings(self):
+        xml = ET.parse(ROOT / "sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml")
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        p = xml.find("text/body/div[@type='edition']/div[@subtype='chapter'][@n='15']/p", ns)
+        self.assertIsNotNone(p)
+        prose = " ".join(((p.text or "") + "".join(c.tail or "" for c in p)).split())
+        notes = [" ".join("".join(n.itertext()).split())
+                 for n in p.findall("note[@type='footnote']", ns)
+                 if (n.text or "").startswith("11. τὸ φαῖν’.")]
+        self.assertEqual(len(notes), 1)
+        first, pivot, alternative = notes[0].partition("But it might be possible")
+        self.assertTrue(pivot)
+        self.assertIn("the Lord's human nature, and by τὸ νοούμ. the divine. So Elias takes it.", first)
+        self.assertIn("‘ the look ’ of the saying, and τὸ νοούμ. = ‘ the meaning?", alternative)
+        self.assertIn("absolute ignorance was predicated", alternative)
+
+        section = self.study.partition("**§15**")[2].partition("**§21**")[0]
+        reply, attribution, readings = " ".join(section.split()).partition("Mason’s editorial footnote")
+        self.assertTrue(attribution)
+        preferred, pivot, rival = readings.partition("The note’s alternative")
+        self.assertTrue(pivot)
+        self.assertIn("Gregory’s reply", reply)
+        for phrase in ("ἄν τις τὸ φαινόμενον χωρίσῃ τοῦ νοουμένου", "τῷ ἀνθρωπίνῳ, μὴ τῷ θείῳ"):
+            self.assertIn(phrase, prose)
+            self.assertIn(phrase, reply)
+        self.assertIn("tlg2022.tlg010.1st1K-grc1.xml#L1820-L1834", preferred)
+        self.assertIn("human nature as what is seen", preferred)
+        self.assertIn("divine nature as what is unseen", preferred)
+        self.assertIn("Mason reports that Elias", preferred)
+        self.assertIn("appearance of the saying", rival)
+        self.assertIn("meaning", rival)
+        self.assertIn("absolute ignorance", rival)
+        self.assertIn("Neither reading alone warrants `mind(word)`", rival)
+
     def test_objection_with_and_without_maxim(self):
         block = re.search(r"^```dialogue\n(Trial .*?)^```$", self.study, re.M | re.S)
         self.assertIsNotNone(block)
