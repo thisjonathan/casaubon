@@ -122,3 +122,39 @@ module Inversion where
   noConstructiveMaxim :
     Constructive.Maxim (Derive Reader mind) (Derive Reader healing) → ⊥
   noConstructiveMaxim m = m noAffirmation (given hope)
+
+module StableAssumption where
+  open import Base using (⊥-elim)
+  open Reports
+
+  Stable : Set → Set
+  Stable A = ((A → ⊥) → ⊥) → A
+
+  Recovery : Set → Set₁
+  Recovery A = (H : Set) → Constructive.Maxim A H → H → A
+
+  stableImpliesRecovery : ∀ {A} → Stable A → Recovery A
+  stableImpliesRecovery {A} stable H rule h =
+    stable (Constructive.cannotOmit A H rule h)
+
+  recoveryImpliesStable : ∀ {A} → Recovery A → Stable A
+  recoveryImpliesStable recover nn = recover ⊤ (λ n _ → nn n) tt
+
+  -- Triple negation reduces to single negation without deciding P.
+  stableNegation : ∀ {P : Set} → Stable (P → ⊥)
+  stableNegation nnn p = nnn (λ n → n p)
+
+  recoverNegation : ∀ {P : Set} → Recovery (P → ⊥)
+  recoverNegation = stableImpliesRecovery stableNegation
+
+  -- Even a stable target cannot turn a signed premise into a function.
+  readerStable : Stable (Derive Reader mind)
+  readerStable nn = ⊥-elim (nn noAffirmation)
+
+  SignedRecovery : Set₁
+  SignedRecovery = (Γ : Grant → Set) → Stable (Derive Γ mind) →
+                   Derive Γ maxim → Derive Γ healing → Derive Γ mind
+
+  noSignedRecovery : SignedRecovery → ⊥
+  noSignedRecovery recover =
+    noAffirmation (recover Reader readerStable (given premise) (given hope))
