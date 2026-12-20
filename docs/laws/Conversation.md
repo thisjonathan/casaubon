@@ -79,6 +79,91 @@ by hand. The reply under `Nestorius` grants `christotokos(mary)` and lacks
 the birth premise. In isolation it leaves the title question OPEN in this
 fragment. Only the repository mapping was consulted.
 
+## Which questions recover the pooled proof?
+
+Both speakers leave the title open. Can a reader still tell whether
+the argument from Cyril’s letter goes through? In Γ₃, asking B who the
+child is makes the difference. Without that identification, the pool
+has evidence of a human birth and of the Word’s divinity, but nothing
+connects the child to the Word.
+
+Suppose the **only** grants at either voice are local affirmations
+drawn from these three rows. Each may occur at neither voice, at one
+or at both. The answers shown here are for Γ₃.
+
+| Signed question | A | B |
+| --- | --- | --- |
+| `born(child,mary,human)` | SUPPORTED | OPEN |
+| `sameperson(child,word)` | OPEN | SUPPORTED |
+| `god(word)` | OPEN | SUPPORTED |
+
+[TitleObservations.reconstruct](../../agda/Pooling.agda) proves that
+under this restriction (`Only Γ`), the pool supports `theotokos(mary)`
+if and only if **each row has a proof in at least one column**.
+The supplier may change between rows. Requiring a complete column
+would miss Γ₃. Intersecting the two sets of conclusions would lose
+all three premises here. The earlier `noVerdictCombiner` concerns
+observers who see only the two personal verdicts on the title itself.
+
+How can a reader recover the suppliers? In the forward direction,
+`combine` brings the proofs into the pool and applies `birth` and
+`title`. In reverse, `recover` inspects the final rule of a title
+proof. With books and other local grants excluded, the rule requires
+the Word’s human birth and divinity. That birth in turn requires the
+identity and the child’s human birth. Each leaf must be a local grant
+with a supplying voice. The witness `example` recovers these three
+suppliers from `pooled`.
+
+[TitleObservations.predict](../../agda/Pooling.agda) takes decisions
+on the six individual affirmations. A certified verdict supplies such
+a decision via `fromStatus`. If both voices provably lack a derivation
+in one row, the pooled proof is impossible. The restriction also rules
+out a signed denial of the title, so the answer is OPEN in this fragment.
+The theorem assumes no general way to decide arbitrary grant predicates.
+
+This shorter hypothetical trial starts in a fresh session without
+books, commitments or readings. The individual questions declare both
+voices even when a commitment is omitted.
+
+```text
+use none
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+A ? born(child,mary,human)
+B ? born(child,mary,human)
+A ? sameperson(child,word)
+B ? sameperson(child,word)
+A ? god(word)
+B ? god(word)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+The last three answers are OPEN, OPEN and SUPPORTED. Deleting any
+one commitment changes the pool to OPEN. Both personal title answers
+and the other two rows stay fixed. In `NoBirth`, `NoIdentity` and
+`NoDeity`, the proofs `stillOpen`, `unchanged` and `lost` certify these
+comparisons with Γ₃. Each row therefore matters in this scheme, even
+with both personal title verdicts available. This gives no lower bound
+for arbitrary encodings of the argument.
+
+What if an editor grants the Word’s human birth directly? In a fresh
+trial with only `A + born(word,mary,human)` and `B + god(word)`, both
+personal titles remain OPEN and the pool still supports the title,
+even though the first two rows are empty. Granting the title itself
+would bypass all three rows. A denial as in Γ₅ would allow BOTH.
+Each change falls outside `Only`.
+
+The [Python check](../../tests/test_theorem_title_observations.py)
+replays the trial and its deletions. Across all 64 distributions of
+the six commitments it finds 27 SUPPORTED pools and 37 OPEN. It also
+isolates each individual answer by putting the other two premises at
+the other voice and checks both direct-grant counterexamples.
+Run `python3.12 -B -m unittest tests.test_theorem_title_observations`
+from the repository root.
+
 ## Two routes to the title
 
 Start a fresh `python3.12 -B dialogue.py` session with no commitments or

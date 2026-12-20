@@ -42,3 +42,167 @@ noVerdictCombiner f predicts = distinct (trans first (sym second))
              (predicts Γ₃ unsettled unsettled (separate A) (separate B))
   distinct : unsettled ≡ supported → ⊥
   distinct ()
+
+-- Which individual answers recover the pooled argument for the title?
+module TitleObservations where
+  open import Base using (_≢_; ⊥-elim; fst; snd)
+
+  data Allowed : Scope where
+    childBorn : Allowed (local birth)
+    sameChild : Allowed (local identity)
+    divine    : Allowed (local deity)
+
+  Only : World → Set
+  Only Γ = ∀ {s g} → Γ s g → Allowed g
+
+  data Seen (Γ : World) (p : Signed) : Set where
+    at : (s : Voice) → Derive (Γ s) p → Seen Γ p
+
+  Observations : World → Set
+  Observations Γ = Seen Γ birth × Seen Γ identity × Seen Γ deity
+
+  -- The suppliers need not coincide. This direction needs no restriction.
+  combine : ∀ {Γ} → Observations Γ → Derive (Pool Γ) title
+  combine {Γ} (b , i , d) = rule-title (rule-birth (lift i) (lift b)) (lift d)
+    where
+    lift : ∀ {p} → Seen Γ p → Derive (Pool Γ) p
+    lift (at s h) = transport (via s) h
+
+  -- These inversions apply both to a single voice and to the pool.
+  module Invert {C : Scope} (only : ∀ {g} → C g → Allowed g) where
+    excluded : ∀ {g} {X : Set} → (Allowed g → ⊥) → C g → X
+    excluded reject h = ⊥-elim (reject (only h))
+
+    bookImpossible : ∀ {d} {X : Set} → C (book d) → X
+    bookImpossible = excluded (λ ())
+
+    leaf : ∀ {p} → Allowed (local p) → Derive C p → C (local p)
+    leaf _ (given g) = g
+    leaf childBorn (from-431-3 g) = bookImpossible g
+    leaf childBorn (from-451-5 g) = bookImpossible g
+    leaf sameChild (from-431-1 g) = bookImpossible g
+    leaf sameChild (from-451-4 g) = bookImpossible g
+    leaf sameChild (from-553-4 g) = bookImpossible g
+    leaf divine (from-325-4 g) = bookImpossible g
+    leaf divine (from-381-5 g) = bookImpossible g
+    leaf divine (from-431-2 g) = bookImpossible g
+    leaf divine (from-Nestorius-1 g) = bookImpossible g
+    leaf divine (from-1994-2 g) = bookImpossible g
+    leaf divine (from-451-2 g) = bookImpossible g
+    leaf divine (from-553-15 g) = bookImpossible g
+    leaf divine (from-681-5 g) = bookImpossible g
+
+    bornWord : Derive C (affirm (p-born t-word t-mary t-human)) →
+               Derive C birth × Derive C identity
+    bornWord (given g) = excluded (λ ()) g
+    bornWord (from-553-3 g) = bookImpossible g
+    bornWord (from-1994-4 g) = bookImpossible g
+    bornWord (rule-birth i b) = b , i
+
+    premises : Derive C title → Derive C birth × Derive C identity × Derive C deity
+    premises (given g) = excluded (λ ()) g
+    premises (from-1994-5 g) = bookImpossible g
+    premises (from-553-9 g) = bookImpossible g
+    premises (from-681-6 g) = bookImpossible g
+    premises (from-Gregory101-5 g) = bookImpossible g
+    premises (rule-title w d) with bornWord w
+    ... | b , i = b , i , d
+
+    noDenialHere : Derive C (opposite title) → ⊥
+    noDenialHere (given g) = excluded (λ ()) g
+
+  poolOnly : ∀ {Γ} → Only Γ → ∀ {g} → Pool Γ g → Allowed g
+  poolOnly only (via s g) = only g
+
+  recover : ∀ {Γ} → Only Γ → Derive (Pool Γ) title → Observations Γ
+  recover {Γ} only proof with Invert.premises (poolOnly only) proof
+  ... | b , i , d = observe childBorn b , observe sameChild i , observe divine d
+    where
+    observe : ∀ {p} → Allowed (local p) → Derive (Pool Γ) p → Seen Γ p
+    observe q h with Invert.leaf (poolOnly only) q h
+    ... | via s g = at s (given g)
+
+  reconstruct : ∀ {Γ} → Only Γ →
+                (Observations Γ → Status (Pool Γ) title supported) ×
+                (Status (Pool Γ) title supported → Observations Γ)
+  reconstruct only =
+    (λ obs → combine obs , Invert.noDenialHere (poolOnly only)) ,
+    (λ status → recover only (fst status))
+
+  -- The observer supplies decisions. World itself has no decidability field.
+  data Decision (P : Set) : Set where
+    yes : P → Decision P
+    no  : (P → ⊥) → Decision P
+
+  fromStatus : ∀ {C p} (v : Verdict) → Status C p v → Decision (Derive C p)
+  fromStatus supported (h , _) = yes h
+  fromStatus both (h , _) = yes h
+  fromStatus opposed (h , _) = no h
+  fromStatus unsettled (h , _) = no h
+
+  eitherVoice : ∀ {Γ p} → ((s : Voice) → Decision (Derive (Γ s) p)) →
+                Decision (Seen Γ p)
+  eitherVoice ask with ask A | ask B
+  ... | yes h | _ = yes (at A h)
+  ... | no _ | yes h = yes (at B h)
+  ... | no a | no b = no λ { (at A h) → a h ; (at B h) → b h }
+
+  data Result (Γ : World) : Set where
+    found : Status (Pool Γ) title supported → Result Γ
+    absent : Status (Pool Γ) title unsettled → Result Γ
+
+  incomplete : ∀ {Γ} → Only Γ → (Observations Γ → ⊥) →
+               Status (Pool Γ) title unsettled
+  incomplete only gap = (λ h → gap (recover only h)) ,
+                        Invert.noDenialHere (poolOnly only)
+
+  predict : ∀ {Γ} → Only Γ →
+            (∀ {p} → Allowed (local p) → (s : Voice) → Decision (Derive (Γ s) p)) →
+            Result Γ
+  predict {Γ} only ask with eitherVoice {Γ} (ask childBorn)
+                         | eitherVoice {Γ} (ask sameChild)
+                         | eitherVoice {Γ} (ask divine)
+  ... | yes b | yes i | yes d = found (fst (reconstruct only) (b , i , d))
+  ... | no b | _ | _ = absent (incomplete only λ obs → b (fst obs))
+  ... | yes _ | no i | _ = absent (incomplete only λ obs → i (fst (snd obs)))
+  ... | yes _ | yes _ | no d = absent (incomplete only λ obs → d (snd (snd obs)))
+
+  distributed : Only Γ₃
+  distributed (new _) = sameChild
+  distributed (old (new _)) = divine
+  distributed (old (old (new _))) = childBorn
+  distributed (old (old (old ())))
+
+  example : Observations Γ₃
+  example = recover distributed pooled
+
+  -- Delete one row from Γ₃. The other two rows and personal title
+  -- verdicts cannot distinguish the resulting world from Γ₃.
+  without : Signed → World
+  without p s g = Γ₃ s g × (g ≢ local p)
+
+  module Omit (p : Signed) (a : Allowed (local p))
+              (required : ∀ {Γ} → Observations Γ → Seen Γ p) where
+    restricted : Only (without p)
+    restricted (g , _) = distributed g
+
+    stillOpen : (s : Voice) → Status (without p s) title unsettled
+    stillOpen s = (λ h → neither s (transport {without p s} {Γ₃ s} fst h)) ,
+                  Invert.noDenialHere {without p s} restricted
+
+    unchanged : ∀ {q} → Allowed (local q) → local q ≢ local p → (s : Voice) →
+                (Derive (Γ₃ s) q → Derive (without p s) q) ×
+                (Derive (without p s) q → Derive (Γ₃ s) q)
+    unchanged k diff s =
+      (λ h → given (Invert.leaf {Γ₃ s} distributed k h , diff)) ,
+      transport {without p s} {Γ₃ s} fst
+
+    missing : Seen (without p) p → ⊥
+    missing (at s h) = snd (Invert.leaf {without p s} restricted a h) refl
+
+    lost : Status (Pool (without p)) title unsettled
+    lost = incomplete restricted λ obs → missing (required obs)
+
+  module NoBirth = Omit birth childBorn fst
+  module NoIdentity = Omit identity sameChild (λ x → fst (snd x))
+  module NoDeity = Omit deity divine (λ x → snd (snd x))
