@@ -2,6 +2,7 @@
 
 import contextlib
 import os
+import re
 import selectors
 import shutil
 import signal
@@ -169,11 +170,26 @@ def redact(data, *, preview=False):
     return data
 
 
+def _failure_reason(diagnostics):
+    # Include structured codes such as insufficient_quota and rate_limit_exceeded.
+    info = "\n".join(diagnostics).lower().replace("_", " ").replace("-", " ")
+    for label, pattern in (
+        ("quota", r"\b(?:quota|usage limit)\b"),
+        ("auth", r"\b(?:auth|authentication|unauthenticated)\b"),
+        ("login", r"\b(?:login|not logged in)\b"),
+        ("rate limit", r"\b(?:rate limit|too many requests)\b"),
+        ("unauthorized", r"\bunauthorized\b"),
+    ):
+        if re.search(pattern, info):
+            return "provider " + label
+    return "transient"
+
+
 def outcome(folder, receipt):
     if receipt["reason"]:
         return
     stdout = (folder / "stdout").read_bytes()
-    stderr = (folder / "stderr").read_bytes()
+    diagnostics = []
     failed = bool(receipt["exit"])
     completed = False
     try:
@@ -181,9 +197,26 @@ def outcome(folder, receipt):
             event = parse(line)
             if not isinstance(event, dict):
                 raise TypeError("bad event")
-            if event.get("type") in ("error", "turn.failed", "thread.failed", "response.failed"):
-                failed = True
-            if event.get("type") == "turn.completed":
+            kind = event.get("type")
+            if kind in ("error", "turn.failed", "thread.failed", "response.failed"):
+                # Never search command output or model prose for provider errors.
+                error = event.get("error")
+                fields = [event.get("message"), event.get("code")]
+                if isinstance(error, dict):
+                    fields.extend(error.get(k) for k in ("message", "code", "type"))
+                else:
+                    fields.append(error)
+                diagnostics.extend(value for value in fields if isinstance(value, str))
+                # Codex reports a retry as an error. Only a subsequent completion
+                # can resolve it, and terminal failures remain sticky.
+                message = event.get("message")
+                if kind == "error" and isinstance(message, str) and re.match(
+                    r"Reconnecting\.\.\. \d+/\d+\b", message
+                ):
+                    completed = False
+                else:
+                    failed = True
+            elif kind == "turn.completed":
                 completed = True
                 receipt["usage"] = event.get("usage")
             if isinstance(event.get("model"), str):
@@ -191,11 +224,7 @@ def outcome(folder, receipt):
     except (ValueError, TypeError):
         failed = True
     if failed or not completed:
-        info = (stderr + stdout).lower()
-        receipt["reason"] = "transient"
-        for label in ("quota", "auth", "login", "rate limit", "unauthorized"):
-            if label.encode() in info:
-                receipt["reason"] = "provider " + label
-                break
+        diagnostics.append((folder / "stderr").read_text(encoding="utf-8", errors="replace"))
+        receipt["reason"] = _failure_reason(diagnostics)
     elif not (folder / "final").is_file():
         receipt["reason"] = "missing final"

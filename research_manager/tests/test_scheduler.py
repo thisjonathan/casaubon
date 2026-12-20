@@ -231,6 +231,19 @@ runner.imported=lambda *args: os.kill(os.getpid(),signal.SIGKILL)"""
         self.assertFalse(self.db("SELECT * FROM attempts"))
         self.assertEqual(self.db("SELECT stop_reason FROM campaigns")[0]["stop_reason"], "disk limit")
 
+    def test_critic_reconnect_keeps_completed_review_and_budget(self):
+        self.add()
+        events = "\n".join([
+            '{"type":"error","message":"Reconnecting... 2/5 (idle timeout)"}',
+            '{"type":"item.completed","item":{"type":"agent_message","text":"The author cites a quotation."}}',
+            '{"type":"turn.completed"}',
+        ])
+        steps = {"work": {"kind": "negative"}, "critic": {"events": events}}
+        self.cli("run", "demo", *self.script(steps))
+        self.assertEqual(self.show()["state"], "accepted")
+        self.assertEqual(self.db("SELECT calls_reserved FROM campaigns")[0]["calls_reserved"], 2)
+        self.assertFalse(self.db("SELECT 1 FROM events WHERE kind='paused'"))
+
     def test_transport(self):
         for n, step in enumerate(
             [

@@ -455,7 +455,11 @@ use explicit implement seeds and paths in a patch campaign. To choose which find
 need durable tests afterwards, use [promotion](#promote-findings-to-patches).
 
 A bad schema gets at most one automatic repair within the retry limit. Transient failures
-back off. Authentication, quota and repeated transport failures pause dispatch. Inspect
+back off. A Codex reconnect notice followed by a successful turn keeps the result
+on the normal validation path. Only error diagnostics and stderr inform the
+provider failure classification. Text in a study or a worker’s command output
+cannot trigger a quota pause. Authentication, quota and repeated transport failures
+pause dispatch. Inspect
 `./rmgr show T001 --json` and `./rmgr log T001`. After resolving the cause, use
 `./rmgr retry T001 --reason 'cause resolved'` if retries remain, resume and run.
 `./rmgr cancel T001` stops an active group or withdraws a premise. Accepted evidence
