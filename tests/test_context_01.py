@@ -50,6 +50,21 @@ class NicaeaContextTests(unittest.TestCase):
         for phrase in (frame, report, comparison, alternative):
             self.assertIn(phrase, section)
 
+        # One match spans printed lines 516–517. Count the entire chapter,
+        # including text beyond the study's citation and after the page break.
+        text = " ".join("".join(chapter.itertext()).split())
+        short = "οὐκ ἦν"
+        catalog = json.loads((ROOT / "sources/catalog.json").read_text(encoding="utf-8"))
+        clauses = [row["excerpt"] for row in catalog if row["id"] == "nicaea-before"]
+        self.assertEqual(len(clauses), 1)
+        self.assertEqual(text.count(short), 7)
+        self.assertEqual(text.count(clauses[0]), 0)
+        self.assertIn(
+            f"Within §11 a search for {short} finds seven occurrences. "
+            "The whole Nicene clause finds none.",
+            " ".join(section.split()),
+        )
+
     def test_report_does_not_add_a_second_sign_to_the_anathema(self):
         claim = "priorabsence(word)"
         for act, expected in (("~", "opposed"), ("+", "both")):
