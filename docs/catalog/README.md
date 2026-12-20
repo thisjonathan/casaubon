@@ -28,8 +28,7 @@ isolates the first alternative in Arius and takes the second passage as
 a quotation under condemnation. The short quotation omits that framing.
 The typed question returns `SUPPORTED` for `Arius` and `OPPOSED` for `325`.
 Each answer uses a direct grant. The second grant is a signed denial,
-`!priorabsence(word)`. Search adds no grants, draws no inferences and
-creates no Agda certificate.
+`!priorabsence(word)`. Displaying the mapping alone draws no inferences.
 
 Use `--with-mapping` only with `--phrase`. In JSON it adds a `mapping` object
 to each hit. The passage `locator` and edition `url` identify the excerpt.
@@ -38,6 +37,46 @@ The local `reading` explains the interpretation. For the given `document`,
 example finds `john-word-la` (John 1:1, final clause), with `"document": null`
 and `"grants": {}`. The Python equivalent is
 `catalog.phrase_windows(catalog.load(), "Deus erat", with_mapping=True)`.
+
+## Ask a signed question about each hit
+
+```sh
+python3.12 -B -m casaubon catalog --phrase 'ουκ ην' --question 'created(word)'
+python3.12 -B -m casaubon catalog --phrase crucifixus --with-mapping --question 'suffered(word,human)'
+python3.12 -B -m casaubon catalog --phrase 'Deus erat' --question '!created(word)' --json
+```
+
+| Hit | Direct excerpt grants | Linked document closure | Why the answers differ |
+| --- | --- | --- | --- |
+| `arius-before` | OPEN | Arius OPEN | Neither scope supplies either sign of creation. |
+| `nicaea-before` | OPEN | 325 OPPOSED | [Profession §1](../../sources/01-nicaea/case.json) grants `!created(word)` elsewhere in the same document. |
+| `leo-cross` | OPEN | Leo28 SUPPORTED | [Letter 28, V](../../sources/04-ephesus/case.json) grants `crucified(word,human)`. The [cross rule](../../casaubon/corpus.py) infers suffering from it. |
+| `john-word-la` | OPEN | Unavailable | The excerpt has no grants and no document key. |
+
+Use `--question` only with `--phrase`. Supply a canonical signed formula as
+for `--grant`. The question annotates hits without filtering them. Direct
+checks both signs against the **entire excerpt’s grants** without applying
+rules, even at zero context. Document checks the full forward closure of
+that key alone, including registry grants outside the search results.
+Documents are never pooled. OPEN is relative to the selected fragment.
+It means neither sign was found in that scope. A signed denial supplies
+evidence for the negative literal. These computations produce no certificates.
+
+```python
+from casaubon import catalog
+
+result = catalog.phrase_windows(catalog.load(), "ουκ ην", question="created(word)")
+for hit in result["hits"]:
+    q = hit["question"]
+    print(hit["id"], q["direct"], q["key"], q["document"])
+```
+
+Python and JSON add the same `question` object per hit. It echoes `claim`
+and reports `direct` and `document` as SUPPORTED, OPPOSED, BOTH or OPEN.
+For unlinked excerpts `key` and `document` are null in JSON (`None` in Python).
+For each available document sign, `grounds` gives one `origin` and its
+immediate `premises` (empty for a document grant). Use `--with-mapping`
+to see the editorial reading and excerpt grants alongside the answers.
 Omit the option for the original windows alone.
 
 ## Check edition URLs offline
