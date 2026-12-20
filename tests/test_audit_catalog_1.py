@@ -1,12 +1,43 @@
-"""Distinguish duplicate JSON members from duplicate passage IDs."""
+"""Check duplicate catalog members, passage IDs and CLI selectors."""
 
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from casaubon import catalog
-from casaubon.registry import SOURCES
+from casaubon.registry import ROOT, SOURCES
+from tests.test_sources import invoke
+
+
+class CatalogSelectorTests(unittest.TestCase):
+    def test_repeated_id(self):
+        for selectors in (
+            ("--id", "missing", "--id", "nicaea-before"),
+            ("--id", "arius-before", "--i", "nicaea-before"),
+            ("--id", "arius-before", "--id", "arius-before"),
+            ("--i=arius-before", "--id=nicaea-before"),
+        ):
+            with self.subTest(selectors=selectors):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-m", "casaubon", "catalog", *selectors, "--json"],
+                    cwd=ROOT, capture_output=True, encoding="utf-8",
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("--id may only be specified once", result.stderr)
+
+    def test_single_id(self):
+        command = ("-B", "-m", "casaubon", "catalog")
+        self.assertIn("at most once", invoke(*command, "--help"))
+        error = invoke(*command, "--id", "missing", "--json", ok=False)
+        self.assertIn("unknown passage 'missing'", error)
+        single = invoke(*command, "--id", "nicaea-before", "--json")
+        self.assertEqual([row["id"] for row in json.loads(single)], ["nicaea-before"])
+        self.assertEqual(invoke(*command, "--i", "nicaea-before", "--case", "01",
+                                "--document", "325", "--json"), single)
 
 
 class CatalogLocationTests(unittest.TestCase):

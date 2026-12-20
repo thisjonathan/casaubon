@@ -158,14 +158,25 @@ def compare(record):
     >>> grant = next(g for g in detail["grants"] if g["claim"] == "god(word)")
     >>> grant["providers"], grant["origin_providers"], grant["new"]
     (['A', 'B'], ['A'], False)
+
+    The recorded perspective preserves pool order even when JSON keys are sorted.
+
+    >>> import json
+    >>> from casaubon.timeline import compare, trace
+    >>> lines = ["A + born(child,mary,human)", "B + sameperson(child,word)", "use Nestorius"]
+    >>> _, record = trace(lines, "B&A", "theotokos(mary)")
+    >>> restored = json.loads(json.dumps(record, sort_keys=True))
+    >>> compare(restored) == compare(record)
+    True
     """
     pool = record["perspective"]
+    people = pool.split("&")
     query = record["question"]
     first = {}
     rows = []
     for turn in record["turns"]:
         before, state = turn["before"], turn["after"]
-        contexts = {name: _view_context(state, name, pool) for name in state["speakers"]}
+        contexts = {name: _view_context(state, name, pool) for name in people}
         members = {name: dialogue.close(*context) for name, context in contexts.items()}
         verdicts = {name: dialogue.status(known, query).upper() for name, known in members.items()}
         verdicts[pool] = state["verdict"]

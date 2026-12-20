@@ -154,7 +154,9 @@ Try hypothetical grants below each published answer.</p>
 <noscript>Enable JavaScript to explore the embedded results offline.</noscript>
 <section aria-label="Question">
 <label for="question">Reading or formula</label>
-<select id="question"></select>
+<select id="question" aria-describedby="question-hint"></select>
+<p id="question-hint">If the arrow keys don’t work, type <kbd>g</kbd> repeatedly to cycle
+through the “God suffered” readings.</p>
 <div id="types" aria-live="polite"></div>
 </section>
 <main></main>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import unicodedata
@@ -290,6 +291,13 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
     return {"hits": hits, "truncated": False}
 
 
+class _PassageId(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if namespace.passage_id is not None:
+            parser.error("--id may only be specified once")
+        namespace.passage_id = values
+
+
 def configure(parser):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("query", nargs="?", help="accent-insensitive substring")
@@ -310,7 +318,8 @@ def configure(parser):
     parser.add_argument("--grant", "--g", help="exact direct signed formula")
     parser.add_argument("--edition", "--e", help="substring of the edition label")
     parser.add_argument("--locator", help="substring of the passage locator")
-    parser.add_argument("--id", dest="passage_id", metavar="ID", help="exact passage ID")
+    parser.add_argument("--id", dest="passage_id", action=_PassageId, metavar="ID",
+                        help="exact passage ID (at most once, e.g. --id arius-ages)")
     links = parser.add_mutually_exclusive_group()
     links.add_argument("--linked", action="store_true", default=None, help="has a document key")
     links.add_argument("--unlinked", dest="linked", action="store_false", help="has no document key")

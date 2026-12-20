@@ -100,7 +100,8 @@ aside,footer,small {font-size:.92rem; color:#465557}
 aside {border-top:1px solid #d9d3c5; margin-top:1rem}
 code,small {display:block}
 code {color:#343032; font-size:.94rem; margin-top:.5rem}
-#notice {color:#8e3513; font-weight:600}
+#notice,#listFileError {color:#8e3513; font-weight:600}
+#listFileError:not(:empty) {margin-top:.5rem}
 #comparison {margin-bottom:1rem}
 #comparison h2 {margin-top:0}
 #groups {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem}
@@ -174,8 +175,9 @@ Export before closing or reloading this tab. Nothing is stored automatically.</p
 <ol id="entries"></ol>
 <button id="exportList">Export JSON</button>
 <p>Import replaces the entire list. Export a backup first.</p>
-<label>Reading list file (UTF-8 JSON, up to 1 MiB)
-<input type="file" id="listFile" accept=".json,application/json"></label>
+<label for="listFile">Reading list file (UTF-8 JSON, up to 1 MiB)</label>
+<input type="file" id="listFile" accept=".json,application/json" aria-describedby="listFileError">
+<div id="listFileError"></div>
 <button id="importList">Import and replace list</button>
 </fieldset>
 </section>
@@ -454,13 +456,19 @@ byId("exportList").onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 };
+function clearFileError() {
+  byId("listFileError").textContent = "";
+}
+byId("listFile").onchange = clearFileError;
 byId("importList").onclick = async () => {
   const file = byId("listFile").files[0];
   if (!file) {
-    statusLine.textContent = "Choose a reading list file first.";
+    byId("listFileError").textContent = "Choose a reading list file first.";
     byId("listFile").focus();
+    byId("listFile").scrollIntoView({block:"center"});
     return;
   }
+  clearFileError();
   actions.disabled = true;
   let message;
   try {
