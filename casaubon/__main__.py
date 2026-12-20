@@ -73,8 +73,11 @@ def main():
     commands = parser.add_subparsers(dest="action", metavar="command")
     listing = commands.add_parser("list", help="list cases and the source keys they define")
     search = commands.add_parser("catalog", help="search Greek and Latin excerpts")
-    # Top-level help and describe need only the entry, without registry discovery.
-    if len(sys.argv) > 1 and sys.argv[1] not in ("-h", "--help", "describe"):
+    # No global options take values. argparse can reach subcommand help
+    # past an unknown option, but top-level help stops parsing immediately.
+    action = next((arg for arg in sys.argv[1:]
+                   if not arg.startswith("-") or arg in ("-h", "--help")), None)
+    if action == "catalog":
         from . import catalog
         catalog.configure(search)
     play = commands.add_parser("run", help="replay one or more cases, e.g. run 01 04")

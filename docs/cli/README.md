@@ -30,8 +30,19 @@ python3 -B -m casaubon --help
 python3 -B -m casaubon
 ```
 
-The short form `-h` also works. This applies only to top-level help.
-For example, `catalog --help` loads the catalog to describe its search options.
+The short form `-h` also works. All subcommands except `catalog` can show
+help without loading their execution modules. The [graph calculation](../patterns/README.md)
+uses built-in examples, so it can also run without `sources/`.
+
+```sh
+python3 -B -m casaubon run --help
+python3 -B -m casaubon source --help
+python3 -B -m casaubon explore
+```
+
+`catalog --help` loads the catalog and registry to describe search options.
+Running `list`, `run`, `source`, `catalog`, `check` or `generate` still requires
+the corpus and validates its mappings. Help and `explore` skip that validation.
 
 ## describe
 
