@@ -572,6 +572,73 @@ verdict theorem to the title using the earlier proof of the Word’s birth.
 inside the proof. Under `rule-title`, A’s new birth leaf expands to
 `rule-birth` using B’s identification and A’s account of the child’s birth.
 
+## Can B try both sides without keeping either?
+
+If A accepts Cyril’s second letter, can B explore an objection to
+*Theotokos* and still leave the question open? In this hypothetical
+trial A alone adopts [`431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+The local mapping lets A infer the title from the child’s identity,
+human birth and the Word’s divinity. The [external edition](https://www.papalencyclicals.net/councils/ecum03.htm)
+was not consulted.
+
+This session starts in `python3.12 -B dialogue.py` without grants or
+readings. B first tries an affirmation, then adds a denial inside it.
+
+```text
+B ? theotokos(mary)
+A uses 431
+push
+B + theotokos(mary)
+B ? theotokos(mary)
+push
+B - theotokos(mary)
+B ? theotokos(mary)
+pop
+B ? theotokos(mary)
+pop
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+B + theotokos(mary)
+B ? theotokos(mary)
+```
+
+B’s explicit answers through the second `pop` are OPEN, SUPPORTED,
+BOTH, SUPPORTED and OPEN. The inner discharge removes the denial and
+leaves the affirmation. The outer discharge removes that too. The pool
+already supports the title through A alone. Only the last commitment
+gives B lasting support.
+
+What if the readers share the book? Replacing line two with `use 431`
+followed by `A uses none` declares A for the pooled question without
+adding a private book. B now answers SUPPORTED after the outer discharge
+because both readers can use Cyril’s premises.
+
+What makes B a bystander here? For any `Script Γ Δ` and voice t,
+`PrivatePath.Avoids` requires every permanent `commit` and `adopt` to
+belong to a voice distinct from t. Reports, answers and joint queries
+are unrestricted. Both parts of a sequence must qualify. A whole
+`within` qualifies regardless of its contents, as in
+[PrivatePath.trial](../../agda/Conversation.agda).
+
+For any fixed signed p and verdict v, [PrivatePath.forward](../../agda/Conversation.agda)
+takes a certificate of `Status (Γ t) p v` to one of `Status (Δ t) p v`.
+[PrivatePath.backward](../../agda/Conversation.agda) takes it back.
+The script retains each starting grant. In reverse, `privateToSpeaker`
+removes each other speaker’s extension, starting with the last one.
+Thus either endpoint can supply a derivation to the other. To exclude
+a derivation, a refutation consumes a proof carried in the reverse
+direction. This accounts for both absences in OPEN within the fragment.
+
+The condition suffices even when intermediate answers differ. It can
+exclude harmless repetitions of an existing grant. But dropping it
+altogether fails. In `PrivatePath.boundary` the final `B +` reaches Δ₂.
+[PrivatePath.noReturn](../../agda/Conversation.agda) rules out transporting
+all B’s derivations back to Δ₁, where B lacked a title proof.
+The [Python test](../../tests/test_theorem_private_path.py) checks the
+seven query contexts and repeats the change with just B’s question,
+affirmation and question in an empty session. It runs with
+`python3.12 -B -m unittest tests.test_theorem_private_path`.
+
 ## Limits and checks
 
 A proof of absence can cease to hold as grants grow. The theorem concerns
