@@ -62,3 +62,75 @@ Forward closure and backward certificates share the mapped inputs. Agda
 checks the emitted contexts and these general laws. The passage mapping,
 transcript elaboration and correspondence of Python closure to Agda
 derivability remain outside the proof.
+
+## Can two open answers settle where honour goes?
+
+Does honour directed to an icon reach the Word? The [local mapping for
+`787`](../../sources/08-images/case.json) puts two premises together under
+[Definition, honour of a Christ icon](https://www.papalencyclicals.net/councils/ecum07.htm).
+The editor chooses an image of the Word and records permission to venerate
+it. The [rule `honour`](../../casaubon/corpus.py) uses both premises.
+Permission alone leaves the identity of the prototype unspecified.
+Neither premise reports an act of veneration. Only the repository mapping
+and [source notes](../../sources/08-images/README.md) were consulted here.
+
+What if each speaker grants just one premise? This hypothetical trial runs
+in a fresh `python3.12 -B dialogue.py` session without books or readings.
+
+```text
+use none
+A + represents(icon,word)
+B + permitted(veneration,icon)
+A ? honourreaches(icon,word)
+B ? honourreaches(icon,word)
+A&B ? honourreaches(icon,word)
+```
+
+A and B each get **OPEN** in this fragment. Neither can supply both
+premises, and neither has a denial. Their joint answer is **SUPPORTED**.
+Deleting either commitment leaves all three answers **OPEN**. The two
+individual questions still declare the speakers, so the pool remains legal.
+
+### What information survives in the two answers?
+
+For one fixed signed question, `VerdictJoin.join` retains every sign
+derivable by **either** speaker. A comparison for common conclusions
+retains only signs derivable by **each**. For example, if A supports
+the question and B opposes it, their join is `both` and they share no sign.
+A denial supplies the opposite sign. A proof that a derivation is
+impossible contributes no sign.
+
+In [KnowledgeOrder.agda](../../agda/KnowledgeOrder.agda), the following
+laws hold for arbitrary verdicts, independently of any grants.
+
+| Declaration | Result |
+| --- | --- |
+| `VerdictJoin.left` | `v ⊑ join v w` |
+| `VerdictJoin.right` | `w ⊑ join v w` |
+| `VerdictJoin.least` | `v ⊑ u → w ⊑ u → join v w ⊑ u` |
+| `VerdictJoin.swap-join` | `swap (join v w) ≡ join (swap v) (swap w)` |
+
+Comparable answers have the larger answer as their join. For the
+incomparable pair, any upper bound must retain the affirmation from
+one and the denial from the other. This forces `both`. Reversing the
+question exchanges the two coordinates by [`status-opposite`](../../agda/StatusLaws.agda).
+Since this exchange preserves inclusion and is its own inverse, the
+least upper bound goes to the least upper bound. Changing a reading
+can change the underlying claim and falls outside this argument.
+
+`VerdictJoin.joint-bound` requires certificates for the same signed
+question in Γ, Δ and Ω, with verdicts v, w and u respectively, and
+grant inclusions from Γ and Δ into Ω. Monotonicity makes u an upper
+bound, so `join v w ⊑ u`. Even when Ω contains exactly the pooled grants,
+equality can fail. In `VerdictJoin.SplitHonour`, `alone₁` and `alone₂`
+certify the separate answers. Their join reduces to `unsettled`.
+The proof `pooled` uses one grant from each side in a single application
+of `rule-honour`. The terms `lower` and `strict` establish the inclusion
+and rule out its converse. Joining answers loses the premises needed to
+reconstruct that step. The [title example](Conversation.md#can-two-open-answers-predict-a-joint-verdict)
+shows why changing the function on verdict pairs cannot solve this problem.
+
+The [Python check](../../tests/test_theorem_join.py) runs with
+`python3.12 -B -m unittest tests.test_theorem_join`. It checks all 16
+ordered pairs of direct sign sets against the four candidate bounds,
+reverses the question and replays the split trial and its deletions.

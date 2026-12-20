@@ -360,3 +360,104 @@ module Example where
   transport-title : ∀ {Γ Δ} (lift : Inclusion Γ Δ) (g : Γ (book d-431)) →
                     transport {Γ} {Δ} lift (title g) ≡ title (lift {book d-431} g)
   transport-title lift g = refl
+
+module VerdictJoin where
+  private
+    record Bound (v w : Verdict) : Set where
+      constructor lub
+      field
+        value : Verdict
+        first : v ⊑ value
+        second : w ⊑ value
+        minimal : ∀ {u} → v ⊑ u → w ⊑ u → value ⊑ u
+
+    bottom : ∀ {v} → unsettled ⊑ v
+    bottom = include (λ ()) (λ ())
+
+    top : ∀ {v} → v ⊑ both
+    top = include (λ _ → tt) (λ _ → tt)
+
+    reverse : ∀ {v w} → Bound v w → Bound w v
+    reverse (lub x p q least′) = lub x q p (λ a b → least′ b a)
+
+    -- The incomparable pair contributes one coordinate from each side.
+    clash : Bound supported opposed
+    clash = lub both top top (λ { (include f _) (include _ g) → include f g })
+
+    larger : ∀ {v w} → v ⊑ w → Bound v w
+    larger p = lub _ p ⊑-refl (λ _ q → q)
+
+    bound : ∀ v w → Bound v w
+    bound unsettled w = larger bottom
+    bound both w = reverse (larger top)
+    bound supported unsettled = reverse (larger bottom)
+    bound supported supported = larger ⊑-refl
+    bound supported opposed = clash
+    bound supported both = larger top
+    bound opposed unsettled = reverse (larger bottom)
+    bound opposed supported = reverse clash
+    bound opposed opposed = larger ⊑-refl
+    bound opposed both = larger top
+
+  join : Verdict → Verdict → Verdict
+  join v w = Bound.value (bound v w)
+
+  left : ∀ v w → v ⊑ join v w
+  left v w = Bound.first (bound v w)
+
+  right : ∀ v w → w ⊑ join v w
+  right v w = Bound.second (bound v w)
+
+  least : ∀ {v w u} → v ⊑ u → w ⊑ u → join v w ⊑ u
+  least {v} {w} = Bound.minimal (bound v w)
+
+  private
+    swapped-bound : ∀ v w → join (swap v) (swap w) ⊑ swap (join v w)
+    swapped-bound v w = least (⊑-opposite (left v w)) (⊑-opposite (right v w))
+
+    swap-back : ∀ v w → swap (join v w) ⊑ join (swap v) (swap w)
+    swap-back v w with ⊑-opposite (swapped-bound (swap v) (swap w))
+    ... | p rewrite swap-involutive v | swap-involutive w
+                  | swap-involutive (join (swap v) (swap w)) = p
+
+  swap-join : ∀ v w → swap (join v w) ≡ join (swap v) (swap w)
+  swap-join v w = ⊑-antisym (swap-back v w) (swapped-bound v w)
+
+  joint-bound : ∀ {Γ Δ Ω} (s : Signed) (v w u : Verdict) →
+                Inclusion Γ Ω → Inclusion Δ Ω →
+                Status Γ s v → Status Δ s w → Status Ω s u → join v w ⊑ u
+  joint-bound s v w u f g a b c =
+    least (status-monotone-inclusion s v u f a c)
+          (status-monotone-inclusion s w u g b c)
+
+  module SplitHonour where
+    question = affirm (p-honourreaches t-icon t-word)
+
+    data Image : Grant → Set where
+      depicts : Image (local (affirm (p-represents t-icon t-word)))
+
+    data Permission : Grant → Set where
+      permits : Permission (local (affirm (p-permitted t-veneration t-icon)))
+
+    data Together : Grant → Set where
+      image : ∀ {g} → Image g → Together g
+      permission : ∀ {g} → Permission g → Together g
+
+    alone₁ : Status Image question unsettled
+    alone₁ = (λ { (given ()) ; (rule-honour _ (given ())) ;
+                  (rule-honour _ (from-787-2 ())) }) , λ { (given ()) }
+
+    alone₂ : Status Permission question unsettled
+    alone₂ = (λ { (given ()) ; (rule-honour (given ()) _) ;
+                  (rule-honour (from-787-1 ()) _) }) , λ { (given ()) }
+
+    pooled : Status Together question supported
+    pooled = rule-honour (given (image depicts)) (given (permission permits)) ,
+             λ { (given (image ())) ; (given (permission ())) }
+
+    lower : join unsettled unsettled ⊑ supported
+    lower = joint-bound question unsettled unsettled supported
+                        image permission alone₁ alone₂ pooled
+
+    strict : supported ⊑ join unsettled unsettled → ⊥
+    strict (include f _) = f tt
