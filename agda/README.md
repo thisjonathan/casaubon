@@ -147,7 +147,17 @@ That choice can fail to respect both natures, as the third row shows.
 When compatible maps exist both ways, `roundTrip` proves they are inverse
 on each element. Even one will and one activity pass that stronger test.
 
-For example, these projections select the third row in the two directions.
+Could two compatible maps disagree somewhere else? For any source value
+$x$, the section picks a nature $n$ with $W(n)=x$ (`represents`). Both
+maps must therefore send $x$ to $E(n)$. If both natures represent $x$,
+compatibility forces $E(D)=E(H)$, so either choice gives the same value.
+`FacultyMap.unique` proves this pointwise agreement for arbitrary split
+quotients of these slots. It asserts no equality of functions or of the
+proof records that carry their compatibility laws. The proof needs
+neither function extensionality nor proof irrelevance.
+
+In the third row every compatible map agrees with `merge` even though
+there is no compatible return map.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -164,10 +174,16 @@ merge = fst (snd (snd (classification volition activity)))
 
 noReturn : CountMap activity volition one two → ⊥
 noReturn = fst (snd (classification activity volition))
+
+agrees : (f : CountMap volition activity two one) (x : Occ volition) →
+         Map.apply f x ≡ Map.apply merge x
+agrees f = unique f merge
 ```
 
 The [Python check](../tests/test_theorem_faculty_map.py) enumerates every
-function on the four pairs of image sets in both directions. The subject
+function on the four pairs of image sets in both directions. It also
+varies the representative of each shared image and the labeling of each
+two-element carrier in the forward direction. The subject
 is fixed throughout the Agda argument. Neither its unity nor the agreement
 of the wills supplies the hypothetical function. The [personal will in
 Cairo §8](../docs/studies/07-wills.md) belongs to a separate count.
