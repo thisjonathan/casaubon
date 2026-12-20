@@ -104,6 +104,10 @@ class ErrorCorrectionTests(unittest.TestCase):
             self.assertEqual(table["key"], "will")
             self.assertEqual(table["documents"], list(KEYS))
             self.assertEqual([row["sense"] for row in table["rows"]], ["natural", "personal"])
+            for row in table["rows"]:
+                claim = dialogue.elaborate(phrase, {"will": row["sense"]})
+                self.assertEqual(row["claim"], claim)
+                self.assertEqual([cell["document"] for cell in row["cells"]], list(KEYS))
 
         one, two = vectors("one will"), vectors("two wills")
         natural, personal = (tuple(zip(one[s], two[s], strict=True))
@@ -131,6 +135,14 @@ class ErrorCorrectionTests(unittest.TestCase):
             replace(natural, KEYS.index("681"), neither),
             replace(natural, KEYS.index("2014"), subject),
         })
+        for i, key in enumerate(KEYS):
+            self.assertNotEqual(natural[:i] + natural[i + 1:],
+                                personal[:i] + personal[i + 1:], key)
+        for mixed in left & right:
+            for original in (natural, personal):
+                self.assertEqual(len(differences(mixed, original)), 1)
+                self.assertEqual(sum(len(differences(x, y))
+                                     for x, y in zip(mixed, original, strict=True)), 2)
 
     def test_joint_recording_section(self):
         path = RESEARCH / "error-correction.md"
@@ -144,6 +156,17 @@ class ErrorCorrectionTests(unittest.TestCase):
         self.assertIn("`681` (OPEN, OPEN) and `2014` (OPPOSED, SUPPORTED)", section)
         index = (RESEARCH / "README.md").read_text(encoding="utf-8")
         self.assertIn("](error-correction.md#does-recording-both-will-questions-help)", index)
+        witness = "`681` (OPPOSED, SUPPORTED) and `2014` (SUPPORTED, OPPOSED)"
+        with self.subTest(guide="error-correction.md"):
+            self.assertIn(witness, section)
+            self.assertIn("**one answer**", section)
+            self.assertIn("**zero blocks**", section)
+            self.assertIn("All 22 single-block erasures", section)
+        with self.subTest(guide="README.md"):
+            summary = " ".join(index.split())
+            self.assertIn(witness, summary)
+            self.assertIn("44 answers have distance 4 and correction radius 1", summary)
+            self.assertIn("22 document pairs have distance 2 and correction radius 0", summary)
 
     def test_withholding_vincents_denial(self):
         grants = set(DOCS["Vincent14"].claims)

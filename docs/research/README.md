@@ -16,10 +16,14 @@ It also asks which conclusions about Augustine survive two readings
 of *unum principium*.
 
 What counts as one copying error? When a reader
-[records both will questions](error-correction.md#does-recording-both-will-questions-help),
-the readings differ in four of 44 answers but only two of 22 document
-pairs. One wrong answer can always be corrected. A single miscopied
-pair can leave the reading undecided.
+[records both will questions](error-correction.md#does-recording-both-will-questions-help)
+in one fixed sense, the 44 answers have distance 4 and correction radius 1.
+The 22 document pairs have distance 2 and correction radius 0.
+In the order (one will, two wills), a copy might show
+`681` (OPPOSED, SUPPORTED) and `2014` (SUPPORTED, OPPOSED).
+The council fits the natural reading and Cairo fits the personal reading.
+If one pair was copied wrongly, either reading could be the original.
+The other twenty fragments leave both questions open.
 
 ## Investigations
 

@@ -117,6 +117,14 @@ the assignments. The correction radius is **zero blocks**. Each mix
 also lies two individual answers from either original, showing why
 the guarantee for individual answers stops at one.
 
+**What if the copyist marked the damaged pair?** In the second
+record, a mark at `681` leaves Cairo’s (SUPPORTED, OPPOSED) intact,
+so the reading was personal. A mark at `2014` leaves the council’s
+(OPPOSED, SUPPORTED) intact, so the reading was natural. All 22
+single-block erasures leave at least one of these two witnesses.
+Asking a second question doubles the number of distinguishing answers
+without adding a third distinguishing document.
+
 ## What does one Latin clause contribute?
 
 For both nature phrases, fusion and an exact count of one differ only
