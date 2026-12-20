@@ -245,8 +245,12 @@ Use `./rmgr monitor catalog-continuation --once` for progress and
 ### Adding work and adjusting parallelism
 
 The [research writing batch](examples/research-writing.json) assigns the
-thirteen studies, the collection index, a repository map and seven method
-guides to separate file scopes. The [organization batch](examples/code-organization.json)
+thirteen registered studies, the exploratory study of restoration, the
+collection index, a repository map and seven method guides to separate
+file scopes. This second edition is for fresh campaigns. A campaign
+that already imported the first edition retains its assignments. The
+[theory batch](examples/unifying-theory.json) covers restoration without
+reissuing the original studies. The [organization batch](examples/code-organization.json)
 separates command discovery and text matching from their callers and maps the
 verification workflows. Both assume the studies and tools already exist.
 

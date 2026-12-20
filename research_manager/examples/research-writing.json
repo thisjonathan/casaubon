@@ -1,5 +1,5 @@
 {
-  "name": "research-writing-v1",
+  "name": "research-writing-v2",
   "criteria": [
     "Write economical scholarly prose. The opening states the question and a specific finding in the author's own words. Develop the argument through local evidence and a plausible alternative with different consequences. Keep second-person instructions and imperatives out of analytical prose. Gather operational details under clear reproduction or reference headings where practical. Preserve the document's individual voice and existing deep links.",
     "Preserve quotations, locators, document identifiers, examples, caveats and attribution. Distinguish witness text, translation, editorial choices and model results. Label counterfactuals. Cite only material available locally and do not imply an external edition was consulted. Preserve existing interfaces and tests.",
@@ -99,6 +99,25 @@
       "accept": [
         "The study isolates sense and document as two variables, distinguishing what 681 and 2014 share from the added personal count. It explains why the Chalcedon quotation alone supplies neither a count of wills nor the later vocabulary.",
         "Connect the argument to one specific related study or proof note by a verified relative link and explain what the comparison tests. Keep the legal dialogue, expected results and evidence accessible to readers."
+      ]
+    },
+    {
+      "key": "paper_study_14",
+      "role": "implement",
+      "priority": 99,
+      "paths": [
+        "docs/studies/14-restoration.md",
+        "tests/test_study_14.py"
+      ],
+      "inputs": [
+        "docs/studies/14-restoration.md",
+        "docs/research/theory.md",
+        "tests/test_restoration.py"
+      ],
+      "question": "What textual commitment would justify moving from restoration of nature to the restored will of each individual in the universal return study?",
+      "accept": [
+        "Trace each proposed inference to a translated excerpt or an explicit editorial bridge. Preserve the difference between a modal proposal, a definition, a claim about duration and the constructed position.",
+        "Check the strongest rival interpretation against a minimal set of premises. A focused offline test should reproduce the contrast and detect a change of speaker or attribution. Keep the exploration separate from the registered dialogues."
       ]
     },
     {

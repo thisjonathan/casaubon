@@ -680,7 +680,9 @@ def run(s, args):
         while True:
             completed = reconcile(s, children)
             review = revise and (first or bool(completed))
-            if review and not verify_run and time.monotonic() < mono:
+            # Resolve existing critiques at startup before the (possibly long)
+            # verification backlog. Revisit new local failures below as usual.
+            if review and (first or not verify_run) and time.monotonic() < mono:
                 approvals.queue_revisions(s, cid)
             if fast:
                 for tid in dict.fromkeys(backlog + completed):
