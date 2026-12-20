@@ -220,9 +220,11 @@ def seeds(s, c, items, promotions=None):
 
 def enqueue(s, cid, batch, *, jobs=None, apply=False):
     """Append operator assignments without replacing the definition or restarting the clock."""
-    fields(batch, ("name", "seeds"), ("criteria",))
+    fields(batch, ("name", "seeds"), ("criteria", "spacing_calls"))
     name = identifier(batch["name"])
     common = strings(batch.get("criteria", []))
+    spacing = batch.get("spacing_calls", 0)
+    require(type(spacing) is int and 0 <= spacing <= 1_000_000, "invalid call spacing")
     require(jobs is None or type(jobs) is int and 1 <= jobs <= 1_000_000, "invalid jobs")
     digest = sha(encode([batch, jobs]).encode())
     with lock(s.state / "decision.lock", wait=True), s.write():
@@ -268,6 +270,10 @@ def enqueue(s, cid, batch, *, jobs=None, apply=False):
             "deadline": c["deadline"],
             "keys": [item["key"] for item in items],
         }
+        if spacing:
+            result["release_calls"] = {
+                item["key"]: c["calls_reserved"] + i * spacing for i, item in enumerate(items)
+            }
         if not apply:
             return dict(result, status="preview", assignments=assignments)
         result["tasks"] = seeds(s, c, assignments)

@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | What could a disputed term mean? | [Three readings of “one nature”](language.md) | [Typed vocabulary](glossary/README.md) · [Comparing readings](readings/README.md) |
 | How did the question change over time? | [From Nicaea to Cairo](history.md) | [Thirteen studies by question](studies/README.md) · [Historical sources](../sources/README.md) |
+| What can we learn across the whole collection? | [Which witnesses distinguish the readings?](research/witnesses.md) | [Research questions and results](research/README.md) |
 | What did a particular witness say? | [John in Greek and Latin](john/README.md) | [Reading desk](reader/README.md) · [Collection browser](collection/README.md) |
 | What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |
 | How can I check an answer? | [From a passage to a certificate](crosswalk/README.md) | [Python modules](../casaubon/README.md) · [Verification](verification.md) · [Agda](../agda/README.md) |

@@ -44,7 +44,7 @@ class GrantDiagnostics(unittest.TestCase):
 
         for literal, rendered, code in (
             (UnprintableString("!"), "'!'", "syntax"),
-            (proxy, "<unprintable>", "syntax"),
+            (proxy, "<unprintable>", "non_string"),
             (Unprintable(), "<unprintable>", "non_string"),
             ("!", "'!'", "syntax"),
             (42, "42", "non_string"),

@@ -103,6 +103,47 @@ def _support(index, claim):
             "steps": list(steps.values())}
 
 
+def pooled_proof(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
+                 query: str) -> dict | None:
+    """Explain one chosen proof of a signed claim newly derived by pooling.
+
+    Return None if the pool lacks the sign or either side already proves it.
+    The report gives the pooled status, proof kind and steps in premise order,
+    starting with the conclusion. Each direct leaf lists all sides granting
+    that sign through documents or local commitments, even when their origin
+    labels coincide. Suppliers describe direct grants only. The report does
+    not enumerate alternative proofs or establish which grants are necessary.
+
+    Hypothetical speakers sharing a premise:
+
+    >>> from casaubon.compare import pooled_proof
+    >>> from casaubon.dialogue import Speaker
+    >>> a = Speaker(claims={"born(child,mary,human)": "trial", "god(word)": "trial"})
+    >>> b = Speaker(claims={"sameperson(child,word)": "trial", "god(word)": "trial"})
+    >>> proof = pooled_proof(a, b, "theotokos(mary)")
+    >>> for step in proof["steps"]:
+    ...     if "suppliers" in step:
+    ...         print(step["claim"], step["suppliers"])
+    sameperson(child,word) ['right']
+    born(child,mary,human) ['left']
+    god(word) ['left', 'right']
+    """
+    result = compare(left, right, query)
+    claim = result["query"]["claim"]
+    if claim not in result["new"]:
+        return None
+
+    proof = _support(result["pooled"], claim)
+    for step in proof["steps"]:
+        if not step["premises"]:
+            leaf = step["claim"]
+            step["suppliers"] = [
+                side for side in ("left", "right")
+                if leaf in result[side] and not result[side][leaf]["premises"]
+            ]
+    return proof
+
+
 def proof_diff(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
                query: str | None = None) -> dict:
     """Show shared signs granted directly on just one side, optionally for one sign."""

@@ -1,0 +1,145 @@
+{
+  "name": "question-guides-v1",
+  "criteria": [
+    "Reorganize the assigned guide around its question, a finding and a small number of meaningful routes to further reading. Use the root README and docs/language.md as examples of voice and hierarchy. Give the argument priority and keep operational details together. Avoid imperative exposition, generic overviews and duplicated directories. Preserve useful details, existing anchors, commands, compatibility and local provenance.",
+    "Add a focused test of one substantive new path from the guide to evidence. Check the relationship against the interpreter, catalog or another independent local source. Include a regression assertion that fails on the original guide. Avoid testing style, fixed prose or arbitrary section counts. Verify links and examples offline."
+  ],
+  "seeds": [
+    {
+      "key": "question_guide_terms",
+      "role": "implement",
+      "priority": 92,
+      "question": "When does a phrase need a definition, and when is its proposed formula ill typed?",
+      "paths": [
+        "docs/terms/README.md",
+        "tests/test_guide_terms.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/language.md"
+      ],
+      "accept": [
+        "Follow an example from the new language guide through its typed arguments to error fields. Contrast the rejected formula with a well-formed but undecided question and explain what a spelling suggestion can and cannot repair."
+      ]
+    },
+    {
+      "key": "question_guide_reader",
+      "role": "implement",
+      "priority": 91,
+      "question": "How can a reader trace the Greek phrase about prior absence from two passages to opposing judgments?",
+      "paths": [
+        "docs/reader/README.md",
+        "tests/test_guide_reader.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/01-nicaea.md"
+      ],
+      "accept": [
+        "Orient the first screen around the two speakers and their attitudes to the words. Link their catalog locators to the article and to one executable check of the different grants. Keep the native keyboard instructions, embedded plans and all anchors intact."
+      ]
+    },
+    {
+      "key": "question_guide_cli",
+      "role": "implement",
+      "priority": 90,
+      "question": "How can someone new to the repository trace a contested term through its source and its executable dialogue?",
+      "paths": [
+        "docs/cli/README.md",
+        "tests/test_guide_cli.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/language.md"
+      ],
+      "accept": [
+        "Open with one research question and a small navigation table showing where to look for a source, a reading and a replay. Explain how one answer changes. Separate the operational versioned JSON reference and preserve every schema and anchor."
+      ]
+    },
+    {
+      "key": "question_guide_glossary",
+      "role": "implement",
+      "priority": 89,
+      "question": "Why can the same number refer to different kinds of things?",
+      "paths": [
+        "docs/glossary/README.md",
+        "tests/test_guide_glossary.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/02-hypostasis.md"
+      ],
+      "accept": [
+        "Begin with the two counts at Alexandria and give a precise path from a term to a predicate signature, a witness and one distinction the types leave open. Preserve the searchable vocabulary and usage reference."
+      ]
+    },
+    {
+      "key": "question_guide_collection",
+      "role": "implement",
+      "priority": 88,
+      "question": "Which of the offline reading routes is useful for a textual, historical or logical question?",
+      "paths": [
+        "docs/collection/README.md",
+        "tests/test_guide_collection.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/history.md"
+      ],
+      "accept": [
+        "Start with a small set of distinct research questions, actual findings and links to the relevant studies and catalog entries. Keep the browser instructions, publication boundaries and executable examples accessible below."
+      ]
+    },
+    {
+      "key": "question_guide_atlas",
+      "role": "implement",
+      "priority": 87,
+      "question": "How can two proofs of the same conclusion differ in their grounds?",
+      "paths": [
+        "docs/atlas/README.md",
+        "tests/test_guide_atlas.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/04-ephesus.md"
+      ],
+      "accept": [
+        "Introduce the chart through Cyril and Leo. Show where the grant is direct, where the cross rule is required and how to inspect the two citations. Preserve the controls, limits and manual tests."
+      ]
+    },
+    {
+      "key": "question_guide_explore",
+      "role": "implement",
+      "priority": 86,
+      "question": "When can two models share a pattern without sharing a named witness?",
+      "paths": [
+        "docs/explore/README.md",
+        "tests/test_guide_explore.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/patterns/README.md"
+      ],
+      "accept": [
+        "Explain a concrete fork-and-chain comparison in plain scholarly prose and connect it to the formal comparison guide. Identify the map restrictions and what the calculation preserves. Preserve all CLI and failure examples."
+      ]
+    },
+    {
+      "key": "question_guide_index",
+      "role": "implement",
+      "priority": 85,
+      "question": "What can the source index answer about a phrase that a text search cannot?",
+      "paths": [
+        "docs/index/README.md",
+        "tests/test_guide_index.py"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/07-wills.md"
+      ],
+      "accept": [
+        "Start with a concrete comparison of a question in two readings and show how to locate a signed claim, a direct source and its transcript. Preserve the anchor-generation rules, tested examples and all identifiers."
+      ]
+    }
+  ]
+}

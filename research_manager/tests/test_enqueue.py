@@ -20,6 +20,41 @@ def assignment(key, path):
 
 
 class Enqueue(StubRepo):
+    def test_spaced_launches_keep_review_priority_and_can_drain(self):
+        self.add(dict(self.patch, limits={"jobs": 4}))
+        data = {
+            "name": "research",
+            "seeds": [assignment("first", "new.py"), assignment("second", "old.py")],
+            "spacing_calls": 3,
+        }
+        for invalid in (-1, True, 1.5):
+            self.batch(dict(data, spacing_calls=invalid), "--apply", code=2)
+        self.assertEqual(self.batch(data)["release_calls"], {"first": 0, "second": 3})
+        result = self.batch(data, "--apply")
+        self.db("UPDATE campaigns SET deadline=1000")
+        saved = os.getcwd()
+        try:
+            os.chdir(self.repo)
+            s = Store(self.state.parent)
+            self.addCleanup(s.db.close)
+            self.assertEqual(runner.spaced_tasks(s, "demo"), {"T002": 0, "T003": 3})
+            self.assertEqual(result["tasks"]["second"], "T003")
+            runner.claim(s, "demo", 10)
+            self.assertEqual(runner.next_ready(s, "demo", 11, False)["id"], "T001")
+            runner.claim(s, "demo", 11)
+            self.assertIsNone(runner.next_ready(s, "demo", 12, False))
+            s.sql("UPDATE attempts SET state='done'")
+            s.transition("T002", "awaiting_critic")
+            self.assertEqual(runner.next_ready(s, "demo", 12, False)["id"], "T002")
+            s.transition("T002", "accepted")
+            s.transition("T001", "accepted")
+            self.assertEqual(runner.next_ready(s, "demo", 12, False)["id"], "T003")
+            s.transition("T001", "ready")
+            s.sql("UPDATE campaigns SET calls_reserved=3")
+            self.assertEqual(runner.next_ready(s, "demo", 13, False)["id"], "T003")
+        finally:
+            os.chdir(saved)
+
     def batch(self, data, *args, code=0):
         path = self.tmp / "batch.json"
         path.write_text(encode(data))

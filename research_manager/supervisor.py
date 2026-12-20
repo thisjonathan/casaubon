@@ -77,10 +77,19 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
         "implementation_followup_paths": list(followup_paths),
     }
     if purpose == "critic":
-        result = author(s, t)["result"]
+        work = author(s, t)
+        result = work["result"]
         info.update(
             reproduction=result["reproduction"], base=t["base_oid"], artifacts=result["artifacts"]
         )
+        # The critic sees the frozen candidate, with no access to other worktrees.
+        # Supply the exact change for reconstructing small baseline controls.
+        if t["role"] == "implement" and t["candidate_oid"]:
+            diff = evidence.safe_read(s.folder(work["id"]), "candidate.diff")
+            if work.get("candidate_oid") != a["base_oid"] or sha(diff) != work["diff_hash"]:
+                raise Conflict("critic candidate diff changed")
+            if len(diff) <= 64 * 1024:
+                info["candidate_diff"] = diff.decode()
         if result["outcome"] == "bounded_negative":
             info["bounds"] = result["limitations"]
             info["computation_scopes"] = [

@@ -49,6 +49,20 @@ class Daily(Repo):
         self.assertIn("T001", self.cli("inbox"))
         self.assertEqual(parse(self.cli("status", "--json"))["campaigns"][0]["spent"], 1)
 
+    def test_inbox_can_show_one_campaign_without_hiding_other_reviews_globally(self):
+        for name in ("demo", "second"):
+            self.add(dict(self.demo, id=name))
+            self.cli("run", name)
+        summary = self.cli("inbox", "second")
+        self.assertNotIn("demo", summary)
+        self.assertNotIn("T001", summary)
+        self.assertIn("T002", summary)
+        filtered = parse(self.cli("inbox", "second", "--json"))
+        self.assertEqual(len(filtered["campaigns"]), 1)
+        self.assertEqual([t["id"] for t in filtered["tasks"]], ["T002"])
+        self.assertEqual(len(parse(self.cli("inbox", "--json"))["tasks"]), 2)
+        self.cli("inbox", "missing", code=3)
+
     @unittest.skipUnless(shutil.which("tmux"), "tmux unavailable")
     def test_desk(self):
         self.add()

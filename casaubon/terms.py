@@ -74,7 +74,7 @@ def _display(value, render=str):
 
 
 def _check_string(text):
-    if not isinstance(text, str):
+    if not issubclass(type(text), str):
         raise SortError(f"Expected a signed literal string, got {_display(text, repr)}.",
                         code="non_string", expected="str", actual=type(text).__name__, value=text)
 
@@ -88,8 +88,8 @@ class Term:
     sort: str = field(init=False)
 
     def __post_init__(self):
-        if not isinstance(self.name, str) or self.name not in TERM_SORT:
-            is_string = isinstance(self.name, str)
+        is_string = issubclass(type(self.name), str)
+        if not is_string or self.name not in TERM_SORT:
             raise SortError(f"Unknown term {_display(self.name, repr)}.", code="unknown_term",
                             expected=None if is_string else "str",
                             actual=None if is_string else type(self.name).__name__, value=self.name)
@@ -100,8 +100,8 @@ class Term:
 
 
 def _signature(head):
-    if not isinstance(head, str) or head not in PREDS:
-        is_string = isinstance(head, str)
+    is_string = issubclass(type(head), str)
+    if not is_string or head not in PREDS:
         raise SortError(f"Unknown predicate {_display(head)}. See --language.",
                         code="unknown_predicate", head=head, value=head,
                         expected=None if is_string else "str",
@@ -130,7 +130,7 @@ def _check_argument(head, position, expected, value, *, parsed=False):
         raise SortError(f"{head} argument {position} needs a term name.",
                         code="unknown_term", head=head, position=position,
                         expected="str", actual=type(value).__name__, value=value)
-    if not parsed and not isinstance(value, Term):
+    if not parsed and not issubclass(type(value), Term):
         actual = type(value).__name__
         detail = "expected a Term"
         code = "not_term"
@@ -152,7 +152,7 @@ class Atom:
     args: tuple[Term, ...] = ()
 
     def __post_init__(self):
-        if not isinstance(self.args, tuple):
+        if not issubclass(type(self.args), tuple):
             raise SortError("Expected a tuple of ground terms.", code="not_tuple", head=self.head,
                             expected="tuple", actual=type(self.args).__name__, value=self.args)
         domain = _domain(self.head, self.args)
@@ -170,7 +170,7 @@ class SignedClaim:
 
     def __post_init__(self):
         message = "Expected an atom and a boolean denial flag."
-        if not isinstance(self.atom, Atom):
+        if not issubclass(type(self.atom), Atom):
             raise SortError(message, code="not_atom", expected="Atom",
                             actual=type(self.atom).__name__, value=self.atom)
         if type(self.denied) is not bool:

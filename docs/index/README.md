@@ -1,170 +1,189 @@
 # Offline source index
 
-From the repository root, print a UTF-8 Markdown reference with Python 3.10 or newer.
+**Does “one will” contradict the two wills of Constantinople III?**
+If A means one natural faculty, the answer is yes. If B means one will
+of the acting subject, the same clauses leave the question open. A text
+search finds the same words in both questions. The [offline index](#export-and-replay)
+shows what each speaker counted and which passage could settle the question.
 
-```sh
-python3 -B -m casaubon.index
-```
+## Trace a question through its readings
 
-To keep a copy, redirect stdout to a new file of your choice.
+In the [case 07 exchange](../../sources/07-wills/dialogue.txt#L2-L14),
+A and B deliberately share all the grants of `681`. Each chooses a reading
+privately. Under **Questions**, **one will** (`#ref-question-one-will-17d819837a7c`)
+brings the four occurrences together.
 
-```sh
-python3 -B -m casaubon.index > reference.md
-```
+| Transcript line | Reading | Evidence available | Result |
+| --- | --- | --- | --- |
+| 3 | A has yet to choose | `681` | `AMBIGUOUS` |
+| 5 | A · `will=natural` → `count(naturalwills,one)` | `681` | `OPPOSED` |
+| 11 | B · `will=personal` → `count(personalwills,one)` | `681` | `OPEN` |
+| 14 | B · `will=personal` → `count(personalwills,one)` | `681`, `2014` | `SUPPORTED` |
 
-The exporter reads the local [source mappings and transcripts](../../sources/README.md)
-and [catalog](../../sources/catalog.json). It fetches nothing and creates no output
-file itself. Edition links point outside the index. Open the Markdown in a viewer
-that preserves inline HTML anchors and same-page fragment links. A viewer that
-strips `<a id="…"></a>` can still display the text.
+**Why does line 11 link to a source that B has yet to accept?** Both of
+B’s rows link to the same entry in **Signed claims**,
+`#ref-claim-affirm-count-personalwills-one`. Its only **Direct grants**
+entry leads to [Cairo §8, natural faculties and personal will](../../sources/07-wills/case.json#L34-L39)
+(`2014`). **Asked as** leads back to **one will**. Each line number opens
+the original question in the case entry, where **Line** returns to the group.
 
-## Follow a reference
+The claim entry covers the whole index. **Active documents** records
+what B can use on that turn. On line 11 neither sign follows in B’s
+fragment. B adds Cairo on line 13 and keeps the reading. On line 14
+both documents are active, but the proof needs only `2014`. The
+[full transcript](../../sources/07-wills/dialogue.txt) ends with two pooled questions.
 
-1. Under **Cases**, follow `09`. The [Florence exercise](../../sources/09-florence/README.md)
-   defines `1439`. Its [speakers](../../sources/09-florence/dialogue.txt) select
-   both `381` and `1439`, one each.
-2. Follow `381` to its single entry. It links to its definition in case 03
-   and use in both 03 and 09. Under **Exposition of the 150, Spirit**, follow
-   `constantinople-spirit` to the excerpt’s edition and locator. The document
-   and the excerpt have separate edition links.
-3. Follow `proceeds(spirit,father)` from the passage to **Signed predicates**.
-   Each document key there returns to the passage granting that exact formula.
-   Florence grants `jointorigin(spirit,father,word)` directly. The rule
-   `jointfather` supplies the separate conclusion about the Father, so `1439`
-   has no entry under `proceeds`.
+On line 5 the link is on **opposite**, `!count(naturalwills,one)`.
+There is no direct grant of this denial. The rule
+`naturalwillsTwoExcludesOne` takes its premise, `count(naturalwills,two)`,
+from [Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21).
+Both `681` and `2014` supply that count. The [rule](../../casaubon/corpus.py#L94-L101)
+excludes other counts of the same thing. Inferring one personal will from
+one subject would require a further step the rules do not supply.
 
-**Defines** follows each `case.json`. **Transcript uses** records the union of
-documents selected at any turn of a fresh dialogue, including temporary selections,
-supplementary lists and the expansion of `seven`. A selection counts even without
-a subsequent question. The list says nothing about simultaneous acceptance or
-which sources a proof needs. Comments, notes, reports and local assertions add
-no documents. Case 10 is an exercise without documents. Case 11 reuses earlier
-documents without defining any.
-
-Direct grants are the repository’s signed interpretations. A leading `!` records
-denial. An absent entry establishes neither denial nor impossibility of proof.
-An excerpt ID marks an explicit catalog mapping, which may illustrate only part
-of a grant. Each **Transcription** is followed by the catalog’s **Local gloss**
-in English and **Editorial reading** explaining how the editors interpret the
-passage. Both notes are local commentary. Neither adds a premise or a rule.
-An excerpt without a document keeps both notes and is marked **Catalog only**.
+“One will” is an English dialogue phrase. The [study of the two readings](../studies/07-wills.md)
+uses [local summaries](../../sources/07-wills/README.md) and mappings.
+Neither document has a transcription or gloss in the catalog.
 
 ## Look up an exact signed claim
 
-Search the exported Markdown for `γεννηθέντα οὐ ποιηθέντα` or `natum non factum`.
-Compare “not made” in the two glosses. The Greek entry’s **Editorial reading**
-identifies the step from making to creation. The Latin entry explains why the
-rendering supplies no independent premises. To check both notes against the
-local catalog, run
+**Do two languages give us two independent grants?** In **Excerpts**, the
+[Greek and Latin entries](../../sources/catalog.json#L33-L63) have different
+words and the same denial.
+
+| Transcription fragment | Excerpt ID | Editorial reading |
+| --- | --- | --- |
+| γεννηθέντα οὐ ποιηθέντα | `nicaea-son` | The editor reads making as creation. |
+| natum non factum | `nicaea-latin` | The Latin rendering supplies no independent premises. |
+
+Both English glosses say “not made”. Under **Direct grants**, the formula
+`!created(word)` links to [Profession §1](../../sources/01-nicaea/case.json#L8-L13)
+in `325`. **Claim** beside it opens **Signed claims**, where the two
+excerpts share that one grant. The separate grant from `381` has its own
+locator. A leading `!` records a signed denial. Proving that no derivation
+of the affirmative exists would be a separate task.
+
+Each **Transcription** has a **Local gloss** and an **Editorial reading**.
+Both are commentary. Neither adds premises or rules. An excerpt ID marks
+an explicit catalog mapping that may illustrate only part of a grant.
+An excerpt without a document retains both notes under **Catalog only**.
+
+## Follow a reference
+
+**Can two speakers give the same answer for different reasons?** The
+[Spirit clause](../../sources/catalog.json#L79-L94) in `constantinople-spirit`
+includes *τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον*. Beside `proceeds(spirit,father)`,
+**Claim** opens `#ref-claim-affirm-proceeds-spirit-father`. **Asked as**
+leads to [case 09, lines 4 and 5](../../sources/09-florence/dialogue.txt#L2-L5).
+Both speakers get `SUPPORTED`.
+
+* **Direct grant.** GreekText uses `381`. The document key in **Direct grants**
+  links to [Exposition of the 150, Spirit](../../sources/03-constantinople/case.json#L15-L18).
+  The formula there opens **Signed predicates**, where each key returns to
+  the passage granting that exact formula. The excerpt ID leads to its own
+  locator and edition link, separate from the document’s.
+* **Inference.** UnionText uses `1439`. Florence directly grants
+  [`jointorigin(spirit,father,word)`](../../sources/09-florence/case.json#L8-L11).
+  Under **Possible rules**, the premise of `jointfather` leads to this grant.
+  The rule reads “from” inclusively. Florence has no direct entry under
+  `proceeds`. The alternative `solefather` requires exclusive origin,
+  a hypothetical assumption later in the [Florence exercise](../../sources/09-florence/README.md).
+
+**Possible rules** lists every rule with that signed conclusion. **Applies in**
+checks all premises against each document’s forward closure separately,
+even when the conclusion is also a grant. **None** means no single document
+enables the rule. Speaker assumptions and pooling play no part in this check.
+**Opposite asked as** links questions about the other sign. Only direct
+grants and rule conclusions have claim entries. Other formulas, including
+premises outside that set, remain plain code.
+
+## Stable links and checks
+
+### Export and replay
+
+From the repository root, Python 3.10 or newer writes UTF-8 Markdown to
+standard output. The second form redirects it to `reference.md`, replacing
+any existing file of that name.
+The exporter reads the [local mappings and transcripts](../../sources/README.md)
+and [catalog](../../sources/catalog.json) offline. It creates no file itself.
+Edition links are external. A viewer that strips inline HTML anchors
+(`<a id="…"></a>`) can display the text but may lose same-page navigation.
 
 ```sh
-python3 -B -m casaubon catalog nicaea-son
-python3 -B -m casaubon catalog nicaea-latin
+python3 -B -m casaubon.index
+python3 -B -m casaubon.index > reference.md
 ```
 
-Under **Direct grants** in either excerpt, follow **Claim** beside
-`!created(word)` to **Signed claims**.
-The formula itself returns to the registry passage. The Greek `nicaea-son`
-and Latin `nicaea-latin` transcriptions share one editorial mapping under
-`325`, **Profession §1**. The separate grant from `381` has its own locator.
-The signed denial is distinct from a proof that creation cannot be derived.
-
-To compare a direct grant with a rule conclusion, try
+The replays show intervening moves and proof dependencies. The catalog
+queries return the two readings of the Nicene clause. The source queries
+test the procession claim separately in each document.
 
 ```sh
-python3 -B -m casaubon.index > reference.md
+python3 -B -m casaubon run 07
+python3 -B -m casaubon run 10
+python3 -B -m casaubon catalog nicaea-son
+python3 -B -m casaubon catalog nicaea-latin
 python3 -B -m casaubon source 381 'proceeds(spirit,father)'
 python3 -B -m casaubon source 1439 'proceeds(spirit,father)'
 ```
 
-Open `#ref-claim-affirm-proceeds-spirit-father` in the reference. **Direct grants**
-links each document to its registry locator and lists only excerpts mapped to
-that exact grant there. **Possible rules** lists every rule with that signed
-conclusion. Follow the premise of `jointfather` to Florence’s joint origin.
-This step reads “from” inclusively. The alternative `solefather` would require
-exclusive origin, a hypothetical assumption in case 09.
+### What the rows record
 
-**Applies in** checks every premise against each document’s forward closure
-separately, even when the conclusion is also a grant. **None** means no single
-document enables that rule. This calculation excludes pooling and speaker
-assumptions. Transcript answers use the context of each turn. An `OPEN` verdict
-concerns only the selected fragment. Agda checks emitted contexts, not these listings.
+**Cases** distinguishes **Defines** (from each `case.json`) from **Transcript uses**.
+Case `09` defines `1439` and uses both `381` and `1439`, one per speaker.
+The single entry for `381` links to its definition in case 03 and use in
+03 and 09. Case 10 has no documents. Case 11 reuses earlier ones.
 
-The entries cover direct grants and rule conclusions. Premises outside that
-set appear as plain code. For example, `!count(naturalwills,one)` has a rule
-from `count(naturalwills,two)` in `681` and `2014`. This leaves the personal
-axis untouched. Only `2014` directly grants `count(personalwills,one)`.
+**Transcript uses** includes every selection during a fresh replay, even
+temporary selections without a question, supplementary lists and the expansion
+of `seven`. Comments, notes, reports and local assertions add no documents.
+**Active documents** lists the shared selection and the named speakers’
+supplements once per key in sorted order. After `pop` the previous selections
+apply again. Neither list identifies the premises a proof actually uses.
 
-## Trace a question through its readings
+**Questions** groups every `?` turn by lowercasing and folding whitespace,
+retaining the sign and keeping different wordings separate. Within a group,
+rows follow case and physical line order, counting blank lines and comments.
+Original questions display with spacing folded. **Readings** lists the
+registered alternatives. A row shows only the choice active then.
+`AMBIGUOUS` and `ILL-TYPED` are diagnostics without judgments or document
+lists. Commitments, reports and rule requests create no question rows.
+
+**Multiple speakers** counts distinct names within a case. **pooled**
+combines premises for one joint question. In [case 10](../../sources/10-premises/dialogue.txt),
+`A&B ? theotokos(mary)` gives `OPEN`, `SUPPORTED`, `BOTH`, `OPEN`.
+The middle two turns occur inside a supposition. Even the supported turn
+shows **Active documents · none**. The speakers supply all the premises.
+Local commitments remain hypothetical throughout. Comparing separate
+closures would keep only conclusions each speaker reaches independently.
+
+### Fragment identifiers
+
+* Case numbers, case-sensitive document keys, excerpt IDs and signed predicate
+  heads give `#ref-case-09`, `#ref-doc-381`, `#ref-excerpt-constantinople-spirit`
+  and `#ref-predicate-deny-created`, for example.
+* Claim fragments join `affirm` or `deny`, the predicate and ordered arguments
+  with hyphens, as in `#ref-claim-deny-count-naturalwills-one`. Locator edits
+  leave them intact.
+* Passage fragments join `ref-passage`, the document key, a slug and the first
+  twelve hex digits of the SHA-256 digest of the exact UTF-8 registry locator.
+  The slug lowercases the locator, replaces runs outside `[a-z0-9]` with
+  hyphens, trims edge hyphens and takes the first 48 characters, falling back
+  to `text` if empty. Reordering records preserves links. Editing the locator
+  changes its fragment.
+* Question fragments join `ref-question`, the slug and the same digest prefix,
+  both computed from normalized wording, with no empty-slug fallback.
+  Line fragments such as `#ref-line-07-11` move when earlier lines are inserted.
+
+Duplicate targets and unresolved links stop generation before output.
+The offline tests check links, grants, rule applicability, transcript
+selections, escaping and deterministic output.
 
 ```sh
-python3 -B -m casaubon.index > reference.md
-python3 -B -m casaubon run 07
-python3 -B -m casaubon run 10
+python3 -B -m unittest tests.test_source_index tests.test_reader_index tests.test_case_links
+python3 -B -m unittest tests.test_guide_index
 ```
 
-Under **Questions**, follow **one will**. Compare the four rows with the
-[case 07 transcript](../../sources/07-wills/dialogue.txt). Each case number
-opens the case entry. Each line number opens the original question there,
-with spacing folded for Markdown. Follow **Line** to return to the group.
-
-| Line | Reading and result |
-| --- | --- |
-| 3 | A has chosen no sense yet. Both alternatives appear above the rows. |
-| 5 | A counts natural wills. Follow **opposite** to the rule excluding one given two in `681`. |
-| 11 | B counts personal wills. Only `681` is active and the answer is `OPEN`. |
-| 14 | B keeps that reading. Both `681` and `2014` are active. Follow `2014` under **Active documents** to §8 for the direct grant behind `SUPPORTED`. |
-
-**Active documents** links the shared selection and the named speakers’
-supplementary selections at that turn. Each key appears once in sorted order.
-After `pop` the previous selections apply again. Compare **Transcript uses**
-in the case entry, which includes even temporary selections. Diagnostics
-such as `AMBIGUOUS` have no judgment and omit the list.
-
-Replay the case to see proof dependencies. On line 14 the proof uses only
-`2014`. Hypothetical local commitments never appear as documents. In case 10
-even the `SUPPORTED` pooled question shows **Active documents · none** because
-the speakers supply all the premises themselves.
-
-For the reverse route, search for `τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον` in
-`constantinople-spirit`. Follow **Claim** beside `proceeds(spirit,father)`,
-then **Asked as** to case 09 lines 4 and 5. Both answers are supported.
-The first uses a direct grant in `381`, the second a rule from `1439`.
-**Opposite asked as** links questions about the other sign. Links show
-available entries even when the turn has no proof. A formula outside the
-signed claim index stays plain code.
-
-The index covers every `?` turn in the registered files, in case and physical
-line order within each group. Comments and blank lines count for numbering.
-Grouping lowercases the question and folds whitespace, retaining the sign
-and keeping different wordings separate. **Readings** lists the registered
-alternatives. A row shows only the choice active then. `AMBIGUOUS` and
-`ILL-TYPED` have no judgment. Commitments, reports and rule requests do
-not create question rows.
-
-**Multiple speakers** counts distinct names within each case. **pooled**
-marks a single joint question using combined premises. For example,
-[case 10](../../sources/10-premises/dialogue.txt) asks `A&B ? theotokos(mary)`
-four times with answers `OPEN`, `SUPPORTED`, `BOTH`, `OPEN`. The two middle
-turns occur inside a supposition. Local premises are hypothetical throughout,
-including outside suppositions. Pooling differs from comparing separate
-closures. Replay the case to inspect intervening moves and proof steps.
-
-## Stable links and checks
-
-Case numbers, case-sensitive document keys, excerpt IDs and signed predicate
-heads determine their fragments, for example `#ref-case-09`, `#ref-doc-381`,
-`#ref-excerpt-constantinople-spirit` and `#ref-predicate-deny-created`.
-Claim fragments join the sign, predicate and ordered arguments with hyphens,
-as in `#ref-claim-deny-count-naturalwills-one`. They survive locator edits.
-Passage fragments use the document key, a readable slug and the first twelve
-hex digits of the SHA-256 digest of the exact UTF-8 registry locator. Reordering
-records leaves these links intact. Editing the locator changes its fragment.
-Question fragments use the normalized wording and a digest as above.
-Line fragments such as `#ref-line-07-11` move when earlier lines are inserted.
-Duplicate targets and unresolved links stop generation before output.
-
-Run `python3 -B -m unittest tests.test_source_index tests.test_reader_index tests.test_case_links`
-to check links, grants, rule applicability, transcript selections, escaping
-and deterministic output. These checks do not verify external editions or
-historical attribution.
+[Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
+The index listings, external editions and historical attributions lie
+outside that check.

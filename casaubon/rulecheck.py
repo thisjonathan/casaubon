@@ -11,9 +11,11 @@ def validate_rules(rules) -> tuple[str, ...]:
     Accept a mapping of identifiers to Rule-like records. Literal strings are
     opaque here so temporary graphs need no entry in the corpus vocabulary.
     """
-    for label in rules:
-        if not isinstance(label, str) or not re.fullmatch(r"[A-Za-z0-9]+", label):
-            raise ValueError(f"invalid rule identifier {label!r}")
+    # Compare diagnostic text because invalid keys can have unrelated types.
+    invalid = (repr(label) for label in rules
+               if not isinstance(label, str) or not re.fullmatch(r"[A-Za-z0-9]+", label))
+    if (identifier := min(invalid, default=None)) is not None:
+        raise ValueError(f"invalid rule identifier {identifier}")
 
     edges = {}
     for label in sorted(rules):
@@ -28,14 +30,17 @@ def validate_rules(rules) -> tuple[str, ...]:
         if not isinstance(reason, str) or not reason.strip():
             raise ValueError(f"rule {label} needs a nonempty reason")
         seen = set()
+        duplicates = set()
         for premise in premises:
             if not isinstance(premise, str) or not premise.strip():
                 raise ValueError(f"rule {label} has an invalid premise")
             if premise in seen:
-                raise ValueError(f"rule {label} has duplicate premise {premise!r}")
+                duplicates.add(premise)
             seen.add(premise)
             # Parallel edges need only one witness. Keep the first label.
             edges.setdefault((premise, conclusion), label)
+        if duplicates:
+            raise ValueError(f"rule {label} has duplicate premise {min(duplicates)!r}")
 
     graph = TopologicalSorter()
     for premise, conclusion in sorted(edges):

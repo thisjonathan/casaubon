@@ -117,6 +117,8 @@ def parser():
             )
         elif op in named:
             cmd.add_argument("id")
+        elif op == "inbox":
+            cmd.add_argument("id", nargs="?", help="Show just this campaign's reviews")
         if op == "editorial":
             cmd.description = "Read the latest cross-study review for this campaign."
             cmd.add_argument("--history", action="store_true", help="Include all earlier reviews")
@@ -426,7 +428,7 @@ def execute(s, a):
             warning = "Warning, HEAD differs from base. " if s.head != t["base_oid"] else ""
             return f"{warning}Preview ./rmgr integrate --campaign {t['campaign']} or manually git cherry-pick {t['candidate_oid']}"
         return t["state"]
-    data = views.overview(s, inbox=a.op == "inbox")
+    data = views.overview(s, cid=a.id if a.op == "inbox" else None, inbox=a.op == "inbox")
     if a.op == "inbox" and not a.json:
         return views.inbox_text(s, data)
     return data if a.json else views.status(data)

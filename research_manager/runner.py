@@ -132,6 +132,16 @@ def roll_base(s, c, t):
     return s.task(tid)
 
 
+def spaced_tasks(s, cid):
+    """Read optional first-dispatch targets from immutable operator batches."""
+    targets = {}
+    for row in s.rows("SELECT payload FROM events WHERE campaign=? AND kind='enqueued'", cid):
+        batch = parse(row["payload"])
+        for key, calls in batch.get("release_calls", {}).items():
+            targets[batch["tasks"][key]] = calls
+    return targets
+
+
 def next_ready(s, cid, now, avoid_overlap):
     """Prefer due critics. Skip busy file scopes without blocking unrelated authors."""
     occupied = []
@@ -142,6 +152,9 @@ def next_ready(s, cid, now, avoid_overlap):
             cid,
         ):
             occupied.extend(parse(row["scope"]))
+    targets = spaced_tasks(s, cid)
+    spent = s.one("SELECT calls_reserved FROM campaigns WHERE id=?", cid)["calls_reserved"]
+    fallback = None
     for task in s.sql(
         """SELECT id,role,state,scope FROM tasks WHERE campaign=? AND NOT stale AND
            state IN ('ready','awaiting_critic') AND (retry_at IS NULL OR retry_at<=?)
@@ -155,7 +168,17 @@ def next_ready(s, cid, now, avoid_overlap):
                 policy.permits(paths, p) for p in occupied
             ):
                 continue
-        return s.task(task["id"])
+        tid = task["id"]
+        if (
+            task["state"] == "ready" and spent < targets.get(tid, 0)
+            and not s.rows("SELECT 1 FROM attempts WHERE task=? LIMIT 1", tid)
+        ):
+            fallback = fallback or tid
+            continue
+        return s.task(tid)
+    # A small batch should still drain if there is no intervening work.
+    if fallback and not active(s):
+        return s.task(fallback)
 
 
 def claim(

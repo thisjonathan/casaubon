@@ -1,6 +1,13 @@
 # Casaubon research manager
 
-A local review queue for trusted Git repositories on macOS and Linux. Use Python 3.10+
+| Question | Where to look |
+| --- | --- |
+| What is running now? | `./rmgr monitor catalog-continuation --once` shows active jobs, local checks and the remaining budget. |
+| What needs a decision? | `./rmgr inbox catalog-continuation` limits the view to one campaign. `./rmgr inbox` includes earlier campaigns too. Both accept `--json`. |
+| What has landed? | `./rmgr summary catalog-continuation` lists integrations, new findings and outstanding reviews from the latest run. |
+| How do longer inquiries fit in? | [Open research questions](#open-research-questions) explains how new studies share the campaign budget. |
+
+This local review queue supports trusted Git repositories on macOS and Linux. Use Python 3.10+
 and Git with worktree support. Only [browser tests](#offline-browser-tests) need an
 extra Python package. Run from the repository root with
 `python3 -m research_manager` or `./rmgr`. The launcher checks for a compatible
@@ -260,6 +267,30 @@ the remaining task limit before adding anything. The event log records the
 batch digest, assigned task IDs and slot change. Repeating an applied batch
 returns the same IDs. Reusing its name with different content or settings
 fails. The original campaign definition, call cap and deadline stay intact.
+
+### Open research questions
+
+The [research series](examples/research-series.json) interleaves longer
+investigations with ordinary work. Each assignment produces an article and
+an independent, executable test of its central result. A counterexample or
+a bounded negative finding can settle the assigned question. The articles
+distinguish observations about the local corpus from claims about the literature.
+
+```sh
+./rmgr enqueue catalog-continuation research_manager/examples/research-series.json
+./rmgr enqueue catalog-continuation research_manager/examples/research-series.json --apply
+```
+
+The [guide assignments](examples/question-guides.json) use the same review
+process for work on exposition and navigation across the existing tools.
+
+A batch can specify `spacing_calls` to spread first attempts over the remaining
+budget. With 8, the first seed competes immediately, the second after 8 more
+reservations, the third after 16, and so on. The preview lists cumulative
+`release_calls`. Applying the batch records those targets once. Restarts keep
+them. Critics and retries retain their usual priority. If every worker is idle
+and no other work is ready, one later assignment may start early. Ordinary
+priority, edit scopes, prerequisites, review budget and deadlines still apply.
 
 `run --avoid-overlap` keeps file and directory scopes reserved while an
 implementation runs and awaits or undergoes critique. If a higher priority

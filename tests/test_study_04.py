@@ -60,6 +60,37 @@ class EphesusStudyTests(unittest.TestCase):
     def test_local_evidence(self):
         self.assert_local_evidence(self.guide)
 
+    def test_linked_reduction_recovers_cyrils_title_without_origin_denial(self):
+        study = GUIDE.with_name("10-premises.md")
+        self.assertTrue(study.is_file(), study)
+        heading = "Reduce the proof by deletion"
+        anchor = heading.lower().replace(" ", "-")
+        self.assertRegex(self.guide, rf"\[[^\]]+\]\({re.escape(study.name)}#{anchor}\)")
+        sections = re.split(r"^## ", study.read_text(encoding="utf-8"), flags=re.M)
+        matches = [s for s in sections if s.startswith(heading + "\n")]
+        self.assertEqual(len(matches), 1)
+        blocks = re.findall(r"^```text\n(.*?)^```$", matches[0], re.M | re.S)
+        self.assertEqual(len(blocks), 1)
+        session = dialogue.Session()
+        for line in blocks[0].splitlines():
+            session.turn(line)
+
+        title, origin = "theotokos(mary)", "originates(mary,divine)"
+        for speaker in ("A", "B"):
+            solo = dialogue.close(*session.context((speaker,)))
+            self.assertEqual(dialogue.status(solo, title), "open")
+        pool = dialogue.close(*session.context(("A", "B")))
+        cyril = dialogue.close(("431",))
+        self.assertEqual(dialogue.status(pool, origin), "open")
+        self.assertEqual(dialogue.status(cyril, origin), "opposed")
+
+        def argument(proof):
+            return proof.claim, tuple(argument(p) for p in proof.premises)
+
+        for known in (pool, cyril):
+            self.assertEqual(dialogue.status(known, title), "supported")
+        self.assertEqual(argument(pool[title]), argument(cyril[title]))
+
     def test_swapped_catalog_ranges(self):
         ranges = re.findall(
             r"\[(?:cyril|leo)-cross\]\(\.\./\.\./sources/catalog\.json#(L\d+-L\d+)\)",

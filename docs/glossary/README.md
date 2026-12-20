@@ -1,57 +1,119 @@
 # From a passage to a typed question
 
-From the repository root, use Python 3.10 or newer. Choose a fresh filename
-because shell redirection replaces an existing file.
+At Alexandria in 362, one party spoke of **three hypostases**, the other
+of **one hypostasis**. In the [local account of the *Tomus ad Antiochenos*](../../sources/02-hypostasis/README.md),
+the speakers in §5 count personal subsistences. Those in §6 count the
+essence they share. What would happen if both parties meant persons?
+
+The number in “one hypostasis” would stay the same. The first argument
+of `count` would change. In the [Alexandrian mapping](../../sources/02-hypostasis/case.json#L7-L11)
+(`362`), **one essence and three personal subsistences are separate
+grants**. Three personal subsistences rule out one on that same axis.
+
+## Follow the evidence
+
+In the [offline glossary](#offline-reference), **Sorts → Number** lists
+`one`, `two` and `three`. Its **count · 2** link leads to the predicate
+signature `count(Axis,Number)`. The link **1 · Axis** shows what
+can fill the first place, including `essences` and `hypostases`.
+**count · 1** leads back to the signed examples. Under **Direct · 362**
+both counts have the same locator, “Tomus ad Antiochenos §§5–6, senses agreed”.
+
+Which axis does *hypostasis* name? Both pass the [type check](../language.md).
+The [dialogue readings](../../casaubon/dialogue.py#L33-L38) give the
+phrase a definite meaning before either witness is asked.
+
+| Phrase | Reading | Typed question | `362` | `Tert25` |
+| --- | --- | --- | --- | --- |
+| `one hypostasis` | `essence` | `count(essences,one)` | SUPPORTED | SUPPORTED |
+| `one hypostasis` | `person` | `count(hypostases,one)` | OPPOSED | OPEN |
+| `three hypostases` | `essence` | `count(essences,three)` | OPPOSED | OPPOSED |
+| `three hypostases` | `person` | `count(hypostases,three)` | SUPPORTED | OPEN |
+
+The **Derived · 362** entry for `!count(hypostases,one)` links to
+`hypostasesThreeExcludesOne` and back to its premise
+`count(hypostases,three)`. The [exclusion rule](../../casaubon/corpus.py#L94-L101)
+keeps the axis fixed. The signature alone says nothing about which
+numbers exclude each other.
+
+### What does Tertullian count?
+
+The glossary link from **Direct · Tert25** to
+[`tertullian-unity`](../../sources/catalog.json#L271-L284) leads to
+*Adversus Praxean* 25.1, a gloss on John 10:30. The Latin begins
+*qui tres unum sunt, non unus*. The English gloss supplies “person”
+for *unus*. The [mapping](../../sources/02-hypostasis/case.json) takes
+*ad substantiae unitatem* as `count(essences,one)`, the sole grant.
+It leaves *tres* without a technical label. The evidence for `362`
+is a local summary and mapping. There is no Greek transcription for
+that key in the catalog.
+
+Taking *tres* to count personal subsistences would make the two
+personal answers match Alexandria’s. The [Alexandrian study](../studies/02-hypostasis.md)
+tests that proposal against a weaker one. Denying one person still
+leaves two and three undecided.
+
+### Does agreement on two wills settle the count of one?
+
+The [wills dialogue](../../sources/07-wills/dialogue.txt) holds the
+council text fixed while A and B choose different readings of “one will”.
+In the [Exposition, natural volitions and action](../../sources/07-wills/case.json),
+`681` grants `count(naturalwills,two)`, yielding `!count(naturalwills,one)`.
+The personal question `count(personalwills,one)` stays `OPEN` there.
+B then adds Cairo (`2014`, §8), which supplies it directly.
+
+### Can the same answer have different grounds?
+
+In the [catalog](../../sources/catalog.json#L126-L155), *crucifixus dicitur*
+occurs in `leo-cross` (`Leo28`, Letter 28, V, opening paragraph). The
+gloss says “is said to have been crucified”. The editor identifies the
+Son with the Word and takes the human respect from Leo’s contrast.
+The [direct grant](../../sources/04-ephesus/case.json) is
+`crucified(word,human)`.
+
+In the glossary, that grant links to **Predicate crucified**. After
+**1 · Person** and **2 · Nature**, **cross** leads to the rule whose
+conclusion links to `suffered(word,human)`. The same two sorts occur
+in the same order. Under **suffered**, Leo’s derived example sits
+alongside a direct grant for `Cyril12` (*Twelve Anathemas*, 12).
+The link `cyril-cross` gives the Greek, including *παθόντα σαρκὶ*.
+
+On a [reading of Leo as reporting the words alone](../../sources/04-ephesus/README.md#god-suffered),
+withholding the crucifixion premise would leave suffering `OPEN`.
+Taking suffering itself as a direct assertion would preserve the
+answer and change the proof.
+
+## Offline reference
+
+These examples run from the repository root with Python 3.10 or newer
+and the standard library. The first command writes UTF-8 HTML. Shell
+redirection replaces any existing file of that name.
 
 ```sh
 python3.12 -B -m casaubon.glossary > glossary.html
 python3.12 -B -m unittest tests.test_glossary
 ```
 
-Open the UTF-8 file offline. It needs no JavaScript or network access.
-Tab and Enter follow links. Enter or Space toggles a disclosure. Use the
-browser’s Find command for a Greek or Latin phrase. Edition addresses are
-plain text. Regenerate after changing the signature, mappings, transcripts,
-catalog or rules. Python callers can get the same HTML as a string.
+The page works without JavaScript or network access. Browser Find
+searches the vocabulary and Greek or Latin phrases. Tab moves between
+links and controls, Enter follows a link, and Enter or Space toggles
+a disclosure such as the rule lists under **count**. Edition addresses
+are plain text. Changes to the signature, mappings, transcripts, catalog
+or rules appear on regeneration. Python callers get the same HTML as
+a string.
 
 ```python
 from casaubon.glossary import render
 page = render()
 ```
 
-## Follow the evidence
-
-1. Find **crucifixus dicitur** in the [catalog](../../sources/catalog.json)
-   transcription `leo-cross` (Leo28, Letter 28, V, opening paragraph).
-   Read the local gloss and editorial reading separately. Follow the grant
-   `crucified(word,human)` to Leo28’s direct example in [case 04](../../sources/04-ephesus/case.json).
-   Press Tab and Enter on **Predicate crucified**. At the predicate heading,
-   Tab past **1 · Person** and **2 · Nature** to **cross** and press Enter.
-   This rule uses that particular grant as a premise. Follow its conclusion
-   `suffered(word,human)` to the predicate. The first argument is a Person,
-   the second a Nature. Select either sort to see its terms and other uses.
-2. Compare Leo28’s derived example with Cyril12’s direct grant at Twelve
-   Anathemas, 12. Follow `cyril-cross` for the Greek. Both witnesses support
-   the same question. Recording Leo’s wording as a report alone would
-   withhold the crucifixion premise and leave suffering OPEN there.
-   [The case guide](../../sources/04-ephesus/README.md#god-suffered) also
-   considers treating suffering as direct. That would change the proof.
-3. Under **count**, follow position 1 to **Axis** and position 2 to
-   **Number**. In [case 07](../../sources/07-wills/case.json), 681 grants
-   `count(naturalwills,two)` at “Exposition, natural volitions and action”.
-   It yields `!count(naturalwills,one)`. The separate personal question
-   `count(personalwills,one)` stays OPEN in 681 and has a direct grant in
-   2014 §8. Open the rule lists to inspect exclusions on each axis.
-4. **fusion** has arity zero. Copy `!fusion` without parentheses for the
-   signed denial. Under **healed**, no document alone supplies either sign.
-   The rule **healing** still has a conclusion. Open trial judgments and
-   compare the [temporary supposition and Author’s question](../../sources/12-gregory/dialogue.txt)
-   about `healed(intellect)`. A hypothetical commitment belongs to its
-   speaker and context.
-
-Check individual questions from the repository root.
+The first two commands below reproduce the table one phrase at a time.
+Each witness supplies its own premises. The remaining commands trace
+individual questions.
 
 ```sh
+python3.12 -B -m casaubon.readings 'one hypostasis' 362 Tert25
+python3.12 -B -m casaubon.readings 'three hypostases' 362 Tert25
 python3.12 -B -m casaubon source Leo28 'suffered(word,human)'
 python3.12 -B -m casaubon source Cyril12 'suffered(word,human)'
 python3.12 -B -m casaubon source 681 'count(personalwills,one)'
@@ -61,21 +123,35 @@ python3.12 -B -m casaubon source Gregory101 'healed(intellect)'
 ## Scope
 
 The page lists every [declared sort, term, predicate and ground rule](../../casaubon/corpus.py).
-Positions start at one, including repeated sorts. The parser checks canonical
-signed formulas. A term or predicate marked unused occurs in no single-document
-closure. Sorts without argument positions are flagged separately. Rules may
-mention a claim even when no document yields it. The page enumerates no
-additional combinations of arguments or documents.
+Positions start at one, even for repeated sorts. The parser checks
+canonical signed formulas. For a predicate of arity zero such as
+`fusion`, the signed denial is `!fusion`, without parentheses.
+An unused term or predicate occurs in no single-document closure.
+Sorts without argument positions are flagged separately.
 
-Each document closes independently, retaining one proof per sign with direct
-grants first. Follow derived premises back to registry locators. Only exact
-document and signed grant matches link to transcriptions. An excerpt can
-illustrate part of a mapping. Missing links add no premises. External editions
-are unverified. Trial judgments replay the [dialogues](../dialogues/README.md),
-including checks before commitment, clashes and pooled questions. Pooling can
-combine premises across speakers. Comparing document rows keeps them separate.
+Each document retains one proof per sign, with direct grants first.
+Derived premises link back to their grounds. Only an exact match on
+document and signed grant links to a transcription. An excerpt can
+illustrate just part of a mapping. Missing links add no premises.
+External editions were not consulted. The page enumerates no further
+combinations of arguments or documents.
 
-OPEN is relative to a fragment, vocabulary and rules. A signed denial differs
-from a constructive proof that a derivation is impossible. The reference
-creates no certificates. [Agda](../../agda/README.md) checks the judgments in
-emitted contexts, leaving the transcription and interpretation to readers.
+**Trial judgments** replay the [dialogues](../dialogues/README.md),
+including checks before commitment, clashes and pooled questions.
+Pooling can combine premises across speakers. The table above keeps
+witnesses separate. Under **healed**, no document alone yields either
+sign. The rule `healing` still has a conclusion. In the
+[Gregory trial](../../sources/12-gregory/dialogue.txt), Reader already
+accepts `requires(intellect)` and `healed(intellect)`. Temporarily adding
+`!mind(word)` yields `!healed(intellect)`, giving `BOTH`. Author’s question
+with `Gregory101` remains `OPEN`. Hypothetical commitments belong to
+their speakers and contexts.
+
+`OPEN` means neither sign follows in the selected fragment with this
+vocabulary and these rules. In the [Alexandrian exchange](../../sources/02-hypostasis/dialogue.txt#L13),
+Lucian’s personal reading gives `OPPOSED`. The [certificate](../../agda/Sessions.agda#L195-L214)
+separates the signed denial from a constructive proof that no derivation
+of the affirmation exists. Forward closure and backward proof search
+share inputs. The glossary creates no certificates.
+[Agda](../../agda/README.md#what-the-check-establishes) checks the emitted
+contexts. The historical reading remains a question for the reader.

@@ -1,8 +1,96 @@
-# Find a smallest distinguishing question
+# When can two models share a pattern without sharing a named witness?
 
-Which existential conjunction holds on just one side of the
-[fork and chain comparison](../patterns/README.md)? Run this from the
-repository root with Python 3.10 or later.
+**Who points to `c`?** In the fork the answer is `a`. In the chain it is
+`b`. Both models therefore answer yes to “Does anyone point to `c`?”
+Yet no single name answers the first question in both models.
+
+| Model | Immediate arrows | Witness for `E(x,c)` |
+| --- | --- | --- |
+| Fork | `a → b`, `a → c` | `a` |
+| Chain | `a → b`, `b → c` | `b` |
+
+Keeping only the named arrows common to both leaves just `a → b`.
+Pooling the arrows gives `c` two named predecessors. The
+[fork and chain comparison](../patterns/README.md#who-can-fill-the-blank)
+keeps the two answers together as **one unnamed witness**, the pair
+`(a,b)`. With three names fixed, even the smallest model of the shared
+patterns needs four vertices.
+
+## Where do the arrows come from?
+
+The [local catalog](../../sources/catalog.json#L79-L94) gives these words
+for the Spirit clause in the 381 column of the parallel creeds
+(`381`, creed attributed to Constantinople I).
+
+> τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον, τὸ σὺν πατρὶ καὶ υἱῷ συμπροσκυνούμενον
+
+The editorial gloss is “Who proceeds from the Father, who is worshipped
+together with Father and Son.” The Son appears in the clause about
+worship. The [mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+grants the first claim below directly from the passage on the Son
+and the second from the passage on the Spirit.
+
+```text
+use 381
+A ? begotten(word,father)       # SUPPORTED
+A ? proceeds(spirit,father)     # SUPPORTED
+A ? soleorigin(spirit,father)   # OPEN
+```
+
+Reading “from the Father” as “from the Father alone” would make the third
+claim a premise. The [exclusivity rule](../../casaubon/corpus.py#L84-L89) would
+then yield the signed denial `!proceeds(spirit,word)`. In this fragment
+neither sign of the exclusivity claim follows.
+
+The hypothetical fork assigns `a`, `b` and `c` to Father, Son and Spirit.
+The two predicates put the recipient first. Drawing each arrow from
+source to recipient reverses that order and treats generation and
+procession as instances of one relation `E`. The chain aligns the same
+letters with source, articulation and enactment. Both the alignment
+and the choice of a single relation belong to the experiment. A missing
+arrow supplies no signed denial or dialogue verdict.
+
+## What survives the fold?
+
+There is one sort of vertex and one binary relation `E` for immediate
+arrows. A map must preserve sorts, the interpretation of each fixed
+name and every required arrow. Different variables may have the same
+image. In the product each name denotes its diagonal pair, so the only
+arrow into `(c,c)` comes from `(a,b)`. A retraction maps a model onto
+a submodel and fixes every vertex it retains. Here it must fix that
+predecessor as well as the three names.
+
+The nine vertices record all pairs of choices. By the
+[product law](../patterns/README.md#the-product-remembers-assignments),
+each pair of maps from the same pattern into the two models determines
+a unique map into the
+product with those projections. For “Where does `a` point?”, the fork
+offers `b` or `c` and the chain offers only `b`. The product records
+both choices as `(b,b)` and `(c,b)`.
+
+A core is a smallest retract. Here the retraction sends both targets
+to `(b,b)`, leaving just `(a,a) → (b,b)` and `(a,b) → (c,c)`.
+Retraction and inclusion carry solutions in both directions. Thus the
+core preserves exactly the shared existential conjunctions of facts
+and equalities. It loses the choice of `c` in the fork and with it the
+product's universal mapping property.
+
+[Patterns.agda](../../agda/Patterns.agda) proves the product laws for
+sorted maps. [Named.four and unnamed](../../agda/Comparisons.agda#L153-L163)
+certify this core and exclude each named predecessor of `c`. The Python
+searches below run independently and have no Agda certificate.
+
+## Find a smallest distinguishing question
+
+Without fixed names, either graph can supply a single arrow. The
+question that separates them asks for two successive arrows,
+`E(x,y)` and `E(y,z)`. Sharing `y` forces the first arrow to end
+where the second begins. Only the chain has such a middle vertex.
+
+The examples run offline from the repository root with Python 3.10
+or later and the standard library. `python3 -m casaubon explore`
+prints the five example cores and all six alignments of the names.
+The Python calls below compare the original graphs directly.
 
 ```python
 from casaubon.explore import CHAIN, FORK, distinguish, graph
@@ -21,21 +109,17 @@ assert named.side == "left" and named.atoms == (("E", ("a", "c")),)
 assert named.witness == () and named.failed_maps == 1
 ```
 
-The first question asks for a path of length two. Variable 1 is shared.
-The chain uses `b` as the middle vertex. In the fork no vertex has both
+The chain uses `b` for variable 1. In the fork no vertex has both
 an incoming and an outgoing edge. All 27 maps fail, including maps that
 merge variables. Fixing the three names makes a single ground arrow
 sufficient. The empty assignment is the only map to check in that case.
 The opposite arrow choice `E(b,c)` also separates, in the other direction.
 
-This is a trial with schematic arrows. It compares two interpretations
-without pooling their facts. A failed match says nothing about a signed
-denial or a dialogue verdict. The product's universal mapping property
-and the core's preservation of shared existential patterns are separate
-questions. [Patterns.agda](../../agda/Patterns.agda) defines sorted maps
-and proves the product laws. This Python search has no Agda certificate.
+### Specify sorts
 
-## Specify sorts
+In a second trial, a person stands in relation `R` to a text. Does
+`S` lead from that text back to the same person? Only the left model
+allows the return.
 
 ```python
 from casaubon.explore import Model, distinguish
@@ -49,7 +133,7 @@ assert r.atoms == (("R", (0, 1)), ("S", (1, 0)))
 assert (r.side, r.witness, r.failed_maps) == ("left", (0, 1), 2)
 ```
 
-Supply two dictionaries covering exactly the respective vertices.
+The two sort dictionaries cover exactly the respective vertices.
 Omitting `sorts` puts every vertex in sort `vertex`. Sort labels and
 constant names are nonblank strings. Each name must have the same sort
 on both sides. Relation and name keys must agree, as must known arities.
@@ -59,7 +143,7 @@ no true atoms. Invalid signatures and bounds raise `ValueError`. Sorts
 apply only to this search. The existing Python product and core remain
 single-sort operations.
 
-## Read the result and bounds
+### Read the result and bounds
 
 * `found` gives a minimum **atom count** across both directions within
   the variable and atom bounds. Ties need not minimize variables.
@@ -79,15 +163,16 @@ single-sort operations.
   free. Each candidate costs one step even if over the variable bound.
   Each target assignment tried costs one more. `steps` is cumulative.
   Validation, indexing, sorting and the cost of reading individual tuples
-  are outside this count. Use tiny inputs. Fact subsets grow combinatorially
+  are outside this count. Fact subsets grow combinatorially
   and maps can grow exponentially in the variable bound.
 
-## Why subsets suffice
+### Why subsets suffice
 
-Take a satisfying assignment on one side. Identify variables with the
-same image and replace named images by a representative name. Discard
-duplicate facts. A target realization of this smaller diagram would
-give a realization of the original by assigning each variable the value
+Each satisfying assignment on one side gives a diagram of the facts
+it uses. Variables with the same image share a term, a representative
+name stands for each named image and duplicate facts occur only once.
+A target realization of this diagram would give a realization of
+the original by assigning each variable the value
 of its representative. This works because name equalities are checked
 first and isolated variables can be assigned whenever their sorts are
 inhabited. If either condition fails, a name equality or a zero-atom
@@ -101,18 +186,16 @@ vertex index order. Variables are numbered at first occurrence. This
 removes permutations of conjuncts and variable spellings. Isomorphic
 subsets can still recur. Target assignments run in vertex order with
 repetition. There is no implicit inequality, negation or disjunction.
-Use an explicit positive relation such as `Apart` when appropriate.
+An explicit positive relation such as `Apart` can require distinct images.
 
-Run `python3.12 -B -m unittest tests.test_countermodels` for the examples,
+`python3.12 -B -m unittest tests.test_countermodels` checks the examples,
 budget boundaries and a brute-force comparison over all pairs of
 two-vertex directed graphs with and without a fixed root.
 
 ## Limit a core search
 
-To keep the existential conjunctions shared by the fork and chain, form
-their product and search for a smallest retract. In this hypothetical
-comparison, both graphs use one binary relation `E` and three fixed names.
-Run from the repository root.
+For the named product, two folds have already succeeded after 25
+visits. The last visit decides whether another fold is possible.
 
 ```python
 from casaubon.explore import CHAIN, FORK, core, graph, product, search_core
@@ -129,11 +212,8 @@ k, projection = done.result
 w = ("a", "b")
 assert len(k.vertices) == 4 and projection[w] == w
 assert (w, k.names["c"]) in k.relations["E"]
+assert projection[("c", "b")] == projection[("b", "b")] == k.names["b"]
 ```
-
-The fork uses `a` and the chain uses `b` to witness an arrow into `c`.
-The pair survives alongside the three names. The core preserves existence
-of witnesses. Keep the product for the unique pairing of maps.
 
 `search_core(p)` and `limit=None` run exhaustively, as do the unchanged
 `core(p)` and `proper_retraction(p)` calls. A limit must otherwise be a
@@ -151,8 +231,8 @@ Each call starts fresh.
   no proper retraction returns a core and the composed map from the input.
   Finishing exactly at the limit succeeds.
 
-Use tiny single-sort models. Search can be exponential and recursion depth
-depends on the vertex count. The limit bounds visits, leaving tuple checks,
-map copies and induced model construction outside the count. These Python
-diagnostics have no Agda certificate. Run
-`python3.12 -B -m unittest tests.test_pattern_search` to check the boundaries.
+The search is practical only for small single-sort models. It can take
+exponential time. Recursion depth depends on the vertex count.
+The limit bounds visits, leaving tuple checks,
+map copies and induced model construction outside the count.
+`python3.12 -B -m unittest tests.test_pattern_search` checks the boundaries.
