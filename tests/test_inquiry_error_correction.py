@@ -22,12 +22,23 @@ DISTANCES = {
     "god suffered": [7],
 }
 
+# Each entry lists the OPPOSED and SUPPORTED keys. All others are OPEN.
+COLLISIONS = {
+    ("Vincent14", "!fusion"): ("451 553 681 2014", ""),
+    ("681", "count(natures,two)"): ("451 553 Vincent14", ""),
+    ("2014", "!fusion"): ("451 553", ""),
+    ("Nestorius", "!suffered(word,divine)"): ("431", "553 Gregory101"),
+    ("Leo28", "crucified(word,human)"): ("431 Nestorius", "553 Gregory101"),
+    ("451", "!suffered(word,divine)"): ("431 Nestorius", "Leo28 553 Gregory101"),
+    ("553", "crucified(word,human)"): ("431 Nestorius", "Leo28 Gregory101"),
+}
+
 
 @cache
-def derives(key, literal):
+def derives(key, literal, withheld=None):
     """Search backwards on the acyclic rules, without dialogue.close or status."""
-    return literal in DOCS[key].claims or any(
-        all(derives(key, premise) for premise in rule.premises)
+    return (literal != withheld and literal in DOCS[key].claims) or any(
+        all(derives(key, premise, withheld) for premise in rule.premises)
         for rule in RULES.values() if rule.conclusion == literal
     )
 
@@ -215,6 +226,9 @@ class ErrorCorrectionTests(unittest.TestCase):
                 for phrase, original in baseline.items():
                     trial = {sense: replace(word, i, dialogue.status(known, claims[phrase][sense]))
                              for sense, word in original.items()}
+                    for sense, claim in claims[phrase].items():
+                        signs = 2 * derives(key, claim, literal) + derives(key, "!" + claim, literal)
+                        self.assertEqual(trial[sense][i], VERDICTS[signs], (withdrawal, phrase, sense))
                     trials[withdrawal][phrase] = trial
                     profile = tuple(len(differences(a, b))
                                     for a, b in combinations(trial.values(), 2))
@@ -227,6 +241,19 @@ class ErrorCorrectionTests(unittest.TestCase):
             (withdrawal, phrase): profile for withdrawal, profile in expected.items()
             for phrase in (nature if len(profile) == 3 else (suffering,))
         })
+        self.assertEqual(COLLISIONS.keys(), expected.keys())
+        for (withdrawal, phrase), profile in losses.items():
+            opposed, supported = COLLISIONS[withdrawal]
+            record = dict.fromkeys(opposed.split(), "opposed")
+            record.update(dict.fromkeys(supported.split(), "supported"))
+            self.assertLessEqual(record.keys(), DOCS.keys())
+            mixed = tuple(record.get(k, "open") for k in KEYS)
+            senses = ("fusion", "number") if phrase in nature else ("flesh", "divinity")
+            for sense in senses:
+                word = trials[withdrawal][phrase][sense]
+                self.assertEqual(len(differences(mixed, word)), radius(profile) + 1,
+                                 (withdrawal, phrase, sense))
+
         self.assertEqual(trials["Vincent14", "!changed"], baseline)
         for event in ("suffered", "crucified"):
             self.assertEqual(trials["Cyril12", f"{event}(word,human)"], baseline)
@@ -235,6 +262,10 @@ class ErrorCorrectionTests(unittest.TestCase):
             profile = tuple(len(differences(a, b)) for a, b in combinations(rows.values(), 2))
             self.assertEqual((min(DISTANCES[phrase]), radius(DISTANCES[phrase])), (3, 1))
             self.assertEqual((min(profile), radius(profile)), (4, 1))
+            for key in ("451", "553"):
+                control = trials[key, "count(natures,two)"][phrase]
+                self.assertEqual([len(differences(a, b)) for a, b in combinations(control.values(), 2)],
+                                 [4, 4, 4])
 
             rows = trials["Vincent14", "!fusion"][phrase]
             mixed = replace(rows["fusion"], KEYS.index("681"), "opposed")
@@ -269,6 +300,19 @@ class ErrorCorrectionTests(unittest.TestCase):
             self.assertIn(detail, section)
         index = (RESEARCH / "README.md").read_text(encoding="utf-8")
         self.assertIn("](error-correction.md#which-withdrawals-reduce-the-correction-radius)", index)
+
+    def test_collision_records_for_every_loss(self):
+        heading = "### Which copies fit two readings after each withdrawal?"
+        paper = (RESEARCH / "error-correction.md").read_text(encoding="utf-8")
+        self.assertIn(heading, paper)
+        section = paper.partition(heading)[2].partition("\n## ")[0]
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("](error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)", index)
+        self.assertIn("4, 4, 4", section)
+        self.assertIn("Withdrawn at | Grant | OPPOSED | SUPPORTED", section)
+        self.assertIn("All other entries are OPEN", section)
+        for (key, grant), (opposed, supported) in COLLISIONS.items():
+            self.assertIn(f"{key} | `{grant}` | {opposed} | {supported or '—'}\n", section)
 
     def test_reduced_dialogue(self):
         path = RESEARCH / "error-correction.md"

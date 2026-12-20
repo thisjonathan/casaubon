@@ -228,6 +228,38 @@ The three nature withdrawals each affect two phrases. The four
 suffering withdrawals each affect one. That makes ten losses of
 correction capacity across the seven trials.
 
+### Which copies fit two readings after each withdrawal?
+
+Each row gives one possible copy of all 22 answers. The first two
+columns identify the editorial change made **before** copying. The
+last two list the keys where the copy records opposition or support.
+All other entries are OPEN in the copy. A dash means no key.
+
+Withdrawn at | Grant | OPPOSED | SUPPORTED
+--- | --- | --- | ---
+Vincent14 | `!fusion` | 451 553 681 2014 | —
+681 | `count(natures,two)` | 451 553 Vincent14 | —
+2014 | `!fusion` | 451 553 | —
+Nestorius | `!suffered(word,divine)` | 431 | 553 Gregory101
+Leo28 | `crucified(word,human)` | 431 Nestorius | 553 Gregory101
+451 | `!suffered(word,divine)` | 431 Nestorius | Leo28 553 Gregory101
+553 | `crucified(word,human)` | 431 Nestorius | Leo28 Gregory101
+
+For either nature phrase, each of the first three copies lies one
+answer from fusion and one from number. In the Cairo trial, for
+example, the copy leaves both `Vincent14` and `681` OPEN. Restoring
+OPPOSED at Vincent recovers fusion. Restoring it at the council
+recovers number. Each of the last four copies lies three answers
+from flesh and three from divinity.
+
+Why do `451` and `553` appear together even in the shortest list of
+oppositions? Both oppose fusion and the count of one. Withholding
+`count(natures,two)` at either key alone gives **4, 4, 4** for both
+nature phrases. As at Chalcedon, the [mapping of Anathemas 7–8 at
+`553`](../../sources/06-one-nature/case.json#L25-L30) keeps the denial
+of fusion independent of the count. The extra difference still leaves
+two errors enough for a collision.
+
 ## Offline reproduction
 
 ```sh
@@ -237,7 +269,10 @@ python3.12 -B -m unittest tests.test_inquiry_error_correction
 The test compares forward answers with backward search on the same
 grants and acyclic rules. It covers 16 vectors of length 22 and all
 11 within-phrase pairs, counting both registered forms of the nature
-question. It checks every single deletion and all 66 single substitutions
+question. For each of 114 withdrawals it checks all 16 answers at the
+affected key in both directions and recomputes the 11 distances.
+It checks the copies above against both readings for all ten losses.
+On the original vectors it checks every single deletion and all 66 single substitutions
 per vector, then constructs boundary examples for each phrase. Larger
 radii follow from the argument above. These are finite Python checks
 and a counting argument. [Agda certificates](../../agda/README.md#what-the-check-establishes)

@@ -19,6 +19,9 @@ of *unum principium*.
 Seven of 114 single withdrawals do so. Three affect both nature phrases
 and four affect “God suffered”. Leo and Cyril both support suffering in
 the flesh, but only Cyril retains that answer without crucifixion.
+The [copies that fit two readings](error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)
+show where one wrong answer can obscure the distinction between fusion
+and number, or three can obscure the respect in which the Word suffered.
 
 What counts as one copying error? When a reader
 [records both will questions](error-correction.md#does-recording-both-will-questions-help)
