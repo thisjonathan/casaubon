@@ -129,3 +129,51 @@ class ChalcedonContextTests(unittest.TestCase):
         self.assertEqual([s[:4] for s in session.samples[start:]], expected)
         self.assertEqual([line.partition("#")[2].strip() for line in trial if "#" in line],
                          [row[3].upper() for row in expected])
+
+    def test_mason_control_locates_the_clash(self):
+        study = (ROOT / "docs/studies/05-chalcedon.md").read_text(encoding="utf-8")
+        control = re.search(r"^## Mason control .*?^```dialogue\n(.*?)\n```", study, re.M | re.S)
+        self.assertIsNotNone(control, "Missing standalone Mason control")
+        original = re.findall(r"```dialogue\n(.*?)\n```", self.section, re.S)
+        claim = "suffered(word,divine)"
+        denial = "!" + claim
+        grants = ("crucified(word,human)", "god(word)", "count(subjects,one)")
+        pooled = ["opposed", "both", "opposed"]
+        for transcript, extra, private in (
+            ("\n".join(original), (), ["open", "supported", "open"]),
+            (control[1], (denial,), pooled),
+        ):
+            with self.subTest(extra=extra):
+                session = dialogue.Session()
+                answers, pools, common, commitments = [], [], [], []
+                for line in transcript.splitlines():
+                    move = line.partition("#")[0].strip()
+                    start = len(session.samples)
+                    session.turn(line)
+                    rows = session.samples[start:]
+                    if extra and rows:
+                        self.assertEqual(line.partition("#")[2].split(),
+                                         [row[3].upper() for row in rows])
+                    if move == f"P + {claim}":
+                        commitments.extend(row[:4] for row in rows)
+                    if move == f"P ? {claim}":
+                        answers.append(rows[0][3])
+                        self.assertEqual(session.context(("C",)), (("451",), {}))
+                        p = dialogue.close(*session.context(("P",)))
+                        c = dialogue.close(*session.context(("C",)))
+                        common.append(p.keys() & c.keys() & {claim, denial})
+                        pool = dialogue.close(*session.context(("P", "C")))
+                        pools.append(dialogue.status(pool, claim))
+                self.assertFalse(session.stack)
+                expected = [((), grants + extra, claim, private[0])]
+                if extra:
+                    expected.append(((), grants + extra + (claim,), claim, "both"))
+                self.assertEqual(commitments, expected)
+                self.assertEqual(answers, private)
+                self.assertEqual(pools, pooled)
+                self.assertEqual(common, [set(extra)] * 3)
+                if extra:
+                    count = "count(natures,two)"
+                    self.assertEqual([s[:4] for s in session.samples if s[2] == count],
+                                     [((), grants + extra + (claim,), count, "open")])
+                    self.assertEqual([s[3] for s in session.samples if s[0] and s[1]], pooled)

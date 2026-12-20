@@ -211,6 +211,45 @@ python3.12 -B -m casaubon.patristics oration-30 1
 python3.12 -B -m casaubon.patristics oration-30 8
 ```
 
+## Mason control · Who holds both signs?
+
+Would the pooled answer change if P already denied suffering in the
+Godhead? In a fresh `python3.12 -B dialogue.py` session this hypothetical
+control repeats P’s three grants and C’s private choice of `451`.
+P adds one local denial drawn from [Mason’s commentary](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L152-L157)
+on `oration-30` §1. Gregory’s wording names the sufferer. The exclusion
+is Mason’s reading of the respect in which he suffered.
+
+```dialogue
+P + crucified(word,human)    # OPEN
+P + god(word)                # OPEN
+P + count(subjects,one)      # OPEN
+C uses 451
+P + !suffered(word,divine)   # OPEN
+P ? suffered(word,divine)    # OPPOSED
+P&C ? suffered(word,divine)  # OPPOSED
+push
+P + suffered(word,divine)    # OPPOSED BOTH
+P ? suffered(word,divine)    # BOTH
+P ? count(natures,two)       # OPEN
+P&C ? suffered(word,divine)  # BOTH
+pop
+P ? suffered(word,divine)    # OPPOSED
+P&C ? suffered(word,divine)  # OPPOSED
+```
+
+The two answers on the same line locate the conflict. P faces
+`OPPOSED` before committing. The interpreter then reports `BOTH`
+automatically, even before P asks again. Discharging the affirmation
+leaves P’s denial in place. The count of two natures remains `OPEN`
+for P in this fragment.
+
+In both trials the pool moves from `OPPOSED` to `BOTH` and back to
+`OPPOSED`. Only in the first trial does the conflict require pooling.
+Comparing the speakers’ separate conclusions at all three stages gives
+neither sign of divine suffering in common in the first trial and only
+the denial in this control. C never shares P’s temporary affirmation.
+
 ## Ask the same question twice
 
 Two hypothetical readers, V for Vincent and C for Chalcedon, accept
