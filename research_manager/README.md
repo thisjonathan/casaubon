@@ -245,8 +245,12 @@ Use `./rmgr monitor catalog-continuation --once` for progress and
 ### Adding work and adjusting parallelism
 
 The [research writing batch](examples/research-writing.json) assigns the
-thirteen studies, the collection index, a repository map and seven method
-guides to separate file scopes. The [organization batch](examples/code-organization.json)
+thirteen registered studies, the exploratory study of restoration, the
+collection index, a repository map and seven method guides to separate
+file scopes. This second edition is for fresh campaigns. A campaign
+that already imported the first edition retains its assignments. The
+[theory batch](examples/unifying-theory.json) covers restoration without
+reissuing the original studies. The [organization batch](examples/code-organization.json)
 separates command discovery and text matching from their callers and maps the
 verification workflows. Both assume the studies and tools already exist.
 
@@ -367,7 +371,11 @@ campaign. Each option works independently with `--rolling-head` and
 priority. These rounds take turns with editorial review and planning.
 Their cursors survive a restart. A missed interval triggers one review
 of the most recent window. A failed report stays visible and consumes
-its slot in the sequence.
+its slot in the sequence. A timed-out synthesis or historian assignment
+can be retried with `./rmgr retry TASK --reason 'interrupted by sleep'`
+within the campaign's retry limit. It waits for the corresponding review
+option, uses its original checkout and evidence, and costs one call.
+It retains its read-only role.
 
 The historian sees a Greek or Latin excerpt and its language without the
 catalog ID, gloss, attribution, rule choices, campaign objective or the
@@ -398,6 +406,13 @@ assignments require the `texts-and-proofs` campaign's file permissions.
 The batch can be inspected with
 `./rmgr enqueue texts-and-proofs research_manager/examples/foundations.json`
 before applying it with `--apply`.
+
+The [unifying theory batch](examples/unifying-theory.json) asks for
+general statements and historical counterexamples within existing studies.
+The worker and planner guides ask for the nearest result, a potential
+generalization and the difference it makes to a passage before proposing
+a new investigation. The critic evaluates this rationale. It is a research
+instruction, with no automatic judgment of mathematical novelty.
 
 ### What would change an earlier answer?
 
@@ -541,7 +556,12 @@ budget unless you lower it. Reimporting a campaign never refills it.
 
 **The entire budget can be spent quickly.** The manager does not pace calls.
 `--until +24h` cannot extend an eight-hour campaign. Runs end early when work
-drains, awaits decisions or hits another limit. Keep the machine awake.
+drains, awaits decisions or hits another limit. The absolute campaign
+deadline includes sleep. Each running worker uses a monotonic timer.
+On macOS system sleep suspends this timer, so waking after an hour
+does not by itself terminate a worker. The next heartbeat updates the
+displayed deadline, bounded by the campaign end. Keeping the machine
+awake allows the campaign to make progress during that time.
 An investigate campaign produces findings. To get patches during the run,
 use explicit implement seeds and paths in a patch campaign. To choose which findings
 need durable tests afterwards, use [promotion](#promote-findings-to-patches).

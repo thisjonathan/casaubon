@@ -135,3 +135,89 @@ missing only (a,c). Python uses membership in
 finite sets for inhabitation and [product](../../casaubon/explore.py) for
 paired edges. Agda checks the proof independently. The correspondence
 between these representations remains informal.
+
+## When is a change of names harmless?
+
+Does B merely rename A’s “one will”? Both speakers deliberately share
+the same initial document, with no local claims or readings. In the
+[original exchange](../../sources/07-wills/dialogue.txt), dropping the
+other questions leaves this replay.
+
+```text
+use 681
+A ? one will
+A read will natural
+A ? one will
+B read will personal
+B ? one will
+B uses 2014
+B ? one will
+```
+
+Both runs give AMBIGUOUS, OPPOSED, OPEN and SUPPORTED. The first response
+precedes a typed question. In the [local mapping](../../sources/07-wills/case.json),
+681, *Exposition*, natural volitions and action, grants two natural wills.
+The same-axis exclusion rule derives a denial of one natural will.
+Neither sign of the personal count follows in that fragment. B alone adds
+2014, Cairo §8, p. 5, which grants one personal will directly. The
+[source notes](../../sources/07-wills/README.md) link both documents.
+Reading unity of subject as sufficient for one personal will would already
+settle B’s question under 681. That reading adds an inference absent here.
+
+### What has to move with a term?
+
+[KnowledgeOrder.transport](../../agda/KnowledgeOrder.agda) lifts a proof
+along grant inclusion with its conclusion fixed. The exchange argument
+in [Conversation](../../agda/Conversation.agda) uses two such lifts for
+the two directions of evidence. Neither changes the question or the rule
+table. [SignSymmetry](../../agda/SignSymmetry.agda) extends that argument
+to two ground presentations with common sorts, predicates and finite lists
+of argument sorts. Each presentation supplies its own terms per sort,
+signed grants and rules with finite ordered premise lists.
+
+A `Map` sends each term to a term of the same sort, keeping predicates
+and signs fixed. Every grant must have a translated grant and every rule
+a translated rule with all premises and the head mapped together.
+`transport` rebuilds finite proof trees recursively. A return map satisfying
+the same requirements and undoing the first map on source terms gives
+`reflect` at every translated question. Induction over the arguments
+restores the original literal. This one inverse law suffices there.
+An `Iso` requires both laws, so either presentation can be the source.
+The laws concern terms and impose no equality on proof witnesses.
+
+For a question of either sign, the same maps work on its opposite.
+`preserveStatus` sends derivations forward and precomposes impossibility
+proofs with reflection. `reflectStatus` reverses the roles. Thus supported,
+opposed, unsettled (OPEN) and both each travel both ways. A denial is a
+derivation in its own right. Ruling out a derivation requires a function
+to the empty type. These implications require no decision procedure.
+`agrees` checks the four evidence clauses against
+[Councils.Status](../../agda/Councils.agda). The generic proof does not
+identify every generated constructor with a rule in this presentation.
+
+### What if the two axes become one?
+
+The hypothetical `Counts` example keeps just two grants, two natural
+wills and one personal will, and one rule deriving denial of one natural
+will from two. In `exchange` the axis names trade places throughout,
+including in the rule. Numbers stay fixed. The translated question about
+one remains opposed. Moving only the grants would leave that question open.
+
+Mapping both axes to natural instead makes the two distinct questions
+about one coincide (`coalesce`). At the image, the second grant supplies
+the affirmation and the rule supplies the denial (`merged`). Pulling the
+affirmation back to the original natural count is impossible
+(`failsReflection`). This is a failure of a general guarantee for arbitrary
+maps. It leaves the historical readings fixed. The actual dialogue changes
+which formula a speaker asks about within a fixed vocabulary.
+
+The [offline check](../../tests/test_foundations_rename.py) compares the
+swap on every subset of eight signed grants (two axes, two numbers and
+two signs), asking all eight questions each time. One rule application
+suffices because the only head is negative and the premise positive.
+This trial neither changes the registry nor checks the whole interpreter.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_rename
+(cd agda && agda --no-libraries --safe --without-K All.agda)
+```

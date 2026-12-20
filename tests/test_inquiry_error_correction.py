@@ -22,12 +22,23 @@ DISTANCES = {
     "god suffered": [7],
 }
 
+# Each entry lists the OPPOSED and SUPPORTED keys. All others are OPEN.
+COLLISIONS = {
+    ("Vincent14", "!fusion"): ("451 553 681 2014", ""),
+    ("681", "count(natures,two)"): ("451 553 Vincent14", ""),
+    ("2014", "!fusion"): ("451 553", ""),
+    ("Nestorius", "!suffered(word,divine)"): ("431", "553 Gregory101"),
+    ("Leo28", "crucified(word,human)"): ("431 Nestorius", "553 Gregory101"),
+    ("451", "!suffered(word,divine)"): ("431 Nestorius", "Leo28 553 Gregory101"),
+    ("553", "crucified(word,human)"): ("431 Nestorius", "Leo28 Gregory101"),
+}
+
 
 @cache
-def derives(key, literal):
+def derives(key, literal, withheld=None):
     """Search backwards on the acyclic rules, without dialogue.close or status."""
-    return literal in DOCS[key].claims or any(
-        all(derives(key, premise) for premise in rule.premises)
+    return (literal != withheld and literal in DOCS[key].claims) or any(
+        all(derives(key, premise, withheld) for premise in rule.premises)
         for rule in RULES.values() if rule.conclusion == literal
     )
 
@@ -183,6 +194,125 @@ class ErrorCorrectionTests(unittest.TestCase):
                              [3, 4, 2])
             self.assertEqual([KEYS[j] for j in differences(fusion, number)], ["681", "2014"])
             self.assertEqual(len(substitutions(fusion) & substitutions(number)), 2)
+
+    def test_single_grant_withdrawals(self):
+        nature = ("one nature", "one incarnate nature")
+        suffering = "god suffered"
+        expected = {
+            ("Vincent14", "!fusion"): (3, 4, 2),
+            ("681", "count(natures,two)"): (4, 3, 2),
+            ("2014", "!fusion"): (3, 3, 2),
+            ("Nestorius", "!suffered(word,divine)"): (6,),
+            ("Leo28", "crucified(word,human)"): (6,),
+            ("451", "!suffered(word,divine)"): (6,),
+            ("553", "crucified(word,human)"): (6,),
+        }
+        baseline = {phrase: vectors(phrase) for phrase in dialogue.PHRASES}
+        claims = {phrase: {row["sense"]: row["claim"]
+                           for row in reading_table(phrase, KEYS)["rows"]}
+                  for phrase in baseline}
+
+        def radius(profile):
+            return (min(profile) - 1) // 2
+
+        losses = {}
+        trials = {}
+        for i, key in enumerate(KEYS):
+            grants = DOCS[key].claims
+            for literal in grants:
+                withdrawal = key, literal
+                trials[withdrawal] = {}
+                known = dialogue.close(local={p: key for p in grants if p != literal})
+                for phrase, original in baseline.items():
+                    trial = {sense: replace(word, i, dialogue.status(known, claims[phrase][sense]))
+                             for sense, word in original.items()}
+                    for sense, claim in claims[phrase].items():
+                        signs = 2 * derives(key, claim, literal) + derives(key, "!" + claim, literal)
+                        self.assertEqual(trial[sense][i], VERDICTS[signs], (withdrawal, phrase, sense))
+                    trials[withdrawal][phrase] = trial
+                    profile = tuple(len(differences(a, b))
+                                    for a, b in combinations(trial.values(), 2))
+                    if radius(profile) < radius(DISTANCES[phrase]):
+                        losses[withdrawal, phrase] = profile
+
+        self.assertEqual(len(trials), 114)
+        self.assertEqual(len(losses), 10)
+        self.assertEqual(losses, {
+            (withdrawal, phrase): profile for withdrawal, profile in expected.items()
+            for phrase in (nature if len(profile) == 3 else (suffering,))
+        })
+        self.assertEqual(COLLISIONS.keys(), expected.keys())
+        for (withdrawal, phrase), profile in losses.items():
+            opposed, supported = COLLISIONS[withdrawal]
+            record = dict.fromkeys(opposed.split(), "opposed")
+            record.update(dict.fromkeys(supported.split(), "supported"))
+            self.assertLessEqual(record.keys(), DOCS.keys())
+            mixed = tuple(record.get(k, "open") for k in KEYS)
+            senses = ("fusion", "number") if phrase in nature else ("flesh", "divinity")
+            for sense in senses:
+                word = trials[withdrawal][phrase][sense]
+                self.assertEqual(len(differences(mixed, word)), radius(profile) + 1,
+                                 (withdrawal, phrase, sense))
+
+        self.assertEqual(trials["Vincent14", "!changed"], baseline)
+        for event in ("suffered", "crucified"):
+            self.assertEqual(trials["Cyril12", f"{event}(word,human)"], baseline)
+        for phrase in nature:
+            rows = trials["451", "count(natures,two)"][phrase]
+            profile = tuple(len(differences(a, b)) for a, b in combinations(rows.values(), 2))
+            self.assertEqual((min(DISTANCES[phrase]), radius(DISTANCES[phrase])), (3, 1))
+            self.assertEqual((min(profile), radius(profile)), (4, 1))
+            for key in ("451", "553"):
+                control = trials[key, "count(natures,two)"][phrase]
+                self.assertEqual([len(differences(a, b)) for a, b in combinations(control.values(), 2)],
+                                 [4, 4, 4])
+
+            rows = trials["Vincent14", "!fusion"][phrase]
+            mixed = replace(rows["fusion"], KEYS.index("681"), "opposed")
+            self.assertEqual([mixed[KEYS.index(k)] for k in ("681", "2014")],
+                             ["opposed", "opposed"])
+            for sense in ("fusion", "number"):
+                self.assertEqual(len(differences(mixed, rows[sense])), 1)
+
+        record = {"431": "opposed", "Nestorius": "opposed",
+                  "553": "supported", "Gregory101": "supported"}
+        mixed = tuple(record.get(k, "open") for k in KEYS)
+        rows = trials["Leo28", "crucified(word,human)"][suffering]
+        for sense, keys in (("flesh", ["431", "Nestorius", "Cyril12"]),
+                            ("divinity", ["451", "553", "Gregory101"])):
+            self.assertEqual([KEYS[i] for i in differences(mixed, rows[sense])], keys)
+
+        paper = (RESEARCH / "error-correction.md").read_text(encoding="utf-8")
+        heading = "## Which withdrawals reduce the correction radius?"
+        self.assertIn(heading, paper)
+        section = " ".join(paper.partition(heading)[2].partition("\n## ")[0].split())
+        self.assertIn("114 single withdrawals", section)
+        self.assertIn("ten losses", section)
+        for (key, literal), profile in expected.items():
+            self.assertIn(f"* `{key}` without `{literal}` gives {', '.join(map(str, profile))}.",
+                          section)
+        for detail in ("minimum falls from 3 to 2", "radius from 1 to 0",
+                       "minimum falls from 7 to 6", "radius from 3 to 2",
+                       "`681` and `2014` both read OPPOSED",
+                       "OPPOSED at `431` and `Nestorius`, SUPPORTED at `553` and `Gregory101`",
+                       "`Vincent14` without `!changed`", "`Cyril12`", "`cross`",
+                       "minimum rises from 3 to 4", "radius stays at 1"):
+            self.assertIn(detail, section)
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("](error-correction.md#which-withdrawals-reduce-the-correction-radius)", index)
+
+    def test_collision_records_for_every_loss(self):
+        heading = "### Which copies fit two readings after each withdrawal?"
+        paper = (RESEARCH / "error-correction.md").read_text(encoding="utf-8")
+        self.assertIn(heading, paper)
+        section = paper.partition(heading)[2].partition("\n## ")[0]
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("](error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)", index)
+        self.assertIn("4, 4, 4", section)
+        self.assertIn("Withdrawn at | Grant | OPPOSED | SUPPORTED", section)
+        self.assertIn("All other entries are OPEN", section)
+        for (key, grant), (opposed, supported) in COLLISIONS.items():
+            self.assertIn(f"{key} | `{grant}` | {opposed} | {supported or '—'}\n", section)
 
     def test_reduced_dialogue(self):
         path = RESEARCH / "error-correction.md"

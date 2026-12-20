@@ -14,6 +14,54 @@ GAMMA3 = ("A + born(child,mary,human)", "B + god(word)", "B + sameperson(child,w
 
 
 class QuoteVoiceTests(unittest.TestCase):
+    def test_prior_derivation_same_verdict(self):
+        module = ROOT / "agda/Attribution.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        for path in (module, guide):
+            self.assertTrue(path.is_file(), path)
+        source = module.read_text(encoding="utf-8")
+        article = guide.read_text(encoding="utf-8")
+        prior = source.partition("module PriorDerivation ")[2].partition("\nmodule ")[0]
+        self.assertIn("  sameVerdict : Derive (Pool Γ) p →", prior)
+        self.assertIn("[PriorDerivation.sameVerdict](../../agda/Attribution.agda)", article)
+        repeated = source.partition("module RepeatedGrant ")[2].partition("\nmodule ")[0]
+        self.assertIn("  sameVerdict :", repeated)
+        for witness in ("Documentary.letterVerdict", "Distributed.titleVerdict",
+                        "Distributed.titleAfterBirth"):
+            self.assertIn(f"[{witness}](../../agda/Attribution.agda)", article)
+
+        extra = (("beforeages(word)", "supported"), ("created(word)", "opposed"),
+                 (TITLE, "open"))
+        self.assertIn("\n".join(f"A&B ? {q}" for q, _ in extra), article)
+
+        for setup, claim, private, joint, control, missing in [
+            (("B uses Arius", "A uses 325"), P, "opposed", "both",
+             (f"B ~ {P}", "A uses 325"), "opposed"),
+            (GAMMA3, TITLE, "open", "supported", GAMMA3[:-1], "open"),
+        ]:
+            for lines, expected in [(setup, joint), (control, missing)]:
+                with self.subTest(lines=lines):
+                    pools = []
+                    for move in ("~", "+"):
+                        session = Session()
+                        trial = (*lines, f"A {move} {claim}", f"A&B ? {claim}", f"A ? {claim}")
+                        if lines == setup:
+                            self.assertIn("\n".join(trial), article)
+                        for line in trial:
+                            session.turn(line)
+                        pools.append(set(close(*session.context(("A", "B")))))
+                        self.assertEqual([row[3] for row in session.samples[-2:]],
+                                         [expected, private] if move == "~" else [joint, joint])
+                        if lines == setup and claim == P:
+                            for question, verdict in extra:
+                                session.turn(f"A&B ? {question}")
+                                self.assertEqual(session.samples[-1][3], verdict)
+                    if lines == setup:
+                        self.assertEqual(pools[0], pools[1])
+                    else:
+                        self.assertNotIn(claim, pools[0])
+                        self.assertEqual(pools[1], pools[0] | {claim})
+
     def test_report_or_commit(self):
         for supplier, move, expected in [
             ("+", "~", ("both", "opposed")),
@@ -104,11 +152,12 @@ class QuoteVoiceTests(unittest.TestCase):
     def test_without_prior_derivation(self):
         for setup, claim, before, after in [
             ((f"B ~ {P}", "A uses 325"), P, "opposed", "both"),
+            (("B uses none", "A uses 325"), P, "opposed", "both"),
             (GAMMA3[:-1], TITLE, "open", "supported"),
         ]:
             pools = []
             for move, expected in [("~", before), ("+", after)]:
-                with self.subTest(claim=claim, move=move):
+                with self.subTest(setup=setup, claim=claim, move=move):
                     session = Session()
                     for line in setup:
                         session.turn(line)
@@ -128,6 +177,7 @@ class QuoteVoiceTests(unittest.TestCase):
         article = guide.read_text(encoding="utf-8")
         for theorem in ("PriorDerivation.equivalence", "PriorDerivation.forwardStatus",
                         "PriorDerivation.backwardStatus", "Documentary.backward",
+                        "Documentary.replaceCommitment", "WithoutLetter.noBackward",
                         "Distributed.collapse", "Distributed.nested"):
             name, lemma = theorem.split(".")
             with self.subTest(theorem=theorem):
@@ -135,6 +185,11 @@ class QuoteVoiceTests(unittest.TestCase):
                 self.assertTrue(marker, name)
                 self.assertIn(f"  {lemma} :", body.partition("\nmodule ")[0])
                 self.assertIn(f"[{theorem}](../../agda/Attribution.agda)", article)
+        documentary = source.partition("module Documentary where")[2].partition("\nmodule ")[0]
+        self.assertIn("  backward : Transport (Pool accepted) (Pool quoted)", documentary)
+        self.assertIn("  noReverseInclusion : Inclusion (Pool accepted) (Pool quoted) → ⊥",
+                      documentary)
+        self.assertIn("`B uses none`", article)
         trial = (*GAMMA3, f"A ~ {TITLE}", f"A&B ? {TITLE}", f"A ? {TITLE}")
         self.assertIn("\n".join(trial), article)
 

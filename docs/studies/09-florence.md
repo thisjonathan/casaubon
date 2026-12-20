@@ -91,7 +91,8 @@ being other than the Father. Likewise *τὸ γεγεννῆσθαι, καὶ τ
 by their relations within one divine nature. Gregory leaves the manner
 of both mysterious at the close of §8.
 
-The strongest case for finding Florence’s “one” here comes later.
+### Does Gregory count principles?
+
 In [§14](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1257-L1320)
 Gregory sees one when he considers the Godhead, *τὴν πρώτην αἰτίαν, καὶ τὴν μοναρχίαν*
 (“the first cause and the monarchy”). A reader might count that first
@@ -101,6 +102,19 @@ as one principle **of the Spirit’s procession**. Identifying the
 first cause with that joint principle would require a further argument.
 The analogy between unity and distinction supplies neither that count
 nor an exclusion of the Son.
+
+[§30](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2922-L2930)
+puts a number beside the word for principles. How can the Spirit be
+spoken of as given or sent? Gregory refers such language to the first
+cause so that the source may be clear and *μὴ τρεῖς ἀρχαὶ μεμερισμέναι πολυθέως παραδεχθῶσιν*
+(“three divided principles may not be admitted in polytheistic fashion”,
+my tentative local gloss). The [edition’s note](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2959-L2967)
+reads the question of source as asking from whom the Spirit proceeds.
+On that reading, the singular first cause gives a reader reason to
+argue for one source. Yet “divided” matters. Gregory guards against
+splitting the Godhead while also warning against collapsing personal
+distinctions. Neither warning identifies Father and Son together
+as the one principle that Florence names.
 
 The [reader guide](../../sources/_texts/first1k/README.md) lists
 `oration-31` as an edition key. It adds no document or grant. The Greek
@@ -127,6 +141,7 @@ python3.12 -B -m casaubon.patristics oration-31 7
 python3.12 -B -m casaubon.patristics oration-31 8
 python3.12 -B -m casaubon.patristics oration-31 9
 python3.12 -B -m casaubon.patristics oration-31 14
+python3.12 -B -m casaubon.patristics oration-31 30
 python3.12 -B -m casaubon source 381 'begotten(word,father)'  # SUPPORTED
 python3.12 -B -m casaubon source 381 'begotten(spirit,father)'  # OPEN
 python3.12 -B -m casaubon source 381 'count(principles,one)'  # OPEN
@@ -134,6 +149,28 @@ python3.12 -B -m casaubon source 382 'count(essences,one)'  # SUPPORTED
 python3.12 -B -m casaubon source 382 'count(principles,one)'  # OPEN
 python3.12 -B -m casaubon source 1439 'count(principles,one)'  # SUPPORTED
 ```
+
+### What follows from denying three?
+
+For a **hypothetical** trial, I drop “divided” and take “principles”
+to count principles of the Spirit’s procession. Both choices go beyond
+the Greek. In a fresh `python3.12 -B dialogue.py` session with no
+documents, commitments or readings, the first line checks the denial
+before adding it as the sole premise.
+
+```dialogue
+Reader - count(principles,three)  # OPEN
+Reader ? count(principles,three)  # OPPOSED
+Reader ? count(principles,one)  # OPEN
+Reader ? count(principles,two)  # OPEN
+Reader ? jointorigin(spirit,father,word)  # OPEN
+```
+
+The [count rules](../../casaubon/corpus.py#L94-L101) let either one
+or two exclude three. The signed denial alone selects neither count
+and names no contributors. Here `OPEN` means that neither sign follows
+in this trial. The [Python test](../../tests/test_context_09.py) checks
+the trial separately from the certified case.
 
 ## Try the rival readings
 

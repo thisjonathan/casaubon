@@ -1,0 +1,144 @@
+"""Signed closure, residual proof supports and compatible editorial choices.
+
+These functions accept finite experimental programs. They do not modify the
+registered rules, grants or proofs. Negatively signed literals are atoms too.
+"""
+
+from dataclasses import dataclass
+from itertools import chain, product
+from types import MappingProxyType
+from collections.abc import Mapping
+
+from .corpus import RULES
+
+
+def closure(grants, rules=RULES):
+    """Least fixed point, including unconditional and cyclic rules."""
+    known = set(grants)
+    while True:
+        before = len(known)
+        for rule in rules.values():
+            if known.issuperset(rule.premises):
+                known.add(rule.conclusion)
+        if len(known) == before:
+            return frozenset(known)
+
+
+@dataclass(frozen=True)
+class RuleTest:
+    """Each guard suffices. Otherwise the pool witnesses a failure of additivity."""
+
+    guards: tuple
+    absent: tuple
+    counterexample: tuple | None
+
+
+def audit(documents, rules=RULES):
+    """Test preservation of all unions using only the singleton closures.
+
+    Each document maps to its direct grants. The empty pool counts. For each
+    unguarded rule, choose one supplier per premise avoiding the conclusion.
+    A witness pool need not be minimal.
+    """
+    suppliers = {}
+    for key, grants in documents.items():
+        for literal in closure(grants, rules):
+            suppliers.setdefault(literal, set()).add(key)
+    results = {}
+    for name, rule in rules.items():
+        heads = suppliers.get(rule.conclusion, set())
+        missing = tuple(p for p in rule.premises if p not in suppliers)
+        guards = tuple(p for p in rule.premises if suppliers.get(p, set()) <= heads)
+        pool = None
+        if not guards:
+            pool = tuple(dict.fromkeys(
+                next(d for d in documents if d in suppliers[p] and d not in heads)
+                for p in rule.premises
+            ))
+        results[name] = RuleTest(guards, missing, pool)
+    return results
+
+
+def minimal(family):
+    """Keep the inclusion-minimal sets in a finite family."""
+    kept = []
+    for candidate in sorted(set(map(frozenset, family)), key=len):
+        if not any(old <= candidate for old in kept):
+            kept.append(candidate)
+    return frozenset(kept)
+
+
+@dataclass(frozen=True)
+class Basis:
+    vocabulary: frozenset
+    requirements: Mapping
+
+    def report(self, grants, queries):
+        """Canonical summary for a sequence of unsigned queries."""
+        state = frozenset(grants)
+        if not state <= self.vocabulary:
+            raise ValueError("Use only input grants of this basis")
+        return tuple((residual(self.requirements.get(q, ()), state),
+                      residual(self.requirements.get("!" + q, ()), state)) for q in queries)
+
+
+def supports(vocabulary, rules=RULES):
+    """All minimal private grant sets for each reachable sign.
+
+    Iterate to a fixed point. The upward closures only grow. There are
+    finitely many subsets of the vocabulary, possibly exponentially many.
+    """
+    vocabulary = frozenset(vocabulary)
+    result = {p: frozenset({frozenset({p})}) for p in vocabulary}
+    while True:
+        changed = False
+        for rule in rules.values():
+            if any(p not in result for p in rule.premises):
+                continue
+            head = rule.conclusion
+            old = result.get(head, frozenset())
+            choices = product(*(result[p] for p in rule.premises))
+            new = minimal(chain(old, (frozenset().union(*xs) for xs in choices)))
+            if new != old:
+                result[head] = new
+                changed = True
+        if not changed:
+            return Basis(vocabulary, MappingProxyType(result))
+
+
+def residual(requirements, grants):
+    """Minimal outstanding requests after the indicated private contributions."""
+    given = frozenset(grants)
+    return minimal(frozenset(s) - given for s in requirements)
+
+
+def compatible(families):
+    """Natural join of local alternative assignments on their shared variables.
+
+    Each family is a collection of dictionaries. An absent variable imposes
+    no constraint. Return distinct partial assignments as sets of key-value pairs.
+    """
+    choices = {frozenset()}
+    for family in families:
+        options = [dict(row) for row in family]
+        combined = set()
+        for choice in choices:
+            current = dict(choice)
+            for option in options:
+                if all(current[k] == option[k] for k in current.keys() & option.keys()):
+                    combined.add(frozenset((current | option).items()))
+        choices = combined
+        if not choices:
+            break
+    return frozenset(choices)
+
+
+def obstruction(families):
+    """One inclusion-minimal incompatible collection of named constraints, if any."""
+    constraints = {k: tuple(rows) for k, rows in families.items()}
+    if compatible(constraints.values()):
+        return None
+    for key in list(constraints):
+        if not compatible(rows for k, rows in constraints.items() if k != key):
+            del constraints[key]
+    return tuple(constraints)

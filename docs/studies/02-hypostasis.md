@@ -246,3 +246,153 @@ of the affirmation to the empty type. Forward closure and backward
 certificate search share premises and rules. [Agda checks](../../agda/README.md#what-the-check-establishes)
 the emitted contexts of the canonical judgments. The additional trials
 above run in Python. Neither check settles the historical reading.
+
+## Which witnesses survive a change of editor?
+
+The [minimum selections](../research/witnesses.md#why-two-become-five)
+depend on what counts as a distinction. Even silence about personal
+subsistences can distinguish the two readings if the fragment settles
+the corresponding question about essence. What if an editor hesitates
+over **both** the Alexandrian agreement and the Latin count?
+
+### What did the parties agree to count?
+
+On an ontological reading of `362`, acceptance of the two explanations
+commits the synod to both counts. The report of *real* subsistences in
+§5 weighs in favour of this reading. Yet a party can accept another's
+usage without adopting its count as a formula of its own. On this
+reading of verbal accommodation, what can an editor safely attribute
+to the agreement as a whole?
+
+Three trial mappings hold **R** (`sameessence(word,father)`) fixed as
+a control from the case file. The summary alone does not independently
+establish that relation. **Agreement** retains the registered counts
+**E** (`count(essences,one)`) and **H** (`count(hypostases,three)`).
+**Essence** accepts the §6 identification and counts one essence but
+treats the §5 number as the speakers' own formulation. **Accommodation**
+applies that caution to both parties. It withholds both numbers even
+though the summary reports them. This is a stress test of attribution
+to the joint agreement. R by itself entails neither count. The
+[local XML inventory](../../sources/_texts/first1k/README.md) includes
+other works under Athanasius. It supplies no *Tomus* text to adjudicate
+the scope of assent.
+
+For `Tert25`, the words *Ego et pater unum sumus* belong to the
+quotation within the [25.1 excerpt](../../sources/catalog.json#L271-L283).
+The [Clementine text of John 10:30](../../sources/_texts/john-clementine.txt#L468)
+also has *unum sumus*. The surrounding contrast *unum … non unus*
+belongs to Tertullian's explanation. The verse supplies no technical
+noun for *tres*. This [edition of John](../../sources/_texts/README.md)
+provides a comparison only. The catalog wording stands and no grant
+is added.
+
+**Substance** is the registered E. **Sharing** takes *non ad numeri
+singularitatem* seriously enough to withhold E. Its empty list records
+the limits of these predicates. **Gloss** and **Denial** respectively
+add **D** (`!count(hypostases,one)`) to those two readings. Both carry
+the supplied “person” in the gloss over to the technical personal axis.
+That extra step need not license a positive count. **Three** goes
+further as a stress test, assigning *tres* to H alongside E. Here D
+follows by exclusion and costs no direct grant.
+
+The table gives complete hypothetical replacements. For each number
+the two columns compare essence and person **within the same row**.
+
+| Mapping | Grants | One essence | One person | Three essences | Three persons |
+| --- | --- | --- | --- | --- | --- |
+| Agreement | R E H | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED |
+| Essence | R E | SUPPORTED | OPEN | OPPOSED | OPEN |
+| Accommodation | R | OPEN | OPEN | OPEN | OPEN |
+| Substance | E | SUPPORTED | OPEN | OPPOSED | OPEN |
+| Gloss | E D | SUPPORTED | OPPOSED | OPPOSED | OPEN |
+| Three | E H | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED |
+| Sharing | — | OPEN | OPEN | OPEN | OPEN |
+| Denial | D | OPEN | OPPOSED | OPEN | OPEN |
+
+The scope of synodal assent and the force of a Latin gloss are
+different editorial decisions. Neither local record requires them to
+move together. The trial therefore crosses all three rows for `362`
+with all five for `Tert25`, keeping each choice fixed across both
+numbers. In this two-document collection a single witness always
+suffices when separation of both phrases is possible. In 13 of 15
+assignments at least one row distinguishes both. Accommodation with
+Sharing loses both distinctions. Accommodation with Denial loses
+only “three hypostases”. Even selecting both documents then fails.
+The [Agda lemma Independent.combine](../../agda/Observations.agda)
+explains why local ties for a fixed pair can coexist under independent
+choices. It cannot warrant the independence assumption or the mappings.
+
+### Which minimum selections still work across all seven phrases?
+
+The [finite check](../../tests/test_foundations_hypostasis.py) uses
+[`assess` and `distinctions`](../research/observations.md) with full
+verdicts. All other 20 keys stay fixed. For the two hypostasis phrases
+alone, the four baseline singletons are `362`, `Tert25`, `382` and
+`553`. Only the last two work across all 15 choices. For the full
+vocabulary a selection must distinguish
+each of the eleven within-phrase pairs in at least one document.
+Survival after any one deletion requires two such documents per pair.
+The test enumerates subsets of the 22 keys from size zero through
+the first successful sizes, two and five respectively, under the
+registered mapping. Every trial only removes distinctions relative
+to that baseline. Thus only the original winners need retesting.
+
+**Both minimum pairs survive every choice.** Each uses `553` with
+`681` or `2014`. Neither depends on the disputed witnesses. The table
+counts how many of the 18 minimum five-document selections still
+work after every possible single deletion.
+
+| 362 / Tert25 | Substance | Gloss | Three | Sharing | Denial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Agreement | 18 | 18 | 18 | 12 | 12 |
+| Essence | 18 | 18 | 18 | 12 | 12 |
+| Accommodation | 12 | 12 | 12 | 6 | 6 |
+
+**Six work without knowing either editor's choice.** Each contains
+`553`, `681`, `2014` and `382`, plus one witness to suffering from
+`431`, `Nestorius`, `Cyril12`, `Leo28`, `451` or `Gregory101`.
+In the original 18, the place occupied by `382` could also go to
+`362` or `Tert25`. That witness must distinguish both hypostasis
+phrases if `553` disappears. For example, with `Tert25` instead of
+`382` and `451` as the fifth member, changing Gloss to Denial leaves
+the answer about one person OPPOSED. Yet after losing `553`, all
+four remaining documents tie the readings of “three hypostases”.
+The lost distinction depended on counting substance.
+
+### Can one comparison survive alone?
+
+In a fresh `python3.12 -B dialogue.py` session B starts with no books,
+commitments or readings. Explicit formulas take B from Sharing to
+Denial. The first four questions all return OPEN. The denial itself
+is OPEN before commitment. Afterwards only the personal one is OPPOSED.
+
+```dialogue
+B ? count(essences,one)
+B ? count(hypostases,one)
+B ? count(essences,three)
+B ? count(hypostases,three)
+B - count(hypostases,one)
+B ? count(essences,one)
+B ? count(hypostases,one)
+B ? count(essences,three)
+B ? count(hypostases,three)
+```
+
+Deleting the four questions about three leaves the smallest exchange
+showing both readings of “one” before and after the change, from the
+same empty start. The answers go from OPEN / OPEN to OPEN / OPPOSED.
+
+```dialogue
+B ? count(essences,one)
+B ? count(hypostases,one)
+B - count(hypostases,one)
+B ? count(essences,one)
+B ? count(hypostases,one)
+```
+
+The mapping tables, selections and both transcripts are Python checks
+from the repository root.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_hypostasis
+```

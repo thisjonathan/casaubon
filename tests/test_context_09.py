@@ -34,6 +34,7 @@ class FlorenceContextTests(unittest.TestCase):
             (8, "730-L802", "οὐ γεννητόν, οὐχ υἱός"),
             (9, "805-L872", "τὸ γεγεννῆσθαι, καὶ τὸ ἐκπορεύεσθαι"),
             (14, "1257-L1320", "τὴν πρώτην αἰτίαν, καὶ τὴν μοναρχίαν"),
+            (30, "2922-L2930", "μὴ τρεῖς ἀρχαὶ μεμερισμέναι πολυθέως παραδεχθῶσιν"),
         ):
             with self.subTest(chapter=number, phrase=phrase):
                 path = f".//{{*}}body/{{*}}div/{{*}}div[@subtype='chapter'][@n='{number}']/{{*}}p"
@@ -49,6 +50,25 @@ class FlorenceContextTests(unittest.TestCase):
                 self.assertIn(f"[§{number}](../../sources/_texts/first1k/{filename}#L{lines})",
                               self.study)
                 self.assertIn(phrase, self.study)
+
+    def test_hypothetical_denial_of_three(self):
+        session = dialogue.Session()
+        three = "count(principles,three)"
+        queries = (
+            (three, "opposed"),
+            ("count(principles,one)", "open"),
+            ("count(principles,two)", "open"),
+            ("jointorigin(spirit,father,word)", "open"),
+        )
+        lines = [f"Reader - {three}  # OPEN"]
+        lines.extend(f"Reader ? {claim}  # {status.upper()}" for claim, status in queries)
+        self.assertIn("```dialogue\n" + "\n".join(lines) + "\n```", self.study)
+        for line in lines:
+            session.turn(line)
+        self.assertEqual([row[:4] for row in session.samples], [
+            ((), (), "!" + three, "open"),
+            *(((), ("!" + three,), claim, status) for claim, status in queries),
+        ])
 
     def test_relations_and_counts(self):
         self.assertNotIn("oration-31", DOCS)

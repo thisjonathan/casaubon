@@ -2,6 +2,11 @@
 
 [The type system](../docs/language.md) · [History](../docs/history.md) · [Research guides](../docs/README.md) · [Command reference](../docs/cli/README.md)
 
+[Closure and observations](../docs/research/theory.md) connects the
+[rule audit, residual supports and editorial compatibility](theory.py)
+with [relative counts](counting.py). These experiments use the current
+case mappings without changing the interpreter.
+
 The shortest route through the code follows one question. **What does
 “one will” count?** The [language package](language/__init__.py) exposes
 the names, types and possible readings. The [interpreter](dialogue.py)

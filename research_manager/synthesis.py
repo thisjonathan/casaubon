@@ -16,7 +16,9 @@ Keep at most five important results across rounds, each tied to a task in this r
 the earlier shortlist. Keep a result only if still supported. Check its limits against
 the actual files. Identify a common theorem, redundant definitions, conclusions driven by
 modeling choices, an investigation to retire and the strongest feasible next result with a
-falsification test. Name the cases that would decide it. Where a historian's independent
+falsification test. Ask whether one theorem about closure, observations or admissible
+assignments could replace repeated studies. State which passage would read differently.
+Name the cases that would decide it. Where a historian's independent
 reading exists, compare its exact quotation and alternatives with the catalog and mapping,
 and say what changes. Mark unavailable evidence. Do not edit files, approve work, create
 tasks, execute suggested commands or give policy instructions."""
@@ -60,6 +62,20 @@ def _passage(s, oid, previous):
         return {k: row[k] for k in ("id", "language", "excerpt")}
 
 
+def can_retry(s, t, last):
+    """Only a timed-out read-only review with the original assignment can resume."""
+    kind = last["purpose"]
+    if (kind not in ("historian", "synthesis") or last["reason"] != "deadline"
+            or last["state"] != "failed" or last["revision"] != t["revision"]
+            or last["base_oid"] != t["base_oid"]):
+        return False
+    rows = s.rows(
+        "SELECT payload FROM events WHERE campaign=? AND task=? AND kind=?",
+        t["campaign"], t["id"], kind + "_round",
+    )
+    return len(rows) == 1 and parse(rows[0]["payload"])["base"] == t["base_oid"]
+
+
 def schedule(s, c, synthesis_every, historian_every):
     """Called in the reservation transaction after the existing critic budget check."""
     if not (synthesis_every or historian_every):
@@ -67,6 +83,17 @@ def schedule(s, c, synthesis_every, historian_every):
     cid = c["id"]
     if s.rows("SELECT 1 FROM tasks WHERE campaign=? AND role='planner' AND state='running'", cid):
         return None, None
+    # Never dispatch an interrupted report as the generic task-generating planner.
+    for kind, every in (("historian", historian_every), ("synthesis", synthesis_every)):
+        if every:
+            pending = s.rows(
+                """SELECT t.id FROM tasks t JOIN events e ON t.id=e.task
+                   WHERE t.campaign=? AND t.role='planner' AND t.state='queued'
+                   AND NOT t.stale AND e.kind=? ORDER BY e.seq LIMIT 1""",
+                cid, kind + "_round",
+            )
+            if pending:
+                return kind, s.task(pending[0]["id"])
     eligible = list(_eligible(s, cid))
     for kind, every in (("historian", historian_every), ("synthesis", synthesis_every)):
         if not every:

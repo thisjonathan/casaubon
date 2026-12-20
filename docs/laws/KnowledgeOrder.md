@@ -368,6 +368,73 @@ The mapped claims would then share the event even though the Agda
 book grants would still have different keys. The three trials run with
 `python3.12 -B -m unittest tests.test_theorem_greatest_lower`.
 
+### Can different books grant the same event directly?
+
+What changes if B keeps the objection but reads Cyril instead of Leo?
+In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml),
+the [catalog entry `cyril-cross`](../../sources/catalog.json#L126-L139)
+places both *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ* in the required
+confession about the Word. The [local reading](../../sources/04-ephesus/README.md#god-suffered)
+takes flesh as the human respect in each phrase. Thus `Cyril12` grants
+suffering directly, even though its crucifixion grant would also suffice
+by `cross`. The linked edition was not consulted.
+
+In a fresh hypothetical session with no grants or readings, only B’s
+book selection changes from the preceding trial.
+
+```text
+use none
+A uses Gregory101
+B uses Cyril12
+A - suffered(word,human)
+B - suffered(word,human)
+A ? suffered(word,human)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+| What is intersected? | Shared evidence for the question | Verdict |
+| --- | --- | --- |
+| Book keys and local commitments | Only the readers’ denial | **OPPOSED** |
+| Mapped direct claims and local commitments | Human suffering and its denial | **BOTH** |
+| Consequences after each reader reasons separately | Both signs | **BOTH** |
+
+`VerdictMeet.Passion.gregory-both` and `VerdictMeet.Passion.cyril-both`
+certify the individual answers. In `VerdictMeet.Passion.CyrilChallenge`
+the same grant must occur on both sides. Neither book qualifies.
+`VerdictMeet.Passion.cyril-only-objection` identifies the sole possible
+grant. `VerdictMeet.Passion.cyril-opposed` supplies it from the two
+objections and excludes every proof of the event in that intersection.
+
+Why does the second row recover the event? `VerdictMeet.Passion.Expanded`
+replaces each book with its direct claims as local premises, adds each
+reader’s objection and pairs grants at the same index. Of Cyril’s two
+claims, only `suffered(word,human)` occurs among Gregory’s five.
+Crucifixion has no match. Gregory’s own denial concerns divinity.
+
+`VerdictMeet.Passion.only-signs` therefore maps every shared grant into
+`Example.Extended`, the context containing just the human event and its
+denial. In the other direction, `VerdictMeet.Passion.both-signs` pairs
+the two direct attributions and pairs the two readers’ objections.
+`VerdictMeet.Passion.expanded-both` uses those pairs to derive both
+signs directly.
+
+The [Python test](../../tests/test_theorem_greatest_lower.py) checks the
+two Agda premise lists against the registry. Agda checks the specified
+contexts. A hypothetical deletion shows why the order matters. If B
+retains only crucifixion and the objection, `cross` still gives B the
+event. The second row falls to **OPPOSED** while the third stays **BOTH**.
+
+With the registered claims restored, deleting either reader’s objection
+leaves the first row **OPEN** in this fragment and the next two
+**SUPPORTED**. The pool still gives **BOTH** until both objections are gone.
+
+The result depends on two editorial choices. A reading of flesh as
+bodily tissue alone could withhold both Cyril grants because the language
+lacks that distinction. Or Gregory’s capacity reading below could withhold
+the event. Either change removes the shared direct claim, leaving just
+the readers’ denial in the second row with both objections present.
+
 ### Does capacity alone establish that the Word suffered?
 
 The catalog gloss of *παθητὸν σαρκί* concerns what the Word could
@@ -411,3 +478,40 @@ of direct claims. Inserting `A + suffered(word,human)` before
 `B uses Leo28` restores the five mapped claims locally. Only A’s human
 answer changes among the four questions, and the shared conclusion
 returns. That single attribution accounts for strictness in this pair.
+
+### Does impassibility supply a denial of the event?
+
+The [catalog entry for Gregory101](../../sources/catalog.json) treats
+both adjectives as descriptions of capacity. A reader might take
+*ἀπαθῆ θεότητι* as sufficient grounds to deny that the Word suffered
+in divinity, as the four-grant trial does. What if the reader withholds
+both judgments about the event?
+
+In this hypothetical reading, `VerdictMeet.Passion.WithoutPassion`,
+the only further deletion is `A - suffered(word,divine)`. A fresh
+session starts without grants or readings. A keeps the human mind,
+the maxim about healing and the Marian title.
+
+```text
+use none
+A + mind(word)
+A + requires(intellect)
+A + theotokos(mary)
+B uses Leo28
+A ? suffered(word,human)
+A ? suffered(word,divine)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+Only A’s divine answer changes, from **OPPOSED** to **OPEN**.
+Any proof from these three grants would also work in the four-grant
+context. Thus `without-human` rules out both signs as before, and
+`without-divine` rules out the affirmation. The latter proof checks
+the denial separately. A has neither a local denial nor a book that
+supplies one. Both questions are open within this fragment.
+
+Leo’s crucifixion premise still gives B and the pool **SUPPORTED**
+through `cross`. The two readers share no signed conclusion in either
+trial. The calculus has no predicate for capacity, so these trials
+leave the force of Gregory’s adjective to the reader.

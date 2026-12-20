@@ -583,7 +583,7 @@ module VerdictMeet where
     inferred = rule-cross (from-Leo28-1 letter28) , λ { (given ()) }
 
     private
-      -- Both intersections lack books and local affirmations.
+      -- No route to the event survives without books or local affirmations.
       no-event : ∀ {Γ : Grant → Set} →
                  (∀ {d} → Γ (book d) → ⊥) →
                  (∀ {p} → Γ (local (affirm p)) → ⊥) →
@@ -632,16 +632,22 @@ module VerdictMeet where
     only-objection (retain letter101 , retain ())
     only-objection (object , _) = refl
 
-    common-opposed : Status CommonChallenge question opposed
-    common-opposed = no-event no-book no-affirmation , given (object , object)
-      where
-      no-book : ∀ {d} → CommonChallenge (book d) → ⊥
-      no-book g with only-objection g
-      ... | ()
+    private
+      objection-alone : ∀ {Γ : Grant → Set} →
+                        (∀ {g} → Γ g → g ≡ local (opposite question)) →
+                        Γ (local (opposite question)) → Status Γ question opposed
+      objection-alone {Γ} unique objection = no-event no-book no-affirmation , given objection
+        where
+        no-book : ∀ {d} → Γ (book d) → ⊥
+        no-book g with unique g
+        ... | ()
 
-      no-affirmation : ∀ {p} → CommonChallenge (local (affirm p)) → ⊥
-      no-affirmation g with only-objection g
-      ... | ()
+        no-affirmation : ∀ {p} → Γ (local (affirm p)) → ⊥
+        no-affirmation g with unique g
+        ... | ()
+
+    common-opposed : Status CommonChallenge question opposed
+    common-opposed = objection-alone only-objection (object , object)
 
     challenged-lower : opposed ⊑ meet both both
     challenged-lower = common-bound question both both opposed fst snd
@@ -649,6 +655,55 @@ module VerdictMeet where
 
     challenged-strict : meet both both ⊑ opposed → ⊥
     challenged-strict (include f _) = f tt
+
+    -- Cyril and Gregory grant the event directly under different book keys.
+    data Cyril : Grant → Set where
+      anathema12 : Cyril (book d-Cyril12)
+
+    gregory-both : Status (Challenged Gregory) question both
+    gregory-both = challenge direct
+
+    cyril-both : Status (Challenged Cyril) question both
+    cyril-both = from-Cyril12-1 (retain anathema12) , given object
+
+    CyrilChallenge : Grant → Set
+    CyrilChallenge g = Challenged Gregory g × Challenged Cyril g
+
+    cyril-only-objection : ∀ {g} → CyrilChallenge g → g ≡ local (opposite question)
+    cyril-only-objection (retain letter101 , retain ())
+    cyril-only-objection (object , _) = refl
+
+    cyril-opposed : Status CyrilChallenge question opposed
+    cyril-opposed = objection-alone cyril-only-objection (object , object)
+
+    -- Replace each book by its direct signed premises before adding objections.
+    data GregoryClaims : Grant → Set where
+      gregory-mind : GregoryClaims (local (affirm (p-mind t-word)))
+      gregory-maxim : GregoryClaims (local (affirm (p-requires t-intellect)))
+      gregory-event : GregoryClaims (local (affirm (p-suffered t-word t-human)))
+      gregory-denial : GregoryClaims (local (deny (p-suffered t-word t-divine)))
+      gregory-title : GregoryClaims (local (affirm (p-theotokos t-mary)))
+
+    data CyrilClaims : Grant → Set where
+      cyril-event : CyrilClaims (local (affirm (p-suffered t-word t-human)))
+      crucifixion : CyrilClaims (local (affirm (p-crucified t-word t-human)))
+
+    Expanded : Grant → Set
+    Expanded g = Challenged GregoryClaims g × Challenged CyrilClaims g
+
+    -- Example.Extended contains just the local event and its opposite.
+    only-signs : Inclusion Expanded Example.Extended
+    only-signs (_ , retain cyril-event) = Example.keep Example.yes
+    only-signs (retain () , retain crucifixion)
+    only-signs (_ , object) = Example.objection
+
+    both-signs : Inclusion Example.Extended Expanded
+    both-signs (Example.keep Example.yes) = retain gregory-event , retain cyril-event
+    both-signs Example.objection = object , object
+
+    expanded-both : Status Expanded question both
+    expanded-both = given (both-signs (Example.keep Example.yes)) ,
+                    given (both-signs Example.objection)
 
     -- Keep Gregory101 clauses 1, 2, 4 and 5 locally. A book grant
     -- would also restore clause 3, the human event under examination.
@@ -677,3 +732,28 @@ module VerdictMeet where
 
     capacity-meet : meet unsettled supported ≡ unsettled
     capacity-meet = refl
+
+    -- Withhold clause 4 as well. Only Gregory101 clauses 1, 2 and 5 remain.
+    data WithoutPassion : Grant → Set where
+      keep-mind : WithoutPassion (local (affirm (p-mind t-word)))
+      keep-maxim : WithoutPassion (local (affirm (p-requires t-intellect)))
+      keep-title : WithoutPassion (local (affirm (p-theotokos t-mary)))
+
+    into-capacity : Inclusion WithoutPassion Capacity
+    into-capacity keep-mind = mind
+    into-capacity keep-maxim = maxim
+    into-capacity keep-title = title
+
+    without-human : Status WithoutPassion question unsettled
+    without-human = (λ p → fst capacity-human (transport into-capacity p)) ,
+                    (λ n → snd capacity-human (transport into-capacity n))
+
+    without-divine : Status WithoutPassion (affirm (p-suffered t-word t-divine)) unsettled
+    without-divine = (λ p → fst capacity-divine (transport into-capacity p)) , absent
+      where
+      absent : Derive WithoutPassion (deny (p-suffered t-word t-divine)) → ⊥
+      absent (given ())
+      absent (from-431-8 ())
+      absent (from-Nestorius-2 ())
+      absent (from-451-1 ())
+      absent (from-Gregory101-4 ())

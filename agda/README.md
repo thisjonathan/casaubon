@@ -13,10 +13,18 @@ they can prove together has a precise form in Agda.
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Who keeps which grants?](../docs/laws/Conversation.md) |
 | Do the separate answers predict the joint verdict? | [Pooling](Pooling.agda) | [Two open questions](../docs/laws/Conversation.md#can-two-open-answers-predict-a-joint-verdict) |
 | Which readings remain distinguishable after a loss? | [Separation](Separation.agda) | [One will, two witnesses](#which-distinctions-survive-one-loss) |
+| Can one copying error obscure the reading? | [Separation](Separation.agda) | [Two explanations for one record](#which-answer-was-copied-wrongly) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
+
+Three general proofs connect these examples. [Closure](Closure.agda)
+characterizes when pooling whole documents creates a new consequence.
+[Contextual](Contextual.agda) studies how much each speaker must report.
+[Counting](Counting.agda) compares finer and coarser criteria of identity.
+[The research guide](../docs/research/theory.md) gives the statements,
+applications and hypotheses.
 
 The [boundary of the check](#what-the-check-establishes) matters for
 historical claims. A certificate depends on the editorial premises
@@ -150,6 +158,47 @@ Applying the theorem phrase by phrase keeps the same selection throughout.
 The [search for five documents](../tests/test_research_witnesses.py)
 is a separate finite calculation. The proof neither certifies that minimum
 nor predicts what pooling the grants would derive.
+
+### Which answer was copied wrongly?
+
+Suppose a reader recorded **(OPPOSED, SUPPORTED)** for “one will” in
+the order `681`, `2014`. If the reader marks Cairo’s entry as unreliable,
+the council’s OPPOSED identifies the natural reading. If the mark falls
+on the council, Cairo’s SUPPORTED identifies the personal reading. A
+known blank works the same way. OPEN, by contrast, is an answer we can
+copy correctly or incorrectly.
+
+Without the mark, either explanation fits. [OneWill.collision](Separation.agda)
+uses `OneWill.certified` to supply the true verdicts from each book alone.
+The natural reading requires one substitution at Cairo, where OPPOSED
+became SUPPORTED. The personal reading requires one at the council,
+where OPEN became OPPOSED. Each explanation proves the indicated
+discrepancy and rules out a second erroneous key.
+
+What would suffice to identify the reading? For a fixed table,
+[ResilientObservations.uniqueReading](Separation.agda) takes three
+distinguishing keys per distinct pair of readings. A copy assigns one
+answer to each key. `Compatible` says that any two discrepancies for
+one candidate have equal keys. This includes a flawless copy. Repeating
+a key supplies neither a new witness nor a second error.
+
+Suppose two distinct candidates fit. Wherever the second matches the
+copy among the three witnesses, the first must differ. Two such matches
+would therefore exceed the first candidate’s allowance. Even one match
+would force errors at both remaining keys for the second candidate.
+That rules out a match at each witness and hence contradicts the second
+allowance. This argument (`incompatible`) needs no equality decisions.
+Decidable equality of **readings** lets `uniqueReading` return an equality
+of labels. Neither keys nor answers need decidable equality. The result
+guarantees at most one compatible reading and supplies no existence test.
+
+The [regression](../tests/test_theorem_resilient_observations.py) finds
+exactly one other collision, **(OPEN, OPPOSED)**, among all 16 records.
+It also checks the implication on binary tables with zero through three
+readings and zero through five keys by generating every unchanged and
+single-bit copy. The [collection-wide study](../docs/research/error-correction.md)
+considers how the result changes when a whole document’s answers can
+be replaced together.
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_resilient_observations

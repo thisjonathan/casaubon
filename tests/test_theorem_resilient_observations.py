@@ -1,4 +1,4 @@
-"""Single losses and distinct document witnesses for one phrase."""
+"""Known losses and unknown substitutions in records of separate answers."""
 
 from itertools import combinations, product
 from pathlib import Path
@@ -22,6 +22,15 @@ def twice(rows, keys):
                for a, b in combinations(rows, 2))
 
 
+def three_witnesses(rows, keys):
+    return all(len({k for k in keys if a[k] != b[k]}) >= 3
+               for a, b in combinations(rows, 2))
+
+
+def compatible(row, record, keys):
+    return len({k for k in keys if row[k] != record[k]}) <= 1
+
+
 class ResilientObservationsTests(unittest.TestCase):
     def test_binary_tables(self):
         for width in range(4):
@@ -42,6 +51,33 @@ class ResilientObservationsTests(unittest.TestCase):
         self.assertFalse(survives(rows, (0, 0)))
         self.assertFalse(twice(rows, (0, 0)))
 
+    def test_one_substitution_binary_tables(self):
+        # Generate copies by flipping a single bit or keeping the row intact.
+        # Distinct reading labels must never produce the same copy.
+        checked = [0] * 4
+        for width in range(6):
+            keys = range(width)
+            profiles = tuple(product((0, 1), repeat=width))
+            for size in range(4):
+                for rows in product(profiles, repeat=size):
+                    if not three_witnesses(rows, keys):
+                        continue
+                    checked[size] += 1
+                    seen = set()
+                    for row in rows:
+                        copies = {row}
+                        for k in keys:
+                            copies.add(row[:k] + (1 - row[k],) + row[k + 1:])
+                        self.assertTrue(seen.isdisjoint(copies), rows)
+                        seen.update(copies)
+        self.assertEqual(checked, [6, 63, 600, 2880])
+
+    def test_repeated_key_is_one_possible_error(self):
+        rows = ((0, 0), (1, 1))
+        keys = (0, 1, 1)
+        self.assertFalse(three_witnesses(rows, keys))
+        self.assertTrue(all(compatible(row, (0, 1), keys) for row in rows))
+
     def test_one_will(self):
         known = [dialogue.close([doc]) for doc in ("681", "2014")]
         readings = parse_phrase("one will").readings
@@ -53,6 +89,11 @@ class ResilientObservationsTests(unittest.TestCase):
         self.assertFalse(survives(rows, (1,)))
         self.assertEqual([i for i in range(2)
                           if {row[i] for row in rows} == {"supported", "opposed"}], [1])
+        records = set(product(("open", "opposed", "supported", "both"), repeat=2))
+        self.assertEqual(len(records), 16)
+        collisions = {record for record in records
+                      if all(compatible(row, record, (0, 1)) for row in rows)}
+        self.assertEqual(collisions, {("open", "opposed"), ("opposed", "supported")})
 
     def test_article_and_proof(self):
         root = Path(__file__).resolve().parents[1]
@@ -68,6 +109,11 @@ class ResilientObservationsTests(unittest.TestCase):
         self.assertIn("    classification :", source)
         self.assertIn("  certified :", source)
         self.assertIn("OneWill.certified", guide)
+        self.assertIn("  uniqueReading :", source)
+        self.assertIn("  collision : Explanation natural cairo × Explanation personal council", source)
+        self.assertIn("ResilientObservations.uniqueReading", guide)
+        self.assertIn("OneWill.collision", guide)
+        self.assertIn("(../docs/research/error-correction.md)", guide)
         section = guide.split("[ResilientObservations.Deletion.classification](Separation.agda)")
         self.assertEqual(len(section), 2)
         self.assertIn("(../docs/research/witnesses.md)", section[1].split("\n##", 1)[0])

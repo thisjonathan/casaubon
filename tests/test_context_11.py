@@ -54,6 +54,88 @@ class MarcellusContextTests(unittest.TestCase):
         for ref in ("flacillus 1", "marcellus 2.2.40", "marcellus 2.2.41", "marcellus 2.2.42"):
             self.assertIn(f"-m casaubon.patristics {ref}", self.study)
 
+        sections = [chapter.find(f"div[@subtype='section'][@n='{n}']", ns)
+                    for n in range(39, 44)]
+        quotes = [section.findall(".//quote", ns) for section in sections]
+        self.assertEqual([len(group) for group in quotes], [1, 1, 1, 0, 0])
+        labels = [group[0].findtext("label", namespaces=ns) for group in quotes[:3]]
+        self.assertEqual(labels, ["(Nr. 108)", "(Nr. 54)", "(Nr. 34)"])
+        activity = "προῆλθεν ὁ λόγος δραστικῇ ἐνεργείᾳ"
+        first = "".join(quotes[0][0].itertext())
+        self.assertIn(activity, first)
+        self.assertIn("μετὰ δὲ τὸν καιρὸν τῆς κρίσεως", first)
+        self.assertIn("ἵν’ οὕτως ᾖ ἐν θεῷ ὁ λόγος", first)
+        self.assertIn("θέσει τὸν ἄνθρωπον", "".join(quotes[2][0].itertext()))
+        self.assertIn("τὸν υἱὸν τοῦ θεοῦ ἐξωμόσατο", quotes[2][0].tail)
+        summary = "ψιλὸν δὲ λόγον ἔνδον"
+        self.assertIn(summary, sections[-1].findtext("p", namespaces=ns))
+        for detail in (*labels, activity, summary, "2.2.39–43", "return after judgment",
+                       "human sonship", "priorabsence(son)"):
+            self.assertIn(detail, self.study)
+        for n in (39, 43):
+            self.assertIn(f"-m casaubon.patristics marcellus 2.2.{n}", self.study)
+        self.assertIn("ὥσπερ καὶ πρότερον ἦν πρὸ τοῦ τὸν κόσμον εἶναι", first)
+        self.assertIn("πρότερον ἔνδον νοητῶς", "".join(quotes[1][0].itertext()))
+        self.assertIn("μετὰ τὸ τέλος τῆς πράξεως αὖθις", "".join(quotes[2][0].itertext()))
+        son = "μήτε εἶναι μήτε προϋφεστάναι τὸν τοῦ θεοῦ υἱόν"
+        self.assertIn(f"{son}, {summary}", sections[-1].findtext("p", namespaces=ns))
+        self.assertIn(son, self.study)
+
+    def test_beforeages_trial_and_disputed_affirmations(self):
+        ages, prior, identity = "beforeages(word)", "priorabsence(word)", "sameperson(word,father)"
+        moves = [
+            "Nicaea uses 325",
+            "Synod uses 382",
+            f"Trial + {ages}",
+            f"Trial ? {ages}",
+            f"Trial ? {prior}",
+            f"Trial ? {identity}",
+            f"Nicaea&Trial ? {prior}",
+            f"Synod&Trial ? {identity}",
+        ]
+
+        def check_row(move, samples):
+            answers = " | ".join(sample[3].upper() for sample in samples)
+            self.assertIn(f"`{move}` | {answers} |\n", self.study)
+
+        for claim, local, nicaea, synod in (
+            (ages, ("supported", "open", "open"), "opposed", "opposed"),
+            (prior, ("open", "supported", "open"), "both", "opposed"),
+            (identity, ("open", "open", "supported"), "opposed", "both"),
+        ):
+            with self.subTest(claim=claim):
+                trial = moves.copy()
+                trial[2] = f"Trial + {claim}"
+                session = dialogue.run(trial, quiet=True)
+                self.assertEqual([sample[:4] for sample in session.samples], [
+                    ((), (), claim, "open"),
+                    ((), (claim,), ages, local[0]),
+                    ((), (claim,), prior, local[1]),
+                    ((), (claim,), identity, local[2]),
+                    (("325",), (claim,), prior, nicaea),
+                    (("382",), (claim,), identity, synod),
+                ])
+                check_row(trial[2], session.samples[1:])
+        reply = dialogue.Session().turn("Trial ? priorabsence(son)")
+        self.assertRegex(reply[0], r"^ILL-TYPED .*son .*unknown term")
+        transcript = "\n".join(["```sh", "python3.12 -B dialogue.py <<'END'", *moves, "END", "```"])
+        self.assertIn(transcript, self.study)
+
+        report = f"Trial ~ {ages}"
+        session = dialogue.run(moves[:2], quiet=True)
+        self.assertTrue(session.turn(report)[0].startswith(f"REPORTED  {ages}"))
+        for question in moves[3:]:
+            session.turn(question)
+        self.assertEqual([sample[:4] for sample in session.samples], [
+            ((), (), ages, "open"),
+            ((), (), prior, "open"),
+            ((), (), identity, "open"),
+            (("325",), (), prior, "opposed"),
+            (("382",), (), identity, "opposed"),
+        ])
+        self.assertIn(f"`{report}`", self.study)
+        check_row(report, session.samples)
+
     def test_identity_trial_and_essence_control(self):
         block = re.search(r"^```sh\npython3.12 -B dialogue.py <<'END'\n(.*?)^END$",
                           self.study, re.M | re.S)

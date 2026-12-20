@@ -1,0 +1,156 @@
+{
+  "name": "unifying-theory-v1",
+  "criteria": [
+    "Begin with the strongest relevant local theorem. Identify the additional hypothesis, counterexample or proof that would change a passage-level conclusion. Prefer a single general result over another table. Extend the assigned study and keep the historical corpus, signed vocabulary, shared inferences and generated modules unchanged.",
+    "Provide an independently checkable argument, an offline reproduction command and an executable test with a negative control that detects omission of the substantive result. Write in a research voice. Qualify all hypothetical history. Do not create another paper."
+  ],
+  "seeds": [
+    {
+      "key": "structure_join",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can every finite join-semilattice be realized by a vector of signed monotone queries, and when is one verdict insufficient?",
+      "paths": [
+        "docs/research/minimal-pool.md",
+        "tests/test_structure_join.py"
+      ],
+      "inputs": [
+        "docs/research/theory.md",
+        "casaubon/theory.py",
+        "casaubon/counting.py",
+        "agda/Closure.agda",
+        "agda/Contextual.agda",
+        "agda/Counting.agda"
+      ],
+      "accept": [
+        "Prove a representation or an obstruction. Relate the number of observable coordinates to separating homomorphisms, with a rigorous small example from the Marian title. Distinguish an abstract finite vocabulary from the frozen theological one."
+      ]
+    },
+    {
+      "key": "structure_interaction",
+      "role": "implement",
+      "priority": 100,
+      "question": "How much communication does interaction actually save for the pooled Marian title?",
+      "paths": [
+        "docs/studies/10-premises.md",
+        "tests/test_structure_protocol.py"
+      ],
+      "inputs": [
+        "docs/research/theory.md",
+        "casaubon/theory.py",
+        "casaubon/counting.py",
+        "agda/Closure.agda",
+        "agda/Contextual.agda",
+        "agda/Counting.agda"
+      ],
+      "accept": [
+        "Specify whether one or both speakers learn the answer, the protocol and worst-case cost. Give an upper bound and an independent lower bound for a named regime. Compare simultaneous and interactive costs under identical assumptions."
+      ]
+    },
+    {
+      "key": "structure_bridge",
+      "role": "implement",
+      "priority": 100,
+      "question": "Does the Spirit example survive a more historically demanding bridge between co-worship and unity of essence?",
+      "paths": [
+        "docs/studies/03-constantinople.md",
+        "tests/test_structure_bridge.py"
+      ],
+      "inputs": [
+        "docs/research/theory.md",
+        "casaubon/theory.py",
+        "casaubon/counting.py",
+        "agda/Closure.agda",
+        "agda/Contextual.agda",
+        "agda/Counting.agda"
+      ],
+      "accept": [
+        "Reconstruct the narrowest shared commitment and the strongest local objection from the source records independently. Challenge the two-premise trial in the theory guide. Classify minimal coalitions after requiring an explicit premise about unity, with the audit and a direct replay in a private experimental calculus."
+      ]
+    },
+    {
+      "key": "structure_gluing",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which compatibility tests suffice for a common editorial choice on a tree of overlapping texts?",
+      "paths": [
+        "docs/research/observations.md",
+        "tests/test_structure_descent.py"
+      ],
+      "inputs": [
+        "docs/research/theory.md",
+        "casaubon/theory.py",
+        "casaubon/counting.py",
+        "agda/Closure.agda",
+        "agda/Contextual.agda",
+        "agda/Counting.agda"
+      ],
+      "accept": [
+        "Prove or bound a gluing criterion with a running intersection hypothesis. Distinguish pairwise nonempty agreement from extension of every locally surviving assignment. Test the theorem against the Latin evidence and find a failure when a hypothesis is dropped."
+      ]
+    },
+    {
+      "key": "structure_criteria",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can refinement explain the apparent conflict between counting wills by bearer and by nature without presuming an identification of domains?",
+      "paths": [
+        "docs/studies/07-wills.md",
+        "tests/test_structure_counts.py"
+      ],
+      "inputs": [
+        "docs/research/theory.md",
+        "casaubon/theory.py",
+        "casaubon/counting.py",
+        "agda/Closure.agda",
+        "agda/Contextual.agda",
+        "agda/Counting.agda"
+      ],
+      "accept": [
+        "Use explicit CountFrame and Count examples with positive and negative controls. State what evidence would authorize a change of respect or carrier. Separate a refinement theorem from any bridge between different frames."
+      ]
+    },
+    {
+      "key": "structure_return",
+      "role": "implement",
+      "priority": 100,
+      "question": "Which assertions of universal restoration would require a uniform bound on the time of healing?",
+      "paths": [
+        "docs/studies/14-restoration.md",
+        "tests/test_structure_return.py"
+      ],
+      "inputs": [
+        "docs/research/theory.md",
+        "casaubon/theory.py",
+        "casaubon/counting.py",
+        "agda/Closure.agda",
+        "agda/Contextual.agda",
+        "agda/Counting.agda"
+      ],
+      "accept": [
+        "Compare eventual restoration of each individual with eventual restoration of all at once. Give exact hypotheses for exchanging quantifiers and a mathematical countermodel. Identify what this could and could not establish from the three local translated excerpts."
+      ]
+    },
+    {
+      "key": "structure_certificate",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can an independent checker verify the guard or failure for a proposed rule without enumerating document subsets?",
+      "paths": [
+        "docs/research/hidden-bridges.md",
+        "tests/test_structure_criterion.py"
+      ],
+      "inputs": [
+        "docs/research/theory.md",
+        "casaubon/theory.py",
+        "casaubon/counting.py",
+        "agda/Closure.agda",
+        "agda/Contextual.agda",
+        "agda/Counting.agda"
+      ],
+      "accept": [
+        "Relate certificate size and checkability to the Agda criterion. Include a cyclic example and an unconditional rule. Separate structural necessity from the soundness of any historical mapping and preserve every existing rule."
+      ]
+    }
+  ]
+}

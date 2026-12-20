@@ -1,4 +1,4 @@
-"""Check Gregory's words in the TEI body and replay the study's count trial."""
+"""Check Gregory's words against the TEI body and replay both trials."""
 
 import json
 import re
@@ -59,6 +59,29 @@ class ChalcedonContextTests(unittest.TestCase):
                     self.assertIn(phrase, cited)
                     self.assertIn(f"“{phrase}”", paragraph)
 
+    def test_new_adam_continuation_and_masons_note(self):
+        filename = "tlg2022.tlg010.1st1K-grc1.xml"
+        source = (ROOT / "sources/_texts/first1k" / filename).read_text(encoding="utf-8")
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        paragraph = ET.fromstring(source).find(
+            "text/body/div[@type='edition']/div[@subtype='chapter'][@n='1']/p", ns)
+        self.assertIsNotNone(paragraph)
+        raw = (paragraph.text or "") + "".join(child.tail or "" for child in paragraph)
+        # Oration 30 §1, same edition and license as above. The page breaks after κατὰ.
+        continuation = "καὶ θεῷ παθητῷ κατὰ τῆς ἁμαρτίας"
+        self.assertIn("τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ " + continuation, " ".join(raw.split()))
+        notes = [n.text for n in paragraph.findall("note[@type='footnote']", ns)
+                 if n.text.startswith("ib. θεῷ παθητῷ]")]
+        self.assertEqual(len(notes), 1)
+        self.assertIn(notes[0], "\n".join(source.splitlines()[151:157]))
+        self.assertIn("the Godhead of Christ", notes[0])
+        self.assertIn("the Divine Person", notes[0])
+        self.assertNotIn("the Divine Person", raw)
+        self.assertIn(f"“{continuation}”", self.section)
+        self.assertIn(f"{filename}#L160)", self.section)
+        self.assertIn(f"[Mason’s note](../../sources/_texts/first1k/{filename}#L152-L157)",
+                      self.section)
+
     def test_count_requires_an_extra_premise(self):
         block = re.search(r"```dialogue\n(.*?)\n```", self.section, re.S)
         self.assertIsNotNone(block)
@@ -80,3 +103,77 @@ class ChalcedonContextTests(unittest.TestCase):
         self.assertEqual([s[:4] for s in samples], expected)
         self.assertEqual([line.split("#")[1].strip() for line in lines if "#" in line],
                          [row[3].upper() for row in expected])
+
+    def test_divine_person_and_respect(self):
+        blocks = re.findall(r"```dialogue\n(.*?)\n```", self.section, re.S)
+        self.assertEqual(len(blocks), 2, "Expected a continuation of the count trial")
+        first, trial = (block.splitlines() for block in blocks)
+        session = dialogue.run(first, quiet=True)
+        start = len(session.samples)
+        for line in trial:
+            session.turn(line)
+        grants = ("crucified(word,human)", "god(word)", "count(subjects,one)")
+        claim = "suffered(word,divine)"
+        added = grants + (claim,)
+        council = ("451",)
+        expected = [
+            ((), grants, claim, "open"),
+            (council, (), claim, "opposed"),
+            ((), grants, claim, "open"),
+            ((), added, claim, "supported"),
+            ((), added, "count(natures,two)", "open"),
+            (council, added, claim, "both"),
+            ((), grants, claim, "open"),
+            (council, grants, claim, "opposed"),
+        ]
+        self.assertEqual([s[:4] for s in session.samples[start:]], expected)
+        self.assertEqual([line.partition("#")[2].strip() for line in trial if "#" in line],
+                         [row[3].upper() for row in expected])
+
+    def test_mason_control_locates_the_clash(self):
+        study = (ROOT / "docs/studies/05-chalcedon.md").read_text(encoding="utf-8")
+        control = re.search(r"^## Mason control .*?^```dialogue\n(.*?)\n```", study, re.M | re.S)
+        self.assertIsNotNone(control, "Missing standalone Mason control")
+        original = re.findall(r"```dialogue\n(.*?)\n```", self.section, re.S)
+        claim = "suffered(word,divine)"
+        denial = "!" + claim
+        grants = ("crucified(word,human)", "god(word)", "count(subjects,one)")
+        pooled = ["opposed", "both", "opposed"]
+        for transcript, extra, private in (
+            ("\n".join(original), (), ["open", "supported", "open"]),
+            (control[1], (denial,), pooled),
+        ):
+            with self.subTest(extra=extra):
+                session = dialogue.Session()
+                answers, pools, common, commitments = [], [], [], []
+                for line in transcript.splitlines():
+                    move = line.partition("#")[0].strip()
+                    start = len(session.samples)
+                    session.turn(line)
+                    rows = session.samples[start:]
+                    if extra and rows:
+                        self.assertEqual(line.partition("#")[2].split(),
+                                         [row[3].upper() for row in rows])
+                    if move == f"P + {claim}":
+                        commitments.extend(row[:4] for row in rows)
+                    if move == f"P ? {claim}":
+                        answers.append(rows[0][3])
+                        self.assertEqual(session.context(("C",)), (("451",), {}))
+                        p = dialogue.close(*session.context(("P",)))
+                        c = dialogue.close(*session.context(("C",)))
+                        common.append(p.keys() & c.keys() & {claim, denial})
+                        pool = dialogue.close(*session.context(("P", "C")))
+                        pools.append(dialogue.status(pool, claim))
+                self.assertFalse(session.stack)
+                expected = [((), grants + extra, claim, private[0])]
+                if extra:
+                    expected.append(((), grants + extra + (claim,), claim, "both"))
+                self.assertEqual(commitments, expected)
+                self.assertEqual(answers, private)
+                self.assertEqual(pools, pooled)
+                self.assertEqual(common, [set(extra)] * 3)
+                if extra:
+                    count = "count(natures,two)"
+                    self.assertEqual([s[:4] for s in session.samples if s[2] == count],
+                                     [((), grants + extra + (claim,), count, "open")])
+                    self.assertEqual([s[3] for s in session.samples if s[0] and s[1]], pooled)

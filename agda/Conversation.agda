@@ -209,14 +209,14 @@ module ExtensionExchange where
     exchange (old (new e)) = new e
     exchange (new e)       = old (new e)
 
-    -- An impossibility proof consumes a derivation from the target.
-    carry : ∀ {C D} → Inclusion C D → Inclusion D C →
-            (p : Signed) (v : Verdict) → Status C p v → Status D p v
-    carry f b p supported (yes , no) = transport f yes , λ q → no (transport b q)
-    carry f b p opposed (no , yes) = (λ q → no (transport b q)) , transport f yes
-    carry f b p unsettled (no , none) =
-      (λ q → no (transport b q)) , (λ q → none (transport b q))
-    carry f b p both (yes , also) = transport f yes , transport f also
+  -- An impossibility proof consumes a derivation from the target.
+  carry : ∀ {C D} → Inclusion C D → Inclusion D C →
+          (p : Signed) (v : Verdict) → Status C p v → Status D p v
+  carry f b p supported (yes , no) = transport f yes , λ q → no (transport b q)
+  carry f b p opposed (no , yes) = (λ q → no (transport b q)) , transport f yes
+  carry f b p unsettled (no , none) =
+    (λ q → no (transport b q)) , (λ q → none (transport b q))
+  carry f b p both (yes , also) = transport f yes , transport f also
 
   module For (Γ : World) (s : Voice) (g : Grant) (t : Voice) (h : Grant) where
     first second : World
@@ -266,3 +266,59 @@ module ExtensionExchange where
 
   reversedSupport : (u : Voice) → Status (Agreement.second u) title supported
   reversedSupport u = Agreement.statusForward u title supported (initialSupport u)
+
+module PrivatePath where
+  open import Base using (⊤; tt; _≢_; fst)
+
+  -- A discharged block has no permanent speakers, whatever its body.
+  Avoids : ∀ {Γ Δ} → Voice → Script Γ Δ → Set
+  Avoids t (commit s _) = s ≢ t
+  Avoids t (adopt s _) = s ≢ t
+  Avoids t (report _ _) = ⊤
+  Avoids t (answer _ _ _ _) = ⊤
+  Avoids t (joint _ _) = ⊤
+  Avoids t (within _) = ⊤
+  Avoids t (x then y) = Avoids t x × Avoids t y
+
+  retract : ∀ {Γ Δ t} (x : Script Γ Δ) → Avoids t x → Inclusion (Δ t) (Γ t)
+  retract (commit _ _) diff = privateToSpeaker diff
+  retract (adopt _ _) diff = privateToSpeaker diff
+  retract (report _ _) _ g = g
+  retract (answer _ _ _ _) _ g = g
+  retract (joint _ _) _ g = g
+  retract (within _) _ g = g
+  retract (x then y) (left , right) g = retract x left (retract y right g)
+
+  forward : ∀ {Γ Δ t} (x : Script Γ Δ) → Avoids t x →
+            (p : Signed) (v : Verdict) → Status (Γ t) p v → Status (Δ t) p v
+  forward {t = t} x ok = ExtensionExchange.carry (scriptInclusion x t) (retract x ok)
+
+  backward : ∀ {Γ Δ t} (x : Script Γ Δ) → Avoids t x →
+             (p : Signed) (v : Verdict) → Status (Δ t) p v → Status (Γ t) p v
+  backward {t = t} x ok = ExtensionExchange.carry (retract x ok) (scriptInclusion x t)
+
+  before : Status (Empty B) title unsettled
+  before = backward {t = B} (adopt A d-431) (λ ()) title unsettled ExtensionExchange.afterBook
+
+  trial : Script Empty Δ₁
+  trial = answer B title unsettled before then adopt A d-431 then
+          within (commit B title then answer B title supported (initialSupport B) then
+                  within (objection then answer B title both localConflict) then
+                  answer B title supported (initialSupport B))
+
+  privateTrial : Avoids B trial
+  privateTrial = tt , (λ ()) , tt
+
+  restored : Status (Δ₁ B) title unsettled
+  restored = forward {t = B} trial privateTrial title unsettled before
+
+  -- Appending commit B title reaches Δ₂. Its new proof cannot go back.
+  noReturn : Transport (Δ₂ B) (Δ₁ B) → ⊥
+  noReturn back = fst restored (back (sharedTitle B))
+
+  boundary : Script Empty Δ₂
+  boundary = trial then answer B title unsettled restored then joint title fromA then
+             commit B title then answer B title supported (initialSupport B)
+    where
+    fromA : Derive (Pool Δ₁) title
+    fromA = transport (via A) (transport (privateToSpeaker (λ ())) (sharedTitle A))

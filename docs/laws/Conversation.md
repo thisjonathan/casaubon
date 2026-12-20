@@ -437,8 +437,17 @@ A&B ? priorabsence(word)
 A ? priorabsence(word)
 ```
 
-The pool answers BOTH and A answers OPPOSED. In a second fresh session
-with `A + priorabsence(word)` on the third line, both answers are BOTH.
+The pool answers BOTH and A answers OPPOSED. What if A endorses the
+quoted proposition? In a second fresh session both answers are BOTH.
+
+```text
+B uses Arius
+A uses 325
+A + priorabsence(word)
+A&B ? priorabsence(word)
+A ? priorabsence(word)
+```
+
 Only then can each reader separately affirm prior absence. The trial
 adds A’s assent while keeping the council’s condemnation in force.
 
@@ -465,9 +474,15 @@ proof of p.
 For sufficiency, a proof tree can use the new grant many times. At each
 such leaf, `substitute` inserts the earlier proof of p. Each old local
 grant keeps its voice, each documentary clause keeps its book, and each
-inference is rebuilt from its premises. [Documentary.backward](../../agda/Attribution.agda)
-uses B’s letter in place of A’s new affirmation. An earlier local grant
-as in `RepeatedGrant` is one way to supply the required proof.
+inference is rebuilt from its premises. An earlier local grant as in
+`RepeatedGrant` is one way to supply the required proof.
+
+What happens to A’s one-step proof under [Documentary.backward](../../agda/Attribution.agda)?
+[Documentary.replaceCommitment](../../agda/Attribution.agda) shows that
+its image is exactly B’s letter proof lifted into the pool. The signed
+conclusion survives the change of supplier. Grant inclusion would have
+to find the very same kind of premise, a local affirmation, in a pool
+that contains only books.
 
 [PriorDerivation.forwardStatus](../../agda/Attribution.agda) and
 [PriorDerivation.backwardStatus](../../agda/Attribution.agda) carry a
@@ -477,12 +492,38 @@ like any other proof. Evidence of absence runs the other way. To exclude
 a later proof, for example, the earlier refutation consumes its backward
 image. OPEN excludes both signs in this fragment.
 
+Could an independently constructed certificate give a different verdict?
+[PriorDerivation.sameVerdict](../../agda/Attribution.agda) takes an earlier
+pooled proof of p and two certificates for a question q, one at each
+endpoint. It carries the later certificate back and applies
+[status-unique](../../agda/StatusLaws.agda) in the earlier pool. The
+verdicts must agree even when q differs from p. This establishes equality
+of verdicts only. The proof terms and their suppliers can differ.
+
+For example, [Documentary.letterVerdict](../../agda/Attribution.agda)
+uses the letter to fix the pooled verdict on prior absence at BOTH.
+These further questions can follow either documentary transcript.
+They give SUPPORTED, OPPOSED and OPEN respectively.
+
+```text
+A&B ? beforeages(word)
+A&B ? created(word)
+A&B ? theotokos(mary)
+```
+
 The [Python regression](../../tests/test_theorem_quote_voice.py) finds
 the same seven pooled signs in the two documentary trials. The five
 claims of `325` and three of `Arius` overlap on `begotten(word,father)`.
 With `B ~ priorabsence(word)` in place of `B uses Arius`, B remains a
 participant but the letter drops out. Now A’s report leaves the pool
 OPPOSED and A’s commitment makes it BOTH.
+
+The same answers follow with `B uses none` as the first line of each
+fresh session. B now makes no report either. With only `325` in the pool,
+[WithoutLetter.noBackward](../../agda/Attribution.agda) rules out any
+backward transport. Where could it send A’s new proof? Neither a local
+affirmation nor the letter is available. The Nicene denial survives
+both moves and supplies the other half of BOTH after A commits.
 
 ### What if neither reader can supply the proof alone?
 
@@ -499,8 +540,20 @@ A&B ? theotokos(mary)
 A ? theotokos(mary)
 ```
 
-The pool supports the title while A leaves it OPEN. With `A + theotokos(mary)`
-on line four, A also answers SUPPORTED. B still lacks the child’s birth.
+The pool supports the title while A leaves it OPEN. In a second fresh
+session A also answers SUPPORTED.
+
+```text
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+A + theotokos(mary)
+A&B ? theotokos(mary)
+A ? theotokos(mary)
+```
+
+[Distributed.titleVerdict](../../agda/Attribution.agda) uses the earlier
+joint argument to fix the pooled answer at SUPPORTED. B still lacks the child’s birth.
 Both pools contain exactly the three starting signs, the Word’s human
 birth and the title. Removing the identity on line three breaks the
 inference. The two pooled answers then diverge, OPEN and SUPPORTED.
@@ -513,9 +566,78 @@ takes both to the same earlier proof. The backward map can erase provenance.
 A second pair of runs replaces the title on line four alone with
 `born(word,mary,human)`, again comparing `~` and `+`. The five signs
 remain the same. A still lacks divinity and leaves the title OPEN.
+[Distributed.titleAfterBirth](../../agda/Attribution.agda) applies the
+verdict theorem to the title using the earlier proof of the Word’s birth.
 [Distributed.nested](../../agda/Attribution.agda) checks the change
 inside the proof. Under `rule-title`, A’s new birth leaf expands to
 `rule-birth` using B’s identification and A’s account of the child’s birth.
+
+## Can B try both sides without keeping either?
+
+If A accepts Cyril’s second letter, can B explore an objection to
+*Theotokos* and still leave the question open? In this hypothetical
+trial A alone adopts [`431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+The local mapping lets A infer the title from the child’s identity,
+human birth and the Word’s divinity. The [external edition](https://www.papalencyclicals.net/councils/ecum03.htm)
+was not consulted.
+
+This session starts in `python3.12 -B dialogue.py` without grants or
+readings. B first tries an affirmation, then adds a denial inside it.
+
+```text
+B ? theotokos(mary)
+A uses 431
+push
+B + theotokos(mary)
+B ? theotokos(mary)
+push
+B - theotokos(mary)
+B ? theotokos(mary)
+pop
+B ? theotokos(mary)
+pop
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+B + theotokos(mary)
+B ? theotokos(mary)
+```
+
+B’s explicit answers through the second `pop` are OPEN, SUPPORTED,
+BOTH, SUPPORTED and OPEN. The inner discharge removes the denial and
+leaves the affirmation. The outer discharge removes that too. The pool
+already supports the title through A alone. Only the last commitment
+gives B lasting support.
+
+What if the readers share the book? Replacing line two with `use 431`
+followed by `A uses none` declares A for the pooled question without
+adding a private book. B now answers SUPPORTED after the outer discharge
+because both readers can use Cyril’s premises.
+
+What makes B a bystander here? For any `Script Γ Δ` and voice t,
+`PrivatePath.Avoids` requires every permanent `commit` and `adopt` to
+belong to a voice distinct from t. Reports, answers and joint queries
+are unrestricted. Both parts of a sequence must qualify. A whole
+`within` qualifies regardless of its contents, as in
+[PrivatePath.trial](../../agda/Conversation.agda).
+
+For any fixed signed p and verdict v, [PrivatePath.forward](../../agda/Conversation.agda)
+takes a certificate of `Status (Γ t) p v` to one of `Status (Δ t) p v`.
+[PrivatePath.backward](../../agda/Conversation.agda) takes it back.
+The script retains each starting grant. In reverse, `privateToSpeaker`
+removes each other speaker’s extension, starting with the last one.
+Thus either endpoint can supply a derivation to the other. To exclude
+a derivation, a refutation consumes a proof carried in the reverse
+direction. This accounts for both absences in OPEN within the fragment.
+
+The condition suffices even when intermediate answers differ. It can
+exclude harmless repetitions of an existing grant. But dropping it
+altogether fails. In `PrivatePath.boundary` the final `B +` reaches Δ₂.
+[PrivatePath.noReturn](../../agda/Conversation.agda) rules out transporting
+all B’s derivations back to Δ₁, where B lacked a title proof.
+The [Python test](../../tests/test_theorem_private_path.py) checks the
+seven query contexts and repeats the change with just B’s question,
+affirmation and question in an empty session. It runs with
+`python3.12 -B -m unittest tests.test_theorem_private_path`.
 
 ## Limits and checks
 
