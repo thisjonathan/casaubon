@@ -1,6 +1,79 @@
-# Casaubon JSON CLI · version 1
+# How can Cyril call Mary *Theotokos* while denying that she gave divinity its beginning?
 
-Run these commands from the [repository root](../../README.md) with Python 3.10+.
+The title turns on **whom Mary bore**. In the reading of Cyril’s second
+letter, the child she bore in the flesh is the Word. If the title meant
+that Mary brought divinity into existence, Cyril’s denial would count
+against it.
+
+| Where to look | What to look for |
+| --- | --- |
+| Source · [Cyril’s Greek](../../sources/catalog.json#L95-L109) | The indexed excerpt and its English gloss, under `cyril-birth` |
+| Reading · [Union and birth](../../sources/04-ephesus/case.json#L8-L15) | The premises the editor assigns to the letter (`431`) |
+| Replay · [The two letters](../../sources/04-ephesus/dialogue.txt#L2-L11) | Why `N by title` stops and `C by title` succeeds |
+
+The [closing explanation of the title](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+is available here only as an indexed excerpt. The search below finds
+“τὴν ἀρχὴν” in the clause where, in the local gloss, Cyril denies that
+divinity “took its beginning from the holy Virgin.”
+The catalog links this passage to just one signed grant,
+`!originates(mary,divine)`. The argument for the title comes from the
+[wider reading of the letter](../studies/04-ephesus.md).
+
+## Where the answers diverge
+
+These commands run offline from the [repository root](../../README.md)
+with Python 3.10 or later. The first finds the passage. The next two ask
+the same question of each letter separately. The last two replay case 04
+as a conversation and as a record of judgments.
+
+```sh
+python3 -B -m casaubon catalog 'τὴν ἀρχὴν' --json
+python3 -m casaubon source 431 'theotokos(mary)' --json
+python3 -m casaubon source Nestorius 'theotokos(mary)' --json
+python3 -B -m casaubon run 04
+python3 -B -m casaubon run 04 --json
+```
+
+Both mappings grant `god(word)`. C uses Cyril’s letter. In the
+[birth rule](../../casaubon/corpus.py#L68-L77), `sameperson(child,word)`
+lets C change the name of the child in `born(child,mary,human)` while
+keeping the birth human. With `born(word,mary,human)`, `title` yields
+`theotokos(mary)`. Line 10 records **SUPPORTED**. On line 11 C asks
+whether divinity began with Mary and gets **OPPOSED**.
+
+The [reply attributed to Nestorius](../../sources/04-ephesus/case.json#L25-L35)
+grants `christotokos(mary)`. Does preferring one title exclude the other?
+No such rule appears here. With only the reply, the answer about
+*Theotokos* changes to **OPEN**. Neither sign follows in this fragment.
+The [`source` result](#source) names the missing premise in `blocked`. In the text
+replay, N’s attempt at `title` on line 8 is **BLOCKED**. It produces no
+judgment in [`run --json`](#run). An open question and a failed rule application
+leave different records.
+
+## Who was crucified in Leo’s letter?
+
+The same choice of subject matters for suffering. In Leo’s Latin, what
+does “is said” commit the writer to?
+
+```sh
+python3 -B -m casaubon catalog crucifixus --json
+python3 -B -m casaubon source Leo28 'suffered(word,human)' --json
+```
+
+The [catalog](../../sources/catalog.json#L141-L155) entry `leo-cross` transcribes
+“Et rursum Filius Dei crucifixus dicitur ac sepultus” from
+[Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
+The gloss and reading are local. The [mapping](../../sources/04-ephesus/case.json)
+identifies the Son with the Word and takes the contrast to specify the
+human respect. It grants `crucified(word,human)` directly. The second
+command shows how `cross` derives `suffered(word,human)`. On a
+[report-only reading](../../sources/04-ephesus/README.md#god-suffered),
+withholding the grant would leave the question OPEN in this fragment.
+The case 04 speakers never adopt `Leo28`. The replay therefore supplies
+no certificate for this example. The edition links identify the sources.
+No external edition was consulted.
+
+## Casaubon JSON CLI · version 1
 
 ```sh
 python3 -m casaubon describe --json
@@ -14,13 +87,14 @@ python3 -m casaubon run all --quiet --json
 
 Success writes one compact UTF-8 JSON object followed by a newline. Every
 object at the top level has integer `version` equal to `1` and string `command`
-equal to `describe`, `list`, `source` or `run`. Check both before reading the fields below.
-Array order matters. Ignore unknown object fields. Errors exit nonzero with a
-diagnostic on stderr and no JSON. Omit `--json` for the usual text output.
+equal to `describe`, `list`, `source` or `run`. Readers can check both fields
+before interpreting the result. Array order matters. Unknown object fields
+can be ignored. Errors exit nonzero with a diagnostic on stderr and no JSON.
+Without `--json` the same commands print text.
 The separate [catalog search](../../sources/README.md#historical-catalog)
 keeps its existing JSON array of transcriptions, glosses and local readings.
 
-## Top-level help
+### Top-level help
 
 These commands print the same list of subcommands without loading the
 catalog, registry or dialogue interpreter. They work even if `sources/` is missing.
@@ -44,10 +118,10 @@ python3 -B -m casaubon explore
 Running `list`, `run`, `source`, `catalog`, `check` or `generate` still requires
 the corpus and validates its mappings. Help and `explore` skip that validation.
 
-## describe
+### describe
 
-To inspect the same catalog from Python without loading the CLI parser,
-dialogue interpreter, corpus or renderers, import `casaubon.commands` directly.
+The Python inventory in `casaubon.commands` loads independently of the
+CLI parser, dialogue interpreter, corpus and renderers.
 This example writes only to standard output. The `-B` flag disables Python's
 bytecode cache writes.
 
@@ -64,13 +138,13 @@ Each call returns a fresh list of dictionaries in the order of the
 The API supplies metadata only. It skips corpus validation, leaves examples
 unexecuted and omits the CLI's `version` and `command` fields.
 
-Run `python3 -B -m casaubon describe` for names and summaries. Add `--json`
-to discover examples without running any of them. Both forms work without
+`python3 -B -m casaubon describe` prints names and summaries. With `--json`
+the inventory includes examples without running them. Both forms work without
 loading the dialogue interpreter or discovering the corpus, even if the
 `sources/` directory is missing. A listing does not verify that a command's
 inputs are available or valid.
 
-For example, print the argument arrays for tools that can produce JSON
+This filter selects argument arrays for tools that can produce JSON
 and whose examples leave files untouched.
 
 ```sh
@@ -86,7 +160,7 @@ for row in data["commands"]:
 
 `commands` lists main subcommands, separately runnable `casaubon.*`
 modules and Python scripts shipped with the source archive, in that order.
-Use the unique `name` as the key. Each row includes a short `summary` and
+The key is the unique `name`. Each row includes a short `summary` and
 a repository-relative `guide` path. Some entry points share an implementation.
 For example, `dialogue.py` calls `casaubon.dialogue`. Library-only APIs,
 Make targets and external programs are outside this inventory.
@@ -95,8 +169,8 @@ Make targets and external programs are outside this inventory.
   outputs. Tools have their own schemas. The example selects `--json`
   wherever supported. Staging emits JSON by default.
 * `argv` is one complete example from the repository root. Each string
-  is one argument, including spaces within a phrase. Review examples as
-  data before use. The inventory neither dispatches commands nor checks
+  is one argument, including spaces within a phrase. These examples are
+  data for review. The inventory neither dispatches commands nor checks
   local prerequisites. The John importer shows help because its input
   archives are separate.
 * `writes` describes **that example**. `none` leaves files alone, `create`
@@ -105,36 +179,18 @@ Make targets and external programs are outside this inventory.
   leaves them alone, though adding `--emit` writes a new module.
 * `exit` is the expected status with the bundled inputs and available
   destinations. The staging example deliberately submits the existing
-  catalog as a hypothetical batch. Expect exit 1 and duplicate ID errors.
+  catalog as a hypothetical batch. It exits 1 with duplicate ID errors.
   The edition comparison uses the same snapshot twice as a no-change control.
 
-Try the `catalog` and `source` examples in sequence.
-
-```sh
-python3 -B -m casaubon catalog crucifixus --json
-python3 -B -m casaubon source Leo28 'suffered(word,human)' --json
-```
-
-The [catalog](../../sources/catalog.json) entry `leo-cross` transcribes
-“Et rursum Filius Dei crucifixus dicitur ac sepultus” from
-[Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
-The gloss and reading are local. The [mapping](../../sources/04-ephesus/case.json)
-identifies the Son with the Word and takes the contrast to specify the
-human respect. It grants `crucified(word,human)` directly. The second
-command shows how `cross` derives `suffered(word,human)`. On a
-[report-only reading](../../sources/04-ephesus/README.md#god-suffered),
-withholding the grant would leave the question OPEN in this fragment.
-Neither discovery nor replay verifies the edition or settles that choice.
-
-## list
+### list
 
 `cases` is an array in registry order. Each entry has a two-digit string
 `number`, folder `name`, `question` and `documents` array of case-sensitive
 keys defined there. For example, case `07` has name `07-wills` and keys
 `["681","2014"]`. A case can define no documents and still use other keys
-in its dialogue. Pass a key to `source` to retrieve its mapping.
+in its dialogue. `source` retrieves a mapping by key.
 
-## source
+### source
 
 | Field | Value |
 | --- | --- |
@@ -146,8 +202,8 @@ in its dialogue. Pass a key to `source` to retrieve its mapping.
 | `blocked` | Array of rules missing immediate premises for an open query, otherwise empty |
 
 Each tree has a signed `claim`, display string `origin` and ordered array
-`premises` of child trees. A direct grant has no children. Use `passages`
-to look up its locator. Without a query, the roots are all additional
+`premises` of child trees. A direct grant has no children. Its locator
+appears in `passages`. Without a query, the roots are all additional
 consequences in closure order. With a query, the roots are one proof for
 each available sign, query first and opposite second, omitting absent signs.
 For example, `431` derives the Marian title via `title` and `birth`.
@@ -161,7 +217,7 @@ with `Nestorius`, the `blocked` field is
 [{"rule":"title","conclusion":"theotokos(mary)","missing":["born(word,mary,human)"]}]
 ```
 
-## run
+### run
 
 `cases` contains resolved folder names in request order, including repeats.
 `all` uses registry order. `samples` contains every replay judgment in order.
@@ -184,7 +240,7 @@ Diagnostics such as the ambiguous question on line 3 produce no sample.
 module from the same samples before printing JSON. An existing file causes
 an error. Emission alone does not type-check the [certificates](../../agda/README.md).
 
-For both commands, `supported` means only the query is derivable, `opposed`
+For `source` and `run`, `supported` means only the query is derivable, `opposed`
 only its opposite, `both` both signs and `open` neither within this fragment.
 The prefix `!` is a signed denial. It does not establish constructive
 negation. See the [dialogue guide](../dialogues/README.md) for the rules
