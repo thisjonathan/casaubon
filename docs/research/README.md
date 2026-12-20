@@ -14,6 +14,7 @@ that a text rules out one and leaves the other open.
 | Question | Finding | Reproduction |
 | --- | --- | --- |
 | [Which witnesses distinguish the readings?](witnesses.md) | Two minimal pairs, but eighteen minimal selections that survive one loss. | [Exhaustive check](../../tests/test_research_witnesses.py) |
+| [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 
 These studies ask questions about the collection as a whole. Each
 identifies a domain, a way to test an alternative explanation and a
