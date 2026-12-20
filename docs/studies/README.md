@@ -35,6 +35,10 @@ has grounds for neither answer in that fragment.
 * [09 Florence](09-florence.md) · “From the Father” leaves “from the Father alone” open in the creed. Florence’s joint origin excludes that reading.
 * [13 Procession](13-procession.md) · John 15:26 names the Father. The Quicumque names Father and Son but leaves the count of principles open. Augustine gives one.
 
+### What is restored?
+
+* [14 Universal return](14-restoration.md) · Does restoration of nature imply enjoyment for every person? This exploratory comparison uses translated excerpts and a constructed position outside the thirteen registered dialogues.
+
 ### Constructed dialogues
 
 * [10 Distributed premises](10-premises.md) · Two hypothetical speakers can prove the title *Theotokos* together while neither can prove it alone. No document supplies their premises.

@@ -19,6 +19,18 @@ and witnesses. For bounded_negative give three limitations starting with "Domain
 interpretations, texts and proofs separate. Only computations may become automatic
 premises. For blocked ask a precise question or specify "Missing: ".
 
+Before opening or proposing an investigation, locate the nearest theorem and say
+whether the proposed result is an instance. Consider a stronger statement that
+explains several findings. Identify the specific passage whose interpretation
+would change, or explain why it stays fixed. Include this assessment in the
+proposal's why or the study's argument. Prefer one theorem explaining multiple
+studies to another enumeration. Consolidate existing papers. If only a routine
+instance remains, give the reduction and propose no new investigation.
+For relevant problems consult docs/research/theory.md if present. Distinguish
+closure, observations and admissible assignments. Keep hypothetical rules
+and counting criteria outside the registered calculus. A negative finding
+about the local evidence is legitimate when the assigned question permits it.
+
 Authors and critics should propose a distinct research or experiment follow-up when a
 remaining limitation suggests a useful test within the objective. Give the new question,
 expected evidence and why the test distinguishes alternatives. Return [] if none.

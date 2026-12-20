@@ -18,6 +18,13 @@ they can prove together has a precise form in Agda.
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 
+Three general proofs connect these examples. [Closure](Closure.agda)
+characterizes when pooling whole documents creates a new consequence.
+[Contextual](Contextual.agda) studies how much each speaker must report.
+[Counting](Counting.agda) compares finer and coarser criteria of identity.
+[The research guide](../docs/research/theory.md) gives the statements,
+applications and hypotheses.
+
 The [boundary of the check](#what-the-check-establishes) matters for
 historical claims. A certificate depends on the editorial premises
 chosen for a passage. The type checker cannot choose the best reading.

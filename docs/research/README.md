@@ -2,6 +2,13 @@
 
 [The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
 
+[When is a verdict enough to share?](theory.md) connects the studies
+through closure, observations and admissible assignments. One criterion
+explains why every minimal document support is a singleton. One
+experimental rule breaks that property while preserving every individual
+answer. [The executable checks](../../tests/test_structures.py) also
+compare minimum messages and compatible choices of interpretation.
+
 How much of the collection would we need to recover the differences
 between readings of *hypostasis*, *nature*, *will* and *suffering*?
 Two fragments suffice. A selection that keeps working after the loss

@@ -30,6 +30,15 @@ still distinguish the readings if an editor withheld a premise](docs/research/ob
 
 ## Selected studies
 
+[When is a verdict enough to share?](docs/research/theory.md) connects
+closure, observation and interpretation. The same theorem explains
+why pooling whole documents adds no new signs and why the result can
+fail after adding a rule invisible on every document in isolation.
+
+[What is restored in the universal return?](docs/studies/14-restoration.md)
+is an exploratory fourteenth study. It compares three translated
+passages with a constructed position outside the registered dialogues.
+
 Across all 22 fragments, [which witnesses distinguish the readings?](docs/research/witnesses.md)
 Two documents suffice to distinguish every pair of meanings of the same
 phrase. Five are needed if the selection must survive a single loss.

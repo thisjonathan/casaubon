@@ -34,6 +34,12 @@ def active(s):
 def ready(s, cid):
     base = s.one("SELECT base_oid FROM campaigns WHERE id=?", cid)["base_oid"]
     for t in s.rows("SELECT * FROM tasks WHERE campaign=? AND state='queued' AND NOT stale", cid):
+        # Advisory retries wait for their own scheduler. A generic planner
+        # would have a different prompt and permission to propose tasks.
+        if t["role"] == "planner" and s.rows(
+            "SELECT 1 FROM attempts WHERE task=? AND purpose IN ('historian','synthesis')", t["id"]
+        ):
+            continue
         deps = s.rows(
             """SELECT d.*,t.campaign,t.state,t.revision,t.digest,t.stale,t.candidate_oid,t.base_oid
              FROM dependencies d JOIN tasks t ON t.id=d.prerequisite WHERE d.task=?""",
@@ -527,10 +533,11 @@ def control(s, op, key, reason=None):
             last = s.one("SELECT * FROM attempts WHERE task=? ORDER BY id DESC LIMIT 1", key)
             if (
                 last["ordinal"] > parse(s.campaign(cid)["limits"])["retries"]
-                or t["role"] == "planner"
+                or (t["role"] == "planner" and not synthesis.can_retry(s, t, last))
             ):
                 raise Conflict("retries exhausted")
-            s.transition(key, "awaiting_critic" if last["purpose"] == "critic" else "ready", reason)
+            state = {"critic": "awaiting_critic", "synthesis": "queued", "historian": "queued"}
+            s.transition(key, state.get(last["purpose"], "ready"), reason)
         else:
             if t["state"] in ("rejected", "cancelled", "cancelling"):
                 raise Conflict("cannot cancel")

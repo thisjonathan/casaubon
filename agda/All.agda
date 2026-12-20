@@ -3,6 +3,9 @@ module All where
 
 import Trinity
 import Observations
+import Closure
+import Contextual
+import Counting
 import Patterns
 import Origins
 import Comparisons

@@ -9,6 +9,12 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [Closure and observation](docs/research/theory.md) connects the
+  singleton-support and communication results, with three general Agda
+  proofs and experiments on the Spirit clause and numerical identity.
+* [Study 14](docs/studies/14-restoration.md) distinguishes restoration
+  of nature from the disposition of every will in a separate model.
+
 * [When editors disagree](docs/research/observations.md) compares named
   grant assignments and studies the lattice of distinctions that the
   corpus realizes. The [Python API](casaubon/observations.py) keeps

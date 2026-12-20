@@ -240,33 +240,54 @@ def private_scratch(s, aid):
         discard_scratch(s, aid)
 
 
+class AttemptClock:
+    """Charge the worker's monotonic runtime, bounded by the absolute campaign end."""
+
+    def __init__(self, deadline, campaign_end, minutes):
+        now, wall = time.monotonic(), time.time()
+        # Charge time already spent between reservation and supervisor startup.
+        self.end = now + min(deadline - wall, minutes * 60)
+        self.campaign_end = campaign_end
+        self.deadline = deadline
+
+    def expired(self, now, wall):
+        return now >= self.end or wall >= self.campaign_end
+
+    def heartbeat(self, now, wall, campaign_end):
+        self.campaign_end = min(self.campaign_end, campaign_end)
+        # On macOS monotonic time stops during system sleep. Keep the displayed
+        # deadline accurate on wake, without resetting the running-time limit.
+        self.deadline = min(self.campaign_end, wall + self.end - now)
+        return self.deadline
+
+
 def supervise(s, a, t, receipt):
     aid = a["id"]
     folder = s.folder(aid)
     tree = Path(a["worktree"])
     c = s.campaign(t["campaign"])
     adapter = parse(c["adapter"])
-    storage = process.Storage(s.state, parse(c["limits"]))
-    end = time.monotonic() + a["deadline"] - time.time()
+    limits = parse(c["limits"])
+    storage = process.Storage(s.state, limits)
+    clock = AttemptClock(a["deadline"], c["deadline"], limits["attempt_minutes"])
     last = 0
     session = None
 
     def stop():
         nonlocal last
-        now = time.monotonic()
-        if now >= end or time.time() >= a["deadline"]:
+        now, wall = time.monotonic(), time.time()
+        if clock.expired(now, wall):
             return "deadline"
         if now - last > 0.25:
             last = now
             row = s.one("SELECT state,run_nonce FROM attempts WHERE id=?", aid)
             if row["state"] == "cancelling" or row["run_nonce"] != a["run_nonce"]:
                 return "cancelled"
-            if (
-                time.time()
-                >= s.one("SELECT deadline FROM campaigns WHERE id=?", t["campaign"])["deadline"]
-            ):
+            end = s.one("SELECT deadline FROM campaigns WHERE id=?", t["campaign"])["deadline"]
+            deadline = clock.heartbeat(now, wall, end)
+            if wall >= deadline:
                 return "deadline"
-            s.sql("UPDATE attempts SET heartbeat=? WHERE id=?", time.time(), aid)
+            s.sql("UPDATE attempts SET heartbeat=?,deadline=? WHERE id=?", wall, deadline, aid)
             if storage.full():
                 return "disk limit"
             if session:
