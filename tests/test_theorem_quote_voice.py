@@ -152,11 +152,12 @@ class QuoteVoiceTests(unittest.TestCase):
     def test_without_prior_derivation(self):
         for setup, claim, before, after in [
             ((f"B ~ {P}", "A uses 325"), P, "opposed", "both"),
+            (("B uses none", "A uses 325"), P, "opposed", "both"),
             (GAMMA3[:-1], TITLE, "open", "supported"),
         ]:
             pools = []
             for move, expected in [("~", before), ("+", after)]:
-                with self.subTest(claim=claim, move=move):
+                with self.subTest(setup=setup, claim=claim, move=move):
                     session = Session()
                     for line in setup:
                         session.turn(line)
@@ -176,6 +177,7 @@ class QuoteVoiceTests(unittest.TestCase):
         article = guide.read_text(encoding="utf-8")
         for theorem in ("PriorDerivation.equivalence", "PriorDerivation.forwardStatus",
                         "PriorDerivation.backwardStatus", "Documentary.backward",
+                        "Documentary.replaceCommitment", "WithoutLetter.noBackward",
                         "Distributed.collapse", "Distributed.nested"):
             name, lemma = theorem.split(".")
             with self.subTest(theorem=theorem):
@@ -183,6 +185,11 @@ class QuoteVoiceTests(unittest.TestCase):
                 self.assertTrue(marker, name)
                 self.assertIn(f"  {lemma} :", body.partition("\nmodule ")[0])
                 self.assertIn(f"[{theorem}](../../agda/Attribution.agda)", article)
+        documentary = source.partition("module Documentary where")[2].partition("\nmodule ")[0]
+        self.assertIn("  backward : Transport (Pool accepted) (Pool quoted)", documentary)
+        self.assertIn("  noReverseInclusion : Inclusion (Pool accepted) (Pool quoted) → ⊥",
+                      documentary)
+        self.assertIn("`B uses none`", article)
         trial = (*GAMMA3, f"A ~ {TITLE}", f"A&B ? {TITLE}", f"A ? {TITLE}")
         self.assertIn("\n".join(trial), article)
 

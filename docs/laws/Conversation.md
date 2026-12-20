@@ -474,9 +474,15 @@ proof of p.
 For sufficiency, a proof tree can use the new grant many times. At each
 such leaf, `substitute` inserts the earlier proof of p. Each old local
 grant keeps its voice, each documentary clause keeps its book, and each
-inference is rebuilt from its premises. [Documentary.backward](../../agda/Attribution.agda)
-uses B’s letter in place of A’s new affirmation. An earlier local grant
-as in `RepeatedGrant` is one way to supply the required proof.
+inference is rebuilt from its premises. An earlier local grant as in
+`RepeatedGrant` is one way to supply the required proof.
+
+What happens to A’s one-step proof under [Documentary.backward](../../agda/Attribution.agda)?
+[Documentary.replaceCommitment](../../agda/Attribution.agda) shows that
+its image is exactly B’s letter proof lifted into the pool. The signed
+conclusion survives the change of supplier. Grant inclusion would have
+to find the very same kind of premise, a local affirmation, in a pool
+that contains only books.
 
 [PriorDerivation.forwardStatus](../../agda/Attribution.agda) and
 [PriorDerivation.backwardStatus](../../agda/Attribution.agda) carry a
@@ -511,6 +517,13 @@ claims of `325` and three of `Arius` overlap on `begotten(word,father)`.
 With `B ~ priorabsence(word)` in place of `B uses Arius`, B remains a
 participant but the letter drops out. Now A’s report leaves the pool
 OPPOSED and A’s commitment makes it BOTH.
+
+The same answers follow with `B uses none` as the first line of each
+fresh session. B now makes no report either. With only `325` in the pool,
+[WithoutLetter.noBackward](../../agda/Attribution.agda) rules out any
+backward transport. Where could it send A’s new proof? Neither a local
+affirmation nor the letter is available. The Nicene denial survives
+both moves and supplies the other half of BOTH after A commits.
 
 ### What if neither reader can supply the proof alone?
 
