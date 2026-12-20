@@ -291,6 +291,61 @@ check disjointness of the mapped claims, which does not follow from
 distinct book keys alone. They test comparison against all four
 candidate lower bounds for each of the 16 ordered verdict pairs.
 
+### Can both signs survive comparison?
+
+Suppose each reader objects to the attribution of human suffering while
+keeping the selected letter. The objections in this hypothetical trial
+belong to the readers. Gregory’s mapped denial concerns **divinity**.
+Neither letter supplies the denial below.
+
+```text
+use none
+A uses Gregory101
+B uses Leo28
+A - suffered(word,human)
+B - suffered(word,human)
+A ? suffered(word,human)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+Each denial is **OPPOSED** before commitment. The three final answers
+are **BOTH**. To see what the pool conceals, each row below starts a
+fresh session without grants or readings and keeps both book selections.
+
+| Local objections | A | B | Comparison | Common grants closed | Pool |
+| --- | --- | --- | --- | --- | --- |
+| Both | BOTH | BOTH | BOTH | OPPOSED | BOTH |
+| Delete A’s | SUPPORTED | BOTH | SUPPORTED | OPEN | BOTH |
+| Delete B’s | BOTH | SUPPORTED | SUPPORTED | OPEN | BOTH |
+
+The readers share the event through different proofs. Only the denial
+can be a common initial grant, and it takes **two** commitments to make
+it common. One suffices for the pool. With either deletion, the common
+grants leave both signs underivable in this fragment.
+
+For arbitrary grant predicates Γ and Δ, the only inputs beyond a fixed
+signed question s and verdicts v and w are `Status Γ s v` and
+`Status Δ s w`. Each row gives implications in both directions.
+
+| Theorem | Sign present | Independent evidence |
+| --- | --- | --- |
+| `VerdictMeet.shared-sign` | `Positive (meet v w)` | `Derive Γ s × Derive Δ s` |
+| `VerdictMeet.shared-opposite` | `Positive (swap (meet v w))` | One derivation of `opposite s` in each context |
+
+The projections recover the two witnesses using the certificates.
+Conversely, two proofs of s make `supported` a lower bound, so the
+greatest lower bound contains that sign. Reversing s gives the second
+row. Neither implication requires identical proofs or a common premise.
+A derivation of the opposite can coexist with a proof of s, whereas a
+function `Derive Γ s → ⊥` rules out such a proof in Γ.
+
+In `VerdictMeet.Passion`, `shared-event` recovers both event proofs and
+`shared-objection` takes the two local denials back to the second sign.
+The [Python check](../../tests/test_theorem_greatest_lower.py) compares
+the three trials with closure of the intersected direct claims. It runs
+with `python3.12 -B -m unittest tests.test_theorem_greatest_lower`.
+
 ### Does capacity alone establish that the Word suffered?
 
 The catalog gloss of *παθητὸν σαρκί* concerns what the Word could

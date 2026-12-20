@@ -525,6 +525,34 @@ module VerdictMeet where
   swap-meet : ∀ v w → swap (meet v w) ≡ meet (swap v) (swap w)
   swap-meet v w = ⊑-antisym (swapped-bound v w) (swap-back v w)
 
+  infix 2 _↔_
+  _↔_ : Set → Set → Set
+  P ↔ Q = (P → Q) × (Q → P)
+
+  shared-sign :
+    ∀ {Γ Δ} (s : Signed) (v w : Verdict) → Status Γ s v → Status Δ s w →
+    Positive (meet v w) ↔ (Derive Γ s × Derive Δ s)
+  shared-sign {Γ} {Δ} s v w a b = split , combine
+    where
+    split : Positive (meet v w) → Derive Γ s × Derive Δ s
+    split p = witness v a (_⊑_.positive (left v w) p) ,
+              witness w b (_⊑_.positive (right v w) p)
+
+    -- A single sign already gives a lower bound.
+    single : ∀ {u} → Positive u → supported ⊑ u
+    single p = include (λ _ → p) (λ ())
+
+    combine : Derive Γ s × Derive Δ s → Positive (meet v w)
+    combine (p , q) = _⊑_.positive
+      (greatest (single (classify v a p)) (single (classify w b q))) tt
+
+  shared-opposite :
+    ∀ {Γ Δ} (s : Signed) (v w : Verdict) → Status Γ s v → Status Δ s w →
+    Positive (swap (meet v w)) ↔ (Derive Γ (opposite s) × Derive Δ (opposite s))
+  shared-opposite s v w a b rewrite swap-meet v w =
+    shared-sign (opposite s) (swap v) (swap w)
+                (status-opposite s v a) (status-opposite s w b)
+
   common-bound : ∀ {Γ Δ Ω} (s : Signed) (v w u : Verdict) →
                  Inclusion Ω Γ → Inclusion Ω Δ →
                  Status Γ s v → Status Δ s w → Status Ω s u → u ⊑ meet v w
@@ -574,6 +602,23 @@ module VerdictMeet where
 
     strict : meet supported supported ⊑ unsettled → ⊥
     strict (include f _) = f tt
+
+    -- The objection belongs to each reader, independently of the letters.
+    data Challenged (Γ : Grant → Set) : Grant → Set where
+      retain : ∀ {g} → Γ g → Challenged Γ g
+      object : Challenged Γ (local (opposite question))
+
+    challenge : ∀ {Γ} → Status Γ question supported → Status (Challenged Γ) question both
+    challenge (p , _) = transport retain p , given object
+
+    shared-objection : Positive (swap (meet both both))
+    shared-objection =
+      snd (shared-opposite question both both (challenge direct) (challenge inferred))
+          (given object , given object)
+
+    shared-event : Derive (Challenged Gregory) question × Derive (Challenged Leo) question
+    shared-event =
+      fst (shared-sign question both both (challenge direct) (challenge inferred)) tt
 
     -- Keep Gregory101 clauses 1, 2, 4 and 5 locally. A book grant
     -- would also restore clause 3, the human event under examination.
