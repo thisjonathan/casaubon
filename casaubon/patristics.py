@@ -453,10 +453,40 @@ def search_notes(key, term, *, limit=20, width=80, group_nested=False,
     return {"hits": hits, "truncated": False}
 
 
+# Exact concordance hits map to a reading, its source and the enclosing clause.
 _EDITORIAL_ATTRIBUTIONS = {
-    ("oration-31", "8", 546, 557): ("Gospel citation (John 15:26)", "docs/studies/13-procession.md#66"),
-    ("oration-31", "8", 583, 594): ("Gregory’s inference", "docs/studies/13-procession.md#79"),
+    ("oration-31", "8", 546, 557): (
+        "Gospel citation (John 15:26)", "docs/studies/13-procession.md#66", 508, 557),
+    ("oration-31", "8", 583, 594): (
+        "Gregory’s inference", "docs/studies/13-procession.md#79", 559, 605),
 }
+
+
+def editorial_spans(key, reference):
+    """Return selected editorial readings in section order, each with local evidence.
+
+    Zero-based, half-open Unicode code point offsets [start, end) slice
+    read_edition(key)[2][reference]. Only Oration 31 §8 is annotated.
+    Other sections return an empty list. A missing section raises ValueError.
+
+    >>> from casaubon.patristics import editorial_spans
+    >>> [(s["start"], s["end"], s["attribution"]) for s in editorial_spans("oration-31", "8")]
+    [(508, 557, 'Gospel citation (John 15:26)'), (559, 605, 'Gregory’s inference')]
+
+    Mason's note (tlg2022.tlg011.1st1K-grc1.xml, lines 786–787) identifies
+    John 15:26. The procession study reads the repeated verb as part of
+    Gregory's argument against classifying the Spirit as a creature. The
+    spans end before the printed stops and cover only these two clauses.
+    These judgments supply neither TEI quotation markup nor case grants.
+    Concordance attributions remain limited to the exact verb hits.
+    """
+    _section_paragraphs(key, reference)
+    return [
+        dict(start=start, end=end, attribution=attribution, evidence=evidence)
+        for (edition, ref, _, _), (attribution, evidence, start, end)
+        in _EDITORIAL_ATTRIBUTIONS.items()
+        if (edition, ref) == (key, reference)
+    ]
 
 
 def concordance(term, *, limit=20, width=80, include_region=False,

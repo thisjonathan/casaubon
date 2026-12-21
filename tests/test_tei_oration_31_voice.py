@@ -10,6 +10,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from inspect import signature
 from io import StringIO
 import unittest
+from xml.etree import ElementTree as ET
 
 from casaubon import patristics
 
@@ -19,6 +20,43 @@ KEY = "oration-31"
 
 
 class Oration31VoiceTests(unittest.TestCase):
+    def test_editorial_spans_follow_the_printed_clauses(self):
+        self.assertTrue(hasattr(patristics, "editorial_spans"))
+        xml = patristics.ROOT / "tlg2022.tlg011.1st1K-grc1.xml"
+        raw = xml.read_text(encoding="utf-8")
+        paragraph = ET.fromstring(raw).find(".//{*}div[@n='8']/{*}p")
+        note = ET.fromstring("\n".join(raw.splitlines()[785:787]))
+        self.assertIn(note.text, [n.text for n in paragraph.findall("{*}note")])
+        self.assertEqual(" ".join(note.text.split()), f"ib. τὸ πν.... {TERM}] John xv 26.")
+
+        # In this paragraph only the text and child tails carry the reading.
+        body = paragraph.text + "".join(child.tail or "" for child in paragraph)
+        text = " ".join(body.split())
+        self.assertEqual(patristics.read_edition(KEY)[2]["8"], text)
+        start = text.index("Τὸ πνεῦμα")
+        citation, inference, _ = text[start:].split("· ", 2)
+        self.assertTrue(citation.endswith(TERM))
+        self.assertTrue(inference.endswith(TERM + ", οὐ κτίσμα"))
+        spans = patristics.editorial_spans(KEY, "8")
+        self.assertEqual(spans, [
+            dict(start=508, end=557, attribution="Gospel citation (John 15:26)",
+                 evidence="docs/studies/13-procession.md#66"),
+            dict(start=559, end=605, attribution="Gregory’s inference",
+                 evidence="docs/studies/13-procession.md#79"),
+        ])
+        self.assertEqual([text[s["start"]:s["end"]] for s in spans], [citation, inference])
+        hits = [h for h in patristics.concordance(TERM)["hits"]
+                if (h["edition"], h["reference"]) == (KEY, "8")]
+        self.assertEqual([(h["start"], h["end"]) for h in hits], [(546, 557), (583, 594)])
+        for span, hit in zip(spans, hits):
+            self.assertLessEqual(span["start"], hit["start"])
+            self.assertLessEqual(hit["end"], span["end"])
+        self.assertEqual(patristics.quotation_spans(KEY, "8"), [])
+        self.assertEqual(patristics.editorial_spans(KEY, "9"), [])
+        self.assertEqual(patristics.editorial_spans("oration-28", "28"), [])
+        with self.assertRaises(ValueError):
+            patristics.editorial_spans(KEY, "34")
+
     def test_editorial_attribution_is_exact_and_optional(self):
         self.assertIn("include_editorial", signature(patristics.concordance).parameters)
         result = patristics.concordance(TERM, include_editorial=True, include_region=True)
