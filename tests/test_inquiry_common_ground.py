@@ -164,12 +164,17 @@ class CommonGroundTests(unittest.TestCase):
         baseline = denials(shared)
         self.assertEqual((len(shared), len(kept), len(baseline)), (244, 218, 85))
         self.assertEqual(denials(kept), baseline)
+        supports = theory.supports(LEAVES).requirements
         erased = Counter()
         totals = Counter()
         for key, grants in GRANTS.items():
             for grant in grants:
                 shared, kept = matches({**GRANTS, key: grants - {grant}})
                 remaining = denials(shared)
+                # Predict the affected pairs from the support, before comparing closures.
+                predicted = {(a, b, p) for a, b, p in baseline
+                             if key in (a, b) and frozenset({grant}) in supports[p]}
+                self.assertEqual(remaining, baseline - predicted, (key, grant))
                 self.assertEqual(denials(kept), remaining, (key, grant))
                 erased.update(baseline - remaining)
                 totals.update(trials=1, shared=len(shared), kept=len(kept), denials=len(remaining))
@@ -185,6 +190,34 @@ class CommonGroundTests(unittest.TestCase):
             contexts = [local(g) for g in (augustine, florence, augustine & florence)]
             self.assertEqual([dialogue.status(c, TWO) for c in contexts], ["opposed"] * 3)
             self.assertEqual([dialogue.status(c, SOLE) for c in contexts], sole_answers)
+
+    def test_which_denials_depend_on_the_count(self):
+        florence = GRANTS["1439"]
+        for augustine, expected in [
+            (GRANTS["Augustine5"], {TWO, THREE, SOLE}),
+            ({COUNT}, {TWO, THREE}),
+            ({JOINT}, {SOLE}),
+            (set(), set()),
+        ]:
+            individual = local(augustine)
+            shared = individual.keys() & local(florence).keys()
+            kept = local(augustine & florence)
+            for signs in (shared, kept):
+                self.assertEqual({p[1:] for p in signs if p.startswith("!")}, expected, augustine)
+            for question in (TWO, THREE, SOLE):
+                answer = "opposed" if question in expected else "open"
+                self.assertEqual(dialogue.status(individual, question), answer)
+                self.assertEqual(dialogue.status(kept, question), answer)
+
+    def test_withdrawal_predictions_in_article_and_index(self):
+        article = " ".join(self.paper.split())
+        index = " ".join((RESEARCH / "README.md").read_text(encoding="utf-8").split())
+        with self.subTest(document="article"):
+            self.assertIn("VerdictMeet.shared-opposite", article)
+            self.assertIn("withdraw the supporting grant from either witness", article)
+        with self.subTest(document="index"):
+            self.assertIn("(common-ground.md#why-do-all-the-denials-survive)", index)
+            self.assertIn("the count alone excludes both two and three principles", index)
 
     def test_competing_counts(self):
         self.assertNotIn(TWO, LEAVES)

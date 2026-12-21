@@ -231,13 +231,17 @@ would erase an agreement that is visible in their conclusions. Whether
 remains a question about the text.
 
 The [comparison with Florence](common-ground.md#what-disappears-when-augustine-supplies-only-the-count)
-shows what turns on that choice. If Augustine supplies only the count,
-both witnesses still exclude two principles, but their agreement
-against the Father as sole origin disappears before comparison.
-Only Florence now supplies joint origin. Over the 46 registered
-direct signs, each reachable denial has a unique minimal support,
-so whenever both witnesses still derive it, they share the premises
-it needs. Whether we intersect the direct grants or the conclusions,
+shows what turns on that choice. In Augustine as in Florence,
+the count alone excludes both two and three principles. If we keep
+only the count in Augustine, the agreement against the Father as
+sole origin disappears before comparison. Withholding the count
+instead costs both numerical agreements and preserves the third.
+
+What makes these losses [predictable](common-ground.md#why-do-all-the-denials-survive)?
+Over the 46 registered direct signs, each of the 30 reachable denials
+has a unique minimal support consisting of one grant. As long as both
+witnesses retain that grant, their common ground suffices for the
+denial. Whether we intersect the direct grants or the conclusions,
 neither order loses any of the 9,520 denial matches that remain
 across the 114 single withdrawals.
 
