@@ -390,8 +390,15 @@ A synthesis compares the recent verified integrations with the two
 previous recorded syntheses and the two latest historian reports. It can
 retain up to five results, identify redundant definitions and modeling
 assumptions, and suggest work to retire. The manager checks task
-references against the supplied work and earlier shortlists. Both
-reviewers are read-only. Reports are advisory. They do not approve
+references individually against the supplied work and earlier shortlists.
+A finding may cite several complete IDs separated by commas. A missing,
+unknown or repeated ID invalidates the report. With `--auto-revise` and
+a retry available, the latest synthesis gets one fresh read-only attempt
+after a first citation failure. This costs one call and preserves the
+original assignment and failed receipt. A second failure stays visible.
+The historian's quotation check has no such retry.
+
+Both reviewers are read-only. Reports are advisory. They do not approve
 results, grant paths or add tasks. A later planner sees the most recent
 synthesis when assessing eligible follow-ups.
 

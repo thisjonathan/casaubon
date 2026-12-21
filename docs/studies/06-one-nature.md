@@ -170,6 +170,137 @@ At first neither sign of `united` or `fusion` follows from these grants
 and rules. The denial supplies the missing premise for `united` and
 directly opposes `fusion`. The count of two rules out one throughout.
 
+## Does the minimum depend on crucifixion?
+
+The [single omissions study](../research/observations.md#the-clause-that-changes-the-minimum)
+finds that withholding crucifixion alone raises the minimum from two
+witnesses to three. Could an editor decline **both** grants from
+anathema 10 and still distinguish the readings of “God suffered”?
+Yes, if the editor can independently warrant suffering in the flesh.
+The local evidence leaves that historical question unresolved.
+
+### What survives for 553?
+
+For [Constantinople II, anathema 10](https://www.papalencyclicals.net/councils/ecum05.htm),
+the [case file](../../sources/06-one-nature/case.json#L31-L34) assigns
+`crucified(word,human)` and `god(word)`. The [source note](../../sources/06-one-nature/README.md#try-changing-the-subject)
+connects the passion in the flesh to the Word **jointly** under 3 and 10.
+It gives no wording by which to allocate that description between them.
+None of the 24 [catalog records](../../sources/catalog.json) belongs to
+`553`. The [two texts of John](../../sources/_texts/README.md) and the
+titles in the 13 [First1KGreek editions](../../sources/_texts/first1k/editions.json)
+supply no edition of this council. The external links here identify
+unconsulted sources.
+
+So we cannot tell from the wording of 10 whether the Word himself
+is the subject of crucifixion, whether a qualification locates that
+event in his humanity, or whether the same subject is called God. Even the
+weaker reading that takes human suffering alone from 10 goes beyond
+what the joint summary locates. Neither reading settles what the
+missing original says.
+
+### A separate control from Cyril
+
+For `Cyril12`, Cyril of Alexandria, *Twelve Anathemas*,
+[cyril-cross](../../sources/catalog.json#L125-L140),
+Anathema 12, object of the required confession
+([Early Church Texts · Greek text](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)),
+the catalog does preserve the words.
+
+> τὸν τοῦ Θεοῦ Λόγον παθόντα σαρκὶ, καὶ ἐσταυρωμένον σαρκὶ
+
+My tentative gloss is “the Word of God, having suffered in flesh and
+having been crucified in flesh.” The two accusative participles agree
+with Λόγον. Each has its own σαρκὶ. The genitive τοῦ Θεοῦ qualifies
+“Word”. Turning “of God” into the further predication `god(word)`
+would require another step. This is Cyril’s confession, quoted here
+only as a control. It supplies no words for Constantinople II.
+
+The [Cyril mapping](04-ephesus.md#cyril12--cyril-of-alexandria-twelve-anathemas)
+takes the required content as asserted, identifies the bearer as
+`word` and renders each dative as the human respect. A reader taking
+flesh strictly as bodily tissue could suspend both translations because
+the vocabulary lacks that distinction. On the registered reading each
+event supplies a direct grant. Retaining only the first still gives
+`suffered(word,human)` but leaves crucifixion OPEN. Retaining only the
+second recovers suffering by [`cross`](../../casaubon/corpus.py#L70-L73).
+These partial selections test dependence. The Greek gives both participles.
+Neither supplies a denial of suffering in divinity.
+
+### Which difference must a witness preserve?
+
+In the [original exchange](../../sources/06-one-nature/dialogue.txt#L2-L15)
+lines 12–14 give SUPPORTED for crucifixion, SUPPORTED for suffering by
+`cross` and OPEN for the Father’s suffering. Lines 2 and 13 suffice
+for the middle result in a fresh session with no grants or readings.
+The shared document supplies all 15 grants. A’s private nature reading
+does no work here.
+
+```dialogue
+use 553
+A by cross
+```
+
+The following trials keep the other 13 grants of `553` and all 21 other
+documents fixed. **Withheld** leaves 10 unassigned. **Narrow** adds
+only `suffered(word,human)` to that remainder, testing the joint
+summary at its least specific about the event. It makes no claim
+about which anathema supplies it. Two stress tests start again from
+Withheld. **Child** adds only `suffered(child,human)`, allowing
+`passion` to use the identity already granted under 2–3. Without
+`sameperson(child,word)` that route leaves the Word’s suffering OPEN.
+**Both respects**
+adds suffering of the Word in humanity and divinity. Neither extra
+attribution has a local warrant in 10.
+
+| Assignment | Crucified in flesh | God | Suffered in humanity | Suffered in divinity | Minimum | Selections at minimum |
+| --- | --- | --- | --- | --- | ---: | ---: |
+| Registered | SUPPORTED | SUPPORTED | SUPPORTED | OPEN | 2 | 2 |
+| Withheld | OPEN | OPEN | OPEN | OPEN | 3 | 33 |
+| Narrow | OPEN | OPEN | SUPPORTED | OPEN | 2 | 2 |
+| Child | OPEN | OPEN | SUPPORTED | OPEN | 2 | 2 |
+| Both respects | OPEN | OPEN | SUPPORTED | SUPPORTED | 3 | 33 |
+
+All four predicates concern the Word. [“God suffered”](../../casaubon/dialogue.py#L47-L61)
+asks only about the respect. Neither reading requires a separate proof
+of `god(word)`. The Marian title remains a direct grant under 6 even
+where the rule for the title loses a premise. OPEN concerns only the
+chosen fragment and rules.
+
+The [union of distinctions](../research/observations.md#what-does-a-collection-let-us-observe)
+explains more than the minimum. Suppose one document changes on just
+one comparison. A selection changes its coverage exactly when it contains
+that document and no other selected witness separates that pair.
+Indeed, the union of all other rows either already contains the pair
+or leaves its presence entirely to that document. More generally, for
+a requirement of at least *k* witnesses on that comparison, the threshold
+changes precisely with the document selected and *k* − 1 other witnesses.
+All other comparisons stay fixed. This is a counting consequence of
+[coverage](../../agda/Observations.agda), independent of the
+[theorem on pooled closure](../research/theory.md#one-theorem-about-all-selections).
+
+Here the only possible change is the suffering comparison. Thus Narrow
+and Child preserve **every** selection’s coverage despite different
+proofs. Both respects fails even with human suffering supported, since
+the two answers coincide. The [only baseline pairs](../research/witnesses.md#why-two-become-five)
+join `553` to `681` or `2014`. Neither companion separates suffering.
+Losing that distinction can create no new pair, and `362`, `451`, `681`
+still work. The 33 triples solve each tied assignment separately.
+The earlier 28 must survive a different family of editorial choices.
+
+The [offline test](../../tests/test_foundations_cross.py) compares
+complete assignments separately with `assess` and `distinctions`,
+checks both signs by independent rule saturation and tries all subsets
+of the 22 keys from size zero through the first successful size (at most
+three). The target stays all eleven within-phrase comparisons across
+seven phrases. No premises are pooled. [Answers 57–58](../../agda/Sessions.agda#L758-L784)
+certify the registered route from a grant through `cross`. The alternatives
+and counts are Python checks. The certificate cannot establish a translation.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_cross
+```
+
 ## What does Athanasius count?
 
 In *Against the Arians* III,

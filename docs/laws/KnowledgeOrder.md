@@ -63,6 +63,245 @@ checks the emitted contexts and these general laws. The passage mapping,
 transcript elaboration and correspondence of Python closure to Agda
 derivability remain outside the proof.
 
+## Can a new count change an old answer?
+
+If Cairo distinguishes a personal will, does that change the count of
+natural wills? [Case 07](../../sources/07-wills/dialogue.txt) deliberately
+gives both speakers the same council clauses. From a fresh session with
+no grants or readings, these eight moves retain the four questions about
+“one will” in the original order.
+
+```text
+use 681
+A ? one will
+A read will natural
+A ? one will
+B read will personal
+B ? one will
+B uses 2014
+B ? one will
+```
+
+Both transcripts give **AMBIGUOUS** before a reading, **OPPOSED** for A,
+then **OPEN** and **SUPPORTED** for B. The first response asks for a
+reading. The [certificates](../../agda/Sessions.agda#L819-L908) cover the
+three typed answers. Only B adds Cairo. The personal question already
+exists in the registered language, so its change of answer rules out
+conservativity over that *whole* language.
+
+The [local notes](../../sources/07-wills/README.md) and
+[mapping](../../sources/07-wills/case.json) distinguish two direct grants.
+The [Exposition on natural volitions and action](https://www.papalencyclicals.net/councils/ecum06.htm)
+(`681`) gives two natural wills. [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
+(`2014`) repeats that count and gives the acting subject one personal will.
+The linked editions were not consulted. OPEN leaves the personal count
+undecided within the selected council fragment.
+
+### Which rules can reach the old language?
+
+[Grant inclusion](../../agda/KnowledgeOrder.agda) gives the forward
+implication in a fixed calculus. For a change of terms and rules,
+[Ground.Retract](Fourfold.md#what-has-to-move-with-a-term) gives both
+implications if the entire target maps back and the composite fixes old
+terms. A genuinely new grant can prevent that return. Can we check just
+the ways a proof of an old conclusion could end?
+
+[Interpretations.Extension](../../agda/Interpretations.agda) uses the
+same `Ground` presentations. Sorts, predicates, argument sorts and signs
+stay fixed. Write $i$ for a sort-preserving map on terms, extended
+argument by argument to literals. An embedding is injective on each
+sort. The proof works even without injectivity if the following checks
+hold **for every preimage**.
+
+1. A `Map` carries each initial grant to a grant and every rule to a
+   rule with its head and ordered premise list translated together.
+2. For each old signed literal $p$, every target grant of $i(p)$ comes
+   from a grant of $p$ (`oldGrant`).
+3. For each target rule concluding $i(p)$, some source rule concluding
+   $p$ has every translated premise in that target body (`oldRule`).
+   A `Cover` gives the rule and an occurrence for each premise. Extra
+   premises, reordering and reuse are harmless. An empty target body
+   requires an empty source body. Heads outside the image are unrestricted.
+
+These are checks on declarations alone for finite decidable tables.
+`conservative` pairs forward transport with `reflect`. Transport rebuilds
+each proof using the translated declarations. In reverse, a grant uses
+the second check. At an inference, `select` follows the indicated
+occurrences into the premise proofs and recursively reflects them.
+`assemble` restores the source order. Applying the covering rule finishes
+the proof. This induction on finite proof trees needs no search bound.
+Applying both maps to both signs carries every status certificate either
+way. A signed denial supplies evidence for the opposite. An impossibility
+proof instead takes a putative derivation to the empty type.
+
+The conditions suffice without being necessary. For example, adding a
+direct grant of an old derived conclusion can fail `oldGrant` even when
+each use of that grant can be replaced by its original proof.
+
+### Where would a rival reading enter?
+
+In the hypothetical `Wills` projection, the only predicate is
+`count(axis, number)`. The sole old axis maps to natural, and one and
+two map to themselves. The old grant is two natural wills. The old rule
+uses it to deny one natural will. The extension adds the personal axis,
+grants one personal will and uses it to deny two personal wills.
+Even a further rule requiring **both** grants to deny one natural will
+passes the test. Its second premise already suffices. The old answer
+remains **OPPOSED**. Yet `noRetraction` shows why the earlier theorem
+cannot supply this result. Sending the personal axis back to the only
+old axis while fixing one would require a grant of one natural will.
+
+A rival interpretation might let the unity of personal willing in §8
+settle the number of natural faculties. Adding just the hypothetical
+rule “one personal implies one natural” keeps the embedding, grants and
+old rules intact. No old rule concludes that affirmation. Now the old
+denial survives alongside a new affirmation, giving **BOTH**
+(`failsReflection`). Neither this bridge nor the redundant two-premise
+rule belongs to the registry. The proof concerns signed closure for a
+chosen mapping. It cannot decide which readings are admissible, and
+agreement on one observed answer would not establish the theorem.
+
+The [offline test](../../tests/test_foundations_conservative.py) compares
+all four old signs for each of 256 subsets of the eight signed literals,
+restricting initial grants to the old axis on the source side. All agree
+without the bridge. With it, precisely the 64 selections containing one
+personal will and lacking the affirmation of one natural will gain that
+affirmation. This finite check is independent of the Agda induction.
+
+```sh
+python3.12 -B -m casaubon run 07
+python3.12 -B -m unittest tests.test_foundations_conservative
+(cd agda && agda --no-libraries --safe --without-K All.agda)
+```
+
+## Which valuations count as models?
+
+Does a reader of Leo have to accept everything a reader of Cyril can
+derive? The [local catalog](../../sources/catalog.json#L126-L155) gives
+two different grounds for human suffering.
+
+* In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+  (`Cyril12`, `cyril-cross`), the required confession includes both
+  *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ*. The mapping takes both events
+  directly, with flesh specifying the human respect.
+* In [Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+  (`Leo28`, `leo-cross`), *Filius Dei crucifixus dicitur* supplies the
+  attribution on the catalog reading. The [source notes](../../sources/04-ephesus/README.md#god-suffered)
+  draw the human respect from the ensuing contrast. The [mapping](../../sources/04-ephesus/case.json)
+  supplies crucifixion alone. The rule `cross` supplies suffering.
+
+The evidence here is the catalog and the local notes. The linked editions
+were not consulted. On these readings **the two books have the same models
+for every signed question**. A proof can still tell us which route a
+reader took.
+
+### From one step to all consequences
+
+[Semantics](../../agda/KnowledgeOrder.agda) takes any grant predicate Γ
+and any valuation V assigning a type of evidence to each signed claim.
+An affirmation and its denial have separate entries. Both may be inhabited
+or both empty. A model supplies a function for each sign s.
+
+```agda
+Model Γ V = ∀ {s} → Step Γ V s → V s
+Entails Γ s = (V : Valuation) → Model Γ V → V s
+```
+
+A step either uses a grant in Γ or fires a rule. `Fact` relates a local
+grant to its sign and each book to its mapped clauses. `Enabled` asks V
+for each signed premise of a declared rule. This defines satisfaction
+without asking whether anyone can derive the premises. A model can
+contain additional signs.
+
+* **Soundness.** `least` interprets every [Derive](../../agda/Councils.agda)
+  constructor. A leaf gives a grant step. At a rule the induction
+  hypotheses supply its premises in V. Applying the model function gives
+  its head. Thus `sound` sends a derivation to evidence in every model.
+* **Completeness.** For every Γ, `canonical` makes `Derive Γ` itself a
+  model. Each grant step yields the corresponding leaf and each enabled
+  rule builds the corresponding derivation. By soundness this model is
+  least under pointwise implication. Applying universal evidence to this
+  one model gives `complete`.
+
+These are constructive implications for arbitrary predicates, with no
+decision procedure or consistency assumption. Universal evidence is
+uniform in V. The argument establishes neither uniqueness of proofs nor
+a decision for every question. The [general Horn theorem](../research/theory.md)
+studies when whole-document closure distributes over pooling. Its
+[proof type](../../agda/Closure.agda) is separate. Here the induction
+covers the actual generated judgment.
+
+### When can one book replace another?
+
+`Transport Γ Δ` holds exactly when every model of Δ is a model of Γ.
+For `restrict`, a Γ grant yields a derivation that transports to Δ and
+therefore holds in its models. Rule steps are unchanged. Conversely,
+`preserve` interprets Γ proofs in the canonical Δ model. Grant inclusion
+is one sufficient condition, recovering `transport` above. The same
+criterion applies to [substitution](../../agda/Attribution.agda) even
+when a local premise is replaced by a proof.
+
+In `Letters.leo-model`, Cyril already supplies Leo’s crucifixion.
+In `Letters.cyril-model`, Leo supplies Cyril’s other clause by `cross`.
+Neither reader needs the other's book key. `Letters.changed-proof`
+checks by reduction that replacing Cyril with Leo turns the direct
+suffering leaf into that inference. The conclusion concerns closure.
+It leaves the source attribution and the choice of reading intact.
+
+Taking *dicitur* as report alone would withhold Leo’s only premise.
+With no other grants the empty valuation then satisfies every rule,
+since every body is nonempty. It fails Cyril’s requirements. Human
+suffering would be **OPEN** in that fragment. Conversely, counting
+Leo’s suffering phrase as an additional direct assertion would change
+the available proof without changing the models. Neither hypothetical
+assignment changes the registry.
+
+### Why allow a model to contain both signs?
+
+In a fresh `python3.12 -B dialogue.py` session with no grants or readings,
+A adds a hypothetical objection to the human event.
+
+```text
+use Leo28
+A ? suffered(word,human)
+A - suffered(word,human)
+A ? suffered(word,human)
+A ? suffered(word,divine)
+```
+
+The first answer is **SUPPORTED**. The proposed denial is **OPPOSED**
+before commitment. The clash and repeated human question give **BOTH**.
+The divine question stays **OPEN** in this fragment. Deleting the two
+human queries preserves the clash and the final question.
+
+```text
+use Leo28
+A - suffered(word,human)
+A ? suffered(word,divine)
+```
+
+`ChallengedLeo.no-consistent-model` uses both proofs of the human conflict.
+Any valuation forbidding simultaneous signs would exclude every model of
+these grants. Under that restriction even divine suffering follows
+vacuously. Yet `ChallengedLeo.unrelated` excludes derivations of both
+divine signs, so the least model lacks both. A signed objection to human
+suffering is distinct from a function ruling out its derivation.
+
+The [offline test](../../tests/test_foundations_models.py) compares the
+one-step types against one local schema, 114 book clauses and 61 rules.
+It also checks all 64 subsets of the six signs for human crucifixion,
+human suffering and divine suffering, holding all other signs absent.
+For either book 16 valuations satisfy the rules and grants, falling to
+8 with the objection. Requiring consistency reduces these counts to
+3 and 0. These finite counts check a slice of the semantics. The general
+proof uses no such bound. The Python engines share the registry and Agda
+checks the emitted contexts. Their correspondence remains outside this law.
+
+From the root, the focused check is
+`python3.12 -B -m unittest tests.test_foundations_models`.
+In a disposable copy of the [Agda directory](../../agda/README.md),
+`agda --no-libraries --safe --without-K All.agda` checks the proofs.
+
 ## When does a verdict certificate exist?
 
 Does Leo deny that the Word suffered in his divinity? The [local notes

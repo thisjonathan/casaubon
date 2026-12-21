@@ -260,10 +260,127 @@ nature phrases. As at Chalcedon, the [mapping of Anathemas 7–8 at
 of fusion independent of the count. The extra difference still leaves
 two errors enough for a collision.
 
+## Can one loss be safe when no witness is certain?
+
+Suppose an editor may withhold **at most one grant in the whole
+collection** before a copyist marks one document unreadable. Can we
+still distinguish fusion from a count of one nature? Yes, even though
+**no single document** distinguishes them under every allowed mapping.
+
+The three withdrawals above explain why. The original witnesses are
+`Vincent14`, `681` and `2014`. Each can be made to tie at OPEN by
+withholding its own decisive grant. A single withdrawal can silence
+only one of the three. Even if the copyist then loses another, the
+third remains. Two losses can defeat the guarantee. With Vincent’s
+`!fusion` withheld, erasing `681` and `2014` leaves identical records.
+The Latin question stays the same. An editor may accept Vincent’s
+description of union while declining the technical denial of fusion.
+The limit on withdrawals says how many such decisions we test together.
+It gives no reason to prefer either reading of *non confundendo*.
+
+### Which witnesses must remain?
+
+The [one-loss theorem](../../agda/Separation.agda)
+(`ResilientObservations.Deletion.classification`) says that initial
+separation and survival of any one deletion amount to having two
+distinct witnesses per pair, given decidable key equality. Applied
+once per assignment, it already settles the example. The
+[witness study](witnesses.md) fixes one table. The
+[mapping study](observations.md#when-do-local-ties-combine) asks
+when separate possibilities of a tie can be realized together.
+What links them for an arbitrary number of erasures?
+
+Fix a pair and a finite selection of distinct keys. For each admissible
+global assignment $a$, let $S_a$ contain the keys whose two verdicts
+differ. Each fragment closes separately under the same rules. Both
+readings use the **same** assignment. Erasure hides answers and leaves
+the family of assignments unchanged. We ask for separation within every
+table. Decoding when rival readings may use different tables would
+require comparing records across assignments.
+
+For a nonempty family the worst Hamming distance and the number of
+individually certain witnesses are respectively
+
+$$
+d = \min_a |S_a|, \qquad c = \left|\bigcap_a S_a\right|.
+$$
+
+**Proof.** A known set of losses $E$ hides the distinction in some
+assignment exactly when $S_a \subseteq E$ for some $a$. Thus every
+loss of at most $k$ keys is safe exactly when $k < d$. A smallest
+$S_a$ itself gives a failure, including the empty loss when $d=0$.
+For several pairs the smallest of their distances controls the joint
+guarantee. The assignment witnessing failure need only spoil one pair.
+
+Always $c \le d$. Equality holds precisely when one assignment ties
+**all** keys outside the intersection. Indeed every $S_a$ contains
+the intersection, so attaining its size means attaining that very set.
+Independent local choices suffice by
+[`Independent.combine`](../../agda/Observations.agda) on the tieable
+keys, with any allowed choices elsewhere. The [two procession
+policies](theory.md#when-a-convention-must-travel-between-texts) give
+the smallest strict gap. The narrow policy distinguishes one principle
+from joint origin only at `Augustine5`, the collective policy only at
+`Quicumque`. For [these two passages](../../sources/13-procession/README.md#three-readings)
+$c=0$ and $d=1$, enough for initial separation alone.
+
+### How much does a shared budget cost?
+
+Suppose each key can retain its baseline mapping or switch to one of
+its local alternatives. Any combination changing at most $b$ keys is
+allowed. Of the $m$ baseline witnesses, let $i$ distinguish even under
+every local alternative. Then
+
+$$
+d_b = \max(i,m-b).
+$$
+
+At most $b$ original differences can disappear and the $i$ persist.
+Conversely, switching $\min(b,m-i)$ other baseline witnesses to ties
+and leaving every other key alone attains the bound. A change might
+create a difference at `451` or `553`, but the editor need never make
+that change. For positive budgets $c=i$. For zero budget $c=m$.
+This argument requires freedom to choose which keys change. A shared
+convention like the procession policy can forbid those combinations.
+
+Here each local alternative withdraws one direct grant. The baseline
+and 114 individual withdrawals give the following results for $b=1$.
+The last column counts arbitrary known document losses after the
+editorial choice.
+
+Phrase | Pair | Baseline m | Certain c | Worst distance d | Safe losses
+--- | --- | ---: | ---: | ---: | ---:
+one hypostasis | essence–person | 4 | 3 | 3 | 2
+three hypostases | essence–person | 4 | 3 | 3 | 2
+one will | natural–personal | 2 | 1 | 1 | 0
+two wills | natural–personal | 2 | 1 | 1 | 0
+one nature | union–fusion | 4 | 0 | 3 | 2
+one nature | union–number | 4 | 2 | 3 | 2
+one nature | fusion–number | 3 | 0 | 2 | 1
+one incarnate nature | union–fusion | 4 | 0 | 3 | 2
+one incarnate nature | union–number | 4 | 2 | 3 | 2
+one incarnate nature | fusion–number | 3 | 0 | 2 | 1
+god suffered | flesh–divinity | 7 | 3 | 6 | 5
+
+**Why does the collection lose its one-erasure guarantee?** At
+`681`, withholding `count(naturalwills,two)` leaves both senses of
+“one will” OPEN. Erasing Cairo then hides the last difference. At
+Cairo itself the natural and personal counts supply separate grounds
+for distinguishing the senses. Either alone still distinguishes them
+if the other is withheld. The same reasoning applies to “two wills”.
+
+As a control, suppose the editor can freely combine the three decisive
+withdrawals for fusion and number. These are the same local options
+at the three witnesses as in the opening example. Across their eight
+combinations the distances guaranteed at budgets zero through three
+are **3, 2, 1, 0**. With all three grants withheld the readings tie
+before any erasure. Nothing in the passages imposes a shared budget.
+
 ## Offline reproduction
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_error_correction
+python3.12 -B -m unittest tests.test_foundations_erasure
 ```
 
 The test compares forward answers with backward search on the same
@@ -277,3 +394,12 @@ per vector, then constructs boundary examples for each phrase. Larger
 radii follow from the argument above. These are finite Python checks
 and a counting argument. [Agda certificates](../../agda/README.md#what-the-check-establishes)
 cover emitted judgments. They do not certify this table or its readings.
+
+The [erasure check](../../tests/test_foundations_erasure.py) compares
+[forward distinctions](../../casaubon/observations.py) with backward
+search for all 11 pairs in all 115 tables. For each pair it tests every
+subset of the keys that ever distinguish it, **296** deletion sets
+summed across pairs. Losing additional keys that always tie cannot
+affect the comparison. It also checks the eight combinations above.
+The budget formula is a counting argument beyond the fixed-table
+Agda result. The trials change no registered grants or judgments.

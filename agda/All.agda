@@ -16,6 +16,7 @@ import Independence
 import Councils
 import StatusLaws
 import SignSymmetry
+import Interpretations
 import KnowledgeOrder
 import Conversation
 import Attribution

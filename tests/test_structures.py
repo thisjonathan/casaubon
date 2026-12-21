@@ -8,7 +8,7 @@ from casaubon.corpus import DOCS, RULES, Rule
 from casaubon.counting import Count, CountFrame
 from casaubon.observations import assess
 from casaubon.terms import Term
-from casaubon.theory import audit, closure, compatible, obstruction, supports
+from casaubon.theory import audit, closure, compatible, lattice_test, obstruction, supports
 
 C = "born(child,mary,human)"
 I = "sameperson(child,word)"
@@ -39,6 +39,44 @@ class ClosureTests(unittest.TestCase):
                              all(p not in facts or rule.conclusion in facts
                                  for facts in singles.values())))
         self.assertEqual(results["title"].guards, (W,))
+
+    def test_mixed_unions_and_intersections(self):
+        signs = set(dialogue.close(list(DOC)))
+        self.assertEqual(len(signs), 65)
+        results = {q: lattice_test(DOC, q) for q in signs}
+        self.assertEqual({q for q, r in results.items() if not r.exact}, {
+            W, Q, "suffered(word,human)", "proceeds(spirit,word)", "proceeds(spirit,father)"})
+        self.assertFalse(any(r.outside_proves for r in results.values()))
+        self.assertEqual(sum(r.exact and q not in r.coordinates for q, r in results.items()), 19)
+        for q, result in results.items():
+            if result.exact:
+                self.assertTrue(result.coordinates)
+        denial = "!count(principles,two)"
+        count = "count(principles,one)"
+        joint = "jointorigin(spirit,father,word)"
+        self.assertEqual(results[denial].coordinates, {count, joint})
+        self.assertTrue({denial, denial[1:]}.isdisjoint(closure({joint})))
+        self.assertIn(denial, closure({count}))
+        narrow = lattice_test(dict(DOC, Augustine5={count}), denial)
+        self.assertTrue(narrow.exact)
+        self.assertEqual(narrow.coordinates, {count})
+
+    def test_extremes_against_all_expressions_on_three_documents(self):
+        # Close pairs of (input, reported bit) under both operations until stable.
+        # Every possible document has just two grants available in this trial.
+        for premises in [(("p", "r"),), (("p",), ("r",)), ((),)]:
+            rules = {i: Rule(body, "q", "") for i, body in enumerate(premises)}
+            for rows in product(subsets(("p", "r")), repeat=3):
+                states = {(s, "q" in closure(s, rules)) for s in rows} | {(frozenset(), False)}
+                while True:
+                    updates = set()
+                    for (a, x), (b, y) in product(states, repeat=2):
+                        updates.update(((a | b, x or y), (a & b, x and y)))
+                    if updates <= states:
+                        break
+                    states.update(updates)
+                exact = all(bit == ("q" in closure(s, rules)) for s, bit in states)
+                self.assertEqual(lattice_test(dict(enumerate(rows)), "q", rules).exact, exact)
 
     def test_experimental_bridge_changes_no_singleton(self):
         head = "sameessence(spirit,father)"

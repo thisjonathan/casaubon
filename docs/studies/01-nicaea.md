@@ -1,9 +1,10 @@
 # Nicaea I and Arius · Before what?
 
-Why do Arius and Nicaea both say **οὐκ ἦν**, “he was not”?
-In the letter Arius speaks for himself. In the anathema the words
-belong to the position under judgment. What Arius affirms about the
-Son’s absence before generation, the council quotes in order to reject.
+Whose assertion is **οὐκ ἦν**, “he was not”? The two excerpts let us
+compare what is said about existence before begetting. Neither excerpt
+identifies the voice that endorses it. The contrast between affirmation
+and rejection depends on how we read the close of the letter and the
+frame of the anathema.
 
 The [local catalog](../../sources/catalog.json) supplies the transcriptions,
 English glosses and reading notes. The glosses and mappings are editorial.
@@ -68,6 +69,77 @@ position open on this evidence alone. The [catalog note](../../sources/catalog.j
 identifies what the excerpt omits. The council condemns the proposition
 it quotes. On that evidence [`325`, Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16)
 grants **`!priorabsence(word)`** directly.
+
+## How much does each frame supply?
+
+The [attribution study](../research/attribution.md) starts with a known
+clash. If each side supplies at most one sign, one named answer then
+locates both signs. Here we start a step earlier. **Do the excerpts
+even establish a clash?** Neither contains a speech tag identifying
+the speaker or the words of condemnation. The local evidence for those
+boundaries comes from the case note and catalog description. Neither
+record transcribes the surrounding Greek frame. Even the full Nicene
+clause occurs in a [rhetorical question in Athanasius, I §12](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
+An exact match there would still miss the speaker’s challenge.
+
+In the **Excerpt** trials a reader supplies the Son as the subject
+(`word`), takes οὐκ to negate existence and selects begetting as the
+point of comparison. This gives a question, `priorabsence(word)`.
+The reader reports the content without assigning either sign to a
+witness. These trials start empty. The other rows retain all grants
+outside the disputed pair of signs. Both documents grant
+`begotten(word,father)`. The letter also has `beforeages(word)`, and the council retains
+`!created(word)`, `sameessence(word,father)` and `god(word)`.
+
+* **Undivided list** accepts that Arius speaks for himself at the close
+  of I.4. An editor might still hesitate to extract a claim about
+  begetting alone from the whole series governed by πρὶν. If these
+  are alternative descriptions of a single beginning, extracting one
+  risks losing the qualification supplied by the others. The registered
+  reading singles out the first member because it explicitly names
+  begetting. It needs no independent assertion of creation.
+* **Exclusion only** accepts the catalog’s identification of a condemned
+  quotation. A cautious editor could record the exclusion as an act
+  of the council while withholding a doctrinal sign. The registered
+  reading goes further because the note identifies this very proposition
+  as the object of condemnation. It represents rejection by a denial.
+  The οὐκ inside the quotation does no work in choosing that sign.
+* **Assent stress test** replaces the denial with affirmation, treating
+  the quoted voice as the council’s own. This contradicts the local
+  framing note. It tests the cost of losing the quotation boundary.
+
+The [assessment](../research/observations.md#a-family-of-mappings-for-augustine)
+closes each named assignment separately with no phrase readings.
+The [offline test](../../tests/test_foundations_attribution.py) checks
+these predictions against `assess`.
+
+| Document | Assignment | Verdict on prior absence |
+| --- | --- | --- |
+| `Arius` | Excerpt | OPEN |
+| `Arius` | Undivided list | OPEN |
+| `Arius` | Registered | SUPPORTED |
+| `325` | Excerpt | OPEN |
+| `325` | Exclusion only | OPEN |
+| `325` | Registered | OPPOSED |
+| `325` | Assent stress test | SUPPORTED |
+
+An OPEN answer cannot tell whether the reader missed the frame or
+recognized it and withheld a grant. Comparing each cautious reading
+with its registered counterpart, **only the two questions about prior
+absence** (affirmative and negative) change verdict. Neither sign
+occurs as a premise or conclusion of a [ground rule](../../casaubon/corpus.py#L65-L101).
+Consequently changing just those grants leaves exactly the same rules
+enabled initially and after each round of closure. No rule restores a
+missing sign. This argument applies to any claim isolated in this way.
+It fails for `god(word)`. In a hypothetical copy of `325` augmented with
+`born(word,mary,human)`, withholding divinity changes `theotokos(mary)`
+from SUPPORTED to OPEN through the loss of a premise of `title`.
+
+The [Agda result on repeated grants](../laws/Conversation.md#does-the-speaker-endorse-the-quotation)
+explains why adding an affirmation already supplied locally by another
+voice can leave every pooled verdict unchanged. Withholding the only
+grant of a sign here falls outside that hypothesis. Neither result
+identifies who spoke in §4 or supplies the missing Greek frame of §2.
 
 ## What does Athanasius hear in “before”?
 
@@ -149,6 +221,7 @@ has eight judgments. Its final question about two natural wills stays
 python3.12 -B -m casaubon catalog --case 01 'οὐκ ἦν'
 python3.12 -B -m casaubon run 01
 python3.12 -B dialogue.py --common Arius 325
+python3.12 -B -m unittest tests.test_foundations_attribution
 ```
 
 For each block below, start a fresh [session](../dialogues/README.md)
@@ -199,6 +272,18 @@ It disappears at `pop`. In the canonical pool below the affirmation
 comes from the letter itself.
 
 ### The two documents side by side
+
+Keeping only the document choices and the three prior absence questions
+from the original dialogue gives this reduction. From an empty session
+the registered readings give SUPPORTED, OPPOSED and BOTH in order.
+
+```plaintext
+Reader uses Arius
+Defender uses 325
+Reader ? priorabsence(word)
+Defender ? priorabsence(word)
+Reader&Defender ? priorabsence(word)
+```
 
 The [person names](../../casaubon/corpus.py#L12-L27) are `word` for the Son
 and `father` for the Father, with the recipient first in `begotten`.

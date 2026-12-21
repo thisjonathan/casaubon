@@ -85,3 +85,61 @@ module Horn {Doc Atom Rule : Set}
   necessary test additive r with search test (head r) (body r)
   ... | found guard = guard
   ... | absent misses = ⊥-elim (refute (additive (fire r (λ i → supply (misses i)))))
+
+-- For one query with a monotone consequence relation, two extremal
+-- tests suffice for arbitrary expressions of document unions and meets.
+module Agreement {Doc Grant : Set}
+                 (grants : Doc → Grant → Set)
+                 (proves : (Grant → Set) → Set)
+                 (mono : ∀ {A B} → (∀ g → A g → B g) → proves A → proves B) where
+  data _⊎_ (A B : Set) : Set where
+    left : A → A ⊎ B
+    right : B → A ⊎ B
+
+  W : Doc → Set
+  W d = proves (grants d)
+
+  Common : Grant → Set
+  Common g = ∀ d → W d → grants d g
+
+  data Outside (g : Grant) : Set where
+    supply : (d : Doc) → (W d → ⊥) → grants d g → Outside g
+
+  data Expr : Set where
+    none : Expr
+    doc : Doc → Expr
+    join meet : Expr → Expr → Expr
+
+  eval : Expr → (Doc → Set) → Set
+  eval none f = ⊥
+  eval (doc d) f = f d
+  eval (join x y) f = eval x f ⊎ eval y f
+  eval (meet x y) f = eval x f × eval y f
+
+  input : Expr → Grant → Set
+  input e g = eval e (λ d → grants d g)
+
+  data Bound (e : Expr) : Set where
+    yes : eval e W → (∀ g → Common g → input e g) → Bound e
+    no : (eval e W → ⊥) → (∀ g → input e g → Outside g) → Bound e
+
+  bound : (∀ d → W d ⊎ (W d → ⊥)) → (e : Expr) → Bound e
+  bound test none = no (λ ()) (λ g ())
+  bound test (doc d) with test d
+  ... | left w = yes w (λ g all → all d w)
+  ... | right n = no n (λ g → supply d n)
+  bound test (join x y) with bound test x | bound test y
+  ... | yes w f | _ = yes (left w) (λ g a → left (f g a))
+  ... | _ | yes w f = yes (right w) (λ g a → right (f g a))
+  ... | no m f | no n h = no (λ { (left a) → m a ; (right b) → n b })
+                                (λ g → λ { (left a) → f g a ; (right b) → h g b })
+  bound test (meet x y) with bound test x | bound test y
+  ... | no m f | _ = no (λ w → m (fst w)) (λ g a → f g (fst a))
+  ... | _ | no n h = no (λ w → n (snd w)) (λ g a → h g (snd a))
+  ... | yes u f | yes v h = yes (u , v) (λ g a → f g a , h g a)
+
+  exact : (∀ d → W d ⊎ (W d → ⊥)) → proves Common → (proves Outside → ⊥)
+        → (e : Expr) → (eval e W → proves (input e)) × (proves (input e) → eval e W)
+  exact test shared fails e with bound test e
+  ... | yes w f = (λ _ → mono f shared) , (λ _ → w)
+  ... | no n h = (λ w → ⊥-elim (n w)) , (λ p → ⊥-elim (fails (mono h p)))

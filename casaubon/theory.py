@@ -59,6 +59,37 @@ def audit(documents, rules=RULES):
     return results
 
 
+@dataclass(frozen=True)
+class SignTest:
+    """Two extremal evaluations and direct grants with the same supplier set."""
+
+    common_proves: bool | None
+    outside_proves: bool
+    coordinates: frozenset
+
+    @property
+    def exact(self):
+        return self.common_proves is not False and not self.outside_proves
+
+
+def lattice_test(documents, query, rules=RULES):
+    """Does closure commute at this sign with every union/intersection expression?
+
+    The empty union is allowed. Intersections are nonempty. Without suppliers
+    the common-grants test is vacuous and the query must stay absent globally.
+    """
+    yes, no = [], []
+    for raw in documents.values():
+        grants = frozenset(raw)
+        (yes if query in closure(grants, rules) else no).append(grants)
+    outside = frozenset().union(*no)
+    creates = query in closure(outside, rules)
+    if not yes:
+        return SignTest(None, creates, frozenset())
+    common = frozenset.intersection(*yes)
+    return SignTest(query in closure(common, rules), creates, common - outside)
+
+
 def minimal(family):
     """Keep the inclusion-minimal sets in a finite family."""
     kept = []

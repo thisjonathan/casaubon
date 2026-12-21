@@ -10,8 +10,10 @@ the canonical judgments.
 ### Studies and evidence
 
 * [Closure and observation](docs/research/theory.md) connects the
-  singleton-support and communication results, with three general Agda
-  proofs and experiments on the Spirit clause and numerical identity.
+  singleton-support and communication results. Two tests decide whether
+  a sign survives every combination of pooling and taking common ground.
+  For 60 of 65 reachable signs a single direct grant predicts the answer.
+  The accompanying Agda modules also treat pooling and numerical identity.
 * [Study 14](docs/studies/14-restoration.md) distinguishes restoration
   of nature from the disposition of every will in a separate model.
 

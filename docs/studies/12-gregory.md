@@ -1,5 +1,11 @@
 # Case 12 · Does healing establish that the Word took a human mind?
 
+Where does the affirmation of a human mind enter the argument? The
+mapping of Letter 101 gives it directly. An editor who applies the
+maxim to the intellect can show what denying assumption would cost.
+Even a reader who also grants healing still lacks a signed proof of
+assumption from those two premises alone.
+
 Can a clash over healing tell us what the objector denied? In the dialogue
 on Gregory’s Letter 101, two objections give the same answer, **BOTH**.
 One denies that the Word assumed a human mind. The other disputes the
@@ -24,21 +30,100 @@ of the argument here come from the local records. The edition above and
 [the linked letter](https://www.newadvent.org/fathers/3103a.htm) were
 not consulted.
 
-Which faculty is at issue? The catalog’s choice of the intellect rests
-on that surrounding argument. Its sole grant for the maxim is
+The catalog’s sole grant for the maxim is
 `requires(intellect)`. In the
 [typed vocabulary](../../casaubon/corpus.py#L12-L36), `requires` and
 `healed` concern a Faculty (`intellect`), while `mind` concerns a Person
 (`word`). The [healing rule](../../casaubon/corpus.py#L63-L67) takes the
-maxim and a signed denial of assumption, `!mind(word)`, to
+application of the maxim and a signed denial of assumption, `!mind(word)`, to
 `!healed(intellect)`. It has no reverse step from healing to assumption.
 
 The wider mapping answers the question of assumption directly.
 [Ep. CI, against a Christ without a human mind](../../sources/12-gregory/case.json#L8-L11)
-grants `mind(word)` alongside the maxim. The case notes attribute
+grants `mind(word)` alongside `requires(intellect)`. The case notes attribute
 that affirmation to Gregory’s surrounding argument. The catalog gives no
 separate Greek quotation for it. Neither the objection nor either sign of
 healing belongs to the letter’s grants.
+
+### Does “what is unassumed” range over each faculty?
+
+The pair *ἀπρόσληπτον, ἀθεράπευτον* describes the same “what” on
+both sides of the catalog gloss. The excerpt names neither a faculty
+nor the one who assumes it. On a **distributive** reading, whatever
+component of humanity the Word leaves out would itself remain unhealed.
+The objection about a mindless human and the distinction of intellect
+from soul in the case notes give a reason to single out the intellect.
+The editor takes the Word as subject and counts the intellect as one
+such component. These choices give R, `requires(intellect)`.
+
+A reader concerned with **the whole** could take the example of half
+of Adam to establish the need for complete humanity. That reader could
+affirm A, `mind(word)`, on the surrounding argument while hesitating
+to describe the healing of one faculty separately. The distinction
+between soul and intellect puts pressure on this reading. It explains
+why omitting the intellect would leave the humanity incomplete, but
+does that settle what can be said of the intellect’s own healing?
+The local excerpt lacks the surrounding Greek needed to settle the scope.
+
+There is a loss in recording either reading. The only Faculty is
+`intellect`. A general maxim left unapplied has no formula here.
+Both `requires(human)` and `healed(human)` are ill-typed because
+`human` is a Nature. Withholding R records
+neither a denial of the maxim nor a proof about the whole. Conversely,
+R cannot tell us whether the editor accepted a principle about every
+component or only this instance.
+
+The first two rows isolate the clause. The last two retain the wider
+affirmation, comparing the rival with the registered **first passage**
+of Ep. CI. Each row gives all its grants before the trial. The
+[`assess` comparison](../research/observations.md#a-family-of-mappings-for-augustine)
+closes each row separately under the same rules. The objection M is
+`!mind(word)`. Hope H is Reader’s `healed(intellect)`. Both additions
+are hypothetical stress tests.
+
+| Reading | Grants | Mind | Healing | Mind after objection | Healing after objection | Healing with objection and hope |
+| --- | --- | --- | --- | --- | --- | --- |
+| Clause | ∅ | OPEN | OPEN | OPPOSED | OPEN | SUPPORTED |
+| Application | R | OPEN | OPEN | OPPOSED | OPPOSED | BOTH |
+| Whole | A | SUPPORTED | OPEN | BOTH | OPEN | SUPPORTED |
+| Passage | A R | SUPPORTED | OPEN | BOTH | OPPOSED | BOTH |
+
+With hope alone, the mind column stays unchanged. Even on the
+distributive reading the affirmation enters with the wider passage.
+
+### When can the answers reveal the application?
+
+The [account of remaining premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+explains both pairs of rows. For any common background of direct
+signed grants lacking R, adding R changes the healing verdict **exactly
+when M is present and a direct denial of healing is absent**. It never
+changes the mind verdict. Here the observations are the two verdicts.
+Asking about R itself would distinguish the assignments immediately.
+
+To see why, the only minimal supports for `!healed(intellect)` are
+the denial itself and the pair R, M. No rule supplies R, M, A or H.
+With R in hand the second support needs only M. A direct denial
+already completes the first support, so even later common additions
+cannot reveal the difference through these verdicts. Without that
+denial, M alone suffices to expose it. H determines whether the change
+is from OPEN to OPPOSED or from SUPPORTED to BOTH. This is an instance
+of the general argument about observations under extensions. The
+support calculation here follows from the registered rule heads.
+
+In a fresh `python3.12 -B dialogue.py` session with no documents,
+commitments or readings, just lines 3, 8 and 10 of the
+[original](../../sources/12-gregory/dialogue.txt) suffice.
+
+~~~dialogue
+Reader + requires(intellect)
+Reader - mind(word)
+Reader ? healed(intellect)
+~~~
+
+The answer is OPPOSED. Deleting either commitment leaves OPEN.
+Deleting the first gives the Clause trial. No hope of healing is
+needed to see what the application contributes. The same contrast
+survives the independent affirmation in the next witness.
 
 ## Does Oration 30 give the same argument?
 
@@ -178,8 +263,18 @@ rules this out for the proposed maxim. Reader already has a proof of H
 and a proof that A is impossible there. Applying m would produce ⊥ even
 before an objection, although Reader grants the signed maxim.
 
-A decision for A suffices to recover A by `recover`. Recovering A uniformly
-for arbitrary A and H is [equivalent to double-negation elimination](../../agda/Healing.agda#L67-L82).
+A decision for A suffices to recover A by `recover`. For this particular
+A and H the [exact condition](../laws/Healing.md#what-if-healing-means-just-the-healing-of-the-intellect)
+for recovery from **any** constructive maxim and healing is
+`H → Stable A`, where stability means ¬¬A → A. Given h, stability
+eliminates the double negation above. Conversely, given h and d of
+type ¬¬A, the maxim sending n and any healing witness to d(n) lets
+recovery yield A. Even stability of affirmative derivability in Reader
+cannot supply the missing constructive maxim
+([`noSignedRecovery`](../../agda/Healing.agda#L125-L170)).
+
+Recovering A uniformly for arbitrary A and H is
+[equivalent to double-negation elimination](../../agda/Healing.agda#L67-L82).
 One direction applies elimination to ¬¬A. In the other, H is the unit
 type. Ignoring the unit argument turns any proof of ¬¬A into a maxim.
 This comparison leaves Gregory’s own logical commitments open.
@@ -284,6 +379,16 @@ objection meets the affirmation from `382` or `451` in separate pools.
 Each gives `BOTH` on the mind without invoking healing.
 
 ## Verification
+
+The [mapping test](../../tests/test_foundations_gregory.py) compares
+`assess` with independent rounds of rule application for the table.
+Across the 16 subsets of A, H, M and a direct denial of healing,
+adding R changes four healing verdicts and no mind verdicts. The
+test also replays the reduction and both deletions.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_gregory
+```
 
 The [original certificates](../../agda/Sessions.agda#L1773-L1863)
 cover the mind question, clash, restoration and letter answers.
