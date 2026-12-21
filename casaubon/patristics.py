@@ -261,6 +261,87 @@ def marcellus_structure(reference, start, end):
     return dict(region=region, quote_span=quote_span, brackets=brackets)
 
 
+def _search_needle(term, limit, width):
+    for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
+        if type(value) is not int or not 1 <= value <= maximum:
+            raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
+    needle = fold(term.strip())
+    if not needle or needle.isspace() or len(needle) > width:
+        raise ValueError("Concordance requires a nonempty folded term within --width.")
+    return needle
+
+
+def _matches(text, needle):
+    folded = fold(text)
+    pos = folded.find(needle)
+    if pos < 0:
+        return
+    # Dropped marks belong to the preceding letter in the original text.
+    offsets = [i for i, char in enumerate(text) for _ in fold(char)]
+    offsets.append(len(text))
+    while pos >= 0:
+        yield offsets[pos], offsets[pos + len(needle)]
+        pos = folded.find(needle, pos + 1)
+
+
+def _context(text, start, end, width):
+    spare = width - (end - start)
+    if spare < 0:
+        raise ValueError("The original match exceeds --width. Increase the width.")
+    left = max(0, min(start - spare // 2, len(text) - width))
+    while left < start and combining(text[left]):
+        left += 1
+    right = min(len(text), left + width)
+    while end < right < len(text) and combining(text[right]):
+        right -= 1
+    return text[left:right]
+
+
+def _notes(node, numbers=()):
+    ordinal = 0
+    for child in node:
+        if child.tag == TEI + "div":
+            yield from _notes(child, (*numbers, child.attrib["n"]))
+        else:
+            for note in child.iter(TEI + "note"):
+                ordinal += 1
+                yield ".".join(numbers), ordinal, note
+
+
+def search_notes(key, term, *, limit=20, width=80):
+    """Find overlapping substrings in one digest-checked edition's TEI notes.
+
+    >>> from casaubon.patristics import search_notes
+    >>> result = search_notes("oration-28", "αγενητον", limit=1, width=40)
+    >>> [(h["reference"], h["note"]) for h in result["hits"]], result["truncated"]
+    ([('9', 1)], False)
+
+    Hits follow XML order, then position within each note. The reference
+    names the enclosing numbered division. Note numbers start at one there
+    and include both paragraph and division notes, regardless of type.
+    Nested notes count separately. Their text is omitted from the enclosing
+    note, and marked deletions are excluded throughout.
+    Whitespace collapses as in the reader. Lookup ignores case and accents
+    but form and context retain the original spelling.
+
+    Limit is 1–1000 hits (default 20). Only a further hit sets truncated.
+    Width is 1–240 code points (default 80), including the entire match.
+    Blank folded queries and oversized queries or matches raise ValueError.
+    XML location implies no quotation boundaries, speaker or grant.
+    """
+    needle = _search_needle(term, limit, width)
+    _, body = _load_edition(key)
+    hits = []
+    for ref, ordinal, note in _notes(body):
+        text = _section_text([note])
+        for start, end in _matches(text, needle):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hits.append(dict(edition=key, reference=ref, note=ordinal,
+                             form=text[start:end], context=_context(text, start, end, width)))
+    return {"hits": hits, "truncated": False}
+
+
 def concordance(term, *, limit=20, width=80, include_region=False,
                 include_region_spans=False):
     """Find overlapping substrings in manifest, section and occurrence order.
@@ -287,12 +368,7 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     have non-nested quotations and non-nested labels. Markup identifies
     neither a speaker nor endorsement. Limit is 1–1000 and width is 1–240.
     """
-    for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
-        if type(value) is not int or not 1 <= value <= maximum:
-            raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
-    needle = fold(term.strip())
-    if not needle or needle.isspace() or len(needle) > width:
-        raise ValueError("Concordance requires a nonempty folded term within --width.")
+    needle = _search_needle(term, limit, width)
     hits = []
     for key in editions():
         if include_region or include_region_spans:
@@ -303,33 +379,16 @@ def concordance(term, *, limit=20, width=80, include_region=False,
         else:
             _, urn, sections = read_edition(key)
         for ref, text in sections.items():
-            folded = fold(text)
-            pos = folded.find(needle)
-            if pos < 0:
-                continue
-            # Dropped marks belong to the preceding letter. Map only sections
-            # with hits, keeping indices in the unmodified reading text.
-            offsets = [i for i, char in enumerate(text) for _ in fold(char)]
-            offsets.append(len(text))
-            if include_region or include_region_spans:
-                parts = list(_visible_parts(paragraphs[ref]))
-            if include_region_spans:
-                spans = _region_spans(parts)
-            while pos >= 0:
+            parts = None
+            for start, end in _matches(text, needle):
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
-                start, end = offsets[pos], offsets[pos + len(needle)]
-                spare = width - (end - start)
-                if spare < 0:
-                    raise ValueError("The original match exceeds --width. Increase the width.")
-                left = max(0, min(start - spare // 2, len(text) - width))
-                while left < start and combining(text[left]):
-                    left += 1
-                right = min(len(text), left + width)
-                while end < right < len(text) and combining(text[right]):
-                    right -= 1
+                if parts is None and (include_region or include_region_spans):
+                    parts = list(_visible_parts(paragraphs[ref]))
+                    if include_region_spans:
+                        spans = _region_spans(parts)
                 hit = dict(edition=key, urn=urn, reference=ref, start=start,
-                           end=end, form=text[start:end], context=text[left:right])
+                           end=end, form=text[start:end], context=_context(text, start, end, width))
                 if include_region:
                     hit["region"] = _match_region(parts, start, end)
                 if include_region_spans:
@@ -338,7 +397,6 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                         for a, b, region in spans if a < end and start < b
                     )
                 hits.append(hit)
-                pos = folded.find(needle, pos + 1)
     return {"hits": hits, "truncated": False}
 
 
