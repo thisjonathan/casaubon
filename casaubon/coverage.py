@@ -67,7 +67,16 @@ def _signed_readings():
                 yield text, sense, str(claim)
 
 
-def compare_closures(documents, passages, *, include_readings=False, hypothetical=()):
+def _inferences(known, grants, assumptions):
+    return {
+        sign: dict(rule=known[sign].origin.partition(" · ")[0],
+                   premises=[p.claim for p in known[sign].premises])
+        for sign in sorted(known.keys() - grants.keys() - assumptions.keys())
+    }
+
+
+def compare_closures(documents, passages, *, include_readings=False, hypothetical=(),
+                     include_inferences=False):
     """Compare each document with the union of its explicitly linked grants.
 
     >>> from casaubon import catalog, registry
@@ -82,6 +91,28 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     {'full': 'supported', 'linked': 'open'}
     >>> len(trial["325"]["readings"])
     32
+
+    Why does identifying the child with the Word matter on both sides
+    when only the full profession yields the title?
+
+    >>> from casaubon import catalog, registry
+    >>> from casaubon.coverage import compare_closures
+    >>> additions = ("born(child,mary,human)", "sameperson(child,word)")
+    >>> row = compare_closures({"325": registry.DOCS["325"]}, catalog.load(),
+    ...                        hypothetical=additions, include_inferences=True)["325"]
+    >>> row["inferences"]["linked"]["born(word,mary,human)"]
+    {'rule': 'birth', 'premises': ['sameperson(child,word)', 'born(child,mary,human)']}
+    >>> row["inferences"]["full"]["theotokos(mary)"]
+    {'rule': 'title', 'premises': ['born(word,mary,human)', 'god(word)']}
+    >>> row["changed"]["theotokos(mary)"]
+    {'full': 'supported', 'linked': 'open'}
+
+    Both sides establish the Word's human birth. Only the wider mapping
+    of Profession §1 supplies god(word). With include_inferences, each
+    side records the first rule and immediate signed premises selected by
+    forward closure for each consequence beyond its grants and assumptions.
+    A supplied sign has no entry even if a rule could also derive it.
+    This trace does not enumerate alternative proofs or certify necessity.
 
     As in audit, passages are validated catalog entries. Each document stands
     alone under the registered rules. linked_grants and uncovered partition
@@ -120,6 +151,9 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
         )
         if assumptions:
             row["hypothetical"] = sorted(assumptions)
+        if include_inferences:
+            row["inferences"] = dict(full=_inferences(full, full_grants, assumptions),
+                                     linked=_inferences(linked, linked_grants, assumptions))
         if include_readings:
             row["readings"] = [
                 dict(phrase=text, sense=sense, claim=claim,

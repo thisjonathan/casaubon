@@ -78,6 +78,38 @@ class NicaeaCoverageTests(unittest.TestCase):
                 else:
                     self.assertNotIn(title, row["changed"])
 
+    def test_identity_restores_the_title_only_with_the_full_profession(self):
+        child = "born(child,mary,human)"
+        identity = "sameperson(child,word)"
+        birth = "born(word,mary,human)"
+        title = "theotokos(mary)"
+        additions = (child, identity)
+        baseline = self.compare(self.passages, additions)
+        self.assertEqual(baseline["changed"][title], dict(full="supported", linked="open"))
+        self.assertEqual(baseline["changed"]["!" + title], dict(full="opposed", linked="open"))
+        self.assertNotIn("inferences", baseline)
+        self.assertIn("include_inferences", inspect.signature(coverage.compare_closures).parameters)
+        row = coverage.compare_closures(
+            self.docs, self.passages, hypothetical=additions, include_readings=True,
+            include_inferences=True,
+        )["325"]
+        self.assertIn("inferences", row)
+        via_birth = dict(rule="birth", premises=[identity, child])
+        via_title = dict(rule="title", premises=[birth, "god(word)"])
+        self.assertEqual(row["inferences"], {
+            "full": {birth: via_birth, title: via_title},
+            "linked": {birth: via_birth},
+        })
+        self.assertEqual({k: v for k, v in row.items() if k != "inferences"}, baseline)
+        self.assertEqual(row["hypothetical"], sorted(additions))
+        self.assertEqual(row["linked_grants"], self.compare(self.passages)["linked_grants"])
+
+        # Supplying the Word's birth directly removes that step from both proofs.
+        direct = coverage.compare_closures(
+            self.docs, self.passages, hypothetical=(*additions, birth), include_inferences=True,
+        )["325"]
+        self.assertEqual(direct["inferences"], {"full": {title: via_title}, "linked": {}})
+
     def test_reading_verdicts_follow_the_context(self):
         docs = {key: registry.DOCS[key] for key in ("681", "325")}
         rows = coverage.compare_closures(
