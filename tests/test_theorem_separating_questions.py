@@ -60,3 +60,78 @@ class SeparatingQuestionsTests(unittest.TestCase):
         for name in ("boundedRecovery", "indistinguishable", "ordered", "merged"):
             self.assertRegex(body, rf"(?m)^ +{name} : ")
             self.assertIn(f"`{name}`", guide)
+
+        _, marker, adaptive = body.partition("module AdaptiveQuestions ")
+        self.assertTrue(marker, "missing bounded pair decision")
+        for name in ("Tree", "SamePath", "Solution", "decideDepth"):
+            self.assertRegex(adaptive, rf"(?m)^ +(?:data |record )?{name} : ")
+            self.assertIn(f"`{name}`", guide)
+        self.assertIn("Decide (Solution budget)", adaptive)
+        self.assertIn("module AdaptiveFork where", adaptive)
+        for name in ("oneFails", "twoSuffice", "partialSuffices"):
+            self.assertRegex(adaptive, rf"(?m)^  {name} : succeeds ")
+        self.assertIn("`AdaptiveFork`", guide)
+        self.assertIn("four distinct paths", " ".join(guide.split()))
+
+    def test_adaptive_fork(self):
+        origins = tuple(product("bc", repeat=2))
+        pairs = tuple(combinations(origins, 2))
+        keys = range(3)
+
+        def answers(y, z, b="b", c="c"):
+            return y == b, y == z == b, y == c and z == b
+
+        rows = {o: answers(*o) for o in origins}
+        for i, j in combinations(keys, 2):
+            self.assertEqual(len({(r[i], r[j]) for r in rows.values()}), 3)
+
+        def possible(table, required, depth):
+            if not required:
+                return True
+            if not depth:
+                return False
+            return any(all(possible(table, [(x, y) for x, y in required
+                                            if table[x][k] == table[y][k] == bit],
+                                    depth - 1)
+                           for bit in (False, True)) for k in keys)
+
+        # Enumerate syntax independently of the obligations, including early
+        # leaves, repeated questions and branches reached by no origin.
+        def trees(depth):
+            yield None
+            if depth:
+                children = tuple(trees(depth - 1))
+                yield from product(keys, children, children)
+
+        def path(tree, row):
+            if tree is None:
+                return ()
+            k, low, high = tree
+            bit = row[k]
+            return (bit,) + path(high if bit else low, row)
+
+        witness = (0, (2, None, None), (1, None, None))
+        self.assertEqual([path(witness, r) for r in rows.values()],
+                         [(True, True), (True, False), (False, True), (False, False)])
+        self.assertFalse(possible(rows, pairs, 1))
+        self.assertTrue(possible(rows, pairs, 2))
+        # bb and bc can share a leaf even though both must differ from cb.
+        bb, bc, cb, _ = origins
+        partial = [(bb, cb), (cb, bc)]
+        self.assertTrue(possible(rows, partial, 1))
+        self.assertFalse(possible(rows, partial + [(bb, bc)], 1))
+
+        down = {"b": "leaf", "c": "leaf"}
+        projected = {(y, z): answers(down[y], down[z], down["b"], down["c"])
+                     for y, z in origins}
+        self.assertEqual(set(projected.values()), {(True, True, True)})
+        self.assertFalse(possible(projected, [(bc, cb)], 2))
+        for table in (rows, projected):
+            for depth, count in enumerate((1, 4, 49)):
+                paths = [{o: path(t, r) for o, r in table.items()} for t in trees(depth)]
+                self.assertEqual(len(paths), count)
+                for size in range(len(pairs) + 1):
+                    for required in combinations(pairs, size):
+                        expected = any(all(p[x] != p[y] for x, y in required) for p in paths)
+                        self.assertEqual(possible(table, required, depth), expected,
+                                         (table, required, depth))

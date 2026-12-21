@@ -500,6 +500,68 @@ construction needs no enumeration of possible records. The guarantee
 applies only to faithful answers from a listed origin. A plan may
 return an arbitrary choice on an impossible record.
 
+### Must the second question be chosen in advance?
+
+Suppose the editor of the same four assignments can report the first
+recipient but will identify the second only in connection with a
+particular first recipient. The permitted questions now have yes or
+no answers.
+
+1. Is y = b?
+2. Are y = b and z = b?
+3. Are y = c and z = b?
+
+Writing bc for (a,b,c), questions 1 and 2 leave cb and cc together.
+Questions 1 and 3 instead leave bb and bc together. Even asking both
+conjunctions misses a distinction, since bc and cc answer no to both.
+Thus each fixed pair yields exactly three records. The reason for the
+first two failures also suggests a remedy. Once we know y, we know
+which conjunction can tell us anything about z.
+
+After a yes to question 1 the editor asks question 2, and after a no
+the editor asks question 3. In order bb, bc, cb, cc we get four
+distinct paths, yes–yes, yes–no, no–yes and no–no. A single Boolean
+answer cannot distinguish four assignments, so two questions along
+each path suffice at the least possible worst-case depth. The earlier
+bound of three allows this result but cannot decide it. The saving
+depends on the menu. If the editor can report z on its own, the first
+two coordinates already give a fixed solution.
+
+An editor interested only in distinguishing cb from each of bb and
+bc can stop after question 1. Requiring these two distinctions does
+not require the third, between bb and bc. Closing the requirements
+under transitivity would wrongly exclude this solution. A successful
+leaf can therefore leave the origin uncertain. After projection even
+bc and cb coincide, so any question about the projected coordinates
+alone must fail to distinguish that pair. All these choices concern
+records of hypothetical assignments. They change neither the separate
+grants of `381` nor their consequences.
+
+[`Recovery.AdaptiveQuestions`](../../agda/Recovery.agda) decides this
+more general problem for a finite list of permitted questions, a
+finite list of required pairs and deterministic observations with a
+complete finite enumeration of answers and decidable answer equality.
+Only the endpoints of the listed pairs matter. A `Tree` may stop early
+or repeat a question. A `Solution` at a given depth supplies such a
+tree and rules out a shared path (`SamePath`) for each required pair.
+
+The key to `decideDepth` is that a pair still needs attention on a
+branch exactly when both endpoints have given every answer leading
+there. With no such pair the search can stop, even on an unreachable
+branch. Otherwise a question costs one unit of depth and must admit
+a solution for every answer. Those solutions form the children of
+the chosen question. Conversely, any successful tree with a pair
+still present must begin with a permitted question, and its children
+would solve precisely those remaining problems. Exhausting the menu
+without such a question therefore refutes every tree within the
+budget. This argument assumes faithful answers throughout.
+
+`AdaptiveFork` checks the two depths and the partial requirement in
+Agda. The [independent finite check](../../tests/test_theorem_separating_questions.py)
+compares the decision with direct evaluation of every tree through
+depth two for all 64 selections of pairs, before and after projection.
+It runs with `python3.12 -B -m unittest tests.test_theorem_separating_questions`.
+
 ### Which sentences does the proof cover?
 
 Losing the order of the recipients still leaves a witness to the

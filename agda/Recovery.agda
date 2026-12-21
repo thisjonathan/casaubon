@@ -926,3 +926,155 @@ module MixedRecipients where
   merged = After.indistinguishable
     (Separation.ResilientObservations.pair left right start (there start) (λ ()))
     (λ _ _ → refl)
+
+-- Separation at a prescribed depth. Only the endpoints of required
+-- pairs matter, so there is no need to enumerate the whole origin type.
+module AdaptiveQuestions {Origin Question Answer : Set}
+    (keys : List Question) (observe : Question → Origin → Answer)
+    (required : List (Origin × Origin))
+    (answers : List Answer) (complete : ∀ a → a ∈ answers)
+    (equal : ∀ (a b : Answer) → Separation.Decide (a ≡ b)) where
+
+  open import Base using (fst; snd)
+  open Separation using (Decide; yes; no)
+
+  data Tree : Nat → Set where
+    stop : ∀ {n} → Tree n
+    ask : ∀ {n} (k : Question) → k ∈ keys → (Answer → Tree n) → Tree (suc n)
+
+  Pair = Origin × Origin
+
+  Agree : Question → Answer → Pair → Set
+  Agree k a (x , y) = (observe k x ≡ a) × (observe k y ≡ a)
+
+  -- A shared path ends at the same occurrence of stop.
+  data SamePath : ∀ {n} → Tree n → Pair → Set where
+    end : ∀ {n p} → SamePath (stop {n}) p
+    follow : ∀ {n k i p} {next : Answer → Tree n} (a : Answer) →
+             Agree k a p → SamePath (next a) p → SamePath (ask k i next) p
+
+  -- Live p means both endpoints have followed the current prefix.
+  record Solves (n : Nat) (Live : Pair → Set) : Set where
+    constructor solved
+    field
+      tree : Tree n
+      separates : ∀ {p} → p ∈ required → Live p → SamePath tree p → ⊥
+  open Solves
+
+  Solution : Nat → Set
+  Solution n = Solves n (λ _ → ⊤)
+
+  private
+    combine : ∀ {P Q} → Decide P → Decide Q → Decide (P × Q)
+    combine (no f) _ = no λ h → f (fst h)
+    combine (yes _) (no g) = no λ h → g (snd h)
+    combine (yes x) (yes y) = yes (x , y)
+
+    every : ∀ {A} (P : A → Set) → (∀ x → Decide (P x)) →
+            (xs : List A) → Decide (All P xs)
+    every P test [] = yes λ ()
+    every P test (x ∷ xs) with test x
+    ... | no f = no λ h → f (h here)
+    ... | yes px with every P test xs
+    ...   | no f = no λ h → f (λ i → h (later i))
+    ...   | yes tail = yes λ { here → px ; (later i) → tail i }
+
+    data Choice (P : Question → Set) (ks : List Question) : Set where
+      choose : ∀ k → k ∈ ks → P k → Choice P ks
+
+    some : ∀ (P : Question → Set) → (∀ k → Decide (P k)) →
+           (ks : List Question) → Decide (Choice P ks)
+    some P test [] = no λ { (choose _ () _) }
+    some P test (k ∷ ks) with test k
+    ... | yes h = yes (choose k here h)
+    ... | no f with some P test ks
+    ...   | yes (choose j i h) = yes (choose j (later i) h)
+    ...   | no g = no λ where
+        (choose _ here h) → f h
+        (choose j (later i) h) → g (choose j i h)
+
+    search : ∀ n (Live : Pair → Set) → (∀ p → Decide (Live p)) →
+             Decide (Solves n Live)
+    search n Live test with every (λ p → Live p → ⊥) inactive required
+      where
+      inactive : ∀ p → Decide (Live p → ⊥)
+      inactive p with test p
+      ... | yes h = no λ f → f h
+      ... | no f = yes f
+    ... | yes clear = yes (solved stop λ i h _ → clear i h)
+    search zero Live test | no pending = no λ where
+      (solved stop ok) → pending (λ i h → ok i h end)
+    search (suc n) Live test | no pending = decideRoot (some Branches try keys)
+      where
+      remaining : Question → Answer → Pair → Set
+      remaining k a p = Live p × Agree k a p
+
+      Branches : Question → Set
+      Branches k = ∀ a → Solves n (remaining k a)
+
+      try : ∀ k → Decide (Branches k)
+      try k with every (λ a → Solves n (remaining k a))
+        (λ a → search n (remaining k a) λ p →
+          combine (test p) (combine (equal (observe k (fst p)) a)
+                                    (equal (observe k (snd p)) a))) answers
+      ... | yes all = yes λ a → all (complete a)
+      ... | no f = no λ children → f (λ {a} _ → children a)
+
+      decideRoot : Decide (Choice Branches keys) → Decide (Solves (suc n) Live)
+      decideRoot (yes (choose k i children)) =
+        yes (solved (ask k i (λ a → tree (children a))) λ where
+          j h (follow a eq rest) → separates (children a) j (h , eq) rest)
+      decideRoot (no none) = no λ where
+        (solved stop ok) → pending (λ i h → ok i h end)
+        (solved (ask k i next) ok) → none (choose k i λ a →
+          solved (next a) λ { j (h , eq) rest → ok j h (follow a eq rest) })
+
+  decideDepth : ∀ budget → Decide (Solution budget)
+  decideDepth budget = search budget (λ _ → ⊤) (λ _ → yes tt)
+
+module AdaptiveFork where
+  open import Agda.Builtin.Bool using (Bool; true; false)
+  open import Base using (b; c)
+  open MixedRecipients using (Origin)
+  open Separation using (Decide; yes; no)
+
+  data Key : Set where firstB bothB firstCsecondB : Key
+
+  answer : Key → Origin → Bool
+  answer firstB (b , _) = true
+  answer bothB (b , b) = true
+  answer firstCsecondB (c , b) = true
+  answer _ _ = false
+
+  bb bc cb cc : Origin
+  bb = b , b
+  bc = b , c
+  cb = c , b
+  cc = c , c
+
+  equal : ∀ (x y : Bool) → Decide (x ≡ y)
+  equal true true = yes refl
+  equal false false = yes refl
+  equal true false = no λ ()
+  equal false true = no λ ()
+
+  module Trial (pairs : List (Origin × Origin)) =
+    AdaptiveQuestions (firstB ∷ bothB ∷ firstCsecondB ∷ []) answer pairs
+      (false ∷ true ∷ []) (λ { false → here ; true → later here }) equal
+
+  module Full = Trial ((bb , bc) ∷ (bb , cb) ∷ (bb , cc) ∷
+                       (bc , cb) ∷ (bc , cc) ∷ (cb , cc) ∷ [])
+  module Partial = Trial ((bb , cb) ∷ (cb , bc) ∷ [])
+
+  succeeds : ∀ {P} → Decide P → Bool
+  succeeds (yes _) = true
+  succeeds (no _) = false
+
+  oneFails : succeeds (Full.decideDepth 1) ≡ false
+  oneFails = refl
+
+  twoSuffice : succeeds (Full.decideDepth 2) ≡ true
+  twoSuffice = refl
+
+  partialSuffices : succeeds (Partial.decideDepth 1) ≡ true
+  partialSuffices = refl
