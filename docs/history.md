@@ -62,6 +62,8 @@ for assent would put Athanasius on Arius’s side. The plural assigns
 the claim to his opponents, though it cannot by itself identify his source
 as Arius’s letter.
 
+How much can [Eusebius of Caesarea say by quotation alone](history/two-speakers.md)?
+
 At [Alexandria in 362](studies/02-hypostasis.md) the difficulty runs
 the other way. Where the same words concealed disagreement at Nicaea,
 the difference between one and three *hypostases* seems to preclude
