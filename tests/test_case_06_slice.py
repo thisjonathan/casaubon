@@ -46,6 +46,32 @@ class OneNatureSliceTests(unittest.TestCase):
                       source)
         self.assertIn("answer-55 = proof-1 , absent-4", source)
 
+    def test_local_count_rebuilds_both_exclusions_after_dropping_fusion(self):
+        # Asking about one first makes the full slice reuse its absence proof.
+        rows = dialogue.run(["T - fusion", "T + count(natures,two)",
+                             "T ? count(natures,one)", "T ? count(natures,two)"],
+                            quiet=True).samples
+        self.assertEqual(rows[-1][:4], ((), ("!fusion", "count(natures,two)"),
+                                        "count(natures,two)", "supported"))
+        full = certify.session_slice(rows, 4)
+        self.assertIn("input-1 : Grants (local (deny p-fusion))", full)
+        self.assertIn("proof-2 = given input-2", full)
+        self.assertIn("absent-5 (rule-naturesOneExcludesTwo h) = absent-1 h", full)
+
+        source = certify.session_slice(iter(rows), 4, reduce_grants=True)
+        self.assertEqual(source.count(": Grants ("), 1)
+        self.assertNotIn("p-fusion", source)
+        self.assertNotIn("input-2", source)
+        self.assertIn("input-1 : Grants (local (affirm (p-count t-natures t-two)))", source)
+        self.assertIn("proof-1 = given input-1", source)
+        self.assertIn("absent-4 : Derive Grants (deny (p-count t-natures t-two)) → ⊥", source)
+        self.assertIn("absent-4 (given ())", source)
+        self.assertIn("absent-4 (rule-naturesOneExcludesTwo h) = absent-2 h", source)
+        self.assertIn("absent-4 (rule-naturesThreeExcludesTwo h) = absent-3 h", source)
+        self.assertIn("answer-4 : Status Grants (affirm (p-count t-natures t-two)) supported",
+                      source)
+        self.assertIn("answer-4 = proof-1 , absent-4", source)
+
     def test_cross_drops_the_unused_identity_and_rebuilds_local_references(self):
         # Crucifixion sorts before identity. A third grant forces actual renumbering.
         moves = ["T + sameperson(child,word)", "T + crucified(word,human)",
