@@ -49,6 +49,52 @@ class ProductRetractTests(unittest.TestCase):
         self.assertLessEqual({(fold[x], fold[y]) for x, y in edges}, edges)
         self.assertEqual(fold["a", "b"], fold["a", "a"])
 
+    def test_diagonal_loses_the_pair_of_projections(self):
+        names = "abc"
+        vertices = list(product(names, repeat=2))
+        fork = {("a", "b"), ("a", "c")}
+        edges = square(fork)
+        left = {p: p[0] for p in vertices}
+        right = {p: p[1] for p in vertices}
+        include = {n: (n, n) for n in names}
+        fold = {p: include[left[p]] for p in vertices}
+        self.assertEqual(len(vertices), 9)
+        self.assertEqual({p for p in vertices if fold[p] == p},
+                         {("a", "a"), ("b", "b"), ("c", "c")})
+
+        # Names force three values. Try every image of the six other vertices.
+        free = [p for p in vertices if p not in include.values()]
+        self.assertEqual(len(free), 6)
+        maps = []
+        for images in product(names, repeat=len(free)):
+            h = {v: n for n, v in include.items()}
+            h.update(zip(free, images))
+            if all((h[x], h[y]) in fork for x, y in edges):
+                maps.append(h)
+        self.assertEqual(len(maps), 324)
+        self.assertIn(left, maps)
+        self.assertIn(right, maps)
+
+        def mediators(f, g):
+            return [h for h in maps if all(include[h[p]] == (f[p], g[p])
+                                           for p in vertices)]
+
+        self.assertEqual(mediators(left, left), [left])
+        self.assertEqual(mediators(left, right), [])
+
+    def test_inherited_projection_laws(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root / "agda/Patterns.agda").read_text(encoding="utf-8")
+        article = (root / "docs/laws/Patterns.md").read_text(encoding="utf-8")
+        self.assertIn("module Inherited ", source)
+        for law in ("mediator-unique", "mediator-fixes", "mediate-fixed",
+                    "universal→identity", "identity→universal"):
+            self.assertRegex(source, rf"(?m)^    {law} : ")
+            self.assertIn(f"`{law}`", article)
+        self.assertIn("noMediator : D.Mediator (π₁ {B = namedFork}) (π₂ {A = namedFork}) → ⊥",
+                      article)
+        self.assertIn("D.mediator-fixes", article)
+
     def test_guide_identifies_checked_laws(self):
         root = Path(__file__).resolve().parents[1]
         module = root / "agda/Patterns.agda"

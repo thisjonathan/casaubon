@@ -156,6 +156,55 @@ module ProductRetract where
       back : (down ∘ᵐ up) ≈ idᵐ
       back s (x , y) = pair≡ (round-trip l s x) (round-trip r s y)
 
+  module Inherited {Σ : Signature} {A B C : Model Σ} (r : Retract C (A ⊗ B)) where
+    left : C ⇒ A
+    left = π₁ {B = B} ∘ᵐ include r
+
+    right : C ⇒ B
+    right = π₂ {A = A} ∘ᵐ include r
+
+    record Mediator {P : Model Σ} (f : P ⇒ A) (g : P ⇒ B) : Set where
+      constructor via
+      field
+        arrow : P ⇒ C
+        first : (left ∘ᵐ arrow) ≈ f
+        second : (right ∘ᵐ arrow) ≈ g
+
+      included : (include r ∘ᵐ arrow) ≈ pair f g
+      included = unique (include r ∘ᵐ arrow) f g first second
+
+      -- Projecting the forced pair recovers the original arrow.
+      determined : arrow ≈ (project r ∘ᵐ pair f g)
+      determined s x = trans (sym (round-trip r s (run arrow s x)))
+                              (cong (run (project r) s) (included s x))
+
+    open Mediator
+
+    mediator-unique : {P : Model Σ} {f : P ⇒ A} {g : P ⇒ B} →
+                      (m n : Mediator f g) → arrow m ≈ arrow n
+    mediator-unique m n s x = trans (determined m s x) (sym (determined n s x))
+
+    mediator-fixes : {P : Model Σ} {f : P ⇒ A} {g : P ⇒ B} →
+                     Mediator f g → (fold r ∘ᵐ pair f g) ≈ pair f g
+    mediator-fixes m s x =
+      trans (cong (run (include r) s) (sym (determined m s x))) (included m s x)
+
+    mediate-fixed : {P : Model Σ} (f : P ⇒ A) (g : P ⇒ B) →
+                    (fold r ∘ᵐ pair f g) ≈ pair f g → Mediator f g
+    mediate-fixed f g agree = via (project r ∘ᵐ pair f g)
+      (λ s x → cong fst (agree s x)) (λ s x → cong snd (agree s x))
+
+    Universal : Set₁
+    Universal = {P : Model Σ} (f : P ⇒ A) (g : P ⇒ B) → Mediator f g
+
+    -- Pairing the product's own projections computes to identity on elements.
+    universal→identity : Universal → fold r ≈ idᵐ
+    universal→identity all =
+      mediator-fixes (all (π₁ {B = B}) (π₂ {A = A}))
+
+    identity→universal : fold r ≈ idᵐ → Universal
+    identity→universal agree f g = mediate-fixed f g (λ s x → agree s (run (pair f g) s x))
+
   -- A square also retracts along its diagonal, ignoring the second input.
   diagonal : Retract A (A ⊗ A)
   diagonal {A = A} = split (pair idᵐ idᵐ) (π₁ {B = A}) (λ _ _ → refl)
