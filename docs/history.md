@@ -76,6 +76,8 @@ editorial paraphrase. Reading Gregory’s inference into the creed would
 give that answer a step too soon. These passages leave the sequence of
 the oration and the creed uncertain and establish no borrowing.
 
+In Oration 27, [who may reason about God, and when?](history/reasoning-about-god.md)
+
 ### Reading the passages offline
 
 The [reader keys](../sources/_texts/first1k/README.md) open local divisions
