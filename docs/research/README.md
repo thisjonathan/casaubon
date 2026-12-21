@@ -287,6 +287,15 @@ the speakers can resolve a dispute. Each former minimum withdrawal
 survives exactly when restoring the relation to the surviving
 conclusions and closing again leaves the pool free of clashes.
 
+Even when the agreement itself survives, its sources may all change.
+If the speakers use disjoint documents, a full account of the pool
+reveals such a replacement. With only their named and pooled
+[phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal),
+detecting it takes two extra questions fixed in advance or one chosen
+after the answers are known. Agreement that the Word suffered in his
+humanity tells us when to ask about Mary’s child instead of the worship
+of the Spirit.
+
 Agda checks consequences within
 specified contexts, including the distinction between a signed denial
 and a proof that a derivation is impossible. The choice of premises

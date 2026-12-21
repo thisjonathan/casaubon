@@ -1,16 +1,21 @@
 """Bound complete changes of document support, then realize every survivor."""
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations, combinations_with_replacement, permutations
 import unittest
 
 from casaubon import catalog, dialogue, supports, theory
 from casaubon.compare import compare
-from casaubon.corpus import DOCS, RULES
+from casaubon.corpus import DOCS, PREDS, RULES
 from casaubon.registry import ROOT
+from casaubon.terms import GroundAtoms
 
 
 ARTICLE = ROOT / "docs/research/masked-consensus.md"
 JOINT = "jointorigin(spirit,father,word)"
 SUFFERED = "suffered(word,human)"
+CHILD = "suffered(child,human)"
+WORSHIP = "coworship(spirit)"
+FATHER = "proceeds(spirit,father)"
+PASSION_QUESTIONS = {CHILD, "originates(mary,divine)", "requires(intellect)"}
 PASSION = frozenset({SUFFERED, "crucified(word,human)"})
 PROCESSION = frozenset({
     JOINT, "proceeds(spirit,father)", "proceeds(spirit,word)",
@@ -66,10 +71,144 @@ def four_slots(grants, exclusive):
     return {s for s in subsets(live) if possible(s) == s}
 
 
+def projected_bound(solo, questions):
+    """Bound common signs when the named answers must match across records."""
+    observed = questions | {dialogue.flip(q) for q in questions}
+    live = set().union(*solo.values())
+    owners = {p: {k for k in solo if p in solo[k]} for p in live}
+
+    def matches(a, b, c, d):
+        # A's visible signs need suppliers on the other A side, alongside c.
+        # Neither first-record supplier may recur, and d belongs to B.
+        return all(any(solo[k] & solo[d] <= live for k in owners[q] - {a, b, d})
+                   for q in (solo[a] & observed) - solo[c])
+
+    def possible(a, b, c, d):
+        return (solo[a] & solo[b] <= live and solo[c] & solo[d] <= live
+                and matches(a, b, c, d) and matches(b, a, d, c)
+                and matches(c, d, a, b) and matches(d, c, b, a))
+
+    counts = [len(live)]
+    while True:
+        keep = {p for p in live if any(possible(*keys)
+                                      for keys in permutations(owners[p], 4))}
+        if keep == live:
+            return counts, live
+        live = keep
+        counts.append(len(live))
+
+
 class MaskedConsensusTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(ARTICLE.is_file(), ARTICLE)
         self.paper = ARTICLE.read_text(encoding="utf-8")
+
+    def phrase_questions(self):
+        readings = [dialogue.elaborate(text, {key: sense})
+                    for text, (key, _) in dialogue.PHRASES.items()
+                    for sense in dialogue.READINGS[key]]
+        self.assertEqual((len(dialogue.PHRASES), len(readings), len(set(readings))),
+                         (7, 16, 13))
+        return set(readings)
+
+    def record(self, a, b, common, suppliers, questions):
+        left, right = tuple(a.split()), tuple(b.split())
+        self.assertTrue(set(left).isdisjoint(right))
+        result = compare(dialogue.Speaker(left), dialogue.Speaker(right))
+        self.assertEqual(result["common"], [common])
+        limit = 2 ** (len(left) + len(right))
+        answer = supports.analyze(common, docs=left + right, max_checks=limit)
+        self.assertEqual((answer["checked"], answer["truncated"]), (limit, False))
+        self.assertEqual([s["documents"] for s in answer["supports"][common]],
+                         [[k] for k in sorted(suppliers)])
+        closures = [result[k] for k in ("left", "right", "pooled")]
+        return tuple(map(len, closures)), {
+            q: tuple(dialogue.status(s, q) for s in closures) for q in questions}
+
+    def test_bare_phrase_records(self):
+        phrases = self.phrase_questions()
+        expected = dict.fromkeys(phrases, ("open",) * 3)
+        expected[SUFFERED] = ("supported",) * 3
+        expected["suffered(word,divine)"] = ("opposed", "open", "opposed")
+        for a, b, sizes, child in [
+            ("431", "Cyril12", (14, 2, 15), ("supported", "open", "supported")),
+            ("Gregory101", "Leo28", (5, 2, 6), ("open",) * 3),
+        ]:
+            actual, answers = self.record(a, b, SUFFERED, [a, b], phrases | {CHILD})
+            self.assertEqual(actual, sizes)
+            self.assertEqual(answers.pop(CHILD), child)
+            self.assertEqual(answers, expected)
+            moves = list(dialogue.iter_history([f"A uses {a}", f"A ? {CHILD}"]))
+            self.assertEqual(moves[-1].reply[0].split()[0].lower(), child[0])
+
+    def test_disjoint_distinguishing_questions(self):
+        vocabulary = set()
+        for head in PREDS:
+            atoms = GroundAtoms(head, limit=436)
+            self.assertFalse(atoms.truncated)
+            vocabulary.update(map(str, atoms))
+        phrases = self.phrase_questions()
+        self.assertEqual((len(vocabulary), len(vocabulary - phrases)), (436, 423))
+        for common, first, second, differences in [
+            (SUFFERED, ("431 451 Nestorius", "Cyril12", ["431", "Cyril12"]),
+             ("451 Gregory101 Nestorius", "Leo28", ["Gregory101", "Leo28"]),
+             PASSION_QUESTIONS),
+            (FATHER, ("1439", "325 381 Arius", ["1439", "381"]),
+             ("Augustine5", "325 Arius John1526", ["Augustine5", "John1526"]),
+             {WORSHIP}),
+        ]:
+            x, y = [self.record(a, b, common, keys, vocabulary)[1]
+                    for a, b, keys in (first, second)]
+            self.assertEqual({q for q in vocabulary if x[q] != y[q]}, differences)
+            self.assertTrue(phrases.isdisjoint(differences))
+            if common == FATHER:
+                for answers in (x, y):
+                    self.assertEqual(answers["priorabsence(word)"], ("open", "both", "both"))
+                self.assertEqual(x[WORSHIP], ("open", "supported", "supported"))
+                self.assertEqual(y[WORSHIP], ("open",) * 3)
+        self.assertNotIn(WORSHIP, PASSION_QUESTIONS)
+
+    def test_projected_supplier_bound(self):
+        phrases = self.phrase_questions()
+        solo = {k: set(dialogue.close((k,))) for k in DOCS}
+        others = {"god(word)", "sameessence(word,father)", FATHER}
+        self.assertEqual(projected_bound(solo, phrases),
+                         ([65, 12, 11, 7, 6, 4], others | {SUFFERED}))
+        counts, worship = projected_bound(solo, phrases | {WORSHIP})
+        self.assertEqual((counts, worship), ([65, 12, 10, 6, 5, 2, 1], {SUFFERED}))
+        for q in PASSION_QUESTIONS:
+            start = 10 if q == "requires(intellect)" else 7
+            counts, alternative = projected_bound(solo, phrases | {q})
+            self.assertEqual(counts, [65, 10, 4, 3] if start == 10 else [65, 7, 3])
+            self.assertEqual(alternative, others)
+            # Branch on the positive bit shared by both named speakers.
+            self.assertNotIn(SUFFERED, alternative)
+            self.assertFalse(worship - {SUFFERED})
+            self.assertEqual(projected_bound(solo, phrases | {q, WORSHIP}),
+                             ([65, start, 2, 0], set()))
+
+    def test_other_phrase_survivors(self):
+        phrases = self.phrase_questions()
+        for common, first, second in [
+            ("god(word)", ("1994 Cyril12 Nestorius", "325", ["1994", "Nestorius", "325"]),
+             ("431", "381", ["431", "381"])),
+            ("sameessence(word,father)", ("325", "362", ["325", "362"]),
+             ("381", "382", ["381", "382"])),
+        ]:
+            self.assertTrue(set(first[2]).isdisjoint(second[2]))
+            self.assertEqual(*(self.record(a, b, common, keys, phrases)[1]
+                               for a, b, keys in (first, second)))
+
+    def test_phrase_article(self):
+        paper = " ".join(self.paper.split())
+        self.assertIn("Two extra questions are necessary and sufficient in advance", paper)
+        self.assertIn("If both affirm human suffering, the child’s suffering suffices", paper)
+        self.assertIn("| Procession II | `Augustine5` | `325 Arius John1526` |", paper)
+
+    def test_phrase_index(self):
+        index = " ".join(ARTICLE.with_name("README.md").read_text(encoding="utf-8").split())
+        self.assertIn("[phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal)", index)
+        self.assertIn("two extra questions fixed in advance or one chosen after the answers", index)
 
     def test_all_selections(self):
         self.assertEqual((len(DOCS), len(RULES)), (22, 61))
