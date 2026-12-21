@@ -10,7 +10,7 @@ they can prove together has a precise form in Agda.
 | --- | --- | --- |
 | What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
-| Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Who keeps which grants?](../docs/laws/Conversation.md) |
+| Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Grant inclusion](../docs/laws/KnowledgeOrder.md) · [Who keeps which grants?](../docs/laws/Conversation.md) |
 | Do the separate answers predict the joint verdict? | [Pooling](Pooling.agda) | [Two open questions](../docs/laws/Conversation.md#can-two-open-answers-predict-a-joint-verdict) |
 | Which readings remain distinguishable after a loss? | [Separation](Separation.agda) | [One will, two witnesses](#which-distinctions-survive-one-loss) |
 | Can one copying error obscure the reading? | [Separation](Separation.agda) | [Two explanations for one record](#which-answer-was-copied-wrongly) |
@@ -97,14 +97,98 @@ In `Example`, a local affirmation of `suffered(word,human)` starts
 supported. Keeping it and adding its denial yields both. The original
 derivation survives while the old impossibility proof no longer applies.
 
-`status-monotone` takes two status certificates for the same signed
-question and a function transporting every signed derivation from the
-first context to the second. It proves that the verdicts follow the table.
-The caller supplies this function. The theorem does not construct it from
-grant inclusion or establish that every dialogue move preserves evidence.
-For instance, replacing the shared documents can remove a premise.
+What must a reader supply to show that the proof survives? For a fixed
+signed question `s`, both versions of the theorem take certificates
+`Status Γ s v` and `Status Δ s w` and conclude `v ⊑ w`. They differ in
+what the reader must prove about the change of context.
+
+* `status-monotone` takes a `Transport`, a function
+  `∀ {t} → Derive Γ t → Derive Δ t` for **every** signed claim. It uses
+  the function at both `s` and `opposite s`.
+* `status-monotone-inclusion` takes an `Inclusion`, a function
+  `∀ {g} → Γ g → Δ g` retaining each book or local grant. It supplies
+  `transport lift` to the first theorem, where `lift` is this inclusion.
+
+The definition of `transport` reads
+`transport lift = Semantics.preserve (Semantics.weaken lift)`.
+A model of Δ accepts the facts supplied by its grants and is closed under
+the rules. Since every grant of Γ remains available, `Semantics.weaken`
+makes that same valuation a model of Γ. To turn this restriction of models
+into a forward map of proofs, `Semantics.preserve` chooses derivability in
+Δ as the model (`canonical`). By `least`, every derivation in Γ holds in
+that model, which gives exactly the required derivation in Δ.
+
+The [worked book example](../docs/laws/KnowledgeOrder.md#try-a-derived-claim)
+follows `Example.transport-title` through both rules to all three leaves.
+Inclusion suffices even though it is not necessary. In the
+[mapped excerpts](../sources/04-ephesus/README.md), Leo’s letter lacks
+the book key for Cyril’s twelfth anathema (`Letters.different-keys`).
+Yet `Letters.replace-book` transports every derivation from `Cyril12`
+to `Leo28`, using crucifixion to recover the human suffering that Cyril
+grants directly.
 The [Python test](../tests/test_knowledge_order.py) checks all 16 ordered
 pairs using local grants independently of the Agda proof.
+
+### What survives a temporary agreement?
+
+In [Conversation.agda](Conversation.agda) the reader supplies a
+`Script Γ Δ` and a voice. Now even the inclusion follows from the script.
+For that voice, `scriptInclusion` keeps earlier grants with `old` across
+`commit` and `adopt`, composes inclusions in sequence and uses the identity
+for a report, an answer, a joint query or a whole `within` block.
+`preserveSpeaker` applies transport to this inclusion. Applying it to each
+voice’s own proof gives `preserveShared`. Either proof would suffice for
+the pool, so `sharedToPool` chooses A’s. A proof that already draws on
+both speakers needs a different construction. `preservePool` keeps the
+supplier `via s` at each leaf and moves its grant by that voice’s inclusion.
+
+Consider a shortened [case 10](../sources/10-premises/dialogue.txt).
+The [mapping of Cyril’s second letter](../sources/04-ephesus/case.json#L8-L15)
+(`431`, “Cyril II, union and birth”) gives the child’s human birth,
+identity with the Word and the Word’s divinity together. This hypothetical
+trial divides them between two speakers. It starts in a fresh session of
+`python3.12 -B dialogue.py` at the repository root with no books, local
+grants or readings.
+
+```text
+use none
+A + born(child,mary,human)
+B + god(word)
+push
+B + sameperson(child,word)
+B ? theotokos(mary)
+A ? theotokos(mary)
+A&B ? theotokos(mary)
+A - theotokos(mary)
+A&B ? theotokos(mary)
+pop
+A&B ? theotokos(mary)
+```
+
+Both private answers are OPEN. Only the pool can use B’s identification
+to attribute the birth affirmed by A to the Word (`birth`), then use B’s
+divinity premise to derive the title (`title`). Its SUPPORTED becomes
+BOTH when A denies the title. The denial adds a sign while the pooled
+proof survives. A proof that the title was impossible would instead
+take that very derivation to the empty type.
+
+After `pop` the pool returns to OPEN in this fragment. The inclusion for
+the whole block relates its entry to its exit. It gives no map from the
+interior back out. [Omitting B’s identity commitment](../tests/test_proof_guide_transport.py)
+leaves both private replies unchanged, but the pool now goes from OPEN
+to OPPOSED inside the block. A’s denial alone cannot supply the missing
+affirmation.
+
+This difference limits what two answers can tell us. Given the two
+inclusions into a common context and all three certificates,
+`VerdictJoin.joint-bound` applies monotonicity twice. The join of the
+private verdicts is a **lower bound** on the joint verdict. Two OPEN
+answers give the weakest bound in the table. In [Pooling.agda](Pooling.agda),
+`noVerdictCombiner` compares the empty world with the three grants above
+before A’s denial. The same pair of answers would have to predict both
+OPEN and SUPPORTED, contradicting uniqueness of the pooled verdict in
+each world. The [conversation guide](../docs/laws/Conversation.md)
+shows which additional observations recover the argument.
 
 ### Which distinctions survive one loss?
 
