@@ -57,7 +57,17 @@ def audit(documents, passages, *, include_empty_grants=False):
     return report
 
 
-def compare_closures(documents, passages):
+def _signed_readings():
+    from .dialogue import PHRASES
+    from .language import parse_phrase
+
+    for phrase in PHRASES:
+        for text in (phrase, "!" + phrase):
+            for sense, claim in parse_phrase(text).readings.items():
+                yield text, sense, str(claim)
+
+
+def compare_closures(documents, passages, *, include_readings=False, hypothetical=()):
     """Compare each document with the union of its explicitly linked grants.
 
     >>> from casaubon import catalog, registry
@@ -66,6 +76,12 @@ def compare_closures(documents, passages):
     ['beforeages(word)', 'priorabsence(word)']
     >>> rows["Arius"]["lost"]
     ['begotten(word,father)']
+    >>> trial = compare_closures({"325": registry.DOCS["325"]}, catalog.load(),
+    ...                          include_readings=True, hypothetical=("born(word,mary,human)",))
+    >>> trial["325"]["changed"]["theotokos(mary)"]
+    {'full': 'supported', 'linked': 'open'}
+    >>> len(trial["325"]["readings"])
+    32
 
     As in audit, passages are validated catalog entries. Each document stands
     alone under the registered rules. linked_grants and uncovered partition
@@ -73,26 +89,44 @@ def compare_closures(documents, passages):
     grants and all grants respectively. An uncovered direct grant may still
     follow from linked grants. Only signs missing from the linked closure
     count as lost. An open verdict concerns only the selected fragment.
+
+    The optional readings list keeps both signs of every registered phrase
+    and sense, including synonyms and unchanged verdicts. A finite iterable
+    of hypothetical canonical signed literals supplements both sides before
+    closure. These assumptions are listed separately when present and never
+    count as excerpt links. No other contexts or readings are searched.
     """
     from . import dialogue
 
+    assumptions = dict.fromkeys(hypothetical, "hypothetical")
+    readings = tuple(_signed_readings()) if include_readings else ()
     result = {}
     for doc in audit(documents, passages)["documents"]:
         grants = doc["grants"]
-        full = dialogue.close(local={r["grant"]: r["locator"] for r in grants})
+        full_grants = {r["grant"]: r["locator"] for r in grants}
         linked_grants = {r["grant"]: r["locator"] for r in grants if r["count"]}
-        linked = dialogue.close(local=linked_grants)
+        full = dialogue.close(local=assumptions | full_grants)
+        linked = dialogue.close(local=assumptions | linked_grants)
         lost = full.keys() - linked.keys()
         # Linked grants are a subset, so only a lost sign or its opposite
         # can change verdict. A clash can lose both signs at once.
         questions = lost | {dialogue.flip(p) for p in lost}
-        result[doc["key"]] = dict(
+        row = dict(
             linked_grants=sorted(linked_grants),
             uncovered=sorted(r["grant"] for r in grants if not r["count"]),
             full=sorted(full), linked=sorted(linked), lost=sorted(lost),
             changed={p: dict(full=dialogue.status(full, p), linked=dialogue.status(linked, p))
                      for p in sorted(questions)},
         )
+        if assumptions:
+            row["hypothetical"] = sorted(assumptions)
+        if include_readings:
+            row["readings"] = [
+                dict(phrase=text, sense=sense, claim=claim,
+                     full=dialogue.status(full, claim), linked=dialogue.status(linked, claim))
+                for text, sense, claim in readings
+            ]
+        result[doc["key"]] = row
     return result
 
 
