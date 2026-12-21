@@ -18,6 +18,7 @@ they can prove together has a precise form in Agda.
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
+| When does disclosure recover a reading? | [Manifestation](Manifestation.agda) | [Copies and editorial choices](#when-does-naming-the-editors-choice-resolve-a-tie) |
 
 Three general proofs connect these examples. [Closure](Closure.agda)
 characterizes when pooling whole documents creates a new consequence.
@@ -494,6 +495,70 @@ is exact. Yet `(hi , hi)` projects to `hi` and returns as `(hi , lo)`.
 By contrast, adding an unused third label to the two-state presentation
 leaves both reachable states fixed, whatever responses that label gives.
 
+### When does naming the editor’s choice resolve a tie?
+
+In [Vincent’s analogy of soul and flesh](../sources/catalog.json#L285-L301)
+(*Commonitorium* XIV), does *non confundendo* warrant the technical
+denial `!fusion`? The [mapping of Vincent14](../sources/05-chalcedon/case.json)
+says yes. An editor might keep union and the denial of change while
+withholding that identification. The difference matters to a reader
+trying to recover which sense of “one nature” a lost heading named.
+
+The [comparison of copies](../docs/research/README.md#what-if-the-copy-omits-the-editors-decision)
+offers two explanations for the same surviving answers. One editor
+asked about fusion after withholding Vincent’s denial. The other asked
+about an exact count of one nature after withholding the [count of two
+at Constantinople III](../sources/07-wills/case.json). At Vincent and
+the council both columns now read OPEN, since neither sign follows in
+the respective fragments. Only Cairo distinguishes them. Its denial of
+fusion leaves the numerical question open. If that entry is lost,
+naming the withdrawal still distinguishes the two explanations.
+
+Suppose instead that both editors withheld Vincent’s denial and one
+entry could be wrong at an unknown position. A [copy reporting opposition
+at both the council and Cairo](../docs/research/error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)
+fits fusion if the council entry is wrong and number if Cairo’s is wrong.
+Even a complete account of the withdrawal leaves that tie intact.
+
+In `Reception` a world is an admissible explanation with an editorial
+assignment and a target, here the intended reading. The relation
+`possible x r` describes which records could arrive from world `x`.
+It can admit several copies. The editor discloses a label computed
+from the assignment. [Reception.Disclosure.criterion](Manifestation.agda)
+says that a decoder exists exactly when any two worlds admitting the
+same record and carrying equal labels have equal targets.
+
+Why can the decoder use a witness that a record actually occurs?
+It returns the target of the witnessing world. The condition proves
+that changing the witness, even to one from a different world, cannot
+change the answer for equal records and labels. Conversely, an exact
+decoder that respects these equalities forces the two targets to agree.
+This construction supplies neither a search for a witness nor an answer
+for an impossible record.
+
+[Reception.Disclosure.graphCriterion](Manifestation.agda) puts the
+assignments at the vertices of a graph. Each shared record joins its
+two assignments by an edge carrying the two targets. Equal vertex
+labels must imply equal endpoint targets on every edge. Keeping only
+edges with provably different targets gives the familiar coloring
+problem. A conflict loop defeats every labeling ([Reception.Disclosure.loop](Manifestation.agda)),
+as in the second copy above. A proper coloring rules out unequal
+targets at equal labels. To deduce equality from this double negation,
+[Reception.Disclosure.coloringCriterion](Manifestation.agda) assumes
+stable target equality, which follows if equality of readings is decidable.
+The graph with both targets retained needs no such assumption.
+
+The earlier selection problem returns when every origin has the same
+label and a record agrees pointwise with its selected responses.
+Two origins can then produce a common record exactly when they are
+tied, since either selected row can witness a tie.
+[ContextRestriction.decoderCriterion](Manifestation.agda) proves that
+the selection is lossless precisely when every question invariant on
+full rows has such a decoder. In particular, an omitted answer can
+itself be the target.
+
+### Finite checks of the examples
+
 The [independent Python check](../tests/test_theorem_finite_adequacy.py)
 uses bit multiplication and compares all 16 ordered pairs on every list
 of length zero through three. The Agda proof allows any finite length.
@@ -511,6 +576,16 @@ and two contexts. For each of seven maps from zero, one or two indices,
 it compares ties, invariant bit-valued questions and possible sections.
 When the two columns report the two coordinates separately, keeping
 only `hi` loses the first coordinate.
+
+The same test file compares the graph criterion with every binary
+answer function on realized record and label pairs. Four worlds have
+assignments A, A, B and C. Across 256 relations to two records and
+16 binary targets, hiding every assignment permits recovery in 1,454
+cases. Distinguishing A alone raises that count to 2,500, while
+distinguishing B or C alone gives 2,224 each. A occurs in two worlds,
+so disclosing A separates more pairs. Full disclosure succeeds in
+3,200 of the 4,096 cases. In every remaining case the two worlds at
+A can yield the same record with different targets.
 
 From the repository root the checks run with
 

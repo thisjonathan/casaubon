@@ -61,6 +61,72 @@ module At (M : Lambda) (g : Lambda.Ground M) where
   noRecovery {x} {y} neq same decode respects inverse =
     neq (trans (sym (inverse x)) (trans (respects x y same) (inverse y)))
 
+-- World contains just the admissible explanations. A world may produce
+-- several records or none. The graph is fixed before choosing labels.
+module Reception {World Assignment Target Received : Set}
+                 (editor : World → Assignment) (target : World → Target)
+                 (possible : World → Received → Set) where
+
+  data Overlap : Assignment → Assignment → Target → Target → Set where
+    shared : ∀ {x y r} → possible x r → possible y r →
+             Overlap (editor x) (editor y) (target x) (target y)
+
+  data Conflict (a b : Assignment) : Set where
+    different : ∀ {u v} → Overlap a b u v → u ≢ v → Conflict a b
+
+  module Disclosure {Label : Set} (label : Assignment → Label) where
+    -- A realization supplies the hidden witness. Only r and the label
+    -- may affect the answer, even when the witnesses are unrelated.
+    record Decoder : Set where
+      field
+        decode : ∀ {x r} → possible x r → Target
+        respects : ∀ {x y r s} (p : possible x r) (q : possible y s) →
+                   r ≡ s → label (editor x) ≡ label (editor y) →
+                   decode p ≡ decode q
+        exact : ∀ {x r} (p : possible x r) → decode p ≡ target x
+
+    Separates : Set
+    Separates = ∀ {x y r} → possible x r → possible y r →
+                label (editor x) ≡ label (editor y) → target x ≡ target y
+
+    necessary : Decoder → Separates
+    necessary d p q eq =
+      trans (sym (exact p)) (trans (respects p q refl eq) (exact q))
+      where open Decoder d
+
+    construct : Separates → Decoder
+    construct separate = record
+      { decode = λ {x} _ → target x
+      ; respects = λ p q → λ { refl → separate p q }
+      ; exact = λ _ → refl }
+
+    criterion : (Decoder → Separates) × (Separates → Decoder)
+    criterion = necessary , construct
+
+    -- Retaining the endpoint targets makes this graph test constructive.
+    Compatible : Set
+    Compatible = ∀ {a b u v} → Overlap a b u v → label a ≡ label b → u ≡ v
+
+    graphCriterion : (Decoder → Compatible) × (Compatible → Decoder)
+    graphCriterion = (λ d → λ { (shared p q) → necessary d p q }) ,
+                     (λ ok → construct (λ p q → ok (shared p q)))
+
+    Proper : Set
+    Proper = ∀ {a b} → Conflict a b → label a ≢ label b
+
+    proper : Decoder → Proper
+    proper d (different edge neq) eq = neq (fst graphCriterion d edge eq)
+
+    loop : ∀ {a} → Conflict a a → Decoder → ⊥
+    loop edge d = proper d edge refl
+
+    -- Forgetting endpoint targets leaves only a double negation.
+    coloringCriterion : (∀ {u v : Target} → (u ≢ v → ⊥) → u ≡ v) →
+                        (Decoder → Proper) × (Proper → Decoder)
+    coloringCriterion stable = proper ,
+      (λ color → snd graphCriterion
+        (λ edge eq → stable (λ neq → color (different edge neq) eq)))
+
 module ContextRestriction (M : Lambda) (g : Lambda.Ground M)
                           {I : Set} (pick : I → Lambda.Context M g) where
   open At M g
@@ -84,6 +150,32 @@ module ContextRestriction (M : Lambda) (g : Lambda.Ground M)
   criterion : (Lossless → Preserves) × (Preserves → Lossless)
   criterion = (λ recover ask respects tied → respects (recover tied)) ,
               (λ keep tied c → keep (λ o → law o c) (λ same → same c) tied)
+
+  -- A deterministic row is specified pointwise, avoiding equality of
+  -- functions. Each origin realizes its own row, with a constant label.
+  Row : O → (I → R) → Set
+  Row x r = ∀ i → law x (pick i) ≡ r i
+
+  module Fixed (ask : O → R) =
+    Reception.Disclosure (λ (_ : O) → tt) ask Row (λ _ → tt)
+
+  Decodable : Set
+  Decodable = (ask : O → R) →
+              (∀ {x y} → Same x y → ask x ≡ ask y) → Fixed.Decoder ask
+
+  decoderCriterion : (Lossless → Decodable) × (Decodable → Lossless)
+  decoderCriterion = forward , backward
+    where
+    forward : Lossless → Decodable
+    forward recover ask invariant = Fixed.construct ask
+      (λ p q _ → fst criterion recover ask invariant
+        (λ i → trans (p i) (sym (q i))))
+
+    backward : Decodable → Lossless
+    backward dec = snd criterion
+      (λ ask invariant {x} {y} tied →
+        Fixed.necessary ask (dec ask invariant) {x} {y} {λ i → law y (pick i)}
+          tied (λ _ → refl) refl)
 
   record Split : Set where
     field
