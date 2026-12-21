@@ -31,6 +31,12 @@ class Oration27VoiceTests(unittest.TestCase):
         self.assertIn("doubtful whether", out)
         self.assertEqual(err, CAUTION)
 
+    def test_search_warns_once_across_matching_sections(self):
+        title, urn, sections = patristics.read_edition("oration-27")
+        out, err = self.capture("oration-27", "--search", "Παῦλος")
+        self.assertEqual(err, CAUTION)
+        self.assertEqual(out, f"{title}\n{urn}\n\n[1] {sections['1']}\n\n[8] {sections['8']}\n")
+
     def test_quotation_note_and_continuation(self):
         title, urn, sections = patristics.read_edition("oration-27")
         for term, ref, phrase in (
