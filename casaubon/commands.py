@@ -52,6 +52,8 @@ def command_inventory():
     add("casaubon.bibliography", "List editions and registry locators", formats=("markdown", "json"))
     add("casaubon.catalog_sqlite", "Export a catalog snapshot", "catalog.sqlite",
         formats=("sqlite",), writes="create")
+    add("casaubon.citation_export", "Print citation cards for one signed question", "Leo28", passion,
+        formats=("text", "html"))
     add("casaubon.collation", "Align passages and compare grant links", "arius-before", "nicaea-before")
     add("casaubon.collection", "Build the collection guide", "--output", "collection.html",
         formats=html, writes="create")
