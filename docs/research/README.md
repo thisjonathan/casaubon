@@ -279,6 +279,7 @@ remains with the historian.
 | Question | Finding | Reproduction |
 | --- | --- | --- |
 | [Which witnesses distinguish the readings?](witnesses.md) | Two minimal pairs, but eighteen minimal selections that survive one loss. | [Exhaustive check](../../tests/test_research_witnesses.py) |
+| [Can withdrawing a grant change the answer to “one will”?](question-order.md) | Reading and clearing Cairo commute. In 252 pairs two discharges are needed to reveal a difference. | [Order test](../../tests/test_inquiry_question_order.py) |
 | [Can an adaptive examiner distinguish readings with fewer witnesses?](minimal-questions.md) | One question for a known phrase. For a hidden claim, three adaptive questions or five fixed. | [Exhaustive check](../../tests/test_inquiry_minimal_questions.py) |
 | [Which premise has gone missing from Cyril’s argument?](grant-bundles.md) | With the phrase answers in hand, adaptive questioning takes four more questions if the Marian title is inferred and five if granted directly. | [Omission test](../../tests/test_inquiry_grant_bundles.py) |
 | [How many wrong verdicts can obscure the identity of a reading?](error-correction.md) | Only the two will phrases can be confused by one wrong verdict. All seven survive one known erasure. | [Exhaustive check](../../tests/test_inquiry_error_correction.py) |
