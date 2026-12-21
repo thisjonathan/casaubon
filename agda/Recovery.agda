@@ -784,3 +784,145 @@ module Cycle (p : Claim) where
 
   noRound : ∀ n → round n (affirm p) → ⊥
   noRound n x = noTree (tree (backward {n} x))
+
+import Separation
+
+-- Only the answers supplied along a path are available to the decoder.
+module SeparatingQuestions {Origin Question Answer : Set}
+    (first : Origin) (rest : List Origin) (keys : List Question)
+    (observe : Question → Origin → Answer) where
+  open import Base using (_≢_; trans; sym; cong; ⊥-elim)
+  open Separation using (Decide; yes; no; there) renaming (_∈_ to _∈ₛ_; here to start)
+  open Separation.ResilientObservations (first ∷ rest) keys observe
+    using (Pair; pair; Witness; witness; Separates)
+  open Pair using (left; right; distinct)
+
+  length : List Origin → Nat
+  length [] = zero
+  length (_ ∷ xs) = suc (length xs)
+
+  data Plan : Nat → Set where
+    return : Origin → Plan zero
+    skip : ∀ {n} → Plan n → Plan (suc n)
+    ask : ∀ {n} (k : Question) → k ∈ₛ keys → (Answer → Plan n) → Plan (suc n)
+
+  run : ∀ {n} → Plan n → (Question → Answer) → Origin
+  run (return x) row = x
+  run (skip t) row = run t row
+  run (ask k _ next) row = run (next (row k)) row
+
+  row : Origin → Question → Answer
+  row x k = observe k x
+
+  ExactOn : List Origin → ∀ {n} → Plan n → Set
+  ExactOn xs t = ∀ {z} → z ∈ₛ xs → run t (row z) ≡ z
+
+  Exact : ∀ {n} → Plan n → Set
+  Exact = ExactOn (first ∷ rest)
+
+  record Solves (x : Origin) (xs : List Origin) : Set where
+    constructor solves
+    field
+      plan : Plan (length xs)
+      exact : ExactOn (x ∷ xs) plan
+  open Solves
+
+  Decoder : Set
+  Decoder = Solves first rest
+
+  indistinguishable : (p : Pair) →
+    (∀ k → k ∈ₛ keys → observe k (left p) ≡ observe k (right p)) →
+    ∀ {n} (t : Plan n) → Exact t → ⊥
+  indistinguishable p tied t correct = distinct p
+    (trans (sym (correct (Pair.first p))) (trans (agree t) (correct (Pair.second p))))
+    where
+    agree : ∀ {n} (t : Plan n) → run t (row (left p)) ≡ run t (row (right p))
+    agree (return _) = refl
+    agree (skip t) = agree t
+    agree (ask k i next) = trans (agree (next (row (left p) k)))
+      (cong (λ a → run (next a) (row (right p))) (tied k i))
+
+  module _ (answers : ∀ (a b : Answer) → Decide (a ≡ b)) where
+    private
+      trace : (p : Pair) → ∀ {n} (t : Plan n) →
+              run t (row (left p)) ≢ run t (row (right p)) → Witness p
+      trace p (return _) apart = ⊥-elim (apart refl)
+      trace p (skip t) apart = trace p t apart
+      trace p (ask k i next) apart with answers (row (left p) k) (row (right p) k)
+      ... | no neq = witness k i neq
+      ... | yes eq = trace p (next (row (left p) k)) λ h →
+        apart (trans h (cong (λ a → run (next a) (row (right p))) eq))
+
+    separate : ∀ {n} (t : Plan n) → Exact t → Separates
+    separate t correct p = trace p t λ eq → distinct p
+      (trans (sym (correct (Pair.first p))) (trans eq (correct (Pair.second p))))
+
+    private
+      -- Whichever of x and y is eliminated, the tail remains eligible.
+      duel : ∀ {x y xs} (k : Question) → k ∈ₛ keys → observe k x ≢ observe k y →
+             Solves x xs → Solves y xs → Solves x (y ∷ xs)
+      duel {x} {y} {xs} k i apart l r = solves (ask k i next) (λ j → keep _ refl j)
+        where
+        next : Answer → Plan (length xs)
+        next a with answers (observe k x) a
+        ... | yes _ = plan l
+        ... | no _ = plan r
+
+        keep : ∀ a {z} → observe k z ≡ a → z ∈ₛ (x ∷ y ∷ xs) → run (next a) (row z) ≡ z
+        keep a eq j with answers (observe k x) a | j
+        ... | yes _ | start = exact l start
+        ... | yes h | there start = ⊥-elim (apart (trans h (sym eq)))
+        ... | yes _ | there (there m) = exact l (there m)
+        ... | no h  | start = ⊥-elim (h eq)
+        ... | no _  | there m = exact r m
+
+    module _ (origins : ∀ (x y : Origin) → Decide (x ≡ y)) where
+      construct : Separates → Decoder
+      construct sep = solve first rest start there
+        where
+        -- Membership in the original list lets sep handle every later pair.
+        solve : ∀ x xs → x ∈ₛ (first ∷ rest) →
+                (∀ {z} → z ∈ₛ xs → z ∈ₛ (first ∷ rest)) → Solves x xs
+        solve x [] _ _ = solves (return x) λ { start → refl }
+        solve x (y ∷ xs) ix incl with origins x y
+        ... | yes refl = solves (skip (plan d)) λ where
+            start → exact d start
+            (there j) → exact d j
+          where d = solve x xs ix (λ j → incl (there j))
+        ... | no neq with sep (pair x y ix (incl start) neq)
+        ...   | witness k i apart = duel k i apart
+          (solve x xs ix (λ j → incl (there j)))
+          (solve y xs (incl start) (λ j → incl (there j)))
+
+      boundedRecovery : (Separates → Decoder) × (Decoder → Separates)
+      boundedRecovery = construct , λ d → separate (plan d) (exact d)
+
+-- Restrict the fork to its two mixed assignments. The first recipient
+-- determines the order until both recipients are sent to the same leaf.
+module MixedRecipients where
+  open import Base using (Three; b; c; fst)
+  open import Patterns using (run; module SourceFork)
+  open Separation using (there) renaming (here to start)
+
+  Origin = Three × Three
+  left right : Origin
+  left = b , c
+  right = c , b
+
+  module Before = SeparatingQuestions left (right ∷ []) (tt ∷ []) (λ _ → fst)
+  module After = SeparatingQuestions left (right ∷ []) (tt ∷ [])
+    (λ _ x → run SourceFork.down tt (fst x))
+
+  ordered : Before.Decoder
+  ordered = Before.solves
+    (Before.ask tt start λ x → Before.return (choose x))
+    λ { start → refl ; (there start) → refl }
+    where
+    choose : Three → Origin
+    choose c = right
+    choose _ = left
+
+  merged : ∀ {n} (t : After.Plan n) → After.Exact t → ⊥
+  merged = After.indistinguishable
+    (Separation.ResilientObservations.pair left right start (there start) (λ ()))
+    (λ _ _ → refl)

@@ -435,7 +435,76 @@ In the last row `distinct` separates the original recipients, while
 each target equals leaf. This constructive refutation supplies no signed
 denial in a dialogue.
 
+### Can the answers restore the order of the recipients?
+
+If the editor tells us that the recipients differ, the last row
+leaves two assignments, (a,b,c) and (a,c,b). Asking whether y and z
+coincide now tells us nothing about their order. Learning the value of
+y settles it, provided the editor recorded that value **before**
+projection. After projection the answer is leaf in either case. Even
+an editor who knows that the recipients once differed cannot reconstruct
+their order from that answer.
+
+These are the two cases `ordered` and `merged` in
+[`Recovery.MixedRecipients`](../../agda/Recovery.agda). An origin here
+is the ordered pair of choices for y and z, with x already fixed at a.
+The question reads the first coordinate, either directly or through
+`SourceFork.down`. The letters in the answer are labels in an editor’s
+record. Adding b and c as constants to the signature would invalidate
+the very fold under examination. The loss arises from the editor’s
+decision to treat generation and procession alike in the comparison.
+The two grants in `381` still distinguish them.
+
+How much must an editor record when all four assignments are possible?
+An editor might record y, record z, or say whether they coincide.
+Each question has two possible answers. Any two questions suffice.
+For instance, knowing that y is b and that z differs leaves only c
+for z. With three possible recipients that last inference would fail.
+What matters in general is that **each pair of distinct origins has
+some selected question on which their answers differ**.
+
+[`SeparatingQuestions`](../../agda/Recovery.agda) uses precisely this
+witness from [`ResilientObservations`](../../agda/Separation.agda).
+For a nonempty list of n origins, a list of permitted questions and
+a fixed answer for each question at each origin, `boundedRecovery`
+proves the following equivalence.
+
+```text
+(Separates → Decoder) × (Decoder → Separates)
+```
+
+Equality of origins and of answers must be decidable for this
+construction. A decoder receives answers alone and must return each
+listed origin on its own answers. It may choose its next question
+in light of the last answer. The bound of **at most n − 1 questions**
+comes from comparing the first two candidates. If they coincide, the
+decoder discards one copy. Otherwise it asks a question separating
+them. An answer matching the first rules out the second, while any
+other answer rules out the first, even if it fits neither. All later
+candidates remain available, so the true origin survives every step.
+The bound counts questions along one path and allows repetitions.
+The four assignments above need only two questions, although the
+bound allows three.
+
+Conversely, following an exact plan on two distinct origins must expose
+a first different answer, since a common path ends with a single
+choice. Decidable answer equality lets us exhibit that question.
+Even without either equality test, `indistinguishable` rules out
+**every finite depth** when two distinct listed origins agree on all
+permitted questions. This sharpens the distinction between recovering
+a [row of answers](../../agda/Manifestation.agda) and identifying its
+source. The earlier `At.noRecovery` assumes a decoder respects pointwise
+agreement. Here the restriction to asking questions ensures that
+agreement. Unlike `Reception.Disclosure.Finite.lookupCriterion`, the
+construction needs no enumeration of possible records. The guarantee
+applies only to faithful answers from a listed origin. A plan may
+return an arbitrary choice on an impossible record.
+
 ### Which sentences does the proof cover?
+
+Losing the order of the recipients still leaves a witness to the
+original existential question. To see how far that preservation
+extends, we need to specify what a question may ask of a witness.
 
 For a fixed signature S, `Conjunctive` takes a set V of variables for
 each sort. A `Witness` assigns **every** variable, even an unused one,
@@ -589,6 +658,12 @@ budget accounting. Nor does minimality restore the assignments lost
 on the way to the edge, or give it the product’s universal property.
 
 ### Reproducing the query check
+
+The [independent check](../../tests/test_theorem_separating_questions.py)
+covers all eight selections of the three questions and all 24 candidate
+orders for each separating selection. For every other selection it tries
+every decoder on the reachable records. It runs with
+`python3.12 -B -m unittest tests.test_theorem_separating_questions`.
 
 The [successive reductions test](../../tests/test_theorem_retract_compose.py)
 checks the six maps on names and edges, both starting vertices of the
