@@ -250,6 +250,116 @@ closures. It exhausts both rows without truncation.
 python3.12 -B -m unittest tests.test_foundations_coalitions
 ```
 
+## How much does a reply save?
+
+The [contextual equivalence theorem](../research/theory.md#the-smallest-report-for-arbitrary-pooling)
+identifies what each speaker must disclose **before hearing the other**.
+Two states can share a message exactly when every partner gives the
+same pooled answer with either. [Pool.lower](../../agda/Contextual.agda)
+proves necessity for separate encoders. The [title calculation](../research/minimal-pool.md)
+is an instance. A reply can depend on the first message, so the theorem
+alone gives no lower bound on the length of that exchange.
+
+Suppose **both speakers must learn the exact pooled verdict**. Each
+privately chooses any subset of CID, with W and the signed denial N
+(`!theotokos(mary)`) independently available as optional extensions
+of the vocabulary. Empty and overlapping choices are legal. Both know
+the vocabulary and rules. Neither starts with the other's grants or
+solo answer. In both protocols we count total bits in the worst case,
+with deterministic, error-free communication. Simultaneous messages
+have fixed widths and cross unseen. In an interactive binary tree the
+bits already exchanged determine who speaks next or whether to stop.
+Timing and silence convey nothing.
+
+**Interaction saves two bits.** Without N, 6 simultaneous bits fall to
+4 interactive bits with 15 leaves. With N, 8 simultaneous bits fall to
+6 interactive bits with 45 leaves. A leaf is a completed transcript.
+Both minima hold whether or not W can be granted directly.
+
+For this observation alone W fills both the C and I positions in a
+report. Either W or CI suffices for the birth step with every partner.
+This coding licenses no inference from W back to C or I. In the reduced
+dialogue A sends `100` in CID order. B need only answer whether both
+missing positions are filled. With ID the reply is `1` (SUPPORTED).
+With D alone it is `0` (OPEN). A learns the result without needing
+to distinguish ID from CID.
+
+### Could more turns save another bit?
+
+More generally, suppose the positive sign holds exactly when the
+two reports together cover all $n \ge 1$ positions. Every subset is
+available at each voice. A separate negative sign, when allowed, is
+the OR of two independent denial bits. Then the simultaneous minimum
+is $2n$ bits and the interactive minimum is $n+1$ bits. Allowing the
+denial adds **two bits to each minimum**.
+
+For the simultaneous bound, a partner covering everything except one
+position tests that position. A partner without a denial tests the
+other's denial bit, even when the positive sign holds. Thus each
+speaker must distinguish every report, since the other could otherwise
+receive the same message with the same private input and need different
+answers. Exchanging the reports suffices.
+
+For interaction A sends the whole report first. B answers two questions
+in order, omitting each bit already settled by A's report.
+
+1. Does B cover every gap? A full report settles this in advance.
+2. If N is allowed, does B deny the title? A's own denial already
+   settles the pooled negative sign whenever A gives it.
+
+Both can read the result from the transcript. With $m=2^n$ there
+are $2(m-1)+1$ transcripts for the positive question alone. Each
+incomplete first report permits both replies and the full report
+requires none. An independent denial triples this count, since A can
+deny outright or leave B two possible replies.
+
+For a lower bound allowing **any number of turns**, arrange the input
+pairs in a matrix. Each transcript selects a rectangle of rows and
+columns. Initially all pairs are possible and each bit restricts only
+the sender's side. Within a leaf A's output is constant along each row
+and B's along each column. Since both must be right, the whole rectangle
+has one verdict. For each verdict its zero-one indicator matrix is
+therefore a sum of disjoint rectangle indicators, each of rank one
+(a column times a row). Over the field of two elements the **sum of
+the verdict ranks** bounds the number of leaves from below.
+
+Index rows by the set X missing at A and columns by the set Y present
+at B, in the same order of increasing size. Success means
+$X \subseteq Y$. Its matrix is upper triangular with diagonal ones,
+of rank $m$. Failure has a zero row at empty X, so rank at most $m-1$.
+Since the two matrices sum to the all-ones matrix of rank one, failure
+has rank at least $m-1$ as well.
+
+With denial, each such matrix $M$ gives two verdict matrices. In blocks
+ordered by absence then presence of N, the no-denial matrix has just
+one nonzero block, $M$ at top left. The denial matrix has $M$ in the
+other three blocks and zero at top left. Swapping its block columns
+and adding the top block row to the bottom gives two diagonal copies
+of $M$. Thus the ranks triple in total. The protocol attains both leaf
+bounds, $2m-1$ and $3(2m-1)$. These exceed $m$ and $4m$ respectively
+for $m \ge 2$. A tree of depth $d$ has at most $2^d$ leaves, proving
+both worst-case minima. Restricting to inputs without W already forces
+these bounds.
+
+The saving concerns a verdict. It cannot tell us whether Cyril granted
+the birth directly. Reading his closing denial as N would require the
+additional identification of bearing the Word with giving divinity
+its beginning. Adding N to the three affirmations would yield BOTH.
+The catalog instead links the denial to origin, leaving the inferred
+title SUPPORTED in `431`. The communication argument changes no mapping.
+
+The [offline test](../../tests/test_structure_protocol.py) starts each
+pair with `use none`, `A uses none` and `B uses none`, adds the chosen
+commitments and asks `A&B ? theotokos(mary)`. It replays all 32 × 32
+pairs once and restricts that matrix for the smaller vocabularies.
+It checks both message counts, every decoded answer and the rank and
+depth bounds. Dropping B's last bit can hide either support or denial.
+The general argument above is a paper proof.
+
+```sh
+python3.12 -B -m unittest tests.test_structure_protocol
+```
+
 ## What the proofs cover
 
 In [Conversation.agda](../../agda/Conversation.agda#L84-L145), `pooled`
