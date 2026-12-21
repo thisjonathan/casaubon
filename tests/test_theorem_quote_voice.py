@@ -14,6 +14,52 @@ GAMMA3 = ("A + born(child,mary,human)", "B + god(word)", "B + sameperson(child,w
 
 
 class QuoteVoiceTests(unittest.TestCase):
+    def test_grant_and_private_transport(self):
+        module = ROOT / "agda/Attribution.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        for path in (module, guide):
+            self.assertTrue(path.is_file(), path)
+        source = module.read_text(encoding="utf-8")
+        article = guide.read_text(encoding="utf-8")
+        for name, lemmas in [
+            ("ReturnConditions", ("grantEquivalence", "privateEquivalence")),
+            ("Documentary", ("noPrivateBackward",)),
+            ("Distributed", ("noPrivateBackward", "noReverseInclusion", "replaceCommitment")),
+            ("WithoutIdentity", ("noBackward",)),
+        ]:
+            body = source.partition(f"module {name} ")[2].partition("\nmodule ")[0]
+            for lemma in lemmas:
+                self.assertIn(f"  {lemma} :", body, name)
+                self.assertIn(f"[{name}.{lemma}](../../agda/Attribution.agda)", article)
+
+    def test_local_supplier_and_private_proof_are_independent(self):
+        for setup, local_supplier, private_proof in [
+            ((f"B + {P}", "A uses 325"), True, False),
+            (("B uses 325", "A uses Arius"), False, True),
+            (("B uses Arius", "A uses 325"), False, False),
+        ]:
+            for move in ("~", "+"):
+                with self.subTest(setup=setup, move=move):
+                    session = Session()
+                    for line in setup:
+                        session.turn(line)
+                    pool = ("A", "B")
+                    docs, grants = session.context(pool)
+                    self.assertEqual(P in grants, local_supplier)
+                    initial = set(close(docs, grants))
+                    private = set(close(*session.context(("A",))))
+                    self.assertEqual(P in private, private_proof)
+                    session.turn(f"A {move} {P}")
+                    self.assertEqual(set(close(*session.context(pool))), initial)
+                    self.assertEqual(set(close(*session.context(("A",)))),
+                                     private if move == "~" else private | {P})
+                    session.turn(f"A&B ? {P}")
+                    self.assertEqual(session.samples[-1][3], "both")
+                    session.turn(f"A ? {P}")
+                    expected = "supported" if private_proof else (
+                        "opposed" if move == "~" else "both")
+                    self.assertEqual(session.samples[-1][3], expected)
+
     def test_prior_derivation_same_verdict(self):
         module = ROOT / "agda/Attribution.agda"
         guide = ROOT / "docs/laws/Conversation.md"
@@ -167,6 +213,19 @@ class QuoteVoiceTests(unittest.TestCase):
                     pools.append(set(close(*session.context(("A", "B")))))
             self.assertNotIn(claim, pools[0])
             self.assertEqual(pools[1], pools[0] | {claim})
+            if claim == TITLE:
+                self.assertEqual(pools[0], {"born(child,mary,human)", "god(word)"})
+                self.assertNotIn(WORD_BIRTH, pools[1])
+
+    def test_substitution_at_local_leaves(self):
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(guide.is_file(), guide)
+        article = guide.read_text(encoding="utf-8")
+        section = article.partition("[PriorDerivation.equivalence]")[2].partition("\n## ")[0]
+        prose = " ".join(section.split())
+        self.assertNotIn("a proof tree can use the new grant many times", prose)
+        self.assertIn("at every local leaf that uses the new grant", prose)
+        self.assertIn("Under `rule-title`, A’s new birth leaf expands to `rule-birth`", prose)
 
     def test_prior_derivability_law(self):
         module = ROOT / "agda/Attribution.agda"

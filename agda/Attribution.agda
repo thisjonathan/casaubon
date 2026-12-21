@@ -319,6 +319,30 @@ module RepeatedGrant (Γ : World) (s : Voice) (p : Signed)
     (status-monotone q v w forward before after)
     (status-monotone q w v backward after before)
 
+-- Two other questions about the same commitment. A grant may come from
+-- either voice, whereas a private replacement proof must belong to s.
+module ReturnConditions (Γ : World) (s : Voice) (p : Signed) where
+  open PriorDerivation Γ s p using (Δ)
+
+  grantEquivalence : (Inclusion (Pool Δ) (Pool Γ) → Pool Γ (local p)) ×
+                     (Pool Γ (local p) → Inclusion (Pool Δ) (Pool Γ))
+  grantEquivalence = (λ back → back (via s (new refl))) ,
+                     RepeatedGrant.forget Γ s p
+
+  privateEquivalence : (Transport (Δ s) (Γ s) → Derive (Γ s) p) ×
+                       (Derive (Γ s) p → Transport (Δ s) (Γ s))
+  privateEquivalence = (λ back → back (given (new refl))) , replace
+    where
+    books : ∀ {d} → Δ s (book d) → Γ s (book d)
+    books (old g) = g
+
+    replace : Derive (Γ s) p → Transport (Δ s) (Γ s)
+    replace prior = substitute books locals
+      where
+      locals : ∀ {q} → Δ s (local q) → Derive (Γ s) q
+      locals (old g) = given g
+      locals (new _) = prior
+
 module PriorAbsence where
   p = affirm (p-priorabsence t-word)
 
@@ -382,8 +406,10 @@ module Documentary where
   noLocal : Pool quoted (local p) → ⊥
   noLocal (via _ (old (old ())))
 
+  module Return = ReturnConditions quoted A p
+
   noReverseInclusion : Inclusion (Pool accepted) (Pool quoted) → ⊥
-  noReverseInclusion back = noLocal (back (via A (new refl)))
+  noReverseInclusion back = noLocal (fst Return.grantEquivalence back)
 
   quotedAnswer : Status (quoted A) p opposed
   quotedAnswer = missing , from-325-5 (new refl)
@@ -395,6 +421,9 @@ module Documentary where
 
   acceptedAnswer : Status (accepted A) p both
   acceptedAnswer = given (new refl) , preserveSpeaker (commit A p) A (snd quotedAnswer)
+
+  noPrivateBackward : Transport (accepted A) (quoted A) → ⊥
+  noPrivateBackward back = fst quotedAnswer (fst Return.privateEquivalence back)
 
   quotedPool : Status (Pool quoted) p both
   quotedPool = transport (via B) letter , transport (via A) (snd quotedAnswer)
@@ -457,6 +486,7 @@ module Distributed where
   wordBirth = affirm (p-born t-word t-mary t-human)
   module Title = PriorDerivation Γ₃ A title
   module Birth = PriorDerivation Γ₃ A wordBirth
+  module Return = ReturnConditions Γ₃ A title
 
   noTitle : Pool Γ₃ (local title) → ⊥
   noTitle (via s g) = neither s (given g)
@@ -466,6 +496,12 @@ module Distributed where
 
   before : Status (Γ₃ A) title unsettled
   before = separate A
+
+  noReverseInclusion : Inclusion (Pool Title.Δ) (Pool Γ₃) → ⊥
+  noReverseInclusion back = noTitle (fst Return.grantEquivalence back)
+
+  noPrivateBackward : Transport (Title.Δ A) (Γ₃ A) → ⊥
+  noPrivateBackward back = fst before (fst Return.privateEquivalence back)
 
   after : Status (Title.Δ A) title supported
   after = given (new refl) , (λ { (given (old g)) → snd before (given g) })
@@ -482,6 +518,9 @@ module Distributed where
 
   distinct : direct ≡ inferred → ⊥
   distinct ()
+
+  replaceCommitment : Title.backward pooled direct ≡ pooled
+  replaceCommitment = refl
 
   collapse : Title.backward pooled direct ≡ Title.backward pooled inferred
   collapse = refl
@@ -500,3 +539,12 @@ module Distributed where
 
   nested : Birth.backward earlierBirth usingNewBirth ≡ pooled
   nested = refl
+
+-- Restrict Γ₃ before adding the title. The earlier inversion argument
+-- applies only before that new grant becomes available.
+module WithoutIdentity where
+  open Pooling.TitleObservations using (without; module NoIdentity)
+  module Assent = PriorDerivation (without identity) A title
+
+  noBackward : Transport (Pool Assent.Δ) (Pool (without identity)) → ⊥
+  noBackward back = fst NoIdentity.lost (Assent.necessary back)

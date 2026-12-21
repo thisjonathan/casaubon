@@ -61,12 +61,12 @@ module TitleObservations where
   Observations : World → Set
   Observations Γ = Seen Γ birth × Seen Γ identity × Seen Γ deity
 
+  lift : ∀ {Γ p} → Seen Γ p → Derive (Pool Γ) p
+  lift (at s h) = transport (via s) h
+
   -- The suppliers need not coincide. This direction needs no restriction.
   combine : ∀ {Γ} → Observations Γ → Derive (Pool Γ) title
-  combine {Γ} (b , i , d) = rule-title (rule-birth (lift i) (lift b)) (lift d)
-    where
-    lift : ∀ {p} → Seen Γ p → Derive (Pool Γ) p
-    lift (at s h) = transport (via s) h
+  combine (b , i , d) = rule-title (rule-birth (lift i) (lift b)) (lift d)
 
   -- The three original leaves need only the exclusion of books.
   module Bookless {C : Scope} (bookImpossible : ∀ {d} {X : Set} → C (book d) → X) where
@@ -389,3 +389,98 @@ module WordBirthObservations where
                (correct {withBirth} permitted answers sameAnswers)
     distinct : unsettled ≡ supported → ⊥
     distinct ()
+
+module DenialObservation where
+  open import Base using (tt; fst; snd; ⊥-elim)
+  open import StatusLaws using (swap; status-opposite)
+  open import KnowledgeOrder using (Positive; _⊑_; include)
+  open KnowledgeOrder.VerdictJoin using (join; left; right; least)
+  open KnowledgeOrder.VerdictMeet using (_↔_)
+  open TitleObservations using (Seen; at; lift; eitherVoice; fromStatus; yes; no)
+
+  Negative : Verdict → Set
+  Negative v = Positive (swap v)
+
+  privateSign : ∀ {C p} (v : Verdict) → Status C p v →
+                Negative v ↔ Derive C (opposite p)
+  privateSign supported (_ , absent) = ⊥-elim , absent
+  privateSign opposed   (_ , proof)  = (λ _ → proof) , (λ _ → tt)
+  privateSign unsettled (_ , absent) = ⊥-elim , absent
+  privateSign both      (_ , proof)  = (λ _ → proof) , (λ _ → tt)
+
+  -- The negative coordinate of the join records either private proof.
+  reported : ∀ {Γ p} (a b : Verdict) → Status (Γ A) p a → Status (Γ B) p b →
+             Negative (join a b) ↔ Seen Γ (opposite p)
+  reported {Γ} {p} a b x y = recover , recordSign
+    where
+    recordSign : Seen Γ (opposite p) → Negative (join a b)
+    recordSign (at A h) = _⊑_.negative (left a b) (snd (privateSign a x) h)
+    recordSign (at B h) = _⊑_.negative (right a b) (snd (privateSign b y) h)
+
+    -- If neither reports a denial, supported is an upper bound.
+    recover : Negative (join a b) → Seen Γ (opposite p)
+    recover bit with eitherVoice {Γ} {opposite p} (λ where
+      A → fromStatus (swap a) (status-opposite p a x)
+      B → fromStatus (swap b) (status-opposite p b y))
+    ... | yes h = h
+    ... | no missing = ⊥-elim (_⊑_.negative bound bit)
+      where
+      bound : join a b ⊑ supported
+      bound = least {a} {b}
+        (include (λ _ → tt) (λ h → missing (at A (fst (privateSign a x) h))))
+        (include (λ _ → tt) (λ h → missing (at B (fst (privateSign b y) h))))
+
+  -- Only this inversion depends on the particular signed conclusion.
+  supplier : ∀ {Γ} → Derive (Pool Γ) (opposite title) → Seen Γ (opposite title)
+  supplier (given (via s g)) = at s (given g)
+
+  titleDenial : ∀ {Γ} (a b : Verdict) → Status (Γ A) title a → Status (Γ B) title b →
+                Negative (join a b) ↔ Derive (Pool Γ) (opposite title)
+  titleDenial {Γ} a b x y = (λ bit → lift (fst reports bit)) ,
+                            (λ h → snd reports (supplier h))
+    where
+    reports = reported {Γ} a b x y
+
+  example : Derive (Pool Δ₃) (opposite title)
+  example = fst (titleDenial {Δ₃} supported both stillSupported localConflict) tt
+
+  -- Even a predicate on the two verdicts must agree on identical inputs.
+  PredictsSign : Signed → Signed → (Verdict → Verdict → Set) → Set₁
+  PredictsSign p q f = ∀ (Γ : World) (a b : Verdict) →
+    Status (Γ A) p a → Status (Γ B) p b → (f a b ↔ Derive (Pool Γ) q)
+
+  -- Compare any split proof with the empty world on the same question.
+  splitRefutes : ∀ {Γ p q} → ((s : Voice) → Status (Γ s) p unsettled) →
+                 (Derive (Γ A) q → ⊥) → Derive (Pool Γ) q →
+                 ∀ f → PredictsSign p q f → ⊥
+  splitRefutes {Γ} {p} alone missing jointProof f predicts =
+    missing (transport {Pool Empty} {Γ A} (λ { (via _ ()) })
+      (fst (predicts Empty unsettled unsettled (before A) (before B))
+        (snd (predicts Γ unsettled unsettled (alone A) (alone B)) jointProof)))
+    where
+    before : (s : Voice) → Status (Empty s) p unsettled
+    before s = (λ h → fst (alone s) (transport {Empty s} {Γ s} (λ ()) h)) ,
+               (λ h → snd (alone s) (transport {Empty s} {Γ s} (λ ()) h))
+
+  noPositivePredictor : ∀ f → PredictsSign title title f → ⊥
+  noPositivePredictor = splitRefutes {Γ₃} {title} separate (neither A) pooled
+
+  open import Healing using (module Reports)
+  open Reports using (mind; maxim; healing)
+
+  data Split : World where
+    premise : Split A (local maxim)
+    challenge : Split B (local (opposite mind))
+
+  alone : (s : Voice) → Status (Split s) healing unsettled
+  alone A = (λ { (given ()) }) ,
+            (λ { (given ()) ; (rule-healing _ (given ())) })
+  alone B = (λ { (given ()) }) ,
+            (λ { (given ()) ; (rule-healing (given ()) _) ;
+                  (rule-healing (from-Gregory101-2 ()) _) })
+
+  jointDenial : Derive (Pool Split) (opposite healing)
+  jointDenial = rule-healing (given (via A premise)) (given (via B challenge))
+
+  noHealingPredictor : ∀ f → PredictsSign healing (opposite healing) f → ⊥
+  noHealingPredictor = splitRefutes {Split} {healing} alone (snd (alone A)) jointDenial

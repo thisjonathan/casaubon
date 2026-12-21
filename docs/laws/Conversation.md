@@ -75,17 +75,91 @@ affirmation. A function from a derivation to ⊥ would rule it out.
 The [local mapping](../../sources/04-ephesus/case.json) for
 [431, Cyril II, union and birth](https://www.papalencyclicals.net/councils/ecum03.htm)
 supplies the three starting premises together. The trial distributes them
-by hand. The reply under `Nestorius` grants `christotokos(mary)` and lacks
-the birth premise. In isolation it leaves the title question OPEN in this
-fragment. Only the repository mapping was consulted.
+by hand. Both objections in Γ₅ are hypothetical. Attributing either to
+a participant in the exchange of letters would require a further reading.
+
+## Does a preference for Christotokos count as a denial?
+
+The [reply under `Nestorius`](../../sources/04-ephesus/case.json#L25-L35)
+grants `christotokos(mary)` and denies that Mary bore the Word in his
+divinity. Neither settles whether she bore him in his humanity. On the
+[local reading of the reply](../../sources/04-ephesus/README.md), the
+preference for *Christotokos* leaves *Theotokos* OPEN in this fragment.
+When A adopts `431` and B adopts `Nestorius`, Cyril’s argument supplies
+the affirmation and the pool answers SUPPORTED. Reading the preference
+as an explicit rejection would give B an additional commitment,
+`B - theotokos(mary)`.
+B would then be OPPOSED and the pool would answer BOTH. Only the local
+notes and mappings were consulted, including “Reply on impassibility
+and the Marian title”. The [letters](https://www.papalencyclicals.net/councils/ecum03.htm)
+were not consulted directly.
+
+Could the two letters together yield that denial even if neither voice
+could defend it alone? [DenialObservation.titleDenial](../../agda/Pooling.agda)
+answers for **any two voices with certified private verdicts on the title**.
+The pool derives the denial exactly when at least one verdict is OPPOSED
+or BOTH. In [Δ₃ below](#two-routes-to-the-title), B alone supplies
+the denial while also affirming the title. Requiring agreement would
+miss B’s objection. Conversely, two OPEN answers exclude a pooled
+denial even though they leave the pooled affirmation undecided.
+
+The [join of the verdicts](KnowledgeOrder.md) records each sign that
+either speaker can prove. Every such proof carries into the pool.
+For the converse, the decisive question is how a proof of
+`!theotokos(mary)` could end. In the [generated calculus](../../agda/Councils.agda)
+no book clause or rule concludes that sign. The only possible last step
+is a local grant, and the pooled grant names its supplier. This argument
+allows arbitrary books and commitments, even conflicting ones. The
+[whole-document theorem](../research/theory.md) covers both signs for
+selections of documents, but its hypothesis on the inputs would exclude
+the very objection at issue here.
+
+For the affirmation,
+[DenialObservation.noPositivePredictor](../../agda/Pooling.agda) uses
+Γ₃ and the empty world to rule out even a yes-or-no test on the two
+private verdicts. What matters is whether an inference can bring
+together premises that the speakers hold separately. A denial can
+depend on just such an inference.
+
+In [Letter 101](https://www.newadvent.org/fathers/3103a.htm), Gregory
+argues that what Christ has not assumed he has not healed. The
+[local mapping under `Gregory101`](../../sources/12-gregory/case.json#L4-L11)
+records both the maxim and Gregory’s affirmation that Christ assumed
+a human mind. In this hypothetical exchange A takes only the maxim
+as applied to the intellect. B voices the reader’s objection that
+Christ did not assume a human mind. This distinction follows the
+[source notes](../../sources/12-gregory/README.md) on Ep. CI, against
+a Christ without a human mind. The external edition was not consulted.
+
+```text
+use none
+A + requires(intellect)
+B - mind(word)
+A ? healed(intellect)
+B ? healed(intellect)
+A&B ? healed(intellect)
+```
+
+In a fresh session with no initial grants or readings, both speakers
+answer OPEN. Together they derive a denial by the rule `healing`.
+Since nothing in the trial supplies an affirmation of healing, the
+pool answers OPPOSED. Deleting either commitment leaves the private
+answers intact and the pool OPEN.
+[DenialObservation.noHealingPredictor](../../agda/Pooling.agda) uses
+the same comparison with the empty world as for Γ₃. In each case a
+rule can draw its premises from different speakers. The
+[Python check](../../tests/test_theorem_denial_observation.py) tests
+these deletions, the two readings of the reply and all sixteen pairs
+of private title verdicts.
 
 ## Which questions recover the pooled proof?
 
-Both speakers leave the title open. Can a reader still tell whether
-the argument from Cyril’s letter goes through? In Γ₃, asking B who the
-child is makes the difference. Without that identification, the pool
-has evidence of a human birth and of the Word’s divinity, but nothing
-connects the child to the Word.
+Returning to Γ₃, the reader can already exclude a pooled denial from
+the two OPEN answers. What further questions would establish whether
+Cyril’s argument goes through? Asking B who the child is makes the
+difference. Without that identification, the pool has evidence of a
+human birth and of the Word’s divinity, but nothing connects the child
+to the Word.
 
 Suppose the **only** grants at either voice are local affirmations
 drawn from these three rows. Each may occur at neither voice, at one
@@ -457,10 +531,9 @@ to A’s anathemas (`from-325-5`). Before commitment A has neither a local
 affirmation nor access to B’s letter in a private proof. These exhaust
 the ways to derive the affirmation in this fragment.
 
-Why does `RepeatedGrant` fail to apply? The pool
-initially contains two book grants. `Documentary.noLocal` excludes a
-local grant of the affirmation at either voice. Consequently no inclusion
-can take every grant back after A commits (`Documentary.noReverseInclusion`).
+The difficulty for `RepeatedGrant` is that both initial grants are books.
+Neither reader has made a local commitment to prior absence. Yet the
+letter already gives the pool a proof of precisely what A now affirms.
 
 ### When can every pooled proof go back?
 
@@ -471,18 +544,40 @@ already derives p.** For necessity, the later pool has a one-step proof of
 p from the new grant. Any backward map must take that proof to an earlier
 proof of p.
 
-For sufficiency, a proof tree can use the new grant many times. At each
-such leaf, `substitute` inserts the earlier proof of p. Each old local
-grant keeps its voice, each documentary clause keeps its book, and each
-inference is rebuilt from its premises. An earlier local grant as in
-`RepeatedGrant` is one way to supply the required proof.
+An earlier proof of p suffices even when p serves as a premise in an
+argument for another claim. The function `substitute` inserts that proof
+at every local leaf that uses the new grant. Each old local grant keeps
+its voice and each documentary clause keeps its book. Since the premises
+still establish the same claims, the function can rebuild each inference
+with the same rule. An earlier local grant as in `RepeatedGrant` is one
+way to supply the required proof.
 
-What happens to A’s one-step proof under [Documentary.backward](../../agda/Attribution.agda)?
-[Documentary.replaceCommitment](../../agda/Attribution.agda) shows that
-its image is exactly B’s letter proof lifted into the pool. The signed
-conclusion survives the change of supplier. Grant inclusion would have
-to find the very same kind of premise, a local affirmation, in a pool
-that contains only books.
+In the letter trial [Documentary.backward](../../agda/Attribution.agda)
+takes A’s one-step proof to B’s letter proof lifted into the pool.
+[Documentary.replaceCommitment](../../agda/Attribution.agda) checks that
+the result reduces to that very proof. Two other ways of undoing the
+commitment would require different evidence.
+
+* For **pooled grants**, [ReturnConditions.grantEquivalence](../../agda/Attribution.agda)
+  shows that reverse inclusion holds exactly when some voice already
+  has a local grant of p. Applying the inclusion to the new grant
+  finds the supplier. Conversely, that supplier lets `RepeatedGrant.forget`
+  replace the new grant. Here [Documentary.noReverseInclusion](../../agda/Attribution.agda)
+  rules this out because neither book is a local affirmation.
+* For **A’s private proofs**, [ReturnConditions.privateEquivalence](../../agda/Attribution.agda)
+  requires exactly an earlier proof of p available to A. The same leaf
+  substitution works within one voice, where B’s letter is unavailable.
+  [Documentary.noPrivateBackward](../../agda/Attribution.agda) follows
+  because A previously lacked a proof of the affirmation.
+
+The two requirements can come apart in either direction. With
+`B + priorabsence(word)` in place of `B uses Arius`, B supplies the
+local grant while A still lacks a private proof. If instead the readers
+exchange books, beginning with `B uses 325` and `A uses Arius`, A can
+already prove the affirmation from the letter although neither reader
+has granted it locally. A now answers SUPPORTED after either move.
+The pool answers BOTH throughout these variations. Its verdict alone
+cannot tell us whether A took the quoted words as a personal commitment.
 
 [PriorDerivation.forwardStatus](../../agda/Attribution.agda) and
 [PriorDerivation.backwardStatus](../../agda/Attribution.agda) carry a
@@ -553,13 +648,18 @@ A ? theotokos(mary)
 ```
 
 [Distributed.titleVerdict](../../agda/Attribution.agda) uses the earlier
-joint argument to fix the pooled answer at SUPPORTED. B still lacks the child’s birth.
-Both pools contain exactly the three starting signs, the Word’s human
-birth and the title. Removing the identity on line three breaks the
-inference. The two pooled answers then diverge, OPEN and SUPPORTED.
+joint argument to fix the pooled answer at SUPPORTED. Both pools contain
+exactly the three starting signs, the Word’s human birth and the title.
+Since A alone supplies the child’s birth, B still lacks a proof of the
+title. Neither reader initially granted the title, which rules out
+reverse inclusion ([Distributed.noReverseInclusion](../../agda/Attribution.agda)).
+A’s own lack of a prior proof rules out backward private transport
+([Distributed.noPrivateBackward](../../agda/Attribution.agda)).
 
-Which proof survives? In the extended pool the direct commitment and
-the older argument by `rule-title` have distinct last steps.
+In the extended pool the direct commitment and the older argument by
+`rule-title` have distinct last steps. Under substitution the commitment
+expands to the original joint argument
+([Distributed.replaceCommitment](../../agda/Attribution.agda)).
 [Distributed.collapse](../../agda/Attribution.agda) shows that substitution
 takes both to the same earlier proof. The backward map can erase provenance.
 
@@ -571,6 +671,18 @@ verdict theorem to the title using the earlier proof of the Word’s birth.
 [Distributed.nested](../../agda/Attribution.agda) checks the change
 inside the proof. Under `rule-title`, A’s new birth leaf expands to
 `rule-birth` using B’s identification and A’s account of the child’s birth.
+
+The force of the identification becomes clear if line three drops out
+of the two title trials. The [personal reading of Cyril’s argument](../../sources/10-premises/README.md)
+requires a reason to attribute this child’s birth to the Word. With
+only the child’s birth and the Word’s divinity, the report leaves the
+title OPEN in this fragment. The commitment makes it SUPPORTED without
+establishing the Word’s birth. [WithoutIdentity.noBackward](../../agda/Attribution.agda)
+applies necessity to [the missing premise](../../agda/Pooling.agda).
+Any backward map would turn A’s new assent into the very proof excluded
+by `TitleObservations.NoIdentity.lost`. Reading the title itself as a
+starting grant would bypass the disputed identification and conceal
+the difference between the two arguments.
 
 ## Can B try both sides without keeping either?
 

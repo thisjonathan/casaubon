@@ -172,7 +172,22 @@ Other studies vary what the reader can learn from a reply.
 a coarser record. With [adaptive questions](minimal-questions.md), an
 examiner can choose the next witness in light of the last answer, so a
 lower bound for fixed selections need not hold for the depth of the
-question tree. In the [attribution study](attribution.md), the unknown
+question tree. How much this saves depends on what survives of the
+question itself. [When only the family is known](minimal-questions.md#when-only-the-family-is-known),
+two consultations suffice for hypostasis or will and one for nature
+or suffering, even with a fixed list chosen for that family. Losing
+the numeral makes Tertullian indispensable for hypostasis. Losing
+the family as well gives the adaptive examiner a two-question saving
+in the worst case when the record is accurate.
+
+With [one wrong verdict](minimal-questions.md#one-wrong-verdict), even
+all 22 witnesses can leave nine pairs of hidden claims indistinguishable.
+Seven adaptive questions preserve the other 69 distinctions, where a
+fixed list needs eight. The [reading of Vincent’s *non confundendo*](minimal-questions.md#why-does-vincent-matter-to-a-question-about-wills)
+matters twice here. It helps distinguish fusion both from a count
+of one nature and from a count of two personal wills.
+
+In the [attribution study](attribution.md), the unknown
 is the identity of the speaker. Exchanging the speakers preserves their
 shared and pooled answers about prior absence, a symmetry that a named
 witness can break.
@@ -220,10 +235,12 @@ remains with the historian.
 | [Which witnesses distinguish the readings?](witnesses.md) | Two minimal pairs, but eighteen minimal selections that survive one loss. | [Exhaustive check](../../tests/test_research_witnesses.py) |
 | [Can an adaptive examiner distinguish readings with fewer witnesses?](minimal-questions.md) | One question for a known phrase. For a hidden claim, three adaptive questions or five fixed. | [Exhaustive check](../../tests/test_inquiry_minimal_questions.py) |
 | [How many wrong verdicts can obscure the identity of a reading?](error-correction.md) | Only the two will phrases can be confused by one wrong verdict. All seven survive one known erasure. | [Exhaustive check](../../tests/test_inquiry_error_correction.py) |
+| [Does the Latin Nicaea give us a second witness?](edition-independence.md) | Counting the translation separately keeps two more grants visible after one passage loss. Only after two losses does it help distinguish pairs, adding 26. | [Deletion test](../../tests/test_inquiry_edition_independence.py) |
 | [Can one bit preserve a disagreement?](translation-loss.md) | Asking whether exactly one sign follows preserves fixed-question distinctions under a common denial or assertion. [Asserting two personal wills](translation-loss.md#what-changes-when-a-asserts-two-personal-wills) changes two answers. When the target varies, [one objection per document](translation-loss.md#does-one-objection-per-document-suffice) can yield all four verdicts on human suffering. [Withholding Gregory’s event grant](translation-loss.md#does-capacity-alone-give-the-fourth-verdict) leaves three. No bit preserves all differences between readings. | [Exhaustive check](../../tests/test_research_translation_loss.py) |
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 | [Can three documents establish what every pair misses?](hidden-bridges.md) | All 177 minimal signed supports are singletons. | [Exhaustive check](../../tests/test_research_hidden_bridges.py) |
 | [When does agreement survive intersecting grants first?](common-ground.md) | 18 of 231 pairs lose agreement on at least one sign. Four losses share a final rule. | [Exhaustive check](../../tests/test_inquiry_common_ground.py) |
+| [Do the dialogues reveal every rule?](minimal-rule-set.md) | 18 of 61 rules suffice and are necessary. Four pairs emerge on unasked questions. | [Exhaustive check](../../tests/test_inquiry_minimal_rule_set.py) |
 | [Who endorses prior absence?](attribution.md) | Shared and pooled verdicts divide nine assignments into six classes. | [Exhaustive check](../../tests/test_research_attribution.py) |
 | [How many speaker choices identify a clash?](voice-cost.md) | Three fixed pair questions suffice with exclusive grants, nine with sharing. | [Exhaustive check](../../tests/test_inquiry_voice_cost.py) |
 | [How much must each speaker report for the pooled Marian title?](minimal-pool.md) | 8 messages each, even with a direct birth of the Word. Allowing denial raises the minimum to 16. | [Exhaustive check](../../tests/test_inquiry_minimal_pool.py) |
