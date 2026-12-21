@@ -445,16 +445,16 @@ def search_apparatus(key, term, *, limit=20, width=80):
     return {"hits": hits, "truncated": False}
 
 
-def _matching_notes(body, needle, reference):
-    for ref, ordinal, note in _notes(body):
+def _matching_notes(body, needle, reference, *, group_nested=False):
+    for ref, ordinal, note in _notes(body, group_nested=group_nested):
         if reference is not None and ref != reference:
             continue
-        text = _section_text([note])
+        text = _section_text([note], include_notes=group_nested)
         if needle in fold(text):
             yield ref, ordinal, note, text
 
 
-def lookup_notes(key, term, *, reference=None, limit=20):
+def lookup_notes(key, term, *, reference=None, limit=20, group_nested=False):
     """Return each matching TEI note once, in the pinned edition's XML order.
 
     >>> from casaubon.patristics import lookup_notes
@@ -467,9 +467,14 @@ def lookup_notes(key, term, *, reference=None, limit=20):
     ValueError. Each hit gives the edition key, urn, structural reference,
     one-based note ordinal within that division and full normalized text.
     As in search_notes, all TEI note types count, including notes outside
-    paragraphs. Nested notes have their own text. Whitespace collapses and
-    marked deletions are omitted. Position implies no quotation, speaker,
-    endorsement or grant.
+    paragraphs. By default nested notes count separately. With group_nested=True
+    only outer notes receive numbers and each includes its nested text in place.
+    Whitespace collapses and marked deletions are omitted. Position implies
+    no quotation, speaker, endorsement or grant.
+
+    >>> result = lookup_notes("oration-30", "Jer, xlvii", reference="2", group_nested=True)
+    >>> [(h["reference"], h["note"]) for h in result["hits"]]
+    [('2', 11)]
 
     The trimmed substring must have 1–240 code points after accent and
     case folding. Limit is 1–1000 notes (default 20). The first additional
@@ -481,7 +486,8 @@ def lookup_notes(key, term, *, reference=None, limit=20):
     if reference is not None and not any(ref == reference for ref, _ in _divisions(body)):
         raise ValueError(f"No section {reference} in {key}.")
     hits = []
-    for ref, ordinal, _, text in _matching_notes(body, needle, reference):
+    for ref, ordinal, _, text in _matching_notes(body, needle, reference,
+                                                group_nested=group_nested):
         if len(hits) == limit:
             return {"hits": hits, "truncated": True}
         hits.append(dict(edition=key, urn=body.attrib["n"], reference=ref,
@@ -515,9 +521,9 @@ def search_notes(key, term, *, limit=20, width=80, group_nested=False,
     but form and context retain the original spelling.
 
     With include_offsets=True, start and end are zero-based, half-open
-    Unicode indices in the full normalized note. By default they slice
-    the text returned by lookup_notes. With group_nested=True they index
-    the combined outer note. Even identical windows can then be distinguished.
+    Unicode indices in the full normalized note. They slice the text returned
+    by lookup_notes for the same reference, note number and group_nested setting.
+    Even identical windows can then be distinguished.
 
     >>> result = search_notes("decrees-grc", "θεου", width=4, include_offsets=True)
     >>> [(h["reference"], h["note"], h["start"], h["end"]) for h in result["hits"]]
