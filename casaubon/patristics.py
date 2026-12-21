@@ -71,15 +71,22 @@ def read_edition(key):
     return title, body.attrib["n"], sections
 
 
-def quotation_spans(key, reference):
+def quotation_spans(key, reference, *, include_rend=False):
     """Return ordered (start, end) pairs for TEI quote elements in one section.
 
     >>> quotation_spans("marcellus", "2.2.41")
     [(36, 489)]
+    >>> quotation_spans("marcellus", "2.2.41", include_rend=True)
+    [(36, 489, 'blockquote')]
+
+    With include_rend=True each tuple ends with the XML rend value or
+    None if absent. Values containing "merge" are returned verbatim.
+    Each visible quote keeps its own span.
 
     Half-open Unicode indices slice read_edition(key)[2][reference]. Labels
-    inside quotes count, surrounding whitespace does not. The pinned texts
-    have no nested quotes. Markup alone identifies neither speakers nor
+    inside quotes and paragraph newlines count. Surrounding whitespace
+    is excluded. The pinned texts have no nested quotes.
+    Markup alone identifies neither speakers nor
     unmarked quotations. A missing section raises ValueError.
     """
     _, body = _load_edition(key)
@@ -108,6 +115,8 @@ def quotation_spans(key, reference):
                     spans.setdefault(quote, [offset, offset])[1] = offset + 1
                 offset += 1
         offset += 1  # paragraph newline
+    if include_rend:
+        return [(start, end, quote.get("rend")) for quote, (start, end) in spans.items()]
     return [(start, end) for start, end in spans.values()]
 
 
