@@ -57,6 +57,39 @@ def audit(documents, passages, *, include_empty_grants=False):
     return report
 
 
+def compare_closures(documents, passages):
+    """Compare each document with the union of its explicitly linked grants.
+
+    >>> from casaubon import catalog, registry
+    >>> rows = compare_closures(registry.DOCS, catalog.load())
+    >>> rows["Arius"]["lost"]
+    ['begotten(word,father)']
+
+    As in audit, passages are validated catalog entries. Each document stands
+    alone under the registered rules. An uncovered direct grant may still
+    follow from linked grants. Only signs missing from the linked closure
+    count as lost. An open verdict concerns only the selected fragment.
+    """
+    from . import dialogue
+
+    result = {}
+    for doc in audit(documents, passages)["documents"]:
+        grants = doc["grants"]
+        full = dialogue.close(local={r["grant"]: r["locator"] for r in grants})
+        linked = dialogue.close(local={r["grant"]: r["locator"] for r in grants if r["count"]})
+        lost = full.keys() - linked.keys()
+        # Linked grants are a subset, so only a lost sign or its opposite
+        # can change verdict. A clash can lose both signs at once.
+        questions = lost | {dialogue.flip(p) for p in lost}
+        result[doc["key"]] = dict(
+            uncovered=sorted(r["grant"] for r in grants if not r["count"]),
+            full=sorted(full), linked=sorted(linked), lost=sorted(lost),
+            changed={p: dict(full=dialogue.status(full, p), linked=dialogue.status(linked, p))
+                     for p in sorted(questions)},
+        )
+    return result
+
+
 def intersections(documents, passages, *, include_empty_grants=False):
     """Extend the audit with language and exact bibliography citation overlaps."""
     report = audit(documents, passages, include_empty_grants=include_empty_grants)
