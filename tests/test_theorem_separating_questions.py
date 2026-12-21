@@ -233,3 +233,55 @@ class SeparatingQuestionsTests(unittest.TestCase):
                 self.assertEqual(verdict, "supported" if survives else "open")
                 extended.add((record, verdict))
             self.assertEqual(len(extended), 18 if withdrawal in "IGB" else 12)
+
+    def test_withdrawal_criterion(self):
+        root = Path(__file__).resolve().parents[1]
+        proof = root / "agda/Recovery.agda"
+        guide = root / "docs/laws/Patterns.md"
+        for path in (proof, guide):
+            self.assertTrue(path.is_file())
+        _, marker, body = proof.read_text(encoding="utf-8").partition("module BudgetWithdrawal ")
+        self.assertTrue(marker, "missing bounded withdrawal criterion")
+        for name in ("separate", "distinguish", "withdrawalCriterion"):
+            self.assertRegex(body, rf"(?m)^ +{name} : ")
+        self.assertIn("`withdrawalCriterion`", guide.read_text(encoding="utf-8"))
+
+    def test_competing_birth_routes(self):
+        from casaubon import certify, dialogue
+        from casaubon.corpus import DOCS
+
+        grants = dict(zip("IGBH", ("sameperson(child,word)", "god(word)",
+                                   "born(child,mary,human)", "born(word,mary,human)"),
+                          strict=True))
+        title = "theotokos(mary)"
+        registered = DOCS["431"].claims.keys()
+        self.assertEqual(set(grants.values()) & registered, {grants[k] for k in "IGB"})
+        self.assertNotIn(title, registered)
+
+        def observe(withdrawn, direct):
+            seeds = [g for k, g in grants.items() if k not in withdrawn]
+            if direct:
+                seeds.append(title)
+            known = dialogue.close(local=dict.fromkeys(seeds, "C"))
+            scope = certify._Scope("Trial", (), seeds)
+            for sign in (title, "!" + title):
+                self.assertEqual(sign in known, scope.proof(sign)[0])
+            self.assertNotIn("!" + title, known)
+            return dialogue.status(known, title)
+
+        for eligible, expected, count in (("IGBH", {"G"}, 11),
+                                          ("IBH", {"IH", "BH"}, 3),
+                                          ("IB", set(), 0)):
+            outcomes = {}
+            for size in range(len(eligible) + 1):
+                for lost in combinations(eligible, size):
+                    pair = observe(lost, False), observe(lost, True)
+                    outcomes["".join(lost)] = pair
+                    survives = "G" not in lost and ("H" not in lost or not set(lost) & {"I", "B"})
+                    self.assertEqual(pair, ("supported" if survives else "open", "supported"))
+            self.assertEqual(len(outcomes), 2 ** len(eligible))
+            self.assertEqual(outcomes[""], ("supported", "supported"))
+            wins = [w for w, (a, b) in outcomes.items() if a != b]
+            self.assertEqual(len(wins), count)
+            cost = min(map(len, wins), default=None)
+            self.assertEqual({w for w in wins if len(w) == cost}, expected)

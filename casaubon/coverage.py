@@ -76,7 +76,7 @@ def _inferences(known, grants, assumptions):
 
 
 def compare_closures(documents, passages, *, include_readings=False, hypothetical=(),
-                     include_inferences=False):
+                     include_inferences=False, include_reading_gaps=False):
     """Compare each document with the union of its explicitly linked grants.
 
     >>> from casaubon import catalog, registry
@@ -114,6 +114,24 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     A supplied sign has no entry even if a rule could also derive it.
     This trace does not enumerate alternative proofs or certify necessity.
 
+    Which losses can a reader see by asking about "one hypostasis" or
+    "three hypostases"? No excerpt links to the Alexandrian agreement.
+    The two phrases expose the rival counts, but neither asks whether
+    the Word and Father share an essence.
+
+    >>> gaps = compare_closures({"362": registry.DOCS["362"]}, catalog.load(),
+    ...                         include_reading_gaps=True)["362"]
+    >>> len(gaps["changed_readings"])
+    8
+    >>> gaps["unphrased_lost"]
+    ['!count(essences,two)', '!count(hypostases,two)', 'sameessence(word,father)']
+
+    changed_readings keeps each signed phrase and sense whose verdict
+    differs. unphrased_lost lists lost signs for which no registered
+    reading asks the question directly in either orientation. Such a
+    sign could still be a premise of a rule affecting another question.
+    Both lists are available independently of the full readings list.
+
     As in audit, passages are validated catalog entries. Each document stands
     alone under the registered rules. linked_grants and uncovered partition
     its direct grants. linked and full include consequences of the linked
@@ -130,7 +148,10 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     from . import dialogue
 
     assumptions = dict.fromkeys(hypothetical, "hypothetical")
-    readings = tuple(_signed_readings()) if include_readings else ()
+    readings = tuple(_signed_readings()) if include_readings or include_reading_gaps else ()
+    if include_reading_gaps:
+        # _signed_readings includes both orientations of every reading.
+        phrased = {claim for _, _, claim in readings}
     result = {}
     for doc in audit(documents, passages)["documents"]:
         grants = doc["grants"]
@@ -160,6 +181,12 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
                      full=dialogue.status(full, claim), linked=dialogue.status(linked, claim))
                 for text, sense, claim in readings
             ]
+        if include_reading_gaps:
+            row["changed_readings"] = [
+                dict(phrase=text, sense=sense, claim=claim, **row["changed"][claim])
+                for text, sense, claim in readings if claim in row["changed"]
+            ]
+            row["unphrased_lost"] = sorted(lost - phrased)
         result[doc["key"]] = row
     return result
 

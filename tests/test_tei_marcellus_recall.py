@@ -1,13 +1,14 @@
 """Eusebius, Against Marcellus, Klostermann (1906), 2.2.11.
 
 Short form from Open Greek and Latin, First1KGreek, CC BY-SA 4.0.
-The reduced query omits accents and the comma. The reading slice is unchanged.
+The reduced query omits accents and the comma. The reading slice and label are unchanged.
 https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2018/tlg007/tlg2018.tlg007.1st1K-grc1.xml
 """
 
 import inspect
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree as ET
 
 from casaubon import library, patristics
 
@@ -60,6 +61,44 @@ class MarcellusRecallTests(unittest.TestCase):
                               ("a", "1", 4, "a a")])
             self.assertEqual(patristics.concordance("a,a", whole_words=True, limit=2),
                              {"hits": result["hits"][:2], "truncated": True})
+
+    def test_enclosing_quote_keeps_label_beyond_window(self):
+        self.assertIn("include_quote", inspect.signature(patristics.concordance).parameters)
+        text = patristics.read_edition("marcellus")[2]["2.2.11"]
+        expected = (149, 491, ((149, 157),))
+        self.assertEqual(patristics.quotation_spans("marcellus", "2.2.11", include_labels=True),
+                         [expected])
+        label = patristics.concordance(text[149:157], include_quote=True, include_region=True)
+        self.assertEqual([(h["start"], h["end"], h["region"], h["enclosing_quote"])
+                          for h in label["hits"]], [(149, 157, "label", expected)])
+        for term, limit, start, end in [("λογος και", 2, 373, 383),
+                                        (library.read_book("wh")["1:1"], 1, 360, 429)]:
+            with self.subTest(term=term):
+                options = dict(whole_words=True, limit=limit, width=end - start)
+                result = patristics.concordance(term, include_quote=True, **options)
+                self.assertTrue(result["truncated"])
+                hit = result["hits"][-1]
+                self.assertEqual((hit["edition"], hit["reference"], hit["start"], hit["end"]),
+                                 ("marcellus", "2.2.11", start, end))
+                self.assertEqual(hit["context"], text[start:end])
+                self.assertEqual(hit["enclosing_quote"], expected)
+                self.assertEqual([text[a:b] for a, b in hit["enclosing_quote"][2]], ["(Nr. 46)"])
+                for row in result["hits"]:
+                    row.pop("enclosing_quote")
+                self.assertEqual(result, patristics.concordance(term, **options))
+
+    def test_quote_requires_one_enclosing_element(self):
+        self.assertIn("include_quote", inspect.signature(patristics.concordance).parameters)
+        body = ET.fromstring(
+            '<div xmlns="http://www.tei-c.org/ns/1.0" n="urn:test"><div n="1">'
+            '<p>x <quote><label>a</label>, b</quote> <q>c</q></p></div></div>')
+        with patch.object(patristics, "editions", return_value={"test": {}}), \
+             patch.object(patristics, "_load_edition", return_value=("Test", body)):
+            for term, expected in [("x a", None), ("a b", (2, 6, ((2, 3),))),
+                                   ("b c", None), ("c", (7, 8, ()))]:
+                with self.subTest(term=term):
+                    result = patristics.concordance(term, whole_words=True, include_quote=True)
+                    self.assertEqual([h["enclosing_quote"] for h in result["hits"]], [expected])
 
     def test_width_counts_marks_and_punctuation(self):
         text = "x a\u0301, b\u0301"

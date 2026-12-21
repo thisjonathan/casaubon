@@ -1,0 +1,141 @@
+"""Rebuild the two-skeleton from common grants, without the atlas support index."""
+from collections import defaultdict
+from functools import cache
+from itertools import combinations
+import unittest
+
+from casaubon import agreement, dialogue, visualize
+from casaubon.corpus import DOCS
+
+GRANTS = {k: frozenset(d.claims) for k, d in DOCS.items()}
+P, T, M = "suffered(word,human)", "theotokos(mary)", "mind(word)"
+CYCLE = set(combinations(sorted(("Gregory101", "Cyril12", "553")), 2))
+
+
+@cache
+def close(grants):
+    return frozenset(dialogue.close([], dict.fromkeys(grants, "topology check")))
+
+
+def skeleton(grants, verdicts=False):
+    result = defaultdict(set)
+    for size in (1, 2, 3):
+        for face in combinations(sorted(grants), size):
+            raw = [grants[k] for k in face]
+            shared = (frozenset.intersection(*map(close, raw)) if verdicts
+                      else close(frozenset.intersection(*raw)))
+            for q in shared:
+                result[q].add(face)
+    return {q: frozenset(faces) for q, faces in result.items()}
+
+
+def dimension(columns):
+    """Reduce binary vectors stored as integers, starting at the low bit."""
+    basis = {}
+    for x in columns:
+        while x:
+            i = x & -x
+            if i not in basis:
+                basis[i] = x
+                break
+            x ^= basis[i]
+    return len(basis)
+
+
+@cache
+def measure(faces):
+    vertices, edges, triangles = [[f for f in faces if len(f) == n] for n in (1, 2, 3)]
+    def vector(row, indices):
+        return sum(1 << indices.index(i) for i in row)
+
+    d1 = [vector(combinations(e, 1), vertices) for e in edges]
+    d2 = [vector(combinations(t, 2), edges) for t in triangles]
+    rank = dimension(d2)
+    cycle = "absent"
+    if CYCLE <= faces:
+        cycle = ("boundary" if dimension([*d2, vector(CYCLE, edges)]) == rank else "nonzero")
+    return len(edges) - dimension(d1) - rank, cycle
+
+
+class SimultaneousAgreement(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.model = visualize.build_data("topology")["topology"]
+
+    def check_layer(self, layer, faces):
+        self.assertEqual(len(faces), 65)
+        self.assertFalse(any(measure(xs)[0] for xs in faces.values()))
+        census = []
+        for p, q in combinations(sorted(faces), 2):
+            n, _ = measure(faces[p] | faces[q])
+            if n:
+                census.append(dict(claims=[p, q], betti1=n))
+        self.assertEqual(layer["nonzero"], census)
+        for ex, diagram in zip(self.model["examples"], layer["diagrams"], strict=True):
+            p, q = ex["claims"]
+            union = faces[p] | faces[q]
+            n, cycle = measure(union)
+            self.assertEqual(n, diagram["betti1"])
+            self.assertEqual(n, diagram["kernel"])
+            if "triangle" in diagram:
+                self.assertEqual(cycle, diagram["triangle"])
+            local = frozenset(f for f in union if set(f) <= set(ex["witnesses"]))
+            self.assertEqual(measure(local)[0], diagram["local"])
+        n, cycle = measure(faces[P] | faces[T] | faces[M])
+        self.assertEqual(layer["triple"], dict(betti1=n, triangle=cycle))
+
+    def test_full_census_under_all_edits(self):
+        self.assertEqual(self.model["pairs"], 2080)
+        self.assertEqual(len(self.model["trials"]), 32)
+        edits = [("553", T), ("Cyril12", P), ("1994", T), ("Gregory101", P)]
+        self.assertEqual(list(self.model["withdrawals"]), edits)
+        self.assertEqual(self.model["addition"], ("Cyril12", T))
+        checked = set()
+        for mask, trial in enumerate(self.model["trials"]):
+            with self.subTest(mask=mask):
+                grants = GRANTS.copy()
+                for i, (key, sign) in enumerate(edits):
+                    if mask & (1 << i):
+                        grants[key] -= {sign}
+                if mask & 16:
+                    grants["Cyril12"] |= {T}
+                changes = {k: sorted(close(xs) ^ close(GRANTS[k])) for k, xs in grants.items()
+                           if close(xs) != close(GRANTS[k])}
+                expected = {}
+                if mask & 8:
+                    expected["Gregory101"] = [P]
+                if mask & 16:
+                    expected["Cyril12"] = [T]
+                self.assertEqual(changes, expected)
+                self.assertEqual(trial["changes"], changes)
+                self.check_layer(trial["proofs"], skeleton(grants))
+                layer = self.model["verdicts"][trial["verdicts"]]
+                self.assertFalse(layer["nonzero"])
+                if mask & 24 not in checked:
+                    self.check_layer(layer, skeleton(grants, True))
+                    checked.add(mask & 24)
+                self.assertEqual(trial["verdicts"], self.model["trials"][mask & 24]["verdicts"])
+
+    def test_cyril_and_gregory(self):
+        layers = [t["proofs"] for t in self.model["trials"]]
+        self.assertEqual([len(x["nonzero"]) for x in layers[:8]], [2, 6, 0, 4, 2, 1, 0, 0])
+        self.assertEqual(layers[0]["nonzero"], [dict(claims=[M, P], betti1=1),
+                                                dict(claims=[P, T], betti1=1)])
+        self.assertEqual(layers[0]["triple"], dict(betti1=1, triangle="nonzero"))
+        self.assertEqual([r["triangle"] for r in layers[0]["diagrams"][:2]], ["nonzero"] * 2)
+        self.assertEqual(layers[1]["diagrams"][0]["triangle"], "absent")
+        self.assertEqual(layers[1]["diagrams"][0]["local"], 1)
+        self.assertFalse(layers[8]["nonzero"])
+        self.assertEqual(layers[16]["nonzero"], [dict(claims=[M, P], betti1=1)])
+        self.assertEqual(layers[16]["triple"], dict(betti1=0, triangle="boundary"))
+
+    def test_fill_through_another_vertex(self):
+        rim = (("a", "b"), ("b", "c"), ("a", "c"))
+        cone = tuple((*e, "d") for e in rim)
+        self.assertEqual(agreement.triangle_class(rim, "abc"), "nonzero")
+        self.assertEqual(agreement.triangle_class(cone, "abc"), "boundary")
+        with self.assertRaises(ValueError):
+            agreement.census({"p": rim, "q": cone})
+        # Four intersection components with no parallel columns still give a cycle.
+        self.assertEqual(agreement.incidence((("a", "b"), ("c", "d")),
+                                             (("b", "c"), ("a", "d")))["kernel"], 1)

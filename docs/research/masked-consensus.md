@@ -77,8 +77,8 @@ If a document is the only supplier of some sign in the collection, its
 presence is visible in the pool. It must occur in both records or
 neither, so it cannot supply **any** common sign under complete
 replacement. Among the remaining keys each common sign needs at least
-two suppliers, one per record. If the speakers cannot share documents
-within a record, it needs four.
+two suppliers, one per record. Each record in which the speakers’
+selections are disjoint raises that minimum by one.
 
 There is a further constraint. If both speakers establish *p* but
 *q* is outside their agreement, one speaker lacks *q*. That speaker
@@ -126,6 +126,180 @@ with four eligible suppliers, and it forces the Son’s participation.
 The pool matters here. Comparing `431` with `Cyril12`, then `Gregory101`
 with `Leo28`, preserves just human suffering with four different keys.
 There are 15 signs in the first pool and 6 in the second.
+
+## Must the readers share a source in both records?
+
+The exclusive case rules out keeping the readers’ selections disjoint
+in **both** records. For the Passion, however, they can begin with
+different grounds and end by reading Leo together.
+
+| Record | A selects | B selects |
+| --- | --- | --- |
+| First | `362 451 553` | `Cyril12` |
+| Second | `362 451 Leo28` | `Leo28` |
+
+In the first record A infers suffering from the crucifixion attributed
+to the Word in [Constantinople II, anathema 10](../../sources/06-one-nature/case.json).
+B finds both claims explicit in Cyril. A can relinquish `553` without
+losing the council’s count of two natures because Chalcedon already
+supplies it. Indeed, the readings of [Alexandria, *Tomus* §§5–6](../../sources/02-hypostasis/case.json)
+and the [Chalcedonian Definition](../../sources/05-chalcedon/case.json)
+yield 27 signs between them. All that `553` adds for A is crucifixion
+and suffering in the human respect.
+
+On the reading of *dicitur* adopted above, Leo supplies exactly those
+two signs. A therefore keeps the same 29 signs and B the same two.
+By the union theorem, the pool keeps A’s 29 because A already
+establishes everything B does.
+For each Passion sign the first pool has two minimal supports, `553`
+alone and `Cyril12` alone. In the second, both readers depend on
+`Leo28` alone. Even a complete record of their answers would conceal
+the loss of a second witness.
+
+Crucifixion has just the three suppliers in the table. Once the
+readers use two different witnesses in the first record, complete
+replacement leaves only one for them to share in the second. Keeping
+their selections disjoint throughout would require a fourth.
+
+**Joint origin requires sharing in both records.** Only `Augustine5`
+and `1439` supply it. If the readers divided those witnesses between
+them in either record, neither could recur in the other. So both
+readers must rely on Augustine in one record and Florence in the other.
+
+## What do the phrase answers conceal?
+
+In [Cyril’s second letter, §2](../../sources/04-ephesus/README.md),
+the identity of Mary’s child matters to the attribution of suffering.
+Yet both readings of “God suffered” already name the Word. Changing
+the respect from human to divine never asks whether the argument began
+with the child. How much of the evidence for agreement would we recover
+if we had only the answers to such phrases?
+
+Suppose again that A and B select disjoint sets of whole documents in
+each record. We still require the **entire nonempty intersection** of
+their signed conclusions to stay the same and every minimal supplier
+of each common sign to change. What varies is the disclosure. For each
+question we see the verdicts of A, B and the pool, in that order.
+Asking about one unsigned claim costs one question and reveals both
+signs in all three contexts.
+The seven [dialogue phrases](../../casaubon/dialogue.py#L34-L73) admit
+16 readings, yielding 13 distinct questions because the two formulations
+of “one nature” repeat the same three. The other conclusions can now
+change unseen outside the intersection.
+
+| A selects | B selects | Signs for A, B, pool | Did the child suffer in his humanity? |
+| --- | --- | --- | --- |
+| `431` | `Cyril12` | 14, 2, 15 | SUPPORTED, OPEN, SUPPORTED |
+| `Gregory101` | `Leo28` | 5, 2, 6 | OPEN, OPEN, OPEN |
+
+Despite the difference in size, both rows give SUPPORTED three times
+for the Word’s human suffering, their sole common sign. For divine
+suffering both give OPPOSED, OPEN, OPPOSED. All eleven other questions
+remain OPEN throughout. Each of the four keys suffices alone for the
+human attribution. Where `431` reaches it through the identity of the
+child, [Gregory’s Letter 101](../../sources/12-gregory/case.json)
+grants it directly. The rule `passion` runs only from child to Word.
+Even A’s answer alone to `suffered(child,human)` reveals the difference.
+
+### Which questions have to be on a fixed list?
+
+The child is one of several ways to distinguish these two records.
+Adding witnesses to both sides of the comparison narrows the choice.
+In each pair below, the repeated keys contribute background evidence
+without supplying the common sign. Each of the two keys in the last
+column constitutes a separate minimal support.
+
+| Record | A selects | B selects | Sole common sign | Suppliers |
+| --- | --- | --- | --- | --- |
+| Passion I | `431 451 Nestorius` | `Cyril12` | `suffered(word,human)` | `431`, `Cyril12` |
+| Passion II | `451 Gregory101 Nestorius` | `Leo28` | `suffered(word,human)` | `Gregory101`, `Leo28` |
+| Procession I | `1439` | `325 381 Arius` | `proceeds(spirit,father)` | `1439`, `381` |
+| Procession II | `Augustine5` | `325 Arius John1526` | `proceeds(spirit,father)` | `Augustine5`, `John1526` |
+
+[Chalcedon](../../sources/05-chalcedon/case.json) already gives A the
+child’s identity and human birth in both Passion records. Nestorius
+denies the Word’s divine birth in both. Across all 436 well-typed
+unsigned questions, just three verdict triples now differ. Alongside
+the child’s suffering, the first record preserves Cyril’s denial
+`!originates(mary,divine)`. In the [closing explanation of the
+title](../../sources/catalog.json#L96-L108), he denies that divinity
+took its beginning from Mary.
+The second alone supplies `requires(intellect)`, the [reading of
+Gregory’s maxim](../../sources/12-gregory/README.md) that healing of the
+intellect presupposes its assumption. Merely asking whether the Word
+took a human mind would miss the distinction, since Chalcedon supplies
+that too.
+
+In the procession pair, B can exchange the creed for [John 15:26](../../sources/13-procession/README.md)
+without losing the Father as source. We deliberately retain both
+[Nicaea’s anathemas and the close of Arius’s letter](../../sources/01-nicaea/case.json),
+giving B and the pool BOTH on `priorabsence(word)` in each record.
+Together the fragments also cover the creed’s claims about the Son.
+Only `coworship(spirit)` distinguishes the records, giving OPEN,
+SUPPORTED, SUPPORTED in the first and three OPEN answers in the second.
+In the [381 column, Spirit clause](../../sources/catalog.json#L79-L94),
+*συμπροσκυνούμενον* supplies a separate attribution of worship with
+Father and Son. Treating the passage solely as evidence for procession
+would erase the last difference. The mention of the Son in worship
+leaves his participation in procession undecided in that clause.
+
+Both pairs preserve every phrase answer. Since their distinguishing
+questions are disjoint, any fixed list must include shared worship
+and at least one of the three Passion questions. Could a different
+agreement escape even that pair of questions?
+
+### How far can an unseen agreement extend?
+
+The union theorem lets us test any proposed disclosure by following
+individual suppliers. It makes the pooled answers predictable from the
+named answers, but does not say whether those answers can be matched
+after replacement. Suppose a set of signs still contains every possible
+common sign. For any one of them, each speaker in each record needs a
+supplier. These four keys must be distinct by exclusivity within records
+and replacement across them. Anything the two chosen keys in either
+record both prove must still be in the set.
+
+Now consider a disclosed sign that A’s chosen key supplies in the first
+record. A must match it in the second, possibly with another key.
+Neither chosen key from the first record may recur there, since both
+supply the common sign under test. Nor can A borrow B’s chosen key
+in the second. Whatever the matching key and B’s key both prove must
+again lie in the set. The same test applies to each speaker in both
+directions, including disclosed denials.
+
+Starting with all 65 reachable signs, each round drops every sign for
+which no four keys meet these conditions. Genuine agreements survive
+each round by the argument above. We stop when the set is unchanged.
+Separate matches might be incompatible, so a survivor alone gives no
+guarantee of a record.
+
+| Questions added to the phrases | Signs remaining by round |
+| --- | --- |
+| None | 65 → 12 → 11 → 7 → 6 → 4 |
+| Shared worship | 65 → 12 → 10 → 6 → 5 → 2 → 1 |
+| Child’s suffering or origin of divinity | 65 → 7 → 3 |
+| Requirement of intellect | 65 → 10 → 4 → 3 |
+| Shared worship with either child’s suffering or origin of divinity | 65 → 7 → 2 → 0 |
+| Shared worship with requirement of intellect | 65 → 10 → 2 → 0 |
+
+The four initial survivors can each occur alone. Besides the two
+agreements above, `god(word)` survives when A changes from
+`1994 Cyril12 Nestorius` to `431` and B from `325` to `381`.
+For `sameessence(word,father)`, A changes from `325` to `381`
+and B from `362` to `382`. The final two rows exclude even a single
+common sign under replacement. **Two extra questions are necessary and
+sufficient in advance**, and the three pairs shown exhaust the minimum
+lists.
+
+One question suffices if we see the named phrase answers first.
+If both affirm human suffering, the child’s suffering suffices because
+that question eliminates the common affirmation from the bound. Either
+of the other Passion questions works as well. If either speaker lacks
+the affirmation, we ask about shared worship. Its sole survivor is
+precisely the sign we already know to be absent from the intersection.
+This choice uses the affirmative evidence
+of each speaker, which a pooled SUPPORTED verdict alone cannot locate.
+The bare Passion records show why zero extra questions cannot suffice.
 
 The calculation uses the local [Greek and Latin excerpts](../../sources/catalog.json)
 and case mappings. Linked editions were unconsulted. Distinct keys

@@ -425,6 +425,15 @@ mapping. The final query `Reader&Author ? mind(word)` pools the two
 voices’ grants for one question. Author alone supplies the proof,
 which is why intersecting their separate conclusions would lose it.
 
+How much rests on reading the adjective παθητόν as evidence for
+an event? In the [triangle of agreements](../research/agreement-topology.md),
+the attribution gives Gregory a ground for confessing the Passion
+that he shares with Cyril’s Twelfth Anathema. Withholding it breaks
+both cycles involving Gregory, even though his confession of the
+Marian title and his argument for a human mind remain available.
+The wider letter must therefore bear the weight of an interpretation
+that the adjective alone cannot sustain.
+
 ### Counterfactual · a direct denial of healing
 
 ```

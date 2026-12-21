@@ -5,10 +5,11 @@ from itertools import combinations, product
 import json
 from pathlib import Path
 
-from . import catalog, certify, dialogue, theory
+from . import agreement, catalog, certify, dialogue, theory
+from .agreement import complex_data, ordered
 from .corpus import DOCS, RULES
 
-VIEWS = ("proof", "agreement", "lattice", "quotient", "obstruction", "history")
+VIEWS = ("proof", "agreement", "topology", "lattice", "quotient", "obstruction", "history")
 BIRTH = "born(word,mary,human)"
 TITLE = "theotokos(mary)"
 PASSION = "suffered(word,human)"
@@ -20,10 +21,11 @@ QUESTIONS = {
     "proceeds(spirit,word)": "The Spirit proceeds from the Son",
 }
 PROBES = (("431", "Quicumque"), ("553", "Augustine5"), ("Gregory101",))
-
-
-def ordered(sets):
-    return sorted(sets, key=lambda s: (len(s), sorted(s)))
+SCHEDULES = {
+    "original": PROBES,
+    "exchange": (("553", "Quicumque"), ("431", "Augustine5"), ("Gregory101",)),
+    "six": (("553", "Quicumque"), ("451", "Augustine5", "Gregory101"), ("431",)),
+}
 
 
 def lattice(generators):
@@ -52,29 +54,61 @@ def hasse(grants, query, requirements):
     ])
 
 
-def rank(columns):
-    """Column rank over F₂. A set records the nonzero rows of a boundary."""
-    basis = {}
-    for column in columns:
-        while column:
-            pivot = max(column)
-            if pivot not in basis:
-                basis[pivot] = column
-                break
-            column = column ^ basis[pivot]
-    return len(basis)
+MIND = "mind(word)"
+# Ordered controls for the three individually redundant grants. Gregory's
+# event grant is an independent sensitivity test, with a different closure.
+WITHDRAWALS = (("553", TITLE), ("Cyril12", PASSION), ("1994", TITLE), ("Gregory101", PASSION))
+FIRST_ANATHEMA = ("Cyril12", TITLE)
+TRIANGLE = ("Gregory101", "Cyril12", "553")
+PAIR_EXAMPLES = (
+    ((PASSION, TITLE), (*TRIANGLE, "1994")),
+    ((PASSION, MIND), (*TRIANGLE, "681")),
+    *(((q, TITLE), ("681", "451", "553", "1994")) for q in (
+        MIND, "count(natures,two)", "!count(natures,one)", "!count(natures,three)"
+    )),
+    (("crucified(word,human)", TITLE), ("Cyril12", "553", "1994", "Gregory101")),
+)
 
 
-def complex_data(grants, requirements):
-    # A simplex lies in the supplier set of some minimal proof support.
-    routes = [dict(leaves=sorted(s), witnesses=[d for d, g in grants.items() if s <= g])
-              for s in ordered(requirements)]
-    families = {frozenset(r["witnesses"]) for r in routes if r["witnesses"]}
-    facets = [sorted(f) for f in ordered(families) if not any(f < g for g in families)]
-    edges = {e for f in facets for e in combinations(f, 2)}
-    triangles = {t for f in facets for t in combinations(f, 3)}
-    b1 = len(edges) - rank(map(set, edges)) - rank(set(combinations(t, 2)) for t in triangles)
-    return dict(routes=routes, facets=facets, edges=sorted(edges), betti1=b1)
+def topology(grants, known, requirements, domain):
+    """Census over the full corpus, before restricting any picture to four vertices."""
+    def layer(families):
+        diagrams = []
+        for pair, keys in PAIR_EXAMPLES:
+            diagram = agreement.comparison(families, pair, keys)
+            if keys[:3] == TRIANGLE:
+                diagram["triangle"] = agreement.triangle_class(
+                    families[pair[0]] + families[pair[1]], TRIANGLE)
+            diagrams.append(diagram)
+        triple = families[PASSION] + families[TITLE] + families[MIND]
+        return dict(nonzero=agreement.census(families), diagrams=diagrams,
+                    triple=dict(betti1=agreement.betti1(triple),
+                                triangle=agreement.triangle_class(triple, TRIANGLE)))
+
+    trials, verdicts = [], []
+    for mask in range(1 << (len(WITHDRAWALS) + 1)):
+        current = grants.copy()
+        for i, (key, q) in enumerate(WITHDRAWALS):
+            if mask & (1 << i):
+                current[key] = current[key] - {q}
+        if mask & (1 << len(WITHDRAWALS)):
+            key, claim = FIRST_ANATHEMA
+            current[key] = current[key] | {claim}
+        revised = {k: theory.closure(g) for k, g in current.items()}
+        changes = {k: sorted(known[k] ^ revised[k]) for k in grants if known[k] != revised[k]}
+        # Consecutive configurations may agree on every verdict. Reuse a layer
+        # only when its actual suppliers agree.
+        suppliers = {q: (tuple(sorted(k for k in grants if q in revised[k])),) for q in domain}
+        if not verdicts or suppliers != verdicts[-1][0]:
+            verdicts.append((suppliers, layer(suppliers)))
+        families = {q: agreement.maximal(
+            [k for k, g in current.items() if s <= g] for s in requirements[q]
+        ) for q in domain}
+        trials.append(dict(changes=changes, proofs=layer(families), verdicts=len(verdicts)-1))
+    return dict(pairs=len(domain)*(len(domain)-1)//2, withdrawals=WITHDRAWALS,
+                addition=FIRST_ANATHEMA, triangle=TRIANGLE,
+                examples=[dict(claims=pair, witnesses=keys) for pair, keys in PAIR_EXAMPLES],
+                trials=trials, verdicts=[v for _, v in verdicts])
 
 
 def quotient(grants, requirements):
@@ -83,7 +117,9 @@ def quotient(grants, requirements):
     supports = ordered(set().union(*(requirements[q] for q in queries)))
     variables = frozenset.union(*supports)
     states = lattice(p & variables for p in grants.values())
-    masks = [variables] + [frozenset.union(*(grants[k] for k in keys)) for keys in PROBES]
+    pools = list(dict.fromkeys(keys for series in SCHEDULES.values() for keys in series))
+    masks = [variables] + [frozenset.union(*(grants[k] for k in keys)) for keys in pools]
+    schedules = {k: [0] + [pools.index(xs)+1 for xs in series] for k, series in SCHEDULES.items()}
     fibres = defaultdict(list)
     for state in states:
         fibres[tuple(i for i, s in enumerate(supports) if s <= state)].append(sorted(state))
@@ -94,9 +130,10 @@ def quotient(grants, requirements):
         # No choice of representative is needed to compute the observation.
         answers = [[q for q in queries if any(supports[i] <= mask and
                     supports[i] in requirements[q] for i in available)] for mask in masks]
-        rows.append(dict(available=available, inputs=inputs, answers=answers))
+        rows.append(dict(available=available, inputs=inputs, answers=answers[:1+len(PROBES)],
+                         additional=answers[1+len(PROBES):]))
     return dict(variables=sorted(variables), supports=list(map(sorted, supports)),
-                probes=PROBES, profiles=rows)
+                probes=PROBES, profiles=rows, pools=pools, schedules=schedules)
 
 
 def proof(grants, domain):
@@ -119,6 +156,7 @@ def proof(grants, domain):
                 row = (docs, local, q, dialogue.status(known, q), "Comparison of grants")
                 certificates[q] = certify.sessions([row], module="Inspection")
             panels[key] = dict(direct=sorted(shared), closure=sorted(known),
+                               departures=agreement.lattice_violations(grants, shared),
                                certificates=certificates)
         variants.append(dict(explicit=explicit, panels=panels))
     return dict(nodes=nodes, rules={key: asdict(RULES[key]) for key in rules},
@@ -175,6 +213,7 @@ def build_data(view="quotient"):
                 proof=proof(grants, domain), quotient=quotient(grants, requirements),
                 agreement={q: complex_data(grants, requirements[q]) for q in sorted(domain)},
                 lattice={q: hasse(grants, q, requirements[q]) for q in QUESTIONS},
+                topology=topology(grants, known, requirements, sorted(domain)),
                 obstruction=obstruction(grants))
 
 

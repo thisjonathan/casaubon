@@ -9,6 +9,11 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [The geometry of agreement](docs/research/agreement-topology.md)
+  traces two exceptional pairs of assertions to the same triangle
+  between Gregory, Cyril and Constantinople II. The [offline atlas](docs/visualize.md)
+  tests the wording and scope of Cyril’s excerpt, flags proposals outside
+  the document lattice and compares three ways to recover proof profiles.
 * [Closure and observation](docs/research/theory.md) connects the
   singleton-support and communication results. Two tests decide whether
   a sign survives every combination of pooling and taking common ground.

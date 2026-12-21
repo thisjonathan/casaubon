@@ -2,6 +2,24 @@
 
 [The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
 
+## What does agreement on a doctrine tell us about its grounds?
+
+Cyril’s Twelfth Anathema confesses both the suffering of the Word
+and his crucifixion in the flesh. Since crucifixion already entails
+suffering in our calculus, an editor might think the shorter record
+would do just as well. Every verdict on every document would indeed
+survive the abbreviation. What disappears is a link with Gregory of
+Nazianzus that helps explain how the witnesses agree.
+
+[The geometry of agreement](agreement-topology.md) follows that link
+through two questions about the Incarnation. Who was born of Mary?
+What did the Word assume? Either question completes the same triangle
+of agreements about the Passion. The [interactive experiment](../visualize.md#what-fills-the-triangle)
+shows why a change in the boundaries of Cyril’s excerpt can fill the
+triangle for one question while leaving it open for the other.
+
+## What can a reader recover from a damaged record?
+
 A scholar has recorded how 22 fragments bear on the expression “one
 nature”, but the entry for the Cairo agreement has been lost. A note
 also indicates that the editor withheld one premise from the collection.
@@ -269,6 +287,15 @@ the speakers can resolve a dispute. Each former minimum withdrawal
 survives exactly when restoring the relation to the surviving
 conclusions and closing again leaves the pool free of clashes.
 
+Even when the agreement itself survives, its sources may all change.
+If the speakers use disjoint documents, a full account of the pool
+reveals such a replacement. With only their named and pooled
+[phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal),
+detecting it takes two extra questions fixed in advance or one chosen
+after the answers are known. Agreement that the Word suffered in his
+humanity tells us when to ask about Mary’s child instead of the worship
+of the Spirit.
+
 Agda checks consequences within
 specified contexts, including the distinction between a signed denial
 and a proof that a derivation is impossible. The choice of premises
@@ -290,8 +317,9 @@ remains with the historian.
 | [Can one bit preserve a disagreement?](translation-loss.md) | Asking whether exactly one sign follows preserves fixed-question distinctions under a common denial or assertion. [Asserting two personal wills](translation-loss.md#what-changes-when-a-asserts-two-personal-wills) changes two answers. When the target varies, [one objection per document](translation-loss.md#does-one-objection-per-document-suffice) can yield all four verdicts on human suffering. [Withholding Gregory’s event grant](translation-loss.md#does-capacity-alone-give-the-fourth-verdict) leaves three. No bit preserves all differences between readings. | [Exhaustive check](../../tests/test_research_translation_loss.py) |
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 | [Can three documents establish what every pair misses?](hidden-bridges.md) | All 177 minimal signed supports are singletons. | [Exhaustive check](../../tests/test_research_hidden_bridges.py) |
+| [What can a triangle of agreements tell us?](agreement-topology.md) | Only two of 2,080 unions have nonzero first cohomology. The same cycle generates both and survives in the union of all three assertions. | [Independent calculation](../../tests/test_agreement_topology.py) |
 | [When does agreement survive intersecting grants first?](common-ground.md) | 18 of 231 pairs lose agreement on at least one sign. Four losses share a final rule. | [Exhaustive check](../../tests/test_inquiry_common_ground.py) |
-| [Can every source of agreement change?](masked-consensus.md) | Exactly 2, 7 or 9 common signs can survive complete replacement with the same pool. Exclusive voices allow none. | [Support test](../../tests/test_inquiry_masked_consensus.py) |
+| [Can every source of agreement change?](masked-consensus.md) | Exactly 2, 7 or 9 common signs can survive complete replacement with unchanged pooled answers. The Passion needs sharing in at least one record, joint origin in both. | [Support test](../../tests/test_inquiry_masked_consensus.py) |
 | [Can naming the Father carry the inference to Florence?](extra-axiom.md) | The Son’s participation takes two edits in the trial. No acyclic extension retaining the projections can make the Father premise necessary for joint origin. | [Bridge test](../../tests/test_inquiry_extra_axiom.py) |
 | [Does a smallest repair preserve agreement?](sign-repair.md) | Under an exclusive reading of John, both, one or neither of two minimum withdrawals can preserve agreement across the four clashing pairs. With a hypothetical third speaker denying procession from the Father, recording that relation separately reduces three minimum repairs to two. | [Repair test](../../tests/test_inquiry_sign_repair.py) |
 | [Do the dialogues reveal every rule?](minimal-rule-set.md) | 18 of 61 rules suffice and are necessary. Four pairs emerge on unasked questions. | [Exhaustive check](../../tests/test_inquiry_minimal_rule_set.py) |

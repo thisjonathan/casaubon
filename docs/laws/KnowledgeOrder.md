@@ -97,6 +97,68 @@ The [Exposition on natural volitions and action](https://www.papalencyclicals.ne
 The linked editions were not consulted. OPEN leaves the personal count
 undecided within the selected council fragment.
 
+### Could an objection reverse B’s answer?
+
+Suppose B accepts Cairo and then grants, for argument’s sake, that
+there are two personal wills. Would B now have to answer **OPPOSED**
+to the question about one? The council’s two natural wills gave A
+just that answer. But A had no evidence for one natural will, whereas
+B still has Cairo’s affirmation of one personal will. The difference
+is visible in this hypothetical continuation of the eight moves above.
+
+```text
+B + count(personalwills,two)
+B ? one will
+B ? !count(personalwills,one)
+B uses none
+B ? one will
+```
+
+The [exact-count rule](../../casaubon/corpus.py) excludes one on the
+same axis as two. Both questions therefore receive **BOTH** while
+B retains Cairo. Only after B withdraws that supplement does the
+answer about one become **OPPOSED**. The shared council clauses
+remain available throughout. Attributing the objection to the council
+would transfer its numeral to a different axis and close the very
+question that B found open.
+
+Varying the two premises independently settles a converse left open
+by grant monotonicity.
+**Every pair in the knowledge order occurs for this single question.**
+A change here consists of two scopes, a way of retaining each grant
+of the first in the second, and a certified verdict in each. The
+[proof in `GrantTransitions`](../../agda/SignSymmetry.agda) keeps
+`681` in both scopes. Within this family the only possible proof of
+one comes from Cairo. A proof against one must come from two or
+three, and the only available route is B’s hypothetical grant of two.
+Thus each of two independent choices of grant controls exactly one
+of the observed signs, even though Cairo adds many other consequences.
+
+For any ordered pair, `realize` selects the grants for the signs
+present at each end. Inclusion follows because each sign present at
+the start is still present at the end. This accounts for four choices
+from **OPEN**, two from each one-sided answer and only one from
+**BOTH**, including unchanged answers. Conversely, `impossible` uses
+`status-monotone-inclusion` to exclude every loss of a sign for
+*any* fixed signed question. In the [checked instance](../../agda/All.agda)
+`SignTransitions`, the special case `noReversal` rules out a move
+from **SUPPORTED** to **OPPOSED**.
+
+Asking for the denial exchanges **SUPPORTED** and **OPPOSED** at
+both ends while leaving **OPEN** and **BOTH** fixed. The proof
+`oppositeChange` keeps the very same scopes and inclusion.
+Since exchanging twice restores the original verdict, `realizeOpposite`
+also gives all nine pairs for the denial. The [finite check](../../tests/test_theorem_sign_transitions.py)
+tests all sixteen ordered pairs of scopes for inclusion and compares
+the two questions on the nine that pass. Ordered answers alone cannot
+establish that particular readers retained their grants. Nor could
+the two documents alone produce all nine pairs, since neither
+supplies the objection.
+
+The objection works because the competing counts share an axis.
+To see whether a personal count could ever disturb an answer about
+natural wills, we need to examine the rules that connect the two.
+
 ### Which rules can reach the old language?
 
 [Grant inclusion](../../agda/KnowledgeOrder.agda) gives the forward
