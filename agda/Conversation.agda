@@ -210,13 +210,16 @@ module ExtensionExchange where
     exchange (new e)       = old (new e)
 
   -- An impossibility proof consumes a derivation from the target.
+  carryProofs : ∀ {C D} → Transport C D → Transport D C →
+                (p : Signed) (v : Verdict) → Status C p v → Status D p v
+  carryProofs f b p supported (yes , no) = f yes , λ q → no (b q)
+  carryProofs f b p opposed (no , yes) = (λ q → no (b q)) , f yes
+  carryProofs f b p unsettled (no , none) = (λ q → no (b q)) , (λ q → none (b q))
+  carryProofs f b p both (yes , also) = f yes , f also
+
   carry : ∀ {C D} → Inclusion C D → Inclusion D C →
           (p : Signed) (v : Verdict) → Status C p v → Status D p v
-  carry f b p supported (yes , no) = transport f yes , λ q → no (transport b q)
-  carry f b p opposed (no , yes) = (λ q → no (transport b q)) , transport f yes
-  carry f b p unsettled (no , none) =
-    (λ q → no (transport b q)) , (λ q → none (transport b q))
-  carry f b p both (yes , also) = transport f yes , transport f also
+  carry f b = carryProofs (transport f) (transport b)
 
   module For (Γ : World) (s : Voice) (g : Grant) (t : Voice) (h : Grant) where
     first second : World
@@ -322,6 +325,86 @@ module PrivatePath where
     where
     fromA : Derive (Pool Δ₁) title
     fromA = transport (via A) (transport (privateToSpeaker (λ ())) (sharedTitle A))
+
+module PriorPath where
+  open import Base using (⊤; tt; _≢_)
+
+  -- Each commitment is tested in its own input world.
+  Ready : ∀ {Γ Δ} → Voice → Script Γ Δ → Set
+  Ready t (commit {Γ} s p) = s ≡ t → Derive (Γ t) p
+  Ready t (adopt s _) = s ≢ t
+  Ready t (x then y) = Ready t x × Ready t y
+  Ready t _ = ⊤
+
+  OtherBooks : ∀ {Γ Δ} → Voice → Script Γ Δ → Set
+  OtherBooks t (adopt s _) = s ≢ t
+  OtherBooks t (x then y) = OtherBooks t x × OtherBooks t y
+  OtherBooks t _ = ⊤
+
+  -- To reverse one part, go forward through the other part.
+  necessary : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) →
+              OtherBooks t x → Transport (Δ t) (Γ t) → Ready t x
+  necessary t (commit s p) _ b e = b (given (new e))
+  necessary t (adopt s d) diff b = diff
+  necessary t (x then y) (l , r) b =
+    necessary t x l (λ h → b (preserveSpeaker y t h)) ,
+    necessary t y r (λ h → preserveSpeaker x t (b h))
+  necessary t (report _ _) _ b = tt
+  necessary t (answer _ _ _ _) _ b = tt
+  necessary t (joint _ _) _ b = tt
+  necessary t (within _) _ b = tt
+
+  -- Attribution imports Conversation. Its substitute supplies this argument.
+  module _ (subst : ∀ {C D : Scope} →
+              (∀ {d} → C (book d) → D (book d)) →
+              (∀ {p} → C (local p) → Derive D p) → Transport C D) where
+    back : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) →
+           Ready t x → Transport (Δ t) (Γ t)
+    back t (commit {Γ} s p) prior = subst books locals
+      where
+      books : ∀ {d} → Extend Γ s (local p) t (book d) → Γ t (book d)
+      books (old g) = g
+
+      locals : ∀ {q} → Extend Γ s (local p) t (local q) → Derive (Γ t) q
+      locals (old g) = given g
+      locals (new e) = prior e
+    back t (adopt _ _) diff = transport (privateToSpeaker diff)
+    back t (x then y) (l , r) h = back t x l (back t y r h)
+    back t (report _ _) _ h = h
+    back t (answer _ _ _ _) _ h = h
+    back t (joint _ _) _ h = h
+    back t (within _) _ h = h
+
+    forwardStatus : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → Ready t x →
+      (p : Signed) (v : Verdict) → Status (Γ t) p v → Status (Δ t) p v
+    forwardStatus t x ok = ExtensionExchange.carryProofs (preserveSpeaker x t) (back t x ok)
+
+    backwardStatus : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → Ready t x →
+      (p : Signed) (v : Verdict) → Status (Δ t) p v → Status (Γ t) p v
+    backwardStatus t x ok = ExtensionExchange.carryProofs (back t x ok) (preserveSpeaker x t)
+
+  letter once twice : World
+  letter = Extend Empty B (book d-431)
+  once = Extend letter B (local title)
+  twice = Extend once B (local title)
+
+  inferred : Derive (letter B) title
+  inferred = rule-title (rule-birth (from-431-1 (new refl)) (from-431-3 (new refl)))
+                        (from-431-2 (new refl))
+
+  noLocal : letter B (local title) → ⊥
+  noLocal (old ())
+
+  repeated : once B (local title)
+  repeated = new refl
+
+  example : Script letter twice
+  example = commit B title then
+            within (commit B (opposite title) then within (adopt B d-681)) then
+            commit B title
+
+  readyExample : Ready B example
+  readyExample = (λ _ → inferred) , tt , (λ _ → given repeated)
 
 -- A prefix before one fixed private question. Read from the first turn.
 -- The index lists the grants visible to that speaker, including shared books.

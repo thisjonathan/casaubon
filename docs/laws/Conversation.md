@@ -751,6 +751,115 @@ seven query contexts and repeats the change with just B’s question,
 affirmation and question in an empty session. It runs with
 `python3.12 -B -m unittest tests.test_theorem_private_path`.
 
+### What does B add by affirming Cyril’s conclusion?
+
+Cyril discusses Mary’s title, yet the [editorial reading of his letter](../../sources/README.md#where-the-interpretation-enters)
+deliberately leaves *Theotokos* out of the grants. If B accepts the
+letter and then affirms the title, the record gains a premise. Does
+anything new follow from it?
+
+In this fresh hypothetical session B alone takes `431`. There are no
+initial grants or readings.
+
+```text
+B uses 431
+B ? theotokos(mary)
+B + theotokos(mary)
+B ? theotokos(mary)
+push
+B - theotokos(mary)
+B ? theotokos(mary)
+push
+B uses 681
+pop
+pop
+B ? theotokos(mary)
+B + theotokos(mary)
+B ? theotokos(mary)
+```
+
+At the first question B can already follow the argument from the
+child’s identity and birth to the Word’s human birth, then from that
+birth and the Word’s divinity to the title. This is
+[PriorPath.inferred](../../agda/Conversation.agda). Although
+[PriorPath.noLocal](../../agda/Conversation.agda) rules out a local
+title grant at this point, the first affirmation leaves all fourteen
+signed consequences intact. The interpreter now cites B’s turn 3
+where it had cited the rule `title`. By turn 13 B can appeal directly
+to the earlier grant, as [PriorPath.repeated](../../agda/Conversation.agda)
+shows. Repetition moves the citation to turn 13 while preserving the
+same fourteen signs. Only the temporary denial interrupts the succession of
+SUPPORTED answers, giving BOTH until the outer discharge.
+
+With `B uses Nestorius` on the first line, the same assent takes B from
+OPEN to SUPPORTED. The [reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L26-L35)
+supplies *Christotokos* and the Word’s divinity. It supplies neither
+the missing human birth of the Word nor a denial of *Theotokos*.
+The affirmation adds exactly the title to the four signed consequences
+of this reading. Counting a preference for *Christotokos* as a denial
+would instead give OPPOSED followed by BOTH. Both trials keep the
+[local readings of the letters](../../sources/04-ephesus/README.md) fixed.
+
+The [pooled theorem](#when-can-every-pooled-proof-go-back) explains how
+to replace one new premise by a proof. Its premise is too weak here.
+In the earlier trial A could supply the pool with precisely the argument
+B lacked. For a private proof the decisive question is what B could
+derive **immediately before each permanent commitment**.
+
+For a fixed voice, [PriorPath.OtherBooks](../../agda/Conversation.agda)
+reserves permanent book adoptions to other speakers. Under that restriction,
+every final private derivation can go back to the start exactly when
+[PriorPath.Ready](../../agda/Conversation.agda) holds. Each commitment by
+the observed voice needs a prior private derivation of the same signed
+claim. Other voices can commit freely. Both parts of a sequence must
+qualify, each in its own starting world. Reports and questions leave
+that world intact, as does a discharged block whatever happens inside.
+In [PriorPath.example](../../agda/Conversation.agda) even B’s adoption of
+`681` lies inside such a block. Agda accumulates books while Python
+replaces the supplementary selection. Both restore the earlier context
+on discharge. A permanent Python replacement falls outside this law.
+
+Why must each step qualify if only the endpoints are known?
+[PriorPath.necessary](../../agda/Conversation.agda) starts with the
+one-step proof from a new commitment. The remaining script carries
+that proof to the end. The assumed reverse map takes it to the start,
+and the preceding script carries it forward to just before the commitment.
+Agreement on a few selected questions alone cannot guarantee such a map.
+
+Conversely, [PriorPath.back](../../agda/Conversation.agda) works through
+the script in reverse order. At a commitment it replaces every use of
+the new local grant by the earlier derivation, keeping the old grants
+and books. Thus the last affirmation can use the first, which in turn
+can use Cyril’s argument. [PriorPath.forwardStatus](../../agda/Conversation.agda)
+and [PriorPath.backwardStatus](../../agda/Conversation.agda) carry any
+whole verdict certificate between the endpoints. For example, to exclude
+a denial at the end, the initial refutation consumes a purported final
+denial carried back along the script.
+
+Because `Attribution` already imports `Conversation`, the proof takes
+[Attribution.substitute](../../agda/Attribution.agda) as an argument.
+In a module importing both, the following application recovers the
+earlier proof from the last local grant.
+
+```agda
+open import Councils
+open import Base using (_≡_; refl)
+open import Conversation
+open import KnowledgeOrder using (Transport)
+import Attribution
+open PriorPath
+
+reverseExample : Transport (twice B) (letter B)
+reverseExample = back Attribution.substitute B example readyExample
+
+collapse : reverseExample (given (new refl)) ≡ inferred
+collapse = refl
+```
+
+Here the citation changes because B speaks again. Another speaker’s
+intervention can also change a citation, simply by shifting the turn
+numbers.
+
 ## Does a new turn number change the proof?
 
 If B adopts Cyril’s letter, whose account of the birth appears in A’s
