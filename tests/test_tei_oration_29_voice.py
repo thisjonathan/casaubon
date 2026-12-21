@@ -1,5 +1,8 @@
 """Gregory of Nazianzus, Oration 29, §§16–17 and 21 (Mason, 1899).
 
+The note tail control uses local oration-30 §9 in the same edition.
+https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml
+
 Short forms from Open Greek and Latin, First1KGreek, CC BY-SA 4.0.
 Queries vary case and accents. Expected note text collapses whitespace.
 https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg009/tlg2022.tlg009.1st1K-grc1.xml
@@ -23,6 +26,55 @@ URN = "urn:cts:greekLit:tlg2022.tlg009.1st1K-grc1"
 class Oration29VoiceTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(hasattr(patristics, "lookup_notes"))
+
+    def search(self, *args):
+        with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+            patristics.main(list(args))
+        self.assertEqual(err.getvalue(),
+                         "Reading text includes quotations and may include editorial prose.\n")
+        return out.getvalue()
+
+    def require_diagnostic(self):
+        with redirect_stdout(StringIO()) as help_text, self.assertRaises(SystemExit):
+            patristics.main(["--help"])
+        self.assertIn("--diagnose", help_text.getvalue())
+
+    def test_search_diagnostic_and_ordinary_output(self):
+        self.require_diagnostic()
+        prefix = f"De Filio (Orat. 29)\n{URN}\n"
+        sections = patristics.read_edition(KEY)[2]
+        for ref, term, reading, locations in [
+            ("17", "μονογενὴς θεός", False, "[17] Footnote 9"),
+            ("17", "μονογενὴς υἱός", True, "[17] Reading text"),
+            ("17", "absentxyzzy", False, "No occurrence in reading text or notes."),
+            ("16", "ἑτεροούσιον", True, "[16] Reading text\n[16] Footnote 8"),
+        ]:
+            with self.subTest(term=term):
+                args = [KEY, ref, "--search", term]
+                ordinary = f"\n[{ref}] {sections[ref]}" if reading else "No matching sections."
+                self.assertEqual(self.search(*args), prefix + ordinary + "\n")
+                self.assertEqual(self.search(*args, "--diagnose"), prefix + locations + "\n")
+
+    def test_diagnostic_regions_and_limits(self):
+        self.require_diagnostic()
+        for term, location in [("De Filio", "TEI header"), ("ΠΕΡΙ ΥΙΟΥ", "Heading 2"),
+                               ("Εὐνομιανοί", "[21] Footnote 20"),
+                               ("ΜΟΝΟΓΕΝΗΣ ΘΕΟΣ", "[17] Footnote 9")]:
+            with self.subTest(term=term):
+                out = self.search(KEY, "--search", term, "--diagnose")
+                self.assertEqual(out.splitlines()[2:], [location])
+        tail = self.search("oration-30", "9", "--search", "not however in virtue", "--diagnose")
+        self.assertEqual(tail.splitlines()[2:], ["[9] Reading text"])
+        restricted = self.search(KEY, "17", "--search", "Εὐνομιανοί", "--diagnose")
+        self.assertEqual(restricted.splitlines()[2:], ["No occurrence in reading text or notes."])
+        common = self.search(KEY, "--search", "α", "--diagnose")
+        self.assertEqual(common.count("] Reading text"), 20)
+        self.assertIn("Truncated after 20 reading sections.", common)
+        self.assertEqual(common.count("] Footnote "), 20)
+        self.assertIn("Truncated after 20 notes.", common)
+        with redirect_stderr(StringIO()) as err, self.assertRaises(SystemExit):
+            patristics.main([KEY, "--diagnose"])
+        self.assertIn("--diagnose requires --search", err.getvalue())
 
     def test_note_and_paragraph_search(self):
         xml = ET.parse(patristics.ROOT / patristics.editions()[KEY]["file"])

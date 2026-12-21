@@ -14,6 +14,7 @@ from .matching import fold
 ROOT = Path(__file__).resolve().parents[1] / "sources" / "_texts" / "first1k"
 TEI = "{http://www.tei-c.org/ns/1.0}"
 _READING_CAUTION = "Reading text includes quotations and may include editorial prose."
+_DIAGNOSTIC_LIMIT = 20
 
 
 def editions():
@@ -63,7 +64,7 @@ def _section_paragraphs(key, reference):
     raise ValueError(f"No section {reference} in {key}.")
 
 
-def _load_edition(key):
+def _edition_xml(key):
     entry = editions().get(key)
     if entry is None:
         raise ValueError(f"Unknown edition {key!r}.")
@@ -73,6 +74,11 @@ def _load_edition(key):
     root = ET.fromstring(raw)
     title = root.findtext(f".//{TEI}titleStmt/{TEI}title")
     body = root.find(f"{TEI}text/{TEI}body/{TEI}div")
+    return title, body, root.find(TEI + "teiHeader")
+
+
+def _load_edition(key):
+    title, body, _ = _edition_xml(key)
     return title, body
 
 
@@ -308,6 +314,15 @@ def _notes(node, numbers=()):
                 yield ".".join(numbers), ordinal, note
 
 
+def _matching_notes(body, needle, reference):
+    for ref, ordinal, note in _notes(body):
+        if reference is not None and ref != reference:
+            continue
+        text = _section_text([note])
+        if needle in fold(text):
+            yield ref, ordinal, note, text
+
+
 def lookup_notes(key, term, *, reference=None, limit=20):
     """Return each matching TEI note once, in the pinned edition's XML order.
 
@@ -335,15 +350,11 @@ def lookup_notes(key, term, *, reference=None, limit=20):
     if reference is not None and not any(ref == reference for ref, _ in _divisions(body)):
         raise ValueError(f"No section {reference} in {key}.")
     hits = []
-    for ref, ordinal, note in _notes(body):
-        if reference is not None and ref != reference:
-            continue
-        text = _section_text([note])
-        if needle in fold(text):
-            if len(hits) == limit:
-                return {"hits": hits, "truncated": True}
-            hits.append(dict(edition=key, urn=body.attrib["n"], reference=ref,
-                             note=ordinal, text=text))
+    for ref, ordinal, _, text in _matching_notes(body, needle, reference):
+        if len(hits) == limit:
+            return {"hits": hits, "truncated": True}
+        hits.append(dict(edition=key, urn=body.attrib["n"], reference=ref,
+                         note=ordinal, text=text))
     return {"hits": hits, "truncated": False}
 
 
@@ -439,10 +450,44 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     return {"hits": hits, "truncated": False}
 
 
+def _diagnose(needle, sections, body, header, reference):
+    """Report each matching location once, keeping independent result limits."""
+    found = False
+    regions = "reading text or notes"
+    if reference is None:
+        regions = "reading text, notes, header or headings"
+        if header is not None and needle in fold(_section_text([header])):
+            print("TEI header")
+            found = True
+        for number, head in enumerate(body.iter(TEI + "head"), 1):
+            if needle in fold(_section_text([head])):
+                print(f"Heading {number}")
+                found = True
+
+    readings = (ref for ref, text in sections.items() if needle in fold(text))
+    for index, ref in enumerate(readings):
+        if index == _DIAGNOSTIC_LIMIT:
+            print(f"Truncated after {index} reading sections.")
+            break
+        print(f"[{ref}] Reading text")
+        found = True
+    for index, (ref, ordinal, note, _) in enumerate(_matching_notes(body, needle, reference)):
+        if index == _DIAGNOSTIC_LIMIT:
+            print(f"Truncated after {index} notes.")
+            break
+        kind = "Footnote" if note.get("type") == "footnote" else "Note"
+        print(f"[{ref}] {kind} {ordinal}")
+        found = True
+    if not found:
+        print(f"No occurrence in {regions}.")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="With no arguments list the editions. See sources/_texts/first1k/README.md.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=("With no arguments list the editions. See sources/_texts/first1k/README.md.\n"
+                "python3.12 -B -m casaubon.patristics oration-29 17 --search Hort --diagnose"),
     )
     parser.add_argument("edition", nargs="?")
     parser.add_argument("reference", nargs="?", help="Exact section, e.g. 8 or 1.1")
@@ -450,9 +495,16 @@ def main(argv=None):
     mode.add_argument("--search", help="Find a substring, ignoring case and accents")
     mode.add_argument("--concordance", metavar="TERM",
                       help="Find a substring across editions, ignoring case and accents")
+    parser.add_argument("--diagnose", action="store_true", help=(
+        f"With --search, list up to {_DIAGNOSTIC_LIMIT} reading sections and "
+        f"{_DIAGNOSTIC_LIMIT} notes. Note numbers follow XML order within each division. "
+        "Whole-edition searches also check the header and headings. Marked deletions "
+        "are excluded. Locations alone cannot identify a speaker."))
     parser.add_argument("--limit", type=int, help="Concordance matches (1–1000, default 20)")
     parser.add_argument("--width", type=int, help="Concordance context length (1–240, default 80)")
     args = parser.parse_args(argv)
+    if args.diagnose and args.search is None:
+        parser.error("--diagnose requires --search.")
     bounds = {k: v for k, v in vars(args).items() if k in ("limit", "width") and v is not None}
     if bounds and args.concordance is None:
         parser.error("--limit and --width require --concordance.")
@@ -479,7 +531,12 @@ def main(argv=None):
                 title, _, sections = read_edition(key)
                 print(f"{key:14} {title} ({len(sections)} sections)")
             return
-        title, urn, sections = read_edition(args.edition)
+        if args.diagnose:
+            title, body, header = _edition_xml(args.edition)
+            urn = body.attrib["n"]
+            sections = _reading_sections(args.edition, body)
+        else:
+            title, urn, sections = read_edition(args.edition)
         if args.reference:
             if args.reference not in sections:
                 message = f"No section {args.reference} in {args.edition}."
@@ -490,6 +547,8 @@ def main(argv=None):
         if needle is not None:
             print(_READING_CAUTION, file=sys.stderr)
         print(title, urn, sep="\n")
+        if args.diagnose:
+            return _diagnose(needle, sections, body, header, args.reference or None)
         found = False
         for ref, text in sections.items():
             if needle is None or needle in fold(text):
