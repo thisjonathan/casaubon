@@ -457,10 +457,9 @@ to A’s anathemas (`from-325-5`). Before commitment A has neither a local
 affirmation nor access to B’s letter in a private proof. These exhaust
 the ways to derive the affirmation in this fragment.
 
-Why does `RepeatedGrant` fail to apply? The pool
-initially contains two book grants. `Documentary.noLocal` excludes a
-local grant of the affirmation at either voice. Consequently no inclusion
-can take every grant back after A commits (`Documentary.noReverseInclusion`).
+The difficulty for `RepeatedGrant` is that both initial grants are books.
+Neither reader has made a local commitment to prior absence. Yet the
+letter already gives the pool a proof of precisely what A now affirms.
 
 ### When can every pooled proof go back?
 
@@ -477,12 +476,32 @@ grant keeps its voice, each documentary clause keeps its book, and each
 inference is rebuilt from its premises. An earlier local grant as in
 `RepeatedGrant` is one way to supply the required proof.
 
-What happens to A’s one-step proof under [Documentary.backward](../../agda/Attribution.agda)?
-[Documentary.replaceCommitment](../../agda/Attribution.agda) shows that
-its image is exactly B’s letter proof lifted into the pool. The signed
-conclusion survives the change of supplier. Grant inclusion would have
-to find the very same kind of premise, a local affirmation, in a pool
-that contains only books.
+In the letter trial [Documentary.backward](../../agda/Attribution.agda)
+takes A’s one-step proof to B’s letter proof lifted into the pool.
+[Documentary.replaceCommitment](../../agda/Attribution.agda) checks that
+the result reduces to that very proof. Two other ways of undoing the
+commitment would require different evidence.
+
+* For **pooled grants**, [ReturnConditions.grantEquivalence](../../agda/Attribution.agda)
+  shows that reverse inclusion holds exactly when some voice already
+  has a local grant of p. Applying the inclusion to the new grant
+  finds the supplier. Conversely, that supplier lets `RepeatedGrant.forget`
+  replace the new grant. Here [Documentary.noReverseInclusion](../../agda/Attribution.agda)
+  rules this out because neither book is a local affirmation.
+* For **A’s private proofs**, [ReturnConditions.privateEquivalence](../../agda/Attribution.agda)
+  requires exactly an earlier proof of p available to A. The same leaf
+  substitution works within one voice, where B’s letter is unavailable.
+  [Documentary.noPrivateBackward](../../agda/Attribution.agda) follows
+  because A previously lacked a proof of the affirmation.
+
+The two requirements can come apart in either direction. With
+`B + priorabsence(word)` in place of `B uses Arius`, B supplies the
+local grant while A still lacks a private proof. If instead the readers
+exchange books, beginning with `B uses 325` and `A uses Arius`, A can
+already prove the affirmation from the letter although neither reader
+has granted it locally. A now answers SUPPORTED after either move.
+The pool answers BOTH throughout these variations. Its verdict alone
+cannot tell us whether A took the quoted words as a personal commitment.
 
 [PriorDerivation.forwardStatus](../../agda/Attribution.agda) and
 [PriorDerivation.backwardStatus](../../agda/Attribution.agda) carry a
@@ -553,13 +572,18 @@ A ? theotokos(mary)
 ```
 
 [Distributed.titleVerdict](../../agda/Attribution.agda) uses the earlier
-joint argument to fix the pooled answer at SUPPORTED. B still lacks the child’s birth.
-Both pools contain exactly the three starting signs, the Word’s human
-birth and the title. Removing the identity on line three breaks the
-inference. The two pooled answers then diverge, OPEN and SUPPORTED.
+joint argument to fix the pooled answer at SUPPORTED. Both pools contain
+exactly the three starting signs, the Word’s human birth and the title.
+Since A alone supplies the child’s birth, B still lacks a proof of the
+title. Neither reader initially granted the title, which rules out
+reverse inclusion ([Distributed.noReverseInclusion](../../agda/Attribution.agda)).
+A’s own lack of a prior proof rules out backward private transport
+([Distributed.noPrivateBackward](../../agda/Attribution.agda)).
 
-Which proof survives? In the extended pool the direct commitment and
-the older argument by `rule-title` have distinct last steps.
+In the extended pool the direct commitment and the older argument by
+`rule-title` have distinct last steps. Under substitution the commitment
+expands to the original joint argument
+([Distributed.replaceCommitment](../../agda/Attribution.agda)).
 [Distributed.collapse](../../agda/Attribution.agda) shows that substitution
 takes both to the same earlier proof. The backward map can erase provenance.
 
@@ -571,6 +595,18 @@ verdict theorem to the title using the earlier proof of the Word’s birth.
 [Distributed.nested](../../agda/Attribution.agda) checks the change
 inside the proof. Under `rule-title`, A’s new birth leaf expands to
 `rule-birth` using B’s identification and A’s account of the child’s birth.
+
+The force of the identification becomes clear if line three drops out
+of the two title trials. The [personal reading of Cyril’s argument](../../sources/10-premises/README.md)
+requires a reason to attribute this child’s birth to the Word. With
+only the child’s birth and the Word’s divinity, the report leaves the
+title OPEN in this fragment. The commitment makes it SUPPORTED without
+establishing the Word’s birth. [WithoutIdentity.noBackward](../../agda/Attribution.agda)
+applies necessity to [the missing premise](../../agda/Pooling.agda).
+Any backward map would turn A’s new assent into the very proof excluded
+by `TitleObservations.NoIdentity.lost`. Reading the title itself as a
+starting grant would bypass the disputed identification and conceal
+the difference between the two arguments.
 
 ## Can B try both sides without keeping either?
 
