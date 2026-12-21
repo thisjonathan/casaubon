@@ -14,6 +14,7 @@ from .matching import fold
 ROOT = Path(__file__).resolve().parents[1] / "sources" / "_texts" / "first1k"
 TEI = "{http://www.tei-c.org/ns/1.0}"
 _READING_CAUTION = "Reading text includes quotations and may include editorial prose."
+_ARIANS_1_CAUTION = "Reading text includes reported speech. A match alone cannot identify the speaker."
 _DIAGNOSTIC_LIMIT = 20
 
 
@@ -608,7 +609,8 @@ def main(argv=None):
                 parser.error(message)
             sections = {args.reference: sections[args.reference]}
         if needle is not None:
-            print(_READING_CAUTION, file=sys.stderr)
+            print(_ARIANS_1_CAUTION if args.edition == "arians-1" else _READING_CAUTION,
+                  file=sys.stderr)
         print(title, urn, sep="\n")
         if args.diagnose:
             return _diagnose(needle, sections, body, header, args.reference or None)
