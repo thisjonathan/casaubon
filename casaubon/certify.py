@@ -329,14 +329,20 @@ def session_trace(samples, module="Sessions") -> tuple[str, tuple[AnswerTrace, .
     return source, tuple(answers)
 
 
-def session_slice(samples, number: int, module="Slice") -> str:
-    """Validate all rows and emit the answer at a one-based index with its dependencies."""
+def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool = False) -> str:
+    """Validate all rows and emit one answer, keeping all its grants by default.
+
+    For example, session_slice(rows, 13, reduce_grants=True) rechecks both
+    signs using only the books and locals reached by the selected proofs.
+    This can renumber inputs and lemmas. It does not search for a minimum
+    or remove individual clauses from a book.
+    """
     if type(number) is not int or number < 1:
         raise ValueError("answer number must be a positive integer")
-    return _sessions(samples, module, None, number)
+    return _sessions(samples, module, None, number, reduce_grants)
 
 
-def _sessions(samples, module, answers, number=None):
+def _sessions(samples, module, answers, number=None, reduce_grants=False):
     module = _text(module, "Agda module name")
     if module.casefold() in ("base", "councils"):
         raise ValueError(f"Agda module name {module!r} conflicts with Base or Councils")
@@ -353,7 +359,18 @@ def _sessions(samples, module, answers, number=None):
             name, left, right = scope.answer(n, query, verdict, description)
             if n == number:
                 selected = scope
-                keep = {step.name for step in scope.required(left, right)}
+                required = scope.required(left, right)
+                if reduce_grants:
+                    leaves = {step.grant for step in required if step.grant is not None}
+                    docs, assumptions = key
+                    books = tuple(doc for doc in docs if f"read-{doc}" in leaves)
+                    locals_used = tuple(lit for i, lit in enumerate(assumptions, 1)
+                                        if f"input-{i}" in leaves)
+                    # Keep the shared scope intact for validation of later rows.
+                    selected = _Scope(scope.name, books, locals_used)
+                    name, left, right = selected.answer(n, query, verdict, description)
+                    required = selected.required(left, right)
+                keep = {step.name for step in required}
                 keep.add(name)
             if answers is not None:
                 answers.append(AnswerTrace(n, scope.name, name, *key, query, verdict,
