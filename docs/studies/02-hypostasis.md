@@ -1,85 +1,105 @@
 # Does unity of substance settle the number of hypostases?
 
-How much does one essence tell us about “three hypostases”? If
-*hypostasis* means essence, one rules out three. If it means a personal
-subsistence, **one essence leaves the count open**. Both local readings
-grant one essence. Only the Alexandrian agreement supplies a second
-count, even though Tertullian’s Latin already says *tres*.
+At Alexandria in 362, how could those who spoke of one *hypostasis*
+accept the explanation of those who defended “three hypostases”?
+Had both parties been counting essences, one would have ruled out
+three. But the speakers who defended three were counting personal
+subsistences. On the question of how many there are, **one essence
+leaves the count open**.
+
+The distinction makes room for reconciliation. Whether either party
+had reason to affirm the other’s count is a further question.
+Tertullian’s gloss on John 10:30 shows why it matters. As we read
+the two passages here, both yield one essence. Yet only the
+Alexandrian agreement supplies a count of personal subsistences,
+even though Tertullian’s Latin already says *tres*.
 
 ## Read the two witnesses
 
 ### Tert25 · Tertullian, *Adversus Praxean* 25.1, gloss on John 10:30
 
-The [local catalog](../../sources/catalog.json#L271) entry
-`tertullian-unity` credits [The Latin Library](https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml).
-Its transcription reads
+Tertullian puts *tres* and *unum* side by side. The [local catalog](../../sources/catalog.json#L271)
+credits [The Latin Library](https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml)
+for the passage transcribed under `tertullian-unity`.
 
 > qui tres unum sunt, non unus, quomodo dictum est, Ego et pater unum sumus, ad substantiae unitatem non ad numeri singularitatem
 
 The catalog gloss begins “The three are one thing, not one person.”
-“Person” supplies a noun for *unus*. The temptation is to carry that
-noun back to *tres* and take the three as three hypostases. That step
-would settle the personal count. Yet even a denial of one person would
-leave two and three undecided under the [count rules](../../casaubon/corpus.py#L94).
-The excerpt gives the three no technical label.
+“Person” supplies a noun for *unus* that we might be tempted to
+carry back to *tres*. But to take the three as three hypostases is to
+give them a technical name the excerpt lacks. Even if we take
+*non unus* to deny one person, the [count rules](../../casaubon/corpus.py#L94)
+give us no reason to choose between two and three.
 
-The [case mapping](../../sources/02-hypostasis/case.json) takes
-*ad substantiae unitatem* as an exact count. The sole direct grant for
-`Tert25` is `count(essences,one)`. A more cautious reading stresses
-*non ad numeri singularitatem*. Unity might describe what the three
-share without assigning an exact number even to substance.
+Tertullian is more explicit about what the unity concerns. He
+names substance, and the [case mapping](../../sources/02-hypostasis/case.json)
+takes *ad substantiae unitatem* as an exact count. Hence the sole
+premise granted directly to `Tert25` is `count(essences,one)`. Even
+here *non ad numeri singularitatem* gives a cautious reader pause.
+Unity might describe what the three share without assigning an
+exact number even to substance.
 
 ### 362 · Athanasius and the Alexandrian synod
 
-In the [local account](../../sources/02-hypostasis/README.md) of the
-[*Tomus ad Antiochenos* §§5–6](https://www.newadvent.org/fathers/2818.htm),
-the speakers in §5 distinguish three real subsistences while rejecting
-three separate gods. The other party in §6 uses *hypostasis* for essence.
-Each accepts the other’s explanation. Here the evidence is a summary
-and mapping. There is no local Greek transcription for this key.
-Neither external edition was consulted.
+At Alexandria the bishops could ask the speakers themselves what
+they counted. According to the [local account](../../sources/02-hypostasis/README.md)
+of the [*Tomus ad Antiochenos* §§5–6](https://www.newadvent.org/fathers/2818.htm),
+the party questioned in §5 distinguishes three real subsistences
+while rejecting three separate gods. The other party, speaking in
+§6 of one *hypostasis*, means one essence. The account reports that
+each party accepted the other’s explanation. Neither had to give
+up its number to do so.
 
-The [three direct grants](../../sources/02-hypostasis/case.json#L7)
-under “Tomus ad Antiochenos §§5–6, senses agreed” are
-`count(essences,one)`, `count(hypostases,three)` and
-`sameessence(word,father)`. The mapping preserves both explanations
-without fixing the sense of every occurrence of *hypostasis*. The
-reason to count three subsistences comes from §5. It would disappear
-if all we retained were the count of essences.
+How much can we then attribute to the agreement as a whole? Under
+“Tomus ad Antiochenos §§5–6, senses agreed” the [three direct grants](../../sources/02-hypostasis/case.json#L7)
+for `362` are `count(essences,one)`, `count(hypostases,three)` and
+`sameessence(word,father)`. This reading credits the agreement with
+both counts without fixing the sense of every occurrence of
+*hypostasis*. The warrant for counting three personal subsistences
+comes from the explanation in §5 and would disappear if we kept
+only the count of essences.
+
+For `362` we have a summary and a mapping, with no local Greek
+transcription. Neither external edition was consulted. We can see
+why the speakers’ explanations matter by turning to a Greek argument
+about how much the manner of counting can tell us.
 
 ## Does counting things together tell us their nature?
 
 In [Oration 31 §18](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1537)
-Gregory of Nazianzus gives his interlocutor the first word. The English
+Gregory of Nazianzus gives his interlocutor the first word on what
+we can infer about essence from the way we count. The English
 renderings here are tentative local glosses.
 
 > Συναριθμεῖται, φής, τὰ ὁμοούσια·
 
 “Things of the same essence, you say, are counted together.” The
-“you say” marks the rule Gregory is about to challenge. His interlocutor
-reserves separate enumeration for things unlike in essence. On that
-account, the choice between “three” and “one, one, one” would reveal
-what the speaker believed about essence. Gregory asks where this rule
-came from. Has his opponent forgotten what number indicates?
+words “you say” mark the rule as the interlocutor’s. He reserves
+separate enumeration for things unlike in essence. If he is right,
+the choice between “three” and “one, one, one” would by itself
+tell us what a speaker believes about essence.
+Gregory asks where his opponent got such a rule. Has he forgotten
+what number indicates?
 
 > πᾶς ἀριθμὸς τῆς ποσότητος τῶν ὕπο κε ὑποκειμένων μέν ὢν ἐστὶ δηλωτικός, οὐ τῆς φύσεως τῶν πραγμάτων ;
 
 “Every number indicates the quantity of the things in question,
-not their nature?” The awkward sequence *ὕπο κε ὑποκειμένων* stands
-as transmitted in the XML. The gloss follows the contrast between
-quantity and nature. Gregory counts a lion, a goat and a cock together
-as three despite their differences. Conversely, he finds two cherubim
-counted singly despite their likeness.
+not their nature?” The gloss follows the contrast between quantity
+and nature, leaving the awkward sequence *ὕπο κε ὑποκειμένων* as
+transmitted in the XML. Gregory tests the rule in both directions.
+He counts a lion, a goat and a cock together as three despite their
+differences, yet finds two cherubim counted singly despite their
+likeness.
 
-At Alexandria the speakers have to explain what they count *as a
-hypostasis*. If the term always meant essence, §5’s three would
-contradict §6’s one. The reported explanations give grounds for
-distinguishing the two counts. Gregory’s examples show why a numeral
-alone cannot supply those grounds. His “one, one, one” enumerates
-units separately, whereas the Alexandrian “one” gives a total on
-the essence reading. The comparison establishes no dependence between
-the texts. Gregory supplies neither a definition for the parties nor
-a grant in case 02.
+There is a trap here for the comparison with Alexandria. Gregory’s
+“one, one, one” names each unit separately, whereas the Alexandrian
+“one” in §6 gives a total. If *hypostasis* always meant essence,
+the three of §5 would contradict that total. Gregory helps us see
+why the numeral alone cannot resolve the difficulty. We need the
+speakers’ explanations to learn what each counts *as a hypostasis*.
+The comparison establishes no dependence between the texts, and
+Gregory supplies neither a definition for the parties nor a grant
+in case 02.
 
 The [reader guide](../../sources/_texts/first1k/README.md) identifies
 the key in `python3.12 -B -m casaubon.patristics oration-31 18`.
@@ -91,8 +111,12 @@ under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Change the question, then change the evidence
 
-Changing the sense of “three hypostases” changes the question. Holding
-the personal sense fixed reveals where the witnesses differ.
+Suppose a speaker who affirms one essence tries out the other
+party’s sense of *hypostasis*. In the first two rows, one hypostasis
+and “three hypostases” are rival counts of essences. In the remaining
+rows the speaker counts personal subsistences. Each formula names
+what is being counted before giving the number, so that across a
+row we ask precisely the same question of Tertullian and the synod.
 
 | Question | `Tert25` | `362` |
 | --- | --- | --- |
@@ -102,28 +126,37 @@ the personal sense fixed reveals where the witnesses differ.
 | `count(hypostases,two)` | OPEN | OPPOSED |
 | `count(hypostases,three)` | OPEN | SUPPORTED |
 
-In `362`, `hypostasesThreeExcludesOne` derives the signed denial
-`!count(hypostases,one)` from three hypostases. The same rule scheme
-excludes two. It stays within the kind counted. In `Tert25` neither
-sign follows for any personal count from one through three. `OPEN`
-describes the reach of these grants and rules alone. It leaves
-Tertullian’s further commitments undecided.
+Both witnesses rule out three essences on the strength of the
+one essence they affirm. Why, then, does only `362` rule out one
+personal subsistence? The answer lies in the last row. From the
+grant of three hypostases `hypostasesThreeExcludesOne` derives the
+signed denial `!count(hypostases,one)`. The same scheme excludes
+two. In each case the exclusion extends only to rival counts of
+the same kind of thing.
 
-The [study of wills](07-wills.md#replay-the-two-readings) tests the same
-inference with the numbers reversed. Both `681` and `2014` grant two
-natural wills. Does that settle whether there is one personal will?
-The question remains open with `681` alone. Cairo §8 supplies one
-personal will directly. In each comparison the second count needs
-evidence of its own.
+That restriction explains all three instances of `OPEN` under
+`Tert25`. For each personal count from one through three, neither
+the claim nor its denial follows from the selected grants and rules.
+How far Tertullian himself would have gone remains undecided.
+
+The [study of wills](07-wills.md#replay-the-two-readings) tests the
+same inference with the numbers reversed. Although `681` and `2014`
+both grant two natural wills, `681` alone leaves the question of one
+personal will open. Cairo §8 supplies that count directly. How much
+can the Latin supply? We can try taking *tres* to count personal
+subsistences and then ask how far a denial drawn from *non unus*
+would take us without that reading of *tres*.
 
 ## Check the comparison
 
 ### Reproduction · one extra premise
 
-The counterfactual reading of *tres* takes just one new commitment.
-In a fresh `python3.12 -B dialogue.py` session from the repository root,
-T starts without documents, commitments or readings. Explicit formulas
-keep the questions fixed. Comments give expected verdicts.
+On the stronger reading, *tres* counts personal subsistences.
+In a fresh `python3.12 -B dialogue.py` session from the repository
+root, T starts without documents, commitments or readings. After
+selecting `Tert25`, T adds one hypothetical premise. The explicit
+formulas keep the questions fixed on either side of that move.
+Comments give the expected verdicts.
 
 ```dialogue
 T uses Tert25
@@ -136,15 +169,16 @@ T ? count(hypostases,three) # SUPPORTED
 T ? count(hypostases,one)   # OPPOSED
 ```
 
-The `+` move reports `OPEN` before recording T’s assumption. It
-gives T the Alexandrian answers on these counts without importing
-`362` or changing the evidence for one essence.
+The `+` move reports `OPEN` before recording T’s assumption. With
+that commitment to three, T reaches the Alexandrian answers on
+these counts without importing `362` or changing the evidence for
+one essence.
 
 ### Reproduction · denying one person
 
-What if T takes *non unus* to deny one person but leaves *tres*
-unclassified? Start a fresh `python3.12 -B dialogue.py` session so
-the earlier assumption of three does not carry over.
+On the weaker reading, *non unus* denies one person while *tres*
+remains unclassified. A fresh `python3.12 -B dialogue.py` session
+gives T the same empty start, free of the earlier assumption of three.
 
 ```dialogue
 T uses Tert25
@@ -156,16 +190,19 @@ T ? count(hypostases,three) # OPEN
 T ? count(essences,one)     # SUPPORTED
 ```
 
-The `-` move checks `!count(hypostases,one)` (`OPEN`) before adding it
-as T’s sole hypothetical commitment. Both trials rule out one person.
-Only the first picks three. In both, `Tert25` still supplies one essence.
+The `-` move checks `!count(hypostases,one)` and reports `OPEN`
+before recording T’s sole hypothetical commitment. Both trials
+now rule out one person and retain the one essence supplied by
+`Tert25`. Only the first picks three.
 
 ### Reproduction · can the other two Alexandrian grants recover three?
 
-In a fresh `python3.12 -B dialogue.py` session A begins without documents,
-commitments or readings. Two hypothetical commitments retain everything
-in `362` except the personal count. Both additions report `OPEN` before
-commitment. The reading then stays fixed.
+What if we start at Alexandria and withhold just the count of
+persons? In a fresh `python3.12 -B dialogue.py` session A begins
+without documents, commitments or readings and takes the other two
+grants of `362` as hypothetical commitments. Both additions report
+`OPEN` before commitment. A then keeps the personal reading for the
+rest of the exchange.
 
 ```dialogue
 A + count(essences,one)
@@ -178,17 +215,19 @@ A ? three hypostases # SUPPORTED
 A ? one hypostasis   # OPPOSED
 ```
 
-Even with the Word and Father explicitly of the same essence, neither
-personal count follows in this fragment. Adding `362` supplies just one
-new formula. Three is now a direct grant and the denial of one follows
-by `hypostasesThreeExcludesOne`.
+A grants one essence and agrees that the Word and Father are of
+the same essence. Even together those commitments leave both
+personal questions open in this fragment. Adding `362` supplies
+just one new formula, the count of three. From that direct grant
+`hypostasesThreeExcludesOne` derives the denial of one.
 
 ### Reproduction · the two witnesses separately
 
-In another fresh session, hypothetical readers T and A begin with no
-grants, commitments or readings. Each selects one document. The
-[reading commands](../../casaubon/dialogue.py#L31) determine what the
-English phrases count. The formula for two bypasses that choice.
+In another fresh session the hypothetical readers T and A start
+with no grants, commitments or readings. Each selects one document
+and tries both senses in turn. The [reading commands](../../casaubon/dialogue.py#L31)
+determine what the English phrases count. The explicit formula for
+two asks about personal subsistences regardless of that choice.
 
 ```text
 T uses Tert25
@@ -214,89 +253,115 @@ pop
 T ? count(essences,one) # SUPPORTED count(essences,one)
 ```
 
-The counterfactual `T uses none` withholds T’s sole premise. Even one
-essence becomes open, as on the cautious reading of *unitatem*. This
-trial cannot express the positive idea of sharing. The
-[scope commands](../dialogues/README.md#commands) restore T’s source on `pop`.
+The last turns test the cautious reading of *unitatem*. Between
+the [scope commands](../dialogues/README.md#commands) `push` and `pop`,
+`T uses none` withholds T’s sole premise, leaving even one essence
+open. The trial captures the loss of an exact count, though it
+cannot express the positive idea of sharing. When `pop` restores
+T’s source, the count of one essence has support again.
 
-In this same two-witness session, immediately after T’s final question,
+Immediately after T’s final question in the same session,
 `T&A ? count(hypostases,three)` pools the premises for one turn.
-Its `SUPPORTED` comes from A’s document alone. Asked separately again,
-`T ? three hypostases` still returns `OPEN` and `A ? three hypostases`
-returns `SUPPORTED`.
+A’s document alone suffices for the joint answer `SUPPORTED`.
+Pooling thus conceals a difference we can still hear in the
+separate replies. `T ? three hypostases` returns `OPEN` and
+`A ? three hypostases` returns `SUPPORTED`.
 
 ### Reference · common conclusions and the original exchange
 
-`python3.12 -B dialogue.py --common Tert25 362` compares the witnesses
-independently. Only one essence and the denials of two and three essences
-follow from each document.
+The comparison `python3.12 -B dialogue.py --common Tert25 362`
+retains only conclusions that each document supports independently.
+The two witnesses agree in affirming one essence and denying two
+and three essences. Their common conclusions go no further.
 
-`python3.12 -B -m casaubon run 02` replays the
-[original exchange](../../sources/02-hypostasis/dialogue.txt).
-The invented speakers share `362` to hold the evidence fixed and take
-the explanations in reverse order. Lucian’s first question is
-`AMBIGUOUS`. He commits to one essence and Eusebius to three personal
-subsistences. Lucian’s temporary switch to the personal reading makes
-“one hypostasis” `OPPOSED` at line 13. Restoring the essence reading
-gives `SUPPORTED` at line 15.
+The [original exchange](../../sources/02-hypostasis/dialogue.txt),
+replayed by `python3.12 -B -m casaubon run 02`, gives both invented
+speakers `362` so that we can hear the difference their readings make
+with the evidence held fixed. They take the explanations in reverse
+order. Lucian’s first question is `AMBIGUOUS` until he specifies what
+he is counting. He commits to one essence and Eusebius to three
+personal subsistences. Their shared source already supports both
+claims.
 
-In the [generated answers](../../agda/Sessions.agda#L195) for line 13,
-`proof-4` derives the denial. Separately, `absent-1` maps any derivation
-of the affirmation to the empty type. Forward closure and backward
+Lucian now borrows Eusebius’s sense of the word but keeps his own
+number. At line 13 “one hypostasis” is `OPPOSED` because Lucian is
+asking about personal subsistences, of which their shared source
+counts three. Once he again takes *hypostasis* to mean essence,
+the same words at line 15 give `SUPPORTED`. His commitment to one
+essence has stood throughout.
+
+The [generated answers](../../agda/Sessions.agda#L195) show what it
+takes to establish `OPPOSED` at line 13. One proof, `proof-4`, derives
+the signed denial. A second, `absent-1`, maps any derivation of the
+affirmation to the empty type. Forward closure and backward
 certificate search share premises and rules. [Agda checks](../../agda/README.md#what-the-check-establishes)
-the emitted contexts of the canonical judgments. The additional trials
-above run in Python. Neither check settles the historical reading.
+the emitted contexts of the canonical judgments, while the additional
+trials above run in Python. Neither check settles how far the parties
+went in accepting one another’s language.
 
 ## Which witnesses survive a change of editor?
 
-The [minimum selections](../research/witnesses.md#why-two-become-five)
-depend on what counts as a distinction. Even silence about personal
-subsistences can distinguish the two readings if the fragment settles
-the corresponding question about essence. What if an editor hesitates
-over **both** the Alexandrian agreement and the Latin count?
+Where Lucian’s change of reading takes him from support to opposition,
+the same change for a reader of Tertullian leads from support to
+silence. Either difference suffices to tell the readings apart.
+That is why both witnesses figure in the search for
+[minimum selections](../research/witnesses.md#why-two-become-five)
+of documents that distinguish the readings. How much could we still
+learn from the two passages if an editor hesitated over **both** the
+Alexandrian agreement and the Latin count?
 
 ### What did the parties agree to count?
 
-On an ontological reading of `362`, acceptance of the two explanations
-commits the synod to both counts. The report of *real* subsistences in
-§5 weighs in favour of this reading. Yet a party can accept another's
-usage without adopting its count as a formula of its own. On this
-reading of verbal accommodation, what can an editor safely attribute
-to the agreement as a whole?
+The word *real* in the report of §5 weighs in favour of an
+ontological reading of `362`. On that reading the synod commits
+itself to both counts in accepting the two explanations. Yet one
+party might recognise what the other means by *hypostasis* and
+allow that usage without adopting the other’s count as a formula
+of its own. On this reading of verbal accommodation, we must
+distinguish what each party said from what they affirmed together.
 
-Three trial mappings hold **R** (`sameessence(word,father)`) fixed as
-a control from the case file. The summary alone does not independently
-establish that relation. **Agreement** retains the registered counts
+Three trial mappings mark the limits of that attribution.
+**Agreement** credits the synod with both registered counts,
 **E** (`count(essences,one)`) and **H** (`count(hypostases,three)`).
-**Essence** accepts the §6 identification and counts one essence but
-treats the §5 number as the speakers' own formulation. **Accommodation**
-applies that caution to both parties. It withholds both numbers even
-though the summary reports them. This is a stress test of attribution
-to the joint agreement. R by itself entails neither count. The
-[local XML inventory](../../sources/_texts/first1k/README.md) includes
-other works under Athanasius. It supplies no *Tomus* text to adjudicate
-the scope of assent.
+**Essence** takes the identification in §6 as grounds for counting
+one essence but leaves the formulation in §5 to the speakers who
+offered it. Extending the same caution to both parties,
+**Accommodation** withholds both numbers from the joint agreement
+even though the summary reports them.
 
-For `Tert25`, the words *Ego et pater unum sumus* belong to the
-quotation within the [25.1 excerpt](../../sources/catalog.json#L271-L283).
-The [Clementine text of John 10:30](../../sources/_texts/john-clementine.txt#L468)
-also has *unum sumus*. The surrounding contrast *unum … non unus*
-belongs to Tertullian's explanation. The verse supplies no technical
+All three mappings retain **R** (`sameessence(word,father)`) as a
+control from the case file. The summary alone does not establish R,
+which by itself entails neither count. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
+includes other works under Athanasius, it supplies no *Tomus* text
+to settle the scope of assent.
+
+In `Tert25` the question of whose words we are reading arises within
+a single sentence. Tertullian quotes *Ego et pater unum sumus* in
+the [25.1 excerpt](../../sources/catalog.json#L271-L283). The
+[Clementine text of John 10:30](../../sources/_texts/john-clementine.txt#L468)
+also has *unum sumus*, but the surrounding contrast *unum … non unus*
+belongs to Tertullian’s explanation. The verse supplies no technical
 noun for *tres*. This [edition of John](../../sources/_texts/README.md)
-provides a comparison only. The catalog wording stands and no grant
-is added.
+serves only for comparison, leaving the catalog wording intact and
+adding no grant.
 
-**Substance** is the registered E. **Sharing** takes *non ad numeri
-singularitatem* seriously enough to withhold E. Its empty list records
-the limits of these predicates. **Gloss** and **Denial** respectively
-add **D** (`!count(hypostases,one)`) to those two readings. Both carry
-the supplied “person” in the gloss over to the technical personal axis.
-That extra step need not license a positive count. **Three** goes
-further as a stress test, assigning *tres* to H alongside E. Here D
-follows by exclusion and costs no direct grant.
+How much weight should we give *non ad numeri singularitatem*?
+Where **Substance** retains the registered E, **Sharing** withholds
+even that count. The empty list of grants for Sharing reflects the
+limits of the available predicates.
 
-The table gives complete hypothetical replacements. For each number
-the two columns compare essence and person **within the same row**.
+Either reading can accommodate **D** (`!count(hypostases,one)`) if
+we take the “person” supplied by the gloss in the technical sense
+of personal subsistence. Adding D to Substance gives **Gloss** and
+adding it to Sharing gives **Denial**. Neither move commits us to a
+positive personal count. As a further stress test, **Three** takes
+*tres* to supply H alongside E. Here D follows by exclusion without
+a further direct grant.
+
+Each row replaces one document’s grants in full for the sake of
+the trial. To see whether the witness distinguishes the senses of
+a phrase, we compare the verdicts for the same number **within the
+same row**, first as a count of essences and then of persons.
 
 | Mapping | Grants | One essence | One person | Three essences | Three persons |
 | --- | --- | --- | --- | --- | --- |
@@ -309,38 +374,60 @@ the two columns compare essence and person **within the same row**.
 | Sharing | — | OPEN | OPEN | OPEN | OPEN |
 | Denial | D | OPEN | OPPOSED | OPEN | OPEN |
 
-The scope of synodal assent and the force of a Latin gloss are
-different editorial decisions. Neither local record requires them to
-move together. The trial therefore crosses all three rows for `362`
-with all five for `Tert25`, keeping each choice fixed across both
-numbers. In this two-document collection a single witness always
-suffices when separation of both phrases is possible. In 13 of 15
-assignments at least one row distinguishes both. Accommodation with
-Sharing loses both distinctions. Accommodation with Denial loses
-only “three hypostases”. Even selecting both documents then fails.
-The [Agda lemma Independent.combine](../../agda/Observations.agda)
-explains why local ties for a fixed pair can coexist under independent
-choices. It cannot warrant the independence assumption or the mappings.
+Agreement and Three give identical answers to all four questions,
+though they differ in what warrants the count of three. At Alexandria
+the speakers explain what they count. In the Latin it is the editor
+who assigns a technical sense to *tres*. Essence and Substance also
+agree with one another, this time in leaving the personal count open.
+Even so, each distinguishes the senses of both phrases. Against the
+two open answers stand support for one essence and opposition to
+three essences.
+
+Nothing in either local record ties a view of synodal assent to a
+particular reading of the Latin. We therefore pair each of the three
+choices for `362` with each of the five for `Tert25`, keeping each
+document’s mapping fixed across both numbers. The [Agda lemma Independent.combine](../../agda/Observations.agda)
+explains why independence matters. For a fixed phrase, suppose that
+each document admits a choice giving both readings the same verdict.
+If we can choose independently, all those ties can occur together.
+The lemma warrants neither the independence assumption nor the
+mappings.
+
+In 13 of 15 assignments at least one of the two witnesses
+distinguishes both phrases on its own. In the other two even the
+pair falls short. Accommodation with Sharing loses both distinctions,
+whereas Accommodation with Denial loses only “three hypostases”.
+Even without either positive count, the denial rules out one
+person while leaving one essence open.
 
 ### Which minimum selections still work across all seven phrases?
 
-The [finite check](../../tests/test_foundations_hypostasis.py) uses
-[`assess` and `distinctions`](../research/observations.md) with full
-verdicts. All other 20 keys stay fixed. For the two hypostasis phrases
-alone, the four baseline singletons are `362`, `Tert25`, `382` and
-`553`. Only the last two work across all 15 choices. For the full
-vocabulary a selection must distinguish
-each of the eleven within-phrase pairs in at least one document.
-Survival after any one deletion requires two such documents per pair.
-The test enumerates subsets of the 22 keys from size zero through
-the first successful sizes, two and five respectively, under the
-registered mapping. Every trial only removes distinctions relative
-to that baseline. Thus only the original winners need retesting.
+Under the original readings, four of the 22 documents can each
+distinguish the senses of both hypostasis phrases. Of those four,
+only `382` and `553` do so across all 15 choices. The other two,
+`362` and `Tert25`, are the only documents whose mappings vary
+in these trials. The remaining 20 keep their registered grants.
 
-**Both minimum pairs survive every choice.** Each uses `553` with
-`681` or `2014`. Neither depends on the disputed witnesses. The table
-counts how many of the 18 minimum five-document selections still
-work after every possible single deletion.
+The seven phrases yield eleven pairs of readings, each pair belonging
+to a single phrase. For each pair we need at least one document in
+the selection that gives the two readings different verdicts. If the
+distinction is to survive the loss of any one document, we need two
+such witnesses for that pair.
+
+The [finite check](../../tests/test_foundations_hypostasis.py) compares
+full verdicts using [`assess` and `distinctions`](../research/observations.md).
+Under the registered mapping it examines subsets of the 22 keys
+from size zero through the first successes, at two documents for
+the first requirement and five for the second. The trial mappings
+can only remove distinctions relative to that baseline. Since no
+selection that failed there can succeed in a trial, we need retest
+only the original winners.
+
+**Both minimum pairs survive every choice.** Each combines `553` with
+`681` or `2014`, so neither relies on the disputed passages. The
+cost of uncertainty appears only when we require a second witness.
+Each entry below counts how many of the 18 minimum five-document
+selections still work after every possible single deletion.
 
 | 362 / Tert25 | Substance | Gloss | Three | Sharing | Denial |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -348,23 +435,33 @@ work after every possible single deletion.
 | Essence | 18 | 18 | 18 | 12 | 12 |
 | Accommodation | 12 | 12 | 12 | 6 | 6 |
 
-**Six work without knowing either editor's choice.** Each contains
-`553`, `681`, `2014` and `382`, plus one witness to suffering from
-`431`, `Nestorius`, `Cyril12`, `Leo28`, `451` or `Gregory101`.
-In the original 18, the place occupied by `382` could also go to
-`362` or `Tert25`. That witness must distinguish both hypostasis
-phrases if `553` disappears. For example, with `Tert25` instead of
-`382` and `451` as the fifth member, changing Gloss to Denial leaves
-the answer about one person OPPOSED. Yet after losing `553`, all
-four remaining documents tie the readings of “three hypostases”.
-The lost distinction depended on counting substance.
+The first two rows coincide because withdrawing the personal
+count still leaves `362` with one essence. That is enough to
+distinguish both phrases if `553` disappears. In the 18 selections
+this role falls to `362`, `Tert25` or `382`, six times apiece.
+Withholding the count of essence from either disputed passage
+therefore leaves 12 selections, and withholding it from both
+leaves 6.
+
+**Six work without knowing either editor’s choice.** Alongside
+`553`, `681`, `2014` and `382`, each has one witness to suffering
+from `431`, `Nestorius`, `Cyril12`, `Leo28`, `451` or `Gregory101`.
+
+Why does it matter that `382` holds that place? Suppose `Tert25`
+takes it instead and `451` is the fifth member. A change from Gloss
+to Denial might seem harmless, since the claim of one person remains
+OPPOSED. Yet dropping the count of substance removes the reason to
+exclude three essences. If we now lose `553`, all four remaining
+documents give the same verdict to both readings of “three hypostases”.
 
 ### Can one comparison survive alone?
 
-In a fresh `python3.12 -B dialogue.py` session B starts with no books,
-commitments or readings. Explicit formulas take B from Sharing to
-Denial. The first four questions all return OPEN. The denial itself
-is OPEN before commitment. Afterwards only the personal one is OPPOSED.
+The change from Sharing to Denial isolates what the denial alone
+can do. In a fresh `python3.12 -B dialogue.py` session B starts
+without documents, commitments or readings and uses explicit
+formulas throughout. All four initial questions return OPEN, as
+does the denial itself before commitment. Afterwards only the
+claim that there is one person is OPPOSED.
 
 ```dialogue
 B ? count(essences,one)
@@ -378,9 +475,10 @@ B ? count(essences,three)
 B ? count(hypostases,three)
 ```
 
-Deleting the four questions about three leaves the smallest exchange
-showing both readings of “one” before and after the change, from the
-same empty start. The answers go from OPEN / OPEN to OPEN / OPPOSED.
+Deleting the four questions about three leaves the smallest
+exchange that shows both readings of “one” before and after the
+change, with the same empty start. The answers move from
+OPEN / OPEN to OPEN / OPPOSED.
 
 ```dialogue
 B ? count(essences,one)
@@ -390,9 +488,17 @@ B ? count(essences,one)
 B ? count(hypostases,one)
 ```
 
-The mapping tables, selections and both transcripts are Python checks
-from the repository root.
+The Python check for the mapping tables, selections and both
+transcripts runs from the repository root.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_hypostasis
 ```
+
+B can distinguish the two senses of one hypostasis even though
+denying one person leaves the number of personal subsistences
+undecided. At Alexandria the speakers in §5 supply what the denial
+lacks by counting three real subsistences. Those who spoke of one
+essence could accept that explanation without giving up their own
+number. Whether they also made the count of three their own is
+more than the local summary can settle.

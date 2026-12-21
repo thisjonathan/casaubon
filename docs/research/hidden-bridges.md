@@ -2,14 +2,18 @@
 
 [Investigations](README.md) · [Signed supports](../supports/README.md) · [The type system](../language.md)
 
-Mary’s title offers a plausible test. One witness might describe the
-child’s birth, another identify him with the Word, and a third call
-the Word divine. Each pair would lack a premise. Does any signed
-conclusion in this collection actually need such a bridge?
+The [union theorem](theory.md#one-theorem-about-all-selections)
+reduces a question about every selection of documents to one question
+per rule. Is there a premise whose every individual supplier also proves
+the head? Such a premise is a **guard**. With decidable finite supplier
+tables, pooling adds no sign beyond the individual closures if and only
+if every rule has a guard.
 
-**The largest inclusion-minimal support has one document.** Even a
-pair never adds a sign beyond what its members establish separately.
-The unit of evidence makes the difference.
+**The largest inclusion-minimal support has one document.** This is an
+instance of the theorem for the registered collection. What evidence
+would let a reader check it again after an editor added a rule?
+Even a guarded addition can deprive an older rule of its only guard.
+Mary’s title illustrates how.
 
 ## Three premises in one fragment
 
@@ -37,6 +41,119 @@ The quoted denial plays no part in this proof.
 Withhold identity alone in a hypothetical reading and the title stays
 OPEN. With the full mapping it is SUPPORTED. Delete the sole document
 from this support and it becomes OPEN again.
+
+## What would certify a guard or a failure?
+
+The inputs are the direct grants, the signed vocabulary and the **whole
+proposed program** of finite ground Horn rules. Write $W(p)$ for the
+documents proving sign $p$ individually in that program. A row records
+one document’s closure. For a rule with premises $p_1,\ldots,p_k$ and
+head $q$, there are two possible certificates.
+
+* **Guard.** A body position $i$ and a checked row for every document.
+  Every row containing $p_i$ must contain $q$. Even a premise with
+  no suppliers qualifies. A sign outside the body cannot qualify.
+* **Failure.** A key $d_i$ for each position and a checked row for each
+  distinct key used. Row $d_i$ must contain $p_i$ and omit $q$. A key
+  may recur. The pool enables the rule while no member supplies its head.
+
+**Why trust a row?** Starting from the grants, a reader replays a list
+of rule names. Each step must find all its premises already present and
+add a fresh head. A final scan checks that every rule with all premises
+present has its head present. Induction on steps gives a derivation of
+every entry. Conversely, induction on finite derivations puts every
+derivable sign in the row, by the initial grants and the final scan.
+Thus the row is exactly the least closure. Such a trace always exists.
+Firing enabled rules with fresh heads must terminate on a finite
+vocabulary, and at termination the scan succeeds.
+
+In [Closure.Horn](../../agda/Closure.agda#L38-L87) these two inductions
+justify reading row inclusion as `Included` and a counterexample as
+`Miss`. In particular, a proof of the missing head would put it in
+the row, a contradiction. This supplies the constructive refutation
+in `Miss`. A signed denial alone cannot do that. Finite rows decide
+`Test` for each pair of signs. Body search returns `found` or `absent`.
+In the latter case the witnesses belong to `Outside`, the selection
+of all nonsuppliers of the head. Only the chosen witnesses are needed
+to fire the rule. Guards for all rules give `Criterion`, hence additivity
+by `sufficient`. Given the test, `necessary` proves the converse.
+Agda proves these implications. The representation argument here and
+the Python checker sit outside that formal proof.
+
+For $n$ documents, $a$ signed atoms, $m$ rules and $b$ body occurrences
+in total, a row needs at most $a$ rule references. A positive certificate
+shares rows across all rules, using at most $na$ references and $m$
+premise choices. A failure uses a rule identifier, $k$ keys and at most
+$\min(n,k)a$ references. These are counts of indices with row boundaries
+understood. With indexed inputs and constant-time membership, replay
+and the scan cost $O(a+m+b)$ per row including initialization from
+distinct grants. Each rule can fire at most once in a valid trace.
+Checking the chosen guards then takes $O(nm)$ membership tests plus
+validation of the choices. A failure adds $O(k)$ position checks.
+Recomputing rows removes the need to transmit them. Neither approach
+requires enumerating subsets or expanding shared derivations into trees.
+
+The bound of $k$ distinct keys is sharp. If the sole rule has a fresh,
+ungranted head and each of its $k\ge 2$ distinct premises has a different
+sole supplier, only a pool containing all $k$ can fire it. At $k=0$ the
+empty list already certifies failure. An unconditional head follows in
+the empty pool even when every document proves it individually. The
+union of the empty family of closures contains nothing.
+
+For a cyclic example outside the registry, suppose $p\to q$, $q\to p$
+and $q,!p\to r$. A grants $p$ and B grants $!p$. A derives $q$, while
+B cannot start the cycle. Their rows witness failure for $r$. Enlarging
+B’s row by $p,q,r$ gives a closed row that fails replay. A’s bare grant
+passes replay but fails the scan. Adding $\varnothing\to q$ lets B
+derive $r$ alone, yet the unconditional rule now witnesses failure
+at the empty pool.
+
+## Can a guarded addition break the result?
+
+For an extension by rules alone, write $\Delta(p)=W'(p)\setminus W(p)$
+for the new suppliers. **An old guard $p$ for $q$ survives exactly when
+$\Delta(p)\subseteq W'(q)$.** All old suppliers already proved the head
+and keep their proofs. This leaves precisely the new suppliers to check.
+Another position may still guard the rule if the chosen one fails.
+When all singleton closures stay fixed, as in the
+[experimental Spirit rule](theory.md#a-rule-invisible-on-every-individual-document),
+only the added rules need checking.
+
+In [Vincent, *Commonitorium* XIV, analogy of soul and flesh](../../sources/catalog.json#L285-L301),
+the [mapping for `Vincent14`](../../sources/05-chalcedon/case.json#L28-L38)
+reads *uniendo se homini* as `union`. It also grants `!changed` and
+`!fusion`. The excerpt names no mother. Its *Verbum Deus* makes a
+further grant of `god(word)` plausible, though the mapping omits it.
+The [Latin Library edition](https://thelatinlibrary.com/vicentius.html)
+was not consulted.
+
+Suppose an editor took union to imply that the Word was born of Mary
+as human. The narrower reading leaves the circumstances of birth
+unstated. The hypothetical rule `incarnation` takes `union` to
+`born(word,mary,human)`, retaining all 61 rules and every grant.
+Its sole premise necessarily guards it. Yet `Vincent14` and the
+[wills fragments](../../sources/07-wills/case.json#L4-L39) (`681`,
+Exposition, following the five synods, and `2014`, §§4–5) newly supply
+the Word’s human birth. Only `681` among these already supplies the title.
+The other premise of `title`, `god(word)`, has its own counterexample
+in [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L14)
+([council link](https://www.papalencyclicals.net/councils/ecum01.htm),
+unconsulted). The complete failure certificate gives the rule name,
+keys in premise order and singleton traces.
+
+~~~json
+["title", ["Vincent14", "325"], {"Vincent14": ["incarnation"], "325": []}]
+~~~
+
+The first row adds only the birth to Vincent’s three grants. The second
+needs no step beyond the Nicene grants. Each leaves the title OPEN.
+Their pool stays OPEN in the registered program and becomes SUPPORTED
+in the trial. Only `title` loses its guard. If the editor also granted
+Vincent `god(word)`, Vincent alone would support the title in the trial
+and this pair would cease to witness failure. Cyril’s `431` remains
+SUPPORTED by the earlier proof. The negative clause in Cyril warrants
+neither addition. The certificate concerns what follows under each
+editorial choice. It cannot establish which choice the passage warrants.
 
 ## What the search covers
 
@@ -149,9 +266,14 @@ unit of evidence.
 From the repository root run
 
 ```sh
-python3.12 -B -m unittest tests.test_research_hidden_bridges
+python3.12 -B -m unittest tests.test_structure_criterion tests.test_research_hidden_bridges
 ```
 
-The [test](../../tests/test_research_hidden_bridges.py) exhausts the
+The [certificate test](../../tests/test_structure_criterion.py) checks
+22 registered rows with 63 rule applications and 61 guards. It reads
+the printed JSON above and rejects copies missing the certificate or
+its birth inference. It also rejects a missing guard, a circular
+derivation and an incomplete row.
+The [independent census](../../tests/test_research_hidden_bridges.py) exhausts the
 bounds above without early stopping. These are Python checks. [Agda](../../agda/README.md)
 checks emitted contexts and supplies no certificate for this census.
