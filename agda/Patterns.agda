@@ -413,3 +413,38 @@ module SourceFork where
 
   lost : assign (transport up compressed) tt z ≢ assign original tt z
   lost = distinct
+
+module RetractComposition where
+  open ProductRetract using (Retract; split; from-core; diagonal)
+  open Retract
+
+  compose : Retract A B → Retract B C → Retract A C
+  compose r t = split (include t ∘ᵐ include r) (project r ∘ᵐ project t)
+    (λ s x → trans (cong (run (project r) s) (round-trip t s (run (include r) s x)))
+                   (round-trip r s x))
+
+  -- A choice in C must survive both the outer fold and the fold in B.
+  module Stages {Σ : Signature} {A B C : Model Σ}
+                (r : Retract A B) (t : Retract B C) (s : Sort Σ) (z : D C s) where
+    y = run (project t) s z
+
+    Fixed = run (fold (compose r t)) s z ≡ z
+    Both = (run (fold t) s z ≡ z) × (run (fold r) s y ≡ y)
+
+    fixed→stages : Fixed → Both
+    fixed→stages eq = trans (cong (run (include t) s) (sym inner)) eq , inner
+      where
+        inner : run (fold r) s y ≡ y
+        inner = trans (sym (round-trip t s (run (fold r) s y)))
+                      (cong (run (project t) s) eq)
+
+    stages→fixed : Both → Fixed
+    stages→fixed (outer , inner) = trans (cong (run (include t) s) inner) outer
+
+  open SourceFork using (small; large; core)
+
+  square-to-edge : Retract small (large ⊗ large)
+  square-to-edge = compose (from-core core) (diagonal {A = large})
+
+  changed : run (fold square-to-edge) tt (c , c) ≢ (c , c)
+  changed ()

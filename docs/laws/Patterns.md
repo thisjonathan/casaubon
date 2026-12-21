@@ -463,14 +463,68 @@ Existence of shared patterns neither pools grants nor recovers the
 product’s universal mapping property. The inequality example rules out
 an unrestricted extension. Some individual inequalities may still survive.
 
-Every model retracts onto itself. The identity retraction on the fork
-leaves room for the noninjective endomorphism sending c to b and fixing
-a and b. For `SourceFork.core`, minimality needs a separate proof.
-Every endomorphism of the edge fixes the named root and the only possible
-target, hence is injective. By `CoreOf.bound`, every presentation admitting
-maps both ways with this edge has at least two vertices.
+### Where does a pair of choices disappear?
+
+Suppose two readers both choose c as the recipient in the source-only
+fork. Their pair (c,c) survives the [diagonal reduction](#can-the-diagonal-still-pair-the-two-assignments)
+of the square to one fork. Yet when the fork in turn reduces to the
+single edge, expanding the result gives (b,b). Agreement between the
+readers was enough to recover their pair at the first step. Why did
+it cease to suffice?
+
+Where `ProductRetract.combine` reduces two factors in parallel,
+[`RetractComposition`](../../agda/Patterns.agda) follows one reduction
+by another. For any three models of one signature, finite or infinite,
+`compose` has type
+
+```text
+Retract A B → Retract B C → Retract A C
+```
+
+Write i and p for inclusion from A into B and projection back, j and q
+for the corresponding maps between B and C. Inclusion now sends x to
+j(i(x)), and projection sends z to p(q(z)). Both composites preserve
+names and facts at every sorted port by the same map composition used
+above. On the way back to A, q cancels j at i(x), leaving p(i(x)) = x.
+Thus a sequence of reductions like the one in
+[`search_core`](../../casaubon/explore.py) can retain a single projection.
+The proof assumes the two supplied retractions and makes no claim about
+how the search finds them.
+
+Starting in C gives a sharper test. The two implications
+`fixed→stages` and `stages→fixed` in `RetractComposition.Stages` say
+that z returns unchanged exactly when **j(q(z)) = z** and
+**i(p(q(z))) = q(z)**. To see why the second equality is necessary,
+apply q to the claim that j(i(p(q(z)))) = z. Cancelling q after j
+recovers the equality in B. Substituting it back leaves the first
+equality in C. Conversely, the two equalities reduce the composite
+to z. This test applies separately to every value of an assignment.
+
+In `square-to-edge`, q takes the first coordinate and j repeats it,
+while p and i are the fork projection and inclusion above. The target
+(b,c) passes the test in the fork because b survives, but repeating b
+loses c. The target (c,c) passes only the test in the square because
+the fork sends c back to b. Both yield (b,b) for different reasons.
+Only the second loss depends on treating generation and procession as
+one relation and leaving the recipients unnamed. Retaining the separate
+predicates of `381` would invalidate the fold from c to b while still
+allowing the diagonal reduction.
+
+The intermediate fork itself shows why a retraction need carry no
+minimality certificate. It retracts from its square even though sending
+c to b and fixing a and b is a noninjective endomorphism. For
+`SourceFork.core`, minimality needs a separate proof. Every endomorphism
+of the edge fixes the named root and the only possible target, hence is
+injective. By `CoreOf.bound`, every presentation admitting maps both ways
+with this edge has at least two vertices.
 
 ### Reproducing the query check
+
+The [successive reductions test](../../tests/test_theorem_retract_compose.py)
+checks the six maps on names and edges, both starting vertices of the
+edge and all nine pairs in the square. Only (a,a) and (b,b) return
+unchanged. It runs with
+`python3.12 -B -m unittest tests.test_theorem_retract_compose`.
 
 From the root, `python3.12 -B -m unittest tests.test_foundations_cores`
 runs the [regressions](../../tests/test_foundations_cores.py). They check
