@@ -1,5 +1,5 @@
 """Compare all proof alternatives with forward closure on a fixed book pool."""
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from pathlib import Path
 import unittest
 
@@ -72,6 +72,47 @@ class GrantSupportTests(unittest.TestCase):
         inferred = dialogue.close(local=dict.fromkeys(cross, "trial"))
         self.assertEqual(inferred[EVENT].origin.split()[0], "cross")
         self.assertEqual(dialogue.status(dialogue.close(), EVENT), "open")
+
+    def test_single_pass_deletion_orders(self):
+        def sweep(order, *, local=False):
+            current = frozenset(order)
+            for grant in order:
+                trial = current - {grant}
+                known = (dialogue.close(local=dict.fromkeys(trial, "trial"))
+                         if local else dialogue.close(sorted(trial)))
+                if EVENT in known:
+                    current = trial
+            return current
+
+        mixed = ("451", "431")
+        self.assertIn(("passion", mixed), list(routes(EVENT)))
+        self.assertEqual([sweep(order) for order in permutations(mixed)],
+                         [frozenset({"431"})] * 2)
+        # Removing a book removes all its clauses, including repeated uses.
+        self.assertEqual(sweep(("431", "431")), frozenset({"431"}))
+        self.assertEqual(sweep(("431", "Cyril12", "431")), frozenset({"Cyril12"}))
+        results = [sweep(order) for order in permutations(POOL)]
+        self.assertEqual(len(results), 24)
+        self.assertCountEqual(results, [frozenset({key})
+                                        for key in ("431", "Cyril12", "Leo28")] * 8)
+        pair = ("sameperson(child,word)", "suffered(child,human)")
+        self.assertEqual([sweep(order, local=True) for order in permutations(pair)],
+                         [frozenset(pair)] * 2)
+
+        # Withhold just Cyril's identity mapping, retaining the child's suffering.
+        trial = dict.fromkeys(DOCS["431"].claims.keys() - {pair[0]}, "trial")
+        self.assertEqual(dialogue.status(dialogue.close(local=trial), EVENT), "open")
+        self.assertEqual(dialogue.status(dialogue.close(("451",), trial), EVENT), "supported")
+
+        source = (ROOT / "agda/GrantSupports.agda").read_text(encoding="utf-8")
+        guide = (ROOT / "docs/laws/KnowledgeOrder.md").read_text(encoding="utf-8")
+        for name in ("sweep", "staysFailed", "indispensable", "extract",
+                     "fromProof", "orderComplete", "onProof"):
+            self.assertRegex(source, rf"(?m)^  {name} :")
+            self.assertIn(f"`{name}`", guide)
+        for phrase in ("Cyril II, union and birth", "Definition, final confession",
+                       "24 orders", "decidable grant equality"):
+            self.assertIn(phrase, guide)
 
     def test_checked_theorem_and_reduced_dialogue(self):
         module = ROOT / "agda/GrantSupports.agda"

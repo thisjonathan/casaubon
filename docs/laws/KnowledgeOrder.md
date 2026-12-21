@@ -902,20 +902,35 @@ ways through the four selected books.
 | `passion` | 431, 431 | Yes, one book |
 | `passion` | 451, 431 | No |
 
-In the last row [451, Definition, final confession](https://www.papalencyclicals.net/councils/ecum04.htm)
-supplies identity and [431, Cyril II, suffering](https://www.papalencyclicals.net/councils/ecum03.htm)
-supplies the child’s suffering. Cyril II, union and birth already supplies
-identity. The proof `redundant` uses that replacement to refute minimality
-even though both books occur. The first two rows have distinct proof
-terms. The fourth row illustrates contraction.
+The last two rows attribute the same suffering to the same subject.
+Why can the last proof afford to lose a book? In that argument
+[451, Definition, final confession](https://www.papalencyclicals.net/councils/ecum04.htm)
+identifies Mary’s child with the Word, while
+[431, Cyril II, suffering](https://www.papalencyclicals.net/councils/ecum03.htm)
+attributes suffering to the child in his humanity. The rule `passion`
+transfers the attribution to the Word without changing the respect in
+which he suffered. The [mapping of Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L18)
+already grants that very identity, `sameperson(child,word)`. Replacing
+the first premise’s source therefore gives the fourth row. Both leaves
+now draw on one book. This is how `redundant` refutes the necessity of
+Chalcedon even in an argument that actually cites it.
 
-What if the two clauses of `431` can be withdrawn separately?
-In the hypothetical context of `twoGrants`, only the local premises
-`sameperson(child,word)` and `suffered(child,human)` remain. Agda
-checks that every proof in a subcontext needs both. There is no book
-to supply the event and no crucifixion premise for `cross`. Of the
-four subsets only the pair succeeds. Thus the same theorem covers
-both a one-book minimum and a two-premise minimum.
+That replacement depends on how we read Cyril. The local Greek
+excerpts on [the origin of divinity](../../sources/catalog.json#L95-L110)
+and [the four adverbs](../../sources/catalog.json#L157-L175)
+do not themselves supply the two identity grants. Those come from the
+broader passage mappings. If a reader provisionally withheld identity
+from Cyril’s union and birth clause while retaining the child’s suffering,
+the mixed argument would still work, but the fourth row would disappear.
+Chalcedon would become indispensable within this pair of books. Deleting
+`431` altogether would also remove the very suffering that needs a subject.
+
+The hypothetical context of `twoGrants` isolates the distinction. A
+speaker grants only `sameperson(child,word)` and `suffered(child,human)`
+as separate local premises. With no book to replace either premise and
+no crucifixion premise for `cross`, every proof requires both grants.
+Agda checks this necessity for arbitrary subcontexts. Of the four
+subsets only the pair succeeds.
 
 The [local catalog](../../sources/catalog.json#L126-L155) reads both
 events in the required confession as human. Withholding Cyril’s direct
@@ -926,6 +941,61 @@ singleton. Both trials leave the full pool **SUPPORTED**. This observation
 cannot choose between the [editorial readings](../../sources/04-ephesus/README.md#god-suffered).
 Only local excerpts and mappings were consulted. The linked editions
 remain unconsulted.
+
+### Which support survives a single pass?
+
+In the mixed proof, trying to withdraw `431` first leaves Chalcedon
+without a premise for the child’s suffering. Once that attempt fails,
+can losing Chalcedon make it worth trying again? Any proof available
+after both withdrawals would already have worked without `431` at the
+first attempt. This is `staysFailed`, an application of transport.
+In either order only `431` survives.
+
+The same argument gives an extraction procedure even where no single
+book suffices. The earlier `rebuild` and `exhausts` characterize a
+minimum once we have one. To find one, the `Deletion` module assumes
+decidable grant equality and a decision for derivability of the chosen
+sign on each finite list. At each entry in a schedule, `sweep` tries
+removing **all** occurrences of that grant from the current list.
+A successful test supplies a new derivation, which may use a different
+argument. A failed test supplies a refutation of derivability without
+the grant. This refutation says nothing about derivability of the
+opposite sign.
+
+If the schedule covers the starting list, every survivor has such a
+refutation in the final context. To see why that suffices, consider
+any proof in a smaller context, even one whose membership we cannot
+decide. The lemma `indispensable` looks for a survivor in the finite
+leaves of this proof. Finding it gives access in the smaller context.
+If it were absent, the proof could be rebuilt without it, contradicting
+the refutation. Thus `extract` returns the existing `Minimal` certificate
+with its derivation. For an arbitrary initial proof, `fromProof` uses
+its leaf occurrences as both pool and schedule. A repeated entry can
+repeat a test but cannot restore a deleted grant.
+
+Conversely, `orderComplete` constructs an order for **every** minimum
+contained in a sufficient finite pool. We can recognize membership in
+the target by inspecting its own proof, since `exhausts` makes the
+leaves cover the target. The construction places all outside occurrences first,
+preserving the order within each group. Each of these deletions must
+succeed because the desired proof remains available. The rest of the
+pass can only shrink the pool further, and minimality forces the final
+set to cover the target. The two agree by mutual inclusion. This is
+inclusion minimality, with no comparison of the sizes of incomparable
+supports.
+
+The starting pool matters. Applied to the mixed proof, `onProof` can
+only recover minima among its leaves. With all four books available,
+each of `431`, `Cyril12` and `Leo28` suffices alone. Whichever of these
+three comes last survives, giving eight of the 24 orders to each.
+Both orders of the separate local premises retain the pair. The
+[whole-document theorem](../research/theory.md) explains why the
+book minima here are singletons. The deletion argument uses monotonicity,
+finite proof leaves and the stated decisions, so it also handles the local
+pair. One pass finds one support. The subset search below checks all
+of them for the books.
+
+### What can a reader check in the dialogue?
 
 Each transcript starts in a fresh `python3.12 -B dialogue.py` session
 with no grants or readings. A pools the shared book with three personal

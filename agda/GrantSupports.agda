@@ -252,3 +252,216 @@ module Passion where
   twoGrants : MinimalLeaves Separate event
   twoGrants = toLeaves (minimum (rule-passion (given (left here)) (given (right here)))
                                bothNeeded)
+
+-- A schedule may repeat grants. A deletion excludes every occurrence.
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Base using (⊥-elim; fst; snd)
+
+data Dec (A : Set) : Set where
+  yes : A → Dec A
+  no : (A → ⊥) → Dec A
+
+data In : List Grant → Scope where
+  head : ∀ {g xs} → In (g ∷ xs) g
+  tail : ∀ {g h xs} → In xs g → In (h ∷ xs) g
+
+_++_ : List Grant → List Grant → List Grant
+[] ++ ys = ys
+(g ∷ xs) ++ ys = g ∷ (xs ++ ys)
+
+record Enumeration (Γ : Scope) : Set where
+  constructor enum
+  field
+    items : List Grant
+    listIn : Inclusion (In items) Γ
+    listed : Inclusion Γ (In items)
+open Enumeration public
+
+enumerate : (t : Tree) → Enumeration (Member t)
+enumerate (leaf g) = enum (g ∷ []) (λ { head → here }) (λ { here → head })
+enumerate (fork l r) with enumerate l | enumerate r
+... | enum xs f i | enum ys h j = enum (xs ++ ys) (join xs f)
+    (merge (λ x → front (i x)) (λ y → back xs (j y)))
+  where
+  join : (zs : List Grant) → Inclusion (In zs) (Member l) →
+         Inclusion (In (zs ++ ys)) (Member (fork l r))
+  join [] k x = right (h x)
+  join (_ ∷ zs) k head = left (k head)
+  join (_ ∷ zs) k (tail x) = join zs (λ y → k (tail y)) x
+
+  front : ∀ {zs g} → In zs g → In (zs ++ ys) g
+  front head = head
+  front (tail x) = tail (front x)
+
+  back : (zs : List Grant) → Inclusion (In ys) (In (zs ++ ys))
+  back [] x = x
+  back (_ ∷ zs) x = tail (back zs x)
+
+module Deletion (equal : (g h : Grant) → Dec (g ≡ h))
+                (s : Signed) (decide : (xs : List Grant) → Dec (Derive (In xs) s)) where
+
+  lookup : (xs : List Grant) (g : Grant) → Dec (In xs g)
+  lookup [] g = no λ ()
+  lookup (h ∷ xs) g with equal h g
+  ... | yes refl = yes head
+  ... | no apart with lookup xs g
+  ...   | yes x = yes (tail x)
+  ...   | no absent = no λ { head → apart refl ; (tail x) → absent x }
+
+  record Cut (g : Grant) (xs : List Grant) : Set where
+    constructor cut
+    field
+      rest : List Grant
+      subset : Inclusion (In rest) (In xs)
+      gone : In rest g → ⊥
+      spare : ∀ {h} → In xs h → h ≢ g → In rest h
+
+  erase : (g : Grant) (xs : List Grant) → Cut g xs
+  erase g [] = cut [] (λ ()) (λ ()) (λ ())
+  erase g (h ∷ xs) with erase g xs | equal h g
+  ... | cut ys i out keep | yes refl =
+    cut ys (λ x → tail (i x)) out
+      (λ { head ne → ⊥-elim (ne refl) ; (tail x) ne → keep x ne })
+  ... | cut ys i out keep | no ne =
+    cut (h ∷ ys) (λ { head → head ; (tail x) → tail (i x) })
+      (λ { head → ne refl ; (tail x) → out x })
+      (λ { head _ → head ; (tail x) p → tail (keep x p) })
+
+  Failed : Scope → Grant → Set
+  Failed Γ g = Derive (λ h → Γ h × (h ≢ g)) s → ⊥
+
+  staysFailed : ∀ {Γ Δ g} → Inclusion Δ Γ → Failed Γ g → Failed Δ g
+  staysFailed i reject d = reject (transport (λ x → i (fst x) , snd x) d)
+
+  -- Decide membership in the competitor's finite trace, never in Δ.
+  indispensable : ∀ {Γ Δ g} → Failed Γ g → Inclusion Δ Γ → Derive Δ s → Δ g
+  indispensable {Γ} {Δ} {g} reject i d with enumerate (tree (least collect d))
+  ... | enum xs f j with lookup xs g
+  ...   | yes x = inside d (f x)
+  ...   | no absent = ⊥-elim (reject (rebuild d lift))
+    where
+    lift : Inclusion (leaves d) (λ h → Γ h × (h ≢ g))
+    lift x = i (inside d x) , (λ { refl → absent (j x) })
+
+  record Pass (xs order : List Grant) : Set where
+    constructor done
+    field
+      final : List Grant
+      shrinks : Inclusion (In final) (In xs)
+      derivation : Derive (In final) s
+      tested : ∀ {g} → In order g → In final g → Failed (In final) g
+  open Pass public
+
+  sweep : (order xs : List Grant) → Derive (In xs) s → Pass xs order
+  sweep [] xs d = done xs (λ x → x) d (λ ())
+  sweep (g ∷ order) xs d with erase g xs
+  ... | cut ys i out keep with decide ys
+  ...   | yes e = success (sweep order ys e)
+    where
+    success : Pass ys order → Pass xs (g ∷ order)
+    success (done zs j p t) = done zs (λ x → i (j x)) p
+      (λ { head x → ⊥-elim (out (j x)) ; (tail u) → t u })
+  ...   | no reject = failure (sweep order xs d)
+    where
+    failed : Failed (In xs) g
+    failed p = reject (transport (λ x → keep (fst x) (snd x)) p)
+
+    failure : Pass xs order → Pass xs (g ∷ order)
+    failure (done zs j p t) = done zs j p
+      (λ { head _ → staysFailed j failed ; (tail u) → t u })
+
+  extract : ∀ {xs order} (p : Pass xs order) → Inclusion (In xs) (In order) →
+            Minimal (In (final p)) s
+  extract p cover = minimum (derivation p) λ i d x →
+    indispensable (tested p (cover (shrinks p x)) x) i d
+
+  fromProof : ∀ {Γ} (d : Derive Γ s) →
+              let a = enumerate (tree (least collect d))
+                  p = sweep (items a) (items a) (rebuild d (listed a))
+              in Minimal (In (final p)) s
+  fromProof d = extract (sweep (items a) (items a) (rebuild d (listed a))) (λ x → x)
+    where a = enumerate (tree (least collect d))
+
+  -- Split is a stable partition of the original occurrences. Concatenating
+  -- the two outputs changes only the order in which grants are tested.
+  data Split (M : Scope) : List Grant → List Grant → List Grant → Set where
+    empty : Split M [] [] []
+    outside : ∀ {g xs os is} → (M g → ⊥) → Split M xs os is →
+              Split M (g ∷ xs) (g ∷ os) is
+    target : ∀ {g xs os is} → M g → Split M xs os is →
+             Split M (g ∷ xs) os (g ∷ is)
+
+  record Partition (M : Scope) (xs : List Grant) : Set where
+    constructor parts
+    field
+      before after : List Grant
+      split : Split M xs before after
+  open Partition public
+
+  -- A minimum is decidable via its own proof, even if presented abstractly.
+  membership : ∀ {M} → Minimal M s → (g : Grant) → Dec (M g)
+  membership m g with enumerate (tree (least collect (proof m)))
+  ... | enum xs f j with lookup xs g
+  ...   | yes x = yes (inside (proof m) (f x))
+  ...   | no absent = no λ x → absent (j (covers (toLeaves m) x))
+
+  partition : ∀ {M} → Minimal M s → (xs : List Grant) → Partition M xs
+  partition m [] = parts [] [] empty
+  partition m (g ∷ xs) with partition m xs | membership m g
+  ... | parts os is p | no absent = parts (g ∷ os) is (outside absent p)
+  ... | parts os is p | yes x = parts os (g ∷ is) (target x p)
+
+  disjoint : ∀ {M xs os is g} → Split M xs os is → In os g → M g → ⊥
+  disjoint (outside absent p) head = absent
+  disjoint (outside absent p) (tail x) = disjoint p x
+  disjoint (target x p) y = disjoint p y
+
+  remaining : ∀ {M xs os is g} → Split M xs os is → In xs g → (In os g → ⊥) → M g
+  remaining (outside absent p) head out = ⊥-elim (out head)
+  remaining (outside absent p) (tail x) out = remaining p x (λ y → out (tail y))
+  remaining (target x p) head out = x
+  remaining (target x p) (tail y) out = remaining p y out
+
+  -- Any sufficient target survives the outside prefix. Once the current
+  -- pool lies inside it, *any* suffix still finishes inside it.
+  prefix : ∀ {M xs} (os is : List Grant) (d : Derive (In xs) s) →
+           Derive M s → Inclusion M (In xs) →
+           (∀ {g} → In os g → M g → ⊥) →
+           (∀ {g} → In xs g → (In os g → ⊥) → M g) →
+           Inclusion (In (final (sweep (os ++ is) xs d))) M
+  prefix {xs = xs} [] is d e i apart rest x = rest (shrinks (sweep is xs d) x) (λ ())
+  prefix {M} {xs} (g ∷ os) is d e i apart rest with erase g xs
+  ... | cut ys j out keep with decide ys
+  ...   | no reject = ⊥-elim (reject (transport save e))
+    where
+    save : Inclusion M (In ys)
+    save x = keep (i x) (λ { refl → apart head x })
+  ...   | yes p = prefix os is p e save (λ x → apart (tail x)) fewer
+    where
+    save : Inclusion M (In ys)
+    save x = keep (i x) (λ { refl → apart head x })
+
+    fewer : ∀ {h} → In ys h → (In os h → ⊥) → M h
+    fewer x absent = rest (j x) (λ { head → out x ; (tail y) → absent y })
+
+  record Realizes {xs : List Grant} (d : Derive (In xs) s) (M : Scope) : Set where
+    constructor realizes
+    field
+      plan : Partition M xs
+    result = sweep (before plan ++ after plan) xs d
+    field
+      below : Inclusion (In (final result)) M
+      above : Inclusion M (In (final result))
+
+  orderComplete : ∀ {xs M} (d : Derive (In xs) s) → Minimal M s →
+                  Inclusion M (In xs) → Realizes d M
+  orderComplete {xs} d m i with partition m xs
+  ... | parts os is p = realizes (parts os is p) sub
+      (needed m sub (derivation (sweep (os ++ is) xs d)))
+    where
+    sub = prefix os is d (proof m) i (disjoint p) (remaining p)
+
+  onProof : ∀ {Γ M} (d : Derive Γ s) → Minimal M s → Inclusion M (leaves d) →
+            Realizes (rebuild d (listed (enumerate (tree (least collect d))))) M
+  onProof d m i = orderComplete (rebuild d (listed a)) m (λ x → listed a (i x))
+    where a = enumerate (tree (least collect d))
