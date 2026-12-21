@@ -368,7 +368,8 @@ def lookup_notes(key, term, *, reference=None, limit=20):
     return {"hits": hits, "truncated": False}
 
 
-def search_notes(key, term, *, limit=20, width=80, group_nested=False):
+def search_notes(key, term, *, limit=20, width=80, group_nested=False,
+                 include_offsets=False):
     """Find overlapping substrings in one digest-checked edition's TEI notes.
 
     >>> from casaubon.patristics import search_notes
@@ -392,6 +393,15 @@ def search_notes(key, term, *, limit=20, width=80, group_nested=False):
     Whitespace collapses as in the reader. Lookup ignores case and accents
     but form and context retain the original spelling.
 
+    With include_offsets=True, start and end are zero-based, half-open
+    Unicode indices in the full normalized note. By default they slice
+    the text returned by lookup_notes. With group_nested=True they index
+    the combined outer note. Even identical windows can then be distinguished.
+
+    >>> result = search_notes("decrees-grc", "θεου", width=4, include_offsets=True)
+    >>> [(h["reference"], h["note"], h["start"], h["end"]) for h in result["hits"]]
+    [('2.3', 2, 108, 112), ('2.3', 2, 132, 136), ('2.3', 2, 145, 149)]
+
     Limit is 1–1000 hits (default 20). Only a further hit sets truncated.
     Width is 1–240 code points (default 80), including the entire match.
     Blank folded queries and oversized queries or matches raise ValueError.
@@ -405,8 +415,11 @@ def search_notes(key, term, *, limit=20, width=80, group_nested=False):
         for start, end in _matches(text, needle):
             if len(hits) == limit:
                 return {"hits": hits, "truncated": True}
-            hits.append(dict(edition=key, reference=ref, note=ordinal,
-                             form=text[start:end], context=_context(text, start, end, width)))
+            hit = dict(edition=key, reference=ref, note=ordinal,
+                       form=text[start:end], context=_context(text, start, end, width))
+            if include_offsets:
+                hit.update(start=start, end=end)
+            hits.append(hit)
     return {"hits": hits, "truncated": False}
 
 
