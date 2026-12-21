@@ -210,6 +210,28 @@ module AssociateProduct {Σ : Signature} (A B C : Model Σ) where
   observe-C : ((rightC ∘ᵐ forward) ≈ leftC) × ((leftC ∘ᵐ backward) ≈ rightC)
   observe-C = right-law leftB leftC , right-law (pair rightA rightB) rightC
 
+module SwapProduct where
+  swap : (A B : Model Σ) → A ⊗ B ⇒ B ⊗ A
+  swap A B = pair (π₂ {A = A} {B = B}) (π₁ {A = A} {B = B})
+
+  first : (A B : Model Σ) →
+          (π₁ {A = B} {B = A} ∘ᵐ swap A B) ≈ π₂ {A = A} {B = B}
+  first A B = left-law (π₂ {A = A} {B = B}) (π₁ {A = A} {B = B})
+
+  second : (A B : Model Σ) →
+           (π₂ {A = B} {B = A} ∘ᵐ swap A B) ≈ π₁ {A = A} {B = B}
+  second A B = right-law (π₂ {A = A} {B = B}) (π₁ {A = A} {B = B})
+
+  involutive : (A B : Model Σ) → (swap B A ∘ᵐ swap A B) ≈ idᵐ
+  involutive A B s x = refl
+
+  mapFactors : {A B X Y : Model Σ} → (A ⇒ X) → (B ⇒ Y) → A ⊗ B ⇒ X ⊗ Y
+  mapFactors {A = A} {B} f g = pair (f ∘ᵐ π₁ {B = B}) (g ∘ᵐ π₂ {A = A})
+
+  natural : {A B X Y : Model Σ} (f : A ⇒ X) (g : B ⇒ Y) →
+            (swap X Y ∘ᵐ mapFactors f g) ≈ (mapFactors g f ∘ᵐ swap A B)
+  natural f g s x = refl
+
 -- One assignment supplies every occurrence of each variable.
 module Conjunctive (S : Signature) (V : Sort S → Set) where
   infixr 4 _∧_

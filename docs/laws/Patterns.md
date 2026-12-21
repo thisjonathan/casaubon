@@ -278,6 +278,57 @@ from an isomorphism alone.
 python3.12 -B -m unittest tests.test_theorem_associate_product
 ```
 
+## Which witness supplied the predecessor?
+
+In the [comparison of the fork and chain](#check-the-fourth-witness),
+the predecessor of c is a in the fork and b in the chain. Writing the
+chain first turns the fourth witness (a,b) into (b,a). If we kept
+reading the first coordinate as the fork’s answer, we would attribute
+the edge b → c to a graph in which b has no outgoing edge.
+
+Where `AssociateProduct` changes brackets, [`SwapProduct`](../../agda/Patterns.agda)
+exchanges the two observations. For any models A and B of one signature,
+`swap` pairs the second projection with the first. Thus it exchanges
+the interpretations of each name and the two pieces of evidence for
+each fact while keeping the argument ports in place. Its laws are
+pointwise on every sort.
+
+```text
+first        π₁ ∘ᵐ swap A B ≈ π₂
+second       π₂ ∘ᵐ swap A B ≈ π₁
+involutive   swap B A ∘ᵐ swap A B ≈ idᵐ
+```
+
+The laws `first` and `second` determine the map by the existing
+`unique` theorem. In particular, for any pattern Q the exchanged
+assignment into B ⊗ A is the unique pairing of the original assignments
+in reverse order, up to `≈`. Mere existence of a shared solution would
+leave its coordinates unspecified. Applying `involutive` in both orders
+gives the two inverse laws without finiteness or equality of proof terms.
+
+What if each witness undergoes a different reduction? For arbitrary
+homomorphisms f from A to X and g from B to Y, `mapFactors` applies
+one map per coordinate. The law `natural` says
+
+```text
+swap X Y ∘ᵐ mapFactors f g ≈ mapFactors g f ∘ᵐ swap A B
+```
+
+Both routes send (x,y) to (g(y),f(x)), even if the maps merge choices.
+The need to exchange the maps is easiest to miss when A and B coincide.
+Consider two copies of the fork with only the source a named. Let f
+send both leaves to b and g send both to c. Each fixes a and preserves
+both arrows. Folding the target (b,c) and then swapping gives (c,b).
+Swapping first but leaving f on the left gives (b,c), another legal
+target. Checking only that an edge survives would miss the error.
+
+The [finite check](../../tests/test_theorem_swap_product.py) covers
+all nine vertices and four edges of this square. It runs with
+`python3.12 -B -m unittest tests.test_theorem_swap_product`.
+The exchange works just as well with all three names in place.
+The freedom to merge the two recipients depends on what we leave
+out of the signature.
+
 ## Do two recipient variables require two recipients?
 
 In the [381 column, Spirit clause](../../sources/catalog.json#L79-L94),
