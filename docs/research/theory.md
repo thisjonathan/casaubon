@@ -76,6 +76,71 @@ count document–sign pairs, including inferred signs. The theorem explains
 why there is no larger minimal support. It cannot decide whether a writer
 intended a self-contained argument.
 
+### When can a single grant predict every pooled and shared answer?
+
+The [common ground study](common-ground.md) asks what happens when
+two speakers retain only their shared premises. Suppose we alternate
+that operation with pooling as often as we like. For a fixed sign $q$,
+can we compute the answer by applying AND and OR to the individual
+documents’ answers, without replaying any proofs?
+
+For a finite collection, **two tests decide every expression**. Let
+$W$ contain the documents whose closures include $q$. Form
+
+$$
+L=\bigcap_{d\in W} D_d,\qquad U=\bigcup_{d\notin W}D_d.
+$$
+
+1. If $W$ is nonempty, $L$ must prove $q$.
+2. $U$ must fail to prove $q$.
+
+Each failed test gives a counterexample expression. We allow the empty
+pool and only nonempty intersections. The tests use direct grants
+throughout. Silence and explicit denial of $q$ both put a document
+outside $W$ for this one sign. The opposite sign has its own test.
+
+For sufficiency, take any expression of unions and intersections of
+the grant sets. If its Boolean answer is true, the resulting grants
+contain $L$. Every grant common to the suppliers starts present wherever
+the answer starts true, and both operations preserve this implication.
+If the answer is false, the resulting grants are contained in $U$.
+Every grant absent from $U$ starts present only where the answer starts
+true. Monotonicity of consequence now gives the correct verdict in
+both cases. If there are no suppliers every expression is bounded
+above by $U$. The proof works for **any monotone query**, even when
+the surrounding calculus fails the union test on other signs.
+[Agreement.exact](../../agda/Closure.agda) proves the two bounds and
+sufficiency for a query with decidable individual answers and both
+extremal tests satisfied.
+
+There is a stronger consequence for a sign that occurs. Since $L$
+proves it and $U$ does not, some grant belongs to $L$ and lies outside
+$U$. Every such grant has exactly the supplier pattern of $q$. Membership
+of **any one** of them gives the right answer on every expression.
+The grant need not entail the conclusion on its own.
+
+Of the **65 distinct signs** reachable in the pooled collection, 60
+pass both tests. For 41 the sign itself is a matching direct grant.
+For 19 the prediction uses a different grant. Five fail on common
+ground, the Word’s human birth, the Marian title, human suffering and
+procession from the Father and from the Son. All five pass the union
+test. Those are precisely the places where a general theory of pooled
+answers needs a further qualification for shared premises in this corpus.
+
+In [Augustine and Florence](../studies/13-procession.md), both the
+one-principle count and joint origin predict the denial of two principles.
+Even closing **every** union and intersection of these 22 fragments
+cannot distinguish the two predictors. Yet the count alone derives
+the denial and joint origin alone leaves it open. The narrow reading
+of Augustine below separates them by withholding joint origin. Varying
+the editorial mapping can reveal something that no recombination of
+the original documents can show.
+
+The [finite test](../../casaubon/theory.py) returns the grants in
+$L\setminus U$ for each supplied sign. The [independent check](../../tests/test_structures.py)
+also closes small collections of input sets and answer bits under both
+operations until no new expression values occur.
+
 ### A rule invisible on every individual document
 
 The [Spirit clause](../studies/03-constantinople.md) associates the Spirit

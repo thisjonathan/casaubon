@@ -104,7 +104,7 @@ SCHEMAS["historian"] = obj(
 SCHEMAS["synthesis"] = obj(
     results={
         "type": "array",
-        "items": obj(task={"type": "string", "minLength": 1, "maxLength": 32},
+        "items": obj(task={"type": "string", "minLength": 1, "maxLength": 256},
                      finding=NOTE, limitation=NOTE),
         "minItems": 0,
         "maxItems": 5,

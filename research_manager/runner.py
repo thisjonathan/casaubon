@@ -191,7 +191,7 @@ def next_ready(s, cid, now, avoid_overlap):
 def claim(
     s, cid, now, *, rolling_head=False, implementation_followups=False, allow_browser=False,
     replan_minutes=None, editorial_minutes=None, avoid_overlap=False,
-    synthesis_every=None, historian_every=None,
+    synthesis_every=None, historian_every=None, auto_revise=False,
 ):
     with s.write():
         c = s.campaign(cid)
@@ -213,7 +213,9 @@ def claim(
             )["n"]
             if remaining <= reviews:
                 return
-            purpose, planned = synthesis.schedule(s, c, synthesis_every, historian_every)
+            purpose, planned = synthesis.schedule(
+                s, c, synthesis_every, historian_every, auto_revise=auto_revise
+            )
             if not planned:
                 planned = editorial.schedule(s, c, now, editorial_minutes)
                 purpose = "editorial"
@@ -727,6 +729,7 @@ def run(s, args):
                     synthesis_every=getattr(args, "synthesis_every", None),
                     historian_every=getattr(args, "historian_every", None),
                     avoid_overlap=getattr(args, "avoid_overlap", False),
+                    auto_revise=revise,
                 )
                 if job:
                     aid, nonce = job
