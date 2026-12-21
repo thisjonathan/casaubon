@@ -15,7 +15,7 @@ they can prove together has a precise form in Agda.
 | Which readings remain distinguishable after a loss? | [Separation](Separation.agda) | [One will, two witnesses](#which-distinctions-survive-one-loss) |
 | Can one copying error obscure the reading? | [Separation](Separation.agda) | [Two explanations for one record](#which-answer-was-copied-wrongly) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
-| Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
+| Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) · [Agreement](#must-two-wills-agree) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 | When does disclosure recover a reading? | [Manifestation](Manifestation.agda) | [Copies and editorial choices](#when-does-naming-the-editors-choice-resolve-a-tie) |
@@ -461,6 +461,48 @@ two-element carrier in the forward direction. The subject
 is fixed throughout the Agda argument. Neither its unity nor the agreement
 of the wills supplies the hypothetical function. The [personal will in
 Cairo §8](../docs/studies/07-wills.md) belongs to a separate count.
+
+### Must two wills agree?
+
+In the [local account of the *Exposition*](../sources/07-wills/README.md)
+the human will follows the divine. If the same person acts in both
+natures, what does “follows” add? The [mapping for `681`](../sources/07-wills/case.json#L8-L21)
+records one subject, two natural wills and two activities. It also grants
+`concord` and the signed denial `!opposition` separately.
+
+Consider just one decision. Suppose each will selects one of two
+alternatives, left or right. In [`FixedCounts.witnesses`](Independence.agda)
+the divine will selects left in both models. Changing the human choice
+from left to right breaks agreement while leaving the acting subject
+and both faculty counts untouched. The second model therefore tests
+what the numerical clauses alone can establish. Equality of choices
+cannot even tell us **which** will follows the other.
+
+One might understand unity of agency more strongly. Suppose the subject
+alone determines the choice. For a will $W(n)$ belonging to nature $n$,
+write $o(W(n))$ for its choice and $s(n)$ for its subject. The stronger
+reading requires **one** function $r$ from persons to choices satisfying
+
+$$
+o(W(n)) = r(s(n)) \qquad (n = D,H).
+$$
+
+Since both natures have the same subject, the right side gives the
+same answer twice (`VolitionalAgreement.throughSubject`). Allowing a
+different function for each nature would admit the split choice again.
+For any split quotient of wills and any output type, the section lets
+`FacultyMap.determinedByImages` extend this conclusion to every will
+in the carrier (`VolitionalAgreement.common`).
+
+Conversely, if the choices agree, assigning their common value to every
+person supplies such a function (`VolitionalAgreement.fromAgreement`).
+The [finite check](../tests/test_theorem_agreement_map.py) shows why
+this construction explains so little about the other persons. With
+three persons and two alternatives, four functions fit each agreeing
+pair because the two persons outside the decision can answer freely.
+Factorization thus expresses exactly agreement on this decision. It
+supplies neither a direction of following nor a count of personal wills,
+and adds no rule to the dialogue.
 
 ## Relational comparison
 
