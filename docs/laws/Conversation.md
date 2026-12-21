@@ -75,17 +75,91 @@ affirmation. A function from a derivation to ⊥ would rule it out.
 The [local mapping](../../sources/04-ephesus/case.json) for
 [431, Cyril II, union and birth](https://www.papalencyclicals.net/councils/ecum03.htm)
 supplies the three starting premises together. The trial distributes them
-by hand. The reply under `Nestorius` grants `christotokos(mary)` and lacks
-the birth premise. In isolation it leaves the title question OPEN in this
-fragment. Only the repository mapping was consulted.
+by hand. Both objections in Γ₅ are hypothetical. Attributing either to
+a participant in the exchange of letters would require a further reading.
+
+## Does a preference for Christotokos count as a denial?
+
+The [reply under `Nestorius`](../../sources/04-ephesus/case.json#L25-L35)
+grants `christotokos(mary)` and denies that Mary bore the Word in his
+divinity. Neither settles whether she bore him in his humanity. On the
+[local reading of the reply](../../sources/04-ephesus/README.md), the
+preference for *Christotokos* leaves *Theotokos* OPEN in this fragment.
+When A adopts `431` and B adopts `Nestorius`, Cyril’s argument supplies
+the affirmation and the pool answers SUPPORTED. Reading the preference
+as an explicit rejection would give B an additional commitment,
+`B - theotokos(mary)`.
+B would then be OPPOSED and the pool would answer BOTH. Only the local
+notes and mappings were consulted, including “Reply on impassibility
+and the Marian title”. The [letters](https://www.papalencyclicals.net/councils/ecum03.htm)
+were not consulted directly.
+
+Could the two letters together yield that denial even if neither voice
+could defend it alone? [DenialObservation.titleDenial](../../agda/Pooling.agda)
+answers for **any two voices with certified private verdicts on the title**.
+The pool derives the denial exactly when at least one verdict is OPPOSED
+or BOTH. In [Δ₃ below](#two-routes-to-the-title), B alone supplies
+the denial while also affirming the title. Requiring agreement would
+miss B’s objection. Conversely, two OPEN answers exclude a pooled
+denial even though they leave the pooled affirmation undecided.
+
+The [join of the verdicts](KnowledgeOrder.md) records each sign that
+either speaker can prove. Every such proof carries into the pool.
+For the converse, the decisive question is how a proof of
+`!theotokos(mary)` could end. In the [generated calculus](../../agda/Councils.agda)
+no book clause or rule concludes that sign. The only possible last step
+is a local grant, and the pooled grant names its supplier. This argument
+allows arbitrary books and commitments, even conflicting ones. The
+[whole-document theorem](../research/theory.md) covers both signs for
+selections of documents, but its hypothesis on the inputs would exclude
+the very objection at issue here.
+
+For the affirmation,
+[DenialObservation.noPositivePredictor](../../agda/Pooling.agda) uses
+Γ₃ and the empty world to rule out even a yes-or-no test on the two
+private verdicts. What matters is whether an inference can bring
+together premises that the speakers hold separately. A denial can
+depend on just such an inference.
+
+In [Letter 101](https://www.newadvent.org/fathers/3103a.htm), Gregory
+argues that what Christ has not assumed he has not healed. The
+[local mapping under `Gregory101`](../../sources/12-gregory/case.json#L4-L11)
+records both the maxim and Gregory’s affirmation that Christ assumed
+a human mind. In this hypothetical exchange A takes only the maxim
+as applied to the intellect. B voices the reader’s objection that
+Christ did not assume a human mind. This distinction follows the
+[source notes](../../sources/12-gregory/README.md) on Ep. CI, against
+a Christ without a human mind. The external edition was not consulted.
+
+```text
+use none
+A + requires(intellect)
+B - mind(word)
+A ? healed(intellect)
+B ? healed(intellect)
+A&B ? healed(intellect)
+```
+
+In a fresh session with no initial grants or readings, both speakers
+answer OPEN. Together they derive a denial by the rule `healing`.
+Since nothing in the trial supplies an affirmation of healing, the
+pool answers OPPOSED. Deleting either commitment leaves the private
+answers intact and the pool OPEN.
+[DenialObservation.noHealingPredictor](../../agda/Pooling.agda) uses
+the same comparison with the empty world as for Γ₃. In each case a
+rule can draw its premises from different speakers. The
+[Python check](../../tests/test_theorem_denial_observation.py) tests
+these deletions, the two readings of the reply and all sixteen pairs
+of private title verdicts.
 
 ## Which questions recover the pooled proof?
 
-Both speakers leave the title open. Can a reader still tell whether
-the argument from Cyril’s letter goes through? In Γ₃, asking B who the
-child is makes the difference. Without that identification, the pool
-has evidence of a human birth and of the Word’s divinity, but nothing
-connects the child to the Word.
+Returning to Γ₃, the reader can already exclude a pooled denial from
+the two OPEN answers. What further questions would establish whether
+Cyril’s argument goes through? Asking B who the child is makes the
+difference. Without that identification, the pool has evidence of a
+human birth and of the Word’s divinity, but nothing connects the child
+to the Word.
 
 Suppose the **only** grants at either voice are local affirmations
 drawn from these three rows. Each may occur at neither voice, at one
