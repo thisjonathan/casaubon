@@ -7,6 +7,7 @@ https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c2
 
 import inspect
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from casaubon import patristics
@@ -70,3 +71,63 @@ class FlacillusVoiceTests(unittest.TestCase):
         self.assertEqual(annotated, plain)
         self.assertEqual(patristics.concordance("ἕνα", limit=100, include_region=False),
                          {"hits": plain["hits"][:100], "truncated": True})
+
+    def test_ordered_region_spans_clip_to_the_match(self):
+        parameters = inspect.signature(patristics.concordance).parameters
+        self.assertIn("include_region_spans", parameters)
+        self.assertIs(parameters["include_region_spans"].default, False)
+        for term, expected in [
+            ("ν, μ", [(557, 561, ((557, 559, "quote"), (559, 561, "outside")))]),
+            ("(Nr. 115)", [(523, 532, ((523, 532, "label"),))]),
+            ("115) διὰ", [(528, 536, ((528, 532, "label"), (532, 536, "quote")))]),
+            ("γνωρίζειν", [(544, 553, ((544, 553, "quote"),))]),
+            ("ὑποστάσεως", [(600, 610, ((600, 610, "outside"),))]),
+            ("ἕνα", [(518, 521, ((518, 521, "outside"),)),
+                     (540, 543, ((540, 543, "quote"),))]),
+        ]:
+            with self.subTest(term=term):
+                result = patristics.concordance(term, limit=1000, width=len(term),
+                                                include_region_spans=True)
+                self.assertFalse(result["truncated"])
+                hits = [h for h in result["hits"] if h["edition"] == "flacillus"]
+                self.assertEqual([(h["reference"], h["start"], h["end"], h["region_spans"])
+                                  for h in hits], [("1", *row) for row in expected])
+                for hit in hits:
+                    self.assertEqual(hit["form"], hit["context"])
+                    self.assertNotIn("region", hit)
+
+    def test_region_spans_preserve_summary_and_truncation(self):
+        self.assertIn("include_region_spans", inspect.signature(patristics.concordance).parameters)
+        options = dict(limit=100, width=4, include_region=True)
+        original = patristics.concordance("ν, μ", **options)
+        result = patristics.concordance("ν, μ", include_region_spans=True, **options)
+        self.assertTrue(result["truncated"])
+        for hit in result["hits"]:
+            spans = hit.pop("region_spans")
+            self.assertEqual(spans[0][0], hit["start"])
+            self.assertEqual(spans[-1][1], hit["end"])
+            self.assertEqual([b for _, b, _ in spans[:-1]], [a for a, _, _ in spans[1:]])
+        self.assertEqual(result, original)
+        plain = patristics.concordance("ν, μ", limit=100, width=4)
+        for hit in result["hits"]:
+            hit.pop("region")
+        self.assertEqual(result, plain)
+        for bounds in (dict(limit=0), dict(limit=1001), dict(width=3), dict(width=241)):
+            with self.assertRaises(ValueError):
+                patristics.concordance("ν, μ", include_region_spans=True, **bounds)
+
+    def test_distinct_quotes_and_shared_separators(self):
+        self.assertIn("include_region_spans", inspect.signature(patristics.concordance).parameters)
+        body = ET.fromstring(
+            '<div xmlns="http://www.tei-c.org/ns/1.0" n="urn:test"><div n="1">'
+            '<p>before a  <quote><label>b</label>  c<pb/>d</quote><q>e</q></p>'
+            '<p>f after</p></div></div>')
+        with patch.object(patristics, "editions", return_value={"test": {}}), \
+             patch.object(patristics, "_load_edition", return_value=("Test", body)):
+            result = patristics.concordance("a b cde\nf", include_region_spans=True)
+        hit, = result["hits"]
+        self.assertEqual(hit["context"], "before a b cde\nf after")
+        self.assertEqual(hit["region_spans"], (
+            (7, 9, "outside"), (9, 10, "label"), (10, 13, "quote"),
+            (13, 14, "quote"), (14, 16, "outside"),
+        ))

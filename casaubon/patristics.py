@@ -183,16 +183,41 @@ def _quotation_spans(parts, include_rend, include_labels):
     return result
 
 
+def _region_name(quote, label):
+    if label is not None:
+        return "label"
+    return "quote" if quote is not None else "outside"
+
+
 def _match_region(parts, start, end):
     # Element identity distinguishes adjacent quotations even with equal rend.
     regions = {(quote, label) for quote, label, _, a, b in parts
                if a < end and start < b}
     if len(regions) > 1:
         return "mixed"
-    quote, label = regions.pop()
-    if label is not None:
-        return "label"
-    return "quote" if quote is not None else "outside"
+    return _region_name(*regions.pop())
+
+
+def _region_spans(parts):
+    """Coalesce visible runs by element identity before clipping to hits."""
+    spans = []
+    previous = None
+
+    def append(a, b, identity):
+        nonlocal previous
+        if identity == previous:
+            a = spans.pop()[0]
+        spans.append((a, b, _region_name(*identity)))
+        previous = identity
+
+    for quote, label, _, start, end in parts:
+        if spans and spans[-1][1] < start:
+            # Normalized separators retain only markup shared by both sides.
+            outer = quote if quote is previous[0] else None
+            inner = label if label is previous[1] else None
+            append(spans[-1][1], start, (outer, inner))
+        append(start, end, (quote, label))
+    return spans
 
 
 def marcellus_structure(reference, start, end):
@@ -234,7 +259,8 @@ def marcellus_structure(reference, start, end):
     return dict(region=region, quote_span=quote_span, brackets=brackets)
 
 
-def concordance(term, *, limit=20, width=80, include_region=False):
+def concordance(term, *, limit=20, width=80, include_region=False,
+                include_region_spans=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -242,6 +268,15 @@ def concordance(term, *, limit=20, width=80, include_region=False):
 
     >>> concordance("Nr. 33", include_region=True)["hits"][0]["region"]
     'label'
+    >>> letter = read_edition("flacillus")[2]["1"]
+    >>> result = concordance(letter[557:561], limit=1000, width=4, include_region_spans=True)
+    >>> [h["region_spans"] for h in result["hits"] if h["edition"] == "flacillus"]
+    [((557, 559, 'quote'), (559, 561, 'outside'))]
+
+    Independently, include_region_spans adds region_spans, an ordered tuple
+    of (start, end, region) triples partitioning each match in section offsets.
+    Normalized spaces and newlines between runs take their shared enclosing
+    markup or "outside". Adjacent distinct quotations keep separate spans.
 
     With include_region, each hit gains a region for the match alone.
     A TEI label takes precedence over its enclosing quote or q ("quote").
@@ -258,7 +293,7 @@ def concordance(term, *, limit=20, width=80, include_region=False):
         raise ValueError("Concordance requires a nonempty folded term within --width.")
     hits = []
     for key in editions():
-        if include_region:
+        if include_region or include_region_spans:
             _, body = _load_edition(key)
             urn = body.attrib["n"]
             sections = _reading_sections(key, body)
@@ -274,8 +309,10 @@ def concordance(term, *, limit=20, width=80, include_region=False):
             # with hits, keeping indices in the unmodified reading text.
             offsets = [i for i, char in enumerate(text) for _ in fold(char)]
             offsets.append(len(text))
-            if include_region:
+            if include_region or include_region_spans:
                 parts = list(_visible_parts(paragraphs[ref]))
+            if include_region_spans:
+                spans = _region_spans(parts)
             while pos >= 0:
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
@@ -293,6 +330,11 @@ def concordance(term, *, limit=20, width=80, include_region=False):
                            end=end, form=text[start:end], context=text[left:right])
                 if include_region:
                     hit["region"] = _match_region(parts, start, end)
+                if include_region_spans:
+                    hit["region_spans"] = tuple(
+                        (max(start, a), min(end, b), region)
+                        for a, b, region in spans if a < end and start < b
+                    )
                 hits.append(hit)
                 pos = folded.find(needle, pos + 1)
     return {"hits": hits, "truncated": False}
