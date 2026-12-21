@@ -435,7 +435,147 @@ In the last row `distinct` separates the original recipients, while
 each target equals leaf. This constructive refutation supplies no signed
 denial in a dialogue.
 
+### Can the answers restore the order of the recipients?
+
+If the editor tells us that the recipients differ, the last row
+leaves two assignments, (a,b,c) and (a,c,b). Asking whether y and z
+coincide now tells us nothing about their order. Learning the value of
+y settles it, provided the editor recorded that value **before**
+projection. After projection the answer is leaf in either case. Even
+an editor who knows that the recipients once differed cannot reconstruct
+their order from that answer.
+
+These are the two cases `ordered` and `merged` in
+[`Recovery.MixedRecipients`](../../agda/Recovery.agda). An origin here
+is the ordered pair of choices for y and z, with x already fixed at a.
+The question reads the first coordinate, either directly or through
+`SourceFork.down`. The letters in the answer are labels in an editor’s
+record. Adding b and c as constants to the signature would invalidate
+the very fold under examination. The loss arises from the editor’s
+decision to treat generation and procession alike in the comparison.
+The two grants in `381` still distinguish them.
+
+How much must an editor record when all four assignments are possible?
+An editor might record y, record z, or say whether they coincide.
+Each question has two possible answers. Any two questions suffice.
+For instance, knowing that y is b and that z differs leaves only c
+for z. With three possible recipients that last inference would fail.
+What matters in general is that **each pair of distinct origins has
+some selected question on which their answers differ**.
+
+[`SeparatingQuestions`](../../agda/Recovery.agda) uses precisely this
+witness from [`ResilientObservations`](../../agda/Separation.agda).
+For a nonempty list of n origins, a list of permitted questions and
+a fixed answer for each question at each origin, `boundedRecovery`
+proves the following equivalence.
+
+```text
+(Separates → Decoder) × (Decoder → Separates)
+```
+
+Equality of origins and of answers must be decidable for this
+construction. A decoder receives answers alone and must return each
+listed origin on its own answers. It may choose its next question
+in light of the last answer. The bound of **at most n − 1 questions**
+comes from comparing the first two candidates. If they coincide, the
+decoder discards one copy. Otherwise it asks a question separating
+them. An answer matching the first rules out the second, while any
+other answer rules out the first, even if it fits neither. All later
+candidates remain available, so the true origin survives every step.
+The bound counts questions along one path and allows repetitions.
+The four assignments above need only two questions, although the
+bound allows three.
+
+Conversely, following an exact plan on two distinct origins must expose
+a first different answer, since a common path ends with a single
+choice. Decidable answer equality lets us exhibit that question.
+Even without either equality test, `indistinguishable` rules out
+**every finite depth** when two distinct listed origins agree on all
+permitted questions. This sharpens the distinction between recovering
+a [row of answers](../../agda/Manifestation.agda) and identifying its
+source. The earlier `At.noRecovery` assumes a decoder respects pointwise
+agreement. Here the restriction to asking questions ensures that
+agreement. Unlike `Reception.Disclosure.Finite.lookupCriterion`, the
+construction needs no enumeration of possible records. The guarantee
+applies only to faithful answers from a listed origin. A plan may
+return an arbitrary choice on an impossible record.
+
+### Must the second question be chosen in advance?
+
+Suppose the editor of the same four assignments can report the first
+recipient but will identify the second only in connection with a
+particular first recipient. The permitted questions now have yes or
+no answers.
+
+1. Is y = b?
+2. Are y = b and z = b?
+3. Are y = c and z = b?
+
+Writing bc for (a,b,c), questions 1 and 2 leave cb and cc together.
+Questions 1 and 3 instead leave bb and bc together. Even asking both
+conjunctions misses a distinction, since bc and cc answer no to both.
+Thus each fixed pair yields exactly three records. The reason for the
+first two failures also suggests a remedy. Once we know y, we know
+which conjunction can tell us anything about z.
+
+After a yes to question 1 the editor asks question 2, and after a no
+the editor asks question 3. In order bb, bc, cb, cc we get four
+distinct paths, yes–yes, yes–no, no–yes and no–no. A single Boolean
+answer cannot distinguish four assignments, so two questions along
+each path suffice at the least possible worst-case depth. The earlier
+bound of three allows this result but cannot decide it. The saving
+depends on the menu. If the editor can report z on its own, the first
+two coordinates already give a fixed solution.
+
+An editor interested only in distinguishing cb from each of bb and
+bc can stop after question 1. Requiring these two distinctions does
+not require the third, between bb and bc. Closing the requirements
+under transitivity would wrongly exclude this solution. A successful
+leaf can therefore leave the origin uncertain.
+
+If instead the editor needs to distinguish bb from both bc and cb,
+only question 2 succeeds in one step. Replacing it with “Is z = b?”
+would allow two fixed questions to recover all four assignments, yet
+cost this editor a second question. The replacement groups bb with cb,
+while questions 1 and 3 both leave bb with bc. Only the conjunction
+of y = b and z = b singles out bb with one answer.
+
+After projection even bc and cb coincide, so any question about the
+projected coordinates alone must fail to distinguish that pair. All
+these choices concern records of hypothetical assignments. They change
+neither the separate grants of `381` nor their consequences.
+
+[`Recovery.AdaptiveQuestions`](../../agda/Recovery.agda) decides this
+more general problem for a finite list of permitted questions, a
+finite list of required pairs and deterministic observations with a
+complete finite enumeration of answers and decidable answer equality.
+Only the endpoints of the listed pairs matter. A `Tree` may stop early
+or repeat a question. A `Solution` at a given depth supplies such a
+tree and rules out a shared path (`SamePath`) for each required pair.
+
+The key to `decideDepth` is that a pair still needs attention on a
+branch exactly when both endpoints have given every answer leading
+there. With no such pair the search can stop, even on an unreachable
+branch. Otherwise a question costs one unit of depth and must admit
+a solution for every answer. Those solutions form the children of
+the chosen question. Conversely, any successful tree with a pair
+still present must begin with a permitted question, and its children
+would solve precisely those remaining problems. Exhausting the menu
+without such a question therefore refutes every tree within the
+budget. This argument assumes faithful answers throughout.
+
+`AdaptiveFork` checks all three answers for each assignment, the two
+depths for full recovery and both partial requirements in Agda.
+The [independent finite check](../../tests/test_theorem_separating_questions.py)
+compares the decision with direct evaluation of every tree through
+depth two for all 64 selections of pairs, before and after projection.
+It runs with `python3.12 -B -m unittest tests.test_theorem_separating_questions`.
+
 ### Which sentences does the proof cover?
+
+Losing the order of the recipients still leaves a witness to the
+original existential question. To see how far that preservation
+extends, we need to specify what a question may ask of a witness.
 
 For a fixed signature S, `Conjunctive` takes a set V of variables for
 each sort. A `Witness` assigns **every** variable, even an unused one,
@@ -463,14 +603,148 @@ Existence of shared patterns neither pools grants nor recovers the
 product’s universal mapping property. The inequality example rules out
 an unrestricted extension. Some individual inequalities may still survive.
 
-Every model retracts onto itself. The identity retraction on the fork
-leaves room for the noninjective endomorphism sending c to b and fixing
-a and b. For `SourceFork.core`, minimality needs a separate proof.
-Every endomorphism of the edge fixes the named root and the only possible
-target, hence is injective. By `CoreOf.bound`, every presentation admitting
-maps both ways with this edge has at least two vertices.
+### Where does a pair of choices disappear?
+
+Suppose two readers both choose c as the recipient in the source-only
+fork. Their pair (c,c) survives the [diagonal reduction](#can-the-diagonal-still-pair-the-two-assignments)
+of the square to one fork. Yet when the fork in turn reduces to the
+single edge, expanding the result gives (b,b). Agreement between the
+readers was enough to recover their pair at the first step. Why did
+it cease to suffice?
+
+Where `ProductRetract.combine` reduces two factors in parallel,
+[`RetractComposition`](../../agda/Patterns.agda) follows one reduction
+by another. For any three models of one signature, finite or infinite,
+`compose` has type
+
+```text
+Retract A B → Retract B C → Retract A C
+```
+
+Write i and p for inclusion from A into B and projection back, j and q
+for the corresponding maps between B and C. Inclusion now sends x to
+j(i(x)), and projection sends z to p(q(z)). Both composites preserve
+names and facts at every sorted port by the same map composition used
+above. On the way back to A, q cancels j at i(x), leaving p(i(x)) = x.
+Thus a sequence of reductions like the one in
+[`search_core`](../../casaubon/explore.py) can retain a single projection.
+The proof assumes the two supplied retractions and makes no claim about
+how the search finds them.
+
+Starting in C gives a sharper test. The two implications
+`fixed→stages` and `stages→fixed` in `RetractComposition.Stages` say
+that z returns unchanged exactly when **j(q(z)) = z** and
+**i(p(q(z))) = q(z)**. To see why the second equality is necessary,
+apply q to the claim that j(i(p(q(z)))) = z. Cancelling q after j
+recovers the equality in B. Substituting it back leaves the first
+equality in C. Conversely, the two equalities reduce the composite
+to z. This test applies separately to every value of an assignment.
+
+In `square-to-edge`, q takes the first coordinate and j repeats it,
+while p and i are the fork projection and inclusion above. The target
+(b,c) passes the test in the fork because b survives, but repeating b
+loses c. The target (c,c) passes only the test in the square because
+the fork sends c back to b. Both yield (b,b) for different reasons.
+The diagonal can still move the vertex (b,c) when generation and
+procession have separate predicates, although that pair then ceases
+to be an edge target. The second loss requires a further freedom.
+Sending c to b in the fork would destroy the procession fact under
+the separate predicates of `381`, or move a named recipient if both
+names were retained.
+
+The intermediate fork itself shows why a retraction need carry no
+minimality certificate. It retracts from its square even though sending
+c to b and fixing a and b is a noninjective endomorphism. For
+`SourceFork.core`, minimality needs a separate proof. Every endomorphism
+of the edge fixes the named root and the only possible target, hence is
+injective. By `CoreOf.bound`, every presentation admitting maps both ways
+with this edge has at least two vertices.
+
+### When has the last fold been found?
+
+The proof for the edge can inspect every possible target. On a larger
+graph, [the reduction search](../../casaubon/explore.py) takes a shortcut.
+As soon as it sends x to y, it fixes y. This limits the search to
+**idempotent** maps, those satisfying e(e(x)) = e(x) everywhere.
+Yet `CoreOf.minimal` requires injectivity of *every* endomorphism.
+Could a map that moves its own image still merge two recipients?
+
+Adding a third unnamed leaf d to the fork makes the difficulty visible.
+The extra leaf is a test of the argument, with no counterpart in the
+creed. On the three arrows a → b, a → c and a → d, a map fixing a
+can exchange b and c while sending d to b. It merges c and d, yet
+moves their common image b. The search would never build that map.
+Its square, however, fixes a, b and c and sends d to c. The exchange
+has disappeared while the collision survives.
+
+This distinction accounts for the gap between two counts in the
+[exhaustive check](../../tests/test_theorem_retract_compose.py).
+Of the 256 assignments on four vertices, 27 preserve the arrows and
+the name a, since each leaf can go to any of three leaves. Six permute
+the leaves, so 21 maps merge vertices. Only nine are proper idempotents.
+Three choose a single fixed leaf and six choose two fixed leaves and
+send the remaining one to either. Naming all four vertices leaves
+only identity among the same 256 assignments. The difference comes
+entirely from the constraints on maps.
+
+[`FinitePowers`](../../agda/Patterns.agda) proves that **every
+endomorphism has an idempotent positive power** given a list covering
+the sorts and, for each sort, a list covering its values. Empty lists
+and repeated entries are allowed wherever coverage holds. Each leaf
+of a `Positive` proof contributes one copy of the original map, and
+each branch composes two powers. Consequently the construction preserves
+every name and fact at its sorted ports, even when the signature has
+infinitely many relation symbols.
+
+For one starting value x, the proof follows its orbit, removing a
+position from the covering list at each step. When a position recurs,
+a positive power fixes the value there. To work back along the path,
+suppose a power h already satisfies h²(f(x)) = h(f(x)). Since h
+commutes with f, that equation holds at all later points, including
+h(x). Thus h³(x) = h²(x), and applying h once more shows that h²
+is idempotent at x. This gives a power for one starting value.
+Taking any further positive power preserves idempotence there, so
+the proof can repeat the construction for each remaining value and
+sort. The result of `idempotent-power` is one map that works everywhere.
+
+The lemma `collision` explains why positivity matters. Once f sends
+two values to the same place, every positive power agrees on them.
+If all idempotents act as identity, the two values must therefore
+have been equal. Even a refutation of every nonidentity idempotent
+suffices for `no-fold→minimal`. Coverage chooses a list position for
+each value. Equal positions give equal values, while different chosen
+positions witness inequality and would expose a moved value.
+Conversely, `minimal→no-fold` needs no finiteness. Injectivity cancels
+the outer e in e(e(x)) = e(x). Given a retraction onto the finite
+model, `certify` supplies the missing minimality field.
+
+A successful fold and an exhausted search answer different questions.
+With vertices in the order a, b, c, d and only a named, `search_core`
+has made one reduction after nine visits but reports truncation.
+The tenth visit completes the check on the remaining edge a → b.
+Stopping early leaves open whether some unvisited branch contains
+another fold. Agda proves the criterion conditional on exclusion of
+all such maps. It does not verify Python’s enumeration, pruning or
+budget accounting. Nor does minimality restore the assignments lost
+on the way to the edge, or give it the product’s universal property.
 
 ### Reproducing the query check
+
+The [independent check](../../tests/test_theorem_separating_questions.py)
+covers all eight selections of the three questions and all 24 candidate
+orders for each separating selection. For every other selection it tries
+every decoder on the reachable records. It runs with
+`python3.12 -B -m unittest tests.test_theorem_separating_questions`.
+
+The [successive reductions test](../../tests/test_theorem_retract_compose.py)
+checks the six maps on names and edges, both starting vertices of the
+edge and all nine pairs in the square. Only (a,a) and (b,b) return
+unchanged. The same test file enumerates the star assignments under
+both naming choices and checks the sixth power of each admissible
+map with a named source. Six suffices here because every leaf reaches
+a cycle within two steps and each possible cycle length divides six.
+It also compares the nine- and ten-visit budgets. The command is
+`python3.12 -B -m unittest tests.test_theorem_retract_compose`.
 
 From the root, `python3.12 -B -m unittest tests.test_foundations_cores`
 runs the [regressions](../../tests/test_foundations_cores.py). They check
@@ -504,4 +778,22 @@ returned = returns (ProductRetract.from-core core) merged tt
 
 failure : (w : Witness small fork) → assign w tt y ≢ assign w tt z → ⊥
 failure = no-distinct
+
+open import Agda.Builtin.List using ([]; _∷_)
+open import Closure using (here; later)
+open FinitePowers large
+
+finiteFork : Finite
+finiteFork = record
+  { sorts = tt ∷ []
+  ; listed = λ { tt → here }
+  ; values = λ _ → a ∷ b ∷ c ∷ []
+  ; covers = λ { _ a → here ; _ b → later here ; _ c → later (later here) }
+  }
+
+foldPower : Power (up ∘ᵐ down) Idempotent
+foldPower = idempotent-power finiteFork (up ∘ᵐ down)
+
+stillMerged : run (Power.map foldPower) tt b ≡ run (Power.map foldPower) tt c
+stillMerged = collision (Power.exponent foldPower) tt {b} {c} refl
 ```

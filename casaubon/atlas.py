@@ -227,7 +227,7 @@ function coverageControl(box, counts, context, id) {
 }
 // Proof edges are the interpreter's selected premises. For an absent sign
 // follow each candidate rule in the acyclic ground graph instead.
-function trace(parent, doc, literal, context, role) {
+function trace(parent, doc, literal, context, role, path = []) {
   const branch = add(parent, "div");
   branch.className = "branch";
   const proof = doc.proofs[literal];
@@ -238,11 +238,14 @@ function trace(parent, doc, literal, context, role) {
     if (counts && counts.covered === counts.total) branch.classList.add("covered");
     add(branch, "div", proof.kind + " · " + proof.origin);
     if (proof.kind === "Direct grant") {
-      transcriptions(branch, doc.passages[literal] || [], context + " · " + role +
+      // A shared proof can repeat even the same immediate premise and parent.
+      const route = path.length ? " · Path " + path.join(".") : "";
+      transcriptions(branch, doc.passages[literal] || [], context + route + " · " + role +
                      (role === "Local conclusion" ? "" : " · " + literal));
     }
     proof.premises.forEach((p, i) =>
-      trace(branch, doc, p, context, "Local premise " + (i + 1) + " for " + literal));
+      trace(branch, doc, p, context, "Local premise " + (i + 1) + " for " + literal,
+            path.concat(i + 1)));
     return;
   }
   const rules = data.rules[literal] || [];
@@ -251,7 +254,10 @@ function trace(parent, doc, literal, context, role) {
     add(branch, "div", "Blocked · " + rule.name + " · " + rule.reason);
     const missing = rule.premises.filter(p => !doc.proofs[p]);
     add(branch, "small", "Missing premises · " + missing.join(", "));
-    for (const p of rule.premises) trace(branch, doc, p, context, "Candidate premise for " + rule.name);
+    // Alternatives can share the same proof at the same premise position.
+    rule.premises.forEach((p, i) =>
+      trace(branch, doc, p, context + " · Candidate rule " + rule.name,
+            "Candidate premise for " + rule.name, path.concat(i + 1)));
   }
 }
 function signs(parent, doc, q, side, index) {

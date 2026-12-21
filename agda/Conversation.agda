@@ -406,6 +406,161 @@ module PriorPath where
   readyExample : Ready B example
   readyExample = (λ _ → inferred) , tt , (λ _ → given repeated)
 
+module GrantContraction where
+  open import Base using (_≢_)
+  open ExtensionExchange using (carry)
+
+  -- The earlier occurrence may lie behind intervening extensions.
+  module For (Γ : World) (s : Voice) (g : Grant) (prior : Γ s g) where
+    Δ = Extend Γ s g
+
+    retract : (t : Voice) → Inclusion (Δ t) (Γ t)
+    retract t (old h) = h
+    retract .s (new refl) = prior
+
+    speakerForward : (t : Voice) (p : Signed) (v : Verdict) →
+                     Status (Γ t) p v → Status (Δ t) p v
+    speakerForward t = carry old (retract t)
+
+    speakerBackward : (t : Voice) (p : Signed) (v : Verdict) →
+                      Status (Δ t) p v → Status (Γ t) p v
+    speakerBackward t = carry (retract t) old
+
+    keep : Inclusion (Pool Γ) (Pool Δ)
+    keep (via t h) = via t (old h)
+
+    shrink : Inclusion (Pool Δ) (Pool Γ)
+    shrink (via t h) = via t (retract t h)
+
+    poolForward : (p : Signed) (v : Verdict) →
+                  Status (Pool Γ) p v → Status (Pool Δ) p v
+    poolForward = carry keep shrink
+
+    poolBackward : (p : Signed) (v : Verdict) →
+                   Status (Pool Δ) p v → Status (Pool Γ) p v
+    poolBackward = carry shrink keep
+
+  module Commit (Γ : World) (s : Voice) (p : Signed) where
+    once = Extend Γ s (local p)
+    open For once s (local p) (new refl) public
+
+    earlier latest : Derive (Δ s) p
+    earlier = given (old (new refl))
+    latest = given (new refl)
+
+    distinct : earlier ≢ latest
+    distinct ()
+
+    merged : transport (retract s) earlier ≡ transport (retract s) latest
+    merged = refl
+
+  -- A already supplied the birth. B can now finish the argument alone.
+  withB = Extend Γ₃ B (local birth)
+
+  privateTitle : Derive (withB B) title
+  privateTitle = rule-title (rule-birth (given (old (new refl))) (given (new refl)))
+                            (given (old (old (new refl))))
+
+  noReturn : Transport (withB B) (Γ₃ B) → ⊥
+  noReturn back = neither B (back privateTitle)
+
+module FactPath where
+  open import Base using (⊤; tt)
+  open KnowledgeOrder.Semantics
+  open KnowledgeOrder.VerdictMeet.Passion using (letter28; anathema12)
+  open KnowledgeOrder.Letters using (replace-book)
+
+  -- One local sign or all the clauses of a book, in the input world.
+  Prior : World → Voice → Voice → Grant → Set
+  Prior Γ t s g = s ≡ t → ∀ {p} → Fact g p → Derive (Γ t) p
+
+  Ready : ∀ {Γ Δ} → Voice → Script Γ Δ → Set
+  Ready t (commit {Γ} s p) = Prior Γ t s (local p)
+  Ready t (adopt {Γ} s d) = Prior Γ t s (book d)
+  Ready t (x then y) = Ready t x × Ready t y
+  Ready t _ = ⊤
+
+  necessary : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) →
+              Transport (Δ t) (Γ t) → Ready t x
+  necessary t (commit s p) b e f = b (read-fact (new e) f)
+  necessary t (adopt s d) b e f = b (read-fact (new e) f)
+  necessary t (x then y) b =
+    necessary t x (λ h → b (preserveSpeaker y t h)) ,
+    necessary t y (λ h → preserveSpeaker x t (b h))
+  necessary t (report _ _) _ = tt
+  necessary t (answer _ _ _ _) _ = tt
+  necessary t (joint _ _) _ = tt
+  necessary t (within _) _ = tt
+
+  -- Every old model already validates each new leaf.
+  extendModel : ∀ {Γ t s g} → Prior Γ t s g → Restriction (Extend Γ s g t) (Γ t)
+  extendModel prior m (grant (old h) f) = m (grant h f)
+  extendModel prior m (grant (new e) f) = least m (prior e f)
+  extendModel prior m (fire r) = m (fire r)
+
+  back : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → Ready t x → Transport (Δ t) (Γ t)
+  back t (commit _ _) prior = preserve (extendModel prior)
+  back t (adopt _ _) prior = preserve (extendModel prior)
+  back t (x then y) (l , r) h = back t x l (back t y r h)
+  back t (report _ _) _ h = h
+  back t (answer _ _ _ _) _ h = h
+  back t (joint _ _) _ h = h
+  back t (within _) _ h = h
+
+  forwardStatus : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → Ready t x →
+    (p : Signed) (v : Verdict) → Status (Γ t) p v → Status (Δ t) p v
+  forwardStatus t x ok = ExtensionExchange.carryProofs (preserveSpeaker x t) (back t x ok)
+
+  backwardStatus : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → Ready t x →
+    (p : Signed) (v : Verdict) → Status (Δ t) p v → Status (Γ t) p v
+  backwardStatus t x ok = ExtensionExchange.carryProofs (back t x ok) (preserveSpeaker x t)
+
+  fromPrior : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → PriorPath.Ready t x → Ready t x
+  fromPrior t (commit _ _) prior e fact-given = prior e
+  fromPrior t (adopt _ _) diff e = ⊥-elim (diff e)
+  fromPrior t (x then y) (l , r) = fromPrior t x l , fromPrior t y r
+  fromPrior t (report _ _) _ = tt
+  fromPrior t (answer _ _ _ _) _ = tt
+  fromPrior t (joint _ _) _ = tt
+  fromPrior t (within _) _ = tt
+
+  toPrior : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) →
+            PriorPath.OtherBooks t x → Ready t x → PriorPath.Ready t x
+  toPrior t x other ok = PriorPath.necessary t x other (back t x ok)
+
+  leo letters : World
+  leo = Extend Empty B (book d-Leo28)
+  letters = Extend leo B (book d-Cyril12)
+
+  noCyril : leo B (book d-Cyril12) → ⊥
+  noCyril (old ())
+
+  addition : Script leo letters
+  addition = adopt B d-Cyril12
+
+  afterLeo : Ready B addition
+  afterLeo _ f = transport (λ { letter28 → new refl })
+                          (replace-book (read-fact anathema12 f))
+
+  letterStatus : (p : Signed) (v : Verdict) →
+    (Status (leo B) p v → Status (letters B) p v) ×
+    (Status (letters B) p v → Status (leo B) p v)
+  letterStatus p v = forwardStatus B addition afterLeo p v ,
+                     backwardStatus B addition afterLeo p v
+
+  -- Suffering alone covers the first clause but cannot supply the second.
+  event : World
+  event = Extend Empty B (local (affirm (p-suffered t-word t-human)))
+
+  missing : Derive (event B) (affirm (p-crucified t-word t-human)) → ⊥
+  missing (given (old ()))
+  missing (from-Cyril12-2 (old ()))
+  missing (from-Leo28-1 (old ()))
+  missing (from-553-14 (old ()))
+
+  noReturn : Transport (Extend event B (book d-Cyril12) B) (event B) → ⊥
+  noReturn b = missing (necessary B (adopt B d-Cyril12) b refl fact-from-Cyril12-2)
+
 -- A prefix before one fixed private question. Read from the first turn.
 -- The index lists the grants visible to that speaker, including shared books.
 module Renumber where

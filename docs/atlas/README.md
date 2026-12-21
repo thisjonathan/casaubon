@@ -1,7 +1,73 @@
 # Compare two source fragments offline
 
-From the repository root with Python 3.10 or newer, choose an output path.
-The generator replaces that file.
+How can two proofs that the Word suffered in the flesh differ in their
+grounds? Cyril’s twelfth anathema asks for a confession of both suffering
+and crucifixion. In the opening paragraph of section V of Leo’s
+Letter 28 to Flavian, the Son of God *is said* to have been crucified and buried.
+How much of the confession can we recover from that attribution?
+
+The atlas puts the same question to each passage separately. In
+“God suffered · flesh”, the first place in `suffered(word,human)` names
+the person who suffered and the second specifies in what respect.
+Both documents yield **SUPPORTED**. The difference appears when we follow
+each affirmation back to its *grant*, the premise the editor took from
+the passage.
+
+| Document | Grant in the displayed proof | How it establishes suffering | Transcription |
+| --- | --- | --- | --- |
+| `Cyril12` | `suffered(word,human)` | Direct grant | [cyril-cross](../../sources/catalog.json#L125-L140) |
+| `Leo28` | `crucified(word,human)` | Derived by `cross` | [leo-cross](../../sources/catalog.json#L141-L155) |
+
+Cyril’s Greek repeats σαρκὶ after each event. Taking both occurrences
+to specify the human respect gives us **two** grants. The atlas shows
+the direct proof of suffering because the interpreter keeps the first
+proof it finds for each sign and records grants before applying rules.
+If we ask about crucifixion instead, we find a direct grant on both
+sides. The [rule that Leo needs](../../casaubon/corpus.py#L72-L73)
+is thus available to Cyril too. Different displayed proofs can conceal
+a common argument.
+
+The harder choice comes with Leo’s *dicitur*. The catalog transcribes
+“Et rursum Filius Dei crucifixus dicitur ac sepultus” from
+[Latin Wikisource](https://la.wikisource.org/wiki/Epistola_ad_Flavianum). The words
+quoted here leave the respect unspecified. The
+[case notes](../../sources/04-ephesus/README.md#god-suffered) take it
+from the contrast that follows, identify the Son with the Word and
+read *dicitur* as licensing the attribution. If Leo merely reports
+what others say, the sole grant falls away and suffering stays **OPEN**
+in this fragment. Counting the subsequent language of suffering as
+a separate assertion would keep the verdict but give Leo a direct
+proof as well.
+
+## What counts as evidence
+
+Does the common argument survive if we replace the anathema with
+Cyril’s second letter (`431`)? The [case mapping](../../sources/04-ephesus/case.json) grants the
+suffering of Mary’s child in §2 and identifies the child with the Word
+in the passage on union and birth. The [rule `passion`](../../casaubon/corpus.py#L70-L71)
+changes the name of the sufferer while keeping the human respect.
+Unlike the anathema, this letter as mapped supplies no crucifixion.
+Although Cyril’s letter and Leo’s still yield **SUPPORTED**, Leo
+supplies neither premise of `passion`. The two letters share no grant
+from which to prove suffering.
+
+The atlas opens with [the two letters at Ephesus](https://www.papalencyclicals.net/councils/ecum03.htm).
+Cyril’s second letter and the reply attributed to Nestorius
+(`Nestorius`) both deny suffering in the divine nature. That denial
+answers a different question. For suffering in the flesh, the reply
+as mapped lacks both premises of `passion` as well as the crucifixion
+needed for `cross`. Neither sign follows here. This silence gives us
+no two-person thesis.
+
+The [Ephesus study](../studies/04-ephesus.md) follows the identification
+of the child back to Mary’s title. The [study of common ground](../research/common-ground.md#can-the-last-step-predict-survival)
+explains why comparing final steps alone can miss what two witnesses
+could prove from the premises they share.
+
+## Using the atlas offline
+
+From the repository root with Python 3.10 or newer, the first command
+writes the chart, replacing the file at the chosen path.
 
 ```sh
 python3 -B -m casaubon.atlas --output atlas.html
@@ -10,39 +76,86 @@ python3 -B -m unittest tests.test_atlas tests.test_atlas_passages tests.test_rea
 
 Open the HTML file directly with JavaScript enabled. All data, styles and
 code travel with it. Edition addresses are plain text. Regenerate after
-changing a transcription, mapping or rule. The [graph explorer](../patterns/README.md)
-and [dialogue commands](../dialogues/README.md) remain separate.
+changing a transcription, mapping or rule. The external editions linked
+in this guide were not consulted.
 
-## Short manual check
+### Follow a grant to the catalog
+
+1. Keep **Reading or formula** on “God suffered · flesh”. Select
+   `Cyril12` as **First document** and `Leo28` as **Second document**.
+   Expand **Affirmation** in each panel.
+2. Under Cyril’s direct grant of suffering, Tab past **Show uncovered
+   leaves only** to **Transcriptions (1)** and press Enter or Space.
+   Look for Greek · cyril-cross, Anathema 12, object of the required
+   confession. On Leo’s side follow `cross` down to
+   `crucified(word,human)`. Its **Transcriptions (1)** opens Latin ·
+   leo-cross, V, opening paragraph.
+3. Open **Passages and direct grants** on each side to compare the
+   case locators with the catalog citations. Select
+   `crucified(word,human)` as the shared question and reopen both
+   affirmations. The same two excerpts now illustrate the same grant.
+
+Each transcription gives the language, catalog ID, work, locator,
+text and edition, with the local English gloss and reading labeled
+separately. The [catalog](../../sources/catalog.json) links an excerpt
+by document key and exact signed grant. Similar wording or even a
+shared locator cannot establish a link. Catalog-only entries stay out
+of the atlas. A missing link leaves the grant in force and adds no denial.
+
+For a denial with two transcriptions, select `created(word)` and
+document `325`. Expand **Denial**, then **Transcriptions (2)**.
+The Greek `nicaea-son` and Latin `nicaea-latin` illustrate the same
+`!created(word)` at Profession §1. The Latin rendering contributes
+no additional premise. Both also illustrate `sameessence(word,father)`.
+Switch that question from `325` to `362` to see a direct grant with
+no linked transcription.
+
+### Short manual check
 
 1. Disconnect from the network and reload. Expect 431 and Nestorius side
    by side on a wide screen. Tab to the disclosures and press Enter or
    Space. For “God suffered · flesh” expect Person and Nature, SUPPORTED
    on the left and OPEN on the right. Expand Affirmation on both sides.
    Follow `passion` to Cyril's two locators. On the right inspect the
-   missing premises for both `passion` and `cross`.
-2. Use the reading selector's arrow keys. Choose divinity and expand
-   Denial on each side. Both should be OPPOSED by a direct grant.
-   Select no reading for AMBIGUOUS. Try `suffered(child,human)` for a
-   direct grant on the left, then `suffered(father,human)` for OPEN.
+   missing premises for both `passion` and `cross`. Neither of Cyril’s
+   two grants here has a transcription, so Tab goes from the expanded
+   Affirmation straight to Denial.
+2. Focus **Reading or formula**. If ArrowDown leaves the selection
+   unchanged, try pressing `g` repeatedly. In the offline browser check,
+   starting at flesh, successive presses selected divinity, no reading,
+   `god(word)` and flesh again. Native selector behavior can vary.
+   At divinity expand **Denial** on each side. Both should be OPPOSED
+   by a direct grant. Select no reading for AMBIGUOUS.
+   Try `suffered(child,human)` for a direct grant on the left, then
+   `suffered(father,human)` for OPEN.
 3. Change either document to 787. Select `suffered(icon,human)` for
    ILL-TYPED on both sides. The first argument requires Person and the
    icon has sort Image. Compare `honourreaches(icon,father)` (OPEN in
    787) with `honourreaches(icon,word)` (SUPPORTED by `honour`).
+   The [case 08 reading](../../sources/08-images/README.md) instantiates
+   the Definition on honour with one icon of Christ. Honour reaches
+   its prototype, but the image cannot fill a person’s place.
 4. Narrow the window to 320 CSS pixels. Check that the panels stack,
    long locators wrap and focus stays visible as you tab through controls.
 
-## Try hypothetical grants
+### Try hypothetical grants
 
-Keep “God suffered · flesh” selected. Under **What if?** in the second
+What would Leo’s premise change in the reply? The
+[mapping](../../sources/04-ephesus/case.json#L25-L36) gives `Nestorius`
+no crucifixion grant at “Reply on impassibility and the Marian title”.
+The trial attributes nothing to the reply and imports no excerpt from Leo.
+
+Reload with “God suffered · flesh” selected. Under **What if?** in the second
 panel (`Nestorius`), select `crucified(word,human)` and press **Add grant**.
-You can Tab to the selector and type `cru`, then Tab and press Enter.
+Where typeahead works, try Tab to the selector, `cru`, then Tab and Enter.
 The published answer stays OPEN. **Changed answers** lists two changes
 from OPEN to SUPPORTED, crucifixion and suffering. Expand the hypothetical
 Affirmation to see the rule `cross` and its hypothetical premise.
 Add `!suffered(word,human)` to see BOTH. **Reset trial** clears this
 panel's choices, trial proofs and changes, leaving the published proof
-controls alone. Compare the same steps in a fresh dialogue session.
+controls alone. In a fresh [dialogue session](../dialogues/README.md)
+(`python3 -B dialogue.py`), the four questions yield OPEN, SUPPORTED,
+BOTH and OPEN again.
 
 ```text
 N uses Nestorius
@@ -56,18 +169,6 @@ N ? God suffered
 pop
 N ? God suffered
 ```
-
-Why try this premise? Compare `Leo28`, Letter 28, V, opening paragraph.
-The [Latin excerpt](../../sources/catalog.json) `leo-cross` reads
-“Et rursum Filius Dei crucifixus dicitur ac sepultus”.
-The [local reading](../../sources/04-ephesus/README.md#god-suffered)
-takes the attribution and the surrounding contrast to license crucifixion
-in the human respect. Treating it as a report alone would leave human
-suffering OPEN in that fragment. The [mapping](../../sources/04-ephesus/case.json)
-gives `Nestorius` no such grant at “Reply on impassibility and the Marian title”.
-The trial attributes nothing to the reply and imports no excerpt from Leo.
-The [edition](https://la.wikisource.org/wiki/Epistola_ad_Flavianum) was
-not consulted.
 
 Each panel starts with its own document, even if both select the same key.
 Changing the question retains signed choices. Switching documents clears
@@ -85,35 +186,7 @@ It retains one proof per sign. Hypothetical leaves have no catalog links.
 Coverage fractions and filters apply only to the published proofs.
 Trials stay in memory and produce no transcript or Agda certificates.
 
-## Follow a grant to the catalog
-
-Expand Affirmation or Denial. At a direct grant, Tab to **Transcriptions**
-and press Enter or Space. The number counts linked excerpts. Each shows
-the language, catalog ID, work, locator, transcription and edition, with
-the local English gloss and reading labeled separately.
-
-* Select `created(word)` and document `325`. Open Denial and then
-  Transcriptions. The Greek `nicaea-son` and Latin `nicaea-latin` illustrate
-  the same `!created(word)` grant at Profession §1. The Latin rendering
-  contributes no additional premise. Both also illustrate
-  `sameessence(word,father)`. Switch that question from `325` to `362`
-  to see a direct grant with no linked transcription.
-* On “God suffered · flesh”, compare `Leo28` and `Cyril12`. Open both
-  affirmations. Follow Leo’s `cross` step to `crucified(word,human)`
-  and expand `leo-cross` (Letter 28, V, opening paragraph). Cyril’s
-  `cyril-cross` (Anathema 12) illustrates the direct suffering grant.
-  The [case guide](../../sources/04-ephesus/README.md#god-suffered)
-  explains why treating Leo’s words as a report alone would leave
-  suffering open in that fragment.
-
-The [catalog](../../sources/catalog.json) connects a transcription to a
-document key and an exact signed grant. Similar wording, a shared locator
-or another document’s grant cannot establish a link. Catalog-only entries
-stay out of the atlas. A missing link leaves the grant in force and adds
-no denial. The opening `431` proof has two such leaves, so Tab goes
-straight from its expanded Affirmation to Denial.
-
-## Isolate uncovered leaves
+### Isolate uncovered leaves
 
 1. Choose `united` and first document `451`. Tab to Affirmation and
    press Enter. The local conclusion is derived. Two of its three direct
@@ -145,27 +218,6 @@ resets that panel and changing the question resets both. Coverage measures
 editorial links in this snapshot. It says nothing about completeness of
 the historical record or alternative derivations.
 
-## What counts as evidence
-
-The [case 04 mapping](../../sources/04-ephesus/case.json) interprets
-[the two letters](https://www.papalencyclicals.net/councils/ecum03.htm).
-The local [reading guide](../../sources/04-ephesus/README.md) points to
-Cyril II on union and birth and §2 on suffering, and the reply on
-impassibility and the Marian title. The grant locator comes from the case
-mapping. A linked transcription has its own edition and locator.
-Cyril's child and Word are identified
-by a grant. The [passion rule](../../casaubon/corpus.py) preserves the
-human respect when changing the subject name. Taking the same English
-sentence to predicate suffering in the divine nature changes the question.
-Neither letter's mapped denial on that reading settles the human reading
-by itself. The reply's missing identification leaves the human question
-open here. It supplies no two-person thesis.
-
-In [case 08](../../sources/08-images/README.md), the Definition on honour
-is instantiated with one icon of Christ. That choice permits an inference
-about honour reaching the prototype. It does not license substituting the
-image for a person. The online editions were not consulted for this page.
-
 ## Scope and verification
 
 The [generator](../../casaubon/atlas.py) discovers documents through the
@@ -181,7 +233,10 @@ all matching rules back to missing grants using the acyclic ground rules.
 OPEN is relative to these inputs. A signed denial is distinct from a
 constructive proof of impossibility. The [Agda backend](../../agda/README.md)
 uses separate backward search over the same inputs. Agda checks emitted
-contexts only. This page emits no certificates.
+contexts only. This page emits no certificates. The original
+[case 04 dialogue](../../sources/04-ephesus/dialogue.txt) selects neither
+`Cyril12` nor `Leo28`. The [graph explorer](../patterns/README.md)
+asks a separate question about shared existential patterns.
 
 The [tests](../../tests/test_atlas.py) exercise file generation, compare
 the embedded results and proof edges with Python, and test a new document

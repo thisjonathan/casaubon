@@ -4,6 +4,8 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
+import sys
 from unicodedata import combining
 from xml.etree import ElementTree as ET
 
@@ -11,27 +13,30 @@ from .matching import fold
 
 ROOT = Path(__file__).resolve().parents[1] / "sources" / "_texts" / "first1k"
 TEI = "{http://www.tei-c.org/ns/1.0}"
+_READING_CAUTION = "Reading text includes quotations and may include editorial prose."
+_ARIANS_1_CAUTION = "Reading text includes reported speech. A match alone cannot identify the speaker."
+_DIAGNOSTIC_LIMIT = 20
 
 
 def editions():
     return json.loads((ROOT / "editions.json").read_text(encoding="utf-8"))["editions"]
 
 
-def _parts(element, quote=None, label=None):
-    if element.tag == TEI + "quote":
+def _parts(element, quote=None, label=None, *, include_notes=False):
+    if element.tag in (TEI + "quote", TEI + "q"):
         quote = element
-    elif quote is not None and element.tag == TEI + "label":
+    elif element.tag == TEI + "label":
         label = element
     yield quote, label, None, element.text or ""
     for child in element:
-        if child.tag not in (TEI + "note", TEI + "del"):
-            yield from _parts(child, quote, label)
+        if child.tag != TEI + "del" and (include_notes or child.tag != TEI + "note"):
+            yield from _parts(child, quote, label, include_notes=include_notes)
         # The tail belongs to the parent, even after a note or quotation.
         yield quote, label, child, child.tail or ""
 
 
-def _words(element):
-    for _, _, _, text in _parts(element):
+def _words(element, *, include_notes=False):
+    for _, _, _, text in _parts(element, include_notes=include_notes):
         yield text
 
 
@@ -43,13 +48,25 @@ def _divisions(node, numbers=()):
         yield ".".join(numbers), paragraphs
 
 
+def _section_text(paragraphs, *, include_notes=False):
+    return "\n".join(" ".join("".join(_words(p, include_notes=include_notes)).split())
+                     for p in paragraphs)
+
+
 def _sections(node, numbers=()):
     for ref, paragraphs in _divisions(node, numbers):
-        text = "\n".join(" ".join("".join(_words(p)).split()) for p in paragraphs)
-        yield ref, text
+        yield ref, _section_text(paragraphs)
 
 
-def _load_edition(key):
+def _section_paragraphs(key, reference):
+    _, body = _load_edition(key)
+    for ref, paragraphs in _divisions(body):
+        if ref == reference:
+            return paragraphs
+    raise ValueError(f"No section {reference} in {key}.")
+
+
+def _edition_xml(key):
     entry = editions().get(key)
     if entry is None:
         raise ValueError(f"Unknown edition {key!r}.")
@@ -59,18 +76,27 @@ def _load_edition(key):
     root = ET.fromstring(raw)
     title = root.findtext(f".//{TEI}titleStmt/{TEI}title")
     body = root.find(f"{TEI}text/{TEI}body/{TEI}div")
+    return title, body, root.find(TEI + "teiHeader")
+
+
+def _load_edition(key):
+    title, body, _ = _edition_xml(key)
     return title, body
 
 
-def read_edition(key):
-    """Return the title, edition URN and ordered local references with reading text."""
-    title, body = _load_edition(key)
+def _reading_sections(key, body):
     sections = {}
     for ref, text in _sections(body):
         if not ref or ref in sections or not text.strip():
             raise ValueError(f"Invalid section {key} {ref}.")
         sections[ref] = text
-    return title, body.attrib["n"], sections
+    return sections
+
+
+def read_edition(key):
+    """Return the title, edition URN and ordered local references with reading text."""
+    title, body = _load_edition(key)
+    return title, body.attrib["n"], _reading_sections(key, body)
 
 
 def _visible_parts(paragraphs):
@@ -117,8 +143,10 @@ def note_tail_spans(key):
 
 
 def quotation_spans(key, reference, *, include_rend=False, include_labels=False):
-    """Return ordered (start, end) pairs for TEI quote elements in one section.
+    """Return ordered (start, end) pairs for TEI quote or q in one section.
 
+    >>> quotation_spans("incarnation", "35.6")
+    [(188, 193), (206, 279)]
     >>> quotation_spans("marcellus", "2.2.41")
     [(36, 489)]
     >>> quotation_spans("marcellus", "2.2.41", include_rend=True)
@@ -131,22 +159,23 @@ def quotation_spans(key, reference, *, include_rend=False, include_labels=False)
     include_labels then appends a tuple of section-relative (start, end)
     pairs for visible TEI labels inside that quote, in order, or ().
 
-    Half-open Unicode indices slice read_edition(key)[2][reference]. Labels
-    inside quotes and paragraph newlines count. Surrounding whitespace
+    The pinned incarnation edition marks quotations with q. Text after a
+    page break inside q stays in the span. An attribution between two q
+    elements stays outside both. Zero-based, half-open Unicode code point
+    offsets slice read_edition(key)[2][reference]. Labels inside quotes
+    and paragraph newlines count. Surrounding whitespace
     is excluded. This supports the pinned editions with non-nested
     quotes and non-nested labels. Markup alone identifies neither speakers nor
     unmarked quotations. A missing section raises ValueError.
     """
-    _, body = _load_edition(key)
-    for ref, paragraphs in _divisions(body):
-        if ref == reference:
-            break
-    else:
-        raise ValueError(f"No section {reference} in {key}.")
+    paragraphs = _section_paragraphs(key, reference)
+    return _quotation_spans(_visible_parts(paragraphs), include_rend, include_labels)
 
+
+def _quotation_spans(parts, include_rend, include_labels):
     spans = {}
     labels = {}
-    for quote, label, _, start, end in _visible_parts(paragraphs):
+    for quote, label, _, start, end in parts:
         if quote is not None:
             spans.setdefault(quote, [start, end])[1] = end
             if include_labels and label is not None:
@@ -164,63 +193,434 @@ def quotation_spans(key, reference, *, include_rend=False, include_labels=False)
     return result
 
 
-def concordance(term, *, limit=20, width=80):
-    """Find overlapping substrings in manifest, section and occurrence order.
+def _region_name(quote, label):
+    if label is not None:
+        return "label"
+    return "quote" if quote is not None else "outside"
 
-    Offsets are half-open Python indices into read_edition section text.
-    Width includes the match. One further occurrence establishes truncation.
+
+def _match_region(parts, start, end):
+    # Element identity distinguishes adjacent quotations even with equal rend.
+    regions = {(quote, label) for quote, label, _, a, b in parts
+               if a < end and start < b}
+    if len(regions) > 1:
+        return "mixed"
+    return _region_name(*regions.pop())
+
+
+def _region_spans(parts):
+    """Coalesce visible runs by element identity before clipping to hits."""
+    spans = []
+    previous = None
+
+    def append(a, b, identity):
+        nonlocal previous
+        if identity == previous:
+            a = spans.pop()[0]
+        spans.append((a, b, _region_name(*identity)))
+        previous = identity
+
+    for quote, label, _, start, end in parts:
+        if spans and spans[-1][1] < start:
+            # Normalized separators retain only markup shared by both sides.
+            outer = quote if quote is previous[0] else None
+            inner = label if label is previous[1] else None
+            append(spans[-1][1], start, (outer, inner))
+        append(start, end, (quote, label))
+    return spans
+
+
+def marcellus_structure(reference, start, end):
+    """Locate one occurrence in the pinned marcellus reading text.
+
+    >>> marcellus_structure("1.4.49", 1, 7)
+    {'region': 'label', 'quote_span': (0, 332), 'brackets': 'outside'}
+
+    Use a marcellus concordance hit's reference and half-open Unicode
+    offsets. Missing sections, invalid bounds and blank slices raise
+    ValueError. Region follows concordance(include_region=True), except
+    that surrounding text in a Pin chapter is "index". A single enclosing
+    quote_span survives a mixed label/text match within that quotation.
+    Otherwise it is None when no one quotation contains the entire slice.
+
+    Literal square-bracket pairs in this edition are non-nested and local
+    to a section. "inside" includes the delimiters, "mixed" crosses a
+    boundary and "outside" touches no pair. TEI deletions and notes are
+    absent from reading text. These positions imply no speaker or endorsement.
     """
+    paragraphs = _section_paragraphs("marcellus", reference)
+    text = _section_text(paragraphs)
+    if (type(start) is not int or type(end) is not int
+            or not 0 <= start < end <= len(text) or not text[start:end].strip()):
+        raise ValueError("Expected a nonblank span within the section.")
+
+    parts = list(_visible_parts(paragraphs))
+    region = _match_region(parts, start, end)
+    if region == "outside" and "Pin" in reference.split("."):
+        region = "index"
+    quotes = _quotation_spans(parts, False, False)
+    quote_span = next(((a, b) for a, b in quotes if a <= start and end <= b), None)
+    brackets = "outside"
+    for pair in re.finditer(r"\[[^\[\]]*\]", text):
+        a, b = pair.span()
+        if a < end and start < b:
+            brackets = "inside" if a <= start and end <= b else "mixed"
+            break
+    return dict(region=region, quote_span=quote_span, brackets=brackets)
+
+
+def _search_needle(term, limit, width):
     for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
     needle = fold(term.strip())
     if not needle or needle.isspace() or len(needle) > width:
         raise ValueError("Concordance requires a nonempty folded term within --width.")
+    return needle
+
+
+def _matches(text, needle):
+    folded = fold(text)
+    pos = folded.find(needle)
+    if pos < 0:
+        return
+    # Dropped marks belong to the preceding letter in the original text.
+    offsets = [i for i, char in enumerate(text) for _ in fold(char)]
+    offsets.append(len(text))
+    while pos >= 0:
+        yield offsets[pos], offsets[pos + len(needle)]
+        pos = folded.find(needle, pos + 1)
+
+
+def _context(text, start, end, width):
+    spare = width - (end - start)
+    if spare < 0:
+        raise ValueError("The original match exceeds --width. Increase the width.")
+    left = max(0, min(start - spare // 2, len(text) - width))
+    while left < start and combining(text[left]):
+        left += 1
+    right = min(len(text), left + width)
+    while end < right < len(text) and combining(text[right]):
+        right -= 1
+    return text[left:right]
+
+
+def _outer_notes(node):
+    if node.tag == TEI + "note":
+        yield node
+    else:
+        for child in node:
+            yield from _outer_notes(child)
+
+
+def _notes(node, numbers=(), *, group_nested=False):
+    ordinal = 0
+    for child in node:
+        if child.tag == TEI + "div":
+            yield from _notes(child, (*numbers, child.attrib["n"]), group_nested=group_nested)
+        else:
+            notes = _outer_notes(child) if group_nested else child.iter(TEI + "note")
+            for note in notes:
+                ordinal += 1
+                yield ".".join(numbers), ordinal, note
+
+
+def section_footnotes(key, reference):
+    """Return marked footnotes in XML order for one exact reading section.
+
+    >>> from casaubon.patristics import section_footnotes
+    >>> notes = section_footnotes("decrees-lat", "1.4")
+    >>> [(n["note"], n["placement"]) for n in notes]
+    [(1, 'paragraph'), (2, 'paragraph')]
+
+    Only TEI notes with type="footnote" qualify. The one-based note number
+    counts all notes in the division, as in lookup_notes. Text has decoded
+    entities and collapsed whitespace, excluding deletions and nested notes,
+    which have their own numbers. Placement records containment in a paragraph
+    or otherwise the division. It establishes neither attribution nor alignment
+    with a lemma. A section without footnotes returns an empty list. Unknown
+    editions and missing sections raise ValueError.
+    """
+    _, body = _load_edition(key)
+    paragraphs = next((ps for ref, ps in _divisions(body) if ref == reference), None)
+    if paragraphs is None:
+        raise ValueError(f"No section {reference} in {key}.")
+    inline = {note for p in paragraphs for note in p.iter(TEI + "note")}
+    return [
+        dict(note=ordinal, placement="paragraph" if note in inline else "division",
+             text=_section_text([note]))
+        for ref, ordinal, note in _notes(body)
+        if ref == reference and note.get("type") == "footnote"
+    ]
+
+
+def _matching_notes(body, needle, reference):
+    for ref, ordinal, note in _notes(body):
+        if reference is not None and ref != reference:
+            continue
+        text = _section_text([note])
+        if needle in fold(text):
+            yield ref, ordinal, note, text
+
+
+def lookup_notes(key, term, *, reference=None, limit=20):
+    """Return each matching TEI note once, in the pinned edition's XML order.
+
+    >>> from casaubon.patristics import lookup_notes
+    >>> result = lookup_notes("oration-29", "μονογενης θεος", reference="17")
+    >>> [(h["reference"], h["note"]) for h in result["hits"]]
+    [('17', 9)]
+
+    With no reference the search covers one digest-checked edition. An
+    explicit reference must be an exact read_edition section or raises
+    ValueError. Each hit gives the edition key, urn, structural reference,
+    one-based note ordinal within that division and full normalized text.
+    As in search_notes, all TEI note types count, including notes outside
+    paragraphs. Nested notes have their own text. Whitespace collapses and
+    marked deletions are omitted. Position implies no quotation, speaker,
+    endorsement or grant.
+
+    The trimmed substring must have 1–240 code points after accent and
+    case folding. Limit is 1–1000 notes (default 20). The first additional
+    matching note sets truncated and ends the search. Invalid bounds and
+    blank folded terms raise ValueError.
+    """
+    needle = _search_needle(term, limit, 240)
+    _, body = _load_edition(key)
+    if reference is not None and not any(ref == reference for ref, _ in _divisions(body)):
+        raise ValueError(f"No section {reference} in {key}.")
+    hits = []
+    for ref, ordinal, _, text in _matching_notes(body, needle, reference):
+        if len(hits) == limit:
+            return {"hits": hits, "truncated": True}
+        hits.append(dict(edition=key, urn=body.attrib["n"], reference=ref,
+                         note=ordinal, text=text))
+    return {"hits": hits, "truncated": False}
+
+
+def search_notes(key, term, *, limit=20, width=80, group_nested=False,
+                 include_offsets=False):
+    """Find overlapping substrings in one digest-checked edition's TEI notes.
+
+    >>> from casaubon.patristics import search_notes
+    >>> result = search_notes("oration-28", "αγενητον", limit=1, width=40)
+    >>> [(h["reference"], h["note"]) for h in result["hits"]], result["truncated"]
+    ([('9', 1)], False)
+
+    Hits follow XML order, then position within each note. The reference
+    names the enclosing numbered division. Note numbers start at one there
+    and include both paragraph and division notes, regardless of type.
+    By default nested notes count separately and their text is omitted
+    from the enclosing note. With group_nested=True only outer notes
+    receive numbers and nested text appears in place within its outer note.
+    The reference records XML containment. A note may discuss another section.
+
+    >>> result = search_notes("oration-30", "κτιζειν", group_nested=True, limit=3)
+    >>> [(h["reference"], h["note"]) for h in result["hits"]], result["truncated"]
+    ([('2', 5), ('2', 12), ('12', 5)], False)
+
+    Both modes exclude marked deletions within the searched text.
+    Whitespace collapses as in the reader. Lookup ignores case and accents
+    but form and context retain the original spelling.
+
+    With include_offsets=True, start and end are zero-based, half-open
+    Unicode indices in the full normalized note. By default they slice
+    the text returned by lookup_notes. With group_nested=True they index
+    the combined outer note. Even identical windows can then be distinguished.
+
+    >>> result = search_notes("decrees-grc", "θεου", width=4, include_offsets=True)
+    >>> [(h["reference"], h["note"], h["start"], h["end"]) for h in result["hits"]]
+    [('2.3', 2, 108, 112), ('2.3', 2, 132, 136), ('2.3', 2, 145, 149)]
+
+    Limit is 1–1000 hits (default 20). Only a further hit sets truncated.
+    Width is 1–240 code points (default 80), including the entire match.
+    Blank folded queries and oversized queries or matches raise ValueError.
+    XML location implies no quotation boundaries, speaker or grant.
+    """
+    needle = _search_needle(term, limit, width)
+    _, body = _load_edition(key)
+    hits = []
+    for ref, ordinal, note in _notes(body, group_nested=group_nested):
+        text = _section_text([note], include_notes=group_nested)
+        for start, end in _matches(text, needle):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hit = dict(edition=key, reference=ref, note=ordinal,
+                       form=text[start:end], context=_context(text, start, end, width))
+            if include_offsets:
+                hit.update(start=start, end=end)
+            hits.append(hit)
+    return {"hits": hits, "truncated": False}
+
+
+# Exact concordance hits map to a reading, its source and the enclosing clause.
+_EDITORIAL_ATTRIBUTIONS = {
+    ("oration-31", "8", 546, 557): (
+        "Gospel citation (John 15:26)", "docs/studies/13-procession.md#66", 508, 557),
+    ("oration-31", "8", 583, 594): (
+        "Gregory’s inference", "docs/studies/13-procession.md#79", 559, 605),
+}
+
+
+def editorial_spans(key, reference):
+    """Return selected editorial readings in section order, each with local evidence.
+
+    Zero-based, half-open Unicode code point offsets [start, end) slice
+    read_edition(key)[2][reference]. Only Oration 31 §8 is annotated.
+    Other sections return an empty list. A missing section raises ValueError.
+
+    >>> from casaubon.patristics import editorial_spans
+    >>> [(s["start"], s["end"], s["attribution"]) for s in editorial_spans("oration-31", "8")]
+    [(508, 557, 'Gospel citation (John 15:26)'), (559, 605, 'Gregory’s inference')]
+
+    Mason's note (tlg2022.tlg011.1st1K-grc1.xml, lines 786–787) identifies
+    John 15:26. The procession study reads the repeated verb as part of
+    Gregory's argument against classifying the Spirit as a creature. The
+    spans end before the printed stops and cover only these two clauses.
+    These judgments supply neither TEI quotation markup nor case grants.
+    Concordance attributions remain limited to the exact verb hits.
+    """
+    _section_paragraphs(key, reference)
+    return [
+        dict(start=start, end=end, attribution=attribution, evidence=evidence)
+        for (edition, ref, _, _), (attribution, evidence, start, end)
+        in _EDITORIAL_ATTRIBUTIONS.items()
+        if (edition, ref) == (key, reference)
+    ]
+
+
+def concordance(term, *, limit=20, width=80, include_region=False,
+                include_region_spans=False, include_editorial=False):
+    """Find overlapping substrings in manifest, section and occurrence order.
+
+    Offsets are half-open Python indices into read_edition section text.
+    Width includes the match. One further occurrence establishes truncation.
+
+    >>> concordance("Nr. 33", include_region=True)["hits"][0]["region"]
+    'label'
+    >>> letter = read_edition("flacillus")[2]["1"]
+    >>> result = concordance(letter[557:561], limit=1000, width=4, include_region_spans=True)
+    >>> [h["region_spans"] for h in result["hits"] if h["edition"] == "flacillus"]
+    [((557, 559, 'quote'), (559, 561, 'outside'))]
+
+    Independently, include_region_spans adds region_spans, an ordered tuple
+    of (start, end, region) triples partitioning each match in section offsets.
+    Normalized spaces and newlines between runs take their shared enclosing
+    markup or "outside". Adjacent distinct quotations keep separate spans.
+
+    With include_region, each hit gains a region for the match alone.
+    A TEI label takes precedence over its enclosing quote or q ("quote").
+    Other text is "outside". Matches spanning distinct labels, quotations
+    or regions are "mixed". As in quotation_spans, the pinned editions
+    have non-nested quotations and non-nested labels. Markup identifies
+    neither a speaker nor endorsement. Limit is 1–1000 and width is 1–240.
+
+    With include_editorial=True, each hit gains an editorial field with
+    an attribution and a local evidence path#line, or None if unassigned.
+    Only the two exact verb occurrences in oration-31 §8 are annotated.
+    The edition, reference and both reading offsets must match. Shorter
+    or longer phrases inherit nothing. These are editorial readings of
+    the printed text, independent of TEI quotation spans and case grants.
+
+    >>> from casaubon.patristics import concordance
+    >>> hits = concordance("εκπορευεται", include_editorial=True)["hits"]
+    >>> [(h["start"], h["editorial"]["attribution"]) for h in hits if h["editorial"]]
+    [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
+    """
+    needle = _search_needle(term, limit, width)
     hits = []
     for key in editions():
-        _, urn, sections = read_edition(key)
+        if include_region or include_region_spans:
+            _, body = _load_edition(key)
+            urn = body.attrib["n"]
+            sections = _reading_sections(key, body)
+            paragraphs = dict(_divisions(body))
+        else:
+            _, urn, sections = read_edition(key)
         for ref, text in sections.items():
-            folded = fold(text)
-            pos = folded.find(needle)
-            if pos < 0:
-                continue
-            # Dropped marks belong to the preceding letter. Map only sections
-            # with hits, keeping indices in the unmodified reading text.
-            offsets = [i for i, char in enumerate(text) for _ in fold(char)]
-            offsets.append(len(text))
-            while pos >= 0:
+            parts = None
+            for start, end in _matches(text, needle):
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
-                start, end = offsets[pos], offsets[pos + len(needle)]
-                spare = width - (end - start)
-                if spare < 0:
-                    raise ValueError("The original match exceeds --width. Increase the width.")
-                left = max(0, min(start - spare // 2, len(text) - width))
-                while left < start and combining(text[left]):
-                    left += 1
-                right = min(len(text), left + width)
-                while end < right < len(text) and combining(text[right]):
-                    right -= 1
-                hits.append(dict(edition=key, urn=urn, reference=ref, start=start,
-                                 end=end, form=text[start:end], context=text[left:right]))
-                pos = folded.find(needle, pos + 1)
+                if parts is None and (include_region or include_region_spans):
+                    parts = list(_visible_parts(paragraphs[ref]))
+                    if include_region_spans:
+                        spans = _region_spans(parts)
+                hit = dict(edition=key, urn=urn, reference=ref, start=start,
+                           end=end, form=text[start:end], context=_context(text, start, end, width))
+                if include_editorial:
+                    entry = _EDITORIAL_ATTRIBUTIONS.get((key, ref, start, end))
+                    hit["editorial"] = (dict(attribution=entry[0], evidence=entry[1])
+                                        if entry else None)
+                if include_region:
+                    hit["region"] = _match_region(parts, start, end)
+                if include_region_spans:
+                    hit["region_spans"] = tuple(
+                        (max(start, a), min(end, b), region)
+                        for a, b, region in spans if a < end and start < b
+                    )
+                hits.append(hit)
     return {"hits": hits, "truncated": False}
+
+
+def _diagnose(needle, sections, body, header, reference):
+    """Report each matching location once, keeping independent result limits."""
+    found = False
+    regions = "reading text or notes"
+    if reference is None:
+        regions = "reading text, notes, header or headings"
+        if header is not None and needle in fold(_section_text([header])):
+            print("TEI header")
+            found = True
+        for number, head in enumerate(body.iter(TEI + "head"), 1):
+            if needle in fold(_section_text([head])):
+                print(f"Heading {number}")
+                found = True
+
+    readings = (ref for ref, text in sections.items() if needle in fold(text))
+    for index, ref in enumerate(readings):
+        if index == _DIAGNOSTIC_LIMIT:
+            print(f"Truncated after {index} reading sections.")
+            break
+        print(f"[{ref}] Reading text")
+        found = True
+    for index, (ref, ordinal, note, _) in enumerate(_matching_notes(body, needle, reference)):
+        if index == _DIAGNOSTIC_LIMIT:
+            print(f"Truncated after {index} notes.")
+            break
+        kind = "Footnote" if note.get("type") == "footnote" else "Note"
+        print(f"[{ref}] {kind} {ordinal}")
+        found = True
+    if not found:
+        print(f"No occurrence in {regions}.")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="With no arguments list the editions. See sources/_texts/first1k/README.md.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=("With no arguments list the editions. See sources/_texts/first1k/README.md.\n"
+                "python3.12 -B -m casaubon.patristics oration-29 17 --search Hort --diagnose"),
     )
     parser.add_argument("edition", nargs="?")
     parser.add_argument("reference", nargs="?", help="Exact section, e.g. 8 or 1.1")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--search", help="Find a substring, ignoring case and accents")
+    mode.add_argument("--search", help=(
+        "Find a substring, ignoring case and accents. The reading text includes "
+        "embedded speech and omits marked notes and deletions. A match does not "
+        "identify the speaker."))
     mode.add_argument("--concordance", metavar="TERM",
                       help="Find a substring across editions, ignoring case and accents")
+    parser.add_argument("--diagnose", action="store_true", help=(
+        f"With --search, list up to {_DIAGNOSTIC_LIMIT} reading sections and "
+        f"{_DIAGNOSTIC_LIMIT} notes. Note numbers follow XML order within each division. "
+        "Whole-edition searches also check the header and headings. Marked deletions "
+        "are excluded. Locations alone cannot identify a speaker."))
     parser.add_argument("--limit", type=int, help="Concordance matches (1–1000, default 20)")
     parser.add_argument("--width", type=int, help="Concordance context length (1–240, default 80)")
     args = parser.parse_args(argv)
+    if args.diagnose and args.search is None:
+        parser.error("--diagnose requires --search.")
     bounds = {k: v for k, v in vars(args).items() if k in ("limit", "width") and v is not None}
     if bounds and args.concordance is None:
         parser.error("--limit and --width require --concordance.")
@@ -232,7 +632,7 @@ def main(argv=None):
             if args.edition is not None:
                 parser.error("--concordance takes no edition or reference.")
             result = concordance(args.concordance, **bounds)
-            print("Reading text includes quotations and may include editorial prose.")
+            print(_READING_CAUTION)
             for hit in result["hits"]:
                 context = hit["context"].replace("\n", " ")
                 print(f"{hit['edition']} [{hit['reference']}] {hit['urn']} "
@@ -247,7 +647,12 @@ def main(argv=None):
                 title, _, sections = read_edition(key)
                 print(f"{key:14} {title} ({len(sections)} sections)")
             return
-        title, urn, sections = read_edition(args.edition)
+        if args.diagnose:
+            title, body, header = _edition_xml(args.edition)
+            urn = body.attrib["n"]
+            sections = _reading_sections(args.edition, body)
+        else:
+            title, urn, sections = read_edition(args.edition)
         if args.reference:
             if args.reference not in sections:
                 message = f"No section {args.reference} in {args.edition}."
@@ -255,7 +660,12 @@ def main(argv=None):
                     message += " “10.” appears inline in the second paragraph of section 9."
                 parser.error(message)
             sections = {args.reference: sections[args.reference]}
+        if needle is not None:
+            print(_ARIANS_1_CAUTION if args.edition == "arians-1" else _READING_CAUTION,
+                  file=sys.stderr)
         print(title, urn, sep="\n")
+        if args.diagnose:
+            return _diagnose(needle, sections, body, header, args.reference or None)
         found = False
         for ref, text in sections.items():
             if needle is None or needle in fold(text):

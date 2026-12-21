@@ -412,3 +412,101 @@ module UnorderedTriangle where
 
   control : Reconstruction labels labels labels labels labels labels
   control = sufficient none
+
+module IndexedSources where
+  import Fourfold
+  import Comparisons
+  open Comparisons.Disjunction using (Either; inL; inR)
+  open Fourfold using (Exists) renaming (at to pack)
+  open Fourfold.ProductEmpty using (WeakExcludedMiddle; ¬_)
+
+  module _ {I : Set} {P : I → Set} (xs : (i : I) → Source (P i)) where
+    Uniform : Set
+    Uniform = Exists (λ k → (i : I) → shape (xs i) ≡ k)
+
+    Pairwise : Set
+    Pairwise = (i j : I) → shape (xs i) ≡ shape (xs j)
+
+    Reconstruction : Set
+    Reconstruction = Exists (λ (s : Source ((i : I) → P i)) →
+                              (i : I) → lift (λ f → f i) s ≡ xs i)
+
+    necessary : Reconstruction → Uniform
+    necessary (pack (single _) eq) = pack unary (λ i → cong shape (sym (eq i)))
+    necessary (pack (joint _ _) eq) = pack binary (λ i → cong shape (sym (eq i)))
+
+    private
+      slots : {A : Set} → Source A → A × A
+      slots (single x) = x , x
+      slots (joint x y) = x , y
+
+      recoverSingle : {A : Set} (s : Source A) → shape s ≡ unary → single (fst (slots s)) ≡ s
+      recoverSingle (single _) _ = refl
+      recoverSingle (joint _ _) ()
+
+      recoverJoint : {A : Set} (s : Source A) → shape s ≡ binary →
+                     joint (fst (slots s)) (snd (slots s)) ≡ s
+      recoverJoint (single _) ()
+      recoverJoint (joint _ _) _ = refl
+
+    reconstruct : Uniform → Reconstruction
+    reconstruct (pack unary eq) =
+      pack (single (λ i → fst (slots (xs i)))) (λ i → recoverSingle (xs i) (eq i))
+    reconstruct (pack binary eq) =
+      pack (joint (λ i → fst (slots (xs i))) (λ i → snd (slots (xs i))))
+           (λ i → recoverJoint (xs i) (eq i))
+
+    pairwise : Reconstruction → Pairwise
+    pairwise r with necessary r
+    ... | pack _ eq = λ i j → trans (eq i) (sym (eq j))
+
+    fromIndex : I → Pairwise → Reconstruction
+    fromIndex j agree = reconstruct (pack (shape (xs j)) (λ i → agree i j))
+
+    emptyChoices : ¬ I → (k : Shape) →
+                   Exists (λ (r : Reconstruction) → shape (Exists.witness r) ≡ k)
+    emptyChoices empty unary = pack (reconstruct (pack unary (λ i → ⊥-elim (empty i)))) refl
+    emptyChoices empty binary = pack (reconstruct (pack binary (λ i → ⊥-elim (empty i)))) refl
+
+  -- With no information about I, what would a general procedure cost?
+  FromPairs : Set₁
+  FromPairs = {I : Set} {P : I → Set} (xs : (i : I) → Source (P i)) →
+              Pairwise xs → Reconstruction xs
+
+  private
+    distinct : binary ≢ unary
+    distinct ()
+
+    mustBeBinary : (k : Shape) → k ≢ unary → k ≡ binary
+    mustBeBinary unary n = ⊥-elim (n refl)
+    mustBeBinary binary _ = refl
+
+    mustBeUnary : (k : Shape) → k ≢ binary → k ≡ unary
+    mustBeUnary binary n = ⊥-elim (n refl)
+    mustBeUnary unary _ = refl
+
+  fromWeakEM : WeakExcludedMiddle → FromPairs
+  fromWeakEM wem xs agree with wem (Exists (λ i → shape (xs i) ≡ unary))
+  ... | inL none = reconstruct xs (pack binary λ i →
+      mustBeBinary (shape (xs i)) (λ eq → none (pack i eq)))
+  ... | inR nn = reconstruct xs (pack unary λ i →
+      mustBeUnary (shape (xs i)) λ eq →
+        nn (λ { (pack j u) → distinct (trans (sym eq) (trans (agree i j) u)) }))
+
+  private
+    module OppositeReports (A : Set) where
+      report : Either A (¬ A) → Source ⊤
+      report (inL _) = single tt
+      report (inR _) = joint tt tt
+
+      agree : Pairwise report
+      agree (inL _) (inL _) = refl
+      agree (inR _) (inR _) = refl
+      agree (inL p) (inR n) = ⊥-elim (n p)
+      agree (inR n) (inL p) = ⊥-elim (n p)
+
+  toWeakEM : FromPairs → WeakExcludedMiddle
+  toWeakEM choose A with necessary (OppositeReports.report A)
+                          (choose (OppositeReports.report A) (OppositeReports.agree A))
+  ... | pack unary eq = inR (λ n → distinct (eq (inR n)))
+  ... | pack binary eq = inL (λ p → distinct (sym (eq (inL p))))

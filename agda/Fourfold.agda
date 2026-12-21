@@ -287,3 +287,55 @@ module Transpose where
                       (a , a) false false
   oneFactor = absent (λ { (at _ (_ , () , _)) }) ,
               absent (λ { (at _ (_ , _ , ())) })
+
+module ProductEmpty where
+  open Comparisons.Disjunction using (Either; inL; inR)
+
+  ¬_ : Set → Set
+  ¬ P = P → ⊥
+
+  module _ {X Y : Set} (E : Rel X) (F : Rel Y) (B : X → Set) (C : Y → Set)
+           (x : X) (y : Y) where
+    private
+      P = Outgoing E B x
+      Q = Outgoing F C y
+      J = Outgoing (product E F) (rect B C) (x , y)
+
+    excludePair : ¬ J → ¬ (P × Q)
+    excludePair n pq = n (Bits.combineOut E F B C x y pq)
+
+    excludeJoint : ¬ (P × Q) → ¬ J
+    excludeJoint n j = n (Bits.outgoing E F B C x y j)
+
+    -- Deciding absence alone suffices, even without extracting a P.
+    split : Either (¬ P) (¬ (¬ P)) → ¬ J → Either (¬ P) (¬ Q)
+    split (inL np) n = inL np
+    split (inR nnp) n = inR (λ q → nnp (λ p → excludePair n (p , q)))
+
+    decideLeft : Either P (¬ P) → ¬ J → Either (¬ P) (¬ Q)
+    decideLeft (inL p) = split (inR (λ np → np p))
+    decideLeft (inR np) = split (inL np)
+
+  Uniform : Set₁
+  Uniform = {X Y : Set} (E : Rel X) (F : Rel Y) (B : X → Set) (C : Y → Set)
+            (x : X) (y : Y) → ¬ (Outgoing (product E F) (rect B C) (x , y)) →
+            Either (¬ (Outgoing E B x)) (¬ (Outgoing F C y))
+
+  WeakExcludedMiddle : Set₁
+  WeakExcludedMiddle = (A : Set) → Either (¬ A) (¬ (¬ A))
+
+  sufficient : WeakExcludedMiddle → Uniform
+  sufficient wem E F B C x y = split E F B C x y (wem (Outgoing E B x))
+
+  -- One loop per factor. Only the two boundary predicates vary.
+  necessary : Uniform → WeakExcludedMiddle
+  necessary choose A with choose _≡_ _≡_ (λ _ → A) (λ _ → ¬ A) tt tt
+                           (λ { (at _ ((p , np) , _)) → np p })
+  ... | inL n = inL (λ p → n (at tt (p , refl)))
+  ... | inR n = inR (λ np → n (at tt (np , refl)))
+
+  open ChainGrowth using (Small)
+
+  chainExample : Either (¬ (Outgoing Chain Small a)) (¬ (Outgoing Chain Small b))
+  chainExample = decideLeft Chain Chain Small Small a b (inL (at b (refl , step₁)))
+                   (λ { (at _ ((_ , ()) , step₁ , step₂)) })

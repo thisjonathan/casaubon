@@ -165,8 +165,15 @@ class TranslationLossTests(unittest.TestCase):
                      f"A ? {one}", f"A ? {two}"]
             self.assertIn("\n".join(moves), self.paper)
             samples = dialogue.run(moves, quiet=True).samples
+            self.assertEqual(len(samples), 5 if key == "681" else 7)
             self.assertEqual(tuple(s[3] for s in samples[:2]), before)
             self.assertEqual(samples[2][:4], ((key,), (), two, before[1]))
+            if key == "2014":
+                # The final queries repeat these verdicts on different lines.
+                self.assertEqual(samples[3:5], [
+                    ((key,), (two,), one, "both", "session line 4, A"),
+                    ((key,), (two,), two, "both", "session line 4, A"),
+                ])
             for q, verdict, sample in zip((one, two), after, samples[-2:], strict=True):
                 self.assertEqual(sample[:4], ((key,), (two,), q, verdict))
                 reduced = [moves[0], moves[3], f"A ? {q}"]

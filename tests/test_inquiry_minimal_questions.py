@@ -1,13 +1,14 @@
 """Recompute the decision costs and replay an explicit tree on every claim."""
 from collections import Counter
 from functools import cache
-from itertools import combinations
+from itertools import combinations, product
 from math import inf
 import unittest
 
 from casaubon import dialogue
 from casaubon.readings import reading_table
 from casaubon.registry import ROOT
+from tests.test_observations import derive
 
 
 KEYS = tuple(dialogue.DOCS)
@@ -427,6 +428,81 @@ class MinimalQuestionsTests(unittest.TestCase):
         self.assertIn("The only minimum list is " + ", ".join(f"`{k}`" for k in common), paper)
         self.assertIn("](minimal-questions.md#when-only-the-family-is-known)",
                       (RESEARCH / "README.md").read_text(encoding="utf-8"))
+
+    def test_editorial_disclosure_after_one_erasure(self):
+        # Only the fragment losing a grant changes its signed closure.
+        base = {k: derive(doc.claims) for k, doc in dialogue.DOCS.items()}
+        tables = {None: base}
+        for key, doc in dialogue.DOCS.items():
+            for grant in doc.claims:
+                tables[key, grant] = base | {key: derive(set(doc.claims) - {grant})}
+        self.assertEqual((len(base), len(tables) - 1), (22, 114))
+
+        def records(claim):
+            return {choice: {k: (claim in signs, "!" + claim in signs)
+                             for k, signs in table.items()}
+                    for choice, table in tables.items()}
+
+        union, fusion, number = "united", "fusion", "count(natures,one)"
+        nature = {c: records(c) for c in (union, fusion, number)}
+        self.assertEqual(nature.keys(), self.phrases["one nature"].keys())
+        pivot = ("681", "count(natures,two)")
+        conflicts = set()
+        full, bit = set(), set()
+        counts = Counter()
+        for a, b in combinations(nature, 2):
+            for x, y in product(tables, repeat=2):
+                left, right = nature[a][x], nature[b][y]
+                diff = frozenset(k for k in KEYS if left[k] != right[k])
+                counts[a, b] += 1
+                if len(diff) <= 1:
+                    conflicts.add((a, b, x, y, diff))
+                # Retain every distinct constraint on a list fixed before disclosure.
+                if x == y:
+                    full.add(diff)
+                if (x == pivot) == (y == pivot):
+                    bit.add(diff)
+        self.assertEqual(counts, {pair: 13225 for pair in combinations(nature, 2)})
+        self.assertEqual(conflicts, {
+            (fusion, number, (key, "!fusion"), pivot, frozenset([lost]))
+            for key, lost in (("Vincent14", "2014"), ("2014", "Vincent14"))
+        })
+        self.assertEqual(min(map(len, bit)), 2)
+        core = ("Vincent14", "681", "2014")
+        self.assertEqual({diff for diff in full if len(diff) == 2},
+                         {frozenset(pair) for pair in combinations(core, 2)})
+        without_vincent = ("Vincent14", "!fusion")
+        self.assertEqual({k for k in KEYS if nature[union][without_vincent][k]
+                          != nature[fusion][without_vincent][k]}, {"451", "553", "2014"})
+        winners = {frozenset((*core, k)) for k in ("451", "553")}
+        for constraints in (full, bit):
+            valid = {frozenset(keys) for size in range(5) for keys in combinations(KEYS, size)
+                     if all(len(diff.intersection(keys)) >= 2 for diff in constraints)}
+            self.assertEqual(valid, winners)
+
+        # Same disclosure on both sides, even when the entire choice is named.
+        shared = ("681", "count(naturalwills,two)")
+        natural, personal = (records(c) for c in self.phrases["one will"])
+        self.assertEqual({k for k in KEYS if natural[None][k] != personal[None][k]},
+                         {"681", "2014"})
+        left, right = natural[shared], personal[shared]
+        self.assertEqual((left["2014"], right["2014"]), ((False, True), (True, False)))
+        self.assertEqual([left[k] for k in KEYS if k != "2014"],
+                         [right[k] for k in KEYS if k != "2014"])
+
+        paper = " ".join((RESEARCH / "minimal-questions.md").read_text(encoding="utf-8").split())
+        guide = " ".join((RESEARCH / "README.md").read_text(encoding="utf-8").split())
+        self.assertIn("## How much must the editor disclose?", paper)
+        self.assertIn(f"{counts[fusion, number]:,} ordered pairs", paper)
+        self.assertIn("e + 2t", paper)
+        self.assertIn("self-loop", paper)
+        for _, _, (key, grant), (council, count), (lost,) in conflicts:
+            self.assertIn(f"`{key}` · `{grant}` | `{council}` · `{count}` | `{lost}`", paper)
+        for article in (paper, guide):
+            self.assertIn("whether `681` lost `count(natures,two)`", article)
+            self.assertIn(", ".join(f"`{k}`" for k in core) + " and either `451` or `553`", article)
+            self.assertIn("`count(naturalwills,two)`", article)
+        self.assertIn("](minimal-questions.md#how-much-must-the-editor-disclose)", guide)
 
     def test_family_tree_leaves(self):
         def leaves(family, root, follow):

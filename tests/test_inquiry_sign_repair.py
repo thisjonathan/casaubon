@@ -170,6 +170,34 @@ class SignRepairTests(unittest.TestCase):
         self.assertIn("only {E, D} and {J, D}", prose)
         self.assertIn("!proceeds(spirit,father)", prose)
 
+    def test_restored_birth_requires_reclosure_for_the_title(self):
+        identity = ("X", "sameperson(child,word)")
+        child_birth = ("X", "born(child,mary,human)")
+        divinity = ("X", "god(word)")
+        title = "theotokos(mary)"
+        denial = ("Z", "!" + title)  # Constructed objection.
+        word_birth = "born(word,mary,human)"
+        pool = {identity, child_birth, divinity, denial}
+        augmented = pool | {("X", word_birth)}
+
+        self.assertIn(word_birth, closure(pool))
+        self.assertEqual(closure(pool), closure(augmented))
+        self.assertEqual(dialogue.clashes(closure(pool)), {title})
+        self.assertEqual(self.minimum_repairs(pool),
+                         ([1, 4], {frozenset({grant}) for grant in pool}))
+        self.assertEqual(self.minimum_repairs(augmented),
+                         ([1, 5], {frozenset({divinity}), frozenset({denial})}))
+
+        for grant in (identity, child_birth):
+            with self.subTest(withdrawn=grant):
+                survivors = closure(pool - {grant})
+                self.assertNotIn(word_birth, survivors)
+                restored = survivors | {word_birth}
+                self.assertEqual(dialogue.clashes(restored), set())
+                reclosed = dialogue.close(local=dict.fromkeys(restored, "pool"))
+                self.assertEqual(dialogue.clashes(reclosed), {title})
+                self.assertEqual(set(reclosed), closure(augmented - {grant}))
+
     def test_table_and_index(self):
         rows = [line for line in self.paper.splitlines() if line.startswith("| ")]
         self.assertEqual(rows[2:], [

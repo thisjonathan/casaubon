@@ -1,141 +1,61 @@
-# Reuse the historical catalog as TEI P5 XML
+<a id="reuse-the-historical-catalog-as-tei-p5-xml"></a>
 
-From the repository root, use Python 3.10 or later. The exporter runs offline
-with the standard library. Choose a new file in an existing directory.
+# What survives when we export only the catalog excerpts?
 
-```sh
-python3 -B -m casaubon.tei --output catalog.xml
-python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip tests.test_tei_selection
-```
+**Who says that the Son once did not exist?** The words *πρὶν γεννηθῆναι
+οὐκ ἦν* occur in the [Nicene anathemas](../../sources/catalog.json#L64-L78).
+The catalog gloss reads “Before he was begotten he was not.” Read as the
+council’s own assertion, the sentence would commit Nicaea to the very
+position it condemns. The TEI `quote` element alone cannot tell us
+which voice we hear.
 
-Without `--output`, the command writes the same UTF-8 XML bytes to standard
-output for piping. Use `--output` once for exclusive creation. Repeating it,
-even with the same path, exits with status 2 before writing XML or creating
-any file. Shell redirection can truncate an existing file before Python starts.
+Casaubon’s TEI P5 export preserves the editor’s reason for assigning a
+denial to Nicaea. **It cannot restore the words around the quotation.**
+To see what those words can do, we can follow the same phrase into a
+different argument for which the whole chapter is available locally.
 
-The exporter loads the whole [catalog](../../sources/catalog.json) and builds
-the XML before opening the file. Existing files and symbolic links are refused.
-A write failure such as a full disk can leave an incomplete new file.
+## Whose question is it?
 
-## Export a selection
+In [Athanasius, *Against the Arians* I.12](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L584-L590),
+the phrase comes at the end of a question. Who has ever seen light
+without its radiance, Athanasius asks, so as to say such a thing about
+the Son? On this reading, the analogy challenges the very
+possibility of the interval the quoted words suggest. The question
+gives us a reason to distinguish the speaker from the position he voices.
 
-Use an exact, case-sensitive document key and an excerpt language together
-to export just the Latin rendering of the Nicaea profession. Check the
-result against the local catalog, then ask about the mapped denial.
+In William Bright’s edition (1884), the chapter is a `div` of type
+`textpart` with `n="12"`. A marginal `note` beside the image of radiance
+refers to Hebrews 1:3. The [offline reader](../../sources/_texts/first1k/README.md)
+keeps the question and omits the marginal reference. The XML retains both.
+This parallel supplies neither the text of the council’s anathema nor
+evidence of dependence. The reader key `arians-1` adds no document to
+the calculus.
 
-```sh
-python3.12 -B -m casaubon.tei --document 325 --language la --output nicaea-la.xml
-python3.12 -B -m casaubon.tei --inspect nicaea-la.xml --compare-catalog
-python3.12 -B -m casaubon source 325 'created(word)'
-```
+The Greek phrase above follows the catalog and also occurs unchanged in
+I.12. The local XML comes from Open Greek and Latin’s
+[First1KGreek edition](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg130/tlg2035.tlg130.1st1K-grc1.xml)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+The account of the question is a tentative local paraphrase.
 
-The file contains only `nicaea-latin` and one document record for `325`.
-The source query still uses the full local fragment for `325`. Exporting a
-selection changes neither the grants nor the reading of *non factum*.
+## Why does the sign change?
 
-```sh
-python3.12 -B -m casaubon.tei --document 325
-python3.12 -B -m casaubon.tei --language la
-python3.12 -B -m casaubon.tei --unlinked --language grc
-```
+For `nicaea-before`, the exported division represents one catalog record.
+Its `citedRange` identifies the second reported proposition in the closing
+anathemas of [Urkunde 24](https://www.fourthcentury.com/urkunde-24/),
+Greek text after Dossetti. The `reading` note explains the condemnation,
+while the `grant` note locates `!priorabsence(word)` at
+[Closing anathemas §2 of document `325`](../../sources/01-nicaea/case.json#L14-L16).
+These are two ways of locating the passage, one in the cited edition
+and the other in the local account of what the council denies.
 
-The first command keeps both languages and shares one bibliography record
-across three passages. The second keeps all Latin passages, including those
-without mappings. The third keeps only unmapped Greek passages and omits
-the back matter. Use `--unlinked` instead of `--document` for these rows.
-
-Filters apply only to export. Use `--document` and `--language` at most
-once each. Repeating either option, even with the same value, exits with
-status 2 before writing XML or creating a file. Choose one language
-(`grc` or `la`) or omit it for both.
-
-The exporter validates the entire catalog, keeps matching
-rows in catalog order and includes only the documents they reference.
-Without filters it exports the full catalog. An unknown key or an empty
-intersection such as `--document Tert25 --language grc` exits with status 2
-before writing XML or creating a file. Inspection requires a nonempty body.
-
-## Inspect a local export
-
-After exporting above, inspect the passages in file order and follow the
-Nicaea example to a typed question.
-
-```sh
-python3.12 -B -m casaubon.tei --inspect catalog.xml
-python3.12 -B -m casaubon source 325 'created(word)'
-```
-
-Use `--inspect` once per invocation. Repeating it, even with the same path,
-exits with status 2 before reading either file and prints nothing to standard
-output. This also applies with `--compare-catalog`.
-
-Inspection reads the file and local registry without writing files or adding
-grants. It cannot be combined with `--output`. If validation fails, it exits
-with status 2, reports the filename and context, and prints no passages.
-
-Look for **οὐ ποιηθέντα** and **non factum** in the
-[local catalog](../../sources/catalog.json). The
-[Greek edition](https://www.fourthcentury.com/urkunde-24/) and
-[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
-are cited separately. The second command returns `OPPOSED` because document
-325 directly denies creation at Profession §1. If making and creation are
-distinguished, these phrases alone would no longer justify that mapping.
-
-Use `tei.parse` on bytes to recover a tuple of validated `catalog.Passage`
-records. Compare every field of a fresh full export, then round-trip a
-selection in its own order.
-
-```python
-from pathlib import Path
-from casaubon import catalog, tei
-
-rows = tei.parse(Path("catalog.xml").read_bytes())
-assert rows == catalog.load()
-pair = tuple(catalog.search(rows, document="325", grant="!created(word)"))
-assert [p.id for p in pair] == ["nicaea-son", "nicaea-latin"]
-assert tei.parse(tei.render(iter(pair))) == pair
-```
-
-`tei.render` preserves input order and requires unique passage IDs within
-each selection. Repeating an ID raises `ValueError` naming that ID before
-any XML is returned. The two passages above have distinct IDs and share
-one bibliography entry for document `325`.
-
-The reader accepts this project's UTF-8 XML 1.0 profile with zero or one
-leading byte order mark (BOM). A second BOM is rejected before checking
-the optional XML declaration. Namespace prefixes, attribute order and
-indentation between elements may vary. Leaf text retains its spaces.
-DTDs, comments, processing instructions, extra markup, duplicate IDs and
-empty catalogs are rejected.
-
-The reader applies the catalog rules, then compares the entire tree with
-a fresh export of the recovered rows. This checks the header, note order,
-references, grant locators and document list against the current registry.
-Stale mappings can raise `ValueError`. Use local catalog-sized files because
-both trees must fit in memory. Valid editorial changes can pass ordinary
-inspection.
-
-## Compare a selection with the checked-in catalog
-
-To check the records in a local export against [sources/catalog.json](../../sources/catalog.json),
-add `--compare-catalog` to `--inspect`.
-
-```sh
-python3.12 -B -m casaubon.tei --inspect catalog.xml --compare-catalog
-```
-
-After profile validation, the command looks up each passage by ID and
-compares every recovered field exactly, including spaces and grant order.
-A nonempty subset in any passage order is fine. On success it prints the
-usual inspection output in file order. Unknown IDs and changed fields are
-reported by passage on standard error with exit status 2 and no passage
-output. Neither input is modified.
-
-For example, hypothetically deleting `non` from `natum non factum` while
-keeping the gloss and grants would pass ordinary inspection. Comparison
-would flag `nicaea-latin` and `excerpt`. A match establishes agreement with
-the current local records only. It cannot establish completeness, verify
-the cited edition or justify the editorial reading.
+The distinction matters when we ask whether the Son once lacked existence.
+In [Arius’s letter, §4](../../sources/catalog.json#L17-L31), the editors
+take the first of several alternatives as his own claim, so `Arius`
+supports `priorabsence(word)`. For `325` the answer is `OPPOSED`.
+The Greek negative belongs to the proposition in question. The further
+denial, marked by `!`, belongs to the council’s response to it.
+The [study of the two witnesses](../studies/01-nicaea.md) follows the
+consequences of bringing those answers together.
 
 ## Reading the profile
 
@@ -143,7 +63,7 @@ The default namespace is `http://www.tei-c.org/ns/1.0`. English is the
 default language for the editorial apparatus. The header records the title,
 local editorial responsibility, publication status and source description.
 Each `text/body/div[@type='passage']` represents one row in catalog order.
-Read the following paths relative to that division.
+The paths below start there.
 
 | Path | Meaning |
 | --- | --- |
@@ -153,11 +73,11 @@ Read the following paths relative to that division.
 | `p/note[@type='gloss']` | Local English gloss |
 | `p/note[@type='reading']` | Local interpretation, including qualifications |
 | `@corresp` | Optional fragment link to the mapped document |
-| `p/note[@type='grant']` | One per selected direct grant in order. Read the signed formula from `code` and its registry locator from `seg[@type='locator']` |
+| `p/note[@type='grant']` | One per selected direct grant in order. The signed formula appears in `code` and its registry locator in `seg[@type='locator']` |
 
 All three note types point to the header's `#local.editor` via `resp`.
 The document for every grant comes from the containing division.
-Resolve `#doc.KEY` against `text/back/div/listBibl/bibl`. Each referenced
+`#doc.KEY` points into `text/back/div/listBibl/bibl`. Each referenced
 document appears once in first-use order, with the original key in `n`,
 registry title in `title`, registry URL in `ptr/@target` and repository path
 in `note[@type='mapping']`. The dots keep generated IDs distinct from catalog
@@ -172,15 +92,144 @@ reads *ad substantiae unitatem* as one essence and supplies the direct grant
 `count(essences,one)`. Exporting this passage alone includes a bibliography
 entry for `Tert25` in the back matter.
 
-For example, `nicaea-son` and `nicaea-latin` cite different editions in
-different languages. Both point to `#doc.325` and carry `!created(word)` at
-`Profession §1` in the [local mapping](../../sources/01-nicaea/case.json).
-The shared reading treats making as creation. The two citations do not
-establish independent formal premises. A leading `!` records signed denial.
-The export adds no constructive negations, deductions, verdicts or Agda
-certificates. Absence of a grant says nothing about the author's position.
+The [Greek profession](https://www.fourthcentury.com/urkunde-24/) and its
+[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
+show why two citations can supply a single premise. Although `nicaea-son`
+and `nicaea-latin` cite different editions, both point to `#doc.325`.
+Reading *οὐ ποιηθέντα* and *non factum* as excluding creation licenses
+the same `!created(word)` at [Profession §1](../../sources/01-nicaea/case.json#L8-L13).
+Distinguishing making from creation would leave that mapping in need of
+another justification.
 
-## Read a transcription with ElementTree
+The sign `!` records a direct denial here. It supplies no constructive
+proof that an affirmation is impossible. The export carries selected
+direct grants only, so a missing grant tells us little about the author’s
+position. Deductions, verdicts and Agda certificates lie outside the file.
+
+## Working with the files
+
+The examples run offline from the repository root with Python 3.10 or
+later and the standard library. The first command opens the chapter with
+the edition reader. Only Casaubon’s own catalog exports belong in
+`tei.parse` or `--inspect`. The two source queries consult the registered
+fragments independently.
+
+```sh
+python3.12 -B -m casaubon.patristics arians-1 12
+python3.12 -B -m casaubon source Arius 'priorabsence(word)'
+python3.12 -B -m casaubon source 325 'priorabsence(word)'
+```
+
+The full export below creates `catalog.xml` for the inspection and Python
+examples. Each output path must be new and its directory must exist.
+
+```sh
+python3 -B -m casaubon.tei --output catalog.xml
+python3 -B -m unittest -v tests.test_tei tests.test_tei_roundtrip tests.test_tei_selection
+```
+
+The exporter validates the whole [catalog](../../sources/catalog.json)
+and builds the XML before opening a file. Exclusive creation refuses
+existing files and symbolic links. A failed write can leave an incomplete
+new file. Without `--output`, the same UTF-8 bytes go to standard output.
+Shell redirection can truncate a file before Python starts.
+
+### Export a selection
+
+```sh
+python3.12 -B -m casaubon.tei --document 325 --language la --output nicaea-la.xml
+python3.12 -B -m casaubon.tei --inspect nicaea-la.xml --compare-catalog
+python3.12 -B -m casaubon source 325 'created(word)'
+```
+
+Only `nicaea-latin` and its document record for `325` travel in this
+selection. The source query still returns `OPPOSED` on the full local
+fragment. Export filters change no grants.
+
+```sh
+python3.12 -B -m casaubon.tei --document 325
+python3.12 -B -m casaubon.tei --language la
+python3.12 -B -m casaubon.tei --unlinked --language grc
+```
+
+The first selection keeps two Greek passages and one Latin passage under one
+bibliography record. The second includes even unmapped Latin passages.
+The third restricts the export to unmapped Greek passages and therefore
+has no back matter.
+
+`--document` takes an exact, case-sensitive key and excludes `--unlinked`.
+Either can accompany `--language` (`grc` or `la`, both by default).
+Matching rows retain catalog order and only referenced documents appear.
+An unknown key, an empty intersection such as `--document Tert25 --language grc`
+or a repeated `--output`, `--document` or `--language` (even with identical
+values) exits with status 2 before XML output or file creation.
+
+### Inspect a local export
+
+```sh
+python3.12 -B -m casaubon.tei --inspect catalog.xml
+python3.12 -B -m casaubon source 325 'created(word)'
+```
+
+Inspection lists passages in file order against the local registry without
+writing files or adding grants. It excludes export filters and `--output`.
+Repeating `--inspect` even for the same path, with or without
+`--compare-catalog`, exits with status 2 before reading either file and
+leaves standard output empty. Validation failures report the filename and
+context with status 2 and no passages.
+
+```python
+from pathlib import Path
+from casaubon import catalog, tei
+
+rows = tei.parse(Path("catalog.xml").read_bytes())
+assert rows == catalog.load()
+pair = tuple(catalog.search(rows, document="325", grant="!created(word)"))
+assert [p.id for p in pair] == ["nicaea-son", "nicaea-latin"]
+assert tei.parse(tei.render(iter(pair))) == pair
+```
+
+`tei.parse` recovers a tuple of validated `catalog.Passage` records from
+bytes. Here the full export recovers every field. The pair illustrates
+how `tei.render` preserves input order even when two IDs share one
+bibliography entry. Repeating a passage ID raises `ValueError` naming
+that ID before any XML is returned.
+
+The reader accepts this project's UTF-8 XML 1.0 profile with zero or one
+leading byte order mark (BOM). A second BOM is rejected before checking
+the optional XML declaration. Namespace prefixes, attribute order and
+indentation between elements may vary. Leaf text retains its spaces.
+DTDs, comments, processing instructions, extra markup, duplicate IDs and
+empty catalogs are rejected.
+
+The reader applies the catalog rules, then compares the entire tree with
+a fresh export of the recovered rows. This checks the header, note order,
+references, grant locators and document list against the current registry.
+Stale mappings can raise `ValueError`. Both trees must fit in memory,
+so the reader is intended for local catalog-sized files.
+
+### Compare a selection with the checked-in catalog
+
+Deleting `non` from `natum non factum` while leaving the gloss and grants
+intact could pass ordinary inspection. The following stronger check would
+flag `nicaea-latin` and `excerpt` in such an altered export.
+
+```sh
+python3.12 -B -m casaubon.tei --inspect catalog.xml --compare-catalog
+```
+
+After profile validation, the command looks up each passage by ID and
+compares every recovered field exactly, including spaces and grant order.
+A nonempty subset in any passage order is fine. On success it prints the
+usual inspection output in file order. Unknown IDs and changed fields are
+reported by passage on standard error with exit status 2 and no passage
+output. Neither input is modified.
+
+A match establishes agreement with the current local records only.
+It cannot establish completeness, verify the cited edition or justify
+the editorial reading.
+
+### Read a transcription with ElementTree
 
 ```python
 import xml.etree.ElementTree as ET
@@ -191,10 +240,9 @@ entry = tree.find("./t:text/t:body/t:div[@xml:id='nicaea-son']", ns)
 print(entry.findtext("t:p/t:cit/t:quote", namespaces=ns))
 ```
 
-Read the parsed text without trimming or folding accents. XML escaping
-changes the serialized spelling of special characters. The tests parse
-the export, compare the fields against every validated row and registry
-mapping, check unique IDs and internal references, and exercise escaping,
-Unicode and file creation. These are XML well-formedness and local profile
-checks only. No external TEI schema or Schematron validation was performed.
-The exporter never fetches URLs or verifies editions, translations or readings.
+XML escaping can change the serialized spelling of special characters.
+The parsed text preserves spaces and accents. The tests check every row
+and registry mapping, unique IDs, references, escaping, Unicode and file
+creation. These checks cover XML well-formedness and the local profile.
+No external TEI schema or Schematron validation was performed. The exporter
+never fetches URLs or verifies editions, translations or readings.

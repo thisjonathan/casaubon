@@ -413,3 +413,273 @@ module SourceFork where
 
   lost : assign (transport up compressed) tt z ≢ assign original tt z
   lost = distinct
+
+module RetractComposition where
+  open ProductRetract using (Retract; split; from-core; diagonal)
+  open Retract
+
+  compose : Retract A B → Retract B C → Retract A C
+  compose r t = split (include t ∘ᵐ include r) (project r ∘ᵐ project t)
+    (λ s x → trans (cong (run (project r) s) (round-trip t s (run (include r) s x)))
+                   (round-trip r s x))
+
+  -- A choice in C must survive both the outer fold and the fold in B.
+  module Stages {Σ : Signature} {A B C : Model Σ}
+                (r : Retract A B) (t : Retract B C) (s : Sort Σ) (z : D C s) where
+    y = run (project t) s z
+
+    Fixed = run (fold (compose r t)) s z ≡ z
+    Both = (run (fold t) s z ≡ z) × (run (fold r) s y ≡ y)
+
+    fixed→stages : Fixed → Both
+    fixed→stages eq = trans (cong (run (include t) s) (sym inner)) eq , inner
+      where
+        inner : run (fold r) s y ≡ y
+        inner = trans (sym (round-trip t s (run (fold r) s y)))
+                      (cong (run (project t) s) eq)
+
+    stages→fixed : Both → Fixed
+    stages→fixed (outer , inner) = trans (cong (run (include t) s) inner) outer
+
+  open SourceFork using (small; large; core)
+
+  square-to-edge : Retract small (large ⊗ large)
+  square-to-edge = compose (from-core core) (diagonal {A = large})
+
+  changed : run (fold square-to-edge) tt (c , c) ≢ (c , c)
+  changed ()
+
+module FinitePowers {Σ : Signature} (C : Model Σ) where
+  open import Agda.Builtin.List using (List; []; _∷_)
+  open import Agda.Builtin.Nat using (Nat; zero; suc)
+  open import Closure using (_∈_; here) renaming (later to there)
+
+  -- A nonempty composition tree records the exponent by its leaf count.
+  data Positive (f : C ⇒ C) : (C ⇒ C) → Set where
+    one : Positive f f
+    join : ∀ {g h} → Positive f g → Positive f h → Positive f (g ∘ᵐ h)
+
+  private
+    variable
+      f g h : C ⇒ C
+
+  collision : Positive f g → ∀ s {x y} →
+              run f s x ≡ run f s y → run g s x ≡ run g s y
+  collision one s eq = eq
+  collision (join {g} p q) s eq = cong (run g s) (collision q s eq)
+
+  private
+    flatten : Positive f g → Positive g h → Positive f h
+    flatten p one = p
+    flatten p (join q r) = join (flatten p q) (flatten p r)
+
+    Stable : (C ⇒ C) → (s : Sort Σ) → D C s → Set
+    Stable f s x = run f s (run f s x) ≡ run f s x
+
+    -- A property closed under f holds at every positive iterate
+    -- as soon as it holds at the first one.
+    along : Positive f g → ∀ s (P : D C s → Set) →
+            (∀ y → P y → P (run f s y)) → ∀ x → P (run f s x) → P (run g s x)
+    along one s P step x px = px
+    along (join {h = h} p q) s P step x px =
+      along p s P step (run h s x) (step _ (along q s P step x px))
+
+    persists : Positive f g → ∀ s x → Stable f s x → Stable g s x
+    persists {f} {g} p s x eq = trans (cong (run g s) (at x refl))
+      (trans (at (run f s x) eq) (sym (at x refl)))
+      where
+        at : ∀ y → run f s y ≡ run f s x → run g s y ≡ run f s x
+        at = along p s (λ y → y ≡ run f s x)
+                   (λ y e → trans (cong (run f s) e) eq)
+
+    commute : Positive f g → ∀ s x → run g s (run f s x) ≡ run f s (run g s x)
+    commute one s x = refl
+    commute (join {g} {h} p q) s x =
+      trans (cong (run g s) (commute q s x)) (commute p s (run h s x))
+
+    -- If h stabilizes f x, it stabilizes h x as well, so h² stabilizes x.
+    earlier : Positive f h → ∀ s x → Stable h s (run f s x) → Stable (h ∘ᵐ h) s x
+    earlier {f} {h} p s x eq = trans (cong (run h s) twice) twice
+      where
+        step : ∀ y → Stable h s y → Stable h s (run f s y)
+        step y e = trans (commute (join p p) s y)
+                         (trans (cong (run f s) e) (sym (commute p s y)))
+
+        twice : Stable h s (run h s x)
+        twice = along p s (Stable h s) step x eq
+
+    data Either (X Y : Set) : Set where
+      left : X → Either X Y
+      right : Y → Either X Y
+
+    cancel : ∀ {m n} → suc m ≡ suc n → m ≡ n
+    cancel refl = refl
+
+    size : ∀ {X : Set} → List X → Nat
+    size [] = zero
+    size (_ ∷ xs) = suc (size xs)
+
+    -- Removing a slot either leaves a witness in the shorter list
+    -- or identifies its value with the point just visited.
+    module Slots {X : Set} where
+      drop : ∀ {x : X} {xs} → x ∈ xs → List X
+      drop {xs = _ ∷ xs} here = xs
+      drop {xs = y ∷ _} (there i) = y ∷ drop i
+
+      shorter : ∀ {x : X} {xs} (i : x ∈ xs) → size xs ≡ suc (size (drop i))
+      shorter here = refl
+      shorter (there i) = cong suc (shorter i)
+
+      locate : ∀ {x y : X} {xs} (i : x ∈ xs) → y ∈ xs → Either (y ∈ drop i) (y ≡ x)
+      locate here here = right refl
+      locate here (there j) = left j
+      locate (there i) here = left here
+      locate (there i) (there j) with locate i j
+      ... | left k = left (there k)
+      ... | right eq = right eq
+
+  record Finite : Set where
+    field
+      sorts : List (Sort Σ)
+      listed : ∀ s → s ∈ sorts
+      values : (s : Sort Σ) → List (D C s)
+      covers : ∀ s x → x ∈ values s
+
+  private
+    module Orbit (f : C ⇒ C) (s : Sort Σ) where
+      X = D C s
+      open Slots {X}
+
+      -- A stop records an earlier point on the current path. A hit
+      -- carries the nonempty return path, unless we are already there.
+      data Result (Stop : X → Set) (x : X) : Set where
+        now : Stop x → Result Stop x
+        hit : ∀ {h} → Positive f h → Stop (run h s x) → Result Stop x
+        done : ∀ {h} → Positive f h → Stable h s x → Result Stop x
+
+      resume : ∀ {stop : X → Set} {x h} → Positive f h →
+               Either (run h s x ≡ x) (stop (run h s x)) → Result stop x
+      resume {h = h} p (left eq) = done p (cong (run h s) eq)
+      resume p (right exit) = hit p exit
+
+      walk : (n : Nat) (xs : List X) → size xs ≡ n →
+             (Stop : X → Set) → (∀ y → Either (y ∈ xs) (Stop y)) →
+             (x : X) → Result Stop x
+      walk zero [] _ stop cover x with cover x
+      ... | left ()
+      ... | right exit = now exit
+      walk (suc n) xs len stop cover x with cover x
+      ... | right exit = now exit
+      ... | left i with walk n (drop i) (cancel (trans (sym (shorter i)) len))
+                             (λ y → Either (y ≡ x) (stop y)) rest (run f s x)
+        where
+          rest : ∀ y → Either (y ∈ drop i) (Either (y ≡ x) (stop y))
+          rest y with cover y
+          ... | right exit = right (right exit)
+          ... | left j with locate i j
+          ...   | left k = left k
+          ...   | right eq = right (left eq)
+      ...   | now exit = resume one exit
+      ...   | hit p exit = resume (join p one) exit
+      ...   | done p eq = done (join p p) (earlier p s x eq)
+
+  record Power (f : C ⇒ C) (P : (C ⇒ C) → Set) : Set where
+    constructor power
+    field
+      map : C ⇒ C
+      exponent : Positive f map
+      holds : P map
+
+  private
+    -- First satisfy the tail, then take a power of its solution for
+    -- the head. Each earlier constraint survives this refinement.
+    module Together {X : Set} (P : X → (C ⇒ C) → Set)
+                    (keepP : ∀ x {f g} → Positive f g → P x f → P x g) where
+      All : List X → (C ⇒ C) → Set
+      All xs f = ∀ x → x ∈ xs → P x f
+
+      collect : (∀ x f → Power f (P x)) → ∀ xs f → Power f (All xs)
+      collect solve [] f = power f one (λ x ())
+      collect solve (x ∷ xs) f with collect solve xs f
+      ... | power g p tail with solve x g
+      ...   | power h q head = power h (flatten p q)
+        (λ { .x here → head ; y (there i) → keepP y q (tail y i) })
+
+    module Build (finite : Finite) where
+      open Finite finite
+      At : (s : Sort Σ) → D C s → (C ⇒ C) → Set
+      At s x f = Stable f s x
+
+      point : ∀ s x f → Power f (At s x)
+      point s x f with Orbit.walk f s (size (values s)) (values s) refl
+                         (λ _ → ⊥) (λ y → left (covers s y)) x
+      ... | Orbit.now ()
+      ... | Orbit.hit _ ()
+      ... | Orbit.done {h} p eq = power h p eq
+
+      SortStable : Sort Σ → (C ⇒ C) → Set
+      SortStable s f = ∀ x → Stable f s x
+
+      per-sort : ∀ s f → Power f (SortStable s)
+      per-sort s f with Together.collect (At s) (λ x p → persists p s x)
+                           (point s) (values s) f
+      ... | power g p ok = power g p (λ x → ok x (covers s x))
+
+      combined = Together.collect SortStable (λ s p ok x → persists p s x (ok x))
+                                  per-sort sorts
+
+  Idempotent : (C ⇒ C) → Set
+  Idempotent e = (e ∘ᵐ e) ≈ e
+
+  idempotent-power : Finite → (f : C ⇒ C) → Power f Idempotent
+  idempotent-power finite f with Build.combined finite f
+  ... | power g p ok = power g p (λ s → ok s (Finite.listed finite s))
+
+  OnlyIdentity : Set
+  OnlyIdentity = (e : C ⇒ C) → Idempotent e → e ≈ idᵐ
+
+  identity→minimal : Finite → OnlyIdentity → (f : C ⇒ C) → Injective f
+  identity→minimal finite unique-idem f s {x} {y} eq with idempotent-power finite f
+  ... | power g p idem = trans (sym (unique-idem g idem s x))
+                               (trans (collision p s eq) (unique-idem g idem s y))
+
+  minimal→identity : ((f : C ⇒ C) → Injective f) → OnlyIdentity
+  minimal→identity minimal e idem s x = minimal e s (idem s x)
+
+  -- A moved value witnesses a proper fold. Even the
+  -- negative formulation suffices because coverage picks a slot for
+  -- each value, and slot indices have decidable equality.
+  NoProperFold : Set
+  NoProperFold = (e : C ⇒ C) → Idempotent e → (e ≈ idᵐ → ⊥) → ⊥
+
+  private
+    module Index {X : Set} where
+      index : ∀ {x : X} {xs} → x ∈ xs → Nat
+      index here = zero
+      index (there i) = suc (index i)
+
+      compare : ∀ {x y : X} {xs} (i : x ∈ xs) (j : y ∈ xs) →
+                Either (x ≡ y) (index i ≢ index j)
+      compare here here = left refl
+      compare here (there j) = right (λ ())
+      compare (there i) here = right (λ ())
+      compare (there i) (there j) with compare i j
+      ... | left eq = left eq
+      ... | right neq = right (λ eq → neq (cancel eq))
+
+  no-fold→identity : Finite → NoProperFold → OnlyIdentity
+  no-fold→identity finite exclude e idem s x
+    with Index.compare (Finite.covers finite s (run e s x)) (Finite.covers finite s x)
+  ... | left eq = eq
+  ... | right neq = ⊥-elim (exclude e idem λ same →
+    neq (cong (λ y → Index.index (Finite.covers finite s y)) (same s x)))
+
+  no-fold→minimal : Finite → NoProperFold → (f : C ⇒ C) → Injective f
+  no-fold→minimal finite exclude = identity→minimal finite (no-fold→identity finite exclude)
+
+  minimal→no-fold : ((f : C ⇒ C) → Injective f) → NoProperFold
+  minimal→no-fold minimal e idem different = different (minimal→identity minimal e idem)
+
+  certify : Finite → NoProperFold → {M : Model Σ} → ProductRetract.Retract C M → CoreOf C M
+  certify finite exclude r = certificate include project round-trip (no-fold→minimal finite exclude)
+    where open ProductRetract.Retract r

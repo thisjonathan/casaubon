@@ -237,3 +237,59 @@ module At (T : Tri) where
 
       disagree : extend divine spare ≢ extend human spare
       disagree = distinctNatures
+
+  module VolitionalAgreement (W : Quotient volition) {Y : Set}
+                             (output : Carrier W → Y) where
+    open FacultyMap using (image; origin; determinedByImages)
+
+    choice : Nature C → Y
+    choice n = output (image W n)
+
+    Agrees : Set
+    Agrees = choice divine ≡ choice human
+
+    record Factors : Set where
+      constructor via
+      field
+        response : Person T → Y
+        law : (n : Nature C) → choice n ≡ response (subject C n)
+    open Factors
+
+    -- The section extends the two equations to every will in the carrier.
+    common : (f : Factors) (x : Carrier W) → output x ≡ response f (who T b)
+    common f x =
+      trans (determinedByImages W output (λ n → response f (subject C n)) (law f) x)
+            (cong (response f) (oneSubject (origin W x)))
+
+    throughSubject : Factors → Agrees
+    throughSubject f = trans (common f (image W divine)) (sym (common f (image W human)))
+
+    -- Only the acting subject is observed. A constant extension suffices.
+    fromAgreement : Agrees → Factors
+    fromAgreement eq = via (λ _ → choice divine) λ where
+      divine → refl
+      human → sym eq
+
+module FixedCounts where
+  open At (standard sole)
+
+  data Choice : Set where left right : Choice
+
+  W : Quotient volition
+  W = quotient volition two
+
+  -- Vary only the human output on the same pair of distinct faculties.
+  output : Choice → Occ volition → Choice
+  output _ (occ divine tt) = left
+  output y (occ human tt) = y
+
+  module Same = VolitionalAgreement W (output left)
+  module Different = VolitionalAgreement W (output right)
+
+  disagree : Different.Agrees → ⊥
+  disagree ()
+
+  witnesses : BothDistinct two two × Same.Agrees × Same.Factors ×
+              (Different.Agrees → ⊥) × (Different.Factors → ⊥)
+  witnesses = accepted , refl , Same.fromAgreement refl , disagree ,
+              (λ f → disagree (Different.throughSubject f))

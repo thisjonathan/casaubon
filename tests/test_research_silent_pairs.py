@@ -97,6 +97,34 @@ class SilentPairsTests(unittest.TestCase):
                 self.assertEqual(splits, expected if separates else set(), extra)
         self.assertIn("4 of 32 subsets broke the same 9 ties", self.paper)
 
+    def test_single_grant_deletions_from_third_witness(self):
+        questions = sorted(set(self.questions))
+        self.assertEqual(len(questions), 13)
+        for key, count in [("451", 14), ("553", 15), ("2014", 8)]:
+            grants = DOCS[key].claims
+            self.assertEqual(len(grants), count)
+            self.assertIn("union", grants)
+            self.assertEqual(dialogue.status(dialogue.close([key]), "united"), "supported")
+            for drop in grants:
+                with self.subTest(key=key, drop=drop):
+                    local = {p: "trial" for p in grants if p != drop}
+                    third = dialogue.close(local=local)
+                    cyril = dialogue.close(["431"], local)
+                    gregory = dialogue.close(["Gregory101"], local)
+                    differences = {q for q in questions
+                                   if dialogue.status(cyril, q) != dialogue.status(gregory, q)}
+                    self.assertEqual(differences, {"united"} if drop == "union" else set())
+                    if drop == "union":
+                        expected = ["open", "supported", "open"]
+                    elif drop in ("!fusion", "!divided"):
+                        expected = ["open"] * 3
+                    else:
+                        expected = ["supported"] * 3
+                    self.assertEqual([dialogue.status(c, "united")
+                                      for c in (third, cyril, gregory)], expected)
+        self.assertIn("Only withholding `union` split the pair in each mapping.",
+                      " ".join(self.paper.split()))
+
     def test_transcripts_and_deletions(self):
         human = "suffered(word,human)"
         self.assertIn(human, DOCS["Gregory101"].claims)

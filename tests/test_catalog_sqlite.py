@@ -5,6 +5,7 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import call, patch
 
 from casaubon import catalog, coverage
 from casaubon.corpus import RULES
@@ -93,6 +94,27 @@ class SnapshotTests(unittest.TestCase):
                                "VALUES ('leo-cross', ?, ?, 2)", (key, literal))
             with self.assertRaisesRegex(sqlite3.IntegrityError, "FOREIGN KEY"):
                 db.execute("DELETE FROM literals WHERE literal = 'god(word)'")
+
+    def test_readonly_uri_and_file_protection(self):
+        self.sql.export(self.path)
+        before = self.path.read_bytes()
+        uri = self.path.absolute().as_uri() + "?mode=ro&immutable=1"
+        with patch.object(sqlite3, "connect", wraps=sqlite3.connect) as connect:
+            with self.sql.readonly(self.path) as db:
+                self.assertEqual(connect.call_args_list[:1], [call(uri, uri=True)])
+                self.assertEqual(db.execute("SELECT count(*) FROM documents").fetchone(),
+                                 (len(DOCS),))
+                filename = db.execute("PRAGMA database_list").fetchone()[2]
+                if filename:
+                    self.assertTrue(self.path.samefile(filename))
+                    db.execute("PRAGMA query_only = OFF")
+                    self.assertEqual(db.execute("PRAGMA query_only").fetchone(), (0,))
+                    with self.assertRaisesRegex(sqlite3.OperationalError, "readonly"):
+                        db.execute("DELETE FROM grants WHERE 0")
+                else:
+                    # The deserialized copy has no file-level write protection.
+                    self.assertEqual(connect.call_args_list[1:], [call(":memory:")])
+        self.assertEqual(self.path.read_bytes(), before)
 
     def test_exclusive_export_and_readonly(self):
         with self.assertRaises(sqlite3.OperationalError):

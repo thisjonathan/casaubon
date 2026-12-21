@@ -60,7 +60,9 @@ he introduces the claim of the Son’s prior absence with
 *γράφοντες εἰρήκατε* (“you said in writing”). To take the report
 for assent would put Athanasius on Arius’s side. The plural assigns
 the claim to his opponents, though it cannot by itself identify his source
-as Arius’s letter.
+as Arius’s letter. In the second oration Athanasius disputes
+[what Wisdom says about herself](history/made-and-begotten.md)
+and in the third [what “one” means in the Son’s prayer](history/oneness.md).
 
 How much can [Eusebius of Caesarea say by quotation alone](history/two-speakers.md)?
 
@@ -122,8 +124,9 @@ uncertain and establish no borrowing.
 
 Gregory explores the limits of such arguments across the orations.
 Oration 27 asks [who may reason about God, and when](history/reasoning-about-god.md),
-Oration 28 [what lies beyond our grasp](history/negative-language.md)
-and Oration 29 [when the Son was begotten](history/generation.md).
+Oration 28 [what lies beyond our grasp](history/negative-language.md),
+Oration 29 [when the Son was begotten](history/generation.md)
+and Oration 30 [whom the Son brings back](history/names.md).
 
 ### Reading the passages offline
 

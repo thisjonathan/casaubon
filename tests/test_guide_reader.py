@@ -18,14 +18,20 @@ class ReaderGuideTests(unittest.TestCase):
         path = ROOT / "sources" / book.case / "case.json"
         target = re.escape("../../" + path.relative_to(ROOT).as_posix())
         # Arius's locator follows the link. The council's is in the link label.
-        citation = f"`{document}`, {locator}"
+        marker = f"`{document}`,"
+        citation = f"{marker} {locator}"
+        prose_citation = re.compile(re.escape(citation) + r"\.(?: |$)")
         pattern = re.compile(r"\[([^\]]+)\]\(" + target + r"#L(\d+)-L(\d+)\)")
         links = []
         for paragraph in guide.split("\n\n"):
             paragraph = " ".join(paragraph.split())
             for match in pattern.finditer(paragraph):
                 label, start, end = match.groups()
-                if label == citation or citation in paragraph[match.end():]:
+                # A later comparison cannot repair the first citation after the link.
+                first = paragraph.find(marker, match.end())
+                if label == citation or (
+                    document == "Arius" and first != -1 and prose_citation.match(paragraph, first)
+                ):
                     links.append((int(start), int(end)))
         self.assertEqual(len(links), 1, f"Expected one case link for {citation}")
         start, end = links[0]
@@ -34,6 +40,24 @@ class ReaderGuideTests(unittest.TestCase):
         cited = [line.strip().removesuffix(",") for line in lines[start - 1:end]]
         self.assertIn(f'{json.dumps(locator, ensure_ascii=False)}: [', cited, citation)
         self.assertIn(json.dumps(grant), cited, citation)
+
+    def test_rejects_unsupported_section_in_arius_locator(self):
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        extended = guide.replace("close of letter.", "close of letter §99.", 1)
+        self.assertNotEqual(extended, guide)
+        with self.assertRaisesRegex(AssertionError, "close of letter"):
+            self.assert_case_citation(extended, "Arius", "priorabsence(word)")
+
+    def test_later_arius_citation_cannot_mask_unsupported_section(self):
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        masked = guide.replace(
+            "close of letter.",
+            "close of letter §99. Compare `Arius`, Church History I.4, close of letter.",
+            1,
+        )
+        self.assertNotEqual(masked, guide)
+        with self.assertRaisesRegex(AssertionError, "close of letter"):
+            self.assert_case_citation(masked, "Arius", "priorabsence(word)")
 
     def test_rejects_nicene_denial_redirected_to_profession(self):
         guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
@@ -46,6 +70,20 @@ class ReaderGuideTests(unittest.TestCase):
                 self.assertNotEqual(redirected, guide)
                 with self.assertRaisesRegex(AssertionError, "Closing anathemas §2"):
                     self.assert_case_citation(redirected, "325", "!priorabsence(word)")
+
+    def test_later_nicene_citation_cannot_mask_profession_label(self):
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        self.assert_case_citation(guide, "325", "!priorabsence(word)")
+        redirected = guide.replace("[`325`, Closing anathemas §2]", "[`325`, Profession §1]", 1)
+        self.assertIn("[`325`, Profession §1](../../sources/01-nicaea/case.json#L14-L16)", redirected)
+        masked = redirected.replace(
+            "supplies the denial directly.",
+            "supplies the denial directly. Compare `325`, Closing anathemas §2.",
+            1,
+        )
+        self.assertNotEqual(masked, redirected)
+        with self.assertRaisesRegex(AssertionError, "Closing anathemas §2"):
+            self.assert_case_citation(masked, "325", "!priorabsence(word)")
 
     def test_prior_absence_from_phrase_to_judgments(self):
         guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")

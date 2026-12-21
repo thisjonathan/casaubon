@@ -12,6 +12,23 @@ from tests.test_reader import snapshot
 
 
 class ReadingListTests(unittest.TestCase):
+    def latin_prefix_matches(self, steps, ids):
+        # Earlier searches can also focus the results. Only follow Latin + Unlinked.
+        filters = [i for i, step in enumerate(steps)
+                   if step.get("focus") == "document" and step["keys"] == ["Tab", "l", "Tab", "u"]]
+        self.assertEqual(len(filters), 1)
+        result = steps[filters[0] + 1]
+        self.assertEqual(result.get("focus"), "matches")
+        keys = result["keys"]
+        start = 0
+        while start < len(keys) and keys[start] == "Tab":
+            start += 1
+        self.assertGreater(start, 0)
+        typed = keys[start:]
+        self.assertTrue(typed and all(len(k) == 1 and k.isprintable() for k in typed))
+        prefix = "".join(typed)
+        return [key for key in ids if key.startswith(prefix)]
+
     def test_keyboard_guide_matches_snapshot(self):
         guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
         rows = snapshot(reader.render())
@@ -32,6 +49,8 @@ class ReadingListTests(unittest.TestCase):
         examples = re.findall(r"`([a-z-]+)` \((John 1:[^)]+)\)", guide)
         self.assertEqual(examples, [(p["id"], p["locator"]) for p in latin])
         first, selected = latin
+        ids = [p["id"] for p in latin]
+        self.assertEqual(self.latin_prefix_matches(plans[1]["steps"], ids), [selected["id"]])
         desktop = {s.get("focus"): s["expect"] for s in plans[1]["steps"] if "expect" in s}
         self.assertEqual(desktop["document"]["#count"], [f"{len(latin)} passages"])
         for focus, passage in (("document", first), ("matches", selected)):
@@ -40,6 +59,19 @@ class ReadingListTests(unittest.TestCase):
         self.assertEqual(desktop["B"]["#B a"], ["#" + selected["id"]])
         self.assertEqual(desktop["B"]["#B aside div:nth-of-type(2)"], [selected["locator"]])
         self.assertEqual(desktop["listStatus"]["#entries b"], [selected["id"]])
+
+    def test_latin_typeahead_after_another_search(self):
+        ids = ["john-word-la", "john-flesh-la"]
+        for tabs in (4, 5):
+            for prefix, expected in (("john-f", [ids[1]]), ("v", []),
+                                     ("john-", ids), ("john-w", [ids[0]])):
+                with self.subTest(tabs=tabs, prefix=prefix):
+                    steps = [
+                        {"focus": "matches", "keys": ["Tab", "g"]},
+                        {"focus": "document", "keys": ["Tab", "l", "Tab", "u"]},
+                        {"focus": "matches", "keys": ["Tab"] * tabs + list(prefix)},
+                    ]
+                    self.assertEqual(self.latin_prefix_matches(steps, ids), expected)
 
     def references(self, page):
         marker = '<script type="application/json" id="references">'

@@ -24,11 +24,21 @@ def _name(value):
 _BIDI_ESCAPES = {code: f"\\u{code:04X}" for code in (
     0x061C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)
 )}
+# Match a whole backslash run only before a control or its printed spelling.
+_BIDI_BACKSLASHES = re.compile(
+    r"(?<!\\)\\+(?=" + "|".join(
+        token for code, escape in _BIDI_ESCAPES.items() for token in (chr(code), escape[1:])
+    ) + ")"
+)
 
 
 def _comment(value):
     # Descriptions and source locators are data, confined to a line comment.
-    return " ".join(str(value).split()).translate(_BIDI_ESCAPES)
+    text = " ".join(str(value).split())
+    # Literal spellings get even runs. Translation adds an odd final slash
+    # for a real control, including when the input already had backslashes.
+    text = _BIDI_BACKSLASHES.sub(r"\g<0>\g<0>", text)
+    return text.translate(_BIDI_ESCAPES)
 
 
 def _text(value, field):
@@ -319,14 +329,27 @@ def session_trace(samples, module="Sessions") -> tuple[str, tuple[AnswerTrace, .
     return source, tuple(answers)
 
 
-def session_slice(samples, number: int, module="Slice") -> str:
-    """Validate all rows and emit the answer at a one-based index with its dependencies."""
+def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool = False) -> str:
+    """Validate all rows and emit one answer, keeping all its grants by default.
+
+    >>> from casaubon.dialogue import examples
+    >>> source = session_slice(examples(), 13, reduce_grants=True)
+    >>> "read-362 : Grants" in source and "input-1 : Grants" not in source
+    True
+
+    reduce_grants must be a boolean. True rechecks both signs using only
+    the books and locals reached by the selected proofs. This can renumber
+    inputs and lemmas. It does not search for a minimum or remove individual
+    clauses from a book.
+    """
     if type(number) is not int or number < 1:
         raise ValueError("answer number must be a positive integer")
-    return _sessions(samples, module, None, number)
+    if type(reduce_grants) is not bool:
+        raise ValueError("reduce_grants must be a boolean")
+    return _sessions(samples, module, None, number, reduce_grants)
 
 
-def _sessions(samples, module, answers, number=None):
+def _sessions(samples, module, answers, number=None, reduce_grants=False):
     module = _text(module, "Agda module name")
     if module.casefold() in ("base", "councils"):
         raise ValueError(f"Agda module name {module!r} conflicts with Base or Councils")
@@ -343,7 +366,18 @@ def _sessions(samples, module, answers, number=None):
             name, left, right = scope.answer(n, query, verdict, description)
             if n == number:
                 selected = scope
-                keep = {step.name for step in scope.required(left, right)}
+                required = scope.required(left, right)
+                if reduce_grants:
+                    leaves = {step.grant for step in required if step.grant is not None}
+                    docs, assumptions = key
+                    books = tuple(doc for doc in docs if f"read-{doc}" in leaves)
+                    locals_used = tuple(lit for i, lit in enumerate(assumptions, 1)
+                                        if f"input-{i}" in leaves)
+                    # Keep the shared scope intact for validation of later rows.
+                    selected = _Scope(scope.name, books, locals_used)
+                    name, left, right = selected.answer(n, query, verdict, description)
+                    required = selected.required(left, right)
+                keep = {step.name for step in required}
                 keep.add(name)
             if answers is not None:
                 answers.append(AnswerTrace(n, scope.name, name, *key, query, verdict,

@@ -784,3 +784,317 @@ module Cycle (p : Claim) where
 
   noRound : ∀ n → round n (affirm p) → ⊥
   noRound n x = noTree (tree (backward {n} x))
+
+import Separation
+
+-- Only the answers supplied along a path are available to the decoder.
+module SeparatingQuestions {Origin Question Answer : Set}
+    (first : Origin) (rest : List Origin) (keys : List Question)
+    (observe : Question → Origin → Answer) where
+  open import Base using (_≢_; trans; sym; cong; ⊥-elim)
+  open Separation using (Decide; yes; no; there) renaming (_∈_ to _∈ₛ_; here to start)
+  open Separation.ResilientObservations (first ∷ rest) keys observe
+    using (Pair; pair; Witness; witness; Separates)
+  open Pair using (left; right; distinct)
+
+  length : List Origin → Nat
+  length [] = zero
+  length (_ ∷ xs) = suc (length xs)
+
+  data Plan : Nat → Set where
+    return : Origin → Plan zero
+    skip : ∀ {n} → Plan n → Plan (suc n)
+    ask : ∀ {n} (k : Question) → k ∈ₛ keys → (Answer → Plan n) → Plan (suc n)
+
+  run : ∀ {n} → Plan n → (Question → Answer) → Origin
+  run (return x) row = x
+  run (skip t) row = run t row
+  run (ask k _ next) row = run (next (row k)) row
+
+  row : Origin → Question → Answer
+  row x k = observe k x
+
+  ExactOn : List Origin → ∀ {n} → Plan n → Set
+  ExactOn xs t = ∀ {z} → z ∈ₛ xs → run t (row z) ≡ z
+
+  Exact : ∀ {n} → Plan n → Set
+  Exact = ExactOn (first ∷ rest)
+
+  record Solves (x : Origin) (xs : List Origin) : Set where
+    constructor solves
+    field
+      plan : Plan (length xs)
+      exact : ExactOn (x ∷ xs) plan
+  open Solves
+
+  Decoder : Set
+  Decoder = Solves first rest
+
+  indistinguishable : (p : Pair) →
+    (∀ k → k ∈ₛ keys → observe k (left p) ≡ observe k (right p)) →
+    ∀ {n} (t : Plan n) → Exact t → ⊥
+  indistinguishable p tied t correct = distinct p
+    (trans (sym (correct (Pair.first p))) (trans (agree t) (correct (Pair.second p))))
+    where
+    agree : ∀ {n} (t : Plan n) → run t (row (left p)) ≡ run t (row (right p))
+    agree (return _) = refl
+    agree (skip t) = agree t
+    agree (ask k i next) = trans (agree (next (row (left p) k)))
+      (cong (λ a → run (next a) (row (right p))) (tied k i))
+
+  module _ (answers : ∀ (a b : Answer) → Decide (a ≡ b)) where
+    private
+      trace : (p : Pair) → ∀ {n} (t : Plan n) →
+              run t (row (left p)) ≢ run t (row (right p)) → Witness p
+      trace p (return _) apart = ⊥-elim (apart refl)
+      trace p (skip t) apart = trace p t apart
+      trace p (ask k i next) apart with answers (row (left p) k) (row (right p) k)
+      ... | no neq = witness k i neq
+      ... | yes eq = trace p (next (row (left p) k)) λ h →
+        apart (trans h (cong (λ a → run (next a) (row (right p))) eq))
+
+    separate : ∀ {n} (t : Plan n) → Exact t → Separates
+    separate t correct p = trace p t λ eq → distinct p
+      (trans (sym (correct (Pair.first p))) (trans eq (correct (Pair.second p))))
+
+    private
+      -- Whichever of x and y is eliminated, the tail remains eligible.
+      duel : ∀ {x y xs} (k : Question) → k ∈ₛ keys → observe k x ≢ observe k y →
+             Solves x xs → Solves y xs → Solves x (y ∷ xs)
+      duel {x} {y} {xs} k i apart l r = solves (ask k i next) (λ j → keep _ refl j)
+        where
+        next : Answer → Plan (length xs)
+        next a with answers (observe k x) a
+        ... | yes _ = plan l
+        ... | no _ = plan r
+
+        keep : ∀ a {z} → observe k z ≡ a → z ∈ₛ (x ∷ y ∷ xs) → run (next a) (row z) ≡ z
+        keep a eq j with answers (observe k x) a | j
+        ... | yes _ | start = exact l start
+        ... | yes h | there start = ⊥-elim (apart (trans h (sym eq)))
+        ... | yes _ | there (there m) = exact l (there m)
+        ... | no h  | start = ⊥-elim (h eq)
+        ... | no _  | there m = exact r m
+
+    module _ (origins : ∀ (x y : Origin) → Decide (x ≡ y)) where
+      construct : Separates → Decoder
+      construct sep = solve first rest start there
+        where
+        -- Membership in the original list lets sep handle every later pair.
+        solve : ∀ x xs → x ∈ₛ (first ∷ rest) →
+                (∀ {z} → z ∈ₛ xs → z ∈ₛ (first ∷ rest)) → Solves x xs
+        solve x [] _ _ = solves (return x) λ { start → refl }
+        solve x (y ∷ xs) ix incl with origins x y
+        ... | yes refl = solves (skip (plan d)) λ where
+            start → exact d start
+            (there j) → exact d j
+          where d = solve x xs ix (λ j → incl (there j))
+        ... | no neq with sep (pair x y ix (incl start) neq)
+        ...   | witness k i apart = duel k i apart
+          (solve x xs ix (λ j → incl (there j)))
+          (solve y xs (incl start) (λ j → incl (there j)))
+
+      boundedRecovery : (Separates → Decoder) × (Decoder → Separates)
+      boundedRecovery = construct , λ d → separate (plan d) (exact d)
+
+-- Restrict the fork to its two mixed assignments. The first recipient
+-- determines the order until both recipients are sent to the same leaf.
+module MixedRecipients where
+  open import Base using (Three; b; c; fst)
+  open import Patterns using (run; module SourceFork)
+  open Separation using (there) renaming (here to start)
+
+  Origin = Three × Three
+  left right : Origin
+  left = b , c
+  right = c , b
+
+  module Before = SeparatingQuestions left (right ∷ []) (tt ∷ []) (λ _ → fst)
+  module After = SeparatingQuestions left (right ∷ []) (tt ∷ [])
+    (λ _ x → run SourceFork.down tt (fst x))
+
+  ordered : Before.Decoder
+  ordered = Before.solves
+    (Before.ask tt start λ x → Before.return (choose x))
+    λ { start → refl ; (there start) → refl }
+    where
+    choose : Three → Origin
+    choose c = right
+    choose _ = left
+
+  merged : ∀ {n} (t : After.Plan n) → After.Exact t → ⊥
+  merged = After.indistinguishable
+    (Separation.ResilientObservations.pair left right start (there start) (λ ()))
+    (λ _ _ → refl)
+
+-- Separation at a prescribed depth. Only the endpoints of required
+-- pairs matter, so there is no need to enumerate the whole origin type.
+module AdaptiveQuestions {Origin Question Answer : Set}
+    (keys : List Question) (observe : Question → Origin → Answer)
+    (required : List (Origin × Origin))
+    (answers : List Answer) (complete : ∀ a → a ∈ answers)
+    (equal : ∀ (a b : Answer) → Separation.Decide (a ≡ b)) where
+
+  open import Base using (fst; snd)
+  open Separation using (Decide; yes; no)
+
+  data Tree : Nat → Set where
+    stop : ∀ {n} → Tree n
+    ask : ∀ {n} (k : Question) → k ∈ keys → (Answer → Tree n) → Tree (suc n)
+
+  Pair = Origin × Origin
+
+  Agree : Question → Answer → Pair → Set
+  Agree k a (x , y) = (observe k x ≡ a) × (observe k y ≡ a)
+
+  -- A shared path ends at the same occurrence of stop.
+  data SamePath : ∀ {n} → Tree n → Pair → Set where
+    end : ∀ {n p} → SamePath (stop {n}) p
+    follow : ∀ {n k i p} {next : Answer → Tree n} (a : Answer) →
+             Agree k a p → SamePath (next a) p → SamePath (ask k i next) p
+
+  -- Live p means both endpoints have followed the current prefix.
+  record Solves (n : Nat) (Live : Pair → Set) : Set where
+    constructor solved
+    field
+      tree : Tree n
+      separates : ∀ {p} → p ∈ required → Live p → SamePath tree p → ⊥
+  open Solves
+
+  Solution : Nat → Set
+  Solution n = Solves n (λ _ → ⊤)
+
+  private
+    combine : ∀ {P Q} → Decide P → Decide Q → Decide (P × Q)
+    combine (no f) _ = no λ h → f (fst h)
+    combine (yes _) (no g) = no λ h → g (snd h)
+    combine (yes x) (yes y) = yes (x , y)
+
+    every : ∀ {A} (P : A → Set) → (∀ x → Decide (P x)) →
+            (xs : List A) → Decide (All P xs)
+    every P test [] = yes λ ()
+    every P test (x ∷ xs) with test x
+    ... | no f = no λ h → f (h here)
+    ... | yes px with every P test xs
+    ...   | no f = no λ h → f (λ i → h (later i))
+    ...   | yes tail = yes λ { here → px ; (later i) → tail i }
+
+    data Choice (P : Question → Set) (ks : List Question) : Set where
+      choose : ∀ k → k ∈ ks → P k → Choice P ks
+
+    some : ∀ (P : Question → Set) → (∀ k → Decide (P k)) →
+           (ks : List Question) → Decide (Choice P ks)
+    some P test [] = no λ { (choose _ () _) }
+    some P test (k ∷ ks) with test k
+    ... | yes h = yes (choose k here h)
+    ... | no f with some P test ks
+    ...   | yes (choose j i h) = yes (choose j (later i) h)
+    ...   | no g = no λ where
+        (choose _ here h) → f h
+        (choose j (later i) h) → g (choose j i h)
+
+    search : ∀ n (Live : Pair → Set) → (∀ p → Decide (Live p)) →
+             Decide (Solves n Live)
+    search n Live test with every (λ p → Live p → ⊥) inactive required
+      where
+      inactive : ∀ p → Decide (Live p → ⊥)
+      inactive p with test p
+      ... | yes h = no λ f → f h
+      ... | no f = yes f
+    ... | yes clear = yes (solved stop λ i h _ → clear i h)
+    search zero Live test | no pending = no λ where
+      (solved stop ok) → pending (λ i h → ok i h end)
+    search (suc n) Live test | no pending = decideRoot (some Branches try keys)
+      where
+      remaining : Question → Answer → Pair → Set
+      remaining k a p = Live p × Agree k a p
+
+      Branches : Question → Set
+      Branches k = ∀ a → Solves n (remaining k a)
+
+      try : ∀ k → Decide (Branches k)
+      try k with every (λ a → Solves n (remaining k a))
+        (λ a → search n (remaining k a) λ p →
+          combine (test p) (combine (equal (observe k (fst p)) a)
+                                    (equal (observe k (snd p)) a))) answers
+      ... | yes all = yes λ a → all (complete a)
+      ... | no f = no λ children → f (λ {a} _ → children a)
+
+      decideRoot : Decide (Choice Branches keys) → Decide (Solves (suc n) Live)
+      decideRoot (yes (choose k i children)) =
+        yes (solved (ask k i (λ a → tree (children a))) λ where
+          j h (follow a eq rest) → separates (children a) j (h , eq) rest)
+      decideRoot (no none) = no λ where
+        (solved stop ok) → pending (λ i h → ok i h end)
+        (solved (ask k i next) ok) → none (choose k i λ a →
+          solved (next a) λ { j (h , eq) rest → ok j h (follow a eq rest) })
+
+  decideDepth : ∀ budget → Decide (Solution budget)
+  decideDepth budget = search budget (λ _ → ⊤) (λ _ → yes tt)
+
+module AdaptiveFork where
+  open import Agda.Builtin.Bool using (Bool; true; false)
+  open import Base using (b; c)
+  open MixedRecipients using (Origin)
+  open Separation using (Decide; yes; no)
+
+  data Key : Set where firstB bothB firstCsecondB : Key
+
+  answer : Key → Origin → Bool
+  answer firstB (b , _) = true
+  answer bothB (b , b) = true
+  answer firstCsecondB (c , b) = true
+  answer _ _ = false
+
+  bb bc cb cc : Origin
+  bb = b , b
+  bc = b , c
+  cb = c , b
+  cc = c , c
+
+  row : Origin → Bool × Bool × Bool
+  row x = answer firstB x , answer bothB x , answer firstCsecondB x
+
+  bbAnswers : row bb ≡ (true , true , false)
+  bbAnswers = refl
+
+  bcAnswers : row bc ≡ (true , false , false)
+  bcAnswers = refl
+
+  cbAnswers : row cb ≡ (false , false , true)
+  cbAnswers = refl
+
+  ccAnswers : row cc ≡ (false , false , false)
+  ccAnswers = refl
+
+  equal : ∀ (x y : Bool) → Decide (x ≡ y)
+  equal true true = yes refl
+  equal false false = yes refl
+  equal true false = no λ ()
+  equal false true = no λ ()
+
+  module Trial (pairs : List (Origin × Origin)) =
+    AdaptiveQuestions (firstB ∷ bothB ∷ firstCsecondB ∷ []) answer pairs
+      (false ∷ true ∷ []) (λ { false → here ; true → later here }) equal
+
+  module Full = Trial ((bb , bc) ∷ (bb , cb) ∷ (bb , cc) ∷
+                       (bc , cb) ∷ (bc , cc) ∷ (cb , cc) ∷ [])
+  module Partial = Trial ((bb , cb) ∷ (cb , bc) ∷ [])
+  module Both = Trial ((bb , bc) ∷ (bb , cb) ∷ [])
+
+  succeeds : ∀ {P} → Decide P → Bool
+  succeeds (yes _) = true
+  succeeds (no _) = false
+
+  oneFails : succeeds (Full.decideDepth 1) ≡ false
+  oneFails = refl
+
+  twoSuffice : succeeds (Full.decideDepth 2) ≡ true
+  twoSuffice = refl
+
+  partialSuffices : succeeds (Partial.decideDepth 1) ≡ true
+  partialSuffices = refl
+
+  -- Asking about z alone would leave bb and cb together.
+  bothSuffices : succeeds (Both.decideDepth 1) ≡ true
+  bothSuffices = refl

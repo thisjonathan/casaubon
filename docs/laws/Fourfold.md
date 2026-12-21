@@ -152,6 +152,71 @@ In `Diagonal`, `separateOut` and `separateIn` give the witnesses.
 type. These are constructive impossibility proofs. No signed dialogue
 denial or historical grant is involved.
 
+## Which factor lacks an outgoing witness?
+
+At (a,b) the diagonal excludes (b,c) even though both arrows exist.
+Now suppose each reader admits only b as an endpoint. The joint test
+still fails, but now we can locate the failure in one factor.
+The first arrow reaches b,
+whereas the second reaches c. On the rectangle {b} × {b}, any second
+witness could be paired with the first, contradicting joint absence.
+This is the right-hand alternative in `ProductEmpty.chainExample`.
+
+The [fork drawn from 381](../patterns/README.md#from-a-clause-to-an-arrow)
+shows how a passage can supply the decisive witness. With the Spirit
+admitted on the left, the arrow from the Father to the Spirit settles
+the left test at the Father. If a rectangular comparison there rules
+out a joint arrow, the other factor must lack an arrow into its chosen
+boundary. Reading “from the Father” as exclusive would add a restriction
+on other sources. The inference uses only the positive arrow, so it
+leaves that dispute open in the selected fragment.
+
+For arbitrary relations E and F and boundaries B and C, write P and Q
+for the respective outgoing witness types at x and y, and J for the
+joint type at (x,y) on B × C. The [fourfold comparison](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold)
+already gives the maps in both directions between J and P × Q.
+Composing a refutation with those maps gives
+
+$$
+\neg J \quad\Longleftrightarrow\quad \neg(P \land Q).
+$$
+
+In [Fourfold.agda](../../agda/Fourfold.agda), `ProductEmpty.excludePair`
+uses pairing and `ProductEmpty.excludeJoint` uses projection.
+Either individual absence refutes a pair. Going back from a refuted
+pair to **a choice** of which factor fails takes more information.
+If we can decide P at this point, a negative answer settles the left
+side and a witness settles the right by the argument above
+(`ProductEmpty.decideLeft`). Even a decision about the absence of P
+suffices. Given ¬¬P, any Q would refute P and so lead to contradiction
+(`ProductEmpty.split`). Neither argument needs a search of the second
+graph. If both factors fail, the choice need not be unique.
+
+### How much would a uniform choice assume?
+
+For all such rectangles and relations in Agda’s `Set`, the rule
+¬J → (¬P ∨ ¬Q) is equivalent to **weak excluded middle**, the principle
+that for every A we have ¬A ∨ ¬¬A. Applying the principle to P gives
+the local decision just used (`ProductEmpty.sufficient`). For the converse,
+each graph needs only one vertex with a loop. Membership of the sole
+vertex requires A on the left and ¬A on the right. A joint witness
+would supply both, so the uniform rule must return a refutation of A
+or a refutation of ¬A (`ProductEmpty.necessary`). Finite carriers alone
+therefore leave the same logical question about boundary membership.
+
+The [independent check](../../tests/test_theorem_product_empty.py)
+illustrates the distinction with a Kripke model. From an initial stage
+there are two incompatible terminal extensions. A holds only in the
+first, so ¬A holds only in the second. Negation at a stage excludes
+evidence there and at every extension. Thus the initial stage already
+rules out a joint witness, yet neither individual absence holds there.
+This example concerns the growth of information about membership.
+It supplies no signed denial in the dialogue calculus.
+
+The diagonal exposed a different difficulty. Even complete decisions
+about both projections cannot put a missing pair back in the boundary.
+Whether that omission ever matters depends on the arrows.
+
 ## A missing pair that the chain cannot detect
 
 Keep the same arrows and take all nine pairs except (a,c). In
@@ -176,7 +241,7 @@ quantifies over relations even when the fixed chain has real witnesses.
 Run from the repository root.
 
 ```sh
-python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_growth tests.test_theorem_transpose
+python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_growth tests.test_theorem_transpose tests.test_theorem_product_empty
 (cd agda && agda --no-libraries All.agda)
 ```
 

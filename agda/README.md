@@ -10,12 +10,12 @@ they can prove together has a precise form in Agda.
 | --- | --- | --- |
 | What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
-| Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Who keeps which grants?](../docs/laws/Conversation.md) |
+| Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Grant inclusion](../docs/laws/KnowledgeOrder.md) · [Who keeps which grants?](../docs/laws/Conversation.md) |
 | Do the separate answers predict the joint verdict? | [Pooling](Pooling.agda) | [Two open questions](../docs/laws/Conversation.md#can-two-open-answers-predict-a-joint-verdict) |
 | Which readings remain distinguishable after a loss? | [Separation](Separation.agda) | [One will, two witnesses](#which-distinctions-survive-one-loss) |
 | Can one copying error obscure the reading? | [Separation](Separation.agda) | [Two explanations for one record](#which-answer-was-copied-wrongly) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
-| Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
+| Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) · [Agreement](#must-two-wills-agree) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 | When does disclosure recover a reading? | [Manifestation](Manifestation.agda) | [Copies and editorial choices](#when-does-naming-the-editors-choice-resolve-a-tie) |
@@ -97,14 +97,98 @@ In `Example`, a local affirmation of `suffered(word,human)` starts
 supported. Keeping it and adding its denial yields both. The original
 derivation survives while the old impossibility proof no longer applies.
 
-`status-monotone` takes two status certificates for the same signed
-question and a function transporting every signed derivation from the
-first context to the second. It proves that the verdicts follow the table.
-The caller supplies this function. The theorem does not construct it from
-grant inclusion or establish that every dialogue move preserves evidence.
-For instance, replacing the shared documents can remove a premise.
+What must a reader supply to show that the proof survives? For a fixed
+signed question `s`, both versions of the theorem take certificates
+`Status Γ s v` and `Status Δ s w` and conclude `v ⊑ w`. They differ in
+what the reader must prove about the change of context.
+
+* `status-monotone` takes a `Transport`, a function
+  `∀ {t} → Derive Γ t → Derive Δ t` for **every** signed claim. It uses
+  the function at both `s` and `opposite s`.
+* `status-monotone-inclusion` takes an `Inclusion`, a function
+  `∀ {g} → Γ g → Δ g` retaining each book or local grant. It supplies
+  `transport lift` to the first theorem, where `lift` is this inclusion.
+
+The definition of `transport` reads
+`transport lift = Semantics.preserve (Semantics.weaken lift)`.
+A model of Δ accepts the facts supplied by its grants and is closed under
+the rules. Since every grant of Γ remains available, `Semantics.weaken`
+makes that same valuation a model of Γ. To turn this restriction of models
+into a forward map of proofs, `Semantics.preserve` chooses derivability in
+Δ as the model (`canonical`). By `least`, every derivation in Γ holds in
+that model, which gives exactly the required derivation in Δ.
+
+The [worked book example](../docs/laws/KnowledgeOrder.md#try-a-derived-claim)
+follows `Example.transport-title` through both rules to all three leaves.
+Inclusion suffices even though it is not necessary. In the
+[mapped excerpts](../sources/04-ephesus/README.md), Leo’s letter lacks
+the book key for Cyril’s twelfth anathema (`Letters.different-keys`).
+Yet `Letters.replace-book` transports every derivation from `Cyril12`
+to `Leo28`, using crucifixion to recover the human suffering that Cyril
+grants directly.
 The [Python test](../tests/test_knowledge_order.py) checks all 16 ordered
 pairs using local grants independently of the Agda proof.
+
+### What survives a temporary agreement?
+
+In [Conversation.agda](Conversation.agda) the reader supplies a
+`Script Γ Δ` and a voice. Now even the inclusion follows from the script.
+For that voice, `scriptInclusion` keeps earlier grants with `old` across
+`commit` and `adopt`, composes inclusions in sequence and uses the identity
+for a report, an answer, a joint query or a whole `within` block.
+`preserveSpeaker` applies transport to this inclusion. Applying it to each
+voice’s own proof gives `preserveShared`. Either proof would suffice for
+the pool, so `sharedToPool` chooses A’s. A proof that already draws on
+both speakers needs a different construction. `preservePool` keeps the
+supplier `via s` at each leaf and moves its grant by that voice’s inclusion.
+
+Consider a shortened [case 10](../sources/10-premises/dialogue.txt).
+The [mapping of Cyril’s second letter](../sources/04-ephesus/case.json#L8-L15)
+(`431`, “Cyril II, union and birth”) gives the child’s human birth,
+identity with the Word and the Word’s divinity together. This hypothetical
+trial divides them between two speakers. It starts in a fresh session of
+`python3.12 -B dialogue.py` at the repository root with no books, local
+grants or readings.
+
+```text
+use none
+A + born(child,mary,human)
+B + god(word)
+push
+B + sameperson(child,word)
+B ? theotokos(mary)
+A ? theotokos(mary)
+A&B ? theotokos(mary)
+A - theotokos(mary)
+A&B ? theotokos(mary)
+pop
+A&B ? theotokos(mary)
+```
+
+Both private answers are OPEN. Only the pool can use B’s identification
+to attribute the birth affirmed by A to the Word (`birth`), then use B’s
+divinity premise to derive the title (`title`). Its SUPPORTED becomes
+BOTH when A denies the title. The denial adds a sign while the pooled
+proof survives. A proof that the title was impossible would instead
+take that very derivation to the empty type.
+
+After `pop` the pool returns to OPEN in this fragment. The inclusion for
+the whole block relates its entry to its exit. It gives no map from the
+interior back out. [Omitting B’s identity commitment](../tests/test_proof_guide_transport.py)
+leaves both private replies unchanged, but the pool now goes from OPEN
+to OPPOSED inside the block. A’s denial alone cannot supply the missing
+affirmation.
+
+This difference limits what two answers can tell us. Given the two
+inclusions into a common context and all three certificates,
+`VerdictJoin.joint-bound` applies monotonicity twice. The join of the
+private verdicts is a **lower bound** on the joint verdict. Two OPEN
+answers give the weakest bound in the table. In [Pooling.agda](Pooling.agda),
+`noVerdictCombiner` compares the empty world with the three grants above
+before A’s denial. The same pair of answers would have to predict both
+OPEN and SUPPORTED, contradicting uniqueness of the pooled verdict in
+each world. The [conversation guide](../docs/laws/Conversation.md)
+shows which additional observations recover the argument.
 
 ### Which distinctions survive one loss?
 
@@ -378,6 +462,48 @@ is fixed throughout the Agda argument. Neither its unity nor the agreement
 of the wills supplies the hypothetical function. The [personal will in
 Cairo §8](../docs/studies/07-wills.md) belongs to a separate count.
 
+### Must two wills agree?
+
+In the [local account of the *Exposition*](../sources/07-wills/README.md)
+the human will follows the divine. If the same person acts in both
+natures, what does “follows” add? The [mapping for `681`](../sources/07-wills/case.json#L8-L21)
+records one subject, two natural wills and two activities. It also grants
+`concord` and the signed denial `!opposition` separately.
+
+Consider just one decision. Suppose each will selects one of two
+alternatives, left or right. In [`FixedCounts.witnesses`](Independence.agda)
+the divine will selects left in both models. Changing the human choice
+from left to right breaks agreement while leaving the acting subject
+and both faculty counts untouched. The second model therefore tests
+what the numerical clauses alone can establish. Equality of choices
+cannot even tell us **which** will follows the other.
+
+One might understand unity of agency more strongly. Suppose the subject
+alone determines the choice. For a will $W(n)$ belonging to nature $n$,
+write $o(W(n))$ for its choice and $s(n)$ for its subject. The stronger
+reading requires **one** function $r$ from persons to choices satisfying
+
+$$
+o(W(n)) = r(s(n)) \qquad (n = D,H).
+$$
+
+Since both natures have the same subject, the right side gives the
+same answer twice (`VolitionalAgreement.throughSubject`). Allowing a
+different function for each nature would admit the split choice again.
+For any split quotient of wills and any output type, the section lets
+`FacultyMap.determinedByImages` extend this conclusion to every will
+in the carrier (`VolitionalAgreement.common`).
+
+Conversely, if the choices agree, assigning their common value to every
+person supplies such a function (`VolitionalAgreement.fromAgreement`).
+The [finite check](../tests/test_theorem_agreement_map.py) shows why
+this construction explains so little about the other persons. With
+three persons and two alternatives, four functions fit each agreeing
+pair because the two persons outside the decision can answer freely.
+Factorization thus expresses exactly agreement on this decision. It
+supplies neither a direction of following nor a count of personal wills,
+and adds no rule to the dialogue.
+
 ## Relational comparison
 
 The [mathematical study](../docs/patterns/README.md) works through the examples. A suggested order for reading the proofs follows.
@@ -385,13 +511,53 @@ The [mathematical study](../docs/patterns/README.md) works through the examples.
 | Module | Definitions or results |
 | --- | --- |
 | [Base](Base.agda) | Positions, fork, chain and equality lemmas |
-| [Trinity](Trinity.agda) | `Tri`, closed profiles, `noUnit`, the incarnational family and tagged slots |
+| [Trinity](Trinity.agda) | `Tri`, [compatibility of origin tables](#can-one-model-admit-both-accounts-of-procession), `noUnit`, the incarnational family and tagged slots |
 | [Origins](Origins.agda) | A relational procession witness and an obstruction to a common source constructor |
 | [Patterns](Patterns.agda) | Many-sorted signatures, homomorphisms, product, pairing, pointwise uniqueness and `CoreOf.bound` |
 | [Comparisons](Comparisons.agda) | Cores of size 2, 4, 9 and 3, with path and disjunction counterexamples |
 | [Nine](Nine.agda) | Injectivity lemma for the product with coordinatewise apartness |
 | [Fourfold](Fourfold.agda) | Boundary witnesses and the missing middle role |
 | [Manifestation](Manifestation.agda) | Factorization through response laws and a limit on recovering origins |
+
+### Can one model admit both accounts of procession?
+
+In the [Spirit clause attributed to Constantinople I](../sources/catalog.json#L79-L94)
+(`381`), the Son appears alongside the Father in the account of worship.
+Does naming the Father in the preceding account of procession exclude a
+joint source? The [Florence dialogue](../sources/09-florence/README.md)
+reads “from the Father” inclusively. On that reading both documents
+support it, although only the mapping of *Laetentur caeli* (`1439`)
+supplies joint origin. The stronger reading “from the Father alone”
+would give the first speaker grounds to deny what the second affirms.
+
+The [two tables](../docs/patterns/README.md#a-source-can-have-two-participant-positions)
+let us isolate the force of that exclusion. Both record the generation
+of the Son. For procession to the Spirit, `sole` lists a single source,
+the Father, while `jointPrinciple` lists one joint source with places
+for Father and Son. A profile requires its model to realize each listed
+row (`admits`). It also requires every origin on the named positions
+to occur in the table (`only`). This second condition makes the list
+exhaustive.
+
+In [Trinity.ProfileConflict](Trinity.agda), `determines` shows that if
+every procession to the Spirit listed by one reading occurs with the
+same source in the other, the readings are equal. The single source
+alone distinguishes them in one direction, as `jointIsNotUnary` shows.
+In the reverse direction the sole table has no place for the joint
+source. On a fixed `Tri`, admission by the first profile followed by
+closure under the second gives precisely this inclusion. Since the
+readings are distinct, `incompatible` rules out both profiles on that
+model. Either table's closure suffices when both sets of rows are
+required. The argument needs no appeal to the distinctness of persons.
+
+When both lists may be incomplete, `admitsBoth` realizes them together
+in `unionModel`. The three persons remain distinct and eternal with one
+essence. The model allows both procession rows, so the label `sole`
+has lost its exclusive force. This [finite check](../tests/test_theorem_profile_conflict.py)
+varies just the three rows. The resulting model differs from the
+[product comparison](Origins.agda), where a single witness pairs the
+two sources across separate models. Neither construction adds a denial
+to the creed. Exclusivity remains `OPEN` for the selected `381` fragment.
 
 ## Which single context suffices?
 

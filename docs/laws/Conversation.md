@@ -325,6 +325,57 @@ In six of the 171, both speakers leave the Word’s birth OPEN. There
 are two ways to split the child’s birth and identity between them
 and three ways to supply divinity (A, B or both).
 
+## When does the title require the child’s identity?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)
+in Cyril’s second letter to Nestorius, the Word’s divinity receives
+no beginning from Mary. That denial alone gives us no reason to call
+her Mother of God. The [mapping of `431`, “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L4-L16)
+takes Mary’s child to be the Word. If we consider the mapped claims
+as separately granted premises and withhold that identification, the
+title becomes OPEN in this fragment. A reader who takes Cyril to
+attribute human birth to the Word directly can dispense with the
+identification. How much of the argument survives then?
+
+[MarianTitle.criterion](../../agda/GrantSupports.agda) answers for
+any context without book grants, whether one reader’s commitments or
+a pool. The earlier prediction used answers to selected questions.
+Here we ask which **grants** suffice, even when the title itself,
+unrelated claims or signed denials are available. A proof of the
+affirmation exists exactly when the context contains one or more of
+these sets.
+
+| What the reader grants directly | What remains to infer |
+| --- | --- |
+| `theotokos(mary)` | Nothing |
+| `born(word,mary,human)`, `god(word)` | The title |
+| `born(child,mary,human)`, `sameperson(child,word)`, `god(word)` | The Word’s human birth, then the title |
+
+The last two arguments agree about the person Mary bore. They differ
+over where that person is named. Unless the title is granted outright,
+the only possible last rule requires divinity and the Word’s human
+birth. The birth in turn is either granted or inferred by identifying
+the child with the Word. With books excluded, divinity, the child’s
+birth and the identity can enter only as grants. This also explains
+why adding a denial of the title can produce BOTH without removing
+any ground for affirmation.
+
+Each row loses its proof if any member is removed from that row alone.
+[MarianTitle.classify](../../agda/GrantSupports.agda) shows that every
+minimal book-free support has exactly the grants of one row, however
+many ways a speaker can cite them. A larger context may contain several
+rows, so a single successful proof need not reveal all the alternatives.
+
+Adopting the letter changes the unit of evidence.
+[MarianTitle.noLocalRoute](../../agda/GrantSupports.agda) excludes
+all three sets of local grants from the singleton book context `431`.
+Yet this one grant suffices because the reader can draw all three
+premises of the last row from it. The [finite check](../../tests/test_theorem_cut_title.py)
+compares that case with the empty context and tests all 64 selections
+of the five local affirmations and the title denial. The difference
+between citing the letter and granting the title becomes visible when
+two speakers agree.
+
 ## Two routes to the title
 
 Start a fresh `python3.12 -B dialogue.py` session with no commitments or
@@ -856,9 +907,157 @@ collapse : reverseExample (given (new refl)) ≡ inferred
 collapse = refl
 ```
 
-Here the citation changes because B speaks again. Another speaker’s
-intervention can also change a citation, simply by shifting the turn
-numbers.
+### Who repeats the premise?
+
+In Cyril’s argument, the birth of Mary’s child can establish the
+Word’s human birth only if the reader accepts the identification of
+the two. The [mapping of `431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
+supplies both premises together. Suppose instead that A supplies the
+birth and B accepts the identification and the Word’s divinity, as in
+[the earlier trial](#try-the-strict-inclusion). Whose assent would let
+B complete the argument alone?
+
+This variation starts without books, commitments or readings. It keeps
+the three premises in force and repeats the first after B has spoken.
+
+```text
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+A + born(child,mary,human)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+Deleting turn 4 leaves both private answers OPEN and the pool SUPPORTED.
+With the repetition, the pooled proof cites turn 4 in place of turn 1,
+but the same three answers stand. Changing just the speaker on turn 4
+to B also leaves the pool SUPPORTED. This time B can supply every leaf
+of the argument. [GrantContraction.privateTitle](../../agda/Conversation.agda)
+gives that proof, and [GrantContraction.noReturn](../../agda/Conversation.agda)
+shows why it cannot go back to B’s earlier context. If B merely reported
+the identification, even adding the birth to B’s grants would leave
+the title OPEN in this fragment. The trial changes who accepts a premise
+while keeping the [local reading](../../sources/04-ephesus/README.md) fixed.
+The [edition](https://www.papalencyclicals.net/councils/ecum03.htm) was
+not consulted.
+
+For A’s repetition, the private result already follows from `PriorPath`.
+There is a stronger reason why all the answers survive together.
+In any world Γ, suppose the speaker s already holds the very grant g
+being added. Every old occurrence remains available, and a use of the
+new one can refer back to that earlier grant **at the same voice**.
+This works for a book or a local commitment of either sign. A pooled
+supplier alone would suffice for [Attribution.RepeatedGrant](../../agda/Attribution.agda),
+but might change the voice at a leaf, as B’s new argument illustrates.
+
+For every signed question and verdict,
+[GrantContraction.For.speakerForward](../../agda/Conversation.agda) and
+[GrantContraction.For.speakerBackward](../../agda/Conversation.agda)
+carry a certificate in either direction for any chosen speaker.
+Keeping the supplier at each leaf gives the same result for the pool
+in [GrantContraction.For.poolForward](../../agda/Conversation.agda) and
+[GrantContraction.For.poolBackward](../../agda/Conversation.agda).
+To carry OPEN forward, for example, one sends any proposed proof of
+either sign back to the context where it was excluded. No decision
+procedure for arbitrary worlds is assumed.
+
+For two successive commitments by s to the same signed claim,
+[GrantContraction.Commit.distinct](../../agda/Conversation.agda)
+distinguishes the two direct proofs in the final world.
+[GrantContraction.Commit.merged](../../agda/Conversation.agda) shows
+that sending them back gives the same proof. The [Python check](../../tests/test_theorem_script_idempotent.py)
+compares signed closures and tracks the selected birth citation.
+Repetition accounts for the new citation here. But could a speaker
+accept a book for the first time and still have had an argument for
+everything it says?
+
+### What does Cyril’s confession add after Leo?
+
+In [Anathema 12](../../sources/catalog.json#L126-L140), Cyril repeats
+*σαρκὶ* after each of two participles, *παθόντα* and *ἐσταυρωμένον*.
+The confession concerns both suffering and crucifixion. A reader who
+already attributes human suffering to the Word might still hesitate
+over the second event. What matters for that reader is the direction
+of the inference. Crucifixion entails suffering in this fragment.
+Suffering alone leaves crucifixion undecided.
+
+The [mapping of the two passages](../../sources/04-ephesus/case.json#L51-L69)
+takes *σαρκὶ* to specify the human respect in both clauses. For Leo’s
+[Letter 28, V, opening paragraph](../../sources/catalog.json#L142-L155),
+it accepts the attribution in *crucifixus dicitur*, identifies the Son
+with the Word and draws the human qualification from the contrast
+described in the [source note](../../sources/04-ephesus/README.md#god-suffered).
+On this reading a reader of Leo already has the stronger premise.
+The comparison uses the local catalog and note. The linked
+[Greek](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+and [Latin](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+editions were not consulted.
+
+In a fresh dialogue without grants or readings, B keeps Leo when
+adding Cyril by naming both documents in the second selection.
+
+```text
+B uses Leo28
+B ? suffered(word,human)
+B uses Leo28 Cyril12
+B ? suffered(word,human)
+```
+
+Both answers are SUPPORTED, and both signed closures contain exactly
+`crucified(word,human)` and `suffered(word,human)`. Yet the first
+answer cites Leo through `cross`, while the second cites Cyril directly.
+The interpreter records the direct grants before trying any rules.
+Writing just `B uses Cyril12` would give the same second answer while
+removing Leo. Python replaces the supplementary selection on each
+`uses` turn. Agda’s `adopt` retains every earlier grant.
+
+[Letters.replace-book](../../agda/KnowledgeOrder.agda) already supplies
+the two proofs from Leo that Cyril’s clauses require. What makes this
+example exceed the scope of grant repetition is that B has no earlier
+grant of Cyril’s book, as [FactPath.noCyril](../../agda/Conversation.agda)
+shows. [FactPath.afterLeo](../../agda/Conversation.agda) uses those proofs
+instead, and [FactPath.letterStatus](../../agda/Conversation.agda) carries
+every private verdict certificate both ways.
+
+For an arbitrary script and a fixed speaker, **every final private
+derivation can go back exactly when the speaker could already derive
+each sign supplied by each permanent move of their own**, immediately
+before making it. [FactPath.Ready](../../agda/Conversation.agda) uses
+[Semantics.Fact](../../agda/KnowledgeOrder.agda) to count a commitment
+as one signed premise and a book as all its mapped clauses, including
+denials. Reports, answers and joint demonstrations add no grants.
+A discharged block exports nothing, so even a genuinely new assumption
+inside it needs no prior proof. When only other speakers adopt books,
+[FactPath.fromPrior](../../agda/Conversation.agda) and
+[FactPath.toPrior](../../agda/Conversation.agda) identify this condition
+with the earlier `PriorPath.Ready`.
+
+For necessity, each new clause has a direct proof just after the move.
+[FactPath.necessary](../../agda/Conversation.agda) carries it through
+the remaining script, back to the beginning by hypothesis and forward
+through the prefix. Conversely, every model of the earlier grants
+already validates the new clauses by their prior derivations. Since
+the rules stay fixed, that same assignment satisfies the extended
+context. Applying this observation to the earlier derivations themselves
+as the least model gives the reverse map for one move.
+[FactPath.back](../../agda/Conversation.agda) composes these maps in
+reverse order. [FactPath.forwardStatus](../../agda/Conversation.agda)
+and [FactPath.backwardStatus](../../agda/Conversation.agda) use both
+directions because excluding a proof requires carrying a proposed
+counterexample the other way.
+
+The second participle makes the limit concrete. If B begins with only
+`B + suffered(word,human)`, adopting `Cyril12` leaves suffering SUPPORTED
+but takes crucifixion from OPEN to SUPPORTED.
+[FactPath.noReturn](../../agda/Conversation.agda) rules out reverse
+transport for that adoption. If *dicitur* merely reports another’s
+words, even Leo’s crucifixion premise disappears and Cyril supplies
+both signs anew. Neither reading supplies a denial of divine suffering.
+The change of citation in the original trial thus depends on what the
+reader accepts from Leo. A citation can also change for the simpler
+reason that another speaker has intervened.
 
 ## Does a new turn number change the proof?
 

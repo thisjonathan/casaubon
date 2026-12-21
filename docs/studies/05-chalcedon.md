@@ -389,8 +389,9 @@ P&C ? suffered(word,divine)  # OPPOSED
 push
 P + suffered(word,divine)    # OPPOSED BOTH
 P ? suffered(word,divine)    # BOTH
-P ? count(natures,two)       # OPEN
+C ? suffered(word,divine)    # OPPOSED
 P&C ? suffered(word,divine)  # BOTH
+P ? count(natures,two)       # OPEN
 pop
 P ? suffered(word,divine)    # OPPOSED
 P&C ? suffered(word,divine)  # OPPOSED
@@ -404,10 +405,24 @@ which the interpreter reports before P asks again. Discharging the
 affirmation leaves P’s denial in place. The count of two natures
 remains `OPEN` for P in this fragment.
 
-Only in the first trial does the conflict require pooling. In that
-trial the readers’ separate conclusions have neither sign of divine
-suffering in common at any of the three stages. In the control they
-share the denial throughout. C never shares P’s temporary affirmation.
+Why, then, does the pooled proof still cite Chalcedon for the denial?
+During the supposition P can point to two personal commitments, one
+on each side of the question. C can point only to the Definition’s
+exclusions. When the readers pool their premises, the
+[interpreter](../../casaubon/dialogue.py#L113-L125) keeps one proof
+per sign and considers documents first. Its citation of `451` tells
+us where it found a denial. Only in the first trial would the clash
+disappear if P had to argue alone.
+
+Even the full set of pooled conclusions is identical across the two
+trials at each stage. Since C already supplies the denial, P’s adoption
+of Mason’s reading adds no new signed premise to the pool. By
+[contextual equivalence](../research/theory.md#the-smallest-report-for-arbitrary-pooling),
+giving both pools the same further premises can never distinguish them
+by their verdicts. Comparing what the readers can establish separately
+recovers the difference. In the first trial they have neither sign of
+divine suffering in common at any stage. In the control they share the
+denial throughout, even while P also affirms what C denies.
 
 The same difficulty arises even when there is no clash. If Chalcedon
 supplies a premise, a pooled answer alone cannot tell us whether

@@ -109,6 +109,37 @@ recover ac = hide proceeds
 jointIsNotUnary : Unary jointPrinciple a c → ⊥
 jointIsNotUnary (hide ())
 
+module ProfileConflict where
+  -- Even one-way inclusion on procession to the Spirit fixes the reading.
+  determines : ∀ {d e} →
+               (∀ {s} → Table d procession s c → Table e procession s c) →
+               d ≡ e
+  determines {sole} {sole} _ = refl
+  determines {jointPrinciple} {jointPrinciple} _ = refl
+  determines {sole} {jointPrinciple} send =
+    ⊥-elim (jointIsNotUnary (hide (send proceeds)))
+  determines {jointPrinciple} {sole} send with send together
+  ... | ()
+
+  different : sole ≢ jointPrinciple
+  different ()
+
+  incompatible : ∀ {T} → Profile sole T → Profile jointPrinciple T → ⊥
+  incompatible p q = different (determines λ {s} row →
+    Profile.only q {procession} {s} {c} (Profile.admits p row))
+
+  -- Retain the standard persons, essence and eternity. Allow a row
+  -- whenever either reading supplies it, without reflecting it into both.
+  data Combined (k : Kind) (s : Source Three) (i : Three) : Set where
+    include : ∀ {d} → Table d k s i → Combined k s i
+
+  unionModel : Tri
+  unionModel = record (standard sole) { Origin = Combined }
+
+  admitsBoth : ∀ {d k s i} → Table d k s i →
+               Origin unionModel k (lift (who unionModel) s) (who unionModel i)
+  admitsBoth {d} row = include (Profile.admits (checked d) row)
+
 -- §6. One subject, with operations and wills indexed by nature.
 record Incarnation (T : Tri) (p : Person T) : Set₁ where
   field

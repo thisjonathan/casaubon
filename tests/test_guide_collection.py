@@ -1,4 +1,4 @@
-"""Follow the collection guide's two readings of οὐκ ἦν."""
+"""Check the collection guide's catalog links and two readings of οὐκ ἦν."""
 import re
 import unittest
 
@@ -7,20 +7,55 @@ from casaubon.registry import ROOT
 
 
 class CollectionGuideTests(unittest.TestCase):
-    def test_quotation_and_condemnation(self):
+    def read_guide(self):
         guide = ROOT / "docs/collection/README.md"
         self.assertTrue(guide.is_file())
-        text = guide.read_text(encoding="utf-8")
+        return guide.read_text(encoding="utf-8")
+
+    def assert_catalog_links(self, text):
+        expected = {
+            "arius-before": "arius-before",
+            "nicaea-before": "nicaea-before",
+            "a Patre et Filio": "quicumque-spirit",
+            "Augustine’s *unum principium*": "augustine-principle",
+            "Greek clause": "nicaea-son",
+            "Latin rendering, nicaea-latin": "nicaea-latin",
+            "Nestorius": "nestorius-passion",
+            "Cyril12": "cyril-cross",
+            "Leo28": "leo-cross",
+            "Vincent14": "vincent-union",
+            "Definition under 451": "chalcedon-natures",
+            "John1526": "john-spirit",
+        }
         lines = (ROOT / "sources/catalog.json").read_text(encoding="utf-8").splitlines()
-        anchors = re.findall(r"\(\.\./\.\./sources/catalog\.json#L(\d+)(?:-L\d+)?\)", text)
-        linked = [lines[int(number) - 1] for number in anchors]
+        links = re.findall(
+            r"\[([^\]]+)\]\(\.\./\.\./sources/catalog\.json#L(\d+)(?:-L\d+)?\)", text
+        )
+        self.assertEqual({label for label, _ in links}, set(expected))
+        for label, number in links:
+            line = int(number)
+            self.assertTrue(1 <= line <= len(lines), f"{label} links outside the catalog")
+            self.assertEqual(lines[line - 1].strip(), f'"id": "{expected[label]}",',
+                             f"{label} points to catalog line {line}")
+
+    def test_exchanged_catalog_destinations(self):
+        text = self.read_guide()
+        self.assert_catalog_links(text)
+        links = dict(re.findall(r"\[(arius-before|nicaea-before)\]\(([^)]+)\)", text))
+        arius, nicaea = links["arius-before"], links["nicaea-before"]
+        swapped = text.replace(f"[arius-before]({arius})", f"[arius-before]({nicaea})")
+        swapped = swapped.replace(f"[nicaea-before]({nicaea})", f"[nicaea-before]({arius})")
+        with self.assertRaisesRegex(AssertionError, "arius-before|nicaea-before"):
+            self.assert_catalog_links(swapped)
+
+    def test_quotation_and_condemnation(self):
+        text = self.read_guide()
+        self.assert_catalog_links(text)
         passages = {p.id: p for p in catalog.load()}
         claim = "priorabsence(word)"
         for key, sign, verdict in (("arius-before", claim, "SUPPORTED"),
                                    ("nicaea-before", dialogue.flip(claim), "OPPOSED")):
             with self.subTest(key=key):
-                self.assertTrue(any(f'"id": "{key}"' in line for line in linked),
-                                f"Missing catalog link for {key}")
                 passage = passages[key]
                 self.assertIn("οὐκ ἦν", passage.excerpt)
                 self.assertIn(sign, passage.grants)

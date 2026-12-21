@@ -8,12 +8,11 @@ also indicates that the editor withheld one premise from the collection.
 Can we tell whether the scholar understood “one” as a claim about fusion
 or as an exact count of natures?
 
-The answer depends on what survives of the editor’s notes. If we know
-which premise was withheld, we can always distinguish those two readings
-from the remaining 21 answers. If the note omits that detail, there is a
-record that fits either reading equally well. The extra information we
-need concerns how the passages were interpreted, even though the loss
-that first drew our attention occurred in copying.
+The answer depends on what survives of the editor’s notes. Without
+further information a record can fit either reading equally well.
+Yet one bit suffices even if any one of the 22 entries could be lost.
+The reader needs to know only whether the editor kept the count of
+two natures in the Exposition of Constantinople III.
 
 This example brings together two questions that recur throughout the
 [research papers](#investigations). What can a reader recover from the
@@ -45,9 +44,10 @@ readings is decidable.
 uncertainty by asking what would count as a rival explanation of the
 same record. Fix a finite selection of documents, a phrase with at
 least two readings and a nonempty finite family of admissible mappings.
-If the editor identifies the mapping, rival readings must be evaluated
-under that same choice. Otherwise each rival may use any one admissible
-mapping for the entire record. Let D be the smallest number of entries
+Each rival uses one admissible mapping for the entire record. The two
+mappings must yield the same reliable editorial label. Naming the
+mapping forces a common choice, while silence allows any two choices.
+Let D be the smallest number of entries
 on which such rivals disagree. The reading can be recovered from every
 copy with at most e marked erasures and t arbitrary substitutions elsewhere
 exactly when **D > e + 2t**.
@@ -106,6 +106,21 @@ other seventeen keys. Once the entry for [Cairo §§4–5](../../sources/07-will
 is lost, the records coincide. Each explanation requires just one
 withdrawal. The ambiguity arises because we no longer know whether
 the editor withheld Vincent’s denial or the council’s count.
+
+Would it suffice to say how the editor read Vincent? If the missing
+entry were Vincent’s, the same difficulty could arise with Cairo’s
+denial in place of his. Both explanations would then retain Vincent’s
+denial. These are the only two conflicts across all three readings,
+including union without fusion or division. Both disappear when the
+editor reports whether `681` lost `count(natures,two)`.
+
+The [proof and fixed selections](minimal-questions.md#how-much-must-the-editor-disclose)
+show why this bit suffices even on a list of four witnesses chosen
+before the note arrives. The only minimum choices are
+`Vincent14`, `681`, `2014` and either `451` or `553`. Full disclosure
+cannot shorten that list. For “one will” it cannot even guarantee
+recovery. If both readings lose `count(naturalwills,two)` at `681`,
+erasing Cairo leaves the same answers under the same editorial choice.
 
 The [withdrawal study](error-correction.md#which-withdrawals-reduce-the-correction-radius)
 finds seven of 114 withdrawals that reduce the number of errors a
@@ -264,8 +279,13 @@ remains with the historian.
 | Question | Finding | Reproduction |
 | --- | --- | --- |
 | [Which witnesses distinguish the readings?](witnesses.md) | Two minimal pairs, but eighteen minimal selections that survive one loss. | [Exhaustive check](../../tests/test_research_witnesses.py) |
+| [Can named endpoints reveal when two paths fall out of step?](synchronous-paths.md) | The six alignments together expose all 12 losses among the fork, chain and inward fork. Two identical two-cycles hide all eight losses even from existential conjunctions. | [Path and alignment test](../../tests/test_inquiry_synchronous_paths.py) |
+| [Can withdrawing a grant change the answer to “one will”?](question-order.md) | Reading and clearing Cairo commute. In 252 pairs two discharges are needed to reveal a difference. | [Order test](../../tests/test_inquiry_question_order.py) |
+| [Do two natural wills imply two operations?](count-bridges.md) | With two slots, a surjection from operations to wills suffices. With three, even surjections both ways can fix the number while leaving three ways to assign the operations. | [Map and omission tests](../../tests/test_inquiry_count_bridges.py) |
 | [Can an adaptive examiner distinguish readings with fewer witnesses?](minimal-questions.md) | One question for a known phrase. For a hidden claim, three adaptive questions or five fixed. | [Exhaustive check](../../tests/test_inquiry_minimal_questions.py) |
+| [Which premise has gone missing from Cyril’s argument?](grant-bundles.md) | With the phrase answers in hand, adaptive questioning takes four more questions if the Marian title is inferred and five if granted directly. | [Omission test](../../tests/test_inquiry_grant_bundles.py) |
 | [How many wrong verdicts can obscure the identity of a reading?](error-correction.md) | Only the two will phrases can be confused by one wrong verdict. All seven survive one known erasure. | [Exhaustive check](../../tests/test_inquiry_error_correction.py) |
+| [Which distinction is easiest to lose?](fragile-readings.md) | With shared evidence, will and fusion versus number each cost three grants. Cairo §8 supplies both will counts, so two passages suffice for will while fusion versus number takes three. Independent accounts still tie at two withdrawals on one side and one on the other. At [Cyril12](fragile-readings.md#two-proofs-in-one-confession) one passage supplies two proofs of the same answer. [Withholding crucifixion alone](fragile-readings.md#when-can-a-withdrawal-expose-a-difference) distinguishes the full reading from one that grants only crucifixion, though no whole passage can. | [Grant and passage costs](../../tests/test_inquiry_fragile_readings.py) |
 | [Does the Latin Nicaea give us a second witness?](edition-independence.md) | Counting the translation separately keeps two more grants visible after one passage loss. Only after two losses does it help distinguish pairs, adding 26. | [Deletion test](../../tests/test_inquiry_edition_independence.py) |
 | [Can one bit preserve a disagreement?](translation-loss.md) | Asking whether exactly one sign follows preserves fixed-question distinctions under a common denial or assertion. [Asserting two personal wills](translation-loss.md#what-changes-when-a-asserts-two-personal-wills) changes two answers. When the target varies, [one objection per document](translation-loss.md#does-one-objection-per-document-suffice) can yield all four verdicts on human suffering. [Withholding Gregory’s event grant](translation-loss.md#does-capacity-alone-give-the-fourth-verdict) leaves three. No bit preserves all differences between readings. | [Exhaustive check](../../tests/test_research_translation_loss.py) |
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
