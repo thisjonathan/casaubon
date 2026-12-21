@@ -6,30 +6,35 @@ What would it take to read “one nature” as union without fusion or
 division? The [mapping of Cyril’s second letter](../../sources/04-ephesus/case.json)
 (`431`, “Cyril II, union and birth”) grants `union`, a premise absent
 from the [Gregory fragment](../../sources/12-gregory/case.json).
-Yet neither fragment establishes the full claim, `united`, and the
-two give the same answers to every registered phrase. No third
-fragment in the collection breaks the tie. The Cairo agreement
-shows why. Its mapped clauses supply the entire argument on either
-side. If we borrow only the denials of fusion and division, the
-argument has a gap that only Cyril can fill.
+Yet neither fragment establishes the full claim, `united`. The two
+give the same answers on every registered reading. No third
+fragment in the collection breaks the tie.
 
-The tie itself depends on how we read Gregory on suffering. For
+The Cairo agreement illustrates the difficulty. Along with the
+two denials Cyril needs, its mapped clauses supply the very premise
+that distinguishes his letter from Gregory’s fragment. With Cairo
+to draw on, either side can make the whole argument. If we borrow
+just the denials of fusion and division, Cyril’s side can still
+make it and Gregory’s cannot.
+
+The tie itself turns on the force of an adjective. For
 `Gregory101`, Letter 101, “Contrast of flesh and divinity”, the
 [catalog](../../sources/catalog.json#L175-L190) transcribes
 *παθητὸν σαρκί, ἀπαθῆ θεότητι*. Its gloss reads “Capable
-of suffering in flesh, impassible in divinity.” The step from capacity
-to event belongs to the editorial reading of the letter. Alongside
-the denial `!suffered(word,divine)`, the case grants that the Word
-suffered in the flesh, `suffered(word,human)`.
+of suffering in flesh, impassible in divinity.” To say that the Word
+could suffer in the flesh leaves open whether he did. Alongside
+the denial `!suffered(word,divine)`, the editorial reading of the
+letter grants the event itself, `suffered(word,human)`.
 
 Cyril reaches the same affirmation by another route. In
 [Cyril II, suffering](../../sources/04-ephesus/README.md), it is the
 child who suffers in the flesh. Since Cyril identifies the child with
 the Word, the rule `passion` attributes that suffering to the Word.
-The divine denial is direct. If we took Gregory’s first adjective
-to express capacity alone and withheld the event, human suffering
-would remain OPEN for Gregory. Cyril and Gregory would then differ
-before we brought in a third witness.
+The mapping denies divine suffering directly. If we took Gregory’s
+first adjective to express capacity alone and withheld the event,
+suffering in the flesh would remain OPEN for Gregory. The two
+fragments would then differ before a third witness entered the
+discussion.
 
 We consulted only the local records. The linked editions of
 [Gregory](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
@@ -42,21 +47,24 @@ remain unconsulted.
 document fixed and varies the reading. Here we hold **all** readings
 fixed and substitute one document for another. Each key represents
 a fragment with all its mapped grants and no local commitments.
-Two keys tie if, after applying the [ground rules](../../casaubon/corpus.py),
-they support exactly the same affirmations and exactly the same
-denials on the questions below, however they reach those answers.
+After applying the [ground rules](../../casaubon/corpus.py), we compare
+the affirmations and denials that follow on the questions below.
+Two keys tie when they agree on both sets of signs, however
+different their proofs.
 
-The table gives each reading a position. In
-[registry order](../../casaubon/dialogue.py#L33-L59) the 16 positions are
+Each position records the answer to one reading. Following
+[registry order](../../casaubon/dialogue.py#L33-L59), the table
+assigns its 16 positions as follows.
 
 * one hypostasis, three hypostases (essence then person each time)
 * one will, two wills (natural then personal)
 * one nature, one incarnate nature (union, fusion, number)
 * God suffered (flesh then divinity).
 
-The two nature phrases repeat three formulas, giving 13 distinct
-questions. A `+` means SUPPORTED, a `-` OPPOSED and a `B` BOTH.
-A dot (`.`) means OPEN. Neither sign follows in this fragment.
+Because the two nature phrases repeat the same three formulas,
+the table covers 13 distinct questions. A `+` means SUPPORTED,
+a `-` OPPOSED and a `B` BOTH. A dot (`.`) means OPEN, so neither
+sign follows from the fragment under these rules.
 
 | Verdicts | Document keys |
 | --- | --- |
@@ -72,65 +80,67 @@ A dot (`.`) means OPEN. Neither sign follows in this fragment.
 | `....-.+...-..-..` | 681 |
 | `....-++-+-.+-...` | 2014 |
 
-The last two positions show why Cyril’s second letter and Gregory’s
-fragment occupy a different row from `Cyril12` and `Leo28`. Both pairs
-affirm suffering in the flesh, but where the first pair denies
-suffering in divinity, the second leaves the question open. On the
-question of union without fusion or division, all four are silent.
+The plus sign in the penultimate position records an agreement
+that crosses two rows. Cyril’s second letter and Gregory’s fragment
+affirm suffering in the flesh, as do `Cyril12` and `Leo28`. The
+last position separates the pairs. Where the first pair denies
+suffering in divinity, the second leaves it open. On union without
+fusion or division, all four are silent.
 
-A third witness might supply what one member of a pair needs to
-complete an argument. To see whether it does, we pool its grants
-with each member’s separately and compare the two sets of answers.
-Intersecting conclusions would discard anything only one witness
-could establish and miss what it contributes to the pool.
+Such silence might conceal the beginnings of an argument that a
+third witness could complete for one member of a pair alone. An
+intersection of conclusions would discard any premise that only
+one witness could establish. We therefore add the third witness’s
+grants to each fragment separately and compare what follows in
+the two pools.
 
 The first row accounts for 36 unordered pairs and the other rows
 for three more. With each of the other 20 keys in turn as the third
 witness, **0 of 39 ties broke in 780 comparisons**. Across all 231
 two-key pools, every observed sign already followed from at least
-one member alone. Why did none of these signs require evidence
-from both fragments?
+one member alone.
 
 ## Why the ties survive
 
-A direct grant already has a source, and a single-premise rule such
-as `cross` or exact-count exclusion can be applied wherever its
-premise holds. Only two rules with multiple premises can reach the
-signs observed here. None of their inputs is a rule conclusion, so
-we can see from the grants themselves whether the premises ever
-need to come from different documents.
+Where could an argument have required both fragments? A direct
+grant always belongs to one of them. If a rule such as `cross` or
+exact-count exclusion needs only one premise, the fragment that
+establishes the premise can carry the argument a step further.
+Only two rules leading to the signs we observe require several
+premises. Since no rule concludes any of those premises, we can
+trace each one straight to the documents that grant it.
 
-For `passion`, the decisive fact is who grants the child’s suffering.
-Only `431` grants `suffered(child,human)`, and it also supplies the
-identity `sameperson(child,word)`. For `united`, the corresponding
-premise is the denial of division. Only `451`, `553` and `2014` grant
-`!divided`. Each also grants `union` and `!fusion`. Any whole fragment
-that could supply Cyril with the missing denial of division can
-therefore make the entire argument for Gregory as well.
+For `passion`, only `431` grants the child’s suffering in the flesh,
+`suffered(child,human)`. The same letter supplies the identity
+`sameperson(child,word)` that allows us to attribute the suffering
+to the Word. For `united`, the telling premise is the denial of
+division. Only `451`, `553` and `2014` grant `!divided`, and each
+also grants `union` and `!fusion`. Any whole fragment that supplies
+Cyril with the missing denial of division thus brings Gregory
+everything he needs as well.
 
-The general theorem on pooling whole documents applies here because
-each of these rules has a premise whose every supplier can already
-establish the conclusion. However large the pool, each observed
-sign therefore has a witness in one member. Since every member’s
-signs also persist in the pool, the pool gives us exactly the union
-of their observed signs. Two equal sets of signs remain equal when
-we add the same witness to each.
+The general theorem on pooling whole documents explains why the
+same result holds however many fragments we pool. Each rule at
+issue has a premise such that every document supplying it can
+already establish the conclusion. Hence every observed sign in
+the pool follows from some member alone. Since each member’s
+signs also persist in the pool, we obtain exactly the union of
+their observed signs. Adding the same witness to two tied fragments
+enlarges both sets by the same signs, if at all.
 
-The restriction to the selected questions matters. Asking about
-`union` itself would already separate Cyril and Gregory. To see the
-difference while still asking about `united`, we need a witness who
-can deny division without also supplying `union`.
+We could distinguish Cyril from Gregory at once by asking about
+`union` itself. To keep the question fixed at `united` and let
+Cyril’s affirmation make a difference, we need the denial of
+division to come without the premise `union`.
 
 ## A smaller intervention that does split the pair
 
-The [Cairo](../../sources/07-wills/case.json) agreement
-(`2014`, §§4–5, union and distinction) shows why a whole witness
-gives us too much. A and B bring Cyril and Gregory respectively
-to the exchange. We ask whether C, with Cairo alone, can establish
-`united`, the union reading of “one nature”, and then ask the same
-question of each pool. All three answers are SUPPORTED. The first
-explains the other two, since C already has all three premises of
-the rule.
+In the [Cairo](../../sources/07-wills/case.json) agreement
+(`2014`, §§4–5, union and distinction), the affirmation and the
+denial occur together. A brings Cyril’s second letter to the
+exchange and B brings Gregory’s fragment. Before pooling Cairo
+with either, we ask whether C can establish `united`, the union
+reading of “one nature”, from Cairo alone.
 
 ```text
 use none
@@ -142,10 +152,12 @@ A&C ? united
 B&C ? united
 ```
 
-What if C contributed only the denials of fusion and division?
-These two hypothetical commitments come from the same clauses.
-We change what C contributes to the argument without attributing
-a selective reading to the signatories.
+All three answers are SUPPORTED. The first explains the other two,
+since C has all three premises without help from either letter.
+
+Suppose now that C borrows only the denials of fusion and division
+from the same clauses. We vary C’s hypothetical commitments without
+attributing that selection to the signatories.
 
 ```text
 use none
@@ -158,50 +170,55 @@ A&C ? united
 B&C ? united
 ```
 
-The answers are OPEN, SUPPORTED, OPEN. Neither A nor C alone can
-establish `united`, but A supplies the `union` that C now lacks.
-B cannot do so. The denial of `fusion`, by contrast, comes directly
-from C on both sides. Deleting either denial leaves all three answers
-to `united` OPEN.
+This time the answers are OPEN, SUPPORTED, OPEN. Although neither
+A nor C alone can establish `united`, A supplies the `union` that
+C lacks. B cannot. The denial of `fusion` comes directly from C
+in both pools. With either denial removed, all three answers to
+`united` are OPEN.
 
-The same dependence on `union` explains a difference hidden in the
-first row of the table. Although every answer there is OPEN,
+The same dependence on `union` brings out a difference hidden in
+the first row of the table. Although every answer there is OPEN,
 [`1994`](../../sources/04-ephesus/case.json#L37-L50) alone among
 those keys grants `union` in its “Union and Marian titles” mapping.
 The two denials therefore distinguish it from each of its eight
 partners just as they distinguish `431` from `Gregory101`.
 
 Across all selections from the five inputs to `passion` and `united`,
-**4 of 32 subsets broke the same 9 ties**. Exactly those
-four contain both denials and omit `union`. Either input to `passion`
-can be present or absent without affecting the result. Two added
-grants are thus sufficient and minimal in this trial.
+**4 of 32 subsets broke the same 9 ties**. Those four are precisely
+the selections that contain both denials and omit `union`. Either
+input to `passion` may be present or absent without affecting the
+result, so two added grants are sufficient and minimal in this trial.
 
-Cairo’s denials let us see what Cyril contributes precisely because
-we have withheld Cairo’s own affirmation of union. Restoring that
-premise preserves the proof on Cyril’s side and gives Gregory’s
-side the same conclusion. The tie survives because of the way the
-premises travel together in these fragments. It tells us how far
-the answers agree while leaving their grounds out of view.
+Why does less of Cairo tell us more about Cyril? With just the
+denials, the argument for union without fusion or division depends
+on Cyril’s own affirmation of union. Restoring Cairo’s affirmation
+leaves that proof intact but gives Gregory’s side a proof as well.
+The tie tells us how far the fragments agree in their answers
+while leaving the grounds of that agreement out of view.
 
 ## Reproduce offline
 
-From the repository root run
+Run the focused test from the repository root.
 
 ```sh
 python3.12 -B -m unittest tests.test_research_silent_pairs
 ```
 
 The [test](../../tests/test_research_silent_pairs.py) checks the table
-and closes each union of grants afresh. It searches backwards from
-each sign with the same grants and rules as a control on forward
-pooling. Any unequal position counts as a split. The search covers
-every third key for each tied pair and, in a separate trial, every
-subset of the five inputs, including the empty set, as shared local
-grants on all 39 ties. Neither search stops at the first split.
+and computes the consequences of each two-document pool afresh.
+For individual documents and whole-document pools it also searches
+backwards from each sign, using the same grants and rules as in
+the forward calculation. It compares the two pools for every
+third key available to each tied pair.
+
+The hypothetical trial uses forward closure alone. For each of
+the 39 ties it adds the same local grants to both sides, trying
+every subset of the five inputs, including the empty set. In both
+trials a difference at any position counts as a split, and the
+search continues after a split.
 
 Both transcripts start in fresh sessions with no prior grants or
-readings. The test replays them and checks each single deletion of
-a denial in the second exchange. A signed denial is distinct from
+readings. The test replays both exchanges and repeats the second
+with each denial omitted in turn. A signed denial is distinct from
 a proof of non-derivability. These Python trials add no
 [Agda certificates](../../agda/README.md).
