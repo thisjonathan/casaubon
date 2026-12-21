@@ -94,6 +94,54 @@ until discharge. Neither that denial nor the closed `sole` table follows
 from the missing clause. The Agda obstruction concerns the chosen tables
 and constructor graphs, independently of these dialogue judgments.
 
+## What if each projection forgets the order?
+
+Florence’s *ex utroque* raises a question about comparison. If two readers
+each report both participants, what tells us whom to pair across reports?
+The [catalog note for 1439](../../sources/catalog.json#L255) identifies
+Father and Son from the preceding clause. Matching by name fixes the
+correspondence. Suppose instead that each report gives two participants,
+retaining repetitions, with no rule for matching names across reports.
+
+In [`UnorderedJoints`](../../agda/Origins.agda), `Fits` allows each
+projection to exchange its slots independently. On a reconstructed term,
+`Matches` allows a swap of the two **whole pairs**. Both rows below give
+the same unordered reports.
+
+| Reconstruction | First projection | Second projection |
+| --- | --- | --- |
+| `joint (a , a) (b , b)` | `joint a b` | `joint a b` |
+| `joint (a , b) (b , a)` | `joint a b` | `joint b a` |
+
+Swapping whole pairs in the first row still pairs a with a. The second
+row pairs a with b. This is the witness `obstruction` in `Minimal`,
+where the two labels stand for `left` and `right`.
+
+For any P and Q in `Set`, `Fibre x u y v` fixes reports `joint x u` and
+`joint y v`. The aligned term always fits. **Every fitting term matches
+it exactly when x = u or y = v.** For necessity (`necessary`), the crossed
+term also fits. Equality with the aligned term forces y = v, and equality
+with its reversal forces x = u. For sufficiency (`sufficient`), a repeated
+coordinate can follow either order of the other coordinate. The projections
+then agree in order with the aligned term or its reversal, so
+`splitInjective` applies. This also explains why a counterexample needs
+two distinct participants on each side. No decision procedure for equality
+is required.
+
+The crossed row would be inadmissible if both readers had to preserve
+the same names. It adds no procession fact to the grants of `1439`.
+The ordered constructor graph and the product law for maps stay fixed.
+Even independent swaps preserve shape, so the mixed case above persists.
+
+The [finite check](../../tests/test_theorem_symmetry.py) groups all 16
+ordered joints over two people per side. Eight of the nine report pairs
+have one reconstruction up to a whole swap. The table shows the sole
+exception.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_symmetry
+```
+
 ## Can the first pair settle a comparison of three readings?
 
 What does Florence count in *ex utroque ... ab uno principio*? The

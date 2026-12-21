@@ -204,3 +204,60 @@ module ThreeViews where
       forced : (t : D comparison principle) → ToSpirit comparison t →
                t ≡ (single a , single a , joint a b)
       forced _ (proceeds , proceeds , together) = refl
+
+-- Only the comparison forgets order. Source and the tables stay ordered.
+module UnorderedJoints where
+  import Comparisons
+  open Comparisons.Disjunction using (Either; inL; inR)
+
+  reverse : {P : Set} → Source P → Source P
+  reverse (single x) = single x
+  reverse (joint x u) = joint u x
+
+  Matches : {P : Set} → Source P → Source P → Set
+  Matches s t = Either (s ≡ t) (reverse s ≡ t)
+
+  module Fibre {P Q : Set} (x u : P) (y v : Q) where
+    aligned crossed : Source (P × Q)
+    aligned = joint (x , y) (u , v)
+    crossed = joint (x , v) (u , y)
+
+    Fits : Source (P × Q) → Set
+    Fits t = Matches (joint x u) (fst (split t)) × Matches (joint y v) (snd (split t))
+
+    alignedFits : Fits aligned
+    alignedFits = inL refl , inL refl
+
+    crossedFits : Fits crossed
+    crossedFits = inL refl , inR refl
+
+    Unique : Set
+    Unique = (t : Source (P × Q)) → Fits t → Matches aligned t
+
+    Repetition : Set
+    Repetition = Either (x ≡ u) (y ≡ v)
+
+    private
+      first : {A : Set} → Source A → A
+      first (single p) = p
+      first (joint p _) = p
+
+    necessary : Unique → Repetition
+    necessary uniqueFit with uniqueFit crossed crossedFits
+    ... | inL eq = inR (cong (λ s → snd (first s)) eq)
+    ... | inR eq = inL (sym (cong (λ s → fst (first s)) eq))
+
+    -- A repeated coordinate can take the orientation of the other one.
+    sufficient : Repetition → Unique
+    sufficient _ t (inL p , inL q) = inL (splitInjective aligned t (pair≡ p q))
+    sufficient _ t (inR p , inR q) = inR (splitInjective (reverse aligned) t (pair≡ p q))
+    sufficient (inL e) t (inR p , inL q) rewrite e = inL (splitInjective _ t (pair≡ p q))
+    sufficient (inR e) t (inR p , inL q) rewrite e = inR (splitInjective _ t (pair≡ p q))
+    sufficient (inL e) t (inL p , inR q) rewrite e = inR (splitInjective _ t (pair≡ p q))
+    sufficient (inR e) t (inL p , inR q) rewrite e = inL (splitInjective _ t (pair≡ p q))
+
+  module Minimal where
+    open Fibre left right left right
+
+    obstruction : Fits aligned × Fits crossed × (Matches aligned crossed → ⊥)
+    obstruction = alignedFits , crossedFits , λ { (inL ()) ; (inR ()) }
