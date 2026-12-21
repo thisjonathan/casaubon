@@ -1,15 +1,66 @@
-# Audit transcription coverage
+<a id="audit-transcription-coverage"></a>
 
-What does an empty coverage cell tell us about a council’s teaching?
-In [case 07](../studies/07-wills.md), Constantinople III (`681`) scores
-**0/10** and Cairo (`2014`) **0/8**. Both mappings grant two natural
-wills. The zero means that no catalog excerpt links to that signed grant
-in that document. Only Cairo also grants one personal will.
+# How much evidence is there for an editorial mapping?
+
+In the [local account of the *Exposition of faith*](../../sources/07-wills/README.md#L5-L14)
+of Constantinople III, the human will follows the divine. The wills
+remain distinct even as they agree. How much of that
+reading can we check when the catalog quotes none of the council’s words?
+
+The [mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
+makes two choices that a reader might want to examine separately.
+The editor records the absence of opposition and counts exactly
+two **natural** wills. Each choice supplies a premise, called a *grant*.
+In the [dialogue](../../sources/07-wills/dialogue.txt#L2-L14) both lead
+to the same verdict, **OPPOSED**, by different arguments.
+
+| A’s question about Constantinople III (`681`) | Direct grant | How the certificate answers |
+| --- | --- | --- |
+| Do the wills oppose each other? | `!opposition` | [Answer 64](../../agda/Sessions.agda#L848-L856) takes the denial directly from the document. |
+| Is there one natural will? | `count(naturalwills,two)` | [Answer 61](../../agda/Sessions.agda#L806-L821) derives the denial by excluding a rival exact count. |
+
+The catalog has **zero excerpt links** for each premise. Only the first
+premise is itself a denial. In the second argument the denial
+`!count(naturalwills,one)` has no inventory row at all, because it comes
+from the [counting rule](../../casaubon/corpus.py#L94-L101). A reader who
+accepts the count but doubts that following excludes opposition could
+therefore retain the second argument while disputing the first.
+
+The exclamation mark records a signed denial. Since this calculus permits
+conflicting evidence, each certificate must also show that a derivation
+of the affirmation from these grants would yield a contradiction.
+That second step is constructive negation of derivability.
+
+## What the blank leaves undecided
+
+In [case 07](../studies/07-wills.md), “one will” belongs to the trial
+readers’ English vocabulary. A and B deliberately share `681` to hold
+the evidence fixed. Their question begins **AMBIGUOUS**. A counts natural
+faculties and gets the second answer above. B counts the will of the
+acting subject. For that question [answer 66](../../agda/Sessions.agda#L868-L885)
+excludes derivations of **both** signs of `count(personalwills,one)`.
+The result is **OPEN** within this fragment.
+
+One might infer one personal will from the [one subject](../../sources/07-wills/case.json#L8-L15)
+of the *Exposition*. That hypothetical rule would settle B’s question
+already. The registered rule compares numbers only within a single
+category. B keeps the personal reading and adds the Anglican–Oriental
+Orthodox agreement of Cairo (`2014`). The [mapping of §8, p. 5](../../sources/07-wills/case.json#L34-L39)
+supplies the personal count directly, so [answer 67](../../agda/Sessions.agda#L887-L908)
+is **SUPPORTED**.
+
+Although the answer changes, excerpt coverage remains **0/10** for
+Constantinople III and **0/8** for Cairo. Neither has a catalog
+transcription or gloss. Python’s forward search and the backward
+certificate search share the same premises and rules. [Agda checks](../../agda/README.md#what-the-check-establishes)
+the judgments in the emitted contexts. The question of wording
+becomes especially acute when two councils share a premise and we
+have a Greek excerpt for only one of them.
 
 ## The same count in two documents
 
-The [Chalcedon record](../../sources/05-chalcedon/case.json) gives us
-a point of comparison. In the Definition, “Final confession, four adverbs”,
+In the [Definition of Chalcedon](../../sources/05-chalcedon/case.json),
+“Final confession, four adverbs”, the catalog entry
 [chalcedon-natures](../../sources/catalog.json#L156-L174) transcribes
 *ἐν δύο φύσεσιν*. The local gloss begins “Recognized in two natures”.
 The editor maps the numeral to `count(natures,two)` and the four adverbs
@@ -30,47 +81,62 @@ signed grant in its `case.json`. Across the [registry](../../casaubon/registry.p
 [validated catalog](../../sources/catalog.json). A second excerpt for the
 same pair adds nothing to the numerator. Deductions never enter the denominator.
 
-## What the blank leaves undecided
-
-Neither case 07 document has a transcription or gloss in the catalog.
-The [local summaries](../../sources/07-wills/README.md#L5-L14) describe
-the human will following the divine in the *Exposition* and attribute
-one personal will to the acting subject in Cairo §8, p. 5.
-“One will” is the trial readers’ English question.
-
-In the [dialogue](../../sources/07-wills/dialogue.txt#L2-L14), A and B
-share `681` so that the evidence stays fixed while the reading changes.
-At first the question is **AMBIGUOUS**. A chooses the natural sense.
-The [grant of two natural wills](../../sources/07-wills/case.json#L16-L21)
-yields a denial of `count(naturalwills,one)` by the
-[exact count rule](../../casaubon/corpus.py#L94-L101). A gets **OPPOSED**.
-
-B chooses the personal sense. Neither sign of `count(personalwills,one)`
-follows in this fragment, so B gets **OPEN**. There is no row for that
-claim in the `681` inventory. B keeps the reading and adds `2014`.
-The answer becomes **SUPPORTED**. The [direct grant in §8](../../sources/07-wills/case.json#L34-L39)
-has a row, and its link count is zero.
-
-One might take the unity of the acting subject to imply one personal
-will. Under that hypothetical rule, the single subject in `681` would
-already give B support. Both coverage fractions would stay the same.
-The current rule excludes rival numbers only for the same thing counted.
-
 An excerpt can also lack a model. At [john-word-grc](../../sources/catalog.json#L302-L314)
 the catalog transcribes the final clause of John 1:1, *καὶ θεὸς ἦν ὁ λόγος*,
 and glosses it as “and the Word was God”. The editor reserves the identification
 of ὁ λόγος with the formal term `word` for a separate reading. With
 `document: null` and no grants, this excerpt lies outside the denominator.
 
-Coverage cannot establish how much of an ancient work survives, verify a
-translation or settle a disputed reading. Only local records were consulted.
-The [Agda checks](../../agda/README.md) concern judgments in emitted contexts.
+## How much does a second language add?
+
+In [325, Profession §1](../../sources/01-nicaea/case.json),
+`!created(word)` has both `nicaea-son` (Greek, `grc`) and `nicaea-latin`
+(Latin, `la`). The Latin rendering shares the Greek clause's formal mapping.
+These two links cover one denial. Both also link to `sameessence(word,father)`,
+which counts separately.
+
+Greek covers 19 and Latin 15 of the 114 direct grants. The two languages
+share `[325] !created(word)` and `[325] sameessence(word,father)`, so
+their union covers 32. The same two grants connect the Greek and Latin
+Nicaea citations, the only overlapping pair among 19 edition citations.
+The Greek citation also covers `!priorabsence(word)` at Closing anathemas §2.
+
+The [two catalog records](../../sources/catalog.json#L32-L63) pair
+[οὐ ποιηθέντα](https://www.fourthcentury.com/urkunde-24/) with
+[non factum](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
+The glosses say “not made”. Equating making with creation is an editorial
+choice. A reader who distinguishes them might dispute the link.
+
+If the editor removed only the Greek link to the
+denial, the Latin would still cover it. Removing both links to the denial
+would lower coverage to 31/114. The unchanged
+[Profession §1 mapping](../../sources/01-nicaea/case.json) would still
+give OPPOSED for `created(word)`. The signed denial is a direct
+grant. The audit makes no constructive impossibility claim. Edition URLs
+are catalog references and are never fetched.
+
+## Which missing excerpt would help explain the most judgments?
+
+The worklist ranks unquoted premises by their use in the dialogues.
+The natural count that settled A’s question comes first. Six judgments
+use [the council’s grant](../../sources/07-wills/case.json#L16-L21) of
+`count(naturalwills,two)` along two proof routes. At [line 5](../../sources/07-wills/dialogue.txt#L5),
+`naturalwillsTwoExcludesOne` derives the opposite of A's question.
+Lines 6, 15 and 17 and [case 11 lines 40 and 42](../../sources/11-counterpositions/dialogue.txt#L40)
+use the grant directly. The objections in case 11 are hypothetical.
+
+The ranking depends on which questions the speakers ask and which
+proof the interpreter keeps. The [alternative witnesses](#check-for-alternative-direct-witnesses)
+explain why Cairo can supply the very same count and receive no credit
+for it. Neither frequency nor the presence of a quotation establishes
+historical importance or verifies a translation. Only the local records
+were consulted.
 
 ## Reproduction and inventory reference
 
 The commands run offline from the repository root. The case search returns
 no excerpts. The two source queries recover the same count from different
-locators. The [shorter replay](../studies/07-wills.md#reproduction) isolates
+locators. The [replay with additional trials](../studies/07-wills.md#reproduction) isolates
 what changes when B adds Cairo.
 
 ```sh
@@ -80,19 +146,13 @@ python3.12 -B -m casaubon catalog --case 07
 python3.12 -B -m casaubon source 451 'count(natures,two)'
 python3.12 -B -m casaubon source 681 'count(natures,two)'
 python3.12 -B -m casaubon run 07
+python3.12 -B -m casaubon.coverage --empty-grants --json
 ```
 
 Rows follow registry order. Each gives the formal passage locator,
 signed grant, number of links and matching IDs with languages in catalog order.
 
-For example, in [325, Profession §1](../../sources/01-nicaea/case.json),
-`!created(word)` has both `nicaea-son` (Greek, `grc`) and `nicaea-latin`
-(Latin, `la`). The Latin rendering shares the Greek clause's formal mapping.
-These two links cover one denial. Both also link to `sameessence(word,father)`,
-which counts separately. The records appear under
-`python3 -m casaubon catalog --document 325 --grant '!created(word)'`.
-
-The UTF-8 JSON report has three fields.
+The default UTF-8 JSON report has three fields.
 
 * `documents` lists each key, title, case folder, totals and ordered `grants`.
   Each grant has a registry `locator`, signed `grant`, `count` and `excerpts`.
@@ -102,9 +162,11 @@ The UTF-8 JSON report has three fields.
   totals also count documents, catalog excerpts and catalog-only excerpts.
 * `catalog_only` lists excerpts whose document is null. Their denominator in
   the text report is all catalog excerpts. An entry with a document but no
-  grants contributes only to the excerpt total.
+  grants contributes only to the excerpt total. The optional
+  `--empty-grants` lists these document-linked entries in catalog order
+  under `empty_grants`. The current list is empty.
 
-## Compare languages and editions
+### Compare languages and editions
 
 `--intersections` extends the inventory or worklist. The ordinary inventory
 still gives the registry locator and excerpt IDs for each shared grant.
@@ -115,26 +177,6 @@ python3.12 -B -m casaubon.coverage --intersections --json
 python3.12 -B -m casaubon catalog --document 325 --grant '!created(word)'
 python3.12 -B -m casaubon source 325 'created(word)'
 ```
-
-Greek covers 19 and Latin 15 of the 114 direct grants. The two languages
-share `[325] !created(word)` and `[325] sameessence(word,father)`, so
-their union covers 32. The same two grants connect the Greek and Latin
-Nicaea citations, the only overlapping pair among 19 edition citations.
-The Greek citation also covers `!priorabsence(word)` at Closing anathemas §2.
-
-[The two catalog records](../../sources/catalog.json) pair
-[οὐ ποιηθέντα](https://www.fourthcentury.com/urkunde-24/) with
-[non factum](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
-The glosses say “not made”. Equating making with creation is an editorial
-choice. A reader who distinguishes them might dispute the link.
-
-**Counterfactual.** If the editor removed only the Greek link to the
-denial, the Latin would still cover it. Removing both links to the denial
-would lower coverage to 31/114. The unchanged
-[Profession §1 mapping](../../sources/01-nicaea/case.json) would still
-give OPPOSED for `created(word)`. The signed denial is a direct
-grant. The audit makes no constructive impossibility claim. Edition URLs
-are catalog references and are never fetched.
 
 ```python
 from casaubon import catalog, coverage, registry
@@ -164,40 +206,28 @@ Output can grow quadratically in the number of citations sharing one
 grant. These overlaps compare editorial links only, without pooling
 premises or computing consequences.
 
-## Prioritize transcription gaps
+### Prioritize transcription gaps
 
 `--worklist` replays the checked-in dialogues and ranks every
 document–grant pair with zero links. The text appends the full inventory.
 JSON keeps the three inventory fields above and adds `policy` and an ordered
-`worklist`. Without `--worklist` neither command runs the dialogues.
+`worklist`. Only the worklist requires dialogue replay.
 
 ```sh
 python3.12 -B -m casaubon.coverage --worklist
 python3.12 -B -m casaubon.coverage --worklist --json
-python3.12 -B -m casaubon run 07
+python3.12 -B -m casaubon source 681 opposition
 python3.12 -B -m casaubon source 681 'count(naturalwills,one)'
 ```
 
-The first entry comes from the
-[`681` mapping](../../sources/07-wills/case.json), “Exposition, natural
-volitions and action”. Its `count(naturalwills,two)` has six judgments
-and two routes. At [line 5](../../sources/07-wills/dialogue.txt#L5),
-`naturalwillsTwoExcludesOne` derives the opposite of A's question.
-Lines 6, 15 and 17 and [case 11 lines 40 and 42](../../sources/11-counterpositions/dialogue.txt#L40)
-use the grant directly. The objections in case 11 are hypothetical.
-The denial concerns natural wills alone. [Cairo §8](../../sources/07-wills/README.md)
-supplies the personal count at line 14. Importing that reading into
-`681` would obscure the change of source.
+#### Reproduction after an edit
 
-### Reproduction after an edit
-
-Check the local reading and any existing excerpt before proposing a
-[catalog link](../../sources/README.md#historical-catalog). A gap means
-no explicit link for this signed grant. Greek and Latin links to the
-same grant, as with `325` above, keep it out of the queue together.
+A proposed [catalog link](../../sources/README.md#historical-catalog) needs
+support from the local reading and excerpt. A single link in either
+language suffices to keep a grant out of the queue.
 After a catalog edit, run `python3.12 -B -m casaubon check` and repeat the audit.
 
-### Check a score
+#### Check a score
 
 ```python
 from casaubon import catalog, coverage, dialogue
@@ -229,7 +259,7 @@ There is no cutoff. The score compares two counts in order, highest first.
 Ties retain registry order. Gaps with no selected uses have two zeros and an
 empty route list.
 
-### Check for alternative direct witnesses
+#### Check for alternative direct witnesses
 
 Each worklist row also lists `alternative_witnesses` in sample order. Each
 reference has the same fields as a selected use plus `selected_document`,
