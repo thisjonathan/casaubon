@@ -168,3 +168,46 @@ module StableAssumption where
   noSignedRecovery : SignedRecovery → ⊥
   noSignedRecovery recover =
     noAffirmation (recover Reader readerStable (given premise) (given hope))
+
+module JointClash where
+  open Reports
+  open import Base using (_≢_; refl; ⊥-elim)
+  open import Conversation using (World; Voice; A; B; Pool; via)
+  open import KnowledgeOrder using (transport)
+
+  Separate : World → Set
+  Separate Γ = (s : Voice) → Derive (Γ s) (opposite healing) → ⊥
+
+  data Split (Γ : World) : Set where
+    across : (s t : Voice) → s ≢ t → Derive (Γ s) maxim →
+             Γ t (local (opposite mind)) → Split Γ
+
+  combine : ∀ {Γ} → Split Γ → Derive (Pool Γ) (opposite healing)
+  combine (across s t _ m g) = rule-healing (transport (via s) m) (given (via t g))
+
+  -- A direct denial would already belong to its supplier. The maxim
+  -- can come from a book, but the objection has only a local constructor.
+  recover : ∀ {Γ} → Separate Γ → Derive (Pool Γ) (opposite healing) → Split Γ
+  recover alone (given (via s g)) = ⊥-elim (alone s (given g))
+  recover {Γ} alone (rule-healing m (given (via t g))) = locate m
+    where
+    supply : (s : Voice) → Derive (Γ s) maxim → Split Γ
+    supply s p = across s t (λ { refl → alone s (rule-healing p (given g)) }) p g
+
+    locate : Derive (Pool Γ) maxim → Split Γ
+    locate (given (via s h)) = supply s (given h)
+    locate (from-Gregory101-2 (via s h)) = supply s (from-Gregory101-2 h)
+
+  -- Keep the reader intact and move the trial objection to B.
+  data TrialWorld : World where
+    reader : ∀ {g} → Reader g → TrialWorld A g
+    objection : TrialWorld B (local (opposite mind))
+
+  separate : Separate TrialWorld
+  separate A h with Inversion.invert (λ { (reader ()) }) h
+  ... | given (reader ())
+  separate B (rule-healing (given ()) _)
+
+  joint : Status (Pool TrialWorld) healing both
+  joint = given (via A (reader hope)) ,
+          combine (across A B (λ ()) (given (reader premise)) objection)
