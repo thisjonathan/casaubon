@@ -175,6 +175,157 @@ distinguish the pair if a single convention must govern both. The
 silently allowed different conventions at the two passages would lose
 a guaranteed distinction.
 
+## Which local choices extend?
+
+[`Independent.combine`](../../agda/Observations.agda) lets an editor
+choose a witness to each tie independently. What if the same decision
+occurs in several places? In the [procession example](theory.md#an-obstruction-that-every-pair-misses)
+the creed fixes the number of contributors, Augustine the number of
+principles. A hypothetical equation between the counts meets each
+passage on a different variable. Each pair admits a match, yet the
+equation needs a different row at each end. The three constraints
+already form a path. Independence cannot settle this case.
+
+### A criterion for every row
+
+Each vertex $i$ of a finite nonempty tree carries a finite table $R_i$.
+Every row assigns values to exactly the variables in a local set $X_i$.
+A variable keeps its meaning and domain wherever it occurs. The natural
+join $J$ consists of assignments on the union of the scopes whose
+restrictions belong to all the respective tables.
+
+In the application, closure computes the signs for each mapping
+separately. An observation such as equality of two verdicts filters
+the mappings. A further table can then specify which combinations of
+the surviving editorial choices are admissible. No grants are pooled.
+
+On each edge a row needs a neighbour agreeing on **all** shared
+variables at once. In each round both ends discard every row lacking
+such support in the previous round on any incident edge. Even an
+empty overlap requires a row at the other end. At most $\sum_i |R_i|$
+rounds can delete rows. Write $S_i$ for the tables at stability.
+
+**Projection theorem.** Suppose the vertices containing each variable
+form a connected subtree (running intersection). Then at every vertex
+
+$$
+S_i = \pi_{X_i}(J).
+$$
+
+More generally, any agreeing choice of surviving rows on a nonempty
+connected subtree extends to the whole tree.
+
+**Proof.** Each global assignment protects all its restrictions in
+every round, since they support one another. Conversely, a neighbouring
+vertex has a unique edge into the chosen subtree. At stability the
+old endpoint has a supporting row across that edge. Every variable
+the new vertex shares with any earlier vertex occurs at the old
+endpoint by running intersection. Thus the new row agrees with the
+entire assignment so far. Induction gives a global assignment.
+Starting with a single survivor proves the reverse inclusion.
+
+One nonempty final table therefore suffices for existence. For
+**every original row** to extend, the projections of the two original
+tables onto each edge overlap must be equal. This is necessary by
+restriction and sufficient because no deletion then occurs. Existence
+still requires a row somewhere to start with. Disjoint scopes with
+nonempty tables recover the finite independent case.
+
+Equality concerns whole rows on the overlap. On two copies of $ab$,
+the tables $\{00,11\}$ and $\{01,10\}$ offer both bits for each
+variable separately. They share no row.
+
+For a fixed tree, running intersection is necessary for exactness
+**over all tables** if every variable admits two values. If a variable
+occurs in disconnected components, singleton rows can fix it to
+different values on two components, consistently within each, with
+all other variables fixed alike. Every edge passes and the join is
+empty. Even checking every pair can fail. On the path with scopes
+$ab,bc,ac$ over bits, the first two tables require equality and the
+last requires inequality. Every pair projects to both bits on its
+overlap. All rows survive, yet $a=b=c$ contradicts $a\ne c$.
+
+### Which choice would change the Latin comparison?
+
+The [catalog excerpts](../../sources/catalog.json#L221-L253) and
+[case notes](../../sources/13-procession/README.md) supply the local
+evidence. The linked editions were not consulted.
+
+* In [Augustine5, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
+  *relative ad Spiritum Sanctum unum principium* fixes one principle
+  relative to the Spirit. Choice $a=0$ keeps only
+  `count(principles,one)`. The registered $a=1$ also accepts
+  `jointorigin(spirit,father,word)` from the contextual identification
+  of Father and Son in the catalog. The short clause leaves the names
+  unstated.
+* In [Quicumque, Spirit clause following *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp),
+  the registered $q=0$ reads *a Patre et Filio* distributively,
+  granting `proceeds(spirit,father)` and `proceeds(spirit,word)`.
+  Both trials retain the signed denial `!created(spirit)` for
+  *nec creatus*. The hypothetical $q=1$ adds joint origin. Neither
+  supplies a count. The creed’s authorship remains open.
+
+The [earlier comparison](theory.md#when-a-convention-must-travel-between-texts)
+asks where the verdicts for one principle and joint origin coincide.
+Augustine admits only 1 (both SUPPORTED), the creed only 0 (both
+OPEN in this fragment). The registered readings thus give two local
+ties of quite different kinds.
+
+Between these tables sits a hypothetical editorial policy on $aq$.
+If it allows only 00 and 11, every pair of tables has a match.
+Augustine needs 11 and the creed needs 00. The middle table empties
+in the first round and the ends in the second. In path order the
+survivors are `{} — {} — {}`. Admitting one further row, 10, gives
+`{1} — {10} — {0}`. Thus a policy permits simultaneous ties exactly
+when it contains 10. Even then, the other policy rows cannot extend.
+
+The count example has the same form. With one common respect and
+counts limited to one or two, the middle table must admit one
+principle with two contributors. Equating the counts excludes that
+row. Neither this equation nor a uniform reading policy belongs to
+the registered calculus.
+
+If the creed retains its distributive reading, uniformity forces
+the narrow Augustine reading **before** filtering for ties. Augustine
+then loses the tie and the premise for `jointson`. Allowing 10 lets
+the contextual reading stand. The creed still supplies the Son’s
+participation directly. This trial attributes no shared convention
+to the historical witnesses.
+
+In this hypothetical session A starts without documents, grants or
+readings. The expected and replayed answers are OPEN under the narrow
+mapping and SUPPORTED through [`jointson`](../../casaubon/corpus.py#L80)
+after the contextual grant.
+
+```dialogue
+A + count(principles,one)
+A ? proceeds(spirit,word)
+A + jointorigin(spirit,father,word)
+A ? proceeds(spirit,word)
+```
+
+Deleting the count in a fresh session preserves both answers. This
+isolates the premise responsible for the change while giving up the
+evidence for the numeral.
+
+```dialogue
+A ? proceeds(spirit,word)
+A + jointorigin(spirit,father,word)
+A ? proceeds(spirit,word)
+```
+
+The [offline check](../../tests/test_structure_descent.py) compares
+the survivors with projections of the full join for all 256 binary
+table families on the path $a,aq,q$ and all 256 on a star with
+centre $a$ and leaves $a,a,b$, including empty tables. It also checks
+the failed triangle, all 16 policies on the two Latin choices and
+both transcripts. The general proof here is in prose. Agda covers
+the independent and correlated examples above.
+
+```sh
+python3.12 -B -m unittest tests.test_structure_descent
+```
+
 ## What wording would distinguish all three readings for Vincent?
 
 The [Chalcedon study](../studies/05-chalcedon.md#ask-the-same-question-twice)
