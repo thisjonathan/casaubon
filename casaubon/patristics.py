@@ -212,6 +212,10 @@ def _quotation_spans(parts, include_rend, include_labels):
     return result
 
 
+def _enclosing_quote(quotes, start, end):
+    return next((row for row in quotes if row[0] <= start and end <= row[1]), None)
+
+
 def _region_name(quote, label):
     if label is not None:
         return "label"
@@ -278,7 +282,7 @@ def marcellus_structure(reference, start, end):
     if region == "outside" and "Pin" in reference.split("."):
         region = "index"
     quotes = _quotation_spans(parts, False, False)
-    quote_span = next(((a, b) for a, b in quotes if a <= start and end <= b), None)
+    quote_span = _enclosing_quote(quotes, start, end)
     brackets = "outside"
     for pair in re.finditer(r"\[[^\[\]]*\]", text):
         a, b = pair.span()
@@ -603,7 +607,8 @@ def editorial_spans(key, reference):
 
 
 def concordance(term, *, limit=20, width=80, include_region=False,
-                include_region_spans=False, include_editorial=False, whole_words=False):
+                include_region_spans=False, include_editorial=False, whole_words=False,
+                include_quote=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -617,11 +622,31 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     punctuation, must fit the width (default 80). The default limit is 20.
 
     >>> from casaubon.library import read_book
+    >>> from casaubon.patristics import concordance
     >>> verse = read_book("wh")["1:1"]
     >>> result = concordance(verse, whole_words=True, include_region=True)
     >>> [(h["start"], h["end"], h["region"]) for h in result["hits"]
     ...  if (h["edition"], h["reference"]) == ("marcellus", "2.2.11")]
     [(360, 429, 'quote')]
+
+    The label in Against Marcellus 2.2.11 falls outside even a window
+    of 80 characters around John 1:1. With include_quote=True, either
+    search mode adds enclosing_quote to each hit. It holds the full
+    (start, end, label_spans) row from quotation_spans(include_labels=True)
+    in section offsets, or None unless one TEI quotation contains the
+    entire match. The context window never clips these offsets.
+    Numbers separate words, so a whole-word query cannot distinguish
+    numbered labels. Their original text remains available by slicing.
+
+    >>> from casaubon.patristics import read_edition
+    >>> result = concordance(verse, whole_words=True, include_quote=True, limit=1)
+    >>> hit = result["hits"][0]
+    >>> hit["edition"], hit["reference"], hit["enclosing_quote"]
+    ('marcellus', '2.2.11', (149, 491, ((149, 157),)))
+    >>> text = read_edition(hit["edition"])[2][hit["reference"]]
+    >>> labels = [text[a:b] for a, b in hit["enclosing_quote"][2]]
+    >>> len(labels)
+    1
 
     >>> concordance("Nr. 33", include_region=True)["hits"][0]["region"]
     'label'
@@ -649,7 +674,6 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     or longer phrases inherit nothing. These are editorial readings of
     the printed text, independent of TEI quotation spans and case grants.
 
-    >>> from casaubon.patristics import concordance
     >>> hits = concordance("εκπορευεται", include_editorial=True)["hits"]
     >>> [(h["start"], h["editorial"]["attribution"]) for h in hits if h["editorial"]]
     [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
@@ -662,8 +686,9 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             raise ValueError("Whole-word concordance requires at least one word.")
         matches = _word_matches
     hits = []
+    need_markup = include_region or include_region_spans or include_quote
     for key in editions():
-        if include_region or include_region_spans:
+        if need_markup:
             _, body = _load_edition(key)
             urn = body.attrib["n"]
             sections = _reading_sections(key, body)
@@ -675,10 +700,12 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             for start, end in matches(text, needle):
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
-                if parts is None and (include_region or include_region_spans):
+                if parts is None and need_markup:
                     parts = list(_visible_parts(paragraphs[ref]))
                     if include_region_spans:
                         spans = _region_spans(parts)
+                    if include_quote:
+                        quotes = _quotation_spans(parts, False, True)
                 hit = dict(edition=key, urn=urn, reference=ref, start=start,
                            end=end, form=text[start:end], context=_context(text, start, end, width))
                 if include_editorial:
@@ -687,6 +714,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                                         if entry else None)
                 if include_region:
                     hit["region"] = _match_region(parts, start, end)
+                if include_quote:
+                    hit["enclosing_quote"] = _enclosing_quote(quotes, start, end)
                 if include_region_spans:
                     hit["region_spans"] = tuple(
                         (max(start, a), min(end, b), region)
