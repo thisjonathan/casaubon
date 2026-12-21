@@ -23,6 +23,12 @@ must use the same evidence, withholding whole passages breaks the tie
 because Cairo §8 supplies both counts of will. If the two accounts
 can choose their evidence independently, the tie survives.
 
+The same choice matters when the answers already agree. Two
+editors can accept that the Word suffered in the flesh while differing
+over which clause of Cyril’s twelfth anathema warrants the attribution.
+If the whole anathema must stand or fall together, no withdrawal
+will bring that difference to light.
+
 ## Where does the third withdrawal go?
 
 A record gives one answer per fragment, keeping all 22 keys separate.
@@ -212,11 +218,24 @@ alone leaves the direct assertion. Withholding anathema 12 removes
 both proofs at once and leaves human suffering OPEN in that fragment.
 
 At Cairo two answers depend on a single passage. In Cyril a single
-passage supplies two proofs of **one** answer. An editor who doubts
-whether “flesh” licenses the same human attribution in both clauses
-could accept one attribution alone. Counting by grant allows that
-choice. Counting by passage measures what is lost if the editor
-suspends judgment on the whole confession.
+passage supplies two proofs of **one** answer. The Agda proofs
+[Passion.distinct and Passion.shared](../../agda/GrantSupports.agda#L187-L200)
+distinguish the derivations while tracing both to the same document.
+Suppose a second editor accepts the human attribution for crucifixion
+alone, leaving the inference to `cross`. With the anathema retained,
+both editors support human suffering. Without it, both leave the
+question OPEN. Yet withholding crucifixion alone from both accounts
+leaves the first editor with a direct assertion and the second with
+no proof. Withholding the direct assertion instead preserves their
+agreement through `cross`.
+
+The qualification “is said” in [Leo’s Letter 28 to Flavian, V, opening
+paragraph](../../sources/04-ephesus/README.md#god-suffered) raises a
+different doubt. The mapping for `Leo28` licenses a personal attribution
+of crucifixion in the human nature. If an editor hears a report alone,
+the only grant disappears and human suffering is OPEN. These two
+accounts differ before we withdraw anything. Both rival mappings are
+hypothetical. Neither changes what the registered excerpts supply.
 
 ### Which passage in Cyril’s letter?
 
@@ -245,6 +264,83 @@ Withholding both proofs at
 flesh reading to five. Neither calculation decides how to read Cyril’s
 phrase or Vincent’s *non confundendo*.
 
+## When can a withdrawal expose a difference?
+
+In the second letter the human attribution and the denial of divine
+suffering stand together. To ask whether they can come apart, we
+compare `suffered(word,human)` with **the denial**
+`!suffered(word,divine)`. Both are SUPPORTED at `431`. Asking instead
+whether the Word suffered in his divinity would give OPPOSED from
+the start. The denial is a claim in the text’s mapping. A proof that
+we cannot derive its opposite is a separate matter.
+
+Withholding *Cyril II, union and birth* leaves the denial in §2
+intact while the human attribution becomes OPEN. This is the only
+single passage that separates the answers. Withholding *Cyril II,
+suffering* leaves both OPEN. The same distinction explains why the
+[anathemas of 553](../../sources/06-one-nature/README.md) can support
+both `united` and `!count(natures,one)` on different grounds.
+Anathemas 4–5 supply union and the exclusion of division. Without
+them the count of two in 7–8 still excludes exactly one nature.
+Withholding 7–8 instead costs the argument both that count and the
+exclusion of fusion, leaving both answers OPEN. Here too the first
+withdrawal uniquely separates at cost one. Neither inference equates
+the council’s language of union with a numeral.
+
+The [argument from minimal supports](theory.md#constructing-the-classes-without-a-table-of-partners)
+explains when two accounts agree under every addition of premises.
+Its test for a surviving proof applies here once we describe each
+proof by the units it needs. The further question is how few units
+an editor may withhold to distinguish the accounts. A choice of
+retained grants that would distinguish them may be unavailable when
+the grants belong to one passage.
+
+From the closure of the retained grants we record whether the
+question itself follows and whether its opposite follows. For either
+coordinate let $L$ and $R$ be the two families of proof supports.
+Each support lists the editorial units needed by one proof. A unit
+withheld in both accounts has no effect where it supplied no grant.
+A common withdrawal $W$ leaves that coordinate present only on the
+left exactly when
+
+$$
+  (\exists S\in L\; S\cap W=\varnothing)
+  \quad\text{and}\quad
+  (\forall T\in R\; T\cap W\ne\varnothing).
+$$
+
+The untouched support supplies a proof on the left. Any surviving
+proof on the right would use none of the units in $W$, contradicting
+the second condition. Conversely, any difference in verdicts gives a
+coordinate and a side with a surviving proof, while every proof of
+the corresponding sign on the other side has lost a premise.
+Thus the least cost is the minimum of $|W|$ over **admissible**
+withdrawals satisfying the test in either direction on either
+coordinate. Every such set at the minimum is a witness. The empty
+set witnesses cost zero for Leo. For Cyril’s two accounts of the
+anathema there is no witness at all under the passage policy.
+
+When every subset of units may be retained, agreement under all
+withdrawals is itself an instance of the minimal support argument.
+The smallest sets under inclusion that suffice for each sign recover
+its minimal supports. Equal answers for every retained set therefore
+force the same minimal supports on each side, and conversely.
+This explains how grouping can hide the difference in Cyril. Both
+of his derivations project to the very same passage, so omitting
+one derivation leaves the family of minimal passage supports unchanged.
+
+Under that same freedom of choice, suppose a coordinate has just one
+support on each side. Withholding any single unit in their symmetric
+difference separates the answers.
+A unit common to both destroys both proofs, and one outside both
+leaves both intact. Equal supports therefore survive or fail together
+under every withdrawal. This explains why the two examples from
+`431` and `553` have unique answers. In each, one proof needs two
+passages and the other needs just the second. If two proofs instead
+need disjoint passages, there can be several cheapest choices.
+At `553`, for instance, the count of one essence depends on anathema 1
+alone. Against `united`, any one of 1, 4–5 or 7–8 separates the answers.
+
 ## Scope and offline check
 
 The test covers all eleven within-phrase pairs and 114 direct grants.
@@ -259,12 +355,31 @@ meeting every proof. For the passage comparison the test exhausts all
 128 local contexts formed from 37 groups, including retention of none
 or all at each key, and checks the minima against the grouped proof
 leaves. It also checks every minimizing set of passages, including
-the alternatives at `431` and `553`. Neither policy ranks the
-historical plausibility of omissions.
+the alternatives at `431` and `553`.
+
+For separation we compare the thirteen distinct questions in the
+phrase readings and their thirteen opposites in all unordered pairs
+within each document. This wider comparison includes questions from
+different phrases and counts a pair and its simultaneous reversal of
+signs separately when distinct. Of 572 document and sign combinations,
+533 have no support, 37 have a single one-passage support and two
+have a single two-passage support. Thus the simpler argument covers
+every initial agreement here, since absent signs stay absent.
+
+Of 7,150 local comparisons, 1,509 differ already and 5,571 never
+separate. In the remaining 70, one passage suffices. Six have a
+unique cheapest choice, 54 have two and ten have three. The test
+compares every predicted separating set and all cheapest witnesses
+with fresh closure over the same 128 contexts. The rival mappings
+for Cyril and Leo are checked separately. Neither policy ranks the
+historical plausibility of omissions, and OPEN concerns only the
+retained fragment under the present rules.
 
 Only the local records were consulted for [Vincent, *Commonitorium*
 XIV](https://thelatinlibrary.com/vicentius.html),
-[Cyril, *Twelve Anathemas*, 12](https://www.papalencyclicals.net/councils/ecum03.htm),
+[Cyril, second letter and *Twelve Anathemas*, 12](https://www.papalencyclicals.net/councils/ecum03.htm),
+[Leo, Letter 28, V](https://www.newadvent.org/fathers/3604028.htm),
+[Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm),
 [Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm)
 and [Cairo](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5).
 The linked editions remain unconsulted. The cost argument goes beyond

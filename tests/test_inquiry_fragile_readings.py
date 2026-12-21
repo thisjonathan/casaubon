@@ -1,4 +1,5 @@
-"""Minimum grant and passage withdrawals for equal, unpooled records."""
+"""Minimum withdrawals to equalize records or separate local answers."""
+from collections import Counter
 from functools import cache
 from itertools import combinations, product
 import unittest
@@ -57,6 +58,28 @@ def passage_supports(key, family):
     return {frozenset(DOCS[key].claims[g] for g in support) for support in family}
 
 
+def coordinates(key, query, units):
+    """Proof supports for the question and its opposite under one mapping."""
+    return tuple({frozenset(units[g] for g in support)
+                  for support in proofs(key, sign) if support <= units.keys()}
+                 for sign in (query, dialogue.flip(query)))
+
+
+def separating_sets(left, right, allowed):
+    """Protect one proof while cutting all competing proofs of that coordinate."""
+    return {removed
+            for a, b in zip(left, right, strict=True)
+            for keep, cut_all in ((a, b), (b, a))
+            for support in keep
+            for removed in allowed
+            if support.isdisjoint(removed) and all(removed & t for t in cut_all)}
+
+
+def cheapest(choices):
+    cost = min(map(len, choices), default=None)
+    return cost, {r for r in choices if len(r) == cost}
+
+
 def minimizing_passages(tables, readings, pair, sides):
     """Combine all cheapest local withdrawals for one side or a shared account."""
     x, y = (str(readings[s]) for s in pair)
@@ -76,6 +99,97 @@ def minimizing_passages(tables, readings, pair, sides):
 
 
 class FragileReadingsTests(unittest.TestCase):
+    def test_separating_passages(self):
+        queries = {str(q) for phrase in dialogue.PHRASES
+                   for q in parse_phrase(phrase).readings.values()}
+        queries = sorted(queries | {dialogue.flip(q) for q in queries})
+        self.assertEqual(len(queries), 26)
+        counts = Counter()
+        shapes = Counter()
+        contexts = 0
+        for key, doc in DOCS.items():
+            table = {frozenset(r): c for r, c in passage_trials(key)}
+            contexts += len(table)
+            families = {q: coordinates(key, q, doc.claims) for q in queries}
+            shapes.update(tuple(sorted(map(len, positive))) for positive, _ in families.values())
+            answers = {q: {r: dialogue.status(c, q) for r, c in table.items()}
+                       for q in queries}
+            for x, y in combinations(queries, 2):
+                predicted = separating_sets(families[x], families[y], table)
+                actual = {r for r in table if answers[x][r] != answers[y][r]}
+                self.assertEqual(predicted, actual, (key, x, y))
+                # passage_trials visits the full baseline first, then each
+                # size in order. Collect the entire first separating layer.
+                cost = next((len(r) for r in table if r in actual), None)
+                witnesses = {r for r in actual if len(r) == cost}
+                self.assertEqual(cheapest(predicted), (cost, witnesses), (key, x, y))
+                counts[cost, len(witnesses)] += 1
+        self.assertEqual(contexts, 128)
+        self.assertEqual(shapes, {(): 533, (1,): 37, (2,): 2})
+        self.assertEqual(counts, {(0, 1): 1509, (None, 0): 5571,
+                                  (1, 1): 6, (1, 2): 54, (1, 3): 10})
+
+    def test_agreeing_signed_questions(self):
+        for key, x, y, split, clear in [
+            ("431", "suffered(word,human)", "!suffered(word,divine)",
+             "Cyril II, union and birth", "Cyril II, suffering"),
+            ("553", "united", "!count(natures,one)", "Anathemas 4–5", "Anathemas 7–8"),
+        ]:
+            for flip, verdict in [(False, "supported"), (True, "opposed")]:
+                a, b = (dialogue.flip(x), dialogue.flip(y)) if flip else (x, y)
+                rows = {frozenset(r): (dialogue.status(c, a), dialogue.status(c, b))
+                        for r, c in passage_trials(key)}
+                self.assertEqual(rows[frozenset()], (verdict, verdict))
+                self.assertEqual(rows[frozenset([split])], ("open", verdict))
+                self.assertEqual(rows[frozenset([clear])], ("open", "open"))
+                self.assertEqual(cheapest({r for r, (u, v) in rows.items() if u != v}),
+                                 (1, {frozenset([split])}))
+
+    def test_editorial_alternatives(self):
+        flesh = "suffered(word,human)"
+        cross = "crucified(word,human)"
+
+        def compare(key, alternative, *, by_grant=False):
+            full = {g: g if by_grant else loc for g, loc in DOCS[key].claims.items()}
+            trial = {g: full[g] for g in alternative}
+            units = sorted(set(full.values()))
+            rows = {}
+            for size in range(len(units) + 1):
+                for r in combinations(units, size):
+                    rows[frozenset(r)] = tuple(dialogue.status(dialogue.close(local={
+                        g: key for g, unit in side.items() if unit not in r
+                    }), flesh) for side in (full, trial))
+            predicted = separating_sets(coordinates(key, flesh, full),
+                                        coordinates(key, flesh, trial), rows)
+            self.assertEqual(predicted, {r for r, (a, b) in rows.items() if a != b})
+            return rows, cheapest(predicted)
+
+        empty = frozenset()
+        supported = ("supported", "supported")
+        opened = ("open", "open")
+        split = ("supported", "open")
+        self.assertEqual(compare("Cyril12", [cross]),
+                         ({empty: supported, frozenset(["Twelve Anathemas, 12"]): opened},
+                          (None, set())))
+        self.assertEqual(compare("Cyril12", [cross], by_grant=True),
+                         ({empty: supported, frozenset([cross]): split,
+                           frozenset([flesh]): supported, frozenset([cross, flesh]): opened},
+                          (1, {frozenset([cross])})))
+        leo = frozenset(["Letter 28 to Flavian, V, opening paragraph"])
+        self.assertEqual(compare("Leo28", []), ({empty: split, leo: opened}, (0, {empty})))
+
+    def test_separation_in_study(self):
+        self.assertTrue(PAPER.is_file(), PAPER)
+        paper = " ".join(PAPER.read_text(encoding="utf-8").split())
+        self.assertIn("## When can a withdrawal expose a difference?", paper)
+        self.assertIn("!suffered(word,divine)", paper)
+        self.assertIn("!count(natures,one)", paper)
+        self.assertIn("crucifixion alone", paper)
+        self.assertIn("report alone", paper)
+        self.assertIn("5,571", paper)
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("fragile-readings.md#when-can-a-withdrawal-expose-a-difference", index)
+
     def test_minima(self):
         tables = {key: list(trials(key)) for key in DOCS}
         self.assertEqual((len(tables), sum(map(len, tables.values()))), (22, 539))
