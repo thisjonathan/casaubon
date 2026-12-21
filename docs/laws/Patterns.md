@@ -66,9 +66,41 @@ three names, exactly those containing c force w to stay. Forgetting c
 changes which question a map must respect. It leaves the Spirit clause
 and its grants untouched.
 
+### Does a forced witness determine the assignment?
+
+With all three names fixed, a map from the four vertices into the
+product has only one choice at every vertex. The names determine
+α, β and γ, and the arrow w → γ determines w. To see how much of this
+agreement depends on naming b, suppose we retain only a and c. The
+arrow α → β still starts at (a,a), but now either (b,b) or (c,b) can
+serve as its target. The fork allows both recipients where the chain
+allows only b. The inclusion and a second map taking β to (c,b)
+therefore disagree at β (`ReleaseB.disagree`). Yet every map still
+sends w to (a,b), since γ remains at (c,c) (`ReleaseB.forced`).
+
+Why does agreement among maps **from four vertices** settle what
+every endomorphism of the nine vertices does to w? The round trip
+above starts in the smaller model. Here we start with a vertex x in
+the larger model M. For any retract C with inclusion i and projection
+p, **every endomorphism of M fixes x exactly when every map h from C
+to M sends p(x) to x**.
+
+In one direction, h after p is itself an endomorphism
+(`FixedVertex.fixed→maps`). In the other, taking h to be i first gives
+i(p(x)) = x. For any endomorphism e, taking h to be e after i then
+gives e(i(p(x))) = x, hence e(x) = x (`FixedVertex.maps→fixed`).
+The argument needs neither finiteness nor rigidity. In our example
+p sends (a,b) to w, so `ReleaseB.stays` follows even though the two
+maps disagree elsewhere. Their different fork projections also
+explain why both choices are consistent with the product’s unique
+pairing for **given** projections.
+
 The [finite check](../../tests/test_theorem_named_witness.py) examines
 all 81 ordered pairs of product vertices as possible images of the edge
-and checks the fold on the full graph. It runs with
+and checks the fold on the full graph. Since the two arrows α → β and
+w → γ cover four distinct vertices, choosing their images among the
+four product edges exhausts the assignments in 16 ordered pairs.
+One survives with all three names and two with a and c. The check runs with
 `python3.12 -B -m unittest tests.test_theorem_named_witness`.
 
 ### What returns to the core?
