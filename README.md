@@ -36,6 +36,16 @@ distinguish the readings if an editor withheld a premise](docs/research/observat
 
 ## Selected studies
 
+The [interactive research atlas](docs/visualize.md) traces a claim
+from its proof to the witnesses who share its premises. Its opening
+view asks how 96 different profiles of evidence can give the same
+five answers. The following command creates a single page that can
+be opened offline in a browser.
+
+```sh
+python3.12 -B -m casaubon visualize quotient -o positions.html
+```
+
 Of the 22 fragments in the collection, just two suffice to distinguish
 every pair of meanings of the same phrase. Preserving those distinctions
 after the loss of any one fragment takes five. The study of

@@ -92,12 +92,20 @@ def main():
     commands.add_parser("explore", help="compute product cores for the two triads")
     commands.add_parser("generate", help="regenerate the Agda corpus and example certificates")
     commands.add_parser("check", help="check that the generated Agda files match the inputs")
+    atlas = commands.add_parser("visualize", help="open a view of the offline research atlas")
+    if action == "visualize":
+        from . import visualize
+        atlas.add_argument("view", choices=visualize.VIEWS)
+        atlas.add_argument("-o", "--output", type=Path, help="create a new file (default stdout)")
+        atlas.add_argument("--json", action="store_true", help="emit the atlas data without HTML")
     describe = commands.add_parser("describe", help="list offline tools")
     describe.add_argument("--json", action="store_true", help="include formats, examples and guides in JSON")
     args = parser.parse_args()
     if args.action is None:
         parser.print_help()
         return
+    if args.action == "visualize":
+        return visualize.export(args)
     if args.action == "describe":
         rows = command_inventory()
         if args.json:

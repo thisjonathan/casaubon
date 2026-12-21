@@ -37,7 +37,7 @@ class InventoryTests(unittest.TestCase):
         modules = {f"casaubon.{p.stem}": p.read_text(encoding="utf-8")
                    for p in (ROOT / "casaubon").glob("*.py") if p.stem != "__main__"}
         expected = {name for name, code in modules.items() if 'if __name__ == "__main__"' in code}
-        expected.update(("list", "catalog", "run", "source", "explore", "generate", "check",
+        expected.update(("list", "catalog", "run", "source", "explore", "generate", "check", "visualize",
                          "describe", "dialogue.py", "scripts/import_john.py", "scripts/package.py"))
         self.assertEqual(set(entries), expected)
         for name, row in entries.items():
