@@ -880,3 +880,95 @@ python3.12 -B -m casaubon.supports 'suffered(word,human)' \
   --doc 431 --doc 451 --doc Cyril12 --doc Leo28 --max-checks 16
 (cd agda && agda --no-libraries --safe --without-K All.agda)
 ```
+
+### When does agreement require common grounds?
+
+Suppose two readers agree that Mary’s child is the Word. Does that
+give them enough in common to establish that the Word suffered in his
+humanity? For a reader of Cyril’s second letter, identity makes it
+possible to attribute the child’s suffering to the Word. In Leo’s
+account the Son is already the subject of the crucifixion. A reader
+who accepts that attribution can concede the identity without ever
+using it in the argument.
+
+In this hypothetical exchange A takes two premises from the
+[mapping of `431`](../../sources/04-ephesus/case.json), identity from
+“Cyril II, union and birth” and the child’s suffering from “Cyril II,
+suffering”. B borrows the identity premise from A and adds the
+[crucifixion mapped from `Leo28`, V](../../sources/catalog.json#L141-L155).
+Both start without books, local commitments or readings.
+
+```text
+use none
+A + sameperson(child,word)
+A + suffered(child,human)
+B + sameperson(child,word)
+B + crucified(word,human)
+A ? suffered(word,human)
+B ? suffered(word,human)
+```
+
+Both answers are **SUPPORTED**, A’s through `passion` and B’s through
+`cross`. Yet their common premise leaves the question **OPEN** in this
+fragment. Deleting B’s concession preserves the gap even with nothing
+in common. By contrast, if B also concedes the child’s suffering, the
+two answers stay the same but the shared premises now prove the event.
+B can still argue from crucifixion. What matters is whether B *could*
+use A’s grounds.
+
+[EvidenceLattice.agda](../../agda/EvidenceLattice.agda) explains why
+A’s grounds decide this example. Write C(Γ) for all signed conclusions
+derivable from grants Γ. For arbitrary grant predicates, `intersection-sound`
+gives
+
+$$
+C(Γ ∩ Δ) ⊆ C(Γ) ∩ C(Δ).
+$$
+
+Each premise used in the intersection is available to either reader,
+so `transport` carries the proof to each. Conversely, for each
+sign both readers derive, `common-support` identifies precisely what
+would recover it on the left. There must be a finite proof whose leaves
+are available to both. A proof in the intersection yields such a tree
+by the preceding support theorem, and the tree replays there. This is
+the [common route criterion](../research/common-ground.md#can-the-last-step-predict-survival)
+for arbitrary contexts. A book grant still counts as one key unless
+its clauses are explicitly supplied as local premises.
+
+Here A’s pair is minimal. If the intersection sufficed, it would be a
+sufficient subcontext of that pair and would therefore contain **both**
+premises. B lacks the child’s suffering. The witness `passion-gap`
+in `PassionGap` combines the two independent proofs with this
+impossibility argument. It supplies no signed denial. On the report-only
+reading of Leo’s *dicitur* discussed above, B would lose crucifixion
+and answer **OPEN**. The gap would disappear because the readers
+ceased to share the conclusion.
+
+The same argument settles a question about **all** pairs. Suppose M
+is a minimal support for a given sign within a stock Ω of available
+grants. Intersecting grants computes shared derivability
+of the sign for every pair of subcontexts of Ω **exactly when M is
+least**, meaning that every sufficient subcontext contains M.
+The proof of `exact-implies-least` intersects M with an arbitrary
+sufficient subcontext. Exactness makes the intersection sufficient,
+so minimality forces it to retain all of M. Conversely, when M is
+least, any two readers who derive the sign have all of M in common.
+Its proof therefore works in their intersection (`least-implies-exact`).
+
+With just Cyril’s two local premises available, the pair is least.
+Adding the option of Leo’s crucifixion leaves the pair minimal but
+takes away its claim to be least. The [independent check](../../tests/test_theorem_intersection_gap.py)
+finds six failures among the 64 ordered pairs drawn from the three
+premises. In each, one reader has exactly Cyril’s pair and the other
+has crucifixion with at most one member of that pair.
+
+The theorem assumes a minimal support for the necessity argument.
+If no context proves the sign, equality for it is vacuous. Equality
+of the entire closures requires the test sign by sign, including
+denials. Unlike the [test for mixed expressions](../research/theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer),
+this result needs no decision procedure for individual answers and
+makes no prediction about pooling.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_intersection_gap
+```
