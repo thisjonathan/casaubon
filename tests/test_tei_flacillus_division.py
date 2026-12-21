@@ -6,6 +6,7 @@ https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c2
 """
 
 from contextlib import redirect_stdout
+from hashlib import sha256
 import inspect
 import io
 import unittest
@@ -31,6 +32,9 @@ class FlacillusDivisionTests(unittest.TestCase):
         title = xml.findtext(".//{*}titleStmt/{*}title")
         urn = edition.get("n")
         self.assertEqual(patristics.read_edition("flacillus"), (title, urn, {"1": text}))
+        self.assertEqual(len(text), 1101)
+        self.assertEqual(sha256(text.encode("utf-8")).hexdigest(),
+                         "cb5e1220b14d0011a2545a5687b99d50ebc9fe468e6de187483dbc0fd40c4d02")
         self.assertEqual(text[317:523], " " + page.tail.lstrip())
         self.assertEqual(text[1040:], "\n" + last.text)
         spans = patristics.quotation_spans("flacillus", "1", include_labels=True)
@@ -60,6 +64,7 @@ class FlacillusDivisionTests(unittest.TestCase):
     def test_same_reading_different_boundaries(self):
         self.assertEqual(self.reading("<p><quote>a</quote>b</p>"), ("ab", [(0, 1, ())]))
         self.assertEqual(self.reading("<p><quote>ab</quote></p>"), ("ab", [(0, 2, ())]))
+        self.assertEqual(self.reading("<p><quote>a</quote>c</p>"), ("ac", [(0, 1, ())]))
         self.assertEqual(self.reading("<p><quote><label>a</label>b</quote></p>"),
                          ("ab", [(0, 2, ((0, 1),))]))
 
