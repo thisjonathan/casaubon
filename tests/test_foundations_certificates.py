@@ -1,0 +1,108 @@
+"""Compare simultaneous layers with both roots of every emitted answer."""
+from collections import Counter
+import unittest
+
+from casaubon.certify import session_trace
+from casaubon.corpus import DOCS, RULES, Rule
+from casaubon.dialogue import close, examples, run
+from casaubon.registry import ROOT
+
+
+TITLE = "theotokos(mary)"
+WORD = "born(word,mary,human)"
+IDENTITY = "sameperson(child,word)"
+CHILD = "born(child,mary,human)"
+GOD = "god(word)"
+
+
+def layers(grants, rules):
+    first = dict.fromkeys(grants, 0)
+    # Each growing round adds at least one previously unseen head.
+    for n in range(1, len(rules) + 2):
+        fresh = {r.conclusion for r in rules
+                 if r.conclusion not in first and all(p in first for p in r.premises)}
+        if not fresh:
+            return first
+        first.update(dict.fromkeys(fresh, n))
+    raise AssertionError("no fixed point")
+
+
+class RecoveryTests(unittest.TestCase):
+    def test_rounds_and_certificate_roots(self):
+        rows = examples()
+        _, answers = session_trace(rows)
+        self.assertEqual(len(answers), 150)
+        counts = Counter()
+        second_round = []
+        for answer in answers:
+            grants = set(answer.assumptions)
+            for key in answer.documents:
+                grants.update(DOCS[key].claims)
+            first = layers(grants, RULES.values())
+            known = close(answer.documents, dict.fromkeys(answer.assumptions, "local"))
+            self.assertEqual(first.keys(), known.keys())
+            steps = {s.name: s for s in answer.lemmas}
+
+            def depth(name):
+                step = steps[name]
+                if step.constructor is None:
+                    return None
+                if step.grant:
+                    self.assertIn(step.literal, grants)
+                    return 0
+                rule = RULES[step.constructor.removeprefix("rule-")]
+                self.assertEqual(rule.conclusion, step.literal)
+                self.assertEqual(rule.premises, tuple(steps[i].literal for i in step.premises))
+                return 1 + max((depth(i) for i in step.premises), default=0)
+
+            q = answer.query
+            opposite = q[1:] if q.startswith("!") else "!" + q
+            for root, literal in ((answer.left, q), (answer.right, opposite)):
+                self.assertEqual(steps[root].literal, literal)
+                height = depth(root)
+                self.assertEqual(height, first.get(literal), answer.note)
+                counts[height] += 1
+                if height == 2:
+                    second_round.append((answer.number, literal, answer.verdict))
+        self.assertEqual(counts, {None: 175, 0: 97, 1: 25, 2: 3})
+        self.assertEqual(second_round, [
+            (29, TITLE, "supported"), (93, TITLE, "supported"), (95, TITLE, "both"),
+        ])
+
+    def test_marian_round_and_missing_identity(self):
+        lines = (ROOT / "sources/04-ephesus/dialogue.txt").read_text().splitlines()
+        reduced = [lines[1], lines[9]]
+        self.assertEqual(reduced, ["C uses 431", "C by title"])
+        expected = (("431",), (), TITLE, "supported")
+        self.assertEqual(examples()[28][:4], expected)
+        self.assertEqual(run(reduced, quiet=True).samples[-1][:4], expected)
+        seeds = (IDENTITY, GOD, CHILD, "!born(word,mary,divine)", "!originates(mary,divine)")
+        self.assertEqual(tuple(DOCS["431"].claims)[:5], seeds)
+        rules = (RULES["birth"], RULES["title"])
+        for order in (rules, rules[::-1]):
+            self.assertEqual(layers(seeds, order), {**dict.fromkeys(seeds, 0), WORD: 1, TITLE: 2})
+            self.assertEqual(layers(seeds[1:], order), dict.fromkeys(seeds[1:], 0))
+        moves = ["C + " + p for p in (CHILD, GOD, IDENTITY)] + ["C ? " + TITLE]
+        for trial, verdict in ((moves, "supported"), (moves[:2] + moves[3:], "open")):
+            row = run(trial, quiet=True).samples[-1]
+            self.assertEqual(row[3], verdict)
+            answer, = session_trace([row])[1]
+            roots = {s.name: s.constructor for s in answer.lemmas}
+            self.assertEqual(roots[answer.left], "rule-title" if verdict == "supported" else None)
+            self.assertIsNone(roots[answer.right])
+
+        loop = (Rule((TITLE,), TITLE, "hypothetical"),)
+        self.assertEqual(layers(("!" + TITLE,), loop), {"!" + TITLE: 0})
+
+    def test_checked_translation_and_guide(self):
+        path = ROOT / "agda/Recovery.agda"
+        self.assertTrue(path.is_file(), "missing finite-round correspondence")
+        proof = path.read_text(encoding="utf-8")
+        self.assertIn("import Recovery", (ROOT / "agda/All.agda").read_text().splitlines())
+        for name in ("forward", "backward", "schedule", "stable", "tooEarly", "agrees", "noRound"):
+            self.assertIn(f"\n  {name} :", proof)
+        self.assertIn("recovered ≡ Base.fst answer-29", proof)
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        self.assertIn("../../agda/Recovery.agda", guide)
+        self.assertIn("C uses 431\nC by title", guide)
+        self.assertIn("python3.12 -B -m unittest tests.test_foundations_certificates", guide)

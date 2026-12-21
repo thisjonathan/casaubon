@@ -741,6 +741,103 @@ position. Agda models cumulative grant occurrences. It does not verify
 Python’s choice among proofs, classify commands as private, or cover
 document replacement, changing readings or scope restoration in this model.
 
+## When does a forward round justify a backward proof?
+
+Does Cyril’s denial that Mary gave divinity its beginning settle the
+title? The [catalog entry for `431`, Cyril’s second letter, closing
+explanation of Theotokos](../../sources/catalog.json#L95-L109) links
+τὴν ἀρχὴν τοῦ εἶναι to just one grant, `!originates(mary,divine)`.
+That would count against a reading of the title as a claim about the
+origin of divinity. On the [personal reading](../studies/04-ephesus.md),
+the question is whom Mary bore. The affirmative argument needs the
+wider mapping of [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+The round calculation leaves this editorial choice open. Only the local
+excerpt, gloss and mapping were consulted. The [indexed edition](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+was not consulted.
+
+In the [original exchange](../../sources/04-ephesus/dialogue.txt#L2-L10),
+C first tries `birth`. Does the next query need that earlier move?
+Lines 2 and 10 alone give the same SUPPORTED answer in a fresh session
+without initial books, commitments or readings.
+
+```text
+C uses 431
+C by title
+```
+
+[Recovery.Marian](../../agda/Recovery.agda) selects the first five
+`431` clauses and the [birth and title rules](../../casaubon/corpus.py#L68-L77).
+The session uses the whole book. The smaller proof uses these stages.
+
+| Round | Newly available signs |
+| --- | --- |
+| 0 | `sameperson(child,word)`, `god(word)`, `born(child,mary,human)`, `!born(word,mary,divine)`, `!originates(mary,divine)` |
+| 1 | `born(word,mary,human)` |
+| 2 | `theotokos(mary)` |
+
+The divinity premise waits one round. Using the result of `birth` in
+the same round would put the title one round too early. `tooEarly`
+excludes round one in this fragment. `agrees` checks by reduction that
+the tree recovered at round two, mapped into [Councils](../../agda/Councils.agda),
+is the positive proof of [answer 29](../../agda/Sessions.agda#L394-L405).
+The generated answer separately excludes a derivation of the opposite.
+Neither signed denial in round zero does that work.
+
+If the editor withholds the identity, the two remaining affirmative
+premises alone leave the question OPEN. The same deletion explains
+the failed pool in [the three-row trial](#which-questions-recover-the-pooled-proof).
+A direct grant of the Word’s human birth moves the inference to round
+one given divinity. A grant of the title itself, as under `1994`, puts
+it in round zero. These are different grounds for the same answer.
+
+### Why does the bound work for every finite body?
+
+[Closure.Horn](../../agda/Closure.agda) already gives finite trees and
+a criterion for distributing closure over document unions.
+[KnowledgeOrder.Semantics](../../agda/KnowledgeOrder.agda) characterizes
+derivability by truth in all models. Neither result bounds when a sign
+appears. [Rounds](../../agda/Recovery.agda) uses the very same Horn
+trees and proves a stronger statement than eventual agreement.
+
+For fixed grants, selection and positive ground rules on atoms (including
+independent signed literals), membership at round *n* is equivalent to
+a tree of depth at most *n*. Round zero contains the selected facts.
+Each successor keeps previous signs and fires rules using only the
+previous stage. Every body is a finite list. There is no requirement
+that all atoms or rules can be enumerated.
+
+* `forward` uses the depth bound at each premise. A leaf can wait
+  through any number of rounds. `schedule` takes any finite tree to
+  its own depth.
+* `backward` drops waiting steps and builds a rule node from all its
+  children. The depth is one plus their maximum, with empty maximum
+  zero. `branch` and `bound` split and recombine this inequality.
+* `stable` says that if every sign at the next stage already belongs
+  to this one, every finite tree lands here. Induction uses that
+  inclusion once at each rule node. Without it, round one above
+  shows why failure to find a sign yet cannot certify absence.
+
+In the hypothetical `Cycle`, only a denial is granted and the sole
+rule requires the very affirmation it concludes. Round zero already
+absorbs its successor. `noTree` and `noRound` exclude the affirmation
+at every depth. This example changes no registered rule.
+
+The [regression](../../tests/test_foundations_certificates.py) computes
+simultaneous rounds to the first unchanged stage. Across 150 replayed
+judgments the two certificate roots per question give 97 direct proofs,
+25 of depth one, three of depth two and 175 absences. All three
+depth-two proofs establish the title. Answer 29 uses the letter.
+Answers 93 and 95 [pool the speakers’ grants](../../sources/10-premises/dialogue.txt#L8-L13).
+A’s denial changes SUPPORTED to BOTH while the affirmative tree
+keeps its depth. Every derivation at these roots attains the first
+available round. The theorem promises no such optimal choice by a
+search procedure.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_certificates
+(cd agda && agda --no-libraries --safe --without-K All.agda)
+```
+
 ## Limits and checks
 
 A proof of absence can cease to hold as grants grow. The theorem concerns
@@ -751,6 +848,8 @@ change the signed question. Neither is generally covered.
 Run `python3.12 -B -m unittest tests.test_law_conversation` at the root and
 `agda --no-libraries All.agda` in `agda/`. The tests compare signed closures
 at six queries per example. Forward closure and backward certificate search share
-the mapped inputs. Agda checks emitted contexts and the hand-written
-proofs. The mapping from transcript to worlds and the correspondence of
-Python closure with derivability remain informal.
+the mapped inputs. [Python closure](../../casaubon/dialogue.py) can reuse
+a new head within a scan. [Certificate search](../../casaubon/certify.py)
+rejects an active cyclic dependency. Agda checks emitted contexts and
+the hand-written proofs. The theorem verifies neither Python algorithm,
+the translation of every rule, nor the mapping from transcripts to worlds.
