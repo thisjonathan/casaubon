@@ -16,6 +16,52 @@ class ConstantinopleCoverageTests(unittest.TestCase):
         self.docs = {"381": registry.DOCS["381"]}
         self.passages = catalog.load()
 
+    def test_selected_creed_grant_survives_through_the_letter(self):
+        self.assertIn("include_comparisons", inspect.signature(coverage.worklist).parameters)
+        samples = dialogue.examples()
+        claim = "sameessence(word,father)"
+        self.assertEqual(samples[21][:3], (("381", "382"), (), claim))
+        self.assertIn(claim, registry.DOCS["382"].claims)
+        baseline = coverage.worklist(self.passages, samples)
+        self.assertNotIn("comparisons", baseline)
+        report = coverage.worklist(self.passages, iter(samples), include_comparisons=True)
+        self.assertEqual(coverage.format_text(report), coverage.format_text(baseline))
+        comparisons = report.pop("comparisons")
+        self.assertEqual(report, baseline)
+        selected = next(r for r in report["worklist"]
+                        if r["document"] == "381" and r["grant"] == claim)
+        self.assertEqual(selected["judgments"], 1)
+        self.assertEqual(selected["routes"][0]["uses"][0]["sample"], 22)
+        self.assertEqual([(r["document"], r["query"], r["full"], r["linked"])
+                          for r in comparisons if r["sample"] == 22],
+                         [("381", claim, "supported", "supported"),
+                          ("382", claim, "supported", "supported")])
+
+    def test_restrict_381_with_and_without_local_evidence(self):
+        self.assertIn("include_comparisons", inspect.signature(coverage.worklist).parameters)
+        grants = {key: dict(doc.claims) for key, doc in registry.DOCS.items()}
+        rules = dict(dialogue.RULES)
+        claim, title = "sameessence(word,father)", "theotokos(mary)"
+        samples = dialogue.run([
+            "use 381", f"A ? {claim}", "A ? coworship(spirit)",
+            "A + born(word,mary,human)", f"A ? {title}", f"A ? !{title}",
+            f"A - {title}", f"A ? {title}",
+        ], quiet=True).samples
+        report = coverage.worklist(self.passages, samples, include_comparisons=True)
+        self.assertEqual([(r["query"], r["full"], r["linked"])
+                          for r in report["comparisons"]], [
+            (claim, "supported", "open"),
+            ("coworship(spirit)", "supported", "supported"),
+            ("born(word,mary,human)", "open", "open"),
+            (title, "supported", "open"),
+            ("!" + title, "opposed", "open"),
+            ("!" + title, "opposed", "open"),
+            (title, "both", "opposed"),
+            (title, "both", "opposed"),
+        ])
+        self.assertEqual({key: dict(doc.claims) for key, doc in registry.DOCS.items()}, grants)
+        self.assertEqual(dialogue.RULES, rules)
+
     def test_spirit_excerpt_leaves_five_son_grants_uncovered(self):
         baseline = coverage.audit(self.docs, self.passages)
         self.assertEqual([p.id for p in self.passages if p.document == "381"],
