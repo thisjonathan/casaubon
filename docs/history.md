@@ -35,7 +35,7 @@ where Constantine invokes conciliar agreement in a warning to Theodotus.
 What did the council agree to? For `sameessence(word,father)` case 01
 depends on the [profession §1](../sources/01-nicaea/case.json#L8-L13).
 
-Even where Athanasius speaks in his own name, whose claim follows?
+Even where Athanasius speaks in his own name, [whose claim follows?](history/countervoice.md)
 In [*Against the Arians* I §11](../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L508-L530)
 he introduces the Son’s prior absence with *γράφοντες εἰρήκατε*
 (“you said in writing”). The plural assigns the claim to his opponents.
@@ -75,6 +75,8 @@ makes it `OPPOSED` through the direct grant `!created(spirit)` in the
 editorial paraphrase. Reading Gregory’s inference into the creed would
 give that answer a step too soon. These passages leave the sequence of
 the oration and the creed uncertain and establish no borrowing.
+
+In Oration 27, [who may reason about God, and when?](history/reasoning-about-god.md)
 
 ### Reading the passages offline
 

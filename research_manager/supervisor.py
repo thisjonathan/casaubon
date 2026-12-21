@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from . import adapter as codex
-from . import browser, evidence, policy, process, protocol
+from . import browser, evidence, policy, process, protocol, prose
 from .store import PACKAGE, Conflict, Store, atomic, encode, git, lock, parse, sha
 
 
@@ -157,6 +157,15 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
             a["ordinal"] - 1,
         )
     guide = (PACKAGE / "guidance.md").read_text()
+    if prose.profile(t, parse(t["scope"])):
+        # The same exception is visible to both writer and independent critic.
+        info["objective"] += (
+            "\nFor this dedicated editorial pass, the single-paper scope and editing criteria "
+            "supersede general instructions to add a failing test or propose follow-ups. "
+            "The manager checks preservation of evidence, replay and the existing test suite. "
+            "Do not write tests or request more paths. Evaluate the writing as well as accuracy."
+        )
+        info["implementation_followup_paths"] = []
     if purpose == "replan":
         from . import replan
 

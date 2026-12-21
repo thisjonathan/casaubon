@@ -113,6 +113,143 @@ follows the main text of Open Greek and Latin’s [First1KGreek XML](https://git
 with one line break replaced by a space. The apparatus records that
 witness *f* omits the repeated verb.
 
+## Does shared worship establish unity of essence?
+
+The [theorem on pooling](../research/theory.md#one-theorem-about-all-selections)
+gives a starting point. In this collection every registered rule has a
+premise whose individual suppliers already prove its conclusion.
+Consequently every sign in a pool comes from some member’s closure.
+The guide’s [two-premise trial](../research/theory.md#a-rule-invisible-on-every-individual-document)
+breaks that property. It takes shared worship and a denial of creation
+to establish `sameessence(spirit,father)`. **With an explicit premise
+of unity, 381 and 382 still suffice. The pair of 381 and Quicumque
+now needs a third witness.**
+What warrants even this stricter inference?
+
+### From receiving worship to deserving it
+
+Both readings grant that the Spirit receives worship with Father and
+Son. The participle in `381` gives no count of essences. The Son clause
+relates the Word to the Father. Substituting the Spirit for the Word
+would change the subject. The [Latin Spirit clause](https://sourcebooks.fordham.edu/source/quicumque.asp)
+in the [Quicumque mapping](../../sources/13-procession/case.json#L13-L22)
+excludes creation. On either a distributive or a collective reading of
+the two sources of procession, that denial leaves the essence count
+unsettled. The two fragments share procession from the Father on the
+registered reading. Comparing `382` with `Quicumque` yields only
+`!created(spirit)`. No sign is common to all three.
+
+Gregory gives the stronger reading a serious argument. In
+[Oration 31 §28](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2562-L2574)
+he names Father, Son and Spirit as God and professes *θεότητα μίαν*
+(tentatively, “one Godhead”), undivided even in essence. His question
+*εἰ δὲ προσκυνητόν, πῶς οὐ σεπτόν;* (my tentative gloss, “If worthy
+of worship, how is it not worthy of reverence?”) follows an appeal to
+baptism. He goes on to ask how what deserves reverence could fail to be
+God. In [§10](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L875-L878)
+the answer to the question about consubstantiality is *εἴπερ θεός*
+(tentatively, “if indeed God”). These are excerpts from the main text
+of the same [local edition](../../sources/_texts/first1k/README.md),
+`oration-31`, Open Greek and Latin [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+One line break in the question became a space.
+
+A reader might hear the creed itself as affirming the Spirit’s worthiness
+to receive worship. On Gregory’s reasoning that would give grounds to go further
+even without borrowing the denial from another document. The objection
+is that reporting joint worship and excluding creaturehood still leave
+unstated **what puts the Spirit inside the unity being counted**.
+Gregory has already named the Spirit as God in §28. Reading his argument
+back into the participle would settle the very point in dispute.
+
+For the stricter trial I read `count(essences,one)` across the documents
+as counting Father, Word and Spirit by sameness of divine essence. On that hypothesis the
+three belong to one class, so Father and Spirit belong together.
+A count on just Father and Word could equally be one and say nothing
+about the Spirit. The [count predicate](../../casaubon/corpus.py#L24-L33)
+records neither domain nor criterion. The [coverage condition](../../agda/Counting.agda#L13-L31)
+applies only to eligible bearers. Thus the trial still depends on an
+editorial judgment about eligibility. With that domain stipulated in
+advance, worship and denial are evidential requirements for applying
+the rule, logically redundant for membership in the single class.
+Neither trial transcribes Gregory or attributes a joint argument to
+these witnesses.
+
+### Which witness supplies the missing premise?
+
+The stricter rule adds the last premise to the guide’s trial.
+
+~~~text
+coworship(spirit), !created(spirit), count(essences,one)
+    → sameessence(spirit,father)
+~~~
+
+The conclusion occurs in no grant or registered rule, and its denial
+never follows. Thus the registered answer stays `OPEN` for every
+selection of these fragments. In either trial the answer becomes
+`SUPPORTED` exactly when the pool meets every premise’s supplier set.
+This is an instance of the guide’s result for a new, unused conclusion.
+The old premises still
+obey [additivity](../../agda/Closure.agda#L38-L54), and the new rule
+is the only way to finish the proof.
+
+Only `381` supplies worship. Either `382` or `Quicumque` supplies the
+denial. This proves the two minimal pairs in the first trial. For unity
+the [confession in 382](../../sources/03-constantinople/case.json#L25-L30)
+already supplies the count. The remaining suppliers are
+[`362`, *Tomus* §§5–6, and `Tert25`, *Adversus Praxean* 25.1](02-hypostasis.md#read-the-two-witnesses),
+and [`553`, Anathema 1](../../sources/06-one-nature/case.json#L4-L11)
+in the [Constantinople II mapping](https://www.papalencyclicals.net/councils/ecum05.htm).
+For `362` and `553` I rely on local mappings. The exact count in
+`Tert25` is the reading of [*ad substantiae unitatem*](../../sources/catalog.json#L271-L283).
+The minimal pools with unity are therefore
+
+* `381 + 382`
+* `381 + Quicumque + 362`
+* `381 + Quicumque + Tert25`
+* `381 + Quicumque + 553`
+
+Every success containing `382` contains the first pair. Without `382`
+both `381` and `Quicumque` are necessary and exactly one further
+supplier suffices. This proves minimality and exhausts larger pools.
+The [audit](../../casaubon/theory.py#L31-L52) returns `381 + 382 + 362`
+by choosing a supplier separately for each premise. Deleting `362`
+preserves the proof. The audit witnesses failure of additivity.
+It need not find a minimal witness.
+
+**What can a reader recover from the answers alone?** More generally,
+suppose a monotone condition for success is strengthened by requiring
+one extra sign with additive supply. If some pool passes the old test
+and fails the new one, that pool identifies *every* supplier of the
+extra sign. It contains none, and adding any one document preserves
+the old success. Hence the new answer after that addition is positive
+exactly when the added document supplies the sign. If there is no such
+pool, every old minimal success already meets the supplier set, and
+the extra requirement changes no answer.
+
+Here `381 + Quicumque` is precisely such a test. Adding `382` reveals
+its count even though the resulting triple is redundant. Adding
+`Tert25` tests the rival reading in [study 02](02-hypostasis.md).
+If unity describes what the three share without specifying an exact
+number, withholding that grant alone returns this triple to `OPEN`
+and removes just its entry from the list. The Greek clause and the
+Latin denial stay fixed. Requiring the same document to supply both
+denial and unity would instead leave only the first pair.
+
+The [offline test](../../tests/test_structure_bridge.py) starts with
+whole documents, no personal commitments or reading choices. It compares
+both trials with registered closure for all 1,794 selections of size
+zero through three, including all 22 unchanged singletons. Three
+documents suffice because one supplier per premise always witnesses
+success. These are pooled grants in Python, outside the dialogue rules
+and emitted certificates.
+
+~~~sh
+python3.12 -B -m casaubon.patristics oration-31 28
+python3.12 -B -m casaubon.patristics oration-31 10
+python3.12 -B -m unittest tests.test_structure_bridge
+~~~
+
 ## Reproduction
 
 From the repository root the search finds `constantinople-spirit`.

@@ -2,43 +2,216 @@
 
 [The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
 
-[When is a verdict enough to share?](theory.md) connects the studies
-through closure, observations and admissible assignments. One criterion
-explains why every minimal document support is a singleton. One
-experimental rule breaks that property while preserving every individual
-answer. [The executable checks](../../tests/test_structures.py) also
-compare minimum messages and compatible choices of interpretation.
+A scholar has recorded how 22 fragments bear on the expression “one
+nature”, but the entry for the Cairo agreement has been lost. A note
+also indicates that the editor withheld one premise from the collection.
+Can we tell whether the scholar understood “one” as a claim about fusion
+or as an exact count of natures?
 
-How much of the collection would we need to recover the differences
-between readings of *hypostasis*, *nature*, *will* and *suffering*?
-Two fragments suffice. A selection that keeps working after the loss
-of any one fragment needs five. The gap depends on a curious feature
-of the model. Sometimes the only way to tell two readings apart is
-that a text rules out one and leaves the other open.
+The answer depends on what survives of the editor’s notes. If we know
+which premise was withheld, we can always distinguish those two readings
+from the remaining 21 answers. If the note omits that detail, there is a
+record that fits either reading equally well. The extra information we
+need concerns how the passages were interpreted, even though the loss
+that first drew our attention occurred in copying.
 
-What happens if the editor changes a premise inside a document?
-[An alternative mapping study](observations.md) identifies one grant
-about crucifixion that changes the minimum selection from two to three.
-It also asks which conclusions about Augustine survive two readings
-of *unum principium*.
+This example brings together two questions that recur throughout the
+[research papers](#investigations). What can a reader recover from the
+answers a collection supplies, and how much of the reasoning that
+produced them must accompany those answers?
 
-[Which withdrawals reduce the correction radius?](error-correction.md#which-withdrawals-reduce-the-correction-radius)
-Seven of 114 single withdrawals do so. Three affect both nature phrases
-and four affect “God suffered”. Leo and Cyril both support suffering in
-the flesh, but only Cyril retains that answer without crucifixion.
-The [copies that fit two readings](error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)
-show where one wrong answer can obscure the distinction between fusion
-and number, or three can obscure the respect in which the Word suffered.
+## How many differences must survive?
 
-What counts as one copying error? When a reader
-[records both will questions](error-correction.md#does-recording-both-will-questions-help)
+[Witness selection](witnesses.md) and [error correction](error-correction.md)
+both depend on how often two readings of the same phrase yield different
+answers. For each reading we record a verdict against every selected
+fragment, evaluating each document independently. Each entry records
+whether the affirmation follows and whether its denial follows. An
+answer of OPEN tells us that neither follows from this fragment. Losing
+that entry would deprive us even of this information.
+
+The distinction matters in the simplest case of a damaged record.
+If exactly one witness separates two readings, the loss of that witness
+makes them indistinguishable. A second witness suffices to prevent this.
+[ResilientObservations.Deletion.classification](../../agda/Separation.agda)
+proves the equivalence for decidable key equality, requiring separation
+at the outset as well as after every single deletion. The first
+requirement excludes the empty selection, which has no key to delete.
+In the same module, `uniqueReading` establishes that three differences
+per pair suffice to correct a single mistaken answer when equality of
+readings is decidable.
+
+**A common criterion.** We can extend this reasoning to editorial
+uncertainty by asking what would count as a rival explanation of the
+same record. Fix a finite selection of documents, a phrase with at
+least two readings and a nonempty finite family of admissible mappings.
+If the editor identifies the mapping, rival readings must be evaluated
+under that same choice. Otherwise each rival may use any one admissible
+mapping for the entire record. Let D be the smallest number of entries
+on which such rivals disagree. The reading can be recovered from every
+copy with at most e marked erasures and t arbitrary substitutions elsewhere
+exactly when **D > e + 2t**.
+
+To see why an error costs twice as much as a known omission, suppose
+two readings account for the same copy. They must agree wherever the
+copy is intact and neither account alleges an error. The omissions can
+therefore conceal at most e differences, while each account can explain
+away another t. Conversely, if D ≤ e + 2t, erasing min(e, D) differences
+from a closest pair leaves at most 2t. By taking one original’s answers
+on up to t of these entries and the other’s on the rest, we obtain a
+single copy compatible with both. This argument establishes a criterion
+for recovering the reading even when the mapping remains unknown. The
+extension to simultaneous errors and erasures and to hidden mappings
+is a paper argument beyond the Agda results above.
+
+With the registered mapping, two well-chosen fragments give D ≥ 1
+for all eleven comparisons, while D ≥ 2 requires five. The
+[observation study](observations.md) finds a different minimum of three
+when a selection must distinguish every pair both at baseline and after
+any single omission at `553`. In particular, withholding the crucifixion
+premise assigned to anathema 10 removes a distinction about suffering.
+Even a selection that works for every reported mapping can fail when
+the editor’s choice is hidden, as the case of “one nature” illustrates.
+
+## What if the copy omits the editor’s decision?
+
+The local gloss of [Vincent of Lérins, *Commonitorium* XIV, analogy of soul and flesh](../../sources/catalog.json#L285-L301)
+renders *non confundendo* as “without confusion”. The
+[Vincent14 mapping](../../sources/05-chalcedon/case.json#L28-L37)
+takes these words to deny fusion in the technical sense (`!fusion`).
+A more cautious editor might retain Vincent’s description of union
+while withholding that identification. At [`681`, Exposition following the five synods](../../sources/07-wills/case.json#L8-L15),
+the premise `count(natures,two)` excludes an exact count of one.
+Omitting this count tests what the record can lose. The comparison
+relies on local evidence, with [The Latin Library](https://thelatinlibrary.com/vicentius.html)
+and the [council edition](https://www.papalencyclicals.net/councils/ecum06.htm)
+listed for attribution and left unconsulted.
+
+Only three witnesses separate fusion from number under the registered
+mapping, namely `Vincent14`, `681` and `2014`. Because a single withdrawal
+can affect only one document, a reported withdrawal can reduce any
+initial distance d to no less than d − 1. When the choice is hidden,
+each account can lose a different witness and the lower bound falls
+to d − 2. Both bounds are attained here. Withholding Vincent’s denial
+already removes one difference, and the following two explanations
+leave Cairo as the sole point of disagreement.
+
+| Explanation | Vincent14 | 681 | 2014 |
+| --- | --- | --- | --- |
+| Fusion without Vincent’s denial | OPEN | OPEN | OPPOSED |
+| Number without the council’s count | OPEN | OPEN | OPEN |
+
+Both explanations yield OPPOSED at `451` and `553` and OPEN at the
+other seventeen keys. Once the entry for [Cairo §§4–5](../../sources/07-wills/case.json)
+is lost, the records coincide. Each explanation requires just one
+withdrawal. The ambiguity arises because we no longer know whether
+the editor withheld Vincent’s denial or the council’s count.
+
+The [withdrawal study](error-correction.md#which-withdrawals-reduce-the-correction-radius)
+finds seven of 114 withdrawals that reduce the number of errors a
+reader can correct. Three affect both nature phrases and four affect
+suffering. For instance, Leo and Cyril both support suffering in the
+flesh, but only Cyril retains that answer without crucifixion. The
+[ambiguous copies](error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)
+in that study assume a common withdrawal. The table below shows how
+far the minimum distance can fall across all 22 documents when we
+relax that assumption. The reported column considers the baseline and
+all 114 single withdrawals in turn. The hidden column admits all
+115 × 115 ordered choices, including those where the rivals agree.
+
+| Phrase | Readings | Registered | Reported | Hidden |
+| --- | --- | ---: | ---: | ---: |
+| one hypostasis | essence / person | 4 | 3 | 3 |
+| three hypostases | essence / person | 4 | 3 | 3 |
+| one will | natural / personal | 2 | 1 | 1 |
+| two wills | natural / personal | 2 | 1 | 1 |
+| one nature | union / fusion | 4 | 3 | 3 |
+| one nature | union / number | 4 | 3 | 2 |
+| one nature | fusion / number | 3 | 2 | 1 |
+| one incarnate nature | union / fusion | 4 | 3 | 3 |
+| one incarnate nature | union / number | 4 | 3 | 2 |
+| one incarnate nature | fusion / number | 3 | 2 | 1 |
+| god suffered | flesh / divinity | 7 | 6 | 5 |
+
+The [offline check](../../tests/test_foundations_synthesis.py) recomputes
+signed closure in rounds, compares distinct records for the hidden
+minimum and deletes Cairo directly under every common choice as a control.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_synthesis
+```
+
+## Which changes to the observation matter?
+
+Whether a scholar can correct a copying error also depends on the
+unit of transmission. When someone [records both will questions](error-correction.md#does-recording-both-will-questions-help)
 in one fixed sense, the 44 answers have distance 4 and correction radius 1.
-The 22 document pairs have distance 2 and correction radius 0.
-In the order (one will, two wills), a copy might show
+A reader can therefore recover the intended sense even if one answer was
+copied incorrectly. If the two answers for a document travel together,
+however, the four differences occur in just two documents. The resulting
+22 document pairs have distance 2 and correction radius 0, so a single
+mistaken pair can defeat recovery.
+
+For example, in the order “one will”, “two wills”, a copy might read
 `681` (OPPOSED, SUPPORTED) and `2014` (SUPPORTED, OPPOSED).
-The council fits the natural reading and Cairo fits the personal reading.
-If one pair was copied wrongly, either reading could be the original.
-The other twenty fragments leave both questions open.
+The council entry fits the natural reading and Cairo’s fits the personal
+reading. Since the other twenty fragments leave both questions open,
+we have no way to decide which of those two entries to correct.
+
+The [original exchange](../../sources/07-wills/dialogue.txt) and its
+[eight-move reduction](error-correction.md#two-ways-to-get-the-same-record)
+illustrate what changes when evidence accumulates. Both speakers
+begin with `681` and no local grants or readings, but only B adds
+Cairo. The four replies to “one will” are AMBIGUOUS, OPPOSED, OPEN and
+SUPPORTED. For the distance calculation we need the answer at each key
+in isolation. [OneWill.certified](../../agda/Separation.agda) checks
+those separate verdicts against the specified contexts.
+
+Other studies vary what the reader can learn from a reply.
+[Translation loss](translation-loss.md) asks which distinctions survive
+a coarser record. With [adaptive questions](minimal-questions.md), an
+examiner can choose the next witness in light of the last answer, so a
+lower bound for fixed selections need not hold for the depth of the
+question tree. In the [attribution study](attribution.md), the unknown
+is the identity of the speaker. Exchanging the speakers preserves their
+shared and pooled answers about prior absence, a symmetry that a named
+witness can break.
+
+## Why does pooling need a different theorem?
+
+So far we have treated each document as a separate source of answers.
+[Hidden bridges](hidden-bridges.md) asks what becomes provable when
+we put the premises together. In the registered collection, each
+inference rule has a premise whose individual witnesses all prove the
+conclusion. The [closure theorem](theory.md#one-theorem-about-all-selections)
+shows why this is enough to ensure that every sign provable from a
+pool already follows from one of its members.
+
+The same result explains both the 177 singleton supports and the
+persistence of ties in [silent pairs](silent-pairs.md). Since pooling
+combines the two signs of a verdict by coordinatewise OR, two witnesses
+that agree on a fixed question continue to agree after the addition
+of any common selection of documents. The conclusion extends beyond
+the 780 comparisons in the study. Its dependence on the rules becomes
+clear in the [theory study](theory.md) and its [checks](../../tests/test_structures.py),
+where a hypothetical rule about worship and creaturehood defeats the
+union law without changing any individual closure.
+
+The distinction is easier to see between speakers. Someone who grants
+the child’s birth and someone who grants nothing both leave Mary’s title
+OPEN, yet only the former can complete the argument when a partner
+supplies identity and divinity. [Minimum reports](minimal-pool.md)
+must preserve this difference in what a partner can contribute.
+
+The converse difficulty arises when we seek [common ground](common-ground.md).
+John supplies procession from the Father directly, whereas Augustine’s
+reader can derive it from joint origin. Intersecting their premises
+would erase an agreement that is visible in their conclusions. Whether
+*unum principium* warrants the [contextual reading](observations.md#a-family-of-mappings-for-augustine)
+remains a question about the text. Agda checks consequences within
+specified contexts, including the distinction between a signed denial
+and a proof that a derivation is impossible. The choice of premises
+remains with the historian.
 
 ## Investigations
 

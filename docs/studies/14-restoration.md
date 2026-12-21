@@ -102,11 +102,109 @@ formal clash. It would be premature to attribute that clash to the authors.
 The construction supplied the rule of incompatibility. Universal
 deification remains open throughout.
 
+## Does “one end” require one time?
+
+The closest [local theorem about witnesses](../research/observations.md#when-do-local-ties-combine)
+gives a precise first answer. In [Observations.agda](../../agda/Observations.agda),
+**Independent.combine** assembles a witness for each subject into a
+function. With persons as subjects and times as witnesses, this gives
+each person a date of healing. **Correlated.impossible** shows why a
+single choice can fail even for two subjects. The demand for one date
+goes beyond the first theorem. What changes if healing lasts?
+
+The trial above has no clock. Its closure contains W or lacks it according
+to the grants and bridges. A reader who observes only W cannot recover
+dates from it. The following two readings of W differ in which assignments
+of dates they admit. Neither changes the rules of the trial.
+
+Suppose a fixed nonempty population $X$ shares a time scale
+$\mathbb N=\{0,1,\ldots\}$. Let $H(x,t)$ mean that the will of $x$ is
+healed at $t$. Write $D(x,t)$ for lasting healing from $t$ onward,
+that is, $\forall s\ge t,\ H(x,s)$. Then
+
+$$
+I = \forall x\in X\;\exists t\in\mathbb N,\ D(x,t)
+\qquad
+U = \exists t\in\mathbb N\;\forall x\in X,\ D(x,t).
+$$
+
+I says that each will is eventually healed for good. U says that
+there comes a time from which all wills are healed for good.
+
+**When can the quantifiers change places?** U always implies I.
+Assuming I, each person has a least date $h(x)$ from which healing
+lasts, by well-ordering. Then
+
+$$
+U \iff \exists B\in\mathbb N\;\forall x\in X,\ h(x)\le B.
+$$
+
+Indeed a common date bounds every least date. Conversely, every
+$s\ge B$ is at least $h(x)$ for every $x$, so all are healed throughout
+that same future. They may have begun to heal at different times.
+For finitely many persons the maximum of the dates suffices.
+
+More generally, fix a nonempty partially ordered time scale. A predicate
+is persistent if it continues to hold at every later time. The exchange
+works for **all persistent predicates with given individual witnesses**
+exactly when the range of every function from $X$ to that scale has an
+upper bound in the scale. Given the witnesses, an
+upper bound works by persistence. For necessity, any function $f$
+defines a persistent predicate $f(x)\le t$ witnessed at $f(x)$.
+A common witness bounds $f$. This argument takes the individual
+witnesses as given and needs no least dates. It distinguishes a guarantee
+for all possible histories from a bound in one particular history.
+
+**Countermodel.** Take $X=\mathbb N$ and let $H(n,t)$ mean $n\le t$.
+Then $h(n)=n$. Every nonempty finite group heals by its largest index, yet
+at any proposed deadline $B$ the person $n=B+1$ is still unhealed.
+Thus I holds and U fails. Someone remains unhealed at every date
+although no one remains unhealed forever. On the very same population,
+healing from $h(n)=\min(n,2)$ onward gives U at time 2. An infinite
+population alone settles neither question.
+
+**What if healing can lapse?** If H persists, H and D coincide.
+Otherwise even a bound on first recoveries need not give a single
+instant of general recovery. Two persons healed only at 0 and only at
+1 respectively have no such instant. If their healed times are instead
+$\{0,1\}$ and $\{1,2\}$, they coincide at 1 but lack a common healed
+future. For a single instant the exact condition is a nonempty
+intersection of the sets of healed times. Using D makes the bound
+apply to permanent recoveries even when earlier recoveries lapse.
+
+### What difference would the bound make to the excerpts?
+
+* In **Origen, I.6.1**, “one end” might name a common good. Even if
+  the tentative recall were asserted, its scope extended to every human
+  person and subjection read as lasting healing of the will, that reading
+  would give I. Reading the end as a stage reached by all together
+  would add U. A bound on the dates would close precisely that gap.
+  The quoted possibility supplies no such bound.
+* In **Gregory’s reply about bodily age**, even a single resurrection
+  day would date the reconstitution of nature. It would bound the dates
+  of healing only with a further premise, for example that every will
+  is healed permanently by that day. Neither the definition nor the
+  many ears of grain gives that premise or a finite census.
+* In **Augustine, XXI.23**, suppose at least one person in $X$ undergoes
+  punishment forever and punishment excludes a healed will at each
+  time. That person would already defeat I, hence U. The countermodel
+  cannot supply such a person. If punishment can coexist with healing,
+  the argument from equal durations alone decides neither formula.
+  The trial’s exclusion concerning enjoyment J is a separate assumption.
+
+The [finite check](../../tests/test_structure_return.py) gives each person
+a set of admissible times and joins the rows on one shared time variable.
+For each initial group of size 1 through 6 and times 0 through 5, the
+earliest common time in each example equals the largest individual date. The
+growing example defeats deadlines 0 through 4 by adding the next person.
+The argument for arbitrary $B$ above carries the infinite conclusion.
+This temporal argument has no Agda certificate.
+
 The passages above are short English selections from the linked editions
 as reproduced by New Advent. The argument and tests run offline. Further
 development would need to defend the bridges against wider passages and
 their original languages.
 
 ~~~sh
-python3.12 -B -m unittest tests.test_restoration
+python3.12 -B -m unittest tests.test_restoration tests.test_structure_return
 ~~~

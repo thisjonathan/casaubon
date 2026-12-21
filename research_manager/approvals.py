@@ -153,6 +153,12 @@ def correction(action, data):
             "Start over with fresh evidence. Cite .rmgr-scratch/name without surrounding "
             "whitespace and declare name in artifacts. Do not reuse quarantined results."
         )
+    if action == "paper evidence":
+        issues = [v.get("reason") or k for k, v in data["verification"].items()
+                  if v["status"] != "pass"]
+        return ("Revise the article only. Restore the original headings, quoted blocks, "
+                "tables, examples, equations and links. Check the existing tests for "
+                "required evidence and re-read the revised paragraphs. Failures " + encode(issues))
     if action in ("base-regression", "missing regression"):
         return (
             "There was no failing regression assertion on the base. Add an unconditional assertion "
@@ -170,7 +176,8 @@ def correction(action, data):
     critic = data["critic"]["result"]
     return (
         f"The independent critic returned {critic['verdict']}. Reproduce the reported problem "
-        "and add a focused regression test.\n"
+        "and check the revised reading against the original evidence. For behavior changes "
+        "add a focused regression test.\n"
         + "Critic objection "
         + encode(critic["objection"])[:4096]
         + "\nUnresolved "

@@ -9,7 +9,7 @@
           "task": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 32
+            "maxLength": 256
           },
           "finding": {
             "type": "string",

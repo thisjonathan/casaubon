@@ -754,3 +754,129 @@ Leo’s crucifixion premise still gives B and the pool **SUPPORTED**
 through `cross`. The two readers share no signed conclusion in either
 trial. The calculus has no predicate for capacity, so these trials
 leave the force of Gregory’s adjective to the reader.
+
+## How many books does a proof need?
+
+Does the second route through [Cyril’s Anathema 12](#can-different-books-grant-the-same-event-directly)
+count as another support? The answer depends on what can be withdrawn.
+When a whole book is the unit, both routes lose the same grant.
+When the two mapped claims are offered separately as local premises,
+either one suffices for human suffering. Each is then a different
+minimal support.
+
+[GrantSupports.agda](../../agda/GrantSupports.agda) supplies the step
+between the [leaf bound](../research/hidden-bridges.md) and the
+[search by subsets](../supports/README.md). For a fixed signed question
+and the registered rules, **the sufficient contexts are exactly those
+containing the leaf set of some finite derivation**. Thus their
+inclusion-minimal elements coincide with the inclusion-minimal realized
+leaf sets. Several incomparable minima may exist.
+
+The nearest result, `transport`, moves a proof along an inclusion.
+It does not identify a smaller context to start from. The
+[one-step model theorem](#from-one-step-to-all-consequences) gives a way
+to find one. In the model `collect`, a local assumption contributes its
+signed grant and a documentary clause contributes its book key. A rule
+combines the trees of all its premises and transports each premise proof
+into their union. A tree records occurrences. Its membership predicate
+contracts repeated grants under mutual inclusion, without identifying
+the witnesses of membership.
+
+* For any proof, `inside` places its leaves in the original context.
+  The model also gives a proof on those leaves alone. Hence `rebuild`
+  works in any context containing them.
+* If Γ is minimal, every proof whose leaves lie in Γ uses all of Γ
+  by `exhausts`. Otherwise its replay would suffice on fewer grants.
+  Applying this to Γ’s own proof gives `toLeaves`.
+* Conversely, suppose Γ presents a realized minimal leaf set. Its
+  witness replays in Γ. Any sufficient subcontext has a proof with
+  leaves inside it, so those leaves must cover Γ. This gives
+  `toPremises`, even if the original witness came from a larger pool.
+
+Here inclusion means a map of access witnesses for each grant.
+Minimality requires the reverse inclusion for every sufficient
+subcontext. No decision procedure, unique proof or
+[additivity of whole documents](../research/theory.md) is assumed.
+The registered rules all have premises, so even the first leaf of
+a proof witnesses that a successful singleton is minimal. This last
+argument would fail with an unconditional rule. The theorem concerns
+one sign at a time. A derivation of a denial differs from a proof
+that an affirmation is impossible.
+
+### Can a used book be dispensable?
+
+For `suffered(word,human)`, the [Ephesus mapping](../../sources/04-ephesus/case.json)
+and [Chalcedon mapping](../../sources/05-chalcedon/case.json) give five
+ways through the four selected books.
+
+| Last step | Book occurrences in premise order | Minimal set? |
+| --- | --- | --- |
+| Direct suffering | Cyril12 | Yes |
+| `cross` | Cyril12 | Yes, the same set |
+| `cross` | Leo28 | Yes |
+| `passion` | 431, 431 | Yes, one book |
+| `passion` | 451, 431 | No |
+
+In the last row [451, Definition, final confession](https://www.papalencyclicals.net/councils/ecum04.htm)
+supplies identity and [431, Cyril II, suffering](https://www.papalencyclicals.net/councils/ecum03.htm)
+supplies the child’s suffering. Cyril II, union and birth already supplies
+identity. The proof `redundant` uses that replacement to refute minimality
+even though both books occur. The first two rows have distinct proof
+terms. The fourth row illustrates contraction.
+
+What if the two clauses of `431` can be withdrawn separately?
+In the hypothetical context of `twoGrants`, only the local premises
+`sameperson(child,word)` and `suffered(child,human)` remain. Agda
+checks that every proof in a subcontext needs both. There is no book
+to supply the event and no crucifixion premise for `cross`. Of the
+four subsets only the pair succeeds. Thus the same theorem covers
+both a one-book minimum and a two-premise minimum.
+
+The [local catalog](../../sources/catalog.json#L126-L155) reads both
+events in the required confession as human. Withholding Cyril’s direct
+suffering claim alone would remove the first row and leave the singleton
+intact. Reading *dicitur* in [Leo28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+as mere report would instead remove Leo’s crucifixion grant and his
+singleton. Both trials leave the full pool **SUPPORTED**. This observation
+cannot choose between the [editorial readings](../../sources/04-ephesus/README.md#god-suffered).
+Only local excerpts and mappings were consulted. The linked editions
+remain unconsulted.
+
+Each transcript starts in a fresh `python3.12 -B dialogue.py` session
+with no grants or readings. A pools the shared book with three personal
+selections. The question uses an explicit formula.
+
+```text
+use 431
+A uses 451 Cyril12 Leo28
+A ? suffered(word,human)
+```
+
+Deleting the middle move preserves **SUPPORTED** through `passion`.
+
+```text
+use 431
+A ? suffered(word,human)
+```
+
+Replacing the remaining book gives **OPEN** within this fragment.
+
+```text
+use 451
+A ? suffered(word,human)
+```
+
+The [offline test](../../tests/test_foundations_supports.py) follows
+every alternative backwards until grants or exhausted rules in this
+acyclic slice. It checks forward closure on all 16 subsets, including
+the empty one. Exactly 14 prove the event and none proves its denial.
+Five proofs give four distinct leaf sets and three minima. The calculation
+checks this instance independently of Agda. It does not verify the
+Python implementation for arbitrary inputs.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_supports
+python3.12 -B -m casaubon.supports 'suffered(word,human)' \
+  --doc 431 --doc 451 --doc Cyril12 --doc Leo28 --max-checks 16
+(cd agda && agda --no-libraries --safe --without-K All.agda)
+```
