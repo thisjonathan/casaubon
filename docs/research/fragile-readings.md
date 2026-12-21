@@ -16,18 +16,19 @@ How much more would an editor have to withhold before **every** fragment
 gave the same answer to fusion and to a count of exactly one nature?
 Three witnesses distinguish the readings, whereas only two distinguish
 natural from personal will. If each difference cost one premise, the
-distinction about will would be uniquely vulnerable. In fact the two
-distinctions tie. Each takes three withdrawals from a common mapping,
-or two on one side and one on the other if the mappings can differ.
+distinction about will would be uniquely vulnerable. The answer turns
+on what the editor is prepared to separate. Withholding individual
+premises costs three withdrawals in either case. Withholding whole
+passages breaks the tie because Cairo §8 supplies both counts of will.
 
 ## Where does the third withdrawal go?
 
 A record gives one answer per fragment, keeping all 22 keys separate.
 Each answer reports whether the claim follows and whether its signed
 denial follows. OPEN means that neither follows from these premises.
-A withdrawal removes one direct grant at one key, after which all
-consequences are computed afresh. No witness goes missing and no
-answer is miscopied.
+For the first comparison a withdrawal removes one direct grant, a
+premise attributed to a particular witness. We then derive the
+consequences afresh, keeping even an empty fragment in the record.
 
 After Vincent’s denial goes, two differences remain. The
 [Exposition following the five synods](../../sources/07-wills/case.json)
@@ -85,7 +86,9 @@ Thus the shared minimum lies between the larger independent cost and
 the sum. A common choice works on each side, and the union of separate
 choices clears both sides at every difference. The latter argument
 would need reconsideration for answers sharing a sign, or for a
-convention binding several passages together.
+[convention binding choices across documents](theory.md#when-a-convention-must-travel-between-texts).
+
+### Costs in individual grants
 
 | Phrase | Readings | Differing keys | Independent left, right | Per account | Total independent | Shared |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -112,11 +115,84 @@ there. The count of two natures, by contrast, plays no part in that
 rule. At `451` and `553` the editor must withdraw the count as well
 as break the argument for union, bringing the shared cost to six.
 
-Even one answer can require two withdrawals. In
-[`Cyril12`, anathema 12](../../sources/04-ephesus/case.json), suffering
-in the flesh is granted directly and follows again from crucifixion.
-The cost measures how the editor recorded the argument. It gives no
-reason to prefer one interpretation of Vincent’s Latin.
+The count of two and the denial of fusion are logically distinct. Yet
+at Chalcedon the editor took both from the final confession. What if
+the reservation concerns the use of that passage as evidence at all?
+
+## What changes when a whole passage is withheld?
+
+A passage here comprises all the grants filed under one exact locator
+in one document. Thus the [mapping for `553`](../../sources/06-one-nature/case.json)
+keeps anathemas 7–8 together. Withholding that pair removes the count
+and, with it, the denial of fusion on which the proof of `united`
+depends. Withholding anathemas 4–5 instead would also break that proof,
+but the count would survive. Only the first choice leaves both
+questions OPEN.
+
+The same argument about proofs applies to any partition of a document’s
+grants. Each proof yields a list of groups, one for each distinct
+source of its premises. The proof survives exactly when every group
+on its list is retained. To clear a sign the editor must therefore
+withhold at least one group on each of its lists. As long as choices
+remain free across documents,
+[Independent.combine](../../agda/Observations.agda#L69) still assembles
+the local solutions. Each differing key costs at least one passage
+because a withdrawal elsewhere leaves its answers intact. In all eleven
+comparisons a single passage at each such key makes both answers OPEN.
+That explains why the last column below always equals the first
+numerical column.
+
+| Phrase | Readings | Differing keys | Independent left, right | Per account | Total independent | Shared |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| one hypostasis | essence / person | 4 | 4, 3 | 4 | 7 | 4 |
+| three hypostases | essence / person | 4 | 4, 3 | 4 | 7 | 4 |
+| one will | natural / personal | 2 | 2, 1 | 2 | 3 | 2 |
+| two wills | natural / personal | 2 | 2, 1 | 2 | 3 | 2 |
+| one nature | union / fusion | 4 | 3, 4 | 4 | 7 | 4 |
+| one nature | union / number | 4 | 3, 3 | 3 | 6 | 4 |
+| one nature | fusion / number | 3 | 2, 1 | 2 | 3 | 3 |
+| one incarnate nature | union / fusion | 4 | 3, 4 | 4 | 7 | 4 |
+| one incarnate nature | union / number | 4 | 3, 3 | 3 | 6 | 4 |
+| one incarnate nature | fusion / number | 3 | 2, 1 | 2 | 3 | 3 |
+| god suffered | flesh / divinity | 7 | 5, 4 | 5 | 9 | 7 |
+
+For either numeral, the natural reading of will needs two passages
+withheld, the council’s Exposition on natural volitions and action
+and [Cairo §8](../../sources/07-wills/case.json). The personal reading
+needs only §8. A shared account pays for §8 once, even though the
+editor loses the count of subjects and the count of operations along
+with both will counts. Those further losses illustrate how two records
+can agree on the questions under study while the evidence available
+for other questions changes.
+
+Fusion and number have the same independent costs of two and one,
+but here the two sides have no passage in common. Vincent’s analogy
+and Cairo §§4–5 supply the denials of fusion, while the council’s
+Exposition following the five synods supplies the count. All three
+passages must go. At `451` and `553` the two readings already agree
+in opposition. It is the comparison of **union** with number that
+benefits from the joint loss of count and denial there, falling from
+six withdrawals to four and drawing level with union versus fusion.
+
+### Two proofs in one confession
+
+Why does even the independent cost of the flesh reading fall from
+six to five? In the [excerpt from Cyril’s twelfth anathema](../../sources/04-ephesus/README.md#god-suffered),
+“in the flesh” qualifies both suffering and crucifixion. The
+[mapping for `Cyril12`](../../sources/04-ephesus/case.json) takes each
+as a human predication of the Word. If the editor withholds
+`suffered(word,human)`, the [rule `cross`](../../casaubon/corpus.py#L72)
+still derives it from `crucified(word,human)`. Withholding crucifixion
+alone leaves the direct assertion. Withholding anathema 12 removes
+both proofs at once and leaves human suffering OPEN in that fragment.
+
+At Cairo two answers depend on a single passage. In Cyril a single
+passage supplies two proofs of **one** answer. The distinction matters to an editor
+who doubts whether “flesh” licenses the same human attribution in both
+clauses. Counting by grant allows the editor to accept one attribution
+alone. Counting by passage measures what is lost if the editor suspends
+judgment on the whole confession. Neither calculation decides how to
+read Cyril’s phrase or Vincent’s *non confundendo*.
 
 ## Scope and offline check
 
@@ -128,12 +204,14 @@ two withdrawals, so larger local choices cannot improve that cost.
 Each side can already reach OPEN within two, which also bounds the
 independent search. A separate backward construction enumerates proof
 leaves and tests subsets in increasing size through the first set
-meeting every proof. These minima concern the registered rules and
-arbitrary grant omissions. Neither passage deletions nor historical
-plausibility constrain the choices.
+meeting every proof. For the passage comparison the test exhausts all
+128 local contexts formed from 37 groups, including retention of none
+or all at each key, and checks the minima against the grouped proof
+leaves. Neither policy ranks the historical plausibility of omissions.
 
 Only the local records were consulted for [Vincent, *Commonitorium*
 XIV](https://thelatinlibrary.com/vicentius.html),
+[Cyril, *Twelve Anathemas*, 12](https://www.papalencyclicals.net/councils/ecum03.htm),
 [Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm)
 and [Cairo](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5).
 The linked editions remain unconsulted. The cost argument goes beyond
