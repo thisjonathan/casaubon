@@ -213,6 +213,105 @@ CountOnly can exclude two but cannot identify the contributors.
 Throughout, `OPEN` means neither sign follows from the selected grants
 and rules. It leaves historical positions beyond the fragment undecided.
 
+## Can one policy make joint origin and one principle agree?
+
+Two kinds of agreement are easy to confuse. **What do the witnesses
+both affirm?** Across the four pairings below their only common signed
+conclusion is procession from the Father. **Does each witness give the
+same answer to two different questions?** On the registered readings,
+yes. Joint origin and one principle are both open in the creed and both
+supported at Florence. That coincidence can disappear at either passage.
+
+The trials above change one premise at a time. The
+[question about local ties](../research/observations.md#when-do-local-ties-combine)
+is which changes can travel together. Each row below starts from the
+whole indicated document with just the edits specified. The
+[assessment](../../casaubon/observations.py) closes each row separately.
+Father and Son ask about procession from each, Sole about the Father
+alone, Joint about joint origin, One and Two about principles.
+
+| Mapping | Father | Son | Sole | Joint | One | Two |
+| --- | --- | --- | --- | --- | --- | --- |
+| Named | SUPPORTED | OPEN | OPEN | OPEN | OPEN | OPEN |
+| Exhaustive | SUPPORTED | OPPOSED | SUPPORTED | OPPOSED | OPEN | OPEN |
+| Participants | SUPPORTED | SUPPORTED | OPEN | OPEN | SUPPORTED | OPPOSED |
+| Joint | SUPPORTED | SUPPORTED | OPPOSED | SUPPORTED | SUPPORTED | OPPOSED |
+
+* **Named** keeps `381`. **Exhaustive** adds only
+  `soleorigin(spirit,father)`. The adjacent worship clause makes the
+  omission of the Son conspicuous. Taking that contrast as deliberate
+  exclusion gives the rival its force. The change of predicate gives
+  reason to resist it. Even a direct denial of procession from the Son
+  in place of “alone” leaves Joint open, as the trial above shows.
+* **Joint** keeps `1439`. **Participants** replaces
+  `jointorigin(spirit,father,word)` with two direct grants,
+  `proceeds(spirit,father)` and `proceeds(spirit,word)`. Both readings
+  accept the catalog’s identification of the pair and retain the
+  explicit count. A cautious editor might distribute *ex utroque*
+  over the two contributors while reserving the stronger relation.
+  This [distinction also arises for Augustine](13-procession.md#can-both-persons-participate-without-a-grant-of-joint-origin).
+  Here *ab uno principio* and *unica spiratione* in the very same
+  clause give particular weight to the collective reading. No rule
+  assembles Joint from the two individual grants even with One present.
+
+### How much does silence decide?
+
+Suppose the editor treats **every list as exhaustive** within the
+Father–Son comparison. In `381`, *ἐκ τοῦ πατρὸς* then excludes the Son.
+At Florence *utroque* already includes both candidates. There is no
+third candidate to exclude. Exhaustion alone adds nothing there.
+Keeping the decree fixed at Joint, the move from a naming convention
+to an exhaustive one breaks the tie only in the creed. Both conventions
+leave the count untouched. Equating one named contributor with one
+principle would require a further [criterion of counting](../research/theory.md#what-does-the-numeral-count).
+
+A stronger **hypothetical stress test** asks whether the editor always
+records just individual contributions or always treats the list as a
+complete description of the source. The first policy pairs Named with
+Participants. Only Florence distinguishes the questions (OPEN against
+SUPPORTED). The second pairs Exhaustive with Joint. Only the creed
+distinguishes them (OPPOSED against OPEN). This second policy bundles
+exclusion for a singleton with collective action for a pair. Neither
+choice entails the other. In particular, the registered pair Named
+with Joint is a serious counterexample to the claim that consistency
+alone forces a distinction. It allows silence about an omitted person
+while giving weight to the decree’s explicit unity language.
+
+### When does the distinction survive?
+
+The two bundled policies instantiate
+[`Correlated`](../../agda/Observations.agda) with opposite local ties,
+as in the [Augustine and Quicumque comparison](../research/theory.md#when-a-convention-must-travel-between-texts).
+There is a useful criterion for **any** restriction on assignments and
+any chosen observation. For each document let $T_d$ contain the local
+mappings on which the two observed answers coincide. Let $R$ be the
+allowed tuples of mappings. A simultaneous tie exists exactly when
+$R \cap \prod_d T_d$ is nonempty. Indeed, a tying tuple belongs to
+each local tie set in its corresponding coordinate. Conversely such
+a tuple supplies all the equalities at once. For unrestricted choices
+this is the independent combination of local witnesses. For a shared
+policy it requires one policy satisfying every local test.
+
+Here the full verdicts give singleton tie sets, Named and Joint.
+**Any restriction guarantees a distinction exactly when it excludes
+that pair.** Changing the observation also matters. With affirmative
+evidence alone OPPOSED and OPEN look alike, so Exhaustive with Joint
+now ties throughout. With denials alone OPEN and SUPPORTED look alike,
+so Named with Participants ties throughout. The obstruction needs both
+signs. None of these ties establishes equivalence of the propositions
+or agreement about the Son.
+
+The [offline test](../../tests/test_foundations_origin.py) compares
+`assess` with independent rounds of rule application and checks the
+four pairings, the two projections and the denial control. These are
+Python trials outside the emitted sessions. The Agda example checks
+the abstract obstruction. It gives no historical warrant for coupling
+the two decisions.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_origin
+```
+
 ## Reproduction
 
 These commands run offline from the repository root. Case 09 borrows
