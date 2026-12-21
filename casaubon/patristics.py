@@ -18,7 +18,7 @@ def editions():
 
 
 def _parts(element, quote=None, label=None):
-    if element.tag == TEI + "quote":
+    if element.tag in (TEI + "quote", TEI + "q"):
         quote = element
     elif quote is not None and element.tag == TEI + "label":
         label = element
@@ -117,8 +117,10 @@ def note_tail_spans(key):
 
 
 def quotation_spans(key, reference, *, include_rend=False, include_labels=False):
-    """Return ordered (start, end) pairs for TEI quote elements in one section.
+    """Return ordered (start, end) pairs for TEI quote or q in one section.
 
+    >>> quotation_spans("incarnation", "35.6")
+    [(188, 193), (206, 279)]
     >>> quotation_spans("marcellus", "2.2.41")
     [(36, 489)]
     >>> quotation_spans("marcellus", "2.2.41", include_rend=True)
@@ -131,8 +133,11 @@ def quotation_spans(key, reference, *, include_rend=False, include_labels=False)
     include_labels then appends a tuple of section-relative (start, end)
     pairs for visible TEI labels inside that quote, in order, or ().
 
-    Half-open Unicode indices slice read_edition(key)[2][reference]. Labels
-    inside quotes and paragraph newlines count. Surrounding whitespace
+    The pinned incarnation edition marks quotations with q. Text after a
+    page break inside q stays in the span. An attribution between two q
+    elements stays outside both. Zero-based, half-open Unicode code point
+    offsets slice read_edition(key)[2][reference]. Labels inside quotes
+    and paragraph newlines count. Surrounding whitespace
     is excluded. This supports the pinned editions with non-nested
     quotes and non-nested labels. Markup alone identifies neither speakers nor
     unmarked quotations. A missing section raises ValueError.
