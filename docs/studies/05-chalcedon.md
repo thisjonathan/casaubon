@@ -74,6 +74,97 @@ The [case’s link to the Definition](https://www.papalencyclicals.net/councils/
 differs from the catalog’s Greek source. Only local records were consulted.
 External links give the recorded attributions.
 
+## Can one denial answer both questions?
+
+What could a reader infer from seeing only `OPPOSED` beside `changed`?
+The [comparison of three readings of “one nature”](../research/observations.md#what-wording-would-distinguish-all-three-readings-for-vincent)
+already shows why withholding Vincent’s denial leaves those answers
+intact. Even a reader who asks about change directly still needs to know
+which question the editor meant.
+
+* **W** asks whether the Word himself undergoes conversion in becoming
+  human. This takes *sui* seriously even where *factus est homo* affirms
+  that he became human.
+* **N** asks whether either nature loses its own properties in the union.
+  This takes the [case note on retention](../../sources/05-chalcedon/README.md#L3-L12)
+  as the force of *ἀτρέπτως*. The excerpt describes how the one confessed
+  is recognized in two natures. It supplies no separate grammatical subject
+  “each nature” for the adverb. The move to loss of properties is editorial.
+
+These are two possible questions about the clauses, with no general
+definition of change assumed. Each of the first two verdict columns uses
+`changed` with its meaning fixed across the witnesses. W retains the
+Latin denial and withholds the Greek one. N does the converse. Withholding
+leaves the qualification in the gloss. All other grants of each **whole
+document** stay fixed. The merged column forgets the distinction and
+keeps each sign supplied at either scope. Its first two entries reproduce
+the registered answers.
+
+| Assignment | W | N | Merged |
+| --- | --- | --- | --- |
+| Vincent14 | OPPOSED | OPEN | OPPOSED |
+| 451 | OPEN | OPPOSED | OPPOSED |
+| Across scopes | OPPOSED | SUPPORTED | BOTH |
+| Within W | BOTH | OPEN | BOTH |
+
+The last two rows are stress tests. Both start from Vincent’s three
+grants, with the denial read at W. The first adds an affirmation at N,
+the second at W. Only the second puts opposing signs on the same
+question. The merged grants are literally identical, so even their full
+closures agree. Neither affirmation is attributed to Vincent. This is
+a test of erasing scope within an assignment. No alternative readings
+or speakers have been pooled.
+
+A serious rival reads *ἀτρέπτως* of the one recognized and identifies
+his remaining unchanged with the Word’s freedom from conversion. On
+that reading both registered denials can answer W. The question about
+retention still needs a further judgment. Inferring a denial at N from
+the denial at W assumes that any such loss would count as conversion
+of the Word. The reverse inference needs the converse assumption.
+Neither direction is a registered rule. The Latin restriction
+survives in either reading.
+What changes is whether the Greek adverb answers W directly or supports
+the case note’s claim about the natures.
+
+### What survives the loss of scope?
+
+The collision is an instance of the [exact presentation bound](../../agda/Manifestation.agda#L28-L42).
+Take an assignment as the origin and a question about a particular scope
+as the context. Equal reports must give equal answers in every context.
+Conversely, on a finite family, if every pair with equal reports agrees
+on every requested answer, any representative gives a well-defined
+decoder. Thus a single verdict can serve both questions **verbatim**
+exactly when their sign sets agree in every admissible assignment.
+For arbitrary decoding the weaker condition above suffices. The first
+two rows violate even that condition for the merged verdict alone.
+Document keys or glosses would give the decoder additional information.
+
+More generally, for any number of scopes let P index those with an
+affirmation and D those with a denial. Merging gives `BOTH` exactly
+when P and D are both nonempty. A clash at a single scope requires
+their intersection to be nonempty. This explains why the last two
+rows need different answers to “is there a clash?” even though all
+subsequent additions of the same unscoped grants leave them indistinguishable
+by [contextual equivalence](../research/theory.md#the-smallest-report-for-arbitrary-pooling).
+
+There is a second limit even before merging. Neither sign of `changed`
+or `separated` occurs in a [rule premise or conclusion](../../casaubon/corpus.py#L64-L101).
+For any set of such isolated signs, closing the remaining grants and
+restoring just the isolated grants gives the full closure. Every rule
+sees exactly the same premises at each round and can add only other
+signs. This explains both the [unchanged phrase answers](../research/error-correction.md#what-does-one-latin-clause-contribute)
+and the silence of the separation qualification in the union test below,
+even with arbitrary common additions. It fails for `!divided`. Removing
+just that grant from `451` takes `united` from `SUPPORTED` to `OPEN`.
+These arguments apply to the chosen observations and rules. The Agda
+bound proves the necessary condition for exact reporting. It selects
+no reading of either passage.
+
+The [offline test](../../tests/test_foundations_change.py) uses
+[`assess`](../../casaubon/observations.py) on complete assignments,
+checks the rule vocabulary and replays the original exchange and its
+reduction. It runs with `python3.12 -B -m unittest tests.test_foundations_change`.
+
 ## Does Gregory count natures when he pairs predicates?
 
 Who acts on the tree? In [`oration-29` §20](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L2324-L2326)
@@ -350,6 +441,11 @@ runs with `python3.12 -B -m casaubon run 05`. Its line 6 asks
 `proof-11` derives the denial from `451`. A separate proof, `absent-10`,
 maps any derivation of the affirmation to the empty type. This is
 constructive negation of derivability.
+
+Keeping only lines 2 and 6 gives `use 451` followed by `A ? changed`.
+From a fresh session without grants or readings, the same shared
+document gives the same `OPPOSED` answer. No prior count or denial
+of fusion is needed as a dialogue move.
 
 Lines 2 and 7 isolate division in a fresh session.
 
