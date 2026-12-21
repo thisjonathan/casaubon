@@ -28,11 +28,14 @@ class ConflictsGuideTests(unittest.TestCase):
         answers = []
         for line in trials[0].splitlines():
             move, _, expected = line.partition("#")
+            before = len(session.samples)
             session.turn(move)
             if "?" in move:
+                self.assertEqual(len(session.samples), before + 1, move)
                 if len(answers) >= len(baseline):
                     self.assertEqual(move.split()[0], "Defender")
                 sample = session.samples[-1][:4]
+                self.assertEqual(sample[2], claim, move)
                 self.assertEqual(expected.strip(), sample[3].upper(), move)
                 answers.append(sample)
         self.assertEqual(answers[:3], baseline)
