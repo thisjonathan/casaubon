@@ -156,7 +156,7 @@ def discover(directory=SOURCES):
     cases, books = {}, {}
     selectors = {}
     for folder in sorted(directory.iterdir()):
-        if not folder.is_dir() or folder.name.startswith((".", "_")):
+        if folder.name.startswith((".", "_")) or not folder.is_dir():
             continue
         path = folder / "case.json"
         try:
