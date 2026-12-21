@@ -150,6 +150,27 @@ class MaskedConsensusTests(unittest.TestCase):
             moves = list(dialogue.iter_history([f"A uses {a}", f"A ? {CHILD}"]))
             self.assertEqual(moves[-1].reply[0].split()[0].lower(), child[0])
 
+    def test_full_verdicts_do_not_identify_replacement(self):
+        def observe(a, b):
+            result = compare(a, b)
+            self.assertEqual(result["common"], [SUFFERED])
+            report = supports.analyze(SUFFERED, docs=(a, b), max_checks=4)
+            self.assertEqual((report["checked"], report["truncated"]), (4, False))
+            minima = [s["documents"] for s in report["supports"][SUFFERED]]
+            self.assertCountEqual(minima, [[a], [b]])
+            # Verdicts depend on signed keys. Proof origins can still differ.
+            closures = tuple(set(result[k]) for k in ("left", "right", "pooled"))
+            return closures, {key for [key] in minima}
+
+        initial, original = observe("431", "Cyril12")
+        replaced, new = observe("Gregory101", "Leo28")
+        retained, continuing = observe("Gregory101", "Cyril12")
+        self.assertEqual(dialogue.status(initial[0], CHILD), "supported")
+        self.assertEqual(dialogue.status(replaced[0], CHILD), "open")
+        self.assertEqual(replaced, retained)
+        self.assertTrue(original.isdisjoint(new))
+        self.assertEqual(original & continuing, {"Cyril12"})
+
     def test_disjoint_distinguishing_questions(self):
         vocabulary = set()
         for head in PREDS:
@@ -259,6 +280,10 @@ class MaskedConsensusTests(unittest.TestCase):
 
     def test_phrase_article(self):
         paper = " ".join(self.paper.split())
+        self.assertIn("The minimum questions guarantee a difference in verdicts "
+                      "if every supplier changes", paper)
+        self.assertIn("Even all 436 verdicts for each reader and the pool "
+                      "cannot tell us whether B kept `Cyril12`", paper)
         self.assertIn("Two extra questions are necessary and sufficient in advance", paper)
         self.assertIn("If both affirm human suffering, the child’s suffering suffices", paper)
         self.assertIn("| Procession II | `Augustine5` | `325 Arius John1526` |", paper)
@@ -275,6 +300,8 @@ class MaskedConsensusTests(unittest.TestCase):
 
     def test_phrase_index(self):
         index = " ".join(ARTICLE.with_name("README.md").read_text(encoding="utf-8").split())
+        self.assertIn("Even a complete record of verdicts can leave us unsure "
+                      "whether every supplier changed", index)
         self.assertIn("[phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal)", index)
         self.assertIn("two extra questions fixed in advance or one chosen after the answers", index)
 

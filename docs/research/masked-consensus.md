@@ -26,8 +26,9 @@ survive even if we keep every answer attached to its speaker.
 All three require the readers to share a document at least once.
 If they always read different documents, the answers to the seven
 [dialogue phrases](#what-do-the-phrase-answers-conceal) can still hide
-a complete change of sources. One of the two further questions that
-always expose it concerns a clause about worship in the creed of 381.
+a complete change of sources. Two further questions, one about worship
+in the creed of 381, guarantee that some answer will change in that
+case. How much does the changed answer tell us about who supplied it?
 
 ## What counts as replacement?
 
@@ -251,9 +252,8 @@ Both pairs preserve every phrase answer. Of the 423 remaining questions,
 only shared worship distinguishes the procession records, and it leaves
 the Passion records tied. Any successful fixed list must therefore include
 `coworship(spirit)` and at least one of `suffered(child,human)`,
-`originates(mary,divine)` or `requires(intellect)`. Why should the
-possibility of detecting a change of sources turn on a clause about
-worship when the agreement concerns procession?
+`originates(mary,divine)` or `requires(intellect)`. Why should a clause
+about worship be decisive when the agreement concerns procession?
 
 ### What if the editor omits shared worship?
 
@@ -337,6 +337,27 @@ precisely the sign we already know to be absent from the intersection.
 This choice uses the affirmative evidence
 of each speaker, which a pooled SUPPORTED verdict alone cannot locate.
 The bare Passion records show why zero extra questions cannot suffice.
+
+### Can the answers tell us whether B kept Cyril?
+
+The minimum questions guarantee a difference in verdicts if every
+supplier changes. The converse fails even in the [first comparison
+about Mary’s child](#what-do-the-phrase-answers-conceal). Starting from
+`431` and `Cyril12`, suppose A turns to `Gregory101`. A’s answer about
+the child passes from SUPPORTED to OPEN whether B turns to `Leo28` or
+keeps `Cyril12`. In either case the Word’s human suffering remains
+their sole common conclusion. Only in the first case do both original
+suppliers disappear.
+
+What conceals B’s choice is the force we gave Leo’s *dicitur*.
+Crucifixion in the flesh suffices by `cross` for the suffering that
+Cyril also confesses explicitly. The two passages thus yield exactly
+the same two signed conclusions for B. Since A reads Gregory in both
+versions, the [union theorem](theory.md#one-theorem-about-all-selections)
+gives the same pooled conclusions as well. Even all 436 verdicts for
+each reader and the pool cannot tell us whether B kept `Cyril12`.
+The proof Casaubon records for B would settle the question here.
+It retains Cyril’s direct grant where Leo requires the inference.
 
 The calculation uses the local [Greek and Latin excerpts](../../sources/catalog.json)
 and case mappings. Linked editions were unconsulted. Distinct keys
