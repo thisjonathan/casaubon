@@ -335,6 +335,118 @@ asking less of the evidence. The trial changes the editorial mapping
 before any copying error and gives no reason to prefer either reading
 of Vincent.
 
+## How much must the editor disclose?
+
+If a reader doubts that Vincent’s *non confundendo* excludes fusion
+in the technical sense, must the editor settle that question before
+the reader can interpret a damaged record? Suppose the heading still
+says “one nature”, but one answer is missing and its place is marked.
+The editor may have kept the registered mapping or withheld any one
+of its 114 direct grants. Each of these 115 assignments admits all
+three readings. The examiner chooses a fixed list of witnesses before
+seeing the editor’s note. The reader receives the note intact.
+
+It suffices to report **whether `681` lost `count(natures,two)`**.
+The [Exposition following the five synods](../../sources/07-wills/case.json#L8-L15)
+supplies a count that excludes exactly one nature. Withholding that
+premise leaves the number open. The note says nothing about how to read
+Vincent. To see why a note about the council can nevertheless resolve
+the uncertainty, we need to know which editorial choices can actually
+be mistaken for one another.
+
+### When do two assignments need different labels?
+
+For a fixed list, each assignment and admissible reading yields a row
+of separate verdicts. Distance counts positions with different verdicts.
+An edge joins two assignments whenever they admit **different
+readings** whose rows are at distance at most $e + 2t$. With up to $e$
+marked erasures and $t$ arbitrary changes elsewhere, a reliable label
+depending only on the assignment permits recovery of the reading
+**exactly when it differs across every edge**.
+
+This is the [Agda coloring criterion](../../agda/Manifestation.agda#L139-L157)
+for decidable reading equality, applied to the
+[distance argument](README.md#how-many-differences-must-survive).
+Indeed, two originals compatible with one copy can disagree only at
+the erased positions or at entries charged as errors by either account.
+Conversely, given at most $e + 2t$ disagreements, erasing up to $e$ of
+them leaves at most $2t$. Splitting the remainder into two groups of
+at most $t$ and copying a different original on each group produces
+one copy that fits both. Equal labels on an edge would therefore
+require two answers to the same input. If every edge has different
+labels at its ends, all explanations matching a received copy and
+label agree on the reading, so any match supplies the answer.
+
+Thus the least number of labels is the least number of colors needed
+for this graph. A self-loop makes recovery impossible even with full
+disclosure, since an assignment always receives the same label as
+itself. For one marked loss the test within each label is precisely
+the requirement of [two distinct witnesses](../../agda/Separation.agda#L107-L121)
+for every rival pair.
+
+### Why the council’s count suffices
+
+Across all 22 keys the [calculation](../../tests/test_inquiry_minimal_questions.py)
+compares 13,225 ordered pairs of assignments for each of the three
+pairs of readings. No rows for different readings coincide. Only two
+comparisons differ at a single key.
+
+Grant withheld for fusion | Grant withheld for exactly one nature | Only differing key
+--- | --- | ---
+`Vincent14` · `!fusion` | `681` · `count(natures,two)` | `2014`
+`2014` · `!fusion` | `681` · `count(natures,two)` | `Vincent14`
+
+In the first row, losing Cairo conceals the last opposition to fusion
+that the numerical reading does not also face. The second row explains
+why reporting the fate of Vincent’s denial alone would fail. Both
+editors there retain it, and the missing entry could be Vincent’s own.
+The council’s count lies at the common end of both edges. One bit
+separates their endpoints, while a constant label fails on either.
+The reader can leave the interpretation of Vincent unresolved.
+
+### Why four witnesses are necessary
+
+The only minimum lists contain `Vincent14`, `681`, `2014` and either `451` or `553`.
+Even a reader told the whole assignment needs all three of the first
+keys on a list fixed in advance. Only these three distinguish fusion
+from number at baseline. Each can lose that distinction under a shared
+withdrawal of its denial or count. If the examiner includes only two,
+one withdrawal and one erasure can exhaust them.
+
+Those three alone still fail. When both accounts withhold Vincent’s
+denial, weak union and fusion are OPEN there and at the council.
+Erasing Cairo leaves a tie. Only [Chalcedon, final confession](../../sources/05-chalcedon/case.json)
+and [Constantinople II, anathemas 4–5 and 7–8](../../sources/06-one-nature/case.json)
+can break it. Each supplies union together with denials of fusion and
+division, so each supports `united` while opposing fusion.
+
+Why does either fourth witness suffice? Fusion and number already
+retain two differences among the first three keys whenever the bits
+agree. For union against either rival, the fourth witness gives
+SUPPORTED against OPPOSED. To make those answers coincide, both
+accounts must spend their withdrawal there, leaving two intact
+differences elsewhere. Against fusion these are Vincent and Cairo,
+and against number they are the council and Cairo.
+
+If the fourth witness still distinguishes the readings, just one of
+those other two differences must survive. Vincent leaves weak union
+open because he supplies no denial of division. For fusion to be open
+there too, the fusion account must withdraw his denial of fusion.
+Cairo then still opposes fusion, whereas the union account can at worst fall
+from SUPPORTED to OPEN there. Against number, losing the distinction
+at the council requires withdrawal of its count. The matching bit
+forces the union account to make that same withdrawal, leaving Cairo
+intact. The exhaustive check confirms both lists.
+
+The distinction between losing evidence and losing the editor’s note
+becomes clearest with “one will”. If both accounts withdraw
+`count(naturalwills,two)` from [`681`, Exposition on natural volitions](../../sources/07-wills/case.json),
+the council loses its ground for opposing one natural will and still
+leaves the personal count open. Only [Cairo §8](../../sources/07-wills/README.md)
+now distinguishes them, opposing one natural will and supporting one
+personal will. Erasing `2014` leaves identical records under the very
+same assignment. This is the self-loop that no editorial note can cure.
+
 ## Reproduction
 
 For accurate answers the [test](../../tests/test_inquiry_minimal_questions.py) partitions the
@@ -371,6 +483,14 @@ while charging the other. The test checks the winning depth and the
 one below it, which also excludes all shorter trees. It checks fixed
 lists through the first winning size after including the forced keys,
 and examines all 8,191 nonempty subsets for maximality.
+
+For disclosure the test recomputes the affected fragment’s signed
+closure after each withdrawal and reuses the other 21 unchanged.
+For every pair of readings it collects the sets of differing keys
+under equal labels, first with the assignment itself as label and
+then with the council bit. In each case it checks all 9,109 subsets
+through size four for two hits on every such set. The will control
+also compares the surviving entries directly after deleting Cairo.
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_minimal_questions
