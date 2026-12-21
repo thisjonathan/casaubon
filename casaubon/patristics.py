@@ -20,7 +20,7 @@ def editions():
 def _parts(element, quote=None, label=None):
     if element.tag in (TEI + "quote", TEI + "q"):
         quote = element
-    elif quote is not None and element.tag == TEI + "label":
+    elif element.tag == TEI + "label":
         label = element
     yield quote, label, None, element.text or ""
     for child in element:
@@ -62,15 +62,19 @@ def _load_edition(key):
     return title, body
 
 
-def read_edition(key):
-    """Return the title, edition URN and ordered local references with reading text."""
-    title, body = _load_edition(key)
+def _reading_sections(key, body):
     sections = {}
     for ref, text in _sections(body):
         if not ref or ref in sections or not text.strip():
             raise ValueError(f"Invalid section {key} {ref}.")
         sections[ref] = text
-    return title, body.attrib["n"], sections
+    return sections
+
+
+def read_edition(key):
+    """Return the title, edition URN and ordered local references with reading text."""
+    title, body = _load_edition(key)
+    return title, body.attrib["n"], _reading_sections(key, body)
 
 
 def _visible_parts(paragraphs):
@@ -169,11 +173,33 @@ def quotation_spans(key, reference, *, include_rend=False, include_labels=False)
     return result
 
 
-def concordance(term, *, limit=20, width=80):
+def _match_region(parts, start, end):
+    # Element identity distinguishes adjacent quotations even with equal rend.
+    regions = {(quote, label) for quote, label, _, a, b in parts
+               if a < end and start < b}
+    if len(regions) > 1:
+        return "mixed"
+    quote, label = regions.pop()
+    if label is not None:
+        return "label"
+    return "quote" if quote is not None else "outside"
+
+
+def concordance(term, *, limit=20, width=80, include_region=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
     Width includes the match. One further occurrence establishes truncation.
+
+    >>> concordance("Nr. 33", include_region=True)["hits"][0]["region"]
+    'label'
+
+    With include_region, each hit gains a region for the match alone.
+    A TEI label takes precedence over its enclosing quote or q ("quote").
+    Other text is "outside". Matches spanning distinct labels, quotations
+    or regions are "mixed". As in quotation_spans, the pinned editions
+    have non-nested quotations and non-nested labels. Markup identifies
+    neither a speaker nor endorsement. Limit is 1–1000 and width is 1–240.
     """
     for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
         if type(value) is not int or not 1 <= value <= maximum:
@@ -183,7 +209,13 @@ def concordance(term, *, limit=20, width=80):
         raise ValueError("Concordance requires a nonempty folded term within --width.")
     hits = []
     for key in editions():
-        _, urn, sections = read_edition(key)
+        if include_region:
+            _, body = _load_edition(key)
+            urn = body.attrib["n"]
+            sections = _reading_sections(key, body)
+            paragraphs = dict(_divisions(body))
+        else:
+            _, urn, sections = read_edition(key)
         for ref, text in sections.items():
             folded = fold(text)
             pos = folded.find(needle)
@@ -193,6 +225,8 @@ def concordance(term, *, limit=20, width=80):
             # with hits, keeping indices in the unmodified reading text.
             offsets = [i for i, char in enumerate(text) for _ in fold(char)]
             offsets.append(len(text))
+            if include_region:
+                parts = list(_visible_parts(paragraphs[ref]))
             while pos >= 0:
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
@@ -206,8 +240,11 @@ def concordance(term, *, limit=20, width=80):
                 right = min(len(text), left + width)
                 while end < right < len(text) and combining(text[right]):
                     right -= 1
-                hits.append(dict(edition=key, urn=urn, reference=ref, start=start,
-                                 end=end, form=text[start:end], context=text[left:right]))
+                hit = dict(edition=key, urn=urn, reference=ref, start=start,
+                           end=end, form=text[start:end], context=text[left:right])
+                if include_region:
+                    hit["region"] = _match_region(parts, start, end)
+                hits.append(hit)
                 pos = folded.find(needle, pos + 1)
     return {"hits": hits, "truncated": False}
 
