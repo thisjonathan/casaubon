@@ -7,7 +7,7 @@ Constantinople II (553), much depends on what the speaker infers
 from the confession.
 
 In [two successive exchanges](../../sources/06-one-nature/dialogue.txt#L4-L7)
-the very denial of fusion that helps establish A’s reading defeats
+the very denial of [fusion](../glossary/theology.md#fusion) that helps establish A’s reading defeats
 B’s. Where A understands the phrase to mean union without fusion or
 division, B takes it to mean fusion itself. A third reader, C,
 encounters a difficulty even if we set fusion aside. For C the

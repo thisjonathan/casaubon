@@ -1,6 +1,6 @@
 # Studies and tools
 
-[Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
+[Theological glossary](../glossary/theology.md) · [Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
 
 A search for *οὐκ ἦν* (“he was not”) brings together two witnesses
 who appear to agree on the Son’s prior absence. To see why they stand
