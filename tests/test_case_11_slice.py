@@ -41,11 +41,13 @@ class CounterpositionSliceTests(unittest.TestCase):
     def test_two_operations_without_the_one_will(self):
         full = certify.session_slice(self.rows, 118)
         self.assertEqual(full, certify.session_slice(self.rows, 118, reduce_grants=False))
+        self.assertIn(BOOK, full)
         self.assertIn(ONE_WILL, full)
         self.assertIn("answer-118 = proof-4 , absent-7", full)
         source = certify.session_slice(iter(self.rows), 118, reduce_grants=True)
         self.assertEqual(source.count(": Grants ("), 1)
         self.assertIn(BOOK, source)
+        self.assertNotIn(ONE_WILL, source)
         self.assertIn("proof-1 = from-681-8 read-681", source)
         for n, count in ((2, "One"), (3, "Three")):
             self.assertIn(f"absent-{n} : Derive Grants (affirm (p-count t-operations "
@@ -55,6 +57,19 @@ class CounterpositionSliceTests(unittest.TestCase):
         self.assertIn("answer-118 : Status Grants (affirm (p-count t-operations t-two)) supported",
                       source)
         self.assertIn("answer-118 = proof-1 , absent-4", source)
+
+    def test_one_operation_supplies_the_denial_of_two(self):
+        self.assertEqual(self.rows[117][2], self.rows[119][2])
+        source = certify.session_slice(iter(self.rows), 120, reduce_grants=True)
+        self.assertEqual(source.count(": Grants ("), 2)
+        self.assertIn(BOOK, source)
+        self.assertIn(ONE_OPERATION, source)
+        self.assertIn("proof-1 = from-681-8 read-681", source)
+        self.assertIn("proof-2 = given input-1", source)
+        self.assertIn("proof-3 = rule-operationsOneExcludesTwo proof-2", source)
+        self.assertIn("answer-120 : Status Grants (affirm (p-count t-operations t-two)) both",
+                      source)
+        self.assertIn("answer-120 = proof-1 , proof-3", source)
 
     def test_two_wills_still_needs_both_grants(self):
         self.assertEqual(self.rows[116][:2], self.rows[117][:2])
@@ -70,12 +85,18 @@ class CounterpositionSliceTests(unittest.TestCase):
     def test_prior_before_and_after_commitment(self):
         empty = certify.session_slice(self.rows, 99, reduce_grants=True)
         self.assertNotIn(": Grants (", empty)
+        for n, sign in ((1, "affirm"), (2, "deny")):
+            self.assertIn(f"absent-{n} : Derive Grants ({sign} (p-beforeages t-word)) → ⊥", empty)
+            self.assertIn(f"absent-{n} (given ())", empty)
+        self.assertIn("answer-99 : Status Grants (affirm (p-beforeages t-word)) unsettled", empty)
         self.assertIn("answer-99 = absent-1 , absent-2", empty)
         full = certify.session_slice(self.rows, 100)
         self.assertIn("input-1 : Grants (local (affirm (p-beforeages t-word)))", full)
         self.assertIn("proof-1 = given input-2", full)
         source = certify.session_slice(self.rows, 100, reduce_grants=True)
         self.assertNotIn("t-beforeages", source)
+        self.assertNotIn("p-beforeages", source)
+        self.assertNotIn("input-2", source)
         self.assertEqual(source.count(": Grants ("), 2)
         self.assertIn("input-1 : Grants (local (affirm (p-priorabsence t-word)))", source)
         self.assertIn("proof-1 = given input-1", source)
@@ -88,6 +109,8 @@ class CounterpositionSliceTests(unittest.TestCase):
         stale = (*self.rows[116][:3], "supported", "missing objection")
         with self.assertRaisesRegex(ValueError, "sample 2: .*expected 'supported', derived 'both'"):
             certify.session_slice(iter([self.rows[117], stale]), 1, reduce_grants=True)
+        with self.assertRaisesRegex(ValueError, "sample 1: .*expected 'supported', derived 'both'"):
+            certify.session_slice(iter([stale, self.rows[117]]), 2, reduce_grants=True)
 
     def test_one_operation_invalidates_the_old_absence(self):
         stale = stale_context(self.rows)
