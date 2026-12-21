@@ -123,8 +123,9 @@ uncertain and establish no borrowing.
 
 Gregory explores the limits of such arguments across the orations.
 Oration 27 asks [who may reason about God, and when](history/reasoning-about-god.md),
-Oration 28 [what lies beyond our grasp](history/negative-language.md)
-and Oration 29 [when the Son was begotten](history/generation.md).
+Oration 28 [what lies beyond our grasp](history/negative-language.md),
+Oration 29 [when the Son was begotten](history/generation.md)
+and Oration 30 [whom the Son brings back](history/names.md).
 
 ### Reading the passages offline
 
