@@ -296,6 +296,12 @@ after the answers are known. Agreement that the Word suffered in his
 humanity tells us when to ask about Mary’s child instead of the worship
 of the Spirit.
 
+Why should worship identify a source for procession? The creed of
+381 alone supplies shared worship in this collection. If an editor
+[keeps only procession from the Spirit clause](masked-consensus.md#what-if-the-editor-omits-shared-worship),
+even the full answers of both readers and their pool can conceal
+a complete change of witnesses to procession from the Father.
+
 Agda checks consequences within
 specified contexts, including the distinction between a signed denial
 and a proof that a derivation is impossible. The choice of premises
