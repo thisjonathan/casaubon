@@ -134,6 +134,10 @@ def close(docs=(), local=None):
     return known
 
 
+def _missing_premises(rule, known) -> tuple[str, ...]:
+    return tuple(p for p in rule.premises if p not in known)
+
+
 def status(known, p):
     """Return the verdict for a canonical signed literal in a closure."""
     require_canonical(p)
@@ -279,7 +283,7 @@ class Session:
             rule = RULES[body]
             docs, local = self.context(people)
             known = close(docs, local)
-            missing = [p for p in rule.premises if p not in known]
+            missing = _missing_premises(rule, known)
             if missing:
                 return ["BLOCKED  " + body + " needs " + ", ".join(missing)]
             tree = Proof(rule.conclusion, body + " · " + rule.reason,
@@ -341,6 +345,24 @@ class HistoryMove:
     @property
     def line(self) -> int:
         return self.after.line
+
+    @property
+    def missing_premises(self) -> tuple[str, ...] | None:
+        """Return underivable premises in rule order, or None for other moves.
+
+        An empty tuple means the rule applied. A blocked attempt describes
+        only this rule in the recorded scope. Other proofs may still exist.
+
+        >>> from casaubon.dialogue import iter_history
+        >>> adoption, attempt = iter_history(["N uses Nestorius", "N by title"])
+        >>> attempt.missing_premises
+        ('born(word,mary,human)',)
+        """
+        if self.op != "by":
+            return None
+        # A by move leaves the actor's grants unchanged.
+        key = self.text.partition("#")[0].strip().split(None, 2)[2]
+        return _missing_premises(RULES[key], close(*self.post_context()))
 
     def post_context(
         self, people: Iterable[str] | None = None
