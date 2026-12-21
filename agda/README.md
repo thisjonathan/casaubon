@@ -504,15 +504,29 @@ says yes. An editor might keep union and the denial of change while
 withholding that identification. The difference matters to a reader
 trying to recover which sense of “one nature” a lost heading named.
 
-The [comparison of copies](../docs/research/README.md#what-if-the-copy-omits-the-editors-decision)
-offers two explanations for the same surviving answers. One editor
-asked about fusion after withholding Vincent’s denial. The other asked
-about an exact count of one nature after withholding the [count of two
-at Constantinople III](../sources/07-wills/case.json). At Vincent and
-the council both columns now read OPEN, since neither sign follows in
-the respective fragments. Only Cairo distinguishes them. Its denial of
-fusion leaves the numerical question open. If that entry is lost,
-naming the withdrawal still distinguishes the two explanations.
+Under the registered readings, Vincent and [Cairo §§4–5](../sources/07-wills/case.json)
+oppose fusion directly. [Constantinople III, Exposition following the five
+synods](../sources/07-wills/case.json) instead counts two natures, which
+excludes exactly one. The [comparison of copies](../docs/research/README.md#what-if-the-copy-omits-the-editors-decision)
+asks what survives if an editor withholds one of these premises. To test
+whether naming the withdrawal gives away the answer, we allow **both**
+readings under each withdrawal. Each entry reports what follows from
+that fragment alone. OPEN means that neither sign follows.
+
+| Premise withheld | Lost heading | Vincent14 | 681 | 2014 |
+| --- | --- | --- | --- | --- |
+| Vincent’s denial | Fusion | OPEN | OPEN | OPPOSED |
+| Vincent’s denial | Number | OPEN | OPPOSED | OPEN |
+| Council’s count | Fusion | OPPOSED | OPEN | OPPOSED |
+| Council’s count | Number | OPEN | OPEN | OPEN |
+
+With Cairo erased, the first and last rows agree. One lost a denial
+that would have answered the fusion question, the other a count that
+would have answered the numerical one. A reader who knows that Vincent’s
+denial was withheld can still use the council’s answer to distinguish
+the first two rows. If the council’s count was withheld, Vincent does
+the same work in the last two. Thus disclosure restores recovery even
+though the name of the withdrawal alone never identifies the reading.
 
 Suppose instead that both editors withheld Vincent’s denial and one
 entry could be wrong at an unknown position. A [copy reporting opposition
@@ -533,8 +547,45 @@ It returns the target of the witnessing world. The condition proves
 that changing the witness, even to one from a different world, cannot
 change the answer for equal records and labels. Conversely, an exact
 decoder that respects these equalities forces the two targets to agree.
-This construction supplies neither a search for a witness nor an answer
-for an impossible record.
+That argument applies even to infinite families. It leaves a practical
+difficulty when the reader has only the copy and the editor’s label.
+
+### How does a reader find an answer from the copy alone?
+
+For the first two rows, the surviving pair OPEN, OPEN identifies fusion.
+The pair OPPOSED, OPEN with the same Vincent label cannot occur at all.
+This impossibility differs from the ambiguity of the damaged three-entry
+copy above, which has two explanations. [Reception.Disclosure.Finite.classify](Manifestation.agda)
+distinguishes all three outcomes. It searches the admissible worlds for
+a match to the given record and label. If there is none, `missing`
+certifies absence. Otherwise the first match supplies a candidate target.
+A second pass either confirms that target for every match or returns
+a `clash` with two realizations of this key and a proof that their
+targets differ. Repeated realizations of one answer cause no difficulty.
+
+[Reception.Disclosure.Finite.search](Manifestation.agda) checks every
+record against the label of every world. A collision ends the search.
+If all checks succeed, they establish the earlier separation condition,
+since any offending label would occur on one of the two worlds.
+[Reception.Disclosure.Finite.lookupCriterion](Manifestation.agda) then
+gives the stronger conclusion. Separation is equivalent to having a
+`Lookup` whose only arguments are the received record and the disclosed
+label. For the returned function `get`, `read (get r l)` gives the target
+on every realization ([Reception.Disclosure.correct](Manifestation.agda))
+and `nothing` on impossible keys, including unused labels. A collision
+would force one answer to equal two provably different targets
+([Reception.Disclosure.exclusive](Manifestation.agda)).
+
+The inputs are lists covering the worlds and records, a decision for
+each possible reception and equality tests for labels and targets.
+With W world entries and R record entries, the search makes at most
+R × W classifications, each scanning at most 2W entries. It needs
+neither an enumeration of labels nor equality of functions. These
+bounds concern the scans, excluding the cost of the supplied tests.
+The choice of admissible worlds remains editorial. Recovery under these
+two withdrawals cannot settle what Vincent meant by *non confundendo*.
+
+### Which conflicts can disclosure resolve?
 
 [Reception.Disclosure.graphCriterion](Manifestation.agda) puts the
 assignments at the vertices of a graph. Each shared record joins its
@@ -577,8 +628,10 @@ it compares ties, invariant bit-valued questions and possible sections.
 When the two columns report the two coordinates separately, keeping
 only `hi` loses the first coordinate.
 
-The same test file compares the graph criterion with every binary
-answer function on realized record and label pairs. Four worlds have
+The same test file compares a Python model of the search and the graph
+criterion with every binary answer function on realized record and label
+pairs. It checks both endpoints of each returned collision and every
+entry of each successful lookup. Four worlds have
 assignments A, A, B and C. Across 256 relations to two records and
 16 binary targets, hiding every assignment permits recovery in 1,454
 cases. Distinguishing A alone raises that count to 2,500, while

@@ -4,6 +4,25 @@ from itertools import product
 from pathlib import Path
 import unittest
 
+from casaubon.dialogue import DOCS, close, status
+
+
+def search(worlds, records, possible, tags, target):
+    """Mirror Finite.search, returning a lookup table or a witnessed collision."""
+    table = {}
+    for record in records:
+        for world in worlds:
+            label = tags[world]
+            matches = (x for x in worlds if (x, record) in possible and tags[x] == label)
+            first = next(matches, None)
+            if first is None:
+                continue
+            for other in matches:
+                if target[first] != target[other]:
+                    return None, (record, label, first, other)
+            table[record, label] = target[first]
+    return table, None
+
 
 class ContextRestrictionTests(unittest.TestCase):
     def test_maps_and_observations(self):
@@ -49,6 +68,7 @@ class ContextRestrictionTests(unittest.TestCase):
         bits = (0, 1)
         positions = tuple(product(range(4), bits))
         successes = dict.fromkeys(disclosures, 0)
+        recovered = dict.fromkeys(disclosures, 0)
 
         for flags in product(bits, repeat=len(positions)):
             events = [pos for pos, present in zip(positions, flags, strict=True) if present]
@@ -71,6 +91,22 @@ class ContextRestrictionTests(unittest.TestCase):
                     self.assertEqual(found, all(label[a] != label[b] for a, b in edges),
                                      (events, target, label))
                     successes[label] += found
+                    tags = tuple(label[a] for a in editor)
+                    table, collision = search(range(4), bits, events, tags, target)
+                    self.assertEqual(table is not None, found, (events, target, label))
+                    if found:
+                        recovered[label] += 1
+                        self.assertIsNone(collision)
+                        self.assertEqual(set(table), {(r, tags[x]) for x, r in events})
+                        for x, r in events:
+                            self.assertEqual(table[r, tags[x]], target[x])
+                    else:
+                        self.assertIsNotNone(collision)
+                        r, tag, x, y = collision
+                        self.assertIn((x, r), events)
+                        self.assertIn((y, r), events)
+                        self.assertEqual((tags[x], tags[y]), (tag, tag))
+                        self.assertNotEqual(target[x], target[y])
 
                 if target == (0, 1, 1, 1):
                     if events == [(0, 0), (0, 1), (2, 0), (3, 1)]:
@@ -83,6 +119,62 @@ class ContextRestrictionTests(unittest.TestCase):
                             self.assertNotIn(expected, outputs[label])
 
         self.assertEqual(tuple(successes.values()), (1454, 2500, 2224, 2224, 3200))
+        self.assertEqual(recovered, successes)
+
+    def test_missing_repeated_and_conflicting_keys(self):
+        worlds = (0, 0, 1)
+        records = (0, 1, 0)
+        tags = ("A", "A")
+        events = [(0, 0), (1, 0), (0, 0)]
+        self.assertEqual(search(worlds, records, [], tags, (0, 1)), ({}, None))
+        table, collision = search(worlds, records, events, tags, (0, 0))
+        self.assertIsNone(collision)
+        self.assertEqual(table, {(0, "A"): 0})
+        self.assertIsNone(table.get((1, "A")))
+        self.assertIsNone(table.get((0, "B")))
+        self.assertEqual(search(worlds, records, events, tags, (0, 1)),
+                         (None, (0, "A", 0, 1)))
+
+    def test_disclosed_erasure_and_copy(self):
+        keys = ("Vincent14", "681", "2014")
+        choices = {"Vincent14": "!fusion", "681": "count(natures,two)"}
+        queries = ("fusion", "count(natures,one)")
+
+        def row(choice, query):
+            def answer(key):
+                grants = dict(DOCS[key].claims)
+                if key == choice:
+                    del grants[choices[key]]
+                return status(close(local=grants), query)
+            return tuple(map(answer, keys))
+
+        o, p = "open", "opposed"
+        self.assertEqual([row(None, q) for q in queries], [(p, o, p), (o, p, o)])
+        tags, targets = zip(*product(choices, queries), strict=True)
+        rows = [row(a, q) for a, q in zip(tags, targets, strict=True)]
+        self.assertEqual(rows, [(o, o, p), (o, p, o), (p, o, p), (o, o, o)])
+        worlds = range(4)
+        erased = {(x, rows[x][:2]) for x in worlds}
+        records = tuple(product((o, p), repeat=2))
+        self.assertEqual(search(worlds, records, erased, (0,) * 4, targets),
+                         (None, ((o, o), 0, 0, 3)))
+        table, collision = search(worlds, records, erased, tags, targets)
+        self.assertIsNone(collision)
+        self.assertEqual(len(table), 4)
+        for x, record in erased:
+            self.assertEqual(table[record, tags[x]], targets[x])
+
+        # A single unknown substitution can make both readings oppose
+        # at the council and Cairo under the very same Vincent withdrawal.
+        copies = tuple(product((o, p), repeat=3))
+        possible = {(x, r) for x in worlds for r in copies
+                    if sum(a != b for a, b in zip(r, rows[x], strict=True)) <= 1}
+        common = (o, p, p)
+        self.assertEqual({x for x, r in possible if r == common and tags[x] == "Vincent14"},
+                         {0, 1})
+        ordered = (common,) + tuple(r for r in copies if r != common)
+        self.assertEqual(search(worlds, ordered, possible, tags, targets),
+                         (None, (common, "Vincent14", 0, 1)))
 
     def test_reception_proof_and_guide(self):
         agda = Path(__file__).resolve().parents[1] / "agda"
@@ -101,6 +193,12 @@ class ContextRestrictionTests(unittest.TestCase):
         self.assertIn("\n  decoderCriterion :", source)
         self.assertIn("[ContextRestriction.decoderCriterion](Manifestation.agda)", guide)
         self.assertIn("../docs/research/README.md#what-if-the-copy-omits-the-editors-decision", guide)
+        self.assertIn("Lookup = (r : Received) (l : Label) → Answer r l", reception)
+        self.assertIn("exclusive : Lookup → Collision → ⊥", reception)
+        self.assertIn("search : Result Lookup Collision", reception)
+        for name in ("correct", "exclusive", "Finite.classify", "Finite.lookupCriterion",
+                     "Finite.search"):
+            self.assertIn(f"[Reception.Disclosure.{name}](Manifestation.agda)", guide)
 
     def test_article_links_proofs(self):
         agda = Path(__file__).resolve().parents[1] / "agda"
