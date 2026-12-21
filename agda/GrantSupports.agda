@@ -465,3 +465,96 @@ module Deletion (equal : (g h : Grant) → Dec (g ≡ h))
             Realizes (rebuild d (listed (enumerate (tree (least collect d))))) M
   onProof d m i = orderComplete (rebuild d (listed a)) m (λ x → listed a (i x))
     where a = enumerate (tree (least collect d))
+
+module MarianTitle where
+  open import Conversation using (birth; identity; deity; title)
+  import Pooling
+  open Pooling.TitleObservations using (module Bookless; childBorn; sameChild; divine)
+  open Pooling.WordBirthObservations using (wordBirth)
+  open import KnowledgeOrder using (module Example)
+
+  data Route : Set where
+    explicit named identified : Route
+
+  data Basis : Route → Scope where
+    assent : Basis explicit (local title)
+    word   : Basis named (local wordBirth)
+    godW   : Basis named (local deity)
+    child  : Basis identified (local birth)
+    same   : Basis identified (local identity)
+    godC   : Basis identified (local deity)
+
+  data Fits (Γ : Scope) : Set where
+    fits : (r : Route) → Inclusion (Basis r) Γ → Fits Γ
+
+  witnessFor : (r : Route) → Derive (Basis r) title
+  witnessFor explicit = given assent
+  witnessFor named = rule-title (given word) (given godW)
+  witnessFor identified = rule-title (rule-birth (given same) (given child)) (given godC)
+
+  sufficient : ∀ {Γ} → Fits Γ → Derive Γ title
+  sufficient (fits r i) = transport i (witnessFor r)
+
+  BookFree : Scope → Set
+  BookFree Γ = ∀ {d} → Γ (book d) → ⊥
+
+  module _ {Γ : Scope} (free : BookFree Γ) where
+    open Bookless {Γ} (λ g → ⊥-elim (free g)) renaming (leaf to readLocal)
+
+    byBirth : Derive Γ wordBirth → Γ (local deity) → Fits Γ
+    byBirth (given w) d = fits named λ { word → w ; godW → d }
+    byBirth (from-553-3 g) _ = ⊥-elim (free g)
+    byBirth (from-1994-4 g) _ = ⊥-elim (free g)
+    byBirth (rule-birth i b) d = fits identified λ
+      { child → readLocal childBorn b ; same → readLocal sameChild i ; godC → d }
+
+    necessary : Derive Γ title → Fits Γ
+    necessary (given t) = fits explicit λ { assent → t }
+    necessary (from-1994-5 g) = ⊥-elim (free g)
+    necessary (from-553-9 g) = ⊥-elim (free g)
+    necessary (from-681-6 g) = ⊥-elim (free g)
+    necessary (from-Gregory101-5 g) = ⊥-elim (free g)
+    necessary (rule-title w d) = byBirth w (readLocal divine d)
+
+    criterion : (Derive Γ title → Fits Γ) × (Fits Γ → Derive Γ title)
+    criterion = necessary , sufficient
+
+  -- A competing route inside a basis must be that very route.
+  antichain : ∀ {r s} → Inclusion (Basis r) (Basis s) → r ≡ s
+  antichain {explicit} i with i assent
+  ... | assent = refl
+  antichain {named} i with i word
+  ... | word = refl
+  antichain {identified} i with i child
+  ... | child = refl
+
+  localOnly : ∀ {r} → BookFree (Basis r)
+  localOnly ()
+
+  minimal : (r : Route) → Minimal (Basis r) title
+  minimal r = minimum (witnessFor r) need
+    where
+    need : ∀ {Δ} → Inclusion Δ (Basis r) → Derive Δ title → Inclusion (Basis r) Δ
+    need {Δ} i d with necessary {Δ} (λ g → localOnly (i g)) d
+    ... | fits s j with antichain {s} {r} (λ x → i (j x))
+    ...   | refl = j
+
+  data Exact (Γ : Scope) : Set where
+    exact : (r : Route) → Inclusion (Basis r) Γ → Inclusion Γ (Basis r) → Exact Γ
+
+  classify : ∀ {Γ} → BookFree Γ → Minimal Γ title → Exact Γ
+  classify free m with necessary free (proof m)
+  ... | fits r i = exact r i (needed m i (witnessFor r))
+
+  Letter = Member (leaf (book d-431))
+
+  letterMinimum : Minimal Letter title
+  letterMinimum = singleton (Example.title here)
+
+  noLocal : ∀ {p} → Letter (local p) → ⊥
+  noLocal ()
+
+  noLocalRoute : Fits Letter → ⊥
+  noLocalRoute (fits explicit i) = noLocal (i assent)
+  noLocalRoute (fits named i) = noLocal (i word)
+  noLocalRoute (fits identified i) = noLocal (i child)

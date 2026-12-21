@@ -325,6 +325,57 @@ In six of the 171, both speakers leave the Word’s birth OPEN. There
 are two ways to split the child’s birth and identity between them
 and three ways to supply divinity (A, B or both).
 
+## When does the title require the child’s identity?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)
+in Cyril’s second letter to Nestorius, the Word’s divinity receives
+no beginning from Mary. That denial alone gives us no reason to call
+her Mother of God. The [mapping of `431`, “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L4-L16)
+takes Mary’s child to be the Word. If we consider the mapped claims
+as separately granted premises and withhold that identification, the
+title becomes OPEN in this fragment. A reader who takes Cyril to
+attribute human birth to the Word directly can dispense with the
+identification. How much of the argument survives then?
+
+[MarianTitle.criterion](../../agda/GrantSupports.agda) answers for
+any context without book grants, whether one reader’s commitments or
+a pool. The earlier prediction used answers to selected questions.
+Here we ask which **grants** suffice, even when the title itself,
+unrelated claims or signed denials are available. A proof of the
+affirmation exists exactly when the context contains one or more of
+these sets.
+
+| What the reader grants directly | What remains to infer |
+| --- | --- |
+| `theotokos(mary)` | Nothing |
+| `born(word,mary,human)`, `god(word)` | The title |
+| `born(child,mary,human)`, `sameperson(child,word)`, `god(word)` | The Word’s human birth, then the title |
+
+The last two arguments agree about the person Mary bore. They differ
+over where that person is named. Unless the title is granted outright,
+the only possible last rule requires divinity and the Word’s human
+birth. The birth in turn is either granted or inferred by identifying
+the child with the Word. With books excluded, divinity, the child’s
+birth and the identity can enter only as grants. This also explains
+why adding a denial of the title can produce BOTH without removing
+any ground for affirmation.
+
+Each row loses its proof if any member is removed from that row alone.
+[MarianTitle.classify](../../agda/GrantSupports.agda) shows that every
+minimal book-free support has exactly the grants of one row, however
+many ways a speaker can cite them. A larger context may contain several
+rows, so a single successful proof need not reveal all the alternatives.
+
+Adopting the letter changes the unit of evidence.
+[MarianTitle.noLocalRoute](../../agda/GrantSupports.agda) excludes
+all three sets of local grants from the singleton book context `431`.
+Yet this one grant suffices because the reader can draw all three
+premises of the last row from it. The [finite check](../../tests/test_theorem_cut_title.py)
+compares that case with the empty context and tests all 64 selections
+of the five local affirmations and the title denial. The difference
+between citing the letter and granting the title becomes visible when
+two speakers agree.
+
 ## Two routes to the title
 
 Start a fresh `python3.12 -B dialogue.py` session with no commitments or
