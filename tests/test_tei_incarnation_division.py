@@ -33,6 +33,7 @@ class IncarnationDivisionTests(unittest.TestCase):
         self.assertIn("εἰκὼν ὦν τοῦ Πατρός", readings["14.2"][:245])
         self.assertEqual(len(readings["10.0"]), 71)
         self.assertEqual(patristics.quotation_spans("incarnation", "10.0"), [])
+        self.assertEqual(patristics.quotation_spans("incarnation", "1.1"), [])
 
     def test_reading_and_display(self):
         self.assertTrue(hasattr(patristics, "quotation_spans"))
