@@ -15,7 +15,10 @@ single withdrawals clears the dispute. **Both destroy the speakers’
 agreement on procession from the Father** if the first reader recorded
 only the stronger claim. Recording the relation separately saves the
 agreement in one repair, even though every initial answer and the list
-of smallest repairs stay the same.
+of smallest repairs stay the same. That list can change too. If a
+third speaker denies the very relation the first two agree on, the
+way we record John’s clause determines whether withdrawing both
+accounts of origin will settle the dispute.
 
 ## What does each reader grant?
 
@@ -110,16 +113,42 @@ each sign. In the last two rows all three clashes give the same union,
 the pair E and J. Both candidates are indispensable to F on their
 respective sides.
 
-**Whenever a single withdrawal suffices, recording a shared conclusion
-as an additional direct grant cannot change the minimum repairs.**
-Indeed, after any one old withdrawal at least one speaker is untouched
-and still proves the conclusion. The pooled survivors therefore already
-prove it, so adding it leaves their entire closure unchanged. Withdrawing
-the new grant alone merely restores the original clash. The same argument
-works for a minimum of k withdrawals if more than k speakers independently
-prove the conclusion. Fewer than k withdrawals cannot succeed by adding
-premises, and spending any of the k on the new grant leaves too few to
-repair the old pool.
+## Which repairs survive a separate record of the conclusion?
+
+Suppose the least cost of clearing the pool is k. One reader now
+records a sign already derivable in the pool as a fresh, independently
+withdrawable grant. The initial pooled closure stays fixed. **The new
+minimum is k or k + 1.** To decide between them, each old minimum repair
+can be tested separately. It survives exactly when adding the sign to
+the closed survivors and closing again produces no clash. If even one
+passes, those that pass are precisely the new minimum repairs.
+
+In any repair of the enlarged pool, the withdrawals of old grants
+alone must repair the old pool,
+since any clash left there would persist with more premises. So at
+least k old grants must go. At cost k there is no room to withdraw
+the new grant, and at cost k + 1 we can always withdraw it along with
+an old minimum repair.
+
+The effect of keeping the grant depends only on what the remaining
+premises prove. For the set A of surviving old signs before inference,
+closure C and added sign s, we have
+
+$$
+C(A \cup \{s\}) = C(C(A) \cup \{s\}).
+$$
+
+The right side contains the left by monotonicity. Conversely, the
+left side is closed and already contains both C(A) and s. This proves
+the test, including the rise by one if every old minimum fails.
+Closing again matters because a new inference could conflict with a
+survivor even where the opposite of s is absent. If s already follows
+after withdrawal, the entire closure stays fixed.
+
+This last case explains the singleton results. Whenever more than k
+speakers independently prove s, at least one remains untouched by any
+k withdrawals. Thus **every minimum repair survives**. In particular,
+two speakers who agree suffice when one withdrawal clears the dispute.
 
 The untouched speaker cannot supply the other’s **individual** proof.
 With **E and F** the preserving counts become **2, 2, 1, 1** in table
@@ -128,7 +157,41 @@ grant on John’s side cannot save Augustine’s proof when J goes. Equal
 initial answers thus conceal a difference in what the two readers can
 still affirm separately. The argument concerns deletion alone. A revision
 that weakens E to F in one move would change the available operations.
-The proof above is a paper argument beyond the contexts checked by Agda.
+
+## When both proofs of procession can be withdrawn
+
+The two readers can both lose their proofs at cost two. In the reduced
+exchange below, X grants E and Y grants J. A constructed third speaker
+Z now grants **D**, `!proceeds(spirit,father)`. This denial belongs to
+neither `John1526` nor `Augustine5`. It lets us ask what becomes of
+the agreement between X and Y when someone challenges F itself.
+
+Every pair of grants clashes. E and J disagree about the Son, while
+each separately yields F against D. Since any one grant can stand
+alone, the minimum withdrawals are {E, J}, {E, D} and {J, D}.
+Recording F separately for X leaves **only {E, D} and {J, D}**.
+Both remove the denial and leave one of the original proofs of F
+intact. Only {E, D} preserves the two readers’ agreement, since X
+keeps F directly while Y can still infer it from J. Withdrawing
+{E, J} used to leave Z unopposed. Now X still affirms what Z denies.
+The initial pool gives exactly the same answers and the least cost
+is still two, yet the readers have lost the one way to settle the
+dispute while letting Z keep the denial.
+
+Recording F can even raise the cost. Suppose a fourth constructed
+speaker W independently grants the same denial, here called D′ to
+mark its owner. Removing both
+denials would leave E at odds with J, so the only two-grant repair
+withdraws {E, J}. Once X also records F, that repair fails. The three
+cheapest choices are now {E, J, F}, {E, D, D′} and {J, D, D′}.
+Counting the two denials as one would hide the increase. Nothing in
+this comparison changes the wording of John 15:26 or warrants reading
+“alone” into it. The issue is whether the editor lets the relation
+expressed by *a Patre* stand when exclusivity is withdrawn.
+
+The general argument is a paper proof. Agda checks verdicts in emitted
+contexts and the support results cited above. It does not establish
+the repair theorem or decide which reading to adopt.
 
 ## A replay of the loss
 
@@ -169,6 +232,13 @@ For clashing pairs it finishes the entire first successful size, one
 grant throughout (8 trials at baseline, 18 under replacement and 21
 under addition). It also reconstructs proof supports backwards and
 checks the two dialogues against the certificate generator.
+
+For the constructed pools the test includes the empty withdrawal and
+finishes every size through the first success. With Z it examines
+1 + 3 + 3 choices before adding F and 1 + 4 + 6 afterwards. With Z
+and W the corresponding totals are 1 + 4 + 6 and 1 + 5 + 10 + 10.
+For each old minimum it compares the result of restoring F to the
+closed survivors with a fresh calculation from the remaining grants.
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_sign_repair

@@ -112,6 +112,64 @@ class SignRepairTests(unittest.TestCase):
                 repairs[JOHN, E] = {F}
         self.assertEqual(control, expected)
 
+    def minimum_repairs(self, pool):
+        """Finish each layer, keeping equal signs distinct until after deletion."""
+        counts = []
+        for size in range(len(pool) + 1):
+            repairs = set()
+            counts.append(0)
+            for gone in combinations(sorted(pool), size):
+                counts[-1] += 1
+                remaining = pool.difference(gone)
+                known = closure(remaining)
+                self.assertEqual(known, set(proof_routes(remaining)))
+                if not dialogue.clashes(known):
+                    repairs.add(frozenset(gone))
+            if repairs:
+                return counts, repairs
+        self.fail("Even the empty pool clashes")
+
+    def test_restoring_a_redundant_grant(self):
+        e, j, d = ("X", E), ("Y", J), ("Z", "!" + F)
+        f, second = ("X", F), ("W", "!" + F)
+        self.assertEqual(set(DOCS["Augustine5"].claims), {J, "count(principles,one)"})
+        self.assertEqual(closure({e}) & closure({j}), {F})
+        both_origins = frozenset({e, j})
+        with_denial = {frozenset({e, d}), frozenset({j, d})}
+        for pool in ({e, j, d}, {e, j, d, second}):
+            augmented = pool | {f}
+            self.assertEqual(closure(pool), closure(augmented))
+            self.assertEqual(dialogue.clashes(closure(pool)), {E, J, F, S})
+            before, old = self.minimum_repairs(pool)
+            after, new = self.minimum_repairs(augmented)
+            if second not in pool:
+                self.assertEqual((before, old), ([1, 3, 3], {both_origins} | with_denial))
+                self.assertEqual((after, new), ([1, 4, 6], with_denial))
+                self.assertEqual({r for r in new if F in closure({e, f} - r) & closure({j} - r)},
+                                 {frozenset({e, d})})
+            else:
+                self.assertEqual((before, old), ([1, 4, 6], {both_origins}))
+                self.assertEqual((after, new), ([1, 5, 10, 10], {
+                    frozenset({e, j, f}), frozenset({e, d, second}),
+                    frozenset({j, d, second})}))
+
+            # Predict the surviving old repairs from their closed signs alone.
+            surviving = set()
+            for gone in old:
+                signs = closure(pool - gone)
+                restored = dialogue.close(local=dict.fromkeys(signs | {F}, "pool"))
+                self.assertEqual(set(restored), closure(augmented - gone))
+                self.assertEqual(dialogue.clashes(restored),
+                                 {F} if gone == both_origins else set())
+                if not dialogue.clashes(restored):
+                    surviving.add(gone)
+            self.assertEqual(surviving, {r for r in new if len(r) == 2})
+
+        prose = " ".join(self.paper.split())
+        self.assertIn("k or k + 1", prose)
+        self.assertIn("only {E, D} and {J, D}", prose)
+        self.assertIn("!proceeds(spirit,father)", prose)
+
     def test_table_and_index(self):
         rows = [line for line in self.paper.splitlines() if line.startswith("| ")]
         self.assertEqual(rows[2:], [
@@ -126,6 +184,7 @@ class SignRepairTests(unittest.TestCase):
         row, = [line for line in index.split("## Investigations")[1].splitlines()
                 if "](sign-repair.md)" in line]
         self.assertIn("both, one or neither", row)
+        self.assertIn("three minimum repairs to two", row)
         self.assertIn("../../tests/test_inquiry_sign_repair.py", row)
 
     def test_dialogues(self):

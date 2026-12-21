@@ -228,7 +228,18 @@ John supplies procession from the Father directly, whereas Augustine’s
 reader can derive it from joint origin. Intersecting their premises
 would erase an agreement that is visible in their conclusions. Whether
 *unum principium* warrants the [contextual reading](observations.md#a-family-of-mappings-for-augustine)
-remains a question about the text. Agda checks consequences within
+remains a question about the text.
+
+What if John’s reader takes the Father to be the sole source and
+records only that stronger claim? The reader can still derive
+procession from the Father, but withdrawing exclusivity now costs
+the reader that conclusion. The [study of repair](sign-repair.md)
+shows when recording the relation separately changes even the ways
+the speakers can resolve a dispute. Each former minimum withdrawal
+survives exactly when restoring the relation to the surviving
+conclusions and closing again leaves the pool free of clashes.
+
+Agda checks consequences within
 specified contexts, including the distinction between a signed denial
 and a proof that a derivation is impossible. The choice of premises
 remains with the historian.
@@ -245,7 +256,7 @@ remains with the historian.
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 | [Can three documents establish what every pair misses?](hidden-bridges.md) | All 177 minimal signed supports are singletons. | [Exhaustive check](../../tests/test_research_hidden_bridges.py) |
 | [When does agreement survive intersecting grants first?](common-ground.md) | 18 of 231 pairs lose agreement on at least one sign. Four losses share a final rule. | [Exhaustive check](../../tests/test_inquiry_common_ground.py) |
-| [Does a smallest repair preserve agreement?](sign-repair.md) | Under an exclusive reading of John, both, one or neither of two minimum withdrawals can preserve agreement across the four clashing pairs. | [Repair test](../../tests/test_inquiry_sign_repair.py) |
+| [Does a smallest repair preserve agreement?](sign-repair.md) | Under an exclusive reading of John, both, one or neither of two minimum withdrawals can preserve agreement across the four clashing pairs. With a hypothetical third speaker denying procession from the Father, recording that relation separately reduces three minimum repairs to two. | [Repair test](../../tests/test_inquiry_sign_repair.py) |
 | [Do the dialogues reveal every rule?](minimal-rule-set.md) | 18 of 61 rules suffice and are necessary. Four pairs emerge on unasked questions. | [Exhaustive check](../../tests/test_inquiry_minimal_rule_set.py) |
 | [Who endorses prior absence?](attribution.md) | Shared and pooled verdicts divide nine assignments into six classes. | [Exhaustive check](../../tests/test_research_attribution.py) |
 | [How many speaker choices identify a clash?](voice-cost.md) | Three fixed pair questions suffice with exclusive grants, nine with sharing. | [Exhaustive check](../../tests/test_inquiry_voice_cost.py) |
