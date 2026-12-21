@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from fixture import Repo
-from research_manager import policy, runner, supervisor
+from research_manager import policy, runner, supervisor, synthesis
 from research_manager.store import Store
 
 
@@ -33,6 +33,18 @@ class ClockTests(unittest.TestCase):
     def test_launch_delay_and_clock_rollback_do_not_refill_runtime(self):
         self.assertTrue(self.clock(attempt=4590).expired(3640, 800))
         self.assertTrue(self.clock(attempt=5000).expired(3650, 800))
+
+
+class SynthesisReferences(unittest.TestCase):
+    def test_each_citation_is_checked_and_can_be_retained_separately(self):
+        data = {"changes": [{"task": "T003"}],
+                "previous": [{"report": {"results": [{"task": "T001, T002"}]}}]}
+        valid = {"results": [{"task": "T002, T003"}]}
+        self.assertTrue(synthesis.verified_references(data, valid))
+        for group in ("T001, T004", "T001,", "T002, T002", "T001-T003", "T003 and T001"):
+            self.assertFalse(synthesis.verified_references(data, {"results": [{"task": group}]}))
+        valid["results"].append({"task": "T003"})
+        self.assertFalse(synthesis.verified_references(data, valid))
 
 
 class ReviewRetry(Repo):
