@@ -142,6 +142,34 @@ class MaskedConsensusTests(unittest.TestCase):
         self.assertEqual(*records)
         self.assertNotEqual(records[0][0], records[1][1])
 
+    def test_sharing_in_only_one_record(self):
+        background = set(dialogue.close(("362", "451")))
+        self.assertEqual(len(background), 27)
+        self.assertEqual(set(dialogue.close(("553",))) - background, PASSION)
+        records = []
+        for a, b, shared, checks, minima in [
+            (("362", "451", "553"), ("Cyril12",), set(), 16, [["553"], ["Cyril12"]]),
+            (("362", "451", "Leo28"), ("Leo28",), {"Leo28"}, 8, [["Leo28"]]),
+        ]:
+            self.assertEqual(set(a) & set(b), shared)
+            result = compare(dialogue.Speaker(a), dialogue.Speaker(b))
+            record = tuple(set(result[k]) for k in ("left", "right", "pooled"))
+            self.assertEqual(list(map(len, record)), [29, 2, 29])
+            self.assertEqual(set(result["common"]), PASSION)
+            records.append(record)
+            for sign in sorted(PASSION):
+                answer = supports.analyze(sign, docs=a + b, max_checks=checks)
+                self.assertEqual((answer["checked"], answer["truncated"]), (checks, False))
+                self.assertEqual([s["documents"] for s in answer["supports"][sign]], minima)
+        self.assertEqual(*records)
+        solo = {key: dialogue.close((key,)) for key in DOCS}
+        self.assertEqual({k for k in solo if "crucified(word,human)" in solo[k]},
+                         {"553", "Cyril12", "Leo28"})
+        self.assertEqual({k for k in solo if JOINT in solo[k]}, {"Augustine5", "1439"})
+        self.assertIn("| First | `362 451 553` | `Cyril12` |", self.paper)
+        self.assertIn("| Second | `362 451 Leo28` | `Leo28` |", self.paper)
+        self.assertIn("Joint origin requires sharing in both records", " ".join(self.paper.split()))
+
     def test_controls_and_sources(self):
         x = compare("431", "Cyril12")
         y = compare("Gregory101", "Leo28")
@@ -157,5 +185,6 @@ class MaskedConsensusTests(unittest.TestCase):
         index = ARTICLE.with_name("README.md").read_text(encoding="utf-8")
         self.assertIn("| [Can every source of agreement change?](masked-consensus.md) "
                       "| Exactly 2, 7 or 9 common signs can survive complete replacement "
-                      "with the same pool. Exclusive voices allow none. "
+                      "with unchanged pooled answers. The Passion needs sharing in at least "
+                      "one record, joint origin in both. "
                       "| [Support test](../../tests/test_inquiry_masked_consensus.py) |", index)

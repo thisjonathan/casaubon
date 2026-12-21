@@ -77,8 +77,8 @@ If a document is the only supplier of some sign in the collection, its
 presence is visible in the pool. It must occur in both records or
 neither, so it cannot supply **any** common sign under complete
 replacement. Among the remaining keys each common sign needs at least
-two suppliers, one per record. If the speakers cannot share documents
-within a record, it needs four.
+two suppliers, one per record. Each record in which the speakers’
+selections are disjoint raises that minimum by one.
 
 There is a further constraint. If both speakers establish *p* but
 *q* is outside their agreement, one speaker lacks *q*. That speaker
@@ -126,6 +126,45 @@ with four eligible suppliers, and it forces the Son’s participation.
 The pool matters here. Comparing `431` with `Cyril12`, then `Gregory101`
 with `Leo28`, preserves just human suffering with four different keys.
 There are 15 signs in the first pool and 6 in the second.
+
+## Must the readers share a source in both records?
+
+The exclusive case rules out keeping the readers’ selections disjoint
+in **both** records. For the Passion, however, they can begin with
+different grounds and end by reading Leo together.
+
+| Record | A selects | B selects |
+| --- | --- | --- |
+| First | `362 451 553` | `Cyril12` |
+| Second | `362 451 Leo28` | `Leo28` |
+
+In the first record A infers suffering from the crucifixion attributed
+to the Word in [Constantinople II, anathema 10](../../sources/06-one-nature/case.json).
+B finds both claims explicit in Cyril. A can relinquish `553` without
+losing the council’s count of two natures because Chalcedon already
+supplies it. Indeed, the readings of [Alexandria, *Tomus* §§5–6](../../sources/02-hypostasis/case.json)
+and the [Chalcedonian Definition](../../sources/05-chalcedon/case.json)
+yield 27 signs between them. All that `553` adds for A is crucifixion
+and suffering in the human respect.
+
+On the reading of *dicitur* adopted above, Leo supplies exactly those
+two signs. A therefore keeps the same 29 signs and B the same two.
+By the union theorem, the pool keeps A’s 29 because A already
+establishes everything B does.
+For each Passion sign the first pool has two minimal supports, `553`
+alone and `Cyril12` alone. In the second, both readers depend on
+`Leo28` alone. Even a complete record of their answers would conceal
+the loss of a second witness.
+
+Crucifixion has just the three suppliers in the table. Once the
+readers use two different witnesses in the first record, complete
+replacement leaves only one for them to share in the second. Keeping
+their selections disjoint throughout would require a fourth.
+
+**Joint origin requires sharing in both records.** Only `Augustine5`
+and `1439` supply it. If the readers divided those witnesses between
+them in either record, neither could recur in the other. So both
+readers must rely on Augustine in one record and Florence in the other.
 
 The calculation uses the local [Greek and Latin excerpts](../../sources/catalog.json)
 and case mappings. Linked editions were unconsulted. Distinct keys
