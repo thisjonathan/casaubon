@@ -828,9 +828,11 @@ def main(argv=None):
         "embedded speech and omits marked notes and deletions. A match does not "
         "identify the speaker."))
     mode.add_argument("--phrase", metavar="TERM", help=(
-        "Find consecutive whole words in an edition or section, ignoring case and "
-        "accents. Punctuation separates words. Each match retains its original "
-        "spelling and section offsets. Both query and match must fit --width."))
+        "Find consecutive whole words in the selected edition or section, ignoring "
+        "case and accents. Each match stays within one section but may cross a "
+        "clause boundary because punctuation separates words. The folded query "
+        "and the original match, including punctuation, must each fit --width. "
+        "Offsets count Unicode code points from zero and exclude the end."))
     mode.add_argument("--concordance", metavar="TERM",
                       help="Find a substring across editions, ignoring case and accents")
     parser.add_argument("--diagnose", action="store_true", help=(

@@ -17,6 +17,7 @@ from casaubon import patristics
 class Oration28RecallTests(unittest.TestCase):
     def setUp(self):
         parameters = signature(patristics.concordance).parameters
+        self.assertIn("whole_words", parameters)
         self.assertIn("edition", parameters)
         self.assertIn("reference", parameters)
 
@@ -65,6 +66,16 @@ class Oration28RecallTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             patristics.concordance("λογος και", reference="1", whole_words=True)
 
+    def test_phrase_help_explains_punctuation(self):
+        out = io.StringIO()
+        with redirect_stdout(out), self.assertRaises(SystemExit) as exit_status:
+            patristics.main(["--help"])
+        self.assertEqual(exit_status.exception.code, 0)
+        help_text = " ".join(out.getvalue().split())
+        self.assertIn("--phrase TERM", help_text)
+        self.assertIn("within one section", help_text)
+        self.assertIn("may cross a clause boundary", help_text)
+
     def test_phrase_and_literal_cli(self):
         def output(*args):
             out = io.StringIO()
@@ -75,6 +86,12 @@ class Oration28RecallTests(unittest.TestCase):
         title, urn, sections = patristics.read_edition("oration-28")
         self.assertEqual(output("1", "--search", "λογος και"),
                          f"{title}\n{urn}\nNo matching sections.\n")
+        self.assertEqual(output("1", "--search", "ο λογος και"),
+                         f"{title}\n{urn}\nNo matching sections.\n")
+        for term in ("ο λογος και", "Ὁ ΛΌΓΟΣ ΚΑΊ"):
+            with self.subTest(term=term):
+                self.assertTrue(output("1", "--phrase", term, "--width", "12").endswith(
+                    f"oration-28 [1] {urn} [240:252] {sections['1'][240:252]}\n"))
         self.assertEqual(output("1", "--search", "ογος· κα"),
                          f"{title}\n{urn}\n\n[1] {sections['1']}\n")
         hit = f"oration-28 [1] {urn} [242:252] λόγος· καὶ\n"
