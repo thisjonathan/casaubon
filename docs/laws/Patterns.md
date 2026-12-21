@@ -34,12 +34,50 @@ finiteness nor the minimality field of the certificate.
 
 ## Check the fourth witness
 
-In [Comparisons.Named](../../agda/Comparisons.agda), the fork has edges
-a → b and a → c. The chain has a → b and b → c. We deliberately align
-the three names, so each denotes its diagonal pair. The two predecessors
-of c in the respective factors give the unnamed witness w = (a,b).
-Take Q to be the core itself and check that the identity assignment
-returns w to w. Save this as `RoundTrip.agda` beside the modules in a
+The fork and chain agree that someone points to c. Why can’t we give
+that witness one of the three names? In the [reading of the Spirit
+clause](../patterns/README.md#from-a-clause-to-an-arrow), the fork
+combines generation and procession as immediate arrows from source to
+recipient, a → b and a → c. The hypothetical chain has a → b and b → c.
+Aligning the recipients at c therefore pairs the fork’s answer a with
+the chain’s answer b. The resulting w = (a,b) records two choices of
+source. It adds no person to the [mapping of 381](../../sources/03-constantinople/case.json#L8-L18).
+
+In the four-vertex core, [`Named.unnamed`](../../agda/Comparisons.agda)
+excludes each named predecessor of c, and `Named.fixes` fixes every
+vertex under maps of the core to itself that preserve all three names.
+The full product has nine vertices. Could a map there replace w by a
+diagonal pair if we stopped fixing the two sources?
+
+**Fixing c alone suffices.** In fact, `WitnessImage.forced` needs only
+one immediate edge x → y in the product and the equation snd(y) = c.
+Every fork arrow starts at a, while the only chain arrow ending at c
+starts at b. Thus x = w whether y is (c,c) or (b,c). Applied to the
+image of w → (c,c), this gives `WitnessImage.stays` for every endomorphism
+of the named product. Since (a,b) cannot equal (i,i) for any i,
+`WitnessImage.noReplacement` rules out every named image.
+
+Conversely, even fixing a and b together cannot protect w if c is free.
+The single-edge retraction of `Plain` sends pairs beginning with a to
+(a,a) and all others to (b,b). It preserves every arrow, taking
+w → (c,c) to (a,a) → (b,b). So `WitnessImage.releaseC` exhibits a map
+that changes the recipient along with the source. Among subsets of the
+three names, exactly those containing c force w to stay. Forgetting c
+changes which question a map must respect. It leaves the Spirit clause
+and its grants untouched.
+
+The [finite check](../../tests/test_theorem_named_witness.py) examines
+all 81 ordered pairs of product vertices as possible images of the edge
+and checks the fold on the full graph. It runs with
+`python3.12 -B -m unittest tests.test_theorem_named_witness`.
+
+### What returns to the core?
+
+The retraction with all three names fixed returns every core vertex,
+including w, by the general round-trip law. Taking Q to be the core
+itself tests this on the identity assignment. The following example
+also tests what goes wrong when the trip begins in the product.
+Save it as `RoundTrip.agda` beside the modules in a
 copy of `agda/` and run `agda --no-libraries RoundTrip.agda` there.
 
 ```agda

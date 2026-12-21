@@ -311,6 +311,22 @@ def _matches(text, needle):
         pos = folded.find(needle, pos + 1)
 
 
+def _word_tokens(text):
+    from .catalog import _phrase_spans
+
+    for start, end in _phrase_spans(text):
+        yield fold(text[start:end]), start, end
+
+
+def _word_matches(text, terms):
+    tokens = list(_word_tokens(text))
+    words = [word for word, _, _ in tokens]
+    size = len(terms)
+    for i in range(len(words) - size + 1):
+        if words[i] == terms[0] and words[i:i + size] == terms:
+            yield tokens[i][1], tokens[i + size - 1][2]
+
+
 def _context(text, start, end, width):
     spare = width - (end - start)
     if spare < 0:
@@ -587,11 +603,25 @@ def editorial_spans(key, reference):
 
 
 def concordance(term, *, limit=20, width=80, include_region=False,
-                include_region_spans=False, include_editorial=False):
+                include_region_spans=False, include_editorial=False, whole_words=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
     Width includes the match. One further occurrence establishes truncation.
+
+    With whole_words=True, consecutive words must match within one section.
+    As in catalog.phrase_windows, words consist of letters with attached
+    marks. Punctuation (including ʼ) and other nonletters separate words.
+    Case and accents fold for comparison only. The query must contain a word.
+    Both the folded query and the original match, including any intervening
+    punctuation, must fit the width (default 80). The default limit is 20.
+
+    >>> from casaubon.library import read_book
+    >>> verse = read_book("wh")["1:1"]
+    >>> result = concordance(verse, whole_words=True, include_region=True)
+    >>> [(h["start"], h["end"], h["region"]) for h in result["hits"]
+    ...  if (h["edition"], h["reference"]) == ("marcellus", "2.2.11")]
+    [(360, 429, 'quote')]
 
     >>> concordance("Nr. 33", include_region=True)["hits"][0]["region"]
     'label'
@@ -625,6 +655,12 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
     """
     needle = _search_needle(term, limit, width)
+    matches = _matches
+    if whole_words:
+        needle = [word for word, _, _ in _word_tokens(term)]
+        if not needle:
+            raise ValueError("Whole-word concordance requires at least one word.")
+        matches = _word_matches
     hits = []
     for key in editions():
         if include_region or include_region_spans:
@@ -636,7 +672,7 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             _, urn, sections = read_edition(key)
         for ref, text in sections.items():
             parts = None
-            for start, end in _matches(text, needle):
+            for start, end in matches(text, needle):
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
                 if parts is None and (include_region or include_region_spans):

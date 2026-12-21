@@ -212,16 +212,48 @@ def _paths(proof, rules=()):
         yield from _paths(child, rules + (name,))
 
 
-def worklist(passages, samples, *, include_empty_grants=False):
-    """Extend the registry audit with gaps ranked by usage in Session.samples."""
+def worklist(passages, samples, *, include_empty_grants=False, include_comparisons=False):
+    """Extend the registry audit with gaps ranked by usage in Session.samples.
+
+    Judgment 22 selects the creed for shared essence. The letter also
+    grants it, so the verdict survives restricting either witness alone.
+
+    >>> from casaubon import catalog, dialogue
+    >>> report = worklist(catalog.load(), dialogue.examples(), include_comparisons=True)
+    >>> [(r["document"], r["full"], r["linked"]) for r in report["comparisons"]
+    ...  if r["sample"] == 22]
+    [('381', 'supported', 'supported'), ('382', 'supported', 'supported')]
+
+    The optional comparisons follow sample order and then document order.
+    Each trial restricts one document to all its explicitly linked grants,
+    retaining the other documents, local commitments and resolved query.
+    Both verdicts test both signs under the registered rules. A change
+    concerns the document's gaps together. It cannot identify which gap
+    was decisive. OPEN concerns only that context. No further contexts
+    are searched, and the ranking and text report stay fixed.
+    """
     from . import dialogue, registry
 
     report = audit(registry.DOCS, passages, include_empty_grants=include_empty_grants)
     gaps = {(doc["key"], row["grant"]): {} for doc in report["documents"]
             for row in doc["grants"] if not row["count"]}
+    if include_comparisons:
+        linked = {doc["key"]: {r["grant"]: r["locator"] for r in doc["grants"] if r["count"]}
+                  for doc in report["documents"]}
+        report["comparisons"] = []
     alternatives = defaultdict(dict)
     for number, (docs, local, query, verdict, source) in enumerate(samples, 1):
-        known = dialogue.close(docs, dict.fromkeys(local, "local"))
+        commitments = dict.fromkeys(local, "local")
+        known = dialogue.close(docs, commitments)
+        if include_comparisons:
+            full = dialogue.status(known, query)
+            for key in docs:
+                others = tuple(k for k in docs if k != key)
+                restricted = dialogue.close(others, commitments | linked[key])
+                report["comparisons"].append(dict(
+                    sample=number, source=source, document=key, query=query,
+                    full=full, linked=dialogue.status(restricted, query),
+                ))
         use = dict(sample=number, source=source, query=query, verdict=verdict)
         for root in (query, dialogue.flip(query)):
             if root not in known:

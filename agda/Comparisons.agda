@@ -162,6 +162,32 @@ module Named where
   unnamed b ()
   unnamed c ()
 
+-- In the full product, even the fork coordinate of the target may move.
+module WitnessImage where
+  open Named
+
+  forced : ∀ {x y} → Nine.Edge x y → snd y ≡ c → x ≡ ins w
+  forced (ab , step₂) refl = refl
+  forced (ac , step₂) refl = refl
+
+  -- Apply the local constraint to the image of the included core edge.
+  stays : (f : M ⇒ M) → run f tt (ins w) ≡ ins w
+  stays f = forced (keep (f ∘ᵐ inc) tt (ends w γ) last) (cong snd (fixed f c))
+
+  noReplacement : (f : M ⇒ M) (i : Three) → run f tt (ins w) ≢ val M i
+  noReplacement f i eq with trans (sym (stays f)) eq
+  ... | ()
+
+  -- The existing single-edge retract preserves the other two names.
+  fold : Plain.M ⇒ Plain.M
+  fold = Plain.inc ∘ᵐ Plain.proj
+
+  releaseC : (run fold tt (val M a) ≡ val M a) ×
+             (run fold tt (val M b) ≡ val M b) ×
+             (run fold tt (ins w) ≡ val M a) ×
+             (run fold tt (val M c) ≡ val M b)
+  releaseC = refl , refl , refl , refl
+
 -- 3. Distinction is a *positive relation*. The product separates
 -- precisely the pairs distinguished in both coordinates.
 data Label : Set where arrow apart : Label
