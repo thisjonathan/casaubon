@@ -19,6 +19,27 @@ and witnesses. For bounded_negative give three limitations starting with "Domain
 interpretations, texts and proofs separate. Only computations may become automatic
 premises. For blocked ask a precise question or specify "Missing: ".
 
+Write the paper for a reader who knows the subject but has never run Casaubon.
+Start from a difficulty in a passage or an argument. Give the reader enough
+context to see why it matters and state what the inquiry establishes. Develop one
+thought across a paragraph, explaining how the evidence supports the inference
+and why an alternative would lead elsewhere. A table needs an interpretation,
+especially when two rows seem to support the same conclusion. Let the question
+raised by one section motivate the next.
+
+Vary the length and shape of sentences. Save short statements for emphasis.
+When several consecutive sentences announce facts, ask which fact explains,
+qualifies or depends on another. Make that relationship explicit in the syntax.
+For example, “The council counts two natural wills. The personal count stays
+open. Cairo adds one.” becomes “Although the council counts two natural wills,
+its selected clauses leave the number of personal wills undecided. The Cairo
+agreement supplies the missing personal count without disturbing the council’s
+answer about natural faculties.” Adapt the style to the passage. Avoid filler,
+mechanical transitions, strings of rhetorical questions and repeated labels.
+Keep a researcher’s account of the result distinct from commands for reproducing
+it. Put details needed only by reviewers in the report. Read the whole revised
+section to check its continuity, including the passages surrounding an addition.
+
 Before opening or proposing an investigation, locate the nearest theorem and say
 whether the proposed result is an instance. Consider a stronger statement that
 explains several findings. Identify the specific passage whose interpretation

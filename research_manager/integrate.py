@@ -8,7 +8,7 @@ import time
 import uuid
 from pathlib import Path
 
-from . import casebook, evidence, policy, promote, verify
+from . import casebook, evidence, policy, promote, prose, verify
 from .store import Conflict, encode, git, lock, parse, sha
 
 RECKLESS_AUTHOR = "rmgr approve-all --reckless"
@@ -128,6 +128,12 @@ def automatic_failure(s, t, data):
         "SELECT 1 FROM dependencies WHERE prerequisite=? AND evidence_hash IS NOT NULL", t["id"]
     ):
         return None
+    paper = prose.profile(t, paths)
+    if paper and failed and failed <= {"candidate-" + paper, "candidate-tests"}:
+        if "candidate-tests" not in failed or (
+            checks["candidate-tests"].get("exit") in (1, 2) and not checks["candidate-tests"].get("reason")
+        ):
+            return "paper evidence"
     if (
         failed == {"regression", "base-regression", "candidate-regression"}
         and checks["regression"].get("reason") == "no focused regression test"

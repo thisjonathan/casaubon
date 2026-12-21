@@ -19,6 +19,9 @@ line in that study. Use the exact repository path. Do not supply line numbers.
 Look for terminology that shifts meaning without explanation, interpretations
 that appear to contradict each other under the same assumptions, or a specific
 opportunity for synthesis that changes what a reader learns from the cases.
+Where two studies report a sequence of results without explaining the connection,
+use a synthesis finding to name the missing inference and show how the evidence
+could motivate it. Cite the actual passages. A short sentence alone is no defect.
 Distinguish witnesses, translations, editorial glosses, initial grants and finite
 results. Check differences in speaker, scope, source and counterfactual assumptions
 before alleging a contradiction. Preserve deliberate disagreements. Explain the

@@ -2,15 +2,23 @@
 
 [Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
 
-When two texts say *οὐκ ἦν* (glossed “he was not”), do they agree? In
-[the letter and the anathema](01-nicaea.md) the same words put the
-witnesses on opposite sides. Arius speaks for himself. Nicaea quotes
-the claim it condemns.
+A search for *οὐκ ἦν* (“he was not”) brings together two witnesses
+who appear to agree on the Son’s prior absence. To see why they stand
+on opposite sides of the dispute, we have to recover what each speaker
+was doing with those words. In [the letter and the anathema](01-nicaea.md),
+Arius speaks in his own voice, while the council at Nicaea quotes the
+proposition it condemns.
+
+The studies that follow ask where a reading of this kind enters an
+argument and how much depends on it. The three routes below trace
+individual passages from their Greek or Latin wording to the conclusions
+that follow in the model.
 
 ## Studies by question
 
-The findings concern the selected passages and rules. An `OPEN` question
-has grounds for neither answer in that fragment.
+Each study works with selected passages. Where a question remains
+`OPEN`, the evidence admitted in that study supplies grounds for
+neither answer.
 
 ### Who speaks, and what follows from the words?
 
@@ -46,11 +54,11 @@ has grounds for neither answer in that fragment.
 
 ## Three reading routes
 
-The [catalog](../../sources/catalog.json) attributes each transcription to
-an edition. English glosses and mappings to signed grants are editorial.
-A search locates an excerpt. A linked grant can depend on its surroundings,
-and the document can supply further grants. The studies give edition links
-for attribution. These readings use only local records.
+The [catalog](../../sources/catalog.json) identifies the edition behind
+each transcription. The English gloss and the premises assigned to the
+passage record an editor’s reading, which may depend on a wider context
+than the words a search retrieves. The examples below draw on those
+local records and give edition links for attribution.
 
 ### Reproduction
 
@@ -66,13 +74,13 @@ python3.12 -B -m casaubon source 325 'priorabsence(word)'
 ```
 
 The first alternative in Arius’s letter, §4
-([arius-before](../../sources/catalog.json#L17-L31)), and the second
-reported proposition in the closing anathemas
-([nicaea-before](../../sources/catalog.json#L64-L78)) share the negative
-words. They already belong to the meaning of `priorabsence(word)`.
-Without the [frame of condemnation](../../sources/01-nicaea/README.md#read-the-witnesses),
-the quotation could pass for agreement. The mapping gives `Arius` the
-affirmation (`SUPPORTED`) and `325` the denial `!priorabsence(word)`
+([arius-before](../../sources/catalog.json#L17-L31)), shares its negative
+wording with the second reported proposition in the closing anathemas
+([nicaea-before](../../sources/catalog.json#L64-L78)). Since the words
+“he was not” already belong to the meaning of `priorabsence(word)`,
+Arius’s use of them counts as an affirmation (`SUPPORTED`). It is the
+[frame of condemnation](../../sources/01-nicaea/README.md#read-the-witnesses)
+that warrants assigning the denial `!priorabsence(word)` to `325`
 (`OPPOSED` for the same question).
 
 ### Route 1 From Greek to a certificate
@@ -83,19 +91,21 @@ python3.12 -B -m casaubon source 325 'created(word)'
 python3.12 -B -m casaubon.crosswalk --case 01
 ```
 
-In [Nicaea](01-nicaea.md) the profession poses a different problem.
-For `nicaea-son`, Profession, clause on the Son, the local gloss says
-“not made”. Identifying making with creation gives
-[325, Profession §1](../../sources/01-nicaea/case.json) the direct denial
-`!created(word)`. Without that identification this ground for `OPPOSED`
-disappears. The Latin parallel shares the same grant.
+The profession at [Nicaea](01-nicaea.md) presents a different problem.
+In the clause on the Son (`nicaea-son`), the local gloss renders
+*οὐ ποιηθέντα* as “not made”. The reading of
+[325, Profession §1](../../sources/01-nicaea/case.json) identifies
+making with creation, yielding the direct denial `!created(word)` shared
+with the Latin parallel. Without that identification, the reason for
+answering `OPPOSED` disappears.
 
-The [crosswalk](../crosswalk/README.md) connects
-[Defender’s question on line 10](../../sources/01-nicaea/dialogue.txt)
-to [Scope-2.answer-6](../../agda/Sessions.agda#L75) in
-[Sessions.agda](../../agda/Sessions.agda). One component rules out a
-derivation of the affirmation in this context. The other derives the
-denial. A signed denial alone would allow both signs.
+Following [Defender’s question on line 10](../../sources/01-nicaea/dialogue.txt)
+through the [crosswalk](../crosswalk/README.md) leads to
+[Scope-2.answer-6](../../agda/Sessions.agda#L75) in
+[Sessions.agda](../../agda/Sessions.agda). The certificate both derives
+the denial and rules out a derivation of the affirmation in this context.
+The second step matters because a signed denial alone would still be
+compatible with deriving both signs.
 
 ### Route 2 Who can prove the title
 
@@ -106,21 +116,24 @@ python3.12 -B -m casaubon source Nestorius 'theotokos(mary)'
 python3.12 -B -m casaubon run 10
 ```
 
-In [Ephesus](04-ephesus.md), `cyril-birth` is an indexed excerpt from
-the closing explanation of the title. Its link is `!originates(mary,divine)`.
-Taking the title to mean that divinity began with Mary would meet this
-denial. The [431 mapping, Cyril II, union and birth](../../sources/04-ephesus/case.json)
-asks whom she bore. Given personal identity, `birth` attributes the child’s
-human birth to the Word. With the Word’s divinity, `title` yields
-`theotokos(mary)` (`SUPPORTED`). The reply attributed to Nestorius leaves
-it `OPEN` within these grants and rules.
+At [Ephesus](04-ephesus.md) the apparent obstacle to the title comes
+from Cyril himself. The excerpt `cyril-birth` denies that Mary gave
+divinity its beginning, a claim recorded as `!originates(mary,divine)`.
+The [431 mapping, Cyril II, union and birth](../../sources/04-ephesus/case.json)
+locates the grounds for the title in the identity of the child she bore.
+Given that identity, the rule `birth` attributes the child’s human birth
+to the Word. His divinity then supplies the remaining premise for
+`title`, which yields `theotokos(mary)` (`SUPPORTED`). The reply attributed
+to Nestorius leaves the same question `OPEN` within these grants and rules.
 
-In [the constructed dialogue](10-premises.md) A supplies the child’s birth
-and B the Word’s divinity. Inside the trial B adds personal identity.
-Each speaker still gets `OPEN`, but pooling their premises yields
-`SUPPORTED` at [line 11](../../sources/10-premises/dialogue.txt).
-Intersecting their separate conclusions would miss it. After `pop` the
-pooled answer returns to `OPEN`.
+The [constructed dialogue](10-premises.md) shows why identity
+matters by distributing the argument between two speakers. A supplies
+the child’s birth and B the Word’s divinity. When B adds personal identity
+on a trial basis, neither speaker alone has grounds for the title, yet
+pooling their premises yields `SUPPORTED` at
+[line 11](../../sources/10-premises/dialogue.txt). Intersecting their
+separate conclusions would miss the result, which disappears again
+when `pop` withdraws the temporary premise.
 
 ### Route 3 What does the Latin count
 
@@ -131,17 +144,20 @@ python3.12 -B -m casaubon source Augustine5 'proceeds(spirit,word)'
 python3.12 -B -m casaubon run 13
 ```
 
-In [Procession](13-procession.md), `augustine-principle` gives “one principle”
-in relation to the Spirit. Both queries return `SUPPORTED`. The
+In [Procession](13-procession.md), both the Quicumque and Augustine
+support the claim that the Spirit proceeds from the Son. The
 [Quicumque Spirit clause](../../sources/13-procession/case.json)
-grants `proceeds(spirit,word)` directly. For Augustine5, V.14.15,
-`jointson` derives it from `jointorigin(spirit,father,word)`.
-The identification of Father and Son comes from the preceding argument.
-Reading only the count would remove that rule’s premise.
+supplies `proceeds(spirit,word)` directly, while the words indexed as
+`augustine-principle` specify “one principle” in relation to the Spirit.
+For Augustine5, V.14.15, the editor identifies Father and Son from the
+preceding argument. This supplies `jointorigin(spirit,father,word)`,
+from which `jointson` derives the relation in question. Taking only the
+numerical claim would remove the premise on which that derivation rests.
 
-In the [replay](../../sources/13-procession/dialogue.txt), lines 12 and 18,
-two principles are `OPEN` for Q and `OPPOSED` for A. Q’s later commitment
-is hypothetical.
+The agreement on procession is therefore compatible with different
+answers about number. In the [replay](../../sources/13-procession/dialogue.txt),
+lines 12 and 18, two principles are `OPEN` for Q and `OPPOSED` for A.
+Q’s later commitment to two principles belongs to a hypothetical trial.
 
 ## Tools by task
 

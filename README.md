@@ -1,23 +1,29 @@
 # Casaubon
 
 **When a theologian says “one,” what is being counted?** At Alexandria
-in 362, speakers could defend both one and three *hypostases*. In one
-usage the word named an essence. In the other it named a personal
-subsistence. The [Alexandrian exchange](docs/studies/02-hypostasis.md)
-turns on the speakers explaining what they mean.
+in 362, some speakers defended one *hypostasis* and others three.
+What initially sounds like a dispute over number takes a different
+turn when the parties to the [Alexandrian exchange](docs/studies/02-hypostasis.md)
+explain themselves. Those who spoke of one had in mind the divine
+essence shared by Father, Son and Spirit, while those who spoke of
+three were counting personal subsistences.
 
-Casaubon uses a **type system for reading theological arguments**. When a
-writer uses a term without defining it, what would each reading commit
-them to? An executable dialogue makes those readings explicit. The type
-system checks what kind of thing each predicate can describe. A proof
-shows what follows from the chosen premises. Which reading the passage
-warrants remains a historical question.
+Historians often have to interpret such disputes without the benefit
+of an author’s definition. Casaubon uses a
+**type system for reading theological arguments** to investigate what
+each proposed meaning would commit a speaker to. Once we specify what a
+predicate can describe and which premises a passage supplies, we can
+follow the argument to its conclusions, examine the proof and ask where
+a different reading would have led. The historical case for choosing
+between those readings still rests on the texts.
 
-The same dispute raises three questions. **A typed language** separates
-what “one” could count. **A calculus of disagreement** distinguishes
-[what two speakers share from what they can prove together](docs/studies/10-premises.md).
-**The mathematics of historical evidence** asks [which witnesses would
-still distinguish the readings if an editor withheld a premise](docs/research/observations.md).
+The Alexandrian problem gives the project its three lines of inquiry.
+A **typed language** makes the competing senses of “one” explicit.
+A **calculus of disagreement** then lets us ask
+[what two speakers share and what they can prove together](docs/studies/10-premises.md).
+Where the answers depend on a disputed interpretation, the **mathematics
+of historical evidence** helps identify [which witnesses would still
+distinguish the readings if an editor withheld a premise](docs/research/observations.md).
 
 | A way in | Where it leads |
 | --- | --- |
@@ -30,20 +36,25 @@ still distinguish the readings if an editor withheld a premise](docs/research/ob
 
 ## Selected studies
 
-[When is a verdict enough to share?](docs/research/theory.md) connects
-closure, observation and interpretation. The same theorem explains
-why pooling whole documents adds no new signs and why the result can
-fail after adding a rule invisible on every document in isolation.
+Of the 22 fragments in the collection, just two suffice to distinguish
+every pair of meanings of the same phrase. Preserving those distinctions
+after the loss of any one fragment takes five. The study of
+[which witnesses distinguish the readings](docs/research/witnesses.md)
+traces the difference to a handful of passages where the evidence for
+one reading survives and the evidence for another falls silent.
+
+The [research series](docs/research/README.md) also asks what we can
+learn by reading documents together. [When is a verdict enough to
+share?](docs/research/theory.md) explains why, under our present rules,
+every affirmation or denial derivable from a collection already follows
+from one of its members. A proposed inference about the Spirit upsets
+that result while leaving every document’s individual answers intact.
 
 [What is restored in the universal return?](docs/studies/14-restoration.md)
-is an exploratory fourteenth study. It compares three translated
-passages with a constructed position outside the registered dialogues.
-
-Across all 22 fragments, [which witnesses distinguish the readings?](docs/research/witnesses.md)
-Two documents suffice to distinguish every pair of meanings of the same
-phrase. Five are needed if the selection must survive a single loss.
-The [research series](docs/research/README.md) examines how such results
-depend on the choice of evidence.
+takes up a different question. If human nature is restored, what follows
+about the disposition of each individual will? This exploratory fourteenth
+study compares three translated passages with a constructed position
+outside the registered dialogues.
 
 | Study | Finding | From text to proof |
 | --- | --- | --- |
@@ -53,12 +64,14 @@ depend on the choice of evidence.
 
 ## One question, four answers
 
-In the [study of Constantinople III and Cairo](docs/studies/07-wills.md),
-“one will” can count natural faculties or the will of the acting subject.
-In the [wills dialogue](sources/07-wills/dialogue.txt), A and B begin with
-the same [council clauses](sources/07-wills/README.md). A changes the
-meaning of the question. B then holds a different meaning fixed while
-adding a second document. The two moves have different effects.
+The [study of Constantinople III and Cairo](docs/studies/07-wills.md)
+illustrates the difference between changing the sense of a word and
+introducing new evidence. In the [wills dialogue](sources/07-wills/dialogue.txt),
+A and B begin with the same [council clauses](sources/07-wills/README.md).
+A takes “one will” to count natural faculties, whereas B understands the
+phrase to refer to the will of the acting subject. Only after the two
+readings have yielded different answers does B introduce the agreement
+of 2014.
 
 | Evidence and reading | Response to “one will” | Reason |
 | --- | --- | --- |
@@ -67,13 +80,15 @@ adding a second document. The two moves have different effects.
 | B counts personal wills | `OPEN` | The selected clauses supply no such count. |
 | B also accepts the 2014 agreement | `SUPPORTED` | The additional text supplies a count of one on B’s axis. |
 
-The distinction matters for historical attribution. A finding of `OPEN`
-concerns the selected passages, vocabulary and rules. It leaves the
-writer’s views outside that fragment undecided.
+The council’s silence on B’s question is significant precisely because
+the same clauses settle A’s. An answer of `OPEN` describes the limits of
+the selected evidence and rules, leaving the writer’s views beyond
+those passages undecided.
 
-The first command compares the two meanings against the documents
-separately. The second replays how the speakers choose a reading and add evidence.
-Both run offline with Python 3.10 or later.
+The first command compares the two meanings against each document
+separately, while the second replays the exchange in which the speakers
+choose a reading and add evidence. Both run offline with Python 3.10 or
+later.
 
 ```sh
 python3 -m casaubon.readings 'one will' 681 2014
@@ -82,17 +97,20 @@ python3 -m casaubon run 07
 
 ## Agreement and its grounds
 
-The [Ephesus study](docs/studies/04-ephesus.md) illustrates a different
-difficulty. In the reading of Cyril’s second letter, the child Mary bore
-is identified with the Word. The model can therefore attribute human birth
-to the Word and derive the title *Theotokos*. In the reply attributed to
-Nestorius, the inference stops at the premise `born(word,mary,human)`.
+In the [Ephesus study](docs/studies/04-ephesus.md), the decisive issue
+is the identity of the child Mary bore. Identifying that child with the
+Word allows the reader of Cyril’s second letter to attribute human birth
+to the Word and hence to derive the title *Theotokos*. The reply attributed
+to Nestorius leaves the inference suspended because the selected premises
+do not establish `born(word,mary,human)`.
 
-Agreement can also conceal a difference in reasoning. For the claim that
-the Word suffered in the flesh, [Cyril’s twelfth anathema and Leo’s letter](sources/04-ephesus/README.md#god-suffered)
-give the same answer. The Cyril mapping supplies the claim directly. The
-Leo mapping supplies crucifixion in the flesh, from which the rule named
-`cross` derives suffering.
+Even where two witnesses agree, they may reach their conclusion by
+different routes. [Cyril’s twelfth anathema and Leo’s letter](sources/04-ephesus/README.md#god-suffered)
+both support the claim that the Word suffered in the flesh. The reading
+of Cyril supplies that claim directly, whereas the reading of Leo begins
+with crucifixion in the flesh and derives suffering by the rule named
+`cross`. Whether this counts as agreement on the grounds as well as
+the conclusion depends on what else the two witnesses share.
 
 ## Three ways to compare
 

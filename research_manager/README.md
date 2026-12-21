@@ -242,6 +242,33 @@ There is no automatic budget renewal or remote push.
 Use `./rmgr monitor catalog-continuation --once` for progress and
 `./rmgr pause catalog-continuation --wait` to stop dispatch and wait for active jobs.
 
+### Dedicated writing passes
+
+The [writing programme](writing.py) assigns each study and research paper,
+the historical narrative, the Nicomedia study and the language guide to
+two successive editors. The first develops the argument through the evidence.
+Once that revision has been accepted, the second reads the whole piece for
+continuity, rhythm and precision. Each pass receives an independent critique.
+Different papers can proceed in parallel. The [worker guide](guidance.md)
+also applies the same standard to new research.
+
+```sh
+python3.12 -B -m research_manager.writing > /tmp/casaubon-writing.json
+./rmgr enqueue texts-and-proofs /tmp/casaubon-writing.json
+./rmgr enqueue texts-and-proofs /tmp/casaubon-writing.json --apply
+```
+
+The editorial check applies only to implementation seeds beginning with
+`edit_argument_` or `edit_prose_` whose entire scope and patch consist of the
+same single article under [the supported paths](prose.py). It compares
+headings, tables, block quotations, fenced examples, display equations
+and link destinations with the original file. New and deleted files fail.
+This comparison takes the place of a new failing software regression test.
+Replay, verdict comparisons, the full existing tests and combined checkout
+checks still apply. Critics assess the reasoning, accuracy of quotations
+in the prose and readability. Sentence lengths and stylistic choices have
+no numerical threshold.
+
 ### Adding work and adjusting parallelism
 
 The [research writing batch](examples/research-writing.json) assigns the
