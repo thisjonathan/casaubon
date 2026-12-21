@@ -176,9 +176,29 @@ module OneWill where
   resilient : Survives
   resilient = Deletion.delete equal witnesses
 
+  -- A copy that takes one document from each reading fits both,
+  -- whether a document supplies one verdict or a pair.
+  module Mix {A : Set} (observe : Document → Sense → A) (x y : Sense) where
+    module Records = ResilientObservations senses (council ∷ cairo ∷ []) observe
+
+    copy : Document → A
+    copy council = observe council x
+    copy cairo = observe cairo y
+
+    firstFits : Records.Compatible copy x
+    firstFits {council} _ _ wrong _ = ⊥-elim (wrong refl)
+    firstFits {cairo} {council} _ _ _ wrong = ⊥-elim (wrong refl)
+    firstFits {cairo} {cairo} _ _ _ _ = refl
+
+    secondFits : Records.Compatible copy y
+    secondFits {cairo} _ _ wrong _ = ⊥-elim (wrong refl)
+    secondFits {council} {cairo} _ _ _ wrong = ⊥-elim (wrong refl)
+    secondFits {council} {council} _ _ _ _ = refl
+
+  module Mixed = Mix verdict natural personal
+
   copied : Document → Verdict
-  copied council = opposed
-  copied cairo = supported
+  copied = Mixed.copy
 
   Explanation : Sense → Document → Set
   Explanation s error = (s ∈ senses) ×
@@ -186,18 +206,8 @@ module OneWill where
     Compatible copied s × (verdict error s ≢ copied error)
 
   collision : Explanation natural cairo × Explanation personal council
-  collision = (here , (λ d → certified d natural) , naturalFits , (λ ())) ,
-              (there here , (λ d → certified d personal) , personalFits , (λ ()))
-    where
-    naturalFits : Compatible copied natural
-    naturalFits {council} _ _ wrong _ = ⊥-elim (wrong refl)
-    naturalFits {cairo} {council} _ _ _ wrong = ⊥-elim (wrong refl)
-    naturalFits {cairo} {cairo} _ _ _ _ = refl
-
-    personalFits : Compatible copied personal
-    personalFits {cairo} _ _ wrong _ = ⊥-elim (wrong refl)
-    personalFits {council} {cairo} _ _ _ wrong = ⊥-elim (wrong refl)
-    personalFits {council} {council} _ _ _ _ = refl
+  collision = (here , (λ d → certified d natural) , Mixed.firstFits , (λ ())) ,
+              (there here , (λ d → certified d personal) , Mixed.secondFits , (λ ()))
 
   module Empty = ResilientObservations senses [] verdict
 
@@ -207,3 +217,95 @@ module OneWill where
   missing : Empty.Twice → ⊥
   missing twice with twice (Empty.pair natural personal here (there here) (λ ()))
   ... | Empty.two (Empty.witness _ () _) _ _
+
+
+-- Keep one sense of "will" fixed across both counts and both books.
+module JointWill where
+  open OneWill using (Sense; natural; personal; senses; Document; council; cairo;
+                      Alone; exposition; statement)
+  import Councils as C
+  open import Conversation using (will; byNature; byPerson)
+
+  data Count : Set where one two : Count
+  Key = Document × Count
+
+  question : Count → Sense → C.Signed
+  question one = OneWill.question
+  question two natural = will byNature C.t-two
+  question two personal = will byPerson C.t-two
+
+  answer : Key → Sense → C.Verdict
+  answer (d , one) = OneWill.verdict d
+  answer (_ , two) natural = C.supported
+  answer (council , two) personal = C.unsettled
+  answer (cairo , two) personal = C.opposed
+
+  noNaturalDenial : ∀ {d} →
+    C.Derive (Alone d) (C.opposite (question two natural)) → C.⊥
+  noNaturalDenial (C.given ())
+  noNaturalDenial (C.rule-naturalwillsOneExcludesTwo (C.given ()))
+  noNaturalDenial (C.rule-naturalwillsThreeExcludesTwo (C.given ()))
+
+  certifiedAnswer : (k : Key) (s : Sense) →
+    C.Status (Alone (fst k)) (question (snd k) s) (answer k s)
+  certifiedAnswer (d , one) = OneWill.certified d
+  certifiedAnswer (council , two) natural = C.from-681-7 exposition , noNaturalDenial
+  certifiedAnswer (cairo , two) natural = C.from-2014-6 statement , noNaturalDenial
+  certifiedAnswer (council , two) personal = (λ { (C.given ()) }) , noDenial
+    where
+    noDenial : C.Derive (Alone council) (C.opposite (question two personal)) → C.⊥
+    noDenial (C.given ())
+    noDenial (C.rule-personalwillsOneExcludesTwo (C.given ()))
+    noDenial (C.rule-personalwillsOneExcludesTwo (C.from-2014-8 ()))
+    noDenial (C.rule-personalwillsThreeExcludesTwo (C.given ()))
+  certifiedAnswer (cairo , two) personal = (λ { (C.given ()) }) ,
+    C.rule-personalwillsOneExcludesTwo (C.from-2014-8 statement)
+
+  keys = (council , one) ∷ (council , two) ∷ (cairo , one) ∷ (cairo , two) ∷ []
+  module Answers = ResilientObservations senses keys answer
+
+  different : (k : Key) → answer k natural ≢ answer k personal
+  different (council , one) ()
+  different (council , two) ()
+  different (cairo , one) ()
+  different (cairo , two) ()
+
+  distinguishes : (p : Answers.Pair) (k : Key) →
+    answer k (Answers.Pair.left p) ≢ answer k (Answers.Pair.right p)
+  distinguishes (Answers.pair natural natural _ _ apart) _ = ⊥-elim (apart refl)
+  distinguishes (Answers.pair personal personal _ _ apart) _ = ⊥-elim (apart refl)
+  distinguishes (Answers.pair natural personal _ _ _) k = different k
+  distinguishes (Answers.pair personal natural _ _ _) k e = different k (sym e)
+
+  witnessAt : (p : Answers.Pair) (k : Key) → k ∈ keys → Answers.Witness p
+  witnessAt p k i = Answers.witness k i (distinguishes p k)
+
+  triples : (p : Answers.Pair) → Answers.Triple p
+  triples p = Answers.triple (witnessAt p _ here) (witnessAt p _ (there here))
+    (witnessAt p _ (there (there here))) (λ ()) (λ ()) (λ ())
+
+  equalSense : (x y : Sense) → Decide (x ≡ y)
+  equalSense natural natural = yes refl
+  equalSense natural personal = no (λ ())
+  equalSense personal natural = no (λ ())
+  equalSense personal personal = yes refl
+
+  uniqueAnswerReading : ∀ {copy x y} → x ∈ senses → y ∈ senses →
+    Answers.Compatible copy x → Answers.Compatible copy y → x ≡ y
+  uniqueAnswerReading = Answers.uniqueReading equalSense triples
+
+  block : Document → Sense → C.Verdict × C.Verdict
+  block d s = answer (d , one) s , answer (d , two) s
+
+  module Mixed = OneWill.Mix block natural personal
+  module Blocks = Mixed.Records
+
+  Explanation : Sense → Document → Set
+  Explanation s error = (s ∈ senses) ×
+    ((k : Key) → C.Status (Alone (fst k)) (question (snd k) s) (answer k s)) ×
+    Blocks.Compatible Mixed.copy s × (block error s ≢ Mixed.copy error)
+
+  blockCollision : Explanation natural cairo × Explanation personal council
+  blockCollision =
+    (here , (λ k → certifiedAnswer k natural) , Mixed.firstFits , (λ ())) ,
+    (there here , (λ k → certifiedAnswer k personal) , Mixed.secondFits , (λ ()))

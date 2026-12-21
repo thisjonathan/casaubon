@@ -197,9 +197,44 @@ The [regression](../tests/test_theorem_resilient_observations.py) finds
 exactly one other collision, **(OPEN, OPPOSED)**, among all 16 records.
 It also checks the implication on binary tables with zero through three
 readings and zero through five keys by generating every unchanged and
-single-bit copy. The [collection-wide study](../docs/research/error-correction.md)
-considers how the result changes when a whole document’s answers can
-be replaced together.
+single-bit copy.
+
+### Does a second count protect the reading?
+
+Cairo §8 grants both one personal will and two natural wills. A reader
+could therefore answer SUPPORTED twice by changing the sense of “will”
+between questions. To recover a single reading, we have to suppose that
+the reader kept the same sense for both questions in both documents.
+[JointWill.certifiedAnswer](Separation.agda) gives the answers in the
+order **(one will, two wills)** from each book alone.
+
+| Document | Natural | Personal |
+| --- | --- | --- |
+| `681` | (OPPOSED, SUPPORTED) | (OPEN, OPEN) |
+| `2014` | (OPPOSED, SUPPORTED) | (SUPPORTED, OPPOSED) |
+
+The identical natural answers come from a count of two in each book.
+On the personal reading, Cairo’s count of one excludes two. If one
+acting subject already implied one personal will, the council’s answers
+would match Cairo’s on this reading too. The [selected council clauses](../sources/07-wills/README.md)
+and rules leave both personal questions open.
+
+All four positions distinguish the readings. [JointWill.uniqueAnswerReading](Separation.agda)
+uses three of them, both council answers and Cairo’s first, to instantiate
+`uniqueReading`. Thus even with one unmarked substitution, at most one
+reading fits. The two council answers can serve as distinct keys because
+the allowance concerns a single copied answer, even though the answers
+depend on the same passage.
+
+Suppose instead that a copyist could replace a whole row. A copy with
+(OPPOSED, SUPPORTED) for the council and (SUPPORTED, OPPOSED) for Cairo
+retains the natural reader’s council and the personal reader’s Cairo.
+[JointWill.blockCollision](Separation.agda) proves both explanations.
+Each requires changing two answers in just one document. The second
+question added a distinction within each row without giving us a third
+document. The regression checks all 256 copies under both allowances,
+including the reverse mixture. The [collection-wide study](../docs/research/error-correction.md)
+explains why the other twenty fragments leave the result unchanged.
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_resilient_observations

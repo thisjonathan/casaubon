@@ -95,6 +95,37 @@ class ResilientObservationsTests(unittest.TestCase):
                       if all(compatible(row, record, (0, 1)) for row in rows)}
         self.assertEqual(collisions, {("open", "opposed"), ("opposed", "supported")})
 
+    def test_joint_will_error_units(self):
+        docs = ("681", "2014")
+        phrases = ("one will", "two wills")
+        keys = tuple(product(docs, phrases))
+        contexts = {d: dialogue.close([d]) for d in docs}
+        self.assertEqual([dialogue.PHRASES[q][0] for q in phrases], ["will", "will"])
+        rows = [{(d, q): dialogue.status(contexts[d], dialogue.elaborate(q, {"will": s}))
+                 for d, q in keys} for s in ("natural", "personal")]
+        blocks = [{d: tuple(row[d, q] for q in phrases) for d in docs} for row in rows]
+        faculties = ("opposed", "supported")
+        subject = ("supported", "opposed")
+        undecided = ("open", "open")
+        self.assertEqual(blocks, [{"681": faculties, "2014": faculties},
+                                  {"681": undecided, "2014": subject}])
+        self.assertEqual(sum(rows[0][k] != rows[1][k] for k in keys), 4)
+        self.assertEqual(sum(blocks[0][d] != blocks[1][d] for d in docs), 2)
+        self.assertTrue(three_witnesses(rows, keys))
+        self.assertFalse(three_witnesses(blocks, docs))
+
+        # Score the very same copies twice, allowing at most one wrong key.
+        answers, pairs = set(), set()
+        for values in product(("open", "opposed", "supported", "both"), repeat=4):
+            copy = dict(zip(keys, values, strict=True))
+            grouped = {d: tuple(copy[d, q] for q in phrases) for d in docs}
+            if all(compatible(row, copy, keys) for row in rows):
+                answers.add(values)
+            if all(compatible(row, grouped, docs) for row in blocks):
+                pairs.add(tuple(grouped[d] for d in docs))
+        self.assertEqual(answers, set())
+        self.assertEqual(pairs, {(faculties, subject), (undecided, faculties)})
+
     def test_article_and_proof(self):
         root = Path(__file__).resolve().parents[1]
         agda = root / "agda"
@@ -114,6 +145,12 @@ class ResilientObservationsTests(unittest.TestCase):
         self.assertIn("ResilientObservations.uniqueReading", guide)
         self.assertIn("OneWill.collision", guide)
         self.assertIn("(../docs/research/error-correction.md)", guide)
+        self.assertIn("module JointWill where", source)
+        self.assertIn("  certifiedAnswer :", source)
+        self.assertIn("  uniqueAnswerReading = Answers.uniqueReading", source)
+        self.assertIn("  blockCollision :", source)
+        self.assertIn("JointWill.uniqueAnswerReading", guide)
+        self.assertIn("JointWill.blockCollision", guide)
         section = guide.split("[ResilientObservations.Deletion.classification](Separation.agda)")
         self.assertEqual(len(section), 2)
         self.assertIn("(../docs/research/witnesses.md)", section[1].split("\n##", 1)[0])
