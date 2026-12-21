@@ -1,7 +1,9 @@
-"""Compare simultaneous layers with both roots of every emitted answer."""
+"""Compare simultaneous layers, in-place scans and emitted proof roots."""
 from collections import Counter
 import unittest
+from unittest.mock import patch
 
+from casaubon import dialogue
 from casaubon.certify import session_trace
 from casaubon.corpus import DOCS, RULES, Rule
 from casaubon.dialogue import close, examples, run
@@ -93,6 +95,51 @@ class RecoveryTests(unittest.TestCase):
 
         loop = (Rule((TITLE,), TITLE, "hypothetical"),)
         self.assertEqual(layers(("!" + TITLE,), loop), {"!" + TITLE: 0})
+
+    def test_marian_scan_order(self):
+        seeds = tuple(DOCS["431"].claims)[:5]
+        expected = {*seeds, WORD, TITLE}
+        self.assertEqual(layers(seeds, (RULES["birth"], RULES["title"])).keys(), expected)
+        proof = dialogue.Proof
+
+        class TracedRules(dict):
+            def items(self):
+                # close starts a new traversal even for the final unchanged scan.
+                if len(scans) >= len(self) + 1:
+                    raise AssertionError("scan bound exceeded")
+                scans.append([])
+                return super().items()
+
+        def record(claim, origin, premises=()):
+            if scans:
+                scans[-1].append(claim)
+            return proof(claim, origin, premises)
+
+        for order, additions in (
+            (("birth", "title"), [[WORD, TITLE], []]),
+            (("title", "birth"), [[WORD], [TITLE], []]),
+            (("birth",), [[WORD], []]),
+        ):
+            with self.subTest(order=order):
+                scans = []
+                rules = TracedRules((key, RULES[key]) for key in order)
+                with patch.object(dialogue, "RULES", rules), patch.object(dialogue, "Proof", record):
+                    known = close(local=dict.fromkeys(seeds, "431 fragment"))
+                self.assertEqual(scans, additions)
+                self.assertEqual(known.keys(), expected if "title" in rules else expected - {TITLE})
+
+    def test_checked_scans_and_guide(self):
+        path = ROOT / "agda/Recovery.agda"
+        self.assertTrue(path.is_file())
+        proof = path.read_text(encoding="utf-8")
+        for name in ("completeScan", "visitProof", "scanProof", "byScan", "fromScan",
+                     "finiteRound", "eventual", "reverseTooEarly", "scanAgrees", "reverseAgrees"):
+            self.assertIn(f"{name} :", proof, name)
+        self.assertIn("oneScan : scans birthFirst 1 title", proof)
+        self.assertIn("twoScans : scans titleFirst 2 title", proof)
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        self.assertIn("Why can one scan do the work of two rounds?", guide)
+        self.assertIn("`finiteRound`", guide)
 
     def test_checked_translation_and_guide(self):
         path = ROOT / "agda/Recovery.agda"

@@ -115,6 +115,141 @@ module Rounds {D A R : Set} (grant : D → A → Set)
   stable n closed (read s g) = forward (bounded (read s g) base)
   stable n closed (fire r f) = closed (apply r (λ i → stable n closed (f i)))
 
+  -- A visit reads the state left by its predecessors. Membership records
+  -- a justification, without requiring a test for whether the head is new.
+  data Visit (r : R) (V : A → Set) : A → Set where
+    old : ∀ {p} → V p → Visit r V p
+    add : All V (body r) → Visit r V (head r)
+
+  scan : List R → (A → Set) → A → Set
+  scan [] V = V
+  scan (r ∷ rs) V = scan rs (Visit r V)
+
+  infix 4 _⊆_
+  _⊆_ : (A → Set) → (A → Set) → Set
+  U ⊆ V = ∀ {p} → U p → V p
+
+  retain : ∀ rs {V} → V ⊆ scan rs V
+  retain [] x = x
+  retain (r ∷ rs) x = retain rs (old x)
+
+  available : ∀ {rs r V} → r ∈ rs → All V (body r) → scan rs V (head r)
+  available {rs = _ ∷ rs} here f = retain rs (add f)
+  available (later i) f = available i (λ j → old (f j))
+
+  Covers : List R → Set
+  Covers rs = ∀ r → r ∈ rs
+
+  completeScan : ∀ {rs U V} → Covers rs → U ⊆ V → Step U ⊆ scan rs V
+  completeScan {rs} cover incl (keep x) = retain rs (incl x)
+  completeScan cover incl (apply r f) = available (cover r) (λ i → incl (f i))
+
+  visitProof : ∀ r {V} → V ⊆ Proof S → Visit r V ⊆ Proof S
+  visitProof r sound (old x) = sound x
+  visitProof r sound (add f) = fire r (λ i → sound (f i))
+
+  -- Any prefix suffices for soundness. Only completeness needs coverage.
+  scanProof : ∀ rs {V} → V ⊆ Proof S → scan rs V ⊆ Proof S
+  scanProof [] sound = sound
+  scanProof (r ∷ rs) sound = scanProof rs (visitProof r sound)
+
+  scans : List R → Nat → A → Set
+  scans rs zero = Seed
+  scans rs (suc n) = scan rs (scans rs n)
+
+  byScan : ∀ {rs} → Covers rs → ∀ n → round n ⊆ scans rs n
+  byScan cover zero x = x
+  byScan cover (suc n) = completeScan cover (byScan cover n)
+
+  fromScan : ∀ rs n → scans rs n ⊆ Proof S
+  fromScan rs zero (start s g) = read s g
+  fromScan rs (suc n) = scanProof rs (fromScan rs n)
+
+  -- An unchanged complete scan also justifies stopping before the bound.
+  scanStable : ∀ {rs V} → Covers rs → Seed ⊆ V → scan rs V ⊆ V → Proof S ⊆ V
+  scanStable cover seeds closed (read s g) = seeds (start s g)
+  scanStable cover seeds closed (fire r f) =
+    closed (available (cover r) (λ i → scanStable cover seeds closed (f i)))
+
+  size : List R → Nat
+  size [] = zero
+  size (_ ∷ rs) = suc (size rs)
+
+  -- Reserve one occurrence for the current node. A second use on the
+  -- same branch can finish that node directly, discarding the detour.
+  -- Comparing positions needs no equality test on atoms or rules.
+  private
+    delete : ∀ {r rs} → r ∈ rs → List R
+    delete {rs = _ ∷ rs} here = rs
+    delete {rs = s ∷ _} (later i) = s ∷ delete i
+
+    shorter : ∀ {r rs} (i : r ∈ rs) → size rs ≡ suc (size (delete i))
+    shorter here = refl
+    shorter (later i) = Base.cong suc (shorter i)
+
+    data Position (r s : R) (rest : List R) : Set where
+      reserved : r ≡ s → Position r s rest
+      free : s ∈ rest → Position r s rest
+
+    locate : ∀ {r s rs} (i : r ∈ rs) → s ∈ rs → Position r s (delete i)
+    locate here here = reserved refl
+    locate here (later j) = free j
+    locate (later i) here = free here
+    locate (later i) (later j) with locate i j
+    ... | reserved eq = reserved eq
+    ... | free k = free (later k)
+
+    -- For a reserved rule, its continuation accepts a proof of its head
+    -- one round above the current budget, returning the final goal X.
+    data Slot (X : Set) (rs : List R) (n : Nat) (r : R) : Set where
+      unused : r ∈ rs → Slot X rs n r
+      used : (round (suc n) (head r) → X) → Slot X rs n r
+
+    reserve : ∀ {X rs n r} (i : r ∈ rs) →
+              (round (suc n) (head r) → X) →
+              ∀ {s} → Slot X rs (suc n) s → Slot X (delete i) n s
+    reserve i finish (used done) = used (λ x → done (keep x))
+    reserve i finish (unused j) with locate i j
+    ... | reserved refl = used finish
+    ... | free k = unused k
+
+    gather : ∀ {X : Set} {V} (xs : List A) →
+             (∀ {p} → p ∈ xs → (V p → X) → X) → (All V xs → X) → X
+    gather [] child done = done (λ ())
+    gather (p ∷ xs) child done = child here λ x →
+      gather xs (λ i → child (later i)) λ rest →
+        done λ where
+          here → x
+          (later i) → rest i
+
+    prune : ∀ {X rs n p} → Proof S p → size rs ≡ n →
+            (∀ r → Slot X rs n r) → (round n p → X) → X
+    prune (read s g) len slots done = done (forward (bounded (read s g) base))
+    prune (fire r f) len slots done with slots r
+    ... | used finish = gather (body r) (λ i → prune (f i) len slots)
+                            (λ children → finish (apply r children))
+    ... | unused i with Base.trans (Base.sym len) (shorter i)
+    ...   | refl = gather (body r)
+                     (λ j → prune (f j) refl (λ s → reserve i done (slots s)))
+                     (λ children → done (apply r children))
+
+  -- Uniform stabilization, even for duplicated rules and cyclic bodies.
+  finiteRound : ∀ {rs} → Covers rs → Proof S ⊆ round (size rs)
+  finiteRound cover t = prune t refl (λ r → unused (cover r)) (λ x → x)
+
+  eventual : ∀ {rs} → Covers rs → ∀ {n} → size rs ≤ n →
+             (round n ⊆ scans rs n) × (scans rs n ⊆ round n)
+  eventual {rs} cover {n} h = byScan cover n , λ x →
+    waitFor h (finiteRound cover (fromScan rs n x))
+    where
+    waitFor : ∀ {m k} → m ≤ k → round m ⊆ round k
+    waitFor {m} le y with backward {m} y
+    ... | bounded t b = forward (bounded t (chain b le))
+      where
+      chain : ∀ {a b c} → a ≤ b → b ≤ c → a ≤ c
+      chain base _ = base
+      chain (up i) (up j) = up (chain i j)
+
 module Marian where
   open Sessions.Scope-9 using (Grants; read-431; answer-29)
 
@@ -185,6 +320,34 @@ module Marian where
 
   agrees : recovered ≡ Base.fst answer-29
   agrees = refl
+
+  birthFirst titleFirst : List Rule
+  birthFirst = birth ∷ name ∷ []
+  titleFirst = name ∷ birth ∷ []
+
+  oneScan : scans birthFirst 1 title
+  oneScan = add λ where
+    here → add λ where
+      here → start read-431 first
+      (later here) → start read-431 third
+    (later here) → old (start read-431 second)
+
+  reverseTooEarly : scans titleFirst 1 title → ⊥
+  reverseTooEarly (old (old x)) = tooEarly (keep x)
+  reverseTooEarly (old (add f)) = tooEarly (apply name f)
+
+  reverseCover : Covers titleFirst
+  reverseCover name = here
+  reverseCover birth = later here
+
+  twoScans : scans titleFirst 2 title
+  twoScans = byScan reverseCover 2 two
+
+  scanAgrees : embed (fromScan birthFirst 1 oneScan) ≡ Base.fst answer-29
+  scanAgrees = refl
+
+  reverseAgrees : embed (fromScan titleFirst 2 twoScans) ≡ Base.fst answer-29
+  reverseAgrees = refl
 
 -- A hypothetical dependency, outside Councils. Even granting the
 -- opposite sign cannot supply a first proof of the looping sign.

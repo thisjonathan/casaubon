@@ -941,9 +941,64 @@ judgments the two certificate roots per question give 97 direct proofs,
 depth-two proofs establish the title. Answer 29 uses the letter.
 Answers 93 and 95 [pool the speakers’ grants](../../sources/10-premises/dialogue.txt#L8-L13).
 A’s denial changes SUPPORTED to BOTH while the affirmative tree
-keeps its depth. Every derivation at these roots attains the first
+keeps its depth. Each proof selected for these roots attains the first
 available round. The theorem promises no such optimal choice by a
 search procedure.
+
+### Why can one scan do the work of two rounds?
+
+The argument for Mary’s title has two inferences even though
+[Python](../../casaubon/dialogue.py#L112-L135) finds the title on its
+first pass. When the interpreter reaches `title`, it can already use
+the human birth of the Word established earlier in that pass. Reversing
+the two rules makes `title` wait until the next pass. In either order
+the proof must still account for the identification of the child with
+the Word. Finding the title sooner gives no reason to read it as a
+direct grant of Cyril’s closing explanation.
+
+With the five grants above, the [scan regression](../../tests/test_foundations_certificates.py)
+records each addition in the interpreter. Both orders finish with the
+same seven signs, including both denials. Each takes one further scan
+without additions to detect that it has finished. Omitting `title`
+altogether also gives an unchanged scan, this time with only six signs.
+The difference explains why a stopping test needs a guarantee about
+which rules the interpreter has visited.
+
+The depth theorem alone cannot account for the first pass, since a
+scan can cross several depths. [Recovery.Rounds](../../agda/Recovery.agda)
+now takes a finite ordered list of rules. A visit retains every sign
+already present and admits the rule’s head when all its premises hold
+at that point. Two inclusions explain what order can change.
+
+* A **complete** list contains every rule at least once. Any premise
+  present at the start survives until its rule is visited, and the
+  resulting head survives to the end. Thus `completeScan` includes
+  the simultaneous successor and `byScan` puts every sign from round
+  *n* within reach by scan *n*.
+* In the other direction, `visitProof` builds a finite tree from the
+  proofs already available for the premises. This works after any
+  prefix, even with incomplete coverage. Hence `fromScan` recovers a
+  proof for every sign found. In the Marian example `scanAgrees` and
+  `reverseAgrees` recover the very proof emitted for answer 29, while
+  `reverseTooEarly` excludes the title after one reverse pass.
+
+There is a common deadline even when the grants cannot be enumerated.
+For a covering list of length *m*, `finiteRound` places every provable
+sign in round *m*. To see why, consider a branch on which the same rule
+occurs twice. The lower application already proves the head needed at
+the upper one, so its subtree can replace the whole intervening argument.
+The proof reserves a list position on descent and returns to the earlier
+application if that position recurs. Sibling branches can use the same
+positions independently. This bounds the required depth by the list
+length without bounding the number of leaves.
+
+Consequently `eventual` gives both inclusions between rounds and scans
+at every stage from *m* onward. Both then contain exactly the signed
+closure. An unchanged complete scan can certify this sooner, since
+`scanStable` puts every finite proof in any such state containing the
+grants. The precision of the Marian example goes further than the
+general result, which concerns membership and allows different proofs
+of the same sign.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_certificates
