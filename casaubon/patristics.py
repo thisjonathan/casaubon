@@ -552,7 +552,10 @@ def main(argv=None):
     parser.add_argument("edition", nargs="?")
     parser.add_argument("reference", nargs="?", help="Exact section, e.g. 8 or 1.1")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--search", help="Find a substring, ignoring case and accents")
+    mode.add_argument("--search", help=(
+        "Find a substring, ignoring case and accents. The reading text includes "
+        "embedded speech and omits marked notes and deletions. A match does not "
+        "identify the speaker."))
     mode.add_argument("--concordance", metavar="TERM",
                       help="Find a substring across editions, ignoring case and accents")
     parser.add_argument("--diagnose", action="store_true", help=(
