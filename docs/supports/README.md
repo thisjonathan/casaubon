@@ -1,59 +1,122 @@
-# Which documents suffice for each sign?
+# On what grounds do Cyril and Leo say that the Word suffered in the flesh?
 
-Start in the repository root. Find the Latin phrase, then ask which sets
-of documents suffice for human suffering under the checked-in readings.
+In Leo’s letter the Son of God “is said to have been crucified and
+buried.” If *is said* merely reports what others say, what grounds
+have we for attributing suffering to the Word on Leo’s authority?
+Cyril’s twelfth anathema makes suffering itself part of the confession
+he requires. The difference matters even though **each passage on its
+own supports the same judgment** under the readings adopted here.
+
+In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+the qualification σαρκὶ occurs twice, once with παθόντα and again with
+ἐσταυρωμένον. The local Greek record glosses the object of the confession as “The Word of God having suffered
+in flesh and been crucified in flesh.” Taking the content of the
+confession as given and reading both occurrences as specifying the
+human respect, the editor grants `Cyril12` two claims about the Word.
+
+The [Latin text](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+of Leo’s *Letter 28 to Flavian*, V, opening paragraph, appears in the
+catalog as “Et rursum Filius Dei crucifixus dicitur ac sepultus”.
+The local gloss reads “And again the Son of God is said to have been
+crucified and buried.” The [case notes](../../sources/04-ephesus/README.md#god-suffered)
+take *dicitur* to authorize the attribution to the Son, whom the editor
+identifies with the Word. Where Cyril repeats the qualification, Leo’s
+reader depends on the surrounding contrast with divinity to locate the
+crucifixion in the flesh. On this reading the contrast supplies the
+respect without adding a separate assertion of suffering.
+
+| Passage | Direct grants in the [mapping](../../sources/04-ephesus/case.json) | Did the Word suffer in the flesh? |
+| --- | --- | --- |
+| [cyril-cross](../../sources/catalog.json#L125-L140) · [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm), Twelve Anathemas, 12 | `suffered(word,human)` and `crucified(word,human)` | SUPPORTED directly and by `cross` |
+| [leo-cross](../../sources/catalog.json#L141-L155) · [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to Flavian, V, opening paragraph | `crucified(word,human)` | SUPPORTED only by `cross` |
+
+The two witnesses thus share a ground as well as a conclusion. The
+[rule `cross`](../../casaubon/corpus.py#L70-L73) takes crucifixion in
+the flesh to entail suffering in that same respect. Cyril could lose
+his direct grant of suffering and still reach the conclusion exactly
+as Leo does. Conversely, [withholding the rule](../sensitivity/README.md)
+would leave Cyril’s direct testimony intact but make the question
+`OPEN` for Leo alone. Neither sign would follow in that fragment.
+
+Reading *dicitur* as mere report would have a different consequence.
+Leo’s only grant would disappear, so even with the rule in force we
+would lose Leo as an independent witness. The two documents pooled
+would still yield `SUPPORTED` through Cyril, but a comparison of what
+each establishes separately would no longer include suffering. Counting
+Leo’s language of suffering as a direct assertion instead would give
+him a second proof without adding another document.
+
+These alternatives concern the editorial readings. Only local catalog
+records, mappings and notes were consulted. The linked editions and
+translations are references. Leo’s letter is a later comparison with
+Cyril, separate from the proceedings at Ephesus.
+
+## Which documents suffice for each sign?
+
+Cyril’s [second letter](../studies/04-ephesus.md) offers a third way to
+reach the judgment. In [`431`](https://www.papalencyclicals.net/councils/ecum03.htm),
+“Cyril II, suffering” grants the human
+suffering of Mary’s child, `suffered(child,human)`. “Cyril II, union
+and birth” identifies that child with the Word, `sameperson(child,word)`.
+Together they allow the rule `passion` to change the name of the sufferer
+while preserving the human respect. Neither premise needs a claim about
+crucifixion.
+
+A **minimal support** is a set of documents that establishes a sign and
+would cease to do so if any member were removed. Across all eight subsets
+of `431`, `Cyril12` and `Leo28`, the empty set establishes neither sign.
+Each document alone establishes `suffered(word,human)`, and even the
+three together yield no denial. So there are three minimal supports,
+although the anathema alone offers two proofs.
+
+This is an instance of the [theorem on pooling whole documents](../research/theory.md#one-theorem-about-all-selections).
+In this collection every sign derivable from a pool already follows
+from some member. Even the two premises of `passion` come together
+in the only document that supplies the child’s suffering. The theorem
+explains why no larger minimal set is needed. It cannot tell us which
+proof would survive a change in the reading of *dicitur*.
+
+## Reproducing the comparison
+
+### Follow direct grants to excerpts
+
+From the repository root, the two phrase searches compare the direct
+grants linked to each excerpt with the conclusions of its document.
+
+```sh
+python3.12 -B -m casaubon catalog --phrase 'παθόντα σαρκὶ' --question 'suffered(word,human)'
+python3.12 -B -m casaubon catalog --phrase 'crucifixus dicitur' --question 'suffered(word,human)'
+```
+
+For Cyril both answers are `SUPPORTED`. For Leo the change from `OPEN`
+to `SUPPORTED` marks precisely the work of `cross`. The broader search
+below finds the Latin word, while the identifiers retrieve the full
+records, including transcription, local gloss and editorial reading.
 
 ```sh
 python3.12 -B -m casaubon catalog 'crucifixus'
-python3.12 -B -m casaubon.supports 'suffered(word,human)' \
-  --doc 431 --doc Cyril12 --doc Leo28 --max-checks 8
-```
-
-The [catalog](../../sources/catalog.json) entry
-[leo-cross](https://la.wikisource.org/wiki/Epistola_ad_Flavianum), V, opening
-paragraph, transcribes “Et rursum Filius Dei crucifixus dicitur ac sepultus”.
-Its local gloss reads “And again the Son of God is said to have been crucified
-and buried.” The [mapping](../../sources/04-ephesus/case.json) identifies
-the Son with the Word and uses the surrounding contrast to select the human
-respect. Neither the transcription nor the gloss supplies a grant on its own.
-
-Eight subsets give three minimal sets for the query and none for its denial.
-Each singleton works even after removing both other documents.
-
-| Set | How to replay the result |
-| --- | --- |
-| [431](https://www.papalencyclicals.net/councils/ecum03.htm) | Cyril II, union and birth, grants identity. Cyril II, suffering, grants the child's human suffering. Apply `passion` to both. |
-| [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm) | Twelve Anathemas, 12, grants both human suffering and crucifixion. Use the first directly or apply `cross` to the second. |
-| [Leo28](https://www.newadvent.org/fathers/3604028.htm) | Letter 28 to Flavian, V, opening paragraph, grants only `crucified(word,human)`. Apply `cross`. |
-
-Reading “is said” as mere report would remove Leo's singleton. Granting
-suffering directly as well would add a route to the same set. Both changes
-would leave the full pool SUPPORTED. See the [competing readings](../../sources/04-ephesus/README.md#god-suffered).
-Only local entries and mappings were consulted. All external links are references.
-
-## Follow direct grants to excerpts
-
-Add `--excerpts` to see catalog IDs and languages under each document step.
-Look up an ID offline to read the transcription, local gloss and editorial reading.
-
-```sh
-python3.12 -B -m casaubon.supports 'suffered(word,human)' \
-  --doc 431 --doc Cyril12 --doc Leo28 --max-checks 8 --excerpts
 python3.12 -B -m casaubon catalog leo-cross
 python3.12 -B -m casaubon catalog cyril-cross
 ```
 
-* **Leo28** links `leo-cross` (la) to `crucified(word,human)` alone.
-  Follow the premise of `cross` to reach that excerpt. The rule infers suffering.
-* **Cyril12** links [cyril-cross](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
-  (grc), Anathema 12, to both direct grants. The separate inference by
-  `cross` carries no excerpt even though its conclusion also has a direct grant.
-* **431** shows `no linked excerpt` for both `sameperson(child,word)` and
-  `suffered(child,human)`. The mapping still grants both, so `passion` still
-  succeeds. [Coverage](../coverage/README.md) measures explicit catalog links.
-  Document support depends on the grants and rules.
+The support search retains every proof within each minimal set.
+Adding `--excerpts` shows catalog identifiers and languages on the
+document steps.
 
-Combine `--excerpts` with `--json` or use the equivalent Python option.
+```sh
+python3.12 -B -m casaubon.supports 'suffered(word,human)' \
+  --doc 431 --doc Cyril12 --doc Leo28 --max-checks 8
+python3.12 -B -m casaubon.supports 'suffered(word,human)' \
+  --doc 431 --doc Cyril12 --doc Leo28 --max-checks 8 --excerpts
+```
+
+The Greek record (`grc`) appears twice, once for each grant. The Latin
+record (`la`) appears only at the premise of `cross`. Neither inference
+carries an excerpt of its own. Both premises of `passion` display
+`no linked excerpt` because [catalog coverage](../coverage/README.md)
+measures explicit links. The grants still suffice for the inference.
+
+The same links are available with `--excerpts --json` or in Python.
 
 ```python
 from casaubon.supports import analyze
@@ -70,12 +133,12 @@ document key and exact signed grant. Each reference gives `id`, `language`,
 `work` and the catalog `locator`. The step keeps its own document locator and
 URL. An empty list means no link. Rule steps omit the field. The option
 validates the full local catalog once and leaves the subset budget unchanged.
-Omit it for the original report without catalog lookup.
+Without it the original report requires no catalog lookup.
 
-## Check the reading in a dialogue
+### Check the reading in a dialogue
 
-In a fresh `python3.12 -B dialogue.py` session with no grants or readings,
-try this transcript.
+Each transcript begins in a fresh `python3.12 -B dialogue.py` session
+with no documents, local grants or readings.
 
 ```text
 use 431 Cyril12 Leo28
@@ -84,8 +147,10 @@ A read suffering flesh
 A ? God suffered
 ```
 
-The first question is AMBIGUOUS. The second is SUPPORTED directly by
-Cyril12. To replay the reduced Leo context, start fresh and enter
+Until A specifies the flesh, “God suffered” is `AMBIGUOUS`. The
+interpreter keeps one proof per sign, so the `SUPPORTED` answer shows
+only the direct grant from `Cyril12`. The reduced transcript isolates
+Leo’s proof.
 
 ```text
 use Leo28
@@ -93,12 +158,17 @@ A read suffering flesh
 A ? God suffered
 ```
 
-The answer stays SUPPORTED through `cross`. Removing the document leaves
-the resolved question OPEN within this fragment. The search pools all
-direct grants of each selected subset before inference. To intersect
-separately derived claims use [comparison](../dialogues/README.md#choosing-the-documents).
+The answer stays `SUPPORTED` through `cross`. Removing the document leaves
+the resolved question `OPEN` within this fragment. The support search
+pools all direct grants of each selected subset before inference. A
+[comparison](../dialogues/README.md#choosing-the-documents) intersects
+the consequences derived separately.
 
-## Opposing evidence and JSON
+### Opposing evidence and JSON
+
+What would the report look like if one witness supplied the very sign
+another denied? At Nicaea the closing anathemas deny what the mapping
+of Arius’s letter affirms about the Son’s prior absence.
 
 ```sh
 python3.12 -B -m casaubon.supports '!priorabsence(word)' \
@@ -112,7 +182,9 @@ close of letter, suffices for the affirmation. The [Nicene mapping](../../source
 keeps existence before the ages separate from prior absence. Hypothetically
 inferring a denial from the former would make Arius alone yield BOTH.
 A signed denial differs from a constructive proof ruling out derivations.
-[Agda](../../agda/README.md) checks emitted contexts. These searches emit no certificates.
+Forward closure and backward certificate search share grants and rules.
+[Agda](../../agda/README.md#what-the-check-establishes) checks emitted
+contexts. These searches emit no certificates.
 
 The Python API returns the same report as JSON.
 
@@ -128,31 +200,36 @@ assert r["supports"][q][0]["graph"][q][0]["locator"] == "Closing anathemas §2"
 
 Each key under `supports` is a signed formula, query first. Each row gives
 one minimal document set and its [provenance graph](../provenance/README.md).
-Start at the sign and choose any listed step. Check a document step against
-its locator and URL in the mapping, or look up the named [rule](../../casaubon/corpus.py)
-and recursively prove every listed premise in order. Shared premise keys
-store alternatives once. The text prints premises first. Graphs retain all
-routes within each minimal set without expanding combinations into trees.
+The steps listed under a sign are alternatives. A document step ends
+at its locator and URL in the mapping, whereas a [rule](../../casaubon/corpus.py)
+requires a proof of every premise in order. When two proofs depend on
+the same premise, its key stores the alternatives once. This lets the
+graph retain every route without expanding their combinations into
+trees. The text report prints premises first.
 
-## Bounds and completeness
+### Bounds and completeness
 
-* Supply a typed formula, at least one repeated `--doc` option and a positive
-  integer `--max-checks`. Each key selects one entire document. Keys are
-  case-sensitive, deduplicated and sorted. The API also accepts `docs=[]`
-  to check just the empty baseline. No aliases, local grants or implicit
-  readings apply. Invalid CLI input exits with code 2.
-* Each subset costs one check, including the empty set. Visit subsets by
-  size, then lexicographically. In each sign's list reject a set containing
-  an earlier result. Every proper subset came earlier, and every successful
-  proper subset contains a minimal one. Thus reported sets remain minimal
-  even at cutoff. Different sizes can coexist.
-* A complete search takes 2^n checks for n distinct keys. Time and output
-  can grow exponentially. With limit 2 in the Nicene example, only the empty
-  set and 325 are checked. `truncated` is true, `full_status` is null and
-  Arius remains untested. Increase the limit to finish. An empty list then
-  means no support for that sign in this pool. The current rules require
-  premises, so the empty baseline alone proves neither sign.
+The command takes a typed formula, one or more `--doc` options and a
+positive integer `--max-checks`. Each case-sensitive key selects one
+whole document. The search sorts the distinct keys and accepts no
+aliases, local grants or implicit readings. Invalid command-line input
+exits with code 2. The Python API also accepts `docs=[]` for the empty
+baseline alone.
 
-Run `python3.12 -B -m unittest tests.test_supports` to compare the results
-with independent forward closure, including a hypothetical split of the
-two premises of `passion` across documents.
+Each subset costs one check, including the empty set. The search visits
+subsets by size, then lexicographically, keeping a separate list for each
+sign. A successful set is discarded if it contains an earlier result
+for that sign. Since every proper subset came earlier and every successful
+proper subset contains a minimal one, the reported sets remain minimal
+even at cutoff. In general, minimal sets can have different sizes.
+
+A complete search takes 2^n checks for n distinct keys. Time and output
+can grow exponentially. With limit 2 in the Nicene example, the search
+reaches only the empty set and `325`. The report has `truncated` true
+and `full_status` null. The empty list for the affirmation tells us
+nothing yet about Arius. Only after all four checks would an empty
+list establish that a sign has no support in this pool.
+
+The tests in `python3.12 -B -m unittest tests.test_supports` compare
+the results with independent forward closure. They include a hypothetical
+split of the two premises of `passion` across documents.
