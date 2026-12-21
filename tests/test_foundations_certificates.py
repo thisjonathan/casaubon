@@ -164,6 +164,39 @@ class RecoveryTests(unittest.TestCase):
         self.assertIn("`orderIndependent`", guide)
         self.assertIn("Filius Dei crucifixus dicitur", guide)
 
+    def test_ranked_first_discovery_and_self_dependency(self):
+        # A derived premise can be prepared before either contender fires.
+        seeds = (IDENTITY, CHILD, GOD)
+        direct = Rule((GOD,), TITLE, "hypothetical shortcut")
+        for order, expected in (
+            (("title", "birth", "direct"), "direct"),
+            (("birth", "title", "direct"), "title"),
+        ):
+            rules = {k: direct if k == "direct" else RULES[k] for k in order}
+            with patch.object(dialogue, "RULES", rules):
+                known = close(local=dict.fromkeys(seeds, "trial"))
+            self.assertEqual(known.keys(), {*seeds, WORD, TITLE})
+            self.assertEqual(known[TITLE].origin, expected + " · " + rules[expected].reason)
+
+        # Both rules become enabled, yet only cross can introduce the head.
+        target = "suffered(word,human)"
+        loop = Rule((target,), target, "hypothetical repetition")
+        for order in (("loop", "cross"), ("cross", "loop")):
+            rules = {k: loop if k == "loop" else RULES[k] for k in order}
+            with patch.object(dialogue, "RULES", rules):
+                known = close(("Leo28",))
+            self.assertEqual(known.keys(), {"crucified(word,human)", target})
+            self.assertTrue(all(p in known for r in rules.values() for p in r.premises))
+            self.assertEqual(known[target].origin, "cross · " + RULES["cross"].reason)
+
+        proof = (ROOT / "agda/Recovery.agda").read_text(encoding="utf-8")
+        for name in ("Decreasing", "realize", "converse", "competingRoots", "orderMatters",
+                     "bothEnabled", "onlyBase", "independent", "noRank"):
+            self.assertIn(f"{name} :", proof, name)
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        for name in ("realize", "converse", "onlyBase"):
+            self.assertIn(f"`{name}`", guide)
+
     def test_checked_scans_and_guide(self):
         path = ROOT / "agda/Recovery.agda"
         self.assertTrue(path.is_file())

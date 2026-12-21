@@ -1083,6 +1083,58 @@ are clauses 1 and 7 of `431` or clause 1 of `Leo28`. This is a separate
 Agda example. The [regression](../../tests/test_foundations_certificates.py)
 uses the complete documents and traversal.
 
+### Can every enabled rule supply the first proof?
+
+Each letter supplies all the premises of its own argument before
+the first visit. The title *Theotokos* presents a harder case because
+`title` needs the result of `birth`. Suppose, purely as a test, that a
+second rule licensed the title from the Word’s divinity alone. Visiting
+`title` first would give it no advantage. Its missing premise would
+let the shortcut win even if `birth` came next. Visiting `birth` and
+then `title` before the shortcut reverses the result. What guarantees
+that preparing a rule’s premises can leave its conclusion undecided?
+
+A decreasing rank gives that guarantee. Each signed claim receives a
+natural number, with every premise strictly below its rule’s conclusion.
+In the Marian argument, the grants can take rank zero,
+the Word’s human birth rank one and the title rank two. In the smaller
+suffering example, human suffering of the Word alone needs rank one.
+The proof also requires a finite list visiting every rule and a way to
+decide at each visit in any finite traversal whether the conclusion is
+already present. A covering traversal may repeat rules, including whole
+passes.
+
+Under these assumptions `realize` shows that **any** rule with provable
+premises and an ungranted conclusion can supply the retained root.
+Starting with proofs of its premises, the construction visits the rules
+of each proof after preparing their own premises. Earlier discoveries
+remain available as the construction moves to the next branch. Every
+rule visited so far concludes something strictly lower than the intended
+claim, which therefore remains absent. The chosen rule can now introduce
+it. Appending the covering list preserves that proof, as would any
+further passes needed to reach the whole closure.
+
+Applying this construction twice gives two covering traversals. If
+their trees agree at the common conclusion, their roots must be the
+same rule. Thus `converse` shows that agreement across all covering
+traversals requires at most one enabled rule per ungranted conclusion. With fixed
+grant witnesses, `orderIndependent` supplies the other direction.
+For the letters, `competingRoots` gives a traversal for each of
+`passion` and `cross`. Either can supply the root because the reading
+of *dicitur* has already admitted Leo’s premise. With the report-only
+reading, no change of order could restore that route.
+
+The qualification about rank matters even for one claim. In the
+hypothetical `SelfDependency` example, nothing is granted. One rule
+concludes the claim without premises and another repeats it from
+itself. Once the first has fired, both have provable premises. Yet
+the repetition would need the claim present as a premise and absent
+as a new conclusion at the very same visit. The proof `onlyBase`
+therefore fixes the first rule as the root in every traversal that
+reaches the claim. Here the trees agree despite the two enabled rules.
+The repetition would require a rank strictly below itself. It belongs
+only to this control, outside the registered calculus.
+
 ```sh
 python3.12 -B -m unittest tests.test_foundations_certificates
 (cd agda && agda --no-libraries --safe --without-K All.agda)
