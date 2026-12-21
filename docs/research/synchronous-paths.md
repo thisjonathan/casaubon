@@ -18,8 +18,8 @@ supplies `proceeds(spirit,father)` and, in the Son clause,
 “from the Father alone” would add `soleorigin(spirit,father)` and
 [exclude procession from the Son](../../casaubon/corpus.py#L84-L89).
 Without that addition, exclusivity remains OPEN in this fragment.
-Neither graph comparison feeds back into the rules for reading the
-creed. My evidence for the passage is the local record and mapping.
+The graph comparisons leave those rules intact. My evidence for
+the passage is the local record and mapping.
 
 ## What an agreement preserves
 
@@ -89,6 +89,7 @@ at least one loss.
 | IC | 6 | 4 | 2 | 2 | 2 |
 | II | 4 | 4 | 0 | 0 | 0 |
 | TT | 16 | 8 | 8 | 0 | 0 |
+| TI | 8 | 4 | 4 | 0 | 0 |
 | TR | 36 | 36 | 0 | 0 | 0 |
 | RR | 81 | 27 | 54 | 18 | 3 |
 
@@ -101,8 +102,6 @@ other, doubling the loss. Identity now matches each route to itself
 and conceals all four. Across the nine comparisons, synchronization
 retains 37 of 49 independent pairs.
 
-## Can an unnamed witness do better?
-
 In TT a return takes an even number of steps and a change of vertex
 an odd number. Every loss therefore pairs a return with a change,
 as from (a,a) to (a,b). No bijection can display both endpoints
@@ -113,25 +112,60 @@ occurs within those six steps. In RR the two residues modulo three
 must agree, so even two changes can conflict, as when one walk
 advances by one place and the other by two.
 
-One might still hope to detect the hidden losses in TT by leaving
-some vertices unnamed. On the four active pairs in {a,b} × {a,b},
-independent reachability relates every pair to every other, including
+## Can an unnamed witness do better?
+
+TT and TI both lose half their edges without changing a single
+named atom under any alignment. In TI the inward fork permits only
+one step, so each loss pairs a return in T with a change in I.
+The two rows part company when we ask whether a and b have a
+common successor, wherever it lies in the product.
+
+Under the identity alignment in TI, a names (a,a) and b names
+(b,b). Independently, each can reach both (a,c) and (b,c), since
+T can either change vertex in one step or return in two while
+either branch of I ends at c. Synchronizing the walks forces T
+to change vertex. That leaves (b,c) as the only successor of
+(a,a) and (a,c) as the only successor of (b,b). Each source
+still has a successor, but `∃z (E(a,z) ∧ E(b,z))` has gone from
+two witnesses to none. Sharing z requires the same pair to
+answer both questions. Giving each atom its own variable would
+conceal the difference.
+
+This failure rules out any map from independent to synchronized
+reachability that fixes the names and preserves edges. Such a map
+would have to send either common successor to a common successor.
+More generally, for a fixed alignment, **agreement on all existential
+conjunctions of E-atoms and equalities is equivalent to the existence
+of such a map**. The
+identity already preserves edges in the reverse direction, and
+[homomorphisms transport witnesses](../../agda/Patterns.agda#L318-L327)
+by composition. Conversely, we can describe the finite independent
+relation in one existential conjunction. We quantify one variable
+per vertex, assert every edge and equate each named vertex’s
+variable to its name.
+The vertices themselves witness this conjunction independently.
+Any synchronized assignment satisfying it supplies the required map.
+
+In TT we can construct the map for every alignment. Each of the four
+active pairs in {a,b} × {a,b} independently reaches all four, including
 itself. Synchronization splits them into two complete blocks, according
 to whether the coordinates agree. Every alignment names at least one
 active pair, since only one of a and b can map to c. If it names two,
 they belong to the same block, since the matching either fixes or
 exchanges a and b.
 
-Fix all names and isolated vertices and send each remaining active
-pair to one named active pair. This map preserves every independent
-edge in the synchronized relation. The identity preserves edges in
-the reverse direction. Composing assignments with these maps transfers
-any existential conjunction of E-atoms and equalities both ways.
-Thus even a variable shared across several atoms cannot expose the
-eight losses. The fold merges assignments, so this agreement in truth
-falls short of the product’s [unique pairing of maps with prescribed
-projections](../../agda/Patterns.agda#L80-L93). It concerns only this
-signature and leaves the interpretation of the Spirit clause fixed.
+The fold fixes all names and isolated vertices and sends each remaining
+active pair to one chosen named active pair. Every independent edge
+then lands inside the same complete block, so even a variable shared
+across several atoms cannot expose the eight losses. The fold merges
+assignments, so this agreement in truth falls short of the product’s
+[unique pairing of maps with prescribed
+projections](../../agda/Patterns.agda#L80-L93).
+
+Both comparisons are hypothetical. In particular, the two arrows
+into c in TI belong to the inward fork we supplied. The Spirit
+clause names the Father and Son together in worship, which gives
+us no second arrow of procession under the reading of `381`.
 
 ## Offline check
 
@@ -140,8 +174,9 @@ closure to a fixed point in each order with a separate enumeration
 of exact lengths 1 through 9 in each factor. A shortest positive walk
 in the product has no repeated vertex except a possible final return,
 so nine steps suffice even on cycles. The check exhausts all six
-matchings per row and verifies the TT maps directly. The length and
-visibility arguments above are prose proofs.
+matchings per row, verifies the TT maps and intersects the two TI
+successor sets under identity. The length, visibility and finite
+converse arguments above are prose proofs.
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_synchronous_paths

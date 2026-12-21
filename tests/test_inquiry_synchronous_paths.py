@@ -45,6 +45,7 @@ class SynchronousPaths(unittest.TestCase):
         row, = [line for line in index.split("## Investigations")[1].splitlines()
                 if "(synchronous-paths.md)" in line]
         self.assertIn("(../../tests/test_inquiry_synchronous_paths.py)", row)
+        self.assertIn("common successor", row)
         for sign, clause in [("begotten(word,father)", "Son"),
                              ("proceeds(spirit,father)", "Spirit")]:
             self.assertEqual(DOCS["381"].claims[sign], "Exposition of the 150, " + clause)
@@ -61,7 +62,7 @@ class SynchronousPaths(unittest.TestCase):
         spectra = {key: lengths(edges) for key, edges in GRAPHS.items()}
         rows = []
         family = [a + b for a, b in product("FCI", repeat=2)]
-        for key in family + ["TT", "TR", "RR"]:
+        for key in family + ["TT", "TI", "TR", "RR"]:
             with self.subTest(pair=key):
                 left, right = key
                 independent, synchronous = relations(left, right)
@@ -84,6 +85,8 @@ class SynchronousPaths(unittest.TestCase):
                     second.names = dict(zip(VERTICES, order))
                     names = set(explore.product(first, second).names.values())
                     seen = gap.intersection(product(names, repeat=2))
+                    if key == "TI":
+                        self.assertEqual(seen, set(), order)
                     if key == "CC" and order == tuple(VERTICES):
                         self.assertEqual(seen, set())
                     if key == "FC" and order == tuple("acb"):
@@ -97,6 +100,21 @@ class SynchronousPaths(unittest.TestCase):
         table = [line for line in self.article.splitlines() if line.startswith("|")]
         self.assertEqual(table[0], "| Pair | Independent | Synchronized | Lost | Exposed | Alignments |")
         self.assertEqual(table[2:], rows)
+
+    def test_inward_fork_common_successor(self):
+        independent, synchronous = relations("T", "I")
+        self.assertEqual((len(independent), len(synchronous)), (8, 4))
+
+        def successors(edges, name):
+            return {z for source, z in edges if source == (name, name)}
+
+        both = {("a", "c"), ("b", "c")}
+        self.assertEqual(successors(independent, "a") & successors(independent, "b"), both)
+        left, right = successors(synchronous, "a"), successors(synchronous, "b")
+        self.assertEqual(left, {("b", "c")})
+        self.assertEqual(right, {("a", "c")})
+        self.assertEqual(left & right, set())
+        self.assertIn("∃z (E(a,z) ∧ E(b,z))", self.article)
 
     def test_shortest_lengths_and_hidden_gaps(self):
         back = (("a", "a"), ("a", "a"))
