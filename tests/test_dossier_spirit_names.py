@@ -38,6 +38,41 @@ class SpiritNamesTests(unittest.TestCase):
                 self.assertIn(f"*{phrase}*", paragraph)
                 self.assertIn(phrase, "\n".join(lines[start - 1:end]), link)
 
+    def assert_mapping_and_rule_citations(self, study):
+        # The mapping label wraps across two lines in the study.
+        prose = " ".join(study.split())
+
+        def cited_lines(label, path, start, end):
+            link = f"[{label}](../../{path}#L{start}-L{end})"
+            self.assertEqual(prose.count(link), 1, link)
+            lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+            self.assertLessEqual(end, len(lines), link)
+            return [line.strip() for line in lines[start - 1:end]]
+
+        mapping = cited_lines("mapping of the synodal letter of 382",
+                              "sources/03-constantinople/case.json", 21, 31)
+        confession = "Letter to the western bishops, confession of the Trinity"
+        self.assertIn('"382": {', mapping)
+        self.assertIn(f'"{confession}": [', mapping)
+        self.assertIn('"!created(spirit)",', mapping)
+        self.assertEqual(DOCS["382"].claims.get("!created(spirit)"), confession)
+
+        rules = cited_lines("rule", "casaubon/corpus.py", 62, 105)
+        self.assertIn("RULES = {", rules)
+        self.assertIn('for axis in SORTS["Axis"]:', rules)
+        self.assertIn("RULE_ORDER = validate_rules(RULES)", rules)
+
+    def test_swapped_mapping_and_rule_anchors_are_rejected(self):
+        self.assertTrue(STUDY.is_file(), STUDY)
+        study = STUDY.read_text(encoding="utf-8")
+        self.assert_mapping_and_rule_citations(study)
+        first, second = "#L21-L31", "#L62-L105"
+        exchanged = {first: second, second: first}
+        swapped, count = re.subn("|".join(exchanged), lambda m: exchanged[m[0]], study)
+        self.assertEqual(count, 2)
+        with self.assertRaisesRegex(AssertionError, first):
+            self.assert_mapping_and_rule_citations(swapped)
+
     def test_swapped_activity_anchors_are_rejected(self):
         self.assertTrue(STUDY.is_file(), STUDY)
         study = STUDY.read_text(encoding="utf-8")
@@ -96,6 +131,7 @@ class SpiritNamesTests(unittest.TestCase):
         signs = {"god(spirit)", "!god(spirit)", "created(spirit)", "!created(spirit)"}
         self.assertFalse(signs.intersection(rule.conclusion for rule in RULES.values()))
         study = STUDY.read_text(encoding="utf-8")
+        self.assert_mapping_and_rule_citations(study)
         trial = ["A ? god(spirit)", "A + god(spirit)", "A ? god(spirit)",
                  "A ? created(spirit)"]
         self.assertIn("\n".join(trial), study)
