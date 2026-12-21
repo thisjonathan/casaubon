@@ -144,6 +144,21 @@ class CommonGroundTests(unittest.TestCase):
         self.assertEqual({p for p, family in supports.items() if len(family) > 1},
                          {FATHER, SON, BIRTH, TITLE, EVENT})
 
+    def test_finite_reduction_to_recovery_in_article(self):
+        section = self.paper.partition("## Why do all the denials survive?")[2].split("\n## ")[0]
+        paragraphs = [" ".join(p.split()) for p in section.split("\n\n")]
+        for theorem, terms in [
+            ("least-implies-exact", ("Ω is finite", "unique minimal support", "least support",
+                                     "every sufficient set")),
+            ("exact-implies-least", ("starts with a minimal support", "intersection", "minimality")),
+        ]:
+            with self.subTest(theorem=theorem):
+                link = f"[`EvidenceLattice.{theorem}`](../../agda/EvidenceLattice.agda"
+                matches = [p.lower() for p in paragraphs if link in p]
+                self.assertTrue(matches, link)
+                for term in terms:
+                    self.assertIn(term.lower(), matches[0])
+
     def test_single_withdrawals(self):
         @cache
         def consequences(grants):

@@ -211,25 +211,40 @@ other direction we need to know what every proof of it requires.
 
 The [test for shared grants](theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)
 asks whether the grants common to all suppliers of a sign suffice to
-prove it. Here we apply that intersection test to **every subset of
-the 46 distinct direct signs**, allowing an editor to withhold even
-grants that always occur together in the 22 fragments. We need no
-assumption about pooling. A support is a set of grants from which
-the sign follows. It is minimal if no proper subset suffices.
+prove it. Here an editor may separate even the count and the joint
+origin that Augustine and Florence always supply together. In Agda’s
+[vocabulary of grants](../../agda/Councils.agda#L79-L86), our stock Ω
+therefore consists of the 46 distinct direct signs as local premises.
+Using whole books as grants would keep their clauses together. We
+allow every subset of Ω and make no assumption about pooling.
 
 For a reachable sign, **all pairs of grant sets preserve agreement
 on intersection if and only if the sign has a unique minimal support**.
-Every set that proves the sign contains a minimal support. Among
-its finitely many subsets that suffice, one of least size will do.
-If there is only one minimal support, both sets contain it and so
-does their intersection. Conversely, two distinct minimal supports
-prove the sign separately, but their
-intersection is a proper subset of each and cannot prove it. This
-argument works even when the sole support needs several premises.
+A support is a set of grants sufficient to prove the sign. It is
+minimal if no proper subset suffices. Since Ω is finite, every
+sufficient set contains a minimal support. Among its sufficient
+subsets, one of smallest size will do. A unique minimal support
+must therefore be a *least support*, contained in every sufficient set.
+This is the hypothesis of
+[`EvidenceLattice.least-implies-exact`](../../agda/EvidenceLattice.agda#L51-L53).
+Whenever both witnesses prove the sign, they share every premise
+of the least support. Its proof therefore goes through in their
+intersection even if it needs several grants.
 
-Of the 65 reachable signs, precisely the five affirmations that
+Conversely, [`EvidenceLattice.exact-implies-least`](../../agda/EvidenceLattice.agda#L46-L49)
+starts with a minimal support M within Ω and assumes recovery for
+every pair. For any other sufficient set, its intersection with M
+must still prove the sign. By minimality that intersection contains
+all of M, so M is least and no other minimal support can differ from
+it. The theorem takes M as given. Here reachability and finiteness
+supply it. For an unreachable sign recovery would hold vacuously
+without any support at all.
+
+Which signs meet the criterion depends on the rules and the grants.
+In the [computed census](../../tests/test_inquiry_common_ground.py#L132-L145)
+of 65 reachable signs, precisely the five affirmations that
 account for the 26 losses have more than one minimal support. For
-each of the 30 denials the unique support consists of a single grant.
+each of the 30 denials the unique minimal support consists of a single grant.
 Thirteen denials are themselves direct grants, sixteen follow from
 exact counts and one follows from joint origin. Consequently, however
 many grants an editor withdraws, a denial that both witnesses can
@@ -301,9 +316,10 @@ with those obtained independently by forward inference from shared grants.
 The test also compares the minimal leaf sets with the
 [fixed-point calculation](../../casaubon/theory.py), then checks both
 orders after each single withdrawal against the pairs and denials
-predicted by the supporting grant at each witness. The criterion for arbitrary
-withdrawals is a paper argument. Agda checks verdicts in the emitted
-contexts and does not certify this census.
+predicted by the supporting grant at each witness. The finite argument
+above connects uniqueness to Agda’s general recovery theorems. Agda
+also checks verdicts in the emitted contexts. The census and the
+mapping of passages to grants remain outside those proofs.
 
 From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
