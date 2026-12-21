@@ -130,21 +130,29 @@ class ChalcedonContextTests(unittest.TestCase):
         self.assertEqual([line.partition("#")[2].strip() for line in trial if "#" in line],
                          [row[3].upper() for row in expected])
 
-    def test_mason_control_locates_the_clash(self):
+    def mason_control(self):
         study = (ROOT / "docs/studies/05-chalcedon.md").read_text(encoding="utf-8")
-        control = re.search(r"^## Mason control .*?^```dialogue\n(.*?)\n```", study, re.M | re.S)
+        _, heading, rest = study.partition("\n## Mason control ")
+        self.assertTrue(heading, "Missing Mason control heading")
+        control = re.search(r"^```dialogue\n(.*?)\n```", rest.split("\n## ", 1)[0], re.M | re.S)
         self.assertIsNotNone(control, "Missing standalone Mason control")
+        return control[1]
+
+    def test_mason_control_locates_the_clash(self):
+        control = self.mason_control()
         original = re.findall(r"```dialogue\n(.*?)\n```", self.section, re.S)
         claim = "suffered(word,divine)"
         denial = "!" + claim
         grants = ("crucified(word,human)", "god(word)", "count(subjects,one)")
         pooled = ["opposed", "both", "opposed"]
+        pooled_signs = []
         for transcript, extra, private in (
             ("\n".join(original), (), ["open", "supported", "open"]),
-            (control[1], (denial,), pooled),
+            (control, (denial,), pooled),
         ):
             with self.subTest(extra=extra):
                 session = dialogue.Session()
+                signs = []
                 answers, pools, common, commitments = [], [], [], []
                 for line in transcript.splitlines():
                     move = line.partition("#")[0].strip()
@@ -163,7 +171,9 @@ class ChalcedonContextTests(unittest.TestCase):
                         c = dialogue.close(*session.context(("C",)))
                         common.append(p.keys() & c.keys() & {claim, denial})
                         pool = dialogue.close(*session.context(("P", "C")))
+                        signs.append(set(pool))
                         pools.append(dialogue.status(pool, claim))
+                pooled_signs.append(signs)
                 self.assertFalse(session.stack)
                 expected = [((), grants + extra, claim, private[0])]
                 if extra:
@@ -177,3 +187,25 @@ class ChalcedonContextTests(unittest.TestCase):
                     self.assertEqual([s[:4] for s in session.samples if s[2] == count],
                                      [((), grants + extra + (claim,), count, "open")])
                     self.assertEqual([s[3] for s in session.samples if s[0] and s[1]], pooled)
+        self.assertEqual(pooled_signs[0], pooled_signs[1])
+
+    def test_mason_private_and_pooled_denial_sources(self):
+        claim = "suffered(word,divine)"
+        denial = "!" + claim
+        session = dialogue.Session()
+        reports = []
+        for line in self.mason_control().splitlines():
+            move = line.partition("#")[0].strip()
+            reply = session.turn(line)
+            if session.stack and move.endswith(f" ? {claim}"):
+                reports.append((move, reply))
+        self.assertEqual([move for move, _ in reports],
+                         [f"{who} ? {claim}" for who in ("P", "C", "P&C")])
+        private, council, pooled = [reply for _, reply in reports]
+        self.assertEqual(council[0], f"OPPOSED  {claim}")
+        self.assertEqual(private[0], pooled[0])
+        self.assertEqual(private[0], f"BOTH  {claim}")
+        self.assertIn(f"  {claim}  ←  P, turn ", "\n".join(private))
+        self.assertIn(f"  {denial}  ←  P, turn ", "\n".join(private))
+        self.assertIn(f"  {denial}  ←  451 · Definition, exclusions", council)
+        self.assertEqual(pooled, [private[0], private[1], council[1]])
