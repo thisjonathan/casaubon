@@ -23,6 +23,12 @@ even one source for any part of their agreement?
 nonempty agreements admit complete replacement while preserving the
 pooled answers. They concern the Passion, procession, or both. Each can
 survive even if we keep every answer attached to its speaker.
+All three require the readers to share a document at least once.
+If they always read different documents, the answers to the seven
+[dialogue phrases](#what-do-the-phrase-answers-conceal) can still hide
+a complete change of sources. Two further questions, one about worship
+in the creed of 381, guarantee that some answer will change in that
+case. How much does the changed answer tell us about who supplied it?
 
 ## What counts as replacement?
 
@@ -203,8 +209,9 @@ Even A’s answer alone to `suffered(child,human)` reveals the difference.
 
 ### Which questions have to be on a fixed list?
 
-The child is one of several ways to distinguish these two records.
-Adding witnesses to both sides of the comparison narrows the choice.
+Of the 436 well-typed unsigned questions, 13 distinguish these two
+records. All 13 lie outside the phrase list. Adding witnesses to both
+sides of the comparison narrows the choice.
 In each pair below, the repeated keys contribute background evidence
 without supplying the common sign. Each of the two keys in the last
 column constitutes a separate minimal support.
@@ -218,8 +225,8 @@ column constitutes a separate minimal support.
 
 [Chalcedon](../../sources/05-chalcedon/case.json) already gives A the
 child’s identity and human birth in both Passion records. Nestorius
-denies the Word’s divine birth in both. Across all 436 well-typed
-unsigned questions, just three verdict triples now differ. Alongside
+denies the Word’s divine birth in both. Just three verdict triples
+now differ. Alongside
 the child’s suffering, the first record preserves Cyril’s denial
 `!originates(mary,divine)`. In the [closing explanation of the
 title](../../sources/catalog.json#L96-L108), he denies that divinity
@@ -237,23 +244,53 @@ giving B and the pool BOTH on `priorabsence(word)` in each record.
 Together the fragments also cover the creed’s claims about the Son.
 Only `coworship(spirit)` distinguishes the records, giving OPEN,
 SUPPORTED, SUPPORTED in the first and three OPEN answers in the second.
-In the [381 column, Spirit clause](../../sources/catalog.json#L79-L94),
-*συμπροσκυνούμενον* supplies a separate attribution of worship with
-Father and Son. Treating the passage solely as evidence for procession
-would erase the last difference. The mention of the Son in worship
-leaves his participation in procession undecided in that clause.
+The pooled affirmation in the first record thus comes from B alone.
+The readers agree on procession from the Father, while only one of
+them can establish shared worship.
 
-Both pairs preserve every phrase answer. Since their distinguishing
-questions are disjoint, any fixed list must include shared worship
-and at least one of the three Passion questions. Could a different
-agreement escape even that pair of questions?
+Both pairs preserve every phrase answer. Of the 423 remaining questions,
+only shared worship distinguishes the procession records, and it leaves
+the Passion records tied. Any successful fixed list must therefore include
+`coworship(spirit)` and at least one of `suffered(child,human)`,
+`originates(mary,divine)` or `requires(intellect)`. Why should a clause
+about worship be decisive when the agreement concerns procession?
+
+### What if the editor omits shared worship?
+
+In the [local Greek excerpt](../../sources/catalog.json#L79-L94) from
+the [parallel creeds, 381 column, Spirit clause](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
+the Father is named as source in the first clause. The Son appears
+alongside the Father in the next, where *συμπροσκυνούμενον* describes
+the worship of the Spirit. The [mapping for the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+keeps the two attributions separate. It leaves the Son’s participation
+in procession undecided. Since `381` alone among the 22 fragments
+supplies shared worship, the second attribution identifies a witness
+to the first.
+
+Suppose an editor interested in procession records only the first
+attribution from this passage. Withholding only `coworship(spirit)`
+from `381` leaves the two procession records with the same 7 signs
+for A, 8 for B and 14 for the pool. Each reader still establishes
+procession from the Father independently, and the two minimal suppliers
+in each record are unchanged. Even disclosure of **every** verdict
+would now fail to reveal their complete replacement. The omission
+changes the evidence available to B. Merely leaving worship off the
+questionnaire would keep that evidence available to a later inquiry.
+
+With both clauses restored, the two comparisons tell us what every
+fixed list needs. To see whether those questions suffice, we must
+also account for agreements beyond the Passion and procession.
 
 ### How far can an unseen agreement extend?
 
-The union theorem lets us test any proposed disclosure by following
-individual suppliers. It makes the pooled answers predictable from the
-named answers, but does not say whether those answers can be matched
-after replacement. Suppose a set of signs still contains every possible
+For each of the 61 rules, some premise has only suppliers that also
+establish the conclusion. By the [union theorem](theory.md#one-theorem-about-all-selections),
+we can therefore recover each pooled answer by taking the union of
+the two readers’ signs on that question. To preserve the disclosed
+answers it suffices to match each reader’s signs across records.
+The difficulty is to do so without introducing a new common sign.
+
+Suppose a set of signs still contains every possible
 common sign. For any one of them, each speaker in each record needs a
 supplier. These four keys must be distinct by exclusivity within records
 and replacement across them. Anything the two chosen keys in either
@@ -301,11 +338,35 @@ This choice uses the affirmative evidence
 of each speaker, which a pooled SUPPORTED verdict alone cannot locate.
 The bare Passion records show why zero extra questions cannot suffice.
 
+### Can the answers tell us whether B kept Cyril?
+
+The minimum questions guarantee a difference in verdicts if every
+supplier changes. The converse fails even in the [first comparison
+about Mary’s child](#what-do-the-phrase-answers-conceal). Starting from
+`431` and `Cyril12`, suppose A turns to `Gregory101`. A’s answer about
+the child passes from SUPPORTED to OPEN whether B turns to `Leo28` or
+keeps `Cyril12`. In either case the Word’s human suffering remains
+their sole common conclusion. Only in the first case do both original
+suppliers disappear.
+
+What conceals B’s choice is the force we gave Leo’s *dicitur*.
+Crucifixion in the flesh suffices by `cross` for the suffering that
+Cyril also confesses explicitly. The two passages thus yield exactly
+the same two signed conclusions for B. Since A reads Gregory in both
+versions, the [union theorem](theory.md#one-theorem-about-all-selections)
+gives the same pooled conclusions as well. Even all 436 verdicts for
+each reader and the pool cannot tell us whether B kept `Cyril12`.
+The proof Casaubon records for B would settle the question here.
+It retains Cyril’s direct grant where Leo requires the inference.
+
 The calculation uses the local [Greek and Latin excerpts](../../sources/catalog.json)
 and case mappings. Linked editions were unconsulted. Distinct keys
 establish no historical independence. [Agda](../../agda/Closure.agda)
-proves the general closure criterion. The replacement argument and the
-finite checks here lie outside those certificates.
+proves the general closure criterion. The [dialogue certificates](../../agda/README.md#what-the-check-establishes)
+check both signs in the contexts emitted for them. Forward inference
+and certificate generation share the same corpus inputs. Neither the
+editorial choices nor the finite supplier calculation and questionnaire
+minimum are certified by those proofs.
 
 ## Offline check
 

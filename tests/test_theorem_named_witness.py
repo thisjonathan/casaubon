@@ -27,6 +27,22 @@ class NamedWitnessTests(unittest.TestCase):
         self.assertEqual({(fold[x], fold[y]) for x, y in edges}, {(a, b)})
         self.assertIn((a, b), edges)
 
+    def test_releasing_b_preserves_only_one_w_image(self):
+        fork = {("a", "b"), ("a", "c")}
+        chain = {("a", "b"), ("b", "c")}
+        edges = {((i, k), (j, l)) for (i, j), (k, l) in product(fork, chain)}
+        a, b, c = ((i, i) for i in "abc")
+        # The two disjoint edges α → β and w → γ cover all four vertices.
+        pairs = list(product(edges, repeat=2))
+        self.assertEqual(len(pairs), 16)
+        ac = [(beta, w) for (alpha, beta), (w, gamma) in pairs
+              if alpha == a and gamma == c]
+        abc = [(beta, w) for beta, w in ac if beta == b]
+        self.assertEqual(abc, [(b, ("a", "b"))])
+        self.assertEqual(len(ac), 2)
+        self.assertEqual({beta for beta, _ in ac}, {b, ("c", "b")})
+        self.assertEqual({w for _, w in ac}, {("a", "b")})
+
     def test_guide_identifies_witness_laws(self):
         root = Path(__file__).resolve().parents[1]
         source = (root / "agda/Comparisons.agda").read_text(encoding="utf-8")
@@ -37,3 +53,13 @@ class NamedWitnessTests(unittest.TestCase):
         for law in ("forced", "noReplacement", "releaseC"):
             self.assertIn(f"\n  {law} :", body)
             self.assertIn(f"`WitnessImage.{law}`", guide)
+        for module, laws in (
+            ("FixedVertex", ("fixed→maps", "maps→fixed")),
+            ("ReleaseB", ("disagree", "forced", "stays")),
+        ):
+            _, marker, body = source.partition(f"\nmodule {module} ")
+            self.assertTrue(marker, f"missing {module} module")
+            body = body.partition("\nmodule ")[0]
+            for law in laws:
+                self.assertIn(f"\n  {law} :", body)
+                self.assertIn(f"`{module}.{law}`", guide)

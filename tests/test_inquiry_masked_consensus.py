@@ -109,6 +109,14 @@ class MaskedConsensusTests(unittest.TestCase):
                     for sense in dialogue.READINGS[key]]
         self.assertEqual((len(dialogue.PHRASES), len(readings), len(set(readings))),
                          (7, 16, 13))
+        self.assertEqual(set(readings), {
+            "count(essences,one)", "count(essences,three)",
+            "count(hypostases,one)", "count(hypostases,three)",
+            "count(naturalwills,one)", "count(naturalwills,two)",
+            "count(personalwills,one)", "count(personalwills,two)",
+            "united", "fusion", "count(natures,one)",
+            SUFFERED, "suffered(word,divine)",
+        })
         return set(readings)
 
     def record(self, a, b, common, suppliers, questions):
@@ -122,6 +130,7 @@ class MaskedConsensusTests(unittest.TestCase):
         self.assertEqual([s["documents"] for s in answer["supports"][common]],
                          [[k] for k in sorted(suppliers)])
         closures = [result[k] for k in ("left", "right", "pooled")]
+        self.assertEqual(set(closures[2]), closures[0].keys() | closures[1].keys())
         return tuple(map(len, closures)), {
             q: tuple(dialogue.status(s, q) for s in closures) for q in questions}
 
@@ -141,6 +150,27 @@ class MaskedConsensusTests(unittest.TestCase):
             moves = list(dialogue.iter_history([f"A uses {a}", f"A ? {CHILD}"]))
             self.assertEqual(moves[-1].reply[0].split()[0].lower(), child[0])
 
+    def test_full_verdicts_do_not_identify_replacement(self):
+        def observe(a, b):
+            result = compare(a, b)
+            self.assertEqual(result["common"], [SUFFERED])
+            report = supports.analyze(SUFFERED, docs=(a, b), max_checks=4)
+            self.assertEqual((report["checked"], report["truncated"]), (4, False))
+            minima = [s["documents"] for s in report["supports"][SUFFERED]]
+            self.assertCountEqual(minima, [[a], [b]])
+            # Verdicts depend on signed keys. Proof origins can still differ.
+            closures = tuple(set(result[k]) for k in ("left", "right", "pooled"))
+            return closures, {key for [key] in minima}
+
+        initial, original = observe("431", "Cyril12")
+        replaced, new = observe("Gregory101", "Leo28")
+        retained, continuing = observe("Gregory101", "Cyril12")
+        self.assertEqual(dialogue.status(initial[0], CHILD), "supported")
+        self.assertEqual(dialogue.status(replaced[0], CHILD), "open")
+        self.assertEqual(replaced, retained)
+        self.assertTrue(original.isdisjoint(new))
+        self.assertEqual(original & continuing, {"Cyril12"})
+
     def test_disjoint_distinguishing_questions(self):
         vocabulary = set()
         for head in PREDS:
@@ -149,6 +179,12 @@ class MaskedConsensusTests(unittest.TestCase):
             vocabulary.update(map(str, atoms))
         phrases = self.phrase_questions()
         self.assertEqual((len(vocabulary), len(vocabulary - phrases)), (436, 423))
+        bare = [self.record(a, b, SUFFERED, [a, b], vocabulary)[1]
+                for a, b in [("431", "Cyril12"), ("Gregory101", "Leo28")]]
+        changed = {q for q in vocabulary if bare[0][q] != bare[1][q]}
+        self.assertEqual(len(changed), 13)
+        self.assertTrue(changed.isdisjoint(phrases))
+        differences_by_pair = []
         for common, first, second, differences in [
             (SUFFERED, ("431 451 Nestorius", "Cyril12", ["431", "Cyril12"]),
              ("451 Gregory101 Nestorius", "Leo28", ["Gregory101", "Leo28"]),
@@ -159,14 +195,57 @@ class MaskedConsensusTests(unittest.TestCase):
         ]:
             x, y = [self.record(a, b, common, keys, vocabulary)[1]
                     for a, b, keys in (first, second)]
-            self.assertEqual({q for q in vocabulary if x[q] != y[q]}, differences)
+            changed = {q for q in vocabulary if x[q] != y[q]}
+            self.assertEqual(changed, differences)
+            differences_by_pair.append(changed)
             self.assertTrue(phrases.isdisjoint(differences))
+            if common == SUFFERED:
+                for q, before, after in [
+                    (CHILD, "supported", "open"),
+                    ("originates(mary,divine)", "opposed", "open"),
+                    ("requires(intellect)", "open", "supported"),
+                ]:
+                    self.assertEqual(x[q], (before, "open", before))
+                    self.assertEqual(y[q], (after, "open", after))
             if common == FATHER:
                 for answers in (x, y):
                     self.assertEqual(answers["priorabsence(word)"], ("open", "both", "both"))
                 self.assertEqual(x[WORSHIP], ("open", "supported", "supported"))
                 self.assertEqual(y[WORSHIP], ("open",) * 3)
         self.assertNotIn(WORSHIP, PASSION_QUESTIONS)
+        # For every shorter list, at least one comparison still agrees.
+        extras = vocabulary - phrases
+        for size in (0, 1):
+            for added in combinations(extras, size):
+                self.assertTrue(any(delta.isdisjoint(added) for delta in differences_by_pair),
+                                added)
+
+    def test_withholding_shared_worship(self):
+        passage = next(p for p in catalog.load() if p.id == "constantinople-spirit")
+        self.assertEqual((passage.document, set(passage.grants)), ("381", {FATHER, WORSHIP}))
+        grants = {k: set(doc.claims) for k, doc in DOCS.items()}
+        self.assertEqual({k for k, g in grants.items() if WORSHIP in theory.closure(g)}, {"381"})
+        grants["381"].remove(WORSHIP)
+
+        def close(keys):
+            return theory.closure(p for k in keys for p in grants[k])
+
+        records = []
+        for a, b, suppliers in [
+            ({"1439"}, {"325", "381", "Arius"}, {"1439", "381"}),
+            ({"Augustine5"}, {"325", "Arius", "John1526"}, {"Augustine5", "John1526"}),
+        ]:
+            left, right, pool = close(a), close(b), close(a | b)
+            self.assertEqual(left & right, {FATHER})
+            # Recompute minima under the altered grants, without assuming additivity.
+            minima = set()
+            for selection in subsets(a | b):
+                if FATHER in close(selection) and not any(s <= selection for s in minima):
+                    minima.add(selection)
+            self.assertEqual(minima, {frozenset({k}) for k in suppliers})
+            self.assertEqual((len(left), len(right), len(pool)), (7, 8, 14))
+            records.append((left, right, pool))
+        self.assertEqual(*records)
 
     def test_projected_supplier_bound(self):
         phrases = self.phrase_questions()
@@ -201,12 +280,28 @@ class MaskedConsensusTests(unittest.TestCase):
 
     def test_phrase_article(self):
         paper = " ".join(self.paper.split())
+        self.assertIn("The minimum questions guarantee a difference in verdicts "
+                      "if every supplier changes", paper)
+        self.assertIn("Even all 436 verdicts for each reader and the pool "
+                      "cannot tell us whether B kept `Cyril12`", paper)
         self.assertIn("Two extra questions are necessary and sufficient in advance", paper)
         self.assertIn("If both affirm human suffering, the child’s suffering suffices", paper)
         self.assertIn("| Procession II | `Augustine5` | `325 Arius John1526` |", paper)
 
+    def test_disclosure_control_article(self):
+        paper = " ".join(self.paper.split())
+        self.assertIn("Withholding only `coworship(spirit)` from `381`", paper)
+        self.assertIn("the same 7 signs for A, 8 for B and 14 for the pool", paper)
+        passage = next(p for p in catalog.load() if p.id == "constantinople-spirit")
+        self.assertIn(passage.url, paper)
+        self.assertIn("python3.12 -B -m unittest tests.test_inquiry_masked_consensus", paper)
+        index = ARTICLE.with_name("README.md").read_text(encoding="utf-8")
+        self.assertIn("(masked-consensus.md#what-if-the-editor-omits-shared-worship)", index)
+
     def test_phrase_index(self):
         index = " ".join(ARTICLE.with_name("README.md").read_text(encoding="utf-8").split())
+        self.assertIn("Even a complete record of verdicts can leave us unsure "
+                      "whether every supplier changed", index)
         self.assertIn("[phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal)", index)
         self.assertIn("two extra questions fixed in advance or one chosen after the answers", index)
 

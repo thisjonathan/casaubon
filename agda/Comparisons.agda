@@ -188,6 +188,71 @@ module WitnessImage where
              (run fold tt (val M c) ≡ val M b)
   releaseC = refl , refl , refl , refl
 
+-- Testing a single vertex needs only the two maps of the retract.
+module FixedVertex {Σ : Signature} {C M : Model Σ}
+                   (r : ProductRetract.Retract C M) (s : Sort Σ) (x : D M s) where
+  open ProductRetract.Retract r
+
+  Fixed = (e : M ⇒ M) → run e s x ≡ x
+  Maps = (h : C ⇒ M) → run h s (run project s x) ≡ x
+
+  fixed→maps : Fixed → Maps
+  fixed→maps all h = all (h ∘ᵐ project)
+
+  maps→fixed : Maps → Fixed
+  maps→fixed all e = trans (cong (run e s) (sym (all include))) (all (e ∘ᵐ include))
+
+-- Keep the same retract and arrows, but require only a and c as names.
+module ReleaseB where
+  open Named using (Four; α; β; γ; w; E; first; last; ins)
+  data NameAC : Set where A C : NameAC
+
+  names : NameAC → Three
+  names A = a
+  names C = c
+
+  small large : Model (sig NameAC ⊤)
+  small = graph Four (λ n → Named.name (names n)) (λ _ → E)
+  large = graph Three names (λ _ → Fork) ⊗ graph Three names (λ _ → Chain)
+
+  inc : small ⇒ large
+  run inc = run Named.inc
+  fixed inc n = fixed Named.inc (names n)
+  keep inc = keep Named.inc
+
+  proj : large ⇒ small
+  run proj = run Named.proj
+  fixed proj n = fixed Named.proj (names n)
+  keep proj = keep Named.proj
+
+  retract : ProductRetract.Retract small large
+  retract = ProductRetract.split inc proj (CoreOf.retract Named.four)
+
+  alternate : Four → Nine.Cell
+  alternate α = ins α
+  alternate β = c , b
+  alternate γ = ins γ
+  alternate w = ins w
+
+  other : small ⇒ large
+  run other _ = alternate
+  fixed other A = refl
+  fixed other C = refl
+  keep other _ xs = lift (xs src) (xs dst)
+    where
+      lift : (x y : Four) → E x y → Nine.Edge (alternate x) (alternate y)
+      lift _ _ first = ac , step₁
+      lift _ _ last  = ac , step₂
+
+  disagree : run inc tt β ≢ run other tt β
+  disagree ()
+
+  forced : (h : small ⇒ large) → run h tt w ≡ ins w
+  forced h = WitnessImage.forced (keep h tt (ends w γ) last) (cong snd (fixed h C))
+
+  stays : (e : large ⇒ large) → run e tt (ins w) ≡ ins w
+  stays = FixedVertex.maps→fixed retract tt (ins w) forced
+
 -- 3. Distinction is a *positive relation*. The product separates
 -- precisely the pairs distinguished in both coordinates.
 data Label : Set where arrow apart : Label

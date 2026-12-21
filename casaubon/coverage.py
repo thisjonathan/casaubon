@@ -76,7 +76,8 @@ def _inferences(known, grants, assumptions):
 
 
 def compare_closures(documents, passages, *, include_readings=False, hypothetical=(),
-                     include_inferences=False, include_reading_gaps=False):
+                     include_inferences=False, include_reading_gaps=False,
+                     include_excerpts=False):
     """Compare each document with the union of its explicitly linked grants.
 
     >>> from casaubon import catalog, registry
@@ -113,6 +114,19 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     forward closure for each consequence beyond its grants and assumptions.
     A supplied sign has no entry even if a rule could also derive it.
     This trace does not enumerate alternative proofs or certify necessity.
+
+    An empty linked closure alone cannot tell us whether any excerpt
+    names the document. With include_excerpts, linked_excerpts lists the
+    sorted IDs of all entries for that exact key in the supplied catalog.
+    An excerpt with several grants appears once, and one with no grants
+    still appears. An empty list says nothing about uncataloged evidence.
+
+    >>> from casaubon import catalog, registry
+    >>> from casaubon.coverage import compare_closures
+    >>> rows = compare_closures(registry.DOCS, catalog.load(),
+    ...                         include_excerpts=True, include_readings=True)
+    >>> rows["362"]["linked_excerpts"], rows["Tert25"]["linked_excerpts"]
+    ([], ['tertullian-unity'])
 
     Which losses can a reader see by asking about "one hypostasis" or
     "three hypostases"? No excerpt links to the Alexandrian agreement.
@@ -152,6 +166,11 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     if include_reading_gaps:
         # _signed_readings includes both orientations of every reading.
         phrased = {claim for _, _, claim in readings}
+    if include_excerpts:
+        excerpt_ids = defaultdict(list)
+        for passage in passages:
+            if passage.document in documents:
+                excerpt_ids[passage.document].append(passage.id)
     result = {}
     for doc in audit(documents, passages)["documents"]:
         grants = doc["grants"]
@@ -170,6 +189,8 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
             changed={p: dict(full=dialogue.status(full, p), linked=dialogue.status(linked, p))
                      for p in sorted(questions)},
         )
+        if include_excerpts:
+            row["linked_excerpts"] = sorted(excerpt_ids[doc["key"]])
         if assumptions:
             row["hypothetical"] = sorted(assumptions)
         if include_inferences:

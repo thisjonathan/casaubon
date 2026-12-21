@@ -288,13 +288,28 @@ survives exactly when restoring the relation to the surviving
 conclusions and closing again leaves the pool free of clashes.
 
 Even when the agreement itself survives, its sources may all change.
-If the speakers use disjoint documents, a full account of the pool
-reveals such a replacement. With only their named and pooled
+Suppose the speakers use disjoint documents in each record and keep
+exactly the same nonempty set of common conclusions. If they replace
+every supplier of those conclusions, at least one pooled verdict
+must change. Starting from the named and pooled
 [phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal),
-detecting it takes two extra questions fixed in advance or one chosen
-after the answers are known. Agreement that the Word suffered in his
-humanity tells us when to ask about Mary’s child instead of the worship
-of the Spirit.
+we can guarantee a visible difference with two extra questions fixed
+in advance or one chosen after the answers are known. Agreement that
+the Word suffered in his humanity tells us when to ask about Mary’s
+child instead of the worship of the Spirit.
+
+Even a complete record of verdicts can leave us unsure whether every
+supplier changed. When A turns from Cyril’s second letter to Gregory,
+the question of the child’s suffering becomes OPEN for A. Whether
+[B kept Cyril’s twelfth anathema](masked-consensus.md#can-the-answers-tell-us-whether-b-kept-cyril)
+or turned to Leo affects B’s proof of the Word’s suffering without
+altering any answer.
+
+Why should worship identify a source for procession? The creed of
+381 alone supplies shared worship in this collection. If an editor
+[keeps only procession from the Spirit clause](masked-consensus.md#what-if-the-editor-omits-shared-worship),
+even the full answers of both readers and their pool can conceal
+a complete change of witnesses to procession from the Father.
 
 Agda checks consequences within
 specified contexts, including the distinction between a signed denial

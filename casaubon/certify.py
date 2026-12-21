@@ -334,7 +334,7 @@ def session_trace(samples, module="Sessions") -> tuple[str, tuple[AnswerTrace, .
 
 
 def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool = False,
-                  minimize_grants: bool = False) -> str:
+                  minimize_grants: bool = False, label_context: bool = False) -> str:
     """Validate all rows and emit one answer, keeping all its grants by default.
 
     >>> from casaubon.dialogue import examples
@@ -346,7 +346,15 @@ def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool =
     >>> "input-1" in session_slice([row], 1, minimize_grants=True)
     False
 
-    The two boolean options are mutually exclusive. reduce_grants keeps
+    >>> source = session_slice(examples(), 118, reduce_grants=True, label_context=True)
+    >>> "-- Reduced context by proof leaves (1 of 2 grants)" in source
+    True
+
+    label_context adds a comment identifying the selection method and
+    how many distinct grants remain from this answer's original scope.
+    A whole book counts once. Proof leaves need not be minimal.
+
+    The two reduction options are mutually exclusive. reduce_grants keeps
     the books and locals reached by the selected proofs. minimize_grants
     starts from all grants and tries deleting each distinct local in
     ascending lexical order, then each whole book in ascending key order.
@@ -362,9 +370,11 @@ def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool =
         raise ValueError("reduce_grants must be a boolean")
     if type(minimize_grants) is not bool:
         raise ValueError("minimize_grants must be a boolean")
+    if type(label_context) is not bool:
+        raise ValueError("label_context must be a boolean")
     if reduce_grants and minimize_grants:
         raise ValueError("reduce_grants and minimize_grants are mutually exclusive")
-    return _sessions(samples, module, None, number, reduce_grants, minimize_grants)
+    return _sessions(samples, module, None, number, reduce_grants, minimize_grants, label_context)
 
 
 def _minimal_grants(name, docs, assumptions, query, verdict):
@@ -379,7 +389,8 @@ def _minimal_grants(name, docs, assumptions, query, verdict):
     return docs, assumptions
 
 
-def _sessions(samples, module, answers, number=None, reduce_grants=False, minimize_grants=False):
+def _sessions(samples, module, answers, number=None, reduce_grants=False, minimize_grants=False,
+              label_context=False):
     module = _text(module, "Agda module name")
     if module.casefold() in ("base", "councils"):
         raise ValueError(f"Agda module name {module!r} conflicts with Base or Councils")
@@ -387,6 +398,7 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False, minimi
     scopes = {}
     selected = None
     keep = None
+    label = None
     for n, row in enumerate(_items(samples, "samples"), 1):
         try:
             key, query, verdict, description = _sample(row)
@@ -396,7 +408,10 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False, minimi
             name, left, right = scope.answer(n, query, verdict, description)
             if n == number:
                 selected = scope
+                books, locals_used = key
+                method = "Full context"
                 if reduce_grants:
+                    method = "Reduced context by proof leaves"
                     required = scope.required(left, right)
                     leaves = {step.grant for step in required if step.grant is not None}
                     docs, assumptions = key
@@ -404,7 +419,13 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False, minimi
                     locals_used = tuple(lit for i, lit in enumerate(assumptions, 1)
                                         if f"input-{i}" in leaves)
                 elif minimize_grants:
+                    method = "Inclusion-minimal context"
                     books, locals_used = _minimal_grants(scope.name, *key, query, verdict)
+                if label_context:
+                    retained = len(books) + len(locals_used)
+                    total = sum(map(len, key))
+                    unit = "grant" if total == 1 else "grants"
+                    label = f"-- {method} ({retained} of {total} {unit})"
                 if reduce_grants or minimize_grants:
                     # Keep the shared scope intact for validation of later rows.
                     selected = _Scope(scope.name, books, locals_used)
@@ -423,7 +444,10 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False, minimi
         raise ValueError(f"no answer for sample {number}")
     output_scopes = scopes.values() if selected is None else (selected,)
     for scope in output_scopes:
-        out += ["", f"module {scope.name} where"]
+        out.append("")
+        if label is not None:
+            out.append(label)
+        out.append(f"module {scope.name} where")
         out.extend("  " + line for line in scope.grants)
         for name, lines in scope.blocks.items():
             if keep is None or name in keep:
