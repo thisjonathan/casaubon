@@ -183,7 +183,12 @@ in the worst case when the record is accurate.
 With [one wrong verdict](minimal-questions.md#one-wrong-verdict), even
 all 22 witnesses can leave nine pairs of hidden claims indistinguishable.
 Seven adaptive questions preserve the other 69 distinctions, where a
-fixed list needs eight. The [reading of Vincent’s *non confundendo*](minimal-questions.md#why-does-vincent-matter-to-a-question-about-wills)
+fixed list needs eight. Even a reader interested in [only four claims](minimal-questions.md#what-if-only-four-claims-matter)
+faces the same cost if the other nine remain possible. Knowing in
+advance that the original is one of the four brings the cost down to
+five adaptive questions or six fixed.
+
+The [reading of Vincent’s *non confundendo*](minimal-questions.md#why-does-vincent-matter-to-a-question-about-wills)
 matters twice here. It helps distinguish fusion both from a count
 of one nature and from a count of two personal wills.
 

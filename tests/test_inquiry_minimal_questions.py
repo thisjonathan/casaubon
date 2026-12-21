@@ -252,6 +252,46 @@ class MinimalQuestionsTests(unittest.TestCase):
                 lists = fixed_with_error([s for p, s in required.items() if p <= group], 8)
                 self.assertEqual({len(keys) for keys in lists}, {8})
 
+    def test_four_targets_with_and_without_a_promise(self):
+        diff = differences(self.rows)
+        nearest = {c: min(len(s) for p, s in diff.items() if c in p) for c in self.rows}
+        targets = {c for c, distance in nearest.items() if distance >= 3}
+        self.assertEqual({c: nearest[c] for c in targets}, {
+            "fusion": 3, "count(natures,one)": 3,
+            "suffered(word,human)": 6, "suffered(word,divine)": 5,
+        })
+        # Outsiders may share a leaf with one another, never with a target.
+        required = {p: s for p, s in diff.items() if p & targets}
+        number = "count(natures,one)"
+        forcing = required[frozenset((number, "fusion"))]
+        will = required[frozenset((number, "count(naturalwills,one)"))]
+        self.assertEqual(forcing, {"Vincent14", "681", "2014"})
+        self.assertEqual(will, {"451", "553", "2014"})
+        suffering = required[frozenset(("count(essences,one)", "suffered(word,human)"))]
+        self.assertTrue(suffering.isdisjoint(forcing | will))
+
+        feasible = adaptive_with_error(self.rows, required)
+        for candidates, pairs, depth in (
+            (targets, 6, 5),
+            (targets | {"count(essences,one)", "count(essences,three)",
+                        "count(naturalwills,one)"}, 18, 7),
+            (self.rows.keys(), 42, 7),
+        ):
+            with self.subTest(candidates=len(candidates)):
+                local = [s for p, s in required.items() if p <= candidates]
+                self.assertEqual(len(local), pairs)
+                self.assertFalse(feasible(candidates, depth - 1))
+                self.assertTrue(feasible(candidates, depth))
+                winners = fixed_with_error(local, depth + 1)
+                self.assertEqual({len(keys) for keys in winners}, {depth + 1})
+
+        paper = " ".join((RESEARCH / "minimal-questions.md").read_text(encoding="utf-8").split())
+        self.assertIn("### What if only four claims matter?", paper)
+        self.assertIn("six pairs take five adaptive questions or six fixed", paper)
+        self.assertIn("42 pairs still require seven adaptive questions or eight fixed", paper)
+        self.assertIn("](minimal-questions.md#what-if-only-four-claims-matter)",
+                      (RESEARCH / "README.md").read_text(encoding="utf-8"))
+
     def test_one_error_vincent_trial(self):
         grants = dict(dialogue.DOCS["Vincent14"].claims)
         self.assertEqual(set(grants), {"union", "!changed", "!fusion"})
