@@ -1,4 +1,4 @@
-"""Does repeating the birth premise give B a private argument?"""
+"""Which private conclusions and citations survive a repeated premise or a new book?"""
 from pathlib import Path
 import unittest
 
@@ -24,6 +24,50 @@ def observe(extra):
 
 
 class ScriptIdempotenceTests(unittest.TestCase):
+    def test_letters_and_attribution(self):
+        suffering = "suffered(word,human)"
+        cross = "crucified(word,human)"
+        session = Session()
+        for books in ("Leo28", "Leo28 Cyril12", "Cyril12"):
+            session.turn(f"B uses {books}")
+            session.turn(f"B ? {suffering}")
+            context = session.context(["B"])
+            self.assertEqual(context, (tuple(books.split()), {}))
+            known = close(*context)
+            self.assertEqual(set(known), {cross, suffering})
+            self.assertEqual(session.samples[-1][3], "supported")
+            proof = known[suffering]
+            if books == "Leo28":
+                self.assertTrue(proof.origin.startswith("cross · "))
+                self.assertEqual(proof.premises, (known[cross],))
+                self.assertTrue(known[cross].origin.startswith("Leo28 · "))
+            else:
+                self.assertEqual(proof.origin, "Cyril12 · Twelve Anathemas, 12")
+                self.assertEqual(proof.premises, ())
+
+        trial = Session()
+        trial.turn(f"B + {suffering}")
+        trial.turn(f"B ? {cross}")
+        self.assertEqual(trial.samples[-1][3], "open")
+        trial.turn("B uses Cyril12")
+        trial.turn(f"B ? {cross}")
+        self.assertEqual(trial.samples[-1][3], "supported")
+
+    def test_permanent_book_theorem(self):
+        module = ROOT / "agda/Conversation.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        for path in (module, guide):
+            self.assertTrue(path.is_file(), path)
+        _, marker, body = module.read_text(encoding="utf-8").partition("module FactPath where")
+        self.assertTrue(marker, "missing FactPath")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("Ready", "necessary", "back", "fromPrior", "toPrior", "forwardStatus",
+                     "backwardStatus", "noCyril", "afterLeo", "letterStatus", "noReturn"):
+            self.assertIn(f"\n  {name} :", body.partition("\nmodule ")[0])
+            self.assertIn(f"[FactPath.{name}](../../agda/Conversation.agda)", article)
+        self.assertIn("B uses Leo28\nB ? suffered(word,human)\n"
+                      "B uses Leo28 Cyril12\nB ? suffered(word,human)", article)
+
     def test_supplier_and_repeated_leaf(self):
         before, original = observe([])
         same, repeated = observe([f"A + {BIRTH}"])

@@ -969,9 +969,95 @@ distinguishes the two direct proofs in the final world.
 [GrantContraction.Commit.merged](../../agda/Conversation.agda) shows
 that sending them back gives the same proof. The [Python check](../../tests/test_theorem_script_idempotent.py)
 compares signed closures and tracks the selected birth citation.
-Repetition accounts for the new citation here. In a longer exchange,
-another speaker can shift the turn numbers without adding anything
-to A’s argument.
+Repetition accounts for the new citation here. But could a speaker
+accept a book for the first time and still have had an argument for
+everything it says?
+
+### What does Cyril’s confession add after Leo?
+
+In [Anathema 12](../../sources/catalog.json#L126-L140), Cyril repeats
+*σαρκὶ* after each of two participles, *παθόντα* and *ἐσταυρωμένον*.
+The confession concerns both suffering and crucifixion. A reader who
+already attributes human suffering to the Word might still hesitate
+over the second event. What matters for that reader is the direction
+of the inference. Crucifixion entails suffering in this fragment.
+Suffering alone leaves crucifixion undecided.
+
+The [mapping of the two passages](../../sources/04-ephesus/case.json#L51-L69)
+takes *σαρκὶ* to specify the human respect in both clauses. For Leo’s
+[Letter 28, V, opening paragraph](../../sources/catalog.json#L142-L155),
+it accepts the attribution in *crucifixus dicitur*, identifies the Son
+with the Word and draws the human qualification from the contrast
+described in the [source note](../../sources/04-ephesus/README.md#god-suffered).
+On this reading a reader of Leo already has the stronger premise.
+The comparison uses the local catalog and note. The linked
+[Greek](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+and [Latin](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+editions were not consulted.
+
+In a fresh dialogue without grants or readings, B keeps Leo when
+adding Cyril by naming both documents in the second selection.
+
+```text
+B uses Leo28
+B ? suffered(word,human)
+B uses Leo28 Cyril12
+B ? suffered(word,human)
+```
+
+Both answers are SUPPORTED, and both signed closures contain exactly
+`crucified(word,human)` and `suffered(word,human)`. Yet the first
+answer cites Leo through `cross`, while the second cites Cyril directly.
+The interpreter records the direct grants before trying any rules.
+Writing just `B uses Cyril12` would give the same second answer while
+removing Leo. Python replaces the supplementary selection on each
+`uses` turn. Agda’s `adopt` retains every earlier grant.
+
+[Letters.replace-book](../../agda/KnowledgeOrder.agda) already supplies
+the two proofs from Leo that Cyril’s clauses require. What makes this
+example exceed the scope of grant repetition is that B has no earlier
+grant of Cyril’s book, as [FactPath.noCyril](../../agda/Conversation.agda)
+shows. [FactPath.afterLeo](../../agda/Conversation.agda) uses those proofs
+instead, and [FactPath.letterStatus](../../agda/Conversation.agda) carries
+every private verdict certificate both ways.
+
+For an arbitrary script and a fixed speaker, **every final private
+derivation can go back exactly when the speaker could already derive
+each sign supplied by each permanent move of their own**, immediately
+before making it. [FactPath.Ready](../../agda/Conversation.agda) uses
+[Semantics.Fact](../../agda/KnowledgeOrder.agda) to count a commitment
+as one signed premise and a book as all its mapped clauses, including
+denials. Reports, answers and joint demonstrations add no grants.
+A discharged block exports nothing, so even a genuinely new assumption
+inside it needs no prior proof. When only other speakers adopt books,
+[FactPath.fromPrior](../../agda/Conversation.agda) and
+[FactPath.toPrior](../../agda/Conversation.agda) identify this condition
+with the earlier `PriorPath.Ready`.
+
+For necessity, each new clause has a direct proof just after the move.
+[FactPath.necessary](../../agda/Conversation.agda) carries it through
+the remaining script, back to the beginning by hypothesis and forward
+through the prefix. Conversely, every model of the earlier grants
+already validates the new clauses by their prior derivations. Since
+the rules stay fixed, that same assignment satisfies the extended
+context. Applying this observation to the earlier derivations themselves
+as the least model gives the reverse map for one move.
+[FactPath.back](../../agda/Conversation.agda) composes these maps in
+reverse order. [FactPath.forwardStatus](../../agda/Conversation.agda)
+and [FactPath.backwardStatus](../../agda/Conversation.agda) use both
+directions because excluding a proof requires carrying a proposed
+counterexample the other way.
+
+The second participle makes the limit concrete. If B begins with only
+`B + suffered(word,human)`, adopting `Cyril12` leaves suffering SUPPORTED
+but takes crucifixion from OPEN to SUPPORTED.
+[FactPath.noReturn](../../agda/Conversation.agda) rules out reverse
+transport for that adoption. If *dicitur* merely reports another’s
+words, even Leo’s crucifixion premise disappears and Cyril supplies
+both signs anew. Neither reading supplies a denial of divine suffering.
+The change of citation in the original trial thus depends on what the
+reader accepts from Leo. A citation can also change for the simpler
+reason that another speaker has intervened.
 
 ## Does a new turn number change the proof?
 
