@@ -8,6 +8,40 @@ from tests.test_atlas import snapshot
 
 
 class AtlasRouteTests(unittest.TestCase):
+    def test_shared_proof_under_blocked_alternatives(self):
+        rules = {
+            "shared": Rule(("!fusion",), "opposition", "Trial"),
+            "viaConcord": Rule(("opposition", "concord"), "united", "Trial"),
+            "viaFusion": Rule(("opposition", "fusion"), "united", "Trial"),
+        }
+        with patch.dict(RULES, rules, clear=True):
+            page = atlas.render()
+        data = snapshot(page)
+        doc = data["documents"]["451"]
+        self.assertEqual(doc["statuses"]["united"], "OPEN")
+        self.assertNotIn("united", doc["coverage"])
+        routes = []
+        for rule in data["rules"]["united"]:
+            missing = [p for p in rule["premises"] if p not in doc["proofs"]]
+            for i, premise in enumerate(rule["premises"], 1):
+                if premise in missing:
+                    continue
+                for j, leaf in enumerate(doc["proofs"][premise]["premises"], 1):
+                    routes.append((rule["name"], f"{i}.{j}", leaf, missing))
+        self.assertEqual(routes, [
+            ("viaConcord", "1.1", "!fusion", ["concord"]),
+            ("viaFusion", "1.1", "!fusion", ["fusion"]),
+        ])
+        self.assertEqual([row["id"] for row in doc["passages"]["!fusion"]],
+                         ["chalcedon-natures"])
+
+        # Both paths have identical positions. The rule must survive the
+        # next local proof step in the context passed to transcriptions.
+        trace = " ".join(page.split("function trace(")[1].split("function signs(")[0].split())
+        self.assertIn('rule.premises.forEach((p, i) => trace(branch, doc, p, '
+                      'context + " · Candidate rule " + rule.name, '
+                      '"Candidate premise for " + rule.name, path.concat(i + 1)))', trace)
+
     def test_shared_intermediate_premise_routes(self):
         pair = ("opposition", "concord")
         rules = {

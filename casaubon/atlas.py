@@ -254,7 +254,10 @@ function trace(parent, doc, literal, context, role, path = []) {
     add(branch, "div", "Blocked · " + rule.name + " · " + rule.reason);
     const missing = rule.premises.filter(p => !doc.proofs[p]);
     add(branch, "small", "Missing premises · " + missing.join(", "));
-    for (const p of rule.premises) trace(branch, doc, p, context, "Candidate premise for " + rule.name);
+    // Alternatives can share the same proof at the same premise position.
+    rule.premises.forEach((p, i) =>
+      trace(branch, doc, p, context + " · Candidate rule " + rule.name,
+            "Candidate premise for " + rule.name, path.concat(i + 1)));
   }
 }
 function signs(parent, doc, q, side, index) {
