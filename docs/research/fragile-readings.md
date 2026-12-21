@@ -18,8 +18,10 @@ Three witnesses distinguish the readings, whereas only two distinguish
 natural from personal will. If each difference cost one premise, the
 distinction about will would be uniquely vulnerable. The answer turns
 on what the editor is prepared to separate. Withholding individual
-premises costs three withdrawals in either case. Withholding whole
-passages breaks the tie because Cairo §8 supplies both counts of will.
+premises costs three withdrawals in either case. When both readings
+must use the same evidence, withholding whole passages breaks the tie
+because Cairo §8 supplies both counts of will. If the two accounts
+can choose their evidence independently, the tie survives.
 
 ## Where does the third withdrawal go?
 
@@ -139,8 +141,10 @@ remain free across documents,
 the local solutions. Each differing key costs at least one passage
 because a withdrawal elsewhere leaves its answers intact. In all eleven
 comparisons a single passage at each such key makes both answers OPEN.
-That explains why the last column below always equals the first
-numerical column.
+This explains all three minima in each row. The shared cost counts
+differing keys. Each independent cost counts just those differing
+keys where that side has a proof of either sign, since the same
+passage suffices and an answer already OPEN costs nothing.
 
 | Phrase | Readings | Differing keys | Independent left, right | Per account | Total independent | Shared |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -156,23 +160,44 @@ numerical column.
 | one incarnate nature | fusion / number | 3 | 2, 1 | 2 | 3 | 3 |
 | god suffered | flesh / divinity | 7 | 5, 4 | 5 | 9 | 7 |
 
-For either numeral, the natural reading of will needs two passages
-withheld, the council’s Exposition on natural volitions and action
-and [Cairo §8](../../sources/07-wills/case.json). The personal reading
-needs only §8. A shared account pays for §8 once, even though the
-editor loses the count of subjects and the count of operations along
-with both will counts. Those further losses illustrate how two records
-can agree on the questions under study while the evidence available
-for other questions changes.
+The independent columns conceal a difference. Both the dispute over
+will and the dispute over fusion and number cost two passages on one
+side and one on the other. A uniform budget of two per account
+therefore suffices, with three withdrawals in total. What
+matters for a shared account is whether the single passage needed
+on the right is already among the two on the left.
 
-Fusion and number have the same independent costs of two and one,
-but here the two sides have no passage in common. Vincent’s analogy
-and Cairo §§4–5 supply the denials of fusion, while the council’s
-Exposition following the five synods supplies the count. All three
-passages must go. At `451` and `553` the two readings already agree
-in opposition. It is the comparison of **union** with number that
-benefits from the joint loss of count and denial there, falling from
-six withdrawals to four and drawing level with union versus fusion.
+For either numeral, the natural reading loses its grounds when the
+editor withholds the council’s Exposition on natural volitions and
+action and [Cairo §8](../../sources/07-wills/case.json). Since the
+personal reading needs only §8 withheld, a shared account pays for
+that passage once. Losing §8 also costs Cairo its counts of subjects
+and operations. Equality of the answers about will thus tells us
+little about how much of the original argument survives.
+
+For fusion and number the two sides have no passage in common.
+Vincent’s analogy and Cairo §§4–5 supply the denials of fusion,
+while the council’s Exposition following the five synods supplies
+the count. All three passages must go. At `451` and `553` the two
+readings already agree in opposition. It is the comparison of
+**union** with number that benefits from the joint loss of count
+and denial there. Withholding the final confession and anathemas
+7–8, together with Cairo §§4–5 and the passage following the five
+synods at `681`, brings the shared cost down from six to four,
+level with union versus fusion.
+For that last comparison Vincent’s analogy takes the place of the
+passage at `681`.
+
+The two hypostasis rows show how far the overlap can extend. The
+[Alexandrian agreement (`362`, §§5–6)](../../sources/02-hypostasis/case.json),
+the [Trinitarian confession in the letter of `382`](../../sources/03-constantinople/case.json)
+and anathema 1 of `553` each supply both one essence and three
+hypostases. The fourth passage, Tertullian’s gloss on John 10:30
+(`Tert25`, 25.1), supplies only the count of essences. Withholding
+the first three clears the personal count for either numeral.
+Adding the gloss to those three clears the essence count as well.
+Here the shared cost falls from seven to four even though neither
+independent cost changes.
 
 ### Two proofs in one confession
 
@@ -187,12 +212,38 @@ alone leaves the direct assertion. Withholding anathema 12 removes
 both proofs at once and leaves human suffering OPEN in that fragment.
 
 At Cairo two answers depend on a single passage. In Cyril a single
-passage supplies two proofs of **one** answer. The distinction matters to an editor
-who doubts whether “flesh” licenses the same human attribution in both
-clauses. Counting by grant allows the editor to accept one attribution
-alone. Counting by passage measures what is lost if the editor suspends
-judgment on the whole confession. Neither calculation decides how to
-read Cyril’s phrase or Vincent’s *non confundendo*.
+passage supplies two proofs of **one** answer. An editor who doubts
+whether “flesh” licenses the same human attribution in both clauses
+could accept one attribution alone. Counting by grant allows that
+choice. Counting by passage measures what is lost if the editor
+suspends judgment on the whole confession.
+
+### Which passage in Cyril’s letter?
+
+Cyril’s [second letter (`431`)](../../sources/04-ephesus/case.json)
+poses a different difficulty. To attribute the child’s suffering to
+the Word, the [rule `passion`](../../casaubon/corpus.py#L70) needs
+the identity of the child with the Word. Withholding *Cyril II, union
+and birth* removes that premise. Withholding *Cyril II, suffering*
+instead removes the child’s suffering itself. Either choice leaves
+the human attribution OPEN, but only the second also removes the
+explicit denial of divine suffering. As with anathemas 4–5 and 7–8
+at `553`, two equally economical choices for one reading cease to
+be interchangeable when the other reading must use the same evidence.
+
+The second choice explains why nine independent withdrawals become
+seven shared ones. Both accounts can withhold the suffering passage
+at `431` and [Gregory’s attribution of the passion in Letter 101](../../sources/12-gregory/case.json).
+The flesh reading also requires Cyril’s twelfth anathema, the opening
+of [Leo’s Letter 28, V](../../sources/04-ephesus/case.json) and
+anathema 10 of `553` to be withheld. The divinity reading instead
+requires Nestorius’s reply on impassibility and the Marian title
+and the exclusions in the Chalcedonian Definition. Only Cyril’s
+suffering passage and Gregory’s attribution occur on both lists.
+Withholding both proofs at
+`Cyril12` together has already reduced the independent cost of the
+flesh reading to five. Neither calculation decides how to read Cyril’s
+phrase or Vincent’s *non confundendo*.
 
 ## Scope and offline check
 
@@ -207,7 +258,9 @@ leaves and tests subsets in increasing size through the first set
 meeting every proof. For the passage comparison the test exhausts all
 128 local contexts formed from 37 groups, including retention of none
 or all at each key, and checks the minima against the grouped proof
-leaves. Neither policy ranks the historical plausibility of omissions.
+leaves. It also checks every minimizing set of passages, including
+the alternatives at `431` and `553`. Neither policy ranks the
+historical plausibility of omissions.
 
 Only the local records were consulted for [Vincent, *Commonitorium*
 XIV](https://thelatinlibrary.com/vicentius.html),

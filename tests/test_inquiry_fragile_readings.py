@@ -57,6 +57,24 @@ def passage_supports(key, family):
     return {frozenset(DOCS[key].claims[g] for g in support) for support in family}
 
 
+def minimizing_passages(tables, readings, pair, sides):
+    """Combine all cheapest local withdrawals for one side or a shared account."""
+    x, y = (str(readings[s]) for s in pair)
+    queries = [str(readings[s]) for s in sides]
+    choices = []
+    for key, table in tables.items():
+        full = table[0][1]
+        if dialogue.status(full, x) == dialogue.status(full, y):
+            continue
+        # At a difference the only possible tie is OPEN. One side may
+        # already be OPEN, in which case its cheapest withdrawal is empty.
+        cuts = [{(key, loc) for loc in removed} for removed, c in table
+                if all(dialogue.status(c, q) == "open" for q in queries)]
+        minimum = min(map(len, cuts))
+        choices.append([cut for cut in cuts if len(cut) == minimum])
+    return {frozenset().union(*parts) for parts in product(*choices)}
+
+
 class FragileReadingsTests(unittest.TestCase):
     def test_minima(self):
         tables = {key: list(trials(key)) for key in DOCS}
@@ -107,6 +125,9 @@ class FragileReadingsTests(unittest.TestCase):
         if passages:
             self.assertEqual([s for _, _, s in minima.values()],
                              [4, 4, 2, 2, 4, 4, 3, 4, 4, 3, 7])
+            self.assertEqual([(l, r) for l, r, _ in minima.values()],
+                             [(4, 3)] * 2 + [(2, 1)] * 2
+                             + [(3, 4), (3, 3), (2, 1)] * 2 + [(5, 4)])
             for phrase in ("one will", "two wills"):
                 self.assertEqual(minima[phrase, "natural", "personal"][:2], (2, 1))
             for phrase in ("one nature", "one incarnate nature"):
@@ -134,6 +155,63 @@ class FragileReadingsTests(unittest.TestCase):
         entry = next(line for line in index.splitlines() if "](fragile-readings.md)" in line)
         self.assertIn("Cairo §8", entry)
         self.assertIn("passages", entry)
+
+    def test_minimizing_passage_sets(self):
+        trinity = {("362", "Tomus ad Antiochenos §§5–6, senses agreed"),
+                   ("382", "Letter to the western bishops, confession of the Trinity"),
+                   ("553", "Anathema 1")}
+        cairo = {("2014", "§8, natural faculties and personal will")}
+        definition = {("451", "Definition, final confession"), ("553", "Anathemas 7–8")}
+        distinction = {("2014", "§§4–5, union and distinction")}
+        vincent = {("Vincent14", "XIV, analogy of soul and flesh")}
+        synods = {("681", "Exposition, following the five synods")}
+        passion = {("431", "Cyril II, suffering"),
+                   ("Gregory101", "Ep. CI, attribution of the passion and the Marian title")}
+        witnesses = {
+            ("essence", "person"): (trinity | {("Tert25", "25.1, gloss on John 10:30")},
+                                    trinity),
+            ("natural", "personal"): (
+                cairo | {("681", "Exposition, natural volitions and action")}, cairo),
+            ("union", "fusion"): (definition | distinction, definition | distinction | vincent),
+            ("union", "number"): (definition | distinction, definition | synods),
+            ("fusion", "number"): (vincent | distinction, synods),
+            ("flesh", "divinity"): (
+                passion | {("Cyril12", "Twelve Anathemas, 12"),
+                           ("Leo28", "Letter 28 to Flavian, V, opening paragraph"),
+                           ("553", "Anathema 10")},
+                passion | {("Nestorius", "Reply on impassibility and the Marian title"),
+                           ("451", "Definition, exclusions")}),
+        }
+        tables = {key: list(passage_trials(key)) for key in DOCS}
+        self.assertEqual(sum(map(len, tables.values())), 128)
+        for phrase in dialogue.PHRASES:
+            readings = parse_phrase(phrase).readings
+            for a, b in combinations(readings, 2):
+                left, right = witnesses[a, b]
+                for sides, expected in [((a,), left), ((b,), right), ((a, b), left | right)]:
+                    with self.subTest(phrase=phrase, pair=(a, b), sides=sides):
+                        actual = minimizing_passages(tables, readings, (a, b), sides)
+                        wanted = {frozenset(expected)}
+                        if sides == ("union",):
+                            wanted.add(frozenset(expected - {("553", "Anathemas 7–8")}
+                                                 | {("553", "Anathemas 4–5")}))
+                        if sides == ("flesh",):
+                            wanted.add(frozenset(expected - {("431", "Cyril II, suffering")}
+                                                 | {("431", "Cyril II, union and birth")}))
+                        self.assertEqual(actual, wanted)
+
+    def test_shared_and_independent_comparison(self):
+        self.assertTrue(PAPER.is_file(), PAPER)
+        paper = " ".join(PAPER.read_text(encoding="utf-8").split())
+        self.assertIn("two passages on one side and one on the other", paper)
+        self.assertIn("Cyril II, union and birth", paper)
+        self.assertIn("Cyril II, suffering", paper)
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        entry = next(line for line in index.splitlines() if "](fragile-readings.md)" in line)
+        self.assertIn("Independent accounts still tie", entry)
+        self.assertIn("two passages suffice for will", entry)
+        self.assertIn("Cyril12", entry)
+        self.assertIn("two proofs of the same answer", entry)
 
     def test_single_grant_and_whole_passage(self):
         def answers(key, queries, locator, grants):
