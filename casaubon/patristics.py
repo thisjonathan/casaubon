@@ -647,7 +647,7 @@ def editorial_spans(key, reference):
 
 def concordance(term, *, limit=20, width=80, include_region=False,
                 include_region_spans=False, include_editorial=False, whole_words=False,
-                include_quote=False):
+                include_quote=False, edition=None, reference=None):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -660,8 +660,17 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     Both the folded query and the original match, including any intervening
     punctuation, must fit the width (default 80). The default limit is 20.
 
-    >>> from casaubon.library import read_book
+    An edition key restricts the scan before counting hits. An exact
+    reference within that edition restricts it to one reading section.
+    Neither mode searches headings, notes or marked deletions.
+
     >>> from casaubon.patristics import concordance
+    >>> result = concordance("λογος και", edition="oration-28", reference="1",
+    ...                      whole_words=True)
+    >>> [(h["start"], h["end"]) for h in result["hits"]]
+    [(242, 252)]
+
+    >>> from casaubon.library import read_book
     >>> verse = read_book("wh")["1:1"]
     >>> result = concordance(verse, whole_words=True, include_region=True)
     >>> [(h["start"], h["end"], h["region"]) for h in result["hits"]
@@ -726,7 +735,10 @@ def concordance(term, *, limit=20, width=80, include_region=False,
         matches = _word_matches
     hits = []
     need_markup = include_region or include_region_spans or include_quote
-    for key in editions():
+    if reference is not None and edition is None:
+        raise ValueError("A section reference requires an edition.")
+    keys = editions() if edition is None else (edition,)
+    for key in keys:
         if need_markup:
             _, body = _load_edition(key)
             urn = body.attrib["n"]
@@ -734,6 +746,10 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             paragraphs = dict(_divisions(body))
         else:
             _, urn, sections = read_edition(key)
+        if reference is not None:
+            if reference not in sections:
+                raise ValueError(f"No section {reference} in {key}.")
+            sections = {reference: sections[reference]}
         for ref, text in sections.items():
             parts = None
             for start, end in matches(text, needle):
@@ -801,6 +817,7 @@ def main(argv=None):
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=("With no arguments list the editions. See sources/_texts/first1k/README.md.\n"
+                "python3.12 -B -m casaubon.patristics oration-28 1 --phrase 'λογος και'\n"
                 "python3.12 -B -m casaubon.patristics oration-29 17 --search Hort --diagnose"),
     )
     parser.add_argument("edition", nargs="?")
@@ -810,6 +827,10 @@ def main(argv=None):
         "Find a substring, ignoring case and accents. The reading text includes "
         "embedded speech and omits marked notes and deletions. A match does not "
         "identify the speaker."))
+    mode.add_argument("--phrase", metavar="TERM", help=(
+        "Find consecutive whole words in an edition or section, ignoring case and "
+        "accents. Punctuation separates words. Each match retains its original "
+        "spelling and section offsets. Both query and match must fit --width."))
     mode.add_argument("--concordance", metavar="TERM",
                       help="Find a substring across editions, ignoring case and accents")
     parser.add_argument("--diagnose", action="store_true", help=(
@@ -817,23 +838,29 @@ def main(argv=None):
         f"{_DIAGNOSTIC_LIMIT} notes. Note numbers follow XML order within each division. "
         "Whole-edition searches also check the header and headings. Marked deletions "
         "are excluded. Locations alone cannot identify a speaker."))
-    parser.add_argument("--limit", type=int, help="Concordance matches (1–1000, default 20)")
-    parser.add_argument("--width", type=int, help="Concordance context length (1–240, default 80)")
+    parser.add_argument("--limit", type=int, help="Phrase or concordance matches (1–1000, default 20)")
+    parser.add_argument("--width", type=int, help="Phrase or concordance context length (1–240, default 80)")
     args = parser.parse_args(argv)
     if args.diagnose and args.search is None:
         parser.error("--diagnose requires --search.")
     bounds = {k: v for k, v in vars(args).items() if k in ("limit", "width") and v is not None}
-    if bounds and args.concordance is None:
-        parser.error("--limit and --width require --concordance.")
+    if bounds and args.concordance is None and args.phrase is None:
+        parser.error("--limit and --width require --concordance or --phrase.")
     needle = fold(args.search.strip()) if args.search is not None else None
     if needle is not None and (not args.edition or not needle.strip()):
         parser.error("Search requires an edition and a nonempty term.")
     try:
-        if args.concordance is not None:
-            if args.edition is not None:
+        if args.concordance is not None or args.phrase is not None:
+            if args.phrase is not None:
+                if not args.edition:
+                    parser.error("--phrase requires an edition.")
+                result = concordance(args.phrase, whole_words=True, edition=args.edition,
+                                     reference=args.reference, **bounds)
+            elif args.edition is not None:
                 parser.error("--concordance takes no edition or reference.")
-            result = concordance(args.concordance, **bounds)
-            print(_READING_CAUTION)
+            else:
+                result = concordance(args.concordance, **bounds)
+            print(_ARIANS_1_CAUTION if args.edition == "arians-1" else _READING_CAUTION)
             for hit in result["hits"]:
                 context = hit["context"].replace("\n", " ")
                 print(f"{hit['edition']} [{hit['reference']}] {hit['urn']} "
