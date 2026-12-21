@@ -21,21 +21,21 @@ def editions():
     return json.loads((ROOT / "editions.json").read_text(encoding="utf-8"))["editions"]
 
 
-def _parts(element, quote=None, label=None):
+def _parts(element, quote=None, label=None, *, include_notes=False):
     if element.tag in (TEI + "quote", TEI + "q"):
         quote = element
     elif element.tag == TEI + "label":
         label = element
     yield quote, label, None, element.text or ""
     for child in element:
-        if child.tag not in (TEI + "note", TEI + "del"):
-            yield from _parts(child, quote, label)
+        if child.tag != TEI + "del" and (include_notes or child.tag != TEI + "note"):
+            yield from _parts(child, quote, label, include_notes=include_notes)
         # The tail belongs to the parent, even after a note or quotation.
         yield quote, label, child, child.tail or ""
 
 
-def _words(element):
-    for _, _, _, text in _parts(element):
+def _words(element, *, include_notes=False):
+    for _, _, _, text in _parts(element, include_notes=include_notes):
         yield text
 
 
@@ -47,8 +47,9 @@ def _divisions(node, numbers=()):
         yield ".".join(numbers), paragraphs
 
 
-def _section_text(paragraphs):
-    return "\n".join(" ".join("".join(_words(p)).split()) for p in paragraphs)
+def _section_text(paragraphs, *, include_notes=False):
+    return "\n".join(" ".join("".join(_words(p, include_notes=include_notes)).split())
+                     for p in paragraphs)
 
 
 def _sections(node, numbers=()):
@@ -303,13 +304,22 @@ def _context(text, start, end, width):
     return text[left:right]
 
 
-def _notes(node, numbers=()):
+def _outer_notes(node):
+    if node.tag == TEI + "note":
+        yield node
+    else:
+        for child in node:
+            yield from _outer_notes(child)
+
+
+def _notes(node, numbers=(), *, group_nested=False):
     ordinal = 0
     for child in node:
         if child.tag == TEI + "div":
-            yield from _notes(child, (*numbers, child.attrib["n"]))
+            yield from _notes(child, (*numbers, child.attrib["n"]), group_nested=group_nested)
         else:
-            for note in child.iter(TEI + "note"):
+            notes = _outer_notes(child) if group_nested else child.iter(TEI + "note")
+            for note in notes:
                 ordinal += 1
                 yield ".".join(numbers), ordinal, note
 
@@ -358,7 +368,7 @@ def lookup_notes(key, term, *, reference=None, limit=20):
     return {"hits": hits, "truncated": False}
 
 
-def search_notes(key, term, *, limit=20, width=80):
+def search_notes(key, term, *, limit=20, width=80, group_nested=False):
     """Find overlapping substrings in one digest-checked edition's TEI notes.
 
     >>> from casaubon.patristics import search_notes
@@ -369,8 +379,16 @@ def search_notes(key, term, *, limit=20, width=80):
     Hits follow XML order, then position within each note. The reference
     names the enclosing numbered division. Note numbers start at one there
     and include both paragraph and division notes, regardless of type.
-    Nested notes count separately. Their text is omitted from the enclosing
-    note, and marked deletions are excluded throughout.
+    By default nested notes count separately and their text is omitted
+    from the enclosing note. With group_nested=True only outer notes
+    receive numbers and nested text appears in place within its outer note.
+    The reference records XML containment. A note may discuss another section.
+
+    >>> result = search_notes("oration-30", "κτιζειν", group_nested=True, limit=3)
+    >>> [(h["reference"], h["note"]) for h in result["hits"]], result["truncated"]
+    ([('2', 5), ('2', 12), ('12', 5)], False)
+
+    Both modes exclude marked deletions within the searched text.
     Whitespace collapses as in the reader. Lookup ignores case and accents
     but form and context retain the original spelling.
 
@@ -382,8 +400,8 @@ def search_notes(key, term, *, limit=20, width=80):
     needle = _search_needle(term, limit, width)
     _, body = _load_edition(key)
     hits = []
-    for ref, ordinal, note in _notes(body):
-        text = _section_text([note])
+    for ref, ordinal, note in _notes(body, group_nested=group_nested):
+        text = _section_text([note], include_notes=group_nested)
         for start, end in _matches(text, needle):
             if len(hits) == limit:
                 return {"hits": hits, "truncated": True}
