@@ -142,6 +142,25 @@ def note_tail_spans(key):
     return result
 
 
+def punctuation_spans(key, reference):
+    """Return ordered (start, end) pairs inside ‘…’ in one reading section.
+
+    >>> from casaubon.patristics import punctuation_spans
+    >>> punctuation_spans("arians-3", "62")
+    [(116, 140), (275, 294), (395, 464), (1833, 1873)]
+
+    Zero-based, half-open Unicode offsets slice read_edition(key)[2][reference].
+    Each U+2018 replaces any pending opener. The next U+2019 closes it,
+    even if it marks elision. The scan skips empty pairs and unmatched
+    marks and stops at the section boundary. A missing section raises
+    ValueError. These punctuation candidates identify neither a speaker
+    nor endorsement. The separate quotation_spans API reads TEI quotation
+    markup independently of punctuation.
+    """
+    text = _section_text(_section_paragraphs(key, reference))
+    return [match.span(1) for match in re.finditer("‘([^‘’]+)’", text)]
+
+
 def quotation_spans(key, reference, *, include_rend=False, include_labels=False):
     """Return ordered (start, end) pairs for TEI quote or q in one section.
 
