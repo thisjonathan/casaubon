@@ -14,6 +14,7 @@ works offline, and selecting another view preserves the comparison
 where the two views share a question.
 
 ```sh
+python3.12 -B -m casaubon visualize topology -o cycles.html
 python3.12 -B -m casaubon visualize quotient -o positions.html
 python3.12 -B -m casaubon visualize proof -o ephesus.html
 python3.12 -B -m casaubon visualize agreement -o agreement.html
@@ -30,6 +31,34 @@ the local catalog, while [the renderer](../casaubon/figures.html)
 arranges the resulting sets and answers. No external scripts, styles,
 or fonts are required.
 
+## What fills the triangle?
+
+**Topology** opens on the [triangle of agreements](research/agreement-topology.md)
+between Gregory, Cyril and Constantinople II. The solid sides show a
+common proof of the Passion. The dashed side joins witnesses who share
+a proof of the Marian title. Switching the second question to Christ’s
+human mind preserves the same loop, which also survives when all three
+questions are allowed. The panel reports the dimension of first
+cohomology over the field of two elements for the full collection.
+A separate calculation checks whether this particular triangle
+survives among all the other witnesses.
+
+The two ways of making the hole disappear have different meanings.
+Withholding **Cyril12 · suffering** removes a side while preserving
+every individual verdict. After a reset, **Shared verdicts** fills
+the triangle because all three witnesses affirm suffering. The
+**Anathema I** option adds the Marian title to the excerpt from XII.
+With the human mind selected, the loop then survives for the pair
+but bounds a face in the three-question union.
+
+Withholding **553 · title** brings a fourth witness into view. The
+declaration of 1994 can connect Gregory and the council through two
+different proofs of the title. The number of pairs with nonzero
+first cohomology rises from two to six. The census lists every
+nonzero pair, including those outside the picture. Each option
+changes only this experiment. The source notes retain the registered
+mapping throughout.
+
 ## How the same answers can conceal different premises
 
 In **Proof**, the two formulations of [Ephesus](studies/04-ephesus.md)
@@ -45,6 +74,22 @@ The second formulation nevertheless retains the Word’s birth and with
 it the Marian title. **Shared with 451** reverses the situation. Here
 both readings can recover the birth from the child’s identity and birth,
 although neither can count on the extra premise.
+
+Could the second formulation have come from recombining documents?
+Both witnesses that grant the Word’s human birth directly, 553 and
+1994, also grant the title. That implication between direct grants
+survives every union and intersection, so the hypothetical reading
+falls outside the generated lattice. The warning in **Proof** names
+the witnesses and the missing premise. It disappears after intersection
+with 451, which removes the extra grant.
+
+The [membership test](../casaubon/agreement.py) works on all direct
+grants. For each proposed premise, intersect all the documents
+supplying it. A missing supplier or an intersection that forces an
+unwanted grant rules out the proposal. Conversely, when each
+intersection stays inside the proposal, their union recovers it.
+For the empty proposal the intersection of all documents must itself
+be empty. This checks membership without generating the entire lattice.
 
 Each node discloses the corresponding claim, grounds and Agda certificate.
 The unchanged Ephesus panel uses the book grant. The other certificates
@@ -123,6 +168,14 @@ matters at each stage.
 | Add Constantinople II and Augustine | 144 | 2 |
 | Add Gregory’s Letter 101 | 216 | 1 |
 
+The **Exchange** sequence pairs 553 with the Quicumque and 431 with
+Augustine. It raises the first count from 45 to 75 and halves the
+largest remaining group from 24 to 12. The **Six witnesses** sequence
+keeps that first test, then uses 451, Augustine and Gregory together,
+leaving 431 alone for the last test. With all five questions visible
+the successive counts are **18, 75, 162 and 216**. These counts are
+optimal even if later tests may depend on earlier answers.
+
 Selecting two profiles reveals a question and a pool that distinguish
 them. Removing an observable can merge previously separate groups.
 Even the finest resolution recovers only the available proofs. The
@@ -130,6 +183,58 @@ empty set and the single grant `god(word)`, for instance, supply none
 of these proofs, so no intersection can distinguish them on these five
 questions. The marks represent formal possibilities, without a claim
 that each was historically espoused.
+
+### Why adaptivity cannot improve those counts
+
+A test retains a subset of the original eleven premises and reports
+the same five answers. For an upper bound we can even allow subsets
+that no pool of witnesses supplies. Nine binary coordinates describe
+the proof profiles, as the [finite check](../tests/test_atlas_recovery.py)
+verifies. They record direct grants in the original premise set.
+
+| Coordinates | Meaning in order | Constraint |
+| --- | --- | --- |
+| $D,I,T$ | Birth of the Word, birth of the child, Marian title | $D\Rightarrow T$ |
+| $X,K,S$ | Child suffered, Word crucified, Word suffered | $X\Rightarrow I$ |
+| $J,F,L$ | Joint origin, procession from the Father, procession from the Son | $L\Rightarrow F$ |
+
+The remaining two premises are the Word’s divinity and the identity
+of the child with the Word. In the generated lattice both birth
+grants imply divinity and the child’s birth implies identity.
+Consequently these two premises never vary the availability of a
+proof once the nine coordinates are fixed. A test can still remove
+either premise. For instance retaining the child’s birth without
+identity disables that proof of the Word’s birth.
+
+**One test.** Initially the birth and title answers are
+$(D\lor I,T\lor D\lor I)$. The six admissible triples split into
+two singleton groups and a group of four where both answers hold.
+In that last group only one triple lacks the direct title. If the
+test retains the title, the other three can differ only on birth.
+If it removes the title, the new title answer depends only on the
+new birth answer and whether the test retained divinity. Either way
+the group yields at most three new answers, giving at most five
+records altogether.
+
+The procession answers $(J\lor F,J\lor L)$ likewise split six
+triples into groups of one, one and four. Keeping joint origin ties
+three members of the last group together. Dropping it leaves at
+most three combinations of $F,L$. Suffering, initially
+$X\lor K\lor S$, gives at most three records since only an initial
+affirmation can split. Within each initial answer the bounds multiply.
+Summing these products over initial answers gives at most
+$5\cdot5\cdot3=75$ records, even if that initial answer determines
+the choice of test.
+
+**Two tests.** Fix the birth and procession triples. At any point in
+an adaptive strategy only the suffering answer can now branch. Three
+birth triples lack $I$, forcing $X$ to be absent and leaving at most
+four possibilities for $K,S$. For the other three birth triples a
+negative initial answer still determines all three suffering grants,
+while an initial affirmation allows at most four records after two
+binary tests. Including the six procession triples gives at most
+$(3\cdot4+3\cdot5)\cdot6=162$ records. The fixed six-witness sequence
+attains both bounds and then recovers every profile.
 
 ## What if an editor’s choices must cohere?
 

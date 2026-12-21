@@ -74,6 +74,16 @@ svg{display:block;max-width:100%}
 .stack .match{background:var(--mint);border-color:var(--teal)}
 .facets{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
 .facets button{font-size:13px;border-radius:14px}
+.diamond{height:clamp(205px,25vw,300px);position:relative;max-width:545px;margin:auto}
+.diamond svg{width:100%;height:100%;position:absolute}
+.diamond .corner{position:absolute;transform:translate(-50%,-50%);text-align:center;min-width:22%;font-size:14px;padding:7px;}
+.corner small{display:block;font-size:11px;color:inherit;letter-spacing:.12em}
+.legend{justify-content:center;font-weight:600;font-size:14px;gap:10px 25px}
+.legend span:before{content:"";display:inline-block;width:24px;margin:0 7px 4px 0;border-top:3px solid var(--teal)}
+.legend span+span:before{border-top:3px dashed #924531}
+.panel details{overflow-wrap:anywhere;margin-top:10px;font-size:14px}
+.checks button{margin-left:auto;padding:4px 8px}
+.checks .badge,.panel>.badge{white-space:normal}
 .steps{display:flex;gap:6px;flex-wrap:wrap}
 .steps button{flex:1 1 120px;font-size:13px;padding:9px}
 .steps button small{color:inherit;display:block;font-size:12px}
@@ -124,13 +134,13 @@ const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent
 const docs=data.documents, keys=Object.keys(docs), queries=data.questions.map(q=>q.claim);
 const [passion,birth,title,father,son]=queries, Q=data.quotient;
 const names=["Suffering","Birth","Theotokos","From the Father","From the Son"];
-const views=["proof","agreement","lattice","quotient","obstruction","history"];
-const headings=["Proof","Agreement","Lattice","Quotient","Obstruction","History"];
+const views=["proof","agreement","topology","lattice","quotient","obstruction","history"];
+const headings=["Proof","Agreement","Topology","Lattice","Quotient","Obstruction","History"];
 let view=data.view, question=passion, context="full", selected=[0,birth], pair=["Gregory101","Cyril12"];
 let level=0, observations=new Set(queries), active=0, other=0, mask=7, documentKey="431", vertex=0;
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const labels=Object.fromEntries(data.questions.map(q=>[q.claim,q.label]));
-Object.assign(labels,{"sameperson(child,word)":"The child is the Word","born(child,mary,human)":"Mary bore the child","god(word)":"The Word is God","crucified(word,human)":"Crucifixion in the flesh","suffered(child,human)":"The child suffered","jointorigin(spirit,father,word)":"Father and Son as joint origin"});
+Object.assign(labels,{"mind(word)":"The Word possesses a human mind","sameperson(child,word)":"The child is the Word","born(child,mary,human)":"Mary bore the child","god(word)":"The Word is God","crucified(word,human)":"Crucifixion in the flesh","suffered(child,human)":"The child suffered","jointorigin(spirit,father,word)":"Father and Son as joint origin"});
 const label=q=>esc(labels[q]||q);
 const list=xs=>xs.length?`<ul>${xs.map(x=>`<li>${label(x)}</li>`).join("")}</ul>`:"<p class=muted>No direct premises</p>";
 const badge=(text,cls="")=>`<span class="badge ${cls}">${esc(text)}</span>`;
@@ -194,10 +204,13 @@ function proof(){
   ${r?`<p>${esc(r.reason)}</p>${needed.length?`<p><b>Missing from this route</b></p>${list(needed)}`:""}`:""}
   <details><summary>Agda certificate</summary><p class="muted">Inspection.agda · Generated from this panel’s grants</p><pre>${esc(current.certificates[lit])}</pre></details>
   ${evidence("431",provenance)}${context!=="full"?evidence(context,provenance):""}`;
+ const departures=panels[1].departures;
+ const latticeNote=departures.length?`<div class="detail"><b>Outside the document lattice</b>
+ ${departures.map(x=>`<p>${x.witnesses.length?`Every witness that grants ${label(x.premise)} directly also grants ${x.required.map(label).join(", ")}. These witnesses are ${x.witnesses.map(esc).join(" and ")}. The alternative keeps the first premise alone, a combination no union or intersection can produce.`:"This grant has no registered supplier."}</p>`).join("")}</div>`:"<p class=detail>Both sets of direct premises are obtainable by unions and intersections of registered grants.</p>";
  const message=context==="1994"?"The 1994 declaration supplies the Word’s birth directly. The registered reading loses the premises for deriving that birth on common ground. Making it explicit preserves the title.":context==="451"?"Chalcedon supplies the child’s birth and identity. Both readings retain the same route, even though the additional direct grant drops out.":`Both readings establish ${panels[0].closure.length} signs and agree on all ${p.domain.length} signed conclusions reached anywhere in the corpus. What changes when only shared premises remain?`;
  return intro("Whom did Mary bear?","Ephesus derives the Word’s human birth from the identity of the child. A second, hypothetical reading states that birth directly as well.")+
  `<div class="row bar"><b>Premises</b>${["full","1994","451"].map(k=>btn("context-"+k,k==="full"?"Ephesus alone":"Shared with "+k,k===context)).join("")}</div>`+
- block(`<div class="trees">${graph}</div><small>Each inference requires both incoming branches. A dashed line marks an unavailable inference. Select a claim for its evidence.</small>`+note(message),info);
+ block(`<div class="trees">${graph}</div><small>Each inference requires both incoming branches. A dashed line marks an unavailable inference. Select a claim for its evidence.</small>`+note(message)+latticeNote,info);
 }
 // In this corpus the only intersecting maximal faces share one vertex.
 // A simplex with four or more vertices is shown by its complete edge graph.
@@ -254,13 +267,107 @@ function agreement(){
  <p>dim H¹ over F₂ = <b>${a.betti1}</b></p>
  ${question===passion?"<p>Cyril’s twelfth anathema shares a direct affirmation with Gregory and crucifixion with Leo. Gregory and Leo have no common proof.</p>":""}
  ${pair.map(k=>evidence(k,a.routes.filter(r=>r.witnesses.includes(k)).flatMap(r=>r.leaves))).join("")}`;
- return intro("Where does agreement survive?","All the witnesses shown establish the conclusion individually. Select a group to see whether a proof survives when we retain only their common premises.")+choose(true)+block(body,info);
+ return intro("Where does agreement survive?","All the witnesses shown establish the conclusion individually. Select a group to see whether a proof survives when we retain only their common premises.")+choose(true)+block(body+'<p><button id="cycles">Compare two conclusions →</button></p>',info);
 }
-const tests=["Own answers","431 + Quicumque","553 + Augustine5","Gregory101"];
+// Each question contributes its own faces. The outline of a triangle
+// does not suffice to fill it when the edges rely on different questions.
+const topo=data.topology, shortName={
+ [passion]:"Suffering",[title]:"Theotokos","mind(word)":"Human mind","crucified(word,human)":"Crucifixion",
+ "count(natures,two)":"Two natures","!count(natures,one)":"Denial of one nature",
+ "!count(natures,three)":"Denial of three natures"
+};
+let trial=0, verdictMode=false, example=0, corner=0, fourth=false;
+const pairName=claims=>claims.map(q=>shortName[q]||q).join(" + ");
+function picture(diagram,keys){
+ const colors=["#16675e","#924531"], points=keys.length===3?[[20,81],[50,19],[80,81]]:[[20,19],[80,19],[80,81],[20,81]];
+ const pos=k=>points[keys.indexOf(k)];
+ const faces=[], paths=[], drawn=new Set();
+ const present=(side,...ks)=>diagram.facets[side].some(f=>ks.every(k=>f.includes(k)));
+ diagram.facets.forEach((facets,i)=>{
+  for(const face of facets){
+   const f=face.filter(k=>keys.includes(k));
+   if(f.length>=3)faces.push(`<polygon fill="${colors[i]}" opacity="0.16" points="${keys.filter(k=>f.includes(k)).map(k=>pos(k).join(",")).join(" ")}"/>`);
+   f.forEach((a,j)=>f.slice(j+1).forEach(b=>{
+    const id=[i,a,b].join(".");
+    if(drawn.has(id))return;
+    drawn.add(id);
+    const [x,y]=pos(a),[u,v]=pos(b),both=present(1-i,a,b);
+    paths.push(`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${colors[i]}" stroke-width="${both&&!i?7:3}" ${i?'stroke-dasharray="8 4"':""} vector-effect="non-scaling-stroke"/>`);
+   }));
+  }
+ });
+ const buttons=keys.map((key,i)=>{
+  const [x,y]=pos(key);
+  return `<button class="corner" id="corner-${i}" aria-pressed="${i===corner}" style="left:${x}%;top:${y}%">${esc(({Gregory101:"Gregory",Cyril12:"Cyril XII"})[key]||key)}<small>${present(0,key)?"A":""}${present(1,key)?"B":""}</small></button>`;
+ });
+ return `<div class="diamond"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${faces.join("")}${paths.join("")}</svg>${buttons.join("")}</div>`;
+}
+function topology(){
+ const record=topo.trials[trial], layer=verdictMode?topo.verdicts[record.verdicts]:record.proofs;
+ const {claims,witnesses}=topo.examples[example], diagram=layer.diagrams[example], key=witnesses[corner];
+ const showFour=!diagram.triangle||fourth;
+ const shown=showFour?witnesses:topo.triangle;
+ const choices=topo.examples.map((ex,i)=>[i,pairName(ex.claims)]);
+ const toggles=["553 · title","Cyril12 · suffering","1994 · title","Gregory101 · event"];
+ const settings=`<div class="row bar">${select("cycle",choices,example,"Conclusions")}
+ ${btn("mode-proof","Common proofs",!verdictMode)}${btn("mode-verdict","Shared verdicts",verdictMode)}</div>`;
+ const controls=`<div class="checks"><b>Withhold</b>${toggles.map((name,i)=>`<label><input type="checkbox" id="drop-${i}" ${trial&(1<<i)?"checked":""}> ${name}</label>`).join("")}
+ <button id="restore">Reset</button></div>
+ <div class="checks"><b>Extend Cyril’s passage</b><label><input type="checkbox" id="add-title" ${trial&(1<<toggles.length)?"checked":""}> Include <i>Theotokos</i> from Anathema I</label></div>`;
+ const count=Object.keys(record.changes).length;
+ const change=count?[record.changes.Gregory101?"Gregory loses the attribution of suffering.":"",
+ record.changes.Cyril12?"Cyril gains the Marian title.":""].join(" "):"Every document retains its original deductive closure.";
+ const fig=`<div class="stats"><span><b id="betti">${diagram.betti1}</b> dim H¹ over F₂</span>
+ <span><b id="nonzero">${layer.nonzero.length}</b> of ${topo.pairs.toLocaleString("en-US")} pairs have a hole</span></div>
+ <div class="row legend"><span>A · ${esc(shortName[claims[0]])}</span><span>B · ${esc(shortName[claims[1]])}</span></div>
+ ${picture(diagram,shown)}
+ ${diagram.triangle?`<div class="checks"><label><input type="checkbox" id="fourth" ${fourth?"checked":""}> Include ${esc(witnesses[3])} in the picture</label></div>`:""}
+ <small>Select a witness to see its evidence. Shading marks a shared ${verdictMode?"verdict":"proof"} throughout a face. ${showFour?`The four shown give dim H¹ = ${diagram.local}.`:""} The counts above use all ${keys.length} witnesses.</small>`;
+ const groups=xs=>xs.map(group=>group.map(esc).join(" · ")).join(" &nbsp; / &nbsp; ")||"None";
+ const status={absent:"At least one side of the triangle is missing.",boundary:"The triangle bounds a collection of filled faces.",nonzero:"The triangle survives even after every witness is included."};
+ const story=diagram.triangle?`<p>${status[diagram.triangle]}</p><p><b>All three assertions together</b> · dim H¹ = <span id="triple">${layer.triple.betti1}</span>. ${status[layer.triple.triangle]}</p>`:"";
+ const explanation=verdictMode?"Each conclusion now fills one simplex on all its suppliers. A shared edge can close a gap between the two faces.":diagram.kernel?
+ "Two separate components of the intersection are connected within each colour. Following one chain out and the other back gives a cycle that the filled faces cannot bound.":
+ "The components of the intersection leave no independent cycle. A closed path along the boundary of a shaded triangle already bounds a face.";
+ const all=layer.nonzero.map(r=>`<li>${esc(pairName(r.claims))} · ${r.betti1}</li>`).join("");
+ const results=`<details><summary>Pair census and component calculation</summary>
+ ${all?`<ul>${all}</ul>`:"<p>No pair has nonzero first cohomology.</p>"}
+ <p><b>Components of A</b> · ${groups(diagram.components[0])}</p>
+ <p><b>Components of B</b> · ${groups(diagram.components[1])}</p>
+ <p><b>Components of A ∩ B</b> · ${groups(diagram.intersection)}</p>
+ <p>The component map sends each intersection component to both containing components. Its kernel has dimension ${diagram.kernel}.</p></details>`;
+ const excluded=topo.withdrawals.filter(([k,q],i)=>k===key&&(trial&(1<<i))).map(([k,q])=>q);
+ const direct=new Set(Object.keys(docs[key].direct).filter(p=>!excluded.includes(p)));
+ if(key===topo.addition[0]&&(trial&(1<<toggles.length)))direct.add(topo.addition[1]);
+ const ground=claims.map((q,i)=>{
+  const available=data.agreement[q].routes.filter(r=>r.leaves.every(p=>direct.has(p)));
+  return `<p><b>${i?"B":"A"} · ${esc(shortName[q])}</b></p>${available.length?available.map(r=>list(r.leaves)).join(""):"<p class=muted>No proof here.</p>"}`;
+ }).join("");
+ const info=`<span class="eyebrow">${esc(key)} · Available supports</span><h2>${esc(docs[key].title)}</h2>${ground}
+ ${excluded.length?`<p>Withheld here · ${excluded.map(label).join(", ")}</p>`:""}
+ <hr><p>${key==="Gregory101"?"The catalog distinguishes capacity for suffering from an attribution of the event. Withholding this grant changes the verdict.":key==="Cyril12"?"In XII Cyril affirms suffering and crucifixion. Gregory shares the former and Constantinople II the latter. The title in I can be included separately.":""}</p>
+ <details><summary>Registered mapping and source notes</summary>${evidence(key,claims)}</details>`;
+ return intro("When does a triangle of agreements enclose a hole?",example<2?
+ "In the registered reading Gregory and Cyril share an affirmation of suffering, Cyril and Constantinople II (553) a confession of crucifixion. Gregory and the council agree on both the Marian title and Christ’s human mind. Which of these agreements extends to all three?":
+ "An edge joins witnesses who agree on either conclusion. A filled face requires a single agreement that extends to all its vertices.")+settings+
+ block(fig+controls+badge(change,count?"warn":"")+story+note(explanation)+results,info);
+}
+
+let schedule="original", tests, answers;
+function useSchedule(id){
+ schedule=id;
+ const indices=Q.schedules[id];
+ tests=indices.map(i=>i?Q.pools[i-1].join(" + "):"Own answers");
+ answers=Q.profiles.map(p=>{
+  const rows=p.answers.concat(p.additional);
+  return indices.map(i=>rows[i]);
+ });
+}
+useSchedule(schedule);
 function fields(){
  const groups=new Map();
  Q.profiles.forEach((p,i)=>{
-  const signature=p.answers.slice(0,level+1).map(row=>queries.map(q=>observations.has(q)&&row.includes(q)?1:0).join("")).join("/");
+  const signature=answers[i].slice(0,level+1).map(row=>queries.map(q=>observations.has(q)&&row.includes(q)?1:0).join("")).join("/");
   if(!groups.has(signature))groups.set(signature,[]);
   groups.get(signature).push(i);
  });
@@ -271,23 +378,23 @@ function resetPair(){
  active=ids[0];other=ids[1]??(active===0?1:0);
 }
 function quotient(){
- const groups=fields(), group=groups.find(g=>g.includes(active)), pa=Q.profiles[active], pb=Q.profiles[other];
+ const groups=fields(), group=groups.find(g=>g.includes(active)), pa=answers[active], pb=answers[other];
  const same=group.includes(other);
  const diffs=[];
  tests.forEach((test,j)=>queries.forEach((q,i)=>{
-  const a=pa.answers[j].includes(q), b=pb.answers[j].includes(q);
+  const a=pa[j].includes(q), b=pb[j].includes(q);
   if(a!==b)diffs.push({i,j,a,b,shown:observations.has(q)&&j<=level});
  }));
  diffs.sort((x,y)=>Number(y.shown)-Number(x.shown)||x.j-y.j);
  const diff=diffs[0];
- const controls=`<div class="steps">${tests.map((t,i)=>btn("step-"+i,`<small>${i?"Add test "+i:"Starting point"}</small>${t}`,i<=level)).join("")}</div>
+ const controls=`<div class="row bar">${select("schedule",[["original","Original five witnesses"],["exchange","Exchange 431 and 553"],["six","Six witnesses · optimal"]],schedule,"Test sequence")}<small>Each step adds a pool to the preceding tests.</small></div><div class="steps">${tests.map((t,i)=>btn("step-"+i,`<small>${i?"Add test "+i:"Starting point"}</small>${t}`,i<=level)).join("")}</div>
  <div class="checks"><b>Observe</b>${names.map((n,i)=>`<label><input id="show-${i}" type="checkbox" ${observations.has(queries[i])?"checked":""}> ${n}</label>`).join("")}</div>`;
  const field=groups.map(g=>`<div class="group ${g===group?"sel":""}" style="width:${Math.ceil(Math.sqrt(g.length*1.4))*19+11}px">${g.map(i=>`<button class="mark ${i===other?"b":""}" id="point-${i}" tabindex="${i===active?0:-1}" aria-label="Profile ${i+1}, group of ${g.length}" title="Profile ${i+1} · ${g.length} in group" aria-pressed="${i===active}"></button>`).join("")}</div>`).join("");
  const compare=`<details><summary>All separating observations (${diffs.length})</summary>
  <p>Each cell gives the two answers in order. A plus means the claim follows. A dot means it stays open. Choose a difference to include that observation.</p>
  <div class="matrix"><b>Claim</b><span>Own</span><span>1</span><span>2</span><span>3</span>
  ${queries.map((q,i)=>`<b>${names[i]}</b>`+tests.map((test,j)=>{
-  const a=pa.answers[j].includes(q), b=pb.answers[j].includes(q);
+  const a=pa[j].includes(q), b=pb[j].includes(q);
   const cell=`${a?"+":"·"} ${b?"+":"·"}`;
   return a===b?`<span>${cell}</span>`:`<button id="see-${j}-${i}" aria-pressed="${j<=level&&observations.has(q)}" aria-label="${names[i]}, ${test}, ${a?"yes and open":"open and yes"}">${cell}</button>`;
  }).join("")).join("")}</div></details>`;
@@ -295,12 +402,12 @@ function quotient(){
  <p>Available minimal supports</p>${profile.available.map(j=>`<p class="detail">${Q.supports[j].map(label).join(" + ")}</p>`).join("")||"None"}
  <p>Underlying combinations of direct grants</p>${profile.inputs.map(list).join("<hr>")}</details>`;
  const info=`<span class="eyebrow">Inspect a fibre</span><h2>Profile ${active+1} · ${group.length} in group</h2>
- <p>${pa.answers[0].filter(q=>observations.has(q)).map(label).join(" · ")||"No visible affirmations"}.</p>
+ <p>${pa[0].filter(q=>observations.has(q)).map(label).join(" · ")||"No visible affirmations"}.</p>
  <hr><div class="row">${select("other",Q.profiles.flatMap((p,i)=>i===active?[]:[[i,"Profile "+(i+1)]]),other,"Compare with")}</div>
  <p>${badge(same?"Indistinguishable":"Distinguished",same?"warn":"")}</p>
  ${diff?`<div class="detail"><b>${diff.shown?"Separating observation":"What would separate them?"}</b><p>${tests[diff.j]} · ${label(queries[diff.i])}</p><p>${active+1} · ${diff.a?"Yes":"Open"} &nbsp; ${other+1} · ${diff.b?"Yes":"Open"}</p>
  ${diff.shown?"":`<button id="separate" data-test="${diff.j}" data-query="${diff.i}">Reveal this distinction</button>`}</div>`:""}
- ${compare}${inspect(pa,active)}${inspect(pb,other)}
+ ${compare}${inspect(Q.profiles[active],active)}${inspect(Q.profiles[other],other)}
  <hr><small>Orange circle · selected profile<br>Blue square · comparison profile<br>Use arrow keys to move between marks.</small>`;
  const stats=`<div class="stats"><span><b>${Q.profiles.length}</b> profiles</span><span><b id="count">${groups.length}</b> distinct answers</span><span><b id="largest">${groups[0].length}</b> largest group</span></div>`;
  return intro("How much does one answer hide?","Each mark represents a profile of available proofs. Marks in the same region give identical answers to the selected questions. Each successive test retains only premises shared with the named pool.")+
@@ -364,7 +471,7 @@ function historyView(){
 function render(focus){
  lines=[];
  nav.innerHTML=views.map((v,i)=>btn("view-"+v,`<span>0${i+1}</span>${headings[i]}`,v===view)).join("");
- el("main").innerHTML=({proof,agreement,lattice,quotient,obstruction,history:historyView})[view]();
+ el("main").innerHTML=({proof,agreement,topology,lattice,quotient,obstruction,history:historyView})[view]();
  if(view==="obstruction")el("cell-"+cellIndex).setAttribute("aria-pressed","true");
  draw();
  if(focus&&el(focus))el(focus).focus({preventScroll:true});
@@ -378,6 +485,14 @@ function changeQuestion(q){
 document.addEventListener("change",e=>{
  const {id,value}=e.target;
  if(id==="question")changeQuestion(value);
+ else if(id==="schedule")useSchedule(value);
+ else if(id==="cycle"){example=Number(value);corner=0}
+ else if(id==="fourth"){fourth=e.target.checked;if(!fourth&&corner===3)corner=0}
+ else if(id==="add-title")trial^=1<<topo.withdrawals.length;
+ else if(id.startsWith("drop-")){
+  trial^=1<<Number(id.slice(5));
+  if(id==="drop-0"&&e.target.checked)fourth=true;
+ }
  else if(id==="other")other=Number(value);
  else if(id.startsWith("show-")){
   const q=queries[+id.slice(5)];
@@ -397,6 +512,10 @@ document.addEventListener("click",e=>{
  switch(kind){
   case "view":view=x;if(!queries.includes(question)&&view==="lattice")changeQuestion(passion);break;
   case "context":context=x;break;
+  case "cycles":view="topology";example=Math.max(0,topo.examples.findIndex(ex=>ex.claims.includes(question)));corner=0;break;
+  case "corner":corner=+x;break;
+  case "mode":verdictMode=x==="verdict";break;
+  case "restore":trial=0;verdictMode=false;fourth=false;corner=0;break;
   case "proof":selected=[+x,data.proof.nodes[+y]];break;
   case "doc":{
    const k=[...new Set(a.routes.flatMap(r=>r.witnesses))][+x];

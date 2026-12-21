@@ -9,9 +9,10 @@
 | What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |
 | How can I check an answer? | [From a passage to a certificate](crosswalk/README.md) | [Python modules](../casaubon/README.md) · [Verification](verification.md) · [Agda](../agda/README.md) |
 
-The [interactive research atlas](visualize.md) connects the Ephesus
-proof with the geometry of agreement, shared evidence, historical
-attestation and the effect of changing the questions an observer can ask.
+[A triangle of agreements](research/agreement-topology.md) connects
+Gregory, Cyril and Constantinople II. The [interactive research atlas](visualize.md)
+shows how shortening Cyril’s confession can break that triangle even
+though all three witnesses still affirm the suffering of the Word.
 
 ## Tools by task
 

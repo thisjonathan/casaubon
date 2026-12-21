@@ -17,7 +17,54 @@ follow the argument to its conclusions, examine the proof and ask where
 a different reading would have led. The historical case for choosing
 between those readings still rests on the texts.
 
-The Alexandrian problem gives the project its three lines of inquiry.
+## A triangle of agreements
+
+**Three witnesses can agree on a doctrine without agreeing on the
+grounds for it.** In Casaubon’s reading, Gregory of Nazianzus, Cyril
+of Alexandria and the Second Council of Constantinople all affirm
+that the Word suffered in the flesh. What happens if we ask each
+pair to make its case from premises the two share?
+
+Gregory and Cyril can appeal to the affirmation of suffering itself.
+Cyril and the council can point to the crucifixion. Gregory and the
+council have no common proof of suffering, but they do share a
+confession about the birth of Christ.
+
+```mermaid
+graph TD
+    C["Cyril · Anathema XII"]
+    G["Gregory · Letter 101"]
+    K["Constantinople II · 553"]
+    C ---|"Suffering in the flesh"| G
+    C ---|"Crucifixion in the flesh"| K
+    G ---|"Mary is Theotokos"| K
+```
+
+Each side records an agreement. To fill the triangle we would need
+one argument for either doctrine that all three share. Even the other
+nineteen fragments together cannot fill it with smaller triangles.
+The same loop appears when we replace the Marian title with Christ’s
+possession of a human mind. **These are the only two pairs among
+2,080 that leave a hole.**
+
+Cyril’s wording makes the difference. Suppose we keep his confession
+of crucifixion and let suffering follow by inference. Every document
+still yields exactly the same conclusions, yet both holes disappear.
+[The geometry of agreement](docs/research/agreement-topology.md)
+traces that change back to the Greek of Cyril and Gregory, where the
+difference between *being capable of suffering* and *having suffered*
+puts one side of the triangle in question.
+
+The [interactive atlas](docs/visualize.md#what-fills-the-triangle)
+opens on this experiment and works offline.
+
+```sh
+python3.12 -B -m casaubon visualize topology -o cycles.html
+```
+
+## Three lines of inquiry
+
+The Alexandrian dispute and the triangle bring together three questions.
 A **typed language** makes the competing senses of “one” explicit.
 A **calculus of disagreement** then lets us ask
 [what two speakers share and what they can prove together](docs/studies/10-premises.md).
@@ -36,11 +83,9 @@ distinguish the readings if an editor withheld a premise](docs/research/observat
 
 ## Selected studies
 
-The [interactive research atlas](docs/visualize.md) traces a claim
-from its proof to the witnesses who share its premises. Its opening
-view asks how 96 different profiles of evidence can give the same
-five answers. The following command creates a single page that can
-be opened offline in a browser.
+How can 96 different profiles of evidence give the same five answers?
+The [Quotient view](docs/visualize.md#what-can-another-question-distinguish)
+follows the questions that distinguish them.
 
 ```sh
 python3.12 -B -m casaubon visualize quotient -o positions.html
