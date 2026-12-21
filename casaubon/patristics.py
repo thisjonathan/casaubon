@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from unicodedata import combining
 from xml.etree import ElementTree as ET
 
@@ -43,10 +44,21 @@ def _divisions(node, numbers=()):
         yield ".".join(numbers), paragraphs
 
 
+def _section_text(paragraphs):
+    return "\n".join(" ".join("".join(_words(p)).split()) for p in paragraphs)
+
+
 def _sections(node, numbers=()):
     for ref, paragraphs in _divisions(node, numbers):
-        text = "\n".join(" ".join("".join(_words(p)).split()) for p in paragraphs)
-        yield ref, text
+        yield ref, _section_text(paragraphs)
+
+
+def _section_paragraphs(key, reference):
+    _, body = _load_edition(key)
+    for ref, paragraphs in _divisions(body):
+        if ref == reference:
+            return paragraphs
+    raise ValueError(f"No section {reference} in {key}.")
 
 
 def _load_edition(key):
@@ -146,16 +158,14 @@ def quotation_spans(key, reference, *, include_rend=False, include_labels=False)
     quotes and non-nested labels. Markup alone identifies neither speakers nor
     unmarked quotations. A missing section raises ValueError.
     """
-    _, body = _load_edition(key)
-    for ref, paragraphs in _divisions(body):
-        if ref == reference:
-            break
-    else:
-        raise ValueError(f"No section {reference} in {key}.")
+    paragraphs = _section_paragraphs(key, reference)
+    return _quotation_spans(_visible_parts(paragraphs), include_rend, include_labels)
 
+
+def _quotation_spans(parts, include_rend, include_labels):
     spans = {}
     labels = {}
-    for quote, label, _, start, end in _visible_parts(paragraphs):
+    for quote, label, _, start, end in parts:
         if quote is not None:
             spans.setdefault(quote, [start, end])[1] = end
             if include_labels and label is not None:
@@ -183,6 +193,45 @@ def _match_region(parts, start, end):
     if label is not None:
         return "label"
     return "quote" if quote is not None else "outside"
+
+
+def marcellus_structure(reference, start, end):
+    """Locate one occurrence in the pinned marcellus reading text.
+
+    >>> marcellus_structure("1.4.49", 1, 7)
+    {'region': 'label', 'quote_span': (0, 332), 'brackets': 'outside'}
+
+    Use a marcellus concordance hit's reference and half-open Unicode
+    offsets. Missing sections, invalid bounds and blank slices raise
+    ValueError. Region follows concordance(include_region=True), except
+    that surrounding text in a Pin chapter is "index". A single enclosing
+    quote_span survives a mixed label/text match within that quotation.
+    Otherwise it is None when no one quotation contains the entire slice.
+
+    Literal square-bracket pairs in this edition are non-nested and local
+    to a section. "inside" includes the delimiters, "mixed" crosses a
+    boundary and "outside" touches no pair. TEI deletions and notes are
+    absent from reading text. These positions imply no speaker or endorsement.
+    """
+    paragraphs = _section_paragraphs("marcellus", reference)
+    text = _section_text(paragraphs)
+    if (type(start) is not int or type(end) is not int
+            or not 0 <= start < end <= len(text) or not text[start:end].strip()):
+        raise ValueError("Expected a nonblank span within the section.")
+
+    parts = list(_visible_parts(paragraphs))
+    region = _match_region(parts, start, end)
+    if region == "outside" and "Pin" in reference.split("."):
+        region = "index"
+    quotes = _quotation_spans(parts, False, False)
+    quote_span = next(((a, b) for a, b in quotes if a <= start and end <= b), None)
+    brackets = "outside"
+    for pair in re.finditer(r"\[[^\[\]]*\]", text):
+        a, b = pair.span()
+        if a < end and start < b:
+            brackets = "inside" if a <= start and end <= b else "mixed"
+            break
+    return dict(region=region, quote_span=quote_span, brackets=brackets)
 
 
 def concordance(term, *, limit=20, width=80, include_region=False):
