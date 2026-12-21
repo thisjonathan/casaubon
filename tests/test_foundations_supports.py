@@ -222,3 +222,81 @@ class GrantSupportTests(unittest.TestCase):
             rows = dialogue.run(subset + queries, quiet=True).samples[-3:]
             pooled = "supported" if subset == moves else "open"
             self.assertEqual([row[3] for row in rows], ["open", "open", pooled])
+
+    def test_joint_classification_of_direct_signs(self):
+        def classify(stock):
+            # Expand all backward routes before discarding any supersets.
+            # The registered ground dependency graph is acyclic.
+            def leaves(sign):
+                if sign in stock:
+                    yield frozenset([sign])
+                for rule in RULES.values():
+                    if rule.conclusion == sign:
+                        for parts in product(*(leaves(p) for p in rule.premises)):
+                            yield frozenset().union(*parts)
+
+            def close(grants):
+                return dialogue.close(local=dict.fromkeys(grants, "trial"))
+
+            targets = stock | {rule.conclusion for rule in RULES.values()}
+            families = {q: minima(routes) for q in targets if (routes := set(leaves(q)))}
+            self.assertEqual(families, theory.supports(stock).requirements)
+            self.assertEqual(families.keys(), close(stock).keys())
+            classes = {}
+            for q, family in families.items():
+                pools = all(len(s) == 1 for s in family)
+                intersects = len(family) == 1
+                classes[q] = pools, intersects
+                for s in family:
+                    self.assertIn(q, close(s))
+                    if len(s) > 1:
+                        a = {min(s)}
+                        b = s - a
+                        self.assertNotIn(q, close(a))
+                        self.assertNotIn(q, close(b))
+                        self.assertIn(q, close(a | b))
+                for a, b in combinations(family, 2):
+                    self.assertNotIn(q, close(a & b))
+            return classes
+
+        stock = set().union(*(doc.claims for doc in DOCS.values()))
+        self.assertEqual(len(stock), 46)
+        classes = classify(stock)
+        self.assertEqual(len(classes), 65)
+        honour = "honourreaches(icon,word)"
+        expected = {
+            (True, False): {"proceeds(spirit,father)", "proceeds(spirit,word)"},
+            (False, True): {"united", honour},
+            (False, False): {"born(word,mary,human)", EVENT, "theotokos(mary)"},
+        }
+        for pair, signs in expected.items():
+            self.assertEqual({q for q, flags in classes.items() if flags == pair}, signs)
+        self.assertEqual(list(classes.values()).count((True, True)), 58)
+
+        objection, denial = "!mind(word)", "!healed(intellect)"
+        self.assertTrue({objection, denial}.isdisjoint(classes))
+        self.assertEqual(classify(stock | {objection}),
+                         {**classes, objection: (True, True), denial: (False, True)})
+
+    def test_principal_grant_and_the_definition(self):
+        source = (ROOT / "agda/GrantSupports.agda").read_text(encoding="utf-8")
+        guide = (ROOT / "docs/laws/KnowledgeOrder.md").read_text(encoding="utf-8")
+        for name in ("findLeaf", "toPrincipal", "principalSupplies", "principalIntersects",
+                     "vacuousIntersection", "noPrincipal"):
+            self.assertRegex(source, rf"(?m)^ +{name} :")
+            self.assertIn(f"`{name}`", guide)
+
+        honour = "honourreaches(icon,word)"
+        image, permission = "represents(icon,word)", "permitted(veneration,icon)"
+        self.assertEqual(RULES["honour"].premises, (image, permission))
+        self.assertNotIn(honour, DOCS["787"].claims)
+        for sign in (image, permission, honour):
+            self.assertEqual({k for k in DOCS if sign in dialogue.close([k])}, {"787"})
+        self.assertNotIn(honour, dialogue.close(DOCS.keys() - {"787"}))
+        moves = [f"A + {image}", f"B + {permission}"]
+        questions = [f"{who} ? {honour}" for who in ("A", "B", "A&B")]
+        self.assertIn("\n".join(moves + questions), guide)
+        for subset in (moves, moves[:1], moves[1:], []):
+            rows = dialogue.run(subset + questions, quiet=True).samples[-3:]
+            self.assertEqual([r[3] for r in rows],
+                             ["open", "open", "supported" if subset == moves else "open"])

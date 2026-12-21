@@ -578,20 +578,26 @@ module PrivateSupply where
   halves l r A = Member l
   halves l r B = Member r
 
-  -- Ask for a supplier at each fork of the replay tree. Minimality
-  -- forces even the last surviving leaf to cover M.
-  toSingle : ∀ {Ω s} → Supplies Ω s → SingleMinima Ω s
-  toSingle {Ω} {s} supply {M} i m = descend (tree t) (origin t) (replay t)
-    where
-    t = least collect (proof m)
+  data SufficientLeaf (Γ : Scope) (s : Signed) : Set where
+    found : (g : Grant) → Γ g → Derive (Member (leaf g)) s → SufficientLeaf Γ s
 
-    descend : (u : Tree) → Inclusion (Member u) M → Derive (Member u) s → Single M
-    descend (leaf g) j d = single g (j here) (needed m j d)
+  -- The proof of s may change at each fork. The original tree shrinks.
+  findLeaf : ∀ {Ω Γ s} → Supplies Ω s → Inclusion Γ Ω → Derive Γ s → SufficientLeaf Γ s
+  findLeaf {Ω} {Γ} {s} supply i p = descend (tree t) (origin t) (replay t)
+    where
+    t = least collect p
+
+    descend : (u : Tree) → Inclusion (Member u) Γ → Derive (Member u) s → SufficientLeaf Γ s
+    descend (leaf g) j d = found g (j here) d
     descend (fork l r) j d with supply {halves l r}
       (λ { (via A x) → i (j (left x)) ; (via B y) → i (j (right y)) })
       (transport (merge (via A) (via B)) d)
     ... | at A p = descend l (λ x → j (left x)) p
     ... | at B p = descend r (λ y → j (right y)) p
+
+  toSingle : ∀ {Ω s} → Supplies Ω s → SingleMinima Ω s
+  toSingle supply i m with findLeaf supply i (proof m)
+  ... | found g x d = single g x (needed m (λ { here → x }) d)
 
   record Support (Γ : Scope) (s : Signed) : Set₁ where
     constructor support
@@ -627,12 +633,47 @@ module PrivateSupply where
   criterion : ∀ {Ω s} → Extraction Ω s → Criterion Ω s
   criterion extractOne = iff toSingle (fromSingle extractOne)
 
+  -- Definitionally the same type as EvidenceLattice.ExactBelow.
+  -- EvidenceLattice imports this module for Minimal.
+  Intersects : Scope → Signed → Set₁
+  Intersects Ω s = ∀ {Γ Δ} → Inclusion Γ Ω → Inclusion Δ Ω →
+    Derive Γ s × Derive Δ s → Derive (λ g → Γ g × Δ g) s
+
+  record Principal (Ω : Scope) (s : Signed) : Set₁ where
+    constructor principal
+    field
+      key : Grant
+      available : Ω key
+      enough : Derive (Member (leaf key)) s
+      necessary : ∀ {Γ} → Inclusion Γ Ω → Derive Γ s → Γ key
+
+  -- Intersect any successful context with the sufficient singleton.
+  -- Minimality of a singleton follows from nonempty proofs alone.
+  toPrincipal : ∀ {Ω s} → Derive Ω s → Supplies Ω s → Intersects Ω s → Principal Ω s
+  toPrincipal p supply meet with findLeaf supply (λ x → x) p
+  ... | found g x d = principal g x d λ i e →
+    snd (needed (singleton d) fst (meet (λ { here → x }) i (d , e)) here)
+
+  principalSupplies : ∀ {Ω s} → Principal Ω s → Supplies Ω s
+  principalSupplies (principal g _ d need) i p with need i p
+  ... | via v x = at v (transport (λ { here → x }) d)
+
+  principalIntersects : ∀ {Ω s} → Principal Ω s → Intersects Ω s
+  principalIntersects (principal g _ d need) i j (p , q) =
+    transport (λ { here → need i p , need j q }) d
+
   module Unreachable {Ω s} (absent : Derive Ω s → ⊥) where
     vacuous : Supplies Ω s
     vacuous i d = ⊥-elim (absent (transport i d))
 
     noMinimum : ∀ {M} → Inclusion M Ω → Minimal M s → ⊥
     noMinimum i m = absent (transport i (proof m))
+
+    vacuousIntersection : Intersects Ω s
+    vacuousIntersection i _ (p , _) = ⊥-elim (absent (transport i p))
+
+    noPrincipal : Principal Ω s → ⊥
+    noPrincipal (principal g x d _) = absent (transport (λ { here → x }) d)
 
   open import Conversation using (birth; identity; deity; title)
   open Pooling.WordBirthObservations using (wordBirth)

@@ -1259,3 +1259,113 @@ of the suffering argument. In one case the inference
 cannot begin, while in the other a single reader can finish it. Both
 explain why pooling whole documents adds nothing to the union of
 their individual conclusions.
+
+### When does one grant decide the answer?
+
+If an image depicts Christ, does that fact alone tell us where honour
+paid to the image goes? In the [local account of Nicaea II](../../sources/08-images/README.md),
+the Definition moves from the figures that may be depicted to the
+honour accorded their images. The [mapping for 787](../../sources/08-images/case.json)
+chooses an image of the Word as its instance. Under “Definition, honour
+of a Christ icon” it grants both that the image represents the Word
+and that veneration of the image is permitted. Representation identifies
+the prototype, while permission distinguishes veneration from the
+adoration the mapping explicitly excludes. Only with both premises
+does the [rule of honour](../../casaubon/corpus.py) carry honour to
+the person depicted.
+Reading the first anathema as a claim about Christ’s depictability in
+his humanity supplies neither an identification of this particular
+image nor permission to venerate it. The [linked edition](https://www.papalencyclicals.net/councils/ecum07.htm)
+was not consulted.
+
+The distinction matters as soon as two readers can assent to different
+parts of the argument. In a fresh dialogue with no books or readings,
+the following exchange separates the two grants.
+
+```text
+A + represents(icon,word)
+B + permitted(veneration,icon)
+A ? honourreaches(icon,word)
+B ? honourreaches(icon,word)
+A&B ? honourreaches(icon,word)
+```
+
+Both private answers are **OPEN** in this fragment. Only the pool
+answers **SUPPORTED**. With either commitment deleted all three answers
+are **OPEN**. A rule carrying honour to the prototype on representation
+alone would already give A the conclusion. The registered inference
+concerns the direction of permitted veneration and leaves whether
+anyone actually venerated the image undecided.
+
+How, then, can either premise predict the conclusion in the
+[document study](../research/theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)?
+Among the 22 fragments only `787` supplies either premise, and it
+supplies both. Taking unions and intersections of their direct grants
+can never separate the pair. Consequently either premise tracks the
+answer throughout that study, even though neither suffices alone.
+Allowing every subset of the direct grants admits the two private
+positions above. What changes is the range of choices open to a
+reader. The interpretation of the Definition stays fixed.
+
+There is a sharper result for these independent choices. Fix a stock
+of grants that proves a given sign. **Pooling and intersection both
+preserve the answer exactly when one available grant is necessary
+and sufficient for that sign.** The answer here is one bit of the
+closure, whether the sign follows. Pooling takes the union of the
+inputs and should give OR of the two bits. Intersection keeps only
+the grants held in common and should give AND. Comparing conclusions
+after inference would conceal any failure of the second law.
+
+The earlier intersection theorem starts with a minimal support, while
+the pooling criterion uses extraction for its converse. Neither
+hypothesis is needed here. In [PrivateSupply](../../agda/GrantSupports.agda),
+`findLeaf` starts with any proof from the stock. At each fork of its
+finite tree of grants, private supply gives a proof of the original
+sign on one branch. Although the new proof might be longer, the
+branch is smaller. Eventually a single grant suffices.
+
+Now intersect that singleton with any successful selection. By the
+second law the intersection still proves the sign. Every proof uses
+at least one grant, so the selection must contain the singleton’s
+only member. This establishes necessity in `toPrincipal`. Conversely,
+the required grant in a successful pool came from one speaker, who
+can therefore prove the sign (`principalSupplies`). If both speakers
+prove it, they retain the grant in their intersection
+(`principalIntersects`). Grant inclusion supplies the other directions
+of OR and AND. No decision about derivability enters the argument.
+For an unreachable sign both laws hold vacuously (`vacuous` and
+`vacuousIntersection`), but a sufficient grant would contradict
+unreachability (`noPrincipal`).
+
+The [finite check](../../tests/test_foundations_supports.py) takes
+the 46 distinct direct signs in the collection as independently
+selectable local grants. It follows every rule backwards to these
+leaves and discards strict supersets. A single minimal support makes
+intersection exact because every successful selection contains it.
+Two distinct minima lose the sign on intersection. Pooling instead
+depends on the size of each minimum, since splitting a composite
+minimum leaves both parts insufficient.
+
+| Laws preserved | Reachable signs | Minimal supports |
+| --- | ---: | --- |
+| Both | 58 | One singleton each |
+| Pooling alone | 2 | Several singletons for each of `proceeds(spirit,father)` and `proceeds(spirit,word)` |
+| Intersection alone | 2 | One composite support each for `united` and `honourreaches(icon,word)` |
+| Neither | 3 | Competing routes including a composite for `born(word,mary,human)`, `suffered(word,human)` and `theotokos(mary)` |
+
+The two middle rows reverse the difficulty. A reader can grant
+procession from the Father directly while another infers it from
+joint origin. Each has a sufficient grant, yet they need share none.
+For the icon, any two successful readers must share both premises,
+even though the dialogue shows how two unsuccessful readers can
+supply them between them. This explains why the number passing both
+tests falls from 60 to 58 when the grants of the documents can be
+separated. The other loss is `united`.
+
+Gregory’s example marks the boundary of the stock. The 65 reachable
+signs exclude `!healed(intellect)`. Adding only the hypothetical
+objection `!mind(word)` makes that denial of healing reachable by
+one route, together with `requires(intellect)`. Like the icon argument
+it preserves intersection and fails pooling. All 65 earlier answers
+retain their classifications. The trial changes no grant of
+`Gregory101` and adds no rule.
