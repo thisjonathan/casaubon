@@ -119,8 +119,9 @@ also grants `union` and `!fusion`. Any whole fragment that supplies
 Cyril with the missing denial of division thus brings Gregory
 everything he needs as well.
 
-The general theorem on pooling whole documents explains why the
-same result holds however many fragments we pool. Each rule at
+The [closure theorem for whole documents](theory.md#one-theorem-about-all-selections)
+explains why the same result holds however many fragments we pool.
+Each rule at
 issue has a premise such that every document supplying it can
 already establish the conclusion. Hence every observed sign in
 the pool follows from some member alone. Since each member’s
@@ -176,6 +177,42 @@ C lacks. B cannot. The denial of `fusion` comes directly from C
 in both pools. With either denial removed, all three answers to
 `united` are OPEN.
 
+## How much of the third witness can we keep?
+
+Borrowing just two denials leaves out much else in Cairo, including
+the counts of wills in §8. Would the difference survive if we kept
+everything except the affirmation of union? The question is especially
+pointed for [Constantinople II](../../sources/06-one-nature/case.json).
+The mapping of Anathemas 4–5 places `union` alongside `!divided`,
+while Anathemas 7–8 supply `!fusion`. Setting aside the whole of
+4–5 would cost Cyril one of the very denials he needs.
+
+We therefore withheld one direct grant at a time from a fresh local
+copy of each mapping, leaving both letters intact. These hypothetical
+edits test the dependence of the argument on individual premises.
+They imply no change to the texts or to our readings of them.
+The 37 trials cover all 14 grants of [Chalcedon](../../sources/05-chalcedon/case.json)
+(`451`, including the Definition’s final confession), 15 of
+Constantinople II (`553`) and 8 of Cairo (`2014`).
+
+Only withholding `union` split the pair in each mapping. With all
+its grants, each third witness supports `united` on its own. Without
+`union` it leaves that question OPEN, and the two pools answer
+SUPPORTED with Cyril and OPEN with Gregory. Of the 13 distinct
+formulas, only `united` distinguishes the pools, though it appears
+under both “one nature” and “one incarnate nature”.
+
+The reason extends to any selection of grants from these mappings.
+If either denial is missing, neither letter can supply it and both
+pools leave `united` OPEN. With both denials in hand, the third
+witness can prove `united` on its own if it grants `union`.
+Only when it withholds that affirmation while retaining both denials
+does the proof depend on Cyril’s contribution. The other grants
+cannot introduce a second difference through `passion`, since both
+letters already affirm the Word’s suffering in the flesh.
+
+## Which other ties depend on union?
+
 The same dependence on `union` brings out a difference hidden in
 the first row of the table. Although every answer there is OPEN,
 [`1994`](../../sources/04-ephesus/case.json#L37-L50) alone among
@@ -211,9 +248,12 @@ backwards from each sign, using the same grants and rules as in
 the forward calculation. It compares the two pools for every
 third key available to each tied pair.
 
-The hypothetical trial uses forward closure alone. For each of
+The hypothetical trials use forward closure alone. In the deletion
+control the test closes the remaining direct grants afresh, first
+alone and then with each letter separately, and compares the pools
+on all 13 formulas. In the five-input trial, for each of
 the 39 ties it adds the same local grants to both sides, trying
-every subset of the five inputs, including the empty set. In both
+every subset of the five inputs, including the empty set. In all
 trials a difference at any position counts as a split, and the
 search continues after a split.
 
