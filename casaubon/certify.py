@@ -332,13 +332,20 @@ def session_trace(samples, module="Sessions") -> tuple[str, tuple[AnswerTrace, .
 def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool = False) -> str:
     """Validate all rows and emit one answer, keeping all its grants by default.
 
-    For example, session_slice(rows, 13, reduce_grants=True) rechecks both
-    signs using only the books and locals reached by the selected proofs.
-    This can renumber inputs and lemmas. It does not search for a minimum
-    or remove individual clauses from a book.
+    >>> from casaubon.dialogue import examples
+    >>> source = session_slice(examples(), 13, reduce_grants=True)
+    >>> "read-362 : Grants" in source and "input-1 : Grants" not in source
+    True
+
+    reduce_grants must be a boolean. True rechecks both signs using only
+    the books and locals reached by the selected proofs. This can renumber
+    inputs and lemmas. It does not search for a minimum or remove individual
+    clauses from a book.
     """
     if type(number) is not int or number < 1:
         raise ValueError("answer number must be a positive integer")
+    if type(reduce_grants) is not bool:
+        raise ValueError("reduce_grants must be a boolean")
     return _sessions(samples, module, None, number, reduce_grants)
 
 
