@@ -1,4 +1,5 @@
 """Discovery checks the source format before the corpus is available."""
+import inspect
 import json
 from pathlib import Path
 import subprocess
@@ -131,6 +132,33 @@ class RegistryStructureTests(unittest.TestCase):
                 later = max(path, self.root / "01-trial/case.json")
                 self.rejected(later, name)
             path.parent.rename(self.root / ("_" + name))
+
+    def test_lookup_in_discovered_cases(self):
+        parameters = inspect.signature(registry.get_case).parameters
+        self.assertIn("cases", parameters)
+        self.assertIs(parameters["cases"].kind, inspect.Parameter.KEYWORD_ONLY)
+
+        empty = {"question": "?", "documents": {}}
+        self.write_case("07-x", empty)
+        draft, _ = registry.discover(self.root)
+        for key in ("07", "7", "07-x", "x"):
+            with self.subTest(key=key):
+                self.assertIs(registry.get_case(key, cases=draft), draft["07"])
+        self.assertIs(registry.get_case("07"), registry.CASES["07"])
+        self.assertEqual(registry.get_case("07").name, "07-wills")
+        with self.assertRaises(ValueError):
+            registry.get_case("07", cases={})
+        with self.assertRaises(ValueError):
+            registry.get_case("wills", cases=draft)
+
+        self.write_case("10-10", empty)
+        cases, _ = registry.discover(self.root)
+        self.assertIs(registry.get_case("10", cases=cases), cases["10"])
+        other = registry.Case(self.root / "08-x", "?", ())
+        combined = {**draft, "08": other}
+        with self.assertRaises(ValueError):
+            registry.get_case("x", cases=combined)
+        self.assertIs(registry.get_case("08", cases=combined), other)
 
     def test_checked_in_selectors_and_document_order(self):
         cases, books = registry.discover()

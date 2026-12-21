@@ -112,10 +112,9 @@ separate inference. See the [two readings](../../sources/07-wills/README.md)
 for why a question about one *personal* will stays open in the selected
 681 fragment until B adds 2014.
 
-To check a draft, pass a `pathlib.Path` to the directory containing the case
-folders to `discover`. It returns fresh case and document dictionaries.
-`get_case` and the CLI still use the checked-in collection loaded at import.
-Follow the [source workflow](../../sources/README.md#add-a-case) to include a draft.
+Each call to `discover` returns fresh case and document dictionaries.
+The following checks apply to both the checked-in sources and
+[draft collections](#look-up-a-draft-case).
 
 * Discovery visits case folders in name order, ignoring files and folders
   starting with a dot or underscore. Include `dialogue.txt` and UTF-8
@@ -158,6 +157,39 @@ python3 -m casaubon check
 
 The comparison does not type-check proofs. See the
 [Agda guide](../../agda/README.md#what-the-check-establishes) for that step.
+
+### Look up a draft case
+
+Suppose a draft uses the number `07` for a different question. From the
+repository root, this offline example creates a temporary collection and
+looks up the draft by all four selectors.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from casaubon.registry import discover, get_case
+
+with TemporaryDirectory() as directory:
+    root = Path(directory)
+    folder = root / "07-x"
+    folder.mkdir()
+    (folder / "case.json").write_text('{"question":"?","documents":{}}', encoding="utf-8")
+    (folder / "dialogue.txt").touch()
+    draft, books = discover(root)
+    for key in ("07", "7", "07-x", "x"):
+        assert get_case(key, cases=draft) is draft["07"]
+    print(get_case("07", cases=draft).name, get_case("07").name)
+```
+
+The output is `07-x 07-wills`. The keyword-only argument `cases` confines
+lookup to the supplied mapping, even when it is empty. A missing selector
+raises `ValueError`, as does a selector owned by two different cases in a
+combined mapping. Several spellings can still identify the same case.
+
+Without that argument, `get_case` and the CLI use the collection loaded
+at import. Looking up a draft neither installs its documents for replay
+nor validates their vocabulary. The [source workflow](../../sources/README.md#add-a-case)
+explains how to include a draft in the collection.
 
 ### Check a source link
 
