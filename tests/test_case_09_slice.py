@@ -77,6 +77,28 @@ class FlorenceSliceTests(unittest.TestCase):
         self.assertIn(f"answer-78 : Status Grants (affirm {SOLE}) unsettled", source)
         self.assertIn("answer-78 = absent-1 , absent-3", source)
 
+    def test_pooled_father_survives_removing_the_selected_book(self):
+        # The selected leaves suffice, but Florence supplies another proof.
+        def pooled(greek_book, expected_books):
+            rows = dialogue.run([
+                f"GreekText uses {greek_book}",
+                "UnionText uses 1439",
+                "GreekText&UnionText ? proceeds(spirit,father)",
+            ], quiet=True).samples
+            self.assertEqual(rows[0][:4], (expected_books, (), "proceeds(spirit,father)", "supported"))
+            return certify.session_slice(rows, 1, reduce_grants=True)
+
+        direct = pooled("381", ("381", "1439"))
+        self.assertIn("proof-1 = from-381-6 read-381", direct)
+        self.assertNotIn("read-1439", direct)
+        self.assertIn("answer-1 = proof-1 , absent-2", direct)
+
+        inferred = pooled("none", ("1439",))
+        self.assertNotIn("read-381", inferred)
+        self.assertIn("proof-1 = from-1439-1 read-1439", inferred)
+        self.assertIn("proof-2 = rule-jointfather proof-1", inferred)
+        self.assertIn("answer-1 = proof-2 , absent-3", inferred)
+
     def test_selected_proof_can_prefer_a_local_to_the_same_book_clause(self):
         self.assertIn("minimize_grants", signature(certify.session_slice).parameters)
         joint = "jointorigin(spirit,father,word)"
