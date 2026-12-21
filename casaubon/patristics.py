@@ -341,17 +341,45 @@ def section_footnotes(key, reference):
     with a lemma. A section without footnotes returns an empty list. Unknown
     editions and missing sections raise ValueError.
     """
+    return _section_notes(key, reference, "footnote")
+
+
+def marginal_notes(key, reference):
+    """Return TEI notes marked type="marginal" in one section's XML order.
+
+    >>> from casaubon.patristics import marginal_notes
+    >>> notes = marginal_notes("arians-2", "68")
+    >>> [(n["note"], n["placement"]) for n in notes if n["placement"] == "division"]
+    [(1, 'division'), (6, 'division')]
+
+    As in section_footnotes, note counts all notes from one in the division
+    and placement distinguishes paragraph from division. Each record keeps
+    retained text in "text" and a tuple of TEI del strings in "deleted",
+    both with whitespace collapsed. A wholly deleted note has empty text.
+    The pinned marginal notes contain no nested notes. Placement alone
+    identifies neither a speaker nor a quotation boundary and adds no grant.
+    A section without marginal notes returns []. An unknown edition or
+    missing reading section raises ValueError.
+    """
+    return _section_notes(key, reference, "marginal")
+
+
+def _section_notes(key, reference, note_type):
     _, body = _load_edition(key)
     paragraphs = next((ps for ref, ps in _divisions(body) if ref == reference), None)
     if paragraphs is None:
         raise ValueError(f"No section {reference} in {key}.")
     inline = {note for p in paragraphs for note in p.iter(TEI + "note")}
-    return [
-        dict(note=ordinal, placement="paragraph" if note in inline else "division",
-             text=_section_text([note]))
-        for ref, ordinal, note in _notes(body)
-        if ref == reference and note.get("type") == "footnote"
-    ]
+    result = []
+    for ref, ordinal, note in _notes(body):
+        if ref != reference or note.get("type") != note_type:
+            continue
+        row = dict(note=ordinal, placement="paragraph" if note in inline else "division",
+                   text=_section_text([note]))
+        if note_type == "marginal":
+            row["deleted"] = tuple(_section_text([d]) for d in note.iter(TEI + "del"))
+        result.append(row)
+    return result
 
 
 def _matching_notes(body, needle, reference):
