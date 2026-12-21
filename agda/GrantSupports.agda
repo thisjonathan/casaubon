@@ -558,3 +558,236 @@ module MarianTitle where
   noLocalRoute (fits explicit i) = noLocal (i assent)
   noLocalRoute (fits named i) = noLocal (i word)
   noLocalRoute (fits identified i) = noLocal (i child)
+
+module PrivateSupply where
+  open import Conversation using (Voice; A; B; World; Pool; via; Empty)
+  import Pooling
+  open Pooling.TitleObservations using (Seen; at)
+
+  -- Ω fixes which units can be selected. Either voice may take any subcontext.
+  Supplies : Scope → Signed → Set₁
+  Supplies Ω s = ∀ {Γ} → Inclusion (Pool Γ) Ω → Derive (Pool Γ) s → Seen Γ s
+
+  data Single (M : Scope) : Set where
+    single : (g : Grant) → M g → Inclusion M (Member (leaf g)) → Single M
+
+  SingleMinima : Scope → Signed → Set₁
+  SingleMinima Ω s = ∀ {M} → Inclusion M Ω → Minimal M s → Single M
+
+  halves : Tree → Tree → World
+  halves l r A = Member l
+  halves l r B = Member r
+
+  -- Ask for a supplier at each fork of the replay tree. Minimality
+  -- forces even the last surviving leaf to cover M.
+  toSingle : ∀ {Ω s} → Supplies Ω s → SingleMinima Ω s
+  toSingle {Ω} {s} supply {M} i m = descend (tree t) (origin t) (replay t)
+    where
+    t = least collect (proof m)
+
+    descend : (u : Tree) → Inclusion (Member u) M → Derive (Member u) s → Single M
+    descend (leaf g) j d = single g (j here) (needed m j d)
+    descend (fork l r) j d with supply {halves l r}
+      (λ { (via A x) → i (j (left x)) ; (via B y) → i (j (right y)) })
+      (transport (merge (via A) (via B)) d)
+    ... | at A p = descend l (λ x → j (left x)) p
+    ... | at B p = descend r (λ y → j (right y)) p
+
+  record Support (Γ : Scope) (s : Signed) : Set₁ where
+    constructor support
+    field
+      basis : Scope
+      included : Inclusion basis Γ
+      minimal : Minimal basis s
+
+  Extraction : Scope → Signed → Set₁
+  Extraction Ω s = ∀ {Γ} → Inclusion Γ Ω → Derive Γ s → Support Γ s
+
+  fromSingle : ∀ {Ω s} → Extraction Ω s → SingleMinima Ω s → Supplies Ω s
+  fromSingle extractOne singles {Γ} i d with extractOne i d
+  ... | support M j m with singles {M} (λ x → i (j x)) m
+  ...   | single g x cover with j x
+  ...     | via v y = at v (transport (λ { here → y }) (transport cover (proof m)))
+
+  byDeletion : ∀ {Ω s} → (equal : (g h : Grant) → Dec (g ≡ h)) →
+               ((xs : List Grant) → Dec (Derive (In xs) s)) → Extraction Ω s
+  byDeletion {s = s} equal decide _ d =
+    support (In (final p)) (λ x → inside d (listIn a (shrinks p x))) (fromProof d)
+    where
+    open Deletion equal s decide
+    a = enumerate (tree (least collect d))
+    p = sweep (items a) (items a) (rebuild d (listed a))
+
+  record Criterion (Ω : Scope) (s : Signed) : Set₁ where
+    constructor iff
+    field
+      forward : Supplies Ω s → SingleMinima Ω s
+      backward : SingleMinima Ω s → Supplies Ω s
+
+  criterion : ∀ {Ω s} → Extraction Ω s → Criterion Ω s
+  criterion extractOne = iff toSingle (fromSingle extractOne)
+
+  module Unreachable {Ω s} (absent : Derive Ω s → ⊥) where
+    vacuous : Supplies Ω s
+    vacuous i d = ⊥-elim (absent (transport i d))
+
+    noMinimum : ∀ {M} → Inclusion M Ω → Minimal M s → ⊥
+    noMinimum i m = absent (transport i (proof m))
+
+  open import Conversation using (birth; identity; deity; title)
+  open Pooling.WordBirthObservations using (wordBirth)
+  open Passion using (event; suffering)
+
+  data Exceptional : Signed → Set where
+    healingHead : Exceptional (deny (p-healed t-intellect))
+    birthHead   : Exceptional wordBirth
+    passionHead : Exceptional event
+    unitedHead  : Exceptional (affirm p-united)
+    titleHead   : Exceptional title
+    honourHead  : Exceptional (affirm (p-honourreaches t-icon t-word))
+
+  liftOne : ∀ {Γ p s} → (∀ {Δ} → Derive Δ p → Derive Δ s) → Seen Γ p → Seen Γ s
+  liftOne f (at v d) = at v (f d)
+
+  -- Every unary premise lies outside the six heads. Agda checks this
+  -- separately for each rule, including every numerical exclusion.
+  Private : World → Signed → Set
+  Private Γ s = (Exceptional s → ⊥) → Seen Γ s
+
+  distribute : ∀ {Γ} → Model (Pool Γ) (Private Γ)
+  distribute (grant (via v g) fact) _ = at v (read-fact g fact)
+  distribute (fire (enable-healing p q)) outside = ⊥-elim (outside healingHead)
+  distribute (fire (enable-birth p q)) outside = ⊥-elim (outside birthHead)
+  distribute (fire (enable-passion p q)) outside = ⊥-elim (outside passionHead)
+  distribute (fire (enable-cross p)) _ = liftOne rule-cross (p (λ ()))
+  distribute (fire (enable-united p q r)) outside = ⊥-elim (outside unitedHead)
+  distribute (fire (enable-title p q)) outside = ⊥-elim (outside titleHead)
+  distribute (fire (enable-jointfather p)) _ = liftOne rule-jointfather (p (λ ()))
+  distribute (fire (enable-jointson p)) _ = liftOne rule-jointson (p (λ ()))
+  distribute (fire (enable-jointnotsole p)) _ = liftOne rule-jointnotsole (p (λ ()))
+  distribute (fire (enable-solefather p)) _ = liftOne rule-solefather (p (λ ()))
+  distribute (fire (enable-solenotson p)) _ = liftOne rule-solenotson (p (λ ()))
+  distribute (fire (enable-solejoint p)) _ = liftOne rule-solejoint (p (λ ()))
+  distribute (fire (enable-honour p q)) outside = ⊥-elim (outside honourHead)
+  distribute (fire (enable-essencesOneExcludesTwo p)) _ = liftOne rule-essencesOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-essencesOneExcludesThree p)) _ = liftOne rule-essencesOneExcludesThree (p (λ ()))
+  distribute (fire (enable-essencesTwoExcludesOne p)) _ = liftOne rule-essencesTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-essencesTwoExcludesThree p)) _ = liftOne rule-essencesTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-essencesThreeExcludesOne p)) _ = liftOne rule-essencesThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-essencesThreeExcludesTwo p)) _ = liftOne rule-essencesThreeExcludesTwo (p (λ ()))
+  distribute (fire (enable-hypostasesOneExcludesTwo p)) _ = liftOne rule-hypostasesOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-hypostasesOneExcludesThree p)) _ = liftOne rule-hypostasesOneExcludesThree (p (λ ()))
+  distribute (fire (enable-hypostasesTwoExcludesOne p)) _ = liftOne rule-hypostasesTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-hypostasesTwoExcludesThree p)) _ = liftOne rule-hypostasesTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-hypostasesThreeExcludesOne p)) _ = liftOne rule-hypostasesThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-hypostasesThreeExcludesTwo p)) _ = liftOne rule-hypostasesThreeExcludesTwo (p (λ ()))
+  distribute (fire (enable-subjectsOneExcludesTwo p)) _ = liftOne rule-subjectsOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-subjectsOneExcludesThree p)) _ = liftOne rule-subjectsOneExcludesThree (p (λ ()))
+  distribute (fire (enable-subjectsTwoExcludesOne p)) _ = liftOne rule-subjectsTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-subjectsTwoExcludesThree p)) _ = liftOne rule-subjectsTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-subjectsThreeExcludesOne p)) _ = liftOne rule-subjectsThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-subjectsThreeExcludesTwo p)) _ = liftOne rule-subjectsThreeExcludesTwo (p (λ ()))
+  distribute (fire (enable-naturesOneExcludesTwo p)) _ = liftOne rule-naturesOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-naturesOneExcludesThree p)) _ = liftOne rule-naturesOneExcludesThree (p (λ ()))
+  distribute (fire (enable-naturesTwoExcludesOne p)) _ = liftOne rule-naturesTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-naturesTwoExcludesThree p)) _ = liftOne rule-naturesTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-naturesThreeExcludesOne p)) _ = liftOne rule-naturesThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-naturesThreeExcludesTwo p)) _ = liftOne rule-naturesThreeExcludesTwo (p (λ ()))
+  distribute (fire (enable-naturalwillsOneExcludesTwo p)) _ = liftOne rule-naturalwillsOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-naturalwillsOneExcludesThree p)) _ = liftOne rule-naturalwillsOneExcludesThree (p (λ ()))
+  distribute (fire (enable-naturalwillsTwoExcludesOne p)) _ = liftOne rule-naturalwillsTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-naturalwillsTwoExcludesThree p)) _ = liftOne rule-naturalwillsTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-naturalwillsThreeExcludesOne p)) _ = liftOne rule-naturalwillsThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-naturalwillsThreeExcludesTwo p)) _ = liftOne rule-naturalwillsThreeExcludesTwo (p (λ ()))
+  distribute (fire (enable-personalwillsOneExcludesTwo p)) _ = liftOne rule-personalwillsOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-personalwillsOneExcludesThree p)) _ = liftOne rule-personalwillsOneExcludesThree (p (λ ()))
+  distribute (fire (enable-personalwillsTwoExcludesOne p)) _ = liftOne rule-personalwillsTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-personalwillsTwoExcludesThree p)) _ = liftOne rule-personalwillsTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-personalwillsThreeExcludesOne p)) _ = liftOne rule-personalwillsThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-personalwillsThreeExcludesTwo p)) _ = liftOne rule-personalwillsThreeExcludesTwo (p (λ ()))
+  distribute (fire (enable-operationsOneExcludesTwo p)) _ = liftOne rule-operationsOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-operationsOneExcludesThree p)) _ = liftOne rule-operationsOneExcludesThree (p (λ ()))
+  distribute (fire (enable-operationsTwoExcludesOne p)) _ = liftOne rule-operationsTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-operationsTwoExcludesThree p)) _ = liftOne rule-operationsTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-operationsThreeExcludesOne p)) _ = liftOne rule-operationsThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-operationsThreeExcludesTwo p)) _ = liftOne rule-operationsThreeExcludesTwo (p (λ ()))
+  distribute (fire (enable-principlesOneExcludesTwo p)) _ = liftOne rule-principlesOneExcludesTwo (p (λ ()))
+  distribute (fire (enable-principlesOneExcludesThree p)) _ = liftOne rule-principlesOneExcludesThree (p (λ ()))
+  distribute (fire (enable-principlesTwoExcludesOne p)) _ = liftOne rule-principlesTwoExcludesOne (p (λ ()))
+  distribute (fire (enable-principlesTwoExcludesThree p)) _ = liftOne rule-principlesTwoExcludesThree (p (λ ()))
+  distribute (fire (enable-principlesThreeExcludesOne p)) _ = liftOne rule-principlesThreeExcludesOne (p (λ ()))
+  distribute (fire (enable-principlesThreeExcludesTwo p)) _ = liftOne rule-principlesThreeExcludesTwo (p (λ ()))
+
+  recover : ∀ {Ω s} → (Exceptional s → ⊥) → Supplies Ω s
+  recover outside _ d = least distribute d outside
+
+  -- A single local world witnesses all six failures simultaneously.
+  data Local : Scope where
+    allow : ∀ {p} → Local (local p)
+
+  data Split : World where
+    maxim : Split A (local (affirm (p-requires t-intellect)))
+    same : Split A (local identity)
+    divine : Split A (local deity)
+    union : Split A (local (affirm p-union))
+    image : Split A (local (affirm (p-represents t-icon t-word)))
+    challenge : Split B (local (deny (p-mind t-word)))
+    born : Split B (local birth)
+    suffered : Split B (local suffering)
+    unmixed : Split B (local (deny p-fusion))
+    undivided : Split B (local (deny p-divided))
+    venerate : Split B (local (affirm (p-permitted t-veneration t-icon)))
+
+  localSplit : Inclusion (Pool Split) Local
+  localSplit {local p} _ = allow
+  localSplit {book d} (via _ ())
+
+  joint : ∀ {s} → Exceptional s → Derive (Pool Split) s
+  joint healingHead = rule-healing (given (via A maxim)) (given (via B challenge))
+  joint birthHead = rule-birth (given (via A same)) (given (via B born))
+  joint passionHead = rule-passion (given (via A same)) (given (via B suffered))
+  joint unitedHead = rule-united (given (via A union)) (given (via B unmixed))
+                                  (given (via B undivided))
+  joint titleHead = rule-title (joint birthHead) (given (via A divine))
+  joint honourHead = rule-honour (given (via A image)) (given (via B venerate))
+
+  noPrivate : ∀ {s} → Exceptional s → (v : Voice) → Derive (Split v) s → ⊥
+  noPrivate healingHead A (rule-healing _ (given ()))
+  noPrivate healingHead B (rule-healing (given ()) _)
+  noPrivate birthHead A (rule-birth _ (given ()))
+  noPrivate birthHead B (rule-birth (given ()) _)
+  noPrivate passionHead A (rule-passion _ (given ()))
+  noPrivate passionHead B (rule-passion (given ()) _)
+  noPrivate passionHead _ (rule-cross (given ()))
+  noPrivate unitedHead A (rule-united _ (given ()) _)
+  noPrivate unitedHead B (rule-united (given ()) _ _)
+  noPrivate titleHead v (rule-title w _) = noPrivate birthHead v w
+  noPrivate honourHead A (rule-honour _ (given ()))
+  noPrivate honourHead B (rule-honour (given ()) _)
+
+  noOpposite : ∀ {s} → Exceptional s → Derive (Pool Split) (opposite s) → ⊥
+  noOpposite healingHead (given (via _ ()))
+  noOpposite birthHead (given (via _ ()))
+  noOpposite passionHead (given (via _ ()))
+  noOpposite unitedHead (given (via _ ()))
+  noOpposite titleHead (given (via _ ()))
+  noOpposite honourHead (given (via _ ()))
+
+  separate : ∀ {s} → Exceptional s → (v : Voice) → Status (Split v) s unsettled
+  separate e v = noPrivate e v , (λ d → noOpposite e (transport (via v) d))
+
+  together : ∀ {s} → Exceptional s → Status (Pool Split) s supported
+  together e = joint e , noOpposite e
+
+  failure : ∀ {s} → Exceptional s → Supplies Local s → ⊥
+  failure e supply with supply localSplit (joint e)
+  ... | at v d = noPrivate e v d
+
+  noGrants : ∀ {Γ s} → (∀ {g} → Γ g → ⊥) → Derive Γ s → ⊥
+  noGrants none d = none (inside d (occurs (tree (least collect d))))
+
+  emptyVoice : ∀ s v → Status (Empty v) s unsettled
+  emptyVoice s v = noGrants (λ ()) , noGrants (λ ())
+
+  emptyPool : ∀ s → Status (Pool Empty) s unsettled
+  emptyPool s = noGrants (λ { (via _ ()) }) , noGrants (λ { (via _ ()) })

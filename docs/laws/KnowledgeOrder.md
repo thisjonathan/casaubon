@@ -1127,3 +1127,135 @@ makes no prediction about pooling.
 ```sh
 python3.12 -B -m unittest tests.test_theorem_intersection_gap
 ```
+
+### When must one speaker already have the pooled conclusion?
+
+Cyril’s two passages pose a further difficulty. If one reader accepts
+the identification of Mary’s child with the Word and another accepts
+that the child suffered, **neither reader need yet attribute suffering
+to the Word**. Joining their answers loses precisely the connection
+that pooling their premises restores. The difference arises even
+though the [mapping of the second letter](../../sources/04-ephesus/case.json#L8-L19)
+stays fixed. Here the readers can accept “Cyril II, union and birth”
+and “Cyril II, suffering” selectively. Anyone who takes the whole
+fragment `431` has both premises already.
+
+In this hypothetical exchange the speakers begin without documents,
+commitments or readings. The formula keeps the human respect fixed.
+
+```text
+A + sameperson(child,word)
+B + suffered(child,human)
+A ? suffered(word,human)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+The two private answers are **OPEN** and the pool answers **SUPPORTED**.
+Deleting either commitment leaves all three answers **OPEN**. The two
+private questions still introduce the speakers. An observer who hears
+only the private verdicts therefore cannot distinguish this pair of
+indispensable premises from an empty exchange.
+
+The [intersection result above](#when-does-agreement-require-common-grounds)
+explains why two proofs can lack common grounds. Pooling raises a
+different question. When do we need both speakers to prove a sign?
+For any fixed stock of independently selectable grants and one signed
+conclusion, **every binary pool proving the sign has a private supplier
+exactly when every minimal support for it is a singleton**, provided
+a minimal support can be extracted inside each sufficient context.
+A supplier can have a different proof. The statement concerns the
+existence of an argument available to one speaker, even if the argument
+we saw used grants from both.
+
+The proof in [PrivateSupply](../../agda/GrantSupports.agda) starts
+with a minimum and replays its proof on the tree of grants. At a fork,
+one speaker gets the left subtree and the other the right. If private
+supply always holds, one of these smaller trees suffices for the
+original conclusion. Repeating the split reaches a single leaf.
+Minimality forces that leaf to cover the entire minimum, even if the
+grant occurred several times. This direction, `toSingle`, needs no
+decisions. It uses the fact that every registered proof has a leaf.
+
+Conversely, `fromSingle` extracts a minimum inside the pool. Its sole
+grant came from some speaker, who can therefore replay the proof.
+The equivalence `criterion` takes extraction as a hypothesis.
+The preceding deletion theorem supplies it through `byDeletion` given
+decidable grant equality and decidable derivability of this sign on
+finite lists. No test of membership in an arbitrary speaker’s context
+is needed. If the entire stock cannot prove the sign, neither can
+any smaller pool. Both conditions then hold vacuously, since there
+is no minimum to count.
+
+### Why do six conclusions escape private supply?
+
+Gregory’s conditional shows why the sign matters. The
+[Greek excerpt from Letter 101](../../sources/catalog.json#L192-L204),
+“Τὸ γὰρ ἀπρόσληπτον, ἀθεράπευτον”, concerns what goes unhealed
+if it is unassumed. The [mapping of Ep. CI](../../sources/12-gregory/case.json)
+specializes the maxim to the intellect. Gregory affirms the assumption
+of a human mind. The denial required to apply the conditional belongs
+to a [temporary objection](../../sources/12-gregory/README.md), so the
+letter alone leaves healing **OPEN**. A reader who merely withholds
+assent to assumption still supplies no denial. Granting the objection
+explicitly alongside the maxim yields **OPPOSED** on healing. This is
+a signed conclusion. On the [constructive reading](Healing.md),
+by contrast, negation is a map to absurdity. The maxim and a witness
+to healing then yield double negation of assumption. Only the local
+excerpts and mappings were consulted for these letters. The linked
+[edition of the maxim](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
+remains unconsulted.
+
+The table gives all seven minimal supports with more than one local
+grant. Each row is a separate hypothetical exchange. The entries on
+each side together specify that speaker’s entire commitment.
+
+| Pooled sign | A grants | B grants |
+| --- | --- | --- |
+| `!healed(intellect)` | `requires(intellect)` | `!mind(word)` |
+| `born(word,mary,human)` | `sameperson(child,word)` | `born(child,mary,human)` |
+| `suffered(word,human)` | `sameperson(child,word)` | `suffered(child,human)` |
+| `united` | `union` | `!fusion`, `!divided` |
+| `theotokos(mary)` | `god(word)` | `born(word,mary,human)` |
+| `theotokos(mary)` | `god(word)`, `sameperson(child,word)` | `born(child,mary,human)` |
+| `honourreaches(icon,word)` | `represents(icon,word)` | `permitted(veneration,icon)` |
+
+The first title argument already names the Word as the one born.
+The second must establish that attribution before divinity can support
+the title. Withdrawing identity defeats only the second argument.
+In the same way, a reader who grants crucifixion can infer suffering
+privately through `cross`. Since neither reader in the suffering row
+grants crucifixion, that shorter proof leaves their pair minimal. The criterion
+requires **every** minimum to be a singleton.
+
+Agda checks a stronger counterexample than six separate failures.
+Combining all rows except the first title route, column by column,
+gives the single world `Split`. Neither speaker can establish either
+sign of any of the six questions. The pool proves exactly the indicated
+side of each (`separate`, `together`, `failure`). Including the named
+birth would spoil the example because B would already prove the Word’s
+birth. In the control world `emptyVoice` and `emptyPool` certify **OPEN**
+for every question. These certificates concern the specified grants.
+
+For every other sign, `recover` follows the last inference. A local
+grant or documentary clause retains its supplier. Each unary rule
+can be applied by the supplier of its premise, since none of those
+premises is exceptional. This covers the six procession rules and
+all 48 exclusions between distinct counts on one axis. Every rule
+requiring several premises has one of the six heads above. The argument
+also covers signs outside the rule vocabulary and allows books alongside
+local grants. It generalizes the [title denial proof](../../agda/Pooling.agda).
+
+The [finite check](../../tests/test_foundations_supports.py) computes
+minimal supports to a fixed point over the 73 signs in the 61 rules
+and checks each row by forward closure on every subset. When only
+whole documents are selectable, the [supplier theorem](../research/theory.md)
+applies instead to the 22 sets of mapped claims. For each sign, pooling
+all books that lack it individually still fails to prove it. Every
+smaller pool without a supplier must therefore fail too. All 177
+documentary minima are singletons. In particular, no book supplies
+the objection to Gregory, whereas Cyril’s book supplies both sides
+of the suffering argument. In one case the inference
+cannot begin, while in the other a single reader can finish it. Both
+explain why pooling whole documents adds nothing to the union of
+their individual conclusions.
