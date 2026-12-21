@@ -5,6 +5,7 @@ import unittest
 
 from casaubon.dialogue import close, status
 from casaubon.registry import DOCS, ROOT
+from casaubon.retractions import analyze
 
 
 class RetractionsGuideTests(unittest.TestCase):
@@ -12,7 +13,21 @@ class RetractionsGuideTests(unittest.TestCase):
         guide = (ROOT / "docs/retractions/README.md").read_text(encoding="utf-8")
         lines = (ROOT / "sources/catalog.json").read_text(encoding="utf-8").splitlines()
         query = "suffered(word,human)"
-        for passage, key in (("cyril-cross", "Cyril12"), ("leo-cross", "Leo28")):
+        passages = {"cyril-cross": "Cyril12", "leo-cross": "Leo28"}
+        withdrawals = []
+        for line in guide.splitlines():
+            cells = [cell.strip(" `*") for cell in line.strip("|").split("|")]
+            if len(cells) >= 3 and cells[0] in passages.values():
+                withdrawals.append(tuple(cells[:3]))
+
+        # The guide identifies these rows as grants 3, 4 and 5 in the pooled report.
+        pooled = analyze(query, docs=["431", *passages.values()], max_checks=0)
+        self.assertEqual(
+            [(doc, claim) for doc, claim, _ in withdrawals],
+            [(g["document"], g["claim"]) for g in pooled["eligible"][2:5]],
+        )
+
+        for passage, key in passages.items():
             with self.subTest(passage=passage):
                 link = re.search(
                     rf"\[{passage}\]\(\.\./\.\./sources/catalog\.json#L(\d+)-L(\d+)\)", guide)
@@ -23,11 +38,7 @@ class RetractionsGuideTests(unittest.TestCase):
                 self.assertEqual(set(record["grants"]), set(DOCS[key].claims))
 
                 # Each row names the grant withheld and the surviving verdict.
-                rows = []
-                for line in guide.splitlines():
-                    cells = [cell.strip(" `*") for cell in line.strip("|").split("|")]
-                    if len(cells) >= 3 and cells[0] == key:
-                        rows.append((cells[1], cells[2]))
+                rows = [(claim, verdict) for doc, claim, verdict in withdrawals if doc == key]
                 self.assertCountEqual([claim for claim, _ in rows], record["grants"])
                 for removed, verdict in rows:
                     remaining = dict(DOCS[key].claims)
