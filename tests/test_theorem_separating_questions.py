@@ -1,4 +1,4 @@
-"""Recover the two ordered targets of the source-only fork."""
+"""Recover ordered recipients or a specified target of editorial choices."""
 
 import unittest
 from itertools import combinations, permutations, product
@@ -159,3 +159,77 @@ class SeparatingQuestionsTests(unittest.TestCase):
                         expected = any(all(p[x] != p[y] for x, y in required) for p in paths)
                         self.assertEqual(possible(table, required, depth), expected,
                                          (table, required, depth))
+
+    def test_target_recovery(self):
+        root = Path(__file__).resolve().parents[1]
+        proof = root / "agda/Recovery.agda"
+        article = root / "docs/laws/Patterns.md"
+        for path in (proof, article):
+            self.assertTrue(path.is_file())
+        _, marker, body = proof.read_text(encoding="utf-8").partition("module TargetRecovery ")
+        self.assertTrue(marker, "missing decision for target recovery")
+        guide = article.read_text(encoding="utf-8")
+        for name in ("decode", "correct", "targetCriterion", "decideRecovery",
+                     "signedObservation", "oppositeObservation", "omissionDecoded",
+                     "unreachable", "noObservation", "hiddenConvention"):
+            self.assertRegex(body, rf"(?m)^ +{name} : ")
+        self.assertIn("decideRecovery n with decideDepth n", body)
+        for name in ("TargetRecovery", "decideRecovery", "signedObservation", "cyril-birth"):
+            self.assertIn(f"`{name}`", guide)
+        self.assertIn("GrantSupports.inside", body)
+        self.assertIn("GrantSupports.rebuild", body)
+
+    def test_cyril_title_conventions(self):
+        from functools import cache
+        from casaubon import dialogue
+        from casaubon.corpus import DOCS, RULES
+
+        grants = dict(zip("IGBDOUSFC", (
+            "sameperson(child,word)", "god(word)", "born(child,mary,human)",
+            "!born(word,mary,divine)", "!originates(mary,divine)", "union",
+            "suffered(child,human)", "!suffered(word,divine)", "count(subjects,one)",
+        ), strict=True))
+        self.assertEqual(set(grants.values()), DOCS["431"].claims.keys())
+        title = "theotokos(mary)"
+        routes = {}
+        for rule in RULES.values():
+            routes.setdefault(rule.conclusion, []).append(rule.premises)
+
+        def close(direct, *lost):
+            seeds = {g for key, g in grants.items() if key not in lost}
+            if direct:
+                seeds.add(title)
+            known = dialogue.close(local=dict.fromkeys(seeds, "C"))
+
+            # Every derivable sign is a seed or a rule head. Absence of
+            # both signs thus encodes OPEN without enumerating ground atoms.
+            @cache
+            def derives(sign):
+                return sign in seeds or any(all(map(derives, body))
+                                            for body in routes.get(sign, ()))
+
+            self.assertEqual(known.keys(), {s for s in seeds | routes.keys() if derives(s)})
+            return frozenset(known)
+
+        baseline = close(False)
+        self.assertEqual(len(baseline), 14)
+        self.assertEqual(baseline, close(True))
+        records = {(key, direct): close(direct, key)
+                   for key in grants for direct in (False, True)}
+        self.assertEqual(len(records), 18)
+        self.assertEqual(len(set(records.values())), 12)
+        collisions = {(x, y) for x, y in combinations(records, 2) if records[x] == records[y]}
+        self.assertEqual(collisions, {((k, False), (k, True)) for k in "DOUSFC"})
+        for (lost, direct), record in records.items():
+            self.assertEqual(set(grants.values()) - record, {grants[lost]})
+            self.assertEqual(title in record, direct or lost not in "IGB")
+
+        for withdrawal in grants:
+            extended = set()
+            for (lost, direct), record in records.items():
+                after = close(direct, lost, withdrawal)
+                verdict = dialogue.status(after, title)
+                survives = direct or (lost not in "IGB" and withdrawal not in "IGB")
+                self.assertEqual(verdict, "supported" if survives else "open")
+                extended.add((record, verdict))
+            self.assertEqual(len(extended), 18 if withdrawal in "IGB" else 12)

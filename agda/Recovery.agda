@@ -1098,3 +1098,229 @@ module AdaptiveFork where
   -- Asking about z alone would leave bb and cb together.
   bothSuffices : succeeds (Both.decideDepth 1) ≡ true
   bothSuffices = refl
+
+-- Only the listed candidates are admissible. Origins need no equality
+-- test, and several candidates may have the same target.
+module TargetRecovery {Origin Question Answer Target : Set}
+    (candidates : List Origin) (target : Origin → Target)
+    (compare : ∀ (u v : Target) → Separation.Decide (u ≡ v))
+    (keys : List Question) (observe : Question → Origin → Answer)
+    (answers : List Answer) (complete : ∀ a → a ∈ answers)
+    (equal : ∀ (a b : Answer) → Separation.Decide (a ≡ b)) where
+
+  open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+  open import Base using (_≢_; sym; trans; cong; ⊥-elim)
+  open Separation using (Decide; yes; no)
+
+  private
+    Pairs = List (Origin × Origin)
+
+    -- Prepend the obligations for x to an already constructed suffix.
+    row : Origin → List Origin → Pairs → Pairs
+    row x [] ps = ps
+    row x (y ∷ ys) ps with compare (target x) (target y)
+    ... | yes _ = row x ys ps
+    ... | no _ = (x , y) ∷ row x ys ps
+
+    pairs : List Origin → Pairs
+    pairs [] = []
+    pairs (x ∷ xs) = row x candidates (pairs xs)
+
+    skipRow : ∀ x ys {ps p} → p ∈ ps → p ∈ row x ys ps
+    skipRow x [] i = i
+    skipRow x (y ∷ ys) i with compare (target x) (target y)
+    ... | yes _ = skipRow x ys i
+    ... | no _ = later (skipRow x ys i)
+
+    inRow : ∀ x ys ps {y} → y ∈ ys → target x ≢ target y → (x , y) ∈ row x ys ps
+    inRow x (y ∷ ys) ps i apart with compare (target x) (target y) | i
+    ... | yes eq | here = ⊥-elim (apart eq)
+    ... | no _ | here = here
+    ... | yes _ | later j = inRow x ys ps j apart
+    ... | no _ | later j = later (inRow x ys ps j apart)
+
+    listed : ∀ {xs x y} → x ∈ xs → y ∈ candidates → target x ≢ target y →
+             (x , y) ∈ pairs xs
+    listed {z ∷ zs} here j = inRow z candidates (pairs zs) j
+    listed {z ∷ zs} (later i) j apart = skipRow z candidates (listed i j apart)
+
+    validRow : ∀ x ys ps {P : Origin × Origin → Set} →
+               (∀ {y} → y ∈ ys → target x ≢ target y → P (x , y)) →
+               All P ps → All P (row x ys ps)
+    validRow x [] ps f g = g
+    validRow x (y ∷ ys) ps f g with compare (target x) (target y)
+    ... | yes _ = validRow x ys ps (λ i → f (later i)) g
+    ... | no apart = λ where
+      here → f here apart
+      (later i) → validRow x ys ps (λ j → f (later j)) g i
+
+    valid : ∀ xs {P : Origin × Origin → Set} →
+            (∀ {x y} → x ∈ xs → y ∈ candidates → target x ≢ target y → P (x , y)) →
+            All P (pairs xs)
+    valid [] f ()
+    valid (x ∷ xs) f = validRow x candidates (pairs xs) (f here)
+      (valid xs (λ i → f (later i)))
+
+  module Trial = AdaptiveQuestions keys observe (pairs candidates) answers complete equal
+  open Trial
+
+  path : ∀ {n} → Tree n → Origin → List Answer
+  path stop x = []
+  path (ask k _ next) x = observe k x ∷ path (next (observe k x)) x
+
+  private
+    parts : ∀ {a b : Answer} {as bs} → a ∷ as ≡ b ∷ bs → (a ≡ b) × (as ≡ bs)
+    parts refl = refl , refl
+
+    together : ∀ {n} (t : Tree n) x y → path t x ≡ path t y → SamePath t (x , y)
+    together stop x y eq = end
+    together (ask k i next) x y eq with parts eq
+    ... | h , rest = follow (observe k x) (refl , sym h)
+      (together (next (observe k x)) x y
+        (trans rest (cong (λ a → path (next a) y) (sym h))))
+
+    identical : ∀ {n} {t : Tree n} {x y} → SamePath t (x , y) → path t x ≡ path t y
+    identical end = refl
+    identical (follow a (p , q) rest) rewrite p | q = cong (a ∷_) (identical rest)
+
+    match : ∀ (as bs : List Answer) → Decide (as ≡ bs)
+    match [] [] = yes refl
+    match [] (_ ∷ _) = no λ ()
+    match (_ ∷ _) [] = no λ ()
+    match (a ∷ as) (b ∷ bs) with equal a b
+    ... | no f = no λ eq → f (Base.fst (parts eq))
+    ... | yes refl with match as bs
+    ...   | no f = no λ eq → f (Base.snd (parts eq))
+    ...   | yes refl = yes refl
+
+  -- The decoder receives just the answers, with no hidden origin or
+  -- proof of reachability. Even the empty candidate list is allowed.
+  decode : ∀ {n} → Tree n → List Origin → List Answer → Maybe Target
+  decode t [] r = nothing
+  decode t (x ∷ xs) r with match (path t x) r
+  ... | yes _ = just (target x)
+  ... | no _ = decode t xs r
+
+  Exact : ∀ {n} → Tree n → (List Answer → Maybe Target) → Set
+  Exact t readOut = ∀ {x} → x ∈ candidates → readOut (path t x) ≡ just (target x)
+
+  record RecoveryPlan (n : Nat) : Set where
+    constructor plan
+    field
+      tree : Tree n
+      readOut : List Answer → Maybe Target
+      exact : Exact tree readOut
+
+  correct : ∀ {n} (s : Solution n) → Exact (Solves.tree s) (decode (Solves.tree s) candidates)
+  correct s {x} i = scan candidates (λ j → j) i
+    where
+    t = Solves.tree s
+
+    agree : ∀ {y} → y ∈ candidates → path t y ≡ path t x → target y ≡ target x
+    agree {y} j eq with compare (target y) (target x)
+    ... | yes h = h
+    ... | no f = ⊥-elim (Solves.separates s (listed j i f) tt (together t y x eq))
+
+    scan : ∀ xs → (∀ {y} → y ∈ xs → y ∈ candidates) → x ∈ xs →
+           decode t xs (path t x) ≡ just (target x)
+    scan (y ∷ ys) subset j with match (path t y) (path t x)
+    ... | yes eq = cong just (agree (subset here) eq)
+    ... | no f with j
+    ...   | here = ⊥-elim (f refl)
+    ...   | later k = scan ys (λ l → subset (later l)) k
+
+  construct : ∀ {n} → Solution n → RecoveryPlan n
+  construct s = plan (Solves.tree s) (decode (Solves.tree s) candidates) (correct s)
+
+  necessary : ∀ {n} → RecoveryPlan n → Solution n
+  necessary (plan t get exact) = solved t (valid candidates separate)
+    where
+    inject : ∀ {a b : Target} → just a ≡ just b → a ≡ b
+    inject refl = refl
+
+    separate : ∀ {x y} → x ∈ candidates → y ∈ candidates → target x ≢ target y →
+               ⊤ → SamePath t (x , y) → ⊥
+    separate i j apart _ common = apart (inject
+      (trans (sym (exact i)) (trans (cong get (identical common)) (exact j))))
+
+  targetCriterion : ∀ n → (Solution n → RecoveryPlan n) × (RecoveryPlan n → Solution n)
+  targetCriterion n = construct , necessary
+
+  decideRecovery : ∀ n → Decide (RecoveryPlan n)
+  decideRecovery n with decideDepth n
+  ... | yes s = yes (construct s)
+  ... | no f = no λ p → f (necessary p)
+
+-- A question specifies its own withdrawal, always relative to the
+-- original grants. The observation is certified at the resulting scope.
+import GrantSupports
+module Withdrawal (Γ remove : GrantSupports.Scope) where
+  open import KnowledgeOrder using (Inclusion; Positive)
+  open import StatusLaws using (swap; status-opposite)
+
+  remaining : GrantSupports.Scope
+  remaining g = Γ g × (remove g → ⊥)
+
+  -- The ambient scope may be larger. Only grants actually used by
+  -- this derivation have to belong to Γ and avoid the withdrawal.
+  record Surviving (s : Signed) : Set₁ where
+    constructor survives
+    field
+      ambient : GrantSupports.Scope
+      derivation : Derive ambient s
+      retained : Inclusion (GrantSupports.leaves derivation) remaining
+
+  capture : ∀ {s} → Derive remaining s → Surviving s
+  capture d = survives remaining d (GrantSupports.inside d)
+
+  replay : ∀ {s} → Surviving s → Derive remaining s
+  replay (survives _ d i) = GrantSupports.rebuild d i
+
+  record Coordinate (s : Signed) (v : Verdict) : Set₁ where
+    constructor iff
+    field
+      sound : Positive v → Surviving s
+      complete : Surviving s → Positive v
+
+  signedObservation : ∀ s v → Status remaining s v → Coordinate s v
+  signedObservation s supported (d , _) = iff (λ _ → capture d) (λ _ → tt)
+  signedObservation s opposed (f , _) = iff (λ ()) (λ w → f (replay w))
+  signedObservation s unsettled (f , _) = iff (λ ()) (λ w → f (replay w))
+  signedObservation s both (d , _) = iff (λ _ → capture d) (λ _ → tt)
+
+  oppositeObservation : ∀ s v → Status remaining s v → Coordinate (opposite s) (swap v)
+  oppositeObservation s v h = signedObservation (opposite s) (swap v) (status-opposite s v h)
+
+-- Restrict the trial to losses D (false) and O (true). Asking whether
+-- D survives returns the first bit. The second is the hidden convention.
+module TargetExample where
+  open import Agda.Builtin.Bool using (Bool; true; false)
+  open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+  open import Base using (fst; snd)
+  open AdaptiveFork using (equal; succeeds)
+  open Separation using (Decide; yes; no)
+
+  states = (false , false) ∷ (false , true) ∷ (true , false) ∷ (true , true) ∷ []
+
+  module Test (goal : Bool × Bool → Bool) =
+    TargetRecovery states goal equal (tt ∷ []) (λ _ → fst)
+      (false ∷ true ∷ []) (λ { false → here ; true → later here }) equal
+
+  module Loss = Test fst
+  module Convention = Test snd
+
+  result : ∀ {n} → Decide (Loss.RecoveryPlan n) → List Bool → Maybe Bool
+  result (yes p) = Loss.RecoveryPlan.readOut p
+  result (no _) = λ _ → nothing
+
+  omissionDecoded : result (Loss.decideRecovery 1) (true ∷ []) ≡ just true
+  omissionDecoded = refl
+
+  unreachable : result (Loss.decideRecovery 1) [] ≡ nothing
+  unreachable = refl
+
+  noObservation : succeeds (Loss.decideRecovery 0) ≡ false
+  noObservation = refl
+
+  hiddenConvention : succeeds (Convention.decideRecovery 1) ≡ false
+  hiddenConvention = refl
