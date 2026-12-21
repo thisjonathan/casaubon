@@ -15,7 +15,9 @@ class EphesusSliceTests(unittest.TestCase):
         self.assertEqual(self.rows[26], (("Nestorius",), (), "count(subjects,two)", "open",
                                          "04-ephesus/dialogue.txt line 7, N"))
         full = certify.session_slice(self.rows, 27)
+        self.assertEqual(full, certify.session_slice(self.rows, 27, reduce_grants=False))
         self.assertIn("read-Nestorius : Grants (book d-Nestorius)", full)
+        self.assertIn("answer-27 = absent-5 , absent-8", full)
         source = certify.session_slice(iter(self.rows), 27, reduce_grants=True)
         self.assertIn("data Grants : Grant → Set where\n\n", source)
         self.assertNotIn(": Grants (", source)
@@ -24,6 +26,8 @@ class EphesusSliceTests(unittest.TestCase):
             self.assertIn(f"absent-{n} : Derive Grants ({sign} (p-count t-subjects t-{count})) → ⊥",
                           source)
             self.assertIn(f"absent-{n} (given ())", source)
+        for clause in ("431-9", "1994-3", "451-7", "553-6", "681-1", "2014-5"):
+            self.assertIn(f"absent-2 (from-{clause} ())", source)
         self.assertIn("absent-4 (rule-subjectsOneExcludesTwo h) = absent-2 h", source)
         self.assertIn("absent-4 (rule-subjectsThreeExcludesTwo h) = absent-3 h", source)
         self.assertIn("answer-27 : Status Grants (affirm (p-count t-subjects t-two)) unsettled",
@@ -42,6 +46,32 @@ class EphesusSliceTests(unittest.TestCase):
         self.assertIn("absent-6 : Derive Grants (deny (p-theotokos t-mary)) → ⊥", source)
         self.assertIn("answer-29 : Status Grants (affirm (p-theotokos t-mary)) supported", source)
         self.assertIn("answer-29 = proof-5 , absent-6", source)
+
+    def test_title_keeps_the_chosen_local_even_when_the_book_also_supplies_it(self):
+        # The hypothetical denial triggers a BOTH judgment on the same turn.
+        trial = dialogue.run(["T uses 431 Nestorius", "T + god(word)",
+                              "T + !theotokos(mary)"], quiet=True).samples
+        self.assertEqual(trial[-1][2:4], ("theotokos(mary)", "both"))
+        full = certify.session_slice(trial, len(trial))
+        self.assertIn("read-Nestorius : Grants (book d-Nestorius)", full)
+        chosen = certify.session_slice(trial, len(trial), reduce_grants=True)
+        self.assertEqual(chosen.count(": Grants ("), 3)
+        self.assertIn("read-431 : Grants (book d-431)", chosen)
+        self.assertIn("input-1 : Grants (local (deny (p-theotokos t-mary)))", chosen)
+        self.assertIn("input-2 : Grants (local (affirm (p-god t-word)))", chosen)
+        self.assertIn("proof-4 = given input-2", chosen)
+        self.assertIn("proof-5 = rule-title proof-3 proof-4", chosen)
+        self.assertIn("proof-6 = given input-1", chosen)
+        self.assertIn("answer-3 = proof-5 , proof-6", chosen)
+
+        # A smaller context suffices if the proof takes god(word) from Cyril.
+        trial = dialogue.run(["T uses 431", "T + !theotokos(mary)"], quiet=True).samples
+        self.assertEqual(trial[-1][2:4], ("theotokos(mary)", "both"))
+        smaller = certify.session_slice(trial, len(trial), reduce_grants=True)
+        self.assertEqual(smaller.count(": Grants ("), 2)
+        self.assertIn("proof-4 = from-431-2 read-431", smaller)
+        self.assertIn("proof-6 = given input-1", smaller)
+        self.assertIn("answer-2 = proof-5 , proof-6", smaller)
 
     def test_reply_denies_divine_suffering_and_excludes_affirmation(self):
         source = certify.session_slice(self.rows, 33, reduce_grants=True)
