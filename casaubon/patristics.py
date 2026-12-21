@@ -453,8 +453,14 @@ def search_notes(key, term, *, limit=20, width=80, group_nested=False,
     return {"hits": hits, "truncated": False}
 
 
+_EDITORIAL_ATTRIBUTIONS = {
+    ("oration-31", "8", 546, 557): ("Gospel citation (John 15:26)", "docs/studies/13-procession.md#66"),
+    ("oration-31", "8", 583, 594): ("Gregory’s inference", "docs/studies/13-procession.md#79"),
+}
+
+
 def concordance(term, *, limit=20, width=80, include_region=False,
-                include_region_spans=False):
+                include_region_spans=False, include_editorial=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -478,6 +484,18 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     or regions are "mixed". As in quotation_spans, the pinned editions
     have non-nested quotations and non-nested labels. Markup identifies
     neither a speaker nor endorsement. Limit is 1–1000 and width is 1–240.
+
+    With include_editorial=True, each hit gains an editorial field with
+    an attribution and a local evidence path#line, or None if unassigned.
+    Only the two exact verb occurrences in oration-31 §8 are annotated.
+    The edition, reference and both reading offsets must match. Shorter
+    or longer phrases inherit nothing. These are editorial readings of
+    the printed text, independent of TEI quotation spans and case grants.
+
+    >>> from casaubon.patristics import concordance
+    >>> hits = concordance("εκπορευεται", include_editorial=True)["hits"]
+    >>> [(h["start"], h["editorial"]["attribution"]) for h in hits if h["editorial"]]
+    [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
     """
     needle = _search_needle(term, limit, width)
     hits = []
@@ -500,6 +518,10 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                         spans = _region_spans(parts)
                 hit = dict(edition=key, urn=urn, reference=ref, start=start,
                            end=end, form=text[start:end], context=_context(text, start, end, width))
+                if include_editorial:
+                    entry = _EDITORIAL_ATTRIBUTIONS.get((key, ref, start, end))
+                    hit["editorial"] = (dict(attribution=entry[0], evidence=entry[1])
+                                        if entry else None)
                 if include_region:
                     hit["region"] = _match_region(parts, start, end)
                 if include_region_spans:
