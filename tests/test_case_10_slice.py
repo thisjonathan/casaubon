@@ -34,6 +34,18 @@ class PremisesSliceTests(unittest.TestCase):
                     ValueError, "sample 2: .*expected 'open', derived 'supported'"):
                 certify.session_slice(iter([row, stale]), 1, reduce_grants=reduce)
 
+    def test_divinity_alone_can_be_dropped_from_the_open_title(self):
+        full = certify.session_slice(self.rows, 88)
+        self.assertEqual(full.count(": Grants ("), 1)
+        self.assertIn("input-1 : Grants (local (affirm (p-god t-word)))", full)
+
+        source = certify.session_slice(iter(self.rows), 88, reduce_grants=True)
+        self.assertNotIn(": Grants (", source)
+        self.assertIn(f"absent-3 : Derive Grants (affirm {TITLE}) → ⊥", source)
+        self.assertIn(f"absent-4 : Derive Grants (deny {TITLE}) → ⊥", source)
+        self.assertIn(f"answer-88 : Status Grants (affirm {TITLE}) unsettled", source)
+        self.assertIn("answer-88 = absent-3 , absent-4", source)
+
     def test_empty_context_blocks_birth_at_identity(self):
         source = certify.session_slice(iter(self.rows), 91, reduce_grants=True)
         self.assertNotIn(": Grants (", source)
@@ -46,6 +58,7 @@ class PremisesSliceTests(unittest.TestCase):
 
     def test_origin_needs_neither_the_title_proof_nor_its_denial(self):
         self.assertEqual(self.rows[94][:2], self.rows[95][:2])
+        self.assertEqual(certify.session_slice(self.rows, 96).count(": Grants ("), 4)
         source = certify.session_slice(self.rows, 96, reduce_grants=True)
         self.assertNotIn(": Grants (", source)
         self.assertIn(f"absent-1 : Derive Grants (affirm {ORIGIN}) → ⊥", source)
@@ -57,15 +70,22 @@ class PremisesSliceTests(unittest.TestCase):
     def test_opposition_keeps_only_the_signed_denial(self):
         lines = (ROOT / "sources/10-premises/dialogue.txt").read_text(encoding="utf-8").splitlines()
         # Line 5 keeps B in the pool even when line 4 is deleted.
+        # With identity alone from B, reduction must also change the birth blocker.
         for moves, grants in (((2, 4, 5, 12, 13), ("!theotokos(mary)", "god(word)")),
-                              ((2, 5, 12, 13), ("!theotokos(mary)",))):
+                              ((2, 5, 12, 13), ("!theotokos(mary)",)),
+                              ((2, 8, 12, 13), ("!theotokos(mary)", "sameperson(child,word)"))):
             with self.subTest(moves=moves):
                 rows = dialogue.run([lines[i - 1] for i in moves], quiet=True).samples
                 self.assertEqual(rows[-1][:4], ((), grants, "theotokos(mary)", "opposed"))
                 n = len(rows)
+                if 8 in moves:
+                    full = certify.session_slice(rows, n)
+                    self.assertIn("absent-3 (rule-birth _ h) = absent-2 h", full)
+                    self.assertIn("proof-5 = given input-1", full)
                 source = certify.session_slice(rows, n, reduce_grants=True)
                 self.assertEqual(source.count(": Grants ("), 1)
                 self.assertIn(f"input-1 : Grants (local (deny {TITLE}))", source)
+                self.assertIn("absent-2 (rule-birth h _) = absent-1 h", source)
                 self.assertIn(f"absent-3 : Derive Grants (affirm {TITLE}) → ⊥", source)
                 self.assertIn("absent-3 (rule-title h _) = absent-2 h", source)
                 self.assertIn(f"proof-4 : Derive Grants (deny {TITLE})", source)
@@ -77,6 +97,7 @@ class PremisesSliceTests(unittest.TestCase):
         for n, count, verdict, right in ((93, 3, "supported", "absent-6"),
                                          (95, 4, "both", "proof-6")):
             with self.subTest(answer=n):
+                self.assertEqual(certify.session_slice(self.rows, n).count(": Grants ("), count)
                 source = certify.session_slice(self.rows, n, reduce_grants=True)
                 self.assertEqual(source.count(": Grants (local "), count)
                 self.assertIn("(local (affirm (p-born t-child t-mary t-human)))", source)
