@@ -1,19 +1,137 @@
 # What depends on one rule or a pair of rules?
 
-Start with [leo-cross](../../sources/catalog.json), Leo28, Letter 28 to
-Flavian, V, opening paragraph. The local Latin transcription includes
-“crucifixus dicitur”. The catalog gloss says “is said to have been crucified”.
-The [case mapping](../../sources/04-ephesus/case.json) identifies the Son
-with the Word and supplies the human respect. It grants
-`crucified(word,human)` directly. The editorial rule `cross` infers
-`suffered(word,human)`. Reading the clause as mere report could withhold
-the crucifixion grant itself, leaving suffering open even before the trial.
-The [Latin edition](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
-and [linked translation](https://www.newadvent.org/fathers/3604028.htm)
-were not consulted. Only the local grants enter the calculation.
+In the account of Christ’s willing at Constantinople III, the human
+will follows the divine. A reader might take their agreement to mean
+there is only one natural will, or take their distinction to imply
+that they oppose each other. In the
+[wills dialogue](../../sources/07-wills/dialogue.txt#L2-L9) A puts
+both claims to the same passage. Both receive the answer OPPOSED.
+Only the first answer depends on how we reason from an exact count.
 
-Run from the repository root. Each call pools the selected documents.
-For comparison across sources, make separate calls with one key each.
+The [local account of the *Exposition of faith*](../../sources/07-wills/README.md)
+distinguishes two natural wills and describes their agreement. For
+the passage on natural volitions and action, the
+[editorial mapping for `681`](../../sources/07-wills/case.json#L16-L21)
+records the count of two and the denial of opposition (`!opposition`)
+as premises. To exclude **exactly one** natural will, Casaubon takes
+a further step. The [rule](../../casaubon/corpus.py#L94-L101)
+`naturalwillsTwoExcludesOne` makes two and one incompatible when
+both count natural faculties.
+
+| Question about `681` alone | With all rules | Without that step |
+| --- | --- | --- |
+| `count(naturalwills,one)` | OPPOSED | OPEN |
+| `count(naturalwills,two)` | SUPPORTED | SUPPORTED |
+| `opposition` | OPPOSED | OPPOSED |
+
+The council still counts two, and the human will still follows the
+divine. What disappears is the argument against a count of one.
+OPEN means that neither the claim nor its denial follows in this
+fragment with the remaining rules. No argument for one has appeared.
+
+There is another way to get OPEN in the same dialogue. Before either
+speaker chooses a reading, “one will” is AMBIGUOUS. Where A counts
+natural faculties, B keeps the same council passage and all the rules but
+asks about the will of the acting subject. The selected clauses supply
+no personal count. When B adds [Cairo §8](../studies/07-wills.md)
+(`2014`), one personal will becomes SUPPORTED alongside two natural
+wills. The apparent disagreement between the documents thus turns on
+**what is counted**, even though the answer to A’s question about
+natural faculties depends on a single rule.
+
+## What survives either omission but disappears under both?
+
+A reader of Leo’s Letter 28 to Flavian can lose an argument for
+suffering without losing the attribution of crucifixion. In V, opening
+paragraph, the local Latin [leo-cross](../../sources/catalog.json#L142-L154)
+has *crucifixus dicitur*, “is said to have been crucified” in the
+catalog gloss. The [reading of Leo28](../../sources/04-ephesus/README.md#god-suffered)
+identifies the Son with the Word and takes the contrast with divinity
+to specify the human respect. That gives `crucified(word,human)`.
+The rule `cross` then yields `suffered(word,human)`.
+
+Withholding `cross` leaves suffering OPEN for Leo alone. Reading
+*dicitur* as mere report could give the same answer even with the
+rule in place, since that reading withholds the crucifixion premise
+itself. Conversely, taking the reference to suffering in Leo’s
+contrast as a direct assertion would keep suffering SUPPORTED even
+without `cross`. The difference becomes visible when we compare two
+passages of Cyril.
+
+In [Cyril’s second letter](../../sources/04-ephesus/case.json#L7-L19)
+(`431`), “union and birth” identifies Mary’s child with the Word,
+and “suffering” attributes suffering to the child in his humanity.
+The rule `passion` carries the predicate from child to Word without
+changing the respect. In the [twelfth anathema](../../sources/catalog.json#L126-L140)
+(`Cyril12`), *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ* both qualify
+the Word in the required confession. The catalog gloss gives
+“having suffered in flesh and been crucified in flesh.” Reading
+“flesh” as the human respect gives both claims directly.
+
+Pooling Leo28 and 431 preserves all 15 signed conclusions when either
+rule is withheld alone. Without `cross`, Cyril’s identification does
+the work. Without `passion`, Leo’s crucifixion premise suffices.
+With both rules withheld, 14 conclusions remain. Only the Word’s
+human suffering moves from SUPPORTED to OPEN. Adding Cyril12 preserves
+all 15 even then, because the anathema supplies the conclusion itself.
+
+This is an instance of the [argument from minimal supports](../research/minimal-rule-set.md#how-far-does-the-example-generalize).
+With the premises fixed, a conclusion disappears exactly when every
+proof uses at least one withdrawn rule. A direct grant uses none.
+Comparing documents asks which conclusions each reaches independently.
+Pooling combines their premises before inference, so a proof available
+to just one witness can sustain the answer for the whole group.
+
+## What changes under a collective reading of the Quicumque?
+
+In the Spirit clause following *Filius a Patre solo*, the local Latin
+[quicumque-spirit](../../sources/catalog.json#L222-L237) reads
+*a Patre et Filio*, “from Father and Son” in the catalog gloss.
+The [Quicumque mapping](../../sources/13-procession/case.json#L13-L21)
+takes the complements distributively. It grants procession from each
+person directly. With those grants in place, no withdrawal of rules
+could tell us how much depends on deriving either relation from a
+joint origin.
+
+The [collective reading](../studies/13-procession.md#does-the-quicumque-rule-out-the-father-as-sole-origin)
+therefore starts a separate trial with just two local premises,
+joint origin and the denial of creation. On that hypothesis the rule
+`jointnotsole` excludes the Father as sole origin. Withholding it
+leaves both premises intact and loses only `!soleorigin(spirit,father)`.
+Sole origin moves from OPPOSED to OPEN in this fragment.
+
+Suppose we now grant sole origin as well. Both signs of sole origin
+hold at baseline, yet either account supplies a reason for procession
+from the Father. Only the joint withdrawal of `jointfather` and
+`solefather` loses `proceeds(spirit,father)`, the sole loss in that
+trial. The conflicting premise belongs to the experiment. The creed
+has acquired no new assertion.
+
+## Reading the JSON-ready report
+
+The examples run offline from the repository root. The first holds
+the council passage fixed and reports the change under the signed
+denial. Both verdicts answer the positive question.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.sensitivity import analyze
+
+rule = "naturalwillsTwoExcludesOne"
+report = analyze(docs=["681"], rules=[rule], max_checks=1)
+trial = report["trials"][rule]
+assert trial["lost"] == ["!count(naturalwills,one)"]
+print(trial["changes"][trial["lost"][0]])
+PY
+```
+
+### Single and paired withdrawals
+
+The inputs for Leo and Cyril are the local transcription at
+[sources/catalog.json#142](../../sources/catalog.json#L142) and the
+grants in [sources/04-ephesus/case.json](../../sources/04-ephesus/case.json).
+Each call pools its document keys. The calls with one key isolate the
+individual witnesses.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -30,55 +148,9 @@ for docs in [["Leo28"], ["Leo28", "431"], ["Cyril12"]]:
 PY
 ```
 
-Leo28 alone goes from supported to open. With
-[431](https://www.papalencyclicals.net/councils/ecum03.htm), the verdict
-stays supported through `passion`. Cyril II, union and birth, supplies
-`sameperson(child,word)` and Cyril II, suffering, supplies
-`suffered(child,human)`. The separate `passion` trial still has `cross`.
-[Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm), Twelve
-Anathemas, 12, grants both crucifixion and suffering, so withholding
-`cross` leaves direct support. These are local readings of case 04.
-The linked editions were not consulted.
-
-## Reading the JSON-ready report
-
-* Give finite iterables of exact document keys and rule labels. Choose
-  `rules=casaubon.corpus.RULES` for all rules. Both selections are validated,
-  deduplicated and sorted before trials. Unknown keys raise `ValueError`.
-  The nonnegative integer `max_checks` counts distinct omissions in lexical
-  order, including inactive rules. Zero gives just the baseline.
-  Compare `checked` with the length of `rules`. When `truncated` is true,
-  the unchecked suffix has no results.
-* `baseline` is the full [provenance graph](../provenance/README.md) for
-  both signs. Each trial starts there with all grants fixed. `lost` lists
-  signed literals with no surviving proof. `changes` indexes every sign
-  that lost at least one proof. Empty changes mean no effect.
-* Each change gives the verdict for the **unsigned** atom before and after
-  the omission. For example, withholding `naturalwillsTwoExcludesOne` from
-  [681](../../sources/07-wills/case.json) loses `!count(naturalwills,one)`.
-  The verdict for one natural will goes from opposed to open. A signed
-  denial differs from a constructive proof of impossibility. OPEN only
-  concerns this fragment.
-* `removed` lists disabled last rules. Follow `remaining` steps to document
-  locators, local origins or premises, using each premise's change if present and
-  its baseline otherwise. Steps are shared, so treat them as read-only.
-  With 431 and 1994, withholding `birth` leaves a direct birth grant
-  from 1994. The title still has the same last steps but fewer proofs
-  through birth, so its change has an empty `removed` list.
-
-Deletion can only remove proofs. Each hypothetical trial scans the enabled
-acyclic graph once in premise order, without expanding proof trees. The
-budget bounds trials only. Neither API changes dialogue moves or emits
-new [Agda certificates](../../agda/README.md#what-the-check-establishes).
-
-## What survives either omission but disappears under both?
-
-Use `analyze_pairs` to withhold two rules at once. Start with
-[`sources/catalog.json#142`](../../sources/catalog.json#L142) and the
-grants in [`sources/04-ephesus/case.json`](../../sources/04-ephesus/case.json).
-This offline example asks whether either inference can carry the conclusion
-alone. It pools the grants before inference. Comparing the two documents
-independently would instead intersect their separate conclusions.
+The paired trial distinguishes a loss that requires both omissions
+(`joint_only`) from one already caused by either alone. With Cyril12,
+the surviving direct step points to “Twelve Anathemas, 12”.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -99,39 +171,10 @@ for docs in [["Leo28", "431"], ["Leo28", "431", "Cyril12"]]:
 PY
 ```
 
-With Leo28 and 431, either single omission preserves all 15 signed
-conclusions. Withholding both leaves 14. Only `suffered(word,human)`
-changes from SUPPORTED to OPEN. Neither sign follows in this fragment
-under the remaining rules. Adding Cyril12 preserves all 15 even in the
-joint trial. The surviving step points to its direct grant at Twelve
-Anathemas, 12. These hypothetical omissions leave every documentary
-grant in place, including Leo's crucifixion grant. See
-[retractions](../retractions/README.md) for withdrawing grants.
+### A change of premises
 
-The same selection and budget rules apply, counting **pairs**. With
-`n` distinct labels there are `n * (n - 1) // 2` pairs, none for fewer
-than two labels. Each pair costs one check even if inactive. The ordered
-`trials` list contains the first `checked` pairs in lexical order.
-`truncated` means at least one pair remains unchecked. Each entry adds
-a two-label `pair` and `joint_only` to the usual `lost` and `changes`.
-`joint_only` filters signed losses to those that survive both single
-trials separately. The baseline graph supplies this test without extra
-trials. A rule is individually necessary if every alternative requires it,
-either as the last step or through a premise.
-
-## What changes under a collective reading of the Quicumque?
-
-In [quicumque-spirit](../../sources/catalog.json#L222), the Spirit clause
-following *Filius a Patre solo*, the local Latin reads *a Patre et Filio*.
-The catalog gloss gives “from Father and Son”. The [Quicumque mapping](../../sources/13-procession/case.json#L13)
-reads this distributively and grants both procession relations directly.
-The [linked Latin edition](https://sourcebooks.fordham.edu/source/quicumque.asp)
-was not consulted.
-
-To try the [collective reading](../studies/13-procession.md#does-the-quicumque-rule-out-the-father-as-sole-origin),
-start with no documents. Keep the denial of creation and grant one joint
-origin. Loading Quicumque as well would preserve its direct grants even
-when the rules deriving procession are withheld.
+Here `docs=[]` keeps the registered distributive reading out of both
+trials. The second adds the conflicting premise to the first.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -156,16 +199,62 @@ print(pairs["trials"][0]["joint_only"])
 PY
 ```
 
-Withholding `jointnotsole` loses only `!soleorigin(spirit,father)`.
-Both local grants remain. Sole origin goes from opposed to open in this
-fragment. The second trial deliberately adds a conflicting hypothesis.
-Both signs of sole origin now hold at baseline. Either single omission
-leaves procession from the Father supported. Withholding both rules
-loses exactly `proceeds(spirit,father)`.
+For either function, `local` maps canonical signed literals to origin
+strings. A `{"local": ...}` step records a hypothesis. If a document
+also grants that literal, both origins survive in the pool. Omitting
+`local` or passing `None` selects documents alone.
+The [study of retractions](../retractions/README.md) explores withdrawing grants.
 
-For either API, `local` maps canonical signed literals to origin strings.
-Each `{"local": ...}` step labels a hypothetical grant and supplies no
-documentary evidence. Grants pool with the selected documents before
-inference. A shared literal keeps both origins. Omit `local` or pass
-`None` for documents alone. Even at `max_checks=0`, the baseline validates
-the mapping, literals and strings. Invalid inputs raise `ValueError`.
+### Limits and proof steps
+
+* **Selection.** Both functions validate, deduplicate and sort finite
+  collections of exact document keys and rule labels. Passing
+  `rules=casaubon.corpus.RULES` selects every rule for trial. Unknown
+  keys, invalid local mappings, literals or origin strings raise
+  `ValueError` even at `max_checks=0`, which returns the baseline
+  without trials.
+* **Budget.** The nonnegative integer `max_checks` bounds trials only.
+  In `analyze`, `trials` maps labels to results. In `analyze_pairs` it
+  lists results with a two-label `pair`. For `n` distinct labels there
+  are `n * (n - 1) // 2` pairs, none below two labels. Each omission
+  or pair costs one check even if inactive. Both reports cover the
+  first `checked` trials in lexical order. A true `truncated` leaves
+  the suffix untested.
+* **Evidence.** The full [provenance graph](../provenance/README.md)
+  for both signs forms the `baseline`. Deletion can only remove proofs,
+  so each trial scans the acyclic graph once, premises first, without
+  expanding trees. A rule is necessary when every proof needs it at
+  the last step or through a premise. This baseline test supplies
+  `joint_only` without running extra single trials.
+* **Losses.** The `lost` list contains signs with no surviving proof.
+  The `changes` mapping includes every sign that lost any proof, even
+  if its verdict stayed fixed. Empty `changes` means no effect.
+  Each entry gives `before` and `after` for the unsigned atom,
+  `removed` for disabled last rules and `remaining` for surviving
+  steps. These shared steps are read-only for callers. A premise’s
+  surviving steps come from its change if present, otherwise from
+  the baseline, back to a document locator or local origin.
+
+For example, with 431 and 1994, withholding `birth` leaves the direct
+grant of the Word’s human birth from 1994. The Marian title retains
+its last steps but loses a proof through birth. Its `removed` list is
+empty even though the title appears in `changes`.
+
+A signed denial is evidence against a claim. A constructive proof
+that a derivation is impossible is a separate obligation. The
+interpreter and backward certificate search share the registered
+premises and rules. [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
+These hypothetical calculations neither alter dialogue moves nor
+emit certificates.
+
+### Sources consulted
+
+The comparisons use the local notes, catalog and mappings. External
+references for [Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm),
+[Cairo §8](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5),
+[Leo’s Latin](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+[the linked translation](https://www.newadvent.org/fathers/3604028.htm),
+[431 and Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm),
+[the Greek anathemas](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+and [the Latin Quicumque](https://sourcebooks.fordham.edu/source/quicumque.asp)
+were not consulted.
