@@ -222,7 +222,10 @@ def main(argv=None):
         title, urn, sections = read_edition(args.edition)
         if args.reference:
             if args.reference not in sections:
-                parser.error(f"No section {args.reference} in {args.edition}.")
+                message = f"No section {args.reference} in {args.edition}."
+                if args.edition == "oration-27" and args.reference == "10":
+                    message += " “10.” appears inline in the second paragraph of section 9."
+                parser.error(message)
             sections = {args.reference: sections[args.reference]}
         print(title, urn, sep="\n")
         found = False
