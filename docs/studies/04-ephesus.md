@@ -2,9 +2,10 @@
 
 Why does *Theotokos* follow in Cyril’s second letter while the reply
 leaves it open? Both letters, as mapped here, affirm the Word’s divinity.
-Only Cyril identifies the child Mary bore with the Word. That identification
-lets him attribute human birth and suffering to the Word while denying
-that Mary gave divinity its beginning.
+Only the mapping of Cyril supplies an explicit identity premise. It lets
+the reader attribute human birth and suffering to the Word while denying
+that Mary gave divinity its beginning. Could an editor name the Word
+directly at the birth and still recover [both conclusions](#does-the-same-subject-carry-over-to-the-passion)?
 
 The local catalog supplies four excerpts and their English glosses.
 The comparison with Athanasius uses the Greek XML directly.
@@ -137,6 +138,96 @@ Pooling their premises for one question recovers both steps of Cyril’s
 argument while the origin question stays `OPEN`. Comparing what each
 can prove independently would miss that proof.
 
+## Does the same subject carry over to the passion?
+
+**The title survives a change in how the subject is named. The transfer
+of suffering can fail.** The [earlier deletion test](../research/hidden-bridges.md#three-premises-in-one-fragment)
+withheld the identity premise but kept the name `child` at the birth.
+An editor who takes Cyril to be speaking of the Word throughout the
+birth passage has another option. The editor can write `word` in the
+first slot of `born` from the start. This resolves the reference there.
+It supplies no premise for changing a name elsewhere.
+
+What warrants that choice? In `cyril-birth`, τὴν ἀρχὴν τοῦ εἶναι falls
+under the denial about divinity. The indexed clause gives no positive
+description of whom Mary bore. The [case notes](../../sources/04-ephesus/README.md#L3-L10)
+attribute the human birth to the Word and so motivate either encoding.
+An editor might also apply that reading to §2, or keep the name
+`child` there until the passage itself warrants a transfer. The indexed
+words cannot adjudicate between those policies.
+In `nestorius-passion`, πάθους σωματικοῦ δεκτικήν concerns susceptibility
+to bodily suffering. It gives no competing identification of the child.
+
+The first four rows keep six editorial grants from `431`. These are
+**D** (`god(word)`), `union`, `count(subjects,one)`, `!born(word,mary,divine)`,
+`!suffered(word,divine)` and the one catalog grant `!originates(mary,divine)`.
+**C** and **W** mean `born(child,mary,human)` and `born(word,mary,human)`.
+**H** and **P** mean `suffered(child,human)` and `suffered(word,human)`.
+**I** is `sameperson(child,word)` and **T** is `theotokos(mary)`.
+The last row uses the four reply grants alone. Each row is a complete
+assignment closed separately by [`assess`](../research/observations.md#a-family-of-mappings-for-augustine).
+
+| Reading | Variable grants | I | W | T | P |
+| --- | --- | --- | --- | --- | --- |
+| Explicit identity | C I H | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| Birth alone | W H | OPEN | SUPPORTED | SUPPORTED | OPEN |
+| Both events | W P | OPEN | SUPPORTED | SUPPORTED | SUPPORTED |
+| Unresolved | C H | OPEN | OPEN | OPEN | OPEN |
+| Reply | Nestorius | OPEN | OPEN | OPEN | OPEN |
+
+The first row reproduces `431`. The next two are hypothetical readings
+with editorial co-reference. Both replace C and I by W. The third also
+replaces H by P, a second decision about §2. Its agreement with the
+first row on suffering owes everything to that extra grant. The fourth
+is a stress test of the wider mapping. Even union and a count of one
+subject together cannot identify these names. Withholding I asserts
+neither distinct persons nor a denial of the title.
+
+### Which differences can another question reveal?
+
+[WordBirthObservations.reconstruct](../../agda/Pooling.agda#L215-L275)
+characterizes the pooled title for speakers restricted to local grants
+C, I, D and W. The positive argument here reduces to that result once
+irrelevant grants are removed. With no direct title, the only last step
+is **title**, requiring W and D. Only **birth** can derive W, from I
+and C. Thus the indispensable leaves are C, I and D in the first row,
+W and D in the next two. Dropping D defeats either route. The direct
+title in `1994` shows why the restriction matters.
+
+The [equivalence for the title](../research/minimal-pool.md#which-private-states-can-share-a-message)
+extends to a sharper claim about the [whole closure](../research/theory.md#the-smallest-report-for-arbitrary-pooling).
+For any common background of signed grants, one editor adds C and I,
+the other W. Apart from the positive signs C and I themselves,
+**only P can differ.** It differs exactly when the
+background contains H and contains none of I, P or
+`crucified(word,human)`.
+
+Indeed, both sides have W. The [rules](../../casaubon/corpus.py#L68-L77)
+use C only for **birth** and I only for **birth** and **passion**.
+On the first side H suffices for **passion**. On the second it also
+needs I. A direct P or **cross** supplies P on either side. No rule
+produces H, I or crucifixion, and none consumes P. This exhausts the
+possible differences, even if a shared denial changes a verdict to
+`BOTH`. In particular the two sides agree on both signs of the title
+under every common addition.
+
+When will **all** the remaining signs agree under every future addition?
+Exactly when the background already supplies I, P or the crucifixion.
+Any one of these keeps the two routes in agreement as grants accumulate.
+If none is present, adding H alone exposes the difference. In the reading
+of §2 we already have that very test. A matching title verdict therefore
+cannot tell us how far the editor’s identification travels.
+
+The [offline test](../../tests/test_foundations_birth.py) checks the table,
+deletes each grant in the successful rows and tests all 16 subsets of
+the four background signs in the condition above. The broader claim
+rests on the rule argument. These alternative assignments are outside
+the checked-in transcript certificates.
+
+```sh
+python3.12 -B -m unittest tests.test_foundations_birth
+```
+
 ## Cyril12 and Leo28 · Two routes from crucifixion
 
 ### Cyril12 · Cyril of Alexandria, Twelve Anathemas
@@ -264,10 +355,20 @@ key. Nothing here adds either title to the earlier letters.
 
 From the repository root, `python3.12 -B -m casaubon run 04` replays the
 [original 12 judgments](../../sources/04-ephesus/dialogue.txt).
-Lines 3 and 8 alone reproduce the precise gap in an empty session.
-`N uses Nestorius` followed by `N by title` gives
-`BLOCKED  title needs born(word,mary,human)`. Without the selection,
-`god(word)` would also be missing.
+Keeping only lines 2, 3, 8 and 10 in a fresh session with no readings,
+documents or commitments preserves the contrast.
+
+```dialogue
+C uses 431
+N uses Nestorius
+N by title
+C by title
+```
+
+N gets `BLOCKED  title needs born(word,mary,human)`. Without the selection,
+`god(word)` would also be missing. C gets `APPLIES` and `SUPPORTED` even
+after deletion of `C by birth`. Asking about the intermediate step adds
+no premise.
 
 [Answers 28–32](../../agda/Sessions.agda#L377-L438) include Cyril’s birth,
 title and passion. [Answer 33](../../agda/Sessions.agda#L440-L490) pairs a
