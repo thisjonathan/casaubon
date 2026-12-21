@@ -511,13 +511,53 @@ The [mathematical study](../docs/patterns/README.md) works through the examples.
 | Module | Definitions or results |
 | --- | --- |
 | [Base](Base.agda) | Positions, fork, chain and equality lemmas |
-| [Trinity](Trinity.agda) | `Tri`, closed profiles, `noUnit`, the incarnational family and tagged slots |
+| [Trinity](Trinity.agda) | `Tri`, [compatibility of origin tables](#can-one-model-admit-both-accounts-of-procession), `noUnit`, the incarnational family and tagged slots |
 | [Origins](Origins.agda) | A relational procession witness and an obstruction to a common source constructor |
 | [Patterns](Patterns.agda) | Many-sorted signatures, homomorphisms, product, pairing, pointwise uniqueness and `CoreOf.bound` |
 | [Comparisons](Comparisons.agda) | Cores of size 2, 4, 9 and 3, with path and disjunction counterexamples |
 | [Nine](Nine.agda) | Injectivity lemma for the product with coordinatewise apartness |
 | [Fourfold](Fourfold.agda) | Boundary witnesses and the missing middle role |
 | [Manifestation](Manifestation.agda) | Factorization through response laws and a limit on recovering origins |
+
+### Can one model admit both accounts of procession?
+
+In the [Spirit clause attributed to Constantinople I](../sources/catalog.json#L79-L94)
+(`381`), the Son appears alongside the Father in the account of worship.
+Does naming the Father in the preceding account of procession exclude a
+joint source? The [Florence dialogue](../sources/09-florence/README.md)
+reads “from the Father” inclusively. On that reading both documents
+support it, although only the mapping of *Laetentur caeli* (`1439`)
+supplies joint origin. The stronger reading “from the Father alone”
+would give the first speaker grounds to deny what the second affirms.
+
+The [two tables](../docs/patterns/README.md#a-source-can-have-two-participant-positions)
+let us isolate the force of that exclusion. Both record the generation
+of the Son. For procession to the Spirit, `sole` lists a single source,
+the Father, while `jointPrinciple` lists one joint source with places
+for Father and Son. A profile requires its model to realize each listed
+row (`admits`). It also requires every origin on the named positions
+to occur in the table (`only`). This second condition makes the list
+exhaustive.
+
+In [Trinity.ProfileConflict](Trinity.agda), `determines` shows that if
+every procession to the Spirit listed by one reading occurs with the
+same source in the other, the readings are equal. The single source
+alone distinguishes them in one direction, as `jointIsNotUnary` shows.
+In the reverse direction the sole table has no place for the joint
+source. On a fixed `Tri`, admission by the first profile followed by
+closure under the second gives precisely this inclusion. Since the
+readings are distinct, `incompatible` rules out both profiles on that
+model. Either table's closure suffices when both sets of rows are
+required. The argument needs no appeal to the distinctness of persons.
+
+When both lists may be incomplete, `admitsBoth` realizes them together
+in `unionModel`. The three persons remain distinct and eternal with one
+essence. The model allows both procession rows, so the label `sole`
+has lost its exclusive force. This [finite check](../tests/test_theorem_profile_conflict.py)
+varies just the three rows. The resulting model differs from the
+[product comparison](Origins.agda), where a single witness pairs the
+two sources across separate models. Neither construction adds a denial
+to the creed. Exclusivity remains `OPEN` for the selected `381` fragment.
 
 ## Which single context suffices?
 
