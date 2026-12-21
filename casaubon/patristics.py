@@ -22,16 +22,16 @@ def _parts(element, quote=None, label=None):
         quote = element
     elif quote is not None and element.tag == TEI + "label":
         label = element
-    yield quote, label, element.text or ""
+    yield quote, label, None, element.text or ""
     for child in element:
         if child.tag not in (TEI + "note", TEI + "del"):
             yield from _parts(child, quote, label)
         # The tail belongs to the parent, even after a note or quotation.
-        yield quote, label, child.tail or ""
+        yield quote, label, child, child.tail or ""
 
 
 def _words(element):
-    for _, _, text in _parts(element):
+    for _, _, _, text in _parts(element):
         yield text
 
 
@@ -73,6 +73,49 @@ def read_edition(key):
     return title, body.attrib["n"], sections
 
 
+def _visible_parts(paragraphs):
+    """Locate each nonblank XML text or tail in normalized section text."""
+    offset = 0
+    for paragraph in paragraphs:
+        beginning = offset
+        space = False
+        for quote, label, after, text in _parts(paragraph):
+            words = text.split()
+            if not words:
+                space = space or bool(text)
+                continue
+            # Whitespace can cross markup. Count it only between visible runs.
+            if offset > beginning and (space or text[0].isspace()):
+                offset += 1
+            start = offset
+            offset += len(" ".join(words))
+            yield quote, label, after, start, offset
+            space = text[-1].isspace()
+        offset += 1  # paragraph newline
+
+
+def note_tail_spans(key):
+    """Return ordered (reference, start, end) triples for direct paragraph note tails.
+
+    >>> note_tail_spans("oration-30")
+    [('9', 43, 143)]
+
+    Half-open Unicode indices slice read_edition(key)[2][reference]. Only
+    nonblank text immediately after a direct TEI note child of a paragraph
+    counts, up to the next tag and excluding surrounding whitespace.
+    This records XML position alone. It neither assigns authorship nor
+    removes any text from the reading view.
+    """
+    _, body = _load_edition(key)
+    result = []
+    for ref, paragraphs in _divisions(body):
+        notes = {note for p in paragraphs for note in p.findall(TEI + "note")}
+        for _, _, after, start, end in _visible_parts(paragraphs):
+            if after in notes:
+                result.append((ref, start, end))
+    return result
+
+
 def quotation_spans(key, reference, *, include_rend=False, include_labels=False):
     """Return ordered (start, end) pairs for TEI quote elements in one section.
 
@@ -103,27 +146,12 @@ def quotation_spans(key, reference, *, include_rend=False, include_labels=False)
 
     spans = {}
     labels = {}
-    offset = 0
-    for paragraph in paragraphs:
-        # Defer a collapsed space until the next visible character, even
-        # when the whitespace crosses an element boundary.
-        beginning = offset
-        space = False
-        for quote, label, text in _parts(paragraph):
-            for char in text:
-                if char.isspace():
-                    space = offset > beginning
-                    continue
-                if space:
-                    offset += 1
-                    space = False
-                if quote is not None:
-                    spans.setdefault(quote, [offset, offset])[1] = offset + 1
-                    if include_labels and label is not None:
-                        embedded = labels.setdefault(quote, {})
-                        embedded.setdefault(label, [offset, offset])[1] = offset + 1
-                offset += 1
-        offset += 1  # paragraph newline
+    for quote, label, _, start, end in _visible_parts(paragraphs):
+        if quote is not None:
+            spans.setdefault(quote, [start, end])[1] = end
+            if include_labels and label is not None:
+                embedded = labels.setdefault(quote, {})
+                embedded.setdefault(label, [start, end])[1] = end
     result = []
     for quote, (start, end) in spans.items():
         row = (start, end)
