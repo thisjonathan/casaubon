@@ -61,6 +61,18 @@ class ConstantinopleSliceTests(unittest.TestCase):
             self.assertIn("absent-2 : Derive Grants (deny (p-sameessence t-word t-father)) → ⊥",
                           certificate)
 
+    def test_negative_query_is_opposed_by_the_letters_affirmation(self):
+        self.assertEqual(self.rows[22][:4], (("381", "382"), (), "!mind(word)", "opposed"))
+        source = certify.session_slice(self.rows, 23, reduce_grants=True)
+        self.assertNotIn("read-381", source)
+        self.assertIn("read-382 : Grants (book d-382)", source)
+        self.assertIn("absent-1 : Derive Grants (deny (p-mind t-word)) → ⊥", source)
+        self.assertIn("absent-1 (given ())", source)
+        self.assertIn("proof-2 : Derive Grants (affirm (p-mind t-word))", source)
+        self.assertIn("proof-2 = from-382-6 read-382", source)
+        self.assertIn("answer-23 : Status Grants (deny (p-mind t-word)) opposed", source)
+        self.assertIn("answer-23 = absent-1 , proof-2", source)
+
     def test_local_affirmation_and_letter_denial_survive_together(self):
         trial = dialogue.run(["use 381", "A uses 382", "A + created(spirit)"], quiet=True).samples
         self.assertEqual([row[3] for row in trial], ["opposed", "both"])
