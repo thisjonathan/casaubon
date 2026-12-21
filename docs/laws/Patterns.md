@@ -531,11 +531,19 @@ An editor interested only in distinguishing cb from each of bb and
 bc can stop after question 1. Requiring these two distinctions does
 not require the third, between bb and bc. Closing the requirements
 under transitivity would wrongly exclude this solution. A successful
-leaf can therefore leave the origin uncertain. After projection even
-bc and cb coincide, so any question about the projected coordinates
-alone must fail to distinguish that pair. All these choices concern
-records of hypothetical assignments. They change neither the separate
-grants of `381` nor their consequences.
+leaf can therefore leave the origin uncertain.
+
+If instead the editor needs to distinguish bb from both bc and cb,
+only question 2 succeeds in one step. Replacing it with “Is z = b?”
+would allow two fixed questions to recover all four assignments, yet
+cost this editor a second question. The replacement groups bb with cb,
+while questions 1 and 3 both leave bb with bc. Only the conjunction
+of y = b and z = b singles out bb with one answer.
+
+After projection even bc and cb coincide, so any question about the
+projected coordinates alone must fail to distinguish that pair. All
+these choices concern records of hypothetical assignments. They change
+neither the separate grants of `381` nor their consequences.
 
 [`Recovery.AdaptiveQuestions`](../../agda/Recovery.agda) decides this
 more general problem for a finite list of permitted questions, a
@@ -556,8 +564,9 @@ would solve precisely those remaining problems. Exhausting the menu
 without such a question therefore refutes every tree within the
 budget. This argument assumes faithful answers throughout.
 
-`AdaptiveFork` checks the two depths and the partial requirement in
-Agda. The [independent finite check](../../tests/test_theorem_separating_questions.py)
+`AdaptiveFork` checks all three answers for each assignment, the two
+depths for full recovery and both partial requirements in Agda.
+The [independent finite check](../../tests/test_theorem_separating_questions.py)
 compares the decision with direct evaluation of every tree through
 depth two for all 64 selections of pairs, before and after projection.
 It runs with `python3.12 -B -m unittest tests.test_theorem_separating_questions`.

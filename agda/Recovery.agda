@@ -1052,6 +1052,21 @@ module AdaptiveFork where
   cb = c , b
   cc = c , c
 
+  row : Origin → Bool × Bool × Bool
+  row x = answer firstB x , answer bothB x , answer firstCsecondB x
+
+  bbAnswers : row bb ≡ (true , true , false)
+  bbAnswers = refl
+
+  bcAnswers : row bc ≡ (true , false , false)
+  bcAnswers = refl
+
+  cbAnswers : row cb ≡ (false , false , true)
+  cbAnswers = refl
+
+  ccAnswers : row cc ≡ (false , false , false)
+  ccAnswers = refl
+
   equal : ∀ (x y : Bool) → Decide (x ≡ y)
   equal true true = yes refl
   equal false false = yes refl
@@ -1065,6 +1080,7 @@ module AdaptiveFork where
   module Full = Trial ((bb , bc) ∷ (bb , cb) ∷ (bb , cc) ∷
                        (bc , cb) ∷ (bc , cc) ∷ (cb , cc) ∷ [])
   module Partial = Trial ((bb , cb) ∷ (cb , bc) ∷ [])
+  module Both = Trial ((bb , bc) ∷ (bb , cb) ∷ [])
 
   succeeds : ∀ {P} → Decide P → Bool
   succeeds (yes _) = true
@@ -1078,3 +1094,7 @@ module AdaptiveFork where
 
   partialSuffices : succeeds (Partial.decideDepth 1) ≡ true
   partialSuffices = refl
+
+  -- Asking about z alone would leave bb and cb together.
+  bothSuffices : succeeds (Both.decideDepth 1) ≡ true
+  bothSuffices = refl

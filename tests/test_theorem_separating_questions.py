@@ -73,6 +73,23 @@ class SeparatingQuestionsTests(unittest.TestCase):
         self.assertIn("`AdaptiveFork`", guide)
         self.assertIn("four distinct paths", " ".join(guide.split()))
 
+    def test_checked_fork_answers(self):
+        proof = Path(__file__).resolve().parents[1] / "agda/Recovery.agda"
+        self.assertTrue(proof.is_file())
+        _, marker, fork = proof.read_text(encoding="utf-8").partition("module AdaptiveFork where")
+        self.assertTrue(marker)
+        lines = [line.strip() for line in fork.splitlines()]
+        self.assertIn("row x = answer firstB x , answer bothB x , answer firstCsecondB x", lines)
+        for origin, answers in (("bb", "true , true , false"),
+                                ("bc", "true , false , false"),
+                                ("cb", "false , false , true"),
+                                ("cc", "false , false , false")):
+            self.assertIn(f"{origin}Answers : row {origin} ≡ ({answers})", lines)
+            self.assertIn(f"{origin}Answers = refl", lines)
+        self.assertIn("module Both = Trial ((bb , bc) ∷ (bb , cb) ∷ [])", lines)
+        self.assertIn("bothSuffices : succeeds (Both.decideDepth 1) ≡ true", lines)
+        self.assertIn("bothSuffices = refl", lines)
+
     def test_adaptive_fork(self):
         origins = tuple(product("bc", repeat=2))
         pairs = tuple(combinations(origins, 2))
@@ -120,6 +137,13 @@ class SeparatingQuestionsTests(unittest.TestCase):
         partial = [(bb, cb), (cb, bc)]
         self.assertTrue(possible(rows, partial, 1))
         self.assertFalse(possible(rows, partial + [(bb, bc)], 1))
+
+        # Only the conjunction separates bb from both neighbours in one step.
+        neighbours = [(bb, bc), (bb, cb)]
+        self.assertTrue(possible(rows, neighbours, 1))
+        unrestricted = {(y, z): (first, z == "b", third)
+                        for (y, z), (first, _, third) in rows.items()}
+        self.assertFalse(possible(unrestricted, neighbours, 1))
 
         down = {"b": "leaf", "c": "leaf"}
         projected = {(y, z): answers(down[y], down[z], down["b"], down["c"])
