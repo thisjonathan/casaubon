@@ -33,7 +33,8 @@ Each question names one of 22 keys and returns only that fragment’s verdict
 on the resulting claim. Each fragment starts afresh with its mapped grants
 and no local assertions. The cost is the longest path, counting each
 consultation once. OPEN means neither sign follows in that fragment.
-OPPOSED requires evidence for the opposite sign. AMBIGUOUS precedes
+OPPOSED requires a derivation of the opposite sign. A signed denial
+differs from a proof that no affirmation can be derived. AMBIGUOUS precedes
 the choice of sense and never occurs as an answer in this game.
 
 **When the phrase is given**, every optimal tree has just one question.
@@ -52,17 +53,83 @@ Each listed key works alone. Zero questions would leave at least two senses.
 For example, [Cairo, `2014`, §§4–5](../../sources/07-wills/case.json)
 grants union and denies fusion and division. Hence the weak union
 reading is supported, fusion opposed and an exact count of one nature
-open. If the list must be chosen before the phrase is announced but the
-decoder learns it, the familiar two pairs return, `553` with either
-`681` or `2014`.
+open. Although either will phrase also takes just one question, the
+examiner needs a different key for “one hypostasis”. If the list must
+be chosen before the phrase is announced but the decoder learns it,
+the familiar two pairs return, `553` with either `681` or `2014`.
 
-**When the phrase stays hidden**, recovering all 16 phrase–sense labels
-is impossible. [Both nature phrases](../../casaubon/dialogue.py#L53)
-share the same three elaborations. Identical claims give identical
-answers even along an adaptive path. Recovering the **13 distinct typed
-claims** is possible in three questions. A fixed list needs five.
+## When only the family is known
+
+Suppose the note from Alexandria preserves the word *hypostasis* but
+has lost the numeral. A reader who knew the numeral could settle the
+sense from Alexandria alone. Without it, even SUPPORTED leaves the
+two possibilities with which we began. The examiner now has to recover
+both what was counted and how many there were.
+
+The same decision procedure now starts with all distinct claims in
+the [vocabulary family](../language.md).
+The examiner learns the family **before** choosing any keys. A fixed
+list may therefore differ from family to family, while an adaptive
+examiner may also use earlier answers. In the last column a plus joins
+keys in one list and a slash separates alternatives.
+
+Family | Claims | Adaptive depth | Fixed size | All optimal first keys | All minimum fixed lists
+--- | ---: | ---: | ---: | --- | ---
+hypostasis | 4 | 2 | 2 | 362, Tert25, 382, 553 | 362 + Tert25 / Tert25 + 382 / Tert25 + 553
+will | 4 | 2 | 2 | 681, 2014 | 681 + 2014
+nature | 3 | 1 | 1 | 2014 | 2014
+suffering | 2 | 1 | 1 | 431, Nestorius, Cyril12, Leo28, 451, 553, Gregory101 | 431 / Nestorius / Cyril12 / Leo28 / 451 / 553 / Gregory101
+
+One bound explains all four equalities. If each question has at most
+$v$ possible verdicts, a tree of depth $d$ has at most $v^d$ leaves,
+since each level can multiply the number of paths by at most $v$.
+Each distinct claim needs its own leaf. Whenever a separating list
+reaches the least depth allowed by this bound, asking its questions
+in order already attains the adaptive optimum. Here no individual
+fragment gives BOTH on any candidate, so there are at most three
+answers. Four claims require at least two questions, and two or three
+require at least one.
+
+The two families with four claims reach the bound in different ways.
+For **hypostasis**, `362` divides the field evenly. After SUPPORTED,
+`Tert25` supports one essence and leaves three personal subsistences
+open. After OPPOSED, the same key opposes three essences and leaves
+one personal subsistence open. In both branches it is the silence
+of the Latin fragment about personal counts that breaks the tie.
+
+For **will**, [Constantinople III, `681`, Exposition](../../sources/07-wills/case.json)
+already identifies one natural will by OPPOSED and two by SUPPORTED.
+Only OPEN requires a second question. Cairo (`2014`, §8) then supports
+one personal will and opposes two. Beginning with the council can
+therefore save a consultation on either natural reading even though
+it saves nothing in the worst case.
+
+The shorter trees explain why losing the wording need not cost
+anything. [“One nature” and “one incarnate nature”](../../casaubon/dialogue.py#L53)
+give the same three claims, so Cairo’s three answers above still
+identify the reading. For **suffering** there was only one phrase
+to begin with. In [Cyril’s second letter, `431`, suffering and personal
+identity](../../sources/04-ephesus/case.json), the child’s suffering
+and his identity with the Word yield SUPPORTED for suffering in
+humanity, while the direct denial gives OPPOSED for suffering in divinity.
+
+What if the examiner commits to a single list **before** learning the
+family, and the reader learns it when interpreting the answers?
+The only minimum list is `Tert25`, `553`, `681`, `2014`. Only the two
+will witnesses distinguish any will claims, and only Tertullian
+separates the opening pair. Of the three keys that can complete
+the hypostasis pair, only `553` also distinguishes the two claims
+about suffering, and Cairo already covers nature.
 
 ## A tree for the lost question
+
+If even the family is lost, that four-key list fails. For example,
+three personal subsistences and suffering in humanity both receive
+SUPPORTED at `553` and OPEN at its three companions. Recovering all
+16 phrase–sense labels is impossible because the two nature expressions
+always give identical answers for the same sense. Yet the **13 distinct
+typed claims** can be recovered in three adaptive questions. A fixed
+list needs five.
 
 The first key is `553`. Its verdict determines the next step.
 
@@ -78,7 +145,7 @@ The first key is `553`. Its verdict determines the next step.
   personal subsistences. If `362` gives OPEN, `2014` supports `united`
   and leaves suffering in humanity open.
 
-No cell yields BOTH. Two questions can therefore reach at most nine
+By the same verdict bound, two questions can reach at most nine
 leaves. Only `553` and `2014` can start a depth-three solution.
 The five keys used across this tree form one of eight smallest fixed lists.
 
@@ -101,10 +168,16 @@ The [source note](../../sources/02-hypostasis/README.md#compare-tertullian-on-su
 also takes seriously *non ad numeri singularitatem*. Unity could describe
 what the three share without specifying a number of essences. Withholding
 the sole grant of `Tert25` in a trial leaves every known phrase solvable
-in one step. Across phrases exactly two pairs now tie over all 22 keys.
-The opening pair loses its sole distinction. So do three essences and
-one personal subsistence, since the rule excluding three essences has
-lost its premise. No choice of later question can repair either loss.
+in one step. Yet even a reader who knows the family now faces two
+exact ties over all 22 keys. One essence coincides with three personal
+subsistences, and three essences with one personal subsistence, since
+the rule excluding three essences has lost its premise. Each tie crosses
+numerals within the same family. That is why disclosing the numeral
+resolves both and disclosing the family resolves neither. No tree or
+fixed list can recover all four claims. Every optimum for will, nature
+and suffering survives unchanged. The cost of withholding the count
+shows where the editorial reading matters without deciding whether
+Tertullian intended it.
 
 ## Reproduction
 
@@ -113,14 +186,21 @@ remaining claims by every key that splits them. A singleton costs zero.
 Each split costs one plus its most expensive branch, and the least such
 cost wins. An unsplittable non-singleton costs infinity. Every branch
 shrinks, so this recurrence exhausts useful choices. The test also
-replays the displayed tree and checks the lower bounds directly.
+replays the trees and checks the lower bounds directly. For the family
+table it derives signs in rounds from each fragment’s grants and checks
+the resulting rows against the [reading tables](../../casaubon/readings.py).
 
 Fixed lists cover pairs with unequal answers. Enumeration starts empty
-and finishes the first successful size, through one per phrase, two for
-the 11 within-phrase comparisons and five for the 78 cross-collection
-pairs (35,443 subsets in the last search). These are finite Python
-results about the current mappings. They establish neither authorial
-intent nor a general advantage for adaptive questioning.
+and finishes the first successful size. Each known phrase takes 23
+subsets to check, as do nature and suffering. Hypostasis and will
+each take 254. A common list covers 11 within-phrase comparisons
+at size two or 16 within-family comparisons at size four (9,109
+subsets). Without disclosure all 78 pairs matter (35,443 subsets
+through size five). The withdrawal keeps the `Tert25` column with
+an empty context. Identical complete rows certify impossibility
+without a search cutoff. These finite Python results concern the
+current mappings. [Agda checks emitted judgments](../../agda/README.md#what-the-check-establishes)
+and leaves the choice of mappings and the optimization outside that check.
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_minimal_questions

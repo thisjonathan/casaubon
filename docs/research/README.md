@@ -172,7 +172,15 @@ Other studies vary what the reader can learn from a reply.
 a coarser record. With [adaptive questions](minimal-questions.md), an
 examiner can choose the next witness in light of the last answer, so a
 lower bound for fixed selections need not hold for the depth of the
-question tree. In the [attribution study](attribution.md), the unknown
+question tree. How much this saves depends on what survives of the
+question itself. [When only the family is known](minimal-questions.md#when-only-the-family-is-known),
+two consultations suffice for hypostasis or will and one for nature
+or suffering, even with a fixed list chosen for that family. Losing
+the numeral makes Tertullian indispensable for hypostasis. Losing
+the family as well gives the adaptive examiner a two-question saving
+in the worst case.
+
+In the [attribution study](attribution.md), the unknown
 is the identity of the speaker. Exchanging the speakers preserves their
 shared and pooled answers about prior absence, a symmetry that a named
 witness can break.

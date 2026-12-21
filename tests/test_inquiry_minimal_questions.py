@@ -141,3 +141,126 @@ class MinimalQuestionsTests(unittest.TestCase):
         })
         for group in self.phrases.values():
             self.assertEqual(optimal({c: trial[c] for c in group})[0], 1)
+
+    def test_family_partitions_and_published_optima(self):
+        families = {}
+        for phrase, (family, _) in dialogue.PHRASES.items():
+            claims = {dialogue.elaborate(phrase, {family: sense})
+                      for sense in dialogue.READINGS[family]}
+            self.assertEqual(claims, set(self.phrases[phrase]))
+            families.setdefault(family, set()).update(claims)
+        self.assertEqual(families, {
+            "hypostasis": {"count(essences,one)", "count(essences,three)",
+                           "count(hypostases,one)", "count(hypostases,three)"},
+            "will": {"count(naturalwills,one)", "count(naturalwills,two)",
+                     "count(personalwills,one)", "count(personalwills,two)"},
+            "nature": {"united", "fusion", "count(natures,one)"},
+            "suffering": {"suffered(word,human)", "suffered(word,divine)"},
+        })
+        for alias in ("one nature", "one incarnate nature"):
+            self.assertEqual(dialogue.PHRASES[alias], ("nature", "one"))
+            self.assertEqual(set(self.phrases[alias]), families["nature"])
+
+        # Recompute in rounds from the grants without using reading_table or close.
+        closures = {}
+        for key in KEYS:
+            known = set(dialogue.DOCS[key].claims)
+            while True:
+                heads = {rule.conclusion for rule in dialogue.RULES.values()
+                         if known.issuperset(rule.premises)}
+                if heads <= known:
+                    break
+                known.update(heads)
+            closures[key] = known
+        verdict = {(False, False): "open", (True, False): "supported",
+                   (False, True): "opposed", (True, True): "both"}
+        rows = {c: {key: verdict[c in known, "!" + c in known]
+                    for key, known in closures.items()} for c in set.union(*families.values())}
+        self.assertEqual(rows, self.rows)
+        suffering = ("431", "Nestorius", "Cyril12", "Leo28", "451", "553", "Gregory101")
+        expected = {
+            "hypostasis": (2, {"362", "Tert25", "382", "553"},
+                           {frozenset(("Tert25", k)) for k in ("362", "382", "553")}),
+            "will": (2, {"681", "2014"}, {frozenset(("681", "2014"))}),
+            "nature": (1, {"2014"}, {frozenset(["2014"])}),
+            "suffering": (1, set(suffering), {frozenset([k]) for k in suffering}),
+        }
+        lines = []
+        pairs = []
+        empty = dialogue.close()
+        for family, (cost, first, lists) in expected.items():
+            group = {c: rows[c] for c in families[family]}
+            local = list(combinations(group.values(), 2))
+            pairs.extend(local)
+            depth, roots = optimal(group)
+            winners, checked = fixed(local, cost)
+            self.assertEqual((depth, roots, winners), (cost, first, lists))
+            self.assertEqual(checked, 254 if cost == 2 else 23)
+            size, = {len(w) for w in winners}
+            self.assertEqual(size, depth)
+            self.assertLess(3 ** (depth - 1), len(group))
+            keys = ", ".join(k for k in KEYS if k in roots)
+            choices = " / ".join(" + ".join(g) for g in combinations(KEYS, size)
+                                 if frozenset(g) in winners)
+            lines.append(f"{family} | {len(group)} | {depth} | {size} | {keys} | {choices}")
+
+            trial = {c: dict(row, Tert25=dialogue.status(empty, c))
+                     for c, row in group.items()}
+            if family == "hypostasis":
+                self.assertEqual(optimal(trial), (inf, set()))
+                self.assertEqual({frozenset((a, b)) for a, b in combinations(trial, 2)
+                                  if trial[a] == trial[b]}, {
+                    frozenset(("count(essences,one)", "count(hypostases,three)")),
+                    frozenset(("count(essences,three)", "count(hypostases,one)")),
+                })
+            else:
+                self.assertEqual(optimal(trial), (depth, roots))
+                self.assertEqual(fixed(list(combinations(trial.values(), 2)), size),
+                                 (winners, checked))
+
+        # One list committed before disclosure must cover all within-family pairs.
+        self.assertEqual(len(pairs), 16)
+        common = ("Tert25", "553", "681", "2014")
+        self.assertEqual(fixed(pairs, 4), ({frozenset(common)}, 9109))
+        for claim in ("count(hypostases,three)", "suffered(word,human)"):
+            self.assertEqual([rows[claim][k] for k in common],
+                             ["open", "supported", "open", "open"])
+        path = RESEARCH / "minimal-questions.md"
+        self.assertTrue(path.is_file(), path)
+        paper = path.read_text(encoding="utf-8")
+        self.assertEqual([line for line in paper.splitlines()
+                          if line.partition(" | ")[0] in families], lines)
+        self.assertIn("The only minimum list is " + ", ".join(f"`{k}`" for k in common), paper)
+        self.assertIn("](minimal-questions.md#when-only-the-family-is-known)",
+                      (RESEARCH / "README.md").read_text(encoding="utf-8"))
+
+    def test_family_tree_leaves(self):
+        def leaves(family, root, follow):
+            paths = {}
+            for name, (key, _) in dialogue.PHRASES.items():
+                if key != family:
+                    continue
+                for claim, row in self.phrases[name].items():
+                    first = row[root]
+                    paths[claim] = (first, row[follow[first]]) if first in follow else (first,)
+            return paths
+
+        self.assertEqual(leaves("hypostasis", "362",
+                                {"supported": "Tert25", "opposed": "Tert25"}), {
+            "count(essences,one)": ("supported", "supported"),
+            "count(hypostases,three)": ("supported", "open"),
+            "count(essences,three)": ("opposed", "opposed"),
+            "count(hypostases,one)": ("opposed", "open"),
+        })
+        self.assertEqual(leaves("will", "681", {"open": "2014"}), {
+            "count(naturalwills,one)": ("opposed",),
+            "count(naturalwills,two)": ("supported",),
+            "count(personalwills,one)": ("open", "supported"),
+            "count(personalwills,two)": ("open", "opposed"),
+        })
+        self.assertEqual(leaves("nature", "2014", {}), {
+            "united": ("supported",), "fusion": ("opposed",), "count(natures,one)": ("open",),
+        })
+        self.assertEqual(leaves("suffering", "431", {}), {
+            "suffered(word,human)": ("supported",), "suffered(word,divine)": ("opposed",),
+        })
