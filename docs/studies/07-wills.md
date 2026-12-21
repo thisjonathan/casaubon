@@ -371,6 +371,107 @@ attribution. No local transcription of either passage lets us check
 the syntax against the linked editions. The proof about compatible
 choices cannot decide which wording a witness used.
 
+## Can refinement connect the two counts?
+
+[Relative.Refinement.injective](../../agda/Counting.agda) gives an
+injection from coarse indices to fine ones **at one respect**. Each
+coarse representative lies in a fine class. If two representatives
+land in the same fine class, weakening makes them equivalent under
+the coarse criterion, so their indices coincide. The stronger local
+comparison across faculties, [FacultyMap.factor and unique](../../agda/Independence.agda),
+uses a shared index of natures. A map on will images respecting those
+indices exists exactly when every identification of wills also
+identifies the corresponding activities. Its values are then forced.
+Neither theorem supplies an index pairing natural faculties with
+personal wills.
+
+### Where does the common domain come from?
+
+Suppose an editor proposes links between eligible bearers in two
+finite frames. Each link gives a pair of classes, one at each end.
+When do **exactly these pairs** form the graph of a surjection from
+source classes to target classes? Two conditions suffice and are necessary.
+
+1. **Every class on each side occurs in a link.**
+2. **Links from the same source class end in the same target class.**
+
+The common domain for refinement is now the **set of links**. Group
+links first by the class of their source and separately by the class
+of their target. By (1), the groups on each reckoning correspond
+bijectively to the original classes on that side. By (2), each source
+group lies in one target group. This is precisely refinement on the
+links. Sending each source group to its containing group gives the
+unique indicated function, onto because every target group contains a
+link. Hence the target count cannot exceed the source count. Conversely,
+a surjective graph covers both sides and a function gives (2).
+The reduction to refinement is a prose argument. The Agda injection
+applies once these two counts on links are presented.
+
+Diagonal links on a single domain recover ordinary refinement.
+Pairing the two faculty images of each nature recovers the
+[activity question](../../agda/README.md#do-two-activities-require-two-wills).
+The sections there ensure coverage. In general even a bearer with
+no link may have a classmate with one. A claim about **each nature**
+would require evidence for each bearer beyond this class test.
+
+### What would the links mean in §8?
+
+In this hypothetical [counting model](../research/theory.md#what-does-the-numeral-count),
+each nature indexes one faculty slot. The acting subject indexes one
+personal will by stipulation. The terms name the indices. The model
+does not identify a faculty with a nature or a will with a person.
+
+```python
+from casaubon.counting import Count, CountFrame
+from casaubon.terms import Term
+
+d, h, w = map(Term, ("divine", "human", "word"))
+natural = CountFrame(Term("naturalwills"), w, "natural faculty", {d, h})
+personal = CountFrame(Term("personalwills"), w, "acting subject", {w})
+fine = Count(natural, [{d}, {h}])
+merged = Count(natural, [{d, h}])
+agent = Count(personal, [{w}])
+assert fine.certifies([d, h]) and agent.certifies([w])
+assert fine.refines(merged) and not merged.refines(fine)
+```
+
+The merged count of one would conflict with both witnesses on the
+natural axis. The personal count of one can stand beside two natural
+wills. Even though `merged` and `agent` have the same number,
+`fine.refines(agent)` raises `ValueError`. Changing just the respect
+or just the eligible set also breaks frame equality.
+
+Suppose both faculties are exercised by the Word and every exercise
+by that agent is referred to the same personal will. The proposed
+links `(d, w)` and `(h, w)` send two classes onto one. The reverse
+links give one input two distinct outputs, so no function respecting
+both links can recover the nature from the agent. Dropping `(h, w)`
+loses coverage for `fine`, though it preserves coverage for `merged`.
+The abstract function to a singleton still exists in either case.
+Its existence cannot establish the missing human attribution.
+
+The [local account of §8](../../sources/07-wills/README.md) warrants
+changing respect where it qualifies the will as personal, and changing
+the eligible bearers where it turns from each nature to the single
+acting subject. A reader could accept both attributions independently.
+To warrant the proposed links as well, a passage would have to ascribe
+the exercise of **both** faculties to that subject and explain why
+identity of agent suffices for identity of personal will. Merely
+following the divine will in the *Exposition* describes agreement.
+Two source classes can just as well map onto two distinct targets,
+one apiece. To infer one personal will for `681` from the links,
+the two faculties would have to lead to the same personal class
+and exhaust the personal count. Its registered
+personal answer remains **OPEN**. Cairo supplies one directly.
+
+The [offline controls](../../tests/test_structure_counts.py) check the
+projected pairs and both separate closures. The proposed links constrain
+an editorial reading and add no signed grants or rules.
+
+```sh
+python3.12 -B -m unittest -v tests.test_structure_counts
+```
+
 ## Replay the two readings
 
 A and B are trial readers. They deliberately share all the grants of
