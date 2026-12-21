@@ -3,7 +3,7 @@
 import argparse
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations
 
 
@@ -75,9 +75,21 @@ def _inferences(known, grants, assumptions):
     }
 
 
+def _ground_counts(linked, full, total):
+    from . import dialogue
+
+    # Every linked sign also follows in full. Outside these pairs both
+    # contexts therefore leave the question open.
+    questions = full.keys() | {dialogue.flip(p) for p in full}
+    counts = Counter((dialogue.status(linked, p), dialogue.status(full, p)) for p in questions)
+    if len(questions) < total:
+        counts["open", "open"] = total - len(questions)
+    return [dict(linked=a, full=b, count=n) for (a, b), n in sorted(counts.items())]
+
+
 def compare_closures(documents, passages, *, include_readings=False, hypothetical=(),
                      include_inferences=False, include_reading_gaps=False,
-                     include_excerpts=False):
+                     include_excerpts=False, include_ground_counts=False):
     """Compare each document with the union of its explicitly linked grants.
 
     >>> from casaubon import catalog, registry
@@ -114,6 +126,25 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     forward closure for each consequence beyond its grants and assumptions.
     A supplied sign has no entry even if a rule could also derive it.
     This trace does not enumerate alternative proofs or certify necessity.
+
+    How much of the letter of 382 can a reader recover from its excerpts?
+    The ten missing signs affect twenty questions because each can be
+    asked in either direction. The remaining 852 stay open on both sides.
+
+    >>> from casaubon import catalog, coverage, registry
+    >>> letter = coverage.compare_closures(
+    ...     {"382": registry.DOCS["382"]}, catalog.load(), include_ground_counts=True)["382"]
+    >>> len(letter["linked_grants"]), len(letter["lost"]), len(letter["changed"])
+    (0, 10, 20)
+    >>> [(c["linked"], c["full"], c["count"]) for c in letter["ground_counts"]]
+    [('open', 'open', 852), ('open', 'opposed', 10), ('open', 'supported', 10)]
+
+    include_ground_counts groups all signed questions by linked and full
+    verdict, in lexical order, omitting zero counts. Each document gets
+    two closures under the registered rules and one comparison over both
+    signs of every well-typed ground atom (currently 2 × 436), without
+    truncation. The 32 signed phrase and sense rows are a separate view
+    of these questions. Repeated readings add nothing to ground counts.
 
     An empty linked closure alone cannot tell us whether any excerpt
     names the document. With include_excerpts, linked_excerpts lists the
@@ -162,6 +193,10 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     from . import dialogue
 
     assumptions = dict.fromkeys(hypothetical, "hypothetical")
+    if include_ground_counts:
+        from .terms import GroundAtoms
+
+        total = 2 * sum(GroundAtoms(head, limit=0).total for head in dialogue.PREDS)
     readings = tuple(_signed_readings()) if include_readings or include_reading_gaps else ()
     if include_reading_gaps:
         # _signed_readings includes both orientations of every reading.
@@ -189,6 +224,8 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
             changed={p: dict(full=dialogue.status(full, p), linked=dialogue.status(linked, p))
                      for p in sorted(questions)},
         )
+        if include_ground_counts:
+            row["ground_counts"] = _ground_counts(linked, full, total)
         if include_excerpts:
             row["linked_excerpts"] = sorted(excerpt_ids[doc["key"]])
         if assumptions:

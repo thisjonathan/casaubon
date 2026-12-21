@@ -37,6 +37,8 @@ class SynodalLetterCoverageTests(unittest.TestCase):
         self.assertEqual(len(row["full"]), 10)
         self.assertEqual(row["linked"], [])
         self.assertEqual(row["lost"], row["full"])
+        self.assertEqual(len(row["lost"]), 10)
+        self.assertEqual(len(row["changed"]), 20)
         self.assertEqual(row["changed"]["created(spirit)"], dict(full="opposed", linked="open"))
         self.assertEqual(row["changed"][denial], dict(full="supported", linked="open"))
         self.assertIn(denial, row["unphrased_lost"])
@@ -47,12 +49,37 @@ class SynodalLetterCoverageTests(unittest.TestCase):
                          [r for r in row["readings"] if r["full"] != r["linked"]])
         self.assertEqual(coverage.audit(self.docs, self.passages), baseline)
 
+    def test_signed_ground_transitions_include_unchanged_questions(self):
+        self.assertIn("include_ground_counts", inspect.signature(coverage.compare_closures).parameters)
+        baseline = coverage.compare_closures(self.docs, self.passages)
+        rows = coverage.compare_closures(self.docs, self.passages, include_ground_counts=True)
+        self.assertEqual(rows["382"]["ground_counts"], [
+            dict(linked="open", full="open", count=852),
+            dict(linked="open", full="opposed", count=10),
+            dict(linked="open", full="supported", count=10),
+        ])
+        for row in rows.values():
+            self.assertEqual(sum(cell["count"] for cell in row.pop("ground_counts")), 872)
+        self.assertEqual(rows, baseline)
+
+        # The hypothetical affirmation clashes only with the full letter.
+        trial = coverage.compare_closures(
+            self.docs, self.passages, hypothetical=("created(spirit)",), include_ground_counts=True,
+        )["382"]
+        self.assertEqual([cell for cell in trial["ground_counts"] if cell["full"] == "both"], [
+            dict(linked="opposed", full="both", count=1),
+            dict(linked="supported", full="both", count=1),
+        ])
+
     def test_synthetic_essence_link_leaves_personal_count_open(self):
         grant = "count(essences,one)"
         trial = replace(self.passages[0], id="synthetic-382-essence",
                         document="382", grants=(grant,))
         before = self.compare()["382"]
         after = self.compare(trial)["382"]
+        self.assertIn(dict(phrase="three hypostases", sense="essence",
+                           claim="count(essences,three)", linked="open", full="opposed"),
+                      before["changed_readings"])
         self.assertEqual(after["linked_grants"], [grant])
         self.assertEqual(after["linked"], [
             "!count(essences,three)", "!count(essences,two)", grant,
