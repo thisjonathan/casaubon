@@ -505,10 +505,12 @@ while p and i are the fork projection and inclusion above. The target
 (b,c) passes the test in the fork because b survives, but repeating b
 loses c. The target (c,c) passes only the test in the square because
 the fork sends c back to b. Both yield (b,b) for different reasons.
-Only the second loss depends on treating generation and procession as
-one relation and leaving the recipients unnamed. Retaining the separate
-predicates of `381` would invalidate the fold from c to b while still
-allowing the diagonal reduction.
+The diagonal can still move the vertex (b,c) when generation and
+procession have separate predicates, although that pair then ceases
+to be an edge target. The second loss requires a further freedom.
+Sending c to b in the fork would destroy the procession fact under
+the separate predicates of `381`, or move a named recipient if both
+names were retained.
 
 The intermediate fork itself shows why a retraction need carry no
 minimality certificate. It retracts from its square even though sending
@@ -518,12 +520,84 @@ of the edge fixes the named root and the only possible target, hence is
 injective. By `CoreOf.bound`, every presentation admitting maps both ways
 with this edge has at least two vertices.
 
+### When has the last fold been found?
+
+The proof for the edge can inspect every possible target. On a larger
+graph, [the reduction search](../../casaubon/explore.py) takes a shortcut.
+As soon as it sends x to y, it fixes y. This limits the search to
+**idempotent** maps, those satisfying e(e(x)) = e(x) everywhere.
+Yet `CoreOf.minimal` requires injectivity of *every* endomorphism.
+Could a map that moves its own image still merge two recipients?
+
+Adding a third unnamed leaf d to the fork makes the difficulty visible.
+The extra leaf is a test of the argument, with no counterpart in the
+creed. On the three arrows a → b, a → c and a → d, a map fixing a
+can exchange b and c while sending d to b. It merges c and d, yet
+moves their common image b. The search would never build that map.
+Its square, however, fixes a, b and c and sends d to c. The exchange
+has disappeared while the collision survives.
+
+This distinction accounts for the gap between two counts in the
+[exhaustive check](../../tests/test_theorem_retract_compose.py).
+Of the 256 assignments on four vertices, 27 preserve the arrows and
+the name a, since each leaf can go to any of three leaves. Six permute
+the leaves, so 21 maps merge vertices. Only nine are proper idempotents.
+Three choose a single fixed leaf and six choose two fixed leaves and
+send the remaining one to either. Naming all four vertices leaves
+only identity among the same 256 assignments. The difference comes
+entirely from the constraints on maps.
+
+[`FinitePowers`](../../agda/Patterns.agda) proves that **every
+endomorphism has an idempotent positive power** given a list covering
+the sorts and, for each sort, a list covering its values. Empty lists
+and repeated entries are allowed wherever coverage holds. Each leaf
+of a `Positive` proof contributes one copy of the original map, and
+each branch composes two powers. Consequently the construction preserves
+every name and fact at its sorted ports, even when the signature has
+infinitely many relation symbols.
+
+For one starting value x, the proof follows its orbit, removing a
+position from the covering list at each step. When a position recurs,
+a positive power fixes the value there. To work back along the path,
+suppose a power h already satisfies h²(f(x)) = h(f(x)). Since h
+commutes with f, that equation holds at all later points, including
+h(x). Thus h³(x) = h²(x), and applying h once more shows that h²
+is idempotent at x. This gives a power for one starting value.
+Taking any further positive power preserves idempotence there, so
+the proof can repeat the construction for each remaining value and
+sort. The result of `idempotent-power` is one map that works everywhere.
+
+The lemma `collision` explains why positivity matters. Once f sends
+two values to the same place, every positive power agrees on them.
+If all idempotents act as identity, the two values must therefore
+have been equal. Even a refutation of every nonidentity idempotent
+suffices for `no-fold→minimal`. Coverage chooses a list position for
+each value. Equal positions give equal values, while different chosen
+positions witness inequality and would expose a moved value.
+Conversely, `minimal→no-fold` needs no finiteness. Injectivity cancels
+the outer e in e(e(x)) = e(x). Given a retraction onto the finite
+model, `certify` supplies the missing minimality field.
+
+A successful fold and an exhausted search answer different questions.
+With vertices in the order a, b, c, d and only a named, `search_core`
+has made one reduction after nine visits but reports truncation.
+The tenth visit completes the check on the remaining edge a → b.
+Stopping early leaves open whether some unvisited branch contains
+another fold. Agda proves the criterion conditional on exclusion of
+all such maps. It does not verify Python’s enumeration, pruning or
+budget accounting. Nor does minimality restore the assignments lost
+on the way to the edge, or give it the product’s universal property.
+
 ### Reproducing the query check
 
 The [successive reductions test](../../tests/test_theorem_retract_compose.py)
 checks the six maps on names and edges, both starting vertices of the
 edge and all nine pairs in the square. Only (a,a) and (b,b) return
-unchanged. It runs with
+unchanged. The same test file enumerates the star assignments under
+both naming choices and checks the sixth power of each admissible
+map with a named source. Six suffices here because every leaf reaches
+a cycle within two steps and each possible cycle length divides six.
+It also compares the nine- and ten-visit budgets. The command is
 `python3.12 -B -m unittest tests.test_theorem_retract_compose`.
 
 From the root, `python3.12 -B -m unittest tests.test_foundations_cores`
@@ -558,4 +632,22 @@ returned = returns (ProductRetract.from-core core) merged tt
 
 failure : (w : Witness small fork) → assign w tt y ≢ assign w tt z → ⊥
 failure = no-distinct
+
+open import Agda.Builtin.List using ([]; _∷_)
+open import Closure using (here; later)
+open FinitePowers large
+
+finiteFork : Finite
+finiteFork = record
+  { sorts = tt ∷ []
+  ; listed = λ { tt → here }
+  ; values = λ _ → a ∷ b ∷ c ∷ []
+  ; covers = λ { _ a → here ; _ b → later here ; _ c → later (later here) }
+  }
+
+foldPower : Power (up ∘ᵐ down) Idempotent
+foldPower = idempotent-power finiteFork (up ∘ᵐ down)
+
+stillMerged : run (Power.map foldPower) tt b ≡ run (Power.map foldPower) tt c
+stillMerged = collision (Power.exponent foldPower) tt {b} {c} refl
 ```
