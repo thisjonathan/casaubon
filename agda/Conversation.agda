@@ -406,6 +406,64 @@ module PriorPath where
   readyExample : Ready B example
   readyExample = (λ _ → inferred) , tt , (λ _ → given repeated)
 
+module GrantContraction where
+  open import Base using (_≢_)
+  open ExtensionExchange using (carry)
+
+  -- The earlier occurrence may lie behind intervening extensions.
+  module For (Γ : World) (s : Voice) (g : Grant) (prior : Γ s g) where
+    Δ = Extend Γ s g
+
+    retract : (t : Voice) → Inclusion (Δ t) (Γ t)
+    retract t (old h) = h
+    retract .s (new refl) = prior
+
+    speakerForward : (t : Voice) (p : Signed) (v : Verdict) →
+                     Status (Γ t) p v → Status (Δ t) p v
+    speakerForward t = carry old (retract t)
+
+    speakerBackward : (t : Voice) (p : Signed) (v : Verdict) →
+                      Status (Δ t) p v → Status (Γ t) p v
+    speakerBackward t = carry (retract t) old
+
+    keep : Inclusion (Pool Γ) (Pool Δ)
+    keep (via t h) = via t (old h)
+
+    shrink : Inclusion (Pool Δ) (Pool Γ)
+    shrink (via t h) = via t (retract t h)
+
+    poolForward : (p : Signed) (v : Verdict) →
+                  Status (Pool Γ) p v → Status (Pool Δ) p v
+    poolForward = carry keep shrink
+
+    poolBackward : (p : Signed) (v : Verdict) →
+                   Status (Pool Δ) p v → Status (Pool Γ) p v
+    poolBackward = carry shrink keep
+
+  module Commit (Γ : World) (s : Voice) (p : Signed) where
+    once = Extend Γ s (local p)
+    open For once s (local p) (new refl) public
+
+    earlier latest : Derive (Δ s) p
+    earlier = given (old (new refl))
+    latest = given (new refl)
+
+    distinct : earlier ≢ latest
+    distinct ()
+
+    merged : transport (retract s) earlier ≡ transport (retract s) latest
+    merged = refl
+
+  -- A already supplied the birth. B can now finish the argument alone.
+  withB = Extend Γ₃ B (local birth)
+
+  privateTitle : Derive (withB B) title
+  privateTitle = rule-title (rule-birth (given (old (new refl))) (given (new refl)))
+                            (given (old (old (new refl))))
+
+  noReturn : Transport (withB B) (Γ₃ B) → ⊥
+  noReturn back = neither B (back privateTitle)
+
 -- A prefix before one fixed private question. Read from the first turn.
 -- The index lists the grants visible to that speaker, including shared books.
 module Renumber where

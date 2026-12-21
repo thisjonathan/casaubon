@@ -907,9 +907,71 @@ collapse : reverseExample (given (new refl)) ≡ inferred
 collapse = refl
 ```
 
-Here the citation changes because B speaks again. Another speaker’s
-intervention can also change a citation, simply by shifting the turn
-numbers.
+### Who repeats the premise?
+
+In Cyril’s argument, the birth of Mary’s child can establish the
+Word’s human birth only if the reader accepts the identification of
+the two. The [mapping of `431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
+supplies both premises together. Suppose instead that A supplies the
+birth and B accepts the identification and the Word’s divinity, as in
+[the earlier trial](#try-the-strict-inclusion). Whose assent would let
+B complete the argument alone?
+
+This variation starts without books, commitments or readings. It keeps
+the three premises in force and repeats the first after B has spoken.
+
+```text
+A + born(child,mary,human)
+B + god(word)
+B + sameperson(child,word)
+A + born(child,mary,human)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+Deleting turn 4 leaves both private answers OPEN and the pool SUPPORTED.
+With the repetition, the pooled proof cites turn 4 in place of turn 1,
+but the same three answers stand. Changing just the speaker on turn 4
+to B also leaves the pool SUPPORTED. This time B can supply every leaf
+of the argument. [GrantContraction.privateTitle](../../agda/Conversation.agda)
+gives that proof, and [GrantContraction.noReturn](../../agda/Conversation.agda)
+shows why it cannot go back to B’s earlier context. If B merely reported
+the identification, even adding the birth to B’s grants would leave
+the title OPEN in this fragment. The trial changes who accepts a premise
+while keeping the [local reading](../../sources/04-ephesus/README.md) fixed.
+The [edition](https://www.papalencyclicals.net/councils/ecum03.htm) was
+not consulted.
+
+For A’s repetition, the private result already follows from `PriorPath`.
+There is a stronger reason why all the answers survive together.
+In any world Γ, suppose the speaker s already holds the very grant g
+being added. Every old occurrence remains available, and a use of the
+new one can refer back to that earlier grant **at the same voice**.
+This works for a book or a local commitment of either sign. A pooled
+supplier alone would suffice for [Attribution.RepeatedGrant](../../agda/Attribution.agda),
+but might change the voice at a leaf, as B’s new argument illustrates.
+
+For every signed question and verdict,
+[GrantContraction.For.speakerForward](../../agda/Conversation.agda) and
+[GrantContraction.For.speakerBackward](../../agda/Conversation.agda)
+carry a certificate in either direction for any chosen speaker.
+Keeping the supplier at each leaf gives the same result for the pool
+in [GrantContraction.For.poolForward](../../agda/Conversation.agda) and
+[GrantContraction.For.poolBackward](../../agda/Conversation.agda).
+To carry OPEN forward, for example, one sends any proposed proof of
+either sign back to the context where it was excluded. No decision
+procedure for arbitrary worlds is assumed.
+
+For two successive commitments by s to the same signed claim,
+[GrantContraction.Commit.distinct](../../agda/Conversation.agda)
+distinguishes the two direct proofs in the final world.
+[GrantContraction.Commit.merged](../../agda/Conversation.agda) shows
+that sending them back gives the same proof. The [Python check](../../tests/test_theorem_script_idempotent.py)
+compares signed closures and tracks the selected birth citation.
+Repetition accounts for the new citation here. In a longer exchange,
+another speaker can shift the turn numbers without adding anything
+to A’s argument.
 
 ## Does a new turn number change the proof?
 
