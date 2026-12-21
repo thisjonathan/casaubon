@@ -164,7 +164,9 @@ with the Word’s divinity, establishes the title. Whether Mary gave
 divinity its beginning calls for a different predicate. Cyril can
 deny that she did and still call her *Theotokos*.
 
-The same identification allows Cyril to attribute the child’s
+Who suffered? The question arises also in
+[Athanasius’s account of the offering](history/incarnation-agency.md).
+For Cyril, identifying the child with the Word allows him to attribute the child’s
 suffering to the Word in his humanity, provided we have grounds
 for saying that the child suffered. An earlier witness brings out
 the force of that proviso. In its reading of
