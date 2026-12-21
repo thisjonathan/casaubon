@@ -686,26 +686,88 @@ of Cyril’s denial intact.
 
 These are hypothetical withdrawals of individual local grants.
 Retaining the book grant for `431` would supply the lost premise again.
-The [book-free title criterion](../../agda/GrantSupports.agda) also
-allows a direct grant of the Word’s human birth, which would bypass I
-and B. Neither assignment supplies it. No reply or later declaration
-enters the trial.
-
-For each permitted question, `Withdrawal` removes the specified grants
-from the original scope. Given a certified verdict there,
-`signedObservation` identifies its positive coordinate with the
-existence of a derivation whose leaves all remain. `GrantSupports.inside`
-locates those leaves and `GrantSupports.rebuild` replays any such proof.
-The same argument for the opposite sign accounts for denials. A proof
-that no derivation survives supplies no signed denial. Restricting the
-search to minimal supports additionally needs extraction within every
-surviving scope. `PrivateSupply.byDeletion` suffices given decidable
-grant equality and derivability of the sign on finite grant lists.
-
-Agda checks the general law and a two-omission example in `TargetExample`.
-The [finite check](../../tests/test_theorem_separating_questions.py)
+No reply or later declaration enters the trial. Agda checks the general
+recovery law and a two-omission example in `TargetExample`. The
+[finite check](../../tests/test_theorem_separating_questions.py)
 compares forward closure with backward search for all 18 assignments
-and each of the nine interventions. From the repository root it runs with
+and each of the nine interventions.
+
+### How much must the editor withhold to expose the grounds of the title?
+
+Withdrawing identity worked because it interrupted the attribution of
+the child’s birth to the Word. Yet an editor might take Cyril to affirm
+the Word’s human birth directly. On that reading, even a reader who
+cannot establish the identity still has the premise needed alongside
+divinity. What would now distinguish an editor who infers the title
+from one who also grants it outright?
+
+We start afresh with two hypothetical accounts, each granting I, G, B
+and **H**, the Word’s human birth, `born(word,mary,human)`. Only the
+second also grants the title directly, and that grant is protected.
+Both H as a premise and the direct title are editorial additions.
+In the registered `431` both remain conclusions. The trial uses just
+these local grants, without a book or a prior omission. It leaves the
+reading of the indexed denial of divine origin unchanged.
+
+The [classification of book-free proofs](../../agda/GrantSupports.agda)
+in `MarianTitle` explains why the two accounts initially agree.
+The first has two inclusion-minimal supports for the title, {G, H}
+and {I, G, B}. Withdrawing H alone leaves the second route free to
+derive the very claim that was withdrawn. Conversely, withdrawing I
+or B alone leaves the first route intact. The second account adds a
+third support consisting of the title itself.
+
+We apply the same withdrawal to each account and compare only the
+resulting title verdicts. Each eligible grant costs one. The computation
+tests every subset, including the empty set, under each policy.
+
+| Eligible grants | Subsets tested | Separating subsets | All withdrawals of least cost |
+| --- | ---: | ---: | --- |
+| I, G, B, H | 16 | 11 | {G} |
+| I, B, H | 8 | 3 | {I, H} or {B, H} |
+| I, B | 4 | 0 | None |
+
+The first two policies both reveal the convention in one question.
+They differ in what that question costs. G occurs in both inferred
+supports, so withdrawing it alone suffices. Once G is protected,
+the editor must withhold H and also interrupt the identification
+route by removing I or B. Protecting H as well preserves {G, H} even
+if the editor withdraws everything permitted. Whenever the accounts
+do separate, the first becomes OPEN in this fragment and the second
+remains SUPPORTED. Neither supplies a denial of the title.
+
+The same argument applies when a denial makes the difference.
+For instance, SUPPORTED and BOTH agree on the affirmation and differ
+only on the denial. For a given budget, [`BudgetWithdrawal`](../../agda/Recovery.agda)
+proves the following `withdrawalCriterion`. A permitted withdrawal
+within budget distinguishes the certified verdicts exactly when some
+such withdrawal **spares a minimal support on one side and meets every
+minimal support on the other**, for the same sign. Either side may
+supply the surviving proof. The supports belong to the original
+accounts, and meeting a support requires an actual withdrawn grant
+in it. Both directions preserve the chosen withdrawal and its cost.
+
+To see why, `Withdrawal` takes the original grants left after removal.
+Given a certified verdict there, `signedObservation` and
+`oppositeObservation` relate its two coordinates to derivations whose
+leaves remain available. A surviving derivation yields a minimal
+support inside the remaining grants by `PrivateSupply.Extraction`.
+Where the sign is absent, searching the finite leaves of a proof of
+any proposed minimal support must find a withdrawn grant. Otherwise
+the proof could be replayed there. Conversely, a spared support
+replays directly, while any surviving proof on the other side would
+yield a minimal support missed by the withdrawal. Ruling out that
+proof supplies no derivation of the opposite sign.
+
+This [withdrawal argument](../research/fragile-readings.md) assumes
+decidable membership in each removal and extraction for both signs
+in every subscope of each original account. `PrivateSupply.byDeletion`
+provides extraction given decidable grant equality and decidable
+derivability of the relevant sign on finite grant lists. The policy
+specifies permission and a natural-number cost separately. The proof
+requires no enumeration of policies or actions. The finite trial
+finds the minima by enumeration and checks both signs against backward
+proof search on the same grants. Both Cyril trials run with
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_separating_questions

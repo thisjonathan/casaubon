@@ -1324,3 +1324,169 @@ module TargetExample where
 
   hiddenConvention : succeeds (Convention.decideRecovery 1) ≡ false
   hiddenConvention = refl
+
+-- A policy assigns a cost and a common removal to each intervention.
+-- It may protect grants or permit only particular combinations.
+module BudgetWithdrawal (q : Signed) where
+  open import Base using (_≢_; fst; snd; sym; ⊥-elim)
+  open import KnowledgeOrder using (Inclusion; Positive; module Semantics)
+  open import StatusLaws using (swap)
+  open GrantSupports using (Scope; Dec; yes; no; leaf; fork; Member;
+    left; right; Minimal; proof; inside; tree; collect)
+  open GrantSupports.PrivateSupply using (Extraction; Support; support)
+
+  data Side : Set where
+    first second : Side
+
+  other : Side → Side
+  other first = second
+  other second = first
+
+  data Sign : Set where
+    asked contrary : Sign
+
+  literal : Sign → Signed
+  literal asked = q
+  literal contrary = opposite q
+
+  bit : Sign → Verdict → Set
+  bit asked v = Positive v
+  bit contrary v = Positive (swap v)
+
+  -- The two bits are independent, including at both and unsettled.
+  data Gap (v w : Verdict) : Set where
+    forward : ∀ k → bit k v → (bit k w → ⊥) → Gap v w
+    backward : ∀ k → bit k w → (bit k v → ⊥) → Gap v w
+
+  gap : ∀ v w → v ≢ w → Gap v w
+  gap supported supported f = ⊥-elim (f refl)
+  gap supported opposed _ = forward asked tt (λ ())
+  gap supported unsettled _ = forward asked tt (λ ())
+  gap supported both _ = backward contrary tt (λ ())
+  gap opposed supported _ = backward asked tt (λ ())
+  gap opposed opposed f = ⊥-elim (f refl)
+  gap opposed unsettled _ = forward contrary tt (λ ())
+  gap opposed both _ = backward asked tt (λ ())
+  gap unsettled supported _ = backward asked tt (λ ())
+  gap unsettled opposed _ = backward contrary tt (λ ())
+  gap unsettled unsettled f = ⊥-elim (f refl)
+  gap unsettled both _ = backward asked tt (λ ())
+  gap both supported _ = forward contrary tt (λ ())
+  gap both opposed _ = forward asked tt (λ ())
+  gap both unsettled _ = forward asked tt (λ ())
+  gap both both f = ⊥-elim (f refl)
+
+  module Trial {Action : Set} (allow : Action → Set) (cost : Action → Nat)
+      (remove : Action → Scope) (decide : ∀ a g → Dec (remove a g))
+      (original : Side → Scope) (answer : Action → Side → Verdict)
+      (cert : ∀ a i → Status (Withdrawal.remaining (original i) (remove a)) q (answer a i))
+      (extract : ∀ i k → Extraction (original i) (literal k)) where
+
+    module At (a : Action) where
+      record Hit (M : Scope) : Set where
+        constructor hit
+        field
+          grant : Grant
+          used : M grant
+          removed : remove a grant
+
+      -- Search one finite proof, even when its ambient scope is infinite.
+      search : ∀ t → Dec (Hit (Member t))
+      search (leaf g) with decide a g
+      ... | yes r = yes (hit g GrantSupports.here r)
+      ... | no f = no λ { (hit _ GrantSupports.here r) → f r }
+      search (fork l r) with search l
+      ... | yes (hit g p x) = yes (hit g (left p) x)
+      ... | no f with search r
+      ...   | yes (hit g p x) = yes (hit g (right p) x)
+      ...   | no h = no λ { (hit g (left p) x) → f (hit g p x)
+                          ; (hit g (right p) x) → h (hit g p x) }
+
+      module Evidence (i : Side) where
+        open Withdrawal (original i) (remove a)
+
+        readBit : ∀ k → bit k (answer a i) → Surviving (literal k)
+        readBit asked = Coordinate.sound (signedObservation q _ (cert a i))
+        readBit contrary = Coordinate.sound (oppositeObservation q _ (cert a i))
+
+        writeBit : ∀ k → Surviving (literal k) → bit k (answer a i)
+        writeBit asked = Coordinate.complete (signedObservation q _ (cert a i))
+        writeBit contrary = Coordinate.complete (oppositeObservation q _ (cert a i))
+
+      module On (i : Side) (k : Sign) where
+        open Withdrawal (original i) (remove a)
+        Present : Set
+        Present = bit k (answer a i)
+
+        Spared Blocked : Set₁
+        Spared = Support remaining (literal k)
+        Blocked = (M : Scope) → Inclusion M (original i) → Minimal M (literal k) → Hit M
+
+        open Evidence i
+
+        spare : Present → Spared
+        spare p = extract i k {remaining} fst (replay (readBit k p))
+
+        recover : Spared → Present
+        recover (support M j m) =
+          writeBit k (survives M (proof m) (λ x → j (inside (proof m) x)))
+
+        -- An untouched proof of any proposed minimum would contradict
+        -- absence. The search returns an actual common grant.
+        block : (Present → ⊥) → Blocked
+        block absent M j m with search (tree (Semantics.least collect (proof m)))
+        ... | yes (hit g x r) = hit g (inside (proof m) x) r
+        ... | no f with absent (writeBit k (survives M (proof m)
+                         (λ x → j (inside (proof m) x) , λ r → f (hit _ x r))))
+        ...   | ()
+
+        -- Conversely, extraction shrinks a putative surviving proof
+        -- to a minimum, which the withdrawal must both hit and spare.
+        exclude : Blocked → Present → ⊥
+        exclude all p with spare p
+        ... | support M j m with all M (λ x → fst (j x)) m
+        ...   | hit g x r = snd (j x) r
+
+      record Cut : Set₁ where
+        constructor cut
+        field
+          side : Side
+          sign : Sign
+          spared : On.Spared side sign
+          blocked : On.Blocked (other side) sign
+
+      Different : Set
+      Different = answer a first ≢ answer a second
+
+      separate : Different → Cut
+      separate d with gap _ _ d
+      ... | forward k p f = cut first k (On.spare first k p) (On.block second k f)
+      ... | backward k p f = cut second k (On.spare second k p) (On.block first k f)
+
+      carry : ∀ k {v w} → v ≡ w → bit k v → bit k w
+      carry _ refl x = x
+
+      distinguish : Cut → Different
+      distinguish (cut first k s b) eq =
+        On.exclude second k b (carry k eq (On.recover first k s))
+      distinguish (cut second k s b) eq =
+        On.exclude first k b (carry k (sym eq) (On.recover second k s))
+
+    record Within {ℓ} (n : Nat) (P : Action → Set ℓ) : Set ℓ where
+      constructor use
+      field
+        action : Action
+        permitted : allow action
+        affordable : cost action ≤ n
+        evidence : P action
+
+    record Criterion (n : Nat) : Set₁ where
+      field
+        necessary : Within n At.Different → Within n At.Cut
+        sufficient : Within n At.Cut → Within n At.Different
+
+    withdrawalCriterion : ∀ n → Criterion n
+    Criterion.necessary (withdrawalCriterion n) (use a ok bound d) =
+      use a ok bound (At.separate a d)
+    Criterion.sufficient (withdrawalCriterion n) (use a ok bound c) =
+      use a ok bound (At.distinguish a c)
