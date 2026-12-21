@@ -29,7 +29,9 @@ class ReaderGuideTests(unittest.TestCase):
                 label, start, end = match.groups()
                 # A later comparison cannot repair the first citation after the link.
                 first = paragraph.find(marker, match.end())
-                if label == citation or (first != -1 and prose_citation.match(paragraph, first)):
+                if label == citation or (
+                    document == "Arius" and first != -1 and prose_citation.match(paragraph, first)
+                ):
                     links.append((int(start), int(end)))
         self.assertEqual(len(links), 1, f"Expected one case link for {citation}")
         start, end = links[0]
@@ -68,6 +70,20 @@ class ReaderGuideTests(unittest.TestCase):
                 self.assertNotEqual(redirected, guide)
                 with self.assertRaisesRegex(AssertionError, "Closing anathemas §2"):
                     self.assert_case_citation(redirected, "325", "!priorabsence(word)")
+
+    def test_later_nicene_citation_cannot_mask_profession_label(self):
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        self.assert_case_citation(guide, "325", "!priorabsence(word)")
+        redirected = guide.replace("[`325`, Closing anathemas §2]", "[`325`, Profession §1]", 1)
+        self.assertIn("[`325`, Profession §1](../../sources/01-nicaea/case.json#L14-L16)", redirected)
+        masked = redirected.replace(
+            "supplies the denial directly.",
+            "supplies the denial directly. Compare `325`, Closing anathemas §2.",
+            1,
+        )
+        self.assertNotEqual(masked, redirected)
+        with self.assertRaisesRegex(AssertionError, "Closing anathemas §2"):
+            self.assert_case_citation(masked, "325", "!priorabsence(word)")
 
     def test_prior_absence_from_phrase_to_judgments(self):
         guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
