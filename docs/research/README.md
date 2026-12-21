@@ -230,6 +230,17 @@ would erase an agreement that is visible in their conclusions. Whether
 *unum principium* warrants the [contextual reading](observations.md#a-family-of-mappings-for-augustine)
 remains a question about the text.
 
+The [comparison with Florence](common-ground.md#what-disappears-when-augustine-supplies-only-the-count)
+shows what turns on that choice. If Augustine supplies only the count,
+both witnesses still exclude two principles, but their agreement
+against the Father as sole origin disappears before comparison.
+Only Florence now supplies joint origin. Over the 46 registered
+direct signs, each reachable denial has a unique minimal support,
+so whenever both witnesses still derive it, they share the premises
+it needs. Whether we intersect the direct grants or the conclusions,
+neither order loses any of the 9,520 denial matches that remain
+across the 114 single withdrawals.
+
 What if John’s reader takes the Father to be the sole source and
 records only that stronger claim? The reader can still derive
 procession from the Father, but withdrawing exclusivity now costs

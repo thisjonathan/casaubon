@@ -196,14 +196,78 @@ survival from a single displayed proof by finding all its starting
 premises among the other witness’s grants. If even one is missing,
 we have ruled out only that proof.
 
-[Agda’s passion proof](../../agda/KnowledgeOrder.agda#L1030-L1072)
-compares grants of whole books for Gregory and Leo. Our census
-intersects individual signed claims. Even at that finer level the
-answer turns on what an editor admits as a premise. If we follow
-the catalog back into Augustine’s preceding argument, we find an
-agreement with John that shared premises cannot sustain. If we stop
-at the count of one principle, we have yet to establish that the
-two passages agree about procession from the Father.
+## Why do all the denials survive?
+
+Of the 85 agreements on a denial, 61 require an inference on both
+sides. Why does none of these go the way of the two inferences to
+human suffering? [Agda’s passion proof](../../agda/KnowledgeOrder.agda#L1023-L1072)
+compares grants of whole books for Gregory and Leo. Its general bound,
+`VerdictMeet.common-bound`, tells us that a common context can yield
+at most what both sides establish independently. To recover a denial
+in the other direction we need to know what every proof of it requires.
+
+The [test for shared grants](theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)
+asks whether the grants common to all suppliers of a sign suffice to
+prove it. Here we apply that intersection test to **every subset of
+the 46 distinct direct signs**, allowing an editor to withhold even
+grants that always occur together in the 22 fragments. We need no
+assumption about pooling. A support is a set of grants from which
+the sign follows. It is minimal if no proper subset suffices.
+
+For a reachable sign, **all pairs of grant sets preserve agreement
+on intersection if and only if the sign has a unique minimal support**.
+Every set that proves the sign contains a minimal support. Among
+its finitely many subsets that suffice, one of least size will do.
+If there is only one minimal support,
+both sets contain it and so does their intersection. Conversely, two
+distinct minimal supports prove the sign separately, but their
+intersection is a proper subset of each and cannot prove it. This
+argument works even when the sole support needs several premises.
+
+Of the 65 reachable signs, precisely the five affirmations that
+account for the 26 losses have more than one minimal support. For
+each of the 30 denials the unique support consists of a single grant.
+Thirteen denials are themselves direct grants, sixteen follow from
+exact counts and one follows from joint origin. Consequently, however
+many grants an editor withdraws, a denial that both witnesses can
+still derive will follow from what they still grant in common.
+
+## What disappears when Augustine supplies only the count?
+
+In the [local record for Florence](../../sources/catalog.json#L255-L269)
+(`1439`, [*Laetentur caeli*, §1300, concluding clause](https://www.clerus.org/bibliaclerusonline/en/dvr.htm)),
+*ex utroque* and *ab uno principio* occur in the same clause.
+The catalog glosses them as “from both” and “from one principle”.
+Its reading takes “both” to refer to the Father and Son identified
+in the preceding clause. With that identification and the wider
+reading of Augustine V.14.15, both
+fragments exclude two principles and both exclude the Father as
+sole origin. Their shared premises sustain both denials.
+
+Restricting Augustine to *unum principium* separates the two answers.
+The exact count still excludes two principles for Augustine, for
+Florence and on their common ground. But only Florence now supplies
+the joint origin from which the rule `jointnotsole` excludes the
+Father alone. Asked whether the Father is the sole origin, the three
+positions answer OPEN, OPPOSED and OPEN respectively. Augustine’s
+selected words leave the question unsettled. The agreement disappears
+before comparison, when the editor withholds a premise from one side.
+
+Each of the 85 original denial matches disappears under exactly two
+single withdrawals, one at each witness. Removing each of the 114
+document grants in turn and comparing all 231 pairs therefore leaves
+85 × 114 − 2 × 85 = 9,520 denial matches. Across these trials neither
+order loses a denial that the other retains, although intersecting
+first reduces the total number of signed matches from 27,300 to 24,400.
+
+The restriction to registered grants matters. Suppose one speaker
+grants exactly one principle and another grants exactly two. The
+second premise lies outside the 46 direct signs. Under the same
+rules both speakers now oppose **three** principles, each by a
+different count. Their direct grants have empty intersection, so the
+common answer is OPEN. Here the denial disappears only when we
+intersect first. Nothing in the meaning of denial protects it from
+the difficulty we first encountered in John and Augustine.
 
 **Reproduction.** The test starts with every direct grant or rule
 conclusion, since no other sign can enter closure. Working backwards
@@ -213,6 +277,11 @@ grant finishes a branch, the search follows every alternative rule
 until it reaches grants or exhausts the branch. For every pair, the
 conclusions with a route available to both witnesses coincide exactly
 with those obtained independently by forward inference from shared grants.
+The test also compares the minimal leaf sets with the
+[fixed-point calculation](../../casaubon/theory.py), then checks both
+orders after each single withdrawal. The criterion for arbitrary
+withdrawals is a paper argument. Agda checks verdicts in the emitted
+contexts and does not certify this census.
 
 From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
