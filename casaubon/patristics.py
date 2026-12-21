@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import sys
 from unicodedata import combining
 from xml.etree import ElementTree as ET
 
@@ -12,6 +13,7 @@ from .matching import fold
 
 ROOT = Path(__file__).resolve().parents[1] / "sources" / "_texts" / "first1k"
 TEI = "{http://www.tei-c.org/ns/1.0}"
+_READING_CAUTION = "Reading text includes quotations and may include editorial prose."
 
 
 def editions():
@@ -365,7 +367,7 @@ def main(argv=None):
             if args.edition is not None:
                 parser.error("--concordance takes no edition or reference.")
             result = concordance(args.concordance, **bounds)
-            print("Reading text includes quotations and may include editorial prose.")
+            print(_READING_CAUTION)
             for hit in result["hits"]:
                 context = hit["context"].replace("\n", " ")
                 print(f"{hit['edition']} [{hit['reference']}] {hit['urn']} "
@@ -388,6 +390,8 @@ def main(argv=None):
                     message += " “10.” appears inline in the second paragraph of section 9."
                 parser.error(message)
             sections = {args.reference: sections[args.reference]}
+        if needle is not None:
+            print(_READING_CAUTION, file=sys.stderr)
         print(title, urn, sep="\n")
         found = False
         for ref, text in sections.items():
