@@ -755,6 +755,13 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             for start, end in matches(text, needle):
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
+                if whole_words and end - start > width:
+                    required = end - start
+                    advice = (f"This occurrence needs at least --width {required}."
+                              if required <= 240 else
+                              f"Its {required} code points exceed the maximum width of 240.")
+                    raise ValueError(f"The original match at {key} [{ref}] [{start}:{end}] "
+                                     f"exceeds --width. {advice}")
                 if parts is None and need_markup:
                     parts = list(_visible_parts(paragraphs[ref]))
                     if include_region_spans:
@@ -818,6 +825,7 @@ def main(argv=None):
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=("With no arguments list the editions. See sources/_texts/first1k/README.md.\n"
                 "python3.12 -B -m casaubon.patristics oration-28 1 --phrase 'λογος και'\n"
+                "python3.12 -B -m casaubon.patristics oration-29 17 --phrase 'θεον και' --width 9\n"
                 "python3.12 -B -m casaubon.patristics oration-29 17 --search Hort --diagnose"),
     )
     parser.add_argument("edition", nargs="?")
