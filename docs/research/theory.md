@@ -2,31 +2,59 @@
 
 [Research](README.md) · [Finite calculations](../../casaubon/theory.py) · [Independent checks](../../tests/test_structures.py)
 
-A speaker who grants only the child’s birth and one who grants only
-the Word’s divinity both leave Mary’s title open. Their replies conceal
-what each can contribute. Yet when the inputs are **whole documents**,
-the two signs of each reply suffice to compute every pooled reply in
-this collection. What makes the difference?
+Whom did Mary bear? The argument for calling her *Theotokos* turns
+on identifying her child with the Word. A speaker who grants only
+the child’s human birth and one who grants only the Word’s divinity
+both leave the title open. Suppose their interlocutor identifies
+the child with the Word and grants the Word’s divinity. The first
+speaker can supply what the argument still needs. The second can
+only repeat what the interlocutor already grants.
 
-Three mathematical objects recur across the studies.
+Yet when the speakers bring **whole documents** to the discussion,
+their separate answers suffice to compute every pooled answer in
+this collection. Each affirmation or denial that follows from the
+combined premises already follows from a single member of the pool.
+The distribution of proofs among the witnesses explains why. It also
+helps us see how witnesses can agree on a conclusion and still lack
+the means to prove it from the premises they share.
 
-* A **closure** takes grants to signed consequences. It governs
-  [minimal supports](hidden-bridges.md) and [pooling](minimal-pool.md).
-* An **observation** selects what a reader learns from a closure.
-  Equality of observations governs [indistinguishability](silent-pairs.md),
-  [witness selection](witnesses.md) and [questions](minimal-questions.md).
-  Distances between observation vectors govern [error correction](error-correction.md).
-* An **assignment** chooses how a passage enters the calculation.
-  Admissible combinations govern [robustness](observations.md).
-  Requiring one convention across passages can change the answer
-  even when the local options stay the same.
+By a document we mean a fragment as read here. It contributes the
+premises an editor grants on the strength of selected passages.
+Its **closure** comprises those grants and all their signed consequences.
+In studying [minimal supports](hidden-bridges.md) and
+[pooling](minimal-pool.md) we ask which inputs suffice to put a
+conclusion in that closure.
+
+An **observation** records only what the reader asks of the closure.
+The speakers who give the same answer about the title would answer
+differently about the child’s birth. Equality of observations thus
+governs [indistinguishability](silent-pairs.md), the choice of
+[witnesses](witnesses.md) and the choice of [questions](minimal-questions.md).
+Distances between vectors of observations govern
+[error correction](error-correction.md).
+
+Behind each answer lies an **assignment** of a reading to a passage.
+The [robustness](observations.md) of a distinction depends on which
+combinations of readings we admit. As we shall see with Augustine and
+the creed, requiring one convention across texts can change what a
+reader can distinguish even when the local options stay the same.
 
 ## One theorem about all selections
 
-Let $C$ be least closure under finitary positive Horn rules on signed
-atoms. A denial acts as another atom. Document $d$ supplies $D_d$.
-Write $W(p)$ for the documents that prove $p$ individually. The
-following are equivalent for a finite corpus.
+Suppose every document that establishes the Word’s human birth also
+proves the Marian title. A pool that draws the birth from one of these
+documents gains nothing further for the title by drawing the Word’s
+divinity from another. But the birth may itself be inferred. To follow
+the argument back to the direct grants, we need a test that works at
+every step.
+
+Let $D_d$ be the direct grants of document $d$ and $C$ the least closure
+under finitary positive Horn rules on signed atoms. Each rule takes a
+list of premises to a conclusion, its head. An explicit denial is an
+atom in its own right. Failure to prove an affirmation supplies no
+denial. Write $W(p)$ for the set of documents that prove $p$ individually,
+whether by direct grant or by inference. For a finite corpus the
+following are equivalent.
 
 1. For every selection $S$, even the empty one,
    $C(\bigcup_{d\in S}D_d)=\bigcup_{d\in S}C(D_d)$.
@@ -35,31 +63,42 @@ following are equivalent for a finite corpus.
    own selection proves the sign. The pooled bit is their disjunction
    and the empty selection reports zero.
 
-For **2 ⇒ 1**, consider a rule enabled in a union of individual closures.
-One of those closures supplies the indicated premise, so it supplies the
-head too. The union is closed and contains the grants. Monotonicity gives
-the reverse inclusion. For **1 ⇒ 2**, suppose a rule fails the test.
-For each premise choose a supplier outside $W(q)$. Their pool proves
-the head and no individual supplier does. An unconditional rule fails
-with the empty pool. Neither argument uses acyclicity.
+For **2 ⇒ 1**, suppose all the premises of a rule occur in the union
+of the individual closures. Some document in the selection supplies
+the premise singled out by 2, so that very document supplies the head.
+The union is therefore closed. Since it contains the pooled grants,
+it contains their least closure, and monotonicity gives the reverse
+inclusion.
 
-**1 ⇒ 3** follows by regrouping the union. **3 ⇒ 1** follows by adding
-one document at a time. For two signs the operation is coordinatewise
-OR. Combining an affirmation with a denial can still produce BOTH.
+For **1 ⇒ 2**, failure of the inclusion test tells us how to assemble
+a counterexample. For each premise we can choose a supplier outside
+$W(q)$. Together they prove $q$, although none does so individually.
+An unconditional rule already gives a counterexample with the empty
+pool. Neither argument uses acyclicity.
 
-[Closure.agda](../../agda/Closure.agda) proves the first two directions
-for finite rule bodies and arbitrary selections. Necessity takes a test
-that either proves an inclusion or exhibits a counterexample document.
-Finite decidable tables give exactly that test. The proof assumes no
-correspondence with the Python interpreter.
+Regrouping the union by speaker gives **1 ⇒ 3**. Conversely, starting
+with the empty selection and adding one document at a time gives
+**3 ⇒ 1**. For the full verdict we apply OR to each of the two signs
+separately. A pool can therefore answer BOTH when one party affirms
+and the other denies. Each sign still has its own individual witness.
+
+[Closure.agda](../../agda/Closure.agda) proves the implications between
+1 and 2 for finite rule bodies and arbitrary selections. Necessity
+requires a test that either proves an inclusion or exhibits a document
+that violates it. Finite decidable tables provide such a test. The proof
+assumes no correspondence with the Python interpreter, so the question
+of which premises satisfy 2 in this collection falls to a separate
+calculation.
 
 ### What explains the 177 singleton supports?
 
-The [audit](../../casaubon/theory.py) computes 22 closures, indexes
-suppliers and checks inclusions. Of 61 rules, **36** have an unwitnessed
-premise, including Gregory’s conditional with a denial of mind.
-Another **20** are applicable unary rules. Only **five** require
-a substantive check of joint availability.
+The [audit](../../casaubon/theory.py) indexes suppliers from the 22
+individual closures. Of 61 rules, **36** pass because some premise
+has no supplier at all. Gregory’s conditional, for instance, requires
+a denial of mind. An empty set of suppliers is included in every
+$W(q)$. Another **20** rules have a single, witnessed premise, so each
+supplier can apply the rule unaided. That leaves **five** rules for
+which the distribution of the premises might make a difference.
 
 | Rule | A premise whose every supplier establishes the head | Suppliers |
 | --- | --- | --- |
@@ -69,23 +108,37 @@ a substantive check of joint availability.
 | Marian title | The Word’s human birth | 431, 451, 553, 1994 |
 | Honour | Representation of the Word | 787 |
 
-That premise need not entail the head by itself. A document can supply
-other premises or have an independent proof of the head. The test
-concerns the **distribution** of proofs. The [177 supports](hidden-bridges.md)
-count document–sign pairs, including inferred signs. The theorem explains
-why there is no larger minimal support. It cannot decide whether a writer
-intended a self-contained argument.
+The first and fourth rows trace successive steps in the argument for
+the title. Both 431 and 451 establish the child’s human birth, and
+each can also attribute that birth to the Word. At the next step the
+circle of witnesses widens. All four documents that establish the Word’s
+human birth prove the title, including 553 and 1994. The birth alone
+would still leave the argument short of a premise. What matters is the
+**distribution** of proofs. A supplier may have the other premises or
+even an independent proof of the head.
+
+The [177 supports](hidden-bridges.md) count document–sign pairs,
+including inferred signs. By the theorem, any successful selection
+already contains a successful singleton, so no larger support can be
+minimal. Whether a writer intended a self-contained argument remains
+undecided. Indeed, the table records who can reach each conclusion
+without saying how much of the argument the witnesses have in common.
 
 ### When can a single grant predict every pooled and shared answer?
 
-The [common ground study](common-ground.md) asks what happens when
-two speakers retain only their shared premises. Suppose we alternate
-that operation with pooling as often as we like. For a fixed sign $q$,
-can we compute the answer by applying AND and OR to the individual
-documents’ answers, without replaying any proofs?
+A comparison of conclusions retains the Marian title wherever both
+documents prove it. The [common ground study](common-ground.md) asks
+what survives if we first discard every direct premise the speakers
+do not share. Since proofs of the same conclusion may depend on
+different premises, the order of these operations matters.
 
-For a finite collection, **two tests decide every expression**. Let
-$W$ contain the documents whose closures include $q$. Form
+Suppose we alternate pooling and retaining shared grants as often as
+we like. For a fixed sign $q$, when do OR for pooling and AND for
+sharing give the right answer from the individual answers alone?
+For a finite collection, **two tests decide every expression**.
+Writing $W$ for the documents whose closures include $q$, we take the
+grants common to all its suppliers and pool the grants of all the
+remaining documents.
 
 $$
 L=\bigcap_{d\in W} D_d,\qquad U=\bigcup_{d\notin W}D_d.
@@ -94,135 +147,177 @@ $$
 1. If $W$ is nonempty, $L$ must prove $q$.
 2. $U$ must fail to prove $q$.
 
-Each failed test gives a counterexample expression. We allow the empty
-pool and only nonempty intersections. The tests use direct grants
-throughout. Silence and explicit denial of $q$ both put a document
-outside $W$ for this one sign. The opposite sign has its own test.
+If either test fails, the expression in that test is itself a
+counterexample. AND predicts success for the intersection of all
+suppliers, provided there are any. OR predicts failure for the pool
+of all nonsuppliers, even when that pool is empty. We allow only
+nonempty intersections. For an affirmative $q$, silence and denial
+alone both put a document outside $W$. A document that also affirms
+$q$ belongs to $W$. The denial has its own test.
 
-For sufficiency, take any expression of unions and intersections of
-the grant sets. If its Boolean answer is true, the resulting grants
-contain $L$. Every grant common to the suppliers starts present wherever
-the answer starts true, and both operations preserve this implication.
-If the answer is false, the resulting grants are contained in $U$.
-Every grant absent from $U$ starts present only where the answer starts
-true. Monotonicity of consequence now gives the correct verdict in
-both cases. If there are no suppliers every expression is bounded
-above by $U$. The proof works for **any monotone query**, even when
-the surrounding calculus fails the union test on other signs.
-[Agreement.exact](../../agda/Closure.agda) proves the two bounds and
-sufficiency for a query with decidable individual answers and both
-extremal tests satisfied.
+Why do these extremes suffice? Wherever the initial answer is true,
+every grant in $L$ is present. Union preserves that implication because
+one true input suffices, and intersection preserves it because both
+inputs must be true. Dually, wherever the answer is false, the grants
+lie within $U$. For a union to give a false prediction both inputs must
+do so, while an intersection with a false prediction lies inside
+at least one input with a false prediction. Thus the grants
+of any expression with a true prediction contain $L$, and those of
+any expression with a false prediction lie within $U$.
 
-There is a stronger consequence for a sign that occurs. Since $L$
-proves it and $U$ does not, some grant belongs to $L$ and lies outside
-$U$. Every such grant has exactly the supplier pattern of $q$. Membership
-of **any one** of them gives the right answer on every expression.
-The grant need not entail the conclusion on its own.
+Monotonicity now carries success up from $L$ and failure down from $U$.
+If there are no suppliers, every expression lies within $U$ and only
+the second test matters. The argument works for **any monotone query**,
+even if other signs fail the union test.
+[Agreement.exact](../../agda/Closure.agda) proves the bounds and
+sufficiency given decidable individual answers and both extremal tests.
+
+For a sign that occurs and passes both tests, we can say more.
+If $L$ were contained in $U$, the proof from $L$ would carry over to
+$U$. Hence some grant belongs to $L$ and lies outside $U$. Every such
+grant occurs directly in exactly the documents that prove $q$. Since
+membership itself follows OR and AND under union and intersection,
+the presence of **any one** of these grants predicts the answer on
+every expression. It need not entail $q$ on its own.
 
 Of the **65 distinct signs** reachable in the pooled collection, 60
-pass both tests. For 41 the sign itself is a matching direct grant.
-For 19 the prediction uses a different grant. Five fail on common
-ground, the Word’s human birth, the Marian title, human suffering and
-procession from the Father and from the Son. All five pass the union
-test. Those are precisely the places where a general theory of pooled
-answers needs a further qualification for shared premises in this corpus.
+pass both tests. For 41 the sign itself serves as a direct grant with
+the required distribution. For 19 a different grant does the work.
+The five exceptions all pass the union test but fail on common ground.
+They concern the Word’s human birth, the Marian title, human suffering,
+procession from the Father and procession from the Son. Although every
+witness to the Word’s human birth proves the title, the direct grants
+common to all witnesses to the title do not suffice to prove it.
 
-In [Augustine and Florence](../studies/13-procession.md), both the
-one-principle count and joint origin predict the denial of two principles.
-Even closing **every** union and intersection of these 22 fragments
-cannot distinguish the two predictors. Yet the count alone derives
-the denial and joint origin alone leaves it open. The narrow reading
-of Augustine below separates them by withholding joint origin. Varying
-the editorial mapping can reveal something that no recombination of
-the original documents can show.
+The distinction between prediction and proof comes into sharpest focus
+in [Augustine and Florence](../studies/13-procession.md). Both the
+count of one principle and the joint origin of the Spirit predict the
+denial of two principles. No union or intersection of the 22 fragments,
+however often we combine the operations before taking closure, separates
+the two predictors. Yet the count alone derives the denial, while joint
+origin alone leaves the question open. The narrower reading of Augustine
+below withholds joint origin and keeps the count. An editorial choice
+can separate what every recombination of the documents leaves together.
 
-The [finite test](../../casaubon/theory.py) returns the grants in
-$L\setminus U$ for each supplied sign. The [independent check](../../tests/test_structures.py)
-also closes small collections of input sets and answer bits under both
-operations until no new expression values occur.
+The [finite test](../../casaubon/theory.py) identifies the candidate
+grants in $L\setminus U$ for each supplied sign. As an
+[independent check](../../tests/test_structures.py), small collections
+of pairs of input sets and answer bits were closed under both operations
+until no new values appeared. These comparisons hold the rules fixed.
+Changing an inference raises a further difficulty even if we know
+every consequence of each individual document.
 
 ### A rule invisible on every individual document
 
-The [Spirit clause](../studies/03-constantinople.md) associates the Spirit
-with Father and Son in worship. The mapping of 382 denies that the Spirit
-is created. The [Quicumque](../studies/13-procession.md) also says
-*nec creatus*. Consider this **experimental editorial rule**.
+The [Spirit clause](../studies/03-constantinople.md) of 381 associates
+the Spirit with Father and Son in worship. The mapping of the letter
+of 382 denies that the Spirit is created, and the
+[Quicumque](../studies/13-procession.md) also says *nec creatus*.
+A reader might argue that an uncreated recipient of the worship
+shared with the Father belongs to the same divine essence. The
+argument would license this **experimental editorial rule**.
 
 ~~~text
 coworship(spirit), !created(spirit)  →  sameessence(spirit,father)
 ~~~
 
-A rationale is that an uncreated recipient of the worship shared with
-the Father belongs to the same divine essence. A rival reader can accept
-the liturgical description and the denial of creaturehood while asking
-for a further premise about the unity of divine essence. None of these
-three fragments supplies this rule as a quotation.
+Another reader might accept both the liturgical description and the
+denial of creaturehood while asking for a further premise about the
+unity of divine essence. None of the three fragments supplies the rule
+as a quotation. How far would comparing their consequences take us
+towards detecting which inference an editor allowed?
 
 In the experiment **all 22 individual closures stay exactly the same**.
-The first premise has one supplier, 381. The second has two, 382 and
-Quicumque. No document proves the head. The only minimal coalitions
-for it are therefore **381 with 382** and **381 with Quicumque**.
-Every larger successful selection contains one of those pairs. The
-test independently checks all 231 pairs. The registered calculus stays
-fixed. An editorial inference alone can produce the interaction the
-earlier survey failed to find.
+Only 381 supplies the first premise, while only 382 and Quicumque supply
+the second. No document proves the head. Precisely the separation that
+hides the rule from a reader of individual documents makes it decisive
+in a pool. Neither premise passes the inclusion test, and the only
+minimal coalitions are **381 with 382** and **381 with Quicumque**.
+An independent check of all 231 pairs confirms the two changes.
 
-More generally, if the old calculus satisfies 1 and the new head is
-fresh and unused, the minimal coalitions for one added rule are exactly
-the inclusion-minimal sets meeting every premise’s supplier set. The
-only proof of the head must use the new rule, and the old premises
-are available exactly when the selection meets those sets.
+Every larger successful selection must contain one of those pairs.
+More generally, suppose the old calculus satisfies 1 and the head of
+a single added rule is fresh and unused. Any proof of the head must
+use the new rule. By 1 each old premise is available exactly when
+the selection meets its supplier set. The minimal coalitions are
+therefore the inclusion-minimal sets meeting every premise’s supplier
+set. The experiment leaves the registered calculus fixed. It shows
+how an editorial inference alone could make the separate answers
+insufficient.
+
+The speakers at the outset present the same difficulty under the
+existing rules. They are free to grant just part of what a document
+supplies. To say how much they must disclose we need to know what a
+partner could do with the part each has kept.
 
 ## The smallest report for arbitrary pooling
 
-Let $v$ return the verdict or vector of verdicts of interest. Two
-private states are equivalent when
+A speaker might report every private grant. Some differences between
+reports, however, can never affect the answer, whatever the other
+speaker contributes. Let $v$ return the verdict or vector of verdicts
+of interest. Two private sets of grants $A$ and $B$ are equivalent
+when every possible partner $X$ gets the same result from either.
 
 $$
 A \sim B \quad\Longleftrightarrow\quad
 \forall X,\;v(A\cup X)=v(B\cup X).
 $$
 
-The empty context recovers the present verdict. Replacing $X$ by
-$Y\cup X$ proves stability under adding $Y$. Commutativity gives
-stability in both arguments. The classes have a well-defined join
-$[A]\vee[B]=[A\cup B]$. Sending a class suffices. Conversely, if a
-deterministic encoder gives $A$ and $B$ the same message, holding each
-possible partner fixed forces equal answers in every column. Its
-partition refines this one, even with different encoders at the two
-voices. [Agda](../../agda/Contextual.agda) checks equivalence,
-replacement and the lower bound using laws on observations.
-This bound assumes one simultaneous message per speaker. Interaction
+Taking $X$ empty recovers the present verdict. The force of the
+definition lies in the other contexts. Replacing $X$ by $Y\cup X$
+shows that adding $Y$ to both states preserves equivalence. By
+commutativity we can replace either partner by an equivalent one,
+so the classes have a well-defined join $[A]\vee[B]=[A\cup B]$.
+Each speaker can simply report a class.
+
+A correct deterministic protocol cannot merge two different classes.
+If a speaker reports the same message for $A$ and $B$, the decoder
+must give the same answer whenever the partner’s state is held fixed.
+As the partner ranges over all possible states, the answers must
+agree in every column of the table. Thus each speaker’s
+partition refines the partition into classes, even when the two voices
+use different encoders. [Agda](../../agda/Contextual.agda) checks
+equivalence, replacement and the lower bound using laws on observations.
+The bound assumes one simultaneous message per speaker. Interaction
 and restricted partner choices change the problem.
 
 ### Constructing the classes without a table of partners
 
-For a monotone sign let $M$ be the antichain of minimal grant sets
-that prove it. After receiving $A$, the remaining requests are
+For a monotone sign, it suffices to record what a partner could still
+supply to complete a proof. Let $M$ be the family of minimal grant sets
+that prove the sign. These form an antichain, since no member properly
+contains another. After receiving $A$ we can strike out what we have
+already received and keep only the minimal outstanding requests.
 
 $$
 R(A)=\min_{\subseteq}\{m\setminus A:m\in M\}.
 $$
 
-An additional context succeeds precisely when it contains one of those
-requests. Two different antichains define different upward-closed sets
-because each is the set of minimal elements of its upward closure.
-Thus equality of residual antichains, one per observed sign, is
-exactly contextual equivalence. An empty family means impossible.
-A family containing the empty set means already established. Removing
-more grants from the requests and minimizing again computes the next
-state, since subtraction preserves inclusion.
+A partner succeeds precisely when its grants contain one of those
+requests. The successful partners form an upward-closed set whose
+minimal elements recover the requests themselves. Different antichains
+therefore distinguish some partner, and equality of the residual
+antichains, one per observed sign, is exactly contextual equivalence.
+An empty family means success is impossible. A family containing the
+empty set means the sign is already established. As subtraction
+preserves inclusion, we can update a report by removing further grants
+from the requests and minimizing again.
 
 [The implementation](../../casaubon/theory.py) propagates minimal
-supports to a fixed point, allowing cycles. The upward closures grow
-monotonically in a finite powerset. Antichains can still be exponentially
-large. The independent test compares equivalence classes directly
-against all rows of the actual verdict table.
+supports to a fixed point. Even with cycles this terminates because
+the upward closures grow monotonically in a finite powerset, though
+the antichains can be exponentially large. The independent test
+compares the resulting classes with all rows of the actual verdict
+table.
 
-For the [Marian title](minimal-pool.md), C is the child’s birth, I the
-identity, D divinity, W the Word’s birth and N a denial of the title.
-The positive supports are CID and WD. The negative support is N.
-What remains invisible when the examiner asks about a premise too?
+For the [Marian title](minimal-pool.md), C is the child’s human birth,
+I the identity of the child with the Word, D the Word’s divinity,
+W the Word’s human birth and N a denial of the title. The positive
+supports are CID and WD, and the negative support is N. The opening
+speakers hold C and D respectively. A partner offering ID completes CID for
+the first and leaves the second without either route to the title.
+The table shows how much more the speakers must disclose as the
+examiner asks about the premises too.
 
 | Observable questions on the 32 private states | Smallest message alphabet |
 | --- | ---: |
@@ -230,61 +325,93 @@ What remains invisible when the examiner asks about a premise too?
 | Title and the child’s birth | 20 |
 | Title, the child’s birth and identity | 28 |
 
-W alone can replace CI for the title. Asking about C distinguishes
-those reports. Even with all three questions, adding W to CI can never
-matter. CI already derives W. The four choices of D and N give four
-such pairs. These 28 classes already distinguish every different
-closure of the private grants.
+For the title alone, W can replace CI in any pool. Either leaves
+only D to be supplied for the affirmation. A question about C
+separates these reports and raises the number of classes from 16
+to 20. Adding a question about I brings the number to 28, still
+short of 32. Even with all three questions, adding W to CI can
+never matter because CI already derives W. The four choices of D
+and N give four such pairs. The 28 classes distinguish every
+different closure of the private grants.
+
+Here we have varied the questions while keeping the interpretation
+of each grant fixed. In the example of Augustine and Florence we
+encountered a different limit. To tell the two predictors apart we
+had to reconsider what the passage supplied in the first place.
 
 ## When a convention must travel between texts
 
-The [procession study](../studies/13-procession.md) separates a count
-of one principle from joint origin. Compare these **two propositions**
-on each text. This extends beyond the seven registered phrases.
+The [procession study](../studies/13-procession.md) distinguishes
+**two propositions** easily run together in reading Augustine. One
+counts a single principle relative to the Spirit. The other identifies
+Father and Son together as the Spirit’s origin.
+
+The narrow reading of Augustine keeps the count while withholding
+the identification of the participants drawn from the surrounding
+argument. In the Quicumque the narrow reading takes the two
+complements distributively, retaining the named contributors while
+leaving their joint mode open.
+
+A collective reading admits the identification in Augustine and takes
+the creed’s pair of contributors as a joint source. This last step is
+a disputed strengthening. Even if admitted, it supplies no numerical
+count by itself. Comparing the two propositions under both policies
+takes us beyond the seven registered phrases.
 
 | Passage | Narrow policy | Collective policy |
 | --- | --- | --- |
 | Augustine, *unum principium* | Count supported, joint origin open | Both supported |
 | Quicumque, *a Patre et Filio* | Both open | Joint origin supported, count open |
 
-The narrow policy keeps the count in Augustine and the named contributors
-in the creed. The collective policy admits the editorial identification
-of the participants in Augustine and treats the creed’s pair of
-contributors as a joint source. The latter is a disputed strengthening.
-It supplies no numerical count by itself. Requiring a single policy is
-also an editorial hypothesis. The passages need not share an author or genre.
+Each row permits a tie, but the ties have opposite grounds. In
+Augustine the collective reading supports both propositions. In the
+creed the narrow reading leaves both open. A reader free to change
+policy between texts can thus make the two propositions indistinguishable
+on each text. No column permits both ties. Requiring one policy makes
+the distinction visible whichever policy we choose.
 
-Each row permits a tie. No column permits both ties. A reader free to
-change policy between texts can make the readings indistinguishable.
-A reader committed to either uniform policy cannot. This instantiates
-the [abstract example](../../agda/Observations.agda) without changing
-the case registry.
+That requirement is itself an editorial hypothesis. The passages need
+share neither author nor genre. The comparison instantiates the
+[abstract example](../../agda/Observations.agda) without changing
+the case registry. Here two passages suffice to expose the cost of
+a common convention. With more constraints the difficulty can escape
+every comparison in pairs.
 
 ### An obstruction that every pair misses
 
-A local choice is a partial assignment of values to named variables.
-Restriction forgets variables. Compatible rows agree on overlaps and
-glue by union. With **families** of possible rows, every pair of families
-can admit compatible choices while the total family admits none.
-Pairwise checks may use different rows of the very same family.
+Suppose we count contributors and principles in the same respect
+of procession, allowing only one or two for each count. The creed
+names two contributors, Augustine supplies one principle, and an
+editor proposes to count as many principles as contributors. The passages
+taken together allow two contributors and one principle. Paired with
+the creed alone, the editor’s criterion yields two principles. Paired
+with Augustine alone, it yields one contributor. Each pair admits an
+answer because the editor can use a different count in the two
+comparisons.
 
-Take a common respect of procession and restrict both counts to one
-or two. The creed names two contributors. Augustine supplies one
-principle. An editor identifies the number of principles with the number
-of contributors. Any two constraints are satisfiable. The three together
-are impossible. Allowing two contributors to constitute one principle
-restores compatibility. The [natural join and deletion test](../../casaubon/theory.py)
-return an inclusion-minimal obstruction. The conflict depends on the
-editor’s identity criterion and the assumption of a common respect.
+Formally, a local choice is a partial assignment of values to named
+variables. Restriction forgets variables, and rows agreeing on their
+overlaps glue by union. With **families** of possible rows, however,
+the row chosen from one family to meet a second may fail to meet a
+third. Here no single row of the editor’s family satisfies both texts.
+The [natural join and deletion test](../../casaubon/theory.py) return
+these three constraints as an inclusion-minimal obstruction.
+
+Allowing two contributors to constitute one principle restores
+compatibility. The conflict therefore depends on the common respect
+and on the editor’s criterion of identity. To assess the latter we
+need to specify what makes two eligible bearers count as one.
 
 ## What does the numeral count?
 
-A [count frame](../../casaubon/counting.py) specifies the axis, the
-person relative to whom the claim is made, a respect, and the finite
-set of eligible bearers of a common sort. A partition specifies when
-two eligible bearers count as one. The personal partition of Father
-and Son has two classes. A stipulated common operation has one. Neither
-partition is inferred merely from the presence of two names.
+Father and Son remain the eligible bearers in both proposed counts.
+A [count frame](../../casaubon/counting.py) specifies a finite set of
+eligible bearers of a common sort, the axis of the count, the person
+relative to whom the claim is made and the respect in which it holds.
+Here we count principles relative to the Spirit in eternal procession.
+What varies is the partition of that domain. Distinguishing the
+persons gives two classes, while a stipulated common operation gives one.
+Neither partition follows merely from the presence of two names.
 
 ~~~python
 from casaubon.counting import Count, CountFrame
@@ -298,14 +425,30 @@ assert persons.refines(operation)
 assert persons.certifies([f, s]) and operation.certifies([s])
 ~~~
 
-A certificate chooses representatives, covers the eligible domain and
-distinguishes the representatives pairwise. A refinement on the same
-frame induces an injection from coarse classes into fine classes.
-[Counting.agda](../../agda/Counting.agda) constructs it using coverage,
-without constructing a quotient type. Changing the respect to temporal
-mission changes the frame. The Python comparison rejects that move.
-The prototype leaves the original count predicate intact. The evidence
-for selecting a partition remains a historical question.
+The Son alone can represent the single class under the criterion
+of common operation. Under the personal criterion that choice leaves
+the Father unrepresented. A certificate must cover the eligible
+domain and distinguish its representatives pairwise. On the same
+frame, a refinement induces an injection from coarse classes into
+fine classes. [Counting.agda](../../agda/Counting.agda) constructs
+the injection using coverage, without constructing a quotient type.
+A change from eternal procession to temporal mission would change
+the frame itself, and the Python comparison rejects that move.
+
+The prototype leaves the original count predicate intact. The two
+names in the creed still supply no count of principles on their own.
+With the Marian title we could predict what the witnesses would
+prove together and still lose their conclusion by retaining only
+shared grants. With Augustine and Florence even the shared grants
+leave us with two equally good predictors of the denial of two
+principles. Only when we consider the premises separately do we see
+why the denial survives the narrower reading of Augustine. The count
+alone warrants it. Which criterion of identity the passage supports
+remains a historical question.
+
+**Reproduction**
+
+The finite checks and the Agda proof check run from the repository root.
 
 ~~~sh
 python3.12 -B -m unittest tests.test_structures
