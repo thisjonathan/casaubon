@@ -24,9 +24,11 @@ claim and OPEN for the second.
 
 The [fixed selection study](witnesses.md) asks for one list that works
 across phrases. The [error study](error-correction.md) asks about damaged
-records. Here the record is accurate. Can the examiner save a question
-by choosing the next fragment after seeing the last verdict? Perhaps
-every useful tree can be replaced by a list of the same length.
+records. Can the examiner save a question by choosing the next fragment
+after seeing the last verdict? With accurate answers, that freedom saves
+two consultations when the entire question is lost. If one entry may
+be wrong, even the full collection can leave the reader uncertain.
+The saving then depends on which distinctions we ask the reader to recover.
 
 A respondent holds one unsigned registered phrase with a fixed sense.
 Each question names one of 22 keys and returns only that fragment’s verdict
@@ -37,7 +39,8 @@ OPPOSED requires a derivation of the opposite sign. A signed denial
 differs from a proof that no affirmation can be derived. AMBIGUOUS precedes
 the choice of sense and never occurs as an answer in this game.
 
-**When the phrase is given**, every optimal tree has just one question.
+We begin with accurate answers. **When the phrase is given**, every
+optimal tree has just one question.
 Each listed key works alone. Zero questions would leave at least two senses.
 
 | Phrase | Adaptive depth | Fixed size | All optimal first keys |
@@ -179,9 +182,125 @@ and suffering survives unchanged. The cost of withholding the count
 shows where the editorial reading matters without deciding whether
 Tertullian intended it.
 
+## One wrong verdict
+
+Even if we accept Tertullian’s count, a single copying error can undo
+its work. Suppose the entry for `Tert25` reads OPEN. The reader may
+have copied the answer for three personal subsistences faithfully or
+miscopied SUPPORTED for one essence. Since the other 21 entries agree,
+no choice of the next witness can settle which happened.
+
+The respondent still holds one of the 13 claims throughout. Each
+document has one entry, and at most one entry can be replaced by any
+other verdict, including BOTH. No path asks the same key twice.
+Reading the same copy again would repeat its mistake. A fresh answer
+on every visit would pose a different problem.
+
+The [distance argument](error-correction.md#how-far-apart-are-the-readings)
+applies across phrases as well as within them. Two claims form a
+**robust pair** if their answers differ at three or more keys. A copy
+within one change of each could account for at most two differences,
+as in [Agda’s pairwise incompatibility proof](../../agda/Separation.agda#L65-L83).
+Conversely, one or two differences can be divided between the two
+originals to make a common copy. Any adaptive examiner following that
+copy takes the same path in either case.
+
+Of the 78 pairs, five differ at just one key and four at two.
+The table groups the nine vulnerable pairs by the keys that distinguish them.
+
+Differing keys | Claims that can yield the same copy
+--- | ---
+`Tert25` | One essence and three personal subsistences, or three essences and one personal subsistence
+`681` | One natural will and two personal wills, or two natural wills and one personal will
+`2014` | One personal will and two personal wills
+`681`, `2014` | One natural and one personal will, one and two natural wills, or two natural and two personal wills
+`451`, `553` | One personal will and the weak union reading (`united`)
+
+The last pair shows what losing the phrase costs. Cairo supports
+both claims, one through its personal count in §8 and the other through
+its account of union in §§4–5. Only `451` and `553` support `united` while
+leaving that count open. A copy reporting SUPPORTED at one and OPEN
+at the other fits either claim. A reader who knew the question concerned
+will could dismiss union before consulting either witness.
+
+### How much can a seventh question settle?
+
+With all 13 candidates in play, the strongest possible demand is that
+no two claims in a robust pair survive together. **Seven adaptive
+questions or eight fixed preserve all 69 robust pairs.** A reader may
+still finish with several candidates.
+
+The first six keys are `362`, `431`, `451`, `Vincent14`, `553`, `2014`,
+in that order. With OPEN written as `.`, OPPOSED as `-`, SUPPORTED as
+`+` and BOTH as `*`, the four prefixes
+`....+.`, `-...+.`, `++..+.`, `+...-.` lead to `382`. Every other
+prefix leads to `681`. The reader retains each claim agreeing with at
+least six of the seven entries.
+
+For example, `....+.` fits the opening pair if the entry at `362` is
+wrong. It also fits suffering in humanity if the entry at `431` is
+wrong. Each explanation has spent its one error, so the answer at
+`382` must be accurate. SUPPORTED leaves the opening pair together,
+whereas OPEN identifies suffering. The council of `681` would leave
+all three open. Across 871 records, counting each original with its
+clean copy and 66 possible changes, the tree reaches 226 paths and
+leaves exactly the nine pairs above tied somewhere.
+
+A fixed list must include every key on which a distance-three pair
+differs. One versus three personal subsistences forces `362`, `382`
+and `553`. Fusion versus one nature by number forces `Vincent14`,
+`681` and `2014`, while fusion versus two personal wills also requires
+`451`. These seven keys distinguish three personal subsistences from
+suffering in humanity only at `362` and `382`. An eighth is necessary.
+Only `431` and `Gregory101` complete the list for all 69 pairs.
+
+What would the reader have to know in advance for **exact identification**
+to be possible? The candidate set must contain at most one member of
+each vulnerable pair. That condition also suffices, since the tree
+separates every other pair.
+
+The table tells us when such a set has no room for another claim.
+Fusion, one nature by number and both readings of suffering occur in
+no collision, so every maximal set includes all four. Each also takes
+one claim from each of the two `Tert25` pairs and exactly one of the
+four will claims, since any two will claims can collide. Only the choice
+of one personal will excludes `united`, which otherwise must be included
+for maximality. This gives four sets of seven and twelve of eight.
+Even with the set disclosed, each requires seven adaptive questions
+or eight fixed. Knowing the set makes the answer unique without
+reducing the worst-case cost.
+
+### Why does Vincent matter to a question about wills?
+
+In [Vincent of Lérins, *Commonitorium* XIV](https://thelatinlibrary.com/vicentius.html),
+the analogy of soul and flesh describes the Word’s union with humanity
+as *uniendo se homini, non confundendo*. The [catalog](../../sources/catalog.json#L286-L300)
+credits The Latin Library for the excerpt and supplies the local
+gloss “without confusion” for the latter phrase.
+The [mapping for `Vincent14`](../../sources/05-chalcedon/README.md#compare-vincent-on-union)
+takes it to deny fusion. A reader might accept Vincent’s description
+of how the Word unites himself to humanity while declining to identify
+confusion with the technical predicate `fusion`.
+
+Withholding only `!fusion` retains `union` and `!changed`. Fusion moves
+from OPPOSED to OPEN at Vincent, where both numerical questions were
+already open. For fusion against one nature by number this leaves
+only `681` and `2014`, the [loss within a phrase](error-correction.md#what-does-one-latin-clause-contribute).
+Against two personal wills it leaves **a different pair**, `451` and
+`553`. Both oppose fusion and leave the personal count open, whereas
+Cairo opposes both claims because it denies fusion and counts one
+personal will. Vincent’s contribution here depends precisely on his
+silence about that count.
+
+These are the only two distinctions lost. The remaining 67 take six
+adaptive questions or seven fixed. The apparent saving comes from
+asking less of the evidence. The trial changes the editorial mapping
+before any copying error and gives no reason to prefer either reading
+of Vincent.
+
 ## Reproduction
 
-The [test](../../tests/test_inquiry_minimal_questions.py) partitions the
+For accurate answers the [test](../../tests/test_inquiry_minimal_questions.py) partitions the
 remaining claims by every key that splits them. A singleton costs zero.
 Each split costs one plus its most expensive branch, and the least such
 cost wins. An unsplittable non-singleton costs infinity. Every branch
@@ -201,6 +320,20 @@ an empty context. Identical complete rows certify impossibility
 without a search cutoff. These finite Python results concern the
 current mappings. [Agda checks emitted judgments](../../agda/README.md#what-the-check-establishes)
 and leaves the choice of mappings and the optimization outside that check.
+
+For one possible error, the test distinguishes candidates with no
+discrepancy so far from those with one. A mismatch moves a candidate
+from the first group to the second or removes it from the second.
+A branch succeeds as soon as no required pair remains. Otherwise some
+unused key must succeed for all four replies within the remaining depth.
+A constant key can always receive its truthful answer and make no
+progress. If a surviving pair can still absorb as many discrepancies
+between them as there are questions left, the examiner can be forced
+to fail by answering each disagreement in favour of one candidate
+while charging the other. The test checks the winning depth and the
+one below it, which also excludes all shorter trees. It checks fixed
+lists through the first winning size after including the forced keys,
+and examines all 8,191 nonempty subsets for maximality.
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_minimal_questions

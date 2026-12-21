@@ -1,4 +1,5 @@
 """Recompute the decision costs and replay an explicit tree on every claim."""
+from collections import Counter
 from functools import cache
 from itertools import combinations
 from math import inf
@@ -11,6 +12,61 @@ from casaubon.registry import ROOT
 
 KEYS = tuple(dialogue.DOCS)
 RESEARCH = ROOT / "docs/research"
+SYMBOL = {"open": ".", "opposed": "-", "supported": "+", "both": "*"}
+FIRST_SIX = ("362", "431", "451", "Vincent14", "553", "2014")
+ASK_382 = ("....+.", "-...+.", "++..+.", "+...-.")
+
+
+def differences(rows):
+    return {frozenset((a, b)): {k for k in KEYS if rows[a][k] != rows[b][k]}
+            for a, b in combinations(rows, 2)}
+
+
+def fixed_with_error(required, bound):
+    """A list must hit each required difference set at least three times."""
+    forced = set().union(*(s for s in required if len(s) == 3))
+    optional = sorted(set().union(*required) - forced)
+    for size in range(len(forced), bound + 1):
+        winners = set()
+        for extra in combinations(optional, size - len(forced)):
+            keys = forced.union(extra)
+            if all(len(keys & s) >= 3 for s in required):
+                winners.add(frozenset(keys))
+        if winners:
+            return winners
+    return set()
+
+
+def adaptive_with_error(rows, required):
+    """Decide depth feasibility, sharing subproblems across candidate sets."""
+    bits = {c: 1 << i for i, c in enumerate(rows)}
+    pairs = [bits[a] | bits[b] for a, b in required]
+    columns = tuple(tuple(sum(bits[c] for c, row in rows.items() if row[k] == v)
+                          for v in SYMBOL) for k in KEYS)
+
+    @cache
+    def possible(clean, spent, remaining, depth):
+        live = clean | spent
+        # A pair can fit the same path if the remaining questions do
+        # not outnumber the errors the two candidates can still spend.
+        unresolved = [pair for pair in pairs if live & pair == pair]
+        if not unresolved:
+            return True
+        if depth <= 2 and any(depth <= (clean & pair).bit_count() for pair in unresolved):
+            return False
+        for i, column in enumerate(remaining):
+            if any(live & group == live for group in column):
+                continue  # A truthful reply leaves the state unchanged.
+            rest = remaining[:i] + remaining[i + 1:]
+            if all(possible(clean & group, (spent & group) | (clean & ~group),
+                            rest, depth - 1) for group in column):
+                return True
+        return False
+
+    def feasible(claims, depth):
+        return possible(sum(bits[c] for c in claims), 0, columns, depth)
+
+    return feasible
 
 
 def optimal(rows):
@@ -128,6 +184,104 @@ class MinimalQuestionsTests(unittest.TestCase):
         self.assertTrue(set.union(*extra).isdisjoint({"Tert25", "681", "2014"}))
         self.assertEqual(extra[0] & extra[1], {"553"})
         self.assertNotIn("553", extra[2])
+
+    def test_one_error_distances_and_tree(self):
+        diff = differences(self.rows)
+        self.assertEqual(len(diff), 78)
+        histogram = (5, 4, 6, 17, 17, 16, 9, 4)
+        self.assertEqual(Counter(map(len, diff.values())), dict(enumerate(histogram, 1)))
+        n1, n2 = "count(naturalwills,one)", "count(naturalwills,two)"
+        p1, p2 = "count(personalwills,one)", "count(personalwills,two)"
+        near = {
+            ("Tert25",): [("count(essences,one)", "count(hypostases,three)"),
+                          ("count(essences,three)", "count(hypostases,one)")],
+            ("681",): [(n1, p2), (p1, n2)],
+            ("2014",): [(p1, p2)],
+            ("681", "2014"): [(n1, p1), (n1, n2), (n2, p2)],
+            ("451", "553"): [(p1, "united")],
+        }
+        self.assertEqual({p: s for p, s in diff.items() if len(s) < 3},
+                         {frozenset(p): set(keys) for keys, pairs in near.items() for p in pairs})
+
+        paths = {}
+        records = 0
+        for claim, row in self.rows.items():
+            clean = {k: SYMBOL[v] for k, v in row.items()}
+            copies = [clean] + [clean | {k: v} for k in KEYS
+                                for v in SYMBOL.values() if v != clean[k]]
+            for copy in copies:
+                prefix = "".join(copy[k] for k in FIRST_SIX)
+                last = "382" if prefix in ASK_382 else "681"
+                path = prefix + copy[last]
+                paths.setdefault(path, set()).add(claim)
+                records += 1
+        self.assertEqual((records, len(paths)), (871, 226))
+        tied = set()
+        for path, candidates in paths.items():
+            last = "382" if path[:6] in ASK_382 else "681"
+            keys = FIRST_SIX + (last,)
+            self.assertEqual(len(set(keys)), 7)
+            observed = dict(zip(keys, path, strict=True))
+            self.assertEqual(candidates, {
+                c for c, row in self.rows.items()
+                if sum(SYMBOL[row[k]] != v for k, v in observed.items()) <= 1
+            })
+            tied.update(map(frozenset, combinations(candidates, 2)))
+        self.assertEqual(len(tied), 9)
+        self.assertEqual(tied, {p for p, s in diff.items() if len(s) < 3})
+
+    def test_one_error_optima(self):
+        required = {p: s for p, s in differences(self.rows).items() if len(s) >= 3}
+        self.assertEqual(len(required), 69)
+        feasible = adaptive_with_error(self.rows, required)
+        self.assertFalse(feasible(self.rows, 6))
+        self.assertTrue(feasible(self.rows, 7))
+        core = {"362", "382", "451", "Vincent14", "553", "681", "2014"}
+        self.assertEqual(fixed_with_error(required.values(), 8),
+                         {frozenset(core | {k}) for k in ("431", "Gregory101")})
+
+        exact = {frozenset(g) for n in range(1, len(self.rows) + 1)
+                 for g in combinations(self.rows, n)
+                 if all(frozenset(p) in required for p in combinations(g, 2))}
+        maximal = [g for g in exact if not any(g | {c} in exact for c in self.rows.keys() - g)]
+        self.assertEqual(Counter(map(len, maximal)), {7: 4, 8: 12})
+        for group in maximal:
+            with self.subTest(group=group):
+                self.assertFalse(feasible(group, 6))
+                self.assertTrue(feasible(group, 7))
+                lists = fixed_with_error([s for p, s in required.items() if p <= group], 8)
+                self.assertEqual({len(keys) for keys in lists}, {8})
+
+    def test_one_error_vincent_trial(self):
+        grants = dict(dialogue.DOCS["Vincent14"].claims)
+        self.assertEqual(set(grants), {"union", "!changed", "!fusion"})
+        del grants["!fusion"]
+        known = dialogue.close(local=grants)
+        trial = {c: dict(row, Vincent14=dialogue.status(known, c))
+                 for c, row in self.rows.items()}
+        before, after = differences(self.rows), differences(trial)
+        required = {p: s for p, s in after.items() if len(s) >= 3}
+        self.assertEqual(len(required), 67)
+        self.assertEqual({p: (before[p], after[p]) for p in before
+                          if (len(before[p]) >= 3) != (p in required)}, {
+            frozenset(("fusion", "count(natures,one)")):
+                ({"Vincent14", "681", "2014"}, {"681", "2014"}),
+            frozenset(("fusion", "count(personalwills,two)")):
+                ({"451", "Vincent14", "553"}, {"451", "553"}),
+        })
+        feasible = adaptive_with_error(trial, required)
+        self.assertFalse(feasible(trial, 5))
+        self.assertTrue(feasible(trial, 6))
+        self.assertEqual({len(keys) for keys in fixed_with_error(required.values(), 7)}, {7})
+
+    def test_published_one_error_strategy(self):
+        paper = " ".join((RESEARCH / "minimal-questions.md").read_text(encoding="utf-8").split())
+        self.assertIn("Seven adaptive questions or eight fixed preserve all 69 robust pairs.", paper)
+        self.assertIn(", ".join(f"`{k}`" for k in FIRST_SIX), paper)
+        prefixes = ", ".join(f"`{s}`" for s in ASK_382)
+        self.assertIn(prefixes + " lead to `382`. Every other prefix leads to `681`.", paper)
+        self.assertIn("](minimal-questions.md#one-wrong-verdict)",
+                      (RESEARCH / "README.md").read_text(encoding="utf-8"))
 
     def test_withholding_the_essence_count(self):
         self.assertEqual(set(dialogue.DOCS["Tert25"].claims), {"count(essences,one)"})

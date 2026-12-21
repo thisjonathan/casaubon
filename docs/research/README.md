@@ -178,7 +178,14 @@ two consultations suffice for hypostasis or will and one for nature
 or suffering, even with a fixed list chosen for that family. Losing
 the numeral makes Tertullian indispensable for hypostasis. Losing
 the family as well gives the adaptive examiner a two-question saving
-in the worst case.
+in the worst case when the record is accurate.
+
+With [one wrong verdict](minimal-questions.md#one-wrong-verdict), even
+all 22 witnesses can leave nine pairs of hidden claims indistinguishable.
+Seven adaptive questions preserve the other 69 distinctions, where a
+fixed list needs eight. The [reading of Vincent’s *non confundendo*](minimal-questions.md#why-does-vincent-matter-to-a-question-about-wills)
+matters twice here. It helps distinguish fusion both from a count
+of one nature and from a count of two personal wills.
 
 In the [attribution study](attribution.md), the unknown
 is the identity of the speaker. Exchanging the speakers preserves their
