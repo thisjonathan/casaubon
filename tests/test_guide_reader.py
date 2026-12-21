@@ -19,13 +19,14 @@ class ReaderGuideTests(unittest.TestCase):
         target = re.escape("../../" + path.relative_to(ROOT).as_posix())
         # Arius's locator follows the link. The council's is in the link label.
         citation = f"`{document}`, {locator}"
+        prose_citation = re.compile(re.escape(citation) + r"\.(?: |$)")
         pattern = re.compile(r"\[([^\]]+)\]\(" + target + r"#L(\d+)-L(\d+)\)")
         links = []
         for paragraph in guide.split("\n\n"):
             paragraph = " ".join(paragraph.split())
             for match in pattern.finditer(paragraph):
                 label, start, end = match.groups()
-                if label == citation or citation in paragraph[match.end():]:
+                if label == citation or prose_citation.search(paragraph, match.end()):
                     links.append((int(start), int(end)))
         self.assertEqual(len(links), 1, f"Expected one case link for {citation}")
         start, end = links[0]
@@ -34,6 +35,13 @@ class ReaderGuideTests(unittest.TestCase):
         cited = [line.strip().removesuffix(",") for line in lines[start - 1:end]]
         self.assertIn(f'{json.dumps(locator, ensure_ascii=False)}: [', cited, citation)
         self.assertIn(json.dumps(grant), cited, citation)
+
+    def test_rejects_unsupported_section_in_arius_locator(self):
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        extended = guide.replace("close of letter.", "close of letter §99.", 1)
+        self.assertNotEqual(extended, guide)
+        with self.assertRaisesRegex(AssertionError, "close of letter"):
+            self.assert_case_citation(extended, "Arius", "priorabsence(word)")
 
     def test_rejects_nicene_denial_redirected_to_profession(self):
         guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
