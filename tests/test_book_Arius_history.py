@@ -15,6 +15,8 @@ class ExcerptClosureTests(unittest.TestCase):
         self.assertEqual(report, coverage.compare_closures(registry.DOCS, passages[::-1]))
         row = report["Arius"]
         grant = "begotten(word,father)"
+        self.assertIn("linked_grants", row)
+        self.assertEqual(row["linked_grants"], ["beforeages(word)", "priorabsence(word)"])
         self.assertEqual(row["uncovered"], [grant])
         self.assertEqual(row["lost"], [grant])
         self.assertEqual(row["changed"], {
@@ -26,6 +28,7 @@ class ExcerptClosureTests(unittest.TestCase):
         for claim in row["linked"]:
             for context in ("full", "linked"):
                 self.assertEqual(dialogue.status(row[context], claim), "supported")
+                self.assertEqual(dialogue.status(row[context], "!" + claim), "opposed")
         for phrase in dialogue.PHRASES:
             for sign in ("", "!"):
                 for sense, claim in parse_phrase(sign + phrase).readings.items():
@@ -41,6 +44,8 @@ class ExcerptClosureTests(unittest.TestCase):
         links = [replace(template, id=key, document="Trial", grants=(claim,))
                  for key, claim in (("birth", birth), ("divine", divine))]
         row = coverage.compare_closures({"Trial": doc}, links)["Trial"]
+        self.assertIn("linked_grants", row)
+        self.assertEqual(row["linked_grants"], [birth, divine])
         self.assertEqual(row["uncovered"], [title])
         self.assertEqual(row["linked"], sorted(doc.claims))
         self.assertEqual(row["lost"], [])
@@ -52,3 +57,16 @@ class ExcerptClosureTests(unittest.TestCase):
         self.assertEqual(reduced["uncovered"], [divine])
         self.assertEqual(reduced["lost"], [divine, title])
         self.assertEqual(reduced["changed"][title], {"full": "supported", "linked": "open"})
+
+    def test_leo_distinguishes_direct_grants_from_closure_only_on_request(self):
+        self.assertTrue(hasattr(coverage, "compare_closures"))
+        docs = {"Leo28": registry.DOCS["Leo28"]}
+        passages = catalog.load()
+        baseline = coverage.audit(docs, passages)
+        row = coverage.compare_closures(docs, passages)["Leo28"]
+        self.assertIn("linked_grants", row)
+        self.assertEqual(row["linked_grants"], ["crucified(word,human)"])
+        self.assertEqual(row["linked"], ["crucified(word,human)", "suffered(word,human)"])
+        self.assertEqual(row["changed"], {})
+        self.assertNotIn("linked_grants", baseline["documents"][0])
+        self.assertEqual(coverage.audit(docs, passages), baseline)
