@@ -308,6 +308,45 @@ def _notes(node, numbers=()):
                 yield ".".join(numbers), ordinal, note
 
 
+def lookup_notes(key, term, *, reference=None, limit=20):
+    """Return each matching TEI note once, in the pinned edition's XML order.
+
+    >>> from casaubon.patristics import lookup_notes
+    >>> result = lookup_notes("oration-29", "μονογενης θεος", reference="17")
+    >>> [(h["reference"], h["note"]) for h in result["hits"]]
+    [('17', 9)]
+
+    With no reference the search covers one digest-checked edition. An
+    explicit reference must be an exact read_edition section or raises
+    ValueError. Each hit gives the edition key, urn, structural reference,
+    one-based note ordinal within that division and full normalized text.
+    As in search_notes, all TEI note types count, including notes outside
+    paragraphs. Nested notes have their own text. Whitespace collapses and
+    marked deletions are omitted. Position implies no quotation, speaker,
+    endorsement or grant.
+
+    The trimmed substring must have 1–240 code points after accent and
+    case folding. Limit is 1–1000 notes (default 20). The first additional
+    matching note sets truncated and ends the search. Invalid bounds and
+    blank folded terms raise ValueError.
+    """
+    needle = _search_needle(term, limit, 240)
+    _, body = _load_edition(key)
+    if reference is not None and not any(ref == reference for ref, _ in _divisions(body)):
+        raise ValueError(f"No section {reference} in {key}.")
+    hits = []
+    for ref, ordinal, note in _notes(body):
+        if reference is not None and ref != reference:
+            continue
+        text = _section_text([note])
+        if needle in fold(text):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hits.append(dict(edition=key, urn=body.attrib["n"], reference=ref,
+                             note=ordinal, text=text))
+    return {"hits": hits, "truncated": False}
+
+
 def search_notes(key, term, *, limit=20, width=80):
     """Find overlapping substrings in one digest-checked edition's TEI notes.
 
