@@ -19,19 +19,30 @@ mind is what that nature is. Its existence falls outside the scope
 of “surpasses” on this reading, just as it falls outside the scope
 of “beyond grasp” on the first.
 
-An [editorial summary of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L576-L579)
-suggests that existence alone can be affirmed with certainty.
-Gregory’s [example in §6](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L661-L673)
-gives us a reason to hesitate. The sight of a well-made lyre or the
-sound of its music brings to mind *τὸν τῆς κιθάρας δημιουργὸν* (“the
+According to [Mason’s summary of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L576-L579),
+all we can affirm with certainty is that God exists. Does that leave
+us uncertain even about what God does? In
+[Gregory’s example in §6](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L661-L673)
+the sight of a well-made lyre or the sound of its music brings to
+mind *τὸν τῆς κιθάρας δημιουργὸν* (“the
 maker of the lyre”) and the player. We can infer what each does
 without knowing either by sight. So too, Gregory argues, we can discern
 what makes, moves and sustains things even if it eludes the mind’s
-grasp ([§6, continuation](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L737-L741),
-*διανοίᾳ περιλαμβάνηται*, “be encompassed by thought”). A ban on
-every further attribution would cost Gregory his own inference.
-The summary holds if the claim that God exists already includes
-recognition of a cause at work in the world.
+grasp ([§6, continuation](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L737-L743),
+*διανοίᾳ περιλαμβάνηται*, “be encompassed by thought”).
+
+Mason’s [summary of §6](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L675-L680)
+clarifies what he means by existence. The order of nature assures
+us that a Creator exists. Who then denies that what we have imagined
+is God? On the reading Mason reports as usual, the person
+who refuses to follow the inference voices this objection.
+In his [note on §6, line 4](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L754-L793),
+Mason objects that this reading requires us to supply a verb of
+speaking. He assigns the denial to Gregory himself. On Mason’s
+reading, we can be certain that God has creative power while lacking
+grounds to identify God with the conception we form from his works.
+The very speaker who draws the inference from the lyre thus sets
+a limit to what it proves.
 
 Where [Oration 27](reasoning-about-god.md) weighs what a hearer can
 bear, the turn to *τὸ δὲ ἡμέτερον* (“as for our part”) at the
@@ -101,5 +112,8 @@ via Open Greek and Latin’s [First1KGreek](https://github.com/OpenGreekAndLatin
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The [local licensing and reader note](../../sources/_texts/first1k/README.md#editions-and-reuse)
 explains the omission of editorial notes from the reading text.
+Mason’s note on §6 cites §12 for Gregory’s return to his opening
+claim. The [corresponding passage](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L1422-L1424)
+falls in [§11 of the local XML](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L1354).
 The English glosses are my tentative renderings. Only local files
 were consulted. The reader key `oration-28` supplies no document or grant.
