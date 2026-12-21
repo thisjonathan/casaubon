@@ -171,6 +171,96 @@ retraction with [core](../../casaubon/explore.py). Agda checks a supplied
 certificate. The correspondence between the two representations and
 the correctness of the Python search remain informal.
 
+## Which distinctions keep all nine cells?
+
+The two arrows that survive in the table, A → B and w → C, already
+prevent **any** merger in the full product if a map also respects a
+particular kind of distinction. Even the three names can then be
+released. What matters is that the recipients B = (b,b) and C = (c,c)
+differ on **both** sides of the comparison.
+
+On the same nine cells, take one vertex sort, no constants and two
+binary relations. The four immediate arrows in the table form `Edge`.
+The positive relation `Apart` holds between (x,i) and (y,j) when
+x differs from y and i differs from j. Thus A and w are distinct
+but share a fork source, so apartness alone would allow them to merge.
+Requiring preservation of ordinary inequality of cells would settle
+injectivity by definition.
+
+The [product argument](../patterns/README.md#why-nine-becomes-three)
+accounts for the size of the core when maps preserve all four arrows.
+In [Nine.agda](../../agda/Nine.agda), `TwoEdges.normal-form` gives a
+stronger conclusion here. Suppose a self-map f preserves every apart
+pair and sends A → B and w → C to arrows of the full product. Then
+
+```text
+f(x,i) = (σ(x), i)     where σ(x) is the first coordinate of f(x,b).
+```
+
+By `TwoEdges.root` and `TwoEdges.distinct`, σ fixes a and sends distinct
+positions to distinct positions. It can only leave b and c in place
+or exchange them. Both choices preserve all four arrows. In particular
+every such map fixes w even without naming c, although exchanging the
+fork leaves moves C to (b,c). The earlier result about releasing c
+depended on allowing maps to forget distinctions.
+
+Why do the two arrows suffice? Each output coordinate colours a board
+whose rows are fork positions and whose columns are chain positions.
+In column b the cells w and B must have different first colours,
+since a fork source cannot be a fork target.
+In row a the cells A and w must have different second colours. If they
+agreed, the chain would give them the same successor, whereas B and C
+must remain apart.
+
+The three-colour argument in `Board` explains why variation on one
+line determines the whole board. If a row used one colour twice and
+another once, the cells beneath the repeated colour would all have
+to avoid both colours. Two of those cells in different rows and
+columns would then share the third colour despite being apart.
+So a varying row uses all three colours, forcing every other row to
+copy it column by column. The same argument works for a varying
+column. Hence the first colour depends only on the row and the
+second only on the column.
+
+The second colours of B and w therefore agree. The two image arrows
+join in the chain, whose only two-step walk is a → b → c.
+This fixes every column. `Nine.injective` now applies `TwoEdges.cancel`
+to these two arrows.
+
+### Can either relation do the work alone?
+
+Consider (a,c). No immediate arrow touches it, since c ends the chain
+and a starts the fork. Sending just this cell to A fixes eight cells
+and every arrow. Yet (a,c) was apart from (b,a), and A shares its
+second coordinate with (b,a). Conversely, repeating the first coordinate
+preserves every apart pair but sends w → C to A → C, which would
+require an immediate chain step a → c. Allowing paths would admit
+that step and change the problem. Both maps fix all three diagonal
+names and identify (a,c) with A (`IndependentRelations.collision`).
+Thus even restoring the names cannot replace either relation.
+
+In fact **no single arrow test suffices** with apartness alone.
+For any arrow ending in fork position b, the diagonal map just
+described sends it to A → B. For any arrow ending in fork position c,
+exchanging b and c in the fork before repeating its coordinate gives
+the same result. Either map still preserves apartness and forgets
+the entire chain coordinate. Two tests are therefore the minimum
+when the target retains all four arrows.
+
+The freedom to exchange b and c concerns which assignments the
+comparison admits. The [Son and Spirit clauses of
+381](../../sources/03-constantinople/case.json#L8-L18) still supply
+separate grants for generation and procession. Exchanging their
+recipients is possible here because the hypothetical fork uses one
+arrow for both and leaves the recipients unnamed.
+
+The [independent check](../../tests/test_theorem_apart_only.py) tries
+all 3⁹ colourings of one coordinate against the 36 ordered apart pairs.
+Pairing the twelve survivors in all 144 ways covers every map preserving
+apartness. Only identity and the exchange of fork leaves pass the two
+arrow tests. The same check verifies both failures above and runs with
+`python3.12 -B -m unittest tests.test_theorem_apart_only`.
+
 ## Can each side be reduced before comparison?
 
 Suppose a pattern Q asks for a predecessor of c. If each side has a

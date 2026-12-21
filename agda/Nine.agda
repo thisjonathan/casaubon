@@ -120,22 +120,12 @@ private
   pair : ∀ {x y : Cell} → fst x ≡ fst y → snd x ≡ snd y → x ≡ y
   pair {x , i} {y , j} refl refl = refl
 
--- Every endomorphism of the nine-cell product is injective.
-injective : (f : Cell → Cell) →
-        (∀ {x y} → Edge x y → Edge (f x) (f y)) →
-        (∀ {x y} → Apart x y → Apart (f x) (f y)) →
-        ∀ {x y} → f x ≡ f y → x ≡ y
-injective f edges apart {x} {y} eq =
-  pair {x} {y}
-       (Row.recover {snd x} {snd y} {fst x} {fst y} (cong fst eq))
-       (Col.recover {fst x} {fst y} {snd x} {snd y} (cong snd eq))
-  where
-    e₁ : Edge (f (a , a)) (f (b , b))
-    e₁ = edges {a , a} {b , b} (ab , step₁)
-
-    e₂ : Edge (f (a , b)) (f (c , c))
-    e₂ = edges {a , b} {c , c} (ac , step₂)
-
+-- Only two of the four arrows need to be tested against the full target.
+module TwoEdges (f : Cell → Cell)
+                (apart : ∀ {x y} → Apart x y → Apart (f x) (f y))
+                (e₁ : Edge (f (a , a)) (f (b , b)))
+                (e₂ : Edge (f (a , b)) (f (c , c))) where
+  private
     -- The first coordinate varies down column b. Apply Board transposed.
     module Row = Board (λ i u → fst (f (u , i)))
       (λ {i j u v} ij uv → fst (apart {u , i} {v , j} (uv , ij)))
@@ -148,3 +138,77 @@ injective f edges apart {x} {y} eq =
       a b c (λ ()) (λ ()) (λ ())
       (λ e → snd (apart {b , b} {c , c} ((λ ()) , (λ ())))
                  (next (snd e₁) (snd e₂) e))
+
+    -- Joining the two image steps at their common chain position
+    -- leaves just the walk a → b → c.
+    walk : ∀ {i j k l} → Chain i j → Chain k l → k ≡ j →
+           (i ≡ a) × (k ≡ b) × (l ≡ c)
+    walk step₁ step₁ ()
+    walk step₁ step₂ refl = refl , refl , refl
+    walk step₂ step₁ ()
+    walk step₂ step₂ ()
+
+    steps = walk (snd e₁) (snd e₂) (Col.column b b)
+
+    chain : ∀ i → snd (f (a , i)) ≡ i
+    chain a = fst steps
+    chain b = fst (snd steps)
+    chain c = trans (Col.column c c) (snd (snd steps))
+
+  σ : Three → Three
+  σ x = fst (f (x , b))
+
+  normal-form : ∀ x i → f (x , i) ≡ (σ x , i)
+  normal-form x i = pair {f (x , i)} {σ x , i}
+    (sym (Row.column i x)) (trans (sym (Col.column x i)) (chain i))
+
+  root : σ a ≡ a
+  root = starts (fst e₂)
+    where
+      starts : ∀ {x y} → Fork x y → x ≡ a
+      starts ab = refl
+      starts ac = refl
+
+  distinct : ∀ {x y} → x ≢ y → σ x ≢ σ y
+  distinct d = Row.separates (cases d)
+
+  cancel : ∀ {x y} → f x ≡ f y → x ≡ y
+  cancel {x} {y} eq = pair {x} {y}
+    (Row.recover {snd x} {snd y} {fst x} {fst y} (cong fst eq))
+    (Col.recover {fst x} {fst y} {snd x} {snd y} (cong snd eq))
+
+-- Every endomorphism of the nine-cell product is injective.
+injective : (f : Cell → Cell) →
+        (∀ {x y} → Edge x y → Edge (f x) (f y)) →
+        (∀ {x y} → Apart x y → Apart (f x) (f y)) →
+        ∀ {x y} → f x ≡ f y → x ≡ y
+injective f edges apart = TwoEdges.cancel f apart
+  (edges {a , a} {b , b} (ab , step₁))
+  (edges {a , b} {c , c} (ac , step₂))
+
+module IndependentRelations where
+  -- The isolated cell (a,c) can move even if all eight others are fixed.
+  diagonal fold : Cell → Cell
+  diagonal (x , i) = x , x
+  fold (a , c) = a , a
+  fold z = z
+
+  keeps-apart : ∀ {x y} → Apart x y → Apart (diagonal x) (diagonal y)
+  keeps-apart d = fst d , fst d
+
+  keeps-edges : ∀ {x y} → Edge x y → Edge (fold x) (fold y)
+  keeps-edges (ab , step₁) = ab , step₁
+  keeps-edges (ab , step₂) = ab , step₂
+  keeps-edges (ac , step₁) = ac , step₁
+  keeps-edges (ac , step₂) = ac , step₂
+
+  collision : ((a , a) ≢ (a , c)) ×
+              (diagonal (a , a) ≡ diagonal (a , c)) ×
+              (fold (a , a) ≡ fold (a , c))
+  collision = (λ ()) , refl , refl
+
+  loses-edge : Edge (diagonal (a , b)) (diagonal (c , c)) → ⊥
+  loses-edge (_ , ())
+
+  loses-apart : Apart (fold (a , c)) (fold (b , a)) → ⊥
+  loses-apart d = snd d refl
