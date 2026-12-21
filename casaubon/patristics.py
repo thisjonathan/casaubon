@@ -17,26 +17,37 @@ def editions():
     return json.loads((ROOT / "editions.json").read_text(encoding="utf-8"))["editions"]
 
 
-def _words(element):
-    # A note can interrupt a sentence. Its tail belongs to the parent.
-    yield element.text or ""
+def _parts(element, quote=None):
+    if element.tag == TEI + "quote":
+        quote = element
+    yield quote, element.text or ""
     for child in element:
         if child.tag not in (TEI + "note", TEI + "del"):
-            yield from _words(child)
-        yield child.tail or ""
+            yield from _parts(child, quote)
+        # The tail belongs to the parent, even after a note or quotation.
+        yield quote, child.tail or ""
+
+
+def _words(element):
+    for _, text in _parts(element):
+        yield text
+
+
+def _divisions(node, numbers=()):
+    for child in node.findall(TEI + "div"):
+        yield from _divisions(child, (*numbers, child.attrib["n"]))
+    paragraphs = node.findall(TEI + "p")
+    if paragraphs:
+        yield ".".join(numbers), paragraphs
 
 
 def _sections(node, numbers=()):
-    for child in node.findall(TEI + "div"):
-        yield from _sections(child, (*numbers, child.attrib["n"]))
-    paragraphs = node.findall(TEI + "p")
-    if paragraphs:
+    for ref, paragraphs in _divisions(node, numbers):
         text = "\n".join(" ".join("".join(_words(p)).split()) for p in paragraphs)
-        yield ".".join(numbers), text
+        yield ref, text
 
 
-def read_edition(key):
-    """Return the title, edition URN and ordered local references with reading text."""
+def _load_edition(key):
     entry = editions().get(key)
     if entry is None:
         raise ValueError(f"Unknown edition {key!r}.")
@@ -46,12 +57,58 @@ def read_edition(key):
     root = ET.fromstring(raw)
     title = root.findtext(f".//{TEI}titleStmt/{TEI}title")
     body = root.find(f"{TEI}text/{TEI}body/{TEI}div")
+    return title, body
+
+
+def read_edition(key):
+    """Return the title, edition URN and ordered local references with reading text."""
+    title, body = _load_edition(key)
     sections = {}
     for ref, text in _sections(body):
         if not ref or ref in sections or not text.strip():
             raise ValueError(f"Invalid section {key} {ref}.")
         sections[ref] = text
     return title, body.attrib["n"], sections
+
+
+def quotation_spans(key, reference):
+    """Return ordered (start, end) pairs for TEI quote elements in one section.
+
+    >>> quotation_spans("marcellus", "2.2.41")
+    [(36, 489)]
+
+    Half-open Unicode indices slice read_edition(key)[2][reference]. Labels
+    inside quotes count, surrounding whitespace does not. The pinned texts
+    have no nested quotes. Markup alone identifies neither speakers nor
+    unmarked quotations. A missing section raises ValueError.
+    """
+    _, body = _load_edition(key)
+    for ref, paragraphs in _divisions(body):
+        if ref == reference:
+            break
+    else:
+        raise ValueError(f"No section {reference} in {key}.")
+
+    spans = {}
+    offset = 0
+    for paragraph in paragraphs:
+        # Defer a collapsed space until the next visible character, even
+        # when the whitespace crosses an element boundary.
+        beginning = offset
+        space = False
+        for quote, text in _parts(paragraph):
+            for char in text:
+                if char.isspace():
+                    space = offset > beginning
+                    continue
+                if space:
+                    offset += 1
+                    space = False
+                if quote is not None:
+                    spans.setdefault(quote, [offset, offset])[1] = offset + 1
+                offset += 1
+        offset += 1  # paragraph newline
+    return [(start, end) for start, end in spans.values()]
 
 
 def concordance(term, *, limit=20, width=80):
