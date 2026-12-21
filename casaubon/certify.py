@@ -24,11 +24,21 @@ def _name(value):
 _BIDI_ESCAPES = {code: f"\\u{code:04X}" for code in (
     0x061C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)
 )}
+# Match a whole backslash run only before a control or its printed spelling.
+_BIDI_BACKSLASHES = re.compile(
+    r"(?<!\\)\\+(?=" + "|".join(
+        token for code, escape in _BIDI_ESCAPES.items() for token in (chr(code), escape[1:])
+    ) + ")"
+)
 
 
 def _comment(value):
     # Descriptions and source locators are data, confined to a line comment.
-    return " ".join(str(value).split()).translate(_BIDI_ESCAPES)
+    text = " ".join(str(value).split())
+    # Literal spellings get even runs. Translation adds an odd final slash
+    # for a real control, including when the input already had backslashes.
+    text = _BIDI_BACKSLASHES.sub(r"\g<0>\g<0>", text)
+    return text.translate(_BIDI_ESCAPES)
 
 
 def _text(value, field):
