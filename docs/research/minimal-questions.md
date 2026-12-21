@@ -270,7 +270,44 @@ Even with the set disclosed, each requires seven adaptive questions
 or eight fixed. Knowing the set makes the answer unique without
 reducing the worst-case cost.
 
+### What if only four claims matter?
+
+The four claims common to every maximal set have a special property.
+Even without knowing the set, a reader with the full record can always
+identify any of the four despite one error. Fusion and one nature by
+number each differ from their nearest rival at three keys. For suffering
+in humanity the distance rises to six, and for suffering in divinity
+it is five.
+
+If the examiner knows in advance that the original is one of these
+four, the six pairs take five adaptive questions or six fixed. But a
+reader looking for those same four claims in an unsorted collection
+must also be able to answer “none of the four”. Each target must now
+be distinguished from nine other possible originals as well as from
+the other three targets. The resulting 42 pairs still require seven
+adaptive questions or eight fixed. Allowing the reader to leave the
+other nine unnamed saves nothing unless some can be ruled out in advance.
+
+Just three additional possibilities suffice to explain both lower
+bounds. Suppose the note could also have concerned one essence,
+three essences or one natural will. Even if these three can share an
+answer, the search finds no depth-six tree for the resulting 18 pairs.
+Every tree for the 42 pairs must work on this smaller collection too,
+and the tree for all 69 already supplies the upper bound.
+
+For a fixed list the obstruction is visible in the passages. The
+comparison of fusion with one nature by number still requires
+`Vincent14`, `681` and `2014`. One natural will and one nature by
+number both meet opposition at `681`. They differ only at `451`,
+`553` and `2014`, forcing two more keys. Yet none of the five distinguishes
+one essence from suffering in humanity. Only `553` supports both,
+and the other four leave both open. Three
+further witnesses are therefore needed to protect that distinction.
+
 ### Why does Vincent matter to a question about wills?
+
+Vincent owes his place on the fixed list to a clause about the
+manner of union. Its force depends on how we read a single denial.
 
 In [Vincent of Lérins, *Commonitorium* XIV](https://thelatinlibrary.com/vicentius.html),
 the analogy of soul and flesh describes the Word’s union with humanity

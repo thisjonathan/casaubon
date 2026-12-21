@@ -3,6 +3,9 @@ module Manifestation where
 
 open import Base hiding (a; b; c)
 open import Agda.Builtin.List using (List)
+open import Agda.Builtin.Maybe using (Maybe; nothing; just)
+open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to ⟨_,_⟩)
+open import Separation using (Decide; yes; no; _∈_; here; there)
 
 -- §§4, 8 and 13. The ground indexes the types. Interpretation changes a
 -- state. Updating an origin is a separate operation outside this record.
@@ -60,6 +63,259 @@ module At (M : Lambda) (g : Lambda.Ground M) where
                ((o : O) → decode (law o) ≡ o) → ⊥
   noRecovery {x} {y} neq same decode respects inverse =
     neq (trans (sym (inverse x)) (trans (respects x y same) (inverse y)))
+
+-- A finite check can stop with evidence of any specified type.
+-- Coverage, rather than uniqueness of list entries, justifies success.
+record Enumeration (A : Set) : Set where
+  constructor enumeration
+  field
+    items : List A
+    covers : (x : A) → x ∈ items
+
+data Result (P E : Set) : Set where
+  ok : P → Result P E
+  stop : E → Result P E
+
+check : ∀ {A E : Set} {P : A → Set} → Enumeration A →
+        ((x : A) → Result (P x) E) → Result ((x : A) → P x) E
+check {A} {E} {P} (enumeration xs covers) test with scan xs
+  where
+  scan : (ys : List A) → Result (∀ {x} → x ∈ ys → P x) E
+  scan List.[] = ok (λ ())
+  scan (x List.∷ ys) with test x
+  ... | stop e = stop e
+  ... | ok h with scan ys
+  ...   | stop e = stop e
+  ...   | ok rest = ok λ { here → h ; (there i) → rest i }
+... | stop e = stop e
+... | ok all = ok (λ x → all (covers x))
+
+-- World contains just the admissible explanations. A world may produce
+-- several records or none. The graph is fixed before choosing labels.
+module Reception {World Assignment Target Received : Set}
+                 (editor : World → Assignment) (target : World → Target)
+                 (possible : World → Received → Set) where
+
+  data Overlap : Assignment → Assignment → Target → Target → Set where
+    shared : ∀ {x y r} → possible x r → possible y r →
+             Overlap (editor x) (editor y) (target x) (target y)
+
+  data Conflict (a b : Assignment) : Set where
+    different : ∀ {u v} → Overlap a b u v → u ≢ v → Conflict a b
+
+  module Disclosure {Label : Set} (label : Assignment → Label) where
+    -- A realization supplies the hidden witness. Only r and the label
+    -- may affect the answer, even when the witnesses are unrelated.
+    record Decoder : Set where
+      field
+        decode : ∀ {x r} → possible x r → Target
+        respects : ∀ {x y r s} (p : possible x r) (q : possible y s) →
+                   r ≡ s → label (editor x) ≡ label (editor y) →
+                   decode p ≡ decode q
+        exact : ∀ {x r} (p : possible x r) → decode p ≡ target x
+
+    Separates : Set
+    Separates = ∀ {x y r} → possible x r → possible y r →
+                label (editor x) ≡ label (editor y) → target x ≡ target y
+
+    necessary : Decoder → Separates
+    necessary d p q eq =
+      trans (sym (exact p)) (trans (respects p q refl eq) (exact q))
+      where open Decoder d
+
+    construct : Separates → Decoder
+    construct separate = record
+      { decode = λ {x} _ → target x
+      ; respects = λ p q → λ { refl → separate p q }
+      ; exact = λ _ → refl }
+
+    criterion : (Decoder → Separates) × (Separates → Decoder)
+    criterion = necessary , construct
+
+    -- Retaining the endpoint targets makes this graph test constructive.
+    Compatible : Set
+    Compatible = ∀ {a b u v} → Overlap a b u v → label a ≡ label b → u ≡ v
+
+    graphCriterion : (Decoder → Compatible) × (Compatible → Decoder)
+    graphCriterion = (λ d → λ { (shared p q) → necessary d p q }) ,
+                     (λ ok → construct (λ p q → ok (shared p q)))
+
+    Proper : Set
+    Proper = ∀ {a b} → Conflict a b → label a ≢ label b
+
+    proper : Decoder → Proper
+    proper d (different edge neq) eq = neq (fst graphCriterion d edge eq)
+
+    loop : ∀ {a} → Conflict a a → Decoder → ⊥
+    loop edge d = proper d edge refl
+
+    -- Forgetting endpoint targets leaves only a double negation.
+    coloringCriterion : (∀ {u v : Target} → (u ≢ v → ⊥) → u ≡ v) →
+                        (Decoder → Proper) × (Proper → Decoder)
+    coloringCriterion stable = proper ,
+      (λ color → snd graphCriterion
+        (λ edge eq → stable (λ neq → color (different edge neq) eq)))
+
+    tag : World → Label
+    tag x = label (editor x)
+
+    Fits : Received → Label → World → Set
+    Fits r l x = possible x r × tag x ≡ l
+
+    data Clash (r : Received) (l : Label) : Set where
+      clash : (x y : World) → Fits r l x → Fits r l y →
+              target x ≢ target y → Clash r l
+
+    data Collision : Set where
+      collision : ∀ r l → Clash r l → Collision
+
+    -- An answer certifies its domain as well as its value.
+    data Answer (r : Received) (l : Label) : Set where
+      missing : (∀ x → Fits r l x → ⊥) → Answer r l
+      value : (t : Target) → Σ World (Fits r l) →
+              (∀ x → Fits r l x → t ≡ target x) → Answer r l
+
+    Lookup : Set
+    Lookup = (r : Received) (l : Label) → Answer r l
+
+    read : ∀ {r l} → Answer r l → Maybe Target
+    read (missing _) = nothing
+    read (value t _ _) = just t
+
+    correct : (get : Lookup) → ∀ {r l x} → Fits r l x →
+              read (get r l) ≡ just (target x)
+    correct get {r} {l} {x} p with get r l
+    ... | missing absent = ⊥-elim (absent x p)
+    ... | value t _ exact = cong just (exact x p)
+
+    agree : ∀ {r l x y} → Answer r l → Fits r l x → Fits r l y →
+            target x ≡ target y
+    agree {x = x} (missing absent) p q = ⊥-elim (absent x p)
+    agree {x = x} {y} (value _ _ exact) p q =
+      trans (sym (exact x p)) (exact y q)
+
+    sound : Lookup → Separates
+    sound get {x} {y} {r} p q eq = agree (get r (tag y)) (p , eq) (q , refl)
+
+    exclusive : Lookup → Collision → ⊥
+    exclusive get (collision r l (clash x y p q apart)) =
+      apart (agree (get r l) p q)
+
+    module Finite (worlds : Enumeration World)
+                  (records : Enumeration Received)
+                  (admits : ∀ x r → Decide (possible x r))
+                  (labels : ∀ (i j : Label) → Decide (i ≡ j))
+                  (targets : ∀ (u v : Target) → Decide (u ≡ v)) where
+
+      fits : ∀ r l x → Decide (Fits r l x)
+      fits r l x with admits x r
+      ... | no reject = no (λ p → reject (fst p))
+      ... | yes p with labels (tag x) l
+      ...   | no apart = no (λ q → apart (snd q))
+      ...   | yes eq = yes (p , eq)
+
+      -- The first match supplies a candidate. A second scan either
+      -- certifies it for the whole key or exhibits a disagreeing match.
+      classify : ∀ r l → Result (Answer r l) (Clash r l)
+      classify r l with check worlds first
+        where
+        first : ∀ x → Result (Fits r l x → ⊥) (Σ World (Fits r l))
+        first x with fits r l x
+        ... | no absent = ok absent
+        ... | yes p = stop ⟨ x , p ⟩
+      ... | ok absent = ok (missing absent)
+      ... | stop ⟨ x , p ⟩ with check worlds compare
+        where
+        compare : ∀ y → Result (Fits r l y → target x ≡ target y) (Clash r l)
+        compare y with fits r l y
+        ... | no absent = ok (λ q → ⊥-elim (absent q))
+        ... | yes q with targets (target x) (target y)
+        ...   | yes eq = ok (λ _ → eq)
+        ...   | no apart = stop (clash x y p q apart)
+      ...   | ok exact = ok (value (target x) ⟨ x , p ⟩ exact)
+      ...   | stop bad = stop bad
+
+      lookup : Separates → Lookup
+      lookup sep r l with classify r l
+      ... | ok answer = answer
+      ... | stop (clash x y (p , i) (q , j) apart) =
+        ⊥-elim (apart (sep p q (trans i (sym j))))
+
+      lookupCriterion : (Lookup → Separates) × (Separates → Lookup)
+      lookupCriterion = sound , lookup
+
+      -- Only labels in the image need checking. Arbitrary other
+      -- labels remain valid queries and receive a proof of absence.
+      inspect : ∀ r x → Result (Answer r (tag x)) Collision
+      inspect r x with classify r (tag x)
+      ... | ok answer = ok answer
+      ... | stop bad = stop (collision r (tag x) bad)
+
+      search : Result Lookup Collision
+      search with check records (λ r → check worlds (inspect r))
+      ... | stop bad = stop bad
+      ... | ok answers = ok (lookup λ {x} {y} {r} p q eq →
+        agree (answers r y) (p , eq) (q , refl))
+
+module ContextRestriction (M : Lambda) (g : Lambda.Ground M)
+                          {I : Set} (pick : I → Lambda.Context M g) where
+  open At M g
+
+  Tied : O → O → Set
+  Tied x y = (i : I) → law x (pick i) ≡ law y (pick i)
+
+  coarsen : ∀ {x y} → Same x y → Tied x y
+  coarsen same i = same (pick i)
+
+  Lossless : Set
+  Lossless = ∀ {x y} → Tied x y → Same x y
+
+  -- A question whose answer depends only on the full row must still
+  -- have a well-defined answer on each restricted row.
+  Preserves : Set
+  Preserves = (ask : O → R) →
+              (∀ {x y} → Same x y → ask x ≡ ask y) →
+              ∀ {x y} → Tied x y → ask x ≡ ask y
+
+  criterion : (Lossless → Preserves) × (Preserves → Lossless)
+  criterion = (λ recover ask respects tied → respects (recover tied)) ,
+              (λ keep tied c → keep (λ o → law o c) (λ same → same c) tied)
+
+  -- A deterministic row is specified pointwise, avoiding equality of
+  -- functions. Each origin realizes its own row, with a constant label.
+  Row : O → (I → R) → Set
+  Row x r = ∀ i → law x (pick i) ≡ r i
+
+  module Fixed (ask : O → R) =
+    Reception.Disclosure (λ (_ : O) → tt) ask Row (λ _ → tt)
+
+  Decodable : Set
+  Decodable = (ask : O → R) →
+              (∀ {x y} → Same x y → ask x ≡ ask y) → Fixed.Decoder ask
+
+  decoderCriterion : (Lossless → Decodable) × (Decodable → Lossless)
+  decoderCriterion = forward , backward
+    where
+    forward : Lossless → Decodable
+    forward recover ask invariant = Fixed.construct ask
+      (λ p q _ → fst criterion recover ask invariant
+        (λ i → trans (p i) (sym (q i))))
+
+    backward : Decodable → Lossless
+    backward dec = snd criterion
+      (λ ask invariant {x} {y} tied →
+        Fixed.necessary ask (dec ask invariant) {x} {y} {λ i → law y (pick i)}
+          tied (λ _ → refl) refl)
+
+  record Split : Set where
+    field
+      section : C → I
+      right : ∀ c → pick (section c) ≡ c
+
+  splitSuffices : Split → Lossless
+  splitSuffices s {x} {y} tied c =
+    trans (sym (cong (law x) (Split.right s c)))
+          (trans (tied (Split.section s c)) (cong (law y) (Split.right s c)))
 
 -- A witness to non-identifiability, with two genuinely different laws.
 -- The first coordinate chooses the response at each context. The second
@@ -134,6 +390,52 @@ module FiniteAdequacy where
   classification : (cs : List Bit) →
                    (Adequate cs → HasHi cs) × (HasHi cs → Adequate cs)
   classification cs = necessary cs , sufficient
+
+module DemoRestriction where
+  open At demo tt
+  open ContextRestriction demo tt
+
+  -- An arbitrary index type need not admit a search for a high entry.
+  AllLo : ∀ {I : Set} → (I → Bit) → Set
+  AllLo pick = ∀ i → pick i ≡ lo
+
+  classification : ∀ {I : Set} (pick : I → Bit) →
+                   (Lossless pick → AllLo pick → ⊥) ×
+                   ((AllLo pick → ⊥) → Lossless pick)
+  classification pick = necessary , sufficient
+    where
+    necessary : Lossless pick → AllLo pick → ⊥
+    necessary recover low =
+      Example.visible (recover {lo , lo} {hi , lo} (λ i → sym (low i)))
+
+    sufficient : (AllLo pick → ⊥) → Lossless pick
+    sufficient refute {x} {y} tied = FiniteAdequacy.fromHi {x} {y} equal
+      where
+      forceLo : law x hi ≢ law y hi → (c : Bit) → law x c ≡ law y c → c ≡ lo
+      forceLo neq lo eq = refl
+      forceLo neq hi eq = ⊥-elim (neq eq)
+
+      stable : ∀ {u v : Bit} → (u ≢ v → ⊥) → u ≡ v
+      stable {lo} {lo} _ = refl
+      stable {hi} {hi} _ = refl
+      stable {lo} {hi} h = ⊥-elim (h (λ ()))
+      stable {hi} {lo} h = ⊥-elim (h (λ ()))
+
+      equal : law x hi ≡ law y hi
+      equal = stable (λ neq → refute (λ i → forceLo neq (pick i) (tied i)))
+
+  only : Bit → ⊤ → Bit
+  only b _ = b
+
+  hiLossless : Lossless (only hi)
+  hiLossless {x} {y} tied = FiniteAdequacy.fromHi {x} {y} (tied tt)
+
+  hiNotSplit : Split (only hi) → ⊥
+  hiNotSplit s with Split.right s lo
+  ... | ()
+
+  loLoses : Lossless (only lo) → ⊥
+  loLoses recover = fst (classification (only lo)) recover (λ _ → refl)
 
 module Minimal where
   open At demo tt

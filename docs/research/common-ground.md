@@ -2,38 +2,47 @@
 
 [Investigations](README.md) · [Sources for procession](../../sources/13-procession/README.md) · [Executable comparison](../../tests/test_inquiry_common_ground.py)
 
-The Gospel of John and Augustine’s *De Trinitate* both support the
-claim that the Spirit proceeds from the Father, yet the two fragments
-share no premise from which we could derive it. This is one of 18 pairs
-of witnesses in the collection whose agreement would be understated
-if we began by asking which premises they have in common. The example
-is especially instructive because the agreement turns on how much of
-Augustine’s surrounding argument an editor admits.
+The Gospel of John names the Father in speaking of the Spirit’s procession.
+Augustine, at the close of an argument in *De Trinitate*, counts one
+principle. If the count itself names no one, on what grounds do we
+say that the two passages agree about procession from the Father?
+
+On the readings adopted here, each passage warrants that conclusion,
+yet no proof of it can begin from premises common to both. John and
+Augustine form one of **18 pairs** of witnesses whose agreement we
+would understate if we began with what they grant in common. The
+difficulty lies in recognizing such a pair. A witness who grants
+outright what another must infer may also supply every premise of
+the other’s inference. One proof on each side establishes agreement.
+To show that the agreement is lost when we retain only shared premises,
+we must account for every way of proving the claim.
 
 In the [local Latin excerpts](../../sources/catalog.json#L207-L253),
 [`John1526`, Nova Vulgata, 15:26](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html)
 supplies the relative clause *qui a Patre procedit*. The [mapping](../../sources/13-procession/case.json)
-takes this as a direct warrant for `proceeds(spirit,father)`, leaving
-open whether the Father is the sole origin. The words preserved for
-[`Augustine5`, De Trinitate V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
+takes this clause as direct warrant for `proceeds(spirit,father)`,
+leaving open whether the Father is the sole origin. The words preserved
+for [`Augustine5`, De Trinitate V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
 *relative ad Spiritum Sanctum unum principium*, speak of one principle
-in relation to the Spirit. Taken by themselves, they give us a number,
-`count(principles,one)`, without identifying the persons counted together.
+in relation to the Spirit. Taken alone, they give us `count(principles,one)`
+without naming the persons counted together.
 
-It is the catalog’s account of the preceding argument that leads the
-editor to identify Father and Son together as the origin. From this
-second premise the rule [`jointfather`](../../casaubon/corpus.py) derives
-the relation that John supplies directly. The comparison rests on the
-local records, without independent consultation of the linked editions.
+According to the catalog, Augustine’s preceding argument identifies
+Father and Son together as the origin. On that reading the editor
+admits joint origin as a second premise. From it the rule
+[`jointfather`](../../casaubon/corpus.py) derives what John grants directly.
+Even for a question that mentions only the Father, then, the answer
+depends on how much of Augustine’s argument we admit. We rely here on
+the local records, without independent consultation of the linked editions.
 
 ## How little evidence produces the difference?
 
-To isolate the source of the agreement, the following hypothetical
-dialogue assigns John’s premises to J and Augustine’s to A. A third
-speaker, C, receives only what the two have in common, which here
-amounts to an empty set. All three begin without books, commitments
-or choices of reading. J and A each answer SUPPORTED, whereas C
-answers OPEN.
+A hypothetical dialogue lets us separate the two contributions of
+Augustine’s argument. J takes John’s premises and A takes Augustine’s.
+C speaks for their common ground and receives only what both grant
+directly. In this instance C receives nothing. All three begin without
+books, commitments or choices of reading. The lines marked + supply
+the only premises available when each speaker answers the same question.
 
 ```text
 use none
@@ -45,10 +54,12 @@ A ? proceeds(spirit,father)
 C ? proceeds(spirit,father)
 ```
 
-Removing the numerical premise leaves all three answers unchanged, as
-the shorter dialogue illustrates. Removing the premise of joint origin
-instead would leave A with the [count alone](observations.md#a-family-of-mappings-for-augustine),
-and the question of procession from the Father would remain OPEN for A.
+J and A answer SUPPORTED, while C answers OPEN. If we withhold joint
+origin and leave A with the
+[count alone](observations.md#a-family-of-mappings-for-augustine),
+A too answers OPEN. On that narrower reading the fragment warrants
+neither an affirmation nor a denial of procession from the Father.
+What if we keep joint origin and drop the count?
 
 ```text
 use none
@@ -59,47 +70,51 @@ A ? proceeds(spirit,father)
 C ? proceeds(spirit,father)
 ```
 
-Only these two assignments among the eight subsets of the original
-commitments reproduce the disagreement between the individual answers
-and C’s answer. The shorter one also attains a lower bound. Since every
-rule needs a premise, neither J nor A could have reached an affirmative
-answer from an empty set of grants.
+The count proves dispensable. Of the eight subsets of the original
+commitments, only the two shown here give SUPPORTED for both J and A
+while C answers OPEN. The shorter dialogue reaches the lower bound.
+Since every rule requires a premise, J and A each need at least one
+grant to answer affirmatively.
 
-How economical is this example compared with the others? Counting
-premises once per side, we can reproduce ten of the 26 lost conclusions
-with just two premises, eight with three and eight with four. If we
-keep the mappings intact, even the smallest example needs three grants.
-Only John paired with Augustine or with [`1439`, Florence](../../sources/09-florence/case.json)
-attains that minimum.
+Across the collection, ten of the 26 losses of a shared conclusion
+require only two premises, counting each premise once per side.
+Eight require three and eight require four. If we keep each fragment’s
+mapping intact, however, the minimum rises to three grants. Only John
+paired with Augustine or with [`1439`, Florence](../../sources/09-florence/case.json)
+attains that minimum. How do the losses of individual conclusions
+fall among the pairs of witnesses?
 
 ## Which pairs lose a sign?
 
-The [pooling study](hidden-bridges.md) found that combining whole
-documents never produced an affirmation or denial that none of them
-could establish separately. Taking common ground raises the converse
-difficulty illustrated by the [passion example](../laws/KnowledgeOrder.md).
-How much of what two witnesses can establish separately remains provable
-once we admit only premises that both supply?
+The [pooling study](hidden-bridges.md) found that every affirmation or
+denial obtainable by combining whole documents already followed from
+one of them alone. The [passion example](../laws/KnowledgeOrder.md)
+turns the question around. Where two witnesses can establish the
+same claim independently, how much of their agreement survives if
+we restrict both to the premises they share?
 
-For each of the 231 unordered pairs of distinct fragments, let G and H
-denote their direct signed claims, ignoring citation labels, and let C
-denote closure under all 61 rules. The ordinary [comparison](../../casaubon/dialogue.py#L484-L489)
-returns C(G) ∩ C(H), whereas starting with shared grants gives C(G ∩ H).
-Any proof using only shared grants is available to each witness, with
-the same leaves and rule applications, so intersecting first can only
-reduce the set of conclusions.
+For each of the 231 unordered pairs of distinct fragments, G and H
+stand for the signed claims the two witnesses grant directly, ignoring
+citation labels. C now denotes closure, the grants together with
+everything that follows under the 61 rules. The ordinary [comparison](../../casaubon/dialogue.py#L484-L489)
+allows each witness the full use of its own premises and so gives
+C(G) ∩ C(H). Restricting the witnesses to shared premises at the outset
+gives C(G ∩ H). Any proof from G ∩ H goes through unchanged on either
+side. Intersecting first can therefore cost us a conclusion, but it
+can never add one.
 
-Among the 22 fragments, **152 pairs share nothing, 61 retain
-all their nonempty agreement and 18 lose at least one sign**. Counting
-each shared conclusion once per pair gives 244 matches, of which 218
-survive. All 26 losses concern affirmations. Each of the 85 shared
-denials survives, where a denial is itself a signed claim and says
-nothing about the impossibility of deriving the corresponding affirmation.
+Among the 22 fragments, **152 pairs have no signed conclusion in common,
+61 share at least one and retain all they share, and 18 lose at least
+one sign**. A pair can agree on several claims, so counting each signed
+conclusion once per pair gives 244 matches. Of these, 218 survive.
+All 26 losses are affirmations (+). Every one of the 85 shared denials
+(!) survives. A denial counts as a signed claim in its own right and
+leaves open whether the corresponding affirmation is also derivable.
 
-The table groups these matches according to how many of the two
-witnesses supply the conclusion directly. The middle row accounts for
-nearly all the losses, but two exceptions in that row and two in the
-last are crucial to understanding why a conclusion survives.
+The table groups the matches by the number of witnesses who grant
+the conclusion directly. If both do, the conclusion survives because
+it is itself a shared premise. John’s case belongs in the middle
+row, where one witness grants what the other must infer.
 
 | Direct sides | Kept + | Kept ! | Lost + | Lost ! |
 | ---: | ---: | ---: | ---: | ---: |
@@ -107,66 +122,190 @@ last are crucial to understanding why a conclusion survives.
 | 1 | 2 | 0 | 24 | 0 |
 | 0 | 8 | 61 | 2 | 0 |
 
-Five claims account for every exception to equality. Within each group
-below, every key on the left pairs with every key on the right. Since
-a pair can lose more than one claim, the same witnesses sometimes recur.
+The middle row comes close to identifying the losses. Two affirmations
+there survive, while two in the last row disappear although both
+witnesses infer them. All four exceptions concern the Word’s human
+suffering.
+
+The losses fall under five claims. Within each group every key on the
+left pairs with every key on the right. A pair recurs whenever it
+loses more than one claim.
 
 * **Procession from the Father** pairs `381`, `John1526`, `Quicumque`
   with `1439`, `Augustine5`. The two pairs involving `Quicumque`
   also lose **procession from the Son**.
 * **Human birth of the Word** pairs `431`, `451` with `1994`, `553`.
-  **Theotokos** includes those four pairs and adds the same two
-  left witnesses paired with `681`, `Gregory101`.
+  Those four pairs also lose **Theotokos**, as do the same two
+  witnesses on the left when paired with `681`, `Gregory101`.
 * **Human suffering of the Word** pairs `431` with `Cyril12`,
   `Gregory101`, `Leo28`, `553`, and pairs `Gregory101` with `Leo28`, `553`.
 
 ## Can the last step predict survival?
 
 The [proof comparison](../compare/README.md#find-direct-grants-that-another-fragment-derives)
-identifies exactly the middle row of the table. At first sight it
-seems to explain the losses perfectly. There are as many matches between
-a direct and an inferred claim as there are losses, **26 each, with
-only 24 in common**. The discrepancies show why the proof a reader
-happens to see can be misleading.
+displays one proof per witness for each match in the middle row,
+a direct grant on one side and an inference on the other. Whenever
+a direct grant is available it takes precedence, even if an inference
+would do as well. Counting every such contrast as a loss gives us
+exactly the right total. The two counts are **26 each, with only 24
+in common**.
 
-Consider the claim that the Word suffered in his humanity.
+In the two cases of survival in the middle row, the displayed proofs
+look much like those of John and Augustine.
 [`Cyril12`, Anathema 12](../../sources/04-ephesus/README.md#god-suffered)
-gives it directly, whereas `Leo28` and `553` infer it from crucifixion.
-Yet Cyril also supplies crucifixion. Both pairs therefore retain a
-proof through `cross` even though the direct grant makes it unnecessary
-in Cyril’s own argument. In the two losses that the comparison misses,
-`431` reaches suffering through `passion` while `Leo28` and `553` use
-`cross`. Neither side needs a direct grant of suffering. Across all the
-losses, only **three** admit distinct final rules when we consider every
-proof and exclude direct grants from the count of rules. The third is
-`431` paired with `Cyril12`, whose unused `cross` proof also competes
-with `passion`.
+grants that the Word suffered in his humanity, whereas `Leo28` and `553`
+each infer his suffering from his crucifixion in the flesh. What the
+display leaves out on Cyril’s side is that the anathema also grants
+the crucifixion. When we restrict Cyril to what he shares with either
+witness, he loses the direct warrant for suffering but retains the
+very premise from which the other witness infers it by `cross`.
 
-Agreement on the final rule is equally inconclusive. In the four pairs
-that lose the Word’s human birth, both witnesses can derive the Marian
-title by applying `title` with `god(word)`. Their routes to the other
-premise diverge. [`431`](../../sources/04-ephesus/case.json) and
-[`451`](../../sources/05-chalcedon/case.json) infer the Word’s birth
-from the birth and identity of the child, whereas `1994` and
+The two losses the comparison misses come into view when we put
+Cyril’s second letter, `431`, in place of `Cyril12`. Now both sides
+infer suffering. While `Leo28` and `553` still proceed from crucifixion,
+the letter identifies the child who suffered with the Word and so
+attributes human suffering to the Word by `passion`. Neither inference
+goes through on the shared premises.
+
+Among all the losses, only **three** admit distinct final rules on the
+two sides, even when we consider every proof. Here a direct grant
+does not count as a rule. The third case pairs `431` with `Cyril12`.
+The anathema still permits the inference by `cross` that preserved
+its agreement with Leo, but Cyril’s letter lacks the premise of
+crucifixion.
+
+Even where both witnesses can finish with the same rule, the argument
+may fail further back. In the four pairs that lose the Word’s human
+birth, both sides can also derive the Marian title by `title`. They
+share one premise of that rule, `god(word)`. The other is the very
+claim about birth that the pair loses.
+[`431`](../../sources/04-ephesus/case.json) and
+[`451`](../../sources/05-chalcedon/case.json) infer the Word’s human
+birth from the birth and identity of the child, whereas `1994` and
 [`553`](../../sources/06-one-nature/case.json) grant it directly.
-The shared premises sustain neither route, so the title disappears as
-well. These four losses of the title are the only cases in which both
+Since neither route to the birth survives, the title goes with it.
+These four losses of the title are the only losses in which both
 sides can finish with the same rule.
 
-What matters, then, is whether a complete route to the conclusion
-remains available to both witnesses. The test searches backwards from
-each grant or rule conclusion, retaining every possible final step and
-its set of direct premises. It follows all alternatives through the
-acyclic rules until it reaches a grant or exhausts a branch. No other
-sign can enter closure. For these mappings, the existence of a common
-route predicts survival exactly in the independent forward calculation.
+For agreement to survive, the witnesses need only have one proof
+available to both. Every proof from the intersection meets that
+condition. Conversely, if both witnesses grant all the starting
+premises of a proof, it goes through on the intersection however
+different the displayed proofs may be. We can therefore establish
+survival from a single displayed proof by finding all its starting
+premises among the other witness’s grants. If even one is missing,
+we have ruled out only that proof.
 
-[Agda’s passion proof](../../agda/KnowledgeOrder.agda#L1030-L1072) compares
-book grants for Gregory and Leo. The census above concerns intersections
-of individual claims, and its interpretation still depends on editorial
-judgments such as the decision to include Augustine’s surrounding argument.
+## Why do all the denials survive?
 
-From the repository root the first command prints the one relation that
+Of the 85 agreements on a denial, 61 require an inference on both
+sides. Why does none of these go the way of the two inferences to
+human suffering? For an affirmative question, Agda’s
+[`VerdictMeet.shared-opposite`](../../agda/KnowledgeOrder.agda#L1016-L1021)
+identifies a denial in the meet of the verdicts with a pair of proofs
+of that denial, one in each context. Those proofs may use different
+premises. The [general bound and passion example](../../agda/KnowledgeOrder.agda#L1023-L1075)
+show why the distinction matters. A common context can yield at most
+what both sides establish independently. To recover a denial in the
+other direction we need to know what every proof of it requires.
+
+The [test for shared grants](theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)
+asks whether the grants common to all suppliers of a sign suffice to
+prove it. Here we apply that intersection test to **every subset of
+the 46 distinct direct signs**, allowing an editor to withhold even
+grants that always occur together in the 22 fragments. We need no
+assumption about pooling. A support is a set of grants from which
+the sign follows. It is minimal if no proper subset suffices.
+
+For a reachable sign, **all pairs of grant sets preserve agreement
+on intersection if and only if the sign has a unique minimal support**.
+Every set that proves the sign contains a minimal support. Among
+its finitely many subsets that suffice, one of least size will do.
+If there is only one minimal support, both sets contain it and so
+does their intersection. Conversely, two distinct minimal supports
+prove the sign separately, but their
+intersection is a proper subset of each and cannot prove it. This
+argument works even when the sole support needs several premises.
+
+Of the 65 reachable signs, precisely the five affirmations that
+account for the 26 losses have more than one minimal support. For
+each of the 30 denials the unique support consists of a single grant.
+Thirteen denials are themselves direct grants, sixteen follow from
+exact counts and one follows from joint origin. Consequently, however
+many grants an editor withdraws, a denial that both witnesses can
+still derive will follow from what they still grant in common.
+
+Uniqueness explains survival. The size of the support tells us
+exactly how to break the original agreement. For a singleton we can
+withdraw the supporting grant from either witness, and these are the
+only two single withdrawals that erase the match. Every other withdrawal
+leaves both witnesses with a sufficient premise. How many agreements
+can depend on the same premise?
+
+## What disappears when Augustine supplies only the count?
+
+In the [local record for Florence](../../sources/catalog.json#L255-L269)
+(`1439`, [*Laetentur caeli*, §1300, concluding clause](https://www.clerus.org/bibliaclerusonline/en/dvr.htm)),
+*ex utroque* and *ab uno principio* occur in the same clause.
+The catalog glosses them as “from both” and “from one principle”.
+Its reading takes “both” to refer to the Father and Son identified
+in the preceding clause. With that identification and the wider
+reading of Augustine V.14.15, the two fragments agree on three
+denials. They exclude two principles, three principles and the
+Father as sole origin. Their shared premises sustain all three.
+
+Restricting Augustine to *unum principium* separates the numerical
+questions from the question of identity. The exact count still
+excludes two and three principles for Augustine, for Florence and
+on their common ground. But only Florence now supplies
+the joint origin from which the rule `jointnotsole` excludes the
+Father alone. Asked whether the Father is the sole origin, the three
+positions answer OPEN, OPPOSED and OPEN respectively. Augustine’s
+selected words leave the question unsettled. The agreement disappears
+before comparison, when the editor withholds a premise from one side.
+
+The reverse experiment keeps joint origin and withholds the count
+from Augustine. The two witnesses still exclude the Father alone,
+but now Augustine and the common ground leave both numerical questions
+OPEN. This trial isolates the work of the numeral in the argument.
+In the registered fragments the two premises always occur together,
+so either one [predicts](theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)
+agreement against two principles. Only the count suffices to prove
+that denial, and withdrawing it erases two matches at once.
+
+Although a single withdrawal can erase several matches, each of
+the 85 original denial matches disappears in exactly two of the
+114 trials. Removing each document grant in turn and comparing all
+231 pairs therefore leaves
+85 × 114 − 2 × 85 = 9,520 denial matches. Across these trials neither
+order loses a denial that the other retains, although intersecting
+first reduces the total number of signed matches from 27,300 to 24,400.
+
+The restriction to registered grants matters. Suppose one speaker
+grants exactly one principle and another grants exactly two. The
+second premise lies outside the 46 direct signs. Under the same
+rules both speakers now oppose **three** principles, each by a
+different count. Their direct grants have empty intersection, so the
+common answer is OPEN. Here the denial disappears only when we
+intersect first. Nothing in the meaning of denial protects it from
+the difficulty we first encountered in John and Augustine.
+
+**Reproduction.** The test starts with every direct grant or rule
+conclusion, since no other sign can enter closure. Working backwards
+through the acyclic rules, it records each possible final step together
+with each set of direct premises that can support it. Even where a
+grant finishes a branch, the search follows every alternative rule
+until it reaches grants or exhausts the branch. For every pair, the
+conclusions with a route available to both witnesses coincide exactly
+with those obtained independently by forward inference from shared grants.
+The test also compares the minimal leaf sets with the
+[fixed-point calculation](../../casaubon/theory.py), then checks both
+orders after each single withdrawal against the pairs and denials
+predicted by the supporting grant at each witness. The criterion for arbitrary
+withdrawals is a paper argument. Agda checks verdicts in the emitted
+contexts and does not certify this census.
+
+From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
 offline.
 

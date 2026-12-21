@@ -224,3 +224,66 @@ module ChainGrowth where
 
   noSingleMiddle : ∀ x → BoundaryGrowth.Middle Single Full x → ⊥
   noSingleMiddle _ (at _ (_ , only) , at _ (_ , ()))
+
+module Transpose where
+  open import Agda.Builtin.Bool using (Bool; true; false)
+
+  reverse : {X : Set} → Rel X → Rel X
+  reverse E x y = E y x
+
+  -- A bit is supplied with its evidence. We need no decision procedure.
+  data Test (P : Set) : Bool → Set where
+    found : P → Test P true
+    absent : (P → ⊥) → Test P false
+
+  Profile : {X : Set} → Rel X → (X → Set) → X → Bool → Bool → Set
+  Profile E B x o i = Test (Outgoing E B x) o × Test (Incoming E B x) i
+
+  swap : ∀ {X} {E : Rel X} {B x o i} →
+         Profile E B x o i → Profile (reverse E) B x i o
+  swap (out , inn) = inn , out
+
+  -- swap already gives the converse when the two indices agree.
+  fixed : ∀ {X} {E : Rel X} {B x o i} →
+          Profile E B x o i → Profile (reverse E) B x o i → o ≡ i
+  fixed (found _ , _) (_ , found _) = refl
+  fixed (absent _ , _) (_ , absent _) = refl
+  fixed (found p , _) (_ , absent n) = ⊥-elim (n p)
+  fixed (absent n , _) (_ , found p) = ⊥-elim (n p)
+
+  -- Reversing the product reverses both coordinates, even for correlated D.
+  productSwap : ∀ {X Y} {E : Rel X} {F : Rel Y} {D z o i} →
+                Profile (product E F) D z o i →
+                Profile (product (reverse E) (reverse F)) D z i o
+  productSwap {E = E} {F} {z = z} = swap {E = product E F} {x = z}
+
+  -- Compare witness types in both directions even without certified bits.
+  Invariant : {X : Set} → Rel X → Set₁
+  Invariant {X} E = (B : X → Set) (x : X) →
+                    (Outgoing E B x → Incoming E B x) ×
+                    (Incoming E B x → Outgoing E B x)
+
+  sufficient : ∀ {X} {E : Rel X} → (∀ {x y} → E x y → E y x) → Invariant E
+  sufficient turn B x = (λ { (at u (p , e)) → at u (p , turn e) }) ,
+                        (λ { (at u (p , e)) → at u (p , turn e) })
+
+  necessary : ∀ {X} {E : Rel X} → Invariant E → ∀ {x y} → E x y → E y x
+  necessary inv {x} {y} e with fst (inv (λ u → u ≡ y) x) (at y (refl , e))
+  ... | at _ (refl , f) = f
+
+  open ChainGrowth using (Single; only; Small)
+
+  edge : Outgoing Single Small a
+  edge = at b (refl , only)
+
+  asymmetric : Profile Single Small a true false
+  asymmetric = found edge , absent (λ { (at _ (_ , ())) })
+
+  square : Profile (product Single Single) (rect Small Small) (a , a) true false
+  square = found (Bits.combineOut Single Single Small Small a a (edge , edge)) ,
+           absent (λ { (at _ (_ , () , _)) })
+
+  oneFactor : Profile (product (reverse Single) Single) (rect Small Small)
+                      (a , a) false false
+  oneFactor = absent (λ { (at _ (_ , () , _)) }) ,
+              absent (λ { (at _ (_ , _ , ())) })

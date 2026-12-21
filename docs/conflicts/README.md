@@ -1,91 +1,188 @@
-# Which grants suffice for a clash?
+# Can a clash be attributed to one historical speaker?
 
-From the repository root, ask for both signs of one [typed formula](../dialogues/README.md).
-Select at least one document or hypothetical assumption and give a positive work limit.
+Arius’s letter and the creed of Nicaea both contain οὐκ ἦν. Did the
+Son once lack existence? A reader who took every occurrence of “he was
+not” as an assertion would find agreement where the council records
+a condemnation. Yet taking the condemnation seriously raises a second
+difficulty. If the evidence yields **both** an affirmation and a denial,
+who has contradicted himself?
+
+**Neither witness does so in these passages as read here.** The two
+proofs belong together only when we pool the evidence. A reader can
+also incur a contradiction alone, but to do so in this example the
+reader must take on a further commitment.
+
+[The two passages](#which-grounds-support-each-side) · [The readers’ trial](#reading-the-results) · [Reproduction](#which-grants-suffice-for-a-clash)
+
+## Which grounds support each side?
+
+Near the close of his letter to Eusebius of Nicomedia, Arius has
+turned from [reporting his opponent’s teaching](../../sources/01-nicaea/README.md)
+to stating his own position. In the [opening clause of §4](../../sources/catalog.json#L18-L31)
+the catalog glosses a series of alternatives as “And before he was
+begotten or created or appointed or established, he was not.” The
+[Urkunde 1 entry](https://www.fourthcentury.com/urkunde-1/) uses the
+Theodoret column (GCS 44, pp. 25–26). The catalog notes variant wording
+in the other Greek column. Isolating the first alternative gives the
+claim that before his generation the Son did not exist. This is what
+`priorabsence(word)` affirms.
+
+In the [second proposition reported in the closing anathemas](../../sources/catalog.json#L65-L78),
+πρὶν γεννηθῆναι οὐκ ἦν, the catalog gives “Before he was begotten he
+was not” ([Urkunde 24](https://www.fourthcentury.com/urkunde-24/),
+Greek after Dossetti). The excerpt stops short of telling us what
+the council does with those words. The [editorial mapping](../../sources/01-nicaea/case.json)
+takes the condemnation to warrant `!priorabsence(word)`. If the excerpt
+licensed only a report of someone else’s words, withholding that grant
+would leave just the affirmation.
+
+The proof records cite [`Arius`, Theodoret, *Church History* I.4, close of letter](https://www.newadvent.org/fathers/27021.htm)
+and [`325`, Closing anathemas §2](https://www.papalencyclicals.net/councils/ecum01.htm).
+These registry references differ from the catalog’s edition links.
+Only local excerpts, glosses, notes and mappings were consulted.
+
+## Reading the results
+
+The [Nicene dialogue](../../sources/01-nicaea/dialogue.txt) gives the
+letter to Reader and the creed to Defender. Both are invented readers.
+Asking what they **share** retains only conclusions each can establish
+independently. They agree that the Father begets the Son
+(`begotten(word,father)`). Neither sign of prior absence survives that
+comparison.
+
+Pooling instead makes both sets of premises available for one question.
+The first five moves below reduce the dialogue to the dispute over
+prior absence. The rest test what would happen if Defender personally
+conceded the very proposition the council condemns.
+
+```text
+Reader uses Arius
+Defender uses 325
+Reader ? priorabsence(word)             # SUPPORTED
+Defender ? priorabsence(word)           # OPPOSED
+Reader&Defender ? priorabsence(word)    # BOTH
+Defender ? priorabsence(word)           # OPPOSED
+push
+Defender + priorabsence(word)
+Defender ? priorabsence(word)           # BOTH
+pop
+Defender ? priorabsence(word)           # OPPOSED
+```
+
+The joint question leaves Defender’s answer unchanged. In the
+[pooled certificate](../../agda/Sessions.agda#L78-L91), one proof uses
+the letter and the other the creed. Defender’s private `BOTH` needs no letter.
+Defender still has the creed, but now supplies the affirmation by a
+[local commitment](../dialogues/README.md#commands). The interpreter
+shows the earlier opposition before recording that commitment and
+immediately reports the resulting clash. Discharging the supposition
+removes the affirmation. Attributing it to the council would turn a
+reader’s experiment into a historical claim.
+
+The joint answer illustrates the [theorem on whole documents](../research/theory.md#one-theorem-about-all-selections).
+For the registered collection, each sign provable in a pool already
+follows from some document in it. The witness can differ between signs.
+Consequently a minimal clash on one question needs at most two whole
+documents, one supplying each sign. A single document would suffice
+if its own closure contained both. Even then historical attribution
+would require checking whose voices the mapping combined. The theorem
+does not extend this guarantee to arbitrary local commitments.
+
+## Which whole documents could we drop?
+
+Arius also places the Son [before the ages](../../sources/catalog.json#L2-L16)
+in §3. If existence before the ages excluded any prior absence, the
+letter alone would yield the very clash we have just located between
+witnesses. The rules leave the kind of priority undecided. Thus adding
+[`381`, Exposition of the 150, Son](../../sources/03-constantinople/case.json),
+which also grants `beforeages(word)`, supplies no second route to denial.
+
+Of the eight subsets of these three documents, only the pair
+`325`, `Arius` and the full set yield both signs. Keeping `381` fixed,
+we can therefore clear every clash by dropping either member of the
+pair. Dropping both would leave prior absence `OPEN` within this fragment,
+but either deletion already suffices. These hypothetical repairs give
+no reason to prefer one witness. [Retractions](../retractions/README.md)
+ask what happens if we withdraw individual grants instead.
+
+### Why does each document have to go?
+
+The answer changes when two witnesses agree against a fixed assumption.
+Both [`681`, Exposition, natural volitions and action](https://www.papalencyclicals.net/councils/ecum06.htm)
+and [`2014`, Cairo agreement §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
+[grant two natural wills](../../sources/07-wills/case.json). Suppose a
+reader insists on exactly one natural will. Each exact count excludes
+the other, so restoring either document alone revives clashes on **both**
+counts. As long as the trial stands, both documents must go.
+
+Cairo itself speaks of one **personal** will. Taking “one” in that sense
+leaves both documents in place without a clash. The [counterposition](../../sources/11-counterpositions/README.md)
+tests a hypothetical count of natural faculties. It supplies no quotation.
+
+## Which grants suffice for a clash?
+
+The examples run offline from the repository root. The catalog retrieves
+the two Greek occurrences, while the dialogue and comparison show the
+difference between pooling and agreement. Each dialogue block here
+starts in a fresh `python3.12 -B dialogue.py` session with no documents,
+commitments or readings.
+
+```sh
+python3.12 -B -m casaubon catalog 'ουκ ην'
+python3.12 -B -m casaubon run 01
+python3.12 -B dialogue.py --common 325 Arius
+```
+
+For a check on the repairs, `use` replaces the shared documents for
+each successive question.
+
+```text
+use 325 Arius 381
+A ? priorabsence(word)   # BOTH
+use Arius 381
+A ? priorabsence(word)   # SUPPORTED
+use 325 381
+A ? priorabsence(word)   # OPPOSED
+```
+
+Omitting `381` from the first two-line trial preserves `BOTH`.
+Changing the question to `count(naturalwills,two)` in the full pool
+gives `OPEN`. Neither sign follows even in the presence of the other
+clash. A signed denial requires a grant or deduction. Failure to derive
+a claim supplies neither that denial nor a constructive proof of
+impossibility.
+
+### Finding conflicts and their grounds
+
+A query search takes one [typed formula](../dialogues/README.md),
+at least one document or hypothetical assumption and a positive work limit.
 
 ```sh
 python3 -m casaubon.conflicts 'priorabsence(word)' --doc 325 --doc Arius --doc 381 --max-checks 8
 python3 -m casaubon.conflicts 'count(naturalwills,two)' --doc 681 --assume 'One=count(naturalwills,one)' --max-checks 4
 ```
 
-Each document contributes all its mapped grants as one unit. Repeat `--doc` for
-individual case-sensitive registry keys. Repeating the same key counts once.
-Repeat `--assume NAME=FORMULA` for separate hypothetical signed grants.
-Use unique ASCII alphanumeric names beginning with a letter. Two names for the
-same formula remain alternatives. Names label trials, never historical speakers.
-There are no background books, local commitments or phrase readings. Quote
-formulas containing parentheses or `!` in the shell.
+Each distinct, case-sensitive `--doc` key contributes all its mapped
+grants as one unit. Repeated `--assume NAME=FORMULA` options supply
+separate hypothetical signed grants. Names must be unique ASCII
+alphanumeric strings beginning with a letter. Two names for the same
+formula remain alternatives. They label trials, never historical speakers.
+The search imports no background books, local commitments or phrase
+readings. Shell quotes protect parentheses and `!`.
 
-## Reading the results
+The first search finds one minimal conflict, `doc:325, doc:Arius`,
+in eight checks. The second takes four checks. Here `681` supports
+two directly and the trial supplies one, from which
+`naturalwillsOneExcludesTwo` derives the denial of two. Removing the
+trial leaves `SUPPORTED`. A limit of three checks misses the pair.
 
-* The first command checks eight subsets. The sole minimal conflict is
-  `doc:325, doc:Arius`. Both proofs are direct. The [local mapping](../../sources/01-nicaea/case.json)
-  gives `priorabsence(word)` to [Arius, Church History I.4, close of letter](https://www.newadvent.org/fathers/27021.htm)
-  and its denial to [325, Closing anathemas §2](https://www.papalencyclicals.net/councils/ecum01.htm).
-  Dropping 325 leaves SUPPORTED, dropping Arius leaves OPPOSED.
-  [381](../../sources/03-constantinople/case.json) adds no necessary premise.
-  Existence before the ages could be read as excluding prior absence, but the
-  fragment keeps the two claims separate. No such rule is applied.
-* The second checks four subsets. [681, Exposition, natural volitions and action](https://www.papalencyclicals.net/councils/ecum06.htm)
-  [supplies two natural wills](../../sources/07-wills/case.json). The hypothetical
-  one and the rule `naturalwillsOneExcludesTwo` supply the denial. Removing
-  the trial leaves SUPPORTED. Changing its axis to `personalwills` also
-  removes the clash. The [counterposition](../../sources/11-counterpositions/README.md)
-  tests an exact count. It supplies no quotation. Links identify the registry's
-  sources. The examples use local mappings only.
-
-These are pooled contexts. Intersecting separate closures would answer a
-different question. For a control, use the first domain with query
-`count(naturalwills,two)`. The full result is OPEN within this fragment even
-though prior absence clashes. A signed denial is a grant or deduction.
-Failure to derive a sign supplies neither its denial nor a constructive
-proof of impossibility.
-
-## Limits and verification
-
-Subsets run in increasing size, with document keys sorted first and trial
-names sorted second. Each costs one graph construction, including the empty
-set. A complete search of n units takes 2^n checks. Memory can also grow
-exponentially. A limit of 3 on the second command stops before the pair.
-INCOMPLETE leaves the full verdict unknown. An empty partial list cannot
-rule out a conflict. Both complete and partial reports exit successfully.
-Invalid input exits with code 2.
-
-Each result gives one proof per sign, query first, preferring grants to rules.
-A rule at either root makes the clash rule-mediated. Use `--json` for nested
-proofs, deletion verdicts under `without`, and the search fields `checked`,
-`max_checks`, `truncated` and `full_status` (null when incomplete).
-The proof leaves carry registry locators and URLs or a separate assumption name.
-
-Every one-member deletion was checked in the preceding size layer. Adding
-grants preserves existing proofs under these rules. If a proper subset proved
-both signs, a one-member deletion containing it would also prove both.
-Thus every reported set is inclusion-minimal even at cutoff. Different minimal
-sets can have different sizes.
-
-Run `python3 -B -m unittest tests.test_conflicts` to compare the
-[provenance graph](../../casaubon/provenance.py) search against independent
-[dialogue closure](../../casaubon/dialogue.py) over every subset of the test
-domains. The tests check every proof step against the shared registry and rules.
-The search adds no Agda certificates. [Agda checks emitted contexts](../../agda/README.md),
-and the historical readings remain open to review.
-
-## Which grounds support each side?
-
-Look up the Greek phrase and ask for up to one pair per minimal conflict.
+For the first search, one pair suffices to show the separate grounds.
+The two proofs share no documents, URLs or direct grants.
 
 ```sh
-python3.12 -B -m casaubon catalog 'ουκ ην'
 python3.12 -B -m casaubon.conflicts 'priorabsence(word)' \
   --doc 325 --doc Arius --doc 381 --max-checks 8 --max-pairs 1
 ```
-
-The [catalog](../../sources/catalog.json) gives “πρὶν γεννηθῆναι οὐκ ἦν”
-and the gloss “Before he was begotten he was not.” The surrounding
-condemnation supplies the sign in the [325 mapping](../../sources/01-nicaea/case.json).
-Reading the excerpt as a mention alone would leave only Arius's support.
-See the passage links and dialogue replay below. The eight checks give one
-pair, with no shared documents, URLs or direct grants.
 
 ```python
 from casaubon.conflicts import analyze
@@ -103,7 +200,7 @@ Each side gives an inclusion-minimal set of whole documents and hypothetical
 trials, plus one `proof` built from that set alone. A signed negative query
 comes first when requested. The original `proofs` still describe the pooled
 conflict and may select different routes. Compare the paired trees at three
-levels, also available with `--json`:
+levels, also available with `--json`.
 
 * `shared_urls` intersects exact registry URLs. For instance,
   [431 and Cyril12](../../sources/04-ephesus/case.json) link to the same
@@ -127,63 +224,37 @@ one tree per minimal ground per sign without additional graph checks.
 Memory can grow exponentially. Each conflict filters these grounds and
 emits at most the requested number of pairs. `pairs_truncated` flags further
 pairs for that conflict independently of the subset limit. At six checks
-in this example the conflict and its only pair are already known, while
+in the three-document query the conflict and its only pair are already known, while
 the full context remains unchecked. Run
 `python3.12 -B -m unittest tests.test_conflict_paths` for independent closure
 checks and synthetic overlap examples.
 
-## Which whole documents could we drop?
+### Searching for repairs
 
-Start with the two Greek occurrences of οὐκ ἦν. Then search for ways to
-clear **all** clashes in the pool while retaining 381.
+Repair mode omits the positional query and tests **all** clashes.
+Repeated `--protect` options keep selected `--doc` keys fixed. All
+`--assume` trials stay fixed too.
 
 ```sh
-python3.12 -B -m casaubon catalog 'ουκ ην'
 python3.12 -B -m casaubon.conflicts --repairs --doc 325 --doc Arius --doc 381 --protect 381 --max-checks 3
-```
-
-In the [local catalog](../../sources/catalog.json),
-[Arius, §4 opening clause](https://www.fourthcentury.com/urkunde-1/)
-ends a list of alternatives with “οὐκ ἦν”. The local gloss ends “he was
-not.” The mapping selects the first alternative, before generation.
-[325, closing anathemas, second reported proposition](https://www.fourthcentury.com/urkunde-24/)
-has “πρὶν γεννηθῆναι οὐκ ἦν”, glossed “Before he was begotten he was not.”
-The editorial denial depends on the condemnation surrounding that quotation.
-Treating the excerpt alone as a mention without a grant would remove the
-clash. The search uses the direct signed grants and registry locators above.
-External editions were not consulted.
-
-Check the initial pool in a fresh `python3.12 -B dialogue.py` session with
-no readings, commitments or documents. These are separate legal trials.
-
-```text
-use 325 Arius 381
-A ? priorabsence(word)
-use Arius 381
-A ? priorabsence(word)
-use 325 381
-A ? priorabsence(word)
-```
-
-Expect BOTH, SUPPORTED and OPPOSED in order. For a reduced replay keep
-only the first two lines and omit 381 from the first line. BOTH remains.
-The search keeps 381 throughout. It finds two hypothetical repairs,
-dropping 325 or dropping Arius. Dropping both would give OPEN on this
-question but already contains a repair. These choices convey no ranking
-of sources. For withdrawals of individual grants on one question see
-[retractions](../retractions/README.md).
-
-Omit the positional query in repair mode. Repeat `--protect` for selected
-`--doc` keys that must stay. All `--assume` trials stay fixed too. For
-example, the hypothetical one-will count below clashes with both documents
-through the exact-count rules. Only dropping both clears every clash.
-
-```sh
 python3.12 -B -m casaubon.conflicts --repairs --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' --max-checks 3 --json
+python3.12 -B -m casaubon.conflicts --repairs --explain --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' --max-checks 3
 ```
 
-The Python API returns the same fields as JSON. Change the protection
-to keep 325 and try the first two candidates.
+The first search protects `381` and finishes in three checks. The
+second returns the sole repair dropping both `2014` and `681`.
+The third restores each dropped key separately to the same survivors,
+keeping protected documents and trials in place. Both restorations
+give `BOTH` for `count(naturalwills,one)` and `count(naturalwills,two)`.
+
+With `--explain --json` or Python's `repairs(..., explain=True)`, each repair gains
+a `restored` mapping from dropped keys to sorted lists of all claims with
+both signs. An empty drop gives `{}`. A restoration undoes one deletion,
+so a clash must return by inclusion minimality, even in a truncated report.
+This explains necessity within that repair. Other repairs may keep the key.
+
+The Python API returns the same fields as JSON. With `325` protected
+instead of `381`, the first two candidates give a partial result.
 
 ```python
 from casaubon.conflicts import repairs
@@ -193,30 +264,36 @@ assert r["baseline"] == ["priorabsence(word)"] and r["truncated"]
 assert r["repairs"] == [{"drop": ["Arius"], "keep": ["325", "381"]}]
 ```
 
-### Why does each document have to go?
+## Limits and verification
 
-Add `--explain` to a repair search to restore each dropped key separately
-to that row's `keep` list. Protected documents and hypothetical grants stay
-in place. Each trial starts again from the same survivors.
+Subsets run in increasing size, with document keys sorted first and trial
+names sorted second. Each costs one graph construction, including the empty
+set. A complete search of n units takes 2^n checks. Memory can also grow
+exponentially.
+INCOMPLETE leaves the full verdict unknown. An empty partial list cannot
+rule out a conflict. Both complete and partial reports exit successfully.
+Invalid input exits with code 2.
 
-```sh
-python3.12 -B -m casaubon.conflicts --repairs --explain --doc 681 --doc 2014 --assume 'One=count(naturalwills,one)' --max-checks 3
-```
+Each result gives one proof per sign, query first, preferring grants to rules.
+A rule at either root makes the clash rule-mediated. Use `--json` for nested
+proofs, deletion verdicts under `without`, and the search fields `checked`,
+`max_checks`, `truncated` and `full_status` (null when incomplete).
+The proof leaves carry registry locators and URLs or a separate assumption name.
 
-The only repair drops both documents. Restoring either alone gives BOTH
-for `count(naturalwills,one)` and `count(naturalwills,two)`. Each document
-directly grants two natural wills in the [local mapping](../../sources/07-wills/case.json).
-The hypothetical trial supplies one. Each exact count implies the denial
-of the other. The one **personal** will in
-[2014, §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
-is on a separate axis. Changing the trial to that reading clears both
-clashes without dropping anything.
+Every one-member deletion was checked in the preceding size layer. Adding
+grants preserves existing proofs under these rules. If a proper subset proved
+both signs, a one-member deletion containing it would also prove both.
+Thus every reported set is inclusion-minimal even at cutoff. Different minimal
+sets can have different sizes.
 
-With `--json` or Python's `repairs(..., explain=True)`, each repair gains
-a `restored` mapping from dropped keys to sorted lists of all claims with
-both signs. An empty drop gives `{}`. A restoration undoes one deletion,
-so a clash must return by inclusion minimality, even in a truncated report.
-This explains necessity within that repair. Other repairs may keep the key.
+Run `python3 -B -m unittest tests.test_conflicts` to compare the
+[provenance graph](../../casaubon/provenance.py) search against independent
+[dialogue closure](../../casaubon/dialogue.py) over every subset of the test
+domains. The tests check every proof step against the shared registry and rules.
+The search and the private trial add no Agda certificates.
+[Agda checks emitted contexts](../../agda/README.md#what-the-check-establishes),
+including the judgments of the original Nicene dialogue. The historical
+readings remain open to review.
 
 ### Repair search limits
 

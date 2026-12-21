@@ -53,6 +53,26 @@ class NegativeLanguageTests(unittest.TestCase):
         self.assertTrue(any(note in s for s in linked))
         self.assertNotIn(note, sections["5"])
 
+    def test_mason_on_creation_in_section_six(self):
+        self.assertTrue(STUDY.is_file(), STUDY)
+        study = STUDY.read_text(encoding="utf-8")
+        raw = (ROOT / "sources/_texts/first1k" / XML).read_text(encoding="utf-8")
+        chapter = ET.fromstring(raw).find(".//{*}body/{*}div/{*}div[@n='6']")
+        notes = [n.text for n in chapter.findall("{*}p/{*}note") if n.text]
+        reading = patristics.read_edition("oration-28")[2]["6"]
+        for start, end, phrase in (
+            (675, 680, "beyond that, we have no certainty"),
+            (754, 793, "creative power, rational method"),
+            (754, 793, "God with what we have imagined"),
+        ):
+            with self.subTest(phrase=phrase):
+                link = f"](../../sources/_texts/first1k/{XML}#L{start}-L{end})"
+                self.assertIn(link, study)
+                span = "\n".join(raw.splitlines()[start - 1:end])
+                self.assertTrue(any(note in span and phrase in " ".join(note.split())
+                                    for note in notes))
+                self.assertNotIn(phrase, reading)
+
     def test_denial_with_and_without_nicaea(self):
         self.assertTrue(STUDY.is_file(), STUDY)
         study = STUDY.read_text(encoding="utf-8")

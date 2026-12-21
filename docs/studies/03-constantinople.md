@@ -1,33 +1,35 @@
 # Constantinople · Does shared worship settle whether the Spirit is created?
 
 Could a creature be worshipped together with Father and Son? If such
-worship belongs only to the uncreated, the creed of 381 has answered
-the question of the Spirit’s creaturehood simply by naming the company
-in which the Spirit is worshipped. Much depends on that *if*. The
-denial of creation we can point to in the local reading of the creed
-concerns the Son.
+worship belongs only to the uncreated, the creed of 381 settles the
+question simply by naming the company in which the Spirit is worshipped.
+Much depends on that *if*. Where the local reading of the creed
+expressly denies creation, the subject is the Son.
 
 In Casaubon’s dialogue the claim that the Spirit is created,
-`created(spirit)`, is initially `OPEN`. The selected clauses and rules
-neither establish it nor yield its denial. When the reader adds the
-next synod’s letter of 382, the answer becomes `OPPOSED`. If the
-letter supplied only a reason to exclude creatures from such worship,
-we would still need the creed to tell us that the Spirit receives it.
-In fact the reading of the letter suffices on its own. It gives us
-the denial itself.
+`created(spirit)`, is initially `OPEN`. From the selected clauses and
+rules we can establish neither the claim nor its denial. Yet when
+the reader adds the next synod’s letter of 382, the answer becomes
+`OPPOSED`. Has the letter supplied the missing premise about worship?
+
+If the letter supplied only a reason to exclude creatures from such
+worship, we would still need the creed to tell us that the Spirit
+receives it. The letter as read here suffices on its own. The editorial
+paraphrase of its confession already denies that the Spirit is created.
 
 <a id="381--follow-the-two-clauses"></a>
 
 ## 381 · From whom? With whom?
 
-The Son’s place in the sentence matters here. The
-[catalog record constantinople-spirit](../../sources/catalog.json#L79-L94) attributes the creed to Constantinople I
-and locates the passage in the **381 column, Spirit clause** of
+The Son’s place in the Spirit clause matters here. The
+[catalog record constantinople-spirit](../../sources/catalog.json#L79-L94)
+attributes the creed to Constantinople I and locates the passage in the
+**381 column, Spirit clause** of
 [Fourth Century Christianity · parallel creeds](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/).
-According to the [case notes](../../sources/03-constantinople/README.md#L3-L5), the edition prints the creed
-from the acts of Chalcedon. The transcription and editorial gloss
-below come from the local catalog. The links record provenance.
-No external edition was consulted.
+According to the [case notes](../../sources/03-constantinople/README.md#L3-L5),
+the edition prints the creed from the acts of Chalcedon. I give the
+transcription and editorial gloss from the local catalog. The links
+record provenance only. No external edition was consulted.
 
 > τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον, τὸ σὺν πατρὶ καὶ υἱῷ συμπροσκυνούμενον
 
@@ -35,10 +37,10 @@ No external edition was consulted.
 
 > Who proceeds from the Father, who is worshipped together with Father and Son.
 
-The comma divides two answers. Where the creed speaks of procession,
-ἐκ τοῦ πατρὸς names the Father as source. Only on the far side of the
-comma, in σὺν πατρὶ καὶ υἱῷ, do Father and Son appear together as
-those with whom the Spirit is worshipped. The reading of
+The comma divides two answers. Before it, ἐκ τοῦ πατρὸς names the
+Father as the source of procession. Only after it, in σὺν πατρὶ καὶ υἱῷ,
+do Father and Son appear together as those with whom the Spirit is
+worshipped. The reading of
 [Exposition of the 150, Spirit](../../sources/03-constantinople/case.json#L15-L18)
 takes each answer as a premise in its own right. Casaubon calls a
 premise accepted directly on the strength of a passage a grant.
@@ -50,64 +52,65 @@ Moving the Son across the comma into the list of sources would instead
 give us `proceeds(spirit,word)`. The passage as mapped leaves both
 exclusivity and procession from the Son open.
 
-The second grant, `coworship(spirit)`, has a [single person argument](../../casaubon/corpus.py#L24-L32)
-because worship with Father and Son is already part of what the
-predicate means. Whether a creature could ever stand in that company
-is a further question.
+In the second grant, `coworship(spirit)`, the Spirit is the
+[single person argument](../../casaubon/corpus.py#L24-L32) because
+the predicate already specifies worship with Father and Son. It
+leaves us to ask who could stand in that company.
 
-None of the [rules](../../casaubon/corpus.py#L65-L105) takes us from shared
-worship to a denial of creaturehood. There is a denial close at hand,
-under [Exposition of the 150, Son](../../sources/03-constantinople/case.json#L8-L14),
-but the subject of `!created(word)` is the Word. The exclamation mark
-denies creation of the person named inside the parentheses. Our
-question calls for a denial whose subject is the Spirit.
+None of the [rules](../../casaubon/corpus.py#L65-L105) takes us from
+shared worship to a denial of creaturehood. A denial does appear under
+[Exposition of the 150, Son](../../sources/03-constantinople/case.json#L8-L14).
+In `!created(word)` the exclamation mark denies creation of the person
+named inside the parentheses. That gives us a denial about the Word
+where we need one about the Spirit.
 
 <a id="382--locate-the-denial"></a>
 
 ## 382 · The subject of the denial
 
-The [case notes and reading table](../../sources/03-constantinople/README.md#L3-L13) distinguish the
-exposition of 381 from the next synod’s letter to Damasus and the
-other western bishops, although both appear on the
-[same source page](https://www.papalencyclicals.net/councils/ecum02.htm).
-Canon 1 gives the dispute a setting. Naming a party there supplies
+The [case notes and reading table](../../sources/03-constantinople/README.md#L3-L13)
+treat the exposition of 381 and the next synod’s letter to Damasus
+and the other western bishops as separate witnesses, although both
+appear on the [same source page](https://www.papalencyclicals.net/councils/ecum02.htm).
+Canon 1 helps situate the dispute, but naming a party there supplies
 no rule for deciding what follows from the confession.
 
-The decisive entry for `382` is
-[Letter to the western bishops, confession of the Trinity](../../sources/03-constantinople/case.json#L21-L31).
-The case reads the Spirit as belonging to the uncreated Trinity.
-**The denial is explicit in the mapping** as a direct grant,
-`!created(spirit)`. It depends on neither the count of essences nor the count of
-hypostases. With the letter alone, the claim that the Spirit is
-created is already opposed even though the question of shared worship
-remains open. We can thus account for the change in the dialogue
-without drawing any inference from the creed.
+Under [Letter to the western bishops, confession of the Trinity](../../sources/03-constantinople/case.json#L21-L31),
+the case reads the Spirit as belonging to the uncreated Trinity.
+**The denial is explicit in the mapping** for `382`. As a direct grant,
+`!created(spirit)` depends on neither the count of essences nor the
+count of hypostases. The reading of the letter alone thus explains
+the change in the dialogue. It opposes the claim that the Spirit is
+created even as it leaves shared worship open.
 
 How close can we come to the words of the denial? The
-[Quicumque passage in study 13](13-procession.md#three-latin-excerpts) gives us a useful comparison.
-In [quicumque-spirit](../../sources/catalog.json#L221-L237) (`Quicumque`,
+[Quicumque passage in study 13](13-procession.md#three-latin-excerpts)
+lets us compare two grounds for the same signed grant. In
+[quicumque-spirit](../../sources/catalog.json#L221-L237) (`Quicumque`,
 Spirit clause following Filius a Patre solo), *nec creatus* applies
 to *Spiritus Sanctus*. Here we can point to the denial in the Latin.
-For `382` the catalog supplies no original-language excerpt. The same
-signed grant rests on an editorial paraphrase, and the local evidence
-cannot establish the letter’s exact wording.
+For `382` we have only the editorial paraphrase. The catalog supplies
+no original-language excerpt from which to establish the letter’s
+exact wording.
 
 **Counterfactual.** If we assigned `!created(spirit)` to the Spirit
-clause of 381, the first answer would already be `OPPOSED`. Adding the
-letter would then make no difference to that verdict. A general rule
+clause of 381, the first question about creation of the Spirit
+would already receive `OPPOSED`. Adding the letter would then make
+no difference to that verdict. A general rule
 excluding creaturehood on grounds of shared worship would give the
-same result here, but it would reach even a speaker who accepted
-worship as the sole premise. The difference between a reading of one
-passage and an inference we might carry from text to text comes into
-focus when Gregory argues from procession.
+same answers here, but it would also reach a speaker who accepted
+worship as the sole premise. The distinction between reading a denial
+in one passage and drawing it wherever a premise occurs is especially
+clear in Gregory’s argument from procession.
 
 ## Where does Gregory’s inference begin?
 
 In [Oration 31 §8, *De Spiritu Sancto*](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L744),
 Gregory of Nazianzus challenges an interlocutor who allows nothing
-between unbegotten and begotten. Where, then, would he put the Spirit
-who proceeds? In his appeal to the Saviour’s words Gregory gives us
-both the premise and the step he takes from it.
+between unbegotten and begotten. Where in that division would the
+interlocutor put the Spirit who proceeds? Gregory appeals to the
+Saviour’s words, then repeats the verb of procession as he draws
+his conclusion.
 
 > ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται· ὃ καθ’ ὅσον μὲν ἐκεῖθεν ἐκπορεύεται, οὐ κτίσμα·
 
@@ -116,24 +119,25 @@ he proceeds from there, he is no creature.” The [edition’s note](../../sourc
 identifies John 15:26. In the [local Greek verse](../../sources/_texts/john-wh.txt#L681)
 the clause about procession leads into testimony. Gregory endorses
 the clause and, with the second ὃ, begins his own argument. “From there”
-points back to the Father. It is the source of procession that gives
-Gregory his reason to exclude creaturehood. The next “insofar as”
+points back to the Father. The source of procession gives Gregory
+his reason to exclude creaturehood, whereas the next “insofar as”
 answers a different objection. Since the Spirit is not begotten,
 Gregory can exclude a second son too.
 
-The creed uses ἐκ with a participle where the Gospel quotation uses
-παρὰ with a finite verb. What they share for this comparison is the
-relation of origin. Gregory’s emphasis on “from there” lends force to
-the reading that procession from such a source excludes creation by
-its very meaning. To carry that inference into every fragment granting
-`proceeds(spirit,father)` would require an additional rule deriving
+Where the Gospel quotation uses παρὰ with a finite verb, the creed
+has ἐκ with a participle. The relation of origin is common to both.
+Gregory’s emphasis on “from there” lends force to the reading that
+procession from such a source excludes creation by its very meaning.
+To make that inference available in every fragment granting
+`proceeds(spirit,father)`, we would need an additional rule deriving
 `!created(spirit)` from it.
 
 The two synodal readings thus divide what Gregory holds together.
 `381` gives his starting point and leaves his conclusion open, while
 `382` gives his conclusion directly and leaves his starting point open.
-The comparison helps locate an inference. Shared language cannot
-establish that the bishops borrowed Gregory’s argument.
+The comparison locates the inference without settling its history.
+Shared language cannot establish that the bishops borrowed Gregory’s
+argument.
 
 The [reader guide](../../sources/_texts/first1k/README.md) identifies the comparison text by the key
 `oration-31`, which adds no grant. The dates in the [TEI header](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L54-L81)
@@ -146,53 +150,58 @@ the repeated verb.
 
 ## Does shared worship establish unity of essence?
 
-Suppose we accept the letter’s denial and return to the worship
-clause. We now have an uncreated Spirit who receives worship with
-the Father. Does that put the Spirit and the Father within one divine
-essence? The question gives the letter a second role, for its
-confession also counts one essence. We can see what that count
-contributes by asking whether the Latin denial would serve as well.
+If the Spirit is uncreated and receives worship with the Father,
+must the two share one divine essence? The letter of 382 now matters
+for a second reason. Alongside the denial of creation its confession
+supplies a count of one essence. We can see what turns on that count
+by asking how far we would get if we took the denial from the
+Quicumque instead.
 
 Under the registered rules, every affirmation or denial we can
 establish by pooling whole documents in this collection already
 follows from one of them. The [theorem on pooling](../research/theory.md#one-theorem-about-all-selections)
-explains why. For every rule there is a premise such that each
-document proving it already proves the conclusion. The guide’s
-hypothetical [two-premise trial](../research/theory.md#a-rule-invisible-on-every-individual-document)
-breaks this pattern by allowing shared worship and a denial of
-creation together to establish `sameessence(spirit,father)`.
-Either denial will do. **With an explicit premise of unity, 381 and 382
-still suffice. The pair of 381 and Quicumque now needs a third witness.**
-The force of that further requirement depends on whom we think the
-count includes.
+explains why. For each rule we can find a premise such that every
+document proving it already proves the conclusion.
+
+The guide’s hypothetical [two-premise trial](../research/theory.md#a-rule-invisible-on-every-individual-document)
+breaks this pattern. It allows shared worship and a denial of creation
+together to establish `sameessence(spirit,father)` even when the two
+premises come from different witnesses. Either denial will do.
+**If we also require an explicit premise of unity, 381 and 382 still
+suffice, but the pair of 381 and Quicumque needs a third witness.**
+What that witness can tell us about the Spirit depends on whom we
+think the count includes.
 
 ### From receiving worship to deserving it
 
-Both trials begin with the Spirit receiving worship with Father and
-Son. The participle in `381` gives no count of essences, and the Son
-clause relates the Word to the Father. Substituting the Spirit for
-the Word would change the subject. Nor does the [Latin Spirit clause](https://sourcebooks.fordham.edu/source/quicumque.asp)
-in the [Quicumque mapping](../../sources/13-procession/case.json#L13-L22) settle the count.
-Whether we read the two sources of procession distributively or
-collectively, the denial of creation leaves that question unanswered.
+The participle in `381` tells us that the Spirit receives worship
+with Father and Son. It gives no count of essences. The Son clause
+does speak of sameness of essence, but it relates the Word to the
+Father. Substituting the Spirit for the Word would change the subject.
+Nor does the [Latin Spirit clause](https://sourcebooks.fordham.edu/source/quicumque.asp)
+in the [Quicumque mapping](../../sources/13-procession/case.json#L13-L22)
+settle the count. Whether we read the two sources of procession
+distributively or collectively, the denial of creation leaves the
+number of essences undecided.
 
-Comparing what each witness can establish on its own brings out
-the difficulty. On the registered reading, `381` and `Quicumque`
-share procession from the Father. What `382` and `Quicumque` share
-is solely `!created(spirit)`. No sign is common to all three. To make
-the case for unity from these premises we would have to explain why
-the worship the Spirit receives bears on what the Spirit is.
+Compared independently, the witnesses share little of the proposed
+argument. On the registered reading, `381` and `Quicumque` agree on
+procession from the Father, whereas `382` and `Quicumque` share only
+`!created(spirit)`. No sign is common to all three. To argue for
+unity we would have to explain why the worship the Spirit receives
+bears on what the Spirit is.
 
-Gregory gives that proposal a serious argument. In
+For Gregory the question is whether the Spirit deserves worship. In
 [Oration 31 §28](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2562-L2574)
 he names Father, Son and Spirit as God and professes *θεότητα μίαν*
 (tentatively, “one Godhead”), undivided even in essence. After an
 appeal to baptism he asks *εἰ δὲ προσκυνητόν, πῶς οὐ σεπτόν;* (my
 tentative gloss, “If worthy of worship, how is it not worthy of reverence?”).
 He goes on to ask how what deserves reverence could fail to be God.
-The bearing of that last question on unity becomes clear in [§10](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L875-L878),
-where his answer to the question about consubstantiality is *εἴπερ θεός*
-(tentatively, “if indeed God”).
+How divinity bears on unity becomes clear in
+[§10](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L875-L878),
+where Gregory answers the question about consubstantiality with
+*εἴπερ θεός* (tentatively, “if indeed God”).
 
 These excerpts follow the main text of the same [local edition](../../sources/_texts/first1k/README.md),
 `oration-31`, Open Greek and Latin [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml)
@@ -200,117 +209,132 @@ These excerpts follow the main text of the same [local edition](../../sources/_t
 One line break in the question became a space.
 
 A reader who hears in the creed an affirmation that the Spirit deserves
-the worship he receives has grounds, on Gregory’s reasoning, to go
-further even without borrowing a denial from another document. Yet
-Gregory has already named the Spirit as God in §28. Reading his argument
-back into the participle would settle the very point in dispute.
-Even once we have both the report of joint worship and the denial of
-creaturehood, we still have to say **what puts the Spirit inside the
-unity being counted**.
+the worship he receives could follow Gregory from worthiness of worship
+to divinity and thence to consubstantiality. On that reading there
+would be no need to borrow a denial from another document. Yet by
+the time Gregory asks about worship in §28 he has already named the
+Spirit as God. To read that judgment back into the participle would
+settle the very point in dispute.
 
-A count confined to Father and Word could be one and tell us nothing
-about the Spirit. For the stricter trial I read `count(essences,one)`
-across the documents as counting Father, Word and Spirit by sameness
-of divine essence. On that hypothesis the three belong to one class,
-so Father and Spirit belong together. The [count predicate](../../casaubon/corpus.py#L24-L33)
-records neither the domain nor the criterion, and the [coverage condition](../../agda/Counting.agda#L13-L31)
+Even if we accept both the report of joint worship and the denial of
+creaturehood, we still have to say **what puts the Spirit inside the
+unity being counted**. A count confined to Father and Word could
+be one and tell us nothing about the Spirit. For the stricter trial
+I read `count(essences,one)` across the documents as counting Father,
+Word and Spirit by sameness of divine essence. On that hypothesis
+the three belong to one class, so Father and Spirit belong together.
+
+The [count predicate](../../casaubon/corpus.py#L24-L33) records neither
+the domain nor the criterion, and the [coverage condition](../../agda/Counting.agda#L13-L31)
 extends only to eligible bearers. Deciding who qualifies remains an
 editorial judgment.
 
-That judgment has a cost for the argument. Once we include all three
-in the domain and count one class, worship and denial are logically
-redundant for membership in it. The stricter trial retains them as
-evidence required before applying the rule. Neither trial transcribes
-Gregory or attributes a joint argument to these witnesses.
+That judgment has a cost. Once we include all three in the domain
+and count one class, neither worship nor the denial of creaturehood
+is logically necessary to establish membership in it. The stricter
+trial retains both as evidence required before applying the rule.
+Neither trial transcribes Gregory or attributes a joint argument to
+these witnesses.
 
 ### Which witness supplies the missing premise?
 
-The last premise marks the difference between the stricter rule below
-and the guide’s trial.
+The stricter rule adds the count as a third premise to the guide’s trial.
 
 ~~~text
 coworship(spirit), !created(spirit), count(essences,one)
     → sameessence(spirit,father)
 ~~~
 
-The registered answer to `sameessence(spirit,father)` is `OPEN` for
-every selection of these fragments. No grant or registered rule gives
-the conclusion, and its denial never follows. In either trial the new
-rule is the only way to finish a proof of the conclusion, which no
-other rule uses. Its premises therefore still obey [additivity](../../agda/Closure.agda#L38-L54).
-Each must be available from some individual document in the pool.
-The answer becomes `SUPPORTED` exactly when the pool contains at least
-one supplier of each premise. This is the guide’s result for a new,
-unused conclusion applied to the two trials.
+Under the registered rules, `sameessence(spirit,father)` is `OPEN`
+for every selection of these fragments. No grant or rule gives the
+conclusion, and its denial never follows. In each trial the only
+way to prove the conclusion is to apply the new rule. Since no
+other rule uses that conclusion, the premises still obey
+[additivity](../../agda/Closure.agda#L38-L54). Each premise available
+to the pool must already follow from some individual document in it.
+The answer therefore becomes `SUPPORTED` exactly when the pool contains
+at least one supplier of each premise. Both trials are instances of
+the guide’s result for a new, unused conclusion.
 
-Only `381` supplies worship, so every successful pool must include it.
-In the first trial either `382` or `Quicumque` completes the proof by
-supplying the denial. Those are the two minimal pairs. Requiring
-unity separates them because the [confession in 382](../../sources/03-constantinople/case.json#L25-L30)
-already supplies the count. With `Quicumque` in place of the letter
-we must look elsewhere for it.
+Only `381` supplies worship. In the first trial we can complete the
+proof by pairing `381` with either `382` or `Quicumque` for the denial.
+These are the two minimal pairs. The stricter trial separates them
+because the [confession in 382](../../sources/03-constantinople/case.json#L25-L30)
+also supplies the count. If we take the denial from `Quicumque` and
+leave the letter aside, where can we find that count?
 
-Two other witnesses supply the count,
-[`362`, *Tomus* §§5–6, and `Tert25`, *Adversus Praxean* 25.1](02-hypostasis.md#read-the-two-witnesses),
-as does [`553`, Anathema 1](../../sources/06-one-nature/case.json#L4-L11)
+Two possibilities are
+[`362`, *Tomus* §§5–6, and `Tert25`, *Adversus Praxean* 25.1](02-hypostasis.md#read-the-two-witnesses).
+A third is [`553`, Anathema 1](../../sources/06-one-nature/case.json#L4-L11)
 in the [Constantinople II mapping](https://www.papalencyclicals.net/councils/ecum05.htm).
 For `362` and `553` I rely on local mappings. In `Tert25` the exact count
 depends on how we read [*ad substantiae unitatem*](../../sources/catalog.json#L271-L283).
-The minimal pools with unity are therefore
+With that count accepted, the stricter trial has four minimal pools.
 
 * `381 + 382`
 * `381 + Quicumque + 362`
 * `381 + Quicumque + Tert25`
 * `381 + Quicumque + 553`
 
-The pair at the head of the list explains why the letter appears
-only once. Every successful pool containing `382` already contains that
-pair. Without `382`, both `381` and `Quicumque` are necessary and exactly
-one further supplier suffices. This proves minimality and accounts
-for every larger success. The [audit](../../casaubon/theory.py#L31-L52), for instance,
-returns `381 + 382 + 362` because it chooses a supplier separately for
-each premise. Deleting `362` preserves the proof. The audit exhibits
-a failure of additivity without necessarily finding a minimal witness.
+The letter appears only once because every successful pool containing
+`382` already contains the first pair. Without the letter we need both
+`381` and `Quicumque`, and any one of the three further witnesses
+suffices. This proves minimality and accounts for every larger success.
+
+The [audit](../../casaubon/theory.py#L31-L52) returns `381 + 382 + 362`
+because it chooses a supplier separately for each premise. The triple
+exhibits a failure of additivity even though it is larger than necessary.
+We can drop `362` without losing the proof.
 
 **What can a reader recover from the answers alone?** The most
 informative pair is the one that drops out of the list. With
 `381 + Quicumque` we have everything the first trial asks for and
 lack just the count required by the second. Adding any one document
 and asking again tells us whether that document supplies the count.
-Even `382` reveals its contribution this way, although the resulting
-triple is redundant.
+Even `382` reveals its contribution this way, although the first pair
+on the list would have sufficed for the proof.
 
 The argument works whenever we strengthen a monotone condition for
 success by requiring one extra sign with additive supply. A pool that
 passes the old test and fails the new one contains no supplier of that
-sign. Adding a document preserves the old success by monotonicity.
-By additivity the new answer is then positive exactly when the added
-document supplies the sign. Thus one such pool lets us identify *every*
-supplier. If there is no such pool, every old minimal success already
-meets the supplier set and the extra requirement changes no answer.
+sign. Since adding a document preserves the old success by monotonicity,
+the only question is whether the enlarged pool supplies the sign.
+By additivity it does so exactly when the added document supplies it.
+One such pool therefore lets us identify *every* supplier. If there
+is no such pool, every old minimal success already includes a supplier
+and the extra requirement changes no answer.
 
-Adding `Tert25` to the pair brings the rival reading in [study 02](02-hypostasis.md)
-into view. If unity describes what the three share without specifying
-an exact number, withholding the count alone returns this triple to
-`OPEN` and removes just its entry from the list. The Greek clause and
-the Latin denial stay fixed. Requiring the same document to supply
+For `Tert25` the answer turns on the rival reading in [study 02](02-hypostasis.md).
+Suppose unity describes what the three share without specifying an
+exact number. Withholding just the count returns `381 + Quicumque + Tert25`
+to `OPEN` and removes only that triple from the list. The Greek clause
+and the Latin denial stay fixed. Requiring the same document to supply
 both denial and unity would have a much wider effect. Only the first
 pair would remain.
 
-The [offline test](../../tests/test_structure_bridge.py) compares both trials with registered closure
-on all 1,794 selections of zero through three whole documents, without
-personal commitments or reading choices. All 22 singletons remain
-unchanged. Three documents suffice because one supplier per premise
-always witnesses success. The trials pool grants in Python, outside
-the dialogue rules and emitted certificates.
+The [offline test](../../tests/test_structure_bridge.py) compares both
+trials with registered closure on all 1,794 selections of zero through
+three whole documents, without personal commitments or reading choices.
+All 22 singletons remain unchanged. Three documents suffice to witness
+any success because we need at most one supplier per premise. The
+trials pool grants in Python, outside the dialogue rules and emitted
+certificates.
 
-The letter thus makes a difference twice over. On creaturehood its
-reading suffices by itself, so the change in the dialogue gives us
-no reason to infer a denial from shared worship. On unity it supplies
-both the denial and the count that allow the creed and letter to stand
-together even in the stricter trial. What the count can establish
-about the Spirit still turns on our grounds for including the Spirit
-among those counted.
+Could a creature be worshipped together with Father and Son? The
+change of verdict in the dialogue leaves that question intact. The
+reading of the letter already denies that the Spirit is a creature,
+so we need draw no inference from shared worship. When we ask about
+unity of essence, the advantage of the letter over the Quicumque
+becomes clear. By supplying both the denial and the count, the letter
+allows the pair of 381 and 382 to stand even in the stricter trial.
+What the count establishes about the Spirit still turns on our grounds
+for including the Spirit among those counted.
+
+**Reproduction of the unity trials.** From the repository root,
+the first two commands display Gregory’s argument about worship
+and his answer about consubstantiality. The test compares both
+hypothetical rules with the registered answers and checks the
+minimal pools.
 
 ~~~sh
 python3.12 -B -m casaubon.patristics oration-31 28
@@ -320,13 +344,10 @@ python3.12 -B -m unittest tests.test_structure_bridge
 
 ## Reproduction
 
-The commands just above display Gregory’s argument about worship
-and his answer about consubstantiality, then check the two hypothetical
-rules against the registered answers and the minimal pools.
+For the question of creaturehood, the catalog search below finds
+`constantinople-spirit`. The next command replays the [original nine judgments](../../sources/03-constantinople/dialogue.txt).
 
-From the repository root, the catalog search below finds
-`constantinople-spirit`. The case replays the [original nine judgments](../../sources/03-constantinople/dialogue.txt).
-The final query isolates the Latin denial and returns `OPPOSED` on
+The final query isolates the Latin denial. It returns `OPPOSED` on
 the strength of the Quicumque grant alone.
 
 ```sh
@@ -337,11 +358,12 @@ python3.12 -B -m casaubon source Quicumque 'created(spirit)'
 
 ### Does procession alone suffice?
 
-To isolate Gregory’s starting point, the [case 13 mapping](../../sources/13-procession/case.json#L4-L11)
-gives `John1526` just one grant, drawn from the Latin Nova Vulgata
-relative clause. The [Greek catalog parallel](../../sources/catalog.json#L355-L365) has no grants.
-The first command displays Gregory’s §8 for comparison. Each query
-that follows uses a single document independently.
+The [case 13 mapping](../../sources/13-procession/case.json#L4-L11)
+lets us isolate Gregory’s starting point because it gives `John1526`
+just one grant, drawn from the Latin Nova Vulgata relative clause.
+The [Greek catalog parallel](../../sources/catalog.json#L355-L365)
+has no grants. The first command displays Gregory’s §8 for comparison.
+Each subsequent query uses a single document independently.
 
 ```sh
 python3.12 -B -m casaubon.patristics oration-31 8
@@ -351,24 +373,24 @@ python3.12 -B -m casaubon source 382 'proceeds(spirit,father)'
 ```
 
 For `John1526`, procession is `SUPPORTED` while creation stays `OPEN`.
-If Gregory’s inference were added as a hypothetical rule, the second
-answer would become `OPPOSED`. The last query shows why the letter
-cannot be used to reconstruct that inference. For `382` procession
-stays `OPEN` even though the mapping directly denies creation.
+Adding Gregory’s inference as a hypothetical rule would change the
+second answer to `OPPOSED`. The last query shows why we cannot
+reconstruct that inference from the letter alone. Although the
+mapping for `382` directly denies creation, it leaves procession `OPEN`.
 
 ### Dialogue setup
 
-Start a [fresh session](../dialogues/README.md) for each block below with
-`python3.12 -B dialogue.py` at the root. The hypothetical speakers
+For each block below, start a [fresh session](../dialogues/README.md)
+with `python3.12 -B dialogue.py` at the root. The hypothetical speakers
 begin without documents, commitments or selected readings. Comments
-give the expected judgments. On `+` and `-` the verdict describes the
-position before the speaker makes the commitment.
+give the expected judgments. For `+` and `-` the verdict describes
+the speaker’s position immediately before the commitment.
 
 ### Check the canonical change
 
-Lines 2, 4, 9 and 10 of the original dialogue preserve the change
-with the intervening questions removed. The creed is shared throughout.
-A alone adds the letter.
+Keeping only lines 2, 4, 9 and 10 of the original dialogue removes
+the intervening questions while preserving the change of verdict.
+The creed is shared throughout, but A alone adds the letter.
 
 ```plaintext
 use 381
@@ -377,10 +399,10 @@ A uses 382
 A ? created(spirit)  # OPPOSED
 ```
 
-**Hypothetical early denial.** To simulate the stronger reading for
-A without changing either document, the next exchange gives A a
-personal commitment. The denial itself is still open when A makes
-it. Once A has made it, both questions receive the same answer.
+**Hypothetical early denial.** A personal commitment lets us simulate
+the stronger reading for A without changing either document. The
+denial is still open when A makes it. Once A has committed to it,
+both questions about creation receive the same answer.
 
 ```plaintext
 use 381
@@ -392,9 +414,9 @@ A ? created(spirit)  # OPPOSED
 
 ### Test each witness alone
 
-Here each `uses` line selects a document for one speaker only. The
-letter’s answer on its own can then be compared with the joint
-answer. The final speaker isolates worship itself.
+Each `uses` line selects a document for one speaker only. This lets
+us compare the letter’s answer on its own with the answer when the
+speakers pool their evidence. The final speaker isolates worship.
 
 ```text
 Creed uses 381
@@ -419,9 +441,9 @@ Trial + coworship(spirit)          # OPEN
 Trial ? created(spirit)            # OPEN
 ```
 
-With `381` neither sign of `created(spirit)` follows. With `382` alone
-the denial follows and the affirmation does not, even though the
-letter’s own worship question stays open. Each `OPEN` concerns only
+With `381` neither sign of `created(spirit)` follows. The reading of
+`382` alone yields the denial but gives no proof of the affirmation,
+even as it leaves shared worship open. Each `OPEN` concerns only
 the selected fragment, commitments and rules. It tells us nothing
 about whether the council tolerated belief in a created Spirit.
 
@@ -439,13 +461,14 @@ stays `OPEN` where the proposed general rule would give `OPPOSED`.
 
 Forward closure and backward certificate search use the same grants
 and rules. In the emitted context for [answer 16](../../agda/Sessions.agda#L248-L258),
-the certificate rules out derivations of both signs. [Answer 20](../../agda/Sessions.agda#L321-L332)
-shows exactly what changes when A adds the letter. One part of the
-certificate derives the denial from `382`. The other maps any derivation
-of the affirmation to the empty type. This constructive negation of
-derivability is a separate obligation that the signed denial alone
-cannot discharge.
+the certificate rules out derivations of both signs. When A adds the
+letter, [answer 20](../../agda/Sessions.agda#L321-L332) still has to
+account for both. One part of the certificate derives the denial from
+`382`. The other maps any derivation of the affirmation to the empty
+type. The signed denial alone cannot discharge this second obligation,
+the constructive negation of derivability.
 
-[Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes). The additional trials run in Python.
-Whether the words about worship warrant the further step to a denial
-of creaturehood remains a question of historical interpretation.
+[Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
+The additional trials run in Python. Whether the words about worship
+warrant the further step to a denial of creaturehood remains a question
+of historical interpretation.

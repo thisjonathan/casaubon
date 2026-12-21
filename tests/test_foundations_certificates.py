@@ -1,7 +1,9 @@
-"""Compare simultaneous layers with both roots of every emitted answer."""
+"""Compare simultaneous layers, in-place scans and emitted proof roots."""
 from collections import Counter
 import unittest
+from unittest.mock import patch
 
+from casaubon import dialogue
 from casaubon.certify import session_trace
 from casaubon.corpus import DOCS, RULES, Rule
 from casaubon.dialogue import close, examples, run
@@ -93,6 +95,120 @@ class RecoveryTests(unittest.TestCase):
 
         loop = (Rule((TITLE,), TITLE, "hypothetical"),)
         self.assertEqual(layers(("!" + TITLE,), loop), {"!" + TITLE: 0})
+
+    def test_marian_scan_order(self):
+        seeds = tuple(DOCS["431"].claims)[:5]
+        expected = {*seeds, WORD, TITLE}
+        self.assertEqual(layers(seeds, (RULES["birth"], RULES["title"])).keys(), expected)
+        proof = dialogue.Proof
+
+        class TracedRules(dict):
+            def items(self):
+                # close starts a new traversal even for the final unchanged scan.
+                if len(scans) >= len(self) + 1:
+                    raise AssertionError("scan bound exceeded")
+                scans.append([])
+                return super().items()
+
+        def record(claim, origin, premises=()):
+            if scans:
+                scans[-1].append(claim)
+            return proof(claim, origin, premises)
+
+        for order, additions in (
+            (("birth", "title"), [[WORD, TITLE], []]),
+            (("title", "birth"), [[WORD], [TITLE], []]),
+            (("birth",), [[WORD], []]),
+        ):
+            with self.subTest(order=order):
+                scans = []
+                rules = TracedRules((key, RULES[key]) for key in order)
+                with patch.object(dialogue, "RULES", rules), patch.object(dialogue, "Proof", record):
+                    known = close(local=dict.fromkeys(seeds, "431 fragment"))
+                self.assertEqual(scans, additions)
+                self.assertEqual(known.keys(), expected if "title" in rules else expected - {TITLE})
+
+    def test_first_proof_in_full_traversal(self):
+        target = "suffered(word,human)"
+        order = list(RULES)
+        i, j = order.index("passion"), order.index("cross")
+        self.assertLess(i, j)
+        order[i], order[j] = order[j], order[i]
+        exchanged = {key: RULES[key] for key in order}
+        pool = ("431", "Leo28")
+        expected = layers([p for d in pool for p in DOCS[d].claims], RULES.values())
+        self.assertEqual(len(expected), 15)
+        for rules, winner in ((RULES, "passion"), (exchanged, "cross")):
+            with self.subTest(winner=winner), patch.object(dialogue, "RULES", rules):
+                known = close(pool)
+                self.assertEqual(known.keys(), expected.keys())
+                self.assertEqual(dialogue.status(known, target), "supported")
+                for doc, route, leaves in (
+                    ("431", "passion", (IDENTITY, "suffered(child,human)")),
+                    ("Leo28", "cross", ("crucified(word,human)",)),
+                ):
+                    single = close((doc,))[target]
+                    self.assertEqual(single.origin, route + " · " + RULES[route].reason)
+                    self.assertEqual(single.premises, tuple(
+                        dialogue.Proof(p, doc + " · " + DOCS[doc].claims[p]) for p in leaves))
+                    if winner == route:
+                        self.assertEqual(known[target], single)
+                direct = close((*pool, "Cyril12"))[target]
+                self.assertEqual(direct, dialogue.Proof(target, "Cyril12 · Twelve Anathemas, 12"))
+
+        proof = (ROOT / "agda/Recovery.agda").read_text(encoding="utf-8")
+        for name in ("firstComplete", "orderIndependent", "passionSaved", "crossSaved",
+                     "differentProofs", "sameClosure"):
+            self.assertIn(f"{name} :", proof, name)
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        self.assertIn("`orderIndependent`", guide)
+        self.assertIn("Filius Dei crucifixus dicitur", guide)
+
+    def test_ranked_first_discovery_and_self_dependency(self):
+        # A derived premise can be prepared before either contender fires.
+        seeds = (IDENTITY, CHILD, GOD)
+        direct = Rule((GOD,), TITLE, "hypothetical shortcut")
+        for order, expected in (
+            (("title", "birth", "direct"), "direct"),
+            (("birth", "title", "direct"), "title"),
+        ):
+            rules = {k: direct if k == "direct" else RULES[k] for k in order}
+            with patch.object(dialogue, "RULES", rules):
+                known = close(local=dict.fromkeys(seeds, "trial"))
+            self.assertEqual(known.keys(), {*seeds, WORD, TITLE})
+            self.assertEqual(known[TITLE].origin, expected + " · " + rules[expected].reason)
+
+        # Both rules become enabled, yet only cross can introduce the head.
+        target = "suffered(word,human)"
+        loop = Rule((target,), target, "hypothetical repetition")
+        for order in (("loop", "cross"), ("cross", "loop")):
+            rules = {k: loop if k == "loop" else RULES[k] for k in order}
+            with patch.object(dialogue, "RULES", rules):
+                known = close(("Leo28",))
+            self.assertEqual(known.keys(), {"crucified(word,human)", target})
+            self.assertTrue(all(p in known for r in rules.values() for p in r.premises))
+            self.assertEqual(known[target].origin, "cross · " + RULES["cross"].reason)
+
+        proof = (ROOT / "agda/Recovery.agda").read_text(encoding="utf-8")
+        for name in ("Decreasing", "realize", "converse", "competingRoots", "orderMatters",
+                     "bothEnabled", "onlyBase", "independent", "noRank"):
+            self.assertIn(f"{name} :", proof, name)
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        for name in ("realize", "converse", "onlyBase"):
+            self.assertIn(f"`{name}`", guide)
+
+    def test_checked_scans_and_guide(self):
+        path = ROOT / "agda/Recovery.agda"
+        self.assertTrue(path.is_file())
+        proof = path.read_text(encoding="utf-8")
+        for name in ("completeScan", "visitProof", "scanProof", "byScan", "fromScan",
+                     "finiteRound", "eventual", "reverseTooEarly", "scanAgrees", "reverseAgrees"):
+            self.assertIn(f"{name} :", proof, name)
+        self.assertIn("oneScan : scans birthFirst 1 title", proof)
+        self.assertIn("twoScans : scans titleFirst 2 title", proof)
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        self.assertIn("Why can one scan do the work of two rounds?", guide)
+        self.assertIn("`finiteRound`", guide)
 
     def test_checked_translation_and_guide(self):
         path = ROOT / "agda/Recovery.agda"

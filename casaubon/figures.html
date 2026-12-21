@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Casaubon · An atlas of theological positions</title>
+<style>
+:root{--ink:#192f36;--muted:#526368;--line:#d7d9cf;--paper:#f7f5ed;--white:#fffef9;--teal:#17635d;--mint:#ddede5;--red:#963f24;--peach:#f8e4d4;--gold:#b08446;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+.wrap{max-width:1250px;margin:auto;padding:0 clamp(14px,4.3vw,64px)}
+header{background:#142f36;color:#fffef9;border-bottom:3px solid #b58d58}
+.brand{display:flex;align-items:center;gap:14px;padding:20px 0 18px;font:22px var(--serif)}
+.brand span{font:12px system-ui;letter-spacing:.17em;text-transform:uppercase;color:#e0be85}
+.brand small{margin-left:auto;color:#c8d8d7;font:13px system-ui}
+nav{display:flex;gap:4px 30px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #bac8c3;background:var(--white);border-radius:5px;padding:8px 12px;text-align:left;line-height:1.35;max-width:100%}
+button:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ca8231;outline-offset:3px}
+nav button{background:transparent;color:#c9dad9;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0 13px;font-size:14px}
+nav button[aria-pressed=true],nav button:hover{background:transparent;box-shadow:none;color:white;border-color:#ebc27e}
+nav button span{font-size:11px;letter-spacing:.08em;color:#d5af73;margin-right:7px}
+main{padding-bottom:24px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 1.5rem/1.17 var(--serif);text-wrap:balance}
+h1{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.026em}
+h2{font-size:24px}h3{font-size:20px}
+.intro{padding:32px 0 20px;max-width:880px}
+.intro p{max-width:800px;margin-top:10px;font:18px/1.48 var(--serif);color:#40555b}
+.eyebrow{display:block;font:600 11px/1.4 system-ui;text-transform:uppercase;letter-spacing:.13em;color:var(--teal);margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bar{padding:0 0 20px;font-size:14px}.bar b{margin-right:6px}
+.columns{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(274px,1fr);align-items:start;gap:18px}
+.panel,aside{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:clamp(14px,2vw,26px);min-width:0}
+aside{border-top:3px solid var(--teal);overflow-wrap:anywhere;font-size:14px}
+aside h2+*,aside p+p,aside h3+p,aside details,.panel h2+p{margin-top:10px}
+aside h3{margin-top:17px}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+small,.muted{font-size:13px;line-height:1.5;color:var(--muted)}
+code,pre{font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{background:#eef2ee;padding:10px}
+blockquote{margin:12px 0;padding-left:12px;border-left:2px solid var(--gold);font:18px/1.48 var(--serif)}
+.matrix{display:grid;gap:4px;grid-template-columns:1fr repeat(4,minmax(31px,.52fr));align-items:center;font:12px/1.25 system-ui;margin:12px 0}
+.matrix button,.matrix span{text-align:center;font-size:12px;padding:6px 0}
+.matrix button{color:var(--red);background:var(--peach);border-color:#cd997b}
+.matrix button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+details summary{cursor:pointer;color:var(--teal);font-weight:600;padding:4px 0}
+.badge{display:inline-block;color:var(--teal);background:var(--mint);padding:3px 8px;border-radius:4px;font-size:12px;font-weight:600}
+.warn{background:var(--peach);color:var(--red)}
+.note{margin-top:19px;padding-top:14px;border-top:1px solid var(--line);color:#334d53;font:17px/1.5 var(--serif)}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);color:var(--muted);margin:30px 0;padding:12px 0;gap:16px;font-size:12px}
+svg{display:block;max-width:100%}
+.figure{position:relative;isolation:isolate;margin-top:14px}
+.figure>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.wire{fill:none;stroke:#a4b5b1;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.wire.live{stroke:var(--teal);stroke-width:2.5}
+.wire.cut{stroke:#bb785d;stroke-dasharray:4 4}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;background:var(--mint);color:#114c48;border-color:#83afa4;font-weight:600;font-size:13px;padding:8px 4px}
+.node.missing{background:#fff9f3;color:var(--red);border:1px dashed #c39075}
+.node.active{outline:2px solid var(--gold);outline-offset:2px}
+.node small{font-size:11px;font-weight:400;display:block;color:inherit;margin-top:3px}
+.trees{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trees section{text-align:center;min-width:0}
+.trees section+section{border-left:1px solid var(--line);padding-left:14px}
+.trees h3{margin-bottom:8px}
+.trees .figure{height:272px;margin:10px auto 0;max-width:375px}
+.trees .node{width:46%;min-height:65px}
+.agree{display:grid;grid-template-columns:minmax(90px,32%) 1fr minmax(130px,44%);position:relative;isolation:isolate}
+.stack{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+.stack button{width:100%;text-align:center;overflow-wrap:anywhere;font-size:14px}
+.stack button small{display:block;color:inherit;font-size:12px;margin-top:4px}
+.stack .match{background:var(--mint);border-color:var(--teal)}
+.facets{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+.facets button{font-size:13px;border-radius:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{flex:1 1 120px;font-size:13px;padding:9px}
+.steps button small{color:inherit;display:block;font-size:12px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:13px;margin:11px 0}
+label{cursor:pointer}input{accent-color:var(--teal);vertical-align:middle}
+.stats{display:flex;flex-wrap:wrap;gap:8px 25px;align-items:center;margin-bottom:16px;font-size:13px;color:var(--muted)}
+.stats b{font:32px var(--serif);color:var(--teal);margin-right:5px;vertical-align:middle}
+.field{display:flex;gap:5px;flex-wrap:wrap;align-items:flex-start;padding:5px}
+.group{display:flex;flex-wrap:wrap;gap:3px;max-width:100%;background:#e7eee9;border:1px solid #ccddd5;padding:6px;border-radius:6px}
+.group.sel{background:#faecdb;border-color:#bd8652}
+.mark{height:16px;width:16px;display:block;border:0;border-radius:50%;padding:0;background:#47877d}
+.mark[aria-pressed=true],.mark.a{background:#a84828;outline:2px solid #7e341b;outline-offset:1px}
+.mark.b{background:#1d344d;border-radius:3px}
+.mark:hover{background:var(--gold)}
+.detail{background:#f1f1e8;border-radius:5px;padding:10px;margin:12px 0;font-size:13px}
+ul{padding-left:20px;margin:8px 0}
+.lattice .node{width:18%;max-width:112px;min-height:42px}
+.lattice .node.missing{color:#46555b;background:var(--white);border:1px solid #b7c1c1}
+.grid{display:grid;gap:7px;grid-template-columns:auto 1fr 1fr;margin-top:20px;text-align:center;align-items:center}
+.grid button{text-align:center;font:18px var(--serif);padding:24px 6px}
+.grid button[aria-pressed=true]{outline:2px solid #b08446;outline-offset:1px}.grid .yes{background:var(--mint);color:var(--teal)}
+.grid .no{background:#f4eee7;color:#875741}
+.timeline{display:grid;grid-template-columns:1fr;gap:4px;position:relative}
+.timeline button{display:grid;align-items:center;gap:10px;grid-template-columns:118px 1fr auto;font-size:14px;border-color:transparent;padding:8px;background:#f4f3ec}
+.timeline button:hover{box-shadow:none;border-color:var(--teal)}
+.timeline button[aria-pressed=true]{background:var(--teal)}
+.timeline .date{font:18px var(--serif);font-variant-numeric:tabular-nums}
+.timeline button[aria-pressed=true] small{color:white}
+.timeline button .open{background:#e9e9e5;color:#4e5c60}
+@media(max-width:840px){.columns{grid-template-columns:1fr}.brand small{display:none}nav{gap:2px 18px}.intro{padding-top:22px}.bar b{width:100%}.wrap{padding:0 16px}}
+@media(max-width:560px){.trees{grid-template-columns:1fr}.trees section+section{border:0;border-top:1px solid var(--line);padding:16px 0 0}.timeline button{grid-template-columns:90px 1fr;gap:5px}.timeline .date{font-size:15px;overflow-wrap:anywhere}.timeline .badge{grid-column:2;justify-self:start}.brand span{font-size:10px;letter-spacing:.09em}.brand{gap:9px;font-size:20px}.lattice .node{font-size:11px;width:22%}.stack button{padding:7px 3px;font-size:12px}.stack button small{font-size:10px}.grid{font-size:12px}.grid button{font-size:15px}.grid button{padding:15px 2px}.wrap{padding:0 12px}.nav{gap:0 12px}nav button{font-size:13px;padding:6px 0}.steps button{flex:1 1 105px}.panel,aside{padding:13px}.group{gap:4px}.mark{width:18px;height:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="#e0be85" stroke-width="1.4"><path d="M17 2L32 17 17 32 2 17Z M17 2V32M2 17H32"/><circle cx="17" cy="17" r="10"/><circle cx="17" cy="17" r="3" fill="#e0be85"/></g></svg>Casaubon <span>Research atlas</span><small id="meta"></small></div>
+<nav aria-label="Atlas views"></nav>
+</div></header>
+<div class="wrap">
+<main id="main"></main>
+<footer><span>Casaubon · Historical studies</span><span>Local corpus &nbsp; / &nbsp; No network required</span></footer>
+</div>
+<noscript>Enable JavaScript to explore the atlas. The command also provides the data as JSON.</noscript>
+<script type="application/json" id="data">{{ATLAS_DATA}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent);
+const docs=data.documents, keys=Object.keys(docs), queries=data.questions.map(q=>q.claim);
+const [passion,birth,title,father,son]=queries, Q=data.quotient;
+const names=["Suffering","Birth","Theotokos","From the Father","From the Son"];
+const views=["proof","agreement","lattice","quotient","obstruction","history"];
+const headings=["Proof","Agreement","Lattice","Quotient","Obstruction","History"];
+let view=data.view, question=passion, context="full", selected=[0,birth], pair=["Gregory101","Cyril12"];
+let level=0, observations=new Set(queries), active=0, other=0, mask=7, documentKey="431", vertex=0;
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const labels=Object.fromEntries(data.questions.map(q=>[q.claim,q.label]));
+Object.assign(labels,{"sameperson(child,word)":"The child is the Word","born(child,mary,human)":"Mary bore the child","god(word)":"The Word is God","crucified(word,human)":"Crucifixion in the flesh","suffered(child,human)":"The child suffered","jointorigin(spirit,father,word)":"Father and Son as joint origin"});
+const label=q=>esc(labels[q]||q);
+const list=xs=>xs.length?`<ul>${xs.map(x=>`<li>${label(x)}</li>`).join("")}</ul>`:"<p class=muted>No direct premises</p>";
+const badge=(text,cls="")=>`<span class="badge ${cls}">${esc(text)}</span>`;
+const btn=(id,text,on,cls="")=>`<button id="${id}" class="${cls}" aria-pressed="${on}">${text}</button>`;
+const intro=(h,p)=>`<div class="intro"><h1>${h}</h1><p>${p}</p></div>`;
+const block=(main,info)=>`<div class="columns"><section class="panel">${main}</section><aside aria-label="Selection details" aria-live="polite">${info}</aside></div>`;
+const note=t=>`<p class="note">${t}</p>`;
+const select=(id,choices,value,text)=>`<label for="${id}"><b>${text}</b></label><select id="${id}">${choices.map(([key,caption])=>`<option value="${esc(key)}" ${key===value?"selected":""}>${esc(caption)}</option>`).join("")}</select>`;
+const choose=(all=false)=>`<div class="row bar">${select("question",(all?[...queries,...Object.keys(data.agreement).filter(x=>!queries.includes(x))]:queries).map(q=>[q,labels[q]||q]),question,"Conclusion")}</div>`;
+const nav=document.querySelector("nav");
+el("meta").textContent=keys.length+" witnesses  /  "+data.proof.domain.length+" signed conclusions";
+function evidence(key,signs) {
+ const d=docs[key], direct=signs.filter(p=>Object.hasOwn(d.direct,p));
+ const relevant=d.passages.filter(p=>p.grants.some(x=>signs.includes(x)));
+ const rows=relevant.length?relevant:d.passages;
+ return `<h3>${esc(d.title)}</h3><p><code>${esc(d.mapping)}</code></p>`+
+  direct.map(p=>`<p><b>${label(p)}</b><br>${esc(d.direct[p])}</p>`).join("")+
+  (!relevant.length?`<p class="muted">${rows.length?"The catalog gives context for this document. Its excerpt does not directly warrant the selected premises.":"No source-language excerpt is linked to these premises."}</p>`:"")+
+  rows.map(p=>`<details ${relevant.length?"open":""}><summary>${esc(p.id)} · ${esc(p.language)}</summary><blockquote>${esc(p.excerpt)}</blockquote><p>${esc(p.gloss)}</p><p><b>Editorial reading</b> · ${esc(p.reading)}</p><p class="muted">${esc(p.work)} · ${esc(p.locator)} · ${esc(p.edition)}</p></details>`).join("");
+}
+// Connect the actual boxes after text wrapping, including on narrow displays.
+let lines=[];
+function edge(id,a,b,style="",vertical=false){lines.push([id,a,b,style,vertical])}
+function draw(){
+ document.querySelectorAll(".figure svg").forEach(s=>s.replaceChildren());
+ for(const [id,a,b,style,v] of lines) {
+  const svg=el(id), rect=svg.getBoundingClientRect();
+  const r=el(a).getBoundingClientRect(), t=el(b).getBoundingClientRect();
+  let x=(v?r.left+r.width/2:r.right)-rect.left, y=(v?r.bottom:r.top+r.height/2)-rect.top;
+  let X=(v?t.left+t.width/2:t.left)-rect.left, Y=(v?t.top:t.top+t.height/2)-rect.top;
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("class","wire "+style);
+  path.setAttribute("d",v?`M${x} ${y} C${x} ${(y+Y)/2} ${X} ${(y+Y)/2} ${X} ${Y}`:`M${x} ${y} C${(x+X)/2} ${y} ${(x+X)/2} ${Y} ${X} ${Y}`);
+  svg.append(path);
+ }
+}
+function proof(){
+ const p=data.proof, panels=p.variants.map(v=>v.panels[context]), [side,lit]=selected;
+ const graph=panels.map((record,i)=>{
+  const known=q=>record.closure.includes(q), direct=q=>record.direct.includes(q);
+  const positions=[[24,15],[76,15],[24,50],[76,50],[50,85]];
+  const id=q=>"proof-"+i+"-"+p.nodes.indexOf(q);
+  for(const rule of Object.values(p.rules)){
+   const ok=rule.premises.every(known);
+   for(const x of rule.premises)edge("w"+i,id(x),id(rule.conclusion),ok?"live":"cut",true);
+  }
+  return `<section><h3>${i?"Birth made explicit":"Registered reading"}</h3>${badge(known(title)?"Title follows":"Title open",known(title)?"":"warn")}
+   <div class="figure"><svg id="w${i}" aria-hidden="true"></svg>${p.nodes.map((q,j)=>{
+    const state=direct(q)?(i&&q===birth?"Extra grant":"Given"):known(q)?"Derived":"Missing";
+    const captions=["Child is Word","Child born","Word born","Word is God","Theotokos"];
+    return `<button class="node ${known(q)?"":"missing"} ${i===side&&q===lit?"active":""}" style="left:${positions[j][0]}%;top:${positions[j][1]}%" id="${id(q)}" aria-label="${label(q)}, ${state}">${captions[j]}<small>${state}</small></button>`
+   }).join("")}</div></section>`;
+ }).join("");
+ const current=panels[side], r=Object.values(p.rules).find(r=>r.conclusion===lit);
+ const needed=r?r.premises.filter(q=>!current.closure.includes(q)):[];
+ const supplied=current.direct.includes(lit);
+ const provenance=lit===title?[birth,"god(word)",...p.rules.birth.premises]:lit===birth?[birth,...p.rules.birth.premises]:[lit];
+ const info=`<span class="eyebrow">${side?"Alternative":"Registered"} · ${context==="full"?"Ephesus":"Shared with "+context}</span>
+  <h2>${label(lit)}</h2><p><code>${esc(lit)}</code></p>
+  <p>${supplied?(side&&lit===birth?"This hypothetical direct grant makes explicit what Ephesus can already derive.":"The selected premises include this claim directly."):current.closure.includes(lit)?"This follows by inference.":"The selected premises leave this claim open."}</p>
+  ${r?`<p>${esc(r.reason)}</p>${needed.length?`<p><b>Missing from this route</b></p>${list(needed)}`:""}`:""}
+  <details><summary>Agda certificate</summary><p class="muted">Inspection.agda · Generated from this panel’s grants</p><pre>${esc(current.certificates[lit])}</pre></details>
+  ${evidence("431",provenance)}${context!=="full"?evidence(context,provenance):""}`;
+ const message=context==="1994"?"The 1994 declaration supplies the Word’s birth directly. The registered reading loses the premises for deriving that birth on common ground. Making it explicit preserves the title.":context==="451"?"Chalcedon supplies the child’s birth and identity. Both readings retain the same route, even though the additional direct grant drops out.":`Both readings establish ${panels[0].closure.length} signs and agree on all ${p.domain.length} signed conclusions reached anywhere in the corpus. What changes when only shared premises remain?`;
+ return intro("Whom did Mary bear?","Ephesus derives the Word’s human birth from the identity of the child. A second, hypothetical reading states that birth directly as well.")+
+ `<div class="row bar"><b>Premises</b>${["full","1994","451"].map(k=>btn("context-"+k,k==="full"?"Ephesus alone":"Shared with "+k,k===context)).join("")}</div>`+
+ block(`<div class="trees">${graph}</div><small>Each inference requires both incoming branches. A dashed line marks an unavailable inference. Select a claim for its evidence.</small>`+note(message),info);
+}
+// In this corpus the only intersecting maximal faces share one vertex.
+// A simplex with four or more vertices is shown by its complete edge graph.
+function faces(a){
+ const pos=new Map(), polygons=[], lines=[];
+ let x=35;
+ const groups=a.facets.slice().sort((f,g)=>g.length-f.length);
+ for(const f of groups){
+  const previous=f.filter(k=>pos.has(k));
+  const unseen=f.filter(k=>!pos.has(k));
+  if(previous.length===1&&f.length===2){
+   const [u,v]=pos.get(previous[0]);
+   pos.set(unseen[0],[u+135,v]);x=Math.max(x,u+225);
+  }else{
+   const n=f.length, radius=n>2?Math.max(56,n*13):n===2?60:0;
+   // The first facet points towards its neighbour at a common vertex.
+   const shared=f.find(k=>groups.some(g=>g!==f&&g.includes(k)));
+   const order=shared?[shared,...f.filter(k=>k!==shared)]:f;
+   const centre=x+radius+22;
+   order.forEach((k,i)=>{
+    const angle=i*2*Math.PI/n;
+    pos.set(k,[centre+radius*Math.cos(angle),128+radius*Math.sin(angle)]);
+   });
+   x=centre+radius+95;
+  }
+  if(f.length>=3)polygons.push(`<polygon fill="#d8ebe3" points="${f.map(k=>pos.get(k).join(",")).join(" ")}"/>`);
+ }
+ for(const [i,j] of a.edges){
+  const [x1,y1]=pos.get(i),[x2,y2]=pos.get(j);
+  lines.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#41877e" stroke-width="2"/>`);
+ }
+ const height=groups[0].length<=2?90:groups[0].length===3?176:groups[0].length*26+60;
+ const circles=[...pos].map(([k,[u,v]])=>`<g><circle cx="${u}" cy="${v}" r="8" fill="${pair.includes(k)?"#a84828":"#17635d"}"/>
+ <text x="${u}" y="${v+(v<124?-16:25)}" text-anchor="middle" font-size="14" fill="#192f36" paint-order="stroke" stroke="#fffef9" stroke-width="4">${esc(k)}</text></g>`).join("");
+ return `<svg viewBox="0 ${128-height/2} ${x-28} ${height}" style="margin:12px auto;width:${x-28}px" role="img" aria-label="Maximal families projected to the plane. Selected witnesses are orange.">${polygons.join("")}${lines.join("")}${circles}</svg>`;
+}
+function agreement(){
+ const a=data.agreement[question], members=[...new Set(a.routes.flatMap(r=>r.witnesses))];
+ const common=r=>pair.length&&pair.every(k=>r.witnesses.includes(k));
+ const kept=a.routes.filter(common), present=a.routes.filter(r=>r.witnesses.length);
+ const left=members.map((k,j)=>btn("doc-"+j,esc(k),pair.includes(k))).join("");
+ const right=present.map((r,i)=>{
+  for(const k of r.witnesses)edge("links","doc-"+members.indexOf(k),"route-"+i,common(r)?"live":pair.includes(k)?"cut":"");
+  return `<button class="${common(r)?"match":""}" id="route-${i}">Support ${i+1}<small>${r.leaves.map(label).join(" + ")}</small></button>`;
+ }).join("");
+ const body=`<div class="row" style="justify-content:space-between"><span class="eyebrow">Witnesses</span><span class="eyebrow">Minimal grounds</span></div>
+ <div class="figure agree"><svg id="links" aria-hidden="true"></svg><div class="stack">${left}</div><div></div><div class="stack">${right}</div></div>
+ <hr><h3>Maximal families</h3>${faces(a)}<div class="facets">${a.facets.map((f,i)=>btn("facet-"+i,f.map(esc).join(" · "),pair.length===f.length&&f.every(k=>pair.includes(k)))).join("")}</div>
+ ${note("Each family forms a filled simplex. Every subset shares sufficient premises. Crossings in the projection add no vertices. Orange marks show the selected witnesses.")}`;
+ const info=`<span class="eyebrow">Common ground</span><h2>${pair.length?pair.map(esc).join(" · "):"Select witnesses"}</h2>
+ <p>${pair.length?(kept.length?badge("Common proof"):"The conclusion follows separately, but the intersection of direct grants loses every proof."):"Click one or more documents to compare their premises."}</p>
+ ${kept.map(r=>list(r.leaves)).join("")}<button id="clear">Clear selection</button>
+ <hr><p>${members.length} vertices · ${a.edges.length} edges · ${a.facets.length} facets</p>
+ <p>dim H¹ over F₂ = <b>${a.betti1}</b></p>
+ ${question===passion?"<p>Cyril’s twelfth anathema shares a direct affirmation with Gregory and crucifixion with Leo. Gregory and Leo have no common proof.</p>":""}
+ ${pair.map(k=>evidence(k,a.routes.filter(r=>r.witnesses.includes(k)).flatMap(r=>r.leaves))).join("")}`;
+ return intro("Where does agreement survive?","All the witnesses shown establish the conclusion individually. Select a group to see whether a proof survives when we retain only their common premises.")+choose(true)+block(body,info);
+}
+const tests=["Own answers","431 + Quicumque","553 + Augustine5","Gregory101"];
+function fields(){
+ const groups=new Map();
+ Q.profiles.forEach((p,i)=>{
+  const signature=p.answers.slice(0,level+1).map(row=>queries.map(q=>observations.has(q)&&row.includes(q)?1:0).join("")).join("/");
+  if(!groups.has(signature))groups.set(signature,[]);
+  groups.get(signature).push(i);
+ });
+ return [...groups.values()].sort((a,b)=>b.length-a.length);
+}
+function resetPair(){
+ const ids=fields()[0];
+ active=ids[0];other=ids[1]??(active===0?1:0);
+}
+function quotient(){
+ const groups=fields(), group=groups.find(g=>g.includes(active)), pa=Q.profiles[active], pb=Q.profiles[other];
+ const same=group.includes(other);
+ const diffs=[];
+ tests.forEach((test,j)=>queries.forEach((q,i)=>{
+  const a=pa.answers[j].includes(q), b=pb.answers[j].includes(q);
+  if(a!==b)diffs.push({i,j,a,b,shown:observations.has(q)&&j<=level});
+ }));
+ diffs.sort((x,y)=>Number(y.shown)-Number(x.shown)||x.j-y.j);
+ const diff=diffs[0];
+ const controls=`<div class="steps">${tests.map((t,i)=>btn("step-"+i,`<small>${i?"Add test "+i:"Starting point"}</small>${t}`,i<=level)).join("")}</div>
+ <div class="checks"><b>Observe</b>${names.map((n,i)=>`<label><input id="show-${i}" type="checkbox" ${observations.has(queries[i])?"checked":""}> ${n}</label>`).join("")}</div>`;
+ const field=groups.map(g=>`<div class="group ${g===group?"sel":""}" style="width:${Math.ceil(Math.sqrt(g.length*1.4))*19+11}px">${g.map(i=>`<button class="mark ${i===other?"b":""}" id="point-${i}" tabindex="${i===active?0:-1}" aria-label="Profile ${i+1}, group of ${g.length}" title="Profile ${i+1} · ${g.length} in group" aria-pressed="${i===active}"></button>`).join("")}</div>`).join("");
+ const compare=`<details><summary>All separating observations (${diffs.length})</summary>
+ <p>Each cell gives the two answers in order. A plus means the claim follows. A dot means it stays open. Choose a difference to include that observation.</p>
+ <div class="matrix"><b>Claim</b><span>Own</span><span>1</span><span>2</span><span>3</span>
+ ${queries.map((q,i)=>`<b>${names[i]}</b>`+tests.map((test,j)=>{
+  const a=pa.answers[j].includes(q), b=pb.answers[j].includes(q);
+  const cell=`${a?"+":"·"} ${b?"+":"·"}`;
+  return a===b?`<span>${cell}</span>`:`<button id="see-${j}-${i}" aria-pressed="${j<=level&&observations.has(q)}" aria-label="${names[i]}, ${test}, ${a?"yes and open":"open and yes"}">${cell}</button>`;
+ }).join("")).join("")}</div></details>`;
+ const inspect=(profile,i)=>`<details><summary>Profile ${i+1} · ${profile.inputs.length} premise set${profile.inputs.length===1?"":"s"}</summary>
+ <p>Available minimal supports</p>${profile.available.map(j=>`<p class="detail">${Q.supports[j].map(label).join(" + ")}</p>`).join("")||"None"}
+ <p>Underlying combinations of direct grants</p>${profile.inputs.map(list).join("<hr>")}</details>`;
+ const info=`<span class="eyebrow">Inspect a fibre</span><h2>Profile ${active+1} · ${group.length} in group</h2>
+ <p>${pa.answers[0].filter(q=>observations.has(q)).map(label).join(" · ")||"No visible affirmations"}.</p>
+ <hr><div class="row">${select("other",Q.profiles.flatMap((p,i)=>i===active?[]:[[i,"Profile "+(i+1)]]),other,"Compare with")}</div>
+ <p>${badge(same?"Indistinguishable":"Distinguished",same?"warn":"")}</p>
+ ${diff?`<div class="detail"><b>${diff.shown?"Separating observation":"What would separate them?"}</b><p>${tests[diff.j]} · ${label(queries[diff.i])}</p><p>${active+1} · ${diff.a?"Yes":"Open"} &nbsp; ${other+1} · ${diff.b?"Yes":"Open"}</p>
+ ${diff.shown?"":`<button id="separate" data-test="${diff.j}" data-query="${diff.i}">Reveal this distinction</button>`}</div>`:""}
+ ${compare}${inspect(pa,active)}${inspect(pb,other)}
+ <hr><small>Orange circle · selected profile<br>Blue square · comparison profile<br>Use arrow keys to move between marks.</small>`;
+ const stats=`<div class="stats"><span><b>${Q.profiles.length}</b> profiles</span><span><b id="count">${groups.length}</b> distinct answers</span><span><b id="largest">${groups[0].length}</b> largest group</span></div>`;
+ return intro("How much does one answer hide?","Each mark represents a profile of available proofs. Marks in the same region give identical answers to the selected questions. Each successive test retains only premises shared with the named pool.")+
+ controls+block(stats+`<div class="field">${field}</div>`+note(`The ${Q.profiles.reduce((s,p)=>s+p.inputs.length,0)} combinations of direct grants collapse to ${Q.profiles.length} proof profiles. ${Q.profiles.filter(p=>p.answers[0].length===queries.length).length} profiles affirm all five conclusions before any comparison.`),info);
+}
+function lattice(){
+ const model=data.lattice[question], nodes=model.nodes, height=Math.max(...nodes.map(n=>n.level));
+ const state=nodes[vertex];
+ const code=i=>model.variables.map((p,j)=>nodes[i].premises.includes(p)?String.fromCharCode(65+j):"").join("")||"∅";
+ const diagram=nodes.map((n,i)=>{
+  const peers=nodes.filter(x=>x.level===n.level);
+  const x=(peers.indexOf(n)+0.5)/peers.length;
+  return `<button id="vertex-${i}" class="node ${n.proves?"":"missing"} ${i===vertex?"active":""}" style="left:${100*x}%;top:${100*(height-n.level+0.5)/(height+1)}%" aria-label="${code(i)}, ${n.proves?"follows":"open"}">${code(i)}</button>`;
+ }).join("");
+ for(const [i,j] of model.covers)edge("covers","vertex-"+j,"vertex-"+i,[i,j].includes(vertex)?"live":"",true);
+ const legend=model.variables.map((p,i)=>`<div><b>${String.fromCharCode(65+i)}</b> &nbsp; ${label(p)}</div>`).join("");
+ const info=`<span class="eyebrow">Selected premises</span><h2>${code(vertex)} &nbsp; ${badge(state.proves?"Follows":"Open",state.proves?"":"warn")}</h2>
+ ${list(state.premises)}
+ <p>${state.witnesses.length?"Witnesses with this exact projection · "+state.witnesses.map(esc).join(", "):"No individual witness has exactly this projection."}</p>
+ <hr><h3>Premise key</h3><div class="detail">${legend}</div>
+ <p>Join combines two sets by union. Meet keeps their intersection. The empty set records no relevant premises.</p>`;
+ return intro("Which premises suffice?","Project each witness onto the premises used by minimal proofs, then close the resulting family under union and intersection. Higher positions contain more premises.")+choose()+
+ block(`<h2>${nodes.length} positions · ${model.covers.length} covers</h2><div class="figure lattice" style="height:${(height+1)*81}px"><svg id="covers" aria-hidden="true"></svg>${diagram}</div>`+note("Green positions establish the conclusion. Each line connects two comparable positions with no intermediate position in this family."),info);
+}
+function obstruction(){
+ const o=data.obstruction, valid=o.solutions[mask];
+ const descriptions=["Two contributors","One principle","Equal counts"];
+ const controls=o.constraints.map((k,i)=>btn("constraint-"+i,esc(k)+" · "+descriptions[i],!!(mask&(1<<i)))).join("");
+ const cell=i=>{
+  const allowed=valid.includes(i);
+  return `<button id="cell-${i}" class="${allowed?"yes":"no"}" aria-label="${o.assignments[i].contributors} contributors, ${o.assignments[i].principles} principles, ${allowed?"possible":"excluded"}">${allowed?"✓ Possible":"× Excluded"}</button>`;
+ };
+ const body=`<h2>${valid.length?valid.length+" compatible assignment"+(valid.length===1?"":"s"):"No compatible assignment"}</h2>
+ <div class="grid"><div></div><div>One principle</div><div>Two principles</div><div>One contributor</div>${cell(0)}${cell(1)}<div>Two contributors</div>${cell(2)}${cell(3)}</div>`+
+ note("The editor’s rule equates contributors and principles in the same respect. Dropping it allows two contributors to constitute one principle. Select a cell to see which constraints it violates.");
+ const broken=o.constraints.filter((k,i)=>(mask&(1<<i))&&!o.solutions[1<<i].includes(cellIndex));
+ const entry=o.assignments[cellIndex];
+ const info=`<span class="eyebrow">Selected assignment</span><h2>${entry.contributors} contributor${entry.contributors===1?"":"s"} · ${entry.principles} principle${entry.principles===1?"":"s"}</h2>
+ <p>${broken.length?"Excluded by "+broken.map(esc).join(" and ")+".":"Compatible with every active constraint."}</p>
+ <hr><p>The minimal obstruction contains ${o.minimal.length} constraints. Any two admit a solution.</p>
+ ${evidence("Quicumque",[father,son])}${evidence("Augustine5",["count(principles,one)"])}`;
+ return intro("Can the two counts coexist?","The Quicumque names two contributors. Augustine counts one principle. The third constraint is a hypothetical editorial choice. Toggle the constraints to test whether their readings can coexist.")+
+ `<div class="row bar">${controls}</div>`+block(body,info);
+}
+let cellIndex=2;
+function historyView(){
+ const d=docs[documentKey], opposite=question.startsWith("!")?question.slice(1):"!"+question;
+ const sign=d.verdicts[question]==="opposed"?opposite:question;
+ const routes=data.agreement[sign].routes.filter(r=>r.witnesses.includes(documentKey));
+ const text=keys.filter(k=>!data.chronology.includes(k));
+ const row=k=>{
+  const doc=docs[k],v=doc.verdicts[question], tag=v==="supported"?(Object.hasOwn(doc.direct,question)?"Direct":"Derived"):v.toUpperCase();
+  return `<button id="time-${k}" aria-pressed="${k===documentKey}"><span class="date">${esc(k)}</span><span>${esc(doc.title)}</span>${badge(tag,v==="open"?"open":v==="supported"?"":"warn")}</button>`;
+ };
+ const info=`<span class="eyebrow">${esc(documentKey)} · ${esc(d.verdicts[question])}</span><h2>${label(question)}</h2>
+ <p>${routes.length?(sign===question?"Minimal grounds in this document":"Grounds for the opposite sign"):"The selected mapping leaves the question open."}</p>${routes.map(r=>list(r.leaves)).join("")}
+ ${evidence(documentKey,routes.flatMap(r=>r.leaves))}`;
+ return intro("When is the claim attested?","The first sequence follows the dates of councils and agreements. Each verdict uses that fragment alone. Other witnesses appear separately because their keys do not give dates.")+choose(true)+
+ block(`<div class="timeline">${data.chronology.map(row).join("")}</div><hr><h3>Other witnesses</h3><div class="timeline">${text.map(row).join("")}</div>`+note("Open means that the fragment settles neither sign. Sequence alone gives no evidence of influence."),info);
+}
+function render(focus){
+ lines=[];
+ nav.innerHTML=views.map((v,i)=>btn("view-"+v,`<span>0${i+1}</span>${headings[i]}`,v===view)).join("");
+ el("main").innerHTML=({proof,agreement,lattice,quotient,obstruction,history:historyView})[view]();
+ if(view==="obstruction")el("cell-"+cellIndex).setAttribute("aria-pressed","true");
+ draw();
+ if(focus&&el(focus))el(focus).focus({preventScroll:true});
+}
+function changeQuestion(q){
+ question=q;
+ const families=data.agreement[q].facets;
+ pair=(q===passion?["Gregory101","Cyril12"]:families.at(-1).slice(0,2));
+ vertex=0;
+}
+document.addEventListener("change",e=>{
+ const {id,value}=e.target;
+ if(id==="question")changeQuestion(value);
+ else if(id==="other")other=Number(value);
+ else if(id.startsWith("show-")){
+  const q=queries[+id.slice(5)];
+  if(e.target.checked)observations.add(q);else observations.delete(q);
+ }else return;
+ render(id);
+});
+function choosePoint(i){
+ if(other===i)other=active;
+ active=i;
+}
+document.addEventListener("click",e=>{
+ const button=e.target.closest("button");
+ if(!button)return;
+ const id=button.id,[kind,x,y]=id.split("-");
+ const a=data.agreement[question];
+ switch(kind){
+  case "view":view=x;if(!queries.includes(question)&&view==="lattice")changeQuestion(passion);break;
+  case "context":context=x;break;
+  case "proof":selected=[+x,data.proof.nodes[+y]];break;
+  case "doc":{
+   const k=[...new Set(a.routes.flatMap(r=>r.witnesses))][+x];
+   pair=pair.includes(k)?pair.filter(m=>m!==k):pair.concat(k);break;
+  }
+  case "route":pair=[...a.routes.filter(r=>r.witnesses.length)[+x].witnesses];break;
+  case "facet":pair=[...a.facets[+x]];break;
+  case "clear":pair=[];break;
+  case "step":level=+x;break;
+  case "point":choosePoint(+x);break;
+  case "see":level=Math.max(level,+x);observations.add(queries[+y]);break;
+  case "separate":level=Math.max(level,+button.dataset.test);observations.add(queries[+button.dataset.query]);break;
+  case "vertex":vertex=+x;break;
+  case "constraint":mask^=1<<x;break;
+  case "cell":cellIndex=+x;break;
+  case "time":documentKey=x;break;
+  default:return;
+ }
+ render(kind==="separate"||kind==="see"?"point-"+active:id);
+});
+document.addEventListener("keydown",e=>{
+ if(!e.target.classList.contains("mark")||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+ e.preventDefault();
+ const order=fields().flat(), delta=["ArrowLeft","ArrowUp"].includes(e.key)?-1:1;
+ choosePoint(order[(order.indexOf(active)+delta+order.length)%order.length]);
+ render("point-"+active);el("point-"+active).scrollIntoView({block:"nearest"});
+});
+window.addEventListener("resize",draw);
+resetPair();
+render();
+</script>
+</body>
+</html>

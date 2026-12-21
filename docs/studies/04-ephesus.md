@@ -342,6 +342,18 @@ of divine suffering, and both remain separate from `431`.
 
 ## Try the readings side by side
 
+The [interactive proof](../visualize.md#how-the-same-answers-can-conceal-different-premises)
+compares the letter’s registered premises with a reading that also
+grants the Word’s human birth directly. The difference comes into view
+when the editor keeps only what the reading shares with the declaration
+of 1994. Chalcedon provides a second comparison in which both routes
+to the title succeed. Each claim in the diagram opens its evidence
+and a certificate for the selected premises.
+
+```sh
+python3.12 -B -m casaubon visualize proof -o ephesus.html
+```
+
 ### Reproduction from the repository root
 
 The catalog query gives the four excerpts. The two source queries

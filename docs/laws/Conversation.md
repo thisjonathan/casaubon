@@ -751,6 +751,115 @@ seven query contexts and repeats the change with just B’s question,
 affirmation and question in an empty session. It runs with
 `python3.12 -B -m unittest tests.test_theorem_private_path`.
 
+### What does B add by affirming Cyril’s conclusion?
+
+Cyril discusses Mary’s title, yet the [editorial reading of his letter](../../sources/README.md#where-the-interpretation-enters)
+deliberately leaves *Theotokos* out of the grants. If B accepts the
+letter and then affirms the title, the record gains a premise. Does
+anything new follow from it?
+
+In this fresh hypothetical session B alone takes `431`. There are no
+initial grants or readings.
+
+```text
+B uses 431
+B ? theotokos(mary)
+B + theotokos(mary)
+B ? theotokos(mary)
+push
+B - theotokos(mary)
+B ? theotokos(mary)
+push
+B uses 681
+pop
+pop
+B ? theotokos(mary)
+B + theotokos(mary)
+B ? theotokos(mary)
+```
+
+At the first question B can already follow the argument from the
+child’s identity and birth to the Word’s human birth, then from that
+birth and the Word’s divinity to the title. This is
+[PriorPath.inferred](../../agda/Conversation.agda). Although
+[PriorPath.noLocal](../../agda/Conversation.agda) rules out a local
+title grant at this point, the first affirmation leaves all fourteen
+signed consequences intact. The interpreter now cites B’s turn 3
+where it had cited the rule `title`. By turn 13 B can appeal directly
+to the earlier grant, as [PriorPath.repeated](../../agda/Conversation.agda)
+shows. Repetition moves the citation to turn 13 while preserving the
+same fourteen signs. Only the temporary denial interrupts the succession of
+SUPPORTED answers, giving BOTH until the outer discharge.
+
+With `B uses Nestorius` on the first line, the same assent takes B from
+OPEN to SUPPORTED. The [reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L26-L35)
+supplies *Christotokos* and the Word’s divinity. It supplies neither
+the missing human birth of the Word nor a denial of *Theotokos*.
+The affirmation adds exactly the title to the four signed consequences
+of this reading. Counting a preference for *Christotokos* as a denial
+would instead give OPPOSED followed by BOTH. Both trials keep the
+[local readings of the letters](../../sources/04-ephesus/README.md) fixed.
+
+The [pooled theorem](#when-can-every-pooled-proof-go-back) explains how
+to replace one new premise by a proof. Its premise is too weak here.
+In the earlier trial A could supply the pool with precisely the argument
+B lacked. For a private proof the decisive question is what B could
+derive **immediately before each permanent commitment**.
+
+For a fixed voice, [PriorPath.OtherBooks](../../agda/Conversation.agda)
+reserves permanent book adoptions to other speakers. Under that restriction,
+every final private derivation can go back to the start exactly when
+[PriorPath.Ready](../../agda/Conversation.agda) holds. Each commitment by
+the observed voice needs a prior private derivation of the same signed
+claim. Other voices can commit freely. Both parts of a sequence must
+qualify, each in its own starting world. Reports and questions leave
+that world intact, as does a discharged block whatever happens inside.
+In [PriorPath.example](../../agda/Conversation.agda) even B’s adoption of
+`681` lies inside such a block. Agda accumulates books while Python
+replaces the supplementary selection. Both restore the earlier context
+on discharge. A permanent Python replacement falls outside this law.
+
+Why must each step qualify if only the endpoints are known?
+[PriorPath.necessary](../../agda/Conversation.agda) starts with the
+one-step proof from a new commitment. The remaining script carries
+that proof to the end. The assumed reverse map takes it to the start,
+and the preceding script carries it forward to just before the commitment.
+Agreement on a few selected questions alone cannot guarantee such a map.
+
+Conversely, [PriorPath.back](../../agda/Conversation.agda) works through
+the script in reverse order. At a commitment it replaces every use of
+the new local grant by the earlier derivation, keeping the old grants
+and books. Thus the last affirmation can use the first, which in turn
+can use Cyril’s argument. [PriorPath.forwardStatus](../../agda/Conversation.agda)
+and [PriorPath.backwardStatus](../../agda/Conversation.agda) carry any
+whole verdict certificate between the endpoints. For example, to exclude
+a denial at the end, the initial refutation consumes a purported final
+denial carried back along the script.
+
+Because `Attribution` already imports `Conversation`, the proof takes
+[Attribution.substitute](../../agda/Attribution.agda) as an argument.
+In a module importing both, the following application recovers the
+earlier proof from the last local grant.
+
+```agda
+open import Councils
+open import Base using (_≡_; refl)
+open import Conversation
+open import KnowledgeOrder using (Transport)
+import Attribution
+open PriorPath
+
+reverseExample : Transport (twice B) (letter B)
+reverseExample = back Attribution.substitute B example readyExample
+
+collapse : reverseExample (given (new refl)) ≡ inferred
+collapse = refl
+```
+
+Here the citation changes because B speaks again. Another speaker’s
+intervention can also change a citation, simply by shifting the turn
+numbers.
+
 ## Does a new turn number change the proof?
 
 If B adopts Cyril’s letter, whose account of the birth appears in A’s
@@ -941,9 +1050,199 @@ judgments the two certificate roots per question give 97 direct proofs,
 depth-two proofs establish the title. Answer 29 uses the letter.
 Answers 93 and 95 [pool the speakers’ grants](../../sources/10-premises/dialogue.txt#L8-L13).
 A’s denial changes SUPPORTED to BOTH while the affirmative tree
-keeps its depth. Every derivation at these roots attains the first
+keeps its depth. Each proof selected for these roots attains the first
 available round. The theorem promises no such optimal choice by a
 search procedure.
+
+### Why can one scan do the work of two rounds?
+
+The argument for Mary’s title has two inferences even though
+[Python](../../casaubon/dialogue.py#L112-L135) finds the title on its
+first pass. When the interpreter reaches `title`, it can already use
+the human birth of the Word established earlier in that pass. Reversing
+the two rules makes `title` wait until the next pass. In either order
+the proof must still account for the identification of the child with
+the Word. Finding the title sooner gives no reason to read it as a
+direct grant of Cyril’s closing explanation.
+
+With the five grants above, the [scan regression](../../tests/test_foundations_certificates.py)
+records each addition in the interpreter. Both orders finish with the
+same seven signs, including both denials. Each takes one further scan
+without additions to detect that it has finished. Omitting `title`
+altogether also gives an unchanged scan, this time with only six signs.
+The difference explains why a stopping test needs a guarantee about
+which rules the interpreter has visited.
+
+The depth theorem alone cannot account for the first pass, since a
+scan can cross several depths. [Recovery.Rounds](../../agda/Recovery.agda)
+now takes a finite ordered list of rules. A visit retains every sign
+already present and admits the rule’s head when all its premises hold
+at that point. Two inclusions explain what order can change.
+
+* A **complete** list contains every rule at least once. Any premise
+  present at the start survives until its rule is visited, and the
+  resulting head survives to the end. Thus `completeScan` includes
+  the simultaneous successor and `byScan` puts every sign from round
+  *n* within reach by scan *n*.
+* In the other direction, `visitProof` builds a finite tree from the
+  proofs already available for the premises. This works after any
+  prefix, even with incomplete coverage. Hence `fromScan` recovers a
+  proof for every sign found. In the Marian example `scanAgrees` and
+  `reverseAgrees` recover the very proof emitted for answer 29, while
+  `reverseTooEarly` excludes the title after one reverse pass.
+
+There is a common deadline even when the grants cannot be enumerated.
+For a covering list of length *m*, `finiteRound` places every provable
+sign in round *m*. To see why, consider a branch on which the same rule
+occurs twice. The lower application already proves the head needed at
+the upper one, so its subtree can replace the whole intervening argument.
+The proof reserves a list position on descent and returns to the earlier
+application if that position recurs. Sibling branches can use the same
+positions independently. This bounds the required depth by the list
+length without bounding the number of leaves.
+
+Consequently `eventual` gives both inclusions between rounds and scans
+at every stage from *m* onward. Both then contain exactly the signed
+closure. An unchanged complete scan can certify this sooner, since
+`scanStable` puts every finite proof in any such state containing the
+grants. The precision of the Marian example goes further than the
+general result, which concerns membership and allows different proofs
+of the same sign.
+
+### Whose testimony explains the answer?
+
+In the [Latin excerpt from Leo’s Letter 28 to Flavian, V, opening
+paragraph](../../sources/catalog.json#L141-L155), the phrase
+*Filius Dei crucifixus dicitur* raises a difficulty for anyone asking
+whether the Word suffered.
+The catalog gloss gives “the Son of God is said to have been crucified”.
+If *dicitur* merely reports what others say, Leo’s fragment alone would
+leave the question OPEN. The [local reading of `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
+accepts the attribution, identifies the Son with the Word and takes the
+human respect from the accompanying contrast. On that reading the editor
+grants crucifixion alone. The inference from crucifixion to suffering
+belongs to the rule `cross`.
+
+Cyril’s second letter to Nestorius supplies a different argument.
+The [mapping for `431`](../../sources/04-ephesus/case.json#L8-L19)
+identifies Mary’s child with the Word in the account of union and birth.
+From §2 it takes the child’s human suffering. The rule `passion` changes
+the name of the sufferer while preserving the respect in which he
+suffers. Thus the same mapping can deny divine suffering without
+opposing the answer about human suffering. These readings use the local
+notes and catalog. Neither the [council text](https://www.papalencyclicals.net/councils/ecum03.htm)
+nor the [Latin edition](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+was consulted.
+
+In this constructed exchange each speaker begins without books,
+commitments or readings. The last question pools the premises of the
+two letters, bringing Leo’s later testimony into the comparison.
+
+```text
+A uses 431
+B uses Leo28
+A ? suffered(word,human)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+All three answers are SUPPORTED. Even after deleting the two individual
+questions, the pooled explanation cites only Cyril. Both rules already
+have their premises when the scan begins, and the interpreter keeps
+the first proof it finds. Exchanging just `passion` and `cross` among
+the 61 rules gives Leo sole credit while preserving all 15 signed
+consequences of the pool. Each speaker alone still gives the original
+argument. Adding the separate `Cyril12` confession as a third document
+would settle the question before either rule ran, since the editor
+grants human suffering there directly. The order of discovery therefore
+cannot tell us whether Leo meant to endorse the attribution.
+
+The distinction matters even when we know [which sets of grants
+suffice](../research/hidden-bridges.md). That information identifies
+available arguments, while `eventual` tells us when both scans contain
+the answer. Neither decides which argument a reader sees.
+In [Recovery.Rounds](../../agda/Recovery.agda) a `FirstVisit` can introduce
+a proof only if its head was absent just before the visit. The proof
+already stored for any sign survives every later visit (`unchanged`).
+Forgetting this restriction gives an ordinary scan. Conversely,
+`firstComplete` recovers membership whenever we can decide at each
+visit whether its head is present. If present, its earlier proof suffices.
+
+For a fixed traversal, `deterministic` shows that agreement on the initial
+proofs suffices for agreement at every step. Changing the traversal asks
+more. Suppose each initial sign has a unique selected grant, so any ties
+among documentary sources have already been settled. Suppose also that
+for each **ungranted** sign at most one rule concluding it has all its
+premises provable from the selection. This test includes rules that
+become available on later passes. Then `orderIndependent` identifies
+the rule and every ordered branch down to the grant at each leaf for
+any sign reached in both traversals. Indeed the two last rules must
+coincide, and the argument repeats at each premise. Agreement ignores
+the evidence used to check absence. The condition suffices even for
+incomplete lists, though these may reach different signs.
+
+The Marian fragment satisfies both hypotheses, which explains why the
+delay in finding the title leaves its proof intact. In `Recovery.Suffering`
+the two rules compete for an ungranted head. With the three affirmative
+premises and Cyril’s divine denial, either visit order already gives the
+whole closure of this smaller fragment. Yet `forced` fixes the winner
+for each order, and `differentProofs` distinguishes the resulting
+[council derivations](../../agda/Councils.agda#L326-L333). Their leaves
+are clauses 1 and 7 of `431` or clause 1 of `Leo28`. This is a separate
+Agda example. The [regression](../../tests/test_foundations_certificates.py)
+uses the complete documents and traversal.
+
+### Can every enabled rule supply the first proof?
+
+Each letter supplies all the premises of its own argument before
+the first visit. The title *Theotokos* presents a harder case because
+`title` needs the result of `birth`. Suppose, purely as a test, that a
+second rule licensed the title from the Word’s divinity alone. Visiting
+`title` first would give it no advantage. Its missing premise would
+let the shortcut win even if `birth` came next. Visiting `birth` and
+then `title` before the shortcut reverses the result. What guarantees
+that preparing a rule’s premises can leave its conclusion undecided?
+
+A decreasing rank gives that guarantee. Each signed claim receives a
+natural number, with every premise strictly below its rule’s conclusion.
+In the Marian argument, the grants can take rank zero,
+the Word’s human birth rank one and the title rank two. In the smaller
+suffering example, human suffering of the Word alone needs rank one.
+The proof also requires a finite list visiting every rule and a way to
+decide at each visit in any finite traversal whether the conclusion is
+already present. A covering traversal may repeat rules, including whole
+passes.
+
+Under these assumptions `realize` shows that **any** rule with provable
+premises and an ungranted conclusion can supply the retained root.
+Starting with proofs of its premises, the construction visits the rules
+of each proof after preparing their own premises. Earlier discoveries
+remain available as the construction moves to the next branch. Every
+rule visited so far concludes something strictly lower than the intended
+claim, which therefore remains absent. The chosen rule can now introduce
+it. Appending the covering list preserves that proof, as would any
+further passes needed to reach the whole closure.
+
+Applying this construction twice gives two covering traversals. If
+their trees agree at the common conclusion, their roots must be the
+same rule. Thus `converse` shows that agreement across all covering
+traversals requires at most one enabled rule per ungranted conclusion. With fixed
+grant witnesses, `orderIndependent` supplies the other direction.
+For the letters, `competingRoots` gives a traversal for each of
+`passion` and `cross`. Either can supply the root because the reading
+of *dicitur* has already admitted Leo’s premise. With the report-only
+reading, no change of order could restore that route.
+
+The qualification about rank matters even for one claim. In the
+hypothetical `SelfDependency` example, nothing is granted. One rule
+concludes the claim without premises and another repeats it from
+itself. Once the first has fired, both have provable premises. Yet
+the repetition would need the claim present as a premise and absent
+as a new conclusion at the very same visit. The proof `onlyBase`
+therefore fixes the first rule as the root in every traversal that
+reaches the claim. Here the trees agree despite the two enabled rules.
+The repetition would require a rank strictly below itself. It belongs
+only to this control, outside the registered calculus.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_certificates

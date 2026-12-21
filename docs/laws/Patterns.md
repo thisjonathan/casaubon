@@ -196,7 +196,51 @@ its first projection. It identifies (a,a) and (a,b). More generally,
 square itself whenever one sort contains two provably distinct elements.
 The two factors can each satisfy `CoreOf.minimal` while their product fails it.
 
-The following example checks both claims about the fork as
+### Can the diagonal still pair the two assignments?
+
+From (a,a) the square has an edge to (b,c). Its first projection
+chooses the Son as recipient and its second chooses the Spirit. Both
+copies of the fork still answer yes to “Does a point to someone?”
+Yet every vertex on the diagonal gives the same recipient twice.
+Keeping generation and procession as separate predicates would remove
+this mixed edge from the product, since its two coordinates would no
+longer witness the same predicate. The choice of arrow matters here.
+Nothing in the comparison changes the two grants in `381`.
+
+For any retract C of A ⊗ B, let i include C in the product and p
+project back to C. The inherited projections read the two coordinates
+of i. A **mediator** for f from Q to A and g from Q to B is a map h
+from Q to C whose inherited projections return f and g pointwise.
+The product law `unique` forces i ∘ h to agree with the pairing (f,g).
+Applying p recovers h, since p ∘ i fixes every element of C. Thus
+**any mediator is unique pointwise**, even when some pairs have none.
+
+This argument also tells us which pairs work. In
+[`ProductRetract.Inherited`](../../agda/Patterns.agda), `mediator-unique`
+follows because the only candidate is p ∘ (f,g). Including that
+candidate applies the fold i ∘ p to the pair. If h exists, the fold
+must therefore fix (f(x),g(x)) for every sort and every x in Q
+(`mediator-fixes`). Conversely, whenever it fixes those values, reading
+the two coordinates gives the required equations for the candidate
+(`mediate-fixed`). In the earlier fork and chain table, this is why
+w → C survives intact while w → (b,c) loses its chosen target.
+
+For the **universal mapping property**, Q ranges over all models of
+the signature. Taking Q to be the product itself and f and g to be
+its projections tests every element at once. Their pairing is the
+identity pointwise, so universal mediation forces the fold to agree
+with the identity (`universal→identity`). That agreement suffices for
+every pair (`identity→universal`). Idempotence alone only says that
+the second fold leaves the first result unchanged.
+
+The named square fails this test at (b,c), where the fold gives (b,b).
+Nevertheless, given any two assignments, p still carries their pairing
+to an assignment in C. In the other direction, i followed by the two
+projections supplies assignments in both factors. This preserves the
+existence of solutions to shared existential conjunctions even when
+the recovered assignments differ from the ones supplied.
+
+The following example checks the core claims and the failed mediation as
 `ForkSquare.agda` beside the copied modules with
 `agda --no-libraries ForkSquare.agda`.
 
@@ -218,15 +262,27 @@ square = namedFork ⊗ namedFork
 
 fails : CoreOf square square → ⊥
 fails = ProductRetract.square-not-core {A = namedFork} tt {a} {b} (λ ())
+
+module D = ProductRetract.Inherited {A = namedFork} {B = namedFork}
+             (ProductRetract.diagonal {A = namedFork})
+
+noMediator : D.Mediator (π₁ {B = namedFork}) (π₂ {A = namedFork}) → ⊥
+noMediator m = b≢c (cong snd (D.mediator-fixes m tt (b , c)))
+  where
+    b≢c : b ≢ c
+    b≢c ()
 ```
 
 The [independent Python test](../../tests/test_theorem_product_retract.py)
 adds an unnamed leaf d with a → d on each side. The left fold sends d
 to b and the right fold sends d to c. Both fix a,b,c. The product
 therefore sends (d,d) to (b,c), one of nine retained pairs among
-sixteen. The diagonal fold then leaves just three. The test checks
-all vertices and edges of these maps and all 27 functions on the
-three-vertex factor. It runs from the root with
+sixteen. The diagonal fold fixes exactly three of the nine vertices.
+After checking all 27 functions on the three-vertex factor, the test
+tries all 3⁶ ways to assign the six unnamed square vertices to the
+fork. Among the edge-preserving maps, the first projection alone
+mediates two copies of itself. None mediates the two different
+projections. The test runs from the root with
 `python3.12 -B -m unittest tests.test_theorem_product_retract`.
 
 ## Does it matter which two witnesses we compare first?
@@ -277,6 +333,57 @@ from an isomorphism alone.
 ```sh
 python3.12 -B -m unittest tests.test_theorem_associate_product
 ```
+
+## Which witness supplied the predecessor?
+
+In the [comparison of the fork and chain](#check-the-fourth-witness),
+the predecessor of c is a in the fork and b in the chain. Writing the
+chain first turns the fourth witness (a,b) into (b,a). If we kept
+reading the first coordinate as the fork’s answer, we would attribute
+the edge b → c to a graph in which b has no outgoing edge.
+
+Where `AssociateProduct` changes brackets, [`SwapProduct`](../../agda/Patterns.agda)
+exchanges the two observations. For any models A and B of one signature,
+`swap` pairs the second projection with the first. Thus it exchanges
+the interpretations of each name and the two pieces of evidence for
+each fact while keeping the argument ports in place. Its laws are
+pointwise on every sort.
+
+```text
+first        π₁ ∘ᵐ swap A B ≈ π₂
+second       π₂ ∘ᵐ swap A B ≈ π₁
+involutive   swap B A ∘ᵐ swap A B ≈ idᵐ
+```
+
+The laws `first` and `second` determine the map by the existing
+`unique` theorem. In particular, for any pattern Q the exchanged
+assignment into B ⊗ A is the unique pairing of the original assignments
+in reverse order, up to `≈`. Mere existence of a shared solution would
+leave its coordinates unspecified. Applying `involutive` in both orders
+gives the two inverse laws without finiteness or equality of proof terms.
+
+What if each witness undergoes a different reduction? For arbitrary
+homomorphisms f from A to X and g from B to Y, `mapFactors` applies
+one map per coordinate. The law `natural` says
+
+```text
+swap X Y ∘ᵐ mapFactors f g ≈ mapFactors g f ∘ᵐ swap A B
+```
+
+Both routes send (x,y) to (g(y),f(x)), even if the maps merge choices.
+The need to exchange the maps is easiest to miss when A and B coincide.
+Consider two copies of the fork with only the source a named. Let f
+send both leaves to b and g send both to c. Each fixes a and preserves
+both arrows. Folding the target (b,c) and then swapping gives (c,b).
+Swapping first but leaving f on the left gives (b,c), another legal
+target. Checking only that an edge survives would miss the error.
+
+The [finite check](../../tests/test_theorem_swap_product.py) covers
+all nine vertices and four edges of this square. It runs with
+`python3.12 -B -m unittest tests.test_theorem_swap_product`.
+The exchange works just as well with all three names in place.
+The freedom to merge the two recipients depends on what we leave
+out of the signature.
 
 ## Do two recipient variables require two recipients?
 

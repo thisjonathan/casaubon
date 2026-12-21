@@ -57,6 +57,54 @@ availability of evidence, without claiming that a particular proof used M.
 In `Direct`, `directConflict` supplies both signs of healing, but `noDenial`
 rules out D(M). Hence `noReverse` refutes the reverse implication there.
 
+## Who supplies the objection when neither speaker denies healing?
+
+The reader can deny healing either directly or by invoking the maxim.
+Can we distinguish those routes if the denial emerges only when two
+speakers pool their premises? In a fresh session without books, grants
+or readings, A takes the reader’s two premises from lines 3–4 of case 12
+while B raises the hypothetical objection from line 8.
+
+```text
+A + requires(intellect)
+A + healed(intellect)
+B - mind(word)
+A ? healed(intellect)
+B ? healed(intellect)
+A&B ? healed(intellect)
+```
+
+A answers **SUPPORTED** and B **OPEN**. Even the union of their answers
+would give only **SUPPORTED**, yet the pool answers **BOTH** because
+A’s maxim now applies to B’s objection. Removing the affirmation of
+healing makes the difference sharper. Both speakers answer **OPEN**
+while the pool answers **OPPOSED**. Removing either remaining premise
+then leaves all three answers **OPEN**.
+
+The [general pooling criterion](../research/theory.md#one-theorem-about-all-selections)
+explains how a rule can add a conclusion when speakers pool their grants.
+For this particular conclusion, [Healing.JointClash](../../agda/Healing.agda)
+also identifies the suppliers. In any two-voice world where neither
+speaker derives `!healed(intellect)`, the pool derives it **exactly when
+one speaker derives the maxim and the other locally grants the denial
+of assumption**. In the trial above, `separate` excludes each individual
+denial of healing and `joint` witnesses the pooled clash.
+
+Why must the objection be local? A direct denial of healing would already
+give its supplier the very conclusion we excluded. That leaves the healing
+rule, and only a local grant can supply its premise `!mind(word)` in this
+calculus. Whoever supplies the maxim must be a different speaker, since
+otherwise that speaker could apply the rule alone. This is what `recover`
+establishes. Conversely, `combine` brings the premises together even
+without the restriction on individual answers. The
+[dialogue check](../../tests/test_theorem_joint_clash.py) shows why the
+restriction matters for recovery. With just `B - healed(intellect)`,
+B and the pool both answer **OPPOSED** without any objection to assumption.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_joint_clash
+```
+
 ## Where the reading matters
 
 [Gregory101, Letter 101](../../sources/catalog.json#L191-L205), “Maxim
@@ -69,9 +117,17 @@ Neither denial comes from that passage. The linked
 [edition](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
 and [letter](https://www.newadvent.org/fathers/3103a.htm) were unconsulted.
 
-On the constructive reading, the maxim maps A → ⊥ to H → ⊥.
-With healing H this yields ¬¬A. Try taking A and H to mean affirmative
-derivability in the original `Reader`. There is a proof A → ⊥ and a
+Unlike the objection, the maxim need not be local. Replacing A’s lone
+maxim in the reduced trial with `A uses Gregory101` still gives **OPPOSED**
+in the pool. The letter’s affirmation of assumption survives alongside
+B’s denial, which remains available to the rule. A reading that applies
+the maxim only to humanity as a whole would withhold the premise about
+the intellect and leave this inference without its warrant.
+
+On the constructive reading, A now denotes the proposition that the Word
+assumed a human intellect and H that the intellect is healed. The maxim
+maps A → ⊥ to H → ⊥, so a witness of H gives ¬¬A. What happens if A and
+H mean affirmative derivability in the original `Reader`? There is a proof A → ⊥ and a
 witness of H, so `noConstructiveMaxim` refutes that instance of the
 constructive maxim even though `given premise` supplies the signed maxim.
 This separates the readings without attributing a logic to Gregory.

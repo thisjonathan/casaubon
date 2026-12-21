@@ -312,28 +312,29 @@ Alexandrian agreement and the Latin count?
 
 ### What did the parties agree to count?
 
-The word *real* in the report of §5 weighs in favour of an
-ontological reading of `362`. On that reading the synod commits
-itself to both counts in accepting the two explanations. Yet one
-party might recognise what the other means by *hypostasis* and
-allow that usage without adopting the other’s count as a formula
-of its own. On this reading of verbal accommodation, we must
-distinguish what each party said from what they affirmed together.
-
-Three trial mappings mark the limits of that attribution.
-**Agreement** credits the synod with both registered counts,
+The [local account of the *Tomus*](../../sources/02-hypostasis/README.md)
+reports mutual acceptance. Does accepting another party’s explanation
+of *hypostasis* commit the hearer to using its count? **Agreement**,
+the registered reading of `362`, credits the synod with both counts,
 **E** (`count(essences,one)`) and **H** (`count(hypostases,three)`).
-**Essence** takes the identification in §6 as grounds for counting
-one essence but leaves the formulation in §5 to the speakers who
-offered it. Extending the same caution to both parties,
-**Accommodation** withholds both numbers from the joint agreement
-even though the summary reports them.
+At the other extreme, **Accommodation** allows each party to recognise
+the other’s usage while withholding both counts from the joint formula.
 
-All three mappings retain **R** (`sameessence(word,father)`) as a
+What might warrant attributing just one count to the synod?
+**Essence** takes the identification of *hypostasis* with essence in
+§6 as grounds for affirming one essence together, leaving the count
+of three to the speakers in §5. Yet those speakers distinguish three
+*real* subsistences while rejecting three separate gods. An editor
+might take that distinction as the substance of the agreement and
+read §6 as explaining how the other party could say “one” without
+denying the three. The hypothetical **Subsistences** reading thus
+attributes H to the synod and E only to the speakers of §6.
+
+All four mappings retain **R** (`sameessence(word,father)`) as a
 control from the case file. The summary alone does not establish R,
 which by itself entails neither count. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
-includes other works under Athanasius, it supplies no *Tomus* text
-to settle the scope of assent.
+includes other works under Athanasius, it supplies no Greek text of
+the *Tomus* against which to test either asymmetry.
 
 In `Tert25` the question of whose words we are reading arises within
 a single sentence. Tertullian quotes *Ego et pater unum sumus* in
@@ -367,6 +368,7 @@ same row**, first as a count of essences and then of persons.
 | --- | --- | --- | --- | --- | --- |
 | Agreement | R E H | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED |
 | Essence | R E | SUPPORTED | OPEN | OPPOSED | OPEN |
+| Subsistences | R H | OPEN | OPPOSED | OPEN | SUPPORTED |
 | Accommodation | R | OPEN | OPEN | OPEN | OPEN |
 | Substance | E | SUPPORTED | OPEN | OPPOSED | OPEN |
 | Gloss | E D | SUPPORTED | OPPOSED | OPPOSED | OPEN |
@@ -383,8 +385,18 @@ Even so, each distinguishes the senses of both phrases. Against the
 two open answers stand support for one essence and opposition to
 three essences.
 
+Subsistences leaves both essence questions open. It still distinguishes
+the senses of both phrases, just as Agreement and Essence do. To see
+which explanation carries the argument, we can [observe each sign
+separately](../research/observations.md#does-keeping-less-evidence-simplify-the-lattice).
+With affirmative evidence alone, Essence distinguishes only “one
+hypostasis” and Subsistences only “three hypostases”. With denials
+alone the result reverses. One essence rules out three essences,
+whereas three personal subsistences rule out one person. Neither
+denial tells us how many things of the other kind there are.
+
 Nothing in either local record ties a view of synodal assent to a
-particular reading of the Latin. We therefore pair each of the three
+particular reading of the Latin. We therefore pair each of the four
 choices for `362` with each of the five for `Tert25`, keeping each
 document’s mapping fixed across both numbers. The [Agda lemma Independent.combine](../../agda/Observations.agda)
 explains why independence matters. For a fixed phrase, suppose that
@@ -393,7 +405,7 @@ If we can choose independently, all those ties can occur together.
 The lemma warrants neither the independence assumption nor the
 mappings.
 
-In 13 of 15 assignments at least one of the two witnesses
+In 18 of 20 assignments at least one of the two witnesses
 distinguishes both phrases on its own. In the other two even the
 pair falls short. Accommodation with Sharing loses both distinctions,
 whereas Accommodation with Denial loses only “three hypostases”.
@@ -404,7 +416,7 @@ person while leaving one essence open.
 
 Under the original readings, four of the 22 documents can each
 distinguish the senses of both hypostasis phrases. Of those four,
-only `382` and `553` do so across all 15 choices. The other two,
+only `382` and `553` do so across all 20 choices. The other two,
 `362` and `Tert25`, are the only documents whose mappings vary
 in these trials. The remaining 20 keep their registered grants.
 
@@ -412,7 +424,11 @@ The seven phrases yield eleven pairs of readings, each pair belonging
 to a single phrase. For each pair we need at least one document in
 the selection that gives the two readings different verdicts. If the
 distinction is to survive the loss of any one document, we need two
-such witnesses for that pair.
+distinct witnesses for that pair. This is the [deletion theorem](../../agda/Separation.agda#L103)
+applied to each phrase. It explains why the reversal of signs can
+disappear from the results below. Whenever a document distinguishes
+exactly the same pairs as before, every selection has the same
+witnesses for each pair, even after any deletions.
 
 The [finite check](../../tests/test_foundations_hypostasis.py) compares
 full verdicts using [`assess` and `distinctions`](../research/observations.md).
@@ -433,18 +449,22 @@ selections still work after every possible single deletion.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Agreement | 18 | 18 | 18 | 12 | 12 |
 | Essence | 18 | 18 | 18 | 12 | 12 |
+| Subsistences | 18 | 18 | 18 | 12 | 12 |
 | Accommodation | 12 | 12 | 12 | 6 | 6 |
 
-The first two rows coincide because withdrawing the personal
-count still leaves `362` with one essence. That is enough to
-distinguish both phrases if `553` disappears. In the 18 selections
-this role falls to `362`, `Tert25` or `382`, six times apiece.
-Withholding the count of essence from either disputed passage
-therefore leaves 12 selections, and withholding it from both
-leaves 6.
+With `Tert25` fixed at its registered E, the Substance column gives
+the same 18 selections for Agreement, Essence and Subsistences.
+If `553` disappears, the task of distinguishing both hypostasis
+phrases falls to `362`, `Tert25` or `382`, six times apiece. Either
+Alexandrian count suffices. Only Accommodation loses the six
+selections containing `362`, leaving **twelve** across all four
+Alexandrian readings.
 
-**Six work without knowing either editor’s choice.** Alongside
-`553`, `681`, `2014` and `382`, each has one witness to suffering
+Allowing the Latin reading to vary as well puts the six selections
+containing `Tert25` at risk. Even Denial cannot distinguish the
+two readings of “three hypostases”. **Six selections work across
+all twenty assignments.** Alongside `553`, `681`, `2014` and `382`,
+each has one witness to suffering
 from `431`, `Nestorius`, `Cyril12`, `Leo28`, `451` or `Gregory101`.
 
 Why does it matter that `382` holds that place? Suppose `Tert25`

@@ -2,81 +2,114 @@
 
 [Research](README.md) · [Witness selection](witnesses.md) · [Executable check](../../tests/test_observations.py)
 
-Two fragments suffice when the mappings are fixed. Suppose instead
-that we leave all the other fragments alone and let an editor withhold
-**any one grant from the mapping of Constantinople II**. Which witnesses
-would we choose before learning the editor's decision?
+What allows us to say that the Word suffered in the flesh while
+leaving open whether he suffered in his divinity? Our reading of
+anathema 10 of Constantinople II turns on a premise about crucifixion.
+If an editor withholds it, the selected clauses leave both questions
+open. The loss of that one distinction defeats both pairs of witnesses
+that otherwise distinguish every reading from its rivals across seven
+phrases.
 
-**Three are necessary. There are 28 smallest selections.** One is
-Alexandria (`362`), Chalcedon (`451`) and Constantinople III (`681`).
-Seven of the 28 still use Constantinople II (`553`). The other 21 do
-without it. The exercise measures dependence on editorial choices.
-Some of the omissions are much harder to defend historically than others.
+Suppose we must choose our witnesses before we know how the editor
+will read the council. The editor may keep the original mapping of
+passages to premises or withhold **any one grant from the mapping of
+Constantinople II**. All other fragments keep their usual readings.
+Which selections preserve every distinction in every case?
+
+**Three witnesses are necessary.** Of the 28 smallest selections,
+seven still include Constantinople II (`553`). The other 21 dispense
+with it altogether. One such selection brings together Alexandria
+(`362`), Chalcedon (`451`) and Constantinople III (`681`).
 
 ## The clause that changes the minimum
 
 In the [mapping of 553](../../sources/06-one-nature/case.json),
-anathema 10 supplies `crucified(word,human)`. The rule `cross` derives
-suffering in the flesh. The question of suffering in divinity remains
-open. Withholding just this grant leaves both answers open.
+anathema 10 supplies `crucified(word,human)` as a direct premise, or
+grant. From this premise the rule `cross` derives suffering in the
+flesh. Suffering in divinity remains OPEN, meaning that neither
+affirmation nor denial follows from the selected premises under
+these rules. Without the crucifixion grant the verdict on suffering
+in the flesh changes from SUPPORTED to OPEN.
 
-The [two smallest pairs](witnesses.md#why-two-become-five) both use
-`553`. Their other member, `681` or `2014`, does not separate the two
-readings of suffering. Neither pair survives this omission. No other
-pair can work across all assignments because the original mapping is
-itself among them. The triple above works in every assignment. Its
-first member separates the two senses of hypostasis, its second covers
-suffering, and its third covers wills. The last two together separate
-all three readings of nature.
+Since the editor may leave the mapping intact, any pair we choose
+must already succeed on the original reading. The [two pairs](witnesses.md#why-two-become-five)
+that qualify both depend on `553` for the distinction on suffering.
+Its companion, either `681` or `2014`, can distinguish the readings
+of will but cannot separate the two readings of suffering.
+The same omission defeats both pairs.
 
-The test enumerates all selections of size zero through three under
-the baseline and each of 15 single omissions. With the editor's choice
-known in advance, 15 of these 16 assignments still admit a pair.
-Only withholding the crucifixion premise raises the minimum to three.
-This identifies the particular inference a historian would have to
-defend to retain the original minimum. Withdrawing a premise is a
-test of dependence and leaves the source text untouched.
+In our example of three witnesses, Alexandria distinguishes the two
+senses of hypostasis and Chalcedon the two respects in which the Word
+might be said to suffer. Constantinople III distinguishes the two
+senses of will and, together with Chalcedon, separates all three
+readings of nature. None of these distinctions depends on what the
+editor grants at `553`.
+
+If we could wait for the editor’s decision, a pair would suffice
+in 15 of the 16 assignments comprising the original mapping and the
+15 single omissions. Only withholding the crucifixion premise raises
+the minimum to three. A historian who wishes to retain a pair thus
+knows which inference needs defending. Some omissions are much harder
+to defend historically than others. Withdrawing a premise tests our
+dependence on a reading while leaving the text untouched.
 
 ## What does a collection let us observe?
 
+Chalcedon can take the place of `553` on suffering precisely because
+we ask whether the two readings receive different answers. In `553`
+the case for suffering in the flesh leaves suffering in divinity open.
+Chalcedon denies suffering in divinity and leaves suffering in the
+flesh open. The two fragments make the same distinction on different
+grounds.
+
 Let $P$ consist of the eleven unordered comparisons **within** the
-seven phrases. For a document $d$, let $B_d$ be the subset on
-which its two verdicts differ. A selection $S$ separates precisely
+seven phrases. For a document $d$, let $B_d$ contain just those
+comparisons on which the verdicts differ. A difference at
+any one witness suffices, so a selection $S$ separates precisely
 
 $$
 B(S) = \bigcup_{d\in S} B_d.
 $$
 
-Two readings of a given phrase are equivalent when no selected
-document separates them. The empty selection ties all readings of
-each phrase. We never compare a reading of *will* to one of *nature*.
-More distinctions mean a finer partition. No grants are pooled.
+Two readings of a phrase are equivalent if they give the same verdict
+at every selected document. With no witnesses all readings of each
+phrase tie. Adding witnesses can only refine the partition, since we
+keep the answers of each document separate. We never pool the grants
+of different documents or compare a reading of *will* to one of
+*nature*.
 
-The realizable separation sets form a finite lattice under inclusion.
-The join is union. The meet of two sets $X,Y$ is
+Combining two selections preserves every distinction made by either
+and adds no others. Recovering just the distinctions they share is
+harder. A witness to one of those distinctions may bring others
+with it that fall outside the intersection. The realizable sets of
+distinctions form a finite lattice under inclusion, in which the join
+is union and the meet of two sets $X,Y$ is
 
 $$
 X\wedge Y = \bigcup_{d\, :\, B_d\subseteq X\cap Y} B_d.
 $$
 
-Every term in this union lies below both sets. Conversely any realizable
-lower bound is a union of such terms. This gives a greatest lower bound
-even when the intersection itself has no realizing selection.
+A selection that realizes a lower bound can use only documents
+whose distinctions all lie in the intersection. Since every such
+document contributes a set below both $X$ and $Y$, their union gives
+the greatest lower bound even when no selection realizes the
+intersection itself.
 
-The [Agda proof](../../agda/Observations.agda) works for arbitrary
-documents and comparisons. In `Family`, a document fits a profile when
-every pair it distinguishes belongs to that profile. The two directions
-`restrict` and `extend` show that a selection stays within a profile
-exactly when every selected document fits it. The proofs of `greatest`
-and `least` establish the bounds for meet and join. The finite counts
-below come from a separate executable check.
+The [Agda proof](../../agda/Observations.agda) establishes these bounds
+for arbitrary documents and comparisons. In `Family`, a document fits
+a profile if every pair it distinguishes belongs to that profile.
+The two directions `restrict` and `extend` let us check a bound one
+document at a time. A selection stays within a profile exactly when
+every selected document fits it. The proofs `greatest` and `least`
+give the bounds for meet and join respectively. Which distinctions
+actually occur together, and how often, depends on the collection.
 
 ### An obstruction to distributivity
 
-Let $X=B(451)$, $Y=B(431)$ and $Z=B(\{\mathrm{Vincent14},681\})$,
-using single keys for singleton selections. The letters U, F and N
-stand for union, fusion and number. Each nature comparison applies to
-both phrasings.
+To see why the intersection can elude us, let $X=B(451)$, $Y=B(431)$
+and $Z=B(\{\mathrm{Vincent14},681\})$, using single keys for singleton
+selections. Here U, F and N stand for union, fusion and number.
+Each comparison of nature readings applies to both phrasings.
 
 | Selection | Nature comparisons separated | Other distinctions |
 | --- | --- | --- |
@@ -84,11 +117,21 @@ both phrasings.
 | Y | None | Suffering |
 | Z | U–F, U–N, F–N | Both will phrases |
 
-No nonempty set of distinctions obtainable from the documents consists
-solely of U–F and U–N or a subset of them. Thus $X\wedge Z$ is empty.
-But $Y\subsetneq X\subseteq Y\cup Z$. It follows that
-$X\wedge(Y\vee Z)=X$ while $(X\wedge Y)\vee(X\wedge Z)=Y$.
-The failure depends on which distinctions travel together in the corpus.
+Both $X$ and $Z$ distinguish union from each of its rivals. Yet
+every document that makes even one of those distinctions adds
+something outside their intersection. Since no nonempty subset
+of the common distinctions is realizable, $X\wedge Z$ is empty.
+
+The only distinction in $X$ missing from $Z$ concerns suffering.
+As the middle row shows, $Y$ supplies that distinction alone.
+We have $Y\subsetneq X\subseteq Y\cup Z$, so $X\wedge(Y\vee Z)=X$,
+whereas $(X\wedge Y)\vee(X\wedge Z)=Y$. Distributivity fails because
+of the way distinctions travel together in this corpus.
+
+So far we have recorded both signs of evidence at each witness.
+Affirmation alone gives SUPPORTED, denial alone OPPOSED, both together
+BOTH and neither OPEN. How much of this structure would remain if we
+recorded only one sign?
 
 ### Does keeping less evidence simplify the lattice?
 
@@ -98,26 +141,39 @@ The failure depends on which distinctions travel together in the corpus.
 | Affirmative evidence only | 30 | 9 |
 | Negative evidence only | 44 | 11 |
 
-Discarding a coordinate can never separate a previously tied pair on
-a **fixed** selection. It can make two selections that once gave the
-same partition give different partitions. For example, `362` and
-`Tert25` each separate both hypostasis phrases with four verdicts.
-With only positive evidence, `Tert25` separates the readings of
-“one hypostasis” alone. Its opposition to three essences becomes
-indistinguishable from silence about three personal subsistences.
-The 30 positive-only states are closed under intersection as well as
-union, so that lattice is distributive.
+The first and last rows agree on the reach of the collection as a
+whole. With denials alone we can still distinguish all eleven pairs.
+How, then, do the 20 sets of distinctions become 44? Discarding a sign
+can never separate a previously tied pair on a **fixed** selection,
+but it can erase a distinction at one witness while leaving it intact
+at another. Two selections that once gave the same partition can then
+give different ones.
 
-Nine keys contribute no distinctions even with full verdicts. This
-includes `Augustine5`. Redundancy depends on the questions asked.
-None of the seven phrases asks about the Spirit's origin.
+The two phrases about hypostasis illustrate how this happens. With full
+verdicts, `362` and `Tert25` each distinguish both pairs of readings.
+Once we set denials aside, `362` still distinguishes
+both pairs, whereas `Tert25` separates only the readings of “one hypostasis”.
+Its opposition to three essences now looks just like silence about
+three personal subsistences. Across the collection only nine pairs
+remain distinguishable. The 30 positive-only states are closed under
+intersection as well as union, so this lattice is distributive.
+
+Even with both signs available, nine document keys contribute no
+distinctions. The apparent redundancy of one of them, `Augustine5`,
+has much to do with our choice of questions. None of the seven
+phrases asks about the Spirit’s origin.
 
 ## A family of mappings for Augustine
 
-The [case 13 study](../studies/13-procession.md#augustine5--augustine-de-trinitate)
-distinguishes the count in *unum principium* from the participants
-supplied by context. The [source notes](../../sources/13-procession/README.md)
-suggest two assignments. Each is a complete list of grants for this trial.
+In *unum principium* we have a count. What warrants the further
+claim that the Spirit proceeds from the Son? The
+[case 13 study](../studies/13-procession.md#augustine5--augustine-de-trinitate)
+distinguishes what the numeral supplies from what we learn by
+identifying the participants in context. On the narrower of the
+two readings suggested by the [source notes](../../sources/13-procession/README.md),
+Augustine supplies only the count. The other reading also takes
+Father and Son together as the origin. Each assignment supplies
+the complete list of grants for its own trial.
 
 ```python
 from casaubon.observations import assess
@@ -138,72 +194,95 @@ print(dict(result.verdicts))
 | The Spirit proceeds from the Son | Open | Supported | Possible, without an opposing witness |
 | The Spirit is created | Open | Open | Underdetermined |
 
-The classification follows signs. A claim is robust if every mapping
-supplies affirmative evidence and possible if any does. It is contested
-if one supplies affirmative evidence and a **different** one supplies
-opposing evidence. BOTH contributes to each sign, so a robust conclusion
-can also be contested. Underdetermined means OPEN throughout. The API
-retains the individual verdicts and the labels of supporters and opponents.
-It does not decide which assignments a scholar ought to admit.
+The numeral accounts for the agreement in the first two rows,
+since a count of one excludes two principles. The last two rows
+show how much can turn on an OPEN verdict. Withholding the contextual
+premise costs us the inference to the Son’s participation, though
+neither reading opposes it. On the question of creation even the
+fuller reading leaves us without evidence in either direction.
+
+We call a claim robust if every mapping supplies affirmative evidence
+and possible if any does. A contested claim requires affirmative
+evidence from one mapping and opposing evidence from a **different**
+one. Even a robust claim can be contested, since BOTH contributes to
+each sign. A claim is underdetermined when it remains OPEN throughout.
+The API retains the individual verdicts and the labels of supporters
+and opponents. Which assignments to admit remains a question for the
+reader of the passage.
 
 ## A limit on the equivalence relation
 
-Consider just `553` as mapped and a variant withholding `!fusion`.
-Under the baseline, F and N tie at OPPOSED. With the denial withheld,
-the rule for U lacks a premise and U and F tie at OPEN. U and N
-remain distinguishable in both versions.
+With Augustine we followed a single claim across different mappings.
+If we follow a distinction instead, withholding a premise can change
+which readings tie. In `553` as mapped, fusion (F) and number (N)
+tie at OPPOSED. Withholding `!fusion` removes both the denial of F
+and a premise of the rule for union (U). Now U and F tie at OPEN.
+Through that change U and N remain distinguishable.
 
-Consequently “can tie under some mapping” fails transitivity. A
-partition for each editorial choice cannot in general be replaced by
-one partition of all possible ties. A scholar seeking a guaranteed
-distinction must check the **same** pair across every admitted choice.
+Grouping F with N on the strength of the first mapping and U with F
+on the strength of the second would force us, by transitivity, to
+group U with N. We would lose the very distinction that survives
+both. Thus “can tie under some mapping” fails transitivity. Each
+editorial choice gives a partition, but in general no one partition
+represents all possible ties. A guarantee concerns the **same** pair
+across every admitted choice.
 
 ### When do local ties combine?
 
-Fix one pair of readings. If every selected document has a mapping
-that ties the pair, can an editor make them tie across the whole selection?
-Yes, provided the choices can be made independently. A witness to each
-local tie supplies its own mapping. Collecting those choices gives a
-single assignment on which all the documents tie. This is
+Even for a fixed pair, a tie at each witness taken separately can
+be misleading. To defeat a guarantee we need a single admissible
+assignment under which the readings tie at every selected witness.
+When the choices are independent, we can simply collect the local
+mappings that produce the ties, as in
 [`Independent.combine`](../../agda/Observations.agda).
 
-One editorial convention may instead govern two passages. Suppose
-the first passage ties the readings only under convention A, and the
-second only under B. Each can tie in isolation. The two together always
-distinguish the pair if a single convention must govern both. The
-`Correlated` example checks this counterexample in Agda. A study that
-silently allowed different conventions at the two passages would lose
-a guaranteed distinction.
+Suppose instead that one convention must govern two passages.
+The first ties the readings only under convention A, the second only
+under B. Whichever convention we adopt, one passage distinguishes
+the pair. Agda checks this counterexample in `Correlated`. Allowing
+the convention to vary silently between passages would cost us a
+guaranteed distinction.
 
 ## Which local choices extend?
 
-[`Independent.combine`](../../agda/Observations.agda) lets an editor
-choose a witness to each tie independently. What if the same decision
-occurs in several places? In the [procession example](theory.md#an-obstruction-that-every-pair-misses)
-the creed fixes the number of contributors, Augustine the number of
-principles. A hypothetical equation between the counts meets each
-passage on a different variable. Each pair admits a match, yet the
-equation needs a different row at each end. The three constraints
-already form a path. Independence cannot settle this case.
+What replaces [`Independent.combine`](../../agda/Observations.agda)
+when some choices constrain others? In the
+[procession example](theory.md#an-obstruction-that-every-pair-misses)
+the Quicumque names two contributors, while Augustine counts one principle.
+Suppose an editor equates the counts. The equation can accommodate
+the creed’s number by setting both counts to two, or Augustine’s by
+setting both to one. Every pair of constraints admits a match, yet
+there is no match for all three.
+
+The constraints form a path with the equation in the middle. The
+difficulty is that each end requires a different row of the middle
+table. If the path branches into a tree, we face the same question
+at every vertex. Which rows can we use consistently throughout?
 
 ### A criterion for every row
 
 Each vertex $i$ of a finite nonempty tree carries a finite table $R_i$.
-Every row assigns values to exactly the variables in a local set $X_i$.
-A variable keeps its meaning and domain wherever it occurs. The natural
-join $J$ consists of assignments on the union of the scopes whose
-restrictions belong to all the respective tables.
+A row assigns values to exactly the variables in a local set $X_i$,
+the scope of the table. Wherever a variable recurs it keeps its meaning
+and domain. An assignment on the union of the scopes belongs to the
+natural join $J$ if its restriction to each scope belongs to the
+corresponding table.
 
-In the application, closure computes the signs for each mapping
-separately. An observation such as equality of two verdicts filters
-the mappings. A further table can then specify which combinations of
-the surviving editorial choices are admissible. No grants are pooled.
+In the editorial problem, a row records choices about passages.
+We take the closure of each mapping separately to find the signs
+it supplies, then retain the mappings that yield the observation
+we seek, such as equality of two verdicts. A further table can
+specify which combinations of those choices are admissible.
+The tables constrain how we read the passages without pooling
+their grants.
 
-On each edge a row needs a neighbour agreeing on **all** shared
-variables at once. In each round both ends discard every row lacking
-such support in the previous round on any incident edge. Even an
-empty overlap requires a row at the other end. At most $\sum_i |R_i|$
-rounds can delete rows. Write $S_i$ for the tables at stability.
+A row has support across an edge if some row at the other end agrees
+with it on **all** shared variables at once. Even an empty overlap
+requires a row at the other end. A supporting row may itself lose
+support elsewhere, so we proceed in rounds. At both ends of every
+edge we discard rows that lacked support across that edge in the
+previous round. At most $\sum_i |R_i|$ rounds can delete rows.
+Write $S_i$ for the tables at stability.
 
 **Projection theorem.** Suppose the vertices containing each variable
 form a connected subtree (running intersection). Then at every vertex
@@ -215,87 +294,105 @@ $$
 More generally, any agreeing choice of surviving rows on a nonempty
 connected subtree extends to the whole tree.
 
-**Proof.** Each global assignment protects all its restrictions in
-every round, since they support one another. Conversely, a neighbouring
-vertex has a unique edge into the chosen subtree. At stability the
-old endpoint has a supporting row across that edge. Every variable
-the new vertex shares with any earlier vertex occurs at the old
-endpoint by running intersection. Thus the new row agrees with the
-entire assignment so far. Induction gives a global assignment.
-Starting with a single survivor proves the reverse inclusion.
+**Proof.** A global assignment protects all its restrictions in every
+round because they support one another. Conversely, suppose we have
+chosen agreeing survivors on a nonempty connected subtree. A neighbouring
+vertex outside it has a unique edge into the subtree. At stability
+the chosen row at the old endpoint has a supporting row across that
+edge. By running intersection, every variable the new vertex shares
+with any earlier vertex occurs at the old endpoint. The new row
+thus agrees with all our earlier choices. Induction extends the choice
+to a global assignment. Starting with a single survivor proves the
+reverse inclusion.
 
-One nonempty final table therefore suffices for existence. For
-**every original row** to extend, the projections of the two original
-tables onto each edge overlap must be equal. This is necessary by
-restriction and sufficient because no deletion then occurs. Existence
+One nonempty final table therefore suffices for existence. For **every
+original row** to extend, the two original tables at each edge must
+have equal projections onto their overlap. Necessity follows by
+restricting an extension of each row. Conversely, equality supplies
+support in both directions, so no deletion occurs and the theorem
+applies to every row. Existence
 still requires a row somewhere to start with. Disjoint scopes with
 nonempty tables recover the finite independent case.
 
-Equality concerns whole rows on the overlap. On two copies of $ab$,
+The projections must agree on whole rows. On two copies of $ab$,
 the tables $\{00,11\}$ and $\{01,10\}$ offer both bits for each
-variable separately. They share no row.
+variable separately, yet they share no row.
 
-For a fixed tree, running intersection is necessary for exactness
-**over all tables** if every variable admits two values. If a variable
-occurs in disconnected components, singleton rows can fix it to
-different values on two components, consistently within each, with
-all other variables fixed alike. Every edge passes and the join is
-empty. Even checking every pair can fail. On the path with scopes
-$ab,bc,ac$ over bits, the first two tables require equality and the
-last requires inequality. Every pair projects to both bits on its
-overlap. All rows survive, yet $a=b=c$ contradicts $a\ne c$.
+For a fixed tree, running intersection is also necessary for
+exactness **over all tables** if every variable admits two values.
+Where the occurrences of a variable fall into disconnected components,
+singleton rows can fix it to different values on two components,
+consistently within each, with all other variables fixed alike.
+Every edge then passes although the join is empty.
+
+Even checking every pair can miss the difficulty. On the path with
+scopes $ab,bc,ac$ over bits, suppose the first two tables require
+equality and the last requires inequality. Every pair projects to both bits
+on its overlap, so all rows survive. Yet the first two equalities
+give $a=b=c$, contradicting $a\ne c$.
 
 ### Which choice would change the Latin comparison?
 
-The [catalog excerpts](../../sources/catalog.json#L221-L253) and
-[case notes](../../sources/13-procession/README.md) supply the local
-evidence. The linked editions were not consulted.
+In the Latin comparison, the choice of a row turns on what each
+passage says about the participants in procession. Our evidence
+comes from the [catalog excerpts](../../sources/catalog.json#L221-L253)
+and [case notes](../../sources/13-procession/README.md). The linked
+editions were not consulted.
 
 * In [Augustine5, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
   *relative ad Spiritum Sanctum unum principium* fixes one principle
-  relative to the Spirit. Choice $a=0$ keeps only
-  `count(principles,one)`. The registered $a=1$ also accepts
-  `jointorigin(spirit,father,word)` from the contextual identification
-  of Father and Son in the catalog. The short clause leaves the names
-  unstated.
+  relative to the Spirit. Since the short clause leaves the names
+  unstated, $a=0$ keeps only `count(principles,one)`. The registered
+  $a=1$ also accepts `jointorigin(spirit,father,word)` on the strength
+  of the catalog’s contextual identification of Father and Son.
 * In [Quicumque, Spirit clause following *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp),
-  the registered $q=0$ reads *a Patre et Filio* distributively,
-  granting `proceeds(spirit,father)` and `proceeds(spirit,word)`.
+  the names are present. The registered $q=0$ reads *a Patre et Filio*
+  distributively, granting `proceeds(spirit,father)` and
+  `proceeds(spirit,word)`. The hypothetical $q=1$ adds joint origin.
   Both trials retain the signed denial `!created(spirit)` for
-  *nec creatus*. The hypothetical $q=1$ adds joint origin. Neither
-  supplies a count. The creed’s authorship remains open.
+  *nec creatus*, and neither supplies a count. The creed’s authorship
+  remains open.
 
 The [earlier comparison](theory.md#when-a-convention-must-travel-between-texts)
-asks where the verdicts for one principle and joint origin coincide.
-Augustine admits only 1 (both SUPPORTED), the creed only 0 (both
-OPEN in this fragment). The registered readings thus give two local
-ties of quite different kinds.
+asks when one principle and joint origin receive the same verdict
+within a passage. Both registered readings give ties, for opposite
+reasons. Augustine already supplies the count, so the two claims are
+both SUPPORTED only with the contextual identification ($a=1$).
+The creed leaves the count OPEN in this fragment, so the claims tie
+only if we keep the distributive reading ($q=0$) and leave joint
+origin OPEN too.
 
-Between these tables sits a hypothetical editorial policy on $aq$.
-If it allows only 00 and 11, every pair of tables has a match.
-Augustine needs 11 and the creed needs 00. The middle table empties
-in the first round and the ends in the second. In path order the
-survivors are `{} — {} — {}`. Admitting one further row, 10, gives
-`{1} — {10} — {0}`. Thus a policy permits simultaneous ties exactly
-when it contains 10. Even then, the other policy rows cannot extend.
+A hypothetical policy on $aq$ forms the middle table. Suppose it
+requires a uniform reading, allowing only 00 and 11. Every pair of
+tables has a match, but the row 11 that fits Augustine fails at the
+creed, and the row 00 that fits the creed fails at Augustine. The
+middle table empties in the first round and the ends in the second,
+leaving `{} — {} — {}` in path order. Admitting one further row, 10,
+gives `{1} — {10} — {0}`. A policy therefore permits simultaneous
+ties exactly when it contains 10. Even then no other policy row
+extends.
 
-The count example has the same form. With one common respect and
-counts limited to one or two, the middle table must admit one
-principle with two contributors. Equating the counts excludes that
-row. Neither this equation nor a uniform reading policy belongs to
-the registered calculus.
+The same reasoning explains the conflict over counts. Given one
+common respect and counts limited to one or two, the middle table
+must allow one principle with two contributors. Equating the counts
+rules out precisely the combination we need. Both the equation and
+the uniform reading policy are hypotheses outside the registered
+calculus.
 
-If the creed retains its distributive reading, uniformity forces
-the narrow Augustine reading **before** filtering for ties. Augustine
-then loses the tie and the premise for `jointson`. Allowing 10 lets
-the contextual reading stand. The creed still supplies the Son’s
-participation directly. This trial attributes no shared convention
-to the historical witnesses.
+Uniformity has a cost even **before** we filter for ties. If we
+keep the creed’s distributive reading, a uniform policy forces the
+narrow reading of Augustine. We lose both the tie in Augustine and
+the premise for `jointson`. Allowing 10 lets the contextual reading
+stand, while the creed supplies the Son’s participation directly
+either way. This trial attributes no shared convention to the
+historical witnesses.
 
-In this hypothetical session A starts without documents, grants or
-readings. The expected and replayed answers are OPEN under the narrow
-mapping and SUPPORTED through [`jointson`](../../casaubon/corpus.py#L80)
-after the contextual grant.
+We can isolate the consequence for Augustine in a hypothetical
+exchange. A begins without documents, grants or readings. With only
+the numeral granted, we expect the question of procession from the
+Son to remain OPEN until A grants joint origin. Then
+[`jointson`](../../casaubon/corpus.py#L80) should give SUPPORTED.
+The replay gives both answers in that order.
 
 ```dialogue
 A + count(principles,one)
@@ -304,9 +401,9 @@ A + jointorigin(spirit,father,word)
 A ? proceeds(spirit,word)
 ```
 
-Deleting the count in a fresh session preserves both answers. This
-isolates the premise responsible for the change while giving up the
-evidence for the numeral.
+The shorter exchange begins afresh without the count. Though we
+lose the evidence for the numeral, the answers about the Son remain
+OPEN and then SUPPORTED. The change turns on joint origin alone.
 
 ```dialogue
 A ? proceeds(spirit,word)
@@ -317,10 +414,10 @@ A ? proceeds(spirit,word)
 The [offline check](../../tests/test_structure_descent.py) compares
 the survivors with projections of the full join for all 256 binary
 table families on the path $a,aq,q$ and all 256 on a star with
-centre $a$ and leaves $a,a,b$, including empty tables. It also checks
+centre $a$ and leaves $a,a,b$, including empty tables. It also covers
 the failed triangle, all 16 policies on the two Latin choices and
-both transcripts. The general proof here is in prose. Agda covers
-the independent and correlated examples above.
+both transcripts. The general projection theorem rests on the prose
+proof above. Agda covers the independent and correlated examples.
 
 ```sh
 python3.12 -B -m unittest tests.test_structure_descent
@@ -328,18 +425,23 @@ python3.12 -B -m unittest tests.test_structure_descent
 
 ## What wording would distinguish all three readings for Vincent?
 
-The [Chalcedon study](../studies/05-chalcedon.md#ask-the-same-question-twice)
+In Augustine the premise that completes the inference to the Son’s
+participation also gives joint origin the same verdict as the count.
+In Vincent of Lérins the difficulty is to complete an argument for
+one reading while keeping it distinct from its rivals. The
+[Chalcedon study](../studies/05-chalcedon.md#ask-the-same-question-twice)
 finds that a denial of division would complete the weak union reading
-for `Vincent14`. Would that still work for a reader who hesitates over
-*non confundendo*? And would completing the proof leave three different
-answers to “one nature”?
+for `Vincent14`. Would that denial still suffice if we hesitated over
+*non confundendo*? We want three different answers to “one nature”
+whichever way we read those words.
 
-In Vincent of Lérins, *Commonitorium* XIV, analogy of soul and flesh,
-the [local excerpt](../../sources/catalog.json#L285-L301) credited to
+Vincent uses the analogy of soul and flesh in *Commonitorium* XIV.
+The [local excerpt](../../sources/catalog.json#L285-L301) credited to
 [The Latin Library](https://thelatinlibrary.com/vicentius.html) reads
 *uniendo se homini, non confundendo*. The catalog gloss gives “uniting
-himself to humanity, without confusion”. All four trial mappings retain
-`union`. Two editorial choices vary independently.
+himself to humanity, without confusion”. All four trial mappings take
+the first part to warrant `union`. They differ over two decisions
+that we allow the editor to make independently.
 
 * Does “without confusion” warrant the technical denial `!fusion`?
   The [error-correction study](error-correction.md#what-does-one-latin-clause-contribute)
@@ -350,21 +452,22 @@ himself to humanity, without confusion”. All four trial mappings retain
   predicate has no place to record that restriction.
 
 Keeping both grants gives the [registered mapping](../../sources/05-chalcedon/case.json#L28-L37).
-With or without `!changed`, the initial answers for U (`united`),
-F (`fusion`) and N (`count(natures,one)`) are OPEN, OPPOSED, OPEN
-when `!fusion` is retained and OPEN, OPEN, OPEN when it is withheld.
-“One nature” is our trial question. OPEN describes only this fragment
-under the current rules.
+Of the two decisions, only the first affects the initial answers to
+“One nature”. In the order U (`united`), F (`fusion`) and N
+(`count(natures,one)`), retaining `!fusion` gives OPEN, OPPOSED, OPEN.
+Withholding it leaves all three OPEN. Neither sequence changes if
+we vary `!changed`. OPEN describes only this fragment under the
+current rules.
 
 ### What could an additional clause supply?
 
+Chalcedon lets us consider a count and four qualifications separately.
 The five candidates are exactly the grants linked to
-[`chalcedon-natures`](../../sources/catalog.json#L156-L174), `451`,
+[`chalcedon-natures`](../../sources/catalog.json#L156-L174) for `451`,
 Definition, final confession, four adverbs
 ([Early Church Texts, Greek text](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)).
-This gives a finite comparison in which the count and each qualification
-can be tested separately. Only the local catalog and studies were consulted
-for these excerpts. The links identify the editions.
+The links identify the editions. For these excerpts we consulted
+only the local catalog and studies.
 
 | Label | Wording in the comparison | Hypothetical grant |
 | --- | --- | --- |
@@ -374,17 +477,19 @@ for these excerpts. The links identify the editions.
 | c | ἀτρέπτως | `!changed` |
 | s | ἀχωρίστως | `!separated` |
 
-Each subset represents additional evidence that **all four editors**
-would accept on the stated terms. A repeated grant costs one place in
-the proposed set and leaves an existing answer unchanged. Each mapping
-is closed separately. No trial imports the document `451` or pools
-the editors' grants. The [single-target search](../completions/README.md)
-asks when a sign follows. Here a set succeeds if verdicts differ within
-every mapping. More evidence can erase a difference.
+Each subset stands for additional evidence that **all four editors**
+would accept on the stated terms. A grant already accepted by one
+editor still costs one place in the set, though repeating it leaves
+that editor’s answer unchanged. We close each mapping separately,
+without importing the document `451` or pooling the editors’ grants.
+The [single-target search](../completions/README.md) asks when a sign
+follows. Here the verdicts must differ within every mapping, and
+further evidence can erase a difference.
 
 The [finite check](../../tests/test_foundations_target.py) covers all
-32 subsets, including the empty set, across four mappings. Adjacent
-letters mean joint additions. Commas separate inclusion-minimal alternatives.
+32 subsets, including the empty set, across the four mappings.
+Adjacent letters denote joint additions and commas separate
+inclusion-minimal alternatives.
 
 | Readings distinguished | Minimal additions | Successful subsets out of 32 |
 | --- | --- | ---: |
@@ -395,38 +500,50 @@ letters mean joint additions. Commas separate inclusion-minimal alternatives.
 
 ### Why are two grants necessary?
 
-Without f, the editor retaining only `union` leaves U and F tied at
-OPEN whatever else is offered. With f, F is OPPOSED and U is either
-OPEN or SUPPORTED. For F and N, t always makes both OPPOSED under
-the registered mapping. Without t, N stays OPEN, so f is necessary
-and sufficient to separate F from N across the family.
+The first and third rows have the same smallest addition, f, yet
+twice as many subsets distinguish U from F as distinguish F from N.
+For U and F, everything turns on f. Without it, the editor who
+retains only `union` leaves both readings OPEN whatever else we
+offer. With it, F is OPPOSED while U is OPEN or SUPPORTED. All 16
+subsets containing f therefore succeed on this comparison.
 
-For U and N alone, t suffices because U never receives a denial here.
-Without t the only way to separate them is to support U. The sole
-[rule for U](../../casaubon/corpus.py#L74-L75) needs `union`,
-`!fusion` and `!divided`. The editor starting with `union` alone
-therefore needs both f and d. Neither c nor s supplies either premise.
-Thus all three differ **exactly when f and d are present and t is
-absent**. The two optional qualifications give four successes. The
-unique smallest set gives SUPPORTED, OPPOSED, OPEN in every mapping.
+Of those 16 subsets, the eight that also include t fail on F and N.
+Under the registered mapping F is already OPPOSED, so adding t
+always brings N to the same verdict. Without t, N stays OPEN and
+f is both necessary and sufficient to separate F from N across
+the family.
 
-For a historian the two conditions ask whether Vincent, in his own
-voice, explicitly excludes both a blending of what is united and a
-division of Christ in that same union. A refusal of separation alone
-would leave the second question unanswered in this vocabulary. The
-test assumes independent grounds for reading the first exclusion as
-a denial of fusion. Repeating the disputed words may leave that very
-choice open. No such additional passage is asserted here. A clear
-count of two would itself be valuable evidence even though it would
-make two readings equally opposed. The calculation distinguishes
-answers without deciding Vincent's intended sense.
+For U and N alone, t suffices because U never receives a denial
+here. Once we exclude t to keep F and N apart, however, N remains
+OPEN and we can distinguish U from it only by supporting U. The
+sole [rule for U](../../casaubon/corpus.py#L74-L75) requires `union`,
+`!fusion` and `!divided`. An editor starting with `union` alone
+therefore needs both f and d. Neither c nor s supplies either
+missing premise.
+
+All three differ **exactly when f and d are present and t is
+absent**. The two optional qualifications account for the four
+successes. The unique smallest set gives SUPPORTED, OPPOSED, OPEN
+in every mapping.
+
+For a historian the question is whether Vincent, in his own voice,
+explicitly excludes both a blending of what is united and a division
+of Christ in that same union. To establish the first exclusion we
+need independent grounds for reading his words as a denial of fusion.
+Repeating the disputed words may leave that very choice open. As for
+division, a refusal of separation alone leaves the question unanswered
+in this vocabulary. We assert no such additional passage here. A clear
+count of two would itself be valuable evidence, even though it would
+make two readings equally opposed.
 
 ### Can the distinction disappear in one move?
 
-This hypothetical [dialogue](../dialogues/README.md) begins in a fresh
-`python3.12 -B dialogue.py` session with no documents, grants or readings.
-T uses explicit formulas for the most cautious mapping. The comments
-give the observed answers.
+In this hypothetical [dialogue](../dialogues/README.md), T begins
+without documents, grants or readings and uses explicit formulas for
+the most cautious mapping. Even after T denies division, union in the
+weak sense remains OPEN. Only when T also denies fusion do all three
+verdicts differ. The comments record the answers observed in a fresh
+`python3.12 -B dialogue.py` session.
 
 ```text
 T + union
@@ -441,9 +558,9 @@ T ? fusion                # OPPOSED
 T ? count(natures,one)    # OPPOSED
 ```
 
-Deleting moves 1–3 and 5 isolates the loss of the F–N distinction
-in a fresh session. Both questions are still asked before and after
-the count.
+To see why that difference can disappear, we need only the questions
+about F and N. Deleting moves 1–3 and 5 leaves T asking both questions
+in a fresh session before and after granting the count.
 
 ```text
 T - fusion
@@ -454,12 +571,25 @@ T ? fusion
 T ? count(natures,one)
 ```
 
-The denial of fusion persists. Exact-count exclusion adds a denial
-of one nature. In [Agda answer 40](../../agda/Sessions.agda#L571-L579)
-for `451`, the signed denial of division and constructive proof that
-its affirmation cannot be derived are separate terms. Agda checks
-that emitted context. The Vincent trials are Python computations and
-the minimality argument above depends on the specified candidates.
+The denial of fusion persists. What changes is the verdict on N,
+since the exact count of two excludes one. Both readings are now
+OPPOSED.
+
+A signed denial is one part of the evidence for that verdict. In
+[Agda answer 40](../../agda/Sessions.agda#L571-L579) for `451`,
+the denial of division and the constructive proof that its affirmation
+cannot be derived are separate terms. Agda checks that emitted context.
+The Vincent trials are Python computations, and the minimality argument
+depends on the specified candidates.
+
+Withholding the crucifixion premise at Constantinople II leaves both
+readings of suffering open. In the Vincent trial it takes an addition
+to erase a distinction. Once we grant the count of two, fusion and
+number are equally opposed. To choose our witnesses in advance we
+must say which distinctions we need and which editorial decisions
+they must survive. We can then say exactly how much turns on reading
+Vincent’s words as a denial of fusion without deciding his intended
+sense.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_target
@@ -472,11 +602,17 @@ python3 -B -m unittest tests.test_observations
 (cd agda && agda --no-libraries Observations.agda)
 ```
 
-The [implementation](../../casaubon/observations.py) accumulates distinct
-unions one witness at a time. The shortest representative of a union
-suffices for every later extension. A bound on the number of states
-raises an error before any incomplete result can be returned. The test
-independently derives signed consequences in simultaneous rounds,
-enumerates subsets of the distinct nonempty generators, checks all 400
-meets, and tests the single-omission experiment against the original
-eleven comparisons. These are finite results for this collection.
+The [implementation](../../casaubon/observations.py) adds one witness
+at a time and keeps a shortest selection for each distinct union.
+Any two selections with the same union yield the same distinctions
+when extended by the same remaining witnesses. If the number of
+states would exceed the bound, the calculation raises an error
+without returning a partial result.
+
+The observation test independently derives signed consequences in
+simultaneous rounds. It enumerates subsets of the distinct nonempty
+generators and checks all 400 meets. For the omission experiment it compares
+every selection of size zero through three against the original
+eleven comparisons, first under the baseline and then under each
+of the 15 single omissions. These finite results concern this
+collection alone.

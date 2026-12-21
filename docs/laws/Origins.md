@@ -150,9 +150,11 @@ under `florence-principle`, document `1439`, *Laetentur caeli*
 ([Clerus.org, Denzinger §1300, concluding clause](https://www.clerus.org/bibliaclerusonline/en/dvr.htm)).
 A tentative local gloss is “from both ... from one principle.” The
 [case mapping](../../sources/09-florence/case.json) lets a single
-principle have two participants. Counting participants instead would
-change what the numeral measures. Only the local excerpt and mapping
-were consulted for this reading.
+principle have two participants. The catalog attributes the identification
+of Father and Son to the preceding clause, which lies outside the excerpt.
+The numeral in *ab uno principio* counts principles. If it counted persons,
+the very pair to which *utroque* refers would pose a difficulty. Only the
+local excerpt, editorial note and mapping were consulted for this reading.
 
 In [`ThreeViews`](../../agda/Origins.agda#L142), the first two factors
 both use the closed `sole` table. Repeating it holds the first pair
@@ -208,4 +210,66 @@ the first pair would admit 324 more, including the second row above.
 ```sh
 python3.12 -B -m unittest tests.test_theorem_three_views
 (cd agda && agda --no-libraries Origins.agda)
+```
+
+## Can three pairings describe the same two participants?
+
+Suppose three readers of *ex utroque* set aside the common names and
+propose identifications independently in pairs. Each comparison tells
+us which participant in one reading corresponds to which in another.
+It can list those two pairs in either order. Since every source here is
+joint, the ordered shape test always passes. Yet the pairings themselves
+can prevent the readers from recovering two consistent triples.
+
+Let X, Y and Z label the readings, each with local labels a and b.
+The notation `aa, bb` pairs a with a and b with b. In both examples
+every reading contributes the same two labels to each of its comparisons.
+
+| XY | XZ | YZ | Triples |
+| --- | --- | --- | --- |
+| `aa, bb` | `aa, bb` | `aa, bb` | `aaa, bbb` |
+| `aa, bb` | `aa, bb` | `ab, ba` | Impossible |
+
+In the `control`, following X’s a into Y and Z gives the very pair recorded
+by YZ. In the `obstruction`, the same route still gives aa, which the last
+comparison excludes. This is the [inconsistent triangle](../research/observations.md#a-criterion-for-every-row)
+with an additional requirement. A reconstruction must recover **both**
+rows of every report, including multiplicity. Finding one assignment in
+a join would account for only one row.
+
+[`UnorderedTriangle`](../../agda/Origins.agda) gives an exact test for
+arbitrary participant types P, Q and R. Each coordinate occurs in two
+reports. Comparing its two columns, we can keep the order if they agree
+or reverse it if one is the other's reversal. `Local` asks only that each
+comparison be possible. **A reconstruction exists exactly when we can
+choose an even number of reversals across the three overlaps.**
+
+Reversing a report switches the chosen orientation at both its ends.
+Starting with two triples in a common order and reversing
+any selection of reports therefore gives an even choice (`necessary`).
+Conversely, with XY fixed, the four constructors of `Compatible` describe
+reversing neither report, XZ alone, YZ alone or both. These exhaust the
+even choices. Once the columns agree, reading across them gives the two
+triples (`sufficient`). If a coordinate repeats a participant, either order
+works there, so any local matches at the other two overlaps can be completed
+(`repeated`). A failure needs two distinct labels in every reading.
+
+Even when several choices work, they recover the same rows. Comparing
+two reconstructions gives three matches, each direct or reversed. At least
+two have the same direction, and any two cover X, Y and Z. In that direction
+`split₃Injective` determines both triples. Thus `uniqueRows` allows only an
+exchange of **whole triples**, without deciding equality on the participant
+types or identifying proofs of the matches.
+
+The [finite check](../../tests/test_theorem_symmetry.py) finds 40 locally
+matching report triples over two labels. The 64 ordered joints realize
+36 of them, each in one class under row exchange. The four failures have
+one crossed pairing in any of three positions or three crossed pairings.
+Preserving Father and Son by name throughout would exclude those choices
+at the outset. The count of one principle alone could never select the
+correspondence. This hypothetical loss of names changes neither Florence’s
+grants nor the product law for maps preserving names and facts.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_symmetry
 ```

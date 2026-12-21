@@ -5,7 +5,7 @@ from itertools import combinations, product
 from pathlib import Path
 import unittest
 
-from casaubon import dialogue
+from casaubon import dialogue, theory
 from casaubon.compare import proof_diff
 from casaubon.corpus import DOCS, RULES
 
@@ -20,6 +20,9 @@ COUNT = "count(principles,one)"
 EVENT = "suffered(word,human)"
 BIRTH = "born(word,mary,human)"
 TITLE = "theotokos(mary)"
+TWO = "count(principles,two)"
+THREE = "count(principles,three)"
+SOLE = "soleorigin(spirit,father)"
 
 
 @cache
@@ -125,6 +128,118 @@ class CommonGroundTests(unittest.TestCase):
         self.assertIn("| [When does agreement survive intersecting grants first?](common-ground.md) "
                       "| 18 of 231 pairs lose agreement on at least one sign. Four losses share "
                       "a final rule. | [Exhaustive check](../../tests/test_inquiry_common_ground.py) |", index)
+
+    def test_minimal_supports(self):
+        supports = theory.supports(LEAVES).requirements
+        self.assertEqual(len(LEAVES), 46)
+        self.assertEqual(len(supports), 65)
+        self.assertEqual(supports.keys(), local(LEAVES).keys())
+        for sign, family in supports.items():
+            leaves = {s for _, s in routes(sign)}
+            self.assertEqual(family, {s for s in leaves if not any(t < s for t in leaves)}, sign)
+        denials = {p for p in supports if p.startswith("!")}
+        self.assertEqual(len(denials), 30)
+        for p in denials:
+            self.assertEqual([len(s) for s in supports[p]], [1], p)
+        self.assertEqual({p for p, family in supports.items() if len(family) > 1},
+                         {FATHER, SON, BIRTH, TITLE, EVENT})
+
+    def test_single_withdrawals(self):
+        @cache
+        def consequences(grants):
+            return frozenset(local(grants))
+
+        def matches(mapping):
+            shared, kept = set(), set()
+            for a, b in combinations(mapping, 2):
+                g, h = mapping[a], mapping[b]
+                shared.update((a, b, p) for p in consequences(g) & consequences(h))
+                kept.update((a, b, p) for p in consequences(g & h))
+            return shared, kept
+
+        def denials(rows):
+            return {row for row in rows if row[2].startswith("!")}
+
+        shared, kept = matches(GRANTS)
+        baseline = denials(shared)
+        self.assertEqual((len(shared), len(kept), len(baseline)), (244, 218, 85))
+        self.assertEqual(denials(kept), baseline)
+        supports = theory.supports(LEAVES).requirements
+        erased = Counter()
+        totals = Counter()
+        for key, grants in GRANTS.items():
+            for grant in grants:
+                shared, kept = matches({**GRANTS, key: grants - {grant}})
+                remaining = denials(shared)
+                # Predict the affected pairs from the support, before comparing closures.
+                predicted = {(a, b, p) for a, b, p in baseline
+                             if key in (a, b) and frozenset({grant}) in supports[p]}
+                self.assertEqual(remaining, baseline - predicted, (key, grant))
+                self.assertEqual(denials(kept), remaining, (key, grant))
+                erased.update(baseline - remaining)
+                totals.update(trials=1, shared=len(shared), kept=len(kept), denials=len(remaining))
+        self.assertEqual(totals, dict(trials=114, shared=27300, kept=24400, denials=9520))
+        self.assertEqual(erased, {row: 2 for row in baseline})
+
+    def test_augustine_and_florence(self):
+        self.assertEqual(GRANTS["Augustine5"], {COUNT, JOINT})
+        self.assertEqual(GRANTS["1439"], {COUNT, JOINT})
+        for augustine, sole_answers in [(GRANTS["Augustine5"], ["opposed"] * 3),
+                                        ({COUNT}, ["open", "opposed", "open"])]:
+            florence = GRANTS["1439"]
+            contexts = [local(g) for g in (augustine, florence, augustine & florence)]
+            self.assertEqual([dialogue.status(c, TWO) for c in contexts], ["opposed"] * 3)
+            self.assertEqual([dialogue.status(c, SOLE) for c in contexts], sole_answers)
+
+    def test_which_denials_depend_on_the_count(self):
+        florence = GRANTS["1439"]
+        for augustine, expected in [
+            (GRANTS["Augustine5"], {TWO, THREE, SOLE}),
+            ({COUNT}, {TWO, THREE}),
+            ({JOINT}, {SOLE}),
+            (set(), set()),
+        ]:
+            individual = local(augustine)
+            shared = individual.keys() & local(florence).keys()
+            kept = local(augustine & florence)
+            for signs in (shared, kept):
+                self.assertEqual({p[1:] for p in signs if p.startswith("!")}, expected, augustine)
+            for question in (TWO, THREE, SOLE):
+                answer = "opposed" if question in expected else "open"
+                self.assertEqual(dialogue.status(individual, question), answer)
+                self.assertEqual(dialogue.status(kept, question), answer)
+
+    def test_withdrawal_predictions_in_article_and_index(self):
+        article = " ".join(self.paper.split())
+        index = " ".join((RESEARCH / "README.md").read_text(encoding="utf-8").split())
+        with self.subTest(document="article"):
+            self.assertIn("VerdictMeet.shared-opposite", article)
+            self.assertIn("withdraw the supporting grant from either witness", article)
+        with self.subTest(document="index"):
+            self.assertIn("(common-ground.md#why-do-all-the-denials-survive)", index)
+            self.assertIn("the count alone excludes both two and three principles", index)
+
+    def test_competing_counts(self):
+        self.assertNotIn(TWO, LEAVES)
+        self.assertIn("!" + THREE, local({COUNT}).keys() & local({TWO}).keys())
+        self.assertNotIn("!" + THREE, local({COUNT} & {TWO}))
+        moves = ["A + " + COUNT, "B + " + TWO]
+        questions = [k + " ? " + THREE for k in ("A", "B", "C")]
+        for size in range(3):
+            for subset in combinations(moves, size):
+                samples = dialogue.run(["use none", *subset, *questions], quiet=True).samples
+                self.assertEqual([s[3] for s in samples[-3:]],
+                                 ["opposed" if m in subset else "open" for m in moves] + ["open"])
+
+    def test_withdrawal_explanation(self):
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        for name, document in [("article", self.paper), ("index", index)]:
+            with self.subTest(name=name):
+                prose = " ".join(document.split())
+                self.assertIn("unique minimal support", prose)
+                self.assertIn("before comparison", prose)
+                self.assertIn("9,520 denial matches", prose)
+                self.assertIn("neither order loses", prose)
 
     def test_minimum_and_count_only_control(self):
         self.assertEqual(GRANTS["John1526"], {FATHER})

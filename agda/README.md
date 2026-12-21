@@ -18,6 +18,7 @@ they can prove together has a precise form in Agda.
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
+| When does disclosure recover a reading? | [Manifestation](Manifestation.agda) | [Copies and editorial choices](#when-does-naming-the-editors-choice-resolve-a-tie) |
 
 Three general proofs connect these examples. [Closure](Closure.agda)
 characterizes when pooling whole documents creates a new consequence.
@@ -196,9 +197,44 @@ The [regression](../tests/test_theorem_resilient_observations.py) finds
 exactly one other collision, **(OPEN, OPPOSED)**, among all 16 records.
 It also checks the implication on binary tables with zero through three
 readings and zero through five keys by generating every unchanged and
-single-bit copy. The [collection-wide study](../docs/research/error-correction.md)
-considers how the result changes when a whole document’s answers can
-be replaced together.
+single-bit copy.
+
+### Does a second count protect the reading?
+
+Cairo §8 grants both one personal will and two natural wills. A reader
+could therefore answer SUPPORTED twice by changing the sense of “will”
+between questions. To recover a single reading, we have to suppose that
+the reader kept the same sense for both questions in both documents.
+[JointWill.certifiedAnswer](Separation.agda) gives the answers in the
+order **(one will, two wills)** from each book alone.
+
+| Document | Natural | Personal |
+| --- | --- | --- |
+| `681` | (OPPOSED, SUPPORTED) | (OPEN, OPEN) |
+| `2014` | (OPPOSED, SUPPORTED) | (SUPPORTED, OPPOSED) |
+
+The identical natural answers come from a count of two in each book.
+On the personal reading, Cairo’s count of one excludes two. If one
+acting subject already implied one personal will, the council’s answers
+would match Cairo’s on this reading too. The [selected council clauses](../sources/07-wills/README.md)
+and rules leave both personal questions open.
+
+All four positions distinguish the readings. [JointWill.uniqueAnswerReading](Separation.agda)
+uses three of them, both council answers and Cairo’s first, to instantiate
+`uniqueReading`. Thus even with one unmarked substitution, at most one
+reading fits. The two council answers can serve as distinct keys because
+the allowance concerns a single copied answer, even though the answers
+depend on the same passage.
+
+Suppose instead that a copyist could replace a whole row. A copy with
+(OPPOSED, SUPPORTED) for the council and (SUPPORTED, OPPOSED) for Cairo
+retains the natural reader’s council and the personal reader’s Cairo.
+[JointWill.blockCollision](Separation.agda) proves both explanations.
+Each requires changing two answers in just one document. The second
+question added a distinction within each row without giving us a third
+document. The regression checks all 256 copies under both allowances,
+including the reverse mixture. The [collection-wide study](../docs/research/error-correction.md)
+explains why the other twenty fragments leave the result unchanged.
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_resilient_observations
@@ -211,14 +247,46 @@ python3.12 -B -m unittest tests.test_theorem_resilient_observations
 
 ### What forces two natural wills?
 
-[Independence.agda](Independence.agda) fixes a single subject with two natures and one slot of each kind per nature. It models identification of slots by a split surjection. Write $q$ for the map sending a nature to the value of its slot. For each faculty independently, `recoverNature` and `readBack` give
+In [Chalcedon’s final confession](../docs/studies/07-wills.md#from-a-phrase-to-a-count)
+(`451`), the numeral in *ἐν δύο φύσεσιν* counts natures. Why should it
+also settle how many natural wills there are? Even if each nature has
+a will, the two might share one. A stronger reading requires that the
+will itself identify its nature of origin. A shared will would then
+have to give two different answers.
+
+[Independence.agda](Independence.agda) fixes one subject and gives each
+nature one slot for a will and one for an activity. For either faculty,
+$q(n)$ denotes the value assigned to the slot of nature $n$. The model
+allows the two slots to share a value. It also supplies a **section**
+that chooses, for each value, a slot mapped to it. A **reader** $r$
+must recover the original nature from the value of either slot.
+For the divine and human natures $D,H$, `recoverNature` and `readBack` give
 
 $$
 q(D)\ne q(H)\quad\Longleftrightarrow\quad
 \exists r\;\forall n,\ r(q(n))=n.
 $$
 
-The section of the surjection supplies a preimage for the reverse construction of a reader. With just the subject and natures fixed, `allFour` realizes all four pairs of counts for wills and activities. Recoverability for both leaves only $(2,2)$. This tests a possible bridge between the numerical fragments in [Chalcedon](../sources/05-chalcedon/README.md) and [Constantinople III](../sources/07-wills/README.md). Agreement of the wills requires separate data.
+When the images differ, taking the nature of the chosen slot gives
+a reader (`NatureReader.canonical`). Could another choice change the
+answer? For every value $x$, the section supplies a nature $n$ with
+$q(n)=x$ (`represents`). Every reader therefore returns $r(x)=r(q(n))=n$.
+In `Independence.At`, `NatureReader.unique` proves this pointwise
+agreement for any two readers of the same split quotient. Their
+read-back laws already imply distinct images.
+
+The section matters because it rules out unused values. Suppose the
+two slots reach `first` and `second` in a carrier that also contains
+`spare`. Both readers in `NatureReader.Unused` recover the right nature
+on each slot, yet one returns divine at `spare` and the other human
+(`NatureReader.Unused.disagree`). The [finite check](../tests/test_theorem_reader_unique.py)
+enumerates all assignments and readers on carriers of one to three values.
+
+Requiring recoverable origins for both faculties would force two wills
+and two activities. With only the subject and natures fixed, `allFour`
+realizes all four count pairs. Since the numeral in the confession
+supplies no such test of origin, the [mapping of Chalcedon](../sources/05-chalcedon/README.md)
+leaves both faculty counts open.
 
 ### Do two activities require two wills?
 
@@ -257,17 +325,21 @@ That choice can fail to respect both natures, as the third row shows.
 When compatible maps exist both ways, `roundTrip` proves they are inverse
 on each element. Even one will and one activity pass that stronger test.
 
-Could two compatible maps disagree somewhere else? For any source value
-$x$, the section picks a nature $n$ with $W(n)=x$ (`represents`). Both
-maps must therefore send $x$ to $E(n)$. If both natures represent $x$,
-compatibility forces $E(D)=E(H)$, so either choice gives the same value.
-`FacultyMap.unique` proves this pointwise agreement for arbitrary split
-quotients of these slots. It asserts no equality of functions or of the
-proof records that carry their compatibility laws. The proof needs
-neither function extensionality nor proof irrelevance.
+The reader question is a special case of this comparison. Sending each
+will to the tagged slot of its recovered nature gives a compatible map
+to the two distinct slots. Projecting the tags after `FacultyMap.unique`
+gives agreement of the readers. Both proofs use a more general fact,
+`FacultyMap.determinedByImages`. For any output type, prescribing the
+output on each $W(n)$ determines the function on the whole carrier
+if a compatible function exists.
+The prescription is $n$ for a reader and $E(n)$ for a faculty map.
+If the inputs coincide, only the latter can work, and only when
+$E(D)=E(H)$. Agreement is pointwise, without any claim of equality
+between functions or between proof records.
 
 In the third row every compatible map agrees with `merge` even though
-there is no compatible return map.
+there is no compatible return map. On the will side, every reader
+agrees with the nature of the chosen slot.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -288,6 +360,14 @@ noReturn = fst (snd (classification activity volition))
 agrees : (f : CountMap volition activity two one) (x : Occ volition) →
          Map.apply f x ≡ Map.apply merge x
 agrees f = unique f merge
+
+W : Quotient volition
+W = quotient volition two
+
+readsWill : (r : Occ volition → Nature₂) → NatureReader.Reads (image W) r →
+            (x : Occ volition) → r x ≡ origin W x
+readsWill r law = NatureReader.unique W r (origin W) law
+                    (NatureReader.canonical W (counts volition two))
 ```
 
 The [Python check](../tests/test_theorem_faculty_map.py) enumerates every
@@ -315,6 +395,52 @@ The [mathematical study](../docs/patterns/README.md) works through the examples.
 
 ## Which single context suffices?
 
+In [Cyril’s second letter and Leo’s Letter 28](../sources/04-ephesus/README.md#god-suffered),
+asking whether the Word suffered in the flesh yields `SUPPORTED`
+for both fragments. The [other reading of “God suffered”](../docs/language.md#what-a-document-can-settle)
+distinguishes them. The mapping of Cyril’s §2 (`431`) includes a denial
+of suffering in the divinity, while the editor takes Leo’s contrast
+in the opening paragraph of V (`Leo28`) to specify the human respect
+of the crucifixion. Asked whether the Word suffered in his divinity,
+the two fragments therefore yield `OPPOSED` for Cyril and `OPEN` for Leo.
+For these two documents and these two questions, keeping just the
+divine question preserves every distinction in the verdicts. Reading
+Leo’s contrast as a denial too would remove the distinction before
+we chose which question to keep.
+
+Here each document is an origin, each question a context and each
+verdict a response. The proof takes this table as given. It cannot decide
+which reading of Leo to adopt, and equal verdicts can conceal different
+grounds. For Cyril the attribution of suffering in the flesh depends
+on the identity of the child and the Word. For Leo it follows from
+the crucifixion.
+
+### What makes a selection lossless?
+
+Fix a ground in any `Lambda` system. A map `pick : I → C` selects
+contexts, possibly with repetitions. Two origins are `Same` if their
+responses agree at every context and `Tied` if they agree at every
+`pick i`. By [ContextRestriction.coarsen](Manifestation.agda), every
+pair already alike remains tied. Dropping columns can merge rows but
+can never separate them.
+
+The selection is **lossless** when every tie also implies `Same`.
+[ContextRestriction.criterion](Manifestation.agda) gives an equivalent
+test. Every question `ask : O → R` that gives one answer per full row
+must still give one answer per selected row. Losslessness guarantees
+this because tied origins have the same full row. Conversely, evaluation
+at any omitted context is itself such a question. If even one omitted
+answer varies within a tie, it witnesses the loss.
+
+A split surjection supplies a uniform guarantee. Given a section
+`s : C → I` with `pick (s c) ≡ c` for every `c`, the observation at
+`s c` settles agreement at `c` for any law
+([ContextRestriction.splitSuffices](Manifestation.agda)). Whether a
+particular law needs that much coverage depends on what its columns
+can distinguish.
+
+### Can a context be omitted entirely?
+
 In the [two-bit example](../docs/patterns/README.md#a-different-universal-question),
 an origin is a pair of bits. At ground `tt` in `demo`, the first bit
 chooses a response law. The second bit can vary freely in either row.
@@ -339,11 +465,21 @@ at `hi`. The same pair witnesses both
 [FiniteAdequacy.loFails](Manifestation.agda).
 
 Thus [FiniteAdequacy.singleton](Manifestation.agda) gives the unique
-shortest test. For instance, a reader comparing two records of responses
-can decide `Same` from the `hi` column alone. Even a complete record
-leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`).
-This result depends on the displayed response table. It gives no such
-test for arbitrary `Lambda` systems or historical documents.
+shortest list. With a single index sent to `hi`, the same argument
+proves [DemoRestriction.hiLossless](Manifestation.agda). No section
+can supply an index for `lo` ([DemoRestriction.hiNotSplit](Manifestation.agda)).
+Sending the index to `lo` instead merges the two rows
+([DemoRestriction.loLoses](Manifestation.agda)).
+
+An arbitrary index type may offer no way to search for an occurrence
+of `hi`. [DemoRestriction.classification](Manifestation.agda) gives the
+exact condition even then. It must be impossible that every index
+selects `lo`. Otherwise the pair above would be tied. Conversely, if
+tied origins differed at `hi`, each selected context would have to be
+`lo`. Since equality of bits is decidable, ruling out that difference
+establishes agreement at `hi` without producing an index. Even the full
+law leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`),
+so a record of the answers can dispense with the second bit.
 
 ### How many states must a record distinguish?
 
@@ -394,6 +530,121 @@ is exact. Yet `(hi , hi)` projects to `hi` and returns as `(hi , lo)`.
 By contrast, adding an unused third label to the two-state presentation
 leaves both reachable states fixed, whatever responses that label gives.
 
+### When does naming the editor’s choice resolve a tie?
+
+In [Vincent’s analogy of soul and flesh](../sources/catalog.json#L285-L301)
+(*Commonitorium* XIV), does *non confundendo* warrant the technical
+denial `!fusion`? The [mapping of Vincent14](../sources/05-chalcedon/case.json)
+says yes. An editor might keep union and the denial of change while
+withholding that identification. The difference matters to a reader
+trying to recover which sense of “one nature” a lost heading named.
+
+Under the registered readings, Vincent and [Cairo §§4–5](../sources/07-wills/case.json)
+oppose fusion directly. [Constantinople III, Exposition following the five
+synods](../sources/07-wills/case.json) instead counts two natures, which
+excludes exactly one. The [comparison of copies](../docs/research/README.md#what-if-the-copy-omits-the-editors-decision)
+asks what survives if an editor withholds one of these premises. To test
+whether naming the withdrawal gives away the answer, we allow **both**
+readings under each withdrawal. Each entry reports what follows from
+that fragment alone. OPEN means that neither sign follows.
+
+| Premise withheld | Lost heading | Vincent14 | 681 | 2014 |
+| --- | --- | --- | --- | --- |
+| Vincent’s denial | Fusion | OPEN | OPEN | OPPOSED |
+| Vincent’s denial | Number | OPEN | OPPOSED | OPEN |
+| Council’s count | Fusion | OPPOSED | OPEN | OPPOSED |
+| Council’s count | Number | OPEN | OPEN | OPEN |
+
+With Cairo erased, the first and last rows agree. One lost a denial
+that would have answered the fusion question, the other a count that
+would have answered the numerical one. A reader who knows that Vincent’s
+denial was withheld can still use the council’s answer to distinguish
+the first two rows. If the council’s count was withheld, Vincent does
+the same work in the last two. Thus disclosure restores recovery even
+though the name of the withdrawal alone never identifies the reading.
+
+Suppose instead that both editors withheld Vincent’s denial and one
+entry could be wrong at an unknown position. A [copy reporting opposition
+at both the council and Cairo](../docs/research/error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)
+fits fusion if the council entry is wrong and number if Cairo’s is wrong.
+Even a complete account of the withdrawal leaves that tie intact.
+
+In `Reception` a world is an admissible explanation with an editorial
+assignment and a target, here the intended reading. The relation
+`possible x r` describes which records could arrive from world `x`.
+It can admit several copies. The editor discloses a label computed
+from the assignment. [Reception.Disclosure.criterion](Manifestation.agda)
+says that a decoder exists exactly when any two worlds admitting the
+same record and carrying equal labels have equal targets.
+
+Why can the decoder use a witness that a record actually occurs?
+It returns the target of the witnessing world. The condition proves
+that changing the witness, even to one from a different world, cannot
+change the answer for equal records and labels. Conversely, an exact
+decoder that respects these equalities forces the two targets to agree.
+That argument applies even to infinite families. It leaves a practical
+difficulty when the reader has only the copy and the editor’s label.
+
+### How does a reader find an answer from the copy alone?
+
+For the first two rows, the surviving pair OPEN, OPEN identifies fusion.
+The pair OPPOSED, OPEN with the same Vincent label cannot occur at all.
+This impossibility differs from the ambiguity of the damaged three-entry
+copy above, which has two explanations. [Reception.Disclosure.Finite.classify](Manifestation.agda)
+distinguishes all three outcomes. It searches the admissible worlds for
+a match to the given record and label. If there is none, `missing`
+certifies absence. Otherwise the first match supplies a candidate target.
+A second pass either confirms that target for every match or returns
+a `clash` with two realizations of this key and a proof that their
+targets differ. Repeated realizations of one answer cause no difficulty.
+
+[Reception.Disclosure.Finite.search](Manifestation.agda) checks every
+record against the label of every world. A collision ends the search.
+If all checks succeed, they establish the earlier separation condition,
+since any offending label would occur on one of the two worlds.
+[Reception.Disclosure.Finite.lookupCriterion](Manifestation.agda) then
+gives the stronger conclusion. Separation is equivalent to having a
+`Lookup` whose only arguments are the received record and the disclosed
+label. For the returned function `get`, `read (get r l)` gives the target
+on every realization ([Reception.Disclosure.correct](Manifestation.agda))
+and `nothing` on impossible keys, including unused labels. A collision
+would force one answer to equal two provably different targets
+([Reception.Disclosure.exclusive](Manifestation.agda)).
+
+The inputs are lists covering the worlds and records, a decision for
+each possible reception and equality tests for labels and targets.
+With W world entries and R record entries, the search makes at most
+R × W classifications, each scanning at most 2W entries. It needs
+neither an enumeration of labels nor equality of functions. These
+bounds concern the scans, excluding the cost of the supplied tests.
+The choice of admissible worlds remains editorial. Recovery under these
+two withdrawals cannot settle what Vincent meant by *non confundendo*.
+
+### Which conflicts can disclosure resolve?
+
+[Reception.Disclosure.graphCriterion](Manifestation.agda) puts the
+assignments at the vertices of a graph. Each shared record joins its
+two assignments by an edge carrying the two targets. Equal vertex
+labels must imply equal endpoint targets on every edge. Keeping only
+edges with provably different targets gives the familiar coloring
+problem. A conflict loop defeats every labeling ([Reception.Disclosure.loop](Manifestation.agda)),
+as in the second copy above. A proper coloring rules out unequal
+targets at equal labels. To deduce equality from this double negation,
+[Reception.Disclosure.coloringCriterion](Manifestation.agda) assumes
+stable target equality, which follows if equality of readings is decidable.
+The graph with both targets retained needs no such assumption.
+
+The earlier selection problem returns when every origin has the same
+label and a record agrees pointwise with its selected responses.
+Two origins can then produce a common record exactly when they are
+tied, since either selected row can witness a tie.
+[ContextRestriction.decoderCriterion](Manifestation.agda) proves that
+the selection is lossless precisely when every question invariant on
+full rows has such a decoder. In particular, an omitted answer can
+itself be the target.
+
+### Finite checks of the examples
+
 The [independent Python check](../tests/test_theorem_finite_adequacy.py)
 uses bit multiplication and compares all 16 ordered pairs on every list
 of length zero through three. The Agda proof allows any finite length.
@@ -404,10 +655,31 @@ With three labels the test checks all 81 encoders against all 64 decoders.
 Of 5,184 pairs, 36 are exact. The 24 using two labels satisfy both
 conditions. The 12 using all three distinguish two origins in one row
 and fail both conditions.
-From the repository root the two checks run with
+
+The [context restriction check](../tests/test_theorem_context_restriction.py)
+varies the response law across all 256 binary tables on four origins
+and two contexts. For each of seven maps from zero, one or two indices,
+it compares ties, invariant bit-valued questions and possible sections.
+When the two columns report the two coordinates separately, keeping
+only `hi` loses the first coordinate.
+
+The same test file compares a Python model of the search and the graph
+criterion with every binary answer function on realized record and label
+pairs. It checks both endpoints of each returned collision and every
+entry of each successful lookup. Four worlds have
+assignments A, A, B and C. Across 256 relations to two records and
+16 binary targets, hiding every assignment permits recovery in 1,454
+cases. Distinguishing A alone raises that count to 2,500, while
+distinguishing B or C alone gives 2,224 each. A occurs in two worlds,
+so disclosing A separates more pairs. Full disclosure succeeds in
+3,200 of the 4,096 cases. In every remaining case the two worlds at
+A can yield the same record with different targets.
+
+From the repository root the checks run with
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_finite_adequacy
+python3.12 -B -m unittest tests.test_theorem_context_restriction
 (cd agda && agda --no-libraries Manifestation.agda)
 ```
 

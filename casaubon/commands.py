@@ -34,6 +34,8 @@ def command_inventory():
     add("list", "List cases and document keys")
     add("catalog", "Search Greek and Latin excerpts and mappings", "crucifixus",
         guide="sources/README.md")
+    add("visualize", "Explore proofs, shared commitments and observational resolution",
+        "quotient", formats=("html", "json"), guide="docs/visualize.md")
     add("source", "Inspect signed grants and consequences", "Leo28", passion)
     add("run", "Replay cases and optionally emit certificates", "07",
         formats=("text", "json", "agda"))

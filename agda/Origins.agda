@@ -261,3 +261,154 @@ module UnorderedJoints where
 
     obstruction : Fits aligned × Fits crossed × (Matches aligned crossed → ⊥)
     obstruction = alignedFits , crossedFits , λ { (inL ()) ; (inR ()) }
+
+-- A report consists of two columns, read together in either row order.
+module UnorderedTriangle where
+  import Comparisons
+  open Comparisons.Disjunction using (Either; inL; inR)
+  open UnorderedJoints using (Matches; reverse)
+
+  Col : Set → Set
+  Col A = A × A
+
+  private
+    variable
+      A P Q R : Set
+      x x′ : Col P
+      y y′ : Col Q
+      z z′ : Col R
+
+  swap : Col A → Col A
+  swap (u , v) = v , u
+
+  report : Col P → Col Q → Source (P × Q)
+  report (u , v) (s , t) = joint (u , s) (v , t)
+
+  -- In report order XY, XZ, YZ, the columns are (x,y), (x′,z), (y′,z′).
+  record Reconstruction {P Q R : Set} (x : Col P) (y : Col Q) (z : Col R)
+                        (x′ : Col P) (y′ : Col Q) (z′ : Col R) : Set where
+    constructor build
+    field
+      term : Source (P × Q × R)
+      xy : Matches (report x y) (lift (λ p → fst p , fst (snd p)) term)
+      xz : Matches (report x′ z) (lift (λ p → fst p , snd (snd p)) term)
+      yz : Matches (report y′ z′) (lift snd term)
+  open Reconstruction
+
+  -- Even parity on the three overlaps. Each swap is witnessed by equality,
+  -- so a constant column supports either choice.
+  data Compatible {P Q R : Set} (x : Col P) (y : Col Q) (z : Col R) :
+                  Col P → Col Q → Col R → Set where
+    none : Compatible x y z x y z
+    flipXZ : Compatible x y z (swap x) y (swap z)
+    flipYZ : Compatible x y z x (swap y) (swap z)
+    flipBoth : Compatible x y z (swap x) (swap y) z
+
+  necessary : Reconstruction x y z x′ y′ z′ → Compatible x y z x′ y′ z′
+  necessary (build (single _) (inL ()) _ _)
+  necessary (build (single _) (inR ()) _ _)
+  necessary (build (joint _ _) (inL refl) (inL refl) (inL refl)) = none
+  necessary (build (joint _ _) (inL refl) (inR refl) (inL refl)) = flipXZ
+  necessary (build (joint _ _) (inL refl) (inL refl) (inR refl)) = flipYZ
+  necessary (build (joint _ _) (inL refl) (inR refl) (inR refl)) = flipBoth
+  necessary (build (joint _ _) (inR refl) (inR refl) (inR refl)) = none
+  necessary (build (joint _ _) (inR refl) (inL refl) (inR refl)) = flipXZ
+  necessary (build (joint _ _) (inR refl) (inR refl) (inL refl)) = flipYZ
+  necessary (build (joint _ _) (inR refl) (inL refl) (inL refl)) = flipBoth
+
+  rows : Col P → Col Q → Col R → Source (P × Q × R)
+  rows (i , j) (k , l) (m , n) = joint (i , k , m) (j , l , n)
+
+  sufficient : Compatible x y z x′ y′ z′ → Reconstruction x y z x′ y′ z′
+  sufficient none = build (rows _ _ _) (inL refl) (inL refl) (inL refl)
+  sufficient flipXZ = build (rows _ _ _) (inL refl) (inR refl) (inL refl)
+  sufficient flipYZ = build (rows _ _ _) (inL refl) (inL refl) (inR refl)
+  sufficient flipBoth = build (rows _ _ _) (inL refl) (inR refl) (inR refl)
+
+  private
+    commonOrder : {d s t : Source A} → Matches d s → Matches d t → Matches s t
+    commonOrder (inL refl) q = q
+    commonOrder (inR refl) (inR refl) = inL refl
+    commonOrder {d = single _} (inR refl) (inL refl) = inR refl
+    commonOrder {d = joint _ _} (inR refl) (inL refl) = inR refl
+
+    -- Two reports agree on a direction. Keep just one copy of their overlap.
+    open ThreeViews using (split₃Injective)
+
+    module Majority {P Q R : Set} (a₁ a₂ b₁ b₂ : P × Q × R) where
+      s t : Source (P × Q × R)
+      s = joint a₁ a₂
+      t = joint b₁ b₂
+
+      choose : Matches (lift (λ p → fst p , fst (snd p)) s) (lift (λ p → fst p , fst (snd p)) t) →
+               Matches (lift (λ p → fst p , snd (snd p)) s) (lift (λ p → fst p , snd (snd p)) t) →
+               Matches (lift snd s) (lift snd t) → Matches s t
+      choose (inL i) (inL j) _ = inL (split₃Injective s t
+        (pair≡ (cong (lift fst) i) (pair≡ (cong (lift snd) i) (cong (lift snd) j))))
+      choose (inR i) (inR j) _ = inR (split₃Injective (reverse s) t
+        (pair≡ (cong (lift fst) i) (pair≡ (cong (lift snd) i) (cong (lift snd) j))))
+      choose (inL i) _ (inL k) = inL (split₃Injective s t
+        (pair≡ (cong (lift fst) i) (pair≡ (cong (lift fst) k) (cong (lift snd) k))))
+      choose (inR i) _ (inR k) = inR (split₃Injective (reverse s) t
+        (pair≡ (cong (lift fst) i) (pair≡ (cong (lift fst) k) (cong (lift snd) k))))
+      choose _ (inL j) (inL k) = inL (split₃Injective s t
+        (pair≡ (cong (lift fst) j) (pair≡ (cong (lift fst) k) (cong (lift snd) k))))
+      choose _ (inR j) (inR k) = inR (split₃Injective (reverse s) t
+        (pair≡ (cong (lift fst) j) (pair≡ (cong (lift fst) k) (cong (lift snd) k))))
+
+  uniqueRows : (s t : Reconstruction x y z x′ y′ z′) → Matches (term s) (term t)
+  uniqueRows (build (single _) (inL ()) _ _) _
+  uniqueRows (build (single _) (inR ()) _ _) _
+  uniqueRows _ (build (single _) (inL ()) _ _)
+  uniqueRows _ (build (single _) (inR ()) _ _)
+  uniqueRows (build (joint i j) p q r) (build (joint k l) u v w) =
+    Majority.choose i j k l (commonOrder p u) (commonOrder q v) (commonOrder r w)
+
+  Orient : Col A → Col A → Set
+  Orient u v = Either (u ≡ v) (swap u ≡ v)
+
+  Local : Col P → Col Q → Col R → Col P → Col Q → Col R → Set
+  Local x y z x′ y′ z′ = Orient x x′ × Orient y y′ × Orient z z′
+
+  Repeated : Col P → Col Q → Col R → Set
+  Repeated x y z = Either (swap x ≡ x) (Either (swap y ≡ y) (swap z ≡ z))
+
+  private
+    -- At a repeated column either orientation can complete the other two.
+    bothWays : {u v : Col A} → swap u ≡ u → Orient u v → (u ≡ v) × (swap u ≡ v)
+    bothWays e (inL p) = p , trans e p
+    bothWays e (inR p) = trans (sym e) p , p
+
+    move : {i : Col P} {j : Col Q} {k : Col R} →
+           Compatible x y z i j k → i ≡ x′ → j ≡ y′ → k ≡ z′ → Compatible x y z x′ y′ z′
+    move h refl refl refl = h
+
+  repeated : Local x y z x′ y′ z′ → Repeated x y z → Compatible x y z x′ y′ z′
+  repeated (p , q , r) (inL e) with bothWays e p | q | r
+  ... | i , _ | inL j | inL k = move none i j k
+  ... | _ , i | inL j | inR k = move flipXZ i j k
+  ... | _ , i | inR j | inL k = move flipBoth i j k
+  ... | i , _ | inR j | inR k = move flipYZ i j k
+  repeated (p , q , r) (inR (inL e)) with p | bothWays e q | r
+  ... | inL i | j , _ | inL k = move none i j k
+  ... | inL i | _ , j | inR k = move flipYZ i j k
+  ... | inR i | _ , j | inL k = move flipBoth i j k
+  ... | inR i | j , _ | inR k = move flipXZ i j k
+  repeated (p , q , r) (inR (inR e)) with p | q | bothWays e r
+  ... | inL i | inL j | k , _ = move none i j k
+  ... | inL i | inR j | _ , k = move flipYZ i j k
+  ... | inR i | inL j | _ , k = move flipXZ i j k
+  ... | inR i | inR j | k , _ = move flipBoth i j k
+
+  labels : Col Two
+  labels = left , right
+
+  obstruction : Local labels labels labels labels labels (swap labels) ×
+                (Reconstruction labels labels labels labels labels (swap labels) → ⊥)
+  obstruction = (inL refl , inL refl , inR refl) , λ h → impossible (necessary h)
+    where
+      impossible : Compatible labels labels labels labels labels (swap labels) → ⊥
+      impossible ()
+
+  control : Reconstruction labels labels labels labels labels labels
+  control = sufficient none

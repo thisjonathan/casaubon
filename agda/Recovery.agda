@@ -21,6 +21,10 @@ more : ∀ {m n} → m ≤ n → m ≤ suc n
 more base = base
 more (up h) = up (more h)
 
+chain≤ : ∀ {a b c} → a ≤ b → b ≤ c → a ≤ c
+chain≤ base _ = base
+chain≤ (up i) (up j) = up (chain≤ i j)
+
 maximum : Nat → Nat → Nat
 maximum zero n = n
 maximum (suc m) zero = suc m
@@ -115,6 +119,347 @@ module Rounds {D A R : Set} (grant : D → A → Set)
   stable n closed (read s g) = forward (bounded (read s g) base)
   stable n closed (fire r f) = closed (apply r (λ i → stable n closed (f i)))
 
+  -- A visit reads the state left by its predecessors. Membership records
+  -- a justification, without requiring a test for whether the head is new.
+  data Visit (r : R) (V : A → Set) : A → Set where
+    old : ∀ {p} → V p → Visit r V p
+    add : All V (body r) → Visit r V (head r)
+
+  scan : List R → (A → Set) → A → Set
+  scan [] V = V
+  scan (r ∷ rs) V = scan rs (Visit r V)
+
+  infix 4 _⊆_
+  _⊆_ : (A → Set) → (A → Set) → Set
+  U ⊆ V = ∀ {p} → U p → V p
+
+  retain : ∀ rs {V} → V ⊆ scan rs V
+  retain [] x = x
+  retain (r ∷ rs) x = retain rs (old x)
+
+  available : ∀ {rs r V} → r ∈ rs → All V (body r) → scan rs V (head r)
+  available {rs = _ ∷ rs} here f = retain rs (add f)
+  available (later i) f = available i (λ j → old (f j))
+
+  Covers : List R → Set
+  Covers rs = ∀ r → r ∈ rs
+
+  completeScan : ∀ {rs U V} → Covers rs → U ⊆ V → Step U ⊆ scan rs V
+  completeScan {rs} cover incl (keep x) = retain rs (incl x)
+  completeScan cover incl (apply r f) = available (cover r) (λ i → incl (f i))
+
+  visitProof : ∀ r {V} → V ⊆ Proof S → Visit r V ⊆ Proof S
+  visitProof r sound (old x) = sound x
+  visitProof r sound (add f) = fire r (λ i → sound (f i))
+
+  -- Any prefix suffices for soundness. Only completeness needs coverage.
+  scanProof : ∀ rs {V} → V ⊆ Proof S → scan rs V ⊆ Proof S
+  scanProof [] sound = sound
+  scanProof (r ∷ rs) sound = scanProof rs (visitProof r sound)
+
+  scans : List R → Nat → A → Set
+  scans rs zero = Seed
+  scans rs (suc n) = scan rs (scans rs n)
+
+  byScan : ∀ {rs} → Covers rs → ∀ n → round n ⊆ scans rs n
+  byScan cover zero x = x
+  byScan cover (suc n) = completeScan cover (byScan cover n)
+
+  fromScan : ∀ rs n → scans rs n ⊆ Proof S
+  fromScan rs zero (start s g) = read s g
+  fromScan rs (suc n) = scanProof rs (fromScan rs n)
+
+  -- An unchanged complete scan also justifies stopping before the bound.
+  scanStable : ∀ {rs V} → Covers rs → Seed ⊆ V → scan rs V ⊆ V → Proof S ⊆ V
+  scanStable cover seeds closed (read s g) = seeds (start s g)
+  scanStable cover seeds closed (fire r f) =
+    closed (available (cover r) (λ i → scanStable cover seeds closed (f i)))
+
+  size : List R → Nat
+  size [] = zero
+  size (_ ∷ rs) = suc (size rs)
+
+  -- Reserve one occurrence for the current node. A second use on the
+  -- same branch can finish that node directly, discarding the detour.
+  -- Comparing positions needs no equality test on atoms or rules.
+  private
+    delete : ∀ {r rs} → r ∈ rs → List R
+    delete {rs = _ ∷ rs} here = rs
+    delete {rs = s ∷ _} (later i) = s ∷ delete i
+
+    shorter : ∀ {r rs} (i : r ∈ rs) → size rs ≡ suc (size (delete i))
+    shorter here = refl
+    shorter (later i) = Base.cong suc (shorter i)
+
+    data Position (r s : R) (rest : List R) : Set where
+      reserved : r ≡ s → Position r s rest
+      free : s ∈ rest → Position r s rest
+
+    locate : ∀ {r s rs} (i : r ∈ rs) → s ∈ rs → Position r s (delete i)
+    locate here here = reserved refl
+    locate here (later j) = free j
+    locate (later i) here = free here
+    locate (later i) (later j) with locate i j
+    ... | reserved eq = reserved eq
+    ... | free k = free (later k)
+
+    -- For a reserved rule, its continuation accepts a proof of its head
+    -- one round above the current budget, returning the final goal X.
+    data Slot (X : Set) (rs : List R) (n : Nat) (r : R) : Set where
+      unused : r ∈ rs → Slot X rs n r
+      used : (round (suc n) (head r) → X) → Slot X rs n r
+
+    reserve : ∀ {X rs n r} (i : r ∈ rs) →
+              (round (suc n) (head r) → X) →
+              ∀ {s} → Slot X rs (suc n) s → Slot X (delete i) n s
+    reserve i finish (used done) = used (λ x → done (keep x))
+    reserve i finish (unused j) with locate i j
+    ... | reserved refl = used finish
+    ... | free k = unused k
+
+    gather : ∀ {X : Set} {V} (xs : List A) →
+             (∀ {p} → p ∈ xs → (V p → X) → X) → (All V xs → X) → X
+    gather [] child done = done (λ ())
+    gather (p ∷ xs) child done = child here λ x →
+      gather xs (λ i → child (later i)) λ rest →
+        done λ where
+          here → x
+          (later i) → rest i
+
+    prune : ∀ {X rs n p} → Proof S p → size rs ≡ n →
+            (∀ r → Slot X rs n r) → (round n p → X) → X
+    prune (read s g) len slots done = done (forward (bounded (read s g) base))
+    prune (fire r f) len slots done with slots r
+    ... | used finish = gather (body r) (λ i → prune (f i) len slots)
+                            (λ children → finish (apply r children))
+    ... | unused i with Base.trans (Base.sym len) (shorter i)
+    ...   | refl = gather (body r)
+                     (λ j → prune (f j) refl (λ s → reserve i done (slots s)))
+                     (λ children → done (apply r children))
+
+  -- Uniform stabilization, even for duplicated rules and cyclic bodies.
+  finiteRound : ∀ {rs} → Covers rs → Proof S ⊆ round (size rs)
+  finiteRound cover t = prune t refl (λ r → unused (cover r)) (λ x → x)
+
+  eventual : ∀ {rs} → Covers rs → ∀ {n} → size rs ≤ n →
+             (round n ⊆ scans rs n) × (scans rs n ⊆ round n)
+  eventual {rs} cover {n} h = byScan cover n , λ x →
+    waitFor h (finiteRound cover (fromScan rs n x))
+    where
+    waitFor : ∀ {m k} → m ≤ k → round m ⊆ round k
+    waitFor {m} le y with backward {m} y
+    ... | bounded t b = forward (bounded t (chain≤ b le))
+
+  -- One list can contain many consecutive passes. A second justification
+  -- for an existing sign cannot enter this state, even for a direct grant.
+  data FirstVisit (r : R) (V : A → Set) : A → Set where
+    saved : ∀ {p} → V p → FirstVisit r V p
+    fresh : (V (head r) → ⊥) → All V (body r) → FirstVisit r V (head r)
+
+  firstScan : List R → (A → Set) → A → Set
+  firstScan [] V = V
+  firstScan (r ∷ rs) V = firstScan rs (FirstVisit r V)
+
+  persists : ∀ rs {V} → V ⊆ firstScan rs V
+  persists [] x = x
+  persists (r ∷ rs) x = persists rs (saved x)
+
+  ordinary : ∀ rs {U V} → U ⊆ V → firstScan rs U ⊆ scan rs V
+  ordinary [] incl = incl
+  ordinary (r ∷ rs) {U} {V} incl = ordinary rs step
+    where
+    step : FirstVisit r U ⊆ Visit r V
+    step (saved x) = old (incl x)
+    step (fresh _ f) = add (λ i → incl (f i))
+
+  -- To replay an ordinary scan it suffices to decide the current head
+  -- at each prefix. No decision about equality of derivations is needed.
+  data Test (X : Set) : Set where
+    found : X → Test X
+    absent : (X → ⊥) → Test X
+
+  Tests : List R → (A → Set) → Set
+  Tests [] V = ⊤
+  Tests (r ∷ rs) V = Test (V (head r)) × Tests rs (FirstVisit r V)
+
+  firstComplete : ∀ rs {U V} → Tests rs V → U ⊆ V → scan rs U ⊆ firstScan rs V
+  firstComplete [] _ incl = incl
+  firstComplete (r ∷ rs) {U} {V} (test , rest) incl = firstComplete rs rest step
+    where
+    insert : Test (V (head r)) → All U (body r) → FirstVisit r V (head r)
+    insert (found x) f = saved x
+    insert (absent no) f = fresh no (λ i → incl (f i))
+
+    step : Visit r U ⊆ FirstVisit r V
+    step (old x) = saved (incl x)
+    step (add f) = insert test f
+
+  -- A retained rule node can never have been a seed. Remember that
+  -- invariant recursively, including at repeated premise positions.
+  data Selected : A → Set where
+    leaf : ∀ {p} → Seed p → Selected p
+    node : (r : R) → (Seed (head r) → ⊥) → All Selected (body r) → Selected (head r)
+
+  forget : Selected ⊆ Proof S
+  forget (leaf (start s g)) = read s g
+  forget (node r _ f) = fire r (λ i → forget (f i))
+
+  advance : ∀ r {V} → Seed ⊆ V → V ⊆ Selected → FirstVisit r V ⊆ Selected
+  advance r seeds chosen (saved x) = chosen x
+  advance r seeds chosen (fresh no f) = node r (λ x → no (seeds x)) (λ i → chosen (f i))
+
+  select : ∀ rs {V} → Seed ⊆ V → V ⊆ Selected → firstScan rs V ⊆ Selected
+  select [] seeds chosen = chosen
+  select (r ∷ rs) seeds chosen = select rs (λ x → saved (seeds x)) (advance r seeds chosen)
+
+  unchanged : ∀ rs {V} (seeds : Seed ⊆ V) (chosen : V ⊆ Selected) {p} (x : V p) →
+              select rs seeds chosen (persists rs x) ≡ chosen x
+  unchanged [] seeds chosen x = refl
+  unchanged (r ∷ rs) seeds chosen x =
+    unchanged rs (λ y → saved (seeds y)) (advance r seeds chosen) (saved x)
+
+  retained : ∀ rs → firstScan rs Seed ⊆ Selected
+  retained rs = select rs (λ x → x) leaf
+
+  -- Agreement observes the entire ordered tree, ignoring absence
+  -- witnesses and comparing functions on premise positions pointwise.
+  data Agree : ∀ {p q} → Selected p → Selected q → Set where
+    grantSame : ∀ {p} {x : Seed p} → Agree (leaf x) (leaf x)
+    ruleSame : ∀ {r a b} {f g : All Selected (body r)} →
+               (∀ {p} (i : p ∈ body r) → Agree (f i) (g i)) →
+               Agree (node r a f) (node r b g)
+
+  -- With the order fixed even competing rules are harmless.
+  Consistent : ∀ {V} → V ⊆ Selected → Set
+  Consistent {V} chosen = ∀ {p} (x y : V p) → Agree (chosen x) (chosen y)
+
+  deterministic : ∀ rs {V} (seeds : Seed ⊆ V) (chosen : V ⊆ Selected) →
+                  Consistent chosen → Consistent (select rs seeds chosen)
+  deterministic [] seeds chosen consistent = consistent
+  deterministic (r ∷ rs) {V} seeds chosen consistent =
+    deterministic rs (λ x → saved (seeds x)) (advance r seeds chosen) (λ x y → step x y refl)
+    where
+    step : ∀ {p q} (x : FirstVisit r V p) (y : FirstVisit r V q) → p ≡ q →
+           Agree (advance r seeds chosen x) (advance r seeds chosen y)
+    step (saved x) (saved y) refl = consistent x y
+    step (saved x) (fresh no _) refl = Base.⊥-elim (no x)
+    step (fresh no _) (saved y) refl = Base.⊥-elim (no y)
+    step (fresh _ f) (fresh _ g) _ = ruleSame (λ i → consistent (f i) (g i))
+
+  UniqueEnabled : Set
+  UniqueEnabled = ∀ r s → (Seed (head r) → ⊥) → head r ≡ head s →
+                  All (Proof S) (body r) → All (Proof S) (body s) → r ≡ s
+
+  module _ (fixed : ∀ {p} (x y : Seed p) → x ≡ y) (unique : UniqueEnabled) where
+    compareTrees : ∀ {p q} (x : Selected p) (y : Selected q) → p ≡ q → Agree x y
+    compareTrees (leaf x) (leaf y) refl with fixed x y
+    ... | refl = grantSame
+    compareTrees (leaf x) (node s no g) refl = Base.⊥-elim (no x)
+    compareTrees (node r no f) (leaf y) refl = Base.⊥-elim (no y)
+    compareTrees (node r a f) (node s b g) eq
+      with unique r s a eq (λ i → forget (f i)) (λ i → forget (g i))
+    ... | refl = ruleSame (λ i → compareTrees (f i) (g i) refl)
+
+    orderIndependent : ∀ rs ss {p} (x : firstScan rs Seed p) (y : firstScan ss Seed p) →
+                       Agree (retained rs x) (retained ss y)
+    orderIndependent rs ss x y = compareTrees (retained rs x) (retained ss y) refl
+
+  -- A covering traversal may repeat rules. Only head membership along
+  -- finite prefixes needs to be decidable.
+  Decreasing : (A → Nat) → Set
+  Decreasing rank = ∀ r {p} → p ∈ body r → suc (rank p) ≤ rank (head r)
+
+  Decisions : (A → Set) → Set
+  Decisions V = ∀ rs → Tests rs V
+
+  Root : ∀ {p} → R → Selected p → Set
+  Root r (leaf _) = ⊥
+  Root r (node s _ _) = r ≡ s
+
+  sameRoot : ∀ {p q r s} {x : Selected p} {y : Selected q} →
+             Agree x y → Root r x → Root s y → r ≡ s
+  sameRoot grantSame ()
+  sameRoot (ruleSame _) a b = Base.trans a (Base.sym b)
+
+  data Win (r : R) {V} (seeds : Seed ⊆ V) (chosen : V ⊆ Selected) : Set where
+    wins : (rs : List R) → Covers rs → (x : firstScan rs V (head r)) →
+           Root r (select rs seeds chosen x) → Win r seeds chosen
+
+  private
+    -- The prefix ends just before the chosen rule first introduces its head.
+    data Route (r : R) : (A → Set) → Set₁ where
+      readyNow : ∀ {V} → (V (head r) → ⊥) → All V (body r) → Route r V
+      before : ∀ {V} s → Route r (FirstVisit s V) → Route r V
+
+    finish : ∀ {rs r V} → Covers rs → Route r V →
+             (seeds : Seed ⊆ V) (chosen : V ⊆ Selected) → Win r seeds chosen
+    finish {rs} {r} cover (readyNow no f) seeds chosen =
+      wins (r ∷ rs) (λ s → later (cover s)) (persists rs (fresh no f))
+        (rootAfter (unchanged rs (λ x → saved (seeds x)) (advance r seeds chosen) (fresh no f)) refl)
+      where
+      rootAfter : ∀ {x y : Selected (head r)} → x ≡ y → Root r y → Root r x
+      rootAfter refl h = h
+    finish cover (before s path) seeds chosen
+      with finish cover path (λ x → saved (seeds x)) (advance s seeds chosen)
+    ... | wins rs allRules x h = wins (s ∷ rs) (λ t → later (allRules t)) x h
+
+    -- Sequence subproofs from left to right. Each continuation can still
+    -- use every earlier premise, and still lacks the intended conclusion.
+    Prepare : R → ((A → Set) → Set) → Set₁
+    Prepare r P = ∀ {V} → Seed ⊆ V → Decisions V → (V (head r) → ⊥) →
+      (∀ {W} → V ⊆ W → Decisions W → (W (head r) → ⊥) → P W → Route r W) → Route r V
+
+    sequence : ∀ {r} xs → (∀ {p} → p ∈ xs → Prepare r (λ V → V p)) →
+               Prepare r (λ V → All V xs)
+    sequence [] prep seeds dec no done = done (λ x → x) dec no (λ ())
+    sequence (p ∷ xs) prep seeds dec no done =
+      prep here seeds dec no λ inc tests missing x →
+      sequence xs (λ i → prep (later i)) (λ y → inc (seeds y)) tests missing λ keepV ds n ys →
+        done (λ y → keepV (inc y)) ds n λ where
+          here → keepV x
+          (later i) → ys i
+
+    strict : ∀ {n} → suc n ≤ n → ⊥
+    strict (up h) = strict h
+
+    prepare : ∀ {rank} → Decreasing rank → ∀ {r p} → Proof S p →
+              suc (rank p) ≤ rank (head r) → Prepare r (λ V → V p)
+    prepare dec (read s g) lt seeds tests no done =
+      done (λ x → x) tests no (seeds (start s g))
+    prepare {rank} dec {r} (fire s f) lt seeds tests no done =
+      sequence (body s) (λ i → prepare dec (f i) (chain≤ (more (dec s i)) lt))
+        seeds tests no λ inc ds missing children →
+          before s (done (λ x → saved (inc x)) (λ rs → Base.snd (ds (s ∷ rs)))
+            (avoid lt missing) (insert (Base.fst (ds (s ∷ []))) children))
+      where
+      avoid : ∀ {W p} → suc (rank (head s)) ≤ rank p → (W p → ⊥) → FirstVisit s W p → ⊥
+      avoid _ m (saved x) = m x
+      avoid h m (fresh _ _) = strict h
+
+      insert : ∀ {W} → Test (W (head s)) → All W (body s) → FirstVisit s W (head s)
+      insert (found x) _ = saved x
+      insert (absent n) children = fresh n children
+
+  realize : ∀ {rank rs} → Decreasing rank → Decisions Seed → Covers rs →
+            ∀ r → (Seed (head r) → ⊥) → All (Proof S) (body r) → Win r (λ x → x) leaf
+  realize dec tests cover r no f = finish cover
+    (sequence (body r) (λ i → prepare dec (f i) (dec r i))
+      (λ x → x) tests no (λ _ _ missing → readyNow missing)) (λ x → x) leaf
+
+  Independent : Set
+  Independent = ∀ rs ss → Covers rs → Covers ss → ∀ {p q} → p ≡ q →
+                (x : firstScan rs Seed p) (y : firstScan ss Seed q) →
+                Agree (retained rs x) (retained ss y)
+
+  converse : ∀ {rank rs} → Decreasing rank → Decisions Seed → Covers rs →
+             Independent → UniqueEnabled
+  converse dec tests cover agree r s no eq f g
+    with realize dec tests cover r no f | realize dec tests cover s (transport eq no) g
+    where
+    transport : ∀ {p q} → p ≡ q → (Seed p → ⊥) → Seed q → ⊥
+    transport refl n = n
+  ... | wins rs cr x a | wins ss cs y b = sameRoot (agree rs ss cr cs eq x y) a b
+
 module Marian where
   open Sessions.Scope-9 using (Grants; read-431; answer-29)
 
@@ -145,6 +490,23 @@ module Marian where
   head name = title
 
   open Rounds Clause body head Grants
+
+  fixed : ∀ {p} (x y : Seed p) → x ≡ y
+  fixed (start read-431 first) (start read-431 first) = refl
+  fixed (start read-431 second) (start read-431 second) = refl
+  fixed (start read-431 third) (start read-431 third) = refl
+  fixed (start read-431 fourth) (start read-431 fourth) = refl
+  fixed (start read-431 fifth) (start read-431 fifth) = refl
+
+  unique : UniqueEnabled
+  unique birth birth _ _ _ _ = refl
+  unique birth name _ ()
+  unique name birth _ ()
+  unique name name _ _ _ _ = refl
+
+  sameSelection : ∀ rs ss {p} (x : firstScan rs Seed p) (y : firstScan ss Seed p) →
+                  Agree (retained rs x) (retained ss y)
+  sameSelection = orderIndependent fixed unique
 
   embed : ∀ {p} → Proof Grants p → Derive Grants p
   embed (read g first) = from-431-1 g
@@ -185,6 +547,221 @@ module Marian where
 
   agrees : recovered ≡ Base.fst answer-29
   agrees = refl
+
+  birthFirst titleFirst : List Rule
+  birthFirst = birth ∷ name ∷ []
+  titleFirst = name ∷ birth ∷ []
+
+  oneScan : scans birthFirst 1 title
+  oneScan = add λ where
+    here → add λ where
+      here → start read-431 first
+      (later here) → start read-431 third
+    (later here) → old (start read-431 second)
+
+  reverseTooEarly : scans titleFirst 1 title → ⊥
+  reverseTooEarly (old (old x)) = tooEarly (keep x)
+  reverseTooEarly (old (add f)) = tooEarly (apply name f)
+
+  reverseCover : Covers titleFirst
+  reverseCover name = here
+  reverseCover birth = later here
+
+  twoScans : scans titleFirst 2 title
+  twoScans = byScan reverseCover 2 two
+
+  scanAgrees : embed (fromScan birthFirst 1 oneScan) ≡ Base.fst answer-29
+  scanAgrees = refl
+
+  reverseAgrees : embed (fromScan titleFirst 2 twoScans) ≡ Base.fst answer-29
+  reverseAgrees = refl
+
+-- Compare two grounds for a single predicate. This pool is a new
+-- example, not a claim that either document contains the other's grants.
+module Suffering where
+  data Pool : Grant → Set where
+    cyril : Pool (book d-431)
+    leo : Pool (book d-Leo28)
+
+  identity childPain crucified target divineDenial : Signed
+  identity = affirm (p-sameperson t-child t-word)
+  childPain = affirm (p-suffered t-child t-human)
+  crucified = affirm (p-crucified t-word t-human)
+  target = affirm (p-suffered t-word t-human)
+  divineDenial = deny (p-suffered t-word t-divine)
+
+  data Clause : Grant → Signed → Set where
+    unionBirth : Clause (book d-431) identity
+    suffering : Clause (book d-431) childPain
+    impassible : Clause (book d-431) divineDenial
+    letterV : Clause (book d-Leo28) crucified
+
+  data Rule : Set where passion cross : Rule
+
+  body : Rule → List Signed
+  body passion = identity ∷ childPain ∷ []
+  body cross = crucified ∷ []
+
+  open Rounds Clause body (λ _ → target) Pool
+
+  embed : ∀ {p} → Proof Pool p → Derive Pool p
+  embed (read g unionBirth) = from-431-1 g
+  embed (read g suffering) = from-431-7 g
+  embed (read g impassible) = from-431-8 g
+  embed (read g letterV) = from-Leo28-1 g
+  embed (fire passion f) = rule-passion (embed (f here)) (embed (f (later here)))
+  embed (fire cross f) = rule-cross (embed (f here))
+
+  missing : Seed target → ⊥
+  missing (start _ ())
+
+  ready : ∀ r → All Seed (body r)
+  ready passion here = start cyril unionBirth
+  ready passion (later here) = start cyril suffering
+  ready cross here = start leo letterV
+
+  competing : UniqueEnabled → ⊥
+  competing unique with unique passion cross missing refl
+    (λ i → forget (leaf (ready passion i))) (λ i → forget (leaf (ready cross i)))
+  ... | ()
+
+  order : Rule → Rule → List Rule
+  order r s = r ∷ s ∷ []
+
+  rank : Signed → Nat
+  rank (affirm (p-suffered t-word t-human)) = 1
+  rank _ = 0
+
+  decreases : Decreasing rank
+  decreases passion here = up base
+  decreases passion (later here) = up base
+  decreases cross here = up base
+
+  cover : Covers (order passion cross)
+  cover passion = here
+  cover cross = later here
+
+  decisions : Decisions Seed
+  decisions [] = tt
+  decisions (r ∷ rs) = absent missing , known rs (fresh missing (ready r))
+    where
+    known : ∀ {V} ss → V target → Tests ss V
+    known [] x = tt
+    known (s ∷ ss) x = found x , known ss (saved x)
+
+  competingRoots : Win passion (λ x → x) leaf × Win cross (λ x → x) leaf
+  competingRoots = canWin passion , canWin cross
+    where
+    canWin : ∀ r → Win r (λ x → x) leaf
+    canWin r = realize decreases decisions cover r missing (λ i → forget (leaf (ready r i)))
+
+  orderMatters : Independent → ⊥
+  orderMatters agree = competing (converse decreases decisions cover agree)
+
+  winner : ∀ r s → firstScan (order r s) Seed target
+  winner r s = saved (fresh missing (ready r))
+
+  forced : ∀ r s (x : firstScan (order r s) Seed target) →
+           Agree (retained (order r s) x) (retained (order r s) (winner r s))
+  forced r s x = deterministic (order r s) (λ y → y) leaf initial x (winner r s)
+    where
+    initial : Consistent leaf
+    initial (start cyril unionBirth) (start cyril unionBirth) = grantSame
+    initial (start cyril suffering) (start cyril suffering) = grantSame
+    initial (start cyril impassible) (start cyril impassible) = grantSame
+    initial (start leo letterV) (start leo letterV) = grantSame
+
+  -- Every possible last rule has the same head. Already the first
+  -- visit settles it, and every original sign survives both visits.
+  complete : ∀ r s → Proof Pool ⊆ firstScan (order r s) Seed
+  complete r s (read g c) = persists (order r s) (start g c)
+  complete r s (fire _ _) = winner r s
+
+  sameClosure : ∀ r s → firstScan (order r s) Seed ⊆ firstScan (order s r) Seed
+  sameClosure r s x = complete s r (forget (retained (order r s) x))
+
+  result : ∀ r s → Derive Pool target
+  result r s = embed (forget (retained (order r s) (winner r s)))
+
+  passionSaved : result passion cross ≡ rule-passion (from-431-1 cyril) (from-431-7 cyril)
+  passionSaved = refl
+
+  crossSaved : result cross passion ≡ rule-cross (from-Leo28-1 leo)
+  crossSaved = refl
+
+  differentProofs : result passion cross ≡ result cross passion → ⊥
+  differentProofs ()
+
+  disagree : Agree (retained (order passion cross) (winner passion cross))
+                   (retained (order cross passion) (winner cross passion)) → ⊥
+  disagree ()
+
+-- Outside the registered rules. Unlike Cycle below, the atom is
+-- provable. The second rule is enabled but can never introduce it.
+module SelfDependency where
+  data Rule : Set where initial repeat : Rule
+
+  body : Rule → List ⊤
+  body initial = []
+  body repeat = tt ∷ []
+
+  open Rounds {D = ⊤} (λ _ _ → ⊥) body (λ _ → tt) (λ _ → ⊤)
+
+  missing : Seed tt → ⊥
+  missing (start _ ())
+
+  bothEnabled : UniqueEnabled → ⊥
+  bothEnabled unique with unique initial repeat missing refl (λ ()) (λ { here → fire initial (λ ()) })
+  ... | ()
+
+  cover : Covers (repeat ∷ initial ∷ [])
+  cover repeat = here
+  cover initial = later here
+
+  reached : firstScan (repeat ∷ initial ∷ []) Seed tt
+  reached = fresh (λ where
+    (saved x) → missing x
+    (fresh no f) → no (f here)) (λ ())
+
+  -- The invariant holds even between visits, before a pass is complete.
+  onlyBase : ∀ rs {p} (x : firstScan rs Seed p) → Root initial (retained rs x)
+  onlyBase rs = go rs (λ x → x) leaf (λ { (start _ ()) })
+    where
+    go : ∀ ss {V} (seeds : Seed ⊆ V) (chosen : V ⊆ Selected) →
+         (∀ {p} (x : V p) → Root initial (chosen x)) →
+         ∀ {p} (x : firstScan ss V p) → Root initial (select ss seeds chosen x)
+    go [] seeds chosen inv = inv
+    go (r ∷ ss) {V} seeds chosen inv =
+      go ss (λ x → saved (seeds x)) (advance r seeds chosen) (step r)
+      where
+      step : ∀ t {p} (x : FirstVisit t V p) → Root initial (advance t seeds chosen x)
+      step t (saved x) = inv x
+      step initial (fresh _ _) = refl
+      step repeat (fresh no f) = Base.⊥-elim (no (f here))
+
+  independent : Independent
+  independent rs ss _ _ _ x y = compare (retained rs x) (retained ss y) (onlyBase rs x) (onlyBase ss y)
+    where
+    compare : ∀ {p q} (u : Selected p) (v : Selected q) → Root initial u → Root initial v → Agree u v
+    compare (leaf _) _ ()
+    compare (node _ _ _) (leaf _) _ ()
+    compare (node initial _ _) (node initial _ _) refl refl = ruleSame (λ ())
+
+  decisions : Decisions Seed
+  decisions = decide (absent missing)
+    where
+    decide : ∀ {V} → Test (V tt) → Decisions V
+    decide test [] = tt
+    decide (found x) (r ∷ rs) = found x , decide (found (saved x)) rs
+    decide (absent no) (initial ∷ rs) =
+      absent no , decide (found (fresh no (λ ()))) rs
+    decide (absent no) (repeat ∷ rs) =
+      absent no , decide (absent λ where
+        (saved x) → no x
+        (fresh _ f) → no (f here)) rs
+
+  noRank : ∀ rank → Decreasing rank → ⊥
+  noRank rank dec = bothEnabled (converse dec decisions cover independent)
 
 -- A hypothetical dependency, outside Councils. Even granting the
 -- opposite sign cannot supply a first proof of the looping sign.

@@ -13,7 +13,8 @@ E = "count(essences,one)"
 H = "count(hypostases,three)"
 D = "!count(hypostases,one)"
 R = "sameessence(word,father)"
-ALEXANDRIA = {"Agreement": (R, E, H), "Essence": (R, E), "Accommodation": (R,)}
+ALEXANDRIA = {"Agreement": (R, E, H), "Essence": (R, E),
+              "Subsistences": (R, H), "Accommodation": (R,)}
 LATIN = {"Substance": (E,), "Gloss": (E, D), "Three": (E, H),
          "Sharing": (), "Denial": (D,)}
 ONE = ("one hypostasis", "essence", "person")
@@ -32,6 +33,18 @@ def minima(rows, required, bound):
 
 
 class HypostasisWitnesses(unittest.TestCase):
+    def test_subsistences(self):
+        self.assertIn("| Subsistences | R H | OPEN | OPPOSED | OPEN | SUPPORTED |",
+                      GUIDE.read_text(encoding="utf-8").splitlines())
+        agreement = distinctions()["362"]
+        self.assertEqual(agreement, {ONE, THREE})
+        for name, positive, negative in (("Essence", ONE, THREE), ("Subsistences", THREE, ONE)):
+            replacement = {"362": ALEXANDRIA[name]}
+            self.assertEqual(distinctions(replacements=replacement)["362"], agreement, name)
+            for coordinate, pair in (("positive", positive), ("negative", negative)):
+                rows = distinctions(replacements=replacement, coordinate=coordinate)
+                self.assertEqual(rows["362"], {pair}, (name, coordinate))
+
     def test_joint_choices(self):
         self.assertEqual(set(DOCS["362"].claims), {R, E, H})
         self.assertEqual(set(DOCS["Tert25"].claims), {E})
@@ -88,6 +101,15 @@ class HypostasisWitnesses(unittest.TestCase):
                 group for group in fives
                 if all(set().union(*(rows[k] for k in group - {lost})) == target for lost in group)
             }
+        # The Substance column holds Tert25 at its registered E throughout.
+        lost = {group for group in fives if "362" in group}
+        self.assertEqual(len(lost), 6)
+        for name, grants in ALEXANDRIA.items():
+            rows = distinctions(replacements={"362": grants})
+            self.assertEqual(minima(rows, 1, 2), pairs, name)
+            expected = fives - lost if name == "Accommodation" else fives
+            self.assertEqual(survivors[name, "Substance"], expected, name)
+
         common = set.intersection(*survivors.values())
         self.assertEqual(common, {frozenset(("382", "553", "681", "2014", s)) for s in suffering})
         self.assertIn(fragile, survivors["Agreement", "Gloss"])

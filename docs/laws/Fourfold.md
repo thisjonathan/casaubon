@@ -4,6 +4,59 @@ In the [fourfold comparison](../patterns/README.md#does-the-fourth-witness-yield
 an outgoing bit asks for an arrow **to** the boundary. An incoming bit asks
 for an arrow **from** it. The query point itself can lie outside the boundary.
 
+## Which way does the arrow run?
+
+In the [Spirit clause of the creed attributed to 381](../../sources/catalog.json#L79-L94),
+the Spirit proceeds from the Father. The [mapping for `381`](../../sources/03-constantinople/case.json#L8-L18)
+puts the recipient first in `proceeds(spirit,father)`, just as it does
+in `begotten(word,father)`. Yet the [fork](../patterns/README.md#from-a-clause-to-an-arrow)
+draws both arrows **from** the Father. If we drew them in argument order
+and kept calling the tail the producer, the Father would change from
+producer to recipient at the full boundary. Reading the arrow as
+“receives from” would instead require us to exchange the tests as well.
+The passage and its grants stay fixed under either drawing convention.
+
+The profile at x records the bits in **outgoing, incoming** order. For any type X
+in Agda’s `Set`, binary relation E and boundary predicate B, reversing E
+keeps x and B fixed. The very endpoint that x reached now points to x,
+with the same membership and arrow evidence. This works in both directions,
+so a proof excluding a witness also travels with its test.
+In [Fourfold](../../agda/Fourfold.agda), `Transpose.swap` therefore exchanges
+10 and 01 while preserving 11 and 00. By `Transpose.fixed` only 11 and 00
+stay fixed in this order. The unordered pair always survives. Thus the
+[four-vertex core](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold)
+still lacks a middle after reversal, even though its producers and
+recipients trade places. The argument assumes evidence for each reported bit,
+including a function to the empty type for a zero. It neither decides
+arbitrary predicates nor treats a missing arrow as a signed denial.
+
+Agreement at one boundary can conceal an asymmetric relation. Even the
+empty boundary gives 00 everywhere. Across **all** boundaries and points,
+the two witness types imply each other exactly when every arrow has a
+reverse. In `Transpose.sufficient` the reverse arrow keeps the same
+endpoint. For `Transpose.necessary`, an arrow x → y gives outgoing
+evidence at x for the singleton {y}. Any incoming witness must then
+start at y. This stronger test works without deciding either bit and
+requires no equality between proofs.
+
+In a product, reversing every arrow reverses **both** coordinates.
+`Transpose.productSwap` applies even to a diagonal boundary, since the
+same joint endpoint survives. The rectangular hypothesis in `Bits`
+enters only when we try to build that endpoint from separate witnesses.
+On B × C the new outgoing bit is the conjunction of the old incoming
+bits in the factors, and the new incoming bit combines the old outgoing bits.
+
+For the sole arrow a → b and boundary {b}, `Transpose.asymmetric` gives
+10 at a. Pairing this witness with itself in `Transpose.square` gives
+10 at (a,a) for {(b,b)}, hence 01 after full reversal. Reversing just
+the first factor leaves neither a common outgoing direction nor a common
+incoming one, giving 00 in `Transpose.oneFactor`.
+
+The [finite check](../../tests/test_theorem_transpose.py) tests all 16
+relations on two vertices, including loops, against all four boundaries
+at both points. The product counterexample uses only the two endpoints
+of the Agda example. Its isolated third vertex contributes no witness.
+
 ## Can a larger boundary reveal a middle?
 
 Who receives and also produces? In the hypothetical chain a → b → c,
@@ -123,7 +176,7 @@ quantifies over relations even when the fixed chain has real witnesses.
 Run from the repository root.
 
 ```sh
-python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_growth
+python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_growth tests.test_theorem_transpose
 (cd agda && agda --no-libraries All.agda)
 ```
 

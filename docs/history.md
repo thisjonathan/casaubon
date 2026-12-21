@@ -62,6 +62,8 @@ for assent would put Athanasius on Arius’s side. The plural assigns
 the claim to his opponents, though it cannot by itself identify his source
 as Arius’s letter.
 
+How much can [Eusebius of Caesarea say by quotation alone](history/two-speakers.md)?
+
 At [Alexandria in 362](studies/02-hypostasis.md) the difficulty runs
 the other way. Where the same words concealed disagreement at Nicaea,
 the difference between one and three *hypostases* seems to preclude
@@ -118,9 +120,10 @@ of the letter supplies the denial `!created(spirit)` directly. The
 passages leave the relative order of the oration and the creed
 uncertain and establish no borrowing.
 
-Gregory considers the limits of such arguments from two sides.
+Gregory explores the limits of such arguments across the orations.
 Oration 27 asks [who may reason about God, and when](history/reasoning-about-god.md),
-Oration 28 [what lies beyond our grasp](history/negative-language.md).
+Oration 28 [what lies beyond our grasp](history/negative-language.md)
+and Oration 29 [when the Son was begotten](history/generation.md).
 
 ### Reading the passages offline
 
@@ -164,7 +167,9 @@ with the Word’s divinity, establishes the title. Whether Mary gave
 divinity its beginning calls for a different predicate. Cyril can
 deny that she did and still call her *Theotokos*.
 
-The same identification allows Cyril to attribute the child’s
+Who suffered? The question arises also in
+[Athanasius’s account of the offering](history/incarnation-agency.md).
+For Cyril, identifying the child with the Word allows him to attribute the child’s
 suffering to the Word in his humanity, provided we have grounds
 for saying that the child suffered. An earlier witness brings out
 the force of that proviso. In its reading of
