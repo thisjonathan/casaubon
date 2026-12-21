@@ -377,6 +377,91 @@ This differs from **OPEN**, which requires two refutations. The worlds
 model logical information, not dialogue moves. Agda checks the abstract
 trial and the general laws. The Leo session is a Python illustration.
 
+### How much does agreement on suffering tell us?
+
+In [Leo’s Letter 28, V](#which-valuations-count-as-models), the attribution
+of crucifixion gives a reader grounds for affirming human suffering.
+Someone who concedes the suffering may still withhold judgment about
+crucifixion. How much of Leo’s argument must the second reader accept
+to give the very same answer about suffering?
+
+In this hypothetical exchange both readers start without grants or
+readings. A accepts the mapped letter. B concedes just the event.
+
+```text
+use none
+A uses Leo28
+B + suffered(word,human)
+A ? suffered(word,human)
+B ? suffered(word,human)
+A ? crucified(word,human)
+B ? crucified(word,human)
+```
+
+B’s concession is **OPEN** before commitment. After it, both readers
+answer **SUPPORTED** about suffering. Deleting those two questions
+leaves the difference over crucifixion intact. A answers **SUPPORTED**
+and B answers **OPEN** in this fragment because `cross` runs only from
+crucifixion to suffering. In [GrantEquivalence.Event](../../agda/StatusLaws.agda),
+`agree` proves agreement on the first question and `noTransport` uses
+the second to rule out a map carrying every proof from A to B.
+
+For any grant predicates Γ and Δ, fix a signed question s and a
+certificate of v in Γ. **Δ can certify v exactly when proofs of s and
+proofs of its opposite each travel both ways.** These maps need only
+produce proofs. They need not undo one another or preserve a proof’s
+source. In the trial, B can replace any argument for suffering by the
+concession, while A can always supply the inference from crucifixion.
+
+Why require a return map? To carry a SUPPORTED certificate from Γ to Δ,
+the forward map supplies the proof of s. Any proposed proof of the
+opposite in Δ must travel **back** to Γ, where the original certificate
+rules it out. For OPPOSED the return map instead carries a proposed
+proof of s. OPEN needs both return maps and BOTH uses only the forward
+ones. When transferring a certificate from Δ to Γ these roles reverse.
+Adding a local denial of suffering to A’s grants preserves every old
+derivation but changes SUPPORTED to BOTH. The new denial cannot travel
+back to the original letter.
+
+`GrantEquivalence.transfer` specializes
+[`SignSymmetry.carry`](../../agda/SignSymmetry.agda) to the generated
+judgment. Conversely, given the same certified verdict on both sides,
+`GrantEquivalence.recoverMaps` can supply the receiving reader’s proof
+whenever the sign is present. When it is absent, the sending reader’s
+refutation excludes any input to the map. Applying the argument to the
+opposite question covers the other sign. Without an initial certificate,
+agreement whenever both readers can answer could be vacuous.
+
+By uniqueness, `GrantEquivalence.sameVerdict` identifies the transferred
+verdict with any independently certified answer. Two transports covering
+**every** signed conclusion supply the maps at each question
+(`GrantEquivalence.allQuestions`). This recovers the equality argument
+for [repeated grants](../../agda/Attribution.agda) and also applies to
+the [two letters](#when-can-one-book-replace-another), even though
+neither book key grants access to the other.
+
+```agda
+open import Base using (_≡_)
+open import Councils
+open import StatusLaws using (module GrantEquivalence)
+open import KnowledgeOrder using (module Letters; module Semantics; module VerdictMeet)
+open VerdictMeet.Passion using (Cyril; Leo)
+
+letters-agree : ∀ s v w → Status Cyril s v → Status Leo s w → v ≡ w
+letters-agree = GrantEquivalence.allQuestions
+  Letters.replace-book (Semantics.preserve Letters.leo-model)
+```
+
+Thus granting suffering directly in Leo alongside crucifixion would
+change the available grounds without changing any certifiable verdict.
+The report-only reading of *dicitur* would remove the crucifixion
+premise itself. The theorem leaves that editorial choice open.
+The [independent check](../../tests/test_theorem_grant_equivalence.py)
+compares all 64 ordered pairs of local selections from crucifixion,
+suffering and the denial of suffering. Of the 20 pairs that agree on
+suffering, eight still differ over crucifixion. The check runs with
+`python3.12 -B -m unittest tests.test_theorem_grant_equivalence`.
+
 ## Can two open answers settle where honour goes?
 
 Does honour directed to an icon reach the Word? The [local mapping for

@@ -105,3 +105,84 @@ module VerdictDecisions where
   trialCertificate : ∀ {P} → Decision P → Certificate (Trial P) question
   trialCertificate (yes p) = toCertificate (no noAffirmation , yes (given (object p)))
   trialCertificate (no np) = toCertificate (no noAffirmation , no (λ q → np (recover q)))
+
+module GrantEquivalence where
+  import SignSymmetry as Signs
+
+  Maps : (Grant → Set) → (Grant → Set) → Signed → Set
+  Maps Γ Δ s = (Derive Γ s → Derive Δ s) ×
+               (Derive Γ (opposite s) → Derive Δ (opposite s))
+
+  -- On either sign, witnesses go forward. To refute a target witness,
+  -- first send it back to the source refutation.
+  transfer : ∀ {Γ Δ s v} → Maps Γ Δ s → Maps Δ Γ s →
+             Status Γ s v → Status Δ s v
+  transfer {Γ} {Δ} {s} {v} (f , g) (b , c)
+    rewrite Signs.agrees Γ s v | Signs.agrees Δ s v = Signs.carry f b g c v
+
+  private
+    move : ∀ {Γ Δ s} (v : Verdict) → Status Γ s v → Status Δ s v →
+           Derive Γ s → Derive Δ s
+    move supported _ (p , _) _ = p
+    move opposed (np , _) _ p = ⊥-elim (np p)
+    move unsettled (np , _) _ p = ⊥-elim (np p)
+    move both _ (p , _) _ = p
+
+  -- A common certified verdict suffices, even with unrelated proof trees.
+  recoverMaps : ∀ {Γ Δ s} (v : Verdict) → Status Γ s v → Status Δ s v →
+                Maps Γ Δ s
+  recoverMaps {s = s} v left right =
+    move v left right ,
+    move (swap v) (status-opposite s v left) (status-opposite s v right)
+
+  sameVerdict : ∀ {Γ Δ s} (v w : Verdict) → Maps Γ Δ s → Maps Δ Γ s →
+                Status Γ s v → Status Δ s w → v ≡ w
+  sameVerdict v w f b left right =
+    status-unique v w (transfer {v = v} f b left) right
+
+  allQuestions : ∀ {Γ Δ} →
+                 (∀ {p} → Derive Γ p → Derive Δ p) →
+                 (∀ {p} → Derive Δ p → Derive Γ p) →
+                 (s : Signed) (v w : Verdict) →
+                 Status Γ s v → Status Δ s w → v ≡ w
+  allQuestions f b s v w = sameVerdict {s = s} v w (f , f) (b , b)
+
+  module Event where
+    suffering = affirm (p-suffered t-word t-human)
+    crucifixion = affirm (p-crucified t-word t-human)
+
+    data Letter : Grant → Set where
+      leo : Letter (book d-Leo28)
+
+    data Concession : Grant → Set where
+      event : Concession (local suffering)
+
+    different : Concession (book d-Leo28) → ⊥
+    different ()
+
+    toLetter : Maps Concession Letter suffering
+    toLetter = (λ _ → rule-cross (from-Leo28-1 leo)) , λ { (given ()) }
+
+    toConcession : Maps Letter Concession suffering
+    toConcession = (λ _ → given event) , λ { (given ()) }
+
+    direct : Status Concession suffering supported
+    direct = given event , λ { (given ()) }
+
+    inferred : Status Letter suffering supported
+    inferred = transfer {v = supported} toLetter toConcession direct
+
+    agree : ∀ v w → Status Letter suffering v → Status Concession suffering w → v ≡ w
+    agree v w = sameVerdict v w toConcession toLetter
+
+    missing : Status Concession crucifixion unsettled
+    missing = absent , λ { (given ()) }
+      where
+      absent : Derive Concession crucifixion → ⊥
+      absent (given ())
+      absent (from-Cyril12-2 ())
+      absent (from-Leo28-1 ())
+      absent (from-553-14 ())
+
+    noTransport : (∀ {p} → Derive Letter p → Derive Concession p) → ⊥
+    noTransport f = Base.fst missing (f (from-Leo28-1 leo))
