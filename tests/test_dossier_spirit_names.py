@@ -17,6 +17,38 @@ TEXTS = ROOT / "sources/_texts/first1k"
 
 
 class SpiritNamesTests(unittest.TestCase):
+    def assert_citations(self, study):
+        filename = patristics.editions()["oration-31"]["file"]
+        lines = (TEXTS / filename).read_text(encoding="utf-8").splitlines()
+        # The titles share a paragraph citation. The two activities link directly.
+        sanctifying = "ἁγιάζον, οὐχ ἁγιαζόμενον"
+        activity = "ἐνεργοῦν ὅσα θεός"
+        citations = [
+            ("list of names in *Oration 31* §29", 2703, 2707,
+             ("πνεῦμα κυρίου", "αὐτὸ κύριος")),
+            ("opening of §29", 2639, 2650, ("ἡ τοῦ πνεύματος θεότης",)),
+            (f"*{sanctifying}*", 2711, 2714, (sanctifying,)),
+            (f"*{activity}*", 2782, 2786, (activity,)),
+        ]
+        for label, start, end, phrases in citations:
+            link = f"[{label}](../../sources/_texts/first1k/{filename}#L{start}-L{end})"
+            self.assertEqual(study.count(link), 1, link)
+            paragraph = next(p for p in study.split("\n\n") if link in p)
+            for phrase in phrases:
+                self.assertIn(f"*{phrase}*", paragraph)
+                self.assertIn(phrase, "\n".join(lines[start - 1:end]), link)
+
+    def test_swapped_activity_anchors_are_rejected(self):
+        self.assertTrue(STUDY.is_file(), STUDY)
+        study = STUDY.read_text(encoding="utf-8")
+        self.assert_citations(study)
+        first, second = "#L2711-L2714", "#L2782-L2786"
+        exchanged = {first: second, second: first}
+        swapped, count = re.subn("|".join(exchanged), lambda m: exchanged[m[0]], study)
+        self.assertEqual(count, 2)
+        with self.assertRaisesRegex(AssertionError, first):
+            self.assert_citations(swapped)
+
     def test_history_route_and_greek(self):
         self.assertTrue(STUDY.is_file(), STUDY)
         history = (ROOT / "docs/history.md").read_text(encoding="utf-8")
@@ -39,6 +71,7 @@ class SpiritNamesTests(unittest.TestCase):
         runs = [s for p in chapter.findall("{*}p")
                 for s in (p.text, *(child.tail for child in p)) if s]
         lines = raw.decode().splitlines()
+        self.assert_citations(study)
         spans = re.findall(re.escape("](../../sources/_texts/first1k/" + filename)
                            + r"#L(\d+)-L(\d+)\)", study)
         linked = ["\n".join(lines[int(a)-1:int(b)]) for a, b in spans]
