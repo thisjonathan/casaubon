@@ -60,7 +60,8 @@ he introduces the claim of the Son’s prior absence with
 *γράφοντες εἰρήκατε* (“you said in writing”). To take the report
 for assent would put Athanasius on Arius’s side. The plural assigns
 the claim to his opponents, though it cannot by itself identify his source
-as Arius’s letter.
+as Arius’s letter. In the second oration the difficulty lies in
+[what Wisdom says about herself](history/made-and-begotten.md).
 
 How much can [Eusebius of Caesarea say by quotation alone](history/two-speakers.md)?
 
