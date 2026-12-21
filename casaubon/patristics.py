@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+from itertools import pairwise
 import json
 from pathlib import Path
 import re
@@ -329,6 +330,44 @@ def _word_matches(text, terms):
     for i in range(len(words) - size + 1):
         if words[i] == terms[0] and words[i:i + size] == terms:
             yield tokens[i][1], tokens[i + size - 1][2]
+
+
+def adjacent_pair(key, term, *, limit=20):
+    """Find two adjacent whole words in either order in one reading edition.
+
+    >>> from casaubon.patristics import adjacent_pair
+    >>> result = adjacent_pair("oration-27", "μοναι πολλαι")
+    >>> [(h["reference"], h["start"], h["end"], h["reversed"]) for h in result["hits"]]
+    [('8', 129, 141, True)]
+
+    As in whole-word concordance, letters with attached marks form words.
+    Other characters separate words. Case and accents fold only for lookup.
+    The query must yield exactly two words. Overlapping pairs follow reading
+    order and never cross a section boundary. Equal folded words count once
+    in direct order. Each form keeps the original separators and spelling at
+    zero-based, half-open offsets in read_edition(key)[2][reference].
+
+    The limit is 1–1000 hits (default 20). Only a further hit sets truncated.
+    A match alone establishes neither attribution nor dependence.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError("limit expects an integer from 1 to 1000")
+    terms = tuple(word for word, _, _ in _word_tokens(term))
+    if len(terms) != 2:
+        raise ValueError("Expected exactly two words.")
+    reverse = terms[::-1]
+    _, urn, sections = read_edition(key)
+    hits = []
+    for ref, text in sections.items():
+        for (left, start, _), (right, _, end) in pairwise(_word_tokens(text)):
+            pair = (left, right)
+            if pair != terms and pair != reverse:
+                continue
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hits.append(dict(edition=key, urn=urn, reference=ref, start=start,
+                             end=end, form=text[start:end], reversed=pair != terms))
+    return {"hits": hits, "truncated": False}
 
 
 def _context(text, start, end, width):
