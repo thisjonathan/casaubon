@@ -115,17 +115,33 @@ def untouched_review(s, tid):
         return rows[0]["seq"]
 
 
+def verification_events(s, task):
+    """A failed commit creation can precede the normal pair of verification packets."""
+    events = s.rows(
+        """SELECT seq,kind,payload FROM events WHERE task=?
+           AND kind IN ('inbox','decision','integration_blocked') ORDER BY seq DESC LIMIT 4""",
+        task["id"],
+    )
+    if [e["kind"] for e in events] == [
+        "integration_blocked", "inbox", "integration_blocked", "inbox"
+    ]:
+        previous = parse(events[3]["payload"])
+        if (
+            parse(events[2]["payload"]).get("reason") in (LEGACY_COMMIT_FAILURE, IDENTITY_FAILURE)
+            and previous.get("reason") == "verification required"
+            and previous.get("revision") == task["revision"] - 1
+        ):
+            return [events[0], events[1], events[3]]
+    return events[:3]
+
+
 def automatic_failure(s, t, data):
     """Classify a failed unattended check. Never retry an operator's verification,
     a deferral (including one during checks), or a combined-tree conflict.
     """
     if t["reason"] != "verification incomplete" or eligibility(s, t):
         return None
-    events = s.rows(
-        """SELECT kind,payload FROM events WHERE task=?
-           AND kind IN ('inbox','decision','integration_blocked') ORDER BY seq DESC LIMIT 3""",
-        t["id"],
-    )
+    events = verification_events(s, t)
     if [e["kind"] for e in events] != ["integration_blocked", "inbox", "inbox"]:
         return None
     blocked, current, previous = [parse(e["payload"]) for e in events]
@@ -208,11 +224,7 @@ def verification_start(s, task):
     if task["reason"] == "verification complete":
         # A pause between the checks and fast-forward consumes no review.
         # Any intervening decision (even a deferral) cancels this exception.
-        recent = s.rows(
-            """SELECT seq,kind,payload FROM events WHERE task=?
-               AND kind IN ('inbox','decision','integration_blocked') ORDER BY seq DESC LIMIT 3""",
-            task["id"],
-        )
+        recent = verification_events(s, task)
         if [event["kind"] for event in recent] == ["integration_blocked", "inbox", "inbox"]:
             blocked, checked, pending = (parse(event["payload"]) for event in recent)
             if (

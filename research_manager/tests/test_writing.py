@@ -106,9 +106,24 @@ class EditorialPasses(StubRepo):
         self.assertEqual(check(), "fail")
 
     def test_lost_evidence_requests_an_editorial_correction(self):
+        self.check_lost_evidence()
+
+    def test_recovered_commit_still_requests_an_editorial_correction(self):
+        self.check_lost_evidence(recover=True)
+
+    def check_lost_evidence(self, recover=False):
         first = next(t for t in writing.batch()["seeds"] if t["paths"] == [ARTICLE])
         self.launch(campaign=dict(self.patch, paths=["docs"], seeds=[first]),
                     write={ARTICLE: SAMPLE.replace("One passage.", "Different words.")})
+        if recover:
+            proc = self.start("--auto-verify", inject="""
+import sys
+from research_manager import integrate
+def fail(s, batch):
+    raise integrate.Conflict(integrate.LEGACY_COMMIT_FAILURE)
+integrate.combine = fail
+""")
+            self.assertEqual(proc.wait(timeout=30), 0)
         run = parse(self.cli("run", "demo", "--auto-verify", "--json"))
         self.assertFalse(run["integrated"])
         task = self.show("T001")
