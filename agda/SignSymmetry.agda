@@ -204,3 +204,77 @@ module Counts where
   failsReflection : (Proof (trial natural natural) (at plus natural one) →
                      Proof (trial natural personal) (at plus natural one)) → ⊥
   failsReflection back = noOne (back (fst merged))
+
+module GrantTransitions where
+  open Councils
+
+  record Change (s : Signed) (v w : Verdict) : Set₁ where
+    constructor change
+    field
+      source target : Grant → Set
+      retain : ∀ {g} → source g → target g
+      before : Status source s v
+      after : Status target s w
+
+  question = affirm (p-count t-personalwills t-one)
+  objection = affirm (p-count t-personalwills t-two)
+
+  -- Only the second optional grant is hypothetical. Its consequence,
+  -- the denial of one, is never itself a grant here.
+  data Scope (P Q : Set) : Grant → Set where
+    council : Scope P Q (book d-681)
+    cairo : P → Scope P Q (book d-2014)
+    two : Q → Scope P Q (local objection)
+
+  module _ {P Q : Set} where
+    private
+      recoverOne : Derive (Scope P Q) question → P
+      recoverOne (given ())
+      recoverOne (from-2014-8 (cairo p)) = p
+
+      recoverTwo : Derive (Scope P Q) (opposite question) → Q
+      recoverTwo (given ())
+      recoverTwo (rule-personalwillsTwoExcludesOne (given (two q))) = q
+      recoverTwo (rule-personalwillsThreeExcludesOne (given ()))
+
+    certify : ∀ v → Answer P Q v → Status (Scope P Q) question v
+    certify v rewrite agrees (Scope P Q) question v =
+      carry (λ p → from-2014-8 (cairo p)) recoverOne
+            (λ q → rule-personalwillsTwoExcludesOne (given (two q))) recoverTwo v
+
+  -- StatusLaws imports this file. All supplies its sign law and the
+  -- KnowledgeOrder interface here, keeping the dependency acyclic.
+  module Laws
+    (_⊑_ : Verdict → Verdict → Set)
+    (swap : Verdict → Verdict)
+    (Positive : Verdict → Set)
+    (bits : ∀ v → Answer (Positive v) (Positive (swap v)) v)
+    (coordinates : ∀ {v w} → v ⊑ w →
+      (Positive v → Positive w) × (Positive (swap v) → Positive (swap w)))
+    (monotone : ∀ {Γ Δ} s v w → (∀ {g} → Γ g → Δ g) →
+      Status Γ s v → Status Δ s w → v ⊑ w)
+    (reverse : ∀ {Γ} s v → Status Γ s v → Status Γ (opposite s) (swap v))
+    where
+
+    necessary : ∀ {s v w} → Change s v w → v ⊑ w
+    necessary {s} {v} {w} (change Γ Δ keep a b) =
+      monotone {Γ} {Δ} s v w keep a b
+
+    impossible : ∀ {s v w} → (v ⊑ w → ⊥) → Change s v w → ⊥
+    impossible reject step = reject (necessary step)
+
+    grants : Verdict → Grant → Set
+    grants v = Scope (Positive v) (Positive (swap v))
+
+    realize : ∀ {v w} → v ⊑ w → Change question v w
+    realize {v} {w} le =
+      change (grants v) (grants w) keep (certify v (bits v)) (certify w (bits w))
+      where
+      keep : ∀ {g} → grants v g → grants w g
+      keep council = council
+      keep (cairo p) = cairo (fst (coordinates le) p)
+      keep (two q) = two (snd (coordinates le) q)
+
+    oppositeChange : ∀ {s v w} → Change s v w → Change (opposite s) (swap v) (swap w)
+    oppositeChange {s} {v} {w} (change Γ Δ keep a b) =
+      change Γ Δ keep (reverse s v a) (reverse s w b)
