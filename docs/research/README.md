@@ -233,6 +233,7 @@ remains with the historian.
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 | [Can three documents establish what every pair misses?](hidden-bridges.md) | All 177 minimal signed supports are singletons. | [Exhaustive check](../../tests/test_research_hidden_bridges.py) |
 | [When does agreement survive intersecting grants first?](common-ground.md) | 18 of 231 pairs lose agreement on at least one sign. Four losses share a final rule. | [Exhaustive check](../../tests/test_inquiry_common_ground.py) |
+| [Do the dialogues reveal every rule?](minimal-rule-set.md) | 18 of 61 rules suffice and are necessary. Four pairs emerge on unasked questions. | [Exhaustive check](../../tests/test_inquiry_minimal_rule_set.py) |
 | [Who endorses prior absence?](attribution.md) | Shared and pooled verdicts divide nine assignments into six classes. | [Exhaustive check](../../tests/test_research_attribution.py) |
 | [How many speaker choices identify a clash?](voice-cost.md) | Three fixed pair questions suffice with exclusive grants, nine with sharing. | [Exhaustive check](../../tests/test_inquiry_voice_cost.py) |
 | [How much must each speaker report for the pooled Marian title?](minimal-pool.md) | 8 messages each, even with a direct birth of the Word. Allowing denial raises the minimum to 16. | [Exhaustive check](../../tests/test_inquiry_minimal_pool.py) |
