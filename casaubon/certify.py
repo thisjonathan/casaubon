@@ -300,13 +300,17 @@ class _Scope:
             pending.extend(lemma for _, lemma in step.blocked)
         return tuple(step for name, step in self.declarations.items() if name in seen)
 
-    def answer(self, n, query, verdict, description):
-        signed = _sample_literal(query, "query")
+    def resolve(self, query):
         opposite = query[1:] if query.startswith("!") else "!" + query
         yes, left = self.proof(query)
         no, right = self.proof(opposite)
         result = {(True, False): "supported", (False, True): "opposed",
                   (False, False): "open", (True, True): "both"}[yes, no]
+        return result, left, right
+
+    def answer(self, n, query, verdict, description):
+        signed = _sample_literal(query, "query")
+        result, left, right = self.resolve(query)
         if result != verdict:
             raise ValueError(f"{query!r}: expected {verdict!r}, derived {result!r}")
         tag = "unsettled" if verdict == "open" else result
@@ -329,7 +333,8 @@ def session_trace(samples, module="Sessions") -> tuple[str, tuple[AnswerTrace, .
     return source, tuple(answers)
 
 
-def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool = False) -> str:
+def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool = False,
+                  minimize_grants: bool = False) -> str:
     """Validate all rows and emit one answer, keeping all its grants by default.
 
     >>> from casaubon.dialogue import examples
@@ -337,19 +342,44 @@ def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool =
     >>> "read-362 : Grants" in source and "input-1 : Grants" not in source
     True
 
-    reduce_grants must be a boolean. True rechecks both signs using only
-    the books and locals reached by the selected proofs. This can renumber
-    inputs and lemmas. It does not search for a minimum or remove individual
-    clauses from a book.
+    >>> row = (("787",), ("represents(icon,word)",), "honourreaches(icon,word)", "supported", "")
+    >>> "input-1" in session_slice([row], 1, minimize_grants=True)
+    False
+
+    The two boolean options are mutually exclusive. reduce_grants keeps
+    the books and locals reached by the selected proofs. minimize_grants
+    starts from all grants and tries deleting each distinct local in
+    ascending lexical order, then each whole book in ascending key order.
+    Each deletion stands if rechecking both signs preserves the verdict.
+    A lost derivation cannot return after further deletions, so one pass
+    gives an inclusion-minimal context for this answer. Other answers can
+    change and a different order may retain fewer grants. Both options
+    regenerate the proof and may renumber inputs and lemmas.
     """
     if type(number) is not int or number < 1:
         raise ValueError("answer number must be a positive integer")
     if type(reduce_grants) is not bool:
         raise ValueError("reduce_grants must be a boolean")
-    return _sessions(samples, module, None, number, reduce_grants)
+    if type(minimize_grants) is not bool:
+        raise ValueError("minimize_grants must be a boolean")
+    if reduce_grants and minimize_grants:
+        raise ValueError("reduce_grants and minimize_grants are mutually exclusive")
+    return _sessions(samples, module, None, number, reduce_grants, minimize_grants)
 
 
-def _sessions(samples, module, answers, number=None, reduce_grants=False):
+def _minimal_grants(name, docs, assumptions, query, verdict):
+    for literal in assumptions:
+        remaining = tuple(p for p in assumptions if p != literal)
+        if _Scope(name, docs, remaining).resolve(query)[0] == verdict:
+            assumptions = remaining
+    for book in docs:
+        remaining = tuple(d for d in docs if d != book)
+        if _Scope(name, remaining, assumptions).resolve(query)[0] == verdict:
+            docs = remaining
+    return docs, assumptions
+
+
+def _sessions(samples, module, answers, number=None, reduce_grants=False, minimize_grants=False):
     module = _text(module, "Agda module name")
     if module.casefold() in ("base", "councils"):
         raise ValueError(f"Agda module name {module!r} conflicts with Base or Councils")
@@ -366,18 +396,20 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False):
             name, left, right = scope.answer(n, query, verdict, description)
             if n == number:
                 selected = scope
-                required = scope.required(left, right)
                 if reduce_grants:
+                    required = scope.required(left, right)
                     leaves = {step.grant for step in required if step.grant is not None}
                     docs, assumptions = key
                     books = tuple(doc for doc in docs if f"read-{doc}" in leaves)
                     locals_used = tuple(lit for i, lit in enumerate(assumptions, 1)
                                         if f"input-{i}" in leaves)
+                elif minimize_grants:
+                    books, locals_used = _minimal_grants(scope.name, *key, query, verdict)
+                if reduce_grants or minimize_grants:
                     # Keep the shared scope intact for validation of later rows.
                     selected = _Scope(scope.name, books, locals_used)
                     name, left, right = selected.answer(n, query, verdict, description)
-                    required = selected.required(left, right)
-                keep = {step.name for step in required}
+                keep = {step.name for step in selected.required(left, right)}
                 keep.add(name)
             if answers is not None:
                 answers.append(AnswerTrace(n, scope.name, name, *key, query, verdict,
