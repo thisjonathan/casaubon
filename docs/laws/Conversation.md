@@ -470,11 +470,13 @@ already derives p.** For necessity, the later pool has a one-step proof of
 p from the new grant. Any backward map must take that proof to an earlier
 proof of p.
 
-For sufficiency, a proof tree can use the new grant many times. At each
-such leaf, `substitute` inserts the earlier proof of p. Each old local
-grant keeps its voice, each documentary clause keeps its book, and each
-inference is rebuilt from its premises. An earlier local grant as in
-`RepeatedGrant` is one way to supply the required proof.
+An earlier proof of p suffices even when p serves as a premise in an
+argument for another claim. The function `substitute` inserts that proof
+at every local leaf that uses the new grant. Each old local grant keeps
+its voice and each documentary clause keeps its book. Since the premises
+still establish the same claims, the function can rebuild each inference
+with the same rule. An earlier local grant as in `RepeatedGrant` is one
+way to supply the required proof.
 
 In the letter trial [Documentary.backward](../../agda/Attribution.agda)
 takes A’s one-step proof to B’s letter proof lifted into the pool.

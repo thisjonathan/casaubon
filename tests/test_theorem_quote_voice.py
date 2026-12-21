@@ -217,6 +217,16 @@ class QuoteVoiceTests(unittest.TestCase):
                 self.assertEqual(pools[0], {"born(child,mary,human)", "god(word)"})
                 self.assertNotIn(WORD_BIRTH, pools[1])
 
+    def test_substitution_at_local_leaves(self):
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(guide.is_file(), guide)
+        article = guide.read_text(encoding="utf-8")
+        section = article.partition("[PriorDerivation.equivalence]")[2].partition("\n## ")[0]
+        prose = " ".join(section.split())
+        self.assertNotIn("a proof tree can use the new grant many times", prose)
+        self.assertIn("at every local leaf that uses the new grant", prose)
+        self.assertIn("Under `rule-title`, A’s new birth leaf expands to `rule-birth`", prose)
+
     def test_prior_derivability_law(self):
         module = ROOT / "agda/Attribution.agda"
         guide = ROOT / "docs/laws/Conversation.md"
