@@ -17,19 +17,21 @@ def editions():
     return json.loads((ROOT / "editions.json").read_text(encoding="utf-8"))["editions"]
 
 
-def _parts(element, quote=None):
+def _parts(element, quote=None, label=None):
     if element.tag == TEI + "quote":
         quote = element
-    yield quote, element.text or ""
+    elif quote is not None and element.tag == TEI + "label":
+        label = element
+    yield quote, label, element.text or ""
     for child in element:
         if child.tag not in (TEI + "note", TEI + "del"):
-            yield from _parts(child, quote)
+            yield from _parts(child, quote, label)
         # The tail belongs to the parent, even after a note or quotation.
-        yield quote, child.tail or ""
+        yield quote, label, child.tail or ""
 
 
 def _words(element):
-    for _, text in _parts(element):
+    for _, _, text in _parts(element):
         yield text
 
 
@@ -71,22 +73,25 @@ def read_edition(key):
     return title, body.attrib["n"], sections
 
 
-def quotation_spans(key, reference, *, include_rend=False):
+def quotation_spans(key, reference, *, include_rend=False, include_labels=False):
     """Return ordered (start, end) pairs for TEI quote elements in one section.
 
     >>> quotation_spans("marcellus", "2.2.41")
     [(36, 489)]
     >>> quotation_spans("marcellus", "2.2.41", include_rend=True)
     [(36, 489, 'blockquote')]
+    >>> quotation_spans("flacillus", "1", include_labels=True)
+    [(523, 559, ((523, 532),))]
 
-    With include_rend=True each tuple ends with the XML rend value or
-    None if absent. Values containing "merge" are returned verbatim.
-    Each visible quote keeps its own span.
+    include_rend appends the XML rend value verbatim or None if absent.
+    Each visible quote keeps its own span, even for "merge" values.
+    include_labels then appends a tuple of section-relative (start, end)
+    pairs for visible TEI labels inside that quote, in order, or ().
 
     Half-open Unicode indices slice read_edition(key)[2][reference]. Labels
     inside quotes and paragraph newlines count. Surrounding whitespace
-    is excluded. The pinned texts have no nested quotes.
-    Markup alone identifies neither speakers nor
+    is excluded. This supports the pinned editions with non-nested
+    quotes and non-nested labels. Markup alone identifies neither speakers nor
     unmarked quotations. A missing section raises ValueError.
     """
     _, body = _load_edition(key)
@@ -97,13 +102,14 @@ def quotation_spans(key, reference, *, include_rend=False):
         raise ValueError(f"No section {reference} in {key}.")
 
     spans = {}
+    labels = {}
     offset = 0
     for paragraph in paragraphs:
         # Defer a collapsed space until the next visible character, even
         # when the whitespace crosses an element boundary.
         beginning = offset
         space = False
-        for quote, text in _parts(paragraph):
+        for quote, label, text in _parts(paragraph):
             for char in text:
                 if char.isspace():
                     space = offset > beginning
@@ -113,11 +119,21 @@ def quotation_spans(key, reference, *, include_rend=False):
                     space = False
                 if quote is not None:
                     spans.setdefault(quote, [offset, offset])[1] = offset + 1
+                    if include_labels and label is not None:
+                        embedded = labels.setdefault(quote, {})
+                        embedded.setdefault(label, [offset, offset])[1] = offset + 1
                 offset += 1
         offset += 1  # paragraph newline
-    if include_rend:
-        return [(start, end, quote.get("rend")) for quote, (start, end) in spans.items()]
-    return [(start, end) for start, end in spans.values()]
+    result = []
+    for quote, (start, end) in spans.items():
+        row = (start, end)
+        if include_rend:
+            row += (quote.get("rend"),)
+        if include_labels:
+            ranges = labels.get(quote, {}).values()
+            row += (tuple((a, b) for a, b in ranges),)
+        result.append(row)
+    return result
 
 
 def concordance(term, *, limit=20, width=80):
