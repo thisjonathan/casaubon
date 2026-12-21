@@ -16,12 +16,30 @@ TITLE = "theotokos(mary)"
 
 
 class CoalitionTests(unittest.TestCase):
-    def test_editor_and_witnesses(self):
+    def coalition_trial(self):
         self.assertTrue(GUIDE.is_file())
         guide = GUIDE.read_text(encoding="utf-8")
         trial = re.search(r"^```dialogue\n(use none\nA uses none\n.*?)^```$", guide, re.M | re.S)
         self.assertIsNotNone(trial, "Missing case 10 coalition trial")
-        lines = trial[1].splitlines()
+        return guide, trial[1].splitlines()
+
+    def test_pool_order_selects_divinity_supplier(self):
+        guide, lines = self.coalition_trial()
+        session = dialogue.run(lines[:-1], quiet=True)
+        for order, supplier in (("A&B&E", "B"), ("E&B&A", "E")):
+            query = order + " ? " + TITLE
+            self.assertIn(query, guide)
+            report = session.turn(query)
+            self.assertEqual(report[0], "SUPPORTED  " + TITLE)
+            known = dialogue.close(*session.context(order.split("&")))
+            self.assertEqual(known.keys(), {CHILD, IDENTITY, GOD, WORD, TITLE})
+            origin = session.voices[supplier].claims[GOD]
+            self.assertEqual(known[GOD].origin, origin)
+            self.assertEqual([line.strip() for line in report if line.strip().startswith(GOD)],
+                             [f"{GOD}  ←  {origin}"])
+
+    def test_editor_and_witnesses(self):
+        guide, lines = self.coalition_trial()
         setup, grants, query = lines[:4], lines[4:-1], lines[-1]
         self.assertEqual(setup, ["use none", "A uses none", "B uses none", "E uses none"])
         self.assertEqual(query, "A&B&E ? " + TITLE)

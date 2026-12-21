@@ -246,6 +246,20 @@ The theorem does not assign the grants to authors. The three-voice
 each Python replay with that condition and checks the complete signed
 closures. It exhausts both rows without truncation.
 
+**Does the displayed proof need B?** In the full hypothetical trial,
+`A&B&E ? theotokos(mary)` pairs E’s direct grant of the Word’s human
+birth with B’s `god(word)`. Asking `E&B&A ? theotokos(mary)` next
+credits E with both premises. For a repeated local grant the
+[interpreter](../../casaubon/dialogue.py#L185-L193) keeps the first
+supplier in the question, even though B committed earlier.
+
+Both answers are `SUPPORTED` with the same complete signed closure
+{C, I, D, W, T}. For every subset above, reversing the question leaves
+the same set of grants, and the rules consult only those signs. The
+minimal coalitions therefore stay fixed. E alone suffices even when
+the displayed proof cites B. The order tells us nothing further about
+whom Cyril says Mary bore.
+
 ```sh
 python3.12 -B -m unittest tests.test_foundations_coalitions
 ```
