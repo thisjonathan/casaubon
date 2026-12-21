@@ -92,3 +92,16 @@ class Oration28DivisionTests(unittest.TestCase):
             self.assertEqual(out.getvalue(), f"{title}\n{urn}\n\n[28] {sections['28']}\n")
         with self.assertRaisesRegex(AssertionError, "§1"):
             self.assert_reading(chapters, shortened)
+
+    def test_each_paragraph_break_rejects_a_space(self):
+        chapters = chapter_paragraphs()
+        sections = patristics.read_edition("oration-28")[2]
+        self.assert_reading(chapters, sections)
+        for ref, offset in (("9", 1681), ("24", 1296)):
+            with self.subTest(ref=ref, offset=offset):
+                text = sections[ref]
+                self.assertEqual(text[offset], "\n")
+                flattened = sections.copy()
+                flattened[ref] = text[:offset] + " " + text[offset + 1:]
+                with self.assertRaisesRegex(AssertionError, f"§{ref}"):
+                    self.assert_reading(chapters, flattened)
