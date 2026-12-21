@@ -8,22 +8,42 @@ https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c2
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import unittest
+from xml.etree import ElementTree as ET
 
 from casaubon import patristics
 
 
 class Oration27DivisionTests(unittest.TestCase):
     def missing_section(self, edition, reference):
+        out = io.StringIO()
         err = io.StringIO()
-        with redirect_stderr(err), self.assertRaises(SystemExit) as exit_status:
+        with redirect_stdout(out), redirect_stderr(err), self.assertRaises(SystemExit) as exit_status:
             patristics.main([edition, reference])
         self.assertEqual(exit_status.exception.code, 2)
+        self.assertEqual(out.getvalue(), "")
         return err.getvalue().splitlines()[-1]
 
     def test_missing_ten_points_to_inline_numeral(self):
         diagnostic = self.missing_section("oration-27", "10")
         self.assertIn("No section 10 in oration-27.", diagnostic)
         self.assertIn("“10.” appears inline in the second paragraph of section 9.", diagnostic)
+
+    def test_all_sections_match_encoded_paragraphs(self):
+        xml = ET.parse(patristics.ROOT / "tlg2022.tlg007.1st1K-grc1.xml")
+        chapters = xml.findall(".//{*}body/{*}div/{*}div[@subtype='chapter']")
+        sections = patristics.read_edition("oration-27")[2]
+        self.assertEqual(list(sections), [chapter.attrib["n"] for chapter in chapters])
+        for chapter in chapters:
+            ref = chapter.attrib["n"]
+            with self.subTest(reference=ref):
+                # Keep text following each footnote, including the prose in §9.
+                for note in chapter.findall(".//{*}note"):
+                    tail = note.tail
+                    note.clear()
+                    note.tail = tail
+                paragraphs = [" ".join("".join(p.itertext()).split())
+                              for p in chapter.findall("{*}p")]
+                self.assertEqual(sections[ref], "\n".join(paragraphs))
 
     def test_section_nine_and_search(self):
         title, urn, sections = patristics.read_edition("oration-27")
