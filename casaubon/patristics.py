@@ -142,6 +142,25 @@ def note_tail_spans(key):
     return result
 
 
+def punctuation_spans(key, reference):
+    """Return ordered (start, end) pairs inside ‘…’ in one reading section.
+
+    >>> from casaubon.patristics import punctuation_spans
+    >>> punctuation_spans("arians-3", "62")
+    [(116, 140), (275, 294), (395, 464), (1833, 1873)]
+
+    Zero-based, half-open Unicode offsets slice read_edition(key)[2][reference].
+    Each U+2018 replaces any pending opener. The next U+2019 closes it,
+    even if it marks elision. The scan skips empty pairs and unmatched
+    marks and stops at the section boundary. A missing section raises
+    ValueError. These punctuation candidates identify neither a speaker
+    nor endorsement. The separate quotation_spans API reads TEI quotation
+    markup independently of punctuation.
+    """
+    text = _section_text(_section_paragraphs(key, reference))
+    return [match.span(1) for match in re.finditer("‘([^‘’]+)’", text)]
+
+
 def quotation_spans(key, reference, *, include_rend=False, include_labels=False):
     """Return ordered (start, end) pairs for TEI quote or q in one section.
 
@@ -341,29 +360,101 @@ def section_footnotes(key, reference):
     with a lemma. A section without footnotes returns an empty list. Unknown
     editions and missing sections raise ValueError.
     """
+    return _section_notes(key, reference, "footnote")
+
+
+def marginal_notes(key, reference):
+    """Return TEI notes marked type="marginal" in one section's XML order.
+
+    >>> from casaubon.patristics import marginal_notes
+    >>> notes = marginal_notes("arians-2", "68")
+    >>> [(n["note"], n["placement"]) for n in notes if n["placement"] == "division"]
+    [(1, 'division'), (6, 'division')]
+
+    As in section_footnotes, note counts all notes from one in the division
+    and placement distinguishes paragraph from division. Each record keeps
+    retained text in "text" and a tuple of TEI del strings in "deleted",
+    both with whitespace collapsed. A wholly deleted note has empty text.
+    The pinned marginal notes contain no nested notes. Placement alone
+    identifies neither a speaker nor a quotation boundary and adds no grant.
+    A section without marginal notes returns []. An unknown edition or
+    missing reading section raises ValueError.
+    """
+    return _section_notes(key, reference, "marginal")
+
+
+def _section_notes(key, reference, note_type):
     _, body = _load_edition(key)
     paragraphs = next((ps for ref, ps in _divisions(body) if ref == reference), None)
     if paragraphs is None:
         raise ValueError(f"No section {reference} in {key}.")
     inline = {note for p in paragraphs for note in p.iter(TEI + "note")}
-    return [
-        dict(note=ordinal, placement="paragraph" if note in inline else "division",
-             text=_section_text([note]))
-        for ref, ordinal, note in _notes(body)
-        if ref == reference and note.get("type") == "footnote"
-    ]
-
-
-def _matching_notes(body, needle, reference):
+    result = []
     for ref, ordinal, note in _notes(body):
+        if ref != reference or note.get("type") != note_type:
+            continue
+        row = dict(note=ordinal, placement="paragraph" if note in inline else "division",
+                   text=_section_text([note]))
+        if note_type == "marginal":
+            row["deleted"] = tuple(_section_text([d]) for d in note.iter(TEI + "del"))
+        result.append(row)
+    return result
+
+
+def _apparatus(node, numbers=()):
+    for child in node:
+        if child.tag == TEI + "div":
+            yield from _apparatus(child, (*numbers, child.attrib["n"]))
+        else:
+            # A deletion can also stand directly in a paragraph.
+            for element in child.iter():
+                if element.tag == TEI + "del":
+                    yield ".".join(numbers), "deletion", element
+                elif element.tag == TEI + "note" and element.get("type") == "marginal":
+                    yield ".".join(numbers), "marginal", element
+
+
+def search_apparatus(key, term, *, limit=20, width=80):
+    """Find overlapping substrings in marginal notes and marked deletions.
+
+    >>> from casaubon.patristics import search_apparatus
+    >>> result = search_apparatus("arians-3", "de incarn.29")
+    >>> [(h["reference"], h["region"]) for h in result["hits"]]
+    [('57', 'marginal')]
+
+    One digest-checked edition is searched in element opening order, then
+    left to right within each element. A marginal note keeps the text after
+    a nested deletion. The deleted words appear only in the deletion region.
+    Each form and context keeps its spelling with whitespace collapsed.
+    Neither region establishes a speaker or adds a grant.
+
+    Limit is 1–1000 occurrences (default 20). One further hit sets truncated.
+    Width is 1–240 code points (default 80), including the match. Blank
+    case- and accent-folded terms and oversized terms or matches raise ValueError.
+    """
+    needle = _search_needle(term, limit, width)
+    _, body = _load_edition(key)
+    hits = []
+    for ref, region, element in _apparatus(body):
+        text = _section_text([element])
+        for start, end in _matches(text, needle):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hits.append(dict(edition=key, reference=ref, region=region,
+                             form=text[start:end], context=_context(text, start, end, width)))
+    return {"hits": hits, "truncated": False}
+
+
+def _matching_notes(body, needle, reference, *, group_nested=False):
+    for ref, ordinal, note in _notes(body, group_nested=group_nested):
         if reference is not None and ref != reference:
             continue
-        text = _section_text([note])
+        text = _section_text([note], include_notes=group_nested)
         if needle in fold(text):
             yield ref, ordinal, note, text
 
 
-def lookup_notes(key, term, *, reference=None, limit=20):
+def lookup_notes(key, term, *, reference=None, limit=20, group_nested=False):
     """Return each matching TEI note once, in the pinned edition's XML order.
 
     >>> from casaubon.patristics import lookup_notes
@@ -376,9 +467,14 @@ def lookup_notes(key, term, *, reference=None, limit=20):
     ValueError. Each hit gives the edition key, urn, structural reference,
     one-based note ordinal within that division and full normalized text.
     As in search_notes, all TEI note types count, including notes outside
-    paragraphs. Nested notes have their own text. Whitespace collapses and
-    marked deletions are omitted. Position implies no quotation, speaker,
-    endorsement or grant.
+    paragraphs. By default nested notes count separately. With group_nested=True
+    only outer notes receive numbers and each includes its nested text in place.
+    Whitespace collapses and marked deletions are omitted. Position implies
+    no quotation, speaker, endorsement or grant.
+
+    >>> result = lookup_notes("oration-30", "Jer, xlvii", reference="2", group_nested=True)
+    >>> [(h["reference"], h["note"]) for h in result["hits"]]
+    [('2', 11)]
 
     The trimmed substring must have 1–240 code points after accent and
     case folding. Limit is 1–1000 notes (default 20). The first additional
@@ -390,7 +486,8 @@ def lookup_notes(key, term, *, reference=None, limit=20):
     if reference is not None and not any(ref == reference for ref, _ in _divisions(body)):
         raise ValueError(f"No section {reference} in {key}.")
     hits = []
-    for ref, ordinal, _, text in _matching_notes(body, needle, reference):
+    for ref, ordinal, _, text in _matching_notes(body, needle, reference,
+                                                group_nested=group_nested):
         if len(hits) == limit:
             return {"hits": hits, "truncated": True}
         hits.append(dict(edition=key, urn=body.attrib["n"], reference=ref,
@@ -424,9 +521,9 @@ def search_notes(key, term, *, limit=20, width=80, group_nested=False,
     but form and context retain the original spelling.
 
     With include_offsets=True, start and end are zero-based, half-open
-    Unicode indices in the full normalized note. By default they slice
-    the text returned by lookup_notes. With group_nested=True they index
-    the combined outer note. Even identical windows can then be distinguished.
+    Unicode indices in the full normalized note. They slice the text returned
+    by lookup_notes for the same reference, note number and group_nested setting.
+    Even identical windows can then be distinguished.
 
     >>> result = search_notes("decrees-grc", "θεου", width=4, include_offsets=True)
     >>> [(h["reference"], h["note"], h["start"], h["end"]) for h in result["hits"]]

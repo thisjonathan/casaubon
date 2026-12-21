@@ -571,10 +571,112 @@ compares the decision with direct evaluation of every tree through
 depth two for all 64 selections of pairs, before and after projection.
 It runs with `python3.12 -B -m unittest tests.test_theorem_separating_questions`.
 
+### Can we recover the omission without knowing how the editor read Cyril?
+
+In the closing explanation of *Theotokos* in his second letter to
+Nestorius, Cyril denies that the Word’s divinity took its beginning
+from the Virgin. The [indexed Greek and local gloss](../../sources/catalog.json#L95-L109)
+at `cyril-birth` locate the denial in the phrase τὴν ἀρχὴν τοῦ εἶναι.
+The editor of `431` takes this clause to deny that Mary gave divinity
+its origin. Why leave the very title Cyril is explaining to be proved?
+An editor who also records the title directly would give exactly the
+same answers while the argument is intact.
+
+The [wider mapping](../../sources/04-ephesus/case.json#L4-L23) makes
+the grounds of the title visible. Identity (I) lets us attribute the
+child’s human birth (B) to the Word. Given his divinity (G), the
+[title rule](../../casaubon/corpus.py#L68-L77) then licenses
+`theotokos(mary)`. Neither the denial of divine birth (D) nor the
+denial of divine origin from Mary (O) enters that inference. Only O
+comes from the indexed clause. The links to [Early Church Texts](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+and the [Ephesus collection](https://www.papalencyclicals.net/councils/ecum03.htm)
+identify the editions. Neither external text was consulted.
+
+The [study of missing premises](../research/grant-bundles.md) tells
+the reader which convention applies and limits what answers survive.
+Here we withhold the convention but give the reader **every signed
+conclusion** after exactly one of the nine premises disappears. Each
+omission admits two assignments. One leaves the title to inference,
+while the other adds it as a direct premise that survives every trial.
+We compare these assignments separately, without pooling them. A
+record contains every derivable sign but no proof histories. A question
+is OPEN within this fragment when neither sign occurs.
+
+Among the 18 assignments the computation finds **12 records**.
+None of the nine original premises can be rederived here, so its
+absence identifies the omission in every record. For each loss of
+I, G or B the inferred title becomes OPEN while the direct title
+remains SUPPORTED, giving six distinct records. The other six losses
+give just one record apiece. Whether we remove D, O, union (U), the
+child’s suffering (S), the denial of divine suffering (F) or the count
+of one subject (C), the proof through I, G and B survives. Each such
+record conceals the convention precisely because it settles the title.
+
+This distinction gives a general criterion for deciding when two
+origins may share a leaf. In [`TargetRecovery`](../../agda/Recovery.agda)
+the target can be the omission alone or the entire editorial choice.
+For a finite candidate list with decidable target equality,
+`targetCriterion` equates recovery within a given depth with separating
+every listed pair whose targets differ. The [reception criterion](../../agda/Manifestation.agda)
+explains why agreement on a fixed record must imply agreement on the
+target. Here the record itself depends on the tree we choose.
+`decideRecovery` generates the required pairs and calls `decideDepth`
+under the same finite menu and answer assumptions as for the fork.
+
+For a successful tree, `decode` scans the candidates for the first
+one whose path matches the supplied sequence of answers. It returns
+nothing if none matches. On a reachable path the actual candidate
+guarantees a match, and separation rules out a different target for
+any earlier match. Conversely, any decoder must give one answer on
+a shared path. Thus even an unrestricted decoder of those answers
+cannot repair a failed separation. The fork still allows arbitrary
+pair requirements, including lists that need not arise from a target.
+
+What further observation could reveal the convention? We retain the
+original record and ask for **only the title verdict** after one more
+withdrawal. Each trial starts afresh from the damaged premises.
+Withdrawing an already absent grant changes nothing. Withdrawing any
+one of I, G or B breaks the inferred route in every previously tied
+pair, yielding **18 records** for each of those three choices. Each
+of the other six choices leaves **12**. With the initial record given,
+the omission therefore costs zero further questions. Recovering both
+choices takes one in the worst case, and even a fixed choice of I
+suffices. Withdrawing O, when present, changes what can be proved
+about divine origin without telling us how the title was recorded.
+The intervention tests the editor’s practice and leaves the reading
+of Cyril’s denial intact.
+
+These are hypothetical withdrawals of individual local grants.
+Retaining the book grant for `431` would supply the lost premise again.
+The [book-free title criterion](../../agda/GrantSupports.agda) also
+allows a direct grant of the Word’s human birth, which would bypass I
+and B. Neither assignment supplies it. No reply or later declaration
+enters the trial.
+
+For each permitted question, `Withdrawal` removes the specified grants
+from the original scope. Given a certified verdict there,
+`signedObservation` identifies its positive coordinate with the
+existence of a derivation whose leaves all remain. `GrantSupports.inside`
+locates those leaves and `GrantSupports.rebuild` replays any such proof.
+The same argument for the opposite sign accounts for denials. A proof
+that no derivation survives supplies no signed denial. Restricting the
+search to minimal supports additionally needs extraction within every
+surviving scope. `PrivateSupply.byDeletion` suffices given decidable
+grant equality and derivability of the sign on finite grant lists.
+
+Agda checks the general law and a two-omission example in `TargetExample`.
+The [finite check](../../tests/test_theorem_separating_questions.py)
+compares forward closure with backward search for all 18 assignments
+and each of the nine interventions. From the repository root it runs with
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_separating_questions
+```
+
 ### Which sentences does the proof cover?
 
-Losing the order of the recipients still leaves a witness to the
-original existential question. To see how far that preservation
+In the fork, losing the order of the recipients still leaves a witness
+to the original existential question. To see how far that preservation
 extends, we need to specify what a question may ask of a witness.
 
 For a fixed signature S, `Conjunctive` takes a set V of variables for

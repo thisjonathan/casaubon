@@ -1,29 +1,125 @@
 # Which direct grants would have to be withdrawn?
 
-Start at the repository root. Find Leo's Latin phrase, then ask which
-hypothetical withdrawals change the verdict on human suffering.
+Cyril’s twelfth anathema requires confession that the Word suffered
+in the flesh and was crucified in the flesh. Suppose we hesitate to
+grant the first claim. How much of the case for the Word’s suffering
+have we lost?
 
-```sh
-python3.12 -B -m casaubon catalog crucifixus
-python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
-  --doc 431 --doc Cyril12 --doc Leo28 --max-checks 31
-```
+**Even within the anathema, the second claim suffices.** We can see
+what survives the withdrawal by turning to Leo’s letter to Flavian.
+On the reading adopted here, Leo starts with just what we have left
+in Cyril. Withholding the attribution of crucifixion to the Son
+would therefore cost Leo his only ground for affirming suffering.
 
-The [catalog](../../sources/catalog.json) transcribes “Et rursum Filius
-Dei crucifixus dicitur ac sepultus” at [leo-cross, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
-The local gloss reads “And again the Son of God is said to have been
-crucified and buried.” The editorial reading identifies the Son with the
-Word and takes the human respect from the surrounding contrast. The
-[case mapping](../../sources/04-ephesus/case.json) grants crucifixion.
-The [rule](../../casaubon/corpus.py) `cross` infers suffering. Reading
-“is said” as mere report would remove Leo's grant from both withdrawal
-sets below while leaving the full verdict SUPPORTED. Only local excerpts
-and mappings were consulted. External links identify the cited sources.
+## What survives the loss of one grant?
+
+In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+the Greek repeats σαρκὶ with both παθόντα and ἐσταυρωμένον. The
+local gloss of [cyril-cross](../../sources/catalog.json#L125-L140)
+reads “The Word of God having suffered in flesh and been crucified in
+flesh.” Taking the content of the confession as given and “in flesh”
+as specifying the human respect in both places, the editor records
+two premises, or *direct grants*, at one locator
+([Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm), Twelve Anathemas, 12).
+
+In [Leo’s Latin](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+the difficulty lies in *dicitur*. The catalog transcribes
+“Et rursum Filius Dei crucifixus dicitur ac sepultus” and glosses
+[leo-cross](../../sources/catalog.json#L141-L155) as “And again the Son of
+God is said to have been crucified and buried.” The
+[case notes](../../sources/04-ephesus/README.md#god-suffered) take
+“is said” to license the attribution to the Son, identify him with the
+Word and draw the human qualification from the surrounding contrast
+with divinity. On this reading [Leo28](https://www.newadvent.org/fathers/3604028.htm),
+*Letter 28 to Flavian*, V, opening paragraph, supplies crucifixion alone.
+
+Each fragment initially answers SUPPORTED to the question whether the
+Word suffered in the flesh, `suffered(word,human)`. Each row starts
+afresh with just the named fragment and withholds one grant from the
+[case mapping](../../sources/04-ephesus/case.json).
+
+| Fragment | Grant withheld | Verdict | Surviving ground |
+| --- | --- | --- | --- |
+| `Cyril12` | `crucified(word,human)` | SUPPORTED | Cyril names suffering directly. |
+| `Cyril12` | `suffered(word,human)` | SUPPORTED | Crucifixion entails suffering by `cross`. |
+| `Leo28` | `crucified(word,human)` | OPEN | Neither sign follows. |
+
+The first two verdicts coincide even though only the second depends
+on the [inference from crucifixion](../../casaubon/corpus.py#L70-L73).
+SUPPORTED alone cannot tell us whether the proof used `cross`. Even
+the [dialogue trace](../../casaubon/dialogue.py#L112-L134) for the intact
+anathema hides that possibility because it keeps the direct proof it
+finds first. The [Agda argument](../../agda/KnowledgeOrder.agda#L1228-L1254)
+goes further. Every derivation from the intact anathema can be
+transported to Leo’s fragment. Where Cyril grants suffering directly,
+`Letters.changed-proof` shows exactly how Leo’s crucifixion premise
+and `cross` replace that step.
+
+The last row gives the consequence of reading *dicitur* as mere report.
+OPEN describes the limits of this fragment and its rules. In Cyril’s
+case, the repetition of σαρκὶ gives us reason to read the two clauses
+together. Withholding just one grant tests what the other can establish
+even if we have little textual reason to separate them.
+
+## How much would the three witnesses have to lose?
+
+Cyril’s [second letter](https://www.papalencyclicals.net/councils/ecum03.htm)
+offers an argument independent of either crucifixion grant. In `431`,
+“Cyril II, union and birth” identifies Mary’s child with the Word
+(`sameperson(child,word)`), while “Cyril II, suffering” attributes
+suffering in the flesh to the child (`suffered(child,human)`). The rule
+`passion` lets us change the name of the sufferer without changing the
+respect in which he suffered.
+
+Each [whole document](../supports/README.md#which-documents-suffice-for-each-sign)
+therefore suffices alone. To undo the pooled conclusion we have to
+break **every proof**. The report numbers the two premises of
+`passion` **1** and **2** in the order just given. Grants **3**, **4**
+and **5** are the three rows of the table in order. Losing **3** alone
+leaves Leo’s attribution **5** available to `cross`, even if we also
+withhold Cyril’s direct grant **4**.
+
+Once we have withdrawn both crucifixion grants and the direct grant
+of suffering, we still have to withhold either the identification of
+the child or the attribution of suffering to him.
+The only inclusion-minimal sets that leave the question OPEN are
+**1, 3, 4, 5** and **2, 3, 4, 5**. Restoring any one member restores
+support. All other grants stay in the pool.
+
+On the rival reading of *dicitur*, **5** would already be absent from
+both sets. The pool would still answer SUPPORTED, although Leo would
+cease to be an independent witness. A
+[comparison](../dialogues/README.md#choosing-the-documents) would lose
+the shared conclusion because it retains only what each fragment
+establishes separately. Pooling lets a proof draw on all surviving
+premises together.
+
+## A signed question with BOTH
+
+If the witnesses disagree, a verdict can change while one side still
+has a proof. At Nicaea the [closing anathemas, §2](https://www.papalencyclicals.net/councils/ecum01.htm)
+deny that the Son once lacked existence. The [Nicene mapping](../../sources/01-nicaea/case.json)
+records under `325` the denial `!priorabsence(word)`. Near the close of
+[his letter to Eusebius](https://www.newadvent.org/fathers/27021.htm)
+(Theodoret, *Church History* I.4), `Arius` affirms the proposition.
+
+Asked about the **denial**, the pool answers BOTH. Withdrawing the
+council’s denial leaves the query OPPOSED, while withdrawing Arius’s
+affirmation leaves it SUPPORTED. Removing both yields OPEN, but either
+single withdrawal already changes the verdict. If existence before
+the ages (`beforeages(word)`) implied the denial, Arius himself would
+supply it and the first withdrawal would fail. The fragment keeps the
+two claims separate.
 
 ## Replay the baseline
 
-In a fresh `python3.12 -B dialogue.py` session with no initial documents,
-local grants or readings, enter
+The examples run offline from the repository root. Only local catalog
+records, mappings and notes were consulted. The external links identify
+editions and translations. Leo’s later letter serves as a comparison
+with Cyril, separate from the proceedings at Ephesus.
+
+A fresh `python3.12 -B dialogue.py` session begins with no documents,
+local grants or readings.
 
 ```text
 use 431 Cyril12 Leo28
@@ -32,41 +128,33 @@ A read suffering flesh
 A ? God suffered
 ```
 
-The first question is AMBIGUOUS. For a reduced replay delete that question
-and keep the other three lines. Both runs give SUPPORTED on the flesh
-reading. The dialogue shows Cyril's direct proof. The search also follows
-the two rules and keeps every attribution, numbered here as in the report.
+The first question is AMBIGUOUS. The reduced exchange omits it.
 
-| Grant numbers | Document and locator | Route |
-| --- | --- | --- |
-| 1, 2 | [431](https://www.papalencyclicals.net/councils/ecum03.htm), Cyril II, union and birth / Cyril II, suffering | `sameperson(child,word)` and `suffered(child,human)` together enable `passion`. |
-| 3, 4 | [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm), Twelve Anathemas, 12 | `crucified(word,human)` enables `cross`. The separate grant `suffered(word,human)` answers directly. |
-| 5 | [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to Flavian, V, opening paragraph | A second attribution of crucifixion also enables `cross`. |
+```text
+use 431 Cyril12 Leo28
+A read suffering flesh
+A ? God suffered
+```
 
-Removing 3 alone leaves 5 intact. To reach OPEN, withdraw **1, 3, 4, 5**
-or **2, 3, 4, 5**. Restoring any one member restores support. All other
-mapped grants stay in the pool. The trials leave documents and sessions
-unchanged. Pooling allows premises from different documents to combine.
-[Comparison](../dialogues/README.md#choosing-the-documents) intersects
-the consequences derived separately.
-
-## A signed question with BOTH
+Both sessions end with SUPPORTED on the strength of `Cyril12`.
+The following searches recover the excerpts and test the fragments
+separately before pooling them. Only minimal changes appear in the
+withdrawal report, so Cyril’s two single withdrawals leave no entry.
 
 ```sh
+python3.12 -B -m casaubon catalog cyril-cross
+python3.12 -B -m casaubon catalog crucifixus
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' --doc Cyril12 --max-checks 3
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' --doc Leo28 --max-checks 1
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
+  --doc 431 --doc Cyril12 --doc Leo28 --max-checks 31
 python3.12 -B -m casaubon.retractions '!priorabsence(word)' \
   --doc Arius --doc 325 --max-checks 3 --json
 ```
 
-The [mapping](../../sources/01-nicaea/case.json) gives the denial to
-[325, Closing anathemas §2](https://www.papalencyclicals.net/councils/ecum01.htm)
-and the affirmation to [Arius, Church History I.4, close of letter](https://www.newadvent.org/fathers/27021.htm).
-Both signs follow initially. Withdrawing the denial leaves the signed query
-OPPOSED. Withdrawing the affirmation leaves it SUPPORTED. Removing both
-gives OPEN, but either singleton already changes the verdict. Inferring a
-denial from `beforeages(word)` would make the first withdrawal ineffective.
-The current fragment keeps those claims separate.
-
-The Python function returns the same data as JSON. Try a smaller budget.
+The Python function returns the same data as JSON. With just one
+check the Nicene example reaches the withdrawal of the denial
+before it can try the affirmation.
 
 ```python
 from casaubon.retractions import analyze
@@ -80,29 +168,45 @@ assert first["remove"][0]["locator"] == "Closing anathemas §2"
 
 ## Scope and limits
 
-* Supply a typed signed query and repeat `--doc` for case-sensitive keys.
-  Repeated keys count once. The API also accepts an empty document list.
-  There are no implicit grants, readings or aliases. Invalid CLI input
-  exits with code 2. Both complete and truncated reports exit successfully.
-* Each `eligible` row identifies a document, signed claim, locator and URL.
-  The registry permits a claim only once per document. Different claims
-  at one locator remain separate. A [provenance graph](../provenance/README.md)
-  supplies every enabled route to either sign. Removing grants can only
-  disable routes, so a grant outside these routes cannot be necessary.
-* Try nonempty withdrawals by size, then by document key and claim.
-  Filter attributions before pooling identical surviving claims. Compute
-  fresh forward closure for every trial. A lost sign stays lost under
-  further withdrawals. Hence any smaller successful subset would make
-  some one-member restoration successful too. Each restoration was checked
-  earlier, including the free baseline. Every reported set is inclusion-minimal
-  even at cutoff. Sets may have different sizes.
-* For n eligible grants, completion costs 2^n − 1 trials. Time, memory and
-  output can grow exponentially. `max_checks` defaults to 4096 and accepts
-  nonnegative integers. TRUNCATED (`truncated: true` in JSON) means trials
-  remain. Increase the limit before treating an empty list as conclusive.
-  An OPEN baseline has no eligible grants and completes even at zero.
-* OPEN concerns this fragment alone. A signed denial differs from a
-  constructive proof of non-derivability. [Agda](../../agda/README.md)
-  checks emitted contexts. These hypothetical trials emit no certificates.
+Five eligible grants give **31 nonempty withdrawals**. Each grant can
+stay or go, and the unchanged baseline is free. In general the search
+takes 2^n − 1 checks for n eligible grants. Time, memory and output can
+grow exponentially. The first 25 checks here exhaust withdrawals of
+one, two or three grants without finding a change. An empty list at
+that point would miss both solutions.
 
-Run `python3.12 -B -m unittest tests.test_retractions` for the examples and cutoffs.
+The [search](../../casaubon/retractions.py) follows every enabled route
+to either sign in the [provenance graph](../provenance/README.md).
+Each `eligible` row gives a document, signed claim, locator and URL.
+A claim occurs at most once per document. Trials filter attributions
+before pooling identical surviving claims and computing fresh forward
+closure. They leave documents and sessions unchanged.
+
+The [law of preservation under inclusion](../../agda/README.md#when-can-a-verdict-change)
+explains why checking one restoration at a time suffices. Under the
+fixed rules, removing premises can only disable proofs.
+Hence no grant outside those routes is necessary for a change, and a
+lost sign stays lost. The search visits withdrawals by size, then by
+document key and claim. If a proper subset already changed the
+verdict, we could restore a grant outside that subset and the lost
+sign would still be absent. Every such restoration came earlier, so reported sets
+are inclusion-minimal even at cutoff. Their sizes can differ.
+
+The command accepts a typed signed query and one or more `--doc`
+options. Keys are case-sensitive and duplicates count once. The API
+also accepts an empty document list. Neither interface supplies
+implicit grants, readings or aliases. The nonnegative integer
+`max_checks` defaults to 4096. TRUNCATED (`truncated: true` in JSON)
+means trials remain. An OPEN baseline has no eligible grants and
+completes even at zero. Complete and truncated reports both exit
+successfully. Invalid command-line input exits with code 2.
+
+A signed denial is distinct from a constructive proof that no derivation
+exists. Forward closure and backward certificate search share premises
+and rules. [Agda](../../agda/README.md#what-the-check-establishes) checks
+emitted contexts. These hypothetical withdrawals emit no certificates.
+
+```sh
+python3.12 -B -m unittest tests.test_retractions
+python3.12 -B -m unittest tests.test_guide_retractions
+```
