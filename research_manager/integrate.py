@@ -12,6 +12,21 @@ from . import casebook, evidence, policy, promote, prose, verify
 from .store import Conflict, encode, git, lock, parse, sha
 
 RECKLESS_AUTHOR = "rmgr approve-all --reckless"
+# Older runners suppressed Git's stderr, including the missing-identity diagnostic.
+LEGACY_COMMIT_FAILURE = "git commit-tree failed. Check checkout, revision and permissions."
+IDENTITY_FAILURE = (
+    "Git cannot resolve the commit identity. Check git var GIT_AUTHOR_IDENT and "
+    "git var GIT_COMMITTER_IDENT, configure user.name and user.email, then restart --auto-verify."
+)
+
+
+def require_identity(root):
+    """Use the same Git environment as the integration commit, without creating an object."""
+    try:
+        for name in ("GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"):
+            git(root, "var", name)
+    except Conflict as exc:
+        raise Conflict(IDENTITY_FAILURE) from exc
 
 
 def fingerprint(value):
@@ -167,9 +182,29 @@ def automatic_failure(s, t, data):
     return None
 
 
+def commit_retry(s, task):
+    """One retry after a failure to create the commit, before any checks or decisions."""
+    if task["reason"] != "verification required":
+        return None
+    recent = s.rows(
+        """SELECT seq,kind,payload FROM events WHERE task=?
+           AND kind IN ('inbox','decision','integration_blocked') ORDER BY seq DESC LIMIT 2""",
+        task["id"],
+    )
+    if [row["kind"] for row in recent] != ["integration_blocked", "inbox"]:
+        return None
+    blocked, pending = (parse(row["payload"]) for row in recent)
+    if (
+        blocked.get("reason") in (LEGACY_COMMIT_FAILURE, IDENTITY_FAILURE)
+        and pending.get("reason") == task["reason"]
+        and pending.get("revision") == task["revision"]
+    ):
+        return recent[1]["seq"]
+
+
 def verification_start(s, task):
     if task["reason"] == "verification required":
-        return untouched_review(s, task["id"])
+        return untouched_review(s, task["id"]) or commit_retry(s, task)
     if task["reason"] == "verification complete":
         # A pause between the checks and fast-forward consumes no review.
         # Any intervening decision (even a deferral) cancels this exception.
@@ -423,7 +458,12 @@ def combine(s, batch):
     if len(batch["tasks"]) == 1:
         path = min(allowed, key=lambda p: (p.startswith("tests/"), p.startswith("docs/"), p))
         subject += " · " + path
-    return git(s.root, "commit-tree", tree, "-p", batch["head"], "-m", f"{subject}\n\n{details}")
+    try:
+        return git(s.root, "commit-tree", tree, "-p", batch["head"], "-m", f"{subject}\n\n{details}")
+    except Conflict:
+        # A laptop can change hostnames during a run, invalidating Git's inferred email.
+        require_identity(s.root)
+        raise
 
 
 def require_pass(label, checks):

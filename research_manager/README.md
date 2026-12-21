@@ -1085,6 +1085,16 @@ comments no longer count as proof holes. All required checks run again.
 With `--auto-revise`, eligible failures return to the author. Use `./rmgr show TASK` and
 `./rmgr monitor historical-catalog --once` to investigate them.
 
+Git must resolve the author and committer before an unattended integration run
+begins. If a change of hostname interrupts a run, check `git var GIT_AUTHOR_IDENT`
+and `git var GIT_COMMITTER_IDENT` in the repository. Setting `user.name` and
+`user.email` with `git config --local` makes them independent of the hostname.
+On restart, `--auto-verify` gives each eligible patch blocked by a failed
+`git commit-tree` one fresh attempt in task priority order, interleaved with new work. The
+original review must remain current. A deferral, a patch conflict or a second
+failed attempt leaves the patch for individual review. All local checks still
+apply.
+
 The two integration flags `--auto-verify` and `--fast-n-loose` are mutually
 exclusive. Either can be paired with `--auto-revise`.
 

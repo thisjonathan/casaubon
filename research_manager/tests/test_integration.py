@@ -696,6 +696,73 @@ verify.verify_packet = postpone
         self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
         self.assertIn("operator decision during verification", self.cli("summary", "demo"))
 
+    def break_commit(self, *, legacy=False):
+        # Simulate a hostname change *after* a successful startup check.
+        failure = (
+            'raise integrate.Conflict("git commit-tree failed. Check checkout, revision and permissions.")'
+            if legacy else
+            'integrate.git(s.root, "config", "--unset", "user.email")'
+        )
+        proc = self.start("--auto-verify", inject=f"""
+import sys
+from research_manager import integrate
+original = integrate.combine
+def fail(s, batch):
+    {failure}
+    return original(s, batch)
+integrate.combine = fail
+""")
+        self.assertEqual(proc.wait(timeout=30), 0)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+        self.assertEqual(self.show()["reason"], "verification required")
+
+    def test_commit_identity_recovery_reverifies_without_new_workers(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        self.git("config", "user.useConfigOnly", "true")
+        self.break_commit()
+        self.assertIn("Git cannot resolve", self.cli("monitor", "demo", "--once"))
+        self.cli("run", "demo", "--auto-verify", code=3)
+        self.assertEqual(len(self.db("SELECT * FROM events WHERE kind='integration_blocked'")), 1)
+        self.git("config", "user.email", "restored@example.invalid")
+        result = parse(self.cli("run", "demo", "--auto-verify", "--json"))
+        self.assertEqual(list(result["integrated"]), ["T001"])
+        self.assertEqual(self.git("log", "-1", "--format=%ce"), "restored@example.invalid")
+        self.assertTrue(self.show()["packet"]["evidence"]["verification"])
+        self.assertEqual(len(self.db("SELECT * FROM attempts")), 2)
+
+    def test_legacy_commit_retry_honors_deferrals(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        self.break_commit(legacy=True)
+        self.cli("decide", "T001", "defer", "--revision", "1", "--note", "Wait")
+        self.cli("run", "demo", "--auto-verify")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+        self.assertEqual(self.show()["state"], "inbox")
+
+    def test_legacy_commit_retry_uses_task_priority_and_checks_both_patches(self):
+        seed = self.patch["seeds"][0]
+        other = dict(seed, key="b", question="Additional test?", priority=100)
+        self.launch(
+            dict(self.patch, seeds=[dict(seed, priority=1), other]),
+            by_question={seed["question"]: {"tests/test_first.py": TEST},
+                         other["question"]: {"tests/test_second.py": TEST}},
+        )
+        self.break_commit(legacy=True)
+        result = parse(self.cli("run", "demo", "--auto-verify", "--json"))
+        self.assertEqual(result["calls"], 0)
+        self.assertEqual(set(result["integrated"]), {"T001", "T002"})
+        self.assertEqual(self.git("rev-parse", "HEAD^"), result["integrated"]["T002"])
+        for tid in result["integrated"]:
+            self.assertTrue(self.show(tid)["packet"]["evidence"]["verification"])
+
+    def test_legacy_commit_retry_is_bounded(self):
+        self.launch(write={"tests/test_extra.py": TEST})
+        self.break_commit(legacy=True)
+        self.break_commit(legacy=True)
+        self.assertEqual(len(self.db("SELECT * FROM events WHERE kind='integration_blocked'")), 2)
+        self.cli("run", "demo", "--auto-verify")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
+        self.assertEqual(self.show()["state"], "inbox")
+
     def test_pausing_between_verification_and_landing_rechecks_after_resume(self):
         self.launch(write={"tests/test_extra.py": TEST})
         proc = self.start(

@@ -658,6 +658,7 @@ def run(s, args):
         verify_run = getattr(args, "auto_verify", False)
         if verify_run or getattr(args, "fast_n_loose", False):
             integrate.recover_fast(s, cid if verify_run else None)
+            integrate.require_identity(s.root)
             fast = integrate.FastForward(s, verify_campaign=cid if verify_run else None)
             mode = (
                 "Auto-verify · local code execution and integration"
@@ -675,8 +676,12 @@ def run(s, args):
         backlog, rechecks = [], []
         if verify_run:
             for task in integrate.pending_verification(s, cid):
-                queue = rechecks if task["reason"] == "verification incomplete" else backlog
-                queue.append(task["id"])
+                if task["reason"] == "verification incomplete" or integrate.commit_retry(s, task):
+                    rechecks.append(task)
+                else:
+                    backlog.append(task["id"])
+            # Follow the same priority and tie-break order as fresh assignments.
+            rechecks = [t["id"] for t in sorted(rechecks, key=lambda t: (-t["priority"], t["seq"]))]
         revise = getattr(args, "auto_revise", False)
         first = True
         while True:
