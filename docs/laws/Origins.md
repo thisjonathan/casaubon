@@ -212,6 +212,78 @@ python3.12 -B -m unittest tests.test_theorem_three_views
 (cd agda && agda --no-libraries Origins.agda)
 ```
 
+## What if there is no first reading?
+
+Florence’s *ab uno principio* gives us no reason to expect a single
+participant in every reading. Even if all the readers count one
+principle, a single report of the form `single a` among reports of
+the form `joint a b` prevents reconstruction. Conversely, once the
+readers have supplied **ordered** sources, agreement on the constructor
+suffices however many readings we compare. The pair and triple above
+are finite instances of this existence criterion.
+
+Let I be a type of readings and P(i) the type of people in reading i,
+all in Agda’s `Set`. A person in the product is an assignment f giving
+a person f(i) at each i. To project a source s over assignments into
+reading i, `lift` evaluates each assignment in s at i. The theorem in
+[`IndexedSources`](../../agda/Origins.agda) says that **one source
+projects to the prescribed x(i) at every i exactly when we can give
+a shape k and show that every x(i) has shape k**.
+
+Projection preserves the constructor, so s itself supplies k
+(`IndexedSources.necessary`). In the other direction,
+`IndexedSources.reconstruct` reads the first participant of each
+report to form one assignment. For joint reports it reads the second
+participants to form another, even where the two coincide. These
+assignments give the required source without deciding equality of
+people or indices. The equations hold at each index. No equality of
+functions or uniqueness of the reconstructed term is asserted.
+
+### Does pairwise agreement supply the shape?
+
+Any reconstruction makes the shapes agree in pairs
+(`IndexedSources.pairwise`). Given one index j, its report supplies
+the common shape (`IndexedSources.fromIndex`). This explains why the
+two successive comparisons in `ThreeViews` suffice. If I is provably
+empty, every projection requirement is vacuous. Both a single empty
+assignment and a joint of two empty assignments work
+(`IndexedSources.emptyChoices`), so the reports cannot determine the
+constructor. A decision giving either an index or a proof of emptiness
+therefore suffices.
+
+When neither is supplied, the difficulty is choosing a constructor
+before we know whether any report will constrain it. **Turning pairwise
+agreement into a reconstruction for every family is equivalent to
+[weak excluded middle](Fourfold.md)**. For every proposition A this
+principle gives either a refutation of A or a refutation of its negation.
+Applying it to “some report is single” suffices. If that is impossible,
+all reports are joint. If its negation is impossible, any joint report
+would, by pairwise agreement, give precisely that negation. Thus every
+report is single (`IndexedSources.fromWeakEM`).
+
+For the converse, the indices are proofs of A and refutations of A,
+tagged so we can tell which we have. Each proof reports a single and
+each refutation a joint, using just one possible person throughout.
+Opposite indices would contradict each other, so the reports agree
+in pairs. A reconstruction with a single rules out a refutation of A,
+while a joint rules out A itself (`IndexedSources.toWeakEM`). This
+reduction concerns the general procedure. It adds no assumption to the
+Florence comparison, where the readings are given, and supplies no new
+premise about procession.
+
+The [finite check](../../tests/test_theorem_uniform_many.py) compares
+all 864 families on four person sets of sizes 2, 1, 3 and 2 with the
+projections of 12 singles and 144 ordered joints. Exactly 156 families
+occur. The one-person factor forces repetition in every joint, yet
+changing just the last joint to a single still prevents reconstruction.
+With no indices both constructors project to the same empty family.
+An empty person set at an existing index instead leaves no family to
+compare.
+
+```sh
+python3.12 -B -m unittest tests.test_theorem_uniform_many
+```
+
 ## Can three pairings describe the same two participants?
 
 Suppose three readers of *ex utroque* set aside the common names and
