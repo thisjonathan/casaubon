@@ -211,14 +211,46 @@ python3.12 -B -m unittest tests.test_theorem_resilient_observations
 
 ### What forces two natural wills?
 
-[Independence.agda](Independence.agda) fixes a single subject with two natures and one slot of each kind per nature. It models identification of slots by a split surjection. Write $q$ for the map sending a nature to the value of its slot. For each faculty independently, `recoverNature` and `readBack` give
+In [Chalcedon’s final confession](../docs/studies/07-wills.md#from-a-phrase-to-a-count)
+(`451`), the numeral in *ἐν δύο φύσεσιν* counts natures. Why should it
+also settle how many natural wills there are? Even if each nature has
+a will, the two might share one. A stronger reading requires that the
+will itself identify its nature of origin. A shared will would then
+have to give two different answers.
+
+[Independence.agda](Independence.agda) fixes one subject and gives each
+nature one slot for a will and one for an activity. For either faculty,
+$q(n)$ denotes the value assigned to the slot of nature $n$. The model
+allows the two slots to share a value. It also supplies a **section**
+that chooses, for each value, a slot mapped to it. A **reader** $r$
+must recover the original nature from the value of either slot.
+For the divine and human natures $D,H$, `recoverNature` and `readBack` give
 
 $$
 q(D)\ne q(H)\quad\Longleftrightarrow\quad
 \exists r\;\forall n,\ r(q(n))=n.
 $$
 
-The section of the surjection supplies a preimage for the reverse construction of a reader. With just the subject and natures fixed, `allFour` realizes all four pairs of counts for wills and activities. Recoverability for both leaves only $(2,2)$. This tests a possible bridge between the numerical fragments in [Chalcedon](../sources/05-chalcedon/README.md) and [Constantinople III](../sources/07-wills/README.md). Agreement of the wills requires separate data.
+When the images differ, taking the nature of the chosen slot gives
+a reader (`NatureReader.canonical`). Could another choice change the
+answer? For every value $x$, the section supplies a nature $n$ with
+$q(n)=x$ (`represents`). Every reader therefore returns $r(x)=r(q(n))=n$.
+In `Independence.At`, `NatureReader.unique` proves this pointwise
+agreement for any two readers of the same split quotient. Their
+read-back laws already imply distinct images.
+
+The section matters because it rules out unused values. Suppose the
+two slots reach `first` and `second` in a carrier that also contains
+`spare`. Both readers in `NatureReader.Unused` recover the right nature
+on each slot, yet one returns divine at `spare` and the other human
+(`NatureReader.Unused.disagree`). The [finite check](../tests/test_theorem_reader_unique.py)
+enumerates all assignments and readers on carriers of one to three values.
+
+Requiring recoverable origins for both faculties would force two wills
+and two activities. With only the subject and natures fixed, `allFour`
+realizes all four count pairs. Since the numeral in the confession
+supplies no such test of origin, the [mapping of Chalcedon](../sources/05-chalcedon/README.md)
+leaves both faculty counts open.
 
 ### Do two activities require two wills?
 
@@ -257,17 +289,21 @@ That choice can fail to respect both natures, as the third row shows.
 When compatible maps exist both ways, `roundTrip` proves they are inverse
 on each element. Even one will and one activity pass that stronger test.
 
-Could two compatible maps disagree somewhere else? For any source value
-$x$, the section picks a nature $n$ with $W(n)=x$ (`represents`). Both
-maps must therefore send $x$ to $E(n)$. If both natures represent $x$,
-compatibility forces $E(D)=E(H)$, so either choice gives the same value.
-`FacultyMap.unique` proves this pointwise agreement for arbitrary split
-quotients of these slots. It asserts no equality of functions or of the
-proof records that carry their compatibility laws. The proof needs
-neither function extensionality nor proof irrelevance.
+The reader question is a special case of this comparison. Sending each
+will to the tagged slot of its recovered nature gives a compatible map
+to the two distinct slots. Projecting the tags after `FacultyMap.unique`
+gives agreement of the readers. Both proofs use a more general fact,
+`FacultyMap.determinedByImages`. For any output type, prescribing the
+output on each $W(n)$ determines the function on the whole carrier
+if a compatible function exists.
+The prescription is $n$ for a reader and $E(n)$ for a faculty map.
+If the inputs coincide, only the latter can work, and only when
+$E(D)=E(H)$. Agreement is pointwise, without any claim of equality
+between functions or between proof records.
 
 In the third row every compatible map agrees with `merge` even though
-there is no compatible return map.
+there is no compatible return map. On the will side, every reader
+agrees with the nature of the chosen slot.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -288,6 +324,14 @@ noReturn = fst (snd (classification activity volition))
 agrees : (f : CountMap volition activity two one) (x : Occ volition) →
          Map.apply f x ≡ Map.apply merge x
 agrees f = unique f merge
+
+W : Quotient volition
+W = quotient volition two
+
+readsWill : (r : Occ volition → Nature₂) → NatureReader.Reads (image W) r →
+            (x : Occ volition) → r x ≡ origin W x
+readsWill r law = NatureReader.unique W r (origin W) law
+                    (NatureReader.canonical W (counts volition two))
 ```
 
 The [Python check](../tests/test_theorem_faculty_map.py) enumerates every

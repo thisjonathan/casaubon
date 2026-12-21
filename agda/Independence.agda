@@ -133,6 +133,14 @@ module At (T : Tri) where
     represents {activity} Q x with pick Q x | onto Q x
     ... | occ n tt | p = p
 
+    -- Prescribing the output on each slot determines it on the whole carrier.
+    determinedByImages : {Y : Set} (Q : Quotient i)
+      (f : Carrier Q → Y) (values : Nature C → Y) →
+      ((n : Nature C) → f (image Q n) ≡ values n) →
+      (x : Carrier Q) → f x ≡ values (origin Q x)
+    determinedByImages Q f values law x =
+      trans (cong f (sym (represents Q x))) (law (origin Q x))
+
     record Map (A : Quotient i) (B : Quotient j) : Set where
       constructor mapping
       field
@@ -168,8 +176,8 @@ module At (T : Tri) where
     private
       determined : (f : Map A B) (x : Carrier A) →
                    apply f x ≡ image B (origin A x)
-      determined {A = A} f x =
-        trans (cong (apply f) (sym (represents A x))) (respects f (origin A x))
+      determined {A = A} {B = B} f =
+        determinedByImages A (apply f) (image B) (respects f)
 
     unique : (f g : Map A B) (x : Carrier A) → apply f x ≡ apply g x
     unique f g x = trans (determined f x) (sym (determined g x))
@@ -190,3 +198,42 @@ module At (T : Tri) where
       (λ f → reflectsTwo f (counts j two) (counts i one)) ,
       factor (λ _ → counts j one) ,
       factor (λ p → ⊥-elim (counts i two p))
+
+  module NatureReader where
+    open FacultyMap using (image; origin; determinedByImages)
+
+    Reads : {X : Set} → (Nature C → X) → (X → Nature C) → Set
+    Reads q r = (n : Nature C) → r (q n) ≡ n
+
+    canonical : ∀ {k} (Q : Quotient k) → Has two Q → Reads (image Q) (origin Q)
+    canonical = readBack
+
+    unique : ∀ {k} (Q : Quotient k) (r s : Carrier Q → Nature C) →
+      Reads (image Q) r → Reads (image Q) s → (x : Carrier Q) → r x ≡ s x
+    unique Q r s left right x =
+      trans (determinedByImages Q r (λ n → n) left x)
+            (sym (determinedByImages Q s (λ n → n) right x))
+
+    -- An assignment outside Quotient. Read-back leaves spare unconstrained.
+    module Unused where
+      data Value : Set where first second spare : Value
+
+      assign : Nature C → Value
+      assign divine = first
+      assign human = second
+
+      missed : (n : Nature C) → assign n ≢ spare
+      missed divine ()
+      missed human ()
+
+      extend : Nature C → Value → Nature C
+      extend _ first = divine
+      extend _ second = human
+      extend fallback spare = fallback
+
+      reads : (fallback : Nature C) → Reads assign (extend fallback)
+      reads _ divine = refl
+      reads _ human = refl
+
+      disagree : extend divine spare ≢ extend human spare
+      disagree = distinctNatures
