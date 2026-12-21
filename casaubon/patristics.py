@@ -382,6 +382,50 @@ def _section_notes(key, reference, note_type):
     return result
 
 
+def _apparatus(node, numbers=()):
+    for child in node:
+        if child.tag == TEI + "div":
+            yield from _apparatus(child, (*numbers, child.attrib["n"]))
+        else:
+            # A deletion can also stand directly in a paragraph.
+            for element in child.iter():
+                if element.tag == TEI + "del":
+                    yield ".".join(numbers), "deletion", element
+                elif element.tag == TEI + "note" and element.get("type") == "marginal":
+                    yield ".".join(numbers), "marginal", element
+
+
+def search_apparatus(key, term, *, limit=20, width=80):
+    """Find overlapping substrings in marginal notes and marked deletions.
+
+    >>> from casaubon.patristics import search_apparatus
+    >>> result = search_apparatus("arians-3", "de incarn.29")
+    >>> [(h["reference"], h["region"]) for h in result["hits"]]
+    [('57', 'marginal')]
+
+    One digest-checked edition is searched in element opening order, then
+    left to right within each element. A marginal note keeps the text after
+    a nested deletion. The deleted words appear only in the deletion region.
+    Each form and context keeps its spelling with whitespace collapsed.
+    Neither region establishes a speaker or adds a grant.
+
+    Limit is 1–1000 occurrences (default 20). One further hit sets truncated.
+    Width is 1–240 code points (default 80), including the match. Blank
+    case- and accent-folded terms and oversized terms or matches raise ValueError.
+    """
+    needle = _search_needle(term, limit, width)
+    _, body = _load_edition(key)
+    hits = []
+    for ref, region, element in _apparatus(body):
+        text = _section_text([element])
+        for start, end in _matches(text, needle):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hits.append(dict(edition=key, reference=ref, region=region,
+                             form=text[start:end], context=_context(text, start, end, width)))
+    return {"hits": hits, "truncated": False}
+
+
 def _matching_notes(body, needle, reference):
     for ref, ordinal, note in _notes(body):
         if reference is not None and ref != reference:
