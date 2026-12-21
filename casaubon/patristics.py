@@ -324,6 +324,35 @@ def _notes(node, numbers=(), *, group_nested=False):
                 yield ".".join(numbers), ordinal, note
 
 
+def section_footnotes(key, reference):
+    """Return marked footnotes in XML order for one exact reading section.
+
+    >>> from casaubon.patristics import section_footnotes
+    >>> notes = section_footnotes("decrees-lat", "1.4")
+    >>> [(n["note"], n["placement"]) for n in notes]
+    [(1, 'paragraph'), (2, 'paragraph')]
+
+    Only TEI notes with type="footnote" qualify. The one-based note number
+    counts all notes in the division, as in lookup_notes. Text has decoded
+    entities and collapsed whitespace, excluding deletions and nested notes,
+    which have their own numbers. Placement records containment in a paragraph
+    or otherwise the division. It establishes neither attribution nor alignment
+    with a lemma. A section without footnotes returns an empty list. Unknown
+    editions and missing sections raise ValueError.
+    """
+    _, body = _load_edition(key)
+    paragraphs = next((ps for ref, ps in _divisions(body) if ref == reference), None)
+    if paragraphs is None:
+        raise ValueError(f"No section {reference} in {key}.")
+    inline = {note for p in paragraphs for note in p.iter(TEI + "note")}
+    return [
+        dict(note=ordinal, placement="paragraph" if note in inline else "division",
+             text=_section_text([note]))
+        for ref, ordinal, note in _notes(body)
+        if ref == reference and note.get("type") == "footnote"
+    ]
+
+
 def _matching_notes(body, needle, reference):
     for ref, ordinal, note in _notes(body):
         if reference is not None and ref != reference:
