@@ -54,10 +54,17 @@ class TwoSpeakersTests(unittest.TestCase):
         named, _, check = section("marcellus", "007", "1.4.23", "L477-L478")
         check(named.find("{*}p/{*}quote").tail, "ὁ Μάρκελλος")
         previous, _, check = section("marcellus", "007", "1.4.28", "L492-L493")
-        check(previous.find("{*}p/{*}quote/{*}label").tail, "Ἀστερίου γὰρ εἰρηκότος")
+        previous_label = previous.find("{*}p/{*}quote/{*}label")
+        self.assertEqual(previous_label.text, "(Nr. 15)")
+        reported = "πρὸ τῶν αἰώνων γεγενῆσθαι τὸν λόγον"
+        check(previous_label.tail, "Ἀστερίου γὰρ εἰρηκότος", reported,
+              "μὴ μόνον αὐτὸν τοῦ πράγματος, ἀλλὰ καὶ τοῦ γράμματος διαμαρτεῖν")
         current, reading, check = section("marcellus", "007", "1.4.29", "L495-L496")
         paragraph = current.find("{*}p")
         summary = "πρὸ τῶν αἰώνων γεγενῆσθαι τὸν υἱόν"
+        self.assertNotIn(summary, previous_label.tail)
+        self.assertNotIn(reported, paragraph.text)
+        self.assertIn("εἰς ἀνατροπὴν τοῦ " + summary, paragraph.text)
         check(paragraph.text, "προσθεὶς ἕτερα", "εἰς ἀνατροπὴν", summary,
               "ἐπιλέγει αὐτοῖς ῥήμασιν")
         quote = paragraph.find("{*}quote")

@@ -21,46 +21,64 @@ and make good any deficiencies.
 Who is asking whom to judge in *Against Marcellus*? Eusebius identifies
 the writer he is criticizing as *ὁ Μάρκελλος* in his comment at
 [1.4.23](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L477-L478).
-When the excerpt at [1.4.28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L492-L493)
-opens *Ἀστερίου γὰρ εἰρηκότος* (“for since Asterius said”), Asterius
-is the man whose claim the quoted writer disputes. That writer
-distinguishes being founded before the age from coming to be before
-the ages. On his reading, the wording of the proverb supports the
-first expression. Asterius has used the second.
+In the excerpt at [1.4.28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L492-L493)
+the opening *Ἀστερίου γὰρ εἰρηκότος* (“for since Asterius said”)
+introduces a third voice. Marcellus reports Asterius’s claim
+*πρὸ τῶν αἰώνων γεγενῆσθαι τὸν λόγον* (“that the Word came to be
+before the ages”) and appeals against him to the wording of the
+proverb. To be founded before the age, he insists, is one thing,
+to come to be before the ages another.
+
+That distinction alone would allow Marcellus to accept the conclusion
+on other grounds while disputing Asterius’s use of the verse. Yet he
+describes the result of Asterius’s reading in striking terms,
+*μὴ μόνον αὐτὸν τοῦ πράγματος, ἀλλὰ καὶ τοῦ γράμματος διαμαρτεῖν*
+(“that he errs not only in the substance of the matter but also
+in the wording”). A dispute confined
+to the wording would leave the first charge unexplained. The substance
+at issue could still be the sense of the proverb. Even so, the charge
+gives us reason to think that Marcellus objects to the teaching
+Asterius draws from it.
 
 At [1.4.29](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L495-L496)
-Eusebius bridges a gap. With *προσθεὶς ἕτερα* (“having added other
-things”) he passes over some of his opponent’s argument. With
-*εἰς ἀνατροπὴν* (“to overturn”) he assigns it a purpose. The claim
-under attack is *πρὸ τῶν αἰώνων γεγενῆσθαι τὸν υἱόν* (“that the Son came to be
-before the ages”). Only then comes *ἐπιλέγει αὐτοῖς ῥήμασιν* (“he adds
-in these very words”). The first person we hear, *ἀξιῶ* (“I ask”),
-belongs to the writer Eusebius presents as Marcellus. He wants his
-readers *πλείονας ἀποδείξεις προσθεῖναι* (“to add more proofs”).
-The two writers thus both enlist their readers, though one invites
-correction and the other asks for further arguments.
+Eusebius tells us how far he thinks that objection went. He passes
+over what Marcellus added (*προσθεὶς ἕτερα*, “having added other
+things”) but gives its purpose, *εἰς ἀνατροπὴν* (“to overturn”)
+the claim *πρὸ τῶν αἰώνων γεγενῆσθαι τὸν υἱόν* (“that the Son came to be
+before the ages”). The temporal phrase and verb recur exactly. Across
+the quotation boundary the grammatical subject of the infinitive has
+changed from the Word in the report of Asterius to the Son in
+Eusebius’s summary.
 
-The appeal for proofs makes a larger polemic quite plausible. Perhaps
-Eusebius accurately reports its conclusion. But a reader could reject
-Asterius’s use of a verse while accepting his conclusion on other
-grounds. The appeal never specifies the proposition to be overturned,
-and the promise of exact wording points forward across the break.
-We can attribute the request to Marcellus **as quoted by Eusebius**.
-For the purpose of the intervening argument we depend on Eusebius’s
-judgment. Even if “without any rejoinder” means that he forgoes a
-point-by-point reply, his choice of introduction does argumentative
-work. In [the discussion of the Son’s subsistence](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise)
-the decisive comment comes after the excerpt.
+Only now does Eusebius promise *ἐπιλέγει αὐτοῖς ῥήμασιν* (“he adds
+in these very words”). With *ἀξιῶ* (“I ask”), Marcellus calls on his
+readers *πλείονας ἀποδείξεις προσθεῖναι* (“to add more proofs”).
+Where Eusebius invited Flacillus to correct his work, Marcellus
+asks readers to extend his argument. We can attribute that request
+to Marcellus **as quoted by Eusebius**. The charge against Asterius
+lends weight to Eusebius’s account of the argument, but the request
+never names the proposition to be overturned. We cannot recover the
+missing steps or tell whether Marcellus himself made the change of
+subject. Even if “without any rejoinder” means forgoing a point-by-point
+reply, the introduction has already guided the reader’s judgment.
 
 ## What would a denial cost?
 
-Even granting Eusebius his summary leaves a difficulty. In
-[case 01](../../sources/01-nicaea/README.md), `beforeages(word)` asks
-whether the Word **existed** before the ages. Someone who denied that
-the Son **came to be** then might hold that he already existed.
-Counting the introduction as Marcellus’s denial of existence would
-therefore require two decisions, one about the speaker and one about
-the verb.
+The [case 01 mapping](../../sources/01-nicaea/README.md) records
+the Son’s existence before the ages in the close of
+[Arius’s letter](../../sources/01-nicaea/case.json#L19-L27) as
+`beforeages(word)`. Applying that convention here would let us
+transfer a claim about the Son to the Word. Yet in
+[the dispute over the Son’s subsistence](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise)
+Marcellus can speak of the Word already being in the Father while
+leaving open in what sense the Word was then Son. The exchange at
+1.4.28–29 gives us no assurance that he would accept the substitution.
+
+Even if we accept the summary as Marcellus’s position and take
+both names to refer to the same subject here, the verb still matters.
+Someone who denies that the Word **came to be** before the ages
+could do so because the Word already **existed**. On that reading
+the objection would support an affirmative answer to `beforeages(word)`.
 
 In this hypothetical exchange A starts without documents, commitments
 or assigned readings. The first question is `OPEN` because neither
@@ -94,8 +112,8 @@ A ? priorabsence(word)
 ```
 
 The reader omits the salutation encoded as a heading and runs the
-introduction and quotation together. In the XML the label “(Nr. 79)”
-inside the quotation at 1.4.29 is editorial numbering. The Greek
+introduction and quotation together. The XML labels “(Nr. 15)” at
+1.4.28 and “(Nr. 79)” at 1.4.29 are editorial numbering. The Greek
 excerpts are unchanged from the two local editions of Eusebius of
 Caesarea, Erich Klostermann, *Eusebius Werke* 4 (1906), via Open Greek
 and Latin’s [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/tree/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data)
