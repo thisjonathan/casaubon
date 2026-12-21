@@ -6,6 +6,14 @@ from casaubon import certify, dialogue
 from casaubon.registry import AGDA
 
 
+def stale_context(rows):
+    """Negative Agda control. Add a witness without rebuilding answer 67."""
+    source = certify.session_slice(rows, 67, "Stale", reduce_grants=True)
+    book = "    read-2014 : Grants (book d-2014)"
+    local = "    input-1 : Grants (local (affirm (p-count t-personalwills t-two)))"
+    return source.replace(book, book + "\n" + local, 1)
+
+
 class WillsSliceTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(hasattr(certify, "session_slice"))
@@ -14,10 +22,19 @@ class WillsSliceTests(unittest.TestCase):
 
     def test_cairo_supplies_one_personal_will_and_both_exclusions_are_blocked(self):
         full = certify.session_slice(self.rows, 67)
+        self.assertEqual(full, certify.session_slice(self.rows, 67, reduce_grants=False))
+        # Answer 67 is the first in its scope, with no unused search branches.
+        pinned = (AGDA / "Sessions.agda").read_bytes()
+        header = pinned[:pinned.index(b"module Scope-1 where")]
+        start = pinned.index(b"module Scope-16 where")
+        end = pinned.index(b"\n", pinned.index(b"  answer-67 =", start)) + 1
+        expected = header.replace(b"module Sessions where", b"module Slice where") + pinned[start:end]
+        self.assertEqual(full.encode(), expected)
         self.assertIn("read-681 : Grants (book d-681)", full)
         self.assertIn("read-2014 : Grants (book d-2014)", full)
 
         source = certify.session_slice(iter(self.rows), 67, reduce_grants=True)
+        self.assertEqual(source.count(": Grants ("), 1)
         self.assertNotIn("read-681", source)
         self.assertIn("read-2014 : Grants (book d-2014)", source)
         self.assertIn("proof-1 = from-2014-8 read-2014", source)
@@ -40,6 +57,7 @@ class WillsSliceTests(unittest.TestCase):
 
     def test_council_is_selected_but_cairo_also_supplies_two_natural_wills(self):
         source = certify.session_slice(self.rows, 68, reduce_grants=True)
+        self.assertEqual(source.count(": Grants ("), 1)
         self.assertIn("read-681 : Grants (book d-681)", source)
         self.assertNotIn("read-2014", source)
         self.assertIn("proof-1 = from-681-7 read-681", source)
@@ -49,6 +67,7 @@ class WillsSliceTests(unittest.TestCase):
         self.assertEqual(trial[0][:4], (("2014",), (), "count(naturalwills,two)", "supported"))
         other = certify.session_slice(trial, 1, reduce_grants=True)
         self.assertIn("proof-1 = from-2014-6 read-2014", other)
+        self.assertIn("answer-1 = proof-1 , absent-4", other)
 
     def test_hypothetical_second_count_replaces_absence_with_a_denial(self):
         books, _, query, _, _ = self.rows[66]
@@ -68,6 +87,16 @@ class WillsSliceTests(unittest.TestCase):
         self.assertNotIn("absent-", source)
         self.assertIn("answer-1 : Status Grants (affirm (p-count t-personalwills t-one)) both", source)
         self.assertIn("answer-1 = proof-1 , proof-3", source)
+
+        # The same two grants invalidate the old blocker for two personal wills.
+        def grants(module):
+            return module.split("data Grants", 1)[1].split("\n\n", 1)[0]
+
+        stale = stale_context(self.rows)
+        self.assertEqual(grants(stale), grants(source))
+        self.assertIn("absent-2 : Derive Grants (affirm (p-count t-personalwills t-two)) → ⊥", stale)
+        self.assertIn("absent-2 (given ())", stale)
+        self.assertIn("answer-67 = proof-1 , absent-4", stale)
 
     def test_later_rows_still_use_the_full_shared_context(self):
         self.assertEqual(certify.kernel().encode(), (AGDA / "Councils.agda").read_bytes())
