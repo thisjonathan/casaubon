@@ -1000,6 +1000,89 @@ grants. The precision of the Marian example goes further than the
 general result, which concerns membership and allows different proofs
 of the same sign.
 
+### Whose testimony explains the answer?
+
+In the [Latin excerpt from Leo’s Letter 28 to Flavian, V, opening
+paragraph](../../sources/catalog.json#L141-L155), the phrase
+*Filius Dei crucifixus dicitur* raises a difficulty for anyone asking
+whether the Word suffered.
+The catalog gloss gives “the Son of God is said to have been crucified”.
+If *dicitur* merely reports what others say, Leo’s fragment alone would
+leave the question OPEN. The [local reading of `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
+accepts the attribution, identifies the Son with the Word and takes the
+human respect from the accompanying contrast. On that reading the editor
+grants crucifixion alone. The inference from crucifixion to suffering
+belongs to the rule `cross`.
+
+Cyril’s second letter to Nestorius supplies a different argument.
+The [mapping for `431`](../../sources/04-ephesus/case.json#L8-L19)
+identifies Mary’s child with the Word in the account of union and birth.
+From §2 it takes the child’s human suffering. The rule `passion` changes
+the name of the sufferer while preserving the respect in which he
+suffers. Thus the same mapping can deny divine suffering without
+opposing the answer about human suffering. These readings use the local
+notes and catalog. Neither the [council text](https://www.papalencyclicals.net/councils/ecum03.htm)
+nor the [Latin edition](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+was consulted.
+
+In this constructed exchange each speaker begins without books,
+commitments or readings. The last question pools the premises of the
+two letters, bringing Leo’s later testimony into the comparison.
+
+```text
+A uses 431
+B uses Leo28
+A ? suffered(word,human)
+B ? suffered(word,human)
+A&B ? suffered(word,human)
+```
+
+All three answers are SUPPORTED. Even after deleting the two individual
+questions, the pooled explanation cites only Cyril. Both rules already
+have their premises when the scan begins, and the interpreter keeps
+the first proof it finds. Exchanging just `passion` and `cross` among
+the 61 rules gives Leo sole credit while preserving all 15 signed
+consequences of the pool. Each speaker alone still gives the original
+argument. Adding the separate `Cyril12` confession as a third document
+would settle the question before either rule ran, since the editor
+grants human suffering there directly. The order of discovery therefore
+cannot tell us whether Leo meant to endorse the attribution.
+
+The distinction matters even when we know [which sets of grants
+suffice](../research/hidden-bridges.md). That information identifies
+available arguments, while `eventual` tells us when both scans contain
+the answer. Neither decides which argument a reader sees.
+In [Recovery.Rounds](../../agda/Recovery.agda) a `FirstVisit` can introduce
+a proof only if its head was absent just before the visit. The proof
+already stored for any sign survives every later visit (`unchanged`).
+Forgetting this restriction gives an ordinary scan. Conversely,
+`firstComplete` recovers membership whenever we can decide at each
+visit whether its head is present. If present, its earlier proof suffices.
+
+For a fixed traversal, `deterministic` shows that agreement on the initial
+proofs suffices for agreement at every step. Changing the traversal asks
+more. Suppose each initial sign has a unique selected grant, so any ties
+among documentary sources have already been settled. Suppose also that
+for each **ungranted** sign at most one rule concluding it has all its
+premises provable from the selection. This test includes rules that
+become available on later passes. Then `orderIndependent` identifies
+the rule and every ordered branch down to the grant at each leaf for
+any sign reached in both traversals. Indeed the two last rules must
+coincide, and the argument repeats at each premise. Agreement ignores
+the evidence used to check absence. The condition suffices even for
+incomplete lists, though these may reach different signs.
+
+The Marian fragment satisfies both hypotheses, which explains why the
+delay in finding the title leaves its proof intact. In `Recovery.Suffering`
+the two rules compete for an ungranted head. With the three affirmative
+premises and Cyril’s divine denial, either visit order already gives the
+whole closure of this smaller fragment. Yet `forced` fixes the winner
+for each order, and `differentProofs` distinguishes the resulting
+[council derivations](../../agda/Councils.agda#L326-L333). Their leaves
+are clauses 1 and 7 of `431` or clause 1 of `Leo28`. This is a separate
+Agda example. The [regression](../../tests/test_foundations_certificates.py)
+uses the complete documents and traversal.
+
 ```sh
 python3.12 -B -m unittest tests.test_foundations_certificates
 (cd agda && agda --no-libraries --safe --without-K All.agda)

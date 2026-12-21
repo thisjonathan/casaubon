@@ -128,6 +128,42 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(scans, additions)
                 self.assertEqual(known.keys(), expected if "title" in rules else expected - {TITLE})
 
+    def test_first_proof_in_full_traversal(self):
+        target = "suffered(word,human)"
+        order = list(RULES)
+        i, j = order.index("passion"), order.index("cross")
+        self.assertLess(i, j)
+        order[i], order[j] = order[j], order[i]
+        exchanged = {key: RULES[key] for key in order}
+        pool = ("431", "Leo28")
+        expected = layers([p for d in pool for p in DOCS[d].claims], RULES.values())
+        self.assertEqual(len(expected), 15)
+        for rules, winner in ((RULES, "passion"), (exchanged, "cross")):
+            with self.subTest(winner=winner), patch.object(dialogue, "RULES", rules):
+                known = close(pool)
+                self.assertEqual(known.keys(), expected.keys())
+                self.assertEqual(dialogue.status(known, target), "supported")
+                for doc, route, leaves in (
+                    ("431", "passion", (IDENTITY, "suffered(child,human)")),
+                    ("Leo28", "cross", ("crucified(word,human)",)),
+                ):
+                    single = close((doc,))[target]
+                    self.assertEqual(single.origin, route + " · " + RULES[route].reason)
+                    self.assertEqual(single.premises, tuple(
+                        dialogue.Proof(p, doc + " · " + DOCS[doc].claims[p]) for p in leaves))
+                    if winner == route:
+                        self.assertEqual(known[target], single)
+                direct = close((*pool, "Cyril12"))[target]
+                self.assertEqual(direct, dialogue.Proof(target, "Cyril12 · Twelve Anathemas, 12"))
+
+        proof = (ROOT / "agda/Recovery.agda").read_text(encoding="utf-8")
+        for name in ("firstComplete", "orderIndependent", "passionSaved", "crossSaved",
+                     "differentProofs", "sameClosure"):
+            self.assertIn(f"{name} :", proof, name)
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        self.assertIn("`orderIndependent`", guide)
+        self.assertIn("Filius Dei crucifixus dicitur", guide)
+
     def test_checked_scans_and_guide(self):
         path = ROOT / "agda/Recovery.agda"
         self.assertTrue(path.is_file())

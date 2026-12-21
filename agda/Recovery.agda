@@ -250,6 +250,120 @@ module Rounds {D A R : Set} (grant : D → A → Set)
       chain base _ = base
       chain (up i) (up j) = up (chain i j)
 
+  -- One list can contain many consecutive passes. A second justification
+  -- for an existing sign cannot enter this state, even for a direct grant.
+  data FirstVisit (r : R) (V : A → Set) : A → Set where
+    saved : ∀ {p} → V p → FirstVisit r V p
+    fresh : (V (head r) → ⊥) → All V (body r) → FirstVisit r V (head r)
+
+  firstScan : List R → (A → Set) → A → Set
+  firstScan [] V = V
+  firstScan (r ∷ rs) V = firstScan rs (FirstVisit r V)
+
+  persists : ∀ rs {V} → V ⊆ firstScan rs V
+  persists [] x = x
+  persists (r ∷ rs) x = persists rs (saved x)
+
+  ordinary : ∀ rs {U V} → U ⊆ V → firstScan rs U ⊆ scan rs V
+  ordinary [] incl = incl
+  ordinary (r ∷ rs) {U} {V} incl = ordinary rs step
+    where
+    step : FirstVisit r U ⊆ Visit r V
+    step (saved x) = old (incl x)
+    step (fresh _ f) = add (λ i → incl (f i))
+
+  -- To replay an ordinary scan it suffices to decide the current head
+  -- at each prefix. No decision about equality of derivations is needed.
+  data Test (X : Set) : Set where
+    found : X → Test X
+    absent : (X → ⊥) → Test X
+
+  Tests : List R → (A → Set) → Set
+  Tests [] V = ⊤
+  Tests (r ∷ rs) V = Test (V (head r)) × Tests rs (FirstVisit r V)
+
+  firstComplete : ∀ rs {U V} → Tests rs V → U ⊆ V → scan rs U ⊆ firstScan rs V
+  firstComplete [] _ incl = incl
+  firstComplete (r ∷ rs) {U} {V} (test , rest) incl = firstComplete rs rest step
+    where
+    insert : Test (V (head r)) → All U (body r) → FirstVisit r V (head r)
+    insert (found x) f = saved x
+    insert (absent no) f = fresh no (λ i → incl (f i))
+
+    step : Visit r U ⊆ FirstVisit r V
+    step (old x) = saved (incl x)
+    step (add f) = insert test f
+
+  -- A retained rule node can never have been a seed. Remember that
+  -- invariant recursively, including at repeated premise positions.
+  data Selected : A → Set where
+    leaf : ∀ {p} → Seed p → Selected p
+    node : (r : R) → (Seed (head r) → ⊥) → All Selected (body r) → Selected (head r)
+
+  forget : Selected ⊆ Proof S
+  forget (leaf (start s g)) = read s g
+  forget (node r _ f) = fire r (λ i → forget (f i))
+
+  advance : ∀ r {V} → Seed ⊆ V → V ⊆ Selected → FirstVisit r V ⊆ Selected
+  advance r seeds chosen (saved x) = chosen x
+  advance r seeds chosen (fresh no f) = node r (λ x → no (seeds x)) (λ i → chosen (f i))
+
+  select : ∀ rs {V} → Seed ⊆ V → V ⊆ Selected → firstScan rs V ⊆ Selected
+  select [] seeds chosen = chosen
+  select (r ∷ rs) seeds chosen = select rs (λ x → saved (seeds x)) (advance r seeds chosen)
+
+  unchanged : ∀ rs {V} (seeds : Seed ⊆ V) (chosen : V ⊆ Selected) {p} (x : V p) →
+              select rs seeds chosen (persists rs x) ≡ chosen x
+  unchanged [] seeds chosen x = refl
+  unchanged (r ∷ rs) seeds chosen x =
+    unchanged rs (λ y → saved (seeds y)) (advance r seeds chosen) (saved x)
+
+  retained : ∀ rs → firstScan rs Seed ⊆ Selected
+  retained rs = select rs (λ x → x) leaf
+
+  -- Agreement observes the entire ordered tree, ignoring absence
+  -- witnesses and comparing functions on premise positions pointwise.
+  data Agree : ∀ {p q} → Selected p → Selected q → Set where
+    grantSame : ∀ {p} {x : Seed p} → Agree (leaf x) (leaf x)
+    ruleSame : ∀ {r a b} {f g : All Selected (body r)} →
+               (∀ {p} (i : p ∈ body r) → Agree (f i) (g i)) →
+               Agree (node r a f) (node r b g)
+
+  -- With the order fixed even competing rules are harmless.
+  Consistent : ∀ {V} → V ⊆ Selected → Set
+  Consistent {V} chosen = ∀ {p} (x y : V p) → Agree (chosen x) (chosen y)
+
+  deterministic : ∀ rs {V} (seeds : Seed ⊆ V) (chosen : V ⊆ Selected) →
+                  Consistent chosen → Consistent (select rs seeds chosen)
+  deterministic [] seeds chosen consistent = consistent
+  deterministic (r ∷ rs) {V} seeds chosen consistent =
+    deterministic rs (λ x → saved (seeds x)) (advance r seeds chosen) (λ x y → step x y refl)
+    where
+    step : ∀ {p q} (x : FirstVisit r V p) (y : FirstVisit r V q) → p ≡ q →
+           Agree (advance r seeds chosen x) (advance r seeds chosen y)
+    step (saved x) (saved y) refl = consistent x y
+    step (saved x) (fresh no _) refl = Base.⊥-elim (no x)
+    step (fresh no _) (saved y) refl = Base.⊥-elim (no y)
+    step (fresh _ f) (fresh _ g) _ = ruleSame (λ i → consistent (f i) (g i))
+
+  UniqueEnabled : Set
+  UniqueEnabled = ∀ r s → (Seed (head r) → ⊥) → head r ≡ head s →
+                  All (Proof S) (body r) → All (Proof S) (body s) → r ≡ s
+
+  module _ (fixed : ∀ {p} (x y : Seed p) → x ≡ y) (unique : UniqueEnabled) where
+    compareTrees : ∀ {p q} (x : Selected p) (y : Selected q) → p ≡ q → Agree x y
+    compareTrees (leaf x) (leaf y) refl with fixed x y
+    ... | refl = grantSame
+    compareTrees (leaf x) (node s no g) refl = Base.⊥-elim (no x)
+    compareTrees (node r no f) (leaf y) refl = Base.⊥-elim (no y)
+    compareTrees (node r a f) (node s b g) eq
+      with unique r s a eq (λ i → forget (f i)) (λ i → forget (g i))
+    ... | refl = ruleSame (λ i → compareTrees (f i) (g i) refl)
+
+    orderIndependent : ∀ rs ss {p} (x : firstScan rs Seed p) (y : firstScan ss Seed p) →
+                       Agree (retained rs x) (retained ss y)
+    orderIndependent rs ss x y = compareTrees (retained rs x) (retained ss y) refl
+
 module Marian where
   open Sessions.Scope-9 using (Grants; read-431; answer-29)
 
@@ -280,6 +394,23 @@ module Marian where
   head name = title
 
   open Rounds Clause body head Grants
+
+  fixed : ∀ {p} (x y : Seed p) → x ≡ y
+  fixed (start read-431 first) (start read-431 first) = refl
+  fixed (start read-431 second) (start read-431 second) = refl
+  fixed (start read-431 third) (start read-431 third) = refl
+  fixed (start read-431 fourth) (start read-431 fourth) = refl
+  fixed (start read-431 fifth) (start read-431 fifth) = refl
+
+  unique : UniqueEnabled
+  unique birth birth _ _ _ _ = refl
+  unique birth name _ ()
+  unique name birth _ ()
+  unique name name _ _ _ _ = refl
+
+  sameSelection : ∀ rs ss {p} (x : firstScan rs Seed p) (y : firstScan ss Seed p) →
+                  Agree (retained rs x) (retained ss y)
+  sameSelection = orderIndependent fixed unique
 
   embed : ∀ {p} → Proof Grants p → Derive Grants p
   embed (read g first) = from-431-1 g
@@ -348,6 +479,96 @@ module Marian where
 
   reverseAgrees : embed (fromScan titleFirst 2 twoScans) ≡ Base.fst answer-29
   reverseAgrees = refl
+
+-- Compare two grounds for a single predicate. This pool is a new
+-- example, not a claim that either document contains the other's grants.
+module Suffering where
+  data Pool : Grant → Set where
+    cyril : Pool (book d-431)
+    leo : Pool (book d-Leo28)
+
+  identity childPain crucified target divineDenial : Signed
+  identity = affirm (p-sameperson t-child t-word)
+  childPain = affirm (p-suffered t-child t-human)
+  crucified = affirm (p-crucified t-word t-human)
+  target = affirm (p-suffered t-word t-human)
+  divineDenial = deny (p-suffered t-word t-divine)
+
+  data Clause : Grant → Signed → Set where
+    unionBirth : Clause (book d-431) identity
+    suffering : Clause (book d-431) childPain
+    impassible : Clause (book d-431) divineDenial
+    letterV : Clause (book d-Leo28) crucified
+
+  data Rule : Set where passion cross : Rule
+
+  body : Rule → List Signed
+  body passion = identity ∷ childPain ∷ []
+  body cross = crucified ∷ []
+
+  open Rounds Clause body (λ _ → target) Pool
+
+  embed : ∀ {p} → Proof Pool p → Derive Pool p
+  embed (read g unionBirth) = from-431-1 g
+  embed (read g suffering) = from-431-7 g
+  embed (read g impassible) = from-431-8 g
+  embed (read g letterV) = from-Leo28-1 g
+  embed (fire passion f) = rule-passion (embed (f here)) (embed (f (later here)))
+  embed (fire cross f) = rule-cross (embed (f here))
+
+  missing : Seed target → ⊥
+  missing (start _ ())
+
+  ready : ∀ r → All Seed (body r)
+  ready passion here = start cyril unionBirth
+  ready passion (later here) = start cyril suffering
+  ready cross here = start leo letterV
+
+  competing : UniqueEnabled → ⊥
+  competing unique with unique passion cross missing refl
+    (λ i → forget (leaf (ready passion i))) (λ i → forget (leaf (ready cross i)))
+  ... | ()
+
+  order : Rule → Rule → List Rule
+  order r s = r ∷ s ∷ []
+
+  winner : ∀ r s → firstScan (order r s) Seed target
+  winner r s = saved (fresh missing (ready r))
+
+  forced : ∀ r s (x : firstScan (order r s) Seed target) →
+           Agree (retained (order r s) x) (retained (order r s) (winner r s))
+  forced r s x = deterministic (order r s) (λ y → y) leaf initial x (winner r s)
+    where
+    initial : Consistent leaf
+    initial (start cyril unionBirth) (start cyril unionBirth) = grantSame
+    initial (start cyril suffering) (start cyril suffering) = grantSame
+    initial (start cyril impassible) (start cyril impassible) = grantSame
+    initial (start leo letterV) (start leo letterV) = grantSame
+
+  -- Every possible last rule has the same head. Already the first
+  -- visit settles it, and every original sign survives both visits.
+  complete : ∀ r s → Proof Pool ⊆ firstScan (order r s) Seed
+  complete r s (read g c) = persists (order r s) (start g c)
+  complete r s (fire _ _) = winner r s
+
+  sameClosure : ∀ r s → firstScan (order r s) Seed ⊆ firstScan (order s r) Seed
+  sameClosure r s x = complete s r (forget (retained (order r s) x))
+
+  result : ∀ r s → Derive Pool target
+  result r s = embed (forget (retained (order r s) (winner r s)))
+
+  passionSaved : result passion cross ≡ rule-passion (from-431-1 cyril) (from-431-7 cyril)
+  passionSaved = refl
+
+  crossSaved : result cross passion ≡ rule-cross (from-Leo28-1 leo)
+  crossSaved = refl
+
+  differentProofs : result passion cross ≡ result cross passion → ⊥
+  differentProofs ()
+
+  disagree : Agree (retained (order passion cross) (winner passion cross))
+                   (retained (order cross passion) (winner cross passion)) → ⊥
+  disagree ()
 
 -- A hypothetical dependency, outside Councils. Even granting the
 -- opposite sign cannot supply a first proof of the looping sign.
