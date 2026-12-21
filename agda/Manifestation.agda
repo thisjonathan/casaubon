@@ -61,6 +61,40 @@ module At (M : Lambda) (g : Lambda.Ground M) where
   noRecovery {x} {y} neq same decode respects inverse =
     neq (trans (sym (inverse x)) (trans (respects x y same) (inverse y)))
 
+module ContextRestriction (M : Lambda) (g : Lambda.Ground M)
+                          {I : Set} (pick : I → Lambda.Context M g) where
+  open At M g
+
+  Tied : O → O → Set
+  Tied x y = (i : I) → law x (pick i) ≡ law y (pick i)
+
+  coarsen : ∀ {x y} → Same x y → Tied x y
+  coarsen same i = same (pick i)
+
+  Lossless : Set
+  Lossless = ∀ {x y} → Tied x y → Same x y
+
+  -- A question whose answer depends only on the full row must still
+  -- have a well-defined answer on each restricted row.
+  Preserves : Set
+  Preserves = (ask : O → R) →
+              (∀ {x y} → Same x y → ask x ≡ ask y) →
+              ∀ {x y} → Tied x y → ask x ≡ ask y
+
+  criterion : (Lossless → Preserves) × (Preserves → Lossless)
+  criterion = (λ recover ask respects tied → respects (recover tied)) ,
+              (λ keep tied c → keep (λ o → law o c) (λ same → same c) tied)
+
+  record Split : Set where
+    field
+      section : C → I
+      right : ∀ c → pick (section c) ≡ c
+
+  splitSuffices : Split → Lossless
+  splitSuffices s {x} {y} tied c =
+    trans (sym (cong (law x) (Split.right s c)))
+          (trans (tied (Split.section s c)) (cong (law y) (Split.right s c)))
+
 -- A witness to non-identifiability, with two genuinely different laws.
 -- The first coordinate chooses the response at each context. The second
 -- may be inspected in the source but is never observed by the episode.
@@ -134,6 +168,52 @@ module FiniteAdequacy where
   classification : (cs : List Bit) →
                    (Adequate cs → HasHi cs) × (HasHi cs → Adequate cs)
   classification cs = necessary cs , sufficient
+
+module DemoRestriction where
+  open At demo tt
+  open ContextRestriction demo tt
+
+  -- An arbitrary index type need not admit a search for a high entry.
+  AllLo : ∀ {I : Set} → (I → Bit) → Set
+  AllLo pick = ∀ i → pick i ≡ lo
+
+  classification : ∀ {I : Set} (pick : I → Bit) →
+                   (Lossless pick → AllLo pick → ⊥) ×
+                   ((AllLo pick → ⊥) → Lossless pick)
+  classification pick = necessary , sufficient
+    where
+    necessary : Lossless pick → AllLo pick → ⊥
+    necessary recover low =
+      Example.visible (recover {lo , lo} {hi , lo} (λ i → sym (low i)))
+
+    sufficient : (AllLo pick → ⊥) → Lossless pick
+    sufficient refute {x} {y} tied = FiniteAdequacy.fromHi {x} {y} equal
+      where
+      forceLo : law x hi ≢ law y hi → (c : Bit) → law x c ≡ law y c → c ≡ lo
+      forceLo neq lo eq = refl
+      forceLo neq hi eq = ⊥-elim (neq eq)
+
+      stable : ∀ {u v : Bit} → (u ≢ v → ⊥) → u ≡ v
+      stable {lo} {lo} _ = refl
+      stable {hi} {hi} _ = refl
+      stable {lo} {hi} h = ⊥-elim (h (λ ()))
+      stable {hi} {lo} h = ⊥-elim (h (λ ()))
+
+      equal : law x hi ≡ law y hi
+      equal = stable (λ neq → refute (λ i → forceLo neq (pick i) (tied i)))
+
+  only : Bit → ⊤ → Bit
+  only b _ = b
+
+  hiLossless : Lossless (only hi)
+  hiLossless {x} {y} tied = FiniteAdequacy.fromHi {x} {y} (tied tt)
+
+  hiNotSplit : Split (only hi) → ⊥
+  hiNotSplit s with Split.right s lo
+  ... | ()
+
+  loLoses : Lossless (only lo) → ⊥
+  loLoses recover = fst (classification (only lo)) recover (λ _ → refl)
 
 module Minimal where
   open At demo tt

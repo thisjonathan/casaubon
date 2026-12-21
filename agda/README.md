@@ -315,6 +315,52 @@ The [mathematical study](../docs/patterns/README.md) works through the examples.
 
 ## Which single context suffices?
 
+In [Cyril’s second letter and Leo’s Letter 28](../sources/04-ephesus/README.md#god-suffered),
+asking whether the Word suffered in the flesh yields `SUPPORTED`
+for both fragments. The [other reading of “God suffered”](../docs/language.md#what-a-document-can-settle)
+distinguishes them. The mapping of Cyril’s §2 (`431`) includes a denial
+of suffering in the divinity, while the editor takes Leo’s contrast
+in the opening paragraph of V (`Leo28`) to specify the human respect
+of the crucifixion. Asked whether the Word suffered in his divinity,
+the two fragments therefore yield `OPPOSED` for Cyril and `OPEN` for Leo.
+For these two documents and these two questions, keeping just the
+divine question preserves every distinction in the verdicts. Reading
+Leo’s contrast as a denial too would remove the distinction before
+we chose which question to keep.
+
+Here each document is an origin, each question a context and each
+verdict a response. The proof takes this table as given. It cannot decide
+which reading of Leo to adopt, and equal verdicts can conceal different
+grounds. For Cyril the attribution of suffering in the flesh depends
+on the identity of the child and the Word. For Leo it follows from
+the crucifixion.
+
+### What makes a selection lossless?
+
+Fix a ground in any `Lambda` system. A map `pick : I → C` selects
+contexts, possibly with repetitions. Two origins are `Same` if their
+responses agree at every context and `Tied` if they agree at every
+`pick i`. By [ContextRestriction.coarsen](Manifestation.agda), every
+pair already alike remains tied. Dropping columns can merge rows but
+can never separate them.
+
+The selection is **lossless** when every tie also implies `Same`.
+[ContextRestriction.criterion](Manifestation.agda) gives an equivalent
+test. Every question `ask : O → R` that gives one answer per full row
+must still give one answer per selected row. Losslessness guarantees
+this because tied origins have the same full row. Conversely, evaluation
+at any omitted context is itself such a question. If even one omitted
+answer varies within a tie, it witnesses the loss.
+
+A split surjection supplies a uniform guarantee. Given a section
+`s : C → I` with `pick (s c) ≡ c` for every `c`, the observation at
+`s c` settles agreement at `c` for any law
+([ContextRestriction.splitSuffices](Manifestation.agda)). Whether a
+particular law needs that much coverage depends on what its columns
+can distinguish.
+
+### Can a context be omitted entirely?
+
 In the [two-bit example](../docs/patterns/README.md#a-different-universal-question),
 an origin is a pair of bits. At ground `tt` in `demo`, the first bit
 chooses a response law. The second bit can vary freely in either row.
@@ -339,11 +385,21 @@ at `hi`. The same pair witnesses both
 [FiniteAdequacy.loFails](Manifestation.agda).
 
 Thus [FiniteAdequacy.singleton](Manifestation.agda) gives the unique
-shortest test. For instance, a reader comparing two records of responses
-can decide `Same` from the `hi` column alone. Even a complete record
-leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`).
-This result depends on the displayed response table. It gives no such
-test for arbitrary `Lambda` systems or historical documents.
+shortest list. With a single index sent to `hi`, the same argument
+proves [DemoRestriction.hiLossless](Manifestation.agda). No section
+can supply an index for `lo` ([DemoRestriction.hiNotSplit](Manifestation.agda)).
+Sending the index to `lo` instead merges the two rows
+([DemoRestriction.loLoses](Manifestation.agda)).
+
+An arbitrary index type may offer no way to search for an occurrence
+of `hi`. [DemoRestriction.classification](Manifestation.agda) gives the
+exact condition even then. It must be impossible that every index
+selects `lo`. Otherwise the pair above would be tied. Conversely, if
+tied origins differed at `hi`, each selected context would have to be
+`lo`. Since equality of bits is decidable, ruling out that difference
+establishes agreement at `hi` without producing an index. Even the full
+law leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`),
+so a record of the answers can dispense with the second bit.
 
 ### How many states must a record distinguish?
 
@@ -404,10 +460,19 @@ With three labels the test checks all 81 encoders against all 64 decoders.
 Of 5,184 pairs, 36 are exact. The 24 using two labels satisfy both
 conditions. The 12 using all three distinguish two origins in one row
 and fail both conditions.
-From the repository root the two checks run with
+
+The [context restriction check](../tests/test_theorem_context_restriction.py)
+varies the response law across all 256 binary tables on four origins
+and two contexts. For each of seven maps from zero, one or two indices,
+it compares ties, invariant bit-valued questions and possible sections.
+When the two columns report the two coordinates separately, keeping
+only `hi` loses the first coordinate.
+
+From the repository root the checks run with
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_finite_adequacy
+python3.12 -B -m unittest tests.test_theorem_context_restriction
 (cd agda && agda --no-libraries Manifestation.agda)
 ```
 
