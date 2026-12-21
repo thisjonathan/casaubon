@@ -120,9 +120,10 @@ of the letter supplies the denial `!created(spirit)` directly. The
 passages leave the relative order of the oration and the creed
 uncertain and establish no borrowing.
 
-Gregory considers the limits of such arguments from two sides.
+Gregory explores the limits of such arguments across the orations.
 Oration 27 asks [who may reason about God, and when](history/reasoning-about-god.md),
-Oration 28 [what lies beyond our grasp](history/negative-language.md).
+Oration 28 [what lies beyond our grasp](history/negative-language.md)
+and Oration 29 [when the Son was begotten](history/generation.md).
 
 ### Reading the passages offline
 
