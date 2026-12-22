@@ -2,6 +2,7 @@
 
 from codecs import BOM_UTF8
 from dataclasses import replace
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -121,9 +122,30 @@ class RoundTripTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "text"):
             tei.parse((xml.split("<back>")[0] + "</text></TEI>").encode())
 
-    def inspect_file(self, path, *args):
+    def inspect_file(self, path, *args, env=None):
         return subprocess.run([sys.executable, "-B", "-m", "casaubon.tei",
-                               "--inspect", path, *args], cwd=ROOT, capture_output=True)
+                               "--inspect", path, *args], cwd=ROOT, capture_output=True, env=env)
+
+    def test_inspect_utf8_stdout(self):
+        passage = self.by_id["constantinople-spirit"]
+        expected = (catalog.format_passage(passage) + "\n\n").encode("utf-8")
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "381.xml"
+            export = subprocess.run([sys.executable, "-B", "-m", "casaubon.tei",
+                                     "--document", "381", "--output", path],
+                                    cwd=ROOT, capture_output=True)
+            self.assertEqual(export.returncode, 0, export.stderr)
+            data = path.read_bytes()
+            self.assertEqual(tei.parse(data), (passage,))
+            for encoding in ("ascii:replace", "ascii:strict", "utf-8"):
+                env = dict(os.environ, PYTHONIOENCODING=encoding)
+                for flags in ((), ("--compare-catalog",)):
+                    with self.subTest(encoding=encoding, flags=flags):
+                        result = self.inspect_file(path, *flags, env=env)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(result.stdout, expected)
+                        self.assertIn(passage.excerpt.encode("utf-8"), result.stdout)
+                        self.assertEqual(path.read_bytes(), data)
 
     def check_invalid_file(self, path, data):
         path.write_bytes(data)
