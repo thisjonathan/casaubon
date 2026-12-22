@@ -6,6 +6,7 @@ import sys
 
 from . import catalog, dialogue
 from .corpus import DOCS, PREDS, RULES, SORTS
+from .language import lookup_phrase
 from .terms import parse_claim, require_canonical
 
 
@@ -75,6 +76,35 @@ def _fact(key, p, proof, anchors, excerpts):
             f'{_claim(p)} · {predicate} · {escape(doc.case)} · {source}</li>')
 
 
+def _phrase_note(move):
+    if move.op not in ("?", "+", "-") or len(move.actors) != 1:
+        return ""
+    command = move.text.partition("#")[0].strip()
+    phrase = lookup_phrase(command.split(None, 2)[2])
+    if phrase is None:
+        return ""
+    # Questions and commitments leave the speaker's reading unchanged.
+    sense = move.after.voices[move.actors[0]].lexicon[phrase.key]
+    return (f"<br>Phrase · <code>{escape(command)}</code> · Reading · "
+            f"<code>{escape(phrase.key)}={escape(sense)}</code>")
+
+
+def _trials():
+    trials = defaultdict(list)
+    for case in dialogue.CASES.values():
+        lines = case.path.read_text(encoding="utf-8").splitlines()
+        for move in dialogue.iter_history(lines, case.name + "/dialogue.txt"):
+            for index, (docs, local, p, verdict, location) in enumerate(move.samples):
+                # Subsequent samples are clashes in the revised context.
+                note = _phrase_note(move) if index == 0 else ""
+                books = ", ".join(map(escape, docs)) or "none"
+                assumptions = ", ".join(map(_claim, local)) or "none"
+                trials[_head(p)].append(
+                    f"{_claim(p)} · {verdict.upper()} · {escape(location)}"
+                    f"<br>Documents · {books}<br>Hypothetical commitments · {assumptions}{note}")
+    return trials
+
+
 def render():
     """Build the complete offline page from the current registry and signature."""
     dialogue.validate()
@@ -94,12 +124,7 @@ def render():
         for p in x.grants:
             excerpts[x.document, p].append(_link("text-" + x.id, x.id))
 
-    trials = defaultdict(list)
-    for docs, local, p, verdict, location in dialogue.examples():
-        books = ", ".join(map(escape, docs)) or "none"
-        assumptions = ", ".join(map(_claim, local)) or "none"
-        trials[_head(p)].append(f"{_claim(p)} · {verdict.upper()} · {escape(location)}"
-                                f"<br>Documents · {books}<br>Hypothetical commitments · {assumptions}")
+    trials = _trials()
 
     roles = defaultdict(list)
     for name, rule in sorted(RULES.items()):

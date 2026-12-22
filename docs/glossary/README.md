@@ -59,12 +59,21 @@ leaves two and three undecided.
 
 ### Does agreement on two wills settle the count of one?
 
-The [wills dialogue](../../sources/07-wills/dialogue.txt) holds the
-council text fixed while A and B choose different readings of “one will”.
-In the [Exposition, natural volitions and action](../../sources/07-wills/case.json),
-`681` grants `count(naturalwills,two)`, yielding `!count(naturalwills,one)`.
-The personal question `count(personalwills,one)` stays `OPEN` there.
-B then adds Cairo (`2014`, §8), which supplies it directly.
+In the [wills dialogue](../../sources/07-wills/dialogue.txt), A and B
+both ask about “one will” on the strength of Constantinople III (`681`).
+The [mapping of the Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21)
+grants `count(naturalwills,two)`. That count rules out one natural will,
+so A’s question meets with opposition. B counts the will of the acting
+subject. Even though the council mapping grants one subject, no rule
+turns that grant into a count of personal wills.
+
+In the [offline glossary](#offline-reference), **count → Trial judgments**
+shows `B ? one will` with `will=personal` at both lines 11 and 14.
+What changes between them is the evidence for `count(personalwills,one)`.
+The question stays `OPEN` under `681` alone. When B adds Cairo (`2014`),
+the [direct grant from §8](../../sources/07-wills/case.json#L34-L39)
+makes it `SUPPORTED`. The English phrase belongs to the hypothetical
+exchange. Neither mapping supplies a transcription of those words.
 
 ### Can the same answer have different grounds?
 
@@ -110,6 +119,26 @@ a string.
 from casaubon.glossary import render
 page = render()
 ```
+
+This short replay isolates B’s first question. Replacing the last line
+with `B ? count(personalwills,one)` gives the same formula and verdict.
+Only the phrase needs B’s choice of meaning.
+
+```sh
+python3.12 -B dialogue.py <<'EOF'
+use 681
+B read will personal
+B ? one will
+EOF
+```
+
+The glossary draws its rows from the registered transcripts. **Phrase**
+shows the command without comments and **Reading** gives the sense in
+force for that speaker at that turn. An explicit formula carries no
+reading even when the speaker has chosen one. A phrase commitment shows
+the premises available before the commitment. Any resulting clash has
+its own row with the updated premises. Ambiguous questions and reports
+produce no judgment rows.
 
 The first two commands below reproduce the table one phrase at a time.
 Each witness supplies its own premises. The remaining commands trace
