@@ -1,6 +1,7 @@
 """Compare two fragments or show signed judgments across a document matrix."""
 import argparse
 from collections.abc import Sequence
+from itertools import combinations
 import json
 import sys
 
@@ -193,6 +194,90 @@ def matrix(documents: Sequence[str], claims: Sequence[str]) -> dict:
         for p in queries
     ]
     return {"documents": keys, "rows": rows}
+
+
+def _minimum_sets(coverage, rivals, max_size, max_checks):
+    # A question separating nobody cannot occur in a minimum cover.
+    useful = [q for q in coverage if coverage[q]]
+    checked = 0
+    minima = []
+    for size in range(min(max_size, len(useful)) + 1):
+        for group in combinations(useful, size):
+            if checked == max_checks:
+                return minima, checked, True
+            checked += 1
+            if set().union(*(coverage[q] for q in group)) == rivals:
+                minima.append(list(group))
+        if minima:
+            return minima, checked, False
+    # All useful questions together cover every separable rival.
+    return [], checked, True
+
+
+def distinguish(target: str, questions: Sequence[str], *, projection: str = "closure",
+                max_size: int = 3, max_checks: int = 10000) -> dict:
+    """Compare one document with every other registered fragment in isolation.
+
+    Supply a nonempty sequence of explicit formulas. Each atom counts once,
+    in first occurrence order, since reversing its sign just permutes verdicts.
+    Compare both signs using closure, direct grants ("direct"), or closure
+    minus direct grants ("additional"). Ties agree on every supplied atom.
+    The nearest separable documents minimize the positive number of differing
+    verdicts. With only ties, distance is None and the empty set suffices.
+
+    Search by increasing size through max_size (nonnegative), checking at
+    most max_checks (positive) subsets of informative questions including
+    the empty set. If truncated, minimum_sets may omit equally small answers
+    or be empty because no cover was reached. Ties and distances are exact.
+
+    >>> from casaubon.compare import distinguish
+    >>> result = distinguish("431", ["!originates(mary,divine)"], max_size=1)
+    >>> result["ties"], result["minimum_sets"], result["truncated"]
+    ([], [['originates(mary,divine)']], False)
+    """
+    _check_documents([target])
+    if not isinstance(questions, Sequence) or isinstance(questions, str) or not questions:
+        raise ValueError("Give a nonempty sequence of questions.")
+    if projection not in ("closure", "direct", "additional"):
+        raise ValueError("Use closure, direct or additional.")
+    if type(max_size) is not int or max_size < 0:
+        raise ValueError("max_size must be a nonnegative integer.")
+    if type(max_checks) is not int or max_checks < 1:
+        raise ValueError("max_checks must be a positive integer.")
+
+    coverage = {dialogue.typed(q).removeprefix("!"): set() for q in questions}
+
+    def evidence(key):
+        grants = DOCS[key].claims
+        if projection == "direct":
+            return grants
+        closed = dialogue.close((key,))
+        return closed if projection == "closure" else closed.keys() - grants.keys()
+
+    known = evidence(target)
+    answers = {q: dialogue.status(known, q) for q in coverage}
+    distances = {}
+    for key in DOCS:
+        if key == target:
+            continue
+        other = evidence(key)
+        distances[key] = 0
+        for q, answer in answers.items():
+            if dialogue.status(other, q) != answer:
+                coverage[q].add(key)
+                distances[key] += 1
+
+    rivals = {key for key, count in distances.items() if count}
+    distance = min((distances[key] for key in rivals), default=None)
+    minima, checked, truncated = _minimum_sets(coverage, rivals, max_size, max_checks)
+    return {
+        "target": target, "projection": projection, "questions": list(coverage),
+        "ties": [key for key, count in distances.items() if not count],
+        "nearest": [key for key, count in distances.items() if count == distance],
+        "distance": distance, "minimum_sets": minima,
+        "max_size": max_size, "max_checks": max_checks,
+        "checked": checked, "truncated": truncated,
+    }
 
 
 def _matrix_report(result):
