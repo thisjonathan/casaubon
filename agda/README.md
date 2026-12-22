@@ -765,13 +765,17 @@ greatest. Of the fifteen partitions of all four verdicts, seven preserve
 the rows and none is greatest. The seven arise because BOTH can stand
 alone or join any existing block. That gives four extensions of the
 three separate verdicts and three of the partition combining the signs.
-Agda checks the earlier two-row example and the general argument below.
-The enumeration neither adds a grant nor settles the reading of Leo.
+Agda reaches the same two decisions on the displayed rows
+([RecodingChecks.occurringStates](Manifestation.agda) and
+[RecodingChecks.unusedState](Manifestation.agda)). The correspondence
+between those rows and the passages still depends on the readings above.
 
 ### When does a coarsest report exist?
 
-Omitting the divine question would already make Cyril and Leo
-indistinguishable. In that case [Postprocessing.necessary](Manifestation.agda)
+With the human question alone, the decision again rules out a coarsest
+report ([RecodingChecks.inadequate](Manifestation.agda)), but for a
+different reason. Omitting the divine question already makes Cyril and
+Leo indistinguishable, so [Postprocessing.necessary](Manifestation.agda)
 rules out **every** lossless report. With both questions retained,
 reporting each verdict unchanged works. The difficulty with BOTH arises
 only when we ask for one report that admits every harmless merger.
@@ -788,9 +792,26 @@ rows agree, [Unused.constant](Manifestation.agda) supplies a coarsest
 report with one label. The common row may still vary from one question
 to another. This argument needs no finite bound.
 
-For a finite table we can decide existence even when every state occurs.
-The pair criterion above tests a proposed report but leaves us to find
-one. Starting with separate states, [FiniteRecoding.candidate](Manifestation.agda)
+Consider three copies of Cyril’s row, with all four verdicts available.
+Each copy affirms human suffering and denies divine suffering. Giving
+both answers one label erases the contrast within each copy, yet it
+loses no distinction between copies. [RecodingChecks.identicalRows](Manifestation.agda)
+checks that the decision returns the constant report sending every
+verdict to SUPPORTED, the first state listed. Here SUPPORTED serves as
+a label. Cyril’s denial remains in the original row.
+
+This example suggests a shortcut that works even when every state
+occurs. For a nonempty enumeration, [FiniteRecoding.decide](Manifestation.agda)
+first tests the report that sends every state to the first one listed.
+If it is lossless, it is already coarsest because it identifies every
+pair of states. The choice of first state affects only the name of the
+label. An empty covering enumeration leaves no state to choose and no
+pairs to merge, so the identity on the empty type suffices
+([RecodingChecks.emptyStates](Manifestation.agda)).
+
+When the original rows differ, the constant report fails. We then
+need to find which mergers can coexist. Starting with separate states,
+[FiniteRecoding.candidate](Manifestation.agda)
 joins the current classes of each pair whose **isolated** merger passes
 [FiniteRecoding.decideLossless](Manifestation.agda). Testing the pair
 against the original table matters. If we tested it after earlier
@@ -814,8 +835,8 @@ Agda application is
 FiniteRecoding.decide M g pick origins contexts indices states _≟_
 ```
 
-[FiniteRecoding.decide](Manifestation.agda) tests the ordered pairs of
-listed states and then the combined report. Each losslessness test checks
+The pair construction considers all ordered pairs of listed states
+before testing the combined report. Each losslessness test checks
 whether any two origins agree on the recoded selection yet differ at an
 original context. Repetitions are allowed. The result supplies a report
 using states as labels or rules out a coarsest report into **any** small

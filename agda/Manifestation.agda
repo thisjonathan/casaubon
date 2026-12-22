@@ -764,12 +764,23 @@ module FiniteRecoding (M : Lambda) (g : Lambda.Ground M)
     found : (f : R → R) → Coarsest f → Decision
     impossible : (∀ {S : Set} (h : R → S) → Coarsest h → ⊥) → Decision
 
+  private
+    byPairs : Decision
+    byPairs with decideLossless candidate
+    ... | yes safe = found candidate (sufficient _≟_ safe coversPairs)
+    ... | no bad = impossible λ h best → bad λ {x} {y} tied →
+      Coarsest.lossless best {x} {y} λ i →
+        least h (necessary _≟_ best) (law x (pick i)) (law y (pick i)) (tied i)
+
+  -- With no states the pair construction starts and ends at the identity.
+  -- Otherwise a lossless constant already realizes every possible equality.
   decide : Decision
-  decide with decideLossless candidate
-  ... | yes safe = found candidate (sufficient _≟_ safe coversPairs)
-  ... | no bad = impossible λ h best → bad λ {x} {y} tied →
-    Coarsest.lossless best {x} {y} λ i →
-      least h (necessary _≟_ best) (law x (pick i)) (law y (pick i)) (tied i)
+  decide with items states
+  ... | [] = byPairs
+  ... | z ∷ _ with decideLossless (λ _ → z)
+  ...   | yes safe = found (λ _ → z) record
+      { lossless = safe ; greatest = λ _ _ _ _ _ → refl }
+  ...   | no _ = byPairs
 
 -- Two independent fragments, restricted to the three occurring answers.
 module Suffering where
@@ -822,3 +833,98 @@ module Suffering where
   noCoarsest f best = incompatible f (Coarsest.lossless best)
     (Coarsest.greatest best (report supported) mergeSupport supported unsettled refl)
     (Coarsest.greatest best (report opposed) mergeDenial opposed unsettled refl)
+
+-- Decision controls for the suffering table and three copies of Cyril's row.
+module RecodingChecks where
+  open Suffering using (Respect; human; divine; Answer; supported; opposed; unsettled)
+  open List using ([]; _∷_)
+
+  data Witness : Set where cyril arius leo : Witness
+
+  witnesses : Enumeration Witness
+  witnesses = enumeration (cyril ∷ arius ∷ leo ∷ [])
+    λ { cyril → here ; arius → there here ; leo → there (there here) }
+
+  questions : Enumeration Respect
+  questions = enumeration (human ∷ divine ∷ []) λ { human → here ; divine → there here }
+
+  answers : Enumeration Answer
+  answers = enumeration (supported ∷ opposed ∷ unsettled ∷ [])
+    λ { supported → here ; opposed → there here ; unsettled → there (there here) }
+
+  equal : (x y : Answer) → Decide (x ≡ y)
+  equal supported supported = yes refl
+  equal supported opposed = no λ ()
+  equal supported unsettled = no λ ()
+  equal opposed supported = no λ ()
+  equal opposed opposed = yes refl
+  equal opposed unsettled = no λ ()
+  equal unsettled supported = no λ ()
+  equal unsettled opposed = no λ ()
+  equal unsettled unsettled = yes refl
+
+  -- just embeds the occurring answers. The extra constructor nothing represents BOTH.
+  verdicts : Enumeration (Maybe Answer)
+  verdicts = enumeration (just supported ∷ just opposed ∷ just unsettled ∷ nothing ∷ [])
+    λ { (just supported) → here ; (just opposed) → there here
+      ; (just unsettled) → there (there here) ; nothing → there (there (there here)) }
+
+  equal₄ : (x y : Maybe Answer) → Decide (x ≡ y)
+  equal₄ nothing nothing = yes refl
+  equal₄ nothing (just _) = no λ ()
+  equal₄ (just _) nothing = no λ ()
+  equal₄ (just x) (just y) with equal x y
+  ... | yes refl = yes refl
+  ... | no apart = no λ { refl → apart refl }
+
+  rows : Witness → Respect → Answer
+  rows cyril = Suffering.answer Suffering.cyril
+  rows arius = Suffering.answer Suffering.arius
+  rows leo = λ { human → supported ; divine → unsettled }
+
+  module Test {O R I : Set} (origins : Enumeration O) (values : Enumeration R)
+              (eq : (x y : R) → Decide (x ≡ y)) (indices : Enumeration I)
+              (pick : I → Respect) (response : O → Respect → R) where
+    table : Lambda
+    table = record
+      { Ground = ⊤ ; Origin = λ _ → O ; Context = λ _ → Respect
+      ; State = λ _ → R ; Vessel = λ _ → ⊥
+      ; μ = response ; σ = λ _ → [] ; ι = λ x _ → x }
+
+    open FiniteRecoding table tt pick origins questions indices values eq public
+
+    outcome : Decision → Bit
+    outcome (found _ _) = hi
+    outcome (impossible _) = lo
+
+  module Copies = Test witnesses verdicts equal₄ questions (λ c → c)
+                       (λ _ c → just (rows cyril c))
+
+  report : Copies.Decision → Maybe (Maybe Answer → Maybe Answer)
+  report (Copies.found f _) = just f
+  report (Copies.impossible _) = nothing
+
+  identicalRows : report Copies.decide ≡ just (λ _ → just supported)
+  identicalRows = refl
+
+  module Occurring = Test witnesses answers equal questions (λ c → c) rows
+  module Full = Test witnesses verdicts equal₄ questions (λ c → c) (λ x c → just (rows x c))
+  module HumanOnly = Test witnesses answers equal (enumeration (tt ∷ []) (λ _ → here))
+                          (λ _ → human) rows
+
+  occurringStates : Occurring.outcome Occurring.decide ≡ hi
+  occurringStates = refl
+
+  unusedState : Full.outcome Full.decide ≡ lo
+  unusedState = refl
+
+  inadequate : HumanOnly.outcome HumanOnly.decide ≡ lo
+  inadequate = refl
+
+  empty : Enumeration ⊥
+  empty = enumeration [] λ ()
+
+  module Empty = Test empty empty (λ ()) questions (λ c → c) (λ ())
+
+  emptyStates : Empty.outcome Empty.decide ≡ hi
+  emptyStates = refl

@@ -116,6 +116,38 @@ class CoarseningTests(unittest.TestCase):
                 for v in (s, d, o):
                     self.assertTrue(any({b, v} in p for p in lossless))
 
+    def test_constant_report_on_identical_suffering_rows(self):
+        questions = ("suffered(word,human)", "suffered(word,divine)")
+        rows = [tuple(status(known, q) for q in questions)
+                for known in map(close, (["431"], ["Arius"], ["Leo28"]))]
+        copies = [rows[0]] * 3
+        self.assertEqual(copies, [("supported", "opposed")] * 3)
+        verdicts = ("supported", "opposed", "open", "both")
+
+        def lossless(table, pick, report):
+            def observed(row):
+                return tuple(report[row[i]] for i in pick)
+
+            return all(x == y or observed(x) != observed(y)
+                       for x, y in product(table, repeat=2))
+
+        constant = dict.fromkeys(verdicts, verdicts[0])
+        self.assertTrue(lossless(copies, (0, 1), constant))
+        self.assertFalse(lossless(rows, (0, 1), constant))
+        # Cyril and Leo agree on the human question before any recoding.
+        self.assertFalse(lossless(rows, (0,), {v: v for v in verdicts}))
+
+        # All.agda checks the constructor and returned function by reduction.
+        path = Path(__file__).resolve().parents[1] / "agda" / "Manifestation.agda"
+        self.assertTrue(path.is_file())
+        source = path.read_text(encoding="utf-8")
+        header = "module RecodingChecks where"
+        self.assertIn(header, source.splitlines())
+        checks = source.partition(header)[2]
+        self.assertIn("identicalRows : report Copies.decide ≡ just (λ _ → just supported)", checks)
+        for name in ("identicalRows", "occurringStates", "unusedState", "inadequate", "emptyStates"):
+            self.assertIn(f"  {name} = refl", checks.splitlines())
+
     def test_article_links_declarations(self):
         agda = Path(__file__).resolve().parents[1] / "agda"
         for name in ("Manifestation.agda", "README.md"):
@@ -126,6 +158,8 @@ class CoarseningTests(unittest.TestCase):
                                  ("FiniteRecoding", ("decideLossless", "candidate",
                                                      "coversPairs", "least", "decide")),
                                  ("Unused", ("agreement", "constant")),
+                                 ("RecodingChecks", ("identicalRows", "occurringStates",
+                                                     "unusedState", "inadequate", "emptyStates")),
                                  ("DemoPostprocessing", ("classification", "eraseLoses",
                                                          "noDecoder")),
                                  ("Suffering", ("mergeSupport", "mergeDenial",
