@@ -50,6 +50,19 @@ CREATE TABLE premises (
 );
 """
 
+# Bind language and a literal substring. Rule uses are optional for each grant.
+PHRASE = """
+SELECT p.id, p.excerpt, p.gloss, p.reading, p.locator, p.url,
+       g.document, g.literal, g.locator, r.rule, r.conclusion, r.reason
+FROM passages p
+LEFT JOIN links l ON l.passage = p.id
+LEFT JOIN grants g ON g.document = l.document AND g.literal = l.literal
+LEFT JOIN premises m ON m.literal = g.literal
+LEFT JOIN rules r ON r.rule = m.rule
+WHERE p.language = ? AND instr(p.excerpt, ?) > 0
+ORDER BY p.position, l.position, r.position
+"""
+
 # Bind a document key and an exact signed literal. Each pair shares one grant.
 BILINGUAL = """
 SELECT greek.excerpt, latin.excerpt, g.locator
