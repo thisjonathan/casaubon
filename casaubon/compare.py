@@ -230,7 +230,7 @@ def matrix(documents: Sequence[str], claims: Sequence[str], *, projection: str =
     return {"documents": keys, "rows": rows}
 
 
-def _minimum_sets(coverage, rivals, max_size, max_checks):
+def _minimum_sets(coverage, rivals, max_size, max_checks, *, first_only=False):
     # A question separating nobody cannot occur in a minimum cover.
     useful = [q for q in coverage if coverage[q]]
     checked = 0
@@ -242,6 +242,8 @@ def _minimum_sets(coverage, rivals, max_size, max_checks):
             checked += 1
             if set().union(*(coverage[q] for q in group)) == rivals:
                 minima.append(list(group))
+                if first_only:
+                    return minima, checked, False
         if minima:
             return minima, checked, False
     # All useful questions together cover every separable rival.
@@ -356,8 +358,9 @@ def distinguish(target: str, questions: Sequence[str], *, projection: str = "clo
 
 def distinguish_documents(target: str, documents: Sequence[str], questions: Sequence[str],
                            *, projection: str = "closure", max_size: int = 3,
-                           max_checks: int = 10000, include_verdicts: bool = False) -> dict:
-    """Find all smallest question sets separating a target from selected rivals.
+                           max_checks: int = 10000, include_verdicts: bool = False,
+                           first_only: bool = False) -> dict:
+    """Find minimum question sets separating a target from all separable rivals.
 
     Each document stands alone. Give nonempty sequences of registered keys
     and explicit formulas. Ignore the target and repeated keys in documents.
@@ -371,10 +374,15 @@ def distinguish_documents(target: str, documents: Sequence[str], questions: Sequ
 
     checked counts subsets of informative atoms, starting with the empty
     set. max_size bounds cardinality and max_checks bounds subset checks,
-    excluding verdict computation. If either limit prevents finishing the
+    excluding verdict computation. By default, if either limit prevents finishing the
     first successful size, ties remain exact but minimum is None and
     minimum_sets is empty. With max_checks=0 even the empty set goes
     unchecked. When all rivals tie, one check establishes a minimum of zero.
+
+    With first_only=True the search finishes at the first cover in input
+    combination order. All smaller sizes have already failed, so minimum
+    is exact and truncated is False even if other minima remain untested.
+    In this mode minimum_sets contains just that witness on success.
 
     With include_verdicts=True, verdicts maps the target and then each
     distinct rival in selection order to its answers in questions order.
@@ -395,12 +403,18 @@ def distinguish_documents(target: str, documents: Sequence[str], questions: Sequ
     ...                                max_checks=0)
     >>> result["ties"], result["checked"], result["truncated"], result["minimum"]
     (['553'], 0, True, None)
+    >>> from casaubon.registry import DOCS
+    >>> result = distinguish_documents("Vincent14", list(DOCS),
+    ...                                ["!fusion", "divided", "changed"],
+    ...                                first_only=True, max_checks=5)
+    >>> result["ties"], result["minimum_sets"], result["checked"]
+    ([], [['fusion', 'divided']], 5)
     """
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
     verdicts = {} if include_verdicts else None
     result = _distinguish(target, _selected_documents(documents), questions, projection,
-                          max_size, max_checks, verdicts=verdicts)
+                          max_size, max_checks, verdicts=verdicts, first_only=first_only)
     if verdicts is not None:
         result["verdicts"] = verdicts
     if result["truncated"]:
@@ -411,13 +425,15 @@ def distinguish_documents(target: str, documents: Sequence[str], questions: Sequ
     return result
 
 
-def _distinguish(target, documents, questions, projection, max_size, max_checks, *, verdicts=None):
+def _distinguish(target, documents, questions, projection, max_size, max_checks, *,
+                 verdicts=None, first_only=False):
     if type(max_size) is not int or max_size < 0:
         raise ValueError("max_size must be a nonnegative integer.")
     coverage, distances = _separations(target, documents, questions, projection, verdicts=verdicts)
     rivals = {key for key, count in distances.items() if count}
     distance = min((distances[key] for key in rivals), default=None)
-    minima, checked, truncated = _minimum_sets(coverage, rivals, max_size, max_checks)
+    minima, checked, truncated = _minimum_sets(coverage, rivals, max_size, max_checks,
+                                               first_only=first_only)
     return {
         "target": target, "projection": projection, "questions": list(coverage),
         "ties": [key for key, count in distances.items() if not count],
