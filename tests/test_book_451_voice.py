@@ -43,6 +43,38 @@ class ChalcedonVoiceTests(unittest.TestCase):
         self.assertEqual(extended["verdicts"]["451"][-1], "opposed")
         self.assertEqual(extended["verdicts"]["553"][-1], "open")
 
+    def test_assumption_alone_breaks_the_tie(self):
+        assumed = "assumed(word,human)"
+        self.assertNotIn(assumed, self.grants)
+        report = self.search("451", self.keys, [*self.grants, assumed],
+                             include_verdicts=True, max_size=1, max_checks=7)
+        self.assertEqual(report["ties"], [])
+        self.assertEqual(report["minimum"], 1)
+        self.assertEqual(report["minimum_sets"], [[assumed]])
+        self.assertEqual(report["checked"], 7)
+        self.assertFalse(report["truncated"])
+        for key in self.keys:
+            self.assertEqual(report["verdicts"][key][-1], "supported" if key == "451" else "open")
+
+    def test_zero_checks_preserve_individual_answers_without_a_minimum(self):
+        try:
+            report = self.search("451", self.keys, self.grants, max_checks=0,
+                                 include_verdicts=True)
+        except ValueError as error:
+            self.fail(f"A zero subset budget should still return the verdicts: {error}")
+        self.assertEqual(report["ties"], ["553"])
+        self.assertEqual((report["max_checks"], report["checked"]), (0, 0))
+        self.assertTrue(report["truncated"])
+        self.assertIsNone(report["minimum"])
+        self.assertEqual(report["minimum_sets"], [])
+        rows = compare.matrix(self.keys, report["questions"])["rows"]
+        self.assertEqual(report["verdicts"], {
+            key: [row["statuses"][i] for row in rows] for i, key in enumerate(self.keys)
+        })
+        for invalid in (-1, False, 0.0):
+            with self.subTest(max_checks=invalid), self.assertRaises(ValueError):
+                self.search("451", self.keys, self.grants, max_checks=invalid)
+
     def test_full_vocabulary_by_projection(self):
         questions = []
         for head in dialogue.PREDS:

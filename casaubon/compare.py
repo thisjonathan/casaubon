@@ -349,6 +349,8 @@ def distinguish(target: str, questions: Sequence[str], *, projection: str = "clo
     >>> result["ties"], result["minimum_sets"], result["truncated"]
     ([], [['originates(mary,divine)']], False)
     """
+    if type(max_checks) is not int or max_checks < 1:
+        raise ValueError("max_checks must be a positive integer.")
     return _distinguish(target, DOCS, questions, projection, max_size, max_checks)
 
 
@@ -371,7 +373,8 @@ def distinguish_documents(target: str, documents: Sequence[str], questions: Sequ
     set. max_size bounds cardinality and max_checks bounds subset checks,
     excluding verdict computation. If either limit prevents finishing the
     first successful size, ties remain exact but minimum is None and
-    minimum_sets is empty. When all rivals tie, the minimum is zero.
+    minimum_sets is empty. With max_checks=0 even the empty set goes
+    unchecked. When all rivals tie, one check establishes a minimum of zero.
 
     With include_verdicts=True, verdicts maps the target and then each
     distinct rival in selection order to its answers in questions order.
@@ -388,7 +391,13 @@ def distinguish_documents(target: str, documents: Sequence[str], questions: Sequ
     ...                                include_verdicts=True, max_size=1, max_checks=2)
     >>> result["questions"], result["verdicts"]
     (['suffered(word,divine)'], {'451': ['opposed'], '553': ['open']})
+    >>> result = distinguish_documents("451", ["553", "Vincent14"], ["divided"],
+    ...                                max_checks=0)
+    >>> result["ties"], result["checked"], result["truncated"], result["minimum"]
+    (['553'], 0, True, None)
     """
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
     verdicts = {} if include_verdicts else None
     result = _distinguish(target, _selected_documents(documents), questions, projection,
                           max_size, max_checks, verdicts=verdicts)
@@ -405,9 +414,6 @@ def distinguish_documents(target: str, documents: Sequence[str], questions: Sequ
 def _distinguish(target, documents, questions, projection, max_size, max_checks, *, verdicts=None):
     if type(max_size) is not int or max_size < 0:
         raise ValueError("max_size must be a nonnegative integer.")
-    if type(max_checks) is not int or max_checks < 1:
-        raise ValueError("max_checks must be a positive integer.")
-
     coverage, distances = _separations(target, documents, questions, projection, verdicts=verdicts)
     rivals = {key for key, count in distances.items() if count}
     distance = min((distances[key] for key in rivals), default=None)
