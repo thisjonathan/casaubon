@@ -18,6 +18,40 @@ class WitnessExplanationTests(unittest.TestCase):
         self.assertIsInstance(caught.exception, self.error)
         return caught.exception
 
+    def test_signature_difference(self):
+        binary = Model((), {"E": set()}, arities={"E": 2})
+        empty = Model((), {})
+        named = Model((0,), {}, {"root": 0})
+        unnamed = Model((0,), {})
+        left = Model((0,), {"A": set()}, {"z": 0, "y": 0})
+        right = Model((0,), {"B": set()}, {"x": 0})
+        legacy = Model((0,), {}, {1: 0, "z": 0, None: 0})
+        common = Model((0,), {}, {1: 0})
+        for check, phase in [(witness.verify_homomorphism, "homomorphism"),
+                             (witness.verify_retraction, "projection")]:
+            for a, b, kind, symbol, present in [
+                (binary, empty, "relation", "E", True),
+                (named, unnamed, "constant", "root", True),
+                (left, right, "constant", "x", False),
+                (Model((), {"Z": set(), "F": set()}), binary, "relation", "E", False),
+                (legacy, common, "constant", "z", True),
+            ]:
+                for source, target, expected in [(a, b, present), (b, a, not present)]:
+                    with self.subTest(phase=phase, symbol=symbol, expected=expected):
+                        e = self.failure(check, source, target, {v: v for v in source.vertices})
+                        self.assertEqual((e.phase, e.code), (phase, "signature"))
+                        self.assertTrue(hasattr(e, "symbol_kind"))
+                        self.assertEqual((e.symbol_kind, e.symbol), (kind, symbol))
+                        self.assertIs(e.expected, expected)
+                        self.assertIs(e.actual, not expected)
+
+            self.assertIsNone(check(legacy, legacy, {0: 0}))
+            self.assertIsNone(check(binary, Model((), {"E": set()}), {}))
+            unary = Model((), {"E": set()}, arities={"E": 1})
+            e = self.failure(check, binary, unary, {})
+            self.assertEqual((e.phase, e.code, e.symbol, e.expected, e.actual),
+                             (phase, "arity", "E", 2, 1))
+
     def test_named_product(self):
         _, board = list(examples())[1]
         kept, projection = core(board)

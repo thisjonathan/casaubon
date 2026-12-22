@@ -121,6 +121,38 @@ If formatting fails, the message gives the phase and code. The fields
 retain the original objects, even for a tuple containing an integer
 that exceeds Python's decimal conversion limit.
 
+## Which symbol is missing?
+
+An empty table for `E` declares a relation even when there are no vertices.
+If the target omits `E`, the empty map fails before the verifier looks for
+tuples to preserve.
+
+```python
+from casaubon.explore import Model
+from casaubon.witness import WitnessError, verify_homomorphism
+
+a = Model((), {"E": set()}, arities={"E": 2})
+b = Model((), {})
+try:
+    verify_homomorphism(a, b, {})
+except WitnessError as error:
+    assert (error.phase, error.code) == ("homomorphism", "signature")
+    assert (error.symbol_kind, error.symbol) == ("relation", "E")
+    assert error.expected is True and error.actual is False
+```
+
+For `signature`, the two booleans record presence in the source and target,
+respectively. Reversing these models reverses the flags. A retraction
+reports this difference during `projection`.
+
+The verifier checks constants (`symbol_kind == "constant"`) before relations
+(`"relation"`). Within each kind it selects the lexically first key present
+on just one side. If either model has a non-string constant key, it checks
+constants in source insertion order followed by target insertion order,
+skipping shared keys. This allows incomparable keys in legacy models.
+Once the keys agree, conflicting known arities give the separate `arity`
+diagnostic. Only `signature` sets `symbol_kind`.
+
 ## Check sorts explicitly
 
 Both checks accept the same pair of vertex dictionaries as
