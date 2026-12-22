@@ -383,6 +383,8 @@ function navigate(control,change) {
   control.onchange = () => {
     change();
     keepVisible();
+    // Tab can finish scrolling before PageDown. Recheck both until the next gesture.
+    document.addEventListener("scrollend",keepVisible);
   };
   // Closed native selects handle these keys differently across platforms.
   // A preceding PageDown may finish scrolling after the first measurement.

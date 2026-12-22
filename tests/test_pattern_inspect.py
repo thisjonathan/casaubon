@@ -47,6 +47,17 @@ class MapTests(unittest.TestCase):
         native = self.page.partition("control.onchange")[2].partition("control.onkeydown")[0]
         self.assertRegex(native, r"^\s*=\s*\(\) => \{\s*change\(\);\s*keepVisible\(\);")
 
+    def test_native_change_rechecks_after_scroll_until_navigation_or_blur(self):
+        navigate = self.page.partition("function navigate(control,change) {")[2]
+        setup, _, native = navigate.partition("control.onchange =")
+        # Tab's scroll can finish before PageDown's, consuming a one-shot listener.
+        self.assertIn('document.addEventListener("scrollend",keepVisible)',
+                      native.partition("\n  };")[0])
+        self.assertIn('const cancelReveal = () => document.removeEventListener("scrollend",keepVisible)',
+                      setup)
+        for event in ("keydown", "blur"):
+            self.assertIn(f'control.addEventListener("{event}",cancelReveal)', setup)
+
     def test_product_assignments(self):
         self.assertEqual(self.page, pattern_atlas.render())
         cases = self.data("data")
