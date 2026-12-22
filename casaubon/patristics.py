@@ -928,6 +928,8 @@ def main(argv=None):
     needle = fold(args.search.strip()) if args.search is not None else None
     if needle is not None and (not args.edition or not needle.strip()):
         parser.error("Search requires an edition and a nonempty term.")
+    if args.reference == "":
+        parser.error(f"No section in {args.edition} has an empty reference.")
     try:
         if args.concordance is not None or args.phrase is not None:
             if args.phrase is not None:
