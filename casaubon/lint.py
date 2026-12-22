@@ -29,7 +29,12 @@ class _Binding:
     utterances: list = field(default_factory=list)
     masked: list = field(default_factory=list)
 
-    def explain(self, label):
+    def explain(self, label, commitment_queries=None):
+        links = None
+        if self.kind == "reading" and commitment_queries is not None:
+            # Utterances retain the reading used at assertion time, even after a pop.
+            links = [dict(commitment=line, query=query) for line in self.utterances
+                     for query in commitment_queries.get(line, ())]
         parts = [f"{self.speaker} {self.kind} {self.value}"]
         parts.extend(f"shadowed at {start}, restored at {stop}" for start, stop in self.shadows)
         parts.append(f"{self.state} at {self.end}" if self.end else "active at EOF")
@@ -37,11 +42,17 @@ class _Binding:
             parts.append("other utterances " + ", ".join(map(str, self.utterances)))
         if self.queries:
             parts.append("query lines " + ", ".join(map(str, self.queries)))
+        elif links is not None:
+            parts.append("no direct queries")
         else:
             parts.append("never queried" if self.kind == "reading" else "never used in a query proof")
         parts.extend(f"query {item['line']} used {item['origin']} instead" for item in self.masked)
+        if links:
+            parts.extend(f"query {link['query']} via commitment {link['commitment']}" for link in links)
         row = diagnostic(label, self.line, "BINDING", " · ".join(parts), "info")
         row.update(vars(self))
+        if links is not None:
+            row["proof_links"] = links
         return row
 
 
@@ -171,10 +182,10 @@ def _reason(text, session, error):
             "by": "unknown_rule"}.get(op, "syntax")
 
 
-def lint(lines, label, *, bindings=False, ranges=False):
+def lint(lines, label, *, bindings=False, ranges=False, proof_links=False):
     """Continue after rejected turns, using the interpreter's recovery contract."""
     session = Session(label=label)
-    tracker = _Bindings() if bindings else None
+    tracker = _Bindings() if bindings or proof_links else None
     binding_ranges = {}
     openings = []
     issues = []
@@ -211,15 +222,18 @@ def lint(lines, label, *, bindings=False, ranges=False):
 
     issues.extend(openings)
     if tracker and not openings:
+        commitment_queries = None
+        if proof_links:
+            commitment_queries = {b.line: b.queries for b in tracker.history if b.kind == "commitment"}
         for binding in tracker.history:
-            row = binding.explain(label)
+            row = binding.explain(label, commitment_queries)
             if ranges:
                 row.update(reason="binding", range=binding_ranges[binding.line])
             issues.append(row)
     return sorted(issues, key=lambda issue: issue["line"])
 
 
-def check_input(path, *, bindings=False, ranges=False):
+def check_input(path, *, bindings=False, ranges=False, proof_links=False):
     label = str(path) if path is not None else "<stdin>"
     try:
         data = sys.stdin.buffer.read() if path is None else Path(path).read_bytes()
@@ -241,7 +255,7 @@ def check_input(path, *, bindings=False, ranges=False):
     # Piped dialogue iterates stdin, where a bare CR stays inside a turn.
     # File replay uses read_text().splitlines(), including Unicode separators.
     lines = StringIO(text, newline="\n") if path is None else text.splitlines()
-    return lint(lines, label, bindings=bindings, ranges=ranges)
+    return lint(lines, label, bindings=bindings, ranges=ranges, proof_links=proof_links)
 
 
 def human(issue):
@@ -261,9 +275,12 @@ def main(argv=None):
                         help="print JSON with UTF-16 command ranges and machine reasons")
     parser.add_argument("--bindings", action="store_true",
                         help="explain reading and commitment lifetimes and query lines")
+    parser.add_argument("--proof-links", action="store_true",
+                        help="include bindings and link readings to selected query proofs through commitments")
     args = parser.parse_args(argv)
     issues = [issue for path in args.files or [None]
-              for issue in check_input(path, bindings=args.bindings, ranges=args.ranges)]
+              for issue in check_input(path, bindings=args.bindings, ranges=args.ranges,
+                                       proof_links=args.proof_links)]
     if args.json or args.ranges:
         output = json.dumps(issues, ensure_ascii=False) + "\n"
     else:
