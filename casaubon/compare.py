@@ -6,6 +6,7 @@ import json
 import sys
 
 from . import dialogue
+from .observations import realizations
 from .registry import DOCS
 
 
@@ -214,6 +215,81 @@ def _minimum_sets(coverage, rivals, max_size, max_checks):
     return [], checked, True
 
 
+def _separations(target, documents, questions, projection):
+    """Index verdict differences by atom and count them by rival."""
+    _check_documents([target])
+    if not isinstance(questions, Sequence) or isinstance(questions, str) or not questions:
+        raise ValueError("Give a nonempty sequence of questions.")
+    if projection not in ("closure", "direct", "additional"):
+        raise ValueError("Use closure, direct or additional.")
+    coverage = {dialogue.typed(q).removeprefix("!"): set() for q in questions}
+
+    def evidence(key):
+        grants = DOCS[key].claims
+        if projection == "direct":
+            return grants
+        closed = dialogue.close((key,))
+        return closed if projection == "closure" else closed.keys() - grants.keys()
+
+    known = evidence(target)
+    answers = {q: dialogue.status(known, q) for q in coverage}
+    distances = {}
+    for key in documents:
+        if key == target:
+            continue
+        other = evidence(key)
+        distances[key] = 0
+        for q, answer in answers.items():
+            if dialogue.status(other, q) != answer:
+                coverage[q].add(key)
+                distances[key] += 1
+    return coverage, distances
+
+
+def minimum_witness(target: str, documents: Sequence[str], questions: Sequence[str],
+                    *, projection: str = "closure", max_states: int = 4096) -> dict:
+    """Find one shortest list of questions separating target from all separable rivals.
+
+    Each selected key is read in isolation. Repeated keys and the target itself
+    are ignored after selection. As in distinguish, explicit ground questions
+    count once per atom in input order. Reversing polarity exchanges supported
+    and opposed, preserving every distinction. The witness uses unsigned atoms.
+    Projection "closure" includes all consequences, "direct" only grants and
+    "additional" only signs in closure absent from the grants.
+
+    Ties agree on every supplied question under this projection. The search
+    keeps the first shortest witness found for each union of separated keys.
+    max_states bounds distinct unions including the empty one, not the cost
+    of computing verdicts. On overflow ties remain exact and witness is None.
+    An empty witness means every selected rival tied.
+
+    >>> from casaubon.compare import minimum_witness
+    >>> keys = ["Nestorius", "John1526", "431", "1994"]
+    >>> questions = ["!suffered(word,divine)", "christotokos(mary)"]
+    >>> result = minimum_witness("Nestorius", keys, questions, max_states=4)
+    >>> result["ties"], result["witness"], result["truncated"]
+    ([], ['suffered(word,divine)', 'christotokos(mary)'], False)
+    """
+    if not isinstance(documents, Sequence) or isinstance(documents, str) or not documents:
+        raise ValueError("Give a nonempty sequence of documents.")
+    _check_documents(documents)
+    coverage, distances = _separations(target, dict.fromkeys(documents), questions, projection)
+    rivals = frozenset(key for key, count in distances.items() if count)
+    try:
+        best = realizations(coverage, max_states=max_states)
+    except ValueError as error:
+        if str(error) != "Distinct unions exceed max_states.":
+            raise
+        witness = None
+    else:
+        witness = list(best[rivals])
+    return {
+        "target": target, "projection": projection, "questions": list(coverage),
+        "ties": [key for key in distances if key not in rivals],
+        "witness": witness, "max_states": max_states, "truncated": witness is None,
+    }
+
+
 def distinguish(target: str, questions: Sequence[str], *, projection: str = "closure",
                 max_size: int = 3, max_checks: int = 10000) -> dict:
     """Compare one document with every other registered fragment in isolation.
@@ -235,38 +311,12 @@ def distinguish(target: str, questions: Sequence[str], *, projection: str = "clo
     >>> result["ties"], result["minimum_sets"], result["truncated"]
     ([], [['originates(mary,divine)']], False)
     """
-    _check_documents([target])
-    if not isinstance(questions, Sequence) or isinstance(questions, str) or not questions:
-        raise ValueError("Give a nonempty sequence of questions.")
-    if projection not in ("closure", "direct", "additional"):
-        raise ValueError("Use closure, direct or additional.")
     if type(max_size) is not int or max_size < 0:
         raise ValueError("max_size must be a nonnegative integer.")
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("max_checks must be a positive integer.")
 
-    coverage = {dialogue.typed(q).removeprefix("!"): set() for q in questions}
-
-    def evidence(key):
-        grants = DOCS[key].claims
-        if projection == "direct":
-            return grants
-        closed = dialogue.close((key,))
-        return closed if projection == "closure" else closed.keys() - grants.keys()
-
-    known = evidence(target)
-    answers = {q: dialogue.status(known, q) for q in coverage}
-    distances = {}
-    for key in DOCS:
-        if key == target:
-            continue
-        other = evidence(key)
-        distances[key] = 0
-        for q, answer in answers.items():
-            if dialogue.status(other, q) != answer:
-                coverage[q].add(key)
-                distances[key] += 1
-
+    coverage, distances = _separations(target, DOCS, questions, projection)
     rivals = {key for key, count in distances.items() if count}
     distance = min((distances[key] for key in rivals), default=None)
     minima, checked, truncated = _minimum_sets(coverage, rivals, max_size, max_checks)
