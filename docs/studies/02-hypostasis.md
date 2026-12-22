@@ -1,6 +1,6 @@
 # Does unity of substance settle the number of hypostases?
 
-At Alexandria in 362, how could those who spoke of one *hypostasis*
+At Alexandria in 362, how could those who spoke of one [*hypostasis*](../glossary/theology.md#hypostasis)
 accept the explanation of those who defended “three hypostases”?
 Had both parties been counting essences, one would have ruled out
 three. But the speakers who defended three were counting personal

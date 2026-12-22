@@ -2,6 +2,7 @@
 
 | Question | First example | Further reading |
 | --- | --- | --- |
+| What do these words mean? | [A reader’s glossary of theology](glossary/theology.md) | [Theotokos](glossary/theology.md#theotokos) · [Hypostasis](glossary/theology.md#hypostasis) · [Fusion](glossary/theology.md#fusion) |
 | What could a disputed term mean? | [Three readings of “one nature”](language.md) | [Typed vocabulary](glossary/README.md) · [Comparing readings](readings/README.md) |
 | How did the question change over time? | [From Nicaea to Cairo](history.md) | [Thirteen studies by question](studies/README.md) · [Historical sources](../sources/README.md) |
 | What can we learn across the whole collection? | [Which witnesses distinguish the readings?](research/witnesses.md) | [When mappings change](research/observations.md) · [Research questions and results](research/README.md) |

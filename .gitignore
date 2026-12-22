@@ -3,5 +3,6 @@ __pycache__/
 *.agdai
 _build/
 dist/
+/cycles.html
 .venv/
 .DS_Store

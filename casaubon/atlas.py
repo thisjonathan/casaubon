@@ -129,13 +129,16 @@ code { font-size:.96rem; margin:.35rem 0 }
 strong { display:inline-block; color:#125648; letter-spacing:.04em; margin-bottom:.4rem }
 .error { color:#942f10 }
 .trial { margin-top:1rem; padding:.8rem; border-radius:.4rem; background:#faf0dc }
-.trial button { font:inherit; cursor:pointer; padding:.35rem .6rem; margin:0 .5rem .5rem 0;
-                color:#fff; background:#704015; border:0; border-radius:.3rem }
+button { font:inherit; cursor:pointer; padding:.35rem .6rem; margin:0 .5rem .5rem 0;
+         max-width:100%; overflow-wrap:anywhere; color:#fff; background:#125648;
+         border:0; border-radius:.3rem }
+.trial button { background:#704015 }
 .trial strong { color:#704015 }
 .trial ul { margin:.4rem 0; padding-left:1.2rem }
 .trial .selection { display:none }
 @media(max-width:56rem) { .trial .selection { display:block } }
 .branch { margin:.65rem 0 .65rem .25rem; border-left:2px solid #91ada8; padding-left:.65rem }
+.branch > button { display:block; margin:.5rem 0 0 }
 .uncovered-only .covered { display:none }
 .filter { cursor:pointer; padding:.5rem 0 }
 .filter input { margin:0 .6rem 0 .2rem; width:1rem; height:1rem }
@@ -266,6 +269,7 @@ function signs(parent, doc, q, side, index) {
     const context = side + " · " + sign + " · " + p;
     const box = disclosure(parent, sign + " · " + (proof ? proof.kind : "No proof"), side + " · " + p);
     if (doc.coverage) {
+      box.id = "proof" + index + sign;
       if (proof) coverageControl(box, doc.coverage[p], context, "filter" + index + sign);
       else add(box, "small", "No proof to audit. Coverage does not apply.");
     }
@@ -397,12 +401,31 @@ function panel(key, index) {
       row.className = "branch";
       add(row, "small", locator);
       add(row, "code", literal);
+      const context = side + " · Direct grant · " + literal;
+      transcriptions(row, doc.passages[literal] || [], context);
+      const denied = literal.startsWith("!");
+      const formula = denied ? literal.slice(1) : literal;
+      const sign = denied ? "Denial" : "Affirmation";
+      const ask = add(row, "button", "Ask " + formula);
+      ask.setAttribute("aria-label", ask.textContent + " · " + context + " · Show " + sign);
+      ask.addEventListener("click", () => {
+        choice.selectedIndex = formulaIndex.get(formula);
+        compare();
+        const proof = document.getElementById("proof" + index + sign);
+        proof.open = true;
+        proof.querySelector("summary").focus();
+      });
     }
   }
   select.addEventListener("change", update);
   return () => { update(); updateTrial(); };
 }
-for (const q of data.questions) choice.add(new Option(q.label));
+// A named reading can elaborate to the same formula as a typed option.
+const formulaIndex = new Map();
+for (const q of data.questions) {
+  if (q.label === q.formula) formulaIndex.set(q.formula, choice.length);
+  choice.add(new Option(q.label));
+}
 choice.selectedIndex = 0;
 const panels = data.start.map(panel);
 function compare() {

@@ -278,6 +278,70 @@ class MaskedConsensusTests(unittest.TestCase):
             self.assertEqual(*(self.record(a, b, common, keys, phrases)[1]
                                for a, b, keys in (first, second)))
 
+    def test_independent_passion_readings(self):
+        phrases = self.phrase_questions()
+        cross = "crucified(word,human)"
+        for gregory, leo, rounds in [
+            (True, True, [65, 12, 10, 6, 5, 2, 1]),
+            (False, True, [65, 12, 9, 5, 4, 1, 0]),
+            (True, False, [65, 12, 10, 6, 4, 1, 0]),
+            (False, False, [65, 11, 9, 5, 4, 1, 0]),
+        ]:
+            with self.subTest(gregory=gregory, leo=leo):
+                grants = {k: set(doc.claims) for k, doc in DOCS.items()}
+                if not gregory:
+                    grants["Gregory101"].remove(SUFFERED)
+                if not leo:
+                    grants["Leo28"].remove(cross)
+                audit = theory.audit(grants)
+                self.assertEqual((len(grants), len(audit)), (22, 61))
+                self.assertTrue(all(test.guards for test in audit.values()))
+                solo = {k: theory.closure(g) for k, g in grants.items()}
+                crucified = {k for k in solo if cross in solo[k]}
+                suffered = {k for k in solo if SUFFERED in solo[k]}
+                self.assertEqual(crucified, {"553", "Cyril12"} |
+                                 ({"Leo28"} if leo else set()))
+                self.assertEqual(suffered, crucified | {"431"} |
+                                 ({"Gregory101"} if gregory else set()))
+                for other in suffered - crucified:
+                    self.assertIn("theotokos(mary)", solo["553"] & solo[other])
+                self.assertEqual(projected_bound(solo, phrases | {WORSHIP}),
+                                 (rounds, {SUFFERED} if gregory and leo else set()))
+
+                # Recompute the witness from this trial's grants. By the audit,
+                # all minimal supports are precisely the selected singletons.
+                records = []
+                for a, b, suppliers in [
+                    ({"1439"}, {"325", "381", "Arius"}, {"1439", "381"}),
+                    ({"Augustine5"}, {"325", "Arius", "John1526"}, {"Augustine5", "John1526"}),
+                ]:
+                    self.assertTrue(a.isdisjoint(b))
+                    self.assertEqual({k for k in a | b if FATHER in solo[k]}, suppliers)
+                    record = tuple(theory.closure(p for k in keys for p in grants[k])
+                                   for keys in (a, b, a | b))
+                    self.assertEqual(record[0] & record[1], {FATHER})
+                    records.append(record)
+                self.assertNotIn(WORSHIP, phrases)
+                for first, second, difference in zip(*records, [set(), {WORSHIP}, {WORSHIP}]):
+                    self.assertEqual(first - second, difference)
+                    self.assertEqual(second - first, set())
+
+    def test_passion_readings_article(self):
+        paper = " ".join(self.paper.split())
+        self.assertIn("The fixed minimum is two only when both attributions stand", paper)
+        self.assertIn("| No | Yes | 65 → 12 → 9 → 5 → 4 → 1 → 0 | Empty |", paper)
+        self.assertIn("| Yes | No | 65 → 12 → 10 → 6 → 4 → 1 → 0 | Empty |", paper)
+        passages = {p.id: p for p in catalog.load()}
+        for key in ("gregory-passion", "leo-cross"):
+            passage = passages[key]
+            for detail in (key, passage.document, passage.locator, passage.url):
+                self.assertIn(detail, paper)
+
+    def test_passion_readings_index(self):
+        index = " ".join(ARTICLE.with_name("README.md").read_text(encoding="utf-8").split())
+        self.assertIn("(masked-consensus.md#when-does-the-second-question-matter)", index)
+        self.assertIn("With either attribution withheld, shared worship alone suffices", index)
+
     def test_phrase_article(self):
         paper = " ".join(self.paper.split())
         self.assertIn("The minimum questions guarantee a difference in verdicts "

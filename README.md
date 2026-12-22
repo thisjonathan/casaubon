@@ -1,12 +1,17 @@
 # Casaubon
 
 **When a theologian says “one,” what is being counted?** At Alexandria
-in 362, some speakers defended one *hypostasis* and others three.
-What initially sounds like a dispute over number takes a different
-turn when the parties to the [Alexandrian exchange](docs/studies/02-hypostasis.md)
-explain themselves. Those who spoke of one had in mind the divine
-essence shared by Father, Son and Spirit, while those who spoke of
-three were counting personal subsistences.
+in 362, some speakers defended one [*hypostasis*](docs/glossary/theology.md#hypostasis)
+and others three. What initially sounds like a dispute over number
+takes a different turn when the parties to the
+[Alexandrian exchange](docs/studies/02-hypostasis.md) explain themselves.
+Those who spoke of one had in mind the divine essence shared by Father,
+Son and Spirit, while those who spoke of three were counting the
+persons themselves.
+
+The [reader’s glossary of theology](docs/glossary/theology.md) introduces
+the terms behind these debates, from *Theotokos* (“Mother of God”)
+to the difference between union and [fusion](docs/glossary/theology.md#fusion).
 
 Historians often have to interpret such disputes without the benefit
 of an author’s definition. Casaubon uses a
@@ -22,13 +27,14 @@ between those readings still rests on the texts.
 **Three witnesses can agree on a doctrine without agreeing on the
 grounds for it.** In Casaubon’s reading, Gregory of Nazianzus, Cyril
 of Alexandria and the Second Council of Constantinople all affirm
-that the Word suffered in the flesh. What happens if we ask each
-pair to make its case from premises the two share?
+that the Word, the Son of God, suffered in the flesh. What happens
+if we ask each pair to make its case from premises the two share?
 
 Gregory and Cyril can appeal to the affirmation of suffering itself.
 Cyril and the council can point to the crucifixion. Gregory and the
 council have no common proof of suffering, but they do share a
-confession about the birth of Christ.
+confession about the birth of Christ. Both call Mary
+[*Theotokos*](docs/glossary/theology.md#theotokos).
 
 ```mermaid
 graph TD

@@ -1,6 +1,6 @@
 # Ephesus · Whom did Mary bear, and who suffered?
 
-In defending the title *Theotokos* for Mary, Cyril rules out one way
+In defending the title [*Theotokos*](../glossary/theology.md#theotokos) for Mary, Cyril rules out one way
 of understanding it. The Word’s divinity did not begin with her.
 What, then, entitles her to the name? On the reading of Cyril’s second
 letter examined here, the answer turns on whom she bore. The child

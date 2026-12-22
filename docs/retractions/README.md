@@ -152,6 +152,35 @@ python3.12 -B -m casaubon.retractions '!priorabsence(word)' \
   --doc Arius --doc 325 --max-checks 3 --json
 ```
 
+## Which passage would the withdrawal affect?
+
+Leo’s answer about suffering depends on a passage cataloged under
+crucifixion. The optional `--excerpts` flag shows `leo-cross (la)`
+beside the numbered grant that the hypothetical withdrawal removes.
+The link belongs to Leo’s premise, while the inference to suffering
+belongs to `cross`.
+
+```sh
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' --doc Leo28 --max-checks 1 --excerpts
+python3.12 -B -m casaubon catalog leo-cross
+```
+
+With `--excerpts --json` or `analyze(..., excerpts=True)`, each grant
+in `eligible` and in a solution’s `remove` list gains an `excerpts` list.
+Each reference gives the catalog ID, language, work and passage locator.
+For Leo the Latin locator is “V, opening paragraph”. The grant retains
+its own document locator and URL. Both interfaces omit the list by
+default.
+
+Matching requires the same document key and exact signed direct grant.
+Thus Cyril’s crucifixion grant leads to `cyril-cross (grc)` even when
+pooled with Leo’s. The two eligible grants from `431` have `[]`
+(“no linked excerpt”). This gap in catalog coverage leaves both
+premises available to `passion`. References change neither the
+withdrawals tested nor the check budget.
+
+## Reading a partial report
+
 The Python function returns the same data as JSON. With just one
 check the Nicene example reaches the withdrawal of the denial
 before it can try the affirmation.

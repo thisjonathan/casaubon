@@ -1,5 +1,9 @@
 # From a passage to a typed question
 
+The [reader’s glossary of theology](theology.md) explains terms such
+as *hypostasis*, *Theotokos* and *fusion* in everyday language.
+This guide follows those terms into Casaubon’s formal vocabulary.
+
 At Alexandria in 362, one party spoke of **three hypostases**, the other
 of **one hypostasis**. In the [local account of the *Tomus ad Antiochenos*](../../sources/02-hypostasis/README.md),
 the speakers in §5 count personal subsistences. Those in §6 count the

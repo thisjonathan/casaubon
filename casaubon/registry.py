@@ -240,8 +240,18 @@ def document_references(
     return MappingProxyType({key: tuple(rows) for key, rows in refs.items()})
 
 
-def get_case(key):
-    for case in CASES.values():
-        if key in _selectors(case):
+def get_case(key: str, *, cases: Mapping[str, Case] | None = None) -> Case:
+    """Resolve a selector in the loaded collection or a supplied mapping."""
+    owner = None
+    for case in (CASES if cases is None else cases).values():
+        if key not in _selectors(case):
+            continue
+        if cases is None:
             return case
-    raise ValueError(f"No such case {key!r}. Run python3 -m casaubon list.")
+        if owner is not None and owner is not case:
+            raise ValueError(f"Ambiguous case selector {key!r}: {owner.name} and {case.name}")
+        owner = case
+    if owner is None:
+        hint = " Run python3 -m casaubon list." if cases is None else ""
+        raise ValueError(f"No such case {key!r}.{hint}")
+    return owner

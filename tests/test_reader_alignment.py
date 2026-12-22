@@ -7,6 +7,42 @@ from tests.test_atlas import snapshot
 
 
 class AtlasAlignmentTests(unittest.TestCase):
+    def test_grant_list_links_to_transcriptions_and_signed_proof(self):
+        page = atlas.render()
+        # Scope the wiring checks to the list. Proofs already have disclosures.
+        rows = page.partition("of Object.entries(doc.grants)) {")[2].partition(
+            'select.addEventListener("change", update)')[0]
+        with self.subTest(control="transcriptions"):
+            self.assertIn("transcriptions(row, doc.passages[literal] || [], context)", rows)
+        with self.subTest(control="question"):
+            self.assertIn('add(row, "button", "Ask " + formula)', rows)
+            self.assertIn('ask.setAttribute("aria-label"', rows)
+            self.assertIn('ask.addEventListener("click"', rows)
+            self.assertIn('const denied = literal.startsWith("!")', rows)
+            self.assertIn('const formula = denied ? literal.slice(1) : literal', rows)
+            self.assertIn('const sign = denied ? "Denial" : "Affirmation"', rows)
+            self.assertIn("choice.selectedIndex = formulaIndex.get(formula)", rows)
+            self.assertIn("compare()", rows)
+            self.assertIn('document.getElementById("proof" + index + sign)', rows)
+            self.assertIn("proof.open = true", rows)
+            self.assertIn('proof.querySelector("summary").focus()', rows)
+
+        data = snapshot(page)
+        formulas = {q["label"] for q in data["questions"] if q.get("formula") == q["label"]}
+        for key, doc in data["documents"].items():
+            for literal in doc["grants"]:
+                self.assertIn(literal.removeprefix("!"), formulas, (key, literal))
+                for passage in doc["passages"].get(literal, []):
+                    self.assertEqual(passage["document"], key)
+                    self.assertIn(literal, passage["grants"])
+        nicaea = data["documents"]["325"]
+        self.assertEqual(nicaea["statuses"]["created(word)"], "OPPOSED")
+        self.assertEqual([p["id"] for p in nicaea["passages"]["!created(word)"]],
+                         ["nicaea-son", "nicaea-latin"])
+        chalcedon = data["documents"]["451"]
+        self.assertEqual(chalcedon["grants"]["union"], chalcedon["grants"]["!fusion"])
+        self.assertNotIn("union", chalcedon["passages"])
+
     def test_mixed_proof_and_shared_excerpt(self):
         page = atlas.render()
         doc = snapshot(page)["documents"]["451"]

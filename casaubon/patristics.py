@@ -61,6 +61,10 @@ def _sections(node, numbers=()):
 
 def _section_paragraphs(key, reference):
     _, body = _load_edition(key)
+    return _find_paragraphs(body, key, reference)
+
+
+def _find_paragraphs(body, key, reference):
     for ref, paragraphs in _divisions(body):
         if ref == reference:
             return paragraphs
@@ -100,13 +104,16 @@ def read_edition(key):
     return title, body.attrib["n"], _reading_sections(key, body)
 
 
-def _visible_parts(paragraphs):
-    """Locate each nonblank XML text or tail in normalized section text."""
+def _visible_parts(paragraphs, *, include_breaks=False):
+    """Locate nonblank XML runs and optionally emit zero-width page breaks."""
     offset = 0
     for paragraph in paragraphs:
         beginning = offset
         space = False
         for quote, label, after, text in _parts(paragraph):
+            if include_breaks and after is not None and after.tag == TEI + "pb":
+                # A break applies even when its tail is blank or absent.
+                yield quote, label, after, offset, offset
             words = text.split()
             if not words:
                 space = space or bool(text)
@@ -254,6 +261,58 @@ def _region_spans(parts):
     return spans
 
 
+def _checked_span_text(paragraphs, start, end):
+    text = _section_text(paragraphs)
+    if (type(start) is not int or type(end) is not int
+            or not 0 <= start < end <= len(text) or not text[start:end].strip()):
+        raise ValueError("Expected a nonblank span within the section.")
+    return text
+
+
+def marcellus_locator(reference, start, end):
+    """Return the TEI page markers covering a span of Against Marcellus.
+
+    >>> from casaubon.patristics import marcellus_locator
+    >>> marcellus_locator("2.2.41", 163, 166)
+    {'facs': ('eusebiuswerke04euse_0080', 'eusebiuswerke04euse_0081'), 'n': ('43v',)}
+
+    The zero-based, half-open span counts Unicode code points in
+    text = read_edition("marcellus")[2][reference]. Integer bounds must
+    satisfy 0 <= start < end <= len(text). Unknown sections, invalid
+    bounds and blank slices raise ValueError. Spaces and paragraph
+    newlines count toward offsets but select no page on their own.
+
+    Each pb attribute carries forward independently across sections. The
+    tuples list successive values covering nonblank characters in reading
+    order. An unmarked series gives (). Gaps stay unfilled. The XML alone
+    does not establish a correspondence between images and folios.
+    """
+    _, body = _load_edition("marcellus")
+    paragraphs = _find_paragraphs(body, "marcellus", reference)
+    text = _checked_span_text(paragraphs, start, end)
+
+    # A division can supply a break outside any paragraph.
+    current = {}
+    for element in body.iter():
+        if element is paragraphs[0]:
+            break
+        if element.tag == TEI + "pb":
+            current.update(element.attrib)
+
+    result = {"facs": [], "n": []}
+    for _, _, after, a, b in _visible_parts(paragraphs, include_breaks=True):
+        if a >= end:
+            break
+        if a == b:
+            current.update(after.attrib)
+        elif b > start and text[max(a, start):min(b, end)].strip():
+            for name, values in result.items():
+                value = current.get(name)
+                if value is not None and (not values or values[-1] != value):
+                    values.append(value)
+    return {name: tuple(values) for name, values in result.items()}
+
+
 def marcellus_structure(reference, start, end):
     """Locate one occurrence in the pinned marcellus reading text.
 
@@ -273,10 +332,7 @@ def marcellus_structure(reference, start, end):
     absent from reading text. These positions imply no speaker or endorsement.
     """
     paragraphs = _section_paragraphs("marcellus", reference)
-    text = _section_text(paragraphs)
-    if (type(start) is not int or type(end) is not int
-            or not 0 <= start < end <= len(text) or not text[start:end].strip()):
-        raise ValueError("Expected a nonblank span within the section.")
+    text = _checked_span_text(paragraphs, start, end)
 
     parts = list(_visible_parts(paragraphs))
     region = _match_region(parts, start, end)

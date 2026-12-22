@@ -9,6 +9,9 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* The [reader’s glossary of theology](docs/glossary/theology.md)
+  explains the terms behind the historical studies, beginning with
+  the question of why Cyril called Mary *Theotokos*.
 * [The geometry of agreement](docs/research/agreement-topology.md)
   traces two exceptional pairs of assertions to the same triangle
   between Gregory, Cyril and Constantinople II. The [offline atlas](docs/visualize.md)

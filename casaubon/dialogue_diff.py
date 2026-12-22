@@ -11,7 +11,8 @@ from . import dialogue
 
 def _questions(lines, label):
     session = dialogue.Session(label=label)
-    pushes = []
+    scopes = []
+    reading_lines = {}
     questions = []
     groups = defaultdict(list)
     for text in lines:
@@ -20,20 +21,28 @@ def _questions(lines, label):
             reply = session.turn(text)
         except ValueError as error:
             raise ValueError(f"{label}:{session.line} {error}") from error
-        if len(session.stack) > len(pushes):
-            pushes.append(session.line)
-        elif len(session.stack) < len(pushes):
-            pushes.pop()
+        if len(session.stack) > len(scopes):
+            scopes.append((session.line, reading_lines.copy()))
+        elif len(session.stack) < len(scopes):
+            _, reading_lines = scopes.pop()
 
         # Only inspect the operator after the interpreter has accepted the move.
         parts = text.partition("#")[0].split(None, 2)
-        if len(parts) != 3 or parts[1] != "?":
+        if len(parts) != 3:
             continue
-        actor, _, body = parts
+        actor, op, body = parts
+        if op == "read":
+            key, _ = body.split()
+            reading_lines[actor, key] = session.line
+        if op != "?":
+            continue
         people = actor.split("&")
+        readings = {n: session.voices[n].lexicon.copy() for n in people}
         q = dict(line=session.line, text=text.rstrip("\r\n"), actor=actor,
-                 wording=" ".join(body.lower().split()), pushes=pushes.copy(),
-                 readings={n: session.voices[n].lexicon.copy() for n in people})
+                 wording=" ".join(body.lower().split()), pushes=[line for line, _ in scopes],
+                 readings=readings,
+                 reading_lines={n: {key: reading_lines[n, key] for key in lexicon}
+                                for n, lexicon in readings.items()})
         questions.append(q)
         if len(session.samples) == prior:
             q["diagnostic"] = reply[0]
@@ -47,8 +56,8 @@ def _questions(lines, label):
         q.update(formula=formula, verdict=verdict.upper(), documents=list(docs),
                  local=local, proofs=proofs)
         groups[actor, formula].append(q)
-    if pushes:
-        raise ValueError(f"{label}:{pushes[-1]} Unclosed supposition (missing pop).")
+    if scopes:
+        raise ValueError(f"{label}:{scopes[-1][0]} Unclosed supposition (missing pop).")
     for group in groups.values():
         for i, question in enumerate(group, 1):
             question["occurrence"] = [i, len(group)]
@@ -137,7 +146,8 @@ def render(rows):
             if q is None:
                 continue
             lines.append(f'  {side}:{q["line"]}  {_display(q["text"])}')
-            lines.append(f'    open pushes {q["pushes"]}  readings {q["readings"]}')
+            lines.append(f'    open pushes {q["pushes"]}  readings {q["readings"]}'
+                         f'  reading lines {q["reading_lines"]}')
             if "diagnostic" in q:
                 lines.append("    " + _display(q["diagnostic"]))
                 continue

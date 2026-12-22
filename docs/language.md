@@ -1,6 +1,6 @@
 # The type system for theological terms
 
-[Research guides](README.md) · [Historical sequence](history.md) · [Python](../casaubon/README.md)
+[Research guides](README.md) · [Theological glossary](glossary/theology.md) · [Historical sequence](history.md) · [Python](../casaubon/README.md)
 
 At Alexandria, how could those who spoke of one *hypostasis* accept
 the confession of three? Had both parties been counting persons,
