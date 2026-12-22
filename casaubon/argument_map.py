@@ -50,7 +50,7 @@ def _source(literal, step, passages):
     code = step["document"]
     doc = DOCS[code]
     parts = [f'<details><summary>Direct grant · {escape(code)} · {escape(step["locator"])}'
-             f'</summary><p><b>Signed grant</b> · {escape(literal)}</p>'
+             f' · {escape(literal)}</summary><p><b>Signed grant</b> · {escape(literal)}</p>'
              f'<p>{escape(doc.title)}</p><small>Mapping · sources/{escape(doc.case)}'
              f'/case.json<br>{escape(step["url"])}</small>']
     for p in passages:
