@@ -40,6 +40,22 @@ class Oration27LocatorTests(unittest.TestCase):
                 expected = "".join(f"\n[{ref}] {sections[ref]}\n" for ref in refs)
                 self.assertEqual(out.getvalue(), f"{title}\n{urn}\n{expected}")
 
+    def test_diagnostic_locations_for_exact_chapter_and_omission(self):
+        title, urn, _ = patristics.read_edition("oration-27")
+        chapter_notes = [f"[9] Footnote {n}" for n in (5, 29, 35, 43, 66)]
+        earlier_notes = [
+            "[2] Footnote 12", "[2] Footnote 19", "[3] Footnote 17", "[3] Footnote 20",
+            "[5] Footnote 27", "[5] Footnote 38", "[6] Footnote 9", "[7] Footnote 14",
+            "[7] Footnote 25", "[8] Footnote 11",
+        ]
+        for args, notes in ((["9"], chapter_notes), ([], earlier_notes + chapter_notes)):
+            with self.subTest(args=args):
+                out = io.StringIO()
+                with redirect_stdout(out), redirect_stderr(io.StringIO()):
+                    patristics.main(["oration-27", *args, "--search", "10.", "--diagnose"])
+                self.assertEqual(out.getvalue().splitlines(),
+                                 [title, urn, "[9] Reading text", *notes])
+
     def test_paragraph_and_inline_numeral_are_not_sections(self):
         self.assertIn("No section 9.2 in oration-27.", self.rejected("9.2"))
         self.assertIn("No section 10 in oration-27. “10.” appears inline in the second "
