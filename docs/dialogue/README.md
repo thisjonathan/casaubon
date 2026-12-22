@@ -89,10 +89,15 @@ directly. B's hypothetical commitment records a separate local origin.
 Capture the view **before** a commitment to see the grounds for its initial
 judgment. A single move can also produce a later clash judgment.
 
-Snapshots preserve immutable document tuples and read-only copies of the
-mappings. Later turns and scope changes leave them intact. Taking one declares
-no speaker, advances no line and records no judgment. A rejected command
-still consumes its own line. `depth` counts open suppositions from zero.
+Snapshots keep document keys in immutable tuples. Each speaker's readings
+and claims are copied into fresh plain dictionaries and exposed through
+read-only views. Even if the speaker uses a `defaultdict`, looking up a
+missing key such as `b.claims["fusion"]` raises `KeyError` without adding
+a premise. Later turns and scope changes leave the saved entries intact.
+
+Taking a snapshot declares no speaker, advances no line and records no
+judgment. A rejected command still consumes its own line. `depth` counts
+open suppositions from zero.
 Only the active scope is captured. Saved frames, judgment history, document
 contents and inferred proofs are outside the view.
 

@@ -215,8 +215,8 @@ class Session:
         """Capture the current scope without taking a turn or recording a judgment."""
         voices = {
             name: SpeakerSnapshot(tuple(voice.books),
-                                  MappingProxyType(voice.lexicon.copy()),
-                                  MappingProxyType(voice.claims.copy()))
+                                  MappingProxyType(dict(voice.lexicon)),
+                                  MappingProxyType(dict(voice.claims)))
             for name, voice in self.voices.items()
         }
         return SessionSnapshot(self.label, self.line, len(self.stack),
