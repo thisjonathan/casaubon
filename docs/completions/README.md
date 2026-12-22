@@ -32,6 +32,17 @@ checked even when the target already follows. The search pools the selected
 grants before closing them. To compare witnesses separately, run once per
 document.
 
+For compatibility, `--c` remains an explicit alias for `--candidate` even
+when prices are supplied. Both `--c FORMULA` and `--c=FORMULA` can be
+repeated. The abbreviations `--ca` and `--co` select `--candidate` and
+`--cost`, respectively. For example, the second route to the title above
+can be tried on its own.
+
+```sh
+python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
+  --c 'born(child,mary,human)' --c='sameperson(child,word)'
+```
+
 ```sh
 # Two routes through cross and passion. Add --max-checks 1 to see a partial answer.
 python3 -B -m casaubon.completions 'suffered(word,human)' --doc Nestorius \
@@ -51,7 +62,7 @@ python3 -B -m casaubon.completions '!count(naturalwills,one)' \
   --candidate 'count(naturalwills,three)' --candidate 'count(personalwills,two)'
 ```
 
-The first command starts OPEN. Either crucifixion alone or identity plus
+The suffering query starts OPEN. Either crucifixion alone or identity plus
 the child's suffering suffices. In the last command the personal count has
 no effect on natural counts. A new proof of the requested sign can coexist
 with a proof of its opposite. The analyzer retains both, reports all clashes
