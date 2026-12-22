@@ -76,6 +76,21 @@ class BibliographyTests(unittest.TestCase):
                 self.assertIn(f"- Locator · {visible} · `!created(word)` · No excerpt link",
                               self.bib.format_markdown(data).splitlines())
 
+    def test_internal_spaces_in_registry_locators(self):
+        doc = DOCS["325"]
+        rows = []
+        for locator in ("A B", "A  B"):
+            record = dict(title=doc.title, url=doc.url,
+                          passages={locator: ["!created(word)"]})
+            validated = registry._document("325", record, registry.CASES["01"].folder)
+            data = self.bib.build({"325": validated}, [])
+            decoded = json.loads(json.dumps(data))
+            self.assertEqual(decoded["documents"][0]["grants"][0]["locator"], locator)
+            rows.append(next(line for line in self.bib.format_markdown(data).splitlines()
+                             if line.startswith("- Locator · ")))
+        self.assertIn("· A B ·", rows[0])
+        self.assertIn("· A &#160;B ·", rows[1])
+
     def test_literal_backslashes_and_nonprintable_characters(self):
         def export(locator="Profession §1", url=DOCS["325"].url):
             record = dict(title=DOCS["325"].title, url=url,

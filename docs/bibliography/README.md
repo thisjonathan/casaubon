@@ -86,6 +86,12 @@ describe only the supplied inputs. Paths identify the repository layout.
 Markdown grant rows begin with a fixed label so locators such as
 `+ Profession §1`, `- Profession §1` and `1. Introduction` stay literal
 inside the row. Leading spaces use nonbreaking space references.
+Within catalog and registry locators, browsers normally collapse a run
+of ASCII spaces into one. To keep the spacing visible, Markdown leaves
+the first space between words unchanged and writes each additional
+space as `&#160;`. For example, `A B` stays `A B`, while a locator with
+two spaces between the letters becomes `A &#160;B`. JSON preserves the
+original strings.
 
 In rendered Markdown, a single backslash introduces a nonprintable
 character escape and each literal backslash appears twice. For example,
