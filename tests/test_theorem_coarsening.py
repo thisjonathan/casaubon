@@ -1,0 +1,62 @@
+"""Which distinctions survive a change of response labels?"""
+
+from itertools import product
+from pathlib import Path
+import unittest
+
+from casaubon.dialogue import close, status
+
+
+class CoarseningTests(unittest.TestCase):
+    def test_selected_and_recoded_rows(self):
+        bits = (0, 1)
+        origins = tuple(product(bits, repeat=2))
+        full = tuple((0, x) for x, _ in origins)
+        pairs = tuple(product(range(len(origins)), repeat=2))
+
+        def ties(rows):
+            return {(i, j) for i, j in pairs if rows[i] == rows[j]}
+
+        same = ties(full)
+        for size in range(3):
+            for pick in product(bits, repeat=size):
+                selected = [tuple(row[c] for c in pick) for row in full]
+                raw = ties(selected)
+                for labels in product(range(3), repeat=2):
+                    rows = [tuple(labels[value] for value in row) for row in selected]
+                    tied = ties(rows)
+                    self.assertLessEqual(raw, tied)
+                    if labels[0] != labels[1]:
+                        self.assertEqual(tied, raw)
+                    self.assertEqual(tied == same, 1 in pick and labels[0] != labels[1],
+                                     (pick, labels))
+                    if pick == bits and labels == (0, 0):
+                        self.assertIn((0, 2), tied - same)
+                        self.assertEqual({row[1] for row, code in zip(full, rows, strict=True)
+                                          if code == rows[0]}, {0, 1})
+
+    def test_suffering_reports(self):
+        questions = ("suffered(word,human)", "suffered(word,divine)")
+        rows = [tuple(status(known, q) for q in questions)
+                for known in (close(["431"]), close(["Leo28"]))]
+        self.assertEqual(rows, [("supported", "opposed"), ("supported", "open")])
+        # Both projections merge verdicts, but only one merges these rows.
+        for signs, expected in (({"supported", "both"}, [(True, False), (True, False)]),
+                                ({"opposed", "both"}, [(False, True), (False, False)])):
+            self.assertEqual([tuple(v in signs for v in row) for row in rows], expected)
+
+    def test_article_links_declarations(self):
+        agda = Path(__file__).resolve().parents[1] / "agda"
+        for name in ("Manifestation.agda", "README.md"):
+            self.assertTrue((agda / name).is_file(), name)
+        source = (agda / "Manifestation.agda").read_text(encoding="utf-8")
+        article = (agda / "README.md").read_text(encoding="utf-8")
+        for namespace, names in (("Postprocessing", ("preserve", "reflect")),
+                                 ("DemoPostprocessing", ("classification", "eraseLoses",
+                                                         "noDecoder"))):
+            header = f"module {namespace} "
+            self.assertTrue(any(line.startswith(header) for line in source.splitlines()), header)
+            body = source.partition(header)[2].partition("\nmodule ")[0]
+            for name in names:
+                self.assertIn(f"\n  {name} :", body)
+                self.assertIn(f"[{namespace}.{name}](Manifestation.agda)", article)

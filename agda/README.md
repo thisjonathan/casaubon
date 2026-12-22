@@ -647,6 +647,43 @@ establishes agreement at `hi` without producing an index. Even the full
 law leaves `(hi , lo)` and `(hi , hi)` indistinguishable (`Example.hidden`),
 so a record of the answers can dispense with the second bit.
 
+### What if the record keeps only affirmations?
+
+Even a copy that preserves both questions about suffering can make
+Cyril and Leo look alike. Suppose a copyist places a mark beside a
+question whenever the fragment supports the claim and leaves a blank
+otherwise. Both copies carry a mark for suffering in the flesh and
+a blank for suffering in the divinity. Cyril’s signed
+denial has become indistinguishable from the absence of either sign
+in the selected passage of Leo. A copy marking denials instead would
+distinguish the two at once. Both conventions discard information
+about verdicts, yet only the first loses a distinction between these
+two rows. The readings and their consequences stay fixed throughout.
+
+While `pick` selects the questions, a map `f : R → S` changes how
+the answers are reported. At a fixed ground, the same map applies at
+every selected context. By [Postprocessing.preserve](Manifestation.agda), origins
+that agree at every `pick i` still agree after applying `f`. No change
+of labels can recover a distinction lost by omitting a question.
+If `f u ≡ f v` implies `u ≡ v` for all states, then
+[Postprocessing.reflect](Manifestation.agda) recovers agreement at each
+selected context. Taking `pick` to be the identity gives both directions
+for the full response laws. The denial marks above show why injectivity
+can be more than a particular comparison needs.
+
+In the two-bit table, however, the rows differ at just one place.
+[DemoPostprocessing.classification](Manifestation.agda) proves that
+the reported rows determine the full laws exactly when the selection
+is lossless and the state map is injective. Each bit occurs at `hi`
+and the responses at `lo` already agree, so merging the bits leaves
+no other context to distinguish them. Even with both contexts retained,
+sending both bits to `lo` gives identical copies for `(lo , lo)` and
+`(hi , lo)` ([DemoPostprocessing.eraseLoses](Manifestation.agda)).
+[DemoPostprocessing.noDecoder](Manifestation.agda) rules out any
+function of that copy which always returns the original answer at
+`hi`. This loss concerns the first bit, which a reader could previously
+recover. The second was hidden from the start.
+
 ### How many states must a record distinguish?
 
 [Minimal.twoStates](Manifestation.agda) stores the response at `hi` as
@@ -829,9 +866,14 @@ it compares ties, invariant bit-valued questions and possible sections.
 When the two columns report the two coordinates separately, keeping
 only `hi` loses the first coordinate.
 
-The same test file compares a Python model of the search and the graph
-criterion with every binary answer function on realized record and label
-pairs. It checks both endpoints of each returned collision and every
+The [state map check](../tests/test_theorem_coarsening.py) pairs those
+seven selections with all nine maps from two bits to three labels in
+the demo. It also computes the two suffering verdicts for each letter
+and compares the marks for affirmative and negative evidence.
+
+The context restriction test also compares a Python model of the search
+and the graph criterion with every binary answer function on realized
+record and label pairs. It checks both endpoints of each collision and every
 entry of each successful lookup. Four worlds have
 assignments A, A, B and C. Across 256 relations to two records and
 16 binary targets, hiding every assignment permits recovery in 1,454
@@ -846,6 +888,7 @@ From the repository root the checks run with
 ```sh
 python3.12 -B -m unittest tests.test_theorem_finite_adequacy
 python3.12 -B -m unittest tests.test_theorem_context_restriction
+python3.12 -B -m unittest tests.test_theorem_coarsening
 (cd agda && agda --no-libraries Manifestation.agda)
 ```
 

@@ -317,6 +317,36 @@ module ContextRestriction (M : Lambda) (g : Lambda.Ground M)
     trans (sym (cong (law x) (Split.right s c)))
           (trans (tied (Split.section s c)) (cong (law y) (Split.right s c)))
 
+-- Take pick = λ c → c to retain every context.
+module Postprocessing (M : Lambda) (g : Lambda.Ground M)
+                      {I S : Set} (pick : I → Lambda.Context M g)
+                      (f : Lambda.State M g → S) where
+  open At M g
+  module Raw = ContextRestriction M g pick
+
+  Tied : O → O → Set
+  Tied x y = ∀ i → f (law x (pick i)) ≡ f (law y (pick i))
+
+  Lossless : Set
+  Lossless = ∀ {x y} → Tied x y → Same x y
+
+  Injective : Set
+  Injective = ∀ {u v} → f u ≡ f v → u ≡ v
+
+  preserve : ∀ {x y} → Raw.Tied x y → Tied x y
+  preserve tied i = cong f (tied i)
+
+  reflect : Injective → ∀ {x y} → Tied x y → Raw.Tied x y
+  reflect cancel tied i = cancel (tied i)
+
+  -- Recoding cannot repair a bad selection. Only the converse needs
+  -- a hypothesis on the state map.
+  necessary : Lossless → Raw.Lossless
+  necessary recover tied = recover (preserve tied)
+
+  sufficient : Raw.Lossless → Injective → Lossless
+  sufficient recover cancel tied = recover (reflect cancel tied)
+
 -- A witness to non-identifiability, with two genuinely different laws.
 -- The first coordinate chooses the response at each context. The second
 -- may be inspected in the source but is never observed by the episode.
@@ -509,3 +539,41 @@ module Minimal where
   hiddenFails : From.ReachableInverse bothBits → ⊥
   hiddenFails fixes with fixes (hi , hi)
   ... | ()
+
+module DemoPostprocessing where
+  open At demo tt
+  open Minimal using (representative; atHi)
+  open ContextRestriction demo tt using (Lossless)
+  open Postprocessing demo tt renaming (Lossless to Recovers)
+
+  -- Every bit occurs at hi, and all representatives coincide at lo.
+  classification : ∀ {I S : Set} (pick : I → Bit) (f : Bit → S) →
+    (Recovers pick f → Lossless pick × Injective pick f) ×
+    (Lossless pick × Injective pick f → Recovers pick f)
+  classification pick f =
+    (λ recover → necessary pick f recover , cancel recover) ,
+    (λ { (raw , inj) → sufficient pick f raw inj })
+    where
+    cancel : Recovers pick f → Injective pick f
+    cancel recover {u} {v} eq =
+      trans (sym (atHi u))
+        (trans (recover {representative u} {representative v}
+                        (λ i → agree (pick i)) hi) (atHi v))
+      where
+      agree : ∀ c → f (law (representative u) c) ≡ f (law (representative v) c)
+      agree lo = cong f (trans (FiniteAdequacy.atLo (representative u))
+                               (sym (FiniteAdequacy.atLo (representative v))))
+      agree hi = trans (cong f (atHi u)) (trans eq (cong f (sym (atHi v))))
+
+  erase : Bit → Bit
+  erase _ = lo
+
+  eraseLoses : Recovers (λ c → c) erase → ⊥
+  eraseLoses recover = Example.visible (recover {lo , lo} {hi , lo} (λ _ → refl))
+
+  -- Both erased rows reduce to the very same function.
+  noDecoder : (decode : (Bit → Bit) → Bit) →
+              (∀ o → decode (λ c → erase (law o c)) ≡ law o hi) → ⊥
+  noDecoder decode exact = Example.visible
+    (FiniteAdequacy.fromHi {lo , lo} {hi , lo}
+      (trans (sym (exact (lo , lo))) (exact (hi , lo))))
