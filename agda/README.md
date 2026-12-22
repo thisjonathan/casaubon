@@ -746,10 +746,80 @@ distinctions between rows even though a single mark no longer tells
 the reader which sign was present.
 
 Reading Leo’s contrast with divinity as a denial would duplicate Cyril’s
-row and restore the original obstruction. The [finite comparison](../tests/test_theorem_coarsening.py)
-uses the registered reading and enumerates all five partitions over
-separate closures. Agda checks the two-row argument for the displayed
-answers. Neither calculation changes a grant or settles the reading.
+row and restore the original obstruction. On the [registered reading](../docs/language.md#what-a-document-can-settle),
+the contrast locates the crucifixion in the human nature. Neither sign
+of divine suffering follows in this fragment. Even with that reading
+fixed, the qualification *occurring* matters.
+
+Suppose the report must also assign a label to BOTH, the verdict for
+a claim whose two signs are derivable. No cell here contains it. Giving
+BOTH the label of OPEN therefore leaves every answer intact, as does
+giving it the label of SUPPORTED instead. A coarsest report would have
+to allow both choices at once. It would then give OPEN and SUPPORTED
+the same label, erasing the one difference between Leo and Arius.
+
+The [finite comparison](../tests/test_theorem_coarsening.py) takes the
+same three rows from separate closures in each calculation. Of the five
+partitions of the occurring verdicts, two preserve the rows and one is
+greatest. Of the fifteen partitions of all four verdicts, seven preserve
+the rows and none is greatest. The seven arise because BOTH can stand
+alone or join any existing block. That gives four extensions of the
+three separate verdicts and three of the partition combining the signs.
+Agda checks the earlier two-row example and the general argument below.
+The enumeration neither adds a grant nor settles the reading of Leo.
+
+### When does a coarsest report exist?
+
+Omitting the divine question would already make Cyril and Leo
+indistinguishable. In that case [Postprocessing.necessary](Manifestation.agda)
+rules out **every** lossless report. With both questions retained,
+reporting each verdict unchanged works. The difficulty with BOTH arises
+only when we ask for one report that admits every harmless merger.
+
+In fact, given decidable state equality, if any state is absent from
+all selected answers, a coarsest report exists **exactly when all
+original rows agree pointwise**. Suppose such a report exists. Its
+losslessness guarantees that the selection itself suffices, so replacing
+the absent state by any other state is harmless. The report must give
+every state the absent state’s label. All reported rows now agree, and
+losslessness forces agreement at every original context
+([Unused.agreement](Manifestation.agda)). Conversely, if all original
+rows agree, [Unused.constant](Manifestation.agda) supplies a coarsest
+report with one label. The common row may still vary from one question
+to another. This argument needs no finite bound.
+
+For a finite table we can decide existence even when every state occurs.
+The pair criterion above tests a proposed report but leaves us to find
+one. Starting with separate states, [FiniteRecoding.candidate](Manifestation.agda)
+joins the current classes of each pair whose **isolated** merger passes
+[FiniteRecoding.decideLossless](Manifestation.agda). Testing the pair
+against the original table matters. If we tested it after earlier
+mergers, we could keep the first harmless choice for Cyril and Arius
+and silently discard the second.
+
+The resulting partition contains every required pair
+([FiniteRecoding.coversPairs](Manifestation.agda)). It also makes the
+fewest identifications consistent with those requirements. At each
+join, any report covering the pairs already gives the two representatives
+the same label, so the join preserves its answer for every state
+([FiniteRecoding.least](Manifestation.agda)). If the candidate loses a
+row distinction, every prospective coarsest report loses it too.
+Otherwise the pair criterion certifies the candidate itself.
+
+With covering enumerations of origins, original contexts, selected
+indices and states, and a decision procedure for state equality, the
+Agda application is
+
+```agda
+FiniteRecoding.decide M g pick origins contexts indices states _≟_
+```
+
+[FiniteRecoding.decide](Manifestation.agda) tests the ordered pairs of
+listed states and then the combined report. Each losslessness test checks
+whether any two origins agree on the recoded selection yet differ at an
+original context. Repetitions are allowed. The result supplies a report
+using states as labels or rules out a coarsest report into **any** small
+label type, even one without decidable equality.
 
 ### How many states must a record distinguish?
 

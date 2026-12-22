@@ -80,13 +80,52 @@ class CoarseningTests(unittest.TestCase):
                           set()))
         self.assertEqual(compare(rows), ({discrete, signed}, {signed}))
 
+    def test_unused_verdict_changes_greatest_partition(self):
+        questions = ("suffered(word,human)", "suffered(word,divine)")
+        rows = [tuple(status(known, q) for q in questions)
+                for known in map(close, (["431"], ["Arius"], ["Leo28"]))]
+        s, d, o, b = "supported", "opposed", "open", "both"
+        self.assertEqual(rows, [(s, d), (o, o), (s, o)])
+
+        # Insert the next verdict into each block or start a fresh block.
+        # Removing it again gives a unique parent for each partition.
+        def partitions(domain):
+            if not domain:
+                yield ()
+                return
+            last = frozenset([domain[-1]])
+            for blocks in partitions(domain[:-1]):
+                yield blocks + (last,)
+                for i, block in enumerate(blocks):
+                    yield blocks[:i] + (block | last,) + blocks[i + 1:]
+
+        for domain, expected in (((s, d, o), (5, 2, 1)), ((s, d, o, b), (15, 7, 0))):
+            choices = list(partitions(domain))
+            self.assertEqual(len(set(map(frozenset, choices))), len(choices))
+            lossless = []
+            for blocks in choices:
+                code = {v: block for block in blocks for v in block}
+                self.assertEqual(set(code), set(domain))
+                self.assertEqual(sum(map(len, blocks)), len(domain))
+                if len({(code[x], code[y]) for x, y in rows}) == len(set(rows)):
+                    lossless.append(blocks)
+            greatest = [p for p in lossless if all(
+                any(block <= target for target in p) for q in lossless for block in q)]
+            self.assertEqual((len(choices), len(lossless), len(greatest)), expected)
+            if b in domain:
+                for v in (s, d, o):
+                    self.assertTrue(any({b, v} in p for p in lossless))
+
     def test_article_links_declarations(self):
         agda = Path(__file__).resolve().parents[1] / "agda"
         for name in ("Manifestation.agda", "README.md"):
             self.assertTrue((agda / name).is_file(), name)
         source = (agda / "Manifestation.agda").read_text(encoding="utf-8")
         article = (agda / "README.md").read_text(encoding="utf-8")
-        for namespace, names in (("Postprocessing", ("preserve", "reflect")),
+        for namespace, names in (("Postprocessing", ("preserve", "reflect", "necessary")),
+                                 ("FiniteRecoding", ("decideLossless", "candidate",
+                                                     "coversPairs", "least", "decide")),
+                                 ("Unused", ("agreement", "constant")),
                                  ("DemoPostprocessing", ("classification", "eraseLoses",
                                                          "noDecoder")),
                                  ("Suffering", ("mergeSupport", "mergeDenial",

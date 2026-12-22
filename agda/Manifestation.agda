@@ -630,6 +630,147 @@ module Recoding (M : Lambda) (g : Lambda.Ground M)
       { lossless = safe
       ; greatest = λ h recover u v eq → covers u v (isolate h recover u v eq) }
 
+-- Equality on all states matters, even for a state missing from the
+-- selected columns. No finiteness assumption is needed here.
+module Unused (M : Lambda) (g : Lambda.Ground M)
+              {I : Set} (pick : I → Lambda.Context M g)
+              (_≟_ : (x y : Lambda.State M g) → Decide (x ≡ y))
+              (z : Lambda.State M g)
+              (missing : ∀ x i → Lambda.μ M x (pick i) ≢ z) where
+  open At M g
+  open Recoding M g pick
+
+  fixed : ∀ v x i → merge _≟_ z v (law x (pick i)) ≡ law x (pick i)
+  fixed v x i with law x (pick i) ≟ z
+  ... | yes eq = ⊥-elim (missing x i eq)
+  ... | no _ = refl
+
+  -- A putative optimum already witnesses adequacy of the selection.
+  agreement : ∀ {S : Set} {f : R → S} → Coarsest f → ∀ x y → Same x y
+  agreement {f = f} best x y = recover {x} {y} λ i →
+    trans (sym (collapse (law x (pick i)))) (collapse (law y (pick i)))
+    where
+    recover = Coarsest.lossless best
+
+    safe : ∀ v → Lossless (merge _≟_ z v)
+    safe v {a} {b} tied = Postprocessing.necessary M g pick f recover {a} {b} λ i →
+      trans (sym (fixed v a i)) (trans (tied i) (fixed v b i))
+
+    collapse : ∀ v → f z ≡ f v
+    collapse v = necessary _≟_ best z v (safe v)
+
+  constant : (∀ x y → Same x y) → Coarsest (λ _ → tt)
+  constant agree = record
+    { lossless = λ {x} {y} _ → agree x y
+    ; greatest = λ _ _ _ _ _ → refl }
+
+module FiniteRecoding (M : Lambda) (g : Lambda.Ground M)
+                      {I : Set} (pick : I → Lambda.Context M g)
+                      (origins : Enumeration (Lambda.Origin M g))
+                      (contexts : Enumeration (Lambda.Context M g))
+                      (indices : Enumeration I)
+                      (states : Enumeration (Lambda.State M g))
+                      (_≟_ : (x y : Lambda.State M g) → Decide (x ≡ y)) where
+  open At M g
+  open Recoding M g pick
+  open Enumeration
+  open List using ([]; _∷_)
+
+  private
+    every : ∀ {A : Set} {P : A → Set} → Enumeration A →
+            (∀ x → Decide (P x)) → Decide (∀ x → P x)
+    every {P = P} xs test with check xs step
+      where
+      step : ∀ x → Result (P x) ((∀ y → P y) → ⊥)
+      step x with test x
+      ... | yes p = ok p
+      ... | no bad = stop (λ all → bad (all x))
+    ... | ok all = yes all
+    ... | stop bad = no bad
+
+    preserves : (f : R → R) (x y : O) →
+                Decide (Postprocessing.Tied M g pick f x y → Same x y)
+    preserves f x y with every indices (λ i → f (law x (pick i)) ≟ f (law y (pick i)))
+    ... | no apart = yes (λ tied → ⊥-elim (apart tied))
+    ... | yes tied with every contexts (λ c → law x c ≟ law y c)
+    ...   | yes same = yes (λ _ → same)
+    ...   | no apart = no (λ recover → apart (recover tied))
+
+  decideLossless : (f : R → R) → Decide (Lossless f)
+  decideLossless f with every origins (λ x → every origins (preserves f x))
+  ... | yes all = yes (λ {x} {y} → all x y)
+  ... | no bad = no (λ recover → bad (λ x y → recover {x} {y}))
+
+  -- A list of edges generates a partition. Its representatives must
+  -- stay in their original classes under *any* map covering the edges.
+  private
+    Edge = R × R
+    row : R → List R → List Edge → List Edge
+    row u [] rest = rest
+    row u (v ∷ vs) rest = (u , v) ∷ row u vs rest
+
+    pairs : List R → List Edge
+    pairs [] = []
+    pairs (u ∷ us) = row u (items states) (pairs us)
+
+    inRow : ∀ {u v vs rest} → v ∈ vs → (u , v) ∈ row u vs rest
+    inRow here = here
+    inRow (there i) = there (inRow i)
+
+    later : ∀ u vs {e rest} → e ∈ rest → e ∈ row u vs rest
+    later u [] i = i
+    later u (_ ∷ vs) i = there (later u vs i)
+
+    complete : ∀ {u us} v → u ∈ us → (u , v) ∈ pairs us
+    complete v here = inRow (covers states v)
+    complete v (there i) = later _ (items states) (complete v i)
+
+    record Partition (es : List Edge) : Set₁ where
+      constructor partition
+      field
+        rep : R → R
+        joins : ∀ {u v} → (u , v) ∈ es → Lossless (merge _≟_ u v) → rep u ≡ rep v
+        respects : ∀ {S : Set} (h : R → S) → Covers _≟_ h → ∀ x → h x ≡ h (rep x)
+
+    build : ∀ es → Partition es
+    build [] = partition (λ x → x) (λ ()) (λ _ _ _ → refl)
+    build ((u , v) ∷ es) with build es | decideLossless (merge _≟_ u v)
+    ... | partition r joins respects | no bad =
+      partition r (λ { here p → ⊥-elim (bad p) ; (there i) p → joins i p }) respects
+    ... | partition r joins respects | yes safe =
+      partition (λ x → combine (r x))
+        (λ { here _ → joined _≟_ (r u) (r v)
+           ; (there i) p → cong combine (joins i p) })
+        (λ h cover x → let keep = respects h cover
+                           eq = trans (sym (keep u)) (trans (cover u v safe) (keep v))
+                       in trans (keep x) (absorb _≟_ h (r u) (r v) eq (r x)))
+      where
+      combine = merge _≟_ (r u) (r v)
+
+    open Partition (build (pairs (items states)))
+
+  candidate : R → R
+  candidate = rep
+
+  coversPairs : Covers _≟_ candidate
+  coversPairs u v = joins (complete v (covers states u))
+
+  least : ∀ {S : Set} (h : R → S) → Covers _≟_ h →
+          ∀ u v → candidate u ≡ candidate v → h u ≡ h v
+  least h cover u v eq =
+    trans (respects h cover u) (trans (cong h eq) (sym (respects h cover v)))
+
+  data Decision : Set₁ where
+    found : (f : R → R) → Coarsest f → Decision
+    impossible : (∀ {S : Set} (h : R → S) → Coarsest h → ⊥) → Decision
+
+  decide : Decision
+  decide with decideLossless candidate
+  ... | yes safe = found candidate (sufficient _≟_ safe coversPairs)
+  ... | no bad = impossible λ h best → bad λ {x} {y} tied →
+    Coarsest.lossless best {x} {y} λ i →
+      least h (necessary _≟_ best) (law x (pick i)) (law y (pick i)) (tied i)
+
 -- Two independent fragments, restricted to the three occurring answers.
 module Suffering where
   data Fragment : Set where cyril arius : Fragment
