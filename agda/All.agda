@@ -4,6 +4,7 @@ module All where
 import Trinity
 import Observations
 import Closure
+import Presentations
 import Contextual
 import Counting
 import Patterns

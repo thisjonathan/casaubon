@@ -8,6 +8,7 @@ they can prove together has a precise form in Agda.
 
 | Question | Formal development | Reading guide |
 | --- | --- | --- |
+| When can equal conclusions replace equal premises? | [Presentations](Presentations.agda) | [Pooling and comparison](../docs/research/theory.md#when-is-a-particular-comparison-safe) |
 | What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Grant inclusion](../docs/laws/KnowledgeOrder.md) · [Who keeps which grants?](../docs/laws/Conversation.md) |

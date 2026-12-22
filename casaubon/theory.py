@@ -90,6 +90,19 @@ def lattice_test(documents, query, rules=RULES):
     return SignTest(query in closure(common, rules), creates, common - outside)
 
 
+def intersection_failures(retained, rules=RULES):
+    """Find rule bodies witnessing that closure loses information under this intersection.
+
+    Every sign may be granted. For a failing body A and head p the presentations
+    A and A ∪ {p} agree after closure but differ after restriction to retained.
+    The converse uses induction on proofs (agda/Presentations.agda).
+    """
+    keep = frozenset(retained)
+    return {name: rule for name, rule in rules.items()
+            if rule.conclusion in keep
+            and rule.conclusion not in closure(keep.intersection(rule.premises), rules)}
+
+
 def minimal(family):
     """Keep the inclusion-minimal sets in a finite family."""
     kept = []

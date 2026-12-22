@@ -64,6 +64,61 @@ def complex_data(grants, requirements):
                 edges=sorted(edges(facets)), betti1=betti1(facets))
 
 
+def _transpose(columns):
+    """Maximal nonempty sets of column indices occurring in a single row."""
+    rows = {}
+    for i, column in enumerate(columns):
+        for item in column:
+            rows.setdefault(item, []).append(i)
+    return maximal(rows.values())
+
+
+def collapse(facets):
+    """Record elementary collapses of free codimension-one faces.
+
+    A residual graph certifies the homotopy type. A higher-dimensional
+    remainder is deliberately left unclassified. Isolated vertices stay.
+    """
+    current = maximal(facets)
+    steps = []
+    while True:
+        free = next(((f, t) for t in current if len(t) > 1
+                     for f in combinations(t, len(t) - 1)
+                     if all(u == t or not set(f).issubset(u) for u in current)), None)
+        if free is None:
+            break
+        f, t = free
+        steps.append(free)
+        rest = [u for u in current if u != t]
+        rest.extend(u for u in combinations(t, len(f)) if u != f)
+        current = maximal(rest)
+    return dict(steps=steps, remainder=current)
+
+
+def dowker(grants, requirements, questions):
+    """Dual of the document complex, with one column per realised labelled support.
+
+    The full dual retains equal and contained supplier sets. For the facet
+    nerve we use one representative per maximal supplier set. Nerve indices
+    refer to the cover, whose entries in turn index the complete columns.
+    """
+    columns = []
+    for q in dict.fromkeys(questions):
+        for support in ordered(requirements[q]):
+            witnesses = tuple(sorted(k for k, facts in grants.items() if support <= facts))
+            if witnesses:
+                columns.append(dict(claim=q, leaves=sorted(support), witnesses=witnesses))
+    suppliers = [entry["witnesses"] for entry in columns]
+    facets = maximal(suppliers)
+    cover = [suppliers.index(f) for f in facets]
+    nerve = _transpose(facets)
+    dual = _transpose(suppliers)
+    if betti1(facets) != betti1(dual) or betti1(dual) != betti1(nerve):
+        raise ValueError("Document, support and facet calculations disagree")
+    return dict(columns=columns, dual=dual, cover=cover, nerve=nerve,
+                betti1=betti1(nerve), **collapse(nerve))
+
+
 def components(facets):
     """Include isolated vertices, omitting the empty face."""
     groups = []

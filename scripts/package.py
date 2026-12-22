@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "dist" / "Casaubon.zip"
 PATTERNS = (
     ".gitignore", "Makefile", "README.md", "CHANGELOG.md", "dialogue.py",
-    "casaubon/README.md", "casaubon/figures.html", "casaubon/**/*.py", "scripts/*.py", "tests/*.py", "docs/**/*.md",
+    "casaubon/README.md", "casaubon/figures.html", "casaubon/**/*.py", "scripts/*.py", "tests/*.py", "docs/**/*.md", "docs/atlas.html",
     "sources/_texts/README.md", "sources/_texts/john-wh.txt", "sources/_texts/john-clementine.txt",
     "sources/_texts/first1k/README.md", "sources/_texts/first1k/editions.json",
     "sources/_texts/first1k/*.xml",

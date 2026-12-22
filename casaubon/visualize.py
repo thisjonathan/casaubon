@@ -2,14 +2,15 @@
 from collections import defaultdict
 from dataclasses import asdict
 from itertools import combinations, product
+import hashlib
 import json
 from pathlib import Path
 
-from . import agreement, catalog, certify, dialogue, theory
+from . import agreement, catalog, certify, dialogue, standpoints, theory
 from .agreement import complex_data, ordered
 from .corpus import DOCS, RULES
 
-VIEWS = ("proof", "agreement", "topology", "lattice", "quotient", "obstruction", "history")
+VIEWS = ("passage", "proof", "agreement", "topology", "lattice", "quotient", "obstruction", "history")
 BIRTH = "born(word,mary,human)"
 TITLE = "theotokos(mary)"
 PASSION = "suffered(word,human)"
@@ -70,6 +71,42 @@ PAIR_EXAMPLES = (
 )
 
 
+def passage(grants, requirements):
+    """One editorial choice at a time. No change to the registered documents."""
+    cyril, gregory = grants["Cyril12"], grants["Gregory101"]
+    records = []
+    for raw in (cyril, cyril - {PASSION}):
+        left = standpoints.Reader(raw, RULES)
+        right = standpoints.Reader(raw, RULES.keys() - {"cross"})
+        routes = standpoints.grounds(raw, {"cross"}, PASSION)
+        records.append(dict(
+            direct=sorted(raw), closure=sorted(left.closure()),
+            pooled=sorted(theory.closure(raw | gregory)),
+            common=sorted(theory.closure(raw & gregory)),
+            editorial=standpoints.compare(left, right, PASSION),
+            routes=[dict(leaves=sorted(r.grants), rules=sorted(r.accepts))
+                    for r in sorted(routes, key=lambda r: (len(r.accepts), sorted(r.grants)))],
+        ))
+
+    # Split XII without duplicating either clause. In the two experiments
+    # with I the same additional grant is present throughout the collection.
+    split = dict(grants, Cyril12=cyril - {PASSION}, CyrilPassion={PASSION})
+    combined = dict(grants, Cyril12=cyril | grants["431"])
+    del combined["431"]
+    units = {
+        "clauses": split, "xii": grants,
+        "separate": dict(grants, Cyril1={TITLE}),
+        "together": dict(grants, Cyril12=cyril | {TITLE}),
+        "letter": combined,
+    }
+    comparisons = [(PASSION, TITLE), (PASSION, MIND), (PASSION, TITLE, MIND)]
+    scale = {name: dict(count=len(ds),
+                        ranks=[agreement.dowker(ds, requirements, qs)["betti1"]
+                               for qs in comparisons]) for name, ds in units.items()}
+    return dict(records=records, scale=scale, rule=asdict(RULES["cross"]),
+                failures={k: sorted(theory.intersection_failures(g)) for k, g in grants.items()})
+
+
 def topology(grants, known, requirements, domain):
     """Census over the full corpus, before restricting any picture to four vertices."""
     def layer(families):
@@ -86,6 +123,14 @@ def topology(grants, known, requirements, domain):
                                 triangle=agreement.triangle_class(triple, TRIANGLE)))
 
     trials, verdicts = [], []
+    # Many edits leave a given incidence relation unchanged. Keep one copy.
+    duals = []
+    def support_view(current, questions):
+        result = agreement.dowker(current, requirements, questions)
+        if result not in duals:
+            duals.append(result)
+        return duals.index(result)
+
     for mask in range(1 << (len(WITHDRAWALS) + 1)):
         current = grants.copy()
         for i, (key, q) in enumerate(WITHDRAWALS):
@@ -104,11 +149,13 @@ def topology(grants, known, requirements, domain):
         families = {q: agreement.maximal(
             [k for k, g in current.items() if s <= g] for s in requirements[q]
         ) for q in domain}
-        trials.append(dict(changes=changes, proofs=layer(families), verdicts=len(verdicts)-1))
+        trials.append(dict(changes=changes, proofs=layer(families), verdicts=len(verdicts)-1,
+                           supports=[support_view(current, qs) for qs, _ in PAIR_EXAMPLES],
+                           triple_supports=support_view(current, (PASSION, TITLE, MIND))))
     return dict(pairs=len(domain)*(len(domain)-1)//2, withdrawals=WITHDRAWALS,
                 addition=FIRST_ANATHEMA, triangle=TRIANGLE,
                 examples=[dict(claims=pair, witnesses=keys) for pair, keys in PAIR_EXAMPLES],
-                trials=trials, verdicts=[v for _, v in verdicts])
+                trials=trials, duals=duals, verdicts=[v for _, v in verdicts])
 
 
 def quotient(grants, requirements):
@@ -210,6 +257,7 @@ def build_data(view="quotient"):
     return dict(version=1, command="visualize", view=view,
                 questions=[dict(claim=q, label=l) for q, l in QUESTIONS.items()],
                 documents=documents, chronology=sorted((k for k in DOCS if k.isdecimal()), key=int),
+                passage=passage(grants, requirements),
                 proof=proof(grants, domain), quotient=quotient(grants, requirements),
                 agreement={q: complex_data(grants, requirements[q]) for q in sorted(domain)},
                 lattice={q: hasse(grants, q, requirements[q]) for q in QUESTIONS},
@@ -223,7 +271,9 @@ def serialize(data):
 
 def render(data):
     template = Path(__file__).with_name("figures.html").read_text(encoding="utf-8")
-    return template.replace("{{ATLAS_DATA}}", serialize(data).replace("<", r"\u003c"))
+    payload = serialize(data)
+    version = hashlib.sha256((template + payload).encode("utf-8")).hexdigest()[:12]
+    return template.replace("{{EDITION}}", version).replace("{{ATLAS_DATA}}", payload.replace("<", r"\u003c"))
 
 
 def export(args):

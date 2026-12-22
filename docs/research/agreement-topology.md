@@ -163,6 +163,115 @@ loops. Each couples the title with one of a human mind, two natures,
 the denial of one nature or the denial of three natures. Withholding
 the direct title from 1994 as well cuts the detour.
 
+## Which proofs travel together?
+
+A witness can carry more than one proof. Cyril’s two clauses give
+an example. Instead of drawing one point per witness, draw one per
+sufficient argument, and fill a face when a single witness carries all
+the arguments on it. Then Cyril himself supplies the edge between
+the direct and inferred routes to suffering.
+
+More precisely, let $\mathcal M_q$ consist of the inclusion-minimal
+sets of direct grants sufficient for the signed assertion $q$. For a
+selection $Q$ of questions form the incidence relation
+
+$$
+d\,R\,(q,S)\quad\Longleftrightarrow\quad
+q\in Q,\quad S\in\mathcal M_q,\quad S\subseteq D_d.
+$$
+
+The label matters even when two questions have identical supports.
+On the document side, the families with a common neighbour form
+$\bigcup_{q\in Q}K_q$. On the support side, families with a common
+neighbour are the proofs a witness can supply together. Unused
+columns supply no vertices. These are the two **Dowker complexes**
+of the same relation. Their realizations are homotopy equivalent.
+For nested relations the equivalences respect inclusion up to
+homotopy, as shown by [Chowdhury and Mémoli, Theorem 3](https://samirchowdhury.github.io/assets/2018-dowker.pdf#page=6).
+A change of documentary unit can change the vertex set itself, so
+comparisons across scales require a separate argument.
+
+There is a smaller drawing still. Retain one support per maximal
+supplier family and repeat the construction. This leaves every
+document face unchanged. The new support complex is the **nerve**
+of those maximal families. It has a face whenever those families
+share a witness. The [atlas](../visualize.md#what-fills-the-triangle)
+keeps the full list of labelled supports alongside this reduced view.
+For example, the title proof from the Word’s birth and divinity has
+two suppliers, 553 and 1994. Both also grant the title directly.
+
+### A certificate for the shape of the loop
+
+For the union of all three questions the five letters in the diagram
+stand for these maximal families.
+
+| Family | Sufficient argument | Documents |
+| --- | --- | --- |
+| A | The child’s birth, his identity with the Word and the Word’s divinity establish the title | 431, 451 |
+| B | Direct attribution of suffering | Gregory, Cyril XII |
+| C | Crucifixion establishes suffering | Cyril XII, Leo, 553 |
+| D | Direct Marian title | Gregory, 553, 681, 1994 |
+| E | Direct affirmation of a human mind | Gregory, 382, 451, 553, 681 |
+
+For $P$ with $T$ the nerve has an isolated A and the three edges
+BC, BD and CD. The witnesses to these edges are Cyril, Gregory and
+553 respectively. No document belongs to all three families. For
+$P$ with $M$ the mind family replaces D and the isolated point is
+the singleton 431, which supplies a proof of suffering through the
+identity of the child. In each case we obtain a circle and one
+isolated point.
+
+For $P,T,M$ together, the maximal faces are AE, BC, BDE and CDE.
+For instance, Gregory carries all three arguments in BDE, and 451
+supplies the link AE. We can remove A with AE, BD with BDE, CD with
+CDE, then D with DE. At every step the smaller face has exactly one
+proper coface. Each removal is an elementary collapse, leaving the
+three sides BC, BE and CE of a circle.
+
+This gives the homotopy types $S^1\sqcup\{\ast\}$ for each exceptional
+pair and $S^1$ for the triple. In particular these spaces have no
+higher homology or integral torsion. The conclusion uses the incidence
+relation and the collapses. The first Betti number alone could never
+establish it. The [test](../../tests/test_presentations.py) reconstructs
+the co-occurrences and replays every proposed collapse.
+
+## What counts as one witness?
+
+The Gregory–Cyril edge belongs to a particular record of a particular
+passage. A comparison of clauses, arguments, documents or authors
+asks different historical questions. The following experiments hold
+the combined stock of direct grants fixed. Only the grouping changes.
+The three numerical columns count independent cycles over $\mathbf F_2$.
+
+| Unit chosen for Cyril | Witnesses | $P,T$ | $P,M$ | $P,T,M$ |
+| --- | ---: | ---: | ---: | ---: |
+| Each clause of XII separately | 23 | 0 | 0 | 0 |
+| XII intact, the registered reading | 22 | 1 | 1 | 1 |
+| Title from I and intact XII as two witnesses | 23 | 1 | 1 | 1 |
+| Title from I attached to XII | 22 | 0 | 1 | 0 |
+| Second letter (431) and XII as one witness | 21 | 1 | 1 | 2 |
+
+The first two rows isolate what the two clauses accomplish together.
+Separating them leaves every assertion available somewhere but takes
+away the witness common to B and C. Rows three and four both include
+the very same title from I. Only the fourth lets one witness present
+that title alongside both arguments about suffering.
+
+The last row groups two registered passages by author. It adds no
+title from I. The former supplier 431 in A is now the same witness
+as Cyril XII in B and C. The nerve acquires a filled face ABC alongside
+AE, BC, BDE and CDE, with BC now contained in ABC. Collapsing AB with
+ABC, BD with BDE, CD with CDE and D with DE leaves AC, AE, BC, BE
+and CE. Two triangles now share the edge CE, and neither is filled.
+Thus enlarging a record can also **create** an independent cycle.
+
+These editorial trials pool only the identified grants. Even the
+last row falls far short of reconstructing everything Cyril believed.
+The difference between the first two rows is evidence about how the
+chosen clauses function together under a shared inference system.
+Whether an author or a later community should count as one witness
+depends on the historical question we intend to ask.
+
 ## How the calculation works
 
 For each witness $d$ let $D_d$ be its direct grants, and let $C$ be
@@ -227,7 +336,8 @@ python3.12 -B -m unittest tests.test_agreement_topology
 ```
 
 The [offline atlas](../visualize.md#what-fills-the-triangle) separates
-the pictured witnesses from the full count. An inventory of verdicts
-would leave the first eight readings of the corpus indistinguishable.
+the pictured witnesses from the full count. The eight combinations
+of redundant grants are indistinguishable in an inventory of verdicts.
 A history of the grounds on which the witnesses agree would have to
-tell them apart.
+tell them apart. A [proposed independent reading test](reading-test.md)
+asks how well such distinctions travel to a different passage.

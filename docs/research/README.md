@@ -2,6 +2,18 @@
 
 [The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
 
+## Which distinctions matter when we compare arguments?
+
+The [opening experiment](../atlas.html) follows one passage from the
+Greek to two records that imply exactly the same things. A
+[general test](theory.md#when-is-a-particular-comparison-safe)
+determines when a later comparison can tell such records apart.
+The [support families](agreement-topology.md#which-proofs-travel-together)
+show how the same difference can change the shape of agreement
+across a collection. A [proposed independent reading of Leo](reading-test.md)
+sets out what would count as evidence that the distinction helps
+a reader interpret a new passage.
+
 ## What does agreement on a doctrine tell us about its grounds?
 
 Cyril’s Twelfth Anathema confesses both the suffering of the Word

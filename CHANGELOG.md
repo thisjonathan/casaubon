@@ -9,6 +9,11 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* The [offline atlas](docs/atlas.html) follows Cyril’s confession through
+  two editorial records, disagreement over an inference and changes of
+  documentary scale. The [support diagram](docs/research/agreement-topology.md#which-proofs-travel-together)
+  gives a collapse certificate for the circle. [Presentations](agda/Presentations.agda)
+  proves when a comparison can safely use complete deductive summaries.
 * The [reader’s glossary of theology](docs/glossary/theology.md)
   explains the terms behind the historical studies, beginning with
   the question of why Cyril called Mary *Theotokos*.
