@@ -26,9 +26,10 @@ survive even if we keep every answer attached to its speaker.
 All three require the readers to share a document at least once.
 If they always read different documents, the answers to the seven
 [dialogue phrases](#what-do-the-phrase-answers-conceal) can still hide
-a complete change of sources. Two further questions, one about worship
-in the creed of 381, guarantee that some answer will change in that
-case. How much does the changed answer tell us about who supplied it?
+a complete change of sources. A question about worship in the creed
+of 381 belongs on every fixed list that guarantees a visible change.
+Whether it needs a [second question](#when-does-the-second-question-matter)
+depends on how we read Leo and Gregory of Nazianzus.
 
 ## What counts as replacement?
 
@@ -338,10 +339,74 @@ This choice uses the affirmative evidence
 of each speaker, which a pooled SUPPORTED verdict alone cannot locate.
 The bare Passion records show why zero extra questions cannot suffice.
 
+### When does the second question matter?
+
+To call someone capable of suffering in the flesh is to leave open
+whether he suffered. In Gregory’s Letter 101 to Cledonius,
+*παθητὸν σαρκί, ἀπαθῆ θεότητι* contrasts capacities. The catalog
+flags the step from these adjectives to an event
+([`gregory-passion`, Contrast of flesh and divinity](../../sources/catalog.json#L176-L190)).
+The [reading of the letter](../../sources/12-gregory/case.json) takes
+that step. A more cautious editor could withhold `suffered(word,human)`
+from `Gregory101` while keeping the denial of divine suffering and
+every other grant.
+
+Leo presents a different difficulty. The event
+figures in the report, but does *dicitur* commit Leo to endorsing
+the attribution to the Son? If we take
+[`leo-cross`, V, opening paragraph](../../sources/catalog.json#L142-L155)
+as report alone, `Leo28` loses `crucified(word,human)` and with it the
+inference by `cross`. The excerpts consulted here are local. The linked editions,
+[Early Church Texts, extract from PG 37, cols. 177–189](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
+and [Latin Wikisource, Letter 28](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+were unconsulted.
+
+Each hypothetical reading applies to both records. Varying just these
+two grants independently leaves all 22 keys available, even when Leo
+has no premise left. In each trial all 61 rules still satisfy the
+union criterion. With the same exclusive selections and the same
+requirement to preserve the full nonempty intersection while replacing
+all its suppliers, we add shared worship to the 13 named and pooled
+phrase questions.
+
+| Gregory grants the event | Leo endorses the attribution | Signs remaining by round | Final bound |
+| --- | --- | --- | --- |
+| Yes | Yes | 65 → 12 → 10 → 6 → 5 → 2 → 1 | `suffered(word,human)` |
+| No | Yes | 65 → 12 → 9 → 5 → 4 → 1 → 0 | Empty |
+| Yes | No | 65 → 12 → 10 → 6 → 4 → 1 → 0 | Empty |
+| No | No | 65 → 11 → 9 → 5 → 4 → 1 → 0 | Empty |
+
+Either single withdrawal leaves four suppliers of human suffering,
+enough at first sight for two readers in each of two records. But
+crucifixion has at most three suppliers, `553`, `Cyril12` and, on the
+stronger reading, `Leo28`. It cannot belong to the preserved agreement.
+So in **each** record at least one reader must establish suffering
+without establishing crucifixion. Only `431` and `Gregory101` can do
+that, and we need both.
+
+Withholding Gregory’s event leaves only one
+such witness. Withholding Leo’s grant leaves both, but now all four
+remaining suppliers must be used. Whichever of `431` or `Gregory101`
+faces `553` in its record, the two readers also agree on the Marian
+title, `theotokos(mary)`. Even though the phrases never ask about
+that title, the full intersection must preserve it. With neither
+attribution, even the initial count falls short of four suppliers.
+
+The empty bound in the third row rules out preserving that larger
+agreement even with additional documents. Every genuine common sign
+would have survived every round. Conversely, the survivor in the first
+row needs an actual example. Passion I and II supply it, agreeing even on worship
+while differing on the three Passion questions. Procession I and II
+use neither letter, so in all four trials they still differ only on
+worship. **The fixed minimum is two only when both attributions stand.**
+Otherwise worship alone is necessary and sufficient, and choosing
+after seeing the phrase answers saves no question.
+
 ### Can the answers tell us whether B kept Cyril?
 
 The minimum questions guarantee a difference in verdicts if every
-supplier changes. The converse fails even in the [first comparison
+supplier changes. With both grants restored, the converse fails even
+in the [first comparison
 about Mary’s child](#what-do-the-phrase-answers-conceal). Starting from
 `431` and `Cyril12`, suppose A turns to `Gregory101`. A’s answer about
 the child passes from SUPPORTED to OPEN whether B turns to `Leo28` or

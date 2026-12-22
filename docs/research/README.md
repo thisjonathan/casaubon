@@ -298,9 +298,16 @@ in advance or one chosen after the answers are known. Agreement that
 the Word suffered in his humanity tells us when to ask about Mary’s
 child instead of the worship of the Spirit.
 
+The [second fixed question](masked-consensus.md#when-does-the-second-question-matter)
+is necessary only if we take Gregory’s letter to affirm actual suffering
+in the flesh and Leo to endorse the crucifixion he reports. With either
+attribution withheld, shared worship alone suffices to force a visible
+difference, even if we choose the question in advance.
+
 Even a complete record of verdicts can leave us unsure whether every
-supplier changed. When A turns from Cyril’s second letter to Gregory,
-the question of the child’s suffering becomes OPEN for A. Whether
+supplier changed. Suppose we restore both attributions. When A turns
+from Cyril’s second letter to Gregory, the question of the child’s
+suffering becomes OPEN for A. Whether
 [B kept Cyril’s twelfth anathema](masked-consensus.md#can-the-answers-tell-us-whether-b-kept-cyril)
 or turned to Leo affects B’s proof of the Word’s suffering without
 altering any answer.
