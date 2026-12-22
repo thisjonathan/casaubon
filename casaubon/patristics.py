@@ -269,12 +269,14 @@ def _checked_span_text(paragraphs, start, end):
     return text
 
 
-def marcellus_locator(reference, start, end):
+def marcellus_locator(reference, start, end, *, paired=False):
     """Return the TEI page markers covering a span of Against Marcellus.
 
     >>> from casaubon.patristics import marcellus_locator
     >>> marcellus_locator("2.2.41", 163, 166)
     {'facs': ('eusebiuswerke04euse_0080', 'eusebiuswerke04euse_0081'), 'n': ('43v',)}
+    >>> marcellus_locator("2.2.41", 163, 166, paired=True)
+    (('eusebiuswerke04euse_0080', '43v'), ('eusebiuswerke04euse_0081', '43v'))
 
     The zero-based, half-open span counts Unicode code points in
     text = read_edition("marcellus")[2][reference]. Integer bounds must
@@ -282,10 +284,13 @@ def marcellus_locator(reference, start, end):
     bounds and blank slices raise ValueError. Spaces and paragraph
     newlines count toward offsets but select no page on their own.
 
-    Each pb attribute carries forward independently across sections. The
-    tuples list successive values covering nonblank characters in reading
-    order. An unmarked series gives (). Gaps stay unfilled. The XML alone
-    does not establish a correspondence between images and folios.
+    Each pb attribute carries forward independently across sections. By
+    default the two tuples list successive values separately, with () for
+    an unmarked series. With paired=True, each run of nonspace characters
+    under the same markers contributes one (facs, n) pair in reading order.
+    Whitespace alone never splits a run. A missing coordinate is None.
+    These pairs record co-occurrence in the XML. They do not establish
+    a physical correspondence between images and folios.
     """
     _, body = _load_edition("marcellus")
     paragraphs = _find_paragraphs(body, "marcellus", reference)
@@ -299,17 +304,25 @@ def marcellus_locator(reference, start, end):
         if element.tag == TEI + "pb":
             current.update(element.attrib)
 
-    result = {"facs": [], "n": []}
+    pairs = []
     for _, _, after, a, b in _visible_parts(paragraphs, include_breaks=True):
         if a >= end:
             break
         if a == b:
             current.update(after.attrib)
         elif b > start and text[max(a, start):min(b, end)].strip():
-            for name, values in result.items():
-                value = current.get(name)
-                if value is not None and (not values or values[-1] != value):
-                    values.append(value)
+            pair = (current.get("facs"), current.get("n"))
+            if not pairs or pairs[-1] != pair:
+                pairs.append(pair)
+    if paired:
+        return tuple(pairs)
+
+    result = {"facs": [], "n": []}
+    for facs, n in pairs:
+        for name, value in (("facs", facs), ("n", n)):
+            values = result[name]
+            if value is not None and (not values or values[-1] != value):
+                values.append(value)
     return {name: tuple(values) for name, values in result.items()}
 
 

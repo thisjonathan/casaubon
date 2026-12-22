@@ -1,5 +1,8 @@
 """Page breaks in the pinned reading text of Against Marcellus."""
 
+from contextlib import redirect_stdout
+import inspect
+import io
 import unittest
 from unittest.mock import patch
 
@@ -55,3 +58,51 @@ class MarcellusLocatorTests(unittest.TestCase):
         with patch.object(patristics, "editions", return_value={"marcellus": entry}):
             with self.assertRaisesRegex(ValueError, "Unexpected bytes"):
                 patristics.marcellus_locator("2.2.41", 163, 164)
+
+
+class MarcellusPairedLocatorTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(hasattr(patristics, "marcellus_locator"))
+        self.assertIn("paired", inspect.signature(patristics.marcellus_locator).parameters)
+
+    def test_pairs_inside_one_quotation(self):
+        left = ("eusebiuswerke04euse_0080", "43v")
+        right = ("eusebiuswerke04euse_0081", "43v")
+        for start, end, expected in [(163, 164, (left,)), (165, 166, (right,)),
+                                     (163, 166, (left, right)), (163, 165, (left,)),
+                                     (164, 166, (right,))]:
+            with self.subTest(start=start, end=end):
+                self.assertEqual(patristics.marcellus_locator("2.2.41", start, end, paired=True),
+                                 expected)
+        title, urn, sections = patristics.read_edition("marcellus")
+        self.assertEqual(patristics.quotation_spans("marcellus", "2.2.41", include_rend=True),
+                         [(36, 489, "blockquote")])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            patristics.main(["marcellus", "2.2.41"])
+        self.assertEqual(output.getvalue(), f"{title}\n{urn}\n\n[2.2.41] {sections['2.2.41']}\n")
+
+    def test_facsimile_changes_before_folio(self):
+        self.assertEqual(patristics.marcellus_locator("1.1.2", 0, 589, paired=True), (
+            ("eusebiuswerke04euse_0037", "29r"),
+            ("eusebiuswerke04euse_0038", "29r"),
+            ("eusebiuswerke04euse_0038", "30r"),
+        ))
+
+    def test_inheritance_and_terminal_break(self):
+        sections = patristics.read_edition("marcellus")[2]
+        self.assertEqual(sections["1.Pin.1"][9], "\n")
+        for ref, start, end, facs, n in [
+            ("1.Pin.1", 8, 11, "eusebiuswerke04euse_0037", "29r"),
+            ("2.2.27", 0, 1, "eusebiuswerke04euse_0078", "42v"),
+            ("2.4.31", 0, len(sections["2.4.31"]), "eusebiuswerke04euse_0096", "48r"),
+        ]:
+            with self.subTest(ref=ref):
+                self.assertEqual(patristics.marcellus_locator(ref, start, end, paired=True),
+                                 ((facs, n),))
+
+    def test_paired_span_validation(self):
+        for ref, start, end in [("2.2.45", 0, 1), ("1.Pin.1", 9, 10), ("2.2.41", 164, 165),
+                                ("2.2.41", -1, 1), ("2.2.41", 556, 558), ("2.2.41", 1, 1)]:
+            with self.subTest(ref=ref, start=start, end=end), self.assertRaises(ValueError):
+                patristics.marcellus_locator(ref, start, end, paired=True)
