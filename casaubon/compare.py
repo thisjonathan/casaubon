@@ -186,6 +186,11 @@ def _check_projection(projection):
 def _evidence(keys, projection):
     if projection == "closure":
         return dialogue.close(keys)
+    if projection == "enabled":
+        # A direct grant can mask a second last step in close's chosen proof.
+        known = dialogue.close(keys)
+        return {rule.conclusion for rule in dialogue.RULES.values()
+                if all(p in known for p in rule.premises)}
     grants = {claim for key in keys for claim in DOCS[key].claims}
     return grants if projection == "direct" else dialogue.close(keys).keys() - grants
 
@@ -248,7 +253,8 @@ def _separations(target, documents, questions, projection):
     _check_documents([target])
     if not isinstance(questions, Sequence) or isinstance(questions, str) or not questions:
         raise ValueError("Give a nonempty sequence of questions.")
-    _check_projection(projection)
+    if projection not in ("closure", "direct", "additional", "enabled"):
+        raise ValueError("Use closure, direct, additional or enabled.")
     coverage = {dialogue.typed(q).removeprefix("!"): set() for q in questions}
     known = _evidence((target,), projection)
     answers = {q: dialogue.status(known, q) for q in coverage}
@@ -265,6 +271,13 @@ def _separations(target, documents, questions, projection):
     return coverage, distances
 
 
+def _selected_documents(documents):
+    if not isinstance(documents, Sequence) or isinstance(documents, str) or not documents:
+        raise ValueError("Give a nonempty sequence of documents.")
+    _check_documents(documents)
+    return dict.fromkeys(documents)
+
+
 def minimum_witness(target: str, documents: Sequence[str], questions: Sequence[str],
                     *, projection: str = "closure", max_states: int = 4096) -> dict:
     """Find one shortest list of questions separating target from all separable rivals.
@@ -273,8 +286,9 @@ def minimum_witness(target: str, documents: Sequence[str], questions: Sequence[s
     are ignored after selection. As in distinguish, explicit ground questions
     count once per atom in input order. Reversing polarity exchanges supported
     and opposed, preserving every distinction. The witness uses unsigned atoms.
-    Projection "closure" includes all consequences, "direct" only grants and
-    "additional" only signs in closure absent from the grants.
+    Projection "closure" includes all consequences, "direct" only grants,
+    "additional" only signs in closure absent from the grants, and "enabled"
+    all enabled rule heads, including any also granted directly.
 
     Ties agree on every supplied question under this projection. The search
     keeps the first shortest witness found for each union of separated keys.
@@ -289,10 +303,7 @@ def minimum_witness(target: str, documents: Sequence[str], questions: Sequence[s
     >>> result["ties"], result["witness"], result["truncated"]
     ([], ['suffered(word,divine)', 'christotokos(mary)'], False)
     """
-    if not isinstance(documents, Sequence) or isinstance(documents, str) or not documents:
-        raise ValueError("Give a nonempty sequence of documents.")
-    _check_documents(documents)
-    coverage, distances = _separations(target, dict.fromkeys(documents), questions, projection)
+    coverage, distances = _separations(target, _selected_documents(documents), questions, projection)
     rivals = frozenset(key for key, count in distances.items() if count)
     try:
         best = realizations(coverage, max_states=max_states)
@@ -315,8 +326,9 @@ def distinguish(target: str, questions: Sequence[str], *, projection: str = "clo
 
     Supply a nonempty sequence of explicit formulas. Each atom counts once,
     in first occurrence order, since reversing its sign just permutes verdicts.
-    Compare both signs using closure, direct grants ("direct"), or closure
-    minus direct grants ("additional"). Ties agree on every supplied atom.
+    Compare both signs using closure, direct grants ("direct"), closure
+    minus direct grants ("additional") or enabled rule heads ("enabled").
+    Ties agree on every supplied atom.
     The nearest separable documents minimize the positive number of differing
     verdicts. With only ties, distance is None and the empty set suffices.
 
@@ -330,12 +342,53 @@ def distinguish(target: str, questions: Sequence[str], *, projection: str = "clo
     >>> result["ties"], result["minimum_sets"], result["truncated"]
     ([], [['originates(mary,divine)']], False)
     """
+    return _distinguish(target, DOCS, questions, projection, max_size, max_checks)
+
+
+def distinguish_documents(target: str, documents: Sequence[str], questions: Sequence[str],
+                           *, projection: str = "closure", max_size: int = 3,
+                           max_checks: int = 10000) -> dict:
+    """Find all smallest question sets separating a target from selected rivals.
+
+    Each document stands alone. Give nonempty sequences of registered keys
+    and explicit formulas. Ignore the target and repeated keys in documents.
+    Both signs of an atom give the same distinctions, so results use unsigned
+    atoms in first occurrence order. Ties agree on every supplied question.
+
+    Each verdict observes both signs in closure, grants ("direct"), closure
+    minus grants ("additional"), or heads of rules whose premises hold in
+    closure ("enabled"), even when granted directly. OPEN is relative to
+    that view. Distances and nearest rivals follow distinguish.
+
+    checked counts subsets of informative atoms, starting with the empty
+    set. max_size bounds cardinality and max_checks bounds subset checks,
+    excluding verdict computation. If either limit prevents finishing the
+    first successful size, ties remain exact but minimum is None and
+    minimum_sets is empty. When all rivals tie, the minimum is zero.
+
+    >>> from casaubon.compare import distinguish_documents
+    >>> result = distinguish_documents("Leo28", ["Cyril12", "553"],
+    ...                                ["crucified(word,human)", "theotokos(mary)"])
+    >>> result["ties"], result["minimum_sets"], result["truncated"]
+    (['Cyril12'], [['theotokos(mary)']], False)
+    """
+    result = _distinguish(target, _selected_documents(documents), questions, projection,
+                          max_size, max_checks)
+    if result["truncated"]:
+        result["minimum_sets"] = []
+        result["minimum"] = None
+    else:
+        result["minimum"] = len(result["minimum_sets"][0])
+    return result
+
+
+def _distinguish(target, documents, questions, projection, max_size, max_checks):
     if type(max_size) is not int or max_size < 0:
         raise ValueError("max_size must be a nonnegative integer.")
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("max_checks must be a positive integer.")
 
-    coverage, distances = _separations(target, DOCS, questions, projection)
+    coverage, distances = _separations(target, documents, questions, projection)
     rivals = {key for key, count in distances.items() if count}
     distance = min((distances[key] for key in rivals), default=None)
     minima, checked, truncated = _minimum_sets(coverage, rivals, max_size, max_checks)
