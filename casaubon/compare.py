@@ -178,17 +178,45 @@ def _proof_report(result):
                     yield "      from " + " and ".join(step["premises"])
 
 
-def matrix(documents: Sequence[str], claims: Sequence[str]) -> dict:
-    """Keep selector order and repetitions. Close each key once and pool grants separately."""
+def _check_projection(projection):
+    if projection not in ("closure", "direct", "additional"):
+        raise ValueError("Use closure, direct or additional.")
+
+
+def _evidence(keys, projection):
+    if projection == "closure":
+        return dialogue.close(keys)
+    grants = {claim for key in keys for claim in DOCS[key].claims}
+    return grants if projection == "direct" else dialogue.close(keys).keys() - grants
+
+
+def matrix(documents: Sequence[str], claims: Sequence[str], *, projection: str = "closure") -> dict:
+    """Compare signed claims in selector order, retaining repeated rows and columns.
+
+    Each document and the pool have their own evidence. The default "closure"
+    includes all consequences. "direct" keeps the original grants. "additional"
+    keeps only signs in closure absent from those grants. A filtered OPEN means
+    neither sign occurs in that view, even if the full fragment settles the claim.
+
+    Cyril grants suffering directly, so it drops out of the pool's additional
+    consequences even though Leo and 553 each infer it from crucifixion.
+
+    >>> from casaubon.compare import matrix
+    >>> docs = ["Leo28", "Cyril12", "553"]
+    >>> row = matrix(docs, ["suffered(word,human)"], projection="additional")["rows"][0]
+    >>> row["statuses"], row["pooled"]
+    (['supported', 'open', 'supported'], 'open')
+    """
     for name, values in (("documents", documents), ("claims", claims)):
         if not isinstance(values, Sequence) or isinstance(values, str) or not values:
             raise ValueError(f"Give a nonempty sequence of {name}.")
     keys = list(documents)
     _check_documents(keys)
+    _check_projection(projection)
     queries = [dialogue.typed(claim) for claim in claims]
     unique = tuple(dict.fromkeys(keys))
-    individual = {key: dialogue.close((key,)) for key in unique}
-    pooled = dialogue.close(unique)
+    individual = {key: _evidence((key,), projection) for key in unique}
+    pooled = _evidence(unique, projection)
     rows = [
         {"claim": p, "statuses": [dialogue.status(individual[key], p) for key in keys],
          "pooled": dialogue.status(pooled, p)}
@@ -220,24 +248,15 @@ def _separations(target, documents, questions, projection):
     _check_documents([target])
     if not isinstance(questions, Sequence) or isinstance(questions, str) or not questions:
         raise ValueError("Give a nonempty sequence of questions.")
-    if projection not in ("closure", "direct", "additional"):
-        raise ValueError("Use closure, direct or additional.")
+    _check_projection(projection)
     coverage = {dialogue.typed(q).removeprefix("!"): set() for q in questions}
-
-    def evidence(key):
-        grants = DOCS[key].claims
-        if projection == "direct":
-            return grants
-        closed = dialogue.close((key,))
-        return closed if projection == "closure" else closed.keys() - grants.keys()
-
-    known = evidence(target)
+    known = _evidence((target,), projection)
     answers = {q: dialogue.status(known, q) for q in coverage}
     distances = {}
     for key in documents:
         if key == target:
             continue
-        other = evidence(key)
+        other = _evidence((key,), projection)
         distances[key] = 0
         for q, answer in answers.items():
             if dialogue.status(other, q) != answer:
