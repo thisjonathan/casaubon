@@ -163,7 +163,12 @@ limit. Omit a filter to leave that field unrestricted.
 * `--edition` searches the edition label only, excluding the URL. It and
   `--locator` trim surrounding spaces and ignore case and accents like the
   positional query. Punctuation and interior spacing matter. Neither parses
-  references or follows links.
+  references or follows links. Every occurrence must contain text after
+  trimming and accent folding, including the abbreviations `--e` and `--lo`.
+  If a field repeats, its last value wins. For example,
+  `python3.12 -B -m casaubon catalog --edition zzz --e 'Urkunde 24' --lo anathemas`
+  finds `nicaea-before`. Replacing `--edition zzz` with `--edition=` gives
+  an error even though the later edition matches.
 * Choose at most one of `--linked` and `--unlinked`. A linked passage has
   a document key, even if its list of direct grants is empty.
 * `--id` requires a complete, case-sensitive passage ID. For example,

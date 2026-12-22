@@ -105,6 +105,11 @@ def load(path=SOURCES / "catalog.json"):
         raise ValueError(f"{path} — {error}") from error
 
 
+def _validate_selector(name, value):
+    if not isinstance(value, str) or not fold(value.strip()).strip():
+        raise ValueError(f"--{name} expects nonblank text")
+
+
 def search(passages, query="", *, language=None, document=None, case=None, grant=None,
            caseless=False, edition=None, locator=None, linked=None, passage_id=None):
     """Search substrings in excerpts and metadata, keeping each passage once.
@@ -154,8 +159,7 @@ def search(passages, query="", *, language=None, document=None, case=None, grant
     filters = {}
     for name, value in (("edition", edition), ("locator", locator)):
         if value is not None:
-            if not isinstance(value, str) or not fold(value.strip()).strip():
-                raise ValueError(f"--{name} expects nonblank text")
+            _validate_selector(name, value)
             filters[name] = normalize(value.strip())
     found_id = False
     for p in passages:
@@ -335,6 +339,12 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
     return {"hits": hits, "truncated": False}
 
 
+class _FieldSelector(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        _validate_selector(self.dest, values)
+        setattr(namespace, self.dest, values)
+
+
 class _PassageId(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
         if namespace.passage_id is not None:
@@ -364,8 +374,8 @@ def configure(parser):
                              "Omit to include unlinked excerpts too.")
     parser.add_argument("--case", "--c", help="case number or slug")
     parser.add_argument("--grant", "--g", help="exact direct signed formula")
-    parser.add_argument("--edition", "--e", help="substring of the edition label")
-    parser.add_argument("--locator", help="substring of the passage locator")
+    parser.add_argument("--edition", "--e", action=_FieldSelector, help="substring of the edition label")
+    parser.add_argument("--locator", action=_FieldSelector, help="substring of the passage locator")
     parser.add_argument("--id", dest="passage_id", action=_PassageId, metavar="ID",
                         help="exact passage ID (at most once, e.g. --id arius-ages)")
     links = parser.add_mutually_exclusive_group()
