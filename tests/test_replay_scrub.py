@@ -29,6 +29,26 @@ class ReplayScrubTests(unittest.TestCase):
         self.assertIn("SUPPORTED", pages[13])
         self.assertNotIn("Evidence changed", pages[13])
 
+    def test_filtered_pooled_proof_keeps_hypothetical_origin(self):
+        page = self.pages(["Third uses 681", "Monothelite + count(naturalwills,one)",
+                           "Third&Monothelite ? count(naturalwills,two)"])[-1]
+        # Selecting Third hides Monothelite's section but leaves the move visible.
+        move, state = page.split("<aside>")
+        self.assertIn("<strong>BOTH</strong>", move)
+        self.assertIn("count(naturalwills,two)  ←  681 · Exposition, natural volitions and action", move)
+        self.assertIn("!count(naturalwills,two)  ←  naturalwillsOneExcludesTwo", move)
+        self.assertIn("count(naturalwills,one)  ←  Monothelite, turn 2", move)
+        self.assertIn("Direct signed grants", state)
+        self.assertIn("Premises marked with a turn number are hypothetical.", move)
+
+    def test_withdrawn_proof_keeps_hypothetical_origin(self):
+        page = self.pages(["push", "B + fusion", "pop"])[-1]
+        self.assertIn("No speakers in scope.", page)
+        departed = page.split('<div class="departed">')[1]
+        self.assertIn("Commitment fusion · B, turn 2 → none", departed)
+        self.assertIn("<b>Before only</b><pre>fusion  ←  B, turn 2</pre>", departed)
+        self.assertIn("Premises marked with a turn number are hypothetical.", departed)
+
     def test_nested_restoration(self):
         pages = self.pages(["A read will natural", "A - fusion", "push",
                             "A read will personal", "A - fusion", "push",

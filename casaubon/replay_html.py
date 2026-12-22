@@ -69,6 +69,9 @@ def _disclosure(label, content, printing):
     return f"<details><summary>{label}</summary>{content}</details>"
 
 
+_TURN_NOTE = "<p>Premises marked with a turn number are hypothetical.</p>"
+
+
 def _response(step, *, printing=False):
     if not step.reply:
         return '<p class="note">Comment</p>' if step.text.strip() else '<p>Blank line</p>'
@@ -80,6 +83,9 @@ def _response(step, *, printing=False):
         return f"<p>{escape(first)}</p>"
 
     parts = []
+    # A pooled judgment remains visible when a contributor's section is hidden.
+    if not printing and any(a.sample[1] and a.proofs for a in step.answers):
+        parts.append(_TURN_NOTE)
     if first.startswith("APPLIES "):
         # The requested rule can differ from closure's first proof.
         parts.append(_disclosure(f"{escape(first)} · requested rule",
@@ -167,6 +173,9 @@ def _changes(old_shared, shared, old, new):
     if not changes and not proofs:
         return '<p class="quiet">No local changes.</p>'
     rows = "<ul>" + "".join(changes) + "</ul>" if changes else ""
+    # A withdrawn premise may survive only in the comparison.
+    if before.claims != after.claims or (proofs and (before.claims or after.claims)):
+        rows += _TURN_NOTE
     if proofs:
         rows += ("<details><summary>Evidence changed · first proofs</summary>"
                  + "".join(proofs) + "</details>")
