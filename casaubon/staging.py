@@ -53,8 +53,11 @@ def _url(value, error):
         error("url", "remove whitespace and backslashes")
     try:
         url = urlsplit(value)
-        if url.scheme != "https" or not url.hostname:
+        host = url.hostname
+        if url.scheme != "https" or not host:
             error("url", "expected an HTTPS edition URL with a host")
+        elif any(c in host for c in "<>^|"):
+            error("url", "edition host contains a forbidden character")
         if url.username is not None:
             error("url", "remove user information")
         if url.port == 0:
