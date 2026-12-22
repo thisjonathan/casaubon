@@ -1,14 +1,15 @@
 """One document, both signs, and only the excerpts used by the selected proof."""
 from dataclasses import replace
 from hashlib import sha256
-from html import escape
+from html import escape, unescape
 from importlib.util import find_spec
+import re
 import subprocess
 import sys
 import unittest
 from unittest.mock import patch
 
-from casaubon import catalog
+from casaubon import catalog, dialogue
 from casaubon.commands import command_inventory
 from casaubon.registry import ROOT
 
@@ -19,6 +20,85 @@ class CitationExportTests(unittest.TestCase):
         from casaubon import citation_export
         self.assertTrue(callable(getattr(citation_export, "render", None)))
         self.render = citation_export.render
+        self.export = citation_export
+
+    def paired_renderer(self):
+        self.assertTrue(callable(getattr(self.export, "render_pair", None)),
+                        "citation_export.render_pair must be callable")
+        return self.export.render_pair
+
+    def visible_pair(self, document, claim):
+        text, page = self.paired_renderer()(document, claim)
+        self.assertEqual(text, self.render(document, claim))
+        self.assertEqual(page, self.render(document, claim, html=True))
+        self.assertIn("@media print", page)
+        self.assertNotRegex(page.lower(), r"<(?:details|script|summary)\b")
+        visible = unescape(re.sub(r"<[^>]+>", "", page.split("<main>", 1)[1]))
+        lines = [line for line in visible.splitlines() if line]
+        self.assertEqual(lines, [line for line in text.splitlines() if line])
+        return text, "\n".join(lines)
+
+    def test_pair_selects_once_and_escapes_only_html(self):
+        render_pair = self.paired_renderer()
+        passage = next(p for p in catalog.load() if p.id == "leo-cross")
+        data = '</span><img src="x">&'
+        with patch.object(catalog, "load", return_value=[replace(passage, excerpt=data)]) as load, \
+                patch.object(dialogue, "close", wraps=dialogue.close) as close:
+            text, page = render_pair("Leo28", "suffered(word,human)")
+        close.assert_called_once_with(("Leo28",))
+        load.assert_called_once_with()
+        self.assertIn(data, text)
+        self.assertIn(escape(data), page)
+        self.assertNotIn("<img", page)
+        guide = ROOT / "docs/citation-export/README.md"
+        self.assertTrue(guide.is_file())
+        self.assertIn('render_pair("Leo28", "suffered(word,human)")', guide.read_text("utf-8"))
+
+    def test_pair_leo_registry_and_edition(self):
+        p = next(p for p in catalog.load() if p.id == "leo-cross")
+        for output in self.visible_pair("Leo28", "crucified(word,human)"):
+            for line in (
+                "Step 1 · Direct grant · crucified(word,human)",
+                "Grant locator · Letter 28 to Flavian, V, opening paragraph",
+                "Document URL · https://www.newadvent.org/fathers/3604028.htm",
+                "Catalog · leo-cross",
+                "Transcription · Et rursum Filius Dei crucifixus dicitur ac sepultus",
+                "Excerpt locator · V, opening paragraph",
+                "Edition URL · https://la.wikisource.org/wiki/Epistola_ad_Flavianum",
+                f"Edition · {p.edition}", f"Gloss · {p.gloss}", f"Editorial reading · {p.reading}",
+            ):
+                self.assertIn(line, output.splitlines())
+
+    def test_pair_suffering_depends_on_witness(self):
+        for code in ("Leo28", "553"):
+            for output in self.visible_pair(code, "suffered(word,human)"):
+                self.assertIn("Step 2 · Inference · suffered(word,human)", output)
+                self.assertIn("Rule · cross ·", output)
+                self.assertIn("Premises · Step 1 · crucified(word,human)", output)
+                if code == "553":
+                    self.assertIn("Grant locator · Anathema 10", output)
+                    self.assertIn("UNCOVERED · No linked excerpt", output)
+                    self.assertNotIn("leo-cross", output)
+                    self.assertNotIn("Transcription ·", output)
+                else:
+                    self.assertIn("Catalog · leo-cross", output)
+        for output in self.visible_pair("Cyril12", "suffered(word,human)"):
+            self.assertIn("Step 1 · Direct grant · suffered(word,human)", output)
+            self.assertIn("Catalog · cyril-cross", output)
+            self.assertNotIn("Inference ·", output)
+            self.assertNotIn("crucified(word,human)", output)
+
+    def test_pair_silence_and_denial(self):
+        for output in self.visible_pair("Nestorius", "theotokos(mary)"):
+            self.assertIn("OPEN · theotokos(mary)", output)
+            self.assertEqual(output.count("absent in this fragment"), 2)
+            self.assertNotIn("UNCOVERED", output)
+            self.assertIn("No Agda certificate is issued", output)
+        for output in self.visible_pair("325", "!created(word)"):
+            self.assertIn("SUPPORTED · !created(word)", output)
+            self.assertIn("Step 1 · Direct grant · !created(word)", output)
+            self.assertIn("! marks signed denial", output)
+            self.assertLess(output.index("\nnicaea-son\n"), output.index("\nnicaea-latin\n"))
 
     def test_reviewed_cli_bytes_and_guide(self):
         name = "casaubon.citation_export"
