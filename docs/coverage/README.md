@@ -299,3 +299,57 @@ Independent comparison requires a separate query for each document.
 The [proof explorer](../provenance/README.md) shows alternative proofs. The ranking
 measures selected use only. It cannot establish necessity, historical
 importance or which proof the Agda generator chose.
+
+#### Which argument did the speaker ask to see?
+
+When [case 06 ends](../../sources/06-one-nature/dialogue.txt#L15)
+by asking whether Mary is *Theotokos*, the [mapping of Constantinople II
+(`553`)](../../sources/06-one-nature/case.json) answers directly from
+Anathema 6. Suppose A asks instead how the title follows from the identity
+of the one Mary bore. The [rule `title`](../../casaubon/corpus.py#L76-L77)
+combines the Word’s human birth (Anathemas 2–3) with his divinity
+(Anathema 10). A reader following that argument needs to check both
+premises against the council’s wording, even though neither earns a
+point in this trial. Whether the council itself argued from those clauses
+to the title remains open. Only the local mapping was consulted.
+
+The [uniqueness theorem for verdicts](../../agda/StatusLaws.agda#L13)
+settles how two certificates for the same grants and question must
+agree. It leaves the derivation free to vary. Here even the saved
+judgments are identical, since each session asks about the title on
+line 2 and receives **SUPPORTED**. The offline example retains the move
+alongside its judgment to recover the speaker’s choice.
+
+```sh
+python3.12 -B -c '
+import json
+from casaubon import catalog, coverage, dialogue
+
+for move in ("A ? theotokos(mary)", "A by title"):
+    history = dialogue.iter_history(["use 553", move], "trial")
+    report = coverage.history_worklist(catalog.load(), history)
+    print(move)
+    for row in report["worklist"]:
+        if row["requested_routes"]:
+            print(row["document"], row["grant"], json.dumps(row["requested_routes"]))
+    for entry in coverage.format_text(report).split("\n\n"):
+        if "Requested route" in entry:
+            print(entry)
+'
+```
+
+Only `A by title` adds a **Requested route** for each of
+`born(word,mary,human)` and `god(word)`. Both rows retain scores of
+`(0, 0)`, while the direct `theotokos(mary)` keeps `(1, 1)`. Each
+`requested_routes` entry gives the signed `root`, the ordered `rules`
+beginning with the requested rule and the same `uses` fields as a selected
+route. Here both uses point to sample 1, `trial line 2, A`.
+
+`history_worklist` consumes all supplied history moves once, numbering
+judgments across moves. A blocked request has no judgment. When the
+requested rule already supplies the first proof, as with `use 431` and
+`A by title`, the ordinary routes suffice. Only the requested conclusion
+uses a specified rule. Its premises follow their first proofs, and only
+unlinked grants of the first supplying documents appear in the audit.
+An empty list can therefore coexist with other possible arguments.
+The extra routes leave alternative witnesses, scores and ordering intact.

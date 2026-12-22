@@ -297,6 +297,25 @@ def _paths(proof, rules=()):
         yield from _paths(child, rules + (name,))
 
 
+def _history_samples(moves):
+    for move in moves:
+        for sample in move.samples:
+            # Only accepted, applicable by commands have a judgment.
+            rule = move.text.partition("#")[0].strip().split(None, 2)[2] if move.op == "by" else None
+            yield sample, rule
+
+
+def history_worklist(passages, moves, *, include_empty_grants=False, include_comparisons=False):
+    """Audit a finite dialogue.iter_history stream, including explicit by proofs.
+
+    Each gap's requested_routes has the same shape as routes but records
+    only displayed derivations differing from the first proof of that sign.
+    Scores, alternatives and comparisons still use the ordinary samples.
+    """
+    return _worklist(passages, _history_samples(moves), include_empty_grants,
+                     include_comparisons, requested=True)
+
+
 def worklist(passages, samples, *, include_empty_grants=False, include_comparisons=False):
     """Extend the registry audit with gaps ranked by usage in Session.samples.
 
@@ -317,6 +336,16 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     was decisive. OPEN concerns only that context. No further contexts
     are searched, and the ranking and text report stay fixed.
     """
+    return _worklist(passages, ((sample, None) for sample in samples), include_empty_grants,
+                     include_comparisons, requested=False)
+
+
+def _routes(paths):
+    return [dict(root=root, rules=list(rules), uses=list(uses.values()))
+            for (root, rules), uses in paths.items()]
+
+
+def _worklist(passages, records, include_empty_grants, include_comparisons, *, requested):
     from . import dialogue, registry
 
     report = audit(registry.DOCS, passages, include_empty_grants=include_empty_grants)
@@ -327,7 +356,9 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
                   for doc in report["documents"]}
         report["comparisons"] = []
     alternatives = defaultdict(dict)
-    for number, (docs, local, query, verdict, source) in enumerate(samples, 1):
+    requests = defaultdict(dict)
+    for number, (sample, rule_name) in enumerate(records, 1):
+        docs, local, query, verdict, source = sample
         commitments = dict.fromkeys(local, "local")
         known = dialogue.close(docs, commitments)
         if include_comparisons:
@@ -340,6 +371,17 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
                     full=full, linked=dialogue.status(restricted, query),
                 ))
         use = dict(sample=number, source=source, query=query, verdict=verdict)
+        if rule_name is not None:
+            # Session.turn forces only the root. Its premises use the same
+            # first proofs as close, even if the root was already granted.
+            rule = dialogue.RULES[rule_name]
+            displayed = dialogue.Proof(query, rule_name + " · " + rule.reason,
+                                       tuple(known[p] for p in rule.premises))
+            if displayed != known[query]:
+                for grant, rules in _paths(displayed):
+                    key = next((k for k in docs if grant in registry.DOCS[k].claims), None)
+                    if (key, grant) in gaps:
+                        requests[key, grant].setdefault((query, rules), {})[number] = use
         for root in (query, dialogue.flip(query)):
             if root not in known:
                 continue
@@ -358,11 +400,12 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     rows = []
     for (key, grant), paths in gaps.items():
         judgments = {n for uses in paths.values() for n in uses}
-        routes = [dict(root=root, rules=list(rules), uses=list(uses.values()))
-                  for (root, rules), uses in paths.items()]
+        routes = _routes(paths)
         rows.append(dict(document=key, grant=grant, locator=registry.DOCS[key].claims[grant],
                          judgments=len(judgments), proof_routes=len(routes), routes=routes,
                          alternative_witnesses=list(alternatives[key, grant].values())))
+        if requested:
+            rows[-1]["requested_routes"] = _routes(requests[key, grant])
     rows.sort(key=lambda r: (-r["judgments"], -r["proof_routes"]))
     report["worklist"] = rows
     report["policy"] = (
@@ -375,6 +418,15 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     return report
 
 
+def _route_lines(routes, prefix=""):
+    for route in routes:
+        steps = " → ".join(route["rules"]) or "direct"
+        yield f"  {prefix}{route['root']} · {steps}"
+        for use in route["uses"]:
+            yield (f"    #{use['sample']} {use['source']} · "
+                   f"{use['verdict'].upper()} {use['query']}")
+
+
 def _priorities(report):
     yield "Transcription worklist · " + _fraction(report["totals"])
     yield report["policy"]
@@ -383,12 +435,8 @@ def _priorities(report):
                f"judgments {row['judgments']} · distinct routes {row['proof_routes']}")
         if not row["routes"]:
             yield "  No selected proof uses this grant."
-        for route in row["routes"]:
-            steps = " → ".join(route["rules"]) or "direct"
-            yield f"  {route['root']} · {steps}"
-            for use in route["uses"]:
-                yield (f"    #{use['sample']} {use['source']} · "
-                       f"{use['verdict'].upper()} {use['query']}")
+        yield from _route_lines(row["routes"])
+        yield from _route_lines(row.get("requested_routes", ()), "Requested route · ")
         if row["alternative_witnesses"]:
             yield f"  Alternative direct witnesses ({len(row['alternative_witnesses'])})"
             for ref in row["alternative_witnesses"]:
