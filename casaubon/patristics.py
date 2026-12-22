@@ -960,7 +960,7 @@ def main(argv=None):
             sections = _reading_sections(args.edition, body)
         else:
             title, urn, sections = read_edition(args.edition)
-        if args.reference:
+        if args.reference is not None:
             if args.reference not in sections:
                 message = f"No section {args.reference} in {args.edition}."
                 if args.edition == "oration-27" and args.reference == "10":
@@ -972,7 +972,7 @@ def main(argv=None):
                   file=sys.stderr)
         print(title, urn, sep="\n")
         if args.diagnose:
-            return _diagnose(needle, sections, body, header, args.reference or None)
+            return _diagnose(needle, sections, body, header, args.reference)
         found = False
         for ref, text in sections.items():
             if needle is None or needle in fold(text):
