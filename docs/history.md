@@ -210,6 +210,7 @@ the human will follows the divine. The agreement of the two natural
 wills presupposes their distinction. It is tempting to reason that
 since the acting subject is one, his personal will must also be one.
 Under the rules used here that inference needs a further premise.
+What, then, can we hear in [Gregory’s reading of the prayer about the cup](history/speech-and-will.md)?
 
 At [Nicaea II in 787](studies/08-images.md) the question shifts from
 the agent to the recipient of honour. When someone venerates an
