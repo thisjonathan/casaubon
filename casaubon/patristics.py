@@ -128,6 +128,56 @@ def _visible_parts(paragraphs, *, include_breaks=False):
         offset += 1  # paragraph newline
 
 
+def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
+    """Locate a printed page in the pinned Mason edition of Oration 28.
+
+    >>> from casaubon.patristics import oration_28_page, read_edition
+    >>> oration_28_page(28)
+    [('5', 1, 46, 800)]
+    >>> ref, paragraph, start, end = oration_28_page(65)[0]
+    >>> passage = read_edition("oration-28")[2][ref][start:end]
+
+    Each row gives the chapter reference, one-based paragraph within it
+    and zero-based, half-open Unicode offsets in the chapter reading text.
+    Rows follow XML order and exclude boundary whitespace, headings and
+    notes. Page numbers follow TEI pb markers (integers 21 through 72).
+    Invalid pages raise ValueError. The ordinary reader still selects
+    chapters only.
+    """
+    if type(page) is not int:
+        raise ValueError("Expected an integer page number.")
+    _, body = _load_edition("oration-28")
+    # The first marker precedes the chapters. Later ones can follow a
+    # chapter's last paragraph and govern the start of the next chapter.
+    current = int(body.find(TEI + "pb").attrib["n"])
+    rows = []
+    for chapter in body.findall(TEI + "div"):
+        ref = chapter.attrib["n"]
+        ordinal = offset = 0
+        for child in chapter:
+            if child.tag == TEI + "pb":
+                current = int(child.attrib["n"])
+            if child.tag != TEI + "p":
+                continue
+            ordinal += 1
+            first = None
+            end = 0
+            for _, _, after, start, end in _visible_parts([child], include_breaks=True):
+                if start == end:
+                    current = int(after.attrib["n"])
+                elif current == page:
+                    if first is None:
+                        first = offset + start
+                    last = offset + end
+            if first is not None:
+                rows.append((ref, ordinal, first, last))
+            # The final run ends at the trimmed paragraph length.
+            offset += end + 1  # paragraph newline
+    if not rows:
+        raise ValueError(f"No page {page} in oration-28.")
+    return rows
+
+
 def note_tail_spans(key):
     """Return ordered (reference, start, end) triples for direct paragraph note tails.
 
