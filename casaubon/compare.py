@@ -179,8 +179,8 @@ def _proof_report(result):
 
 
 def _check_projection(projection):
-    if projection not in ("closure", "direct", "additional"):
-        raise ValueError("Use closure, direct or additional.")
+    if projection not in ("closure", "direct", "additional", "enabled"):
+        raise ValueError("Use closure, direct, additional or enabled.")
 
 
 def _evidence(keys, projection):
@@ -200,8 +200,10 @@ def matrix(documents: Sequence[str], claims: Sequence[str], *, projection: str =
 
     Each document and the pool have their own evidence. The default "closure"
     includes all consequences. "direct" keeps the original grants. "additional"
-    keeps only signs in closure absent from those grants. A filtered OPEN means
-    neither sign occurs in that view, even if the full fragment settles the claim.
+    keeps only signs in closure absent from those grants. "enabled" keeps every
+    sign with a rule proof, even when a document also grants it directly.
+    Rules use the full context before filtering. The matrix never closes the
+    filtered evidence again. OPEN means neither sign occurs in the chosen view.
 
     Cyril grants suffering directly, so it drops out of the pool's additional
     consequences even though Leo and 553 each infer it from crucifixion.
@@ -211,6 +213,8 @@ def matrix(documents: Sequence[str], claims: Sequence[str], *, projection: str =
     >>> row = matrix(docs, ["suffered(word,human)"], projection="additional")["rows"][0]
     >>> row["statuses"], row["pooled"]
     (['supported', 'open', 'supported'], 'open')
+    >>> matrix(docs, ["suffered(word,human)"], projection="enabled")["rows"][0]["statuses"]
+    ['supported', 'supported', 'supported']
     """
     for name, values in (("documents", documents), ("claims", claims)):
         if not isinstance(values, Sequence) or isinstance(values, str) or not values:
@@ -255,8 +259,7 @@ def _separations(target, documents, questions, projection, *, verdicts=None):
     _check_documents([target])
     if not isinstance(questions, Sequence) or isinstance(questions, str) or not questions:
         raise ValueError("Give a nonempty sequence of questions.")
-    if projection not in ("closure", "direct", "additional", "enabled"):
-        raise ValueError("Use closure, direct, additional or enabled.")
+    _check_projection(projection)
     coverage = {dialogue.typed(q).removeprefix("!"): set() for q in questions}
     known = _evidence((target,), projection)
     answers = {q: dialogue.status(known, q) for q in coverage}
