@@ -26,12 +26,19 @@ comes from a rule applied to the count of two. See the
 [Discovery](../registry/README.md) checks file structure and spelling first,
 so a lone `!` in JSON fails during loading. For documents already in
 `dialogue.DOCS`, including in-memory fixtures, `validate()` reports the first
-invalid grant as a `ValueError` with the original `SortError` in `__cause__`.
-For string subclasses, the diagnostic quotes the underlying text using
-Python's built-in string representation. Even if a subclass overrides
-`__repr__` to raise an exception, a lone `!` appears as `'!'`. A proxy such as
+invalid grant as a `ValueError`. Its `__cause__` and `__context__` both refer
+to the original `SortError`.
+
+For subclasses of `str`, the diagnostic uses the underlying text of the
+document key, passage locator and literal. In a hypothetical draft, the
+message still reads `Trial passage '§8' has invalid literal 'mind(icon)'`
+even if the key's `__format__` or the locator's `__repr__` raises an
+exception or returns misleading text. The key appears unquoted, while
+Python's built-in string representation quotes the locator and literal.
+
+A proxy such as
 `MagicMock(spec=str)` can pass `isinstance(value, str)` without storing string
-data. For these proxies and other non-strings, validation shows `repr` when
+data. For these proxies and other non-string literals, validation shows `repr` when
 available and `<unprintable>` if it raises. This affects only how validation
 displays the grant. The parser's original error code stays intact.
 
