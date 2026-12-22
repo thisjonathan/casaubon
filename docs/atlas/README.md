@@ -102,13 +102,33 @@ by document key and exact signed grant. Similar wording or even a
 shared locator cannot establish a link. Catalog-only entries stay out
 of the atlas. A missing link leaves the grant in force and adds no denial.
 
-For a denial with two transcriptions, select `created(word)` and
-document `325`. Expand **Denial**, then **Transcriptions (2)**.
-The Greek `nicaea-son` and Latin `nicaea-latin` illustrate the same
-`!created(word)` at Profession §1. The Latin rendering contributes
-no additional premise. Both also illustrate `sameessence(word,father)`.
-Switch that question from `325` to `362` to see a direct grant with
-no linked transcription.
+### From “not made” to a question about creation
+
+Why does a question about creation lead to a clause about making?
+At [Nicaea, Profession §1](../../sources/01-nicaea/case.json), the
+[catalog](../../sources/catalog.json#L33-L62) reads οὐ ποιηθέντα as
+denying creation of the Son. The Latin rendering *non factum* illustrates
+the same editorial choice. If we withheld the identification of making
+with creation, the remaining grants in this fragment would settle
+neither sign of `created(word)`. The atlas displays the registered
+reading and cannot withdraw a premise.
+
+1. In a fresh atlas, choose `325` as **First document** and leave
+   `Nestorius` as **Second document**. Open **Passages and direct grants**.
+2. Under `!created(word)`, open **Transcriptions (2)** with Space.
+   Greek · nicaea-son and Latin · nicaea-latin appear in place.
+3. Tab to **Ask created(word)** and press Enter. The shared question
+   becomes `created(word)`. Focus moves to the open **Denial** in
+   the first panel. Its published answer is **OPPOSED**, with **1/1**
+   direct grant leaves linked. Both texts illustrate one premise.
+   The second fragment stays **OPEN** on this question.
+
+The button selects the unsigned formula for both documents and opens
+the grant’s sign only on the originating side. It preserves both trials
+and resets disclosures and filters as a question change does. Even a
+grant without a transcription has a button. For example, in `451`
+the final confession’s `union` shares a locator with `!fusion`, yet
+**Ask union** opens an affirmation with **0/1** linked leaves.
 
 ### Short manual check
 
