@@ -4,6 +4,7 @@ from itertools import product
 from pathlib import Path
 import unittest
 
+from casaubon.corpus import DOCS
 from casaubon.dialogue import close, status
 
 
@@ -148,6 +149,61 @@ class CoarseningTests(unittest.TestCase):
         for name in ("identicalRows", "occurringStates", "unusedState", "inadequate", "emptyStates"):
             self.assertIn(f"  {name} = refl", checks.splitlines())
 
+    def test_recovery_targets_on_the_same_suffering_rows(self):
+        keys = ("431", "Arius", "Leo28", "Cyril12")
+        human, divine = "suffered(word,human)", "suffered(word,divine)"
+        closures = {key: close([key]) for key in keys}
+        rows = {key: (status(known, human), status(known, divine))
+                for key, known in closures.items()}
+        direct = {key: human in DOCS[key].claims for key in keys}
+        s, d, o = "supported", "opposed", "open"
+        self.assertEqual(rows, {"431": (s, d), "Arius": (o, o),
+                                "Leo28": (s, o), "Cyril12": (s, o)})
+        self.assertEqual(rows["Leo28"], rows["Cyril12"])
+        self.assertEqual(set(closures["Leo28"]), set(closures["Cyril12"]))
+        self.assertFalse(direct["Leo28"])
+        self.assertTrue(direct["Cyril12"])
+        self.assertEqual({k for k in keys if direct[k]}, {"Cyril12"})
+
+        # Number blocks in order of first appearance in (s, d, o).
+        partitions = [(0, b, c) for b in range(2) for c in range(b + 2)]
+        self.assertEqual(len(set(partitions)), 5)
+
+        def compare(target):
+            adequate = {}
+            for labels in partitions:
+                code = dict(zip((s, d, o), labels, strict=True))
+                reported = {k: (code[x], code[y]) for k, (x, y) in rows.items()}
+                if all(reported[x] != reported[y] or target[x] == target[y]
+                       for x, y in product(keys, repeat=2)):
+                    adequate[labels] = {(x, y) for x, y in product(code, repeat=2)
+                                        if code[x] == code[y]}
+            greatest = {p for p, ties in adequate.items()
+                        if all(other <= ties for other in adequate.values())}
+            return set(adequate), greatest
+
+        identity, signs, denial_open = (0, 1, 2), (0, 0, 1), (0, 1, 1)
+        self.assertEqual(compare(rows), ({identity, signs}, {signs}))
+        self.assertEqual(compare({k: rows[k][0] for k in keys}),
+                         ({identity, signs, denial_open}, set()))
+        self.assertEqual(compare(direct), (set(), set()))
+        # Trial reading only. A direct grant for Leo removes the collision.
+        self.assertEqual(compare(dict(direct, Leo28=True)), ({identity, signs}, {signs}))
+
+    def test_target_decision_checks(self):
+        agda = Path(__file__).resolve().parents[1] / "agda"
+        for name in ("Manifestation.agda", "README.md"):
+            self.assertTrue((agda / name).is_file(), name)
+        source = (agda / "Manifestation.agda").read_text(encoding="utf-8")
+        self.assertIn("module TargetChecks where", source.splitlines())
+        checks = source.partition("module TargetChecks where")[2]
+        for name, module, outcome in (("bothAnswers", "Both", "greatest"),
+                                      ("humanAnswer", "Human", "incomparable"),
+                                      ("directGrant", "Direct", "unrecoverable")):
+            self.assertIn(f"  {name} : {module}.outcome {module}.decide ≡ {outcome}",
+                          checks.splitlines())
+            self.assertIn(f"  {name} = refl", checks.splitlines())
+
     def test_article_links_declarations(self):
         agda = Path(__file__).resolve().parents[1] / "agda"
         for name in ("Manifestation.agda", "README.md"):
@@ -158,6 +214,9 @@ class CoarseningTests(unittest.TestCase):
                                  ("FiniteRecoding", ("decideLossless", "candidate",
                                                      "coversPairs", "least", "decide")),
                                  ("Unused", ("agreement", "constant")),
+                                 ("FiniteTargetRecoding", ("decideAdequate", "decide")),
+                                 ("TargetChecks", ("bothAnswers", "humanAnswer",
+                                                   "directGrant", "collision")),
                                  ("RecodingChecks", ("identicalRows", "occurringStates",
                                                      "unusedState", "inadequate", "emptyStates")),
                                  ("DemoPostprocessing", ("classification", "eraseLoses",
@@ -170,6 +229,8 @@ class CoarseningTests(unittest.TestCase):
             for name in names:
                 self.assertIn(f"\n  {name} :", body)
                 self.assertIn(f"[{namespace}.{name}](Manifestation.agda)", article)
+        for name in ("isolate", "necessary", "sufficient"):
+            self.assertIn(f"[TargetRecoding.{name}](Manifestation.agda)", article)
         self.assertIn("\nmodule Recoding ", source)
         recoding = source.partition("\nmodule Recoding ")[2].partition("\nmodule ")[0]
         self.assertIn("\n  record Coarsest ", recoding)

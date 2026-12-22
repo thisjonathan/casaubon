@@ -579,17 +579,18 @@ module DemoPostprocessing where
       (trans (sym (exact (lo , lo))) (exact (hi , lo))))
 
 -- Order reports by inclusion of their equalities on states. A greatest
--- lossless report must dominate maps into every small label type.
-module Recoding (M : Lambda) (g : Lambda.Ground M)
-                {I : Set} (pick : I → Lambda.Context M g) where
+-- adequate report must dominate maps into every small label type.
+module TargetRecoding (M : Lambda) (g : Lambda.Ground M)
+                {I : Set} (pick : I → Lambda.Context M g)
+                (Agree : Lambda.Origin M g → Lambda.Origin M g → Set) where
   open At M g
-  Lossless : ∀ {S : Set} → (R → S) → Set
-  Lossless f = Postprocessing.Lossless M g pick f
+  Adequate : ∀ {S : Set} → (R → S) → Set
+  Adequate f = ∀ {x y} → Postprocessing.Tied M g pick f x y → Agree x y
 
   record Coarsest {S : Set} (f : R → S) : Set₁ where
     field
-      lossless : Lossless f
-      greatest : ∀ {T : Set} (h : R → T) → Lossless h →
+      adequate : Adequate f
+      greatest : ∀ {T : Set} (h : R → T) → Adequate h →
                  ∀ u v → h u ≡ h v → f u ≡ f v
 
   -- Only equality with the state being replaced needs deciding.
@@ -612,23 +613,71 @@ module Recoding (M : Lambda) (g : Lambda.Ground M)
     ... | yes p = trans (cong h p) eq
     ... | no _ = refl
 
-    isolate : ∀ {T : Set} (h : R → T) → Lossless h →
-              ∀ u v → h u ≡ h v → Lossless (merge u v)
+    isolate : ∀ {T : Set} (h : R → T) → Adequate h →
+              ∀ u v → h u ≡ h v → Adequate (merge u v)
     isolate h recover u v eq {x} {y} tied = recover {x} {y} λ i →
       trans (absorb h u v eq (law x (pick i)))
         (trans (cong h (tied i)) (sym (absorb h u v eq (law y (pick i)))))
 
     Covers : ∀ {S : Set} → (R → S) → Set
-    Covers f = ∀ u v → Lossless (merge u v) → f u ≡ f v
+    Covers f = ∀ u v → Adequate (merge u v) → f u ≡ f v
 
     necessary : ∀ {S : Set} {f : R → S} → Coarsest f → Covers f
     necessary best u v safe =
       Coarsest.greatest best (merge u v) safe u v (joined u v)
 
-    sufficient : ∀ {S : Set} {f : R → S} → Lossless f → Covers f → Coarsest f
+    sufficient : ∀ {S : Set} {f : R → S} → Adequate f → Covers f → Coarsest f
     sufficient safe covers = record
-      { lossless = safe
+      { adequate = safe
       ; greatest = λ h recover u v eq → covers u v (isolate h recover u v eq) }
+
+-- The original API recovers pointwise agreement on the entire law.
+module Recoding (M : Lambda) (g : Lambda.Ground M)
+                {I : Set} (pick : I → Lambda.Context M g) where
+  open At M g
+  private
+    module Full = TargetRecoding M g pick Same
+
+  Lossless : ∀ {S : Set} → (R → S) → Set
+  Lossless f = Postprocessing.Lossless M g pick f
+
+  record Coarsest {S : Set} (f : R → S) : Set₁ where
+    field
+      lossless : Lossless f
+      greatest : ∀ {T : Set} (h : R → T) → Lossless h →
+                 ∀ u v → h u ≡ h v → f u ≡ f v
+
+  toTarget : ∀ {S : Set} {f : R → S} → Coarsest f → Full.Coarsest f
+  toTarget p = record { adequate = Coarsest.lossless p ; greatest = Coarsest.greatest p }
+
+  fromTarget : ∀ {S : Set} {f : R → S} → Full.Coarsest f → Coarsest f
+  fromTarget p = record { lossless = Full.Coarsest.adequate p
+                        ; greatest = Full.Coarsest.greatest p }
+
+  -- Only equality with the state being replaced needs deciding.
+  module _ (_≟_ : (x y : R) → Decide (x ≡ y)) where
+    merge : R → R → R → R
+    merge = Full.merge _≟_
+
+    joined : ∀ u v → merge u v u ≡ merge u v v
+    joined = Full.joined _≟_
+
+    absorb : ∀ {T : Set} (h : R → T) u v → h u ≡ h v →
+             ∀ x → h x ≡ h (merge u v x)
+    absorb = Full.absorb _≟_
+
+    isolate : ∀ {T : Set} (h : R → T) → Lossless h →
+              ∀ u v → h u ≡ h v → Lossless (merge u v)
+    isolate = Full.isolate _≟_
+
+    Covers : ∀ {S : Set} → (R → S) → Set
+    Covers f = ∀ u v → Lossless (merge u v) → f u ≡ f v
+
+    necessary : ∀ {S : Set} {f : R → S} → Coarsest f → Covers f
+    necessary best = Full.necessary _≟_ (toTarget best)
+
+    sufficient : ∀ {S : Set} {f : R → S} → Lossless f → Covers f → Coarsest f
+    sufficient safe covers = fromTarget (Full.sufficient _≟_ safe covers)
 
 -- Equality on all states matters, even for a state missing from the
 -- selected columns. No finiteness assumption is needed here.
@@ -664,40 +713,42 @@ module Unused (M : Lambda) (g : Lambda.Ground M)
     { lossless = λ {x} {y} _ → agree x y
     ; greatest = λ _ _ _ _ _ → refl }
 
-module FiniteRecoding (M : Lambda) (g : Lambda.Ground M)
+private
+  every : ∀ {A : Set} {P : A → Set} → Enumeration A →
+          (∀ x → Decide (P x)) → Decide (∀ x → P x)
+  every {P = P} xs test with check xs step
+    where
+    step : ∀ x → Result (P x) ((∀ y → P y) → ⊥)
+    step x with test x
+    ... | yes p = ok p
+    ... | no bad = stop (λ all → bad (all x))
+  ... | ok all = yes all
+  ... | stop bad = no bad
+
+module FiniteTargetRecoding (M : Lambda) (g : Lambda.Ground M)
                       {I : Set} (pick : I → Lambda.Context M g)
                       (origins : Enumeration (Lambda.Origin M g))
-                      (contexts : Enumeration (Lambda.Context M g))
                       (indices : Enumeration I)
                       (states : Enumeration (Lambda.State M g))
-                      (_≟_ : (x y : Lambda.State M g) → Decide (x ≡ y)) where
+                      (_≟_ : (x y : Lambda.State M g) → Decide (x ≡ y))
+                      (Agree : Lambda.Origin M g → Lambda.Origin M g → Set)
+                      (compare : ∀ x y → Decide (Agree x y)) where
   open At M g
-  open Recoding M g pick
+  open TargetRecoding M g pick Agree
   open Enumeration
   open List using ([]; _∷_)
 
   private
-    every : ∀ {A : Set} {P : A → Set} → Enumeration A →
-            (∀ x → Decide (P x)) → Decide (∀ x → P x)
-    every {P = P} xs test with check xs step
-      where
-      step : ∀ x → Result (P x) ((∀ y → P y) → ⊥)
-      step x with test x
-      ... | yes p = ok p
-      ... | no bad = stop (λ all → bad (all x))
-    ... | ok all = yes all
-    ... | stop bad = no bad
-
     preserves : (f : R → R) (x y : O) →
-                Decide (Postprocessing.Tied M g pick f x y → Same x y)
+                Decide (Postprocessing.Tied M g pick f x y → Agree x y)
     preserves f x y with every indices (λ i → f (law x (pick i)) ≟ f (law y (pick i)))
     ... | no apart = yes (λ tied → ⊥-elim (apart tied))
-    ... | yes tied with every contexts (λ c → law x c ≟ law y c)
+    ... | yes tied with compare x y
     ...   | yes same = yes (λ _ → same)
     ...   | no apart = no (λ recover → apart (recover tied))
 
-  decideLossless : (f : R → R) → Decide (Lossless f)
-  decideLossless f with every origins (λ x → every origins (preserves f x))
+  decideAdequate : (f : R → R) → Decide (Adequate f)
+  decideAdequate f with every origins (λ x → every origins (preserves f x))
   ... | yes all = yes (λ {x} {y} → all x y)
   ... | no bad = no (λ recover → bad (λ x y → recover {x} {y}))
 
@@ -729,12 +780,12 @@ module FiniteRecoding (M : Lambda) (g : Lambda.Ground M)
       constructor partition
       field
         rep : R → R
-        joins : ∀ {u v} → (u , v) ∈ es → Lossless (merge _≟_ u v) → rep u ≡ rep v
+        joins : ∀ {u v} → (u , v) ∈ es → Adequate (merge _≟_ u v) → rep u ≡ rep v
         respects : ∀ {S : Set} (h : R → S) → Covers _≟_ h → ∀ x → h x ≡ h (rep x)
 
     build : ∀ es → Partition es
     build [] = partition (λ x → x) (λ ()) (λ _ _ _ → refl)
-    build ((u , v) ∷ es) with build es | decideLossless (merge _≟_ u v)
+    build ((u , v) ∷ es) with build es | decideAdequate (merge _≟_ u v)
     ... | partition r joins respects | no bad =
       partition r (λ { here p → ⊥-elim (bad p) ; (there i) p → joins i p }) respects
     ... | partition r joins respects | yes safe =
@@ -762,25 +813,69 @@ module FiniteRecoding (M : Lambda) (g : Lambda.Ground M)
 
   data Decision : Set₁ where
     found : (f : R → R) → Coarsest f → Decision
-    impossible : (∀ {S : Set} (h : R → S) → Coarsest h → ⊥) → Decision
+    noGreatest : Adequate (λ x → x) →
+                 (∀ {S : Set} (h : R → S) → Coarsest h → ⊥) → Decision
+    none : (∀ {S : Set} (h : R → S) → Adequate h → ⊥) → Decision
 
   private
-    byPairs : Decision
-    byPairs with decideLossless candidate
+    byPairs : Adequate (λ x → x) → Decision
+    byPairs raw with decideAdequate candidate
     ... | yes safe = found candidate (sufficient _≟_ safe coversPairs)
-    ... | no bad = impossible λ h best → bad λ {x} {y} tied →
-      Coarsest.lossless best {x} {y} λ i →
+    ... | no bad = noGreatest raw λ h best → bad λ {x} {y} tied →
+      Coarsest.adequate best {x} {y} λ i →
         least h (necessary _≟_ best) (law x (pick i)) (law y (pick i)) (tied i)
 
-  -- With no states the pair construction starts and ends at the identity.
-  -- Otherwise a lossless constant already realizes every possible equality.
+    -- A tie before recoding persists under every report.
+    byIdentity : Decision
+    byIdentity with decideAdequate (λ x → x)
+    ... | yes raw = byPairs raw
+    ... | no bad = none λ h recover → bad λ {x} {y} tied →
+      recover {x} {y} (λ i → cong h (tied i))
+
+  -- With no states there is no label to choose for the constant shortcut.
   decide : Decision
   decide with items states
-  ... | [] = byPairs
-  ... | z ∷ _ with decideLossless (λ _ → z)
+  ... | [] = byIdentity
+  ... | z ∷ _ with decideAdequate (λ _ → z)
   ...   | yes safe = found (λ _ → z) record
-      { lossless = safe ; greatest = λ _ _ _ _ _ → refl }
-  ...   | no _ = byPairs
+      { adequate = safe ; greatest = λ _ _ _ _ _ → refl }
+  ...   | no _ = byIdentity
+
+module FiniteRecoding (M : Lambda) (g : Lambda.Ground M)
+                      {I : Set} (pick : I → Lambda.Context M g)
+                      (origins : Enumeration (Lambda.Origin M g))
+                      (contexts : Enumeration (Lambda.Context M g))
+                      (indices : Enumeration I)
+                      (states : Enumeration (Lambda.State M g))
+                      (_≟_ : (x y : Lambda.State M g) → Decide (x ≡ y)) where
+  open At M g
+  open Recoding M g pick
+  private
+    module Full = FiniteTargetRecoding M g pick origins indices states _≟_ Same
+      (λ x y → every contexts (λ c → law x c ≟ law y c))
+
+  decideLossless : (f : R → R) → Decide (Lossless f)
+  decideLossless = Full.decideAdequate
+
+  candidate : R → R
+  candidate = Full.candidate
+
+  coversPairs : Covers _≟_ candidate
+  coversPairs = Full.coversPairs
+
+  least : ∀ {S : Set} (h : R → S) → Covers _≟_ h →
+          ∀ u v → candidate u ≡ candidate v → h u ≡ h v
+  least = Full.least
+
+  data Decision : Set₁ where
+    found : (f : R → R) → Coarsest f → Decision
+    impossible : (∀ {S : Set} (h : R → S) → Coarsest h → ⊥) → Decision
+
+  decide : Decision
+  decide with Full.decide
+  ... | Full.found f best = found f (fromTarget best)
+  ... | Full.noGreatest _ bad = impossible λ h best → bad h (toTarget best)
+  ... | Full.none bad = impossible λ h best → bad h (Coarsest.lossless best)
 
 -- Two independent fragments, restricted to the three occurring answers.
 module Suffering where
@@ -928,3 +1023,70 @@ module RecodingChecks where
 
   emptyStates : Empty.outcome Empty.decide ≡ hi
   emptyStates = refl
+
+-- Keep both questions available throughout. Directness is a separate
+-- editorial input, not a third verdict or a property of a proof trace.
+module TargetChecks where
+  open Suffering using (Respect; human; divine; Answer; supported; unsettled)
+  open RecodingChecks using (questions; answers; equal; rows; cyril; arius; leo)
+  open List using ([]; _∷_)
+
+  data Document : Set where letter431 ariusLetter leo28 cyril12 : Document
+
+  documents : Enumeration Document
+  documents = enumeration (letter431 ∷ ariusLetter ∷ leo28 ∷ cyril12 ∷ [])
+    λ { letter431 → here ; ariusLetter → there here ; leo28 → there (there here)
+      ; cyril12 → there (there (there here)) }
+
+  response : Document → Respect → Answer
+  response letter431 = rows cyril
+  response ariusLetter = rows arius
+  response leo28 = rows leo
+  response cyril12 = λ { human → supported ; divine → unsettled }
+
+  direct : Document → Bit
+  direct cyril12 = hi
+  direct _ = lo
+
+  module Four = RecodingChecks.Test documents answers equal questions (λ c → c) response
+
+  data Outcome : Set where greatest incomparable unrecoverable : Outcome
+
+  module Test (Agree : Document → Document → Set)
+              (compare : ∀ x y → Decide (Agree x y)) where
+    open FiniteTargetRecoding Four.table tt (λ c → c) documents questions answers
+                              equal Agree compare public
+
+    outcome : Decision → Outcome
+    outcome (found _ _) = greatest
+    outcome (noGreatest _ _) = incomparable
+    outcome (none _) = unrecoverable
+
+  module Both = Test (At.Same Four.table tt)
+    (λ x y → every questions (λ c → equal (response x c) (response y c)))
+
+  module Human = Test (λ x y → response x human ≡ response y human)
+    (λ x y → equal (response x human) (response y human))
+
+  bitEqual : (x y : Bit) → Decide (x ≡ y)
+  bitEqual lo lo = yes refl
+  bitEqual lo hi = no λ ()
+  bitEqual hi lo = no λ ()
+  bitEqual hi hi = yes refl
+
+  module Direct = Test (λ x y → direct x ≡ direct y)
+    (λ x y → bitEqual (direct x) (direct y))
+
+  bothAnswers : Both.outcome Both.decide ≡ greatest
+  bothAnswers = refl
+
+  humanAnswer : Human.outcome Human.decide ≡ incomparable
+  humanAnswer = refl
+
+  directGrant : Direct.outcome Direct.decide ≡ unrecoverable
+  directGrant = refl
+
+  collision : ∀ {S : Set} (f : Answer → S) →
+    TargetRecoding.Adequate Four.table tt (λ c → c) (λ x y → direct x ≡ direct y) f → ⊥
+  collision f recover with recover {leo28} {cyril12} (λ { human → refl ; divine → refl })
+  ... | ()

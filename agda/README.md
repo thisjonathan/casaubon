@@ -20,6 +20,7 @@ they can prove together has a precise form in Agda.
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 | Which verdicts can share a label? | [Manifestation](Manifestation.agda) | [A coarsest report](#can-every-harmless-merger-be-made-at-once) |
+| Can a verdict reveal a direct grant? | [Manifestation](Manifestation.agda) | [Leo and Cyril](#can-a-report-recover-what-a-passage-grants-directly) |
 | When does disclosure recover a reading? | [Manifestation](Manifestation.agda) | [Copies and editorial choices](#when-does-naming-the-editors-choice-resolve-a-tie) |
 
 Three general proofs connect these examples. [Closure](Closure.agda)
@@ -809,8 +810,9 @@ label. An empty covering enumeration leaves no state to choose and no
 pairs to merge, so the identity on the empty type suffices
 ([RecodingChecks.emptyStates](Manifestation.agda)).
 
-When the original rows differ, the constant report fails. We then
-need to find which mergers can coexist. Starting with separate states,
+When the original rows differ, the constant report fails. The decision
+then checks whether the unchanged selection suffices. If it does,
+we still need to find which mergers can coexist. Starting with separate states,
 [FiniteRecoding.candidate](Manifestation.agda)
 joins the current classes of each pair whose **isolated** merger passes
 [FiniteRecoding.decideLossless](Manifestation.agda). Testing the pair
@@ -841,6 +843,108 @@ whether any two origins agree on the recoded selection yet differ at an
 original context. Repetitions are allowed. The result supplies a report
 using states as labels or rules out a coarsest report into **any** small
 label type, even one without decidable equality.
+
+### Can a report recover what a passage grants directly?
+
+In Cyril’s twelfth anathema the two participles *παθόντα σαρκὶ* and
+*ἐσταυρωμένον σαρκὶ* put suffering and crucifixion together in the
+confession required of the reader. Leo’s *crucifixus dicitur ac sepultus*
+pairs crucifixion with burial. The [catalog excerpts](../sources/catalog.json)
+(`cyril-cross` and `leo-cross`) help explain why the
+[editorial mapping](../sources/04-ephesus/README.md#god-suffered)
+grants human suffering directly for `Cyril12` but derives it from
+crucifixion for `Leo28`. What would a reader of the verdicts alone
+be able to tell about that choice?
+
+| Fragment | Human suffering | Divine suffering | Direct grant of `suffered(word,human)` |
+| --- | --- | --- | --- |
+| Cyril’s second letter (`431`) | SUPPORTED by `passion` | OPPOSED | No |
+| `Arius` | OPEN | OPEN | No |
+| `Leo28` | SUPPORTED by `cross` | OPEN | No |
+| `Cyril12` | SUPPORTED directly | OPEN | Yes |
+
+Only the two verdicts enter the report. The notes on their grounds
+explain why the last two rows coincide even though the direct grants
+differ. Each row comes from closing one document separately. In
+particular, the denial in the second letter does not carry over to the
+anathema. OPEN records the absence of both signs in the selected
+fragment, and a “No” in the last column records absence from the grants.
+Neither supplies a signed denial.
+
+With **both verdicts** as the target, duplicating Leo’s row changes
+nothing. Of the five partitions of the three occurring verdicts,
+the discrete partition and the one combining the two signs still
+suffice. The latter is greatest ([TargetChecks.bothAnswers](Manifestation.agda)).
+But suppose the reader needs **only the human verdict**. Both columns
+remain available as evidence. OPPOSED can now share a label with OPEN
+because the distinction between the second letter and Leo no longer
+matters. The partition combining the signs still works too. A greatest
+report would have to accept both mergers, thereby identifying SUPPORTED
+with OPEN and losing the distinction between Leo and Arius. Weakening
+the target has increased the number of adequate partitions to three
+while destroying the greatest one ([TargetChecks.humanAnswer](Manifestation.agda)).
+
+For **direct attribution** even the unchanged verdicts fail
+([TargetChecks.directGrant](Manifestation.agda)). Every uniform change
+of labels leaves Leo and the anathema tied
+([TargetChecks.collision](Manifestation.agda)). The same difficulty
+would persist if a reader could ask about every consequence of these
+two grants, since `cross` already supplies the only grant Leo lacks
+([pooling and comparison](../docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)).
+
+In Leo, Letter 28, V, opening paragraph, the
+[source notes](../sources/04-ephesus/README.md#god-suffered) take the
+suffering phrase to identify the human respect. Counting it also as
+a direct assertion would give the last two rows the same attribution
+without changing either verdict. On these four documents that trial
+reading makes the direct grant recognizable by the combination of
+SUPPORTED for human suffering and OPEN for divine suffering.
+The [partition test](../tests/test_theorem_coarsening.py)
+then finds the same two adequate partitions as for both answers.
+The Latin excerpt alone does not decide how to read the following contrast.
+
+### Which distinctions must a report preserve?
+
+[TargetRecovery.targetCriterion](Recovery.agda) asks which questions
+suffice for a target within a budget. Here the selection stays fixed
+and one map relabels the answers across all selected questions. A
+report is **adequate** if every pair of origins tied on those reported
+answers satisfies a specified relation `Agree x y`. For a value to
+be recovered, this means `target x ≡ target y`. For an entire response
+law it means pointwise agreement, exactly `At.Same` in the earlier
+proof. No equality of functions is required.
+
+The merger argument now explains all three cases. Any identification
+made by an adequate report is safe in isolation, since applying the
+original report after that merger leaves every label unchanged
+([TargetRecoding.isolate](Manifestation.agda)). Hence an adequate
+report is greatest exactly when it identifies every individually
+safe pair ([TargetRecoding.necessary](Manifestation.agda) and
+[TargetRecoding.sufficient](Manifestation.agda)). This criterion
+requires decidable state equality. It needs neither a finite table
+nor a decision about target agreement.
+
+For a finite table the following application uses covering enumerations
+of origins, selected indices and states. Here `compare x y` decides
+`Agree x y`. Only the full-law specialization needs an enumeration
+of original contexts to implement that comparison by scanning them.
+
+```agda
+FiniteTargetRecoding.decide M g pick origins indices states _≟_ Agree compare
+```
+
+After the constant shortcut, [FiniteTargetRecoding.decideAdequate](Manifestation.agda)
+tests the identity. Its failure rules out every report (`none`), since
+a tie survives any relabelling. Otherwise the least partition containing
+the safe pairs either passes the same test (`found`, with a greatest
+report) or loses a required distinction. In the latter case
+[FiniteTargetRecoding.decide](Manifestation.agda) returns `noGreatest`
+with the identity’s adequacy proof and a refutation of every proposed
+greatest report. The original `FiniteRecoding.decide` specializes this
+decision to full laws and returns `impossible` for both negative cases.
+The Agda examples check the displayed inputs by reduction. The Python
+test independently reads the grants and computes the two verdicts for
+each document. Neither check adjudicates the reading of Leo.
 
 ### How many states must a record distinguish?
 
