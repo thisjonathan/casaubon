@@ -198,7 +198,7 @@ class GroundAtoms:
             pool = tuple(SORTS[sort])
             for name in pool:
                 _check_argument(head, position, sort, name, parsed=True)
-            pools.append(pool)
+            pools.append(tuple(dict.fromkeys(pool)))
         if bindings is not None:
             if not isinstance(bindings, Mapping):
                 raise ValueError("bindings must map argument positions to term names.")

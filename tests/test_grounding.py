@@ -50,6 +50,25 @@ class GroundingTests(unittest.TestCase):
                 page = terms.GroundAtoms("count", bindings=bindings, limit=1)
                 self.assertEqual((list(page), page.total, page.truncated), ([], 0, False))
 
+    def test_repeated_domain_names_count_once(self):
+        self.assertTrue(hasattr(terms, "GroundAtoms"))
+        with patch.dict(SORTS, Faculty=("intellect", "intellect")):
+            for options in ({}, {"bindings": {1: "intellect"}}):
+                with self.subTest(options=options):
+                    page = terms.GroundAtoms("healed", limit=1, **options)
+                    self.assertEqual((page.total, page.truncated, list(map(str, page))),
+                                     (1, False, ["healed(intellect)"]))
+
+        with patch.dict(SORTS, Number=("three", "three", "one")):
+            expected = ["count(naturalwills,three)", "!count(naturalwills,three)",
+                        "count(naturalwills,one)", "!count(naturalwills,one)"]
+            for limit in (3, 4):
+                with self.subTest(limit=limit):
+                    page = terms.GroundAtoms("count", bindings={1: "naturalwills"},
+                                             signs=(True, False), limit=limit)
+                    self.assertEqual((page.total, page.truncated), (4, limit < 4))
+                    self.assertEqual(list(map(str, page)), expected[:limit])
+
     def test_invalid_live_domain_rejected_before_iteration(self):
         self.assertTrue(hasattr(terms, "GroundAtoms"))
         self.assertNotIn("four", terms.TERM_SORT)

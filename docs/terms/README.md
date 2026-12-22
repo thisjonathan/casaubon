@@ -179,10 +179,15 @@ The `!` asks about a signed denial, distinct from proving impossibility.
   `SORTS` declaration order, rightmost first. An empty domain yields no
   results. A nullary has one assignment, so
   `list(map(str, GroundAtoms("fusion", limit=1)))` gives `["fusion"]`.
-* Runtime selections in `SORTS` may reorder or omit names, including
+* Runtime selections in `SORTS` may reorder, repeat or omit names, including
   selecting an empty domain. Every name must already be registered in
-  `TERM_SORT` for the declared sort. Construction snapshots and checks
-  each argument domain before applying bindings, even at `limit=0`.
+  `TERM_SORT` for the declared sort. Construction snapshots each domain
+  and checks every entry, even at `limit=0`. It then keeps each name once
+  in order of first occurrence
+  before applying bindings and computing totals. With `Faculty` set to
+  `("intellect", "intellect")`, `GroundAtoms("healed", limit=1)` returns
+  a complete page of one question, just as it does with `bindings={1: "intellect"}`.
+* An invalid entry raises an error even if a binding would exclude it.
   For example, appending `"four"` to `Number` alone makes
   `GroundAtoms("count", limit=4)` raise `SortError` for argument 2.
 * Omitting `signs` yields `Atom` values. A collection of boolean denial
