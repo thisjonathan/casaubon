@@ -295,7 +295,8 @@ def render():
         for name, rule in incoming.get(claim, ()):
             premises = " and ".join(map(claim_link, rule.premises))
             applicable = [k for k, known in closures.items() if known.issuperset(rule.premises)]
-            lines.append(f"- `{name}` requires {premises} · Applies in {documents(applicable)}")
+            lines.append(f"- `{name}` requires {premises} · Applies in {documents(applicable)}"
+                         f" · Editorial reason · {_text(rule.reason)}")
         if claim in incoming:
             lines.append("")
         if claim in asked:
