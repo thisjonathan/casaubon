@@ -524,6 +524,67 @@ suffering and the denial of suffering. Of the 20 pairs that agree on
 suffering, eight still differ over crucifixion. The check runs with
 `python3.12 -B -m unittest tests.test_theorem_grant_equivalence`.
 
+### What would B learn by accepting Leo’s letter?
+
+If B already concedes that the Word suffered in his humanity, the answer
+about suffering cannot tell us whether B accepts Leo’s attribution of
+crucifixion. The word *dicitur* in [Letter 28, V, opening paragraph](../../sources/catalog.json#L141-L155)
+matters all the same. On the [local reading of `Leo28`](../../sources/04-ephesus/case.json),
+B gains a second argument for suffering and a first for crucifixion.
+Taking the phrase as mere report would leave crucifixion **OPEN** in
+this fragment. The question about suffering would miss that editorial
+difference entirely.
+
+Here B starts again without books, commitments or readings. The last
+two moves try an objection of B’s own.
+
+```text
+B + suffered(word,human)
+B ? suffered(word,human)
+B ? crucified(word,human)
+B uses Leo28
+B ? suffered(word,human)
+B ? crucified(word,human)
+B - suffered(word,human)
+B ? suffered(word,human)
+```
+
+The concession makes suffering **SUPPORTED**. When B adds the letter,
+crucifixion moves from **OPEN** to **SUPPORTED**, while suffering stays
+**SUPPORTED**. B can replace the new argument through `cross` with the
+original concession. No such replacement works for crucifixion. The
+objection then makes suffering **BOTH**. This time it is the denial
+that has no earlier proof, even though the affirmation still has one.
+
+This gives a precise test for what a question can reveal. Fix a signed
+question s and certificates `Status Γ s v` and `Status Δ s w`. Suppose
+`v ⊑ w`, so every sign present at the start remains available.
+**The verdicts are equal exactly when both signs reflect**, meaning
+that any proof in Δ of s can be replaced by a proof in Γ of s, and
+likewise for its opposite. The return maps need only supply a proof
+of the same sign. They need neither recover its premises nor work on
+other questions.
+
+The [proof](../../agda/KnowledgeOrder.agda) uses the preceding agreement
+theorem. Given an earlier proof, `VisibleExtension.forward` reads off
+its coordinate in v. The order carries that coordinate to w, whose
+certificate supplies the later proof. This gives the forward half of
+agreement even without grant inclusion. The return maps now suffice
+for equality, and equal certified answers recover them in turn
+(`VisibleExtension.equal-iff-reflected`). The direction of the order
+matters. Withdrawing Leo would take crucifixion back to **OPEN**.
+Both return maps would then hold vacuously despite the loss.
+
+In B’s case `VisibleExtension.strict` rules out returning the book grant
+itself. Yet `VisibleExtension.unchanged` identifies any certified answer
+about suffering after the addition with the earlier one, while
+`VisibleExtension.changed` rules out reflection for crucifixion.
+The [dialogue check](../../tests/test_theorem_visible_extension.py)
+also drops B’s initial concession and the final objection. Both
+questions then move from **OPEN** to **SUPPORTED** when B accepts Leo.
+The same passage can settle one question or two depending on what
+the reader already grants.
+
 ## Can two open answers settle where honour goes?
 
 Does honour directed to an icon reach the Word? The [local mapping for

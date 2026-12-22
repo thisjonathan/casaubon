@@ -1287,3 +1287,51 @@ module ChallengedLeo where
 
   not-entailed : Entails Γ divine → ⊥
   not-entailed holds = fst unrelated (complete holds)
+
+module VisibleExtension where
+  open import Base using (fst; snd)
+  open StatusLaws.GrantEquivalence using (Maps; recoverMaps; sameVerdict)
+  open VerdictMeet using (_↔_)
+
+  -- The order only needs to hold at the observed question.
+  forward : ∀ {Γ Δ} (s : Signed) (v w : Verdict) →
+            Status Γ s v → Status Δ s w → v ⊑ w → Maps Γ Δ s
+  forward {Γ} {Δ} s v w a b (include pos neg) =
+    send s v w a b pos ,
+    send (opposite s) (swap v) (swap w)
+         (status-opposite s v a) (status-opposite s w b) neg
+    where
+    send : ∀ t x y → Status Γ t x → Status Δ t y →
+           (Positive x → Positive y) → Derive Γ t → Derive Δ t
+    send t x y old new f p = witness y new (f (classify x old p))
+
+  equal-iff-reflected : ∀ {Γ Δ} (s : Signed) (v w : Verdict) →
+                        Status Γ s v → Status Δ s w → v ⊑ w →
+                        (v ≡ w) ↔ Maps Δ Γ s
+  equal-iff-reflected s v w a b le =
+    (λ { refl → recoverMaps v b a }) ,
+    (λ back → sameVerdict v w (forward s v w a b le) back a b)
+
+  open StatusLaws.GrantEquivalence.Event
+
+  data WithLeo : Grant → Set where
+    retain : ∀ {g} → Concession g → WithLeo g
+    letter : WithLeo (book d-Leo28)
+
+  strict : Inclusion WithLeo Concession → ⊥
+  strict back = different (back letter)
+
+  still : Status WithLeo suffering supported
+  still = rule-cross (from-Leo28-1 letter) , λ { (given (retain ())) }
+
+  now : Status WithLeo crucifixion supported
+  now = from-Leo28-1 letter , λ { (given (retain ())) }
+
+  unchanged : ∀ w → Status WithLeo suffering w → supported ≡ w
+  unchanged w answer =
+    snd (equal-iff-reflected suffering supported w direct answer
+      (status-monotone-inclusion suffering supported w retain direct answer))
+      ((λ _ → given event) , λ q → ⊥-elim (snd still q))
+
+  changed : Maps WithLeo Concession crucifixion → ⊥
+  changed back = fst missing (fst back (fst now))
