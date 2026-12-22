@@ -128,6 +128,8 @@ Oration 28 [what lies beyond our grasp](history/negative-language.md),
 Oration 29 [when the Son was begotten](history/generation.md),
 Oration 30 [whom the Son brings back](history/names.md)
 and Oration 31 §29 [why the Spirit is called Lord](history/spirit-names.md).
+Gregory’s argument in §12 invites comparison with
+[Athanasius on “all things” in John 1:3](history/quotation-john.md).
 
 ### Reading the passages offline
 
