@@ -319,6 +319,25 @@ reports `TRUNCATED` and rejects the selection. That pair requires a limit
 of at least 4. Invalid selections raise `ValueError` in Python. A common premise
 in one pair need not appear in every proof, even when the list is complete.
 
+When a local assumption carries a multiline note, `format_text` keeps
+each graph choice and comparison row on one line. For example, a reader
+can grant `union` hypothetically alongside Cyril’s [direct grant](../../sources/04-ephesus/case.json#L8-L15).
+
+```python
+from casaubon.provenance import compare_proofs, explore, format_text
+
+report = explore("union", ("431",), {"union": "reader\ntrial"})
+report["comparison"] = compare_proofs(report, "union", 0, 1)
+print(format_text(report))
+```
+
+Both displays show `[1] local · reader\ntrial`. A carriage return appears
+as `\r`, so CRLF gives `\r\n`. Other line boundaries recognized by Python’s
+`str.splitlines()` appear as hexadecimal escapes, including `\x85`, `\u2028`
+and `\u2029`. Literal backslashes stay visible unchanged, so a typed `\n`
+looks like an escaped newline. The graph and decoded JSON preserve the
+original string when that distinction matters.
+
 ### Count without expanding trees
 
 `capped_proof_counts` counts alternatives before any trees are displayed.

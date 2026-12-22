@@ -238,11 +238,19 @@ def compare_proofs(report, sign, left, right):
     return dict(sign=sign, left=left, right=right, truncated=side["truncated"], rows=rows)
 
 
+# Escape the line boundaries recognized by str.splitlines() before sizing cells.
+_LINE_BREAKS = str.maketrans({
+    "\n": r"\n", "\r": r"\r", "\v": r"\x0b", "\f": r"\x0c",
+    "\x1c": r"\x1c", "\x1d": r"\x1d", "\x1e": r"\x1e",
+    "\x85": r"\x85", "\u2028": r"\u2028", "\u2029": r"\u2029",
+})
+
+
 def _label(step):
     if "document" in step:
         return f"{step['document']} · {step['locator']}"
     if "local" in step:
-        return f"local · {step['local']}"
+        return f"local · {step['local'].translate(_LINE_BREAKS)}"
     return f"{step['rule']} ← {', '.join(step['premises'])} · {step['reason']}"
 
 
