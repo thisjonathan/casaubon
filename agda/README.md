@@ -18,6 +18,7 @@ they can prove together has a precise form in Agda.
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) · [Agreement](#must-two-wills-agree) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
+| Which verdicts can share a label? | [Manifestation](Manifestation.agda) | [A coarsest report](#can-every-harmless-merger-be-made-at-once) |
 | When does disclosure recover a reading? | [Manifestation](Manifestation.agda) | [Copies and editorial choices](#when-does-naming-the-editors-choice-resolve-a-tie) |
 
 Three general proofs connect these examples. [Closure](Closure.agda)
@@ -683,6 +684,71 @@ sending both bits to `lo` gives identical copies for `(lo , lo)` and
 function of that copy which always returns the original answer at
 `hi`. This loss concerns the first bit, which a reader could previously
 recover. The second was hidden from the start.
+
+### Can every harmless merger be made at once?
+
+In Cyril’s second letter (§2), a denial of divine suffering accompanies
+an affirmation of suffering in the flesh. Either answer distinguishes
+his fragment from the [close of Arius’s letter to Eusebius](../sources/01-nicaea/README.md)
+(Theodoret, *Church History* I.4), where the selected claims concern
+the Son’s generation and existence. The two questions about suffering
+remain open there. If we need only to tell these fragments apart, which
+distinction can we afford to lose?
+
+| Fragment | `suffered(word,human)` | `suffered(word,divine)` |
+| --- | --- | --- |
+| Cyril (`431`) | SUPPORTED | OPPOSED |
+| `Arius` | OPEN | OPEN |
+| Leo (`Leo28`) | SUPPORTED | OPEN |
+
+For the first two rows, giving OPEN the same label as SUPPORTED leaves
+the divine question decisive ([Suffering.mergeSupport](Manifestation.agda)).
+Giving it the same label as OPPOSED leaves the human question decisive
+([Suffering.mergeDenial](Manifestation.agda)). A report that allowed both
+mergers would make the rows identical ([Suffering.incompatible](Manifestation.agda)).
+Although two labels suffice, no lossless report accommodates every
+lossless choice of which answers to identify
+([Suffering.noCoarsest](Manifestation.agda)). Counting labels cannot
+decide this question. The [study of translation loss](../docs/research/translation-loss.md)
+fixes two labels and asks how few distinctions between cells must be
+lost. Here the unit of comparison is a whole row.
+
+More generally, a report is **lossless** when agreement on its selected,
+recoded answers implies agreement on the original answers everywhere.
+It is **coarsest** when it is lossless and its equality relation on states
+contains that of every lossless report for the same selection. The bit
+example forces injectivity. For other tables we can test a proposed
+lossless report one pair at a time.
+
+Given decidable equality on response states, [Recoding.merge](Manifestation.agda)
+replaces `u` by `v` and fixes everything else. A single merger needs only
+a test for equality with `u`. A coarsest report must identify the pair
+whenever this replacement is lossless ([Recoding.necessary](Manifestation.agda)).
+Conversely, suppose any lossless report gives `u` and `v` the same label.
+Replacing `u` by `v` before applying that report changes none of its
+answers, so the replacement alone is lossless
+([Recoding.isolate](Manifestation.agda)). Thus a lossless report covering
+all such pairs already contains every competitor’s equalities
+([Recoding.sufficient](Manifestation.agda)). The argument needs no
+decision procedure for equality of labels or for losslessness.
+
+Why does Leo change the result? In the [reading of Letter 28, V, opening
+paragraph](../sources/04-ephesus/README.md#god-suffered), crucifixion in
+the flesh entails human suffering by `cross`. Cyril reaches the same
+answer by `passion`, identifying Mary’s child with the Word. Only the
+divine answer separates them, while only the human answer separates Leo
+from Arius. OPEN must therefore remain distinct from both signed answers.
+Combining SUPPORTED with OPPOSED still distinguishes all three rows by
+the positions of their open answers. That merger gives the unique
+coarsest partition of the three occurring verdicts. It preserves the
+distinctions between rows even though a single mark no longer tells
+the reader which sign was present.
+
+Reading Leo’s contrast with divinity as a denial would duplicate Cyril’s
+row and restore the original obstruction. The [finite comparison](../tests/test_theorem_coarsening.py)
+uses the registered reading and enumerates all five partitions over
+separate closures. Agda checks the two-row argument for the displayed
+answers. Neither calculation changes a grant or settles the reading.
 
 ### How many states must a record distinguish?
 

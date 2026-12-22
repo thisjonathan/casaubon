@@ -45,6 +45,41 @@ class CoarseningTests(unittest.TestCase):
                                 ({"opposed", "both"}, [(False, True), (False, False)])):
             self.assertEqual([tuple(v in signs for v in row) for row in rows], expected)
 
+    def test_coarsest_suffering_partition(self):
+        questions = ("suffered(word,human)", "suffered(word,divine)")
+        rows = [tuple(status(known, q) for q in questions)
+                for known in map(close, (["431"], ["Arius"], ["Leo28"]))]
+        s, d, o = "supported", "opposed", "open"
+        self.assertEqual(rows, [(s, d), (o, o), (s, o)])
+
+        # Every partition has a labelling by at most three labels.
+        # Store just the unordered pairs identified by each labelling.
+        pairs = ((s, d), (s, o), (d, o))
+        partitions = set()
+        for labels in product(range(3), repeat=3):
+            code = dict(zip((s, d, o), labels, strict=True))
+            partitions.add(frozenset(p for p in pairs if code[p[0]] == code[p[1]]))
+        self.assertEqual(len(partitions), 5)
+
+        def compare(table):
+            def tied(x, y, merged):
+                return all(a == b or (a, b) in merged or (b, a) in merged
+                           for a, b in zip(x, y, strict=True))
+
+            lossless = set()
+            for merged in partitions:
+                if all(x == y or not tied(x, y, merged) for x, y in product(table, repeat=2)):
+                    lossless.add(merged)
+            greatest = {p for p in lossless if all(q <= p for q in lossless)}
+            return lossless, greatest
+
+        discrete = frozenset()
+        signed = frozenset([(s, d)])
+        self.assertEqual(compare(rows[:2]),
+                         ({discrete, signed, frozenset([(s, o)]), frozenset([(d, o)])},
+                          set()))
+        self.assertEqual(compare(rows), ({discrete, signed}, {signed}))
+
     def test_article_links_declarations(self):
         agda = Path(__file__).resolve().parents[1] / "agda"
         for name in ("Manifestation.agda", "README.md"):
@@ -53,10 +88,18 @@ class CoarseningTests(unittest.TestCase):
         article = (agda / "README.md").read_text(encoding="utf-8")
         for namespace, names in (("Postprocessing", ("preserve", "reflect")),
                                  ("DemoPostprocessing", ("classification", "eraseLoses",
-                                                         "noDecoder"))):
+                                                         "noDecoder")),
+                                 ("Suffering", ("mergeSupport", "mergeDenial",
+                                                "incompatible", "noCoarsest"))):
             header = f"module {namespace} "
             self.assertTrue(any(line.startswith(header) for line in source.splitlines()), header)
             body = source.partition(header)[2].partition("\nmodule ")[0]
             for name in names:
                 self.assertIn(f"\n  {name} :", body)
                 self.assertIn(f"[{namespace}.{name}](Manifestation.agda)", article)
+        self.assertIn("\nmodule Recoding ", source)
+        recoding = source.partition("\nmodule Recoding ")[2].partition("\nmodule ")[0]
+        self.assertIn("\n  record Coarsest ", recoding)
+        for name in ("merge", "isolate", "necessary", "sufficient"):
+            self.assertIn(f"\n    {name} :", recoding)
+            self.assertIn(f"[Recoding.{name}](Manifestation.agda)", article)

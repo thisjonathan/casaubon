@@ -577,3 +577,107 @@ module DemoPostprocessing where
   noDecoder decode exact = Example.visible
     (FiniteAdequacy.fromHi {lo , lo} {hi , lo}
       (trans (sym (exact (lo , lo))) (exact (hi , lo))))
+
+-- Order reports by inclusion of their equalities on states. A greatest
+-- lossless report must dominate maps into every small label type.
+module Recoding (M : Lambda) (g : Lambda.Ground M)
+                {I : Set} (pick : I → Lambda.Context M g) where
+  open At M g
+  Lossless : ∀ {S : Set} → (R → S) → Set
+  Lossless f = Postprocessing.Lossless M g pick f
+
+  record Coarsest {S : Set} (f : R → S) : Set₁ where
+    field
+      lossless : Lossless f
+      greatest : ∀ {T : Set} (h : R → T) → Lossless h →
+                 ∀ u v → h u ≡ h v → f u ≡ f v
+
+  -- Only equality with the state being replaced needs deciding.
+  module _ (_≟_ : (x y : R) → Decide (x ≡ y)) where
+    merge : R → R → R → R
+    merge u v x with x ≟ u
+    ... | yes _ = v
+    ... | no _ = x
+
+    joined : ∀ u v → merge u v u ≡ merge u v v
+    joined u v with u ≟ u | v ≟ u
+    ... | no neq | _ = ⊥-elim (neq refl)
+    ... | yes _ | yes _ = refl
+    ... | yes _ | no _ = refl
+
+    -- A report already identifying u and v absorbs this replacement.
+    absorb : ∀ {T : Set} (h : R → T) u v → h u ≡ h v →
+             ∀ x → h x ≡ h (merge u v x)
+    absorb h u v eq x with x ≟ u
+    ... | yes p = trans (cong h p) eq
+    ... | no _ = refl
+
+    isolate : ∀ {T : Set} (h : R → T) → Lossless h →
+              ∀ u v → h u ≡ h v → Lossless (merge u v)
+    isolate h recover u v eq {x} {y} tied = recover {x} {y} λ i →
+      trans (absorb h u v eq (law x (pick i)))
+        (trans (cong h (tied i)) (sym (absorb h u v eq (law y (pick i)))))
+
+    Covers : ∀ {S : Set} → (R → S) → Set
+    Covers f = ∀ u v → Lossless (merge u v) → f u ≡ f v
+
+    necessary : ∀ {S : Set} {f : R → S} → Coarsest f → Covers f
+    necessary best u v safe =
+      Coarsest.greatest best (merge u v) safe u v (joined u v)
+
+    sufficient : ∀ {S : Set} {f : R → S} → Lossless f → Covers f → Coarsest f
+    sufficient safe covers = record
+      { lossless = safe
+      ; greatest = λ h recover u v eq → covers u v (isolate h recover u v eq) }
+
+-- Two independent fragments, restricted to the three occurring answers.
+module Suffering where
+  data Fragment : Set where cyril arius : Fragment
+  data Respect : Set where human divine : Respect
+  data Answer : Set where supported opposed unsettled : Answer
+
+  answer : Fragment → Respect → Answer
+  answer cyril human = supported
+  answer cyril divine = opposed
+  answer arius _ = unsettled
+
+  table : Lambda
+  table = record
+    { Ground = ⊤ ; Origin = λ _ → Fragment ; Context = λ _ → Respect
+    ; State = λ _ → Answer ; Vessel = λ _ → ⊥
+    ; μ = answer ; σ = λ _ → List.[] ; ι = λ x _ → x }
+
+  open Recoding table tt (λ c → c) using (Lossless; Coarsest)
+
+  -- Replace OPEN alone, leaving both signed answers fixed.
+  report : Answer → Answer → Answer
+  report v unsettled = v
+  report _ supported = supported
+  report _ opposed = opposed
+
+  mergeSupport : Lossless (report supported)
+  mergeSupport {cyril} {cyril} _ _ = refl
+  mergeSupport {arius} {arius} _ _ = refl
+  mergeSupport {cyril} {arius} tied with tied divine
+  ... | ()
+  mergeSupport {arius} {cyril} tied with tied divine
+  ... | ()
+
+  mergeDenial : Lossless (report opposed)
+  mergeDenial {cyril} {cyril} _ _ = refl
+  mergeDenial {arius} {arius} _ _ = refl
+  mergeDenial {cyril} {arius} tied with tied human
+  ... | ()
+  mergeDenial {arius} {cyril} tied with tied human
+  ... | ()
+
+  incompatible : ∀ {S : Set} (f : Answer → S) → Lossless f →
+                 f supported ≡ f unsettled → f opposed ≡ f unsettled → ⊥
+  incompatible f safe p q with safe {cyril} {arius}
+    (λ { human → p ; divine → q }) human
+  ... | ()
+
+  noCoarsest : ∀ {S : Set} (f : Answer → S) → Coarsest f → ⊥
+  noCoarsest f best = incompatible f (Coarsest.lossless best)
+    (Coarsest.greatest best (report supported) mergeSupport supported unsettled refl)
+    (Coarsest.greatest best (report opposed) mergeDenial opposed unsettled refl)
