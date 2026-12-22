@@ -50,6 +50,43 @@ personal will. Reading that personal count back into 681 would change the
 example. See the [edition links](../../sources/07-wills/README.md).
 This compares editorial mappings without consulting the linked editions.
 
+## Where did the reading come from?
+
+B asks about one personal will twice in case 07. Although the answer
+changes at line 14, both questions still depend on the reading B chose
+at line 10. The new grounds come from the document B added at line 13.
+Moving the reading command alone has a different effect, as this
+hypothetical pair shows. Run it offline from the repository root.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.dialogue_diff import compare, render
+
+left = ["A read will natural", "#", "A ? one will"]
+right = ["#", "A read will natural", "A ? one will"]
+row, = compare(left, right)
+print(render([row]))
+assert row["left"]["reading_lines"] == {"A": {"will": 1}}
+assert row["right"]["reading_lines"] == {"A": {"will": 2}}
+assert row["kind"] == "typed" and row["changes"] == []
+PY
+```
+
+Both questions on line 3 count natural wills. With no grants, both
+answers are OPEN in this fragment. The display puts **reading lines**
+beside **readings** so the reader can locate the choice even when its
+meaning and the grounds for the answer stay the same.
+
+In JSON, `reading_lines` mirrors `readings` by speaker and term. Each
+number identifies the last active `read` command in that file, counting
+physical lines from 1. Repeating a choice updates its line for later
+questions. A `pop` restores the earlier choice and line together.
+Diagnostics retain the same snapshot, with an empty map for a speaker
+who has chosen no readings. A pooled question shows each speaker’s
+choices separately even though its explicit formula needs none of them.
+These lines describe the available readings and play no part in matching
+questions or comparing proofs.
+
 ## When the same phrase has several readings
 
 In this hypothetical comparison, each formula occurs once. Two left

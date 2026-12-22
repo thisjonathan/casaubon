@@ -15,6 +15,49 @@ class DialogueDiffTests(unittest.TestCase):
         from casaubon import dialogue_diff
         self.diff = dialogue_diff
 
+    def test_reading_line_shift_keeps_typed_match(self):
+        left = ["A read will natural", "#", "A ? one will"]
+        right = ["#", "A read will natural", "A ? one will"]
+        row, = self.diff.compare(left, right)
+        for side in ("left", "right"):
+            self.assertIn("reading_lines", row[side])
+        self.assertEqual(row["kind"], "typed")
+        self.assertEqual(row["changes"], [])
+        report = self.diff.render([row])
+        for side, origin in (("left", 1), ("right", 2)):
+            q = row[side]
+            self.assertEqual(q["line"], 3)
+            self.assertEqual(q["readings"], {"A": {"will": "natural"}})
+            self.assertEqual(q["reading_lines"], {"A": {"will": origin}})
+            self.assertEqual(q["formula"], "count(naturalwills,one)")
+            self.assertEqual(q["verdict"], "OPEN")
+            self.assertIn(f"readings {q['readings']}  reading lines {q['reading_lines']}", report)
+
+    def test_reading_lines_follow_scope_and_reassignment(self):
+        lines = ["A read will natural", "push", "A read will personal",
+                 "A ? one will", "pop", "A ? one will",
+                 "A read will natural # renewed", "A ? one will"]
+        questions = [row["left"] for row in self.diff.compare(lines, [])]
+        for q in questions:
+            self.assertIn("reading_lines", q)
+        self.assertEqual([(q["readings"]["A"], q["reading_lines"]["A"]) for q in questions],
+                         [({"will": "personal"}, {"will": 3}),
+                          ({"will": "natural"}, {"will": 1}),
+                          ({"will": "natural"}, {"will": 7})])
+
+    def test_reading_lines_for_pools_and_diagnostics(self):
+        lines = ["A read will natural", "B ? one will", "B read will personal",
+                 "A read nature union", "A&B ? count(naturalwills,one)", "A ? mind(icon)"]
+        ambiguous, pooled, invalid = self.diff.compare(lines, [])
+        for row in (ambiguous, pooled, invalid):
+            self.assertIn("reading_lines", row["left"])
+        self.assertIn("AMBIGUOUS", ambiguous["left"]["diagnostic"])
+        self.assertEqual(ambiguous["left"]["reading_lines"], {"B": {}})
+        self.assertEqual(pooled["left"]["reading_lines"],
+                         {"A": {"will": 1, "nature": 4}, "B": {"will": 3}})
+        self.assertIn("ILL-TYPED", invalid["left"]["diagnostic"])
+        self.assertEqual(invalid["left"]["reading_lines"], {"A": {"will": 1, "nature": 4}})
+
     def test_wills(self):
         lines = CASES["07"].path.read_text(encoding="utf-8").splitlines()
         trial = [s.replace("A read will natural", "A read will personal")
