@@ -1,5 +1,6 @@
 """Replay withdrawals independently of the search's relevance filter."""
 from importlib.util import find_spec
+import inspect
 import json
 import unittest
 
@@ -19,6 +20,43 @@ class RetractionTests(unittest.TestCase):
         from casaubon import retractions
         self.assertTrue(callable(getattr(retractions, "analyze", None)))
         self.analyze = retractions.analyze
+
+    def test_leo_excerpt_on_eligible_and_withdrawn_grant(self):
+        self.assertIn("excerpts", inspect.signature(self.analyze).parameters)
+        report = self.analyze(HUMAN, docs=["Leo28"], max_checks=1, excerpts=True)
+        grant = dict(document="Leo28", claim=CROSS, url=DOCS["Leo28"].url,
+                     locator="Letter 28 to Flavian, V, opening paragraph",
+                     excerpts=[dict(id="leo-cross", language="la",
+                                    work="Leo I, Epistola ad Flavianum",
+                                    locator="V, opening paragraph")])
+        self.assertEqual(report["eligible"], [grant])
+        self.assertEqual(report["solutions"], [dict(remove=[grant], status="open")])
+        self.assertEqual((report["baseline"], report["checked"], report["truncated"]),
+                         ("supported", 1, False))
+        args = ("-B", "-m", "casaubon.retractions", HUMAN, "--doc", "Leo28", "--max-checks", "1")
+        self.assertIn("leo-cross (la)", invoke(*args, "--excerpts"))
+        self.assertEqual(json.loads(invoke(*args, "--excerpts", "--json")), report)
+        self.assertNotIn("Excerpts:", invoke(*args))
+        guide = (ROOT / "docs/retractions/README.md").read_text(encoding="utf-8")
+        self.assertIn("--doc Leo28 --max-checks 1 --excerpts", guide)
+
+    def test_excerpt_coverage_preserves_withdrawals_and_cutoffs(self):
+        self.assertIn("excerpts", inspect.signature(self.analyze).parameters)
+        docs = ["431", "Cyril12", "Leo28"]
+        expected = {"431": [], "Cyril12": ["cyril-cross"], "Leo28": ["leo-cross"]}
+        for limit in (0, 29, 31):
+            plain = self.analyze(HUMAN, docs=docs, max_checks=limit)
+            linked = self.analyze(HUMAN, docs=docs, max_checks=limit, excerpts=True)
+            # JSON separates the eligible row from each copy in a solution.
+            stripped = json.loads(json.dumps(linked))
+            rows = stripped["eligible"] + [g for s in stripped["solutions"] for g in s["remove"]]
+            for grant in rows:
+                self.assertEqual([r["id"] for r in grant.pop("excerpts")],
+                                 expected[grant["document"]])
+            self.assertEqual(stripped, plain)
+        signed = self.analyze(PRIOR, docs=["325", "Arius"], excerpts=True)
+        self.assertEqual([(g["claim"], g["excerpts"][0]["id"]) for g in signed["eligible"]],
+                         [(PRIOR, "nicaea-before"), ("priorabsence(word)", "arius-before")])
 
     def test_direct_and_independent_routes(self):
         docs = ["Leo28", "431", "Cyril12", "Leo28"]

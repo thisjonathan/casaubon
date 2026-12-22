@@ -7,14 +7,17 @@ import sys
 from .dialogue import close, flip, status, typed
 from .provenance import build_graph
 from .registry import DOCS
-from .supports import _routes
+from .supports import _excerpt_index, _routes
 
 
 DEFAULT_CHECKS = 4096
 
 
-def analyze(query, *, docs, max_checks=DEFAULT_CHECKS):
-    """Return a JSON-ready report. The budget counts nonempty withdrawal trials."""
+def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False):
+    """Return withdrawals with optional catalog references on direct grants.
+
+    The budget counts nonempty withdrawal trials.
+    """
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
     query = typed(query)
@@ -33,11 +36,14 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS):
     routes = _routes(graph, query) | _routes(graph, flip(query))
     grants = {(key, claim): f"{key} · {locator}" for key in documents
               for claim, locator in DOCS[key].claims.items()}
+    links = _excerpt_index(documents) if excerpts else None
     eligible = {}
     for key, claim in sorted(grants):
         if claim in routes:
             eligible[key, claim] = dict(document=key, claim=claim,
                                         locator=DOCS[key].claims[claim], url=DOCS[key].url)
+            if links is not None:
+                eligible[key, claim]["excerpts"] = links[key, claim]
     solutions = []
     report = dict(query=query, documents=documents, baseline=baseline,
                   eligible=list(eligible.values()), solutions=solutions,
@@ -70,6 +76,9 @@ def _display(report):
     for i, grant in enumerate(report["eligible"], 1):
         numbers[grant["document"], grant["claim"]] = str(i)
         print(f"  [{i}] {grant['claim']} ← {grant['document']} · {grant['locator']} ({grant['url']})")
+        if "excerpts" in grant:
+            refs = ", ".join(f"{p['id']} ({p['language']})" for p in grant["excerpts"])
+            print("      Excerpts:", refs or "no linked excerpt")
     for solution in report["solutions"]:
         ids = [numbers[g["document"], g["claim"]] for g in solution["remove"]]
         print(f"Hypothetically withdraw [{', '.join(ids)}] → {solution['status'].upper()}")
@@ -87,11 +96,14 @@ def main(argv=None):
     parser.add_argument("--doc", action="append", required=True, help="document key (repeatable)")
     parser.add_argument("--max-checks", type=int, default=DEFAULT_CHECKS,
                         help="nonempty withdrawal limit (default %(default)s)")
+    parser.add_argument("--excerpts", action="store_true",
+                        help="show catalog references for each eligible direct grant")
     parser.add_argument("--json", action="store_true", help="print the structured report")
     args = parser.parse_args(argv)
     try:
-        report = analyze(args.query, docs=args.doc, max_checks=args.max_checks)
-    except ValueError as error:
+        report = analyze(args.query, docs=args.doc, max_checks=args.max_checks,
+                         excerpts=args.excerpts)
+    except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
