@@ -1,0 +1,163 @@
+{
+  "source": {
+    "author": "Cyril of Alexandria",
+    "work": "Commentary on John, book IV, on John 6:53",
+    "locator": "English translation, pp. 418–419",
+    "url": "https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm",
+    "context": "Why should eating Christ’s flesh give life? Cyril moves from the ruler’s daughter and the young man at Nain to the communicant. The Word’s own flesh gives life through union with him.",
+    "excerpt": "He shews that there was one kindred operation through both.",
+    "boundary": "The verse is the exegetical setting. The raising itself comes from the Gospel narrative, compare Luke 8:54."
+  },
+  "dispute": {
+    "author": "Hans van Loon",
+    "title": "‘One Energeia’ in Cyril of Alexandria (Commentary on John 6, 53)",
+    "publication": "Bible and Christian Antiquity 2 (10), 2021, 93–139, Russian translation by Theodor (Yulaev)",
+    "url": "https://doi.org/10.31802/BCA.2021.10.2.004",
+    "english": "https://www.academia.edu/107027335/One_Energeia_in_Cyril_of_Alexandria_Commentary_on_John_6_53_",
+    "locator": "Discussion of Maximus, notes 50–70. Approximate dates follow notes 50–53.",
+    "claim": "The early gloss takes the singular to cover the two activities together. In the later gloss it picks out the divine activity. Maximus continues to affirm human activity."
+  },
+  "editorial_note": "Each act is one receiving text, including the literary representation of the disputation. These are selective editorial descriptions with Greek search cues from the linked electronic PG text. The cues are neither a continuous transcription nor a collation. The clause labels are the editor’s. A missing label records no denial.",
+  "acts": [
+    {
+      "id": "op8",
+      "reader": "Maximus the Confessor",
+      "work": "Opusculum 8",
+      "date": "c. 640",
+      "locator": "PG 91, 100B–112A",
+      "url": "https://migne.app/pg/91/opuscula/",
+      "context": "A defense of singular patristic expressions alongside two natural activities.",
+      "advanced": "Both means exhibit the same activity. The distinction of the activities survives their union.",
+      "excluded": "Treating the singular as a natural or hypostatic activity of Christ in the sense challenged at 108C–109A.",
+      "inference": "A power can belong to the flesh through union without belonging to the flesh by nature.",
+      "clauses": [
+        {
+          "key": "union",
+          "location": "101A–D",
+          "greek": "δηλοῦσα τὴν ἕνωσιν",
+          "reading": "The activity makes the union of the natural activities manifest."
+        },
+        {
+          "key": "same",
+          "location": "101A–D",
+          "greek": "τῇ ἑνώσει",
+          "reading": "Unity is explained by union. The same activity is shown in command and touch."
+        },
+        {
+          "key": "iron",
+          "location": "101A–D",
+          "greek": "σιδήρου",
+          "reading": "As iron burns by union with fire, the divine working of miracles belongs also to the flesh by union. The Word gives life through it."
+        },
+        {
+          "key": "restriction",
+          "location": "108C–109A",
+          "greek": "φυσικὴν ἢ ὑποστατικὴν",
+          "reading": "The natural reading risks a single nature. The hypostatic reading would estrange the Son’s activity from the Father’s."
+        },
+        {
+          "key": "human",
+          "location": "109B–112A",
+          "greek": "κίνησις τῶν χειρῶν",
+          "reading": "The argument from the flesh as co-worker requires its own natural activity, illustrated by movement and voice."
+        }
+      ]
+    },
+    {
+      "id": "op7",
+      "reader": "Maximus the Confessor",
+      "work": "Opusculum 7",
+      "date": "642",
+      "locator": "PG 91, 84D–88A",
+      "url": "https://migne.app/pg/91/opuscula/",
+      "context": "What can singular expressions establish about the activities of Christ?",
+      "advanced": "Command displays divinity and touch humanity. Their concurrence displays union.",
+      "excluded": "A singular wording that cancels the difference in the natural activities.",
+      "inference": "Making the two activities manifest together licenses speaking in the singular on account of union.",
+      "clauses": [
+        {
+          "key": "coworker",
+          "location": "85C–88A",
+          "greek": "οὐσιώδους αὐτοῦ ἐνεργείας",
+          "reading": "The united flesh can give life by his essential activity. The reference of the possessive matters."
+        },
+        {
+          "key": "division",
+          "location": "85D–88A",
+          "greek": "ἁφῆς",
+          "reading": "The command exhibits the divine activity and the touch the human."
+        },
+        {
+          "key": "union",
+          "location": "85D–88A",
+          "greek": "περιχωρήσει",
+          "reading": "The singular serves to establish the union while the distinction remains."
+        },
+        {
+          "key": "restriction",
+          "location": "85D–88A",
+          "greek": "οὐ φυσικὴν",
+          "reading": "The singular is qualified against a natural or hypostatic construal."
+        }
+      ]
+    },
+    {
+      "id": "pyrrhus",
+      "reader": "Maximus the Confessor",
+      "work": "Disputation with Pyrrhus",
+      "date": "645",
+      "locator": "PG 91, 344A–345C",
+      "url": "https://migne.app/pg/91/disputatio/",
+      "context": "A reply to the appeal to Cyril’s singular in a disputation.",
+      "advanced": "The divine activity is shown in both modes. Touch also manifests the activity of human flesh.",
+      "excluded": "One activity belonging by nature to both natures.",
+      "inference": "The kinship concerns the giving of life accomplished in the two ways. The touch can be evidence for two different propositions.",
+      "clauses": [
+        {
+          "key": "divine",
+          "location": "344A–D",
+          "greek": "τὴν θείαν καὶ τὴν Πατρικὴν",
+          "reading": "Maximus expressly identifies the one activity as divine, common to the Father and the Word, shown by command and bodily touch."
+        },
+        {
+          "key": "flesh",
+          "location": "344C",
+          "greek": "καὶ τὴν σάρκα ζωοποιὸν",
+          "reading": "The flesh can itself be called life-giving because of its union with the Word."
+        },
+        {
+          "key": "human",
+          "location": "344D–345A",
+          "greek": "τῆς σαρκὸς ἐνέργειαν",
+          "reading": "The divine activity preserves the human operation of the flesh, including bodily movement."
+        }
+      ]
+    },
+    {
+      "id": "op9",
+      "reader": "Maximus the Confessor",
+      "work": "Opusculum 9",
+      "date": "646–648",
+      "locator": "PG 91, 124C–125C",
+      "url": "https://migne.app/pg/91/opuscula/",
+      "context": "How can Cyril’s expression be reconciled with the distinction of natures?",
+      "advanced": "The two means display the Word’s life-giving power. Touch also attests human activity.",
+      "excluded": "One operation of both essences or a third activity beside the two natural ones.",
+      "inference": "A fire retains its burning power across changes of medium.",
+      "clauses": [
+        {
+          "key": "divine",
+          "location": "124C–125C",
+          "greek": "δι᾿ ὕλης",
+          "reading": "Maximus takes Cyril to indicate the same divine life-giving activity by both means, comparing fire acting directly and through matter."
+        },
+        {
+          "key": "human",
+          "location": "124C–125C",
+          "greek": "σαφής ἐστιν ἀπόδειξις",
+          "reading": "The fact of touch supplies evidence of human activity."
+        }
+      ]
+    }
+  ]
+}

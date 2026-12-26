@@ -9,6 +9,10 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [Command and touch](docs/history/command-and-touch.md) compares four
+  readings of Cyril by Maximus the Confessor. The [reception records](sources/_reception/command-and-touch.json)
+  and their local rules let readers vary the inferences without changing
+  the registered dialogues.
 * The [offline atlas](docs/atlas.html) follows Cyril’s confession through
   two editorial records, disagreement over an inference and changes of
   documentary scale. The [support diagram](docs/research/agreement-topology.md#which-proofs-travel-together)

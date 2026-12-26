@@ -10,6 +10,7 @@ PATTERNS = (
     "sources/_texts/README.md", "sources/_texts/john-wh.txt", "sources/_texts/john-clementine.txt",
     "sources/_texts/first1k/README.md", "sources/_texts/first1k/editions.json",
     "sources/_texts/first1k/*.xml",
+    "sources/_reception/command-and-touch.json",
     "sources/README.md", "sources/catalog.json", "sources/[0-9][0-9]-*/README.md",
     "sources/[0-9][0-9]-*/case.json", "sources/[0-9][0-9]-*/dialogue.txt",
     "agda/README.md", "agda/*.agda",

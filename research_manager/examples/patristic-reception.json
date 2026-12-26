@@ -1,0 +1,117 @@
+{
+  "name": "patristic-reception-v1",
+  "criteria": [
+    "Begin with the historically attested use of a particular text and a published interpretation identified in the supplied materials. Explain which observation could discriminate between rival reconstructions, and which inference is yours. Give a specialist a passage-level argument they can evaluate without running software. Prefer a challenge to the pilot over confirmation by construction.",
+    "Use only checked-in evidence. The Greek cues are fragments, not a critical text. Separate the source, a receiver’s reported position, a modern scholar’s reading and an experimental convention. Preserve the independent Leo exercise, all registered grants, rule vocabulary and example verdicts. Leave any unavailable evidence explicitly open.",
+    "Extend an existing argument, with a focused executable regression against the prior checkout, an independent control and an offline reproduction command. Where new code is needed keep the experiment separate from dialogue semantics. Do not create another paper or require a failing preimplementation assertion for an existing feature."
+  ],
+  "seeds": [
+    {
+      "key": "reception_essential",
+      "role": "implement",
+      "priority": 100,
+      "question": "How sensitive is the apparent continuity of efficacy to a rival construal of the essential activity in Opusculum 7 and the identification of the power in the iron analogy of Opusculum 8?",
+      "inputs": [
+        "sources/_reception/command-and-touch.json",
+        "docs/history/command-and-touch.md",
+        "casaubon/reception.py",
+        "tests/test_reception.py",
+        "casaubon/theory.py"
+      ],
+      "paths": [
+        "docs/history/command-and-touch.md",
+        "casaubon/reception.py",
+        "tests/test_reception.py"
+      ],
+      "accept": [
+        "Construct the strongest counterreading the dossier warrants, including an option that withholds the connection between the analogy and the referent without erasing the attested words. Distinguish a rival positive claim from silence. Recompute the smallest additional permissions for the common efficacy claim and check both signs against an independent derivation.",
+        "Present the objection alongside van Loon’s account in the existing study. Identify which missing Greek context or syntactic judgment would decide it, without inventing a variant. Retain the original default experiment."
+      ]
+    },
+    {
+      "key": "reception_warrant",
+      "role": "implement",
+      "priority": 100,
+      "question": "Could a reader accept the inference Cyrus reports from Leo and still withhold permission to teach a numerical formula? Compare Sergius’s first and second letters with the appeal to Leo in 681.",
+      "inputs": [
+        "docs/history/reception.md",
+        "docs/studies/07-wills.md",
+        "sources/07-wills/README.md",
+        "casaubon/standpoints.py",
+        "casaubon/theory.py"
+      ],
+      "paths": [
+        "docs/history/reception.md",
+        "tests/test_reception_warrant.py"
+      ],
+      "accept": [
+        "Build a bounded comparison of explicit wording, consequence and authorization of a formula. Hold the clause fixed, vary a single warrant and produce a counterexample to collapsing two levels. Keep the distinction between the reported appeal, later hesitation and promulgation visible.",
+        "Retain Allen’s loci and identify a reading the current evidence cannot decide. Do not supply external reader submissions, attribute all the rules to Sergius or infer what Leo himself would have accepted."
+      ]
+    },
+    {
+      "key": "reception_permissions",
+      "role": "implement",
+      "priority": 100,
+      "question": "Can a common set of editorial permissions give a positive proof in every work while forcing a clash in one? Establish the exact test for support without opposition across independently sourced acts.",
+      "inputs": [
+        "docs/history/command-and-touch.md",
+        "sources/_reception/command-and-touch.json",
+        "casaubon/reception.py",
+        "casaubon/theory.py",
+        "docs/research/theory.md"
+      ],
+      "paths": [
+        "docs/research/theory.md",
+        "tests/test_reception_supports.py"
+      ],
+      "accept": [
+        "Work with finite monotone signed closure and fixed per-text evidence. Characterize existence using the minimal positive requirements and forbidden negative supports. Justify why discarding supersets of positive supports remains safe or furnish a counterexample.",
+        "Use the two early objections and the distinction between divine efficacy and reference as controls. Test a case in which pooling clauses would give a spurious result. Explain what the criterion contributes to the interpretation."
+      ]
+    },
+    {
+      "key": "reception_order",
+      "role": "implement",
+      "priority": 99,
+      "question": "Does the sequence Leo IV then Cyril XII do anything a symmetric score for common ground cannot explain? Examine Zhyrkova’s reading of Maxentius XIII.26 against a constructed alternative using Leo V.",
+      "inputs": [
+        "docs/history/reception.md",
+        "docs/research/agreement-topology.md",
+        "sources/04-ephesus/case.json",
+        "sources/catalog.json",
+        "casaubon/theory.py"
+      ],
+      "paths": [
+        "docs/history/reception.md",
+        "tests/test_reception_order.py"
+      ],
+      "accept": [
+        "Distinguish actual Passion from capacity and the respect of suffering. Compare common signed grounds with a directional restriction of possible readings of the second passage, checking the reversed order and a contradictory control. Explain any normalization for unequal candidate sets.",
+        "Keep the two units within Leo IV apart and distinguish the order reported by Zhyrkova from a historical claim about availability, purpose or statistical preference. Explicitly identify evidence still needed in the Latin."
+      ]
+    },
+    {
+      "key": "reception_formal",
+      "role": "implement",
+      "priority": 99,
+      "question": "How can the common-permission argument be proved without allowing a proof to use the wrong text’s premises?",
+      "inputs": [
+        "docs/history/command-and-touch.md",
+        "casaubon/reception.py",
+        "agda/Agreement.agda",
+        "agda/Presentations.agda",
+        "docs/laws/Conversation.md"
+      ],
+      "paths": [
+        "agda/Agreement.agda",
+        "docs/laws/Conversation.md",
+        "tests/test_reception_locality.py"
+      ],
+      "accept": [
+        "Extend an existing safe Agda argument on rule permission or presentation, with a pointwise statement and a small checked counterexample to pooling evidence before testing each reading. State every assumption and avoid a postulated correspondence with Python.",
+        "Connect the proof to a specific decision about the testimony in Opusculum 7. Include an independent finite test and keep the human meaning of the counterexample legible in the guide."
+      ]
+    }
+  ]
+}
