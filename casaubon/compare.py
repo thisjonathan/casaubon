@@ -90,7 +90,7 @@ def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
     return result
 
 
-def _support(index, claim):
+def _support(index, claim, origins=None):
     """Follow the chosen proof once per signed claim, in premise order."""
     steps = {}
     pending = [claim]
@@ -99,6 +99,8 @@ def _support(index, claim):
         if p not in steps:
             proof = index[p]
             steps[p] = {"claim": p, **proof}
+            if origins is not None and not proof["premises"]:
+                steps[p]["direct_origins"] = origins.get(p, [])
             pending.extend(reversed(proof["premises"]))
     return {"status": dialogue.status(index, claim),
             "kind": "derived" if index[claim]["premises"] else "direct",
@@ -147,9 +149,15 @@ def pooled_proof(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
 
 
 def proof_diff(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
-               query: str | None = None) -> dict:
-    """Show shared signs granted directly on just one side, optionally for one sign."""
-    result = compare(left, right, query)
+               query: str | None = None, *, direct_origins: bool = False) -> dict:
+    """Show shared signs granted directly on just one side, optionally for one sign.
+
+    With direct_origins=True each direct step lists all granting documents
+    on that side in first-use order, or an empty list for a local grant alone.
+    The chosen proof and its origin labels stay unchanged.
+    """
+    result = compare(left, right, query, direct_origins=direct_origins)
+    origins = result.get("direct_origins", {})
     selected = result["query"]["claim"] if result["query"] else None
     a, b = result["left"], result["right"]
     rows = []
@@ -157,7 +165,9 @@ def proof_diff(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
         if selected is not None and claim != selected:
             continue
         if bool(a[claim]["premises"]) != bool(b[claim]["premises"]):
-            rows.append({"claim": claim, "left": _support(a, claim), "right": _support(b, claim)})
+            rows.append({"claim": claim,
+                         "left": _support(a, claim, origins.get("left")),
+                         "right": _support(b, claim, origins.get("right"))})
     return {"documents": result["documents"], "query": selected, "rows": rows}
 
 

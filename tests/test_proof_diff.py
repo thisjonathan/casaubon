@@ -1,3 +1,4 @@
+import inspect
 import json
 import subprocess
 import sys
@@ -37,6 +38,33 @@ class ProofDiffTests(unittest.TestCase):
             self.assertIn(part, report.stdout)
         self.assertNotIn("jointfather", report.stdout)
         self.assertEqual(json.loads(self.cli(*args, "--json").stdout), result)
+
+    def test_direct_origins_on_selected_steps(self):
+        self.assertIn("direct_origins", inspect.signature(self.diff).parameters)
+        left = dialogue.Speaker(books=("John1526", "Quicumque", "John1526"))
+        args = (left, "Augustine5", "proceeds(spirit, father)")
+        default = self.diff(*args)
+        enriched = self.diff(*args, direct_origins=True)
+        row, = enriched["rows"]
+        direct, = row["left"]["steps"]
+        rule, premise = row["right"]["steps"]
+        self.assertTrue(direct["origin"].startswith("John1526 · "))
+        self.assertNotIn("direct_origins", rule)
+        for step, keys in ((direct, ["John1526", "Quicumque"]), (premise, ["Augustine5"])):
+            self.assertEqual(step.pop("direct_origins"), [
+                {"document": key, "locator": DOCS[key].claims[step["claim"]], "url": DOCS[key].url}
+                for key in keys
+            ])
+        self.assertEqual(enriched, default)
+
+    def test_local_denial_has_no_document_origins(self):
+        self.assertIn("direct_origins", inspect.signature(self.diff).parameters)
+        claim = "!count(naturalwills,one)"
+        trial = dialogue.Speaker(claims={claim: "trial", claim[1:]: "other"})
+        row, = self.diff("681", trial, direct_origins=True)["rows"]
+        self.assertEqual(row["claim"], claim)
+        self.assertEqual(row["right"]["status"], "both")
+        self.assertEqual(row["right"]["steps"][0]["direct_origins"], [])
 
     def test_document_pairs_against_original_grants(self):
         known = {key: set(dialogue.close((key,))) for key in DOCS}

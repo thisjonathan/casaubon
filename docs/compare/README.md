@@ -241,13 +241,46 @@ signed premise once per side per row. `premises` links each step to its
 support. Origins retain rule names and reasons, document locators or local
 labels for hypothetical grants.
 
-Only signs established independently on both sides with exactly one direct
-grant qualify. A direct grant takes precedence over any available deduction.
+Only signs established independently on both sides and granted directly
+on just one side qualify. A direct grant takes precedence over any available deduction.
 The other sign can still make a status BOTH. An empty list means no matching
 difference, even if two grants cite different passages or two deductions
 use different rules. The filter excludes pooled results and alternative
 proofs. It takes two positional inputs and an optional exact signed
 formula. It cannot be combined with `--matrix` or `--claim`.
+
+### Which passages supply the same premise?
+
+John’s relative clause names the Father. On the [distributive reading of
+the creed](../../sources/13-procession/README.md), the creed grants that
+same relation alongside procession from the Son. When a speaker accepts
+John first, the chosen proof cites John. Where does the creed appear?
+
+```python
+from casaubon.compare import proof_diff
+from casaubon.dialogue import Speaker
+
+left = Speaker(books=("John1526", "Quicumque"))
+report = proof_diff(left, "Augustine5", "proceeds(spirit,father)", direct_origins=True)
+row, = report["rows"]
+grant, = row["left"]["steps"]
+assert grant["origin"].startswith("John1526 · ")
+assert [r["document"] for r in grant["direct_origins"]] == ["John1526", "Quicumque"]
+rule, premise = row["right"]["steps"]
+assert rule["origin"].startswith("jointfather · ")
+assert premise["direct_origins"][0]["document"] == "Augustine5"
+```
+
+Augustine’s citation belongs to the premise of joint origin. Reading
+*De Trinitate* V.14.15 only as a count of principles would remove that
+premise and with it the comparison row.
+
+The Python option adds `direct_origins` only to direct steps in retained
+rows. Each list gives `document`, `locator` and `url` for every book on
+that side granting the exact sign, once per book in first-use order.
+A purely local grant has an empty list. Rule steps keep their usual
+fields, and the selected proof stays the same. Omitting the option
+preserves the default output.
 
 ### Use the API with distributed premises
 
