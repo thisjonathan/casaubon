@@ -15,7 +15,7 @@ def catalog_output(*args):
 class PhraseTests(unittest.TestCase):
     def test_phrase_argument_types(self):
         self.assertTrue(hasattr(catalog, "phrase_windows"))
-        for phrase in (None, ["τωι"]):
+        for phrase in (None, [], ["τωι"]):
             with self.subTest(phrase=phrase):
                 with self.assertRaises(Exception) as error:
                     catalog.phrase_windows([], phrase)
@@ -41,6 +41,8 @@ class PhraseTests(unittest.TestCase):
         question = "created(word)"
         (plain,) = windows(passages, "τωι", caseless=True, question=question)["hits"]
         self.assertNotIn("excerpt_closure", plain["question"])
+        self.assertEqual(windows(passages, "τωι", caseless=True, question=question,
+                                 with_mapping=False, excerpt_closure=False)["hits"], [plain])
         (closed,) = windows(passages, "τωι", caseless=True, question=question,
                             excerpt_closure=True)["hits"]
         self.assertEqual(closed["question"].pop("excerpt_closure"), "OPPOSED")
@@ -53,6 +55,32 @@ class PhraseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "phrase"):
             windows(passages, None, gap=0)
         self.assertEqual(windows(passages, "τωι", caseless=True), baseline)
+
+    def test_phrase_errors_preserve_iterator_for_retry(self):
+        self.assertTrue(hasattr(catalog, "phrase_windows"))
+        passages = (p for p in catalog.load() if p.id == "nicaea-son")
+        question = "created(word)"
+        for field, phrase, options in (
+            ("gap", None, {"gap": 9}),
+            ("phrase", None, {}),
+            ("caseless", "τωι", {"caseless": "false"}),
+            ("with_mapping", "τωι", {"with_mapping": "false"}),
+            ("excerpt_closure", "τωι", {"excerpt_closure": "false"}),
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, field):
+                    catalog.phrase_windows(passages, phrase, question=question, **options)
+
+        recovered = catalog.phrase_windows(
+            passages, "τωι", caseless=True, question=question,
+            with_mapping=True, excerpt_closure=True,
+        )
+        (hit,) = recovered["hits"]
+        self.assertEqual(hit["mapping"]["document"], "325")
+        self.assertEqual(hit["question"]["excerpt_closure"], "OPPOSED")
+        cli = catalog_output("--id", "nicaea-son", "--phrase", "τωι", "--expand-iota",
+                             "--question", question, "--with-mapping", "--excerpt-closure", "--json")
+        self.assertEqual(json.loads(cli), recovered)
 
     def test_phrase_mapping(self):
         self.assertIn("--with-mapping", catalog_output("--help"))
