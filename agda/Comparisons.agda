@@ -334,6 +334,56 @@ data Path {X : Set} (E : X → X → Set) : X → X → Set where
   one  : ∀ {x y} → E x y → Path E x y
   more : ∀ {x y z} → E x y → Path E y z → Path E x z
 
+-- Pair the actual walks, including their edge evidence.
+module PathProduct {X Y : Set} (E : X → X → Set) (F : Y → Y → Set) where
+  open import Agda.Builtin.Nat using (Nat; suc)
+
+  Edge : X × Y → X × Y → Set
+  Edge u v = E (fst u) (fst v) × F (snd u) (snd v)
+
+  length : ∀ {A : Set} {R : A → A → Set} {x y} → Path R x y → Nat
+  length (one _) = 1
+  length (more _ p) = suc (length p)
+
+  left : ∀ {u v} → Path Edge u v → Path E (fst u) (fst v)
+  left (one e) = one (fst e)
+  left (more e p) = more (fst e) (left p)
+
+  right : ∀ {u v} → Path Edge u v → Path F (snd u) (snd v)
+  right (one e) = one (snd e)
+  right (more e p) = more (snd e) (right p)
+
+  projection-lengths : ∀ {u v} (p : Path Edge u v) →
+                       (length (left p) ≡ length p) × (length (right p) ≡ length p)
+  projection-lengths (one _) = refl , refl
+  projection-lengths (more _ p) with projection-lengths p
+  ... | l , r = cong suc l , cong suc r
+
+  record Lift {x y i j} (p : Path E x y) (q : Path F i j) : Set where
+    constructor lift
+    field
+      walk : Path Edge (x , i) (y , j)
+      first : left walk ≡ p
+      second : right walk ≡ q
+
+  same-length : ∀ {x y i j} {p : Path E x y} {q : Path F i j} →
+                Lift p q → length p ≡ length q
+  same-length (lift w refl refl) with projection-lengths w
+  ... | l , r = trans l (sym r)
+
+  synchronize : ∀ {x y i j} (p : Path E x y) (q : Path F i j) →
+                length p ≡ length q → Lift p q
+  synchronize (one e) (one f) _ = lift (one (e , f)) refl refl
+  synchronize (one _) (more _ (one _)) ()
+  synchronize (one _) (more _ (more _ _)) ()
+  synchronize (more _ (one _)) (one _) ()
+  synchronize (more _ (more _ _)) (one _) ()
+  synchronize (more e p) (more f q) eq with synchronize p q (cancel eq)
+    where
+      cancel : ∀ {m n} → suc m ≡ suc n → m ≡ n
+      cancel refl = refl
+  ... | lift w l r = lift (more (e , f) w) (cong (more e) l) (cong (more f) r)
+
 module Reachable where
   M C : Model (sig ⊥ Label)
   M = withApart (Path Fork) ⊗ withApart (Path Chain)
@@ -349,6 +399,11 @@ module Reachable where
   lengthen : ∀ {i j} → Fork i j → Path Chain i j
   lengthen ab = one step₁
   lengthen ac = more step₁ (one step₂)
+
+  module Chains = PathProduct Chain Chain
+
+  synchronized : Path Chains.Edge (a , a) (c , c)
+  synchronized = Chains.Lift.walk (Chains.synchronize (lengthen ac) (lengthen ac) refl)
 
   diag : C ⇒ M
   run diag _ i = i , i

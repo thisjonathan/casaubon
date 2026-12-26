@@ -290,8 +290,8 @@ and a starts the fork. Sending just this cell to A fixes eight cells
 and every arrow. Yet (a,c) was apart from (b,a), and A shares its
 second coordinate with (b,a). Conversely, repeating the first coordinate
 preserves every apart pair but sends w → C to A → C, which would
-require an immediate chain step a → c. Allowing paths would admit
-that step and change the problem. Both maps fix all three diagonal
+require an immediate chain step a → c. Closing the chain under nonempty
+paths would admit that step. Both maps fix all three diagonal
 names and identify (a,c) with A (`IndependentRelations.collision`).
 Thus even restoring the names cannot replace either relation.
 
@@ -316,6 +316,47 @@ Pairing the twelve survivors in all 144 ways covers every map preserving
 apartness. Only identity and the exchange of fork leaves pass the two
 arrow tests. The same check verifies both failures above and runs with
 `python3.12 -B -m unittest tests.test_theorem_apart_only`.
+
+### When do two routes give one product path?
+
+Would allowing paths in the nine-cell board also rescue A → C?
+The fork goes directly from a to c, while the chain goes by way of b.
+If we record reachability in each account first, the two answers
+suffice for a product arrow (`Reachable.independent`). On the board
+itself the fork has nowhere to go when the chain takes its second
+step. Hence `Reachable.noSynchrony` rules out **every** product path
+between these cells. With two copies of the chain, by contrast,
+`Reachable.synchronized` passes through (b,b) on the way to (c,c).
+
+The [product pairing law](../../agda/Patterns.agda) takes two
+assignments of **one pattern**. A directed line of n arrows gives
+such a pattern, but two reports of reachability may have used
+different lines. [Comparisons.agda](../../agda/Comparisons.agda)
+makes the missing condition precise for any two binary relations,
+even on different vertex sets. A path here is a nonempty finite
+walk, with repetitions allowed. Each product step takes one edge
+in each coordinate. There is no implicit wait.
+
+Given two walks of equal length, `PathProduct.synchronize` pairs
+successive edges and returns a walk between the paired endpoints
+whose projections recover the supplied walks, including their edge
+evidence. Conversely, `PathProduct.projection-lengths` shows that
+each projection counts exactly as many edges as the product walk.
+Thus `PathProduct.same-length` makes equality necessary for recovering
+that particular pair.
+
+For endpoints alone, **any common positive length suffices**.
+Adding b → c to the fork leaves its shortcut a → c intact, yet now
+the longer route matches the chain. The [study of named endpoints](../research/synchronous-paths.md)
+asks which failures a choice of names can reveal. The distinction
+concerns how we compare the hypothetical arrows. It leaves the
+Spirit clause of `381` and its direct grant of procession from the
+Father unchanged.
+
+The [walk check](../../tests/test_theorem_path_product.py) keeps two
+different detours to the same destination and checks that both
+survive projection. It runs with
+`python3.12 -B -m unittest tests.test_theorem_path_product`.
 
 ## Can each side be reduced before comparison?
 
