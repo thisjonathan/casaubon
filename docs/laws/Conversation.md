@@ -344,6 +344,84 @@ In six of the 171, both speakers leave the Word’s birth OPEN. There
 are two ways to split the child’s birth and identity between them
 and three ways to supply divinity (A, B or both).
 
+## What can the reader of Nestorius contribute to the title?
+
+In the [reply mapped under `Nestorius`](../../sources/04-ephesus/case.json#L25-L35),
+the Word is divine, yet Mary did not bear him in his divinity. The
+qualification matters twice. It leaves room for a reader to affirm
+his **human** birth, and the divinity already conceded then supplies
+the other premise for calling Mary *Theotokos*. On the
+[local reading](../../sources/04-ephesus/README.md) of “Reply on
+impassibility and the Marian title”, the preference for *Christotokos*
+leaves that inference unopposed. Taking the preference as a rejection
+of *Theotokos* would add a denial and turn the resulting support into
+conflict.
+
+The [whole-document result](../research/theory.md) cannot settle this
+exchange because one speaker brings a premise of their own. And the
+preceding proof excludes the very letter that supplies divinity.
+[PooledTitle.affirmation](../../agda/Pooling.agda) covers arbitrary
+grants at both voices. The pool affirms the title exactly when
+**a speaker already affirms it** or the speakers supply both the
+Word’s divinity and his human birth. Divinity must come from one
+voice. For the birth, either a speaker already affirms the Word’s
+human birth or the speakers supply the child’s human birth and the
+child’s identity with the Word. The supplier can change at each
+premise, and an affirmation counts even in BOTH.
+
+Why can we stop asking questions there? A local grant or a clause of
+a book always belongs to a speaker who can use it alone. If the pool
+infers the title, the rule `title` requires divinity and the Word’s
+human birth. Only `birth` can infer the latter. No rule concludes
+divinity, the child’s birth or the identity. Bringing the individual
+proofs into the pool lets us apply those same rules, even when the
+speakers share no premises. [PooledTitle.denial](../../agda/Pooling.agda)
+uses the [earlier inversion](#does-a-preference-for-christotokos-count-as-a-denial)
+to show that the pool derives a denial exactly when a speaker does.
+A proof that neither speaker can derive the affirmation supplies no
+such denial.
+
+[PooledTitle.predict](../../agda/Pooling.agda) combines these two
+tests into a certificate for any of the four verdicts. Each speaker
+provides decisions on the four premise affirmations and a certified
+title verdict. The decisions concern what follows, so the observer
+need never decide which grants belong to a speaker. These answers
+recover the verdict without identifying every source of its proof.
+
+In this hypothetical trial in a fresh `python3.12 -B dialogue.py`
+session, neither voice starts with commitments or selected readings.
+Only B adopts the reply. A tries both the human birth and an objection
+to the title. Neither move is attributed to the letter.
+
+```text
+use none
+B uses Nestorius
+A + born(word,mary,human)
+A - theotokos(mary)
+B ? god(word)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+B supports divinity but leaves the title OPEN in this fragment.
+A is OPPOSED, yet the pool answers BOTH. Deleting A’s objection
+leaves the joint argument intact and gives SUPPORTED. Deleting
+only A’s birth premise instead gives OPPOSED, since the objection
+survives without an argument for the title. With both moves deleted,
+the personal question still introduces A and the pool
+returns to OPEN.
+
+In that last trial, replacing `B uses Nestorius` with `B uses Gregory101`
+gives SUPPORTED for B and the pool even though all eight premise answers
+are OPEN. The [mapping of Letter 101, “Ep. CI, attribution of the passion
+and the Marian title”](../../sources/12-gregory/case.json#L12-L16)
+grants the title itself. This [control](../../tests/test_theorem_title_observations.py)
+explains why we retained the personal title answers. The local mappings
+and notes are the evidence here. The linked editions of
+[Nestorius](https://www.papalencyclicals.net/councils/ecum03.htm) and
+[Gregory](https://www.newadvent.org/fathers/3103a.htm) were not consulted.
+
 ## Who suffered, and in what respect?
 
 If Mary’s child is the Word and the Word is God, why does attributing

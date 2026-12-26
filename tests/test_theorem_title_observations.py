@@ -32,6 +32,63 @@ def observe(grants, questions=QUESTIONS):
 
 
 class TitleObservationsTests(unittest.TestCase):
+    def test_unrestricted_title_theorems_and_trial(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition(
+            "module PooledTitle where")[2].partition("\nmodule ")[0]
+        self.assertTrue(body, "Missing PooledTitle module")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("affirmation", "denial", "predict"):
+            self.assertIn(f"\n  {name} :", body)
+            link = f"[PooledTitle.{name}](../../agda/Pooling.agda)"
+            self.assertIn(link, article)
+        section = article.partition("[PooledTitle.predict]")[2].partition("\n## ")[0]
+        trial, end, _ = section.partition("```text\n")[2].partition("```")
+        self.assertTrue(end)
+        self.assertEqual(trial.splitlines(), [
+            "use none", "B uses Nestorius", f"A + {WORD_BIRTH}", f"A - {TITLE}",
+            "B ? god(word)", f"A ? {TITLE}", f"B ? {TITLE}", f"A&B ? {TITLE}",
+        ])
+
+    def test_documentary_title_and_local_objections(self):
+        def trial(book, birth, denial):
+            session = Session()
+            session.turn("use none")
+            session.turn(f"B uses {book}")
+            if birth:
+                session.turn(f"A + {WORD_BIRTH}")
+            if denial:
+                session.turn(f"A - {TITLE}")
+
+            def ask(voice, question):
+                session.turn(f"{voice} ? {question}")
+                return session.samples[-1][3]
+
+            answers = {("B", "god(word)"): ask("B", "god(word)")}
+            titles = tuple(ask(s, TITLE) for s in ("A", "B", "A&B"))
+            answers.update({q: ask(*q) for q in EXTENDED if q not in answers})
+            return answers, titles
+
+        for birth, denial, expected in (
+            (False, False, "open"), (True, False, "supported"),
+            (False, True, "opposed"), (True, True, "both"),
+        ):
+            with self.subTest(birth=birth, denial=denial):
+                answers, titles = trial("Nestorius", birth, denial)
+                positive = {("B", "god(word)")}
+                if birth:
+                    positive.add(("A", WORD_BIRTH))
+                self.assertEqual(answers, {q: "supported" if q in positive else "open"
+                                           for q in EXTENDED})
+                self.assertEqual(titles, ("opposed" if denial else "open", "open", expected))
+
+        answers, titles = trial("Gregory101", False, False)
+        self.assertEqual(set(answers.values()), {"open"})
+        self.assertEqual(titles, ("open", "supported", "supported"))
+
     def test_all_distributions(self):
         counts = Counter()
         for mask in product((False, True), repeat=len(QUESTIONS)):

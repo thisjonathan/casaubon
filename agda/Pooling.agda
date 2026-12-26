@@ -540,6 +540,88 @@ module DenialObservation where
   noHealingPredictor : ∀ f → PredictsSign healing (opposite healing) f → ⊥
   noHealingPredictor = splitRefutes {Split} {healing} alone (snd (alone A)) jointDenial
 
+module PooledTitle where
+  open import Base using (fst; snd)
+  open KnowledgeOrder.VerdictMeet using (_↔_)
+  open TitleObservations using (Seen; at; lift; Decision; yes; no; eitherVoice; fromStatus)
+  open WordBirthObservations using (wordBirth; Permitted; original; wordBorn)
+  open StatusLaws using (swap; status-opposite)
+  module V = StatusLaws.VerdictDecisions
+
+  data Either (P Q : Set) : Set where
+    left  : P → Either P Q
+    right : Q → Either P Q
+
+  Birth Grounds : World → Set
+  Birth Γ = Either (Seen Γ wordBirth) (Seen Γ birth × Seen Γ identity)
+  Grounds Γ = Either (Seen Γ title) (Seen Γ deity × Birth Γ)
+
+  private
+    open KnowledgeOrder.Semantics using
+      (Enabled; enable-birth; enable-title; Model; grant; fire; read-fact; least)
+
+    -- Expand pooled inferences, stopping at proofs a single voice can give.
+    -- read-fact treats a local grant and every clause of a book uniformly.
+    data Argument (Γ : World) : Signed → Set where
+      personal : ∀ {p} → Seen Γ p → Argument Γ p
+      inferred : ∀ {p} → Enabled (Argument Γ) p → Argument Γ p
+
+    expand : ∀ {Γ} → Model (Pool Γ) (Argument Γ)
+    expand (grant (via s g) fact) = personal (at s (read-fact g fact))
+    expand (fire step) = inferred step
+
+    route : ∀ {Γ} → Argument Γ wordBirth → Birth Γ
+    route (personal w) = left w
+    route (inferred (enable-birth (personal i) (personal b))) = right (b , i)
+
+    recover : ∀ {Γ} → Argument Γ title → Grounds Γ
+    recover (personal t) = left t
+    recover (inferred (enable-title w (personal d))) = right (d , route w)
+
+    combine : ∀ {Γ} → Grounds Γ → Derive (Pool Γ) title
+    combine (left t) = lift t
+    combine (right (d , left w)) = rule-title (lift w) (lift d)
+    combine (right (d , right (b , i))) = TitleObservations.combine (b , i , d)
+
+  affirmation : ∀ {Γ} → Grounds Γ ↔ Derive (Pool Γ) title
+  affirmation = combine , λ h → recover (least expand h)
+
+  denial : ∀ {Γ} → Seen Γ (opposite title) ↔ Derive (Pool Γ) (opposite title)
+  denial = lift , DenialObservation.supplier
+
+  private
+    pair : ∀ {P Q} → Decision P → Decision Q → Decision (P × Q)
+    pair (yes p) (yes q) = yes (p , q)
+    pair (no np) _ = no λ x → np (fst x)
+    pair _ (no nq) = no λ x → nq (snd x)
+
+    choice : ∀ {P Q} → Decision P → Decision Q → Decision (Either P Q)
+    choice (yes p) _ = yes (left p)
+    choice _ (yes q) = yes (right q)
+    choice (no np) (no nq) = no λ { (left p) → np p ; (right q) → nq q }
+
+    decide : ∀ {P Q} → P ↔ Q → Decision P → V.Decision Q
+    decide (to , _) (yes p) = V.yes (to p)
+    decide (_ , back) (no np) = V.no λ q → np (back q)
+
+  -- Permitted indexes the four questions only. No grants are excluded.
+  predict : ∀ {Γ} →
+            (∀ {p} → Permitted (local p) → (s : Voice) → Decision (Derive (Γ s) p)) →
+            ((s : Voice) → V.Certificate (Γ s) title) → V.Certificate (Pool Γ) title
+  predict {Γ} ask titles = V.toCertificate
+    (decide affirmation (choice positives (pair (seen (original divine)) births)) ,
+     decide denial negatives)
+    where
+    open TitleObservations using (childBorn; sameChild; divine)
+    seen : ∀ {p} → Permitted (local p) → Decision (Seen Γ p)
+    seen q = eitherVoice {Γ} (ask q)
+    births = choice (seen wordBorn) (pair (seen (original childBorn)) (seen (original sameChild)))
+    positives = eitherVoice {Γ} {title} λ s →
+      fromStatus (V.verdict (titles s)) (V.evidence (titles s))
+    negatives = eitherVoice {Γ} {opposite title} λ s →
+      fromStatus (swap (V.verdict (titles s)))
+        (status-opposite title (V.verdict (titles s)) (V.evidence (titles s)))
+
 module VoiceExchange where
   open import Base using (fst; snd)
   open import KnowledgeOrder using (Inclusion)
