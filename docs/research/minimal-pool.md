@@ -157,6 +157,80 @@ at either voice therefore doubles the minimum alphabet for each
 speaker. One extra bit suffices to record N, bringing the cost from
 three fixed bits per speaker to four.
 
+## Which birth proof survives in the report?
+
+Suppose an editor adds W to the C and I already drawn from Cyril’s
+union and birth passage. With a partner supplying D, the title still
+follows. Yet the [dialogue](../../casaubon/dialogue.py#L116-L138)
+now cites the Word’s birth directly. It records grants before applying
+rules and keeps the first proof of each claim. An editor who **replaced**
+CI with W would get the same display while losing the argument from
+the identity of the child. The indexed denial about the origin of
+divinity stays fixed in both trials.
+
+Each speaker again chooses freely among CIDW, without N. We ask
+about the birth step **within a proof of the title**. An OPEN answer
+therefore has no route even if W alone is known. The [provenance
+graph](../../casaubon/provenance.py) retains every enabled step, so
+it can tell us whether the inference from CI survives alongside W.
+We allow speakers to repeat one another’s grants deliberately, since
+either may already hold what the other contributes. Pooling keeps one
+local premise per signed claim. Ignoring names and turn numbers, two
+voices granting W supply just one direct route.
+
+| What the reader recovers | Messages per speaker | Birth contributions for each choice of D |
+| --- | ---: | --- |
+| Verdict | 8 | ∅, C, I, completed birth |
+| Displayed birth route | 10 | ∅, C, I, CI, any set containing W |
+| All available birth routes | 16 | Every subset of CIW |
+
+These are three instances of the same contextual equivalence theorem.
+All three observations depend only on the union. Knowing every route
+determines the display, since it prefers W whenever both routes
+succeed, and the presence of a displayed proof settles the verdict.
+Thus the eight distinctions already forced by the verdict persist.
+For each private value of D, the partner D separates CI from W in
+the display. All four states containing W still agree against every
+partner because the display then depends only on whether the pool
+has D. This gives exactly five birth reports twice over.
+
+To see what the display hides, consider the five contributions that
+once shared the report “completed birth”. Each column gives a partner
+and each cell gives the available routes. Since all three partners
+supply D, the table works with or without a private D.
+
+| Private birth grants | D | ID | CD |
+| --- | --- | --- | --- |
+| W | W | W | W |
+| CI | CI | CI | CI |
+| CW | W | W+CI | W |
+| IW | W | W | W+CI |
+| CIW | W+CI | W+CI | W+CI |
+
+Against D alone, W and CI each yield a single proof by different
+routes, while CIW yields both and displays W. The harder pair is CW
+and IW. Both look just like W against D, but a partner who supplies I
+completes the second route only for CW. Supplying C instead reverses
+the result. The five rows are distinct, exhausting the possible
+splits of each formerly shared report. With the other three birth
+reports and the independent D bit this forces sixteen messages at
+either voice.
+
+There is a general reason why the last count recovers every grant.
+Suppose the reader learns separately for each listed set of premises
+whether the pool contains that entire set. For any grant in a set,
+a partner can supply the rest of that set and withhold just that
+grant. The answer for this set then reveals the speaker’s bit, even
+if another argument already succeeds. Conversely, grants outside
+the union of the listed sets never affect these answers. Here the
+two sets WD and CID together cover all four grants. Each speaker
+therefore needs four fixed bits and can simply send the subset.
+
+Even complete closure loses this distinction. CI and CIW have the
+same consequences because CI already implies W. What separates
+them is whether W was also granted. How many questions suffice
+when the reader can ask only about consequences?
+
 ## How many signs distinguish a system of reports?
 
 For CID, one sign of support for the title distinguishes eight
@@ -355,7 +429,16 @@ dialogue for each ordered pair, declaring both speakers even for
 empty subsets. It compares every answer with the prediction of the
 private code and counts distinct full rows and columns separately.
 At each voice it also checks the distinguishing partners for every
-pair of states. The enumeration stops after the four complete tables.
+pair of states. The verdict enumeration stops after the four complete
+tables.
+
+For the 256 ordered CIDW pairs the test also compares the displayed
+title proof with provenance on the same pooled inputs. At a limit of
+two proofs per sign neither sign is truncated. Of the 171 supported
+pairs, 63 use W alone, 27 use CI alone and 81 admit both. Thus the
+144 displays of W conceal 81 opportunities to recover the inference
+from identity. The other 85 pairs are OPEN.
+
 Both test modules run offline from the repository root.
 
 ```sh
@@ -369,9 +452,11 @@ premises recover pooled support, and the omission trials show why
 each named question matters. Once W is admitted, even those answers
 together with the personal title verdicts can miss the difference
 between W and silence, as `WordBirthObservations.noOriginalPredictor`
-shows. The alphabet bounds and the trials with N lie outside those
-Agda results. Forward closure and backward certificates share inputs.
-Agda checks the emitted contexts.
+shows. `PooledTitle.affirmation` characterizes pooled derivability,
+and `Contextual.Pool.lower` gives the general constraint on encoders.
+The numerical minima, the trials with N and Python’s choice among
+birth proofs lie outside those Agda results. Forward closure and
+backward certificates share inputs. Agda checks the emitted contexts.
 
 The [proof guide](../laws/Conversation.md#which-questions-recover-the-pooled-proof)
 leaves open how much a speaker must send if any encoding is allowed.
@@ -393,6 +478,8 @@ verdict turn on whether that birth was granted or derived. That is why
 admitting W changes what each speaker must notice while leaving the
 minimum at eight messages per speaker without N.
 
-These hypothetical distributions establish neither historical
-attribution nor a minimum for interactive questioning, other grants
-or recovery of the proof itself.
+The same eight messages would hide whether Cyril’s identity premise
+still does any work. Recovering the displayed route takes ten, and
+recovering every available route takes sixteen. These hypothetical
+distributions establish neither historical attribution nor a minimum
+for interactive questioning, other grants or fully attributed proofs.

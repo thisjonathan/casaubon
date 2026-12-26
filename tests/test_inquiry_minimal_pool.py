@@ -4,7 +4,8 @@ import unittest
 from collections import Counter
 from itertools import combinations, product
 
-from casaubon.dialogue import run
+from casaubon.dialogue import close, iter_history, run
+from casaubon.provenance import explore
 from casaubon.registry import ROOT
 
 
@@ -19,12 +20,16 @@ MOVES = {
 VERDICTS = ("open", "supported", "opposed", "both")
 
 
-def pool(a, b):
+def transcript(a, b):
     lines = ["use none", "A uses none", "B uses none"]
     for voice, grants in zip("AB", (a, b)):
         lines.extend(f"{voice} {MOVES[key]}" for key in grants)
     lines.append("A&B ? theotokos(mary)")
-    return run(lines, quiet=True).samples[-1][3]
+    return lines
+
+
+def pool(a, b):
+    return run(transcript(a, b), quiet=True).samples[-1][3]
 
 
 def message(grants):
@@ -37,6 +42,86 @@ def decode(a, b):
 
 
 class MinimalPoolTests(unittest.TestCase):
+    def test_birth_route_study(self):
+        paper = RESEARCH / "minimal-pool.md"
+        index = RESEARCH / "README.md"
+        for path in (paper, index):
+            self.assertTrue(path.is_file(), path)
+        section = paper.read_text(encoding="utf-8").partition(
+            "## Which birth proof survives in the report?")[2].partition("\n## ")[0]
+        table = index.read_text(encoding="utf-8").partition(
+            "## Investigations")[2].strip().partition("\n\n")[0]
+        with self.subTest(document="study"):
+            self.assertIn("| Verdict | 8 |", section)
+            self.assertIn("| Displayed birth route | 10 |", section)
+            self.assertIn("| All available birth routes | 16 |", section)
+        with self.subTest(document="investigations"):
+            self.assertRegex(table, r"\]\(minimal-pool\.md\).*8.*verdict.*10.*displayed"
+                                    r".*16.*available.*test_inquiry_minimal_pool\.py")
+
+    def test_positive_birth_routes(self):
+        states = ["".join(s) for k in range(5) for s in combinations("CIDW", k)]
+        matrix = {}
+        for a, b in product(states, repeat=2):
+            move = list(iter_history(transcript(a, b)))[-1]
+            docs, local = move.post_context()
+            _, _, query, verdict, _ = move.samples[-1]
+            proof = close(docs, local).get(query)
+            displayed = None
+            if proof:
+                self.assertEqual(move.reply[1:], tuple(proof.lines(1)))
+                birth, deity = proof.premises
+                self.assertEqual((birth.claim, deity.claim),
+                                 ("born(word,mary,human)", "god(word)"))
+                displayed = "CI" if birth.premises else "W"
+
+            report = explore(query, docs, local, limit=2)
+            self.assertEqual(report["status"], verdict)
+            for side in report["signs"].values():
+                self.assertFalse(side["truncated"], (a, b))
+            routes = []
+            for tree in report["signs"][query]["proofs"]:
+                birth, deity = tree["premises"]
+                self.assertEqual(birth["claim"], "born(word,mary,human)")
+                step = report["graph"][birth["claim"]][birth["choice"]]
+                if "local" in step:
+                    routes.append("W")
+                else:
+                    self.assertEqual(step["rule"], "birth")
+                    routes.append("CI")
+            available = "+".join(sorted(routes, reverse=True))
+            union = set(a + b)
+            expected = [r for r in ("W", "CI") if set(r + "D") <= union]
+            self.assertCountEqual(routes, expected, (a, b))
+            self.assertEqual(displayed, expected[0] if expected else None)
+            self.assertEqual(verdict, "supported" if expected else "open")
+            matrix[a, b] = verdict, displayed, available
+
+        self.assertEqual(len(matrix), 256)
+        self.assertEqual(Counter(matrix.values()), {
+            ("open", None, ""): 85, ("supported", "W", "W"): 63,
+            ("supported", "CI", "CI"): 27, ("supported", "W", "W+CI"): 81,
+        })
+        for voice in "AB":
+            def observe(x, y):
+                return matrix[x, y] if voice == "A" else matrix[y, x]
+
+            for target, size in enumerate((8, 10, 16)):
+                profiles = {tuple(observe(x, y)[target] for y in states) for x in states}
+                self.assertEqual(len(profiles), size, (voice, target))
+            for d in ("", "D"):
+                for x, signature in (
+                    ("W", ("W", "W", "W")),
+                    ("CI", ("CI", "CI", "CI")),
+                    ("CW", ("W", "W+CI", "W")),
+                    ("IW", ("W", "W", "W+CI")),
+                    ("CIW", ("W+CI", "W+CI", "W+CI")),
+                ):
+                    private = "".join(k for k in "CIDW" if k in x + d)
+                    self.assertEqual(tuple(observe(private, y)[2] for y in ("D", "ID", "CD")),
+                                     signature, (voice, private))
+                    self.assertEqual(observe(private, "D")[1], "CI" if x == "CI" else "W")
+
     def test_complete_tables_and_separating_completions(self):
         rows = [
             "| Inputs | States each | Pairs | Messages each | OPEN | SUPPORTED | OPPOSED | BOTH |",
