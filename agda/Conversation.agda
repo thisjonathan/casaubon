@@ -507,6 +507,17 @@ module FactPath where
   back t (joint _ _) _ h = h
   back t (within _) _ h = h
 
+  -- Two interfaces to the leaves of the same compositional condition.
+  commitment : ∀ {Γ} (t s : Voice) (p : Signed) →
+    (Ready t (commit {Γ} s p) → (s ≡ t → Derive (Γ t) p)) ×
+    ((s ≡ t → Derive (Γ t) p) → Ready t (commit {Γ} s p))
+  commitment t s p = (λ ok e → ok e fact-given) , (λ prior e → λ { fact-given → prior e })
+
+  adoption : ∀ {Γ} (t s : Voice) (d : Doc) →
+    (Ready t (adopt {Γ} s d) → Transport (Extend Γ s (book d) t) (Γ t)) ×
+    (Transport (Extend Γ s (book d) t) (Γ t) → Ready t (adopt {Γ} s d))
+  adoption t s d = back t (adopt s d) , necessary t (adopt s d)
+
   forwardStatus : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → Ready t x →
     (p : Signed) (v : Verdict) → Status (Γ t) p v → Status (Δ t) p v
   forwardStatus t x ok = ExtensionExchange.carryProofs (preserveSpeaker x t) (back t x ok)
@@ -560,6 +571,24 @@ module FactPath where
 
   noReturn : Transport (Extend event B (book d-Cyril12) B) (event B) → ⊥
   noReturn b = missing (necessary B (adopt B d-Cyril12) b refl fact-from-Cyril12-2)
+
+module TitlePath where
+  open PriorPath using (letter; once; twice; inferred; noLocal)
+
+  firstBack : Transport (once B) (letter B)
+  firstBack = FactPath.back B (commit B title)
+              (Base.snd (FactPath.commitment {letter} B B title) (λ _ → inferred))
+
+  noInclusion : Inclusion (once B) (letter B) → ⊥
+  noInclusion shrink = noLocal (shrink (new refl))
+
+  module Repeat = GrantContraction.Commit letter B title
+
+  repeatInclusion : Inclusion (twice B) (once B)
+  repeatInclusion = Repeat.retract B
+
+  freshBook : Transport (letter B) (Empty B) → ⊥
+  freshBook back = Base.fst PrivatePath.before (back inferred)
 
 -- A prefix before one fixed private question. Read from the first turn.
 -- The index lists the grants visible to that speaker, including shared books.

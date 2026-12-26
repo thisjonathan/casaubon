@@ -1147,11 +1147,40 @@ signed consequences intact. The interpreter now cites B’s turn 3
 where it had cited the rule `title`. By turn 13 B can appeal directly
 to the earlier grant, as [PriorPath.repeated](../../agda/Conversation.agda)
 shows. Repetition moves the citation to turn 13 while preserving the
-same fourteen signs. Only the temporary denial interrupts the succession of
-SUPPORTED answers, giving BOTH until the outer discharge.
+same fourteen signs. The temporary denial gives BOTH. Closing the inner
+block restores B’s letter with that denial still in force. Only the
+outer discharge restores the unopposed assent.
 
-With `B uses Nestorius` on the first line, the same assent takes B from
-OPEN to SUPPORTED. The [reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L26-L35)
+The two affirmations therefore agree in verdict but differ in what
+can be recovered from the earlier record. At turn 3 the reader can
+replace a use of B’s new premise by Cyril’s argument, as
+[TitlePath.firstBack](../../agda/Conversation.agda) shows. A map taking
+every grant back would have to find an earlier local affirmation.
+[TitlePath.noInclusion](../../agda/Conversation.agda) rules that out.
+At turn 13 [TitlePath.repeatInclusion](../../agda/Conversation.agda)
+can send the second occurrence to the first. This explains why the
+proof can survive even when its citation changes.
+
+What if the move to be undone is B’s original choice of the letter?
+With the same empty start the difference appears in three turns.
+
+```text
+B ? theotokos(mary)
+B uses 431
+B ? theotokos(mary)
+```
+
+The first answer is OPEN in the empty fragment. The second is SUPPORTED
+because the book supplies the grounds for the inference. Transporting
+that inference back would give B a proof of the title in the empty
+fragment, which [TitlePath.freshBook](../../agda/Conversation.agda)
+shows is impossible.
+
+The choice of letter also determines what B adds by assenting.
+Replacing the opening move of the fourteen-turn trial with
+`B uses Nestorius` leaves the first question OPEN, so that B’s
+affirmation at turn 3 changes the verdict to SUPPORTED.
+The [reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L26-L35)
 supplies *Christotokos* and the Word’s divinity. It supplies neither
 the missing human birth of the Word nor a denial of *Theotokos*.
 The affirmation adds exactly the title to the four signed consequences
@@ -1337,7 +1366,20 @@ before making it. [FactPath.Ready](../../agda/Conversation.agda) uses
 as one signed premise and a book as all its mapped clauses, including
 denials. Reports, answers and joint demonstrations add no grants.
 A discharged block exports nothing, so even a genuinely new assumption
-inside it needs no prior proof. When only other speakers adopt books,
+inside it needs no prior proof.
+
+The same test can be applied without enumerating a book’s clauses
+again. For a commitment, [FactPath.commitment](../../agda/Conversation.agda)
+reduces the test to the speaker’s prior proof of the sign whenever
+the speaker is the observer. For a book, [FactPath.adoption](../../agda/Conversation.agda)
+allows a reverse map on private derivations across that single step
+in place of the clause proofs. Such a map recovers each clause by
+taking its direct proof back. Conversely the clause proofs suffice
+to replace every appeal to the book. Thus B can use Leo’s argument
+to undo the addition of Cyril’s confession, whereas no such map
+can undo the first acquisition of `431` in the empty dialogue.
+In a sequence each test uses the world reached by the preceding moves.
+When only other speakers adopt books,
 [FactPath.fromPrior](../../agda/Conversation.agda) and
 [FactPath.toPrior](../../agda/Conversation.agda) identify this condition
 with the earlier `PriorPath.Ready`.
