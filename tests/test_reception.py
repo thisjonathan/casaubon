@@ -40,6 +40,85 @@ def expected(keys, choices, *, trial=False):
 
 
 class ReceptionTests(unittest.TestCase):
+    def test_joint_exceptions_against_direct_readings(self):
+        self.assertIn("joint", signature(r.local_exceptions).parameters)
+        records = r.acts()
+        q = "divine-referent"
+        broad, lesson = "broad-exclusion", "lesson-as-referent"
+        given = frozenset(r.BRIDGES)
+        choices = list(subsets(given))
+        good = {}
+        for act, record in records.items():
+            keys = {c["key"] for c in record["clauses"]}
+            good[act] = {s for s in choices if expected(keys, s)[q] == "supported"}
+            self.assertEqual(good[act], {s for s in choices
+                                        if r.read(act, bridges=s)[q] == "supported"})
+
+        def coupled(row):
+            a, b = row["op7"], row["op8"]
+            return lesson not in a or lesson not in b or broad in a or broad in b
+
+        def rows():
+            for values in product(choices, repeat=len(records)):
+                yield dict(zip(records, values))
+
+        total = successful = 0
+        cuts = set()
+        for row in rows():
+            total += 1
+            if all(s in good[a] for a, s in row.items()):
+                successful += 1
+                if coupled(row):
+                    cuts.add(frozenset((a, b) for a, s in row.items() for b in given - s))
+        self.assertEqual((total, successful, len(cuts)), (65536, 2048, 1536))
+        self.assertTrue(hasattr(r, "_joint_withdrawals"))
+        actual = r._joint_withdrawals(filter(coupled, rows()), given, None, q, "!" + q, False)
+        self.assertEqual(set(actual), cuts)
+        minima = {cut for cut in cuts if not any(other < cut for other in cuts)}
+        base = frozenset({("op7", broad), ("op8", broad)})
+        self.assertEqual(minima, {base | {(a, lesson)} for a in ("op7", "op8")})
+        self.assertEqual(r.local_exceptions(q, given=given, joint=filter(coupled, rows())), minima)
+        self.assertEqual(r.local_exceptions(q, given=given), {base})
+        for a in ("op7", "op8"):
+            result = r.read(a, bridges=given - {broad, lesson})
+            self.assertEqual((result["shows-union"], result["union-referent"]),
+                             ("supported", "open"))
+        study = Path(__file__).resolve().parents[1] / "docs/history/command-and-touch.md"
+        self.assertIn("local_exceptions(q, given=given, joint=", study.read_text(encoding="utf-8"))
+
+    def test_joint_exceptions_validate_and_intersect_policies(self):
+        self.assertIn("joint", signature(r.local_exceptions).parameters)
+        q = "life-by-touch"
+        empty = dict.fromkeys(r.acts(), frozenset())
+        for bad in ({"op7": set()}, {**empty, "extra": set()}, list(empty),
+                    {**empty, "op9": {"iron-identifies-power"}}, {**empty, "op9": None}):
+            with self.assertRaises(ValueError):
+                r.local_exceptions(q, given=(), joint=[empty, bad])
+        with self.assertRaises(ValueError):
+            r.local_exceptions("unknown", given=(), joint=[])
+        with self.assertRaises(ValueError):
+            r.local_exceptions("divine-referent", given=(), trial=True,
+                               joint=[{**empty, "op9": {"essential-is-divine", "essential-is-human"}}])
+        self.assertEqual(r.local_exceptions(q, given=(), joint=[]), set())
+        self.assertEqual(r.local_exceptions(q, given=(), joint=[empty]), {frozenset()})
+        broad = "broad-exclusion"
+        row = {**empty, "op7": {broad}}
+        self.assertEqual(r.local_exceptions(q, given=(), joint=[row]), set())
+        self.assertEqual(r.local_exceptions(q, given={broad}, admissible=[set()],
+                                            joint=[empty, row]),
+                         {frozenset((a, broad) for a in empty)})
+        # Two incomparable repairs of different sizes, even for a signed denial.
+        early = {a: record for a, record in r.acts().items() if a in ("op7", "op8")}
+        given = frozenset(r.BRIDGES)
+        power, lesson = "power-as-referent", "lesson-as-referent"
+        with patch.object(r, "acts", return_value=early):
+            rows = [{"op7": iter(given - {power}), "op8": given - {power}},
+                    {"op7": given - {"essential-is-divine"}, "op8": given - {power, lesson}}]
+            self.assertEqual(r.local_exceptions("!divine-referent", given=given, joint=rows),
+                             {frozenset({("op7", power), ("op8", power)}),
+                              frozenset({("op7", "essential-is-divine"), ("op8", power),
+                                         ("op8", lesson)})})
+
     def test_local_exceptions_under_editorial_dependencies(self):
         self.assertIn("admissible", signature(r.local_exceptions).parameters)
         q = "divine-referent"

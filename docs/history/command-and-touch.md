@@ -311,17 +311,55 @@ second convention would leave us empty-handed. The four withdrawals
 become minimal only among the permitted choices, since the smaller
 repair would retain the inference from lesson to referent in both places.
 
-This is another application of the shared permission criterion, with
-each permission now indexed by work. Every argument for the opposite
-sign must lose at least one permission, while some argument for the
-requested sign must survive in each work. Even when permissions within
-a work depend on one another, the editor tests admissibility separately
-in each work. We can therefore take the minimal withdrawals among the
-permitted solutions in each work and combine them freely. A smaller
-successful union would have to withdraw fewer permissions in at least
-one work. Conversely, any local improvement would reduce the whole
-without disturbing another work. Withholding permissions can never
-supply a missing proof.
+### Must both early works bear the same exception?
+
+An editor might find the cumulative evidence more compelling than
+either passage alone. Suppose that taking the singular to name the
+activities in union in **both** early works commits us to reading at
+least one of their prohibitions broadly. This hypothetical condition
+leaves each reading available in either work considered separately.
+It limits what the editor may say about the two together.
+
+Since a broad reading of either early prohibition would still count
+against divine reference, we must narrow both. The new condition
+therefore costs us the inference from lesson to referent in at least
+**one** early work.
+There are two minimal ways to proceed. We may take the concurrence of
+command and touch at 85D–88A in *Opusculum* 7 to show union while
+leaving open whether the singular names it. Or we may reserve that
+judgment about the language of manifestation at 101A–D in *Opusculum* 8.
+In either case both passages still teach union, since each supplies its
+own evidence for that lesson before we ask what the singular denotes.
+The other passage still supports the union gloss alongside the divine
+gloss. Only the broad reading of the prohibition supplies a denial of
+divine reference here. A reader who takes the two glosses to exclude
+one another would need a further rule. The dossier gives us no basis
+for assigning the exception to one passage in preference to the other.
+
+The [fixed selection argument](../research/theory.md#a-criterion-for-a-fixed-selection)
+explains why we have to compare whole readings. Here the columns of
+the natural join are works and the entries are sets of retained
+permissions. With the clauses fixed, the shared permission criterion
+tests each entry independently. At least one proof of the requested
+sign must survive and every proof of its opposite must lose a premise.
+Joining these successful choices with the editor’s permitted rows
+enforces the dependency without moving evidence between texts.
+
+**The minimal withdrawals are exactly the complements of the
+inclusion-maximal successful rows in that join.** The complement is
+taken within the starting permissions indexed by work. Enlarging a
+row in one or more columns without shrinking any other removes precisely
+those withdrawals, and every strict reduction of the withdrawals gives
+such an enlargement. This proves both directions for any finite relation,
+even one in which adding a permission can violate the convention.
+
+When choices are independent, any local enlargement improves the whole
+row, so we can maximize each column separately. Under the joint condition
+that shortcut retains the inference from lesson to referent twice and
+loses both solutions. Restoring the withheld inference in either solution
+would oblige us to restore an objection somewhere. The calculation tells
+us what a defence of continuity costs under this convention while leaving
+van Loon’s developmental reading available.
 
 ## Reproducing the comparison
 
@@ -417,7 +455,7 @@ unopposed solution. That extra permission reflects the editor’s
 restriction. The proof of divine reference never uses it.
 
 For local exceptions, `given` fixes the entire starting assignment.
-With `admissible` omitted, each work can retain any subset of it, at most
+With both restrictions omitted, each work can retain any subset of it, at most
 16 possibilities per work in the original comparison or 32 in the
 trial, where at most five permissions can coexist. The calculation
 retains every clause and returns all inclusion-minimal sets of pairs
@@ -440,7 +478,7 @@ The empty exception set leaves the original assignment intact. The
 empty family in the trial means no repair is possible because the
 assignment lacks `iron-identifies-power` in *Opusculum* 8.
 
-With `admissible` supplied, each work independently retains a complete
+With only `admissible` supplied, each work independently retains a complete
 assignment from the same finite family. Only subsets of `given` qualify.
 The same validation applies as for `unopposed_bridges`, even to assignments
 outside that bound. An empty family allows no repair. Each convention
@@ -466,6 +504,45 @@ assert local_exceptions(q, given=given, admissible=policy(lesson)) == {
 }
 PY
 ```
+
+The optional `joint` argument takes a finite iterable of mappings, each
+listing the retained permissions for exactly the keys in `acts()`.
+Missing or extra works, unknown permissions and incompatible trial
+readings raise `ValueError`, even in an ineligible row. Only subsets of
+`given` qualify, and if `admissible` is also supplied every entry must
+belong to that family. An empty relation permits no repair.
+
+```sh
+python3.12 -B - <<'PY'
+from itertools import combinations, product
+from casaubon.reception import BRIDGES, acts, local_exceptions
+
+given = frozenset(BRIDGES)
+q = "divine-referent"
+broad, lesson = "broad-exclusion", "lesson-as-referent"
+works = tuple(acts())
+choices = [set(s) for n in range(len(given) + 1) for s in combinations(given, n)]
+
+def permitted():
+    for values in product(choices, repeat=len(works)):
+        row = dict(zip(works, values))
+        a, b = row["op7"], row["op8"]
+        if lesson not in a & b or broad in a | b:
+            yield row
+
+base = frozenset({("op7", broad), ("op8", broad)})
+assert local_exceptions(q, given=given, joint=permitted()) == {
+    base | {("op7", lesson)}, base | {("op8", lesson)}
+}
+PY
+```
+
+The example considers all 16⁴ = 65,536 rows. Of the 2,048 that support
+divine reference unopposed everywhere, 1,536 meet the joint condition.
+The missing quarter retain the lesson inference in both early works.
+The trial has at most 32⁴ = 1,048,576 distinct rows within a fixed
+starting assignment. The calculation consumes the supplied relation
+in full and stores distinct successful withdrawals for minimization.
 
 The [independent checks](../../tests/test_reception.py) compare both signs
 with direct truth conditions for every clause subset in each record

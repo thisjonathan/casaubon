@@ -4,6 +4,7 @@ Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
 only to this experiment and never enter the registered dialogue language.
 """
+from collections.abc import Mapping
 from dataclasses import dataclass
 import json
 
@@ -172,21 +173,47 @@ def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
     return theory.residual(solutions, given)
 
 
-def local_exceptions(claim, *, given, trial=False, admissible=None):
+def _joint_withdrawals(joint, given, allowed_cuts, claim, opposite, trial):
+    """Yield every successful withdrawal before comparing complete rows."""
+    _, available, _ = _program(trial)
+    works = acts()
+    proofs = {a: grounds(a, claim, trial=trial) for a in works}
+    objections = {a: grounds(a, opposite, trial=trial) for a in works}
+    for row in joint:
+        if not isinstance(row, Mapping) or row.keys() != works.keys():
+            raise ValueError("Expected one permission assignment for each work")
+        # Validate every coordinate, even if another already rules out the row.
+        try:
+            kept = {a: _choices(row[a], available) for a in works}
+        except TypeError as error:
+            raise ValueError("Expected an iterable of permissions per work") from error
+        if all(s <= given and (allowed_cuts is None or given - s in allowed_cuts)
+               and any(g.bridges <= s for g in proofs[a])
+               and not any(g.bridges <= s for g in objections[a])
+               for a, s in kept.items()):
+            yield frozenset((a, b) for a, s in kept.items() for b in given - s)
+
+
+def local_exceptions(claim, *, given, trial=False, admissible=None, joint=None):
     """Minimal (act, permission) withdrawals leaving only the requested sign.
 
     Start every act with the same valid assignment and retain all clauses.
-    Each act may independently retain any subset of given, or only subsets
-    listed in the supplied finite iterable of complete assignments.
+    Each act may retain any subset of given allowed by the optional finite
+    family admissible. Choices are independent unless joint supplies a finite
+    iterable of mappings from every act ID to its retained permissions.
+    When both restrictions are supplied, each row must satisfy both.
     An empty family means impossible. A single empty set needs no exception.
     """
     _, available, _ = _program(trial)
     given = _choices(given, available)
+    allowed_cuts = None
     if admissible is not None:
         # Validate even ineligible assignments and reuse one-shot iterables.
         choices = (_choices(s, available) for s in admissible)
         allowed_cuts = {given - s for s in choices if s <= given}
     opposite = claim[1:] if claim.startswith("!") else "!" + claim
+    if joint is not None:
+        return theory.minimal(_joint_withdrawals(joint, given, allowed_cuts, claim, opposite, trial))
     repairs = {frozenset()}
     for act in acts():
         proofs = [g.bridges for g in grounds(act, claim, trial=trial) if g.bridges <= given]
