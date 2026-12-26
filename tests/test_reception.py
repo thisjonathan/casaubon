@@ -1,4 +1,5 @@
 """Independent truth conditions for the command-and-touch experiment."""
+from inspect import signature
 from itertools import combinations, product
 import json
 from tempfile import TemporaryDirectory
@@ -39,6 +40,67 @@ def expected(keys, choices, *, trial=False):
 
 
 class ReceptionTests(unittest.TestCase):
+    def test_local_exceptions_under_editorial_dependencies(self):
+        self.assertIn("admissible", signature(r.local_exceptions).parameters)
+        q = "divine-referent"
+        broad = "broad-exclusion"
+        lesson = "lesson-as-referent"
+        given = frozenset(r.BRIDGES)
+
+        def policy(permission):
+            return (s for s in subsets(given) if permission not in s or broad in s)
+
+        self.assertEqual(r.local_exceptions(q, given=given),
+                         {frozenset({("op7", broad), ("op8", broad)})})
+        self.assertEqual(r.local_exceptions(q, given=given, admissible=policy("power-as-referent")),
+                         set())
+        self.assertEqual(r.local_exceptions(q, given=given, admissible=policy(lesson)),
+                         {frozenset({("op7", broad), ("op8", broad),
+                                     ("op7", lesson), ("op8", lesson)})})
+        study = Path(__file__).resolve().parents[1] / "docs/history/command-and-touch.md"
+        self.assertIn("local_exceptions(q, given=given, admissible=", study.read_text(encoding="utf-8"))
+
+    def test_local_exceptions_validate_the_whole_family(self):
+        self.assertIn("admissible", signature(r.local_exceptions).parameters)
+        with self.assertRaises(ValueError):
+            r.local_exceptions("unknown", given=(), admissible=[])
+        for trial, invalid in ((False, {"iron-identifies-power"}),
+                               (True, {"essential-is-divine", "essential-is-human"})):
+            with self.assertRaises(ValueError):
+                r.local_exceptions("divine-referent", given=(), trial=trial,
+                                   admissible=[set(), invalid])
+        self.assertEqual(r.local_exceptions("life-by-touch", given=(), admissible=[set()]),
+                         {frozenset()})
+
+    def test_admissible_local_exceptions_against_direct_readings(self):
+        self.assertIn("admissible", signature(r.local_exceptions).parameters)
+        records = r.acts()
+        early = {a: records[a] for a in ("op7", "op8")}
+        for trial, vocabulary in ((False, r.BRIDGES), (True, r.TRIAL_BRIDGES)):
+            choices = [s for s in subsets(vocabulary)
+                       if not {"essential-is-divine", "essential-is-human"} <= s]
+            tables = {a: {s: expected({c["key"] for c in row["clauses"]}, s, trial=trial)
+                          for s in choices} for a, row in records.items()}
+            restricted = [s for s in choices if len(s) in (1, 3)]
+            starts = [frozenset(vocabulary) - {reading}
+                      for reading in ("essential-is-human", "essential-is-divine")]
+            questions = tables["op7"][frozenset()]
+            for acts in (records, early):
+                with patch.object(r, "acts", return_value=acts):
+                    cases = product(starts, (choices, restricted, []), questions,
+                                    (("", "supported"), ("!", "opposed")))
+                    for given, family, q, (prefix, verdict) in cases:
+                        maxima = {}
+                        for a in acts:
+                            good = {s for s in family if s <= given and tables[a][s][q] == verdict}
+                            maxima[a] = [s for s in good if not any(s < t for t in good)]
+                        repairs = {frozenset((a, b) for a, keep in zip(acts, kept)
+                                             for b in given - keep)
+                                   for kept in product(*maxima.values())}
+                        actual = r.local_exceptions(prefix + q, given=given, trial=trial,
+                                                    admissible=map(iter, family))
+                        self.assertEqual(actual, repairs, (trial, prefix + q, given, len(family)))
+
     def test_local_exceptions_keep_both_restrictions(self):
         self.assertTrue(hasattr(r, "local_exceptions"))
         q = "divine-referent"

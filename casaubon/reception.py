@@ -172,14 +172,20 @@ def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
     return theory.residual(solutions, given)
 
 
-def local_exceptions(claim, *, given, trial=False):
+def local_exceptions(claim, *, given, trial=False, admissible=None):
     """Minimal (act, permission) withdrawals leaving only the requested sign.
 
     Start every act with the same valid assignment and retain all clauses.
+    Each act may independently retain any subset of given, or only subsets
+    listed in the supplied finite iterable of complete assignments.
     An empty family means impossible. A single empty set needs no exception.
     """
     _, available, _ = _program(trial)
     given = _choices(given, available)
+    if admissible is not None:
+        # Validate even ineligible assignments and reuse one-shot iterables.
+        choices = (_choices(s, available) for s in admissible)
+        allowed_cuts = {given - s for s in choices if s <= given}
     opposite = claim[1:] if claim.startswith("!") else "!" + claim
     repairs = {frozenset()}
     for act in acts():
@@ -187,12 +193,16 @@ def local_exceptions(claim, *, given, trial=False):
         if not proofs:
             return frozenset()
 
-        # Break every enabled opposing proof. Larger cuts cannot revive a
-        # lost proof of the requested sign, so minimize after each step.
+        # Every withdrawal breaking all opposing proofs contains a minimal cut.
         cuts = {frozenset()}
         for objection in grounds(act, opposite, trial=trial):
             if objection.bridges <= given:
                 cuts = theory.minimal(cut | {b} for cut in cuts for b in objection.bridges)
+        if admissible is not None:
+            # A minimal cut may require further withdrawals under the policy.
+            cuts = theory.minimal(extra for extra in allowed_cuts
+                                  if any(cut <= extra for cut in cuts))
+        # Larger cuts cannot revive a lost proof of the requested sign.
         local = [frozenset((act, b) for b in cut) for cut in cuts
                  if any(proof.isdisjoint(cut) for proof in proofs)]
         # Act labels make these coordinates disjoint, preserving minimality.

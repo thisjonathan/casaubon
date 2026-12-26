@@ -263,8 +263,8 @@ the reader would still have to explain why that power exhausts the
 meaning of Cyril’s expression.
 
 How much turns on reading the two prohibitions alike? Suppose we
-begin with the three permissions that produce the clash and now
-allow exceptions passage by passage. Even if the danger of collapsing
+begin with the three permissions that produce the clash and allow
+independent exceptions in each passage. Even if the danger of collapsing
 the natures warrants a narrower reading in *Opusculum* 8, that argument
 alone leaves the qualification *οὐ φυσικὴν* in *Opusculum* 7 to be
 explained. Conversely, reading the latter in light of the distinction
@@ -281,15 +281,47 @@ first recover the missing evidence. The identical answers conceal
 that difference in what it takes to challenge them. Neither answer
 decides between continuity of reference and van Loon’s account.
 
+### Can the objection be separated from the gloss?
+
+At 101D in *Opusculum* 8 the singular makes the union manifest.
+If we take that lesson to identify what the singular names, we have
+a reason to ask how the later prohibition of a natural reading protects
+the distinction of the activities. An editor might insist on the widest
+scope for the prohibition whenever the singular is taken to name the
+activities together. How would that convention differ from imposing
+the same condition on the reader who takes the singular to name the
+divine power alone?
+
+To give the two conventions the same starting point, suppose we allow
+all four inferences, including both proposals about reference. The
+comparison tracks the grounds for each proposal separately. Under the
+condition on **power**, narrowing either early prohibition costs the
+very inference needed to identify the referent as divine. No withdrawal
+can rescue that gloss in all four works. Under the condition on **union**,
+we can still identify the referent as divine if we give up both the wide
+exclusion and the inference from lesson to referent in each early work.
+The later works need no change. In particular, *Opusculum* 7 at 85D–88A
+can still teach union through the concurrence of command and touch even
+when we suspend the inference that Cyril’s singular names that union.
+Neither editorial condition is attributed to Maximus or to van Loon.
+
+Without either condition the unique minimal repair withdraws only the
+two broad exclusions. Filtering that result for compliance with the
+second convention would leave us empty-handed. The four withdrawals
+become minimal only among the permitted choices, since the smaller
+repair would retain the inference from lesson to referent in both places.
+
 This is another application of the shared permission criterion, with
 each permission now indexed by work. Every argument for the opposite
 sign must lose at least one permission, while some argument for the
-requested sign must survive in each work. Since an exception in one
-work affects no other, the minimal solutions are exactly the unions of
-local minima. Any smaller successful union would improve at least one
-local solution. Conversely, replacing a nonminimal local choice by a
-smaller successful one would improve the whole. Withholding permissions
-can never supply a missing proof.
+requested sign must survive in each work. Even when permissions within
+a work depend on one another, the editor tests admissibility separately
+in each work. We can therefore take the minimal withdrawals among the
+permitted solutions in each work and combine them freely. A smaller
+successful union would have to withdraw fewer permissions in at least
+one work. Conversely, any local improvement would reduce the whole
+without disturbing another work. Withholding permissions can never
+supply a missing proof.
 
 ## Reproducing the comparison
 
@@ -385,8 +417,7 @@ unopposed solution. That extra permission reflects the editor’s
 restriction. The proof of divine reference never uses it.
 
 For local exceptions, `given` fixes the entire starting assignment.
-The earlier hypothetical dependency between permissions is relaxed
-here. Each work can retain any subset of that assignment, at most
+With `admissible` omitted, each work can retain any subset of it, at most
 16 possibilities per work in the original comparison or 32 in the
 trial, where at most five permissions can coexist. The calculation
 retains every clause and returns all inclusion-minimal sets of pairs
@@ -408,6 +439,33 @@ PY
 The empty exception set leaves the original assignment intact. The
 empty family in the trial means no repair is possible because the
 assignment lacks `iron-identifies-power` in *Opusculum* 8.
+
+With `admissible` supplied, each work independently retains a complete
+assignment from the same finite family. Only subsets of `given` qualify.
+The same validation applies as for `unopposed_bridges`, even to assignments
+outside that bound. An empty family allows no repair. Each convention
+below allows 12 of the 16 ordinary assignments per work.
+
+```sh
+python3.12 -B - <<'PY'
+from itertools import combinations
+from casaubon.reception import BRIDGES, local_exceptions
+
+given = frozenset(BRIDGES)
+q = "divine-referent"
+broad = "broad-exclusion"
+lesson = "lesson-as-referent"
+
+def policy(permission):
+    return [set(s) for n in range(len(given) + 1) for s in combinations(given, n)
+            if permission not in s or broad in s]
+
+assert local_exceptions(q, given=given, admissible=policy("power-as-referent")) == set()
+assert local_exceptions(q, given=given, admissible=policy(lesson)) == {
+    frozenset((act, p) for act in ("op7", "op8") for p in (broad, lesson))
+}
+PY
+```
 
 The [independent checks](../../tests/test_reception.py) compare both signs
 with direct truth conditions for every clause subset in each record
