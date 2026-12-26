@@ -13,6 +13,72 @@ def subsets(items):
 
 
 class RetainedGrounds(unittest.TestCase):
+    def test_admissible_attributions_in_cyrils_second_letter(self):
+        self.assertTrue(hasattr(theory.Basis, "admissible_query_failures"))
+        i, h = "sameperson(child,word)", "born(child,mary,human)"
+        d, s = "god(word)", "suffered(child,human)"
+        w, p = "born(word,mary,human)", "suffered(word,human)"
+        title = "theotokos(mary)"
+        a = frozenset({i, h, d, s})
+        birth, passion = a | {w}, a | {p}
+        records = {birth, passion}
+        v = birth | passion
+        self.assertEqual(v & DOCS["431"].claims.keys(), a)
+        basis = theory.supports(v)
+        x, y = DOCS["1994"].claims.keys(), DOCS["Gregory101"].claims.keys()
+
+        def close(record):
+            return dialogue.close(local=dict.fromkeys(record, "trial"))
+
+        for record in (birth, passion, v):
+            self.assertEqual(close(record).keys(), close(a).keys())
+        self.assertEqual(close(a).keys() & v, v)
+        self.assertNotIn(v, records)
+        for witness, query, loser, winner, short in (
+                (x, title, passion, birth, a - {s}),
+                (y, p, birth, passion, a - {h, d})):
+            self.assertEqual(basis.query_failures(witness, query), {short: short | (winner - a)})
+            self.assertNotIn(short, records)
+            self.assertEqual(dialogue.status(close(loser & witness), query), "open")
+            self.assertEqual(dialogue.status(close(winner & witness), query), "supported")
+            self.assertEqual(basis.admissible_query_failures(records, witness, query),
+                             {(loser, winner)})
+        self.assertEqual(dialogue.status(close(a & x), title), "open")
+        self.assertFalse(basis.admissible_query_failures([a, passion], x, title))
+        with self.assertRaises(ValueError):
+            basis.admissible_query_failures([a, {title}], x, title)
+
+    def test_admissible_queries_against_every_pair_in_every_family(self):
+        self.assertTrue(hasattr(theory.Basis, "admissible_query_failures"))
+        rules = {"c": Rule(("a",), "c", ""), "b": Rule(("c",), "b", ""),
+                 "deny": Rule(("b",), "!d", "")}
+        v = ("a", "b", "c")
+        basis = theory.supports(v, rules)
+        records = subsets(v)
+
+        # Evaluate the chain directly, without the support basis.
+        def close(r):
+            if "a" in r:
+                r = r | {"c"}
+            if "c" in r:
+                r = r | {"b"}
+            return r | {"!d"} if "b" in r else r
+
+        for family in subsets(records):
+            for x in records:
+                for q in (*v, "!d", "d"):
+                    pairs = {(a, b) for a in family for b in family
+                             if close(a) == close(b)
+                             and q not in close(a & x) and q in close(b & x)}
+                    actual = basis.admissible_query_failures(iter(family), iter(x), q)
+                    self.assertLessEqual(actual, pairs)
+                    self.assertEqual({close(a) for a, b in actual},
+                                     {close(a) for a, b in pairs})
+                    self.assertEqual(len(actual), len({close(a) for a, b in pairs}))
+                    for a, b in actual:
+                        self.assertFalse(any(close(r) == close(a) and (r < a or b < r)
+                                             for r in family))
+
     def test_title_against_1994(self):
         self.assertTrue(hasattr(theory.Basis, "query_failures"))
         i, c = "sameperson(child,word)", "born(child,mary,human)"

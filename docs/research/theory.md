@@ -341,6 +341,85 @@ $4^n$ pairs before pruning. The search is exact and can take
 exponential time and space. A policy that admits only whole passages
 may exclude either trial record.
 
+### What if only one attribution may be recorded directly?
+
+Cyril’s argument about birth has a parallel in his account of
+[suffering in §2](../../sources/04-ephesus/README.md). The same
+identity that lets us attribute the child’s birth to the Word lets
+us attribute the child’s suffering in the flesh ($S$) to him by
+`passion`. Projecting the [two passages](../../sources/04-ephesus/case.json)
+of `431` onto $V=\{I,H,D,S,W,P\}$ gives $A=\{I,H,D,S\}$. Both
+attributions to the Word, birth ($W$) and suffering ($P$), follow
+from $A$. Cyril’s closing denial about the origin of divinity stays
+fixed in the registered reading and falls outside this projection.
+
+Suppose an editor also records **exactly one** of those attributions
+directly. This hypothetical convention admits just $A\cup\{W\}$ and
+$A\cup\{P\}$. Each yields the same full closure as $A$, yet each
+preserves a different common argument. Only the birth record shares
+enough with `1994` to prove the title. Only the suffering record
+shares the event with `Gregory101`, whose grants lack the premises of
+`passion`. In each comparison the other record leaves the question
+OPEN. On the narrower reading of Gregory’s adjective as capacity
+alone, withholding the event from his grants would erase the second
+difference while leaving the first intact.
+
+Neither record contains the other. The greatest unrestricted partner
+$A\cup\{W,P\}$ violates the convention, as does the shorter losing
+record $\{I,H,D\}$ for the title. Filtering the previous answer
+would lose the discrepancy. Yet if birth must always be inferred
+and only the recording of suffering varies, the allowed records
+are $A$ and $A\cup\{P\}$. Both leave the title OPEN against `1994`.
+Here the unrestricted warning would give a false alarm.
+
+**Endpoint criterion.** Within each class of admissible records
+with equal full closure, a monotone observation is constant exactly
+when **all inclusion-minimal and inclusion-maximal records in that
+class give one common value**. From any record, passing to a proper
+subset in the class whenever possible must end at a minimal record
+by finiteness. Passing to supersets likewise reaches a maximal one.
+Monotonicity places the original value between theirs. The converse
+follows by restriction. Agreement must
+extend across incomparable endpoints, since even two isolated records
+can give different answers. An empty family offers no pair to separate,
+and each singleton class is automatically safe.
+
+For a signed question the observation is membership of $q$ in
+$C(R\cap X)$, monotone in the record $R$ even for a denial. In a
+class with both answers, a smallest losing record by size must be
+inclusion-minimal, since every smaller subset in the class also loses.
+Dually a largest winner is inclusion-maximal. This supplies actual
+witnesses for the zero-bit test in the conditional response bound
+below, without requiring a greatest admissible record.
+
+~~~python
+from casaubon.corpus import DOCS
+from casaubon.theory import supports
+
+w, p = "born(word,mary,human)", "suffered(word,human)"
+a = frozenset({"sameperson(child,word)", "born(child,mary,human)",
+               "god(word)", "suffered(child,human)"})
+birth, passion = a | {w}, a | {p}
+records = [birth, passion]
+basis = supports(birth | passion)
+x, y = DOCS["1994"].claims, DOCS["Gregory101"].claims
+title = "theotokos(mary)"
+assert basis.admissible_query_failures(records, x, title) == {(passion, birth)}
+assert basis.admissible_query_failures(records, y, p) == {(birth, passion)}
+assert not basis.admissible_query_failures([a, passion], x, title)
+~~~
+
+The method returns a frozen set of (loser, winner) pairs, one per
+class with both answers. It rejects records outside $V$ with
+`ValueError`, while the title illustrates a query outside $V$.
+The class key $E(R)$ recovers the full closure even when the key
+itself is inadmissible. After deduplication the method sorts
+$m\le 2^n$ supplied records by size, breaking ties by sorted sign
+names. With the basis already built, each record needs at most
+$(n+1)2^n$ support containment tests for the key and observation
+together. At most $\lfloor m/2\rfloor$ pairs result. The search
+never adds a record to the supplied family.
+
 ### How much must accompany the conclusions?
 
 An archive that kept the whole closure of Cyril’s letter could
@@ -364,8 +443,8 @@ The minima are relative to the offered comparisons. A witness may
 bring along premises that the proof never uses.
 
 Successive restrictions require the intersections of the sets used
-along the way. To see why, let $S$ denote the child’s suffering and
-start with $\{S,I,H,D\}$, adding either the Word’s suffering $P$ or
+along the way. To see why, consider the same four premises
+$A=\{S,I,H,D\}$, adding either the Word’s suffering $P$ or
 his crucifixion $K$. Both presentations occur in the documentary
 lattice below. Each establishes suffering, birth and title. Retaining
 $\{P,K\}$ leaves suffering alone in both, since crucifixion implies
