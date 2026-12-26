@@ -89,7 +89,7 @@ def _ground_counts(linked, full, total):
 
 def compare_closures(documents, passages, *, include_readings=False, hypothetical=(),
                      include_inferences=False, include_reading_gaps=False,
-                     include_excerpts=False, include_ground_counts=False):
+                     include_excerpts=False, include_ground_counts=False, question=None):
     """Compare each document with the union of its explicitly linked grants.
 
     >>> from casaubon import catalog, registry
@@ -104,6 +104,21 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     {'full': 'supported', 'linked': 'open'}
     >>> len(trial["325"]["readings"])
     32
+
+    Does the excerpt on divine suffering also establish Mary's title?
+    The wider mapping of Nestorius's reply grants Christotokos, while
+    the excerpt supplies only the denial of divine suffering.
+
+    >>> from casaubon import catalog, coverage, registry
+    >>> replies = coverage.compare_closures(
+    ...     registry.DOCS, catalog.load(), question="christotokos(mary)")
+    >>> replies["Nestorius"]["question"]
+    {'claim': 'christotokos(mary)', 'full': 'supported', 'linked': 'open'}
+
+    question takes one canonical signed literal. Each row reports both
+    verdicts even when they agree. Only excerpts linked to the same
+    document can supply premises together. OPEN leaves the question
+    undecided within that fragment and the registered rules.
 
     Why does identifying the child with the Word matter on both sides
     when only the full profession yields the title?
@@ -192,6 +207,10 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     """
     from . import dialogue
 
+    if question is not None:
+        from .terms import require_canonical
+
+        require_canonical(question)
     assumptions = dict.fromkeys(hypothetical, "hypothetical")
     if include_ground_counts:
         from .terms import GroundAtoms
@@ -224,6 +243,9 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
             changed={p: dict(full=dialogue.status(full, p), linked=dialogue.status(linked, p))
                      for p in sorted(questions)},
         )
+        if question is not None:
+            row["question"] = dict(claim=question, full=dialogue.status(full, question),
+                                   linked=dialogue.status(linked, question))
         if include_ground_counts:
             row["ground_counts"] = _ground_counts(linked, full, total)
         if include_excerpts:
