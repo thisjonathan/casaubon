@@ -383,7 +383,10 @@ def main(argv=None):
         with TemporaryDirectory(dir=parent) as folder:
             staged = Path(folder) / "collection.html"
             with staged.open("x", encoding="utf-8", newline="") as stream:
-                stream.write(page)
+                written = stream.write(page)
+                if written != len(page):
+                    raise OSError(f"incomplete collection for {args.output} "
+                                  f"({written} of {len(page)} characters written)")
             # Publish only after close. An existing destination wins the race.
             os.link(staged, args.output)
     except (OSError, ValueError) as error:

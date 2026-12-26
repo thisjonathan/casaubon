@@ -206,6 +206,35 @@ class CollectionTests(unittest.TestCase):
                 self.assertEqual(destination.read_bytes(), expected)
                 self.assertEqual(set(parent.iterdir()), before | {destination})
 
+    def test_short_write_does_not_publish(self):
+        original_open = Path.open
+
+        def short_open(path, mode="r", **kwargs):
+            stream = original_open(path, mode, **kwargs)
+            if "x" in mode:
+                write = stream.write
+                stream.write = lambda text: write(text[:1])
+            return stream
+
+        for existing in (False, True):
+            with self.subTest(existing=existing), TemporaryDirectory() as folder:
+                path = Path(folder) / "collection.html"
+                args = ["--output", str(path)]
+                if existing:
+                    path.write_bytes(b"keep")
+                err = StringIO()
+                with patch.object(Path, "open", short_open), patch("sys.stderr", err):
+                    with self.assertRaises(SystemExit) as failure:
+                        self.collection.main(args)
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("incomplete collection", err.getvalue())
+                self.assertEqual(list(path.parent.iterdir()), [path] if existing else [])
+                if existing:
+                    self.assertEqual(path.read_bytes(), b"keep")
+                else:
+                    self.collection.main(args)
+                    self.assertEqual(path.read_bytes(), self.collection.render().encode("utf-8"))
+
     def test_existing_destination_through_symlink_parent(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
