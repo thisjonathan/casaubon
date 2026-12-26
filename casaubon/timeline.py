@@ -4,7 +4,7 @@ import json
 import re
 import sys
 
-from . import dialogue
+from . import completions, dialogue
 from .provenance import build_graph
 from .registry import get_case
 
@@ -139,7 +139,22 @@ def _additions(context, sign, leaves):
     return sorted(needed)
 
 
-def compare(record):
+def _alternatives(state, contexts, sign, max_checks):
+    """Offer direct grants from the whole pool, including unused proof routes."""
+    candidates = set(state["local"])
+    for key in state["documents"]:
+        candidates.update(dialogue.DOCS[key].claims)
+    results = {}
+    for name, (docs, local) in contexts.items():
+        report = completions.analyze(sign, candidates, docs=docs, local=local,
+                                     max_checks=max_checks)
+        results[name] = dict(max_checks=max_checks, checked=report["checked"],
+                             truncated=report["truncated"],
+                             sets=[solution["add"] for solution in report["solutions"]])
+    return results
+
+
+def compare(record, *, max_checks=None):
     """Compare each member with the ordered pool after every recorded move.
 
     Each distributed sign shows one pooled proof. For each leaf, providers
@@ -148,7 +163,9 @@ def compare(record):
     turn, even if a member's own proof prefers another source. Shared documents
     reach every member. Only a newly available direct claim sets new to True.
     These lists describe current grants and omit inferred agreement and
-    alternative proof trees.
+    alternative proof trees. A nonnegative max_checks also searches for
+    inclusion-minimal additions from pooled direct grants at each sign's
+    first distribution. The subset budget applies separately to each member.
 
     >>> from casaubon.timeline import compare, trace
     >>> lines = ["B + god(word)", "A + born(child,mary,human)",
@@ -169,6 +186,8 @@ def compare(record):
     >>> compare(restored) == compare(record)
     True
     """
+    if max_checks is not None and (type(max_checks) is not int or max_checks < 0):
+        raise ValueError("max_checks must be a nonnegative integer.")
     pool = record["perspective"]
     people = pool.split("&")
     query = record["question"]
@@ -195,11 +214,14 @@ def compare(record):
                                     if _direct(claim, *contexts[name], origin=origin)]
                 grants.append(dict(claim=claim, origin=origin, new=new, providers=providers,
                                    origin_providers=origin_providers))
+            first_distribution = sign not in first
             distributed[sign] = dict(
                 first_line=first.setdefault(sign, turn["line"]),
                 gained=before["proofs"][sign] is None, proof=proof.copy(), grants=grants,
                 additions={name: _additions(context, sign, leaves)
                            for name, context in contexts.items()})
+            if max_checks is not None and first_distribution:
+                distributed[sign]["alternatives"] = _alternatives(state, contexts, sign, max_checks)
         rows.append(dict(line=turn["line"], text=turn["text"], depth=state["depth"],
                          verdicts=verdicts, distributed=distributed))
     return rows
@@ -219,6 +241,11 @@ def _render_comparison(report):
                 lines.append(f'       {label} {grant["claim"]} from {_display(grant["providers"])}')
             for name, claims in detail["additions"].items():
                 lines.append(f"       {name} would need  {_display(claims)}")
+            for name, result in detail.get("alternatives", {}).items():
+                status = "TRUNCATED" if result["truncated"] else "complete"
+                lines.append(f"       {name} hypothetical additions "
+                             f"({result['checked']} subsets checked, limit {result['max_checks']}, {status})")
+                lines.extend("         " + _display(group) for group in result["sets"])
     return "\n".join(lines)
 
 
@@ -345,11 +372,15 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--evidence", action="store_true", help="show grounds by member and pool")
     mode.add_argument("--compare", action="store_true", help="compare verdicts and explain pool-only proofs")
+    parser.add_argument("--max-checks", type=int, metavar="N",
+                        help="with --compare, search up to N subsets per member at each sign's first distribution")
     parser.add_argument("--speaker", help="filter evidence to one member or the ordered pool")
     parser.add_argument("--kind", choices=("direct", "deduction"), help="filter evidence by last step")
     parser.add_argument("--side", choices=("query", "opposite"), help="filter evidence by sign")
     parser.add_argument("--first", action="store_true", help="first evidence per speaker, sign and kind")
     args = parser.parse_args(argv)
+    if args.max_checks is not None and not args.compare:
+        parser.error("--max-checks requires --compare.")
     if not args.evidence and (args.speaker is not None or args.kind or args.side or args.first):
         parser.error("Evidence filters require --evidence.")
     try:
@@ -357,7 +388,7 @@ def main(argv=None):
         lines = case.path.read_text(encoding="utf-8").splitlines()
         _, record = trace(lines, args.who, args.question, case.name + "/dialogue.txt")
         if args.compare:
-            rows = compare(record)
+            rows = compare(record, max_checks=args.max_checks)
             record = {key: record[key] for key in ("source", "perspective", "question")}
             record["turns"] = rows
         elif args.evidence:

@@ -317,3 +317,58 @@ trace for replies and readings or `--evidence` separately for changes of ground.
   Removing further grants cannot make a failed deletion succeed. Other
   proofs or smaller sets outside that witness are not enumerated. No grants,
   samples or certificates are added to the dialogue.
+
+### Must A accept the premise used in the pooled proof?
+
+In the [local reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15)
+(`431`, “Cyril II, union and birth”), identifying the child with the Word
+lets the reader attribute the child’s human birth to the Word. Suppose B
+also grants the Word’s human birth outright. The pooled proof can now
+skip the identification. Yet for A, who already grants the child’s birth,
+the identification alone can still supply the missing step.
+
+This variation on case 10 starts empty and gives the divinity premise
+to A. The fourth move brings **one new grant to the pool**, `god(word)`.
+It gives A no reason to choose between B’s two earlier grants. Either
+would suffice as a **hypothetical addition to A’s own premises**.
+
+```python
+from casaubon.timeline import compare, trace
+
+lines = ["A + born(child,mary,human)", "B + sameperson(child,word)",
+         "B + born(word,mary,human)", "A + god(word)"]
+_, record = trace(lines, "A&B", "theotokos(mary)")
+detail = compare(record, max_checks=3)[3]["distributed"]["theotokos(mary)"]
+assert detail["additions"]["A"] == ["born(word,mary,human)"]
+assert detail["alternatives"]["A"]["sets"] == [
+    ["born(word,mary,human)"], ["sameperson(child,word)"]]
+assert detail["alternatives"]["B"]["sets"] == [["god(word)"]]
+```
+
+The distinction matters even when [pooling preserves every conclusion](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+If B also grants the child’s birth, B can derive the Word’s birth without
+stating it. Withdrawing that direct statement then leaves both speakers’
+closures and the pooled closure unchanged. A loses one option all the
+same, because only direct grants can be offered in this search.
+
+For the original dialogue the same search runs offline from the repository root.
+
+```sh
+python3.12 -B -m casaubon.timeline 10 'A&B' 'theotokos(mary)' --compare --max-checks 3
+```
+
+Omitting the limit keeps the usual comparison. A nonnegative integer
+enables `alternatives` only on the first distributed occurrence of each
+sign across the trace, even if it later returns after `pop`. Each member
+keeps their own context. The [completion search](../completions/README.md#search-and-limits)
+draws from current pooled document grants and local commitments, retaining
+only missing premises relevant to the sign. It tests nonempty subsets by
+size, then lexically. Each entry in `sets` suffices on its own and loses
+that property on removing any member.
+
+The budget `max_checks`, actual subset count `checked` and flag `truncated`
+apply per member and sign. In the four moves above, A’s three checks
+include the pair, which adds nothing to either singleton. B finishes in
+one check. With a limit of one, A sees only the Word’s birth and
+`truncated` is true. Even an empty list at a cutoff of zero leaves the
+possibilities undecided. These trials change no commitments or judgments.
