@@ -137,6 +137,14 @@ A ? God suffered
 ```
 
 Both sessions end with SUPPORTED on the strength of `Cyril12`.
+In dialogue, A’s choice of `flesh` tells us which question “God suffered”
+expresses. Neither the retraction command nor `analyze` has a speaker’s
+readings to consult, so both require a signed typed formula. The choice
+matters even with Leo alone. His crucifixion premise supports
+`suffered(word,human)` through `cross`, while `suffered(word,divine)`
+is OPEN because the selected passage supplies no ground for either
+sign in the divine respect. A leading `!` asks about an explicit denial.
+
 The following searches recover the excerpts and test the fragments
 separately before pooling them. Only minimal changes appear in the
 withdrawal report, so Cyril’s two single withdrawals leave no entry.

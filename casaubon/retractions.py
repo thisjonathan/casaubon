@@ -8,6 +8,7 @@ from .dialogue import close, flip, status, typed
 from .provenance import build_graph
 from .registry import DOCS
 from .supports import _excerpt_index, _routes
+from .terms import SortError
 
 
 DEFAULT_CHECKS = 4096
@@ -20,7 +21,14 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False):
     """
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
-    query = typed(query)
+    try:
+        query = typed(query)
+    except SortError as error:
+        if error.code != "syntax":
+            raise
+        raise SortError("Expected a signed typed formula such as suffered(word,human). "
+                        "Prefix the formula with ! for a denial.",
+                        code=error.code, value=error.value) from None
     if isinstance(docs, str):
         raise ValueError("Pass an iterable of document keys, not a single string.")
     keys = set()
