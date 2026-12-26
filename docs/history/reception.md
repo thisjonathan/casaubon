@@ -164,39 +164,157 @@ python3.12 -B -m unittest -v tests.test_reception_warrant
 
 ## Why this passage and in this order?
 
-[Anna Zhyrkova, “A Paradigm for Reunifying Doctrines and Overcoming
+In *Libellus fidei* XIII.26.329–339 John Maxentius quotes
+[Leo, Letter 28, §IV](https://www.newadvent.org/fathers/3604028.htm)
+before [Cyril, Anathema XII](https://www.newadvent.org/fathers/3810.htm).
+On [Anna Zhyrkova’s identification of the passages, “A Paradigm for Reunifying Doctrines and Overcoming
 Schism,” p. 53, note 16](https://www.analogiajournal.com/wp-content/uploads/2025/12/Analogia_Vol10.pdf#page=55)
-identifies a sequence in John Maxentius, *Libellus fidei*
-XIII.26.329–339. First comes the passage of Leo IV about the
-impassible God becoming a man capable of suffering. Then comes
-[Cyril’s Twelfth Anathema](https://www.newadvent.org/fathers/3810.htm),
-which attributes suffering and crucifixion in the flesh to the Word.
-The evidence here is Zhyrkova’s report with edition references. A
-direct check of the Latin text and the extent of its quotations remains
-necessary.
+the reader first hears how the impassible God became a man capable
+of suffering, then that the Word actually suffered. Why should Cyril
+need that introduction? He already specifies the respect in which
+the Word suffered and repeats it for the crucifixion.
 
-The [registered excerpt of Leo V](../../sources/04-ephesus/case.json)
-speaks of crucifixion. It supplies an illuminating alternative for an
-editor today. We have yet to establish which alternatives were available
-to Maxentius. Even within §IV the statement about capacity to suffer
-differs from the cooperation clause in the preceding investigation.
+The difficulty is visible in the [catalog fragment, `cyril-cross`](../../sources/catalog.json#L125-L140).
+In παθόντα σαρκὶ and ἐσταυρωμένον σαρκὶ the same Word is the subject
+of both attributions. The catalog takes each σαρκὶ to specify the
+human respect. Even a reader who accepts this much could ask whether
+the Word suffered **also in his divinity**. Repeating the qualification
+weighs against that suggestion even if it falls short of denying it.
+If the qualification already excludes it, Leo has no such work left to do.
 
-Two quantities might give different rankings of such pairs. The first
-counts conclusions for which both texts supply a common argument. The
-second counts readings of the **second** text that can be excluded by
-first reading the **first** one, under a stated compatibility condition.
-A comparison of the second kind needs a record of which readings were
-initially possible, what excludes each and which remain. Eliminating
-every reading would expose a conflict, not a successful reconciliation.
+My proposal is that a reader could take divine impassibility to persist
+after the Incarnation and so rule out that addition to Cyril.
+This is an inference from the sequence Zhyrkova reports. The local
+notice gives no argument by Maxentius for that inference. A rival
+reconstruction takes the two citations as complementary testimony.
+Leo explains how suffering was possible for this subject and Cyril
+confesses that it happened. On that account reversing the order could
+serve equally well, with the difficulty raised before its solution.
+The relevant words of §IV concern capacity. The cooperation clause
+used in the [independent reading exercise](../research/reading-test.md)
+supplies no premise here.
 
-There is already a constraint on the proposed explanation. A score
-computed solely from the intersection of the two sets of grounds is
-unchanged if we reverse the quotations. It therefore cannot account
-for a preference for one order over the other. A reading that first
-distinguishes the respect in which Christ can suffer may constrain
-how one then hears Cyril’s attribution of an actual Passion. That is
-a testable proposal about how the order might work. It neither turns
-capacity into occurrence nor establishes the compiler’s intention.
+### What would Leo V have changed?
+
+Suppose an editor substituted the opening of §V. In the
+[Latin excerpt, `leo-cross`](../../sources/catalog.json#L141-L155),
+*Filius Dei crucifixus dicitur* brings the two authorities remarkably
+close. The [local reading of the following contrast](../../sources/04-ephesus/README.md#god-suffered)
+locates the crucifixion in the humanity, identifies the Son with the
+Word and accepts *dicitur* as warrant for attributing the event to him.
+On this reading Leo and Cyril can make the same argument. Both grant
+the Word’s crucifixion in his humanity (K), from which the rule
+`cross` yields his human suffering (P). Cyril grants P directly as well.
+
+Here the [common proof comparison](../research/agreement-topology.md#three-witnesses-three-grounds)
+counts signed conclusions derivable from the intersection of direct
+premises. The [registered readings](../../sources/04-ephesus/case.json#L51-L69)
+`Leo28` and `Cyril12` therefore score two on one shared premise.
+Capacity alone warrants neither event, so §IV shares neither ground
+with Cyril. Any function of the intersection gives the same answer
+in reverse order, since the intersection itself is unchanged. To
+distinguish the orders we need an observation that changes when the
+reader settles one passage and leaves the other under discussion.
+
+### What must the reader have settled first?
+
+Let D mean that the Word suffered in his divinity. The subject stays
+fixed. A denial of D can coexist with P. Both registered excerpts
+leave D **OPEN**, which means that neither sign follows within the
+selected fragment. For the trial I allow these readings.
+
+* **XII** keeps K and P throughout. The registered reading is **silent**
+  about D. An **exclusive** reading adds its denial, while **also divine**
+  adds D. I introduce the last as a challenge to the limits of the
+  confession. No witness here attests that addition.
+* **IV** retains human capacity and the initial description of God as
+  impassible. The **continuing** reading holds that divinity remains
+  impassible in the Passion and therefore denies D. The **outset**
+  reading withholds that inference from the summary alone. Neither
+  reading infers an occurrence from a capacity.
+* **V** allows the registered **attribution** K, a **report** of what
+  is said without endorsing K, or an **exclusive** attribution that
+  takes the contrast with divinity to deny D as well. Both alternatives
+  come from the case notes. The report grants nothing on these questions.
+
+For each row I fix the first reading and retain every reading of the
+second passage whose consequences can stand alongside it without an
+affirmation meeting its denial. I close the two sets of premises
+separately. No argument can borrow a premise from the other passage.
+The common count uses a fixed reference for the second passage
+(continuing IV, attribution V or silent XII). The fraction divides
+exclusions by the number of initial readings of that second passage,
+so that losing one of two differs from losing one of three. It gives
+each listed option equal weight and measures no historical frequency.
+
+| Order of reading | Common count | Surviving readings | Excluded |
+| --- | ---: | --- | ---: |
+| IV continuing → XII | 0 | silent, exclusive | 1/3 |
+| XII silent → IV | 0 | continuing, outset | 0/2 |
+| V attribution → XII | 2 | silent, exclusive, also divine | 0/3 |
+| XII silent → V | 2 | attribution, report, exclusive | 0/3 |
+| IV outset → XII | 0 | silent, exclusive, also divine | 0/3 |
+| V exclusive → XII | 2 | silent, exclusive | 1/3 |
+| Denial of P → XII | 0 | none | conflict |
+
+The first two rows give a counterexample to recovering restriction
+from common grounds, an instance of the
+[lossless selection criterion](../../agda/README.md#what-makes-a-selection-lossless).
+Even the entire set of common consequences from shared premises is
+empty in both rows. Yet only in the first does a denial confront the
+proposed extension of Cyril. Someone who begins with Cyril’s silence
+on D has no comparable objection to either reading of Leo. Beginning
+instead with **also divine** would exclude continuing IV (one of two)
+and exclusive V (one of three). The hypothetical denial of P checks
+the other extreme. It contradicts every candidate for XII, leaving
+no reconciliation to interpret.
+
+The first and sixth rows pose the sharper difficulty. The advantage
+of §IV over the registered §V disappears as soon as the reader takes
+the latter’s contrast to exclude divine suffering. In fact, for any
+fixed list of internally consistent second readings, two consistent first readings
+exclude exactly the same candidates if their consequences agree on
+the opposites of all signs occurring in those candidates’ closures.
+Each rejection needs just one such opposite, and the same one then
+works for either first reading. Here the only relevant opposite held
+by either Leo reading is the denial of D. Even dropping Cyril’s direct
+P leaves this test unchanged because K restores P, although that very
+deletion costs Cyril [a common proof with Gregory](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+
+There is a stronger objection to explaining the order this way.
+If the first quotation too remains open to interpretation, a second
+reading need only fit **some** first reading. All candidates now
+survive in both directions. Outset IV and attribution V each accommodate
+every Cyril candidate, and silent XII accommodates every Leo candidate.
+Even with continuing IV fixed, a reader who never entertained the
+divine addition loses nothing. The reported sequence can constrain
+a disputed extension of Cyril only given prior commitments about
+what is settled and what is still in doubt.
+
+### What could decide between these accounts?
+
+The decisive evidence would be Maxentius’s own words at the join.
+The Latin of XIII.26.329–339 and its surroundings needs checking for
+the boundaries and order of the quotations, the scope of impassibility
+in Leo, the rendering of both qualifications in Cyril and the voice
+responsible for any connective or gloss. An instruction to understand
+Cyril’s predicates under a continuing exclusion drawn from Leo would
+favour the directional account. A denial already inside the quoted
+Cyril would remove the very option that Leo was supposed to exclude.
+Mere juxtaposition would still allow complementary testimony.
+
+This study relies on the local report of Zhyrkova’s identification
+and the catalog and case notes. The linked article, editions and
+Maxentius’s Latin were not independently consulted. The Greek cues
+are fragments, insufficient to establish the wording of a Latin
+quotation. Nothing here establishes that §V was available to Maxentius,
+why he chose §IV or how often he preferred one order. The
+[offline comparison](../../tests/test_reception_order.py) keeps the
+extra readings outside the dialogue rules and Agda certificates.
+
+```sh
+python3.12 -B -m unittest -v tests.test_reception_order
+```
 
 ## What would count as evidence against a reconstruction?
 
