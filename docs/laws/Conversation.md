@@ -378,9 +378,12 @@ two speakers agree.
 
 ## Two routes to the title
 
-Start a fresh `python3.12 -B dialogue.py` session with no commitments or
-readings. In this hypothetical exchange only A adopts `431`. B first
-affirms the title directly and then objects to it.
+If the pool both affirms and denies the title, does the reader of
+Cyril’s letter have grounds for both judgments? In this
+hypothetical exchange only A adopts [`431`, Cyril II, union and
+birth](../../sources/04-ephesus/case.json#L8-L15). B first affirms the
+title directly and then objects to it. The session starts in
+`python3.12 -B dialogue.py` with no commitments or readings.
 
 ```text
 use none
@@ -412,6 +415,38 @@ B's denial reaches the pool through B alone. `stillSupported` uses
 `privateToSpeaker` to rule out a denial at A. The interpreter also prints
 judgments before commitments and when a clash appears. The table counts
 only the six explicit questions.
+
+### Who made the objection?
+
+Exchanging A and B on the three lines that supply evidence leaves
+the pool at BOTH in Δ₃. The speakers still share only the affirmation.
+Yet the answer at A has changed from SUPPORTED to BOTH. The objection
+now belongs to A, while B can defend the title from the letter alone.
+Although the [mapping of Cyril’s letter](../../sources/04-ephesus/case.json#L8-L15)
+denies that Mary gave divinity its beginning, the title depends on
+whom she bore in the flesh. In either assignment only the other
+speaker denies the title.
+
+In [Pooling.agda](../../agda/Pooling.agda), `VoiceExchange` assigns
+each name the other’s entire stock of books and local grants. For
+any two-voice world and any fixed signed question, `pooledSign`
+carries a derivation in either direction by changing the supplier
+at every leaf. This works even when the premises come from different
+voices. By contrast, `shared` exchanges two independent proofs.
+Both arguments apply equally to the question and its opposite.
+To preserve a verdict such as SUPPORTED, `pooledStatus` also has to
+exclude a denial. Any proposed denial would travel back to the
+original pool, where the certificate rules it out.
+
+The verdict follows the speaker to the new name (`named`). Given
+both original verdicts, `fixed` shows that keeping the old name
+preserves its answer exactly when the two verdicts agree. That
+explains why A’s verdict conceals the exchange in Δ₂ and exposes
+it in Δ₃ (`fixedA`).
+The [Python check](../../tests/test_theorem_swap_voices.py) compares
+the full sets of signed consequences. The argument leaves open
+which proof the interpreter displays. Exchanging the order of the
+moves while keeping their authors fixed poses a different question.
 
 ## Can the final verdict tell us who spoke first?
 

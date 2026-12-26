@@ -484,3 +484,62 @@ module DenialObservation where
 
   noHealingPredictor : ∀ f → PredictsSign healing (opposite healing) f → ⊥
   noHealingPredictor = splitRefutes {Split} {healing} alone (snd (alone A)) jointDenial
+
+module VoiceExchange where
+  open import Base using (fst; snd)
+  open import KnowledgeOrder using (Inclusion)
+  open KnowledgeOrder.VerdictMeet using (_↔_)
+  open ExtensionExchange using (carryProofs)
+
+  swap : Voice → Voice
+  swap A = B
+  swap B = A
+
+  involutive : (s : Voice) → swap (swap s) ≡ s
+  involutive A = refl
+  involutive B = refl
+
+  exchange : World → World
+  exchange Γ s = Γ (swap s)
+
+  -- At the new name the whole old scope is available, including books.
+  named : ∀ {Γ p v} (s : Voice) →
+          Status (Γ s) p v ↔ Status (exchange Γ (swap s)) p v
+  named s rewrite involutive s = (λ x → x) , (λ x → x)
+
+  forward : ∀ {Γ} → Inclusion (Pool Γ) (Pool (exchange Γ))
+  forward (via A g) = via B g
+  forward (via B g) = via A g
+
+  backward : ∀ {Γ} → Inclusion (Pool (exchange Γ)) (Pool Γ)
+  backward (via s g) = via (swap s) g
+
+  pooledSign : ∀ {Γ} (p : Signed) →
+               Derive (Pool Γ) p ↔ Derive (Pool (exchange Γ)) p
+  pooledSign p = transport forward , transport backward
+
+  pooledStatus : ∀ {Γ} (p : Signed) (v : Verdict) →
+                 Status (Pool Γ) p v ↔ Status (Pool (exchange Γ)) p v
+  pooledStatus {Γ} p v = carryProofs to from p v , carryProofs from to p v
+    where
+    to   = λ {q} → fst (pooledSign {Γ} q)
+    from = λ {q} → snd (pooledSign {Γ} q)
+
+  shared : ∀ {Γ} (p : Signed) → Shared Γ p ↔ Shared (exchange Γ) p
+  shared {Γ} p = (λ proofs s → proofs (swap s)) , restore
+    where
+    restore : Shared (exchange Γ) p → Shared Γ p
+    restore proofs A = proofs B
+    restore proofs B = proofs A
+
+  -- The two observations agree at a fixed name exactly when the voices agree.
+  fixed : ∀ {Γ p v w} (s : Voice) → Status (Γ s) p v → Status (Γ (swap s)) p w →
+          (Status (exchange Γ s) p v ↔ (v ≡ w))
+  fixed {v = v} {w} s _ other = (λ h → status-unique v w h other) , λ { refl → other }
+
+  fixedA : Status (exchange Δ₃ A) title supported → ⊥
+  fixedA h with fst (fixed {Δ₃} {title} {supported} {both} A stillSupported localConflict) h
+  ... | ()
+
+  movedConflict : Status (exchange Δ₃ A) title both
+  movedConflict = fst (named {Δ₃} {title} {both} B) localConflict
