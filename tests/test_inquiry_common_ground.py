@@ -284,3 +284,70 @@ class CommonGroundTests(unittest.TestCase):
         self.assertEqual(shared, {"crucified(word,human)"})
         self.assertEqual(local(shared)[EVENT].origin.split()[0], "cross")
         self.assertEqual(dialogue.status(local([]), EVENT), "open")
+
+    def test_shared_proofs_for_selections(self):
+        # Compute from proof leaves independently of the fixed-point basis.
+        self.assertEqual((len(LEAVES), len(RULES)), (46, 61))
+        supports = {}
+        for sign in LEAVES | {r.conclusion for r in RULES.values()}:
+            leaves = {s for _, s in routes(sign)}
+            if leaves:
+                supports[sign] = {s for s in leaves if not any(t < s for t in leaves)}
+        self.assertEqual(len(supports), 65)
+        self.assertEqual(Counter(map(len, supports.values())), {1: 60, 2: 3, 3: 2})
+        self.assertEqual(supports, theory.supports(LEAVES).requirements)
+
+        individual = {d: dialogue.close([d]) for d in DOCS}
+        pairwise = {(a, b): local(GRANTS[a] & GRANTS[b]) for a, b in combinations(DOCS, 2)}
+        counts = Counter()
+        for sign, family in supports.items():
+            suppliers = [d for d in DOCS if sign in individual[d]]
+            self.assertTrue(suppliers, sign)
+            edges = {pair for pair in combinations(suppliers, 2) if sign in pairwise[pair]}
+            # Largest groups first, so every nonmaximal clique has a known superset.
+            maximal = []
+            for size in range(len(suppliers), 0, -1):
+                for group in combinations(suppliers, size):
+                    if not all(pair in edges for pair in combinations(group, 2)):
+                        continue
+                    if any(c.issuperset(group) for c in maximal):
+                        continue
+                    maximal.append(set(group))
+                    shared = frozenset.intersection(*(GRANTS[d] for d in group))
+                    self.assertIn(sign, local(shared), (sign, group))
+                    self.assertTrue(any(s <= shared for s in family), (sign, group))
+            counts[len(maximal)] += 1
+            if sign in (TITLE, EVENT):
+                self.assertEqual(len(maximal), 2 if sign == TITLE else 3)
+        self.assertEqual(counts, {1: 60, 2: 4, 3: 1})
+
+    def test_three_pooled_readers(self):
+        c, g, l = (GRANTS[d] for d in ("431", "Gregory101", "Leo28"))
+        cg, cl, gl = c | g, c | l, g | l
+        for shared, origin, leaves in [
+            (cg & cl, "passion", {"sameperson(child,word)", "suffered(child,human)"}),
+            (cg & gl, "trial", {EVENT}),
+            (cl & gl, "cross", {"crucified(word,human)"}),
+        ]:
+            known = local(shared)
+            self.assertEqual(dialogue.status(known, EVENT), "supported")
+            self.assertEqual(known[EVENT].origin.split()[0], origin)
+            self.assertEqual({(step, s) for step, s in routes(EVENT) if s <= shared},
+                             {("given" if origin == "trial" else origin, frozenset(leaves))})
+        self.assertEqual(cg & cl & gl, {"!suffered(word,divine)"})
+        self.assertEqual(dialogue.status(local(cg & cl & gl), EVENT), "open")
+        # Withhold only Gregory's event attribution, keeping the denial.
+        self.assertEqual(dialogue.status(local((cg & gl) - {EVENT}), EVENT), "open")
+        # Give Leo a direct attribution as well as crucifixion.
+        self.assertEqual(dialogue.status(local(cg & (cl | {EVENT}) & (gl | {EVENT})), EVENT),
+                         "supported")
+
+    def test_selection_argument_in_article_and_index(self):
+        anchor = "when-do-pairwise-proofs-suffice"
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"(common-ground.md#{anchor})", index)
+        section = self.paper.partition("## When do pairwise proofs suffice?")[2]
+        prose = " ".join(section.split())
+        for term in ("minimal support", "maximal clique", "Gregory101", "Leo28",
+                     "!suffered(word,divine)", "three is sharp"):
+            self.assertIn(term, prose)

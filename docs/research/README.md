@@ -43,6 +43,15 @@ through different proofs. Gregory and the council complete the
 *Theotokos*. Counting [each clause of XII separately](agreement-topology.md#what-counts-as-one-witness)
 keeps both proofs available but leaves no single witness to connect them.
 
+Could every side of that triangle support **the same claim** without
+the three witnesses sharing a proof? For any one sign, [pairwise proofs
+suffice](common-ground.md#when-do-pairwise-proofs-suffice) throughout
+the 22 individual fragments. But when three readers take different
+pairs of letters from Cyril’s Second Letter, Gregory’s Letter 101
+and Leo’s Tome, every pair of readers can prove the Word’s human
+suffering on common ground. All three together retain only the
+denial that he suffered in his divinity.
+
 What if the inference from crucifixion is itself disputed?
 In the [two-reader comparison](theory.md#what-if-the-inference-itself-is-in-dispute),
 A and B take identical premises from XII, but only A accepts `cross`.

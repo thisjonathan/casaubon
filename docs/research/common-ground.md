@@ -305,6 +305,102 @@ common answer is OPEN. Here the denial disappears only when we
 intersect first. Nothing in the meaning of denial protects it from
 the difficulty we first encountered in John and Augustine.
 
+## When do pairwise proofs suffice?
+
+In the [triangle of agreements](agreement-topology.md), Gregory and
+Constantinople II turn to Mary’s title because they cannot prove the
+Word’s human suffering from premises they share. Suppose we insist on
+human suffering throughout. Could every pair find common grounds for
+that affirmation while the whole company fails to do so?
+
+For **any nonempty family of readers drawing grants from Ω**, a fixed
+sign follows from the intersection of their grants exactly when they
+share a minimal support for it. Indeed, a successful intersection contains
+a minimal support by finiteness of Ω. Conversely, a support present
+in every reader’s grants lies in the intersection, where its proof
+still works under the same rules. This extends the reasoning of
+[`EvidenceLattice.common-support`](../../agda/EvidenceLattice.agda#L20-L28)
+from two contexts to a family. Unlike the least support test, it
+allows different families to succeed for different reasons.
+
+This gives a bound on how many readers we need to expose a failure.
+If the sign has *m* minimal supports and none is common, each support
+has a reader who lacks at least one of its grants. Taking one such
+reader per support gives a group of **at most m readers** who already
+rule out every proof. For a reachable
+sign this gives a nonempty witness to failure, even if one reader
+rules out several alternatives. Thus among readers who individually
+prove the sign, a failure invisible in pairs requires at least three
+minimal supports.
+
+With the 46 direct signs and 61 rules fixed, the computation finds
+60 reachable signs with one minimal support, three with two and two
+with three. Only the Marian title and human suffering can therefore
+pose the difficulty. For the title, the two fragments that grant
+both the Word’s human birth and his divinity (`1994` and `553`) also
+grant the title itself. Any group sharing those two direct grants
+can therefore dispense with the inference. That leaves just the
+direct title and the proof through the child’s birth to consider.
+For suffering, the three routes remain distinct, but only `431`
+supplies the child’s identity and
+suffering together. It shares no proof of the event with any other
+fragment. Among the others only two routes remain.
+
+The [independent check](../../tests/test_inquiry_common_ground.py)
+builds a graph for each sign. Its vertices are the individual
+fragments that prove it, with an edge wherever the intersection of
+two fragments’ direct grants proves it too. A maximal clique is a
+group of mutually connected vertices to which no further vertex
+can be added, including an isolated vertex on its own. Sixty signs
+have one maximal clique each, four have two and human suffering has
+three. Every maximal clique passes the joint test by forward inference.
+Since every clique in a finite graph extends to a maximal one, and
+removing readers can only enlarge the common ground, **pairwise proofs
+suffice for every nonempty selection of individual suppliers**.
+
+### What changes when each reader brings two letters?
+
+The distinction between capacity and event matters here. In the
+[catalog’s `gregory-passion`](../../sources/catalog.json#L176-L190),
+[Letter 101, contrast of flesh and divinity](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml),
+παθητὸν σαρκί describes the capacity to suffer in the flesh.
+The [mapping for `Gregory101`](../../sources/12-gregory/case.json)
+goes further in taking the letter to attribute actual suffering
+directly to the Word. By contrast, the [mapping for `431`](../../sources/04-ephesus/case.json)
+joins the union and suffering passages of
+[Cyril’s Second Letter](https://www.papalencyclicals.net/councils/ecum03.htm).
+The identification with the Word lets us transfer the child’s
+suffering in §2 without changing the respect in which he suffered.
+
+In [Leo’s Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+the [local Latin excerpt](../../sources/catalog.json#L142-L155)
+has *Filius Dei crucifixus dicitur*. The
+[reading for `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
+accepts the attribution to the Son and uses the following contrast
+to identify the human respect of the crucifixion. It leaves suffering
+to follow by `cross`. These are readings of the local records. The
+linked editions have not been independently consulted.
+
+Let C stand for Cyril, G for Gregory and L for Leo. Each
+reader pools the direct grants of two whole fragments before comparison.
+The overlap is deliberate. **CG and CL** share Cyril’s premises for
+`passion`, **CG and GL** share Gregory’s direct attribution, and
+**CL and GL** share Leo’s premise for `cross`. No pair has a second
+route. Across all three pools the only common grant is
+`!suffered(word,divine)`, present in both Cyril and Gregory and hence
+in every pool. Denying suffering in the divinity neither affirms nor
+denies suffering in the humanity. The latter question remains OPEN
+on these shared grants.
+
+Withholding just Gregory’s attribution of the event breaks the
+agreement between CG and GL. Counting suffering as a separate direct
+grant in Leo instead gives all three pools a common proof, even though
+Leo’s own answer stays the same. On the registered readings **three
+is sharp** for readers allowed to pool whole documents. Singletons
+and pairs miss this failure. Checking every subfamily of up to three
+readers always suffices, since pooling stays within Ω and every
+reachable sign has at most three minimal supports there.
+
 **Reproduction.** The test starts with every direct grant or rule
 conclusion, since no other sign can enter closure. Working backwards
 through the acyclic rules, it records each possible final step together
@@ -319,7 +415,8 @@ orders after each single withdrawal against the pairs and denials
 predicted by the supporting grant at each witness. The finite argument
 above connects uniqueness to Agda’s general recovery theorems. Agda
 also checks verdicts in the emitted contexts. The census and the
-mapping of passages to grants remain outside those proofs.
+mapping of passages to grants remain outside those proofs, as do
+the family bound and the tests on pooled readers.
 
 From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
