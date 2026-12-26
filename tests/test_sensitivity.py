@@ -77,6 +77,39 @@ class SensitivityTests(unittest.TestCase):
         self.assertEqual(trial["changes"][denial], dict(
             before="opposed", after="open", removed=[label], remaining=[]))
 
+    def test_case_11_one_natural_will_with_and_without_681(self):
+        one = "count(naturalwills,one)"
+        two = "count(naturalwills,two)"
+        label = "naturalwillsTwoExcludesOne"
+        local = {one: "Monothelite, turn 38"}
+        speaker = self.analyze(docs=[], local=local, rules=[label], max_checks=1)
+        self.assertEqual(dialogue.status(speaker["baseline"], one), "supported")
+        self.assertEqual(speaker["trials"][label], dict(lost=[], changes={}))
+
+        pool = self.analyze(docs=["681"], local=local, rules=[label], max_checks=1)
+        baseline = pool["baseline"]
+        trial = pool["trials"][label]
+        self.assertEqual(trial["lost"], ["!" + one])
+        self.assertEqual(trial["changes"], {"!" + one: dict(
+            before="both", after="supported", removed=[label], remaining=[])})
+        self.assertEqual(baseline[one], [dict(local=local[one])])
+        grant, = baseline[two]
+        self.assertEqual((grant["document"], grant["locator"]),
+                         ("681", "Exposition, natural volitions and action"))
+        denial, = baseline["!" + two]
+        self.assertEqual((denial["rule"], denial["premises"]),
+                         ("naturalwillsOneExcludesTwo", [one]))
+        surviving = baseline.keys() - set(trial["lost"])
+        self.assertEqual(dialogue.status(surviving, one), "supported")
+        self.assertEqual(dialogue.status(surviving, two), "both")
+
+    def test_case_11_guide(self):
+        text = (ROOT / "docs/sensitivity/README.md").read_text(encoding="utf-8")
+        for term in ("11-counterpositions/dialogue.txt", "Monothelite, turn 38",
+                     'docs=["681"], local=', '("both", "supported")',
+                     "naturalwillsOneExcludesTwo"):
+            self.assertIn(term, text)
+
     def test_validate_even_unchecked_selections(self):
         for limit in (False, -1, 1.5):
             with self.assertRaises(ValueError):

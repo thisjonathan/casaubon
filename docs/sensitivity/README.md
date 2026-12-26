@@ -207,6 +207,47 @@ print(trial["changes"][trial["lost"][0]])
 PY
 ```
 
+### Why does the same loss leave one natural will SUPPORTED?
+
+In [case 11](../../sources/11-counterpositions/dialogue.txt#L38-L41),
+`Third` adopts `681` and the constructed speaker `Monothelite` affirms
+one natural will. Their pooled question concerns **two** natural
+wills. The council supplies two directly, while the speaker’s one
+excludes two by `naturalwillsOneExcludesTwo`. That conflict survives
+when we withhold the inference in the opposite direction.
+
+Asking about **one** natural will in the same pool shows what changes.
+The speaker alone already has SUPPORTED. Pooling adds the council’s
+grounds for denying one, giving BOTH. Withholding the step from two
+to the denial of one loses exactly the same sign as in the council
+example above, but now the speaker’s affirmation remains.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.dialogue import status
+from casaubon.sensitivity import analyze
+
+one = "count(naturalwills,one)"
+two = "count(naturalwills,two)"
+rule = "naturalwillsTwoExcludesOne"
+local = {one: "Monothelite, turn 38"}
+pool = analyze(docs=["681"], local=local, rules=[rule], max_checks=1)
+trial = pool["trials"][rule]
+assert trial["lost"] == ["!" + one]
+change = trial["changes"]["!" + one]
+assert (change["before"], change["after"]) == ("both", "supported")
+surviving = pool["baseline"].keys() - set(trial["lost"])
+assert status(surviving, two) == "both"
+PY
+```
+
+Neither direct count needs a rule. With these grants fixed, no
+single registered omission can remove both signs of either count.
+Even withdrawing both directions of exclusion would leave the two
+affirmations in the pool. SUPPORTED here tells us what the pool
+can establish under the remaining rules. It implies no agreement
+between the speakers.
+
 ### Single and paired withdrawals
 
 The inputs for Leo and Cyril are the local transcription at
