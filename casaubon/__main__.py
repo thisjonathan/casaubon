@@ -124,13 +124,10 @@ def main():
 
     dialogue.validate()
     if args.action == "catalog":
-        if args.json:
-            # Keep the catalog's own JSON shapes and indentation.
-            with redirect_stdout(StringIO()) as output:
-                catalog.show(args)
-            sys.stdout.buffer.write(output.getvalue().encode("utf-8"))
-            return
-        catalog.show(args)
+        # Preserve transcriptions in both formats even with lossy stdout codecs.
+        with redirect_stdout(StringIO()) as output:
+            catalog.show(args)
+        sys.stdout.buffer.write(output.getvalue().encode("utf-8"))
     elif args.action == "list":
         if args.json:
             return write_json("list", cases=[
