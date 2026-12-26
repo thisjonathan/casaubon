@@ -57,18 +57,31 @@ does “is said” commit the writer to?
 
 ```sh
 python3 -B -m casaubon catalog crucifixus --json
+python3 -B -m casaubon catalog --phrase crucifixus --json
+python3 -B -m casaubon catalog --phrase crucifixus --with-mapping --question 'suffered(word,human)' --json
 python3 -B -m casaubon source Leo28 'suffered(word,human)' --json
 ```
 
 The [catalog](../../sources/catalog.json#L141-L155) entry `leo-cross` transcribes
 “Et rursum Filius Dei crucifixus dicitur ac sepultus” from
 [Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
+The phrase search locates *crucifixus* at character offsets
+`[21,31)` in the excerpt, counting from zero and excluding the end.
 The gloss and reading are local. The [mapping](../../sources/04-ephesus/case.json)
-identifies the Son with the Word and takes the contrast to specify the
-human respect. It grants `crucified(word,human)` directly. The second
-command shows how `cross` derives `suffered(word,human)`. On a
+identifies the Son with the Word and takes the following contrast to
+locate the crucifixion in his humanity.
+
+The third command asks whether the Word suffered in the flesh. Since the
+excerpt grants only `crucified(word,human)`, the direct answer is `OPEN`.
+Neither sign of `suffered(word,human)` appears among the grants.
+The document answer is `SUPPORTED` because `cross` derives suffering from
+crucifixion. The final command shows that step in the proof for `Leo28`.
+Counting suffering as a separate grant would change the direct answer
+while preserving the document verdict. On a
 [report-only reading](../../sources/04-ephesus/README.md#god-suffered),
-withholding the grant would leave the question OPEN in this fragment.
+withholding the crucifixion grant would leave the document question
+`OPEN` in this fragment.
+
 The case 04 speakers never adopt `Leo28`. The replay therefore supplies
 no certificate for this example. The edition links identify the sources.
 No external edition was consulted.
@@ -85,14 +98,22 @@ python3 -m casaubon run 07 10 --json
 python3 -m casaubon run all --quiet --json
 ```
 
-Success writes one compact UTF-8 JSON object followed by a newline. Every
-object at the top level has integer `version` equal to `1` and string `command`
-equal to `describe`, `list`, `source` or `run`. Readers can check both fields
+With `--json`, each successful invocation of `describe`, `list`, `source` or
+`run` writes one compact UTF-8 JSON object followed by a newline. Its
+top-level fields include the integer `version` equal to `1` and the string
+`command` naming the subcommand. Readers can check both fields
 before interpreting the result. Array order matters. Unknown object fields
 can be ignored. Errors exit nonzero with a diagnostic on stderr and no JSON.
 Without `--json` the same commands print text.
-The separate [catalog search](../../sources/README.md#historical-catalog)
-keeps its existing JSON array of transcriptions, glosses and local readings.
+
+The [catalog search](../../sources/README.md#historical-catalog) uses
+unversioned JSON. In the [Leo example](#who-was-crucified-in-leos-letter),
+`catalog crucifixus --json` returns an excerpt array with transcriptions,
+glosses and local readings. By contrast, `catalog --phrase crucifixus --json`
+returns an object with `hits` and `truncated`. Each hit locates an occurrence
+within an excerpt. Here `truncated` is `false` because the single hit fits
+within the default limit of 100. The [phrase-window guide](../catalog/README.md#ask-a-signed-question-about-each-hit)
+explains how to read the mapping and answer attached to each hit.
 
 ### Top-level help
 
