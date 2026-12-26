@@ -1,4 +1,4 @@
-"""Gregory of Nazianzus, Oration 30 §§2, 21 (Mason, 1899), oration-30.
+"""Gregory of Nazianzus, Oration 30 §§2, 6, 11, 21 (Mason, 1899), oration-30.
 
 Open Greek and Latin, First1KGreek, CC BY-SA 4.0. Reading slices omit
 notes and deletions and collapse whitespace. Queries omit accents and
@@ -44,6 +44,9 @@ class Oration30TokenTests(unittest.TestCase):
         hits = self.search(term, reference="2", join_line_breaks=True,
                            width=16, include_tokens=True)["hits"]
         self.assertEqual([(h["start"], h["end"]) for h in hits], [(844, 856), (1321, 1337)])
+        section = patristics.read_edition("oration-30")[2]["2"]
+        self.assertEqual([h["form"] for h in hits], [section[844:856], section[1321:1337]])
+        self.assertEqual(default["hits"][0]["form"], section[844:856])
         form = "α\u0313νθρωπο\u0301- τητος"
         self.assertEqual(hits[1]["form"], form)
         self.assertEqual(hits[1]["context"], form)
@@ -51,7 +54,27 @@ class Oration30TokenTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "width 16"):
             self.search(term, reference="2", join_line_breaks=True, width=15)
 
+    def test_five_physical_wraps(self):
+        sections = patristics.read_edition("oration-30")[2]
+        for ref, start, end, term in (
+            ("2", 518, 532, "διακελευεται"),
+            ("2", 1321, 1337, "ανθρωποτητος"),
+            ("6", 1289, 1305, "καταληφθειημεν"),
+            ("11", 855, 873, "χειραγωγουμενους"),
+            ("11", 1564, 1579, "οικειοτερον"),
+        ):
+            with self.subTest(reference=ref, term=term):
+                form = sections[ref][start:end]
+                self.assertIn("- ", form)
+                default = self.search(term, reference=ref)["hits"]
+                self.assertNotIn((start, end), [(h["start"], h["end"]) for h in default])
+                hits = self.search(term, reference=ref, join_line_breaks=True,
+                                   include_tokens=True)["hits"]
+                self.assertEqual([h["tokens"] for h in hits if h["start"] == start],
+                                 [[dict(start=start, end=end, form=form)]])
+
     def test_source_boundary_and_notes(self):
+        self.assertTrue(patristics.lookup_notes("oration-30", "κτιζειν")["hits"])
         self.assertEqual(self.search("κτιζειν", join_line_breaks=True)["hits"], [])
         body = ET.fromstring("""<div xmlns="http://www.tei-c.org/ns/1.0" n="test">
             <div n="1"><p>α-\nβ</p></div>
@@ -64,4 +87,7 @@ class Oration30TokenTests(unittest.TestCase):
             self.assertEqual([sections[ref] for ref in ("1", "2", "3")], ["α- β"] * 3)
             hits = self.search("αβ", join_line_breaks=True)["hits"]
             self.assertEqual([(h["reference"], h["form"]) for h in hits], [("1", "α- β")])
+            separate = self.search("α β", reference="2", join_line_breaks=True)
+            self.assertEqual(separate, self.search("α β", reference="2"))
+            self.assertEqual([h["form"] for h in separate["hits"]], ["α- β"])
             self.assertEqual(self.search("α β", reference="4", join_line_breaks=True)["hits"], [])
