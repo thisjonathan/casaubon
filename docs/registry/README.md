@@ -231,8 +231,46 @@ display the host in lowercase and omit the default port.
   the IPv4 check because browsers can interpret such names as addresses.
   For example, `127.1` and `0177.0.0.1` fail.
 
-This offline check leaves titles untouched. It does not verify DNS, site
-ownership, reachability or the meaning of a path, query or fragment.
+After JSON decoding, `discover` applies Python’s `str.isprintable()` to
+the whole URL, including the path, query and fragment. A literal zero-width
+space (U+200B) fails this check even though Python does not count it as
+whitespace. Its percent-encoded UTF-8 spelling `%E2%80%8B` survives in a
+path because discovery leaves percent escapes intact and every character
+in that spelling is printable. A Greek letter followed by a combining
+acute accent (U+0301) also passes, and the two code points stay separate.
+
+The same U+200B can appear in a title. Titles still have to be nonblank
+and encodable as UTF-8, but the URL printability check does not apply to
+them. This draft keeps the title fixed while varying only the path.
+
+```python
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from casaubon.registry import discover
+
+with TemporaryDirectory() as directory:
+    root = Path(directory)
+    folder = root / "01-draft"
+    folder.mkdir()
+    (folder / "dialogue.txt").touch()
+    title = "A\u200bB"
+    draft = {"title": title, "passages": {"p": ["union"]}}
+    case = {"question": "?", "documents": {"X": draft}}
+    for url in ("https://a/\u200b", "https://a/%E2%80%8B", "https://a/θε\u0301λημα"):
+        draft["url"] = url
+        (folder / "case.json").write_text(json.dumps(case), encoding="utf-8")
+        try:
+            _, books = discover(root)
+        except ValueError as error:
+            assert not url.isprintable() and "must be printable" in str(error)
+        else:
+            assert url.isprintable()
+            assert (books["X"].url, books["X"].title) == (url, title)
+```
+
+Only the first URL raises `ValueError`. This offline check does not verify
+DNS, site ownership, reachability or the meaning of a path, query or fragment.
 
 ### Find where a document is selected
 

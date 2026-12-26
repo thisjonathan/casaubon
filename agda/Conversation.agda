@@ -270,6 +270,70 @@ module ExtensionExchange where
   reversedSupport : (u : Voice) → Status (Agreement.second u) title supported
   reversedSupport u = Agreement.statusForward u title supported (initialSupport u)
 
+module AnswerHistory where
+  open import Base using (trans; sym)
+  open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to pair)
+  open KnowledgeOrder using (status-monotone; ⊑-antisym)
+
+  -- Mark a private answer between whole scripts. The actual endpoint
+  -- may present the grants of Δ in a different order.
+  record Checkpoint (Γ Δ : World) (s : Voice) (p : Signed) (v : Verdict) : Set₁ where
+    constructor mark
+    field
+      {middle finish} : World
+      prefix : Script Γ middle
+      evidence : Status (middle s) p v
+      suffix : Script middle finish
+      toFinal : (u : Voice) → Inclusion (finish u) (Δ u)
+      fromFinal : (u : Voice) → Inclusion (Δ u) (finish u)
+
+    script : Script Γ finish
+    script = prefix then answer s p v evidence then suffix
+
+    observe : (u : Voice) (q : Signed) (w : Verdict) →
+              Status (finish u) q w → Status (Δ u) q w
+    observe u = ExtensionExchange.carry (toFinal u) (fromFinal u)
+
+    restore : (u : Voice) (q : Signed) (w : Verdict) →
+              Status (Δ u) q w → Status (finish u) q w
+    restore u = ExtensionExchange.carry (fromFinal u) (toFinal u)
+
+  Determined : World → World → Voice → Signed → Set₁
+  Determined Γ Δ s p = ∀ {v w} → Checkpoint Γ Δ s p v → Checkpoint Γ Δ s p w → v ≡ w
+
+  -- A report supplies a nonempty turn on either side of the question.
+  criterion : ∀ {Γ Δ s p v w} → Script Γ Δ → Status (Γ s) p v → Status (Δ s) p w →
+              Σ (Determined Γ Δ s p → v ≡ w) (λ _ → v ≡ w → Determined Γ Δ s p)
+  criterion {Γ} {Δ} {s} {p} {v} {w} x start end = pair necessary sufficient
+    where
+    necessary : Determined Γ Δ s p → v ≡ w
+    necessary same = same (mark (report s p) start x (λ _ g → g) (λ _ g → g))
+                          (mark x end (report s p) (λ _ g → g) (λ _ g → g))
+
+    fixed : ∀ {u} → v ≡ w → Checkpoint Γ Δ s p u → v ≡ u
+    fixed {u} refl c = ⊑-antisym
+      (status-monotone p v u (preserveSpeaker prefix s) start evidence)
+      (status-monotone p u v (preserveSpeaker suffix s) evidence (restore s p v end))
+      where open Checkpoint c
+
+    sufficient : v ≡ w → Determined Γ Δ s p
+    sufficient eq a b = trans (sym (fixed eq a)) (fixed eq b)
+
+  open ExtensionExchange using (module Agreement; afterBook; afterCommit)
+
+  bookFirst : Checkpoint Empty Δ₂ B title unsettled
+  bookFirst = mark (adopt A d-431) afterBook (commit B title) (λ _ g → g) (λ _ g → g)
+
+  assentFirst : Checkpoint Empty Δ₂ B title supported
+  assentFirst = mark (commit B title) afterCommit (adopt A d-431)
+                     Agreement.backward Agreement.forward
+
+  separation : Determined Empty Δ₂ B title → ⊥
+  separation same = different (same bookFirst assentFirst)
+    where
+    different : unsettled ≡ supported → ⊥
+    different ()
+
 module PrivatePath where
   open import Base using (⊤; tt; _≢_; fst)
 
@@ -507,6 +571,17 @@ module FactPath where
   back t (joint _ _) _ h = h
   back t (within _) _ h = h
 
+  -- Two interfaces to the leaves of the same compositional condition.
+  commitment : ∀ {Γ} (t s : Voice) (p : Signed) →
+    (Ready t (commit {Γ} s p) → (s ≡ t → Derive (Γ t) p)) ×
+    ((s ≡ t → Derive (Γ t) p) → Ready t (commit {Γ} s p))
+  commitment t s p = (λ ok e → ok e fact-given) , (λ prior e → λ { fact-given → prior e })
+
+  adoption : ∀ {Γ} (t s : Voice) (d : Doc) →
+    (Ready t (adopt {Γ} s d) → Transport (Extend Γ s (book d) t) (Γ t)) ×
+    (Transport (Extend Γ s (book d) t) (Γ t) → Ready t (adopt {Γ} s d))
+  adoption t s d = back t (adopt s d) , necessary t (adopt s d)
+
   forwardStatus : ∀ {Γ Δ} (t : Voice) (x : Script Γ Δ) → Ready t x →
     (p : Signed) (v : Verdict) → Status (Γ t) p v → Status (Δ t) p v
   forwardStatus t x ok = ExtensionExchange.carryProofs (preserveSpeaker x t) (back t x ok)
@@ -560,6 +635,24 @@ module FactPath where
 
   noReturn : Transport (Extend event B (book d-Cyril12) B) (event B) → ⊥
   noReturn b = missing (necessary B (adopt B d-Cyril12) b refl fact-from-Cyril12-2)
+
+module TitlePath where
+  open PriorPath using (letter; once; twice; inferred; noLocal)
+
+  firstBack : Transport (once B) (letter B)
+  firstBack = FactPath.back B (commit B title)
+              (Base.snd (FactPath.commitment {letter} B B title) (λ _ → inferred))
+
+  noInclusion : Inclusion (once B) (letter B) → ⊥
+  noInclusion shrink = noLocal (shrink (new refl))
+
+  module Repeat = GrantContraction.Commit letter B title
+
+  repeatInclusion : Inclusion (twice B) (once B)
+  repeatInclusion = Repeat.retract B
+
+  freshBook : Transport (letter B) (Empty B) → ⊥
+  freshBook back = Base.fst PrivatePath.before (back inferred)
 
 -- A prefix before one fixed private question. Read from the first turn.
 -- The index lists the grants visible to that speaker, including shared books.

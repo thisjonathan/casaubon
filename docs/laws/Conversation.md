@@ -24,6 +24,72 @@ rebuilds each derivation using the retained grants and the same rules.
   voices. To move a shared conclusion into the pool, either proof suffices.
   `sharedToPool` chooses A.
 
+## Does the same question survive a change of reading?
+
+In the [local account of Constantinople III](../../sources/07-wills/README.md),
+the human will follows the divine. Their agreement presupposes a
+distinction. Yet if one subject acts, why should a reader hesitate
+to attribute “one will” to him? The [mapping of the Exposition](../../sources/07-wills/case.json)
+under `681` counts one subject after the summary of the five synods
+and two natural wills in the passage on natural volitions and action.
+To infer one personal will from the first count would already answer
+the question that the [dialogue](../../sources/07-wills/dialogue.txt)
+leaves for Cairo.
+
+A and B deliberately share the council’s clauses. Before A chooses
+a reading, AMBIGUOUS signals that the words still admit two questions.
+A counts natural faculties, so the exact count of two yields a denial
+of `count(naturalwills,one)`. B counts the will of the acting subject.
+Neither sign of `count(personalwills,one)` follows in this fragment.
+[Answers 61 and 66](../../agda/Sessions.agda#L806-L885) therefore give
+OPPOSED and OPEN in a single context. `MeaningResolution.councilSplit`
+in [Interpretations](../../agda/Interpretations.agda) pairs these
+certificates with a proof that the verdicts differ. What changed was
+the claim observed in the same closure.
+
+How much of that distinction depends on reading the council alone?
+[OneWill.certified](../../agda/Separation.agda) treats the council and
+Cairo separately. **For any selection of registered documents without
+local commitments, the two readings have a common verdict exactly when
+the selection contains neither `681` nor `2014`.** In that case both
+are OPEN. For example, the [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
+(`451`) counts two natures and one subject. Neither count settles
+either question about wills, as [ChalcedonReadings.bothOpen](../../agda/All.agda)
+checks in the context of that document.
+
+The argument for `MeaningResolution.documentBoundary` turns on how
+a proof could end. No book or rule affirms one natural will, and
+none can establish a denial of one personal will from books alone.
+That leaves OPEN as the only possible agreement. Either witness
+supplies two natural wills and so excludes that agreement. When
+neither is present, the premises for excluding one natural will are
+unavailable and the sole documentary affirmation of one personal
+will disappears.
+
+On B’s reading, adding the [Cairo statement](../../sources/07-wills/README.md)
+(`2014`, §8, p. 5) supplies that affirmation directly. Reading the
+council’s one subject as sufficient would make B’s answer SUPPORTED
+before Cairo entered the conversation. The local notes and mappings
+are the basis for this comparison. The linked editions were not consulted.
+
+The restriction on commitments matters. Suppose a reader of `681`
+also grants two personal wills. The same exclusion rule on that
+axis now makes both answers OPPOSED. This hypothetical agreement
+illustrates a more general test. For any two certified questions in
+one scope, `MeaningResolution.invariant` gives equal verdicts if proofs
+of affirmation can be carried in both directions and proofs of denial
+can be carried in both directions. A proof travels forward, while
+a proof of impossibility uses the reverse map to rule out a proposed
+witness. A signed denial alone gives no such impossibility.
+The [earlier transport law](../../agda/StatusLaws.agda) holds the
+question fixed across scopes. Here the questions themselves can differ.
+
+The [Python check](../../tests/test_theorem_meaning_resolution.py)
+varies the two documents against an empty background and against all
+the other documents together. It also checks the hypothetical objection.
+What if the speakers settle on a single question but bring different
+premises to the conversation?
+
 ## Can two open answers predict a joint verdict?
 
 Imagine a reader who sees only A's and B's answers on the Marian title.
@@ -292,11 +358,30 @@ the same table in both worlds.
 Any function of this table must return the same verdict twice. Yet
 `Trial.baseline` certifies OPEN and `Trial.extended` certifies SUPPORTED
 for the pool. A’s answer about the Word’s birth distinguishes the trials.
-This necessity result concerns the chosen observation scheme. Other
-questions or encodings might also distinguish them.
+Would B’s answer do as well?
 
-What if the last column records the Word’s human birth in place of the
-title? Can those eight answers tell us whether A granted the Word’s birth?
+Even with divinity granted, B has no way to establish the Word’s
+human birth. Adding B’s OPEN answer to the eight entries above thus
+leaves the trials indistinguishable.
+[WordBirthObservations.noPredictorWithoutA](../../agda/Pooling.agda)
+rules out any function of those nine verdicts that always gives the
+pooled title under `WordBirthObservations.Only`. The earlier result
+alone left room for that ninth answer to settle the question.
+
+Exchanging A and B in the trial exchanges the rows of the table.
+Now A grants divinity and leaves the Word’s birth OPEN whether or
+not B grants that birth. With A supplying the ninth answer, all nine
+verdicts agree within this new pair. The pool still changes from OPEN
+to SUPPORTED because renaming the suppliers carries proofs of either
+sign across the exchange in both directions.
+[WordBirthObservations.noPredictorWithoutB](../../agda/Pooling.agda)
+therefore rules out dropping B’s answer too. Each speaker’s answer
+matters in this fixed scheme. Other questions or encodings might
+distinguish the trials too.
+
+What do we learn if we replace the title column with **both** answers
+about the Word’s human birth? Even these eight premise answers can
+leave the grounds of an affirmation obscure.
 Suppose instead that A grants the child’s human birth and identity
 with the Word, while B grants divinity. A can now infer the Word’s
 birth. Adding `A + born(word,mary,human)` changes none of the eight
@@ -324,6 +409,359 @@ for all 256 distributions. It finds 171 SUPPORTED pools and 85 OPEN.
 In six of the 171, both speakers leave the Word’s birth OPEN. There
 are two ways to split the child’s birth and identity between them
 and three ways to supply divinity (A, B or both).
+
+## What can the reader of Nestorius contribute to the title?
+
+In the [reply mapped under `Nestorius`](../../sources/04-ephesus/case.json#L25-L35),
+the Word is divine, yet Mary did not bear him in his divinity. The
+qualification matters twice. It leaves room for a reader to affirm
+his **human** birth, and the divinity already conceded then supplies
+the other premise for calling Mary *Theotokos*. On the
+[local reading](../../sources/04-ephesus/README.md) of “Reply on
+impassibility and the Marian title”, the preference for *Christotokos*
+leaves that inference unopposed. Taking the preference as a rejection
+of *Theotokos* would add a denial and turn the resulting support into
+conflict.
+
+The [whole-document result](../research/theory.md) cannot settle this
+exchange because one speaker brings a premise of their own. And the
+preceding proof excludes the very letter that supplies divinity.
+[PooledTitle.affirmation](../../agda/Pooling.agda) covers arbitrary
+grants at both voices. The pool affirms the title exactly when
+**a speaker already affirms it** or the speakers supply both the
+Word’s divinity and his human birth. Divinity must come from one
+voice. For the birth, either a speaker already affirms the Word’s
+human birth or the speakers supply the child’s human birth and the
+child’s identity with the Word. The supplier can change at each
+premise, and an affirmation counts even in BOTH.
+
+Why can we stop asking questions there? A local grant or a clause of
+a book always belongs to a speaker who can use it alone. If the pool
+infers the title, the rule `title` requires divinity and the Word’s
+human birth. Only `birth` can infer the latter. No rule concludes
+divinity, the child’s birth or the identity. Bringing the individual
+proofs into the pool lets us apply those same rules, even when the
+speakers share no premises. [PooledTitle.denial](../../agda/Pooling.agda)
+uses the [earlier inversion](#does-a-preference-for-christotokos-count-as-a-denial)
+to show that the pool derives a denial exactly when a speaker does.
+A proof that neither speaker can derive the affirmation supplies no
+such denial.
+
+[PooledTitle.predict](../../agda/Pooling.agda) combines these two
+tests into a certificate for any of the four verdicts. Each speaker
+provides decisions on the four premise affirmations and a certified
+title verdict. The decisions concern what follows, so the observer
+need never decide which grants belong to a speaker. These answers
+recover the verdict without identifying every source of its proof.
+
+In this hypothetical trial in a fresh `python3.12 -B dialogue.py`
+session, neither voice starts with commitments or selected readings.
+Only B adopts the reply. A tries both the human birth and an objection
+to the title. Neither move is attributed to the letter.
+
+```text
+use none
+B uses Nestorius
+A + born(word,mary,human)
+A - theotokos(mary)
+B ? god(word)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+B supports divinity but leaves the title OPEN in this fragment.
+A is OPPOSED, yet the pool answers BOTH. Deleting A’s objection
+leaves the joint argument intact and gives SUPPORTED. Deleting
+only A’s birth premise instead gives OPPOSED, since the objection
+survives without an argument for the title. With both moves deleted,
+the personal question still introduces A and the pool
+returns to OPEN.
+
+In that last trial, replacing `B uses Nestorius` with `B uses Gregory101`
+gives SUPPORTED for B and the pool even though all eight premise answers
+are OPEN. The [mapping of Letter 101, “Ep. CI, attribution of the passion
+and the Marian title”](../../sources/12-gregory/case.json#L12-L16)
+grants the title itself. This [control](../../tests/test_theorem_title_observations.py)
+explains why we retained the personal title answers. The local mappings
+and notes are the evidence here. The linked editions of
+[Nestorius](https://www.papalencyclicals.net/councils/ecum03.htm) and
+[Gregory](https://www.newadvent.org/fathers/3103a.htm) were not consulted.
+
+## Can a partner tell whether Gregory accepts Cyril’s identification?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L96-L109),
+Cyril denies that the Word’s divinity took its beginning from Mary.
+That qualification leaves a question about the child she bore. The
+[reading of “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L8-L15)
+identifies the child with the Word, allowing the reader to attribute
+the human birth to him. Gregory’s entry grants the title directly.
+Could a judicious choice of interlocutor bring out this difference
+if we heard only the joint verdict on Mary’s title?
+
+Three hypothetical partners exhaust what **any** partner could reveal
+through that verdict. Each supplies two affirmations and nothing else.
+Let C mean that Mary bore the child in his humanity, I that the child
+is the Word, and D that the Word is divine. Each speaker in turn pools
+with CI, CD and ID, always starting from the same personal grants.
+The [earlier study](../research/minimal-pool.md) distinguishes reports
+over a restricted vocabulary. Here even a book or a direct affirmation
+of the title is admissible. The [preceding proof](#what-can-the-reader-of-nestorius-contribute-to-the-title)
+explains which premises suffice, but a verdict in one of these trials
+need not tell us which premise the speaker supplied.
+
+[PooledTitle.ThreePartners.covered](../../agda/Pooling.agda) proves
+that the two original speakers together affirm the title exactly when
+**each column has an affirmation from at least one speaker**. The speaker
+can change between columns. To see why, consider a successful trial with
+CI. Unless the speaker already brings the title, the argument needs D
+from that speaker. With CD the speaker must bring the title, the Word’s
+human birth or I. With ID the last possibility becomes C. So if
+neither speaker already affirms the title, we have D and either the Word’s
+birth or both premises for inferring it. Conversely, someone with the
+title succeeds in all three trials. In a distributed proof, the supplier
+of D succeeds with CI, while the supplier of the Word’s birth succeeds
+with both other partners. If the birth itself requires pooling, the
+suppliers of I and C succeed with CD and ID respectively.
+
+Since none of the partners denies the title and no rule concludes its
+denial, [PooledTitle.ThreePartners.negative](../../agda/Pooling.agda)
+lets us read the negative sign from either speaker’s objection in any
+one fixed column. BOTH contributes to each sign. Failure to affirm
+alone gives no evidence of denial.
+[PooledTitle.ThreePartners.decode](../../agda/Pooling.agda) takes the
+six certified answers and constructs a certificate for the original
+pool. Thus matching rows guarantee the same verdict against every
+partner. Conversely, a difference in a column already names a partner
+who can distinguish the speakers.
+
+In a fresh `python3.12 -B dialogue.py` session with no commitments or
+selected readings, A’s first question introduces an empty partner.
+The first joint answer gives the baseline. Each `pop` withdraws just
+the preceding experiment. Replacing `Nestorius` on the second line
+with each of the other keys in turn gives the remaining rows.
+
+```text
+use none
+B uses Nestorius
+A ? theotokos(mary)
+A&B ? theotokos(mary)
+push
+A + born(child,mary,human)
+A + sameperson(child,word)
+A&B ? theotokos(mary)
+pop
+push
+A + born(child,mary,human)
+A + god(word)
+A&B ? theotokos(mary)
+pop
+push
+A + sameperson(child,word)
+A + god(word)
+A&B ? theotokos(mary)
+pop
+```
+
+| B’s document | Empty partner | CI | CD | ID |
+| --- | --- | --- | --- | --- |
+| `431` | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| `Gregory101` | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| `1994` | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| `Nestorius` | OPEN | SUPPORTED | OPEN | OPEN |
+
+The first three rows agree even though they preserve three different
+arguments. Cyril’s reader needs the identification to infer the Word’s
+birth. Gregory’s reader has the title without a proof of that birth.
+The [1994 declaration, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L48)
+supplies the title **and** enough to infer it independently, since it
+grants the Word’s human birth and divinity. In the last row only CI
+completes the argument. It is A who supplies the identification there.
+No trial adds historical evidence to the reply, and OPEN records only
+what the selected fragment leaves undecided. These readings use the
+local entries and [notes](../../sources/04-ephesus/README.md). The
+[indexed edition of Cyril](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+and the linked editions of the letters and declaration were unconsulted.
+
+The [finite check](../../tests/test_theorem_title_observations.py)
+allows each speaker any subset of C, I, D, the Word’s human birth and
+the two signs of the title. Across all 4,096 ordered pairs the decoded
+verdict agrees with forward closure. The 64 personal states give 16
+distinct rows of three answers, falling to eight on deletion of any
+column. For example, without CI the reply looks like an empty scope.
+
+Could two different fixed partners do better? Consider just the eight
+subsets of C, I and D. On these inputs CI detects D exactly, CD detects
+I and ID detects C. All eight must therefore remain distinguishable.
+For any fixed partner the negative sign is constant across those eight
+inputs, since only the partner can deny the title. Two such partners
+can give at most four different pairs of verdicts. Three trials are
+thus necessary if the only answers we hear are pooled title verdicts.
+
+### Could the documents themselves take the partners’ places?
+
+Nestorius’s reply makes the difficulty especially sharp. The reader
+of [“Reply on impassibility and the Marian title”](../../sources/04-ephesus/case.json#L25-L34)
+can say that the Word is divine. If we heard only the verdict on
+*Theotokos*, could we tell that reader from someone who said nothing?
+CI lets us do so because it entails the human birth of the Word
+while leaving his divinity for the reader to affirm. Cyril’s reader
+has already supplied both. Even a library of such partners might
+conceal the very contribution we hoped to hear.
+
+The [general account of pooling](../research/theory.md#the-smallest-report-for-arbitrary-pooling)
+allows two speakers to stand in for one another when their answers
+agree against every partner. For this title we can tell whether a
+finite selection preserves that agreement by testing **four contrasts
+with silence**. Starting each time with an empty speaker, we add just
+C, just I, just D or just a denial of *Theotokos*. For each addition
+some partner in the selection must change the joint verdict. The partner
+that detects one addition need not detect the others.
+
+Why should so little evidence suffice? Suppose adding D changes the
+verdict. Since D cannot affect denial, the partner must already supply
+the Word’s human birth and lack an affirmation of the title. With any
+speaker, then, that partner elicits an affirmation exactly when CI
+does. The partner might even grant the Word’s birth directly. Adding
+I can make a difference only where C and D are already available
+and the title still lacks support, so the corresponding partner tests
+what CD tests. Interchanging C and I gives the test performed by ID.
+A partner who detects the fourth addition must lack a denial and
+therefore reveals the speaker’s own negative sign. This last test
+matters even if all three others succeed. Partners who all deny the
+title can reveal a new affirmation through a change from OPPOSED to
+BOTH while concealing every objection the speaker makes.
+
+[PooledTitle.FinitePartners.Family.necessary](../../agda/Pooling.agda)
+searches the certified answers for the empty speaker and the four
+singletons. If a contrast went undetected, the two speakers would
+agree throughout the selection although one of CI, CD, ID or the
+empty partner distinguishes them.
+[PooledTitle.FinitePartners.Family.sufficient](../../agda/Pooling.agda)
+proves that when all four contrasts are detected, agreement throughout
+the selection entails agreement against every partner.
+[PooledTitle.FinitePartners.Family.recoverPool](../../agda/Pooling.agda)
+then reconstructs the three trials for each speaker from certified
+answers and applies the earlier decoder. The two signs can come from
+different trials, so neither is lost in a conflict.
+
+The [finite calculation](../../tests/test_theorem_title_observations.py)
+brings out what the selection costs us. On the six signs above, all
+unions of registered documents, including the empty union, give
+nine distinct projections of their direct grants. Yet as partners
+they behave in just three ways. They contribute nothing relevant,
+supply D alone or already affirm the title. None denies it. Whenever
+a union supplies the Word’s human birth, directly or through C and I,
+it supplies D as well. The reader of Nestorius and an empty speaker
+therefore give the same joint verdict with every documentary union,
+even though a question about divinity alone would distinguish them.
+
+These partners separate the 64 possible speakers into six classes.
+A speaker may already affirm the title, need only D, or still lack
+support even with D. Each possibility admits either presence or
+absence of denial. Adding CI, CD and ID in that order takes us from
+six to eight, then twelve and finally sixteen classes, as many as
+unrestricted partners can distinguish. CI first brings the reply
+into view. A speaker granting I alone still sounds like silence until
+CD supplies the child’s birth and divinity. A speaker granting C
+alone has to wait for ID to supply the identification instead. Across
+all 65,536 selections of the sixteen distinct columns, the four
+contrasts pick out exactly the 27,616 selections that preserve every
+distinction.
+
+Reading the preference for *Christotokos* as a denial of *Theotokos*
+would break the agreement with silence even against the empty
+partner. The baseline would become OPPOSED and CI would give BOTH.
+The [case notes](../../sources/04-ephesus/README.md) keep the titles
+compatible. Neither reading changes the object of Cyril’s closing
+denial, which concerns the origin of divinity. And even unrestricted
+trials leave Gregory’s position on the identification undecided.
+To see what turns on that premise we can follow Cyril from the birth
+to the passion.
+
+## Who suffered, and in what respect?
+
+If Mary’s child is the Word and the Word is God, why does attributing
+the child’s suffering to the Word leave room to deny that he suffered
+in his divinity? In the [reading of Cyril’s second letter to Nestorius,
+`431`](../../sources/04-ephesus/case.json#L4-L22), the identification comes
+from the account of union and birth. The [case notes](../../sources/04-ephesus/README.md#L3-L10)
+locate the suffering argument in §2. The editor records what happened
+there as `suffered(child,human)`. The first place names the sufferer,
+while the second specifies in what respect he suffered. To say that
+the sufferer is God answers the first question. It leaves the second
+answer intact.
+
+The distinction matters even for readers who agree about Mary.
+In the [*Birth alone* reading](../studies/04-ephesus.md#does-the-same-subject-carry-over-to-the-passion),
+the editor names the Word directly at the birth and dispenses with
+the identification. Mary’s title still follows, yet the affirmation
+in §2 reaches only the child. Naming the Word directly there too would
+restore the conclusion at the cost of making a second editorial
+decision. The [indexed closing clause](../../sources/catalog.json#L95-L109)
+concerns the origin of divinity and cannot settle that choice. This
+argument uses the local mapping and notes. The [external collection](https://www.papalencyclicals.net/councils/ecum03.htm)
+was not consulted.
+
+[Passion.invert](../../agda/GrantSupports.agda) recovers the identity
+and the child’s suffering when only those two grants are eligible.
+We cannot demand both from every reader who affirms the Word’s human
+suffering. A reader of [Leo’s Letter 28, V, opening paragraph](../../sources/04-ephesus/README.md#god-suffered)
+can already infer it from crucifixion by `cross`. What we can recover
+in an arbitrary context depends on **what the identification adds**.
+
+[Respect.criterion](../../agda/Attribution.agda) starts with any one
+speaker’s books and local commitments. The speaker adds just
+`sameperson(child,word)`. An affirmation or denial about the Word’s
+birth from Mary or his suffering is then derivable exactly when at
+least one of two conditions holds.
+
+* The speaker could already prove that claim with the same sign and respect.
+* The claim affirms a human event and the speaker could already prove
+  that event of the child in his humanity.
+
+Either ground suffices. An earlier proof survives the addition, and
+the child’s human event passes to the Word by `birth` or `passion`.
+Conversely, inspection of the last step shows why every **new** proof
+of a previously unavailable sign must use the second ground. The identification
+cannot supply a book, a crucifixion or the child’s event. Those premises
+must already have been available. Thus even a prior denial of human
+suffering survives a new affirmation, giving BOTH. Neither rule runs
+backwards or transfers a divine predicate of the child to the Word.
+
+[Respect.divineLocal](../../agda/Attribution.agda) gives a sharper
+limit. In the registered calculus a proof of either divine affirmation
+exists exactly when that very affirmation is a local grant. No book or
+rule supplies it. For the letter alone, [Respect.letter](../../agda/Attribution.agda)
+therefore has two separate grounds for OPPOSED on divine suffering.
+The absence of a local affirmation rules out every proof of it, while
+the reading of §2 supplies the signed denial. Human suffering is
+SUPPORTED in the same context.
+
+A hypothetical reader can separate those two grounds. In a fresh
+`python3.12 -B dialogue.py` session A begins with no books, commitments
+or chosen readings. The explicit predicates fix the respect throughout.
+
+```text
+A + suffered(child,human)
+A ? suffered(word,human)
+A + sameperson(child,word)
+A ? suffered(word,human)
+A ? suffered(word,divine)
+A + !suffered(word,divine)
+A ? suffered(word,divine)
+A + suffered(word,divine)
+A ? suffered(word,divine)
+```
+
+The human answer moves from OPEN to SUPPORTED. The divine question
+is still OPEN in this fragment until A supplies the denial. Only then
+is it OPPOSED. The last commitment deliberately goes beyond Cyril’s
+mapping and produces BOTH. The [executable check](../../tests/test_grounds_respect.py)
+also varies the availability of crucifixion and direct testimony.
+Where the reader already has another route, the human answer can hide
+the loss of an argument. The same difficulty arises when we try to
+infer from Mary’s title how a reader identified her child.
 
 ## When does the title require the child’s identity?
 
@@ -552,10 +990,11 @@ B ? theotokos(mary)
 After the book alone, B has no premises. Neither sign follows for B
 in this fragment. A can already infer the title by `birth` and `title`.
 Treating A’s book as shared (`use 431`) would give B that argument too
-and erase the difference. The two intermediate certificates are
-`ExtensionExchange.afterBook` and `afterCommit`. The witness
-`reversedSupport` carries `initialSupport` from Δ₂ to the other endpoint
-at each voice. An `answer` between the moves needs its own certificate.
+and erase the difference. In [AnswerHistory.separation](../../agda/Conversation.agda)
+the two scripts put B’s question on the very same turn. Each uses the
+corresponding certificate from `ExtensionExchange` (`afterBook` or
+`afterCommit`). The difference survives even if we keep the final grants
+of **each** speaker and every signed answer they support.
 
 Why do the final answers agree? For **any** starting world Γ and two
 fixed speaker–grant pairs (s, g) and (t, h), the endpoints are
@@ -601,6 +1040,54 @@ endpoint grants and signed closures for A, B and the pool across all
 title or denying it. It also checks the intermediate answers and the
 replacement example. It runs with
 `python3.12 -B -m unittest tests.test_theorem_commutation`.
+
+### When is the earlier answer recoverable?
+
+Even the order of the grants can stay fixed. Suppose B reports the title
+without endorsing it, then adopts Cyril’s letter. In a fresh session with
+no books, commitments or readings, the only grant is the letter.
+
+```text
+B ~ theotokos(mary)
+B ? theotokos(mary)
+B uses 431
+B ? theotokos(mary)
+```
+
+With the report first, B moves from OPEN to SUPPORTED. Exchanging the
+report and the adoption gives SUPPORTED at both questions. By the end
+of either exchange B can identify Mary’s child with the Word and so
+attribute human birth to the one whom the mapping identifies as God.
+The [editor’s decision](../../sources/README.md#where-the-interpretation-enters)
+to reconstruct that argument leaves the title itself out of the grants.
+Counting the report as assent would supply the title immediately and
+conceal the difference. With `Nestorius` in place of `431`, both orders
+instead give OPEN twice. The report adds nothing and the reply never
+supplies the missing birth. The [independent check](../../tests/test_theorem_same_grants_different_history.py)
+compares both speakers’ final grants and signed consequences in each pair.
+
+This control illustrates a general limit on what a lost transcript can
+hide. Fix an initial world, a reachable final world, one speaker and one
+signed question with certified answers at both ends. Allow any script
+from that start whose final grants include and are included in the
+specified ones at each voice. Then **all certified intermediate answers
+agree exactly when the two endpoint verdicts agree**.
+
+For [AnswerHistory.criterion](../../agda/Conversation.agda), the question
+falls between two complete stretches of dialogue. Each sign proved at
+the start survives to the question, and each sign proved there survives
+to the end. Transport across the final grant inclusions lets us compare
+that end with the specified one. If the endpoints agree on both signs,
+there is no room for a different verdict between them. Conversely, any
+script reaching the chosen end can run entirely before or entirely after
+the question, with a report on the other side. These two histories
+realize the endpoint verdicts even with identical final worlds.
+
+The result concerns a single question. Other answers can change along
+the way. It excludes questions inside a supposition whose premises are
+later discharged, since the proof needs both stretches to preserve grants.
+In a historical text the reader must first justify the very distinction
+that the symbol `~` settles here by stipulation.
 
 ## Does the speaker endorse the quotation?
 
@@ -708,12 +1195,13 @@ letter already gives the pool a proof of precisely what A now affirms.
 [PriorDerivation.equivalence](../../agda/Attribution.agda) gives an exact
 condition for a single cumulative commitment of a signed claim p at either
 voice. **Every pooled derivation goes back exactly when the earlier pool
-already derives p.** For necessity, the later pool has a one-step proof of
-p from the new grant. Any backward map must take that proof to an earlier
-proof of p.
+already derives p.** The new grant gives the later pool a one-step proof
+of p. [PriorDerivation.necessary](../../agda/Attribution.agda) applies
+the proposed backward map to this proof to recover an earlier proof of p.
 
 An earlier proof of p suffices even when p serves as a premise in an
-argument for another claim. The function `substitute` inserts that proof
+argument for another claim. [PriorDerivation.backward](../../agda/Attribution.agda)
+uses `substitute` to insert that proof
 at every local leaf that uses the new grant. Each old local grant keeps
 its voice and each documentary clause keeps its book. Since the premises
 still establish the same claims, the function can rebuild each inference
@@ -777,6 +1265,11 @@ A&B ? theotokos(mary)
 The [Python regression](../../tests/test_theorem_quote_voice.py) finds
 the same seven pooled signs in the two documentary trials. The five
 claims of `325` and three of `Arius` overlap on `begotten(word,father)`.
+Even after A assents, the pooled explanation still cites Arius for
+the affirmation. The [interpreter](../../casaubon/dialogue.py#L116-L135)
+considers books before local grants and keeps the first proof it finds.
+Here even the citation conceals the change in what the readers share.
+
 With `B ~ priorabsence(word)` in place of `B uses Arius`, B remains a
 participant but the letter drops out. Now A’s report leaves the pool
 OPPOSED and A’s commitment makes it BOTH.
@@ -824,8 +1317,10 @@ reverse inclusion ([Distributed.noReverseInclusion](../../agda/Attribution.agda)
 A’s own lack of a prior proof rules out backward private transport
 ([Distributed.noPrivateBackward](../../agda/Attribution.agda)).
 
-In the extended pool the direct commitment and the older argument by
-`rule-title` have distinct last steps. Under substitution the commitment
+Here the pooled explanation does reveal A’s assent. Since local grants
+enter before any inference runs, the display cites A’s commitment on
+turn four in place of the inference by `title`. Both proofs remain available
+in Agda and have distinct last steps. Under substitution the commitment
 expands to the original joint argument
 ([Distributed.replaceCommitment](../../agda/Attribution.agda)).
 [Distributed.collapse](../../agda/Attribution.agda) shows that substitution
@@ -834,6 +1329,8 @@ takes both to the same earlier proof. The backward map can erase provenance.
 A second pair of runs replaces the title on line four alone with
 `born(word,mary,human)`, again comparing `~` and `+`. The five signs
 remain the same. A still lacks divinity and leaves the title OPEN.
+The pooled explanation now ends in `title` in both runs. Only by following
+its birth premise can we see A’s commitment replace the joint inference.
 [Distributed.titleAfterBirth](../../agda/Attribution.agda) applies the
 verdict theorem to the title using the earlier proof of the Word’s birth.
 [Distributed.nested](../../agda/Attribution.agda) checks the change
@@ -956,11 +1453,40 @@ signed consequences intact. The interpreter now cites B’s turn 3
 where it had cited the rule `title`. By turn 13 B can appeal directly
 to the earlier grant, as [PriorPath.repeated](../../agda/Conversation.agda)
 shows. Repetition moves the citation to turn 13 while preserving the
-same fourteen signs. Only the temporary denial interrupts the succession of
-SUPPORTED answers, giving BOTH until the outer discharge.
+same fourteen signs. The temporary denial gives BOTH. Closing the inner
+block restores B’s letter with that denial still in force. Only the
+outer discharge restores the unopposed assent.
 
-With `B uses Nestorius` on the first line, the same assent takes B from
-OPEN to SUPPORTED. The [reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L26-L35)
+The two affirmations therefore agree in verdict but differ in what
+can be recovered from the earlier record. At turn 3 the reader can
+replace a use of B’s new premise by Cyril’s argument, as
+[TitlePath.firstBack](../../agda/Conversation.agda) shows. A map taking
+every grant back would have to find an earlier local affirmation.
+[TitlePath.noInclusion](../../agda/Conversation.agda) rules that out.
+At turn 13 [TitlePath.repeatInclusion](../../agda/Conversation.agda)
+can send the second occurrence to the first. This explains why the
+proof can survive even when its citation changes.
+
+What if the move to be undone is B’s original choice of the letter?
+With the same empty start the difference appears in three turns.
+
+```text
+B ? theotokos(mary)
+B uses 431
+B ? theotokos(mary)
+```
+
+The first answer is OPEN in the empty fragment. The second is SUPPORTED
+because the book supplies the grounds for the inference. Transporting
+that inference back would give B a proof of the title in the empty
+fragment, which [TitlePath.freshBook](../../agda/Conversation.agda)
+shows is impossible.
+
+The choice of letter also determines what B adds by assenting.
+Replacing the opening move of the fourteen-turn trial with
+`B uses Nestorius` leaves the first question OPEN, so that B’s
+affirmation at turn 3 changes the verdict to SUPPORTED.
+The [reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L26-L35)
 supplies *Christotokos* and the Word’s divinity. It supplies neither
 the missing human birth of the Word nor a denial of *Theotokos*.
 The affirmation adds exactly the title to the four signed consequences
@@ -1146,7 +1672,20 @@ before making it. [FactPath.Ready](../../agda/Conversation.agda) uses
 as one signed premise and a book as all its mapped clauses, including
 denials. Reports, answers and joint demonstrations add no grants.
 A discharged block exports nothing, so even a genuinely new assumption
-inside it needs no prior proof. When only other speakers adopt books,
+inside it needs no prior proof.
+
+The same test can be applied without enumerating a book’s clauses
+again. For a commitment, [FactPath.commitment](../../agda/Conversation.agda)
+reduces the test to the speaker’s prior proof of the sign whenever
+the speaker is the observer. For a book, [FactPath.adoption](../../agda/Conversation.agda)
+allows a reverse map on private derivations across that single step
+in place of the clause proofs. Such a map recovers each clause by
+taking its direct proof back. Conversely the clause proofs suffice
+to replace every appeal to the book. Thus B can use Leo’s argument
+to undo the addition of Cyril’s confession, whereas no such map
+can undo the first acquisition of `431` in the empty dialogue.
+In a sequence each test uses the world reached by the preceding moves.
+When only other speakers adopt books,
 [FactPath.fromPrior](../../agda/Conversation.agda) and
 [FactPath.toPrior](../../agda/Conversation.agda) identify this condition
 with the earlier `PriorPath.Ready`.
@@ -1366,13 +1905,33 @@ judgments the two certificate roots per question give 97 direct proofs,
 depth-two proofs establish the title. Answer 29 uses the letter.
 Answers 93 and 95 [pool the speakers’ grants](../../sources/10-premises/dialogue.txt#L8-L13).
 A’s denial changes SUPPORTED to BOTH while the affirmative tree
-keeps its depth. Each proof selected for these roots attains the first
-available round. The theorem promises no such optimal choice by a
-search procedure.
+keeps its depth. Each **selected proof** attains the first round in
+which its sign is available. This optimality is a finding about the
+emitted roots. The theorem guarantees a proof within the bound without
+prescribing which proof a search procedure will select.
+
+What might a depth of zero conceal? In the [`1994` declaration, Union
+and Marian titles](../../sources/04-ephesus/case.json#L37-L49), the
+editor records together the title, the Word’s human birth and his
+divinity. The [mapping for `553`](../../sources/06-one-nature/case.json#L12-L34)
+distributes them across the anathemas. Anathema 6 supplies the title
+directly, but a reader can also join the birth in 2–3 to the divinity
+in 10. Reading the title solely as an inference would obscure the
+independent force the mapping gives to Anathema 6. Only the local
+mappings were consulted for this comparison.
+
+[Answer 35](../../agda/Sessions.agda#L492-L514) cites the declaration
+and [answer 60](../../agda/Sessions.agda#L796-L804) cites Anathema 6.
+In each unchanged context, [`Recovery.TitleAlternatives`](../../agda/Recovery.agda)
+applies `rule-title` to the birth and divinity grants. Since this
+proof ends in a rule application where the emitted proof cites a
+clause, Agda can distinguish the two proofs of the same affirmation.
+The inference has depth one even though the title was available
+before the interpreter visited any rule.
 
 ### Why can one scan do the work of two rounds?
 
-The argument for Mary’s title has two inferences even though
+Cyril’s argument for Mary’s title has two inferences even though
 [Python](../../casaubon/dialogue.py#L112-L135) finds the title on its
 first pass. When the interpreter reaches `title`, it can already use
 the human birth of the Word established earlier in that pass. Reversing

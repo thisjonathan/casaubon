@@ -12,6 +12,11 @@ from tests.test_reader import snapshot
 
 
 class ReadingListTests(unittest.TestCase):
+    def test_edit_note_centers_editor_after_textarea_focus(self):
+        edit = re.search(r"function editNote\(id\) \{(.*?)\n\}", reader.render(), re.DOTALL)
+        self.assertIsNotNone(edit, "missing note editor handler")
+        self.assertRegex(edit[1], r'note\.focus\(\);\s*editor\.scrollIntoView\(\{block:"center"\}\);')
+
     def latin_prefix_matches(self, steps, ids):
         # Earlier searches can also focus the results. Only follow Latin + Unlinked.
         filters = [i for i, step in enumerate(steps)

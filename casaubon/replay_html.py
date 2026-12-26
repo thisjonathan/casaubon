@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from html import escape
 from itertools import pairwise
 from pathlib import Path
+import re
 
 from .dialogue import Proof, Session, Speaker, close, flip
 from .registry import DOCS, get_case
@@ -76,6 +77,12 @@ _TRIAL_NOTE = ("<p>Trial claims are hypothetical even at depth zero. "
                "Speaker names do not establish historical attribution.</p>")
 
 
+def _uses_turn(lines):
+    # Session.turn supplies the requested rule only as flattened Proof.lines().
+    return any(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*, turn [0-9]+", line.partition("  ←  ")[2])
+               for line in lines)
+
+
 def _response(step, *, printing=False):
     if not step.reply:
         return '<p class="note">Comment</p>' if step.text.strip() else '<p>Blank line</p>'
@@ -87,13 +94,17 @@ def _response(step, *, printing=False):
         return f"<p>{escape(first)}</p>"
 
     parts = []
-    # A pooled judgment remains visible when a contributor's section is hidden.
-    if not printing and any(a.sample[1] and a.proofs for a in step.answers):
+    # The requested rule can use different premises from closure's first proof.
+    requested = step.reply[1:-1] if first.startswith("APPLIES ") else []
+    uses_turn = not printing and (
+        _uses_turn(requested) or any(_uses_turn(proof.lines())
+                                     for answer in step.answers for proof in answer.proofs)
+    )
+    if uses_turn:
         parts.append(_TURN_NOTE)
-    if first.startswith("APPLIES "):
-        # The requested rule can differ from closure's first proof.
+    if requested:
         parts.append(_disclosure(f"{escape(first)} · requested rule",
-                                 _pre(step.reply[1:-1]), printing))
+                                 _pre(requested), printing))
     committing = first.startswith("BEFORE COMMITMENT ")
     for index, answer in enumerate(step.answers):
         _, _, claim, verdict, _ = answer.sample
@@ -109,23 +120,32 @@ def _response(step, *, printing=False):
             parts.append("<p>Neither sign follows in this fragment.</p>")
         if committing and not index:
             parts.append(f"<p>Hypothetical local commitment · <code>{escape(claim)}</code></p>")
-    # The first judgment precedes a new commitment. For other moves use
-    # only the local grants in the recorded question, regardless of filters.
-    if not printing and (committing or step.answers[0].sample[1]):
+    # A new commitment is hypothetical even when its prior judgment is OPEN.
+    if not printing and (committing or uses_turn):
         parts.append(_TRIAL_NOTE)
     return "".join(parts)
 
 
-def _books(books, *, printing=False):
+def _books(books, *, printing=False, excerpts=False):
     if not books:
         return "none"
+    links = {}
+    if excerpts:
+        from .supports import _excerpt_index
+        links = _excerpt_index(books)
     rows = []
     for key in books:
         doc = DOCS[key]
-        grants = "".join(f"<li><code>{escape(p)}</code> · {escape(anchor)}</li>"
-                         for p, anchor in doc.claims.items())
+        grants = []
+        for claim, anchor in doc.claims.items():
+            refs = "".join(
+                f'<br/><small>Catalog · {escape(ref["id"])} ({escape(ref["language"])})'
+                f' · {escape(ref["locator"])}</small>'
+                for ref in links.get((key, claim), ())
+            )
+            grants.append(f"<li><code>{escape(claim)}</code> · {escape(anchor)}{refs}</li>")
         rows.append(_disclosure(f"{escape(key)} · {escape(doc.title)}",
-                                f"<p>Direct signed grants</p><ul>{grants}</ul>", printing))
+                                f"<p>Direct signed grants</p><ul>{''.join(grants)}</ul>", printing))
     return "".join(rows)
 
 
@@ -429,7 +449,7 @@ def _print_move(previous, step):
             + _response(step, printing=True) + "".join(changes) + "</article>")
 
 
-def _print_range(name, question, steps, first, last):
+def _print_range(name, question, steps, first, last, *, excerpts=False):
     if not 1 <= first <= last <= len(steps):
         raise ValueError(f"expected 1 <= FIRST <= LAST <= {len(steps)}")
     initial = steps[first - 2] if first > 1 else Step(0, "", [], [], (), {}, 0)
@@ -459,7 +479,7 @@ origin, a document and passage mark a direct grant, and a rule marks an inferenc
 Agda checks emitted judgment contexts only.</p>
 <h2>Document mappings across the range</h2>
 <p>Includes initial and withdrawn documents. The final context above lists those still active.</p>
-{_books(books, printing=True)}
+{_books(books, printing=True, excerpts=excerpts)}
 <a href="#initial">Back to initial context</a></section></main></body></html>
 """
 
@@ -469,14 +489,19 @@ def main(argv=None):
     parser.add_argument("case", metavar="CASE", help="case number or slug")
     parser.add_argument("--print-range", nargs=2, type=int, metavar=("FIRST", "LAST"),
                         help="printable excerpt by inclusive physical line numbers (from 1)")
+    parser.add_argument("--excerpts", action="store_true",
+                        help="show local catalog IDs and locators for direct grants in --print-range")
     parser.add_argument("--output", required=True, type=Path, metavar="FILE")
     args = parser.parse_args(argv)
+    if args.excerpts and not args.print_range:
+        parser.error("--excerpts requires --print-range")
     try:
         case = get_case(args.case)
         lines = case.path.read_text(encoding="utf-8").splitlines()
         steps = trace(lines, case.name + "/dialogue.txt")
         if args.print_range:
-            page = _print_range(case.name, case.question, steps, *args.print_range)
+            page = _print_range(case.name, case.question, steps, *args.print_range,
+                                excerpts=args.excerpts)
         else:
             page = render(case.name, case.question, steps)
         with args.output.open("x", encoding="utf-8", newline="\n") as output:

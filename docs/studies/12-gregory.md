@@ -165,7 +165,7 @@ and the more human ones *τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ* (“to th
 This distinction helps us read the letter’s two claims about suffering.
 In `suffered(word,human)` and `!suffered(word,divine)` the subject
 remains the Word while the respect in which we speak of him changes.
-The distinction by itself cannot establish that an event occurred.
+The distinction by itself cannot establish [that suffering occurred](#who-suffered).
 A similar difficulty arises over what the Son knows.
 
 **§15** Ignorance of the last day might seem particularly good
@@ -193,6 +193,25 @@ to “as man” reveals a qualification. The condition would then tell us
 how to hear the saying without specifying which faculties the Son
 assumed. Neither reading alone warrants `mind(word)`.
 
+What makes the human attribution seem so clear to Gregory? The
+[*γὰρ* (“for”)](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1794)
+introduces a reason that [continues across the page break](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1864-L1867).
+Gregory takes the unqualified title “the Son” as an invitation to
+assign the ignorance to the human. Since the saying does not specify
+whose Son, it leaves room to understand him here as the Son who
+became man.
+
+[Mason’s separate note on line 12](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1835-L1861)
+first explains Gregory’s inference, then raises a possibility that
+cuts against it. The absolute title may denote the eternal relation
+of the Son to the Father rather than the temporary condition of his
+human life. Gregory’s closing contrast still favours the distinction
+between natures on line 11, but we can no longer appeal to the title
+itself to confirm that preference. Identifying the Son by his eternal
+relation would no more exclude a human intellect than reporting his
+words as man would establish one. The title supplies neither
+`mind(word)` nor `!mind(word)`.
+
 **§21** When Gregory explains the name “man”, he includes
 *σῶμα, ψυχή, νοῦς* (“body, soul, mind”) in what the Son became,
 sin excepted. The list gives us independent grounds for `mind(word)`.
@@ -214,7 +233,7 @@ Nazianzus). Arthur James Mason’s print edition dates from 1899 and
 the digital publication from 2014. Neither date belongs to the speech.
 The short extracts follow the numbered chapters in the XML, with line
 breaks collapsed and apparatus omitted. The discussion of §15 separately
-paraphrases Mason’s note, which the offline reader omits. Neither Elias’s own text
+paraphrases Mason’s notes, which the offline reader omits. Neither Elias’s own text
 nor the printed pages were consulted. The English glosses are tentative local
 renderings. Open Greek and Latin, [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -247,9 +266,16 @@ Trial ? healed(intellect)
 The opposing claims already give **BOTH** on assumption when Trial
 first asks about healing. Yet healing remains **OPEN** until the
 application of the maxim makes it **OPPOSED**. Without the second move
-both answers about healing are **OPEN**. Even where the Greek names
-the mind, the conditional needs the objection to yield a denial of
-healing.
+both answers about healing are **OPEN**.
+
+Suppose instead that Trial withholds the affirmation drawn from §21.
+With the objection alone, assumption falls from BOTH to OPPOSED,
+yet healing still goes from **OPEN** to **OPPOSED**. With both mind
+moves removed, healing stays **OPEN** before and after the maxim.
+The [remaining premises](#when-can-the-answers-reveal-the-application)
+explain the difference. The objection completes the maxim’s argument
+against healing even when no one has affirmed a human mind. Merely
+declining to draw that affirmation from §15 cannot do the same work.
 
 ## Two objections, one clash
 
@@ -425,15 +451,6 @@ mapping. The final query `Reader&Author ? mind(word)` pools the two
 voices’ grants for one question. Author alone supplies the proof,
 which is why intersecting their separate conclusions would lose it.
 
-How much rests on reading the adjective παθητόν as evidence for
-an event? In the [triangle of agreements](../research/agreement-topology.md),
-the attribution gives Gregory a ground for confessing the Passion
-that he shares with Cyril’s Twelfth Anathema. Withholding it breaks
-both cycles involving Gregory, even though his confession of the
-Marian title and his argument for a human mind remain available.
-The wider letter must therefore bear the weight of an interpretation
-that the adjective alone cannot sustain.
-
 ### Counterfactual · a direct denial of healing
 
 ```
@@ -485,6 +502,149 @@ maxim. In separate pools the objection meets the affirmation from
 `382` or `451`. Each pool gives `BOTH` on the mind without invoking
 healing.
 
+## Who suffered?
+
+When Author affirms in [line 18](../../sources/12-gregory/dialogue.txt#L18)
+that the Word suffered in the flesh, the question of scope returns. The
+[triangle of agreements](../research/agreement-topology.md#what-the-editor-can-change)
+depends on Gregory and Cyril sharing that assertion directly. Withholding
+it from Gregory breaks both cycles in the study. Yet the local evidence
+for Letter 101 stops just where we need to distinguish what the Word
+could undergo from what he underwent.
+
+For `Gregory101`, [gregory-passion](../../sources/catalog.json#L175-L190),
+“Contrast of flesh and divinity”, the catalog transcribes *παθητὸν σαρκί, ἀπαθῆ θεότητι*.
+Its gloss is “Capable of suffering in flesh, impassible in divinity.”
+Neither adjective narrates an event, and the excerpt leaves the bearer
+unnamed. The mapping of Ep. CI supplies the Word as subject and takes
+flesh as the human respect. It goes further in granting that he suffered
+in that respect. The [case notes](../../sources/12-gregory/README.md)
+refer to an earlier discussion of the passion but supply no further
+wording for it. The linked letter and extract remain unconsulted.
+
+The contrast with [Cyril12, Anathema 12, object of the required confession](../../sources/catalog.json#L126-L140)
+is sharp. In *τὸν τοῦ Θεοῦ Λόγον παθόντα σαρκὶ* the participle
+*παθόντα* attributes suffering to the Word of God by name. The
+catalog gloss begins “The Word of God having suffered in flesh”.
+Even here a decision remains. The mapping takes the content of the
+confession Cyril requires as a premise of his argument.
+
+Gregory’s two adjectives have unequal force for a reader asking
+about an event. Someone who takes impassibility to exclude
+any suffering in the divine nature can retain `!suffered(word,divine)`
+while withholding `suffered(word,human)`. The possibility of suffering
+does not ensure its occurrence. A reader recording only capacities
+would withhold both signs, since the vocabulary has no predicate for
+capacity to suffer. Either choice leaves the Marian title intact.
+
+Gregory comes closer to naming the bearer in
+[Oration 30 §1](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L160).
+The phrase about the new Adam continues with *θεῷ παθητῷ κατὰ τῆς ἁμαρτίας*
+(“to God capable of suffering against sin”). The adjective agrees with
+“God”. Even if we identify this God with the Son, the name tells us
+who can suffer without making divinity the respect in which he suffers.
+[Mason’s footnote](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L152-L157)
+takes the further step of affirming that the divine person suffered
+by virtue of the nature he assumed and excluding suffering in the
+Godhead. His [note on the continuation](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L179-L182)
+understands the action against sin as overcoming it by suffering.
+On this reading the whole phrase evokes an accomplished deed. That
+force comes from the purpose Mason sees in the suffering, beyond what
+the adjective alone conveys.
+
+For an event in Gregory’s own argument, the decisive turn comes in
+[§5](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L578-L589).
+Gregory rejects the suggestion that the divinity recoiled from the
+sufferer. In explaining whose abandonment the psalm voices, he speaks
+of **our** rescue *τοῖς τοῦ ἀπαθοῦς πάθεσιν* (“by the sufferings of
+the impassible one”). The paradox depends on attributing sufferings
+to the very one called impassible. In [§6](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L592-L597)
+the language of learning obedience *ἐξ ὧν ἔπαθεν* (“from what he suffered”)
+likewise presupposes suffering.
+
+When Gregory returns to obedience in [§16](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1932-L1938),
+he places such expressions *περὶ τὸ πάσχον* (“about that which
+suffers”), in contrast to the immutable nature. A reader may take
+this last distinction to locate the experience in the passible nature
+and still hesitate to name the Word as sufferer. The personal reading
+draws its force from the genitive in §5. None of these passages supplies
+missing words of Letter 101.
+
+### Can another passage restore the agreement?
+
+The [Chalcedon study](05-chalcedon.md#does-the-word-suffer-in-the-divine-respect)
+offers an independent premise. In [Oration 29 §20](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L2324-L2326)
+the Son who restores by the tree of life is also the one of whom
+Gregory says *προσπήγνυται* (“he is nailed fast”). Taking the nailing
+on the tree as crucifixion of the Word in his humanity gives a reader
+K, `crucified(word,human)`. With [`cross`](../../casaubon/corpus.py#L72-L73)
+this suffices for P, `suffered(word,human)`. The trial combines two
+works. Neither `oration-29` nor `oration-30` is a registered document.
+
+The table keeps the mind, maxim and Marian title throughout. The last
+two columns ask whether P follows from the **direct grants in common**
+with [Cyril12, Anathema XII](../../sources/04-ephesus/case.json#L53-L60)
+or [553, Anathema 10](../../sources/06-one-nature/case.json#L31-L34).
+These comparisons use the local mappings and all registered rules.
+The linked editions of the anathemas were not consulted.
+
+| Reading | Human suffering | Divine suffering | P with Cyril12 | P with 553 |
+| --- | --- | --- | --- | --- |
+| Registered letter | SUPPORTED | OPPOSED | SUPPORTED | OPEN |
+| Capacities only | OPEN | OPEN | OPEN | OPEN |
+| Retain divine denial alone | OPEN | OPPOSED | OPEN | OPEN |
+| Retain denial and add K from Oration 29 | SUPPORTED | OPPOSED | SUPPORTED | SUPPORTED |
+
+The first and last rows agree even in the comparison with Cyril.
+Yet Cyril grants both P and K, so the common proof has changed from
+P itself to an inference from K. The council reveals the difference.
+It grants K alone of the two, and now all three can make the same
+argument from the cross. Pooling with the council would conceal the
+change, since the council brings K to every pool. If the last reader
+declines `cross`, both common proofs disappear and that reader’s own
+human question returns to OPEN.
+
+This is an instance of the [result on pooling](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+Once **both** readings include K and accept `cross`, restoring P directly
+adds nothing to either closure, even after any further common grants.
+The first and last rows themselves have different closures, since
+only the last establishes crucifixion. The extra passage changes
+what we can share with the council while leaving the warrant for P
+in the letter unsettled.
+
+In a fresh session with no documents, commitments or readings, the
+following reduction omits the three fixed grants, which occur in
+neither route to P. The first two questions give OPEN and OPPOSED.
+The last gives SUPPORTED by `cross`.
+
+```dialogue
+Voice - suffered(word,divine)
+Voice ? suffered(word,human)
+Voice ? suffered(word,divine)
+Voice + crucified(word,human)
+Voice ? suffered(word,human)
+```
+
+The extracts from the orations follow Arthur James Mason’s 1899 editions of
+*De Filio* in Open Greek and Latin, First1KGreek
+[Oration 29](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg009/tlg2022.tlg009.1st1K-grc1.xml)
+and [Oration 30](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The English glosses of the orations are tentative local renderings.
+Spaces replace line and page breaks, omitting notes from the reading
+text. The [wording test](../../tests/test_grounds_wording.py) checks
+these phrases and comparisons. [Answer 136](../../agda/Sessions.agda#L1865-L1873)
+checks the registered attribution in Author’s context alone.
+
+```sh
+python3.12 -B -m casaubon catalog --document Gregory101 'παθητὸν'
+python3.12 -B -m casaubon.patristics oration-30 5
+python3.12 -B -m casaubon.patristics oration-30 6
+python3.12 -B -m casaubon.patristics oration-30 16
+python3.12 -B -m casaubon.patristics oration-29 20
+python3.12 -B -m unittest tests.test_grounds_wording
+```
+
 ## Verification
 
 The [mapping test](../../tests/test_foundations_gregory.py) checks the
@@ -509,8 +669,9 @@ context.
 
 The [Python test](../../tests/test_study_12.py) replays the three
 blocks for Reader and Author. The [Oration 30 test](../../tests/test_context_12.py)
-checks the excerpts against the XML and replays Trial with and without
-the objection. Trial lies outside the checked-in session certificates.
+checks the excerpts and both editorial notes against the XML and replays
+Trial with both mind moves, each alone and neither. Trial lies outside
+the checked-in session certificates.
 The replays can neither verify the constructive theorem nor establish
 the historical attribution. Whether Gregory’s words warrant applying
 the maxim to each faculty remains a question for the reader of the

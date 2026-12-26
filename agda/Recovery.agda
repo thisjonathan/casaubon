@@ -576,6 +576,23 @@ module Marian where
   reverseAgrees : embed (fromScan titleFirst 2 twoScans) ≡ Base.fst answer-29
   reverseAgrees = refl
 
+module TitleAlternatives where
+  open Base using (_≢_)
+  open Sessions.Scope-11 using (read-1994; answer-35)
+  open Sessions.Scope-14 using (read-553; answer-60)
+
+  inferred35 : Derive Sessions.Scope-11.Grants Marian.title
+  inferred35 = rule-title (from-1994-4 read-1994) (from-1994-2 read-1994)
+
+  distinct35 : inferred35 ≢ Base.fst answer-35
+  distinct35 ()
+
+  inferred60 : Derive Sessions.Scope-14.Grants Marian.title
+  inferred60 = rule-title (from-553-3 read-553) (from-553-15 read-553)
+
+  distinct60 : inferred60 ≢ Base.fst answer-60
+  distinct60 ()
+
 -- Compare two grounds for a single predicate. This pool is a new
 -- example, not a claim that either document contains the other's grants.
 module Suffering where

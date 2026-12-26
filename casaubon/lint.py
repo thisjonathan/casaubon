@@ -15,6 +15,11 @@ def diagnostic(file, line, code, message, severity="error"):
     return dict(file=file, line=line, severity=severity, code=code, message=message)
 
 
+def _phrase_key(body):
+    # Match dialogue.elaborate, leaving any second denial marker in the key.
+    return " ".join(body.lower().split()).removeprefix("!").strip()
+
+
 @dataclass
 class _Binding:
     line: int
@@ -100,7 +105,7 @@ class _Bindings:
             return
         if op not in ("?", "~", "+", "-"):
             return
-        phrase = " ".join(body.lower().split()).removeprefix("!").strip()
+        phrase = _phrase_key(body)
         if phrase in PHRASES:
             reading = self.active[actor, "reading", PHRASES[phrase][0]]
             (reading.queries if op == "?" else reading.utterances).append(line)
@@ -151,8 +156,6 @@ def _turn_range(number, text):
 
 def _reason(text, session, error):
     """Classify a failed turn without interpreting the English diagnostic."""
-    if isinstance(error, SortError):  # Pooled questions propagate the parser error.
-        return error.code
     command = text.partition("#")[0].strip()
     if error is None:
         # Single-speaker warnings retain only the message. Recover the structured
@@ -170,14 +173,17 @@ def _reason(text, session, error):
     parts = command.split(None, 2)
     if len(parts) != 3:
         return "syntax"
-    actor, op, _ = parts
+    actor, op, body = parts
     names = actor.split("&")
     if not all(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", name) for name in names):
         return "syntax"
     if len(names) > 1 and op in ("uses", "read", "by", "?", "+", "-", "~"):
-        if op == "?" and all(name in session.voices for name in names):
+        if op != "?" or any(name not in session.voices for name in names):
+            return "invalid_pool"
+        # Replay can reject a phrase either before or during formula parsing.
+        if _phrase_key(body) in PHRASES:
             return "pooled_phrase"
-        return "invalid_pool"
+        return error.code if isinstance(error, SortError) else "syntax"
     return {"uses": "unknown_source", "read": "unknown_reading",
             "by": "unknown_rule"}.get(op, "syntax")
 

@@ -2,10 +2,12 @@
 
 import unittest
 from collections import Counter
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 
-from casaubon.dialogue import Session
+from casaubon.corpus import DOCS, RULES
+from casaubon.dialogue import Session, close, status
+from casaubon.theory import closure
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,13 @@ PREMISES = ("born(child,mary,human)", "sameperson(child,word)", "god(word)")
 QUESTIONS = tuple(product(("A", "B"), PREMISES))
 WORD_BIRTH = "born(word,mary,human)"
 EXTENDED = QUESTIONS + (("A", WORD_BIRTH), ("B", WORD_BIRTH))
+PARTNERS = tuple(combinations(PREMISES, 2))
+
+
+def title_table(vocabulary):
+    states = [frozenset(grants) for n in range(len(vocabulary) + 1)
+              for grants in combinations(vocabulary, n)]
+    return {x: status(closure(x), TITLE) for x in states}
 
 
 def observe(grants, questions=QUESTIONS):
@@ -32,6 +41,212 @@ def observe(grants, questions=QUESTIONS):
 
 
 class TitleObservationsTests(unittest.TestCase):
+    def test_finite_partner_theorem_and_guide(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition(
+            "  module FinitePartners where")[2].partition("\nmodule ")[0]
+        self.assertTrue(body, "Missing FinitePartners module")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("necessary", "sufficient", "recoverPool"):
+            self.assertIn(f"\n      {name} :", body)
+            self.assertIn(f"[PooledTitle.FinitePartners.Family.{name}](../../agda/Pooling.agda)",
+                          article)
+        self.assertIn("Calibration → Sufficient → Separates", body)
+        self.assertIn("Separates → Sufficient", body)
+        self.assertIn("decode {Γ}", body)
+        self.assertIn("nine distinct projections", article)
+        self.assertIn("six to eight, then twelve and finally sixteen", article)
+
+    def test_every_family_of_title_columns(self):
+        vocabulary = (*PREMISES, WORD_BIRTH, TITLE, "!" + TITLE)
+        answers = title_table(vocabulary)
+        states = list(answers)
+        self.assertEqual(len(states), 64)
+        # Compute the whole square before identifying equal columns.
+        columns = sorted({tuple(answers[x | y] for x in states) for y in states})
+        self.assertEqual(len(columns), 16)
+
+        # A selected column retains both bits of every complete row.
+        codes = {"open": 0, "supported": 1, "opposed": 2, "both": 3}
+        rows = {sum(codes[v] << (2 * j) for j, v in enumerate(row))
+                for row in zip(*columns)}
+        self.assertEqual(len(rows), 16)
+        contrasts = []
+        for grant in (*PREMISES, "!" + TITLE):
+            i = states.index(frozenset([grant]))
+            contrasts.append(sum(1 << j for j, col in enumerate(columns)
+                                 if col[0] != col[i]))
+
+        disagreements = adequate = 0
+        for family in range(1 << len(columns)):
+            separates = all(family & mask for mask in contrasts)
+            keep = sum(3 << (2 * j) for j in range(len(columns)) if family & (1 << j))
+            complete = len({row & keep for row in rows}) == len(rows)
+            disagreements += separates != complete
+            adequate += complete
+        self.assertEqual(disagreements, 0)
+        # Each positive contrast needs one of two variants (with or without
+        # denial). Exclude families consisting entirely of denying partners.
+        self.assertEqual([mask.bit_count() for mask in contrasts], [2, 2, 2, 8])
+        self.assertEqual(adequate, 3**3 * 2**10 - 2**5)
+
+    def test_documentary_unions_and_silence(self):
+        vocabulary = frozenset((*PREMISES, WORD_BIRTH, TITLE, "!" + TITLE))
+        # Projection commutes with union. No rule can introduce a relevant
+        # sign from outside the projection.
+        for rule in RULES.values():
+            if rule.conclusion in vocabulary:
+                self.assertTrue(vocabulary.issuperset(rule.premises))
+        partners = {frozenset()}
+        for document in DOCS.values():
+            grants = vocabulary.intersection(document.claims)
+            partners |= {p | grants for p in partners}
+        self.assertEqual(len(partners), 9)
+        self.assertEqual(vocabulary.intersection(DOCS["Nestorius"].claims),
+                         {PREMISES[2]})
+        for p in partners:
+            if WORD_BIRTH in closure(p):
+                self.assertIn(PREMISES[2], closure(p))
+            local = dict.fromkeys(p, "partner")
+            self.assertEqual(status(close(["Nestorius"], local), TITLE),
+                             status(close(local=local), TITLE), p)
+
+        answers = title_table(sorted(vocabulary))
+        columns = {tuple(answers[x | p] for x in answers) for p in partners}
+        self.assertEqual(columns, {tuple(answers[x | p] for x in answers)
+                                   for p in (set(), {PREMISES[2]}, {TITLE})})
+
+        def classes():
+            return len({tuple(answers[x | p] for p in partners) for x in answers})
+
+        counts = [classes()]
+        for pair in PARTNERS:
+            partners.add(frozenset(pair))
+            counts.append(classes())
+        self.assertEqual(counts, [6, 8, 12, 16])
+
+    def test_three_partner_theorem_and_documentary_trials(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition(
+            "  module ThreePartners where")[2].partition("\nmodule ")[0]
+        self.assertTrue(body, "Missing ThreePartners module")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("covered", "negative", "decode"):
+            self.assertIn(f"\n    {name} :", body)
+            link = f"[PooledTitle.ThreePartners.{name}](../../agda/Pooling.agda)"
+            self.assertIn(link, article)
+        section = article.partition("[PooledTitle.ThreePartners.decode]")[2].partition("\n## ")[0]
+        trial, end, _ = section.partition("```text\n")[2].partition("```")
+        self.assertTrue(end)
+        lines = trial.splitlines()
+        self.assertEqual(lines[:4], ["use none", "B uses Nestorius",
+                                     f"A ? {TITLE}", f"A&B ? {TITLE}"])
+        for book in ("431", "Gregory101", "1994", "Nestorius"):
+            session = Session()
+            results = []
+            for line in lines:
+                session.turn(line.replace("Nestorius", book))
+                if " ? " in line:
+                    results.append(session.samples[-1][:4])
+            expected = (("open", "supported", "open", "open") if book == "Nestorius"
+                        else ("supported",) * 4)
+            self.assertEqual(results, [((), (), TITLE, "open")] + [
+                ((book,), grants, TITLE, verdict)
+                for grants, verdict in zip(((), *PARTNERS), expected)
+            ])
+
+    def test_three_partner_decoder_against_closure(self):
+        vocabulary = (*PREMISES, WORD_BIRTH, TITLE, "!" + TITLE)
+        states = [frozenset(grants) for n in range(len(vocabulary) + 1)
+                  for grants in combinations(vocabulary, n)]
+
+        def verdict(grants):
+            return status(close(local=dict.fromkeys(grants, "trial")), TITLE)
+
+        reports = {x: tuple(verdict(x.union(pair)) for pair in PARTNERS) for x in states}
+        self.assertEqual(len(set(reports.values())), 16)
+        # On the eight subsets of C, I, D, each partner tests its missing premise.
+        for x in states:
+            if x.issubset(PREMISES):
+                self.assertEqual(reports[x], tuple("supported" if p in x else "open"
+                                                   for p in reversed(PREMISES)))
+        for i in range(3):
+            self.assertEqual(len({row[:i] + row[i + 1:] for row in reports.values()}), 8)
+
+        counts = Counter()
+        for x, y in product(states, repeat=2):
+            a, b = reports[x], reports[y]
+            positive = all(p in ("supported", "both") or q in ("supported", "both")
+                           for p, q in zip(a, b))
+            negative = any(v in ("opposed", "both") for v in (a[0], b[0]))
+            decoded = (("open", "opposed"), ("supported", "both"))[positive][negative]
+            self.assertEqual(decoded, verdict(x | y), (x, y))
+            counts[decoded] += 1
+        self.assertEqual(counts, {"open": 85, "supported": 939, "opposed": 255, "both": 2817})
+
+    def test_unrestricted_title_theorems_and_trial(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition(
+            "module PooledTitle where")[2].partition("\nmodule ")[0]
+        self.assertTrue(body, "Missing PooledTitle module")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("affirmation", "denial", "predict"):
+            self.assertIn(f"\n  {name} :", body)
+            link = f"[PooledTitle.{name}](../../agda/Pooling.agda)"
+            self.assertIn(link, article)
+        section = article.partition("[PooledTitle.predict]")[2].partition("\n## ")[0]
+        trial, end, _ = section.partition("```text\n")[2].partition("```")
+        self.assertTrue(end)
+        self.assertEqual(trial.splitlines(), [
+            "use none", "B uses Nestorius", f"A + {WORD_BIRTH}", f"A - {TITLE}",
+            "B ? god(word)", f"A ? {TITLE}", f"B ? {TITLE}", f"A&B ? {TITLE}",
+        ])
+
+    def test_documentary_title_and_local_objections(self):
+        def trial(book, birth, denial):
+            session = Session()
+            session.turn("use none")
+            session.turn(f"B uses {book}")
+            if birth:
+                session.turn(f"A + {WORD_BIRTH}")
+            if denial:
+                session.turn(f"A - {TITLE}")
+
+            def ask(voice, question):
+                session.turn(f"{voice} ? {question}")
+                return session.samples[-1][3]
+
+            answers = {("B", "god(word)"): ask("B", "god(word)")}
+            titles = tuple(ask(s, TITLE) for s in ("A", "B", "A&B"))
+            answers.update({q: ask(*q) for q in EXTENDED if q not in answers})
+            return answers, titles
+
+        for birth, denial, expected in (
+            (False, False, "open"), (True, False, "supported"),
+            (False, True, "opposed"), (True, True, "both"),
+        ):
+            with self.subTest(birth=birth, denial=denial):
+                answers, titles = trial("Nestorius", birth, denial)
+                positive = {("B", "god(word)")}
+                if birth:
+                    positive.add(("A", WORD_BIRTH))
+                self.assertEqual(answers, {q: "supported" if q in positive else "open"
+                                           for q in EXTENDED})
+                self.assertEqual(titles, ("opposed" if denial else "open", "open", expected))
+
+        answers, titles = trial("Gregory101", False, False)
+        self.assertEqual(set(answers.values()), {"open"})
+        self.assertEqual(titles, ("open", "supported", "supported"))
+
     def test_all_distributions(self):
         counts = Counter()
         for mask in product((False, True), repeat=len(QUESTIONS)):
@@ -127,6 +342,32 @@ class TitleObservationsTests(unittest.TestCase):
         self.assertIn("\n  predict :", body)
         self.assertIn("[WordBirthObservations.predict](../../agda/Pooling.agda)",
                       guide.read_text(encoding="utf-8"))
+
+    def test_each_word_birth_answer_is_indispensable(self):
+        for omitted, kept in (("A", "B"), ("B", "A")):
+            with self.subTest(omitted=omitted):
+                baseline = [(kept, "god(word)")]
+                before, titles = observe(baseline, EXTENDED)
+                after, more = observe(baseline + [(omitted, WORD_BIRTH)], EXTENDED)
+                self.assertEqual(before, {q: "supported" if q in baseline else "open"
+                                          for q in EXTENDED})
+                self.assertEqual(after, {**before, (omitted, WORD_BIRTH): "supported"})
+                self.assertEqual(titles, ("open", "open", "open"))
+                self.assertEqual(more, ("open", "open", "supported"))
+
+    def test_nine_answer_theorems_and_links(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition("module WordBirthObservations where")[2]
+        body = body.partition("\nmodule ")[0]
+        article = guide.read_text(encoding="utf-8")
+        for name in ("noPredictorWithoutA", "noPredictorWithoutB"):
+            with self.subTest(declaration=name):
+                self.assertIn(f"\n  {name} :", body)
+            with self.subTest(link=name):
+                self.assertIn(f"[WordBirthObservations.{name}](../../agda/Pooling.agda)", article)
 
     def test_word_birth_answers_do_not_identify_grants(self):
         child, identity, deity = PREMISES

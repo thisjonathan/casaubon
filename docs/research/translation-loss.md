@@ -293,21 +293,36 @@ excludes three, a count absent from the question list. Within
 that list the 13 positive tables contain 2,808 OPEN, 408 OPPOSED,
 471 SUPPORTED and 31 BOTH cells.
 
-Do the additional denials ever give us unequal verdicts that the
-bit cannot distinguish? In each of the 26 assertion or denial tables,
-each of the 13 questions gives us 231 unordered document pairs.
-The losses below count how often unequal verdicts among those
-78,078 pairs receive the same bit. Each heading gives the yes set,
-with OPEN always coded no.
+Could the assertions alone force the same choice of code? We again
+keep A’s hypothetical commitment fixed across documents. Each
+of the 13 assertion tables gives us 231 unordered document pairs
+for each of 13 questions, or 39,039 comparisons in all. The last
+row adds the losses from the denial tables, bringing the number of
+comparisons to 78,078. Each entry counts unequal verdicts that receive
+the same bit under the indicated yes set, with OPEN always coded no.
 
 | Yes set | `+` | `-` | `B` | `+-` | `+B` | `-B` | `+-B` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Assertions alone | 4692 | 4185 | 8296 | 0 | 4893 | 3984 | 581 |
 | Lost pairs | 9716 | 8169 | 16972 | 0 | 9585 | 8300 | 913 |
 
-Up to reversal, only **exactly one sign** preserves every
-distinction. It merges SUPPORTED with OPPOSED and OPEN with BOTH,
-yet neither pair occurs across documents on a fixed question
-within a single trial.
+The combined totals alone cannot tell us whether the assertions
+rule out every rival, since the denials already do so. What forces
+the choice in the first row is the range of contrasts. OPEN faces
+both OPPOSED (4,502 times) and SUPPORTED (3,794 times). The two
+personal questions show how BOTH can also face either single
+sign. Asking about two contributes one of the 391 SUPPORTED
+versus BOTH pairs,
+while asking about one contributes one of the 190 OPPOSED versus
+BOTH pairs. A record of any evidence loses all 581.
+
+This is an instance of the [criterion for separating alternatives](../../agda/Manifestation.agda#L137-L156).
+Here the reader knows the intervention and the question. Two
+different verdicts possible with that same information must have
+different labels. Since each single sign faces both OPEN and BOTH,
+the single signs must share one bit value and the other two verdicts
+the opposite value. No further contrasts occur, so **exactly one
+sign** works and is unique up to reversal.
 
 In the personal example the bit says yes twice for `681` and no
 twice for `2014`. Reading across either row, we can tell that the

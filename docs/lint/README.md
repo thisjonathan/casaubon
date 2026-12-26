@@ -97,6 +97,33 @@ Both input failures have a null `range`. Only `invalid_utf8` adds
 byte stream. It covers the first sequence rejected by the decoder.
 The message still counts bytes from one. The entire input is skipped.
 
+### Why does a pool reject “one will”?
+
+In [case 07](../../sources/07-wills/dialogue.txt), A counts natural wills
+and B counts personal wills. Pooling their evidence gives the speakers
+no common reading of “one will”. Their joint questions therefore name
+the count explicitly, as in `A&B ? count(personalwills,one)`.
+
+In this example the two reports declare A and B without adding premises.
+The five questions all produce `REJECTED` and the command exits 1.
+
+```sh
+printf 'A ~ fusion\nB ~ fusion\nA&B ? one will\nA&B ? one  will\nA&B ? one\twill\nA&B ? ! one will\nA&B ? !!one will\n' | python3.12 -B -m casaubon.lint --ranges
+```
+
+For a question from declared speakers, the editor lowercases the body,
+collapses whitespace and removes at most one leading `!` and any space
+after it before looking up a registered phrase. The first four reasons
+are `pooled_phrase`. A second denial marker leaves `!!one will` with
+reason `syntax`. An undeclared speaker takes precedence (`invalid_pool`),
+and a formula such as `god(icon)` keeps its parser reason (`wrong_sort`).
+
+Only the editor reason uses this convention. Replay and ordinary `--json`
+keep their original messages, so two spellings with the same reason can
+still have different messages. The UTF-16 selection retains both spaces
+in `A&B ? one  will` at [0, 15) and both markers in `A&B ? !!one will`
+at [0, 16).
+
 ## Trace readings and commitments
 
 ```sh

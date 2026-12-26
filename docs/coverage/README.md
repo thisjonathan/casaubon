@@ -115,6 +115,19 @@ give OPPOSED for `created(word)`. The signed denial is a direct
 grant. The audit makes no constructive impossibility claim. Edition URLs
 are catalog references and are never fetched.
 
+Language tells us which of these two excerpts belongs to each citation.
+With two Greek editions that clue disappears. Suppose two hypothetical
+copies of `nicaea-son` have different IDs and edition labels, and both
+link only to the denial. Exchanging the labels reverses which excerpt
+a reader should check under each citation, yet the ordinary inventory
+and intersections remain identical.
+
+This is an instance of the [criterion for recovering a distinction](../../agda/README.md#which-distinctions-must-a-report-preserve).
+Any answer recoverable from a report must agree whenever the reports
+agree. Even a complete list of IDs for the denial leaves their assignment
+to editions undecided. Listing the IDs under each citation restores that
+assignment while leaving the interpretation of “not made” fixed.
+
 ## Which missing excerpt would help explain the most judgments?
 
 The worklist ranks unquoted premises by their use in the dialogues.
@@ -163,7 +176,7 @@ The default UTF-8 JSON report has three fields.
 * `catalog_only` lists excerpts whose document is null. Their denominator in
   the text report is all catalog excerpts. An entry with a document but no
   grants contributes only to the excerpt total. The optional
-  `--empty-grants` lists these document-linked entries in catalog order
+  `--empty-grants` (also `--e`) lists these document-linked entries in catalog order
   under `empty_grants`. The current list is empty.
 
 ### Compare languages and editions
@@ -205,6 +218,36 @@ The report enumerates all pairs per linked grant without truncation.
 Output can grow quadratically in the number of citations sharing one
 grant. These overlaps compare editorial links only, without pooling
 premises or computing consequences.
+
+#### Trace a shared grant to both citations
+
+`--edition-excerpts` includes the intersections and lists the matching
+IDs under each shared edition grant. For `[325] !created(word)`, the
+left citation has `nicaea-latin` and the right has `nicaea-son`.
+Although `nicaea-before` belongs to the same Greek citation, it links
+to the closing anathemas and supplies no evidence for this denial.
+
+```sh
+python3.12 -B -m casaubon.coverage --edition-excerpts
+python3.12 -B -m casaubon.coverage --edition-excerpts --json
+```
+
+```python
+from casaubon import catalog, coverage, registry
+
+report = coverage.intersections(registry.DOCS, catalog.load(), include_edition_excerpts=True)
+for pair in report["intersections"]["editions"]["pairs"]:
+    for row in pair["grants"]:
+        for key in (pair["left"], pair["right"]):
+            print(row["document"], row["grant"], key, row["excerpt_ids"][key])
+```
+
+In JSON and Python, `excerpt_ids` maps just the pair’s two bibliography
+keys to all matching IDs in catalog order. Several IDs under one key
+still give one shared row per document and signed grant for that pair.
+For a grant shared by *k* citations, each matching ID appears in
+*k* − 1 pairs, without truncation. Language rows and counts stay
+unchanged. Omitting the option leaves out `excerpt_ids`.
 
 ### Prioritize transcription gaps
 

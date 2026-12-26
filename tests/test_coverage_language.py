@@ -2,6 +2,7 @@
 import json
 import unittest
 from dataclasses import replace
+from inspect import signature
 from itertools import combinations
 
 from casaubon import bibliography, catalog, coverage, registry
@@ -9,6 +10,89 @@ from tests.test_sources import invoke
 
 
 class CoverageIntersectionTests(unittest.TestCase):
+    def test_edition_excerpts_follow_citation_when_labels_swap(self):
+        self.assertIn("include_edition_excerpts", signature(coverage.intersections).parameters)
+        greek = next(p for p in catalog.load() if p.id == "nicaea-son")
+        grant = "!created(word)"
+
+        def trial(first, second):
+            links = [replace(greek, id=name, edition=label, grants=(grant,))
+                     for name, label in (("trial-one", first), ("trial-two", second))]
+            report = coverage.intersections(registry.DOCS, links, include_edition_excerpts=True)
+            section = report["intersections"]["editions"]
+            pair, = section["pairs"]
+            row, = pair["grants"]
+            citations = bibliography.build(registry.DOCS, links)["editions"]
+            keys = {e["edition"]: e["key"] for e in citations}
+            self.assertEqual([pair["left"], pair["right"]], sorted(keys.values()))
+            self.assertEqual(row.pop("excerpt_ids"),
+                             {keys[first]: ["trial-one"], keys[second]: ["trial-two"]})
+            self.assertEqual(row, {"document": "325", "grant": grant})
+            self.assertEqual(report["totals"]["covered"], 1)
+            self.assertEqual(report, coverage.intersections(registry.DOCS, links))
+            return report
+
+        self.assertEqual(trial("Trial A", "Trial B"), trial("Trial B", "Trial A"))
+
+    def test_edition_excerpts_by_document_and_grant(self):
+        self.assertIn("include_edition_excerpts", signature(coverage.intersections).parameters)
+        greek = next(p for p in catalog.load() if p.id == "nicaea-son")
+        grant = "!created(word)"
+        links = [replace(greek, id=f"{label}-{doc}", edition=label, document=doc,
+                         grants=(grant,)) for doc in ("325", "381") for label in ("a", "b")]
+        links.append(replace(links[0], id="a-1"))
+        report = coverage.intersections(registry.DOCS, links, include_edition_excerpts=True)
+        section = report["intersections"]["editions"]
+        keys = {group["edition"]: key for key, group in section["groups"].items()}
+        pair, = section["pairs"]
+        self.assertEqual(pair["grants"], [
+            dict(document="325", grant=grant,
+                 excerpt_ids={keys["a"]: ["a-325", "a-1"], keys["b"]: ["b-325"]}),
+            dict(document="381", grant=grant,
+                 excerpt_ids={keys["a"]: ["a-381"], keys["b"]: ["b-381"]}),
+        ])
+        self.assertEqual(report["totals"]["covered"], 2)
+        self.assertEqual([g["covered"] for g in section["groups"].values()], [2, 2])
+
+        links.extend([replace(links[0], id="a-other", grants=("sameessence(word,father)",)),
+                      replace(greek, id="c-both", edition="c")])
+        report = coverage.intersections(registry.DOCS, links, include_edition_excerpts=True)
+        section = report["intersections"]["editions"]
+        keys = {group["edition"]: key for key, group in section["groups"].items()}
+        self.assertEqual(len(section["pairs"]), 3)
+        for pair in section["pairs"]:
+            for row in pair["grants"]:
+                self.assertEqual(row["excerpt_ids"], {
+                    key: [p.id for p in links if keys[p.edition] == key
+                          and p.document == row["document"] and row["grant"] in p.grants]
+                    for key in (pair["left"], pair["right"])
+                })
+
+    def test_edition_excerpts_cli(self):
+        args = ("-B", "-m", "casaubon.coverage")
+        self.assertIn("--edition-excerpts", invoke(*args, "--help"))
+        report = json.loads(invoke(*args, "--edition-excerpts", "--json"))
+        text = invoke(*args, "--intersections", "--edition-excerpts")
+        pair, = report["intersections"]["editions"]["pairs"]
+        for row in pair["grants"]:
+            self.assertEqual(row.pop("excerpt_ids"), {
+                pair["left"]: ["nicaea-latin"], pair["right"]: ["nicaea-son"]})
+            self.assertIn(f"    [325] {row['grant']}\n"
+                          f"      {pair['left']} · nicaea-latin\n"
+                          f"      {pair['right']} · nicaea-son", text)
+        self.assertEqual(report, coverage.intersections(registry.DOCS, catalog.load()))
+
+    def test_empty_grants_abbreviation_with_edition_excerpts(self):
+        args = ("-B", "-m", "casaubon.coverage")
+        self.assertIn("--edition-excerpts", invoke(*args, "--help"))
+        for flags in ((), ("--json",)):
+            self.assertEqual(invoke(*args, "--e", *flags), invoke(*args, "--empty-grants", *flags))
+        combined = json.loads(invoke(*args, "--e", "--edition-excerpts", "--json"))
+        self.assertIn("empty_grants", combined)
+        pair, = combined["intersections"]["editions"]["pairs"]
+        self.assertEqual(pair["grants"][0]["excerpt_ids"],
+                         {pair["left"]: ["nicaea-latin"], pair["right"]: ["nicaea-son"]})
+
     def test_catalog_intersections(self):
         self.assertTrue(hasattr(coverage, "intersections"))
         passages = catalog.load()

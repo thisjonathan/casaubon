@@ -4,31 +4,65 @@
 
 ## Which distinctions matter when we compare arguments?
 
-The [opening experiment](../atlas.html) follows one passage from the
-Greek to two records that imply exactly the same things. A
-[general test](theory.md#when-is-a-particular-comparison-safe)
-determines when a later comparison can tell such records apart.
-The [support families](agreement-topology.md#which-proofs-travel-together)
-show how the same difference can change the shape of agreement
-across a collection. A [proposed independent reading of Leo](reading-test.md)
-sets out what would count as evidence that the distinction helps
-a reader interpret a new passage.
+Cyril’s [Twelfth Anathema](../../sources/catalog.json#L126-L139)
+asks for a confession both that the Word suffered in the flesh and
+that he was crucified in the flesh. What would an editor lose by
+keeping only the second participle? In the [offline atlas](../atlas.html),
+choosing **Record only crucifixion** leaves every conclusion intact
+because the editor’s rule `cross` infers suffering from crucifixion.
+Under fixed rules the two records remain equivalent however much
+evidence we pool with each before drawing conclusions.
+
+The [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
+puts the shorter record beside Gregory of Nazianzus’s
+[Letter 101](../../sources/catalog.json#L176-L189). Where Cyril speaks
+of having suffered, Gregory describes the capacity to suffer. The
+[registered reading](../../sources/12-gregory/case.json) takes the letter
+to affirm the event as well. On that reading both witnesses still
+affirm suffering, yet they can no longer prove it from premises they
+share. On a reading confined to capacity, Gregory’s fragment leaves
+the event undecided. Then even the fuller record of Cyril yields
+no common proof to lose.
 
 ## What does agreement on a doctrine tell us about its grounds?
 
-Cyril’s Twelfth Anathema confesses both the suffering of the Word
-and his crucifixion in the flesh. Since crucifixion already entails
-suffering in our calculus, an editor might think the shorter record
-would do just as well. Every verdict on every document would indeed
-survive the abbreviation. What disappears is a link with Gregory of
-Nazianzus that helps explain how the witnesses agree.
+The [test for safe comparison](theory.md#when-is-a-particular-comparison-safe)
+examines each rule whose conclusion a witness grants directly.
+Can we recover that conclusion using only those premises of the rule
+that the witness also grants? When any affirmation or denial may be
+entered directly, passing every such test is necessary and sufficient
+for equivalent records to stay equivalent on common ground.
+The registered reading of Gregory fails at `cross` because it grants
+suffering without crucifixion. [Constantinople II, anathema 10](../../sources/06-one-nature/case.json)
+supplies crucifixion, so this particular proof survives abbreviation.
 
-[The geometry of agreement](agreement-topology.md) follows that link
-through two questions about the Incarnation. Who was born of Mary?
-What did the Word assume? Either question completes the same triangle
-of agreements about the Passion. The [interactive experiment](../visualize.md#what-fills-the-triangle)
-shows why a change in the boundaries of Cyril’s excerpt can fill the
-triangle for one question while leaving it open for the other.
+In [the geometry of agreement](agreement-topology.md), the intact
+confession thus links two [families of witnesses](agreement-topology.md#which-proofs-travel-together)
+through different proofs. Gregory and the council complete the
+[triangle](../visualize.md#what-fills-the-triangle) by calling Mary
+*Theotokos*. Counting [each clause of XII separately](agreement-topology.md#what-counts-as-one-witness)
+keeps both proofs available but leaves no single witness to connect them.
+
+Could every side of that triangle support **the same claim** without
+the three witnesses sharing a proof? For any one sign, [pairwise proofs
+suffice](common-ground.md#when-do-pairwise-proofs-suffice) throughout
+the 22 individual fragments. But when three readers take different
+pairs of letters from Cyril’s Second Letter, Gregory’s Letter 101
+and Leo’s Tome, every pair of readers can prove the Word’s human
+suffering on common ground. All three together retain only the
+denial that he suffered in his divinity.
+
+What if the inference from crucifixion is itself disputed?
+In the [two-reader comparison](theory.md#what-if-the-inference-itself-is-in-dispute),
+A and B take identical premises from XII, but only A accepts `cross`.
+Both can affirm suffering from the full confession. With crucifixion
+alone, A still can. For B, and hence on the premises and rules they
+share, neither affirmation nor denial follows (OPEN).
+
+These hypothetical choices cannot tell us which inferences a historical
+author endorsed. The [independent reading exercise](reading-test.md) invites readers to
+identify and justify their own inferences in Leo’s Letter 28, §IV,
+before comparing accounts. The registered `Leo28` excerpt comes from §V.
 
 ## What can a reader recover from a damaged record?
 
@@ -220,10 +254,12 @@ lower bound for fixed selections need not hold for the depth of the
 question tree. How much this saves depends on what survives of the
 question itself. [When only the family is known](minimal-questions.md#when-only-the-family-is-known),
 two consultations suffice for hypostasis or will and one for nature
-or suffering, even with a fixed list chosen for that family. Losing
-the numeral makes Tertullian indispensable for hypostasis. Losing
-the family as well gives the adaptive examiner a two-question saving
-in the worst case when the record is accurate.
+or suffering, even with a fixed list chosen for that family. A tree
+could improve on two questions only if a single witness already
+settled the matter. Withholding the count at `Tert25` leaves two
+pairs tied in hypostasis alone. With the count restored but the family
+lost, the adaptive examiner saves two questions in the worst case
+when the record is accurate.
 
 With [one wrong verdict](minimal-questions.md#one-wrong-verdict), even
 all 22 witnesses can leave nine pairs of hidden claims indistinguishable.
@@ -339,6 +375,7 @@ remains with the historian.
 
 | Question | Finding | Reproduction |
 | --- | --- | --- |
+| [How many ways can a document be reconstructed from its consequences?](alternative-grants.md) | Exact closure has a least basis. For phrase answers, six extra questions restore one across all 22 fragments. | [Reconstruction test](../../tests/test_inquiry_alternative_grants.py) |
 | [Which echoes of John disappear with the notes?](concordance-noise.md) | Removing notes costs eleven leads in the baseline search. In nine, only the combination of reading and notes reaches three shared words. | [Greek retrieval test](../../tests/test_inquiry_concordance_noise.py) |
 | [How many kinds of missing evidence give the same OPEN verdict?](unknown-reasons.md) | Four kinds become five when additions need direct attestation. With one common choice of allowed premises, route counts and one question about suffering at Nestorius recover every minimal route. | [Completion and recovery test](../../tests/test_inquiry_unknown_reasons.py) |
 | [Which conclusions change if silence counts as denial?](negation-policy.md) | Denying before inference puts 15 inferred affirmations in conflict and supplies a new argument for union without fusion or division in four fragments. | [Timing and minimal premises](../../tests/test_inquiry_negation_policy.py) |
@@ -353,7 +390,7 @@ remains with the historian.
 | [How many wrong verdicts can obscure the identity of a reading?](error-correction.md) | Only the two will phrases can be confused by one wrong verdict. All seven survive one known erasure. | [Exhaustive check](../../tests/test_inquiry_error_correction.py) |
 | [Which distinction is easiest to lose?](fragile-readings.md) | With shared evidence, will and fusion versus number each cost three grants. Cairo §8 supplies both will counts, so two passages suffice for will while fusion versus number takes three. Independent accounts still tie at two withdrawals on one side and one on the other. At [Cyril12](fragile-readings.md#two-proofs-in-one-confession) one passage supplies two proofs of the same answer. [Withholding crucifixion alone](fragile-readings.md#when-can-a-withdrawal-expose-a-difference) distinguishes the full reading from one that grants only crucifixion, though no whole passage can. | [Grant and passage costs](../../tests/test_inquiry_fragile_readings.py) |
 | [Does the Latin Nicaea give us a second witness?](edition-independence.md) | Counting the translation separately keeps two more grants visible after one passage loss. Only after two losses does it help distinguish pairs, adding 26. | [Deletion test](../../tests/test_inquiry_edition_independence.py) |
-| [Can one bit preserve a disagreement?](translation-loss.md) | Asking whether exactly one sign follows preserves fixed-question distinctions under a common denial or assertion. [Asserting two personal wills](translation-loss.md#what-changes-when-a-asserts-two-personal-wills) changes two answers. When the target varies, [one objection per document](translation-loss.md#does-one-objection-per-document-suffice) can yield all four verdicts on human suffering. [Withholding Gregory’s event grant](translation-loss.md#does-capacity-alone-give-the-fourth-verdict) leaves three. No bit preserves all differences between readings. | [Exhaustive check](../../tests/test_research_translation_loss.py) |
+| [Can one bit preserve a disagreement?](translation-loss.md) | For a fixed question, common assertions alone pick out the same unique test as common denials. Exactly one sign must follow for a yes. [Asserting two personal wills](translation-loss.md#what-changes-when-a-asserts-two-personal-wills) makes the claim of one personal will OPPOSED at `681` and BOTH at `2014`. When the target varies, [one objection per document](translation-loss.md#does-one-objection-per-document-suffice) can yield all four verdicts on human suffering. [Withholding Gregory’s event grant](translation-loss.md#does-capacity-alone-give-the-fourth-verdict) leaves three. No bit preserves all differences between readings. | [Exhaustive check](../../tests/test_research_translation_loss.py) |
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 | [Can three documents establish what every pair misses?](hidden-bridges.md) | All 177 minimal signed supports are singletons. | [Exhaustive check](../../tests/test_research_hidden_bridges.py) |
 | [What can a triangle of agreements tell us?](agreement-topology.md) | Only two of 2,080 unions have nonzero first cohomology. The same cycle generates both and survives in the union of all three assertions. | [Independent calculation](../../tests/test_agreement_topology.py) |
@@ -363,10 +400,11 @@ remains with the historian.
 | [Can naming the Father carry the inference to Florence?](extra-axiom.md) | The Son’s participation takes two edits in the trial. No acyclic extension retaining the projections can make the Father premise necessary for joint origin. | [Bridge test](../../tests/test_inquiry_extra_axiom.py) |
 | [Does a smallest repair preserve agreement?](sign-repair.md) | Under an exclusive reading of John, both, one or neither of two minimum withdrawals can preserve agreement across the four clashing pairs. With a hypothetical third speaker denying procession from the Father, recording that relation separately reduces three minimum repairs to two. | [Repair test](../../tests/test_inquiry_sign_repair.py) |
 | [Do the dialogues reveal every rule?](minimal-rule-set.md) | 18 of 61 rules suffice and are necessary. Four pairs emerge on unasked questions. | [Exhaustive check](../../tests/test_inquiry_minimal_rule_set.py) |
+| [How far can a missing premise go unnoticed?](failure-locality.md) | One withdrawal can cost three signs. Five pairs of individually silent withdrawals change recorded answers. | [Withdrawal test](../../tests/test_inquiry_failure_locality.py) |
 | [Who endorses prior absence?](attribution.md) | Shared and pooled verdicts divide nine assignments into six classes. | [Exhaustive check](../../tests/test_research_attribution.py) |
 | [Does one supplier per sign preserve disagreement?](voice-compression.md) | Of 169 choices, 52 preserve pooled BOTH and 52 preserve opposition between speakers. Only 34 preserve both tests. | [Withdrawal test](../../tests/test_inquiry_voice_compression.py) |
 | [How many speaker choices identify a clash?](voice-cost.md) | Three fixed pair questions suffice with exclusive grants, nine with sharing. | [Exhaustive check](../../tests/test_inquiry_voice_cost.py) |
-| [How much must each speaker report for the pooled Marian title?](minimal-pool.md) | 8 messages each, even with a direct birth of the Word. Allowing denial raises the minimum to 16. | [Exhaustive check](../../tests/test_inquiry_minimal_pool.py) |
+| [How much must each speaker report for the pooled Marian title?](minimal-pool.md) | With direct birth allowed, each speaker needs 8 messages for the unrestricted verdict, 10 for the displayed birth route and 16 for all available routes. Allowing denial independently raises the verdict minimum to 16. When both solo answers are OPEN, 7 messages suffice and are necessary. With public grant counts the minimum falls to 3 for CID and 4 for CIDW. | [Exhaustive check](../../tests/test_inquiry_minimal_pool.py) |
 
 These studies compare witnesses across the collection or within a case. Each
 identifies a domain, a way to test an alternative explanation and a

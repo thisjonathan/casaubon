@@ -1,9 +1,47 @@
-"""Cumulative limits for finite core reduction."""
+"""Visit limits for one proper retraction and for complete core reduction."""
 
 from itertools import product
 import unittest
 
 from casaubon import explore
+
+
+class ProperRetractionSearchTests(unittest.TestCase):
+    def test_first_fold_precedes_minimality(self):
+        self.assertTrue(callable(getattr(explore, "search_retraction", None)))
+        pair = explore.Model((0, 1), {})
+        short = explore.search_retraction(pair, limit=2)
+        self.assertEqual((short.status, short.steps, short.pruned, short.witness),
+                         ("truncated", 2, 0, None))
+        found = explore.search_retraction(pair, limit=3)
+        self.assertEqual((found.status, found.steps, found.pruned, found.witness),
+                         ("found", 3, 0, {0: 0, 1: 0}))
+        self.assertTrue(explore.search_core(pair, limit=3).truncated)
+        self.assertEqual(explore.search_retraction(pair), found)
+        self.assertEqual(explore.search_retraction(pair, limit=None), found)
+        self.assertEqual(found.witness, explore.proper_retraction(pair))
+
+    def test_edge_exhausts_on_last_prune(self):
+        self.assertTrue(callable(getattr(explore, "search_retraction", None)))
+        edge = explore.Model((0, 1), {"E": {(0, 1)}})
+        short = explore.search_retraction(edge, limit=4)
+        self.assertEqual((short.status, short.steps, short.pruned, short.witness),
+                         ("truncated", 4, 1, None))
+        done = explore.search_retraction(edge, limit=5)
+        self.assertEqual((done.status, done.steps, done.pruned, done.witness),
+                         ("exhausted", 5, 2, None))
+        self.assertEqual(explore.search_retraction(edge), done)
+        self.assertEqual(explore.search_retraction(edge, limit=None), done)
+        self.assertEqual(done.witness, explore.proper_retraction(edge))
+
+    def test_limits_and_empty_root(self):
+        self.assertTrue(callable(getattr(explore, "search_retraction", None)))
+        empty = explore.Model((), {})
+        for limit in (-1, False, True, 1.0, "1"):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                explore.search_retraction(empty, limit=limit)
+        self.assertEqual(explore.search_retraction(empty, limit=0).status, "truncated")
+        self.assertEqual(explore.search_retraction(empty, limit=1).status, "exhausted")
 
 
 class CoreSearchTests(unittest.TestCase):

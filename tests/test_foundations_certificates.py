@@ -71,6 +71,33 @@ class RecoveryTests(unittest.TestCase):
             (29, TITLE, "supported"), (93, TITLE, "supported"), (95, TITLE, "both"),
         ])
 
+    def test_direct_title_roots_also_admit_a_one_step_proof(self):
+        _, answers = session_trace(examples())
+        rule = RULES["title"]
+        self.assertEqual((rule.premises, rule.conclusion), ((WORD, GOD), TITLE))
+        for number, key, constructor in ((35, "1994", "from-1994-5"), (60, "553", "from-553-9")):
+            with self.subTest(answer=number):
+                answer = answers[number - 1]
+                self.assertEqual((answer.number, answer.documents, answer.assumptions,
+                                  answer.query, answer.verdict),
+                                 (number, (key,), (), TITLE, "supported"))
+                root = next(s for s in answer.lemmas if s.name == answer.left)
+                self.assertEqual((root.literal, root.constructor, root.grant, root.premises),
+                                 (TITLE, constructor, "read-" + key, ()))
+                grants = DOCS[key].claims
+                self.assertEqual(layers(grants, RULES.values())[root.literal], 0)
+                # Measure the rule tree separately, even though its head is already present.
+                leaves = set(grants).intersection(rule.premises)
+                self.assertEqual(leaves, {WORD, GOD})
+                self.assertEqual(layers(leaves, (rule,))[TITLE], 1)
+
+        proof = (ROOT / "agda/Recovery.agda").read_text(encoding="utf-8")
+        for number in (35, 60):
+            self.assertIn(f"  distinct{number} : inferred{number} ≢ Base.fst answer-{number}",
+                          proof.splitlines())
+        guide = (ROOT / "docs/laws/Conversation.md").read_text(encoding="utf-8")
+        self.assertIn("`Recovery.TitleAlternatives`", guide)
+
     def test_marian_round_and_missing_identity(self):
         lines = (ROOT / "sources/04-ephesus/dialogue.txt").read_text().splitlines()
         reduced = [lines[1], lines[9]]

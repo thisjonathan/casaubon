@@ -134,6 +134,56 @@ class Basis:
                 failures[q] = lost
         return failures
 
+    def query_failures(self, retained, query):
+        """Map minimal losing inputs to their greatest equal-closure partners.
+
+        Compare one signed query after intersection with retained. Every
+        subset of the vocabulary is admissible. The query need not be an
+        eligible grant. An empty mapping means its presence is invariant.
+        """
+        keep = self.vocabulary.intersection(retained)
+        direct = frozenset(m for m in self.requirements.get(query, ()) if m <= keep)
+
+        def expansions(support):
+            # Recover each retained premise from the original input. Pruning
+            # supersets after each union also handles overlapping proofs.
+            family = (frozenset(),)
+            for p in support:
+                family = minimal(a | b for a in family for b in self.requirements[p])
+            return family
+
+        recovered = minimal(chain.from_iterable(map(expansions, direct)))
+        # A direct support is already minimal for query before intersection,
+        # so no recovered support can be a proper subset of it.
+        return {m: frozenset(p for p in self.vocabulary
+                             if any(s <= m for s in self.requirements[p]))
+                for m in recovered - direct}
+
+    def admissible_query_failures(self, records, retained, query):
+        """Return one (minimal loser, maximal winner) per split closure class.
+
+        Only the supplied finite records are admissible, each a subset of
+        this vocabulary. The signed query may lie outside it. An empty
+        frozenset means its presence after intersection is invariant.
+        """
+        family = set(map(frozenset, records))
+        if any(not r <= self.vocabulary for r in family):
+            raise ValueError("Use only input grants of this basis")
+        keep = self.vocabulary.intersection(retained)
+        supports_q = [m for m in self.requirements.get(query, ()) if m <= keep]
+        losers, winners = {}, {}
+        # Increasing size makes the first loss minimal and last win maximal.
+        # Break ties by sign name so the input order cannot select a witness.
+        for record in sorted(family, key=lambda r: (len(r), sorted(r))):
+            # C(record) intersected with the vocabulary determines C(record).
+            key = frozenset(p for p in self.vocabulary
+                            if any(m <= record for m in self.requirements[p]))
+            if any(m <= record for m in supports_q):
+                winners[key] = record
+            else:
+                losers.setdefault(key, record)
+        return frozenset((losers[k], winners[k]) for k in losers.keys() & winners.keys())
+
     def report(self, grants, queries):
         """Canonical summary for a sequence of unsigned queries."""
         state = frozenset(grants)

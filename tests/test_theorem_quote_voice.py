@@ -147,7 +147,9 @@ class QuoteVoiceTests(unittest.TestCase):
             session.turn(f"A {move} {P}")
             session.turn(f"A&B ? {P}")
             self.assertEqual(session.samples[-1][3], "both")
-            pools.append(set(close(*session.context(("A", "B")))))
+            pool = close(*session.context(("A", "B")))
+            self.assertEqual(pool[P].origin, "Arius · Church History I.4, close of letter")
+            pools.append(set(pool))
             self.assertEqual(pools[-1], initial)
             session.turn(f"A ? {P}")
             self.assertEqual(session.samples[-1][:4],
@@ -234,7 +236,8 @@ class QuoteVoiceTests(unittest.TestCase):
             self.assertTrue(path.is_file(), path)
         source = module.read_text(encoding="utf-8")
         article = guide.read_text(encoding="utf-8")
-        for theorem in ("PriorDerivation.equivalence", "PriorDerivation.forwardStatus",
+        for theorem in ("PriorDerivation.equivalence", "PriorDerivation.necessary",
+                        "PriorDerivation.backward", "PriorDerivation.forwardStatus",
                         "PriorDerivation.backwardStatus", "Documentary.backward",
                         "Documentary.replaceCommitment", "WithoutLetter.noBackward",
                         "Distributed.collapse", "Distributed.nested"):

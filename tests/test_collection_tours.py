@@ -10,6 +10,15 @@ from casaubon.registry import ROOT
 
 
 class TourTests(unittest.TestCase):
+    def test_tours_entry_scrolls_the_focused_heading_into_view(self):
+        page = collection.render()
+        self.assertIn('<h2 id="tour-title" tabindex="-1">Reading tours</h2>', page)
+        entry = page.partition("else if (!initial || location.hash) {")[2].partition("\n  }")[0]
+        self.assertRegex(entry,
+                         r"heading\)\.focus\(.*?\);\s*"
+                         r"if \(current === tours\) heading\.scrollIntoView\(.*?\);\s*"
+                         r"else window\.scrollTo\(0, 0\);")
+
     def outline(self):
         page = collection.render()
         self.assertIn('href="#tours"', page[:page.index("<main>")])

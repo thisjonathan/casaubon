@@ -72,6 +72,25 @@ class ResilientObservationsTests(unittest.TestCase):
                         seen.update(copies)
         self.assertEqual(checked, [6, 63, 600, 2880])
 
+    def test_shared_copy_binary_pairs(self):
+        # Different reading labels may have identical profiles.
+        counts = [0] * 6
+        for width in range(6):
+            profiles = tuple(product((0, 1), repeat=width))
+            for left, right in product(profiles, repeat=2):
+                differences = [k for k in range(width) if left[k] != right[k]]
+                counts[len(differences)] += 1
+                for keys in (tuple(range(width)), tuple(range(width)) * 2):
+                    shared = {copy for copy in profiles
+                              if compatible(left, copy, keys) and compatible(right, copy, keys)}
+                    self.assertEqual(bool(shared), len(differences) <= 2, (left, right, keys))
+                    if len(differences) <= 2:
+                        # Keep the left answer at the first named key only.
+                        copy = tuple(left[k] if k in differences[:1] else right[k]
+                                     for k in range(width))
+                        self.assertIn(copy, shared)
+        self.assertEqual(counts, [63, 258, 444, 392, 176, 32])
+
     def test_repeated_key_is_one_possible_error(self):
         rows = ((0, 0), (1, 1))
         keys = (0, 1, 1)
@@ -141,6 +160,9 @@ class ResilientObservationsTests(unittest.TestCase):
         self.assertIn("  certified :", source)
         self.assertIn("OneWill.certified", guide)
         self.assertIn("  uniqueReading :", source)
+        self.assertIn("  sharedCopy : ∀ {x y} → Cover x y → Shared x y", source.splitlines())
+        self.assertIn("Records.sharedCopy", source)
+        self.assertIn("ResilientObservations.sharedCopy", guide)
         self.assertIn("  collision : Explanation natural cairo × Explanation personal council", source)
         self.assertIn("ResilientObservations.uniqueReading", guide)
         self.assertIn("OneWill.collision", guide)

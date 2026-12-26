@@ -121,6 +121,57 @@ class ConcordanceNoiseTests(unittest.TestCase):
                           *map(str, counts), ", ".join(lost) or "—"]
                 self.assertIn("| " + " | ".join(fields) + " |", article.splitlines())
 
+    def test_note_four_assigned_to_its_lemma(self):
+        layers = {k: row for key in SIZES for k, row in reader_layers(key)}
+        source, target = ("oration-31", "27"), ("oration-31", "26")
+        notes = {source: {}, target: {}}
+        _, body = tei._load_edition("oration-31")
+        for ref, ordinal, node in tei._notes(body):
+            k = ("oration-31", ref)
+            if k in notes:
+                notes[k][ref, ordinal] = tei._section_text([node])
+        for k, collection in notes.items():
+            self.assertEqual(" ".join(collection.values()), layers[k][2])
+        note_id = ("27", 4)
+        self.assertTrue(notes[source][note_id].startswith("3. ἐν ἀρχῇ τοῦ εὑ.]"))
+        self.assertIn("ἐν ἀρχῇ τοῦ εὐαγγελίου", layers[target][0])
+
+        john = library.read_book("wh")
+        queries = {v: keys(john[v], False) - keys(STOP, False) for v in ("1:1", "15:26")}
+        readings = {k: keys(p + " " + q, False) for k, (p, q, _) in layers.items()}
+        self.assertEqual(readings[target] & queries["1:1"], {"εν", "αρχη", "ην"})
+        self.assertEqual(readings[source] & queries["1:1"], {"εν", "ην"})
+        written = keys(john["1:1"], True) - keys(STOP, True)
+        self.assertEqual(keys(layers[target][0], True) & written, {"εν", "ην"})
+
+        def losses():
+            lost, mixed = set(), set()
+            for k, (_, _, text) in layers.items():
+                apparatus = keys(text, False)
+                for verse, query in queries.items():
+                    reading = readings[k] & query
+                    matches = apparatus & query
+                    if len(reading) < 3 <= len(reading | matches):
+                        lost.add((verse, k))
+                        if len(matches) < 3:
+                            mixed.add((verse, k))
+            return lost, mixed
+
+        before = losses()
+        notes[target][note_id] = notes[source].pop(note_id)
+        for k, collection in notes.items():
+            layers[k] = (*layers[k][:2], " ".join(collection.values()))
+        after = losses()
+        for old, new, original, revised in zip(before, after, (8, 7), (7, 6)):
+            self.assertEqual(sum(v == "1:1" for v, _ in old), original)
+            self.assertEqual(sum(v == "1:1" for v, _ in new), revised)
+            self.assertEqual(new, old - {("1:1", source)})
+        self.assertEqual(tuple(map(len, before)), (11, 9))
+        self.assertEqual(tuple(map(len, after)), (10, 8))
+        self.assertTrue(PAPER.is_file(), PAPER)
+        article = " ".join(PAPER.read_text(encoding="utf-8").split())
+        self.assertIn("ten losses across both verses, eight of them mixed", article)
+
     def test_paper_and_index(self):
         self.assertTrue(PAPER.is_file(), PAPER)
         article = PAPER.read_text(encoding="utf-8")

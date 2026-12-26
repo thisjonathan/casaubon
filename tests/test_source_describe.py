@@ -72,6 +72,45 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(report["verdict"], "supported")
         self.assertEqual(report["proofs"][0]["premises"][0]["claim"], passage["grants"][0])
 
+    def test_catalog_json_modes_and_mapped_question(self):
+        guide = (ROOT / "docs/cli/README.md").read_text(encoding="utf-8")
+        prose = " ".join(guide.split())
+        self.assertIn("`catalog crucifixus --json` returns an excerpt array", prose)
+        self.assertIn("`catalog --phrase crucifixus --json` returns an object with "
+                      "`hits` and `truncated`", prose)
+        self.assertIn("(../catalog/README.md#ask-a-signed-question-about-each-hit)", guide)
+        claim = "suffered(word,human)"
+        self.assertIn("python3 -B -m casaubon catalog --phrase crucifixus "
+                      f"--with-mapping --question '{claim}' --json", guide.splitlines())
+
+        def catalog(*args):
+            result = self.invoke("catalog", *args, "--json")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout)
+
+        excerpts = catalog("crucifixus")
+        self.assertIsInstance(excerpts, list)
+        passage, = excerpts
+        self.assertEqual(passage["id"], "leo-cross")
+        phrase = catalog("--phrase", "crucifixus")
+        self.assertIsInstance(phrase, dict)
+        self.assertEqual(set(phrase), {"hits", "truncated"})
+        self.assertIs(phrase["truncated"], False)
+        hit, = phrase["hits"]
+        self.assertEqual((hit["id"], hit["start"], hit["end"]), (passage["id"], 21, 31))
+        self.assertEqual(passage["excerpt"][hit["start"]:hit["end"]], "crucifixus")
+
+        mapped = catalog("--phrase", "crucifixus", "--with-mapping", "--question", claim)
+        annotated, = mapped["hits"]
+        self.assertEqual(annotated["id"], hit["id"])
+        self.assertEqual(annotated["mapping"]["document"], "Leo28")
+        answer = annotated["question"]
+        self.assertEqual((answer["claim"], answer["key"]), (claim, "Leo28"))
+        self.assertEqual((answer["direct"], answer["document"]), ("OPEN", "SUPPORTED"))
+        ground = answer["grounds"][claim]
+        self.assertTrue(ground["origin"].startswith("cross · "))
+        self.assertEqual(ground["premises"], ["crucified(word,human)"])
+
     def test_no_dispatch(self):
         self.inventory()
         result = self.invoke("describe", "--json", "generate")

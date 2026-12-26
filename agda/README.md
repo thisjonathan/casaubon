@@ -9,6 +9,7 @@ they can prove together has a precise form in Agda.
 | Question | Formal development | Reading guide |
 | --- | --- | --- |
 | When can equal conclusions replace equal premises? | [Presentations](Presentations.agda) | [Pooling and comparison](../docs/research/theory.md#when-is-a-particular-comparison-safe) |
+| What if a reader withholds an inference? | [Agreement](Agreement.agda) | [Two records of Cyril](#what-if-a-reader-withholds-an-inference) |
 | What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Grant inclusion](../docs/laws/KnowledgeOrder.md) · [Who keeps which grants?](../docs/laws/Conversation.md) |
@@ -132,6 +133,116 @@ to `Leo28`, using crucifixion to recover the human suffering that Cyril
 grants directly.
 The [Python test](../tests/test_knowledge_order.py) checks all 16 ordered
 pairs using local grants independently of the Agda proof.
+
+### What if a reader withholds an inference?
+
+The substitution of Leo for Cyril depends on a step that Cyril’s own
+wording lets a reader avoid. In Anathema XII the object of the required
+confession includes both *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ*.
+The repeated *σαρκὶ* in the [local Greek excerpt](../sources/catalog.json#L126-L139)
+gives the editor reason to specify a human respect for each event.
+Accordingly [`Cyril12`](../sources/04-ephesus/case.json#L51-L60)
+grants both suffering (P) and crucifixion (K) of the Word in his
+humanity. The [linked Greek edition](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+was not consulted.
+
+An editor might keep only K because the rule `cross` recovers P.
+The [pooling theorem](Presentations.agda) explains just how far this
+economy goes. Since the two records have equal closure under the
+editor’s rules, adding any further grants to both preserves that
+equality. The rules stay fixed throughout the proof.
+
+Now let two readers take the shorter record and let only one accept
+`cross`. Pooling their grants and permissions supplies the inference,
+but a [comparison on common grounds](../docs/research/theory.md#what-if-the-inference-itself-is-in-dispute)
+has to do without it. Like the reader who withheld the rule, the pair
+can establish neither sign of P. The answer is OPEN in this fragment.
+With the full record both readers can cite the first participle directly.
+The compression thus costs them an independent warrant for suffering.
+Both the shorter record and the choices about `cross` are hypothetical.
+
+How can we count permission among the premises when a reader actually
+chooses which rules to use? [`Permissions.Program.equivalent`](Agreement.agda)
+translates finite proofs in both directions. In `Restricted`, each
+available rule name carries evidence of acceptance. In `Static.Guarded`,
+an application requires a separate permission premise. At every step
+`Static.insert` moves the evidence from the name to that premise.
+Since only inputs can supply permission, `invert` recovers acceptance
+and `erase` rebuilds the restricted proof. This preserves derivability
+of every ordinary atom, without identifying proofs or their minimal
+grounds. Rule bodies are finite lists, possibly empty.
+
+Suppose instead that ordinary premises can issue a permission. Insertion
+still works. At fixed grants and acceptances the reverse translation
+works for all ordinary atoms exactly when the restricted closure respects
+every rule whose permission has a guarded proof. Necessity follows by
+inserting the body proofs, applying the rule and translating back.
+For sufficiency, induction recovers each body premise in the restricted
+closure, where any route to the head suffices (`Explicit.necessary`
+and `Explicit.sufficient`).
+
+We can test this condition using the restricted closure alone. For each
+producer, whenever that closure contains both the producer’s premises
+and the licensed rule’s premises, it must contain the head. The producer
+would then supply a permission (`inspect`). Conversely, induction on
+the two sets of premise proofs recovers the head by this test (`recover`).
+For example, if K itself licenses `cross`, both sets require just K.
+The shorter record with `cross` withheld fails the test because it lacks P
+(`Permissions.XII.failure`). The full record passes by the direct grant
+(`Permissions.XII.harmless`). A new permission can leave every answer intact.
+
+### Can both readers keep their answers while their common answer changes?
+
+Suppose the reader who withholds `cross` keeps both participles of
+Anathema XII, while the reader who accepts it keeps only crucifixion.
+Each can now affirm suffering. The first cites *παθόντα σαρκὶ* and
+the second infers suffering from crucifixion. Yet the first reader
+cannot offer the inference as common ground, and the second cannot
+offer the direct grant. Intersecting their grants and accepted rules
+before drawing conclusions leaves only K in play. Neither P nor its
+denial follows, so the common answer is OPEN.
+
+If K itself licenses `cross`, the same shared premise supplies both
+permission and the evidence needed to use it. The common answer becomes
+SUPPORTED even though neither reader gains a single conclusion
+(`Permissions.XII.individual`, `common-open` and `common-supported`).
+Pooling would already have supplied both routes to P and concealed
+the change. The experiment leaves the reading of Cyril’s words fixed.
+It shows why preserving each reader’s answers gives an editor too
+little reason to treat an inference as common ground.
+
+The one-context test above applies directly to the intersection. What
+can the two individual tests contribute? In
+[`Permissions.Comparison.transfer`](Agreement.agda), a producer is
+conservative for a reader if every conclusion obtainable with it already
+has a restricted proof. Consider any producer whose premises and whose
+licensed rule body have restricted proofs on common grounds. Projecting
+each grant and each rule acceptance in those proofs to either reader
+lets that reader apply the individual test. Thus `separate` supplies
+two restricted proofs of the head, possibly by entirely different routes.
+
+Under these individual hypotheses, common conservativity is equivalent
+to recovering **one proof from common inputs** for each such head
+(`Reconcile`). Necessity follows from the test at the intersection
+alone. Conversely, applying this recovery to the two proofs just
+obtained supplies precisely the common test that `recover` needs.
+There is no obligation to reconcile other conclusions the readers
+happen to share. In XII the obligation arises for P itself, and
+`no-reconciliation` proves that it cannot be met. The impossibility
+of a proof here supplies no signed denial of suffering.
+
+The Agda example isolates `cross`. The [executable comparison](../tests/test_grounds_common_rule.py)
+keeps the other registered rules available across all sixteen ordered
+pairs formed from the two records and two acceptance choices. Both
+individual closures stay fixed in nine pairs. Only the two orders of
+the pair above change their common closure among those nine. Permissions
+and the trial producer stay outside the dialogue certificates. From the
+repository root the checks run with
+
+```sh
+python3.12 -B -m unittest tests.test_grounds_common_rule
+(cd agda && agda --safe --without-K --no-libraries All.agda)
+```
 
 ### What survives a temporary agreement?
 
@@ -281,11 +392,30 @@ Decidable equality of **readings** lets `uniqueReading` return an equality
 of labels. Neither keys nor answers need decidable equality. The result
 guarantees at most one compatible reading and supplies no existence test.
 
+Why can’t two distinguishing keys give the same guarantee? Suppose we
+can name keys `a` and `b` that cover every disagreement between two
+readings. [ResilientObservations.sharedCopy](Separation.agda) takes the
+first reading’s answer at `a` and the second’s everywhere else. The
+second reading can fault only `a`. Any error for the first must be a
+disagreement away from `a`, which the cover places at `b`. The result
+packages this copy with both proofs of compatibility. Taking the council
+as `a` and Cairo as `b` gives precisely **(OPPOSED, SUPPORTED)** above.
+
+The construction needs a decision only on whether a key equals `a`.
+It compares neither answers nor readings. A single disagreement permits
+the same name twice, and repeated occurrences of a key receive the same
+answer. When there are no disagreements, the empty cover (`none`) lets
+us copy the first reading throughout, even with no keys to name. This
+converse requires evidence of a cover. Merely refuting the existence of
+three witnesses does not supply the names or the decision procedure.
+
 The [regression](../tests/test_theorem_resilient_observations.py) finds
 exactly one other collision, **(OPEN, OPPOSED)**, among all 16 records.
-It also checks the implication on binary tables with zero through three
-readings and zero through five keys by generating every unchanged and
-single-bit copy.
+For zero through five binary keys it checks uniqueness on tables of up
+to three readings by generating every unchanged and single-bit copy.
+For each pair it also tries every binary record, with the keys listed
+once and then twice. A shared copy exists exactly when the readings
+disagree on two or fewer distinct keys.
 
 ### Does a second count protect the reading?
 
@@ -317,8 +447,9 @@ depend on the same passage.
 Suppose instead that a copyist could replace a whole row. A copy with
 (OPPOSED, SUPPORTED) for the council and (SUPPORTED, OPPOSED) for Cairo
 retains the natural reader’s council and the personal reader’s Cairo.
-[JointWill.blockCollision](Separation.agda) proves both explanations.
-Each requires changing two answers in just one document. The second
+[JointWill.blockCollision](Separation.agda) uses the same two-key cover
+as `OneWill.collision`, now copying a pair of verdicts at each key.
+Each explanation requires changing two answers in just one document. The second
 question added a distinction within each row without giving us a third
 document. The regression checks all 256 copies under both allowances,
 including the reverse mixture. The [collection-wide study](../docs/research/error-correction.md)

@@ -41,6 +41,37 @@ class ReplayScrubTests(unittest.TestCase):
         self.assertIn("Direct signed grants", state)
         self.assertIn("Premises marked with a turn number are hypothetical.", move)
 
+    def test_counterpositions_qualify_only_the_count_in_dispute(self):
+        pages = self.pages(CASES["11"].path.read_text(encoding="utf-8").splitlines())
+        for line, faculty, origin in (
+            (40, "naturalwills", "Monothelite, turn 38"),
+            (41, "operations", None),
+            (42, "naturalwills", None),
+            (43, "operations", "Monoenergist, turn 39"),
+        ):
+            with self.subTest(line=line):
+                move = pages[line - 1].split("<aside>")[0]
+                self.assertIn(f"count({faculty},two)  ←  681 · Exposition, natural volitions and action", move)
+                if origin:
+                    self.assertIn("<strong>BOTH</strong>", move)
+                    self.assertIn(f"count({faculty},one)  ←  {origin}", move)
+                    self.assertIn("Premises marked with a turn number are hypothetical.", move)
+                else:
+                    self.assertIn("<strong>SUPPORTED</strong>", move)
+                    self.assertEqual(move.count("<pre>"), 1)
+                    self.assertNotIn("hypothetical", move.lower())
+
+    def test_requested_rule_alone_uses_turn_premises(self):
+        page = self.pages(["use 681", "A + born(child,mary,human)",
+                           "A + sameperson(child,word)", "A by title"])[-1]
+        move = page.split("<aside>")[0]
+        disclosure, judgment = move.split("</details>")
+        self.assertIn("requested rule", disclosure)
+        self.assertIn("born(child,mary,human)  ←  A, turn 2", disclosure)
+        self.assertIn("theotokos(mary)  ←  681 · Exposition", judgment)
+        self.assertNotIn(", turn ", judgment)
+        self.assertIn("Premises marked with a turn number are hypothetical.", move)
+
     def test_withdrawn_proof_keeps_hypothetical_origin(self):
         page = self.pages(["push", "B + fusion", "pop"])[-1]
         self.assertIn("No speakers in scope.", page)

@@ -1,4 +1,5 @@
 """Compare separate and pooled watches."""
+import inspect
 import json
 import subprocess
 import sys
@@ -9,6 +10,66 @@ from casaubon.registry import CASES, ROOT
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_alternatives_beyond_the_selected_birth_proof(self):
+        self.assertIn("max_checks", inspect.signature(timeline.compare).parameters)
+        title = "theotokos(mary)"
+        lines = ["A + born(child,mary,human)", "B + sameperson(child,word)",
+                 "B + born(word,mary,human)", "A + god(word)"]
+        session, record = timeline.trace(lines, "A&B", title)
+        original = json.dumps(record)
+        default = timeline.compare(record)
+        rows = timeline.compare(record, max_checks=3)
+        detail = rows[-1]["distributed"][title]
+        self.assertEqual(detail.pop("alternatives"), {
+            "A": {"max_checks": 3, "checked": 3, "truncated": False,
+                  "sets": [["born(word,mary,human)"], ["sameperson(child,word)"]]},
+            "B": {"max_checks": 3, "checked": 1, "truncated": False,
+                  "sets": [["god(word)"]]},
+        })
+        self.assertEqual(rows, default)
+        self.assertEqual(detail["first_line"], 4)
+        self.assertEqual([(g["claim"], g["new"]) for g in detail["grants"]],
+                         [("born(word,mary,human)", False), ("god(word)", True)])
+        self.assertEqual(detail["additions"], {"A": ["born(word,mary,human)"], "B": ["god(word)"]})
+        limited = timeline.compare(record, max_checks=1)[-1]["distributed"][title]["alternatives"]
+        self.assertEqual(limited["A"], {"max_checks": 1, "checked": 1, "truncated": True,
+                                        "sets": [["born(word,mary,human)"]]})
+        self.assertFalse(limited["B"]["truncated"])
+        self.assertEqual(json.dumps(record), original)
+        self.assertEqual(session, dialogue.run(lines, quiet=True))
+
+    def test_first_distribution_uses_only_current_direct_grants(self):
+        self.assertIn("max_checks", inspect.signature(timeline.compare).parameters)
+        title = "theotokos(mary)"
+        lines = ["A uses Nestorius", "B + born(child,mary,human)", "B + sameperson(child,word)",
+                 "push", "B + born(word,mary,human)", "pop"]
+        _, record = timeline.trace(lines, "B&A", "!" + title)
+        rows = timeline.compare(record, max_checks=3)
+        found = [r["line"] for r in rows if "alternatives" in r["distributed"].get(title, {})]
+        self.assertEqual(found, [3])
+        result = rows[2]["distributed"][title]["alternatives"]
+        self.assertEqual(result["A"]["sets"], [["born(child,mary,human)", "sameperson(child,word)"]])
+        self.assertEqual(result["B"]["sets"], [["god(word)"]])
+        for limit in (-1, True, 1.5):
+            with self.assertRaises(ValueError):
+                timeline.compare(record, max_checks=limit)
+
+    def test_bounded_comparison_cli(self):
+        self.assertIn("max_checks", inspect.signature(timeline.compare).parameters)
+        cmd = [sys.executable, "-B", "-m", "casaubon.timeline", "10", "A&B", "theotokos(mary)"]
+
+        def invoke(*flags):
+            return subprocess.run([*cmd, *flags], cwd=ROOT, capture_output=True, encoding="utf-8")
+
+        self.assertNotEqual(invoke("--max-checks", "0").returncode, 0)
+        output = invoke("--compare", "--max-checks", "0")
+        self.assertEqual(output.returncode, 0, output.stderr)
+        self.assertEqual(output.stdout.count("TRUNCATED"), 2)
+        rows = json.loads(invoke("--compare", "--max-checks", "0", "--json").stdout)["turns"]
+        result = next(r for r in rows if r["line"] == 8)["distributed"]["theotokos(mary)"]
+        self.assertEqual(result["alternatives"]["A"],
+                         {"max_checks": 0, "checked": 0, "truncated": True, "sets": []})
+
     def test_trial_against_separate_watches(self):
         self.assertTrue(hasattr(timeline, "compare"))
         lines = CASES["10"].path.read_text(encoding="utf-8").splitlines()

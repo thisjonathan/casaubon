@@ -80,6 +80,49 @@ class MarcellusContextTests(unittest.TestCase):
         son = "μήτε εἶναι μήτε προϋφεστάναι τὸν τοῦ θεοῦ υἱόν"
         self.assertIn(f"{son}, {summary}", sections[-1].findtext("p", namespaces=ns))
         self.assertIn(son, self.study)
+        endings = (
+            "ὁ λόγος οὗτος τοῦ πατρὸς ὤν.",
+            "ἑτοιμάζων αὐτόν.|",
+            "ἔσται γὰρ τηνικαῦτα τοῦθ’ ὅπερ πρότερον ἦν.",
+        )
+        for (quote,), ending in zip(quotes[:3], endings, strict=True):
+            self.assertTrue("".join(quote.itertext()).rstrip().endswith(ending), ending)
+        last = quotes[2][0]
+        self.assertIn("ὡς λόγος, ἑνωθῇ τῷ θεῷ", "".join(last.itertext()))
+        self.assertTrue(last.tail.lstrip().startswith("διὰ τοσούτων Μάρκελλος"))
+
+    def test_creation_and_generation(self):
+        passage = self.study.split("## Does Marcellus supply Collapse’s premise?")[-1]
+        passage = " ".join(passage.split("## Can a reader supply")[0].split())
+        self.assertIn("At 2.2.39", passage)
+        self.assertIn("At 2.2.43", passage)
+        self.assertIn("`word` already names the Son", passage)
+        self.assertIn("the creation of the world", passage)
+        self.assertIn("the generation of the Son", passage)
+
+    def test_two_objections_in_separate_pools(self):
+        identity = "sameperson(word,father)"
+        prior = "priorabsence(word)"
+        essence = "sameessence(word,father)"
+        for move, grants, synod, nicaea in (
+            (f"Trial ~ {identity}", (), "opposed", "opposed"),
+            (f"Trial + {identity}", (identity,), "both", "opposed"),
+            (f"Trial + {prior}", (prior,), "opposed", "both"),
+            (f"Trial + {essence}", (essence,), "opposed", "opposed"),
+        ):
+            with self.subTest(move=move):
+                session = dialogue.run([
+                    "Nicaea uses 325",
+                    "Synod uses 382",
+                    move,
+                    f"Nicaea&Trial ? {prior}",
+                    f"Synod&Trial ? {identity}",
+                ], quiet=True)
+                self.assertEqual([s[:4] for s in session.samples[-2:]], [
+                    (("325",), grants, prior, nicaea),
+                    (("382",), grants, identity, synod),
+                ])
+                self.assertIn(f"`{move}`", self.study)
 
     def test_beforeages_trial_and_disputed_affirmations(self):
         ages, prior, identity = "beforeages(word)", "priorabsence(word)", "sameperson(word,father)"

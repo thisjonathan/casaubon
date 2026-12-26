@@ -257,7 +257,7 @@ def _positions(words, terms, gap, prefix=()):
             yield from _positions(words, terms, remaining, prefix + (i,))
 
 
-def _answer(passage, claim, closures):
+def _answer(passage, claim, closures, excerpt_verdicts):
     from . import dialogue
 
     key = passage.document
@@ -265,6 +265,13 @@ def _answer(passage, claim, closures):
         "claim": claim, "direct": dialogue.status(passage.grants, claim).upper(),
         "key": key, "document": None, "grounds": {},
     }
+    if excerpt_verdicts is not None:
+        # One question per search. Excerpts sharing a document can differ in grants.
+        grants = passage.grants
+        if grants not in excerpt_verdicts:
+            local = dialogue.close(local=dict.fromkeys(grants, passage.id))
+            excerpt_verdicts[grants] = dialogue.status(local, claim).upper()
+        answer["excerpt_closure"] = excerpt_verdicts[grants]
     if key is not None:
         if key not in closures:
             closures[key] = dialogue.close((key,))
@@ -280,7 +287,7 @@ def _answer(passage, claim, closures):
 
 
 def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mapping=False,
-                   caseless=False, question=None):
+                   caseless=False, question=None, excerpt_closure=False):
     """Find ordered whole words with half-open offsets in original excerpts.
 
     >>> from casaubon import catalog
@@ -293,6 +300,16 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
 
     question accepts a canonical signed literal. Compare direct grants of
     the entire excerpt with the linked document's closure, if available.
+    With a question, excerpt_closure=True adds the verdict after applying
+    the registered rules to that excerpt's mapped grants alone, regardless
+    of the displayed context. OPEN means neither sign follows in that scope.
+    Unlinked excerpts have no grants and no document verdict. Grounds still
+    describe the document alone.
+
+    >>> result = catalog.phrase_windows(catalog.load(), "crucifixus",
+    ...     question="suffered(word,human)", excerpt_closure=True)
+    >>> result["hits"][0]["question"]["excerpt_closure"]
+    'SUPPORTED'
     """
     for name, value, low, high in (
         ("gap", gap, 0, 8), ("context", context, 0, 50), ("limit", limit, 1, 1000)
@@ -303,9 +320,12 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
     if not 1 <= len(terms) <= 8:
         raise ValueError("--phrase expects 1 to 8 words")
 
+    if excerpt_closure and question is None:
+        raise ValueError("--excerpt-closure requires --question")
     if question is not None:
         require_canonical(question)
     closures = {}
+    excerpt_verdicts = {} if excerpt_closure else None
     hits = []
     for passage in passages:
         text = passage.excerpt
@@ -334,7 +354,7 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
                     "grants": {g: DOCS[passage.document].claims[g] for g in passage.grants},
                 }
             if question is not None:
-                hit["question"] = _answer(passage, question, closures)
+                hit["question"] = _answer(passage, question, closures, excerpt_verdicts)
             hits.append(hit)
     return {"hits": hits, "truncated": False}
 
@@ -353,12 +373,15 @@ class _PassageId(argparse.Action):
 
 
 def configure(parser):
+    parser.formatter_class = argparse.RawDescriptionHelpFormatter
+    parser.epilog = ("python3.12 -B -m casaubon catalog --phrase crucifixus "
+                     "--question 'suffered(word,human)' --excerpt-closure")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("query", nargs="?", help="accent-insensitive substring")
     mode.add_argument("--word", "--w", help="find a whole word in excerpts only")
     mode.add_argument("--phrase", help="find 1–8 ordered whole words in excerpts")
     mode.add_argument("--frequencies", action="store_true", help="index excerpt words by frequency")
-    parser.add_argument("--expand-iota", action="store_true",
+    parser.add_argument("--expand-iota", "--ex", action="store_true",
                         help="also match Greek iota subscripts written as a separate iota")
     parser.add_argument("--gap", type=int, help="total skipped words in --phrase (0–8, default 0)")
     parser.add_argument("--context", type=int, help="words per side of --phrase (0–50, default 3)")
@@ -367,6 +390,10 @@ def configure(parser):
                         help="show excerpt readings and direct grants for --phrase hits")
     parser.add_argument("--question", metavar="CLAIM",
                         help="compare direct excerpt grants and document closure for a signed --phrase question")
+    parser.add_argument("--excerpt-closure", action="store_true",
+                        help="with --phrase and --question, apply rules to each whole excerpt's "
+                             "mapped grants alone. OPEN is relative to those grants and rules. "
+                             "Unlinked hits have no document verdict. Grounds cover the document only.")
     # Keep the formerly unique abbreviations when adding phrase options.
     parser.add_argument("--language", "--l", choices=("grc", "la"))
     parser.add_argument("--document", metavar="KEY",
@@ -402,6 +429,8 @@ def format_passage(p):
 
 
 def show(args):
+    if args.excerpt_closure and args.question is None:
+        raise ValueError("--excerpt-closure requires --question")
     if args.question is not None and args.phrase is None:
         raise ValueError("--question requires --phrase")
     if args.with_mapping and args.phrase is None:
@@ -427,7 +456,8 @@ def show(args):
     )
     if args.phrase is not None:
         result = phrase_windows(matches, args.phrase, with_mapping=args.with_mapping,
-                                caseless=args.expand_iota, question=args.question, **options)
+                                caseless=args.expand_iota, question=args.question,
+                                excerpt_closure=args.excerpt_closure, **options)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif not result["hits"]:
@@ -451,6 +481,8 @@ def show(args):
                     answer = hit["question"]
                     print(f"  Question · {answer['claim']}")
                     print(f"    Direct excerpt grants · {answer['direct']}")
+                    if "excerpt_closure" in answer:
+                        print(f"    Excerpt closure · {answer['excerpt_closure']}")
                     if answer["document"] is None:
                         print("    No document judgment available")
                     else:

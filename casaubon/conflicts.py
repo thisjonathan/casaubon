@@ -58,7 +58,7 @@ def _pair(left, right):
 
 
 def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False,
-            max_pairs=None, full_without=False, known_signs=False):
+            max_pairs=None, full_without=False, known_signs=False, first_witnesses=False):
     """One check per subset, including the empty set. Assumptions are (name, literal) pairs.
 
     With explain_pooling, each conflict lists signed roots in requires_pooling
@@ -77,6 +77,9 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
     With known_signs=True, list the query and its opposite, query first,
     whenever witnessed in any checked subset. They may come from different
     subsets. An absent sign remains unresolved until the search is complete.
+
+    With first_witnesses=True, return the first checked subset and one proof
+    for each witnessed sign, query first. This omits alternative grounds.
     """
     if max_pairs is not None and (type(max_pairs) is not int or max_pairs < 1):
         raise ValueError("Give a positive integer for --max-pairs.")
@@ -93,6 +96,9 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
         report["full_without"] = None
     if known_signs:
         report["known_signs"] = []
+    if first_witnesses:
+        witnesses = {}
+        report["first_witnesses"] = []
 
     # Monotonicity makes one-element deletions sufficient for each sign too.
     if max_pairs is not None:
@@ -119,6 +125,11 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
             if known_signs and len(report["known_signs"]) < 2:
                 seen = report["known_signs"]
                 report["known_signs"] = [p for p in roots if p in seen or p in graph]
+            if first_witnesses and len(witnesses) < 2:
+                for p in roots:
+                    if p in graph and p not in witnesses:
+                        witnesses[p] = dict(members=list(subset), proof=_trace(graph, p))
+                        report["first_witnesses"] = [witnesses[r] for r in roots if r in witnesses]
             members = frozenset(subset)
             verdict = status(graph, query)
             current[members] = verdict
@@ -248,8 +259,15 @@ def _display(report):
     print(f"Checked {report['checked']} subsets (limit {report['max_checks']}).")
     if "known_signs" in report:
         print("Known signs:", ", ".join(report["known_signs"]) or "none witnessed")
-        if report["truncated"] and len(report["known_signs"]) < 2:
-            print("Unwitnessed signs remain unresolved until the search is complete.")
+    if "first_witnesses" in report:
+        print("First witnesses (one proof per sign):" if report["first_witnesses"]
+              else "First witnesses: none witnessed")
+        for witness in report["first_witnesses"]:
+            print("  Subset:", ", ".join(witness["members"]) or "(empty)")
+            _show(witness["proof"], "    ")
+    signs = report.get("known_signs", report.get("first_witnesses"))
+    if signs is not None and report["truncated"] and len(signs) < 2:
+        print("Unwitnessed signs remain unresolved until the search is complete.")
     if report["truncated"]:
         print("INCOMPLETE. Additional minimal conflicts may exist.")
     else:
@@ -307,7 +325,11 @@ Full-pool deletions require all 2^n subsets (three members, eight checks):
 
 Both signs are witnessed separately before the fourth check tests the pair:
   python3.12 -B -m casaubon.conflicts 'priorabsence(word)' \
-    --doc 325 --doc Arius --max-checks 3 --known-signs""")
+    --doc 325 --doc Arius --max-checks 3 --known-signs
+
+The first witness for each sign gives one proof and omits alternative grounds:
+  python3.12 -B -m casaubon.conflicts 'priorabsence(word)' \
+    --doc 325 --doc Arius --max-checks 3 --first-witnesses --json""")
     parser.add_argument("query", nargs="?", help="signed typed formula (omit for --repairs)")
     parser.add_argument("--repairs", action="store_true",
                         help="drop documents to clear all clashes, keeping assumptions fixed")
@@ -324,6 +346,9 @@ Both signs are witnessed separately before the fourth check tests the pair:
     parser.add_argument("--known-signs", action="store_true",
                         help="list signs witnessed in checked subsets, query first. "
                              "Unwitnessed signs remain unresolved until exhaustion.")
+    parser.add_argument("--first-witnesses", action="store_true",
+                        help="show the first checked subset and one proof per witnessed sign, "
+                             "query first, even before a conflict is found")
     parser.add_argument("--protect", action="append", default=[], metavar="KEY",
                         help="keep a selected document in every repair (repeatable)")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
@@ -335,6 +360,8 @@ Both signs are witnessed separately before the fourth check tests the pair:
     args = parser.parse_args(argv)
     try:
         if args.repairs:
+            if args.first_witnesses:
+                parser.error("--first-witnesses requires a query without --repairs.")
             if args.known_signs:
                 parser.error("--known-signs requires a query without --repairs.")
             if args.full_without:
@@ -355,7 +382,7 @@ Both signs are witnessed separately before the fourth check tests the pair:
             report = analyze(args.query, docs=args.doc, assumptions=args.assume,
                              max_checks=args.max_checks, explain_pooling=args.explain_pooling,
                              max_pairs=args.max_pairs, full_without=args.full_without,
-                             known_signs=args.known_signs)
+                             known_signs=args.known_signs, first_witnesses=args.first_witnesses)
     except ValueError as error:
         parser.error(str(error))
     if args.json:

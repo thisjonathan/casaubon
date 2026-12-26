@@ -128,6 +128,100 @@ def _visible_parts(paragraphs, *, include_breaks=False):
         offset += 1  # paragraph newline
 
 
+_PageEvents = tuple[tuple[int, str], ...]
+
+
+def incarnation_locator(
+    reference: str, *, include_occupied: bool = False
+) -> tuple[str, str, _PageEvents] | tuple[str, str, _PageEvents, tuple[str, ...]]:
+    """Return the passage URN, inherited facs and ordered (offset, facs) events.
+
+    >>> from casaubon.patristics import incarnation_locator
+    >>> incarnation_locator("12.5")
+    ('urn:cts:greekLit:tlg2035.tlg002.1st1K-grc1:12.5', '552464779_0033', ((326, '552464779_0033'), (326, '552464779_0034')))
+
+    With include_occupied=True a fourth item lists distinct facsimile
+    identifiers in order of first nonblank reading text. The terminal
+    break in 11.7 sets the next section's inherited identifier without
+    placing any text of 11.7 on that facsimile.
+
+    >>> urn, inherited, events, occupied = incarnation_locator("11.7", include_occupied=True)
+    >>> events, occupied
+    (((256, '552464779_0033'),), ('552464779_0032',))
+
+    Only exact section references in the pinned Robertson edition of
+    On the Incarnation are accepted. Missing sections raise ValueError.
+    The last pb before the section supplies its inherited identifier.
+    Each internal pb records the Unicode length of the reading prefix
+    after collapsing whitespace and trimming both ends. Repeated,
+    coincident, quotation-internal and terminal markers retain XML order.
+    The facs values are opaque XML identifiers. They establish neither
+    printed page numbers nor the availability of scanned images.
+    """
+    _, body = _load_edition("incarnation")
+    paragraphs = _find_paragraphs(body, "incarnation", reference)
+    # The opening pb precedes the first chapter. A terminal pb in an
+    # earlier paragraph still governs the start of the next section.
+    inherited = body.find(TEI + "pb").attrib["facs"]
+    for node in body.iter():
+        if node is paragraphs[0]:
+            break
+        if node.tag == TEI + "pb":
+            inherited = node.attrib["facs"]
+    current = inherited
+    events = []
+    occupied = {}
+    for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
+        if start == end:
+            current = marker.attrib["facs"]
+            events.append((start, current))
+        elif include_occupied:
+            occupied[current] = None
+    locator = f"{body.attrib['n']}:{reference}", inherited, tuple(events)
+    return (*locator, tuple(occupied)) if include_occupied else locator
+
+
+def decrees_grc_locator(reference: str) -> tuple[tuple[int | None, ...], ...]:
+    """Return successive page numbers for each reading paragraph of decrees-grc.
+
+    >>> from casaubon.patristics import decrees_grc_locator
+    >>> decrees_grc_locator("1.1")
+    ((None,), (None,), (None, 193))
+
+    The tuples correspond in order to the paragraphs returned by
+    read_edition("decrees-grc")[2][reference].splitlines().
+    Only nonblank reading text occupies a page. Notes and deletions are
+    omitted. A terminal break in 1.17 carries forward to 2.1 without
+    placing any of 1.17 on page 200.
+
+    Numbers follow the pinned Greek XML's pb markers only. None means
+    the text precedes the first marker. The locator neither infers an
+    earlier number nor checks the printed edition. Missing or incomplete
+    section references raise ValueError.
+    """
+    _, body = _load_edition("decrees-grc")
+    paragraphs = _find_paragraphs(body, "decrees-grc", reference)
+    current = None
+    rows = []
+    # Walk chapter/section children in order. A break can stand between
+    # paragraphs or occur inside one, even in an earlier chapter.
+    for node in body.iterfind(f"{TEI}div/{TEI}div/*"):
+        if node.tag == TEI + "pb":
+            current = int(node.attrib["n"])
+        elif node.tag == TEI + "p":
+            pages = []
+            for _, _, marker, text in _parts(node):
+                if marker is not None and marker.tag == TEI + "pb":
+                    current = int(marker.attrib["n"])
+                if text.strip() and (not pages or pages[-1] != current):
+                    pages.append(current)
+            if node in paragraphs:
+                rows.append(tuple(pages))
+            if node is paragraphs[-1]:
+                break
+    return tuple(rows)
+
+
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
     """Locate a printed page in the pinned Mason edition of Oration 28.
 
@@ -812,7 +906,7 @@ def editorial_spans(key, reference):
 
 def concordance(term, *, limit=20, width=80, include_region=False,
                 include_region_spans=False, include_editorial=False, whole_words=False,
-                include_quote=False, edition=None, reference=None):
+                include_quote=False, edition=None, reference=None, include_tokens=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -835,6 +929,15 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     ...                      whole_words=True)
     >>> [(h["start"], h["end"]) for h in result["hits"]]
     [(242, 252)]
+
+    With whole_words=True, include_tokens=True adds a list of matched
+    words in reading order. Each form retains its spelling. Its start
+    and end index the original section, excluding intervening separators.
+
+    >>> result = concordance("ο του", edition="decrees-grc", reference="1.2",
+    ...                      whole_words=True, width=6, include_tokens=True)
+    >>> [(t["start"], t["end"]) for t in result["hits"][0]["tokens"]]
+    [(9, 10), (12, 15)]
 
     In Oration 30 §13 a comma separates the two parts of John 17:3.
     The last ten words of the local Westcott–Hort verse span 59 code
@@ -908,6 +1011,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     >>> [(h["start"], h["editorial"]["attribution"]) for h in hits if h["editorial"]]
     [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
     """
+    if include_tokens and not whole_words:
+        raise ValueError("Token locations require whole_words=True.")
     needle = _search_needle(term, limit, width, whole_words=whole_words)
     matches = _word_matches if whole_words else _matches
     hits = []
@@ -947,6 +1052,13 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                         quotes = _quotation_spans(parts, False, True)
                 hit = dict(edition=key, urn=urn, reference=ref, start=start,
                            end=end, form=text[start:end], context=_context(text, start, end, width))
+                if include_tokens:
+                    from .catalog import _phrase_spans
+
+                    hit["tokens"] = [
+                        dict(start=start + a, end=start + b, form=hit["form"][a:b])
+                        for a, b in _phrase_spans(hit["form"])
+                    ]
                 if include_editorial:
                     entry = _EDITORIAL_ATTRIBUTIONS.get((key, ref, start, end))
                     hit["editorial"] = (dict(attribution=entry[0], evidence=entry[1])
@@ -1003,6 +1115,8 @@ def main(argv=None):
         epilog=("With no arguments list the editions. See sources/_texts/first1k/README.md.\n"
                 "python3.12 -B -m casaubon.patristics oration-28 1 --phrase 'λογος και'\n"
                 "python3.12 -B -m casaubon.patristics oration-29 17 --phrase 'θεον και' --width 9\n"
+                "python3.12 -B -m casaubon.patristics decrees-grc 1.2 --phrase 'ο του' --width 6 --tokens\n"
+                "python3.12 -B -m casaubon.patristics incarnation 18.2 --phrase 'γινωσκητε οτι' --width 14 --tokens\n"
                 "python3.12 -B -m casaubon.patristics oration-29 17 --search Hort --diagnose"),
     )
     parser.add_argument("edition", nargs="?")
@@ -1026,9 +1140,14 @@ def main(argv=None):
         f"{_DIAGNOSTIC_LIMIT} notes. Note numbers follow XML order within each division. "
         "Whole-edition searches also check the header and headings. Marked deletions "
         "are excluded. Locations alone cannot identify a speaker."))
+    parser.add_argument("--tokens", action="store_true", help=(
+        "With --phrase, append each word's [start:end] offsets in the reading section, "
+        "excluding separators."))
     parser.add_argument("--limit", type=int, help="Phrase or concordance matches (1–1000, default 20)")
     parser.add_argument("--width", type=int, help="Phrase or concordance context length (1–240, default 80)")
     args = parser.parse_args(argv)
+    if args.tokens and args.phrase is None:
+        parser.error("--tokens requires --phrase.")
     if args.diagnose and args.search is None:
         parser.error("--diagnose requires --search.")
     bounds = {k: v for k, v in vars(args).items() if k in ("limit", "width") and v is not None}
@@ -1045,7 +1164,7 @@ def main(argv=None):
                 if not args.edition:
                     parser.error("--phrase requires an edition.")
                 result = concordance(args.phrase, whole_words=True, edition=args.edition,
-                                     reference=args.reference, **bounds)
+                                     reference=args.reference, include_tokens=args.tokens, **bounds)
             elif args.edition is not None:
                 parser.error("--concordance takes no edition or reference.")
             else:
@@ -1053,6 +1172,9 @@ def main(argv=None):
             print(_ARIANS_1_CAUTION if args.edition == "arians-1" else _READING_CAUTION)
             for hit in result["hits"]:
                 context = hit["context"].replace("\n", " ")
+                if args.tokens:
+                    context += "  tokens " + " ".join(
+                        f"[{t['start']}:{t['end']}]" for t in hit["tokens"])
                 print(f"{hit['edition']} [{hit['reference']}] {hit['urn']} "
                       f"[{hit['start']}:{hit['end']}] {context}")
             if result["truncated"]:

@@ -305,6 +305,260 @@ common answer is OPEN. Here the denial disappears only when we
 intersect first. Nothing in the meaning of denial protects it from
 the difficulty we first encountered in John and Augustine.
 
+## When do pairwise proofs suffice?
+
+In the [triangle of agreements](agreement-topology.md), Gregory and
+Constantinople II turn to Mary’s title because they cannot prove the
+Word’s human suffering from premises they share. Suppose we insist on
+human suffering throughout. Could every pair find common grounds for
+that affirmation while the whole company fails to do so?
+
+For **any nonempty family of readers drawing grants from Ω**, a fixed
+sign follows from the intersection of their grants exactly when they
+share a minimal support for it. Indeed, a successful intersection contains
+a minimal support by finiteness of Ω. Conversely, a support present
+in every reader’s grants lies in the intersection, where its proof
+still works under the same rules. This extends the reasoning of
+[`EvidenceLattice.common-support`](../../agda/EvidenceLattice.agda#L20-L28)
+from two contexts to a family. Unlike the least support test, it
+allows different families to succeed for different reasons.
+
+This gives a bound on how many readers we need to expose a failure.
+If the sign has *m* minimal supports and none is common, each support
+has a reader who lacks at least one of its grants. Taking one such
+reader per support gives a group of **at most m readers** who already
+rule out every proof. For a reachable
+sign this gives a nonempty witness to failure, even if one reader
+rules out several alternatives. Thus among readers who individually
+prove the sign, a failure invisible in pairs requires at least three
+minimal supports.
+
+With the 46 direct signs and 61 rules fixed, the computation finds
+60 reachable signs with one minimal support, three with two and two
+with three. Only the Marian title and human suffering can therefore
+pose the difficulty. For the title, the two fragments that grant
+both the Word’s human birth and his divinity (`1994` and `553`) also
+grant the title itself. Any group sharing those two direct grants
+can therefore dispense with the inference. That leaves just the
+direct title and the proof through the child’s birth to consider.
+For suffering, the three routes remain distinct, but only `431`
+supplies the child’s identity and
+suffering together. It shares no proof of the event with any other
+fragment. Among the others only two routes remain.
+
+The [independent check](../../tests/test_inquiry_common_ground.py)
+builds a graph for each sign. Its vertices are the individual
+fragments that prove it, with an edge wherever the intersection of
+two fragments’ direct grants proves it too. A maximal clique is a
+group of mutually connected vertices to which no further vertex
+can be added, including an isolated vertex on its own. Sixty signs
+have one maximal clique each, four have two and human suffering has
+three. Every maximal clique passes the joint test by forward inference.
+Since every clique in a finite graph extends to a maximal one, and
+removing readers can only enlarge the common ground, **pairwise proofs
+suffice for every nonempty selection of individual suppliers**.
+
+### What changes when each reader brings two letters?
+
+The distinction between capacity and event matters here. In the
+[catalog’s `gregory-passion`](../../sources/catalog.json#L176-L190),
+[Letter 101, contrast of flesh and divinity](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml),
+παθητὸν σαρκί describes the capacity to suffer in the flesh.
+The [mapping for `Gregory101`](../../sources/12-gregory/case.json)
+goes further in taking the letter to attribute actual suffering
+directly to the Word. By contrast, the [mapping for `431`](../../sources/04-ephesus/case.json)
+joins the union and suffering passages of
+[Cyril’s Second Letter](https://www.papalencyclicals.net/councils/ecum03.htm).
+The identification with the Word lets us transfer the child’s
+suffering in §2 without changing the respect in which he suffered.
+
+In [Leo’s Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+the [local Latin excerpt](../../sources/catalog.json#L142-L155)
+has *Filius Dei crucifixus dicitur*. The
+[reading for `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
+accepts the attribution to the Son and uses the following contrast
+to identify the human respect of the crucifixion. It leaves suffering
+to follow by `cross`. These are readings of the local records. The
+linked editions have not been independently consulted.
+
+Let C stand for Cyril, G for Gregory and L for Leo. Each
+reader pools the direct grants of two whole fragments before comparison.
+The overlap is deliberate. **CG and CL** share Cyril’s premises for
+`passion`, **CG and GL** share Gregory’s direct attribution, and
+**CL and GL** share Leo’s premise for `cross`. No pair has a second
+route. Across all three pools the only common grant is
+`!suffered(word,divine)`, present in both Cyril and Gregory and hence
+in every pool. Denying suffering in the divinity neither affirms nor
+denies suffering in the humanity. The latter question remains OPEN
+on these shared grants.
+
+Withholding just Gregory’s attribution of the event breaks the
+agreement between CG and GL. Counting suffering as a separate direct
+grant in Leo instead gives all three pools a common proof, even though
+Leo’s own answer stays the same. On the registered readings **three
+is sharp** for readers allowed to pool whole documents. Singletons
+and pairs miss this failure. Checking every subfamily of up to three
+readers always suffices, since pooling stays within Ω and every
+reachable sign has at most three minimal supports there.
+
+## Which comparisons survive a change of witness?
+
+The Latin [`Quicumque`, Spirit clause following *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp)
+brings John and Augustine back into the same argument. In the
+[local excerpt](../../sources/catalog.json#L221-L236), does *a Patre et Filio*
+give us two relations separately or identify Father and Son together
+as the origin? On the [registered reading](../../sources/13-procession/case.json)
+the creed grants each relation directly. It shares John’s premise for
+procession from the Father, while its agreement with Augustine on that
+conclusion rests on different grounds. An editor who combines John and
+Augustine in one record can now cite a common premise with the creed
+under **either** name. Which comparison has the editor changed?
+
+The question requires us to keep the **original names**. For a fixed
+sign, a nonempty group succeeds if the intersection of its members’
+direct grants proves the sign. Preservation means that every group
+keeps its answer, including every failure. A partition replaces each record by
+the union of the grants in its block. Thus a question about Augustine
+and the creed now compares the entire John–Augustine block with the
+creed. Asking instead whether *someone* in that block already shared
+a proof with the creed would conceal the change. Pooling the entire
+collection would conceal it too, since the total stock stays fixed.
+
+For `proceeds(spirit,father)` the maximal successful groups on the
+registered reading are {381, John1526, Quicumque} by direct grant and
+{1439, Augustine5} by joint origin. Their nonempty subsets give us
+seven groups and three more. If the John–Augustine record counts as
+one witness, we obtain **nine successful groups** on the quotient.
+The two maximal groups still have three and two members, but the
+merged witness now belongs to both. Each of the nine comparisons
+was already possible with a suitable choice of passage. John can
+stand for the merged record in every proof by direct grant and
+Augustine in every proof by joint origin.
+
+What happens if we cite Augustine where John stood for the record?
+Pulling the comparisons back to the original names puts both names
+in each maximal group. The groups of four and three now overlap in
+two names, so we count $15+7-3=19$ distinct successes. Among the gains
+is the pair `Augustine5` and `Quicumque`. Their common proof now begins
+with the premise supplied by John.
+
+On the [collective reading](../../sources/13-procession/README.md#three-readings)
+joint origin replaces both direct relations in the creed, retaining
+the denial of creation. Neither reading supplies a count of principles.
+The creed moves to Augustine’s group, where both can use `jointfather`.
+The sizes of the two groups exchange places, and once again the number
+of successes rises from **10 to 19**. This time `John1526` gains a
+common proof with `Quicumque` through Augustine, whose own comparison
+with the creed already succeeded. The figures alone cannot decide even
+which passage supplied the missing premise. Authorship of the creed
+remains open. We use the local mapping
+without independent consultation of the linked edition.
+
+### A test on maximal groups
+
+The [family result](#when-do-pairwise-proofs-suffice) gives the test
+for any finite partition with grants in Ω and rules held fixed. For
+each minimal support its suppliers are the records that grant all its
+premises directly. The inclusion-maximal nonempty supplier sets are exactly
+the maximal successful groups, since success amounts to sharing some
+support. The same argument applies to the pooled blocks. Expanding a
+group of blocks means taking all the original names in those blocks.
+
+**Every comparison survives exactly when each expanded maximal group
+of blocks is contained in an old maximal group.** Indeed, every old
+success persists because each name retains all its grants. If all
+comparisons survive, the expansion itself must have succeeded before
+pooling, since repeating a block in an intersection changes nothing.
+Conversely, if a group succeeds after pooling, the set of blocks
+it meets succeeds too. That set extends to a maximal one. Under the stated
+condition the original names in the test therefore lie in one old
+successful group and share its proof.
+
+This argument also puts a necessary restriction on each block. If it
+meets an old maximal group, adding the rest of the block to that group
+preserves success after pooling. Preservation on the original names
+and old maximality then force the whole block to lie inside the group.
+Thus two names may be joined only if they belong to exactly the same
+old maximal groups.
+
+We can now separate two ways a merger changes an answer. **Preservation
+is equivalent to matching those memberships within each block and
+requiring every successful group of blocks to admit a common proof
+with one representative from each block before pooling.** Necessity
+of the second condition follows by taking any such selection from a
+successful expansion. Conversely, the representatives lie together
+in some old maximal group. Matching memberships put their entire
+blocks there, which proves containment. In the procession example
+the representatives exist on either reading, but John and Augustine
+belong to different maximal groups. The danger lies in substituting
+one passage for the other.
+
+### When can an editor use the old groups alone?
+
+Suppose **each minimal support for the sign contains a premise with
+the same suppliers as the entire support**, counting direct grants
+throughout. Any block supplying the support must get that premise
+from a member who already supplies the whole support. Conversely,
+if no premise has this property, for each premise we can choose a
+supplier lacking part of the support. Together those suppliers furnish
+the support although none has it alone. This is the
+[supplier argument](theory.md#one-theorem-about-all-selections)
+applied to the conjunction of a proof’s starting premises. Knowing
+only that some member already proves the conclusion would allow that
+member to use an entirely different argument.
+
+Under this premise condition, every successful group of blocks has
+representatives automatically. Each block contains a supplier of the
+very support the blocks share. Equality of membership in old maximal
+groups therefore defines the **coarsest partition** preserving every
+comparison for the sign. For several signs observed separately, the
+same reasoning requires matching memberships for each sign at once.
+
+The [finite check](../../tests/test_document_partition.py) finds the
+premise condition in all 72 minimal supports counted with their
+conclusion labels across the 65 reachable signs. Its force is clearest
+where two witnesses have different arguments. The
+[`1994` declaration, Union and Marian titles](../../sources/04-ephesus/case.json#L37-L50)
+and [`681`, Exposition following the five synods](../../sources/07-wills/case.json#L4-L15)
+both grant the title directly. Only the former also supplies the Word’s
+human birth and divinity together. Since everyone supplying that route
+already grants the title and neither record supplies the route through
+the child’s identity, their maximal memberships coincide. Joining
+them preserves all 18 successful groups for the title, although only
+ten remain distinct when we count the merged record once.
+
+The same rules allow a different outcome on **hypothetical** records.
+Records a and b both grant the title. In addition, a identifies
+the child with the Word, while b grants the child’s human birth and
+the Word’s divinity. Record c combines those three premises without
+granting the title directly. The maximal groups are
+{a, b} and {c}. Only c supplies the entire argument by `birth` and
+`title`, yet each premise also occurs in a or b. Joining a and b
+assembles the argument they can now share with c. Here the memberships
+match, yet **no choice of representatives** recovers the comparison
+between the two blocks. Record c shares only identity with a. With
+b it shares the child’s birth and the Word’s divinity, but lacks
+the shared premise that would let them attribute the birth to the
+Word. Four successes become seven
+as both pairs with c and the triple gain a common proof.
+
+The [Cyril scale table](agreement-topology.md#what-counts-as-one-witness)
+shows why the choice of observation matters even with the registered
+premises. Joining the Second Letter (`431`) to Anathema XII (`Cyril12`)
+leaves the number of independent loops for suffering with the title
+at one. For suffering alone we find precisely the difficulty we met
+in John and Augustine. Each of the nine successful groups on the
+quotient has representatives, yet the ten original successes grow
+to 19 when we restore the names. Gregory can now share the direct
+attribution of suffering with the letter under its old name, because
+XII supplies it. For the title the transfer runs the other way.
+XII gains the letter’s proof through the child’s identity and can
+now share it with [`451`, the final confession at Chalcedon](../../sources/05-chalcedon/case.json#L10-L24).
+The successful groups for the title grow
+from 18 to 22, while all 31 groups for a human mind remain unchanged.
+The merger changes which arguments a reader can cite under Cyril’s
+name without changing the reading of either passage.
+
 **Reproduction.** The test starts with every direct grant or rule
 conclusion, since no other sign can enter closure. Working backwards
 through the acyclic rules, it records each possible final step together
@@ -319,7 +573,13 @@ orders after each single withdrawal against the pairs and denials
 predicted by the supporting grant at each witness. The finite argument
 above connects uniqueness to Agda’s general recovery theorems. Agda
 also checks verdicts in the emitted contexts. The census and the
-mapping of passages to grants remain outside those proofs.
+mapping of passages to grants remain outside those proofs, as do
+the family bound and the partition argument. The partition test compares
+expanded groups with forward closure on every nonempty subset of the
+individual suppliers before and after each merger. It also projects
+each old success to the blocks it meets. Those images are exactly
+the groups admitting representatives, since we can drop all but one
+name per block without losing the common proof.
 
 From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
@@ -327,5 +587,5 @@ offline.
 
 ```sh
 python3.12 -B dialogue.py --common John1526 Augustine5
-python3.12 -B -m unittest tests.test_inquiry_common_ground
+python3.12 -B -m unittest tests.test_inquiry_common_ground tests.test_document_partition
 ```

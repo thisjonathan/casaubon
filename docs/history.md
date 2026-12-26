@@ -41,7 +41,9 @@ we hear. Both *De decretis* headers name Athanasius and give chapters
 [the church at Nicomedia](history/nicomedia.md) in
 [Greek 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
 and [Latin 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L112-L118)
-is Constantine. After his farewell,
+is Constantine. His account of the will in 1.3 turns on
+[a disputed Greek ending](history/textual-limits.md).
+After his farewell,
 [Latin 1.17](../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L269-L281)
 closes with a notice about the transmission of two letters. The
 notice leaves their original recipients unnamed.

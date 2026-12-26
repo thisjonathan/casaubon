@@ -3,6 +3,7 @@
 Acceptance is stipulated for an experiment. It never enters the documents,
 the dialogue parser or the Agda certificates for the editor's calculus.
 """
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 from . import dialogue, theory
@@ -78,3 +79,53 @@ def ground_gaps(left: Reader, right: Reader, claim: str) -> dict[Reader, tuple[R
     routes = grounds(left.grants | right.grants, RULES, claim)
     return {route: (missing(route, left), missing(route, right))
             for route in sorted(routes, key=lambda r: (sorted(r.grants), sorted(r.accepts)))}
+
+
+@dataclass(frozen=True)
+class JointGaps:
+    additions: frozenset[tuple[Reader, Reader]]
+    checked: int
+    truncated: bool
+
+
+def joint_ground_gaps(left: Reader, right: Reader, claims: Iterable[str], *,
+                      max_checks: int = 4096) -> JointGaps:
+    """Minimal additions (left, right) for shared proofs of all given signs.
+
+    Count pairwise unions, excluding the individual ground_gaps searches.
+    Stop before a sign whose full round would exceed the budget and return
+    no provisional answers. On completion, no alternatives means impossible
+    in this vocabulary, and one empty pair means nothing more is needed.
+    """
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+    targets = set(claims)
+    for sign in targets:
+        require_canonical(sign)
+
+    # Tag inputs so ordinary set inclusion tests all four coordinates.
+    def tagged(pair):
+        return frozenset((side, kind, value)
+                         for side, reader in enumerate(pair)
+                         for kind, values in (("grant", reader.grants), ("rule", reader.accepts))
+                         for value in values)
+
+    def additions(request, side):
+        return Reader({v for i, k, v in request if i == side and k == "grant"},
+                      {v for i, k, v in request if i == side and k == "rule"})
+
+    frontier = frozenset({frozenset()})
+    checked = 0
+    for sign in sorted(targets):
+        gaps = ground_gaps(left, right, sign)
+        if not gaps:
+            return JointGaps(frozenset(), checked, False)
+        checks = len(frontier) * len(gaps)
+        if checked + checks > max_checks:
+            return JointGaps(frozenset(), checked, True)
+        # A discarded superset stays redundant after every later union.
+        requests = [tagged(pair) for pair in gaps.values()]
+        frontier = theory.minimal(old | new for old in frontier for new in requests)
+        checked += checks
+    pairs = frozenset((additions(s, 0), additions(s, 1)) for s in frontier)
+    return JointGaps(pairs, checked, False)

@@ -1,3 +1,5 @@
+from pathlib import Path
+import re
 import unittest
 from unittest.mock import patch
 
@@ -9,6 +11,45 @@ class TypedHintTests(unittest.TestCase):
         with self.assertRaises(terms.SortError) as caught:
             terms.parse_claim(text)
         return caught.exception
+
+    def test_mixed_case_example_in_terms_guide(self):
+        guide = Path(__file__).resolve().parents[1] / "docs/terms/README.md"
+        self.assertTrue(guide.is_file())
+        text = guide.read_text(encoding="utf-8")
+        examples = [block for block in re.findall(r"```python\n(.*?)```", text, re.S)
+                    if "parse_claim('god(WOrd)')" in block]
+        self.assertTrue(examples, "Missing god(WOrd) parser example")
+        self.assertIn("unknown_term ('word',)", examples[0])
+        self.assertIn("session.turn('A + god(WOrd)')", examples[0])
+        self.assertIn("A commits to god(word).", examples[0])
+
+    def test_single_speaker_lowercases_before_parsing(self):
+        error = self.error("god(WOrd)")
+        self.assertEqual((error.code, error.value), ("unknown_term", "WOrd"))
+        self.assertEqual(error.suggestions().names, ("word",))
+
+        session = dialogue.Session()
+        reply = session.turn("A + god(WOrd)")
+        self.assertIn("A commits to god(word).", reply)
+        self.assertEqual(list(session.voices["A"].claims), ["god(word)"])
+        self.assertEqual([sample[:4] for sample in session.samples],
+                         [((), (), "god(word)", "open")])
+
+    def test_pool_preserves_case_and_single_speaker_keeps_typos(self):
+        session = dialogue.Session()
+        session.turn("A ~ fusion")
+        session.turn("B ~ fusion")
+        self.assertFalse(session.samples)
+        with self.assertRaises(terms.SortError) as caught:
+            session.turn("A&B ? god(WOrd)")
+        self.assertEqual((caught.exception.code, caught.exception.value),
+                         ("unknown_term", "WOrd"))
+        self.assertFalse(session.samples)
+
+        self.assertEqual(self.error("god(wrod)").suggestions().names, ("word",))
+        self.assertIn("ILL-TYPED", session.turn("A + god(wrod)")[0])
+        self.assertFalse(session.voices["A"].claims)
+        self.assertFalse(session.samples)
 
     def test_suggestions_leave_input_and_diagnostics_intact(self):
         self.assertTrue(hasattr(terms.SortError, "suggestions"))

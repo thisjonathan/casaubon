@@ -330,6 +330,10 @@ class _Budget:
     pruned: int = 0
     truncated: bool = False
 
+    def __post_init__(self):
+        if self.limit is not None and (type(self.limit) is not int or self.limit < 0):
+            raise ValueError("expected a nonnegative integer limit or None")
+
 
 def _proper_retraction(model, budget):
     def search(f):
@@ -363,6 +367,31 @@ def proper_retraction(model: Model) -> dict | None:
     return _proper_retraction(model, _Budget(None))
 
 
+@dataclass(frozen=True)
+class ProperRetractionSearch:
+    """One round of core reduction, with a witness only on success."""
+    status: str
+    steps: int
+    pruned: int
+    witness: dict | None
+
+
+def search_retraction(model: Model, *, limit: int | None = None) -> ProperRetractionSearch:
+    """Stop at the first proper retraction, counting visits as in search_core.
+
+    'found' returns the map in witness. 'exhausted' rules out a proper
+    retraction. 'truncated' leaves a visit unpaid. Both leave witness unset.
+    Omit limit or pass None for an unrestricted round.
+    """
+    budget = _Budget(limit)
+    witness = _proper_retraction(model, budget)
+    if witness is not None:
+        status = "found"
+    else:
+        status = "truncated" if budget.truncated else "exhausted"
+    return ProperRetractionSearch(status, budget.steps, budget.pruned, witness)
+
+
 def search_core(model: Model, *, limit: int | None = None) -> CoreSearch:
     """Count search nodes across all folds, including the final minimality check.
 
@@ -370,8 +399,6 @@ def search_core(model: Model, *, limit: int | None = None) -> CoreSearch:
     root. Count a visit as pruned if it loses a fact. A nonnegative integer
     limit stops before the next unpaid visit. None allows exhaustive search.
     """
-    if limit is not None and (type(limit) is not int or limit < 0):
-        raise ValueError("expected a nonnegative integer limit or None")
     budget = _Budget(limit)
     retractions = 0
     projection = {v: v for v in model.vertices}

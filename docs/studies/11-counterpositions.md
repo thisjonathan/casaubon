@@ -298,6 +298,17 @@ has no separate term `son`, `Trial ? priorabsence(son)` gives
 at issue and supply a reference point for “beforehand.” We would be
 asking whether the Word was absent before generation.
 
+Even if we grant that identification, the creation of the world
+and the generation of the Son remain distinct points of reference.
+In Nr. 54 the Word who becomes the world’s maker was already preparing
+it. The return after judgment in Nr. 108 and the renewed union in
+Nr. 34 look back to an earlier condition of the Word. What the
+Word will again be tells us neither that he was once absent before
+generation nor that he and the Father were then one person. To
+assign Eusebius’s summary to Prior we would have to read “beforehand”
+in §43 as “before he was begotten,” the very qualification Arius
+supplies in §4.
+
 A narrower hypothetical trial approximates the Word’s existence
 before the world in Nr. 54 by `beforeages(word)`. “Before the world”
 and “before the ages” have different reference points, and the
@@ -343,10 +354,24 @@ denial, from the anathemas of `325` for absence and the letter of `382` for iden
 
 In the last two rows an affirmation of prior absence produces the
 clash with Nicaea alone, while an affirmation of personal identity
-produces the clash with the letter alone. These four [Python controls](../../tests/test_context_11.py)
-fall outside the original Agda transcript. They show what a reader
-would still have to supply even after accepting the proposed reading
-of Nr. 54.
+produces the clash with the letter alone. Yet the pools can obscure
+another difference concerning §42. With `Trial ~ sameperson(word,father)`
+as the third move, Trial reports the antecedent on the personal
+identity reading without endorsing it. With
+`Trial + sameessence(word,father)`, Trial endorses a claim both
+documents already grant. Although Trial makes a commitment only
+in the second exchange, both substitutions give `OPPOSED` in each pool.
+
+The [pooling argument](../research/theory.md#one-theorem-about-all-selections)
+takes a particularly simple form here. No [rule](../../casaubon/corpus.py#L62-L101)
+concludes either sign of personal identity between Word and Father
+or of absence before generation. Even when we admit hypothetical
+premises, each sign must therefore come directly from a participant.
+The two questions can distinguish
+which objection a reader adopts, yet they cannot distinguish a
+report of identity from an affirmation of shared essence. These
+[Python trials](../../tests/test_context_11.py) fall outside the
+original Agda transcript.
 
 ## Can a reader supply the missing objection?
 

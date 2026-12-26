@@ -236,6 +236,309 @@ stock and the witness while keeping the rules fixed within each
 comparison. If editorial choices must travel together, the two
 records witnessing failure may no longer both be admissible.
 
+### Can we still tell whether the witnesses share a proof of the title?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109),
+Cyril denies that the Word’s divinity took its beginning from Mary.
+That denial alone supplies no positive argument for the title. The
+[wider reading of the second letter](../studies/04-ephesus.md#431--cyrils-second-letter-to-nestorius)
+under `431`, “Cyril II, union and birth”, identifies the child with
+the Word ($I$), attributes human birth from Mary to the child ($H$)
+and affirms the Word’s divinity ($D$). The rule `birth` lets us
+attribute the child’s human birth to the Word ($W$). Combining
+$W$ with $D$ by `title` then yields *Theotokos*.
+
+An editor could reasonably record $W$ directly on the strength of
+Cyril’s attribution. What would that change? The [1994 Catholic–Assyrian
+declaration](../../sources/04-ephesus/README.md#try-an-extra-premise)
+provides a revealing comparison. Its [mapping](../../sources/04-ephesus/case.json)
+under `1994`, “Union and Marian titles”, grants $D$, $W$ and the title
+itself, but neither $I$ nor $H$. Of the trial record $\{I,H,D\}$,
+only $D$ survives comparison, leaving the title OPEN on the shared
+evidence. Adding $W$ preserves the trial record’s full closure, yet
+the title becomes SUPPORTED because the witnesses now share both
+premises of `title`. The declaration’s own affirmation cannot supply a shared
+premise when the other record leaves the title to inference.
+By contrast, [Chalcedon’s final confession](../../sources/05-chalcedon/case.json)
+under `451` already shares $I,H,D$ with the registered reading.
+Both readings therefore yield birth and title on that common ground.
+Direct attribution of $W$ remains a hypothetical addition to `431`.
+This comparison uses the local catalog and mappings. The linked
+editions were not consulted.
+
+With $V=\{I,H,D,W\}$, the preceding test reports only $W$, lost
+on $\{I,H\}$. That pair of premises already exposes a difference
+about birth, but neither record in that comparison can prove the
+title without $D$. We need to know which differences reach a given
+**signed observation** $q$, even when $q$ itself lies outside $V$.
+
+Fix the witness’s direct grants $X$. For any $A\subseteq V$, put
+$E(A)=C(A)\cap V$. This is the greatest
+eligible record with the same closure as $A$, since
+$A\subseteq E(A)\subseteq C(A)$ and every record with that closure
+lies in $E(A)$. Consider two families of inclusion-minimal inputs.
+
+$$
+\begin{aligned}
+F_q &= \min_{\subseteq}\{A\subseteq V : q\in C(A\cap X)\},\\
+G_q &= \min_{\subseteq}\{A\subseteq V : q\in C(E(A)\cap X)\}.
+\end{aligned}
+$$
+
+**Equal full closures give the same answer at $q$ after comparison
+exactly when $F_q=G_q$.** Indeed, invariance requires agreement
+between $A$ and $E(A)$ for every $A$, since every subset of $V$
+is admissible. Conversely, agreement recovers the answer from
+$E(A)$ alone. Both tests are monotone on a finite powerset, so their
+successful inputs coincide exactly when their minimal inputs do.
+The same argument works for any monotone yes-or-no observation of
+the compared closure. The whole-closure theorem requires agreement
+at every sign. Its failure alone cannot settle a particular one.
+
+To compute $F_q$ we keep the minimal supports of $q$ contained in
+$X$. For $G_q$ we take each such support, replace each of its grants
+by any minimal support for that grant over $V$, and minimize the
+resulting unions across all choices. Indeed, a grant belongs to
+$E(A)$ precisely when some support for it lies in $A$. An empty
+support expands to the empty union, so an unconditional conclusion
+survives even on empty common ground.
+
+Every member of $F_q$ remains minimal in $G_q$, since success
+after recovery still implies $q\in C(A)$ and no proper subset of a
+direct minimal support can do that. Thus **$G_q\setminus F_q$ gives
+exactly the minimal losing records**. Each such $M$ fails directly
+and succeeds through its partner $E(M)$. Conversely, any record
+that loses against some equal-closure partner succeeds through its
+greatest partner and contains a member of $G_q$. That member cannot
+lie in $F_q$, or the record would already succeed directly.
+
+For the title, $F_q$ contains only $\{W,D\}$. Recovery adds
+$\{I,H,D\}$, precisely the shorter record of the letter. Divinity
+itself has the same sole support $\{D\}$ in both families. Thus
+the choice about recording birth affects the common argument for
+the title while leaving agreement about divinity intact.
+
+~~~python
+from casaubon.corpus import DOCS
+from casaubon.theory import supports
+
+i, h = "sameperson(child,word)", "born(child,mary,human)"
+d, w = "god(word)", "born(word,mary,human)"
+trial = frozenset({i, h, d})
+basis = supports(trial | {w})
+x = DOCS["1994"].claims
+assert basis.intersection_failures(x) == {w: {frozenset({i, h})}}
+assert basis.query_failures(x, "theotokos(mary)") == {trial: trial | {w}}
+assert basis.query_failures(x, d) == {}
+~~~
+
+The [method](../../casaubon/theory.py) returns a mapping from each
+minimal losing input to its greatest partner. An empty mapping
+indicates safety for that sign. A four-way verdict requires separate
+checks for affirmation and denial. With $n=|V|$, each family has
+at most $2^n$ members and combining two families can examine up to
+$4^n$ pairs before pruning. The search is exact and can take
+exponential time and space. A policy that admits only whole passages
+may exclude either trial record.
+
+### What if only one attribution may be recorded directly?
+
+Cyril’s argument about birth has a parallel in his account of
+[suffering in §2](../../sources/04-ephesus/README.md). The same
+identity that lets us attribute the child’s birth to the Word lets
+us attribute the child’s suffering in the flesh ($S$) to him by
+`passion`. Projecting the [two passages](../../sources/04-ephesus/case.json)
+of `431` onto $V=\{I,H,D,S,W,P\}$ gives $A=\{I,H,D,S\}$. Both
+attributions to the Word, birth ($W$) and suffering ($P$), follow
+from $A$. Cyril’s closing denial about the origin of divinity stays
+fixed in the registered reading and falls outside this projection.
+
+Suppose an editor also records **exactly one** of those attributions
+directly. This hypothetical convention admits just $A\cup\{W\}$ and
+$A\cup\{P\}$. Each yields the same full closure as $A$, yet each
+preserves a different common argument. Only the birth record shares
+enough with `1994` to prove the title. Only the suffering record
+shares the event with `Gregory101`, whose grants lack the premises of
+`passion`. In each comparison the other record leaves the question
+OPEN. On the narrower reading of Gregory’s adjective as capacity
+alone, withholding the event from his grants would erase the second
+difference while leaving the first intact.
+
+Neither record contains the other. The greatest unrestricted partner
+$A\cup\{W,P\}$ violates the convention, as does the shorter losing
+record $\{I,H,D\}$ for the title. Filtering the previous answer
+would lose the discrepancy. Yet if birth must always be inferred
+and only the recording of suffering varies, the allowed records
+are $A$ and $A\cup\{P\}$. Both leave the title OPEN against `1994`.
+Here the unrestricted warning would give a false alarm.
+
+**Endpoint criterion.** Within each class of admissible records
+with equal full closure, a monotone observation is constant exactly
+when **all inclusion-minimal and inclusion-maximal records in that
+class give one common value**. From any record, passing to a proper
+subset in the class whenever possible must end at a minimal record
+by finiteness. Passing to supersets likewise reaches a maximal one.
+Monotonicity places the original value between theirs. The converse
+follows by restriction. Agreement must
+extend across incomparable endpoints, since even two isolated records
+can give different answers. An empty family offers no pair to separate,
+and each singleton class is automatically safe.
+
+For a signed question the observation is membership of $q$ in
+$C(R\cap X)$, monotone in the record $R$ even for a denial. In a
+class with both answers, a smallest losing record by size must be
+inclusion-minimal, since every smaller subset in the class also loses.
+Dually a largest winner is inclusion-maximal. This supplies actual
+witnesses for the zero-bit test in the conditional response bound
+below, without requiring a greatest admissible record.
+
+~~~python
+from casaubon.corpus import DOCS
+from casaubon.theory import supports
+
+w, p = "born(word,mary,human)", "suffered(word,human)"
+a = frozenset({"sameperson(child,word)", "born(child,mary,human)",
+               "god(word)", "suffered(child,human)"})
+birth, passion = a | {w}, a | {p}
+records = [birth, passion]
+basis = supports(birth | passion)
+x, y = DOCS["1994"].claims, DOCS["Gregory101"].claims
+title = "theotokos(mary)"
+assert basis.admissible_query_failures(records, x, title) == {(passion, birth)}
+assert basis.admissible_query_failures(records, y, p) == {(birth, passion)}
+assert not basis.admissible_query_failures([a, passion], x, title)
+~~~
+
+The method returns a frozen set of (loser, winner) pairs, one per
+class with both answers. It rejects records outside $V$ with
+`ValueError`, while the title illustrates a query outside $V$.
+The class key $E(R)$ recovers the full closure even when the key
+itself is inadmissible. After deduplication the method sorts
+$m\le 2^n$ supplied records by size, breaking ties by sorted sign
+names. With the basis already built, each record needs at most
+$(n+1)2^n$ support containment tests for the key and observation
+together. At most $\lfloor m/2\rfloor$ pairs result. The search
+never adds a record to the supplied family.
+
+### How much must accompany the conclusions?
+
+An archive that kept the whole closure of Cyril’s letter could
+still lose the distinction exposed by the declaration of 1994.
+It need not preserve every editorial decision to repair that loss.
+What it must retain depends on the comparisons a reader can make
+and on what the reader already knows.
+
+Fix a nonempty family of admissible presentations over a finite
+vocabulary $V$, a closure $C$, questions $Q$ about membership
+of signs and a family of retained
+sets $\mathcal X\subseteq 2^V$. The **response row** of $A$ gives
+$C(A\cap X)\cap Q$ for each $X\in\mathcal X$. Each comparison starts
+afresh from $A$. For each sign $q$ the reader needs only the
+inclusion-minimal sets in $\mathcal X$ on which $q$ survives.
+Every successful set contains a minimal success by finiteness,
+and every allowed set containing one succeeds by monotonicity.
+If none succeeds the list is empty. Since the row itself identifies
+these minima, the lists and the row carry exactly the same information.
+The minima are relative to the offered comparisons. A witness may
+bring along premises that the proof never uses.
+
+Successive restrictions require the intersections of the sets used
+along the way. To see why, consider the same four premises
+$A=\{S,I,H,D\}$, adding either the Word’s suffering $P$ or
+his crucifixion $K$. Both presentations occur in the documentary
+lattice below. Each establishes suffering, birth and title. Retaining
+$\{P,K\}$ leaves suffering alone in both, since crucifixion implies
+suffering. Retaining $\{P,S,I,H,D\}$ from the original records leaves
+all three answers intact, since the second record attributes the child’s
+suffering to the Word through $I$. Applied in succession the tests
+retain only $P$. The first record supplies it directly and the
+second has lost both routes to it.
+
+**Conditional response bound.** Given a baseline report $b(A)$
+available to both encoder and reader, let $r$ be the largest number
+of distinct rows among presentations with any one baseline value.
+The least deterministic fixed-width supplement has
+$\lceil\log_2 r\rceil$ bits. Within a single group two different
+rows must receive different messages, since some test separates
+them. Conversely, numbering the rows afresh within each group lets
+the reader recover the row from the baseline and its number. This
+allows a shared decoding table of unrestricted size. The earlier
+safety question for a single sign and witness is the zero-bit case
+with full closure given.
+
+For **all** retained subsets of $V$, the row
+has a useful description. For each question take its minimal supports
+over the whole powerset of $V$, even if some could never be offered
+as presentations. The **proof profile** records which of these
+supports are contained in $A$. A sign survives a test exactly when
+one of its available supports lies inside the retained set. Conversely,
+retaining just a minimal support $m$ and asking its own question
+detects whether $m\subseteq A$, since no proper subset succeeds.
+Thus rows and profiles determine one another. With fewer tests the
+profile can disclose more than the row.
+
+The [atlas](../visualize.md#what-can-another-question-distinguish)
+asks about the Word’s human suffering and birth, the Marian title
+and procession from the Father and from the Son separately. These
+are five positive signs. The eleven distinct minimal supports use
+eleven premises in all. Projecting the direct grants of the 22
+fragments onto these premises and closing under union and
+intersection gives 336 presentations. All 2,048 retained sets
+together distinguish 216 profiles. The atlas reaches the same
+partition with three comparisons. Each row below adds one comparison
+to the preceding observations, retaining the union of the named
+fragments’ projected grants for that test.
+
+| Observations added | Distinct rows | Most rows given five answers | Most rows given closure |
+| --- | ---: | ---: | ---: |
+| Original answers | 18 | 1 | 1 |
+| 431 and Quicumque | 45 | 9 | 3 |
+| 553 and Augustine5 | 144 | 56 | 9 |
+| Gregory101 | 216 | 96 | 18 |
+
+The two nines measure different losses. Given only the original
+answers, the first comparison can already distinguish nine rows
+within a single group. A reader who knows every signed consequence
+can face that much uncertainty only after the second comparison.
+The successive costs are therefore 0, 4, 6 and 7 bits given the
+answers, or 0, 2, 4 and 5 given closure. At the last stage the cost
+also covers every other restriction, since the profile determines
+the three comparisons and they separate all 216 profiles.
+
+What if each extra bit must say whether a particular minimal support
+is present? The final costs then depend on which proofs can vary
+independently.
+
+| Report already available | Most rows in one group | Extra bits | Fixed support flags |
+| --- | ---: | ---: | ---: |
+| Five answers | 96 | 7 | 9 |
+| Full signed closure | 18 | 5 | 5 |
+
+The first report groups the presentations into 18 classes by their five answers
+before any loss. Among records giving the same answers, as many
+as 96 different accounts of their grounds remain possible. Seven
+bits can name them, but a reader who wants the same named proofs
+marked present or absent in every record needs nine flags. A choice
+of flags works precisely when it includes a difference for every
+pair of distinct profiles within each group.
+
+The [finite check](../../tests/test_retained_profile.py) finds seven
+flags that can each be the sole difference within a group. The
+remaining four occur in pairs. On these presentations $W$ always
+travels with $D$, so the support $\{W\}$ for birth and $\{W,D\}$
+for the title have identical flags. The same holds for $\{I,H\}$
+and $\{I,H,D\}$. Each pair can be the entire difference between
+two profiles with equal answers. Thus seven single flags and one
+from each pair are necessary and sufficient. Starting instead with
+all signed consequences of the projected grants gives 116 groups.
+Only four single flags and the pair involving $W$ remain as minimal
+differences. Here five flags attain the coding bound.
+
+A complete profile tells us what remains when a reader removes
+premises. Whether it also predicts what a second speaker can
+[contribute](#when-can-a-partner-complete-a-proof) depends on who
+can supply the parts of an argument separately.
+
 ### What if the inference itself is in dispute?
 
 All these results fix the consequence relation. The
@@ -524,10 +827,93 @@ equivalence, replacement and this lower bound using laws on
 observations. Interaction and restricted partner choices change
 the problem.
 
+### When can a partner complete a proof?
+
+In the [constructed exchange](../../sources/10-premises/README.md)
+A grants only the child’s human birth $H$. B grants the Word’s
+divinity $D$ and, for the duration of a supposition, the identity
+$I$ of the child with the Word. On the five atlas questions B’s
+$\{I,D\}$ looks exactly like the empty record even after every
+possible restriction. Yet pooled with A it establishes both the
+Word’s human birth and the title, where A alone leaves both OPEN.
+What prevents the same difficulty in the atlas is that no combination
+of its fragments offers $H$ without $I$ and $D$.
+
+Taking the [response row](#how-much-must-accompany-the-conclusions)
+as $v$ in the preceding pooling theorem gives the smallest report
+for pooling followed by the chosen comparisons. The row itself
+suffices precisely when equal rows remain equal after union with
+each admissible partner. For arbitrary retention the row is equivalent
+to the proof profile, and we can test this condition on the supports
+alone once we know which presentations are admissible.
+Let the admissible presentations form a finite family $L$ of
+subsets of $V$ containing $\varnothing$ and $V$ and closed under
+union and intersection. All members of $L$ are allowed as partners.
+The tests still range over **all** subsets of $V$, with questions
+and rules held fixed. For each minimal support $m$ its **threshold**
+
+$$
+t_m=\bigcap\{A\in L:m\subseteq A\}
+$$
+
+is the least admissible presentation containing it. On $L$, testing
+for $m$ amounts to testing for $t_m$. This intersection records
+which grants travel together under the permitted assignments. It
+makes no inference about what follows from $m$.
+
+**Maximal join-irreducible components.** A nonempty member $j$ of
+$L$ is join-irreducible if it cannot be written as the union of two
+strictly smaller members. For each threshold take the maximal such
+members contained in it. Two presentations give identical profiles
+after every admissible pool **if and only if** they contain exactly
+the same components across all thresholds.
+
+Indeed, splitting reducible members terminates by finiteness, so
+each threshold is the union of its maximal components. A component
+contained in $A\cup X$ must lie in one of the two records, since
+$j=(j\cap A)\cup(j\cap X)$ and both pieces belong to $L$. Thus the
+partners’ component flags combine by OR, and a threshold is present
+when all its components are present. Conversely, to test one
+component a partner can supply the union of the other maximal
+components of that threshold, using the empty record if necessary.
+By the same union property and maximality, this partner lacks the
+chosen component. The pooled threshold therefore detects exactly
+whether the first speaker supplied it.
+
+It follows that **the profile suffices for pooling exactly when
+each component is itself a threshold**. If one is missing, compare
+$j$ with the union of all its strict predecessors. That union is
+strictly smaller by irreducibility, yet contains every threshold
+inside $j$. The profiles agree until the partner just constructed
+separates them. This criterion and the conditional bound are paper
+arguments extending the scope of the Agda results cited above.
+
+In the documentary lattice the supports $\{I,H\}$ for birth and
+$\{I,H,D\}$ for the title have the same threshold $\{I,H,D\}$.
+It is irreducible because any member supplying $H$ supplies the
+rest. The [calculation](../../tests/test_retained_profile.py)
+finds every required component among the thresholds, so all 216
+classes survive pooling unchanged. Adding the projected letter
+with $W$ granted directly **alongside** the registered reading
+changes the comparison with 1994 and raises the counts to 432
+presentations and 288 profiles. All 288 still suffice without
+further distinctions.
+
+Admitting just $\{H\}$ as an additional generator instead splits
+the old birth threshold into $\{H\}$ and $\{I,D\}$. Neither part
+is a threshold for these questions. Both the empty record and
+$\{I,D\}$ were already available, so the new speaker alone enables
+the distinction in the exchange. Among 456 presentations there
+are still 216 profiles, but pooling before comparison now requires
+360 classes. The letter’s wording and the rules remain fixed.
+What changes is the freedom to divide the premises between voices.
+
 ### Constructing the classes without a table of partners
 
-For a monotone sign we can describe a class by what a partner could
-still supply to complete a proof. Let $M$ be the family of minimal
+When partners may offer **any subset** of the vocabulary, even a
+single premise can travel alone. For a monotone sign we can describe
+a class by what a partner could still supply to complete a proof.
+Let $M$ be the family of minimal
 grant sets that prove the sign. No member properly contains another,
 so they form an antichain. Removing the grants already in $A$ from
 each member may leave some requests larger than necessary. We keep
@@ -715,5 +1101,6 @@ The finite checks and the Agda proof check run from the repository root.
 
 ~~~sh
 python3.12 -B -m unittest tests.test_structures tests.test_presentations tests.test_grounds_retained
+python3.12 -B -m unittest tests.test_retained_profile
 (cd agda && agda --no-libraries All.agda)
 ~~~

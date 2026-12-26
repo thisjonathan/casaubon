@@ -104,7 +104,7 @@ def dowker(grants, requirements, questions):
     """
     columns = []
     for q in dict.fromkeys(questions):
-        for support in ordered(requirements[q]):
+        for support in ordered({frozenset(s) for s in requirements[q]}):
             witnesses = tuple(sorted(k for k, facts in grants.items() if support <= facts))
             if witnesses:
                 columns.append(dict(claim=q, leaves=sorted(support), witnesses=witnesses))

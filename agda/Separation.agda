@@ -91,6 +91,44 @@ module ResilientObservations {Reading Observer Answer : Set}
   ... | no apart = ⊥-elim (incompatible p {copy} fx fy (triples p))
     where p = pair x y rx ry apart
 
+  -- The empty cover needs no key, even when Observer itself is empty.
+  -- For a nonempty cover we need only recognize its first key.
+  data Cover (x y : Reading) : Set where
+    none : (∀ {i} → i ∈ selected → observe i x ≢ observe i y → ⊥) → Cover x y
+    named : (a b : Observer) → ((i : Observer) → Decide (i ≡ a)) →
+            (∀ {i} → i ∈ selected → observe i x ≢ observe i y → i ≢ a → i ≡ b) →
+            Cover x y
+
+  record Shared (x y : Reading) : Set where
+    constructor shared
+    field
+      copy : Observer → Answer
+      firstFits : Compatible copy x
+      secondFits : Compatible copy y
+
+  sharedCopy : ∀ {x y} → Cover x y → Shared x y
+  sharedCopy {x} (none absent) = shared (λ i → observe i x)
+    (λ _ _ wrong _ → ⊥-elim (wrong refl))
+    (λ m _ wrong _ → ⊥-elim (absent m (λ e → wrong (sym e))))
+  sharedCopy {x} {y} (named a b test covered) = shared mix
+    (λ m n u v → trans (atB m u) (sym (atB n v)))
+    (λ m n u v → trans (atA m u) (sym (atA n v)))
+    where
+    mix : Observer → Answer
+    mix i with test i
+    ... | yes _ = observe i x
+    ... | no _ = observe i y
+
+    atB : ∀ {i} → i ∈ selected → observe i x ≢ mix i → i ≡ b
+    atB {i} m wrong with test i
+    ... | yes _ = ⊥-elim (wrong refl)
+    ... | no away = covered m wrong away
+
+    atA : ∀ {i} → i ∈ selected → observe i y ≢ mix i → i ≡ a
+    atA {i} _ wrong with test i
+    ... | yes same = same
+    ... | no _ = ⊥-elim (wrong refl)
+
   recover : Separates → Survives → Twice
   recover initial after p with initial p
   ... | a with after (key a) (chosen a) p
@@ -181,19 +219,12 @@ module OneWill where
   module Mix {A : Set} (observe : Document → Sense → A) (x y : Sense) where
     module Records = ResilientObservations senses (council ∷ cairo ∷ []) observe
 
-    copy : Document → A
-    copy council = observe council x
-    copy cairo = observe cairo y
+    mixture : Records.Shared x y
+    mixture = Records.sharedCopy (Records.named council cairo (λ d → equal d council)
+      λ { {council} _ _ away → ⊥-elim (away refl)
+        ; {cairo} _ _ _ → refl })
 
-    firstFits : Records.Compatible copy x
-    firstFits {council} _ _ wrong _ = ⊥-elim (wrong refl)
-    firstFits {cairo} {council} _ _ _ wrong = ⊥-elim (wrong refl)
-    firstFits {cairo} {cairo} _ _ _ _ = refl
-
-    secondFits : Records.Compatible copy y
-    secondFits {cairo} _ _ wrong _ = ⊥-elim (wrong refl)
-    secondFits {council} {cairo} _ _ _ wrong = ⊥-elim (wrong refl)
-    secondFits {council} {council} _ _ _ _ = refl
+    open Records.Shared mixture public
 
   module Mixed = Mix verdict natural personal
 
