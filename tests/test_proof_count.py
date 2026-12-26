@@ -1,3 +1,6 @@
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+import json
 import unittest
 from unittest.mock import patch
 
@@ -48,3 +51,62 @@ class CappedProofTests(unittest.TestCase):
         for cap in (0, -1, True, 1.5, None):
             with self.subTest(cap=cap), self.assertRaises(ValueError):
                 self.count("fusion", cap=cap)
+
+
+class CountCliTests(unittest.TestCase):
+    def setUp(self):
+        help_text = StringIO()
+        with redirect_stdout(help_text), self.assertRaises(SystemExit) as result:
+            provenance.main(["--help"])
+        self.assertEqual(result.exception.code, 0)
+        self.assertIn("--count-cap", help_text.getvalue())
+
+    def run_cli(self, *args):
+        output = StringIO()
+        with redirect_stdout(output):
+            provenance.main(list(args))
+        return output.getvalue()
+
+    @patch.object(provenance, "_trees", side_effect=AssertionError("expanded"))
+    def test_count_only(self, trees):
+        title = "theotokos(mary)"
+        zero = {"count": 0, "truncated": False}
+        for cap, overflow in ((4, True), (5, False)):
+            args = ("431", "1994", title, "--count-cap", str(cap))
+            marker = " · TRUNCATED" if overflow else ""
+            self.assertEqual(self.run_cli(*args),
+                             f"{title} · {cap}{marker}\n!{title} · 0\n")
+            raw = self.run_cli(*args, "--json")
+            self.assertEqual(raw, self.run_cli(*args, "--json"))
+            self.assertEqual(json.loads(raw), {
+                title: {"count": cap, "truncated": overflow}, "!" + title: zero})
+        empty = ("none", "fusion", "--count-cap", "1")
+        self.assertEqual(self.run_cli(*empty), "fusion · 0\n!fusion · 0\n")
+        self.assertEqual(json.loads(self.run_cli(*empty, "--json")),
+                         {"fusion": zero, "!fusion": zero})
+        self.assertEqual(self.run_cli("none", "!fusion", "--local", "fusion",
+                                      "--count-cap", "1"), "!fusion · 0\nfusion · 1\n")
+        denial = self.run_cli("431", "Nestorius", "suffered(word,divine)",
+                              "--count-cap", "1", "--json")
+        self.assertEqual(json.loads(denial), {
+            "suffered(word,divine)": zero,
+            "!suffered(word,divine)": {"count": 1, "truncated": True}})
+        trees.assert_not_called()
+
+    def test_invalid_count_options(self):
+        for options in (("0",), ("-1",), ("1.5",), ("4", "--limit", "10"),
+                        ("4", "--compare", "0", "1")):
+            with self.subTest(options=options), redirect_stderr(StringIO()):
+                with self.assertRaises(SystemExit) as result:
+                    self.run_cli("431", "1994", "theotokos(mary)", "--count-cap", *options)
+                self.assertEqual(result.exception.code, 2)
+
+    def test_tree_modes_unchanged(self):
+        title = "theotokos(mary)"
+        report = provenance.explore(title, ("431", "1994"), limit=5)
+        args = ("431", "1994", title, "--limit", "5")
+        for options in ((), ("--compare", "3", "4"), ("--co", "3", "4")):
+            if options:
+                report["comparison"] = provenance.compare_proofs(report, title, 3, 4)
+            self.assertEqual(self.run_cli(*args, *options), provenance.format_text(report) + "\n")
+            self.assertEqual(json.loads(self.run_cli(*args, *options, "--json")), report)

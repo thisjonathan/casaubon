@@ -340,9 +340,24 @@ original string when that distinction matters.
 
 ### Count without expanding trees
 
-`capped_proof_counts` counts alternatives before any trees are displayed.
-It accepts the same signed query, documents and local origins as `explore`
-plus a positive integer `cap`.
+Do the four inferences from birth and divinity exhaust the proofs of
+the title? The direct grant in 1994 gives a fifth. We can see where
+the count becomes exact without asking the explorer to list the trees.
+
+```sh
+python3.12 -B -m casaubon.provenance 431 1994 'theotokos(mary)' --count-cap 4
+python3.12 -B -m casaubon.provenance 431 1994 'theotokos(mary)' --count-cap 5 --json
+```
+
+The first command prints `theotokos(mary) · 4 · TRUNCATED` and
+`!theotokos(mary) · 0`. At five the affirmation fits exactly, so
+neither sign is truncated. The JSON object maps each signed formula
+to its `count` and `truncated` flag, just as the Python function below
+does. Since `--count-cap` displays no trees, it cannot be combined
+with the display options `--limit` or `--compare`.
+
+`capped_proof_counts` accepts the same signed query, documents and local
+origins as `explore` plus a positive integer `cap`.
 
 ```python
 from casaubon.provenance import capped_proof_counts, explore, proof_counts
@@ -368,8 +383,9 @@ than the displayed count. The counter builds the full acyclic graph and
 stores one subtotal per reachable literal, keeping at most `cap + 1` to
 detect overflow. It adds alternative steps and multiplies the choices at
 each premise position. Shared premises reuse the subtotal while each
-occurrence chooses its proof independently. The cap bounds stored counts,
-not graph size. Invalid caps raise `ValueError`.
+occurrence chooses its proof independently. The cap bounds stored counts
+while the graph can still grow with the evidence. Invalid caps raise
+`ValueError` in Python and produce a usage error on the command line.
 
 `proof_counts(report)` needs the premises-first graph returned by
 `explore`. It expands no further trees, but its exact integers can grow
@@ -403,7 +419,8 @@ A rule is available exactly when every premise is reachable, including
 when its conclusion already has a grant. Cyclic dependencies raise
 `ValueError`.
 
-`explore` returns the same data as `--json`. Its `graph` includes only
+`explore` returns the same data as `--json` without `--count-cap` or
+`--compare`. Its `graph` includes only
 reachable nodes needed for either sign. For each tree in
 `result["signs"][literal]["proofs"]`, the selected step is
 `result["graph"][tree["claim"]][tree["choice"]]` and its children are
