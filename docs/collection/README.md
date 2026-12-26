@@ -63,6 +63,17 @@ python3.12 -B -m casaubon.collection --output collection.html
 python3.12 -B -m unittest tests.test_collection
 ```
 
+The builder needs permission to create a temporary directory in the
+destination directory and a filesystem that supports hard links. It
+writes the page there and closes it before creating the final name
+with a hard link. If another writer claims that name first, their file
+stays intact.
+
+If writing or closing fails, the builder reports the error, removes
+its temporary files and exits with status 2. Once the cause is fixed,
+you can retry the same command without first deleting a partial page.
+An abrupt interruption can leave temporary files behind.
+
 `collection.html` opens in a modern browser with JavaScript enabled.
 It needs no server or connection. Edition addresses are copyable text.
 Source changes require a fresh build. In Python, after
