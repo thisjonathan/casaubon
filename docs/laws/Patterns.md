@@ -361,12 +361,42 @@ The two factors can each satisfy `CoreOf.minimal` while their product fails it.
 From (a,a) the square has an edge to (b,c). Its first projection
 chooses the Son as recipient and its second chooses the Spirit. Both
 copies of the fork still answer yes to “Does a point to someone?”
-Yet every vertex on the diagonal gives the same recipient twice.
-Keeping generation and procession as separate predicates would remove
-this mixed edge from the product, since its two coordinates would no
-longer witness the same predicate. The choice of arrow matters here.
-Nothing in the comparison changes the two grants in `381`.
+Can one choice of recipient recover both answers?
 
+The diagonal Δ sends x to (x,x). Either projection after Δ
+returns x, so Δ is a section of both projections
+([`Diagonal.section`](../../agda/Patterns.agda)). We can recover b
+from the first coordinate of Δ(b) and c from the second of Δ(c).
+But to recover **(b,c)** we need both equalities for **one** input.
+Equality of pairs amounts to equality in each coordinate. What fails
+here is the attempt to use two different inputs for those equalities.
+
+For [any retract](../../agda/Patterns.agda#L417), a value lies in the image of the inclusion exactly
+when the fold fixes it. An included value returns unchanged by the
+retraction law. Conversely, the projection of a fixed value supplies
+its preimage. For the diagonal the fold sends (x,y) to (x,x), so
+equality in the first coordinate is automatic and the second requires
+x = y. When that holds, x itself witnesses the equality of pairs.
+
+Thus [`Diagonal.criterion`](../../agda/Patterns.agda) says that Δ
+reaches every pair **on a chosen sort** exactly when any two elements
+of that sort are equal. An empty sort qualifies, since it offers no
+pair to recover. The proof needs neither finiteness nor a decision
+procedure for equality and places no restriction on other sorts.
+In the fork, even if only the source has a name, (b,c) returns as
+(b,b) and has no diagonal preimage (`DiagonalFork.reverse-fails` and
+`DiagonalFork.missed`).
+
+Keeping generation and procession separate would remove the mixed
+edge because its coordinates would no longer witness the same
+predicate. The pair (b,c) would still belong to the square and still
+lie outside the diagonal. The choice of predicate determines whether
+the lost pair answers this particular question about recipients.
+Neither comparison changes the grants in `381`.
+
+### When can a retract recover whole assignments?
+
+The same test applies to every value chosen by two assignments.
 For any retract C of A ⊗ B, let i include C in the product and p
 project back to C. The inherited projections read the two coordinates
 of i. A **mediator** for f from Q to A and g from Q to B is a map h
@@ -444,6 +474,9 @@ fork. Among the edge-preserving maps, the first projection alone
 mediates two copies of itself. None mediates the two different
 projections. The test runs from the root with
 `python3.12 -B -m unittest tests.test_theorem_product_retract`.
+The [sort check](../../tests/test_theorem_diagonal.py) compares the
+diagonal image with the fixed pairs for sizes zero through three.
+It runs with `python3.12 -B -m unittest tests.test_theorem_diagonal`.
 
 ## Does it matter which two witnesses we compare first?
 
