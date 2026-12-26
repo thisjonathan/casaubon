@@ -456,6 +456,47 @@ def _word_matches(text, terms):
             yield tokens[i][1], tokens[i + size - 1][2]
 
 
+def lookup_phrase(key, term, *, limit=20):
+    """Find consecutive whole words in one edition without a context window.
+
+    >>> from casaubon.patristics import lookup_phrase
+    >>> result = lookup_phrase("decrees-lat", "sunt sicut", limit=1)
+    >>> [(h["reference"], h["start"], h["end"], h["form"]) for h in result["hits"]]
+    [('1.14', 530, 541, 'sunt, sicut')]
+
+    De decretis, decrees-lat §1.14, Open Greek and Latin, First1KGreek,
+    CC BY-SA 4.0. The query omits the comma. The reading retains it.
+    https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml
+
+    As in whole-word concordance, punctuation separates words and case
+    and accents fold for lookup. The trimmed, folded query must contain
+    a word and fit 240 Unicode code points. The original form may be
+    longer. Its zero-based, half-open offsets slice the reading text
+    in read_edition(key)[2][reference]. Marked notes and deletions are
+    omitted. Inline editorial prose remains searchable, so a match
+    alone cannot identify a speaker.
+
+    Overlapping hits follow reading order and stay within one section.
+    The limit is 1–1000 hits (default 20). Only a further hit sets truncated.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError("limit expects an integer from 1 to 1000")
+    if len(fold(term.strip())) > 240:
+        raise ValueError("The folded phrase exceeds 240 code points.")
+    terms = [word for word, _, _ in _word_tokens(term)]
+    if not terms:
+        raise ValueError("Expected at least one word.")
+    _, urn, sections = read_edition(key)
+    hits = []
+    for ref, text in sections.items():
+        for start, end in _word_matches(text, terms):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hits.append(dict(edition=key, urn=urn, reference=ref, start=start,
+                             end=end, form=text[start:end]))
+    return {"hits": hits, "truncated": False}
+
+
 def adjacent_pair(key, term, *, limit=20):
     """Find two adjacent whole words in either order in one reading edition.
 
