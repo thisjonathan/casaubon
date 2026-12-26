@@ -597,9 +597,87 @@ For any fixed partner the negative sign is constant across those eight
 inputs, since only the partner can deny the title. Two such partners
 can give at most four different pairs of verdicts. Three trials are
 thus necessary if the only answers we hear are pooled title verdicts.
-Even those three leave Gregory’s position on the identification
-undecided. To see what turns on that premise we can follow Cyril from
-the birth to the passion.
+
+### Could the documents themselves take the partners’ places?
+
+Nestorius’s reply makes the difficulty especially sharp. The reader
+of [“Reply on impassibility and the Marian title”](../../sources/04-ephesus/case.json#L25-L34)
+can say that the Word is divine. If we heard only the verdict on
+*Theotokos*, could we tell that reader from someone who said nothing?
+CI lets us do so because it entails the human birth of the Word
+while leaving his divinity for the reader to affirm. Cyril’s reader
+has already supplied both. Even a library of such partners might
+conceal the very contribution we hoped to hear.
+
+The [general account of pooling](../research/theory.md#the-smallest-report-for-arbitrary-pooling)
+allows two speakers to stand in for one another when their answers
+agree against every partner. For this title we can tell whether a
+finite selection preserves that agreement by testing **four contrasts
+with silence**. Starting each time with an empty speaker, we add just
+C, just I, just D or just a denial of *Theotokos*. For each addition
+some partner in the selection must change the joint verdict. The partner
+that detects one addition need not detect the others.
+
+Why should so little evidence suffice? Suppose adding D changes the
+verdict. Since D cannot affect denial, the partner must already supply
+the Word’s human birth and lack an affirmation of the title. With any
+speaker, then, that partner elicits an affirmation exactly when CI
+does. The partner might even grant the Word’s birth directly. Adding
+I can make a difference only where C and D are already available
+and the title still lacks support, so the corresponding partner tests
+what CD tests. Interchanging C and I gives the test performed by ID.
+A partner who detects the fourth addition must lack a denial and
+therefore reveals the speaker’s own negative sign. This last test
+matters even if all three others succeed. Partners who all deny the
+title can reveal a new affirmation through a change from OPPOSED to
+BOTH while concealing every objection the speaker makes.
+
+[PooledTitle.FinitePartners.Family.necessary](../../agda/Pooling.agda)
+searches the certified answers for the empty speaker and the four
+singletons. If a contrast went undetected, the two speakers would
+agree throughout the selection although one of CI, CD, ID or the
+empty partner distinguishes them.
+[PooledTitle.FinitePartners.Family.sufficient](../../agda/Pooling.agda)
+proves that when all four contrasts are detected, agreement throughout
+the selection entails agreement against every partner.
+[PooledTitle.FinitePartners.Family.recoverPool](../../agda/Pooling.agda)
+then reconstructs the three trials for each speaker from certified
+answers and applies the earlier decoder. The two signs can come from
+different trials, so neither is lost in a conflict.
+
+The [finite calculation](../../tests/test_theorem_title_observations.py)
+brings out what the selection costs us. On the six signs above, all
+unions of registered documents, including the empty union, give
+nine distinct projections of their direct grants. Yet as partners
+they behave in just three ways. They contribute nothing relevant,
+supply D alone or already affirm the title. None denies it. Whenever
+a union supplies the Word’s human birth, directly or through C and I,
+it supplies D as well. The reader of Nestorius and an empty speaker
+therefore give the same joint verdict with every documentary union,
+even though a question about divinity alone would distinguish them.
+
+These partners separate the 64 possible speakers into six classes.
+A speaker may already affirm the title, need only D, or still lack
+support even with D. Each possibility admits either presence or
+absence of denial. Adding CI, CD and ID in that order takes us from
+six to eight, then twelve and finally sixteen classes, as many as
+unrestricted partners can distinguish. CI first brings the reply
+into view. A speaker granting I alone still sounds like silence until
+CD supplies the child’s birth and divinity. A speaker granting C
+alone has to wait for ID to supply the identification instead. Across
+all 65,536 selections of the sixteen distinct columns, the four
+contrasts pick out exactly the 27,616 selections that preserve every
+distinction.
+
+Reading the preference for *Christotokos* as a denial of *Theotokos*
+would break the agreement with silence even against the empty
+partner. The baseline would become OPPOSED and CI would give BOTH.
+The [case notes](../../sources/04-ephesus/README.md) keep the titles
+compatible. Neither reading changes the object of Cyril’s closing
+denial, which concerns the origin of divinity. And even unrestricted
+trials leave Gregory’s position on the identification undecided.
+To see what turns on that premise we can follow Cyril from the birth
+to the passion.
 
 ## Who suffered, and in what respect?
 

@@ -5,7 +5,9 @@ from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
 
+from casaubon.corpus import DOCS, RULES
 from casaubon.dialogue import Session, close, status
+from casaubon.theory import closure
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +17,12 @@ QUESTIONS = tuple(product(("A", "B"), PREMISES))
 WORD_BIRTH = "born(word,mary,human)"
 EXTENDED = QUESTIONS + (("A", WORD_BIRTH), ("B", WORD_BIRTH))
 PARTNERS = tuple(combinations(PREMISES, 2))
+
+
+def title_table(vocabulary):
+    states = [frozenset(grants) for n in range(len(vocabulary) + 1)
+              for grants in combinations(vocabulary, n)]
+    return {x: status(closure(x), TITLE) for x in states}
 
 
 def observe(grants, questions=QUESTIONS):
@@ -33,6 +41,93 @@ def observe(grants, questions=QUESTIONS):
 
 
 class TitleObservationsTests(unittest.TestCase):
+    def test_finite_partner_theorem_and_guide(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition(
+            "  module FinitePartners where")[2].partition("\nmodule ")[0]
+        self.assertTrue(body, "Missing FinitePartners module")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("necessary", "sufficient", "recoverPool"):
+            self.assertIn(f"\n      {name} :", body)
+            self.assertIn(f"[PooledTitle.FinitePartners.Family.{name}](../../agda/Pooling.agda)",
+                          article)
+        self.assertIn("Calibration → Sufficient → Separates", body)
+        self.assertIn("Separates → Sufficient", body)
+        self.assertIn("decode {Γ}", body)
+        self.assertIn("nine distinct projections", article)
+        self.assertIn("six to eight, then twelve and finally sixteen", article)
+
+    def test_every_family_of_title_columns(self):
+        vocabulary = (*PREMISES, WORD_BIRTH, TITLE, "!" + TITLE)
+        answers = title_table(vocabulary)
+        states = list(answers)
+        self.assertEqual(len(states), 64)
+        # Compute the whole square before identifying equal columns.
+        columns = sorted({tuple(answers[x | y] for x in states) for y in states})
+        self.assertEqual(len(columns), 16)
+
+        # A selected column retains both bits of every complete row.
+        codes = {"open": 0, "supported": 1, "opposed": 2, "both": 3}
+        rows = {sum(codes[v] << (2 * j) for j, v in enumerate(row))
+                for row in zip(*columns)}
+        self.assertEqual(len(rows), 16)
+        contrasts = []
+        for grant in (*PREMISES, "!" + TITLE):
+            i = states.index(frozenset([grant]))
+            contrasts.append(sum(1 << j for j, col in enumerate(columns)
+                                 if col[0] != col[i]))
+
+        disagreements = adequate = 0
+        for family in range(1 << len(columns)):
+            separates = all(family & mask for mask in contrasts)
+            keep = sum(3 << (2 * j) for j in range(len(columns)) if family & (1 << j))
+            complete = len({row & keep for row in rows}) == len(rows)
+            disagreements += separates != complete
+            adequate += complete
+        self.assertEqual(disagreements, 0)
+        # Each positive contrast needs one of two variants (with or without
+        # denial). Exclude families consisting entirely of denying partners.
+        self.assertEqual([mask.bit_count() for mask in contrasts], [2, 2, 2, 8])
+        self.assertEqual(adequate, 3**3 * 2**10 - 2**5)
+
+    def test_documentary_unions_and_silence(self):
+        vocabulary = frozenset((*PREMISES, WORD_BIRTH, TITLE, "!" + TITLE))
+        # Projection commutes with union. No rule can introduce a relevant
+        # sign from outside the projection.
+        for rule in RULES.values():
+            if rule.conclusion in vocabulary:
+                self.assertTrue(vocabulary.issuperset(rule.premises))
+        partners = {frozenset()}
+        for document in DOCS.values():
+            grants = vocabulary.intersection(document.claims)
+            partners |= {p | grants for p in partners}
+        self.assertEqual(len(partners), 9)
+        self.assertEqual(vocabulary.intersection(DOCS["Nestorius"].claims),
+                         {PREMISES[2]})
+        for p in partners:
+            if WORD_BIRTH in closure(p):
+                self.assertIn(PREMISES[2], closure(p))
+            local = dict.fromkeys(p, "partner")
+            self.assertEqual(status(close(["Nestorius"], local), TITLE),
+                             status(close(local=local), TITLE), p)
+
+        answers = title_table(sorted(vocabulary))
+        columns = {tuple(answers[x | p] for x in answers) for p in partners}
+        self.assertEqual(columns, {tuple(answers[x | p] for x in answers)
+                                   for p in (set(), {PREMISES[2]}, {TITLE})})
+
+        def classes():
+            return len({tuple(answers[x | p] for p in partners) for x in answers})
+
+        counts = [classes()]
+        for pair in PARTNERS:
+            partners.add(frozenset(pair))
+            counts.append(classes())
+        self.assertEqual(counts, [6, 8, 12, 16])
+
     def test_three_partner_theorem_and_documentary_trials(self):
         module = ROOT / "agda/Pooling.agda"
         guide = ROOT / "docs/laws/Conversation.md"

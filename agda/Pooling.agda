@@ -622,6 +622,10 @@ module PooledTitle where
       fromStatus (swap (V.verdict (titles s)))
         (status-opposite title (V.verdict (titles s)) (V.evidence (titles s)))
 
+  pool : Scope → Scope → World
+  pool P C A = P
+  pool P C B = C
+
   module ThreePartners where
     data Probe : Set where CI CD ID : Probe
 
@@ -634,8 +638,7 @@ module PooledTitle where
       idGod   : Partner ID (local deity)
 
     trial : Scope → Probe → World
-    trial C k A = Partner k
-    trial C k B = C
+    trial C k = pool (Partner k) C
 
     trials : World → Probe → World
     trials Γ k s = Pool (trial (Γ s) k)
@@ -737,6 +740,247 @@ module PooledTitle where
       hit : (k : Probe) → Decision (Hits Γ k)
       hit k = eitherVoice {trials Γ k} {title} λ s →
         fromStatus (V.verdict (ask k s)) (V.evidence (ask k s))
+
+  module FinitePartners where
+    open ThreePartners
+    open import Base using (⊥-elim; _≢_)
+    open import Counting using (Fin; first; next)
+    open import Agda.Builtin.Nat using (zero; suc)
+    open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to witness)
+
+    data Sign : Set where plus minus : Sign
+
+    conclusion : Sign → Signed
+    conclusion plus = title
+    conclusion minus = opposite title
+
+    -- Three requirements for affirmation, one independent denial.
+    -- Single i contributes exactly bit i when tested against the probes.
+    data Slot : Sign → Set where
+      positive : Probe → Slot plus
+      refusal : Slot minus
+
+    data Single : ∀ {r} → Slot r → Scope where
+      giveD : Single (positive CI) (local deity)
+      giveI : Single (positive CD) (local identity)
+      giveC : Single (positive ID) (local birth)
+      denyT : Single refusal (local (opposite title))
+
+    blank : Scope
+    blank = Empty A
+
+    Answer : Scope → Scope → Sign → Set
+    Answer P C r = Derive (Pool (pool P C)) (conclusion r)
+
+    Bit : ∀ {r} → Scope → Slot r → Set
+    Bit C (positive k) = Derive (Pool (trial C k)) title
+    Bit C refusal = Derive C (opposite title)
+
+    -- Each sign requires all its slots. Each slot can come from either side.
+    Slots : Scope → Scope → Sign → Set
+    Slots P C r = (j : Slot r) → Either (Bit P j) (Bit C j)
+
+    split : ∀ {P C} r → Answer P C r ↔ Slots P C r
+    split {P} {C} plus = unpack , pack
+      where
+      readHit : ∀ {k} → Hits (pool P C) k →
+                Either (Bit P (positive k)) (Bit C (positive k))
+      readHit (at A h) = left h
+      readHit (at B h) = right h
+      unpack : Answer P C plus → Slots P C plus
+      unpack h (positive k) with snd (covered {pool P C}) h | k
+      ... | ci , cd , id | CI = readHit ci
+      ... | ci , cd , id | CD = readHit cd
+      ... | ci , cd , id | ID = readHit id
+      pack : Slots P C plus → Answer P C plus
+      pack f = fst (covered {pool P C}) (hit CI , hit CD , hit ID)
+        where
+        hit : ∀ k → Hits (pool P C) k
+        hit k with f (positive k)
+        ... | left h = at A h
+        ... | right h = at B h
+    split {P} {C} minus = unpack , pack
+      where
+      unpack : Answer P C minus → Slots P C minus
+      unpack h refusal with snd (denial {pool P C}) h
+      ... | at A d = left d
+      ... | at B d = right d
+      pack : Slots P C minus → Answer P C minus
+      pack f with f refusal
+      ... | left d = lift {pool P C} (at A d)
+      ... | right d = lift {pool P C} (at B d)
+
+    private
+      open KnowledgeOrder.Semantics using (fact-given)
+
+      -- In the calibration trials every leaf is local.
+      data LocalTrace (C : Scope) (k : Probe) : Signed → Set where
+        probe : ∀ {p} → Partner k (local p) → LocalTrace C k p
+        input : ∀ {p} → C (local p) → LocalTrace C k p
+        step : ∀ {p} → Enabled (LocalTrace C k) p → LocalTrace C k p
+
+      inspect : ∀ {C k} → (∀ {d} → C (book d) → ⊥) →
+                Model (Pool (trial C k)) (LocalTrace C k)
+      inspect _ (grant (via A g) fact-given) = probe g
+      inspect _ (grant (via B g) fact-given) = input g
+      inspect bad (grant {book _} (via B g) _) = ⊥-elim (bad g)
+      inspect _ (fire e) = step e
+
+      absent : ∀ {r} (j : Slot r) → Bit blank j → ⊥
+      absent refusal (given ())
+      absent (positive k) h with least (inspect {blank} {k} (λ ())) h
+      ... | step (enable-title (step (enable-birth (probe ciSame) _)) (probe ()))
+      ... | step (enable-title (step (enable-birth (probe idSame) (probe ()))) _)
+
+      data Matches {r} (i : Slot r) : ∀ {t} → Slot t → Set where
+        same : Matches i i
+
+      only : ∀ {r t} (i : Slot r) (j : Slot t) → Bit (Single i) j → Matches i j
+      only .refusal refusal (given denyT) = same
+      only i (positive k) h with least (inspect {Single i} {k} (λ ())) h
+      ... | step (enable-title (step (enable-birth (probe ciSame) _)) (input giveD)) = same
+      ... | step (enable-title (step (enable-birth (input giveI) (probe cdBirth))) _) = same
+      ... | step (enable-title (step (enable-birth (probe idSame) (input giveC))) _) = same
+      ... | step (enable-title (step (enable-birth (input giveI) (probe ciBirth))) (probe ()))
+
+      equal : ∀ {r} {i j : Slot r} → Matches i j → i ≡ j
+      equal {plus} same = refl
+      equal {minus} same = refl
+
+      present : ∀ {r} (i : Slot r) → Bit (Single i) i
+      present refusal = given denyT
+      present (positive CI) = rule-title (rule-birth (given (via A ciSame))
+        (given (via A ciBirth))) (given (via B giveD))
+      present (positive CD) = rule-title (rule-birth (given (via B giveI))
+        (given (via A cdBirth))) (given (via A cdGod))
+      present (positive ID) = rule-title (rule-birth (given (via A idSame))
+        (given (via B giveC))) (given (via A idGod))
+
+    Contrast : ∀ {r} → Scope → Slot r → Set
+    Contrast {r} P i = Answer P (Single i) r × (Answer P blank r → ⊥)
+
+    -- A successful singleton supplies at most its own slot. If the partner
+    -- could supply that too, the trial would already succeed with silence.
+    isolate : ∀ {r P C} (i : Slot r) → Contrast P i → Answer P C r ↔ Bit C i
+    isolate {r} {P} {C} i (win , lose) = read , λ b → fill C (right b)
+      where
+      fill : ∀ X → Either (Bit P i) (Bit X i) → Answer P X r
+      fill X b = snd (split {P} {X} r) supply
+        where
+        supply : Slots P X r
+        supply j with fst (split {P} {Single i} r) win j
+        ... | left p = left p
+        ... | right q with equal (only i j q)
+        ...   | refl = b
+      read : Answer P C r → Bit C i
+      read h with fst (split {P} {C} r) h i
+      ... | right q = q
+      ... | left p = ⊥-elim (lose (fill blank (left p)))
+
+    Same : Scope → Scope → Scope → Set
+    Same P C D = ∀ r → Answer P C r ↔ Answer P D r
+
+    private
+      -- A singleton cannot change the other sign.
+      unchanged : ∀ {r t P} (i : Slot r) → r ≢ t →
+                  Answer P (Single i) t → Answer P blank t
+      unchanged {r} {t} {P} i diff h = snd (split {P} {blank} t) supply
+        where
+        supply : Slots P blank t
+        supply j with fst (split {P} {Single i} t) h j
+        ... | left p = left p
+        ... | right q with only i j q
+        ...   | same = ⊥-elim (diff refl)
+
+      indistinct : ∀ {r P} (i : Slot r) → (Answer P (Single i) r → Answer P blank r) →
+                   Same P (Single i) blank
+      indistinct {r} {P} i back t = remove r t i back , transport λ { (via A g) → via A g ; (via B ()) }
+        where
+        remove : ∀ a b (j : Slot a) → (Answer P (Single j) a → Answer P blank a) →
+                 Answer P (Single j) b → Answer P blank b
+        remove plus minus j _ = unchanged {t = minus} j (λ ())
+        remove minus plus j _ = unchanged {t = plus} j (λ ())
+        remove plus plus j f = f
+        remove minus minus j f = f
+
+      distinct : ∀ {r} (i : Slot r) → (∀ P → Same P (Single i) blank) → ⊥
+      distinct (positive k) eq =
+        absent (positive k) (fst (eq (Partner k) plus) (present (positive k)))
+      distinct refusal eq with fst (eq blank minus) (given (via B denyT))
+      ... | given (via A ())
+      ... | given (via B ())
+
+      decideSign : ∀ {C} r → V.Certificate C title → Decision (Derive C (conclusion r))
+      decideSign plus (V.certify v h) = fromStatus v h
+      decideSign minus (V.certify v h) = fromStatus (swap v) (status-opposite title v h)
+
+      search : ∀ {n} {F : Fin n → Set} {G : Fin n → Set} →
+               (∀ z → Either (F z) (G z)) → Either (Σ (Fin n) F) (∀ z → G z)
+      search {zero} f = right (λ ())
+      search {suc n} {F} {G} f with f first
+      ... | left h = left (witness first h)
+      ... | right g with search {n} {λ z → F (next z)} {λ z → G (next z)} (λ z → f (next z))
+      ...   | left (witness z h) = left (witness (next z) h)
+      ...   | right rest = right λ { first → g ; (next z) → rest z }
+
+    module Family {n} (P : Fin n → Scope) where
+      -- Pointwise agreement of both signs must persist against every partner.
+      Sufficient : Set₁
+      Sufficient = ∀ C D → (∀ z → Same (P z) C D) → ∀ X → Same X C D
+
+      Separates : Set
+      Separates = ∀ {r} (i : Slot r) → Σ (Fin n) (λ z → Contrast (P z) i)
+
+      Row : Scope → Set
+      Row C = ∀ z → V.Certificate (Pool (pool (P z) C)) title
+
+      Calibration : Set
+      Calibration = Row blank × (∀ {r} (i : Slot r) → Row (Single i))
+
+      necessary : Calibration → Sufficient → Separates
+      necessary (empty , single) enough {r} i = choose (search {n} {λ z → Contrast (P z) i}
+        {λ z → Same (P z) (Single i) blank} compare)
+        where
+        compare : ∀ z → Either (Contrast (P z) i) (Same (P z) (Single i) blank)
+        compare z with decideSign r (empty z) | decideSign r (single i z)
+        ... | yes h | _ = right (indistinct i (λ _ → h))
+        ... | no m | yes h = left (h , m)
+        ... | no _ | no m = right (indistinct i (λ h → ⊥-elim (m h)))
+        choose : Either (Σ (Fin n) (λ z → Contrast (P z) i)) (∀ z → Same (P z) (Single i) blank) →
+                 Σ (Fin n) (λ z → Contrast (P z) i)
+        choose (left found) = found
+        choose (right eq) = ⊥-elim (distinct i (enough (Single i) blank eq))
+
+      sufficient : Separates → Sufficient
+      sufficient sep C D eq X r = move C D (λ z t → fst (eq z t)) ,
+                                  move D C (λ z t → snd (eq z t))
+        where
+        move : ∀ U W → (∀ z t → Answer (P z) U t → Answer (P z) W t) →
+               Answer X U r → Answer X W r
+        move U W f h = snd (split {X} {W} r) supply
+          where
+          supply : Slots X W r
+          supply j with fst (split {X} {U} r) h j | sep j
+          ... | left x | _ = left x
+          ... | right u | witness z c =
+            right (fst (isolate {P = P z} {C = W} j c) (f z r (snd (isolate {P = P z} {C = U} j c) u)))
+
+      -- Rebuild the two decisions independently, even when different
+      -- partners provide them. A certificate can contain both proofs.
+      recoverPool : Separates → ∀ {Γ} → ((s : Voice) → Row (Γ s)) → V.Certificate (Pool Γ) title
+      recoverPool sep {Γ} rows = decode {Γ} λ k s → V.toCertificate
+        (read s (positive k) ((λ x → x) , (λ x → x)) , read s refusal (add k s))
+        where
+        read : ∀ s {r} (i : Slot r) {Q} → Bit (Γ s) i ↔ Q → V.Decision Q
+        read s {r} i (put , get) with sep i
+        ... | witness z c with isolate {P = P z} {C = Γ s} i c
+        ...   | to , back = decide ((λ h → put (to h)) , (λ h → back (get h)))
+                              (decideSign r (rows s z))
+
+        add : ∀ k s → Bit (Γ s) refusal ↔ Derive (trials Γ k s) (opposite title)
+        add k s = transport (via B) , λ where
+          (given (via A ()))
+          (given (via B g)) → given g
 
 module VoiceExchange where
   open import Base using (fst; snd)
