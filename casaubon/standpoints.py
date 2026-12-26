@@ -62,3 +62,19 @@ def grounds(grants, disputed, claim):
     basis = theory.supports(inputs.grants.union(tokens.values()), rules)
     return frozenset(Reader(s & inputs.grants, (k for k, v in tokens.items() if v in s))
                      for s in basis.requirements.get(claim, ()))
+
+
+def ground_gaps(left: Reader, right: Reader, claim: str) -> dict[Reader, tuple[Reader, Reader]]:
+    """Map each minimal ground to the inputs missing on the left and right.
+
+    Search the union of direct grants with every rule permission explicit,
+    including rules neither reader accepts. A ground is shared exactly when
+    both differences are empty. Differences are per ground, not minimized
+    across alternative proofs. Only the requested sign is examined.
+    """
+    def missing(route, reader):
+        return Reader(route.grants - reader.grants, route.accepts - reader.accepts)
+
+    routes = grounds(left.grants | right.grants, RULES, claim)
+    return {route: (missing(route, left), missing(route, right))
+            for route in sorted(routes, key=lambda r: (sorted(r.grants), sorted(r.accepts)))}

@@ -340,6 +340,110 @@ as a direct assertion, on the other hand, would leave the answer
 attribution as in the anathema. Neither excerpt key grants a denial
 of divine suffering, and both remain separate from `431`.
 
+## Can two readers agree on every premise and still lack a common proof?
+
+What would we lose by recording only the crucifixion in Cyril’s
+confession, as the mapping does for Leo? The
+[earlier comparison](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
+shows that a reader who withholds **cross** then loses the attribution
+of suffering. Yet a reader of the second letter as well as the anathema
+could recover it by **passion**. Even agreement on every consequence
+can now conceal what the abbreviation cost.
+
+Suppose two readers take just I and H from `431`, the identity of the
+child with the Word and the child’s human suffering. Both also take K,
+`crucified(word,human)`, from `Cyril12`. For this trial they leave
+παθόντα σαρκὶ out of the record as redundant. A allows only **passion**,
+B only **cross**. These are hypothetical permissions. Neither the
+selection across texts nor the restriction on inference is attributed
+to Cyril or Leo.
+
+For P, the Word’s suffering in his humanity, the
+[rules](../../casaubon/corpus.py#L70-L73) give exactly two minimal
+arguments on these grants. Each row shows what a reader would still
+have to accept to use that argument.
+
+| Direct grants | Required rule | A lacks | B lacks |
+| --- | --- | --- | --- |
+| I and H | passion | nothing | passion |
+| K | cross | cross | nothing |
+
+A and B reach precisely the same four signs, I, H, K and P. The
+editor too can prove P on the common grants, since the editor permits
+both rules. But neither row is available to both readers. Intersecting
+their grants and permissions before drawing conclusions leaves P
+`OPEN` in this fragment. Pooling permissions would authorize both
+arguments. The rules can coexist, though neither reader accepts the
+other’s warrant.
+
+Restoring παθόντα σαρκὶ as a direct grant of P changes **neither
+reader’s closure**. It gives them a third minimal argument, P alone,
+which survives even if both withhold every rule. This is what the
+explicit confession contributes to their agreement. By contrast, if
+both add `!suffered(word,human)` to the abbreviated record, their
+common answer becomes `OPPOSED` while each separately gets `BOTH`.
+That hypothetical denial concerns the human respect. Cyril’s denial
+in §2 concerns the divine respect.
+
+### When must agreement survive a dispute over rules?
+
+The [least support criterion](../research/common-ground.md#why-do-all-the-denials-survive)
+applies once we fix the direct grants and let permissions vary. For
+each minimal argument available on those grants, keep just its required
+rules, then discard duplicates and proper supersets. A reader proves
+the sign exactly when their permissions contain one of the remaining
+sets. Indeed, a proof uses only its grants and the rules applied in
+it, and any sufficient collection of these finite inputs contains a
+minimal one. Conversely those inputs suffice to replay the argument.
+
+For a reachable sign, **every pair of successful readers has a common
+proof exactly when one minimal permission set remains**. If unique,
+it lies in both readers’ permissions. If two remain, readers accepting
+just those respective sets succeed separately but their intersection
+is a proper subset of each and so cannot suffice. This assumes every
+subset of permissions is admissible. With I, H and K the two singleton
+sets witness the failure. With P restored, the empty permission set
+alone remains after minimization, even though there are three minimal
+arguments when grants too may vary. This is an instance of the finite
+support argument. The [Agda proof](../../agda/EvidenceLattice.agda#L31-L53)
+concerns grant contexts under fixed rules.
+
+### Reproducing the comparison
+
+The [Python audit](../../casaubon/standpoints.py) searches the union of
+the two readers’ direct grants for candidate arguments. It makes every
+registered rule explicit, even one neither reader permits. Each key
+is a minimal pair of grants and permissions returned by `grounds`.
+Its value gives the missing inputs for A and B in order. Two empty
+differences on the **same** key establish a common argument. The
+audit covers one sign at a time and may have exponentially many
+minimal arguments. The four verdicts from `compare` check both signs.
+
+```python
+from casaubon.standpoints import Reader, compare, ground_gaps
+
+I, H = "sameperson(child,word)", "suffered(child,human)"
+K, P = "crucified(word,human)", "suffered(word,human)"
+g = {I, H, K}
+a, b = Reader(g, {"passion"}), Reader(g, {"cross"})
+empty = Reader([], [])
+assert a.closure() == b.closure() == g | {P}
+assert ground_gaps(a, b, P) == {
+    Reader({I, H}, {"passion"}): (empty, Reader([], {"passion"})),
+    Reader({K}, {"cross"}): (Reader([], {"cross"}), empty),
+}
+assert compare(a, b, P) == dict(editor="supported", left="supported",
+                                right="supported", shared="open")
+for extra, shared in [(P, "supported"), ("!" + P, "opposed")]:
+    x, y = Reader(g | {extra}, a.accepts), Reader(g | {extra}, b.accepts)
+    assert compare(x, y, P)["shared"] == shared
+```
+
+The [regression test](../../tests/test_grounds_permission.py) compares
+the audit with closure for all pairs of readers drawn from the three
+grants and two permissions. The trial leaves the dialogue and its
+certificates unchanged.
+
 ## Try the readings side by side
 
 The [interactive proof](../visualize.md#how-the-same-answers-can-conceal-different-premises)
