@@ -1,6 +1,7 @@
 """Section references and facsimile milestones in On the Incarnation."""
 
 from contextlib import redirect_stdout
+from inspect import signature
 from io import StringIO
 import unittest
 from unittest.mock import patch
@@ -10,6 +11,22 @@ from casaubon import patristics
 
 
 class IncarnationLocatorTests(unittest.TestCase):
+    def test_occupied_facsimiles(self):
+        self.assertTrue(hasattr(patristics, "incarnation_locator"))
+        locate = patristics.incarnation_locator
+        self.assertIn("include_occupied", signature(locate).parameters)
+        for ref, occupied in (
+            ("10.0", ("552464779_0029",)),
+            ("10.2", ("552464779_0029", "552464779_0030")),
+            ("11.7", ("552464779_0032",)),
+            ("12.5", ("552464779_0033", "552464779_0034")),
+        ):
+            with self.subTest(ref=ref):
+                self.assertEqual(locate(ref, include_occupied=True), (*locate(ref), occupied))
+        for ref in ("10.7", "11:7", "11/7"):
+            with self.assertRaisesRegex(ValueError, "No section"):
+                locate(ref, include_occupied=True)
+
     def test_exact_section(self):
         self.assertTrue(hasattr(patristics, "incarnation_locator"))
         locate = patristics.incarnation_locator

@@ -128,12 +128,26 @@ def _visible_parts(paragraphs, *, include_breaks=False):
         offset += 1  # paragraph newline
 
 
-def incarnation_locator(reference: str) -> tuple[str, str, tuple[tuple[int, str], ...]]:
+_PageEvents = tuple[tuple[int, str], ...]
+
+
+def incarnation_locator(
+    reference: str, *, include_occupied: bool = False
+) -> tuple[str, str, _PageEvents] | tuple[str, str, _PageEvents, tuple[str, ...]]:
     """Return the passage URN, inherited facs and ordered (offset, facs) events.
 
     >>> from casaubon.patristics import incarnation_locator
     >>> incarnation_locator("12.5")
     ('urn:cts:greekLit:tlg2035.tlg002.1st1K-grc1:12.5', '552464779_0033', ((326, '552464779_0033'), (326, '552464779_0034')))
+
+    With include_occupied=True a fourth item lists distinct facsimile
+    identifiers in order of first nonblank reading text. The terminal
+    break in 11.7 sets the next section's inherited identifier without
+    placing any text of 11.7 on that facsimile.
+
+    >>> urn, inherited, events, occupied = incarnation_locator("11.7", include_occupied=True)
+    >>> events, occupied
+    (((256, '552464779_0033'),), ('552464779_0032',))
 
     Only exact section references in the pinned Robertson edition of
     On the Incarnation are accepted. Missing sections raise ValueError.
@@ -154,10 +168,17 @@ def incarnation_locator(reference: str) -> tuple[str, str, tuple[tuple[int, str]
             break
         if node.tag == TEI + "pb":
             inherited = node.attrib["facs"]
-    events = tuple((start, marker.attrib["facs"])
-                   for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True)
-                   if start == end)
-    return f"{body.attrib['n']}:{reference}", inherited, events
+    current = inherited
+    events = []
+    occupied = {}
+    for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
+        if start == end:
+            current = marker.attrib["facs"]
+            events.append((start, current))
+        elif include_occupied:
+            occupied[current] = None
+    locator = f"{body.attrib['n']}:{reference}", inherited, tuple(events)
+    return (*locator, tuple(occupied)) if include_occupied else locator
 
 
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
