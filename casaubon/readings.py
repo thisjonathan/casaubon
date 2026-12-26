@@ -1,6 +1,6 @@
 """Compare every reading of a signed phrase in separate document fragments."""
 import argparse
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from itertools import combinations
 import json
 import sys
@@ -113,7 +113,8 @@ def commitment_table(phrase: str, document: str, controls: Iterable[str]) -> dic
 
 def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
                   with_passages: bool = False, credits: bool = False,
-                  direct: bool = False, premise: str | None = None) -> dict:
+                  direct: bool = False, premise: str | None = None,
+                  local: Mapping[str, str] | None = None) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
@@ -139,13 +140,34 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     only when supplied. It affects closure alone. A hypothetical leaf has
     no passage, and a repeated grant keeps its documentary origin. Only one
     proof per sign is shown. Open concerns the selected fragment and rules.
+
+    Instead of premise, local maps canonical signed literals to proof origin
+    labels. Each document receives the same hypotheses independently. They
+    affect only closure, even when both signs of a claim are supplied.
+
+    >>> trial = reading_table("two wills", ["681", "2014"], direct=True,
+    ...                       local={"count(personalwills,two)": "B's trial"})
+    >>> [(c["direct_verdict"], c["verdict"]) for c in trial["rows"][1]["cells"]]
+    [('open', 'supported'), ('open', 'both')]
     """
     selections = () if reading is None else (reading,)
-    return _reading_table(phrase, documents, selections, with_passages, credits, direct, premise)
+    return _reading_table(phrase, documents, selections, with_passages, credits, direct,
+                          premise, local)
 
 
-def _reading_table(phrase, documents, selections, with_passages, credits, direct, premise=None):
-    local = None if premise is None else _hypothetical(premise)
+def _reading_table(phrase, documents, selections, with_passages, credits, direct,
+                   premise=None, local=None):
+    if local is not None:
+        if premise is not None:
+            raise ValueError("Give either premise or local.")
+        if not isinstance(local, Mapping):
+            raise ValueError("Give a mapping of signed literals to local origins.")
+        local = dict(local)
+        if any(not isinstance(origin, str) for origin in local.values()):
+            raise ValueError("Local origins must be strings.")
+        # dialogue.close validates the canonical signed keys.
+    elif premise is not None:
+        local = _hypothetical(premise)
     parsed = parse_phrase(phrase)
     key, senses = parsed.key, parsed.readings
     reading = None
