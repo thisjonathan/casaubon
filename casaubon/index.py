@@ -20,6 +20,7 @@ class _Question:
     speakers: str
     text: str
     reading: str | None
+    read_line: int | None
     claim: str | None
     documents: tuple[str, ...]
     answer: str
@@ -32,6 +33,8 @@ def _replay(lines, label):
 
     questions = []
     session = Session(label=label)
+    declarations = {}
+    scopes = []
     used = set()
     for line in lines:
         before = len(session.samples)
@@ -42,23 +45,30 @@ def _replay(lines, label):
         used.update(session.books)
         for voice in session.voices.values():
             used.update(voice.books)
-        # Only a validated ? move can contribute here. Other moves can
-        # also record judgments, and diagnostics don't record any.
+        # Session owns the readings. Keep their physical origins in the same scopes.
         words = line.partition("#")[0].split()
+        if words == ["push"]:
+            scopes.append(declarations.copy())
+        elif words == ["pop"]:
+            declarations = scopes.pop()
+        elif words[1:2] == ["read"]:
+            declarations[words[0], words[2]] = session.line
+        # Other moves can also record judgments, and diagnostics don't record any.
         if words[1:2] != ["?"]:
             continue
         speakers = words[0]
         text = " ".join(words[2:]).lower()
-        reading = claim = None
+        reading = read_line = claim = None
         if len(session.samples) > before:
             docs, _, claim, answer, _ = session.samples[-1]
             if phrase := lookup_phrase(text):
                 axis = phrase.key
                 reading = f"{axis}={session.voices[speakers].lexicon[axis]}"
+                read_line = declarations[speakers, axis]
         else:
             docs = ()
             answer = reply[0].split()[0]
-        questions.append(_Question(session.line, speakers, text, reading, claim, docs,
+        questions.append(_Question(session.line, speakers, text, reading, read_line, claim, docs,
                                    answer.upper(), bool(session.stack)))
     if session.stack:
         raise ValueError(f"{label} has unclosed suppositions")
@@ -187,6 +197,9 @@ def render():
         lines.extend([f"- Defines · {definition}", f"- Transcript uses · {documents(used)}", ""])
         if turns:
             lines.extend([f"Questions in `sources/{case.name}/dialogue.txt`", ""])
+        for line in sorted({turn.read_line for turn in turns if turn.read_line is not None}):
+            mark(f"ref-read-{number}-{line}")
+            lines.extend([f"Reading on line {line} · {_text(transcript[line - 1])}", ""])
         for turn in turns:
             questions[turn.text].append((number, turn))
             if turn.claim:
@@ -244,6 +257,7 @@ def render():
 
     heading(2, "ref-questions", "Transcript questions")
     lines.extend(["Readings are alternatives. Each row records one turn in its own context. "
+                  "A selected reading links to the speaker’s declaration in that case. "
                   "Active documents list the selections available for a judgment. "
                   "A proof may use only some of them. Replay the case to see proof dependencies. "
                   "Pooled questions combine speakers’ premises. Local commitments are hypothetical. "
@@ -271,7 +285,7 @@ def render():
             if turn.hypothetical:
                 row.append("inside supposition")
             if turn.reading:
-                row.append(f"`{turn.reading}`")
+                row.append(link(f"`{turn.reading}`", f"ref-read-{number}-{turn.read_line}"))
             if turn.claim:
                 row.append(claim_link(turn.claim))
                 opposite = dialogue.flip(turn.claim)

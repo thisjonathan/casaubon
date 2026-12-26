@@ -39,6 +39,39 @@ class CaseLinksTests(unittest.TestCase):
                 self.assertEqual(blocks[back.group(1)], body)
         self.assertCountEqual(actual, expected)
 
+    def test_minimal_read_declaration(self):
+        trial = "use 362\nLucian read hypostasis essence\nLucian ? one hypostasis"
+        path = CASES["02"].path
+        read = type(path).read_text
+        with patch.object(type(path), "read_text",
+                          lambda p, **kw: trial if p == path else read(p, **kw)):
+            page = index.render()
+        row = next(r for r in page.splitlines() if "#ref-line-02-3)" in r)
+        self.assertIn("[`hypostasis=essence`](#ref-read-02-2)", row)
+        self.assertTrue(row.endswith(" · SUPPORTED"))
+        self.assertEqual(page.count('<a id="ref-read-02-2">'), 1)
+        self.assertIn("Lucian read hypostasis essence", sections(page)["ref-read-02-2"])
+
+    def test_effective_declarations_in_cases(self):
+        page = index.render()
+        blocks = sections(page)
+        for number, expected in [
+            ("02", {3: None, 13: 12, 15: 4}),
+            ("07", {3: None, 5: 4, 11: 10, 14: 10, 15: None, 16: None}),
+        ]:
+            transcript = CASES[number].path.read_text(encoding="utf-8").splitlines()
+            for line, declaration in expected.items():
+                with self.subTest(case=number, line=line):
+                    row = next(r for r in page.splitlines() if f"#ref-line-{number}-{line})" in r)
+                    links = re.findall(r"\]\(#(ref-read-[^)]+)\)", row)
+                    if declaration is None:
+                        self.assertEqual(links, [])
+                        continue
+                    target = f"ref-read-{number}-{declaration}"
+                    self.assertEqual(links, [target])
+                    self.assertEqual(page.count(f'<a id="{target}">'), 1)
+                    self.assertIn(transcript[declaration - 1], blocks[target])
+
     def test_readings_and_repeated_trials(self):
         blocks, questions = self.questions()
         self.assertIn("A ? one will", blocks["ref-line-07-3"])
@@ -119,3 +152,5 @@ class CaseLinksTests(unittest.TestCase):
         self.assertNotIn("inside supposition", rows[1])
         self.assertIn("!count(naturalwills,one)", rows[1])
         self.assertNotIn("<img>", blocks["ref-line-07-5"])
+        self.assertIn("#ref-read-07-4)", rows[0])
+        self.assertIn("#ref-read-07-2)", rows[1])

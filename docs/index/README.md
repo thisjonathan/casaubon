@@ -20,6 +20,12 @@ brings the four occurrences together.
 | 11 | B · `will=personal` → `count(personalwills,one)` | `681` | `OPEN` |
 | 14 | B · `will=personal` → `count(personalwills,one)` | `681`, `2014` | `SUPPORTED` |
 
+The change in B’s answer might suggest a change of meaning. Following
+`will=personal` from either row leads to the same declaration on line 10,
+`B read will personal`. A’s `will=natural` leads to line 4. To see what
+changed for B, we need to distinguish the evidence for a claim across
+the collection from the evidence B accepts at each turn.
+
 **Why does line 11 link to a source that B has yet to accept?** Both of
 B’s rows link to the same entry in **Signed claims**,
 `#ref-claim-affirm-count-personalwills-one`. Its only **Direct grants**
@@ -44,6 +50,31 @@ one subject would require a further step the rules do not supply.
 “One will” is an English dialogue phrase. The [study of the two readings](../studies/07-wills.md)
 uses [local summaries](../../sources/07-wills/README.md) and mappings.
 Neither document has a transcription or gloss in the catalog.
+
+### When a speaker changes the reading
+
+In [case 02](../../sources/02-hypostasis/dialogue.txt#L2-L15), Lucian
+keeps the same document, `362`. Under a temporary supposition he counts
+persons on line 13. The three hypostases of the [local mapping of the
+Tomus §§5–6](../../sources/02-hypostasis/case.json#L8-L12) exclude one
+on that reading. After `pop`, the question on line 15 again counts
+essences, and the same passage grants one. This offline extract shows
+both questions with the declarations that govern them.
+
+```sh
+python3.12 -B -c 'from casaubon.index import render
+for line in render().splitlines():
+    if "Lucian read" in line or "#ref-read-02-" in line:
+        print(line)'
+```
+
+The first question row links to line 12 and the second to line 4.
+The earlier ambiguous question has no selected reading. Each link
+identifies the last `read` still in force for that speaker and phrase
+key, even across nested suppositions. Only declarations used to resolve
+questions appear. Explicit formulas, including pooled questions, need
+no reading link. The declaration records a choice in the dialogue and
+supplies no premise for the proof.
 
 ## Look up an exact signed claim
 
@@ -188,7 +219,9 @@ closures would keep only conclusions each speaker reaches independently.
   changes its fragment.
 * Question fragments join `ref-question`, the slug and the same digest prefix,
   both computed from normalized wording, with no empty-slug fallback.
-  Line fragments such as `#ref-line-07-11` move when earlier lines are inserted.
+  Question lines such as `#ref-line-07-11` and reading declarations such
+  as `#ref-read-07-10` use physical line numbers and move when earlier
+  lines are inserted.
 
 Duplicate targets and unresolved links stop generation before output.
 The offline tests check links, grants, rule applicability, transcript
