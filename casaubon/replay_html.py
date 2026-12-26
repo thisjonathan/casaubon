@@ -116,16 +116,26 @@ def _response(step, *, printing=False):
     return "".join(parts)
 
 
-def _books(books, *, printing=False):
+def _books(books, *, printing=False, excerpts=False):
     if not books:
         return "none"
+    links = {}
+    if excerpts:
+        from .supports import _excerpt_index
+        links = _excerpt_index(books)
     rows = []
     for key in books:
         doc = DOCS[key]
-        grants = "".join(f"<li><code>{escape(p)}</code> · {escape(anchor)}</li>"
-                         for p, anchor in doc.claims.items())
+        grants = []
+        for claim, anchor in doc.claims.items():
+            refs = "".join(
+                f'<br/><small>Catalog · {escape(ref["id"])} ({escape(ref["language"])})'
+                f' · {escape(ref["locator"])}</small>'
+                for ref in links.get((key, claim), ())
+            )
+            grants.append(f"<li><code>{escape(claim)}</code> · {escape(anchor)}{refs}</li>")
         rows.append(_disclosure(f"{escape(key)} · {escape(doc.title)}",
-                                f"<p>Direct signed grants</p><ul>{grants}</ul>", printing))
+                                f"<p>Direct signed grants</p><ul>{''.join(grants)}</ul>", printing))
     return "".join(rows)
 
 
@@ -429,7 +439,7 @@ def _print_move(previous, step):
             + _response(step, printing=True) + "".join(changes) + "</article>")
 
 
-def _print_range(name, question, steps, first, last):
+def _print_range(name, question, steps, first, last, *, excerpts=False):
     if not 1 <= first <= last <= len(steps):
         raise ValueError(f"expected 1 <= FIRST <= LAST <= {len(steps)}")
     initial = steps[first - 2] if first > 1 else Step(0, "", [], [], (), {}, 0)
@@ -459,7 +469,7 @@ origin, a document and passage mark a direct grant, and a rule marks an inferenc
 Agda checks emitted judgment contexts only.</p>
 <h2>Document mappings across the range</h2>
 <p>Includes initial and withdrawn documents. The final context above lists those still active.</p>
-{_books(books, printing=True)}
+{_books(books, printing=True, excerpts=excerpts)}
 <a href="#initial">Back to initial context</a></section></main></body></html>
 """
 
@@ -469,14 +479,19 @@ def main(argv=None):
     parser.add_argument("case", metavar="CASE", help="case number or slug")
     parser.add_argument("--print-range", nargs=2, type=int, metavar=("FIRST", "LAST"),
                         help="printable excerpt by inclusive physical line numbers (from 1)")
+    parser.add_argument("--excerpts", action="store_true",
+                        help="show local catalog IDs and locators for direct grants in --print-range")
     parser.add_argument("--output", required=True, type=Path, metavar="FILE")
     args = parser.parse_args(argv)
+    if args.excerpts and not args.print_range:
+        parser.error("--excerpts requires --print-range")
     try:
         case = get_case(args.case)
         lines = case.path.read_text(encoding="utf-8").splitlines()
         steps = trace(lines, case.name + "/dialogue.txt")
         if args.print_range:
-            page = _print_range(case.name, case.question, steps, *args.print_range)
+            page = _print_range(case.name, case.question, steps, *args.print_range,
+                                excerpts=args.excerpts)
         else:
             page = render(case.name, case.question, steps)
         with args.output.open("x", encoding="utf-8", newline="\n") as output:

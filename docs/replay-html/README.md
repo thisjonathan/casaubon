@@ -68,6 +68,33 @@ refer to editorial mappings, not transcriptions. Earlier turns may appear
 as origins. The sheet cannot be replayed as input and creates no Agda
 certificate. Page breaks depend on the browser and paper size.
 
+### Why does the same phrase appear on opposite sides?
+
+At [line 11 of case 01](../../sources/01-nicaea/dialogue.txt#L11), the
+two readers pool their documents and get **BOTH**. The words *οὐκ ἦν*
+occur in both Greek transcriptions. Reading the council's quotation as
+its own assertion would put both witnesses on the same side.
+
+```sh
+python3.12 -B -m casaubon.replay_html 01 --print-range 11 11 --excerpts --output nicaea.html
+```
+
+Open `nicaea.html` offline and follow **Jump to evidence key**. Under
+`Arius`, `priorabsence(word)` points to [arius-before](../../sources/catalog.json#L18),
+the opening clause of §4 of the letter. Under `325`, `!priorabsence(word)`
+points to [nicaea-before](../../sources/catalog.json#L65), the second
+proposition reported in the closing anathemas. The short transcription
+omits the condemnation. The [editorial mapping](../../sources/01-nicaea/case.json)
+takes that framing into account when assigning the denial.
+
+`--excerpts` adds catalog IDs, language codes and edition locators beside
+the original passage labels only for the same document and signed grant.
+The Greek and Latin references under `!created(word)` describe one grant.
+Where the catalog has no match, the grant still appears. In case 07,
+lines 10–14 look identical with either setting because neither document
+has a matching excerpt. B's answer changes from OPEN to SUPPORTED when
+B adds 2014, independently of catalog coverage.
+
 ## Inspect one speaker
 
 Open `wills.html#line-11` by appending `#line-11` to the file's address.

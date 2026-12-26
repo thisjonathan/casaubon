@@ -20,13 +20,14 @@ class PrintRangeTests(unittest.TestCase):
         with redirect_stdout(help_text), self.assertRaises(SystemExit):
             replay_html.main(["--help"])
         self.assertIn("--print-range", help_text.getvalue())
+        self.help_text = help_text.getvalue()
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.path = Path(directory.name) / "excerpt.html"
 
-    def export(self, case, first, last):
+    def export(self, case, first, last, *options):
         replay_html.main([case, "--output", str(self.path), "--print-range",
-                          str(first), str(last)])
+                          str(first), str(last), *options])
         html = self.path.read_text(encoding="utf-8")
         self.assertIn("@media print", html)
         for tag in ("<script", "<details", "<select"):
@@ -34,7 +35,63 @@ class PrintRangeTests(unittest.TestCase):
         body = ElementTree.fromstring(html[html.index("<body>"):html.index("</html>")])
         self.initial = text(body.find(".//*[@id='initial']"))
         self.key = text(body.find(".//*[@id='evidence']"))
+        self.evidence = body.find(".//*[@id='evidence']")
         return list(body.iter("article"))
+
+    def test_catalog_references_by_document_and_signed_grant(self):
+        self.assertIn("--excerpts", self.help_text)
+        original, = self.export("01", 11, 11)
+        self.assertNotIn("arius-before", self.key)
+        self.assertNotIn("nicaea-before", self.key)
+        self.path.unlink()
+        move, = self.export("01", 11, 11, "--excerpts")
+        self.assertEqual(ElementTree.tostring(move), ElementTree.tostring(original))
+        self.assertEqual(move.findtext("p/strong"), "BOTH")
+        self.assertEqual([p.text.strip() for p in move.findall("pre")], [
+            "priorabsence(word)  ←  Arius · Church History I.4, close of letter",
+            "!priorabsence(word)  ←  325 · Closing anathemas §2",
+        ])
+        rows = []
+        for element in self.evidence:
+            if element.tag == "h3":
+                document = element.text.split(" · ")[0]
+            elif element.tag == "ul":
+                for item in element.findall("li"):
+                    rows.append((document, item.findtext("code"),
+                                 [text(ref) for ref in item.findall("small")]))
+        bilingual = ["Catalog · nicaea-son (grc) · Profession, clause on the Son",
+                     "Catalog · nicaea-latin (la) · Latin profession, clause on the Son"]
+        self.assertEqual(rows, [
+            ("Arius", "beforeages(word)", ["Catalog · arius-ages (grc) · §3, Arius states his own position"]),
+            ("Arius", "priorabsence(word)", ["Catalog · arius-before (grc) · §4, opening clause"]),
+            ("Arius", "begotten(word,father)", []),
+            ("325", "begotten(word,father)", []),
+            ("325", "!created(word)", bilingual),
+            ("325", "sameessence(word,father)", bilingual),
+            ("325", "god(word)", []),
+            ("325", "!priorabsence(word)", [
+                "Catalog · nicaea-before (grc) · Closing anathemas, second reported proposition"]),
+        ])
+
+    def test_catalog_gaps_preserve_wills_sheet(self):
+        self.assertIn("--excerpts", self.help_text)
+        self.export("07", 10, 14)
+        original = self.path.read_bytes()
+        self.path.unlink()
+        moves = self.export("07", 10, 14, "--excerpts")
+        self.assertEqual([v.text for m in moves for v in m.iter("strong")],
+                         ["OPEN", "SUPPORTED"])
+        self.assertNotIn("Catalog ·", self.key)
+        self.assertEqual(self.path.read_bytes(), original)
+
+    def test_excerpts_require_print_range(self):
+        self.assertIn("--excerpts", self.help_text)
+        err = StringIO()
+        with redirect_stderr(err), self.assertRaises(SystemExit) as error:
+            replay_html.main(["01", "--excerpts", "--output", str(self.path)])
+        self.assertEqual(error.exception.code, 2)
+        self.assertIn("--excerpts requires --print-range", err.getvalue())
+        self.assertFalse(self.path.exists())
 
     def test_wills_matches_full_replay(self):
         moves = self.export("07", 10, 14)
