@@ -412,13 +412,18 @@ def marcellus_structure(reference, start, end):
     return dict(region=region, quote_span=quote_span, brackets=brackets)
 
 
-def _search_needle(term, limit, width):
+def _search_needle(term, limit, width, *, whole_words=False):
     for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
     needle = fold(term.strip())
-    if not needle or needle.isspace() or len(needle) > width:
+    if len(needle) > width or (not whole_words and not needle.strip()):
         raise ValueError("Concordance requires a nonempty folded term within --width.")
+    if whole_words:
+        words = [word for word, _, _ in _word_tokens(term)]
+        if not words:
+            raise ValueError("Whole-word concordance requires at least one word.")
+        return words
     return needle
 
 
@@ -845,13 +850,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     >>> [(h["start"], h["editorial"]["attribution"]) for h in hits if h["editorial"]]
     [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
     """
-    needle = _search_needle(term, limit, width)
-    matches = _matches
-    if whole_words:
-        needle = [word for word, _, _ in _word_tokens(term)]
-        if not needle:
-            raise ValueError("Whole-word concordance requires at least one word.")
-        matches = _word_matches
+    needle = _search_needle(term, limit, width, whole_words=whole_words)
+    matches = _word_matches if whole_words else _matches
     hits = []
     need_markup = include_region or include_region_spans or include_quote
     if reference is not None and edition is None:
@@ -953,10 +953,11 @@ def main(argv=None):
     mode.add_argument("--search", help=(
         "Find a substring, ignoring case and accents. The reading text includes "
         "embedded speech and omits marked notes and deletions. A match does not "
-        "identify the speaker."))
+        "identify the speaker. Punctuation must match."))
     mode.add_argument("--phrase", metavar="TERM", help=(
         "Find consecutive whole words in the selected edition or section, ignoring "
-        "case and accents. Each match stays within one section but may cross a "
+        "case and accents. The query must contain at least one word. "
+        "Each match stays within one section but may cross a "
         "clause boundary because punctuation separates words. The folded query "
         "and the original match, including punctuation, must each fit --width. "
         "Offsets count Unicode code points from zero and exclude the end."))
