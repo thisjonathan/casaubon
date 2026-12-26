@@ -71,11 +71,18 @@ def _text(value):
     return re.sub(r"([\\`*_\[\]|~#])", r"\\\1", plain)
 
 
+def _registry_text(value):
+    # Double only backslash runs next to the escape, so a literal spelling
+    # has an even count and a zero-width space adds one more before Markdown.
+    value = re.sub(r"(?<!\\)\\+(?=u200b|\u200b)", lambda m: m[0] * 2, value)
+    return _text(value.replace("\u200b", r"\u200b"))
+
+
 def _passage_labels(locators):
     """Number only ambiguous labels, independent of passage order."""
     groups = defaultdict(list)
     for locator in locators:
-        groups[_text(locator)].append(locator)
+        groups[_registry_text(locator)].append(locator)
     labels = {}
     for label, group in groups.items():
         if len(group) == 1:
@@ -193,7 +200,7 @@ def render():
     predicates = defaultdict(list)
     direct = defaultdict(list)
     for key, doc in sorted(DOCS.items()):
-        heading(3, f"ref-doc-{key}", f"`{key}` · {_text(doc.title)}")
+        heading(3, f"ref-doc-{key}", f"`{key}` · {_registry_text(doc.title)}")
         lines.extend([f"Defined in {cases([doc.case[:2]])} · `sources/{doc.case}/case.json` "
                       f"· {_edition(doc.url)}", "", f"Used in {cases(used_in[key])}", ""])
         passages = defaultdict(list)
@@ -295,7 +302,8 @@ def render():
         for name, rule in incoming.get(claim, ()):
             premises = " and ".join(map(claim_link, rule.premises))
             applicable = [k for k, known in closures.items() if known.issuperset(rule.premises)]
-            lines.append(f"- `{name}` requires {premises} · Applies in {documents(applicable)}")
+            lines.append(f"- `{name}` requires {premises} · Applies in {documents(applicable)}"
+                         f" · Editorial reason · {_text(rule.reason)}")
         if claim in incoming:
             lines.append("")
         if claim in asked:

@@ -23,20 +23,26 @@ def _proof(tree, document, passages, fields):
 
 
 def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
-                  with_passages: bool = False, credits: bool = False) -> dict:
+                  with_passages: bool = False, credits: bool = False,
+                  direct: bool = False) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
     supplies its own grants, with no local commitments or shared premises.
+    reading_table("one will", "681", direct=True) adds direct_verdict to
+    each cell. It checks both signs against that document's grants alone.
+    On the natural reading, neither sign is granted (open), but the count
+    of two excludes one by inference (verdict remains opposed).
+
     With passages, direct leaves list matching transcriptions in catalog order.
     reading_table("one hypostasis", "Tert25", credits=True) includes passages
     with their catalog work and edition. Unlinked grants keep an empty list.
     """
     selections = () if reading is None else (reading,)
-    return _reading_table(phrase, documents, selections, with_passages, credits)
+    return _reading_table(phrase, documents, selections, with_passages, credits, direct)
 
 
-def _reading_table(phrase, documents, selections, with_passages, credits):
+def _reading_table(phrase, documents, selections, with_passages, credits, direct):
     parsed = parse_phrase(phrase)
     key, senses = parsed.key, parsed.readings
     reading = None
@@ -62,12 +68,15 @@ def _reading_table(phrase, documents, selections, with_passages, credits):
         claim = str(interpretation)
         cells = []
         for code, known in closures.items():
-            cells.append({
+            cell = {
                 "document": code,
                 "verdict": dialogue.status(known, claim),
                 "proofs": [_proof(known[p], code, passages, fields)
                            for p in (claim, dialogue.flip(claim)) if p in known],
-            })
+            }
+            if direct:
+                cell["direct_verdict"] = dialogue.status(dialogue.DOCS[code].claims, claim)
+            cells.append(cell)
         rows.append({"sense": sense, "claim": claim, "cells": cells})
     return {
         "phrase": parsed.text, "key": key, "documents": keys,
@@ -154,7 +163,10 @@ def _report(table):
         mark = " (selected)" if row["sense"] == table["reading"] else ""
         yield f"\nread {table['key']} {row['sense']}{mark}  →  {row['claim']}"
         for cell in row["cells"]:
-            yield f"  {cell['document']:<{width}}  {cell['verdict'].upper()}"
+            verdict = cell["verdict"].upper()
+            if "direct_verdict" in cell:
+                verdict = f"direct {cell['direct_verdict'].upper()}  closure {verdict}"
+            yield f"  {cell['document']:<{width}}  {verdict}"
             for proof in cell["proofs"]:
                 yield from _lines(proof)
 
@@ -183,13 +195,17 @@ def _cost_report(result):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python3 -m casaubon.readings", description=__doc__,
-        epilog="Example: %(prog)s 'one hypostasis' Tert25 --credits")
+        epilog="Examples: %(prog)s 'one hypostasis' Tert25 --credits and "
+               "%(prog)s 'one will' 681 2014 --direct")
     parser.add_argument("phrase", help="quoted phrase, e.g. 'one will' or '!God suffered'")
     parser.add_argument("documents", metavar="DOCUMENT", nargs="*",
                         help="case-sensitive keys (omit with --cost for all documents)")
     parser.add_argument("--reading", metavar="SENSE", action="append",
                         help="mark a sense without hiding the others. If repeated, all senses "
                              "must be valid and the last is selected")
+    parser.add_argument("--direct", action="store_true",
+                        help="compare each document's direct signed grants with its closure "
+                             "(unavailable with --cost)")
     parser.add_argument("--with-passages", action="store_true",
                         help="show catalog excerpts and editorial readings for direct grants")
     # Keep the former unambiguous abbreviation when adding --cost.
@@ -204,6 +220,8 @@ def main(argv=None):
                              "Each N must be nonnegative. The last value applies")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
     args = parser.parse_intermixed_args(argv)
+    if args.cost and args.direct:
+        parser.error("--cost cannot be combined with --direct")
     if args.cost and (args.reading is not None or args.with_passages or args.credits):
         parser.error("--cost cannot be combined with --reading, --with-passages or --credits")
     if not args.cost and args.max_checks is not None:
@@ -220,7 +238,7 @@ def main(argv=None):
                                   all_minima=args.all_minima)
         else:
             result = _reading_table(args.phrase, args.documents, args.reading or (),
-                                    args.with_passages, args.credits)
+                                    args.with_passages, args.credits, args.direct)
     except ValueError as error:
         parser.error(str(error))
     if args.json:

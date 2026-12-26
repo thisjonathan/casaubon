@@ -62,11 +62,33 @@ class ReaderIndexTests(unittest.TestCase):
             self.assertCountEqual(rows, expected, claim)
             actual = {}
             for name, tail in re.findall(r"^- `(\w+)` (.*)$", routes, re.M):
+                self.assertEqual(tail.partition(" · Editorial reason · ")[2],
+                                 index._text(rules[name].reason), name)
                 actual[name] = re.findall(r"#ref-doc-(\w+)", tail)
             self.assertEqual(actual, {
                 name: sorted(k for k, known in closures.items() if known.issuperset(rule.premises))
                 for name, rule in rules.items() if rule.conclusion == claim
             }, claim)
+
+    def test_procession_reasons_belong_to_their_routes(self):
+        block = sections(index.render())["ref-claim-affirm-proceeds-spirit-father"]
+        direct, routes = block.split("**Possible rules**")
+        self.assertNotIn("1439", direct)
+        self.assertIn("Read 'from' inclusively for this comparison.", block)
+        self.assertRegex(routes, r"(?m)^- `jointfather` requires .*\(#ref-doc-1439\).*"
+                         r" · Editorial reason · Read 'from' inclusively for this comparison\.$")
+        self.assertIn("- `solefather` requires `soleorigin(spirit,father)` · Applies in none"
+                      " · Editorial reason · An exclusive source is also a source.\n", routes)
+
+    def test_rule_reason_changes_only_escaped_prose(self):
+        page = index.render()
+        rule = dialogue.RULES["solefather"]
+        attack = "[link](#fake) <b> `x` *word* & |\n- **Direct grants**"
+        escaped = r"\[link\](\#fake) &lt;b&gt; \`x\` \*word\* &amp; \| - \*\*Direct grants\*\*"
+        with patch.dict(dialogue.RULES, solefather=replace(rule, reason=attack)):
+            changed = index.render()
+        self.assertEqual(changed.count(escaped), 1)
+        self.assertEqual(changed, page.replace(rule.reason, escaped, 1))
 
     def test_signed_axes_and_bilingual_links(self):
         blocks = sections(index.render())

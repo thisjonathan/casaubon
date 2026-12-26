@@ -15,6 +15,34 @@ CLI = ("-B", "-m", "casaubon.provenance")
 
 
 class PathwayTests(unittest.TestCase):
+    def test_newline_origin_keeps_both_choices_on_one_row(self):
+        report = provenance.explore("union", ("431",), {"union": "\n"})
+        report["comparison"] = provenance.compare_proofs(report, "union", 0, 1)
+        lines = provenance.format_text(report).splitlines()
+        header = next(i for i, line in enumerate(lines) if line.startswith("Path |"))
+        rows = lines[header + 1:]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual([cell.strip() for cell in rows[0].split("|")], [
+            "root", "union", "[0] 431 · Cyril II, union and birth",
+            r"[1] local · \n", "first difference"])
+
+    def test_local_origin_line_breaks_are_escaped_only_in_text(self):
+        for origin, shown in [
+            ("a\nb", r"a\nb"), ("a\rb", r"a\rb"), ("a\r\nb", r"a\r\nb"),
+            ("a\x85b", r"a\x85b"), ("a\u2028b", r"a\u2028b"), ("a\u2029b", r"a\u2029b"),
+            ("\v\f\x1c\x1d\x1e", r"\x0b\x0c\x1c\x1d\x1e"),
+            (r"Cyril’s note · α\n", r"Cyril’s note · α\n"),
+        ]:
+            with self.subTest(origin=origin):
+                report = provenance.explore("union", ("431",), {"union": origin})
+                report["comparison"] = provenance.compare_proofs(report, "union", 0, 1)
+                lines = provenance.format_text(report).splitlines()
+                self.assertIn(f"  [1] local · {shown}", lines)
+                self.assertIn(f"| [1] local · {shown} | first difference", lines[-1])
+                self.assertEqual(report["graph"]["union"][1]["local"], origin)
+                decoded = json.loads(json.dumps(report, ensure_ascii=False))
+                self.assertEqual(decoded["graph"]["union"][1]["local"], origin)
+
     def test_shared_birth_and_distinct_witnesses(self):
         self.assertTrue(hasattr(provenance, "compare_proofs"))
         report = provenance.explore(TITLE, ("431", "1994"))

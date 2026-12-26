@@ -1,10 +1,47 @@
 """Viewer snapshots preserve the current scope without taking a turn."""
+from collections import defaultdict
 import unittest
 
-from casaubon.dialogue import Session
+from casaubon.dialogue import Session, Speaker, close, status
 
 
 class SessionSnapshotTests(unittest.TestCase):
+    def test_missing_lookups_do_not_create_grants_or_readings(self):
+        self.assertTrue(callable(getattr(Session, "snapshot", None)))
+        speaker = Speaker(lexicon=defaultdict(str), claims=defaultdict(str))
+        session = Session(voices={"A": speaker})
+        view = session.snapshot()
+        a = view.voices["A"]
+        for mapping, key in ((a.claims, "fusion"), (a.lexicon, "will")):
+            with self.subTest(key=key), self.assertRaises(KeyError):
+                mapping[key]
+        self.assertEqual(a.claims, {})
+        self.assertEqual(a.lexicon, {})
+        self.assertEqual(view, session.snapshot())
+        self.assertEqual(status(close(view.books + a.books, a.claims), "fusion"), "open")
+
+    def test_snapshot_detaches_mappings_even_when_copy_returns_self(self):
+        self.assertTrue(callable(getattr(Session, "snapshot", None)))
+
+        class AliasingDict(dict):
+            def copy(self):
+                return self
+
+        for move, claims, lexicon in (
+            ("A + fusion", {"fusion": "A, turn 1"}, {}),
+            ("A read will natural", {}, {"will": "natural"}),
+        ):
+            with self.subTest(move=move):
+                speaker = Speaker(lexicon=AliasingDict(), claims=AliasingDict())
+                session = Session(voices={"A": speaker})
+                saved = session.snapshot().voices["A"]
+                session.turn(move)
+                fresh = session.snapshot().voices["A"]
+                self.assertEqual(fresh.claims, claims)
+                self.assertEqual(fresh.lexicon, lexicon)
+                self.assertEqual(saved.claims, {})
+                self.assertEqual(saved.lexicon, {})
+
     def test_will_readings_and_grounds(self):
         self.assertTrue(callable(getattr(Session, "snapshot", None)))
         session = Session(label="trial")

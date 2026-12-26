@@ -115,6 +115,15 @@ ul{padding-left:20px;margin:8px 0}
 .timeline button .open{background:#e9e9e5;color:#4e5c60}
 @media(max-width:840px){.columns{grid-template-columns:1fr}.brand small{display:none}nav{gap:2px 18px}.intro{padding-top:22px}.bar b{width:100%}.wrap{padding:0 16px}}
 @media(max-width:560px){.trees{grid-template-columns:1fr}.trees section+section{border:0;border-top:1px solid var(--line);padding:16px 0 0}.timeline button{grid-template-columns:90px 1fr;gap:5px}.timeline .date{font-size:15px;overflow-wrap:anywhere}.timeline .badge{grid-column:2;justify-self:start}.brand span{font-size:10px;letter-spacing:.09em}.brand{gap:9px;font-size:20px}.lattice .node{font-size:11px;width:22%}.stack button{padding:7px 3px;font-size:12px}.stack button small{font-size:10px}.grid{font-size:12px}.grid button{font-size:15px}.grid button{padding:15px 2px}.wrap{padding:0 12px}.nav{gap:0 12px}nav button{font-size:13px;padding:6px 0}.steps button{flex:1 1 105px}.panel,aside{padding:13px}.group{gap:4px}.mark{width:18px;height:18px}}
+.routes{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.routes .route{flex:1 1 200px;padding:14px;background:var(--mint);border-radius:6px}
+.routes .route code,.routes .route span{display:block;margin-top:4px}
+.readings{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px}
+.readings td,.readings th{font-variant-numeric:tabular-nums;padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.readings .current{background:var(--mint);color:var(--teal);font-weight:600}
+.readings+p,.panel p+details,.panel p+.row{margin-top:14px}
+.diamond .point{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;font:19px var(--serif);padding:0;text-align:center;border:2px solid var(--teal)}
+footer{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -124,7 +133,7 @@ ul{padding-left:20px;margin:8px 0}
 </div></header>
 <div class="wrap">
 <main id="main"></main>
-<footer><span>Casaubon · Historical studies</span><span>Local corpus &nbsp; / &nbsp; No network required</span></footer>
+<footer><span>Casaubon · Atlas edition {{EDITION}}</span><span>Local corpus &nbsp; / &nbsp; No network required</span></footer>
 </div>
 <noscript>Enable JavaScript to explore the atlas. The command also provides the data as JSON.</noscript>
 <script type="application/json" id="data">{{ATLAS_DATA}}</script>
@@ -134,8 +143,8 @@ const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent
 const docs=data.documents, keys=Object.keys(docs), queries=data.questions.map(q=>q.claim);
 const [passion,birth,title,father,son]=queries, Q=data.quotient;
 const names=["Suffering","Birth","Theotokos","From the Father","From the Son"];
-const views=["proof","agreement","topology","lattice","quotient","obstruction","history"];
-const headings=["Proof","Agreement","Topology","Lattice","Quotient","Obstruction","History"];
+const views=["passage","proof","agreement","topology","lattice","quotient","obstruction","history"];
+const headings=["Passage","Proof","Agreement","Topology","Lattice","Quotient","Obstruction","History"];
 let view=data.view, question=passion, context="full", selected=[0,birth], pair=["Gregory101","Cyril12"];
 let level=0, observations=new Set(queries), active=0, other=0, mask=7, documentKey="431", vertex=0;
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -302,6 +311,98 @@ function picture(diagram,keys){
  });
  return `<div class="diamond"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${faces.join("")}${paths.join("")}</svg>${buttons.join("")}</div>`;
 }
+let shortRecord=false;
+function passage(){
+ const model=data.passage, row=model.records[Number(shortRecord)];
+ const text=docs.Cyril12.passages.find(p=>p.id==="cyril-cross");
+ const proof=row.routes.map(r=>`<div class="route"><b>${r.rules.length?"By inference":"Direct assertion"}</b>
+ <code>${r.leaves.map(esc).join(" + ")}</code>
+ ${r.rules.length?`<span>↓ <i>${esc(r.rules.join(", "))}</i></span><code>${esc(passion)}</code>`:""}</div>`).join("");
+ const rows=[["Cyril alone","closure"],["Pooled with Gregory","pooled"],["Only shared premises","common"]];
+ const answers=rows.map(([name,k])=>`<tr><th scope="row">${name}</th>${model.records.map((r,i)=>
+  `<td class="${i===Number(shortRecord)?"current":""}">${r[k].includes(passion)?"Follows":"Open"}</td>`).join("")}</tr>`).join("");
+ const fig=`<span class="eyebrow">Cyril of Alexandria · Anathema XII</span>
+ <blockquote lang="grc">${esc(text.excerpt)}</blockquote>
+ <p>${esc(text.gloss)}</p><p class="muted">${esc(text.reading)}</p><hr>
+ <div class="row">${btn("record-full","Record both clauses",!shortRecord)}${btn("record-short","Record only crucifixion",shortRecord)}</div>
+ <div class="routes" id="grounds">${proof}</div>
+ <p>${esc(model.rule.reason)} ${shortRecord?"The shorter record leaves this inference as the only proof.":"The first clause supplies the conclusion independently."}</p>
+ <hr><h2>What survives comparison?</h2>
+ <p>Gregory’s letter supplies suffering directly in the registered reading. It gives us no crucifixion premise to share with Cyril.</p>
+ <table class="readings"><thead><tr><th>Suffering</th><th>Both</th><th>Short</th></tr></thead><tbody>${answers}</tbody></table>
+ <p id="shared">${row.common.includes(passion)?"Gregory and Cyril can agree on the first clause itself.":"Cyril still reaches the same conclusion. The two witnesses now have no common proof of it."}</p>
+ <p class="muted">Open means the evidence establishes neither the claim nor its denial.</p>
+ <p class="row"><button id="follow">Follow this reading into the triangle →</button></p>
+ <details><summary>Why the reading of Gregory matters</summary>${evidence("Gregory101",[passion])}</details>`;
+ const readers=Object.entries({editor:"Editor",left:"Reader A",right:"Reader B",shared:"Common rules"}).map(([k,name])=>
+  `<tr><th>${name}</th><td id="reader-${k}">${esc(row.editorial[k])}</td></tr>`).join("");
+ const units={clauses:"Separate clauses",xii:"XII intact",separate:"I and XII apart",together:"I with XII",letter:"Letter with XII"};
+ const scale=Object.entries(units).map(([k,name])=>`<tr><th>${name}</th>${model.scale[k].ranks.map(n=>`<td>${n}</td>`).join("")}</tr>`).join("");
+ const info=`<span class="eyebrow">A second experiment</span><h2>Who accepts the inference?</h2>
+ <p>Two hypothetical readers take the same record of XII. Reader A accepts the editor’s rule from crucifixion to suffering. Reader B withholds that rule. Which of them can still affirm suffering?</p>
+ <table class="readings"><tbody>${readers}</tbody></table>
+ <p>${shortRecord?"Their difference concerns a rule. Neither reader denies the Passion.":"The direct assertion hides their disagreement. Abbreviating the record reveals it."}</p>
+ <hr><h2>How large is a witness?</h2>
+ <p>Starting afresh with both clauses, each row changes the unit of comparison. The numbers count independent loops in the whole collection.</p>
+ <table class="readings"><thead><tr><th>Unit</th><th>P+T</th><th>P+M</th><th>All</th></tr></thead><tbody>${scale}</tbody></table>
+ <small>P · Passion &nbsp; T · Theotokos &nbsp; M · Human mind</small>
+ <p>I contributes just the Marian title. Keeping it separate or attaching it to XII leaves the pooled premises identical. Only the joint record fills the title triangle.</p>
+ <p>“Letter” combines the registered grants of Cyril’s second letter (431) and XII into one witness. These are editorial experiments.</p>`;
+ return intro("What does an editor lose by shortening Cyril’s confession?",
+ "Cyril says both that the Word suffered and that he was crucified. If crucifixion already implies suffering, why keep the first clause?")+block(fig,info);
+}
+
+let supportMode=false, allThree=false, chosen=0, reduced=false;
+function supportsPanel(record,settings,controls,change,count){
+ const d=topo.duals[allThree?record.triple_supports:record.supports[example]];
+ const faces=reduced?d.remainder:d.nerve, ids=[...new Set(faces.flat())].sort((a,b)=>a-b);
+ if(!ids.includes(chosen))chosen=ids[0];
+ const col=i=>d.columns[d.cover[i]], name=i=>String.fromCharCode(65+i);
+ // The two filled triangles in the initial five-facet nerve share their middle edge.
+ const layout=d.cover.length===5&&d.nerve.some(f=>f.join()==="1,3,4")&&d.nerve.some(f=>f.join()==="2,3,4")
+   ?[[9,50],[86,13],[86,87],[60,50],[32,50]]:null;
+ const point=i=>{
+  const a=2*Math.PI*ids.indexOf(i)/ids.length;
+  return layout?layout[i]:ids.length===1?[50,50]:[50-37*Math.cos(a),50-38*Math.sin(a)];
+ };
+ const edges=new Set(), polygons=[];
+ for(const f of faces){
+  if(f.length>2)polygons.push(`<polygon points="${f.map(i=>point(i).join(",")).join(" ")}" fill="#c7e4d9"/>`);
+  f.forEach((a,i)=>f.slice(i+1).forEach(b=>edges.add([a,b].join(","))));
+ }
+ const lines=[...edges].map(pair=>{
+  const [[a,b],[x,y]]=pair.split(",").map(i=>point(+i));
+  return `<line x1="${a}" y1="${b}" x2="${x}" y2="${y}" stroke="#16675e" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+ });
+ const dots=ids.map(i=>{
+  const [x,y]=point(i);
+  return `<button class="point" style="left:${x}%;top:${y}%" id="family-${i}" aria-label="${name(i)} · ${label(col(i).claim)}" aria-pressed="${i===chosen}">${name(i)}</button>`;
+ });
+ const details=d.columns.map((c,i)=>`<li><b>${d.cover.includes(i)?name(d.cover.indexOf(i))+" · ":""}${label(c.claim)}</b>
+ <br>${c.leaves.map(label).join(" + ")}<br><small>${c.witnesses.map(esc).join(" · ")}</small></li>`).join("");
+ const options=`<div class="row">
+ ${btn("set-pair","Selected pair",!allThree)}${btn("set-triple","Passion + title + mind",allThree)}
+ ${btn("reduce",reduced?"Undo collapses":"Collapse free faces",reduced)}</div>`;
+ const diagram=`${options}<div class="diamond"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${polygons.join("")}${lines.join("")}</svg>${dots.join("")}</div>`;
+ const family=f=>f.map(name).join("");
+ const steps=d.steps.map(([f,t])=>`<li>Remove ${family(f)} with ${family(t)}.</li>`).join("");
+ const fig=`<div class="stats"><span><b id="nerve-rank">${d.betti1}</b> dim H¹ over F₂</span>
+ <span><b>${d.columns.length}</b> labelled supports</span><span><b>${d.cover.length}</b> maximal families</span></div>${diagram}
+ <p><b>Maximal faces shown</b> · ${faces.map(family).join(" · ")}</p>
+ <p>A letter represents a maximal family of witnesses sharing a proof. An edge means that a witness carries both proofs. Shading marks a witness common to the entire face.</p>
+ <details><summary>Collapse certificate · ${d.steps.length} steps</summary>${steps?`<ol>${steps}</ol>`:"<p>No free face remains.</p>"}<p>Remaining faces · ${d.remainder.map(family).join(" · ")}</p></details>
+ <hr>${controls}${badge(change,count?"warn":"")}`;
+ const current=col(chosen);
+ const neighbours=ids.filter(i=>i!==chosen&&faces.some(f=>f.includes(i)&&f.includes(chosen))).map(i=>
+ `<li>${name(chosen)}–${name(i)} · ${current.witnesses.filter(key=>col(i).witnesses.includes(key)).map(esc).join(", ")}</li>`).join("");
+ const info=`<span class="eyebrow">Family ${name(chosen)} · conclusion</span><h2>${label(current.claim)}</h2>
+ <h3>Sufficient premises</h3>${list(current.leaves)}<h3>Witnesses</h3><p>${current.witnesses.map(esc).join(" · ")}</p>
+ <h3>Shared witnesses on visible edges</h3>${neighbours?`<ul>${neighbours}</ul>`:"<p>None</p>"}
+ <hr><details><summary>All labelled supports</summary><p>Equal or smaller families remain here even when the diagram omits them.</p><ol>${details}</ol>
+ <p>Maximal groups carried together, numbered as above</p><p>${d.dual.map(f=>f.map(i=>i+1).join(" + ")).join(" · ")}</p></details>`;
+ return intro("Which proofs occur together?", "Here the vertices stand for grounds of agreement. Select a letter to see its premises and the witnesses that carry them. The diagram uses the entire collection.")+settings+block(fig,info);
+}
+
 function topology(){
  const record=topo.trials[trial], layer=verdictMode?topo.verdicts[record.verdicts]:record.proofs;
  const {claims,witnesses}=topo.examples[example], diagram=layer.diagrams[example], key=witnesses[corner];
@@ -310,13 +411,14 @@ function topology(){
  const choices=topo.examples.map((ex,i)=>[i,pairName(ex.claims)]);
  const toggles=["553 · title","Cyril12 · suffering","1994 · title","Gregory101 · event"];
  const settings=`<div class="row bar">${select("cycle",choices,example,"Conclusions")}
- ${btn("mode-proof","Common proofs",!verdictMode)}${btn("mode-verdict","Shared verdicts",verdictMode)}</div>`;
+ ${btn("mode-proof","Common proofs",!verdictMode&&!supportMode)}${btn("mode-verdict","Shared verdicts",verdictMode)}${btn("mode-support","Support families",supportMode)}</div>`;
  const controls=`<div class="checks"><b>Withhold</b>${toggles.map((name,i)=>`<label><input type="checkbox" id="drop-${i}" ${trial&(1<<i)?"checked":""}> ${name}</label>`).join("")}
  <button id="restore">Reset</button></div>
  <div class="checks"><b>Extend Cyril’s passage</b><label><input type="checkbox" id="add-title" ${trial&(1<<toggles.length)?"checked":""}> Include <i>Theotokos</i> from Anathema I</label></div>`;
  const count=Object.keys(record.changes).length;
  const change=count?[record.changes.Gregory101?"Gregory loses the attribution of suffering.":"",
  record.changes.Cyril12?"Cyril gains the Marian title.":""].join(" "):"Every document retains its original deductive closure.";
+ if(supportMode)return supportsPanel(record,settings,controls,change,count);
  const fig=`<div class="stats"><span><b id="betti">${diagram.betti1}</b> dim H¹ over F₂</span>
  <span><b id="nonzero">${layer.nonzero.length}</b> of ${topo.pairs.toLocaleString("en-US")} pairs have a hole</span></div>
  <div class="row legend"><span>A · ${esc(shortName[claims[0]])}</span><span>B · ${esc(shortName[claims[1]])}</span></div>
@@ -471,7 +573,7 @@ function historyView(){
 function render(focus){
  lines=[];
  nav.innerHTML=views.map((v,i)=>btn("view-"+v,`<span>0${i+1}</span>${headings[i]}`,v===view)).join("");
- el("main").innerHTML=({proof,agreement,topology,lattice,quotient,obstruction,history:historyView})[view]();
+ el("main").innerHTML=({passage,proof,agreement,topology,lattice,quotient,obstruction,history:historyView})[view]();
  if(view==="obstruction")el("cell-"+cellIndex).setAttribute("aria-pressed","true");
  draw();
  if(focus&&el(focus))el(focus).focus({preventScroll:true});
@@ -486,7 +588,7 @@ document.addEventListener("change",e=>{
  const {id,value}=e.target;
  if(id==="question")changeQuestion(value);
  else if(id==="schedule")useSchedule(value);
- else if(id==="cycle"){example=Number(value);corner=0}
+ else if(id==="cycle"){example=Number(value);corner=0;chosen=0;allThree=false;reduced=false}
  else if(id==="fourth"){fourth=e.target.checked;if(!fourth&&corner===3)corner=0}
  else if(id==="add-title")trial^=1<<topo.withdrawals.length;
  else if(id.startsWith("drop-")){
@@ -512,10 +614,17 @@ document.addEventListener("click",e=>{
  switch(kind){
   case "view":view=x;if(!queries.includes(question)&&view==="lattice")changeQuestion(passion);break;
   case "context":context=x;break;
-  case "cycles":view="topology";example=Math.max(0,topo.examples.findIndex(ex=>ex.claims.includes(question)));corner=0;break;
+  case "record":shortRecord=x==="short";break;
+  case "follow":
+   view="topology";example=0;corner=1;trial=shortRecord?2:0;
+   supportMode=verdictMode=fourth=reduced=allThree=false;break;
+  case "family":chosen=+x;break;
+  case "set":allThree=x==="triple";reduced=false;chosen=0;break;
+  case "reduce":reduced=!reduced;break;
+  case "cycles":view="topology";supportMode=verdictMode=false;example=Math.max(0,topo.examples.findIndex(ex=>ex.claims.includes(question)));corner=0;break;
   case "corner":corner=+x;break;
-  case "mode":verdictMode=x==="verdict";break;
-  case "restore":trial=0;verdictMode=false;fourth=false;corner=0;break;
+  case "mode":verdictMode=x==="verdict";supportMode=x==="support";allThree=reduced=false;chosen=0;break;
+  case "restore":trial=0;verdictMode=false;fourth=false;corner=0;reduced=false;chosen=0;break;
   case "proof":selected=[+x,data.proof.nodes[+y]];break;
   case "doc":{
    const k=[...new Set(a.routes.flatMap(r=>r.witnesses))][+x];
@@ -535,6 +644,7 @@ document.addEventListener("click",e=>{
   default:return;
  }
  render(kind==="separate"||kind==="see"?"point-"+active:id);
+ if(kind==="follow")el("view-topology").focus();
 });
 document.addEventListener("keydown",e=>{
  if(!e.target.classList.contains("mark")||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;

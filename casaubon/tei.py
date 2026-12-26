@@ -269,7 +269,7 @@ def main(argv=None):
             except ValueError as error:
                 raise ValueError(f"{args.inspect} — {error}") from error
             for row in rows:
-                print(catalog.format_passage(row), end="\n\n")
+                sys.stdout.buffer.write((catalog.format_passage(row) + "\n\n").encode("utf-8"))
             return
         rows = tuple(catalog.search(catalog.load(), document=args.document,
                                     language=args.language, linked=False if args.unlinked else None))

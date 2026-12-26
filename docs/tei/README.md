@@ -166,13 +166,31 @@ values) exits with status 2 before XML output or file creation.
 
 ### Inspect a local export
 
+To read the Spirit clause of the creed attributed to Constantinople I
+offline, export document `381` to a new file and compare it with the
+[local passage](../../sources/catalog.json#L79-L94).
+
+```sh
+python3.12 -B -m casaubon.tei --document 381 --output creed-381.xml
+PYTHONIOENCODING=ascii:replace python3.12 -B -m casaubon.tei --inspect creed-381.xml --compare-catalog
+```
+
+With or without `--compare-catalog`, successful inspection writes UTF-8
+bytes to standard output even when Python’s text streams use ASCII.
+Each formatted passage ends with a blank line. A terminal or program
+reading the output needs to decode it as UTF-8 to display the Greek
+and Latin transcriptions correctly.
+
+For the full export above, the inspection lists the passages in file
+order. The separate source query asks what the Nicene fragment denies.
+
 ```sh
 python3.12 -B -m casaubon.tei --inspect catalog.xml
 python3.12 -B -m casaubon source 325 'created(word)'
 ```
 
-Inspection lists passages in file order against the local registry without
-writing files or adding grants. It excludes export filters and `--output`.
+Inspection checks the file against the local registry without writing
+files or adding grants. It excludes export filters and `--output`.
 Repeating `--inspect` even for the same path, with or without
 `--compare-catalog`, exits with status 2 before reading either file and
 leaves standard output empty. Validation failures report the filename and

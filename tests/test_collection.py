@@ -1,5 +1,5 @@
 """Check collection coverage against the registry and interpreter."""
-from html import escape
+from html import escape, unescape
 import re
 from tempfile import TemporaryDirectory
 import unittest
@@ -83,6 +83,23 @@ class CollectionTests(unittest.TestCase):
         guide = ROOT / "docs/collection/README.md"
         self.assertTrue(guide.is_file())
         self.assertIn("collection.html#case-07-line-11", guide.read_text(encoding="utf-8"))
+
+    def test_transcription_search_boundaries(self):
+        page = self.collection.render()
+        cards = re.findall(r'<article id="transcription-([^"]+)"[^>]*>(.*?)</article>',
+                           page, re.S)
+        # Model textContent without inserting separators of our own.
+        texts = {key: unescape(re.sub(r"<[^>]+>", "", body)) for key, body in cards}
+        ages = texts["arius-ages"]
+        passage = next(p for p in catalog.load() if p.id == "arius-ages")
+        for value in (passage.excerpt, passage.locator, passage.edition, passage.url,
+                      "Editorial gloss", passage.gloss, passage.reading,
+                      DOCS["Arius"].title, "beforeages(word)"):
+            self.assertIn(value, ages)
+        self.assertNotIn("sh", ages.lower())
+        self.assertEqual(sum("sh" in text.lower() for text in texts.values()), 16)
+        self.assertEqual([key for key, text in texts.items() if "she" in text.lower()],
+                         ["arius-before"])
 
     def test_local_john_context(self):
         from casaubon import library

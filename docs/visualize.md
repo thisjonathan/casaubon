@@ -1,5 +1,32 @@
 # An atlas of theological positions
 
+[Open the prepared atlas](atlas.html) · [The geometry of agreement](research/agreement-topology.md) · [What a summary preserves](research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+
+## From the passage to a comparison
+
+The single HTML file opens offline. On GitHub, **Download raw file**
+saves the page for a browser. A short edition identifier in the footer
+depends on the data, the opening view and the renderer. The archive
+includes this edition. Generating `passage` from the same checkout
+reproduces it byte for byte.
+
+**Passage** begins with two participles in Cyril’s Twelfth Anathema.
+The editor treats suffering and crucifixion in the flesh as separate
+direct claims. Choosing **Record only crucifixion** preserves what
+Cyril’s excerpt establishes under the editor’s rules. The table shows
+why the difference reappears when we ask what he shares with Gregory.
+The two hypothetical readers illustrate how much depends on accepting
+the inference itself. The second table changes the unit of comparison,
+starting each time from the complete clauses.
+
+**Follow this reading into the triangle** carries the chosen record
+to Topology. Switching between the two records removes or restores a
+side. With the full record, **Support families** shows what happened
+to the proof carried by both witnesses. The smaller diagram can be
+checked against the [explicit list of collapses](research/agreement-topology.md#a-certificate-for-the-shape-of-the-loop).
+
+## How to generate a fresh edition
+
 What can we learn about the grounds of a judgment from the judgment
 itself? Consider an editor who accepts Cyril’s argument that Mary bore
 the Word in his humanity. Entering that conclusion among the direct
@@ -14,6 +41,8 @@ works offline, and selecting another view preserves the comparison
 where the two views share a question.
 
 ```sh
+mkdir -p dist
+python3.12 -B -m casaubon visualize passage -o dist/reading.html
 python3.12 -B -m casaubon visualize topology -o cycles.html
 python3.12 -B -m casaubon visualize quotient -o positions.html
 python3.12 -B -m casaubon visualize proof -o ephesus.html
@@ -58,6 +87,16 @@ first cohomology rises from two to six. The census lists every
 nonzero pair, including those outside the picture. Each option
 changes only this experiment. The source notes retain the registered
 mapping throughout.
+
+**Support families** gives the other side of the document–proof
+relation. Its vertices are the maximal supplier families in the full
+corpus. Selecting a letter reveals the argument, the witnesses and the
+intersections with other families. **All labelled supports** includes
+proofs with smaller or identical supplier sets. With the original
+reading, **Passion + title + mind** followed by **Collapse free faces**
+reduces the five-family nerve to a circle. A crossing of lines alone
+carries no information. The list of maximal faces specifies exactly
+which groups have a witness in common.
 
 ## How the same answers can conceal different premises
 

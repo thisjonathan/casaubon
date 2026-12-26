@@ -7,6 +7,56 @@ from tests.test_sources import invoke
 
 
 class GrantGapTests(unittest.TestCase):
+    def test_requested_title_keeps_direct_score(self):
+        self.assertTrue(hasattr(coverage, "history_worklist"))
+        passages = catalog.load()
+        lines = ["use 553", "A by title"]
+        samples = dialogue.run(lines, label="trial", quiet=True).samples
+        question = ["use 553", "A ? theotokos(mary)"]
+        self.assertEqual(samples, dialogue.run(question, label="trial", quiet=True).samples)
+        report = coverage.history_worklist(passages, dialogue.iter_history(lines, "trial"))
+        text = coverage.format_text(report)
+        self.assertEqual(text.count("Requested route · theotokos(mary) · title"), 2)
+        self.assertIn("#1 trial line 2, A · SUPPORTED theotokos(mary)", text)
+        rows = json.loads(json.dumps(report))["worklist"]
+        requested = {(r["document"], r["grant"]): r["requested_routes"]
+                     for r in rows if r["requested_routes"]}
+        use = dict(sample=1, source="trial line 2, A", query="theotokos(mary)",
+                   verdict="supported")
+        route = dict(root=use["query"], rules=["title"], uses=[use])
+        self.assertEqual(requested, {("553", "born(word,mary,human)"): [route],
+                                     ("553", "god(word)"): [route]})
+        scores = {r["grant"]: (r["judgments"], r["proof_routes"])
+                  for r in rows if r["document"] == "553"}
+        self.assertEqual(scores["born(word,mary,human)"], (0, 0))
+        self.assertEqual(scores["god(word)"], (0, 0))
+        self.assertEqual(scores["theotokos(mary)"], (1, 1))
+        for row in report["worklist"]:
+            del row["requested_routes"]
+        self.assertEqual(report, coverage.worklist(passages, samples))
+
+    def test_only_different_successful_requests_count(self):
+        self.assertTrue(hasattr(coverage, "history_worklist"))
+        for lines in (["use 553", "A ? theotokos(mary)"],
+                      ["use Nestorius", "A by title"], ["use 431", "A by title"]):
+            with self.subTest(lines=lines):
+                report = coverage.history_worklist(catalog.load(), dialogue.iter_history(lines))
+                self.assertFalse(any(r["requested_routes"] for r in report["worklist"]))
+                self.assertNotIn("Requested route", coverage.format_text(report))
+
+    def test_requested_denial_after_two_judgments_on_one_line(self):
+        self.assertTrue(hasattr(coverage, "history_worklist"))
+        lines = ["use 681", "A - mind(word)", "A - count(naturalwills,one)",
+                 "A by naturalwillsTwoExcludesOne # explicit", "A by naturalwillsTwoExcludesOne"]
+        report = coverage.history_worklist(catalog.load(), dialogue.iter_history(lines))
+        row, = [r for r in report["worklist"] if r["requested_routes"]]
+        self.assertEqual((row["document"], row["grant"]), ("681", "count(naturalwills,two)"))
+        route, = row["requested_routes"]
+        self.assertEqual(route["root"], "!count(naturalwills,one)")
+        self.assertEqual(route["rules"], ["naturalwillsTwoExcludesOne"])
+        self.assertEqual([(u["sample"], u["source"]) for u in route["uses"]],
+                         [(4, "session line 4, A"), (5, "session line 5, A")])
+
     def test_alternatives_are_separate_from_selected_uses(self):
         args = ("-B", "-m", "casaubon.coverage", "--worklist")
         rows = json.loads(invoke(*args, "--json"))["worklist"]

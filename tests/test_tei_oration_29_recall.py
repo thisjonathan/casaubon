@@ -7,6 +7,7 @@ https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c2
 """
 
 from contextlib import redirect_stderr, redirect_stdout
+import inspect
 from io import StringIO
 import unittest
 
@@ -24,20 +25,39 @@ class Oration29RecallTests(unittest.TestCase):
         return out.getvalue()
 
     def test_john_with_and_without_the_commas(self):
+        self.assertIn("whole_words", inspect.signature(patristics.concordance).parameters)
         text = self.sections["17"]
         self.assertEqual(len(self.verse.split()), 17)
         self.assertEqual(text[173:242].count(","), 2)
         self.assertEqual(text[217:226], "θεόν, καὶ")
+        self.assertEqual(self.output("17", "--search", "θεον, και"),
+                         f"{self.title}\n{self.urn}\n\n[17] {text}\n")
         for term, start, end in [(self.verse, 173, 242), ("θεον και", 217, 226)]:
             with self.subTest(term=term):
                 self.assertEqual(self.output("17", "--search", term),
                                  f"{self.title}\n{self.urn}\nNo matching sections.\n")
                 self.assertEqual(patristics.concordance(term, edition="oration-29",
                                                         reference="17")["hits"], [])
+                result = patristics.concordance(term, edition="oration-29", reference="17",
+                                                whole_words=True)
+                self.assertEqual([(h["start"], h["end"], h["form"]) for h in result["hits"]],
+                                 [(start, end, text[start:end])])
                 expected = f"oration-29 [17] {self.urn} [{start}:{end}] {text[start:end]}"
                 self.assertEqual(self.output("17", "--phrase", term, "--width",
                                              str(end - start), "--limit", "1").splitlines()[1:],
                                  [expected])
+
+    def test_phrase_requires_a_word_even_when_folding_removes_the_query(self):
+        self.assertIn("whole_words", inspect.signature(patristics.concordance).parameters)
+        for term in ("", "   ", "\u0301", "...", "17"):
+            with self.subTest(term=term):
+                with self.assertRaisesRegex(ValueError, "at least one word"):
+                    patristics.concordance(term, edition="oration-29", reference="17",
+                                           whole_words=True)
+                with redirect_stderr(StringIO()) as err, self.assertRaises(SystemExit) as status:
+                    patristics.main(["oration-29", "17", "--phrase", term])
+                self.assertEqual(status.exception.code, 2)
+                self.assertIn("at least one word", err.getvalue())
 
     def test_width_error_identifies_the_original_span_and_required_width(self):
         for term, span, width in [(self.verse, "173:242", 69), ("θεον και", "217:226", 9)]:

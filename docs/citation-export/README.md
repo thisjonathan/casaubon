@@ -32,12 +32,6 @@ python3.12 -B -m casaubon.citation_export 431 'theotokos(mary)'
 python3.12 -B -m casaubon.citation_export Nestorius 'theotokos(mary)'
 ```
 
-In Leo’s [letter to Flavian](../../sources/04-ephesus/README.md#god-suffered),
-V, opening paragraph, the catalog links `leo-cross` to crucifixion.
-The editorial reading supplies the human respect. Step 2 invokes the rule
-`cross` to infer suffering from Step 1. Citing the Latin alone for Step 2
-would obscure the inference.
-
 The last two commands distinguish a gap in transcription from a gap in
 the argument. In `431`, three direct grants support the title through
 `birth` and `title`, although each grant is **UNCOVERED**. No catalog entry
@@ -45,6 +39,27 @@ links that document and signed premise. In `Nestorius`, **OPEN** means
 neither sign follows in this fragment under the registered rules. There
 is no proof leaf to annotate. A missing proof says nothing about what
 the author maintained elsewhere.
+
+## What can a reader cite for suffering?
+
+In [Leo’s letter to Flavian](../../sources/04-ephesus/README.md#god-suffered),
+V, opening paragraph, *crucifixus dicitur* gives the reader a verb of
+crucifixion. The local reading of [`leo-cross`](../../sources/catalog.json)
+identifies the Son with the Word and draws the human respect from the
+following contrast. That yields `crucified(word,human)` at Step 1.
+Although the gloss also mentions burial, the inference to suffering
+depends only on crucifixion. Step 2 names the rule `cross` and points
+back to that premise.
+
+Why keep the step reference when the conclusion is already on the card?
+In [Cyril’s Anathema 12](../../sources/04-ephesus/case.json), the editor
+reads *παθόντα σαρκὶ* as a direct confession of suffering in the flesh.
+Recording only crucifixion would still yield suffering, but would hide
+what those words contribute to the argument. The selected proof therefore
+ends at Cyril’s direct grant. Conversely, [Constantinople II, Anathema 10](../../sources/06-one-nature/case.json)
+uses the same premise as Leo under the registered reading. Its card can
+share Leo’s inference while remaining **UNCOVERED**. Quoting Leo’s Latin
+there would give the council another witness’s words.
 
 ## Read the proof
 
@@ -59,13 +74,28 @@ full. The [argument map](../argument-map/README.md) also shows alternatives
 and blocked rules.
 
 The Python interface returns the same content without the final newline.
+For a reading copy and a print copy, `render_pair` selects the proof and
+linked passages once. It returns two Unicode strings in the order
+`(plain text, standalone HTML)`. This example writes both as UTF-8 in
+the current directory, replacing files of the same names.
 
 ```python
-from casaubon.citation_export import render
+from pathlib import Path
+from casaubon.citation_export import render, render_pair
 
-text = render("325", "!created(word)")
-page = render("Leo28", "suffered(word,human)", html=True)
+text, page = render_pair("Leo28", "suffered(word,human)")
+Path("leo.txt").write_bytes(text.encode("utf-8"))
+Path("leo.html").write_bytes(page.encode("utf-8"))
+
+denial = render("325", "!created(word)")
+direct = render("Leo28", "crucified(word,human)", html=True)
 ```
+
+Both interfaces use the registered direct grants first. When several
+rules could supply the same sign, closure keeps the first derivation
+it finds in successive passes through the rules in registry order.
+Each call reads the local catalog afresh. Neither format fetches an
+edition or supplies text for a missing link.
 
 Step numbers belong to this export. A signed denial differs from a
 constructive proof that no derivation exists. Backward certificate search

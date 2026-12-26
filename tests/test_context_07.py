@@ -220,6 +220,24 @@ class NicomediaTests(unittest.TestCase):
         for turn in (3, 6):
             self.assertEqual(replies[turn], [f"OPEN  {personal}"])
 
+        two = "count(naturalwills,two)"
+        commitment = replies[4]
+        self.assertEqual([line for line in commitment if line.startswith("BOTH  ")],
+                         [f"BOTH  {natural}", f"BOTH  {two}"])
+        second = commitment.index(f"BOTH  {two}")
+        self.assertEqual(commitment[second + 1:second + 4], [
+            f"  {two}  ←  681 · Exposition, natural volitions and action",
+            f"  !{two}  ←  naturalwillsOneExcludesTwo · "
+            "Distinct exact counts of the same thing are incompatible.",
+            f"    {natural}  ←  B, turn 5",
+        ])
+
+        explanation = self.study[trial.end():].split("\n### ", 1)[0]
+        prose = " ".join(explanation.split())
+        self.assertIn(f"`{two}` is also **BOTH**", prose)
+        self.assertIn("the council’s direct grant of two", prose)
+        self.assertIn("`naturalwillsOneExcludesTwo`", prose)
+
     def test_operations_trial_and_sources(self):
         trial = re.search(r"^python3\.12 -B dialogue\.py <<'OPERATIONS'\n(.*?)^OPERATIONS$",
                           self.study, re.MULTILINE | re.DOTALL)

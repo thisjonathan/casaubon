@@ -92,16 +92,19 @@ def _cards(code, query):
         }
 
 
-def render(document, claim, *, html=False):
-    """Return plain text or self-contained HTML without the CLI's trailing newline."""
+def _select(document, claim):
     if document not in DOCS:
         raise ValueError(f"Unknown document {document!r}. Run python3 -m casaubon list.")
     query = dialogue.typed(claim)
-    cards = _cards(document, query)
-    if not html:
-        return "\n\n".join("\n".join([title, *(f"{k} · {v}" for k, v in fields.items())])
-                           for title, fields in cards)
+    return query, tuple(_cards(document, query))
 
+
+def _text(cards):
+    return "\n\n".join("\n".join([title, *(f"{k} · {v}" for k, v in fields.items())])
+                       for title, fields in cards)
+
+
+def _html(document, query, cards):
     lines = ['<!doctype html><html lang="en"><meta charset="utf-8">',
              '<meta name="viewport" content="width=device-width, initial-scale=1">',
              f"<title>{escape(document)} · {escape(query)}</title>",
@@ -118,6 +121,18 @@ def render(document, claim, *, html=False):
         lines.append(f"</{tag}>")
     lines.append("</main></html>")
     return "\n".join(lines)
+
+
+def render(document, claim, *, html=False):
+    """Return plain text or self-contained HTML without the CLI's trailing newline."""
+    query, cards = _select(document, claim)
+    return _html(document, query, cards) if html else _text(cards)
+
+
+def render_pair(document: str, claim: str) -> tuple[str, str]:
+    """Return (plain text, standalone HTML) from one proof and excerpt selection."""
+    query, cards = _select(document, claim)
+    return _text(cards), _html(document, query, cards)
 
 
 def main(argv=None):

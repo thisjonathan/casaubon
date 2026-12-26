@@ -211,3 +211,34 @@ module JointClash where
   joint : Status (Pool TrialWorld) healing both
   joint = given (via A (reader hope)) ,
           combine (across A B (λ ()) (given (reader premise)) objection)
+
+module PositiveHealing where
+  open Reports
+  open import Base using (_≡_; refl; _≢_; snd)
+
+  -- The inverse of given preserves the actual witness, even in a clash.
+  localGrant : ∀ {Γ} → Derive Γ healing → Γ (local healing)
+  localGrant (given g) = g
+
+  rebuild : ∀ {Γ} (p : Derive Γ healing) → given (localGrant p) ≡ p
+  rebuild (given _) = refl
+
+  -- Withhold every witness of this one grant, retaining all other grants.
+  Withhold : (Grant → Set) → Grant → Set
+  Withhold Γ g = Γ g × (g ≢ local healing)
+
+  retainDenial : ∀ {Γ} → Derive Γ (opposite healing) →
+                 Derive (Withhold Γ) (opposite healing)
+  retainDenial (given g) = given (g , λ ())
+  retainDenial (rule-healing m (given objection)) =
+    rule-healing (retainMaxim m) (given (objection , λ ()))
+    where
+    retainMaxim : ∀ {Δ} → Derive Δ maxim → Derive (Withhold Δ) maxim
+    retainMaxim (given g) = given (g , λ ())
+    retainMaxim (from-Gregory101-2 g) = from-Gregory101-2 (g , λ ())
+
+  withoutHope : ∀ {Γ} → Status Γ healing both → Status (Withhold Γ) healing opposed
+  withoutHope (_ , denial) = (λ p → snd (localGrant p) refl) , retainDenial denial
+
+  trial : Status (Withhold Trial) healing opposed
+  trial = withoutHope conflict

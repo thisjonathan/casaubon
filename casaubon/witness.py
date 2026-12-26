@@ -3,7 +3,7 @@
 import argparse
 from collections.abc import Mapping
 from functools import partial
-from itertools import permutations
+from itertools import chain, permutations
 import json
 import sys
 
@@ -14,13 +14,14 @@ class WitnessError(ValueError):
     """First failed obligation, with the original objects available for inspection."""
 
     def __init__(self, code, message, *, phase, vertex=None, image=None,
-                 symbol=None, row=None, expected=None, actual=None):
+                 symbol=None, symbol_kind=None, row=None, expected=None, actual=None):
         super().__init__(message)
         self.code = code
         self.phase = phase
         self.vertex = vertex
         self.image = image
         self.symbol = symbol
+        self.symbol_kind = symbol_kind
         self.row = row
         self.expected = expected
         self.actual = actual
@@ -40,9 +41,18 @@ def _checked_map(source: Model, target: Model, mapping: Mapping, sorts, phase) -
     failure = partial(_failure, phase=phase)
     if not isinstance(mapping, Mapping):
         raise failure("mapping", "expected a mapping from source vertices to target vertices")
-    if (source.names.keys() != target.names.keys()
-            or source.relations.keys() != target.relations.keys()):
-        raise failure("signature", "different signatures")
+    for kind, left, right in (("constant", source.names, target.names),
+                              ("relation", source.relations, target.relations)):
+        if left.keys() == right.keys():
+            continue
+        differences = left.keys() ^ right.keys()
+        if all(isinstance(key, str) for key in chain(left, right)):
+            symbol = min(differences)
+        else:
+            # Legacy constants need not be comparable, even within one model.
+            symbol = next(key for key in chain(left, right) if key in differences)
+        raise failure("signature", "different signatures", symbol=symbol, symbol_kind=kind,
+                      expected=symbol in left, actual=symbol in right)
     for key, arity in sorted(source.arities.items()):
         if key in target.arities and target.arities[key] != arity:
             raise failure("arity", "different arities for {symbol}", symbol=key,
@@ -50,7 +60,7 @@ def _checked_map(source: Model, target: Model, mapping: Mapping, sorts, phase) -
     if sorts is not None:
         try:
             _domains((source, target), sorts)
-        except ValueError as error:
+        except (TypeError, ValueError) as error:
             raise WitnessError("sort_signature", str(error), phase=phase) from error
 
     # Dictionary lookup requires hashable keys. Set membership alone would

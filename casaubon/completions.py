@@ -222,7 +222,7 @@ def main(argv=None):
     parser.add_argument("target", help="signed typed formula")
     parser.add_argument("--doc", action="append", default=[], help="document key (repeatable)")
     parser.add_argument("--local", action="append", default=[], help="initial grant (repeatable)")
-    parser.add_argument("--candidate", action="append", default=[],
+    parser.add_argument("--candidate", "--c", action="append", default=[],
                         help="possible additional grant (repeatable, target excluded)")
     parser.add_argument("--cost", action="append", metavar="FORMULA=N",
                         help="rank by nonnegative candidate costs (repeatable, others cost 1)")

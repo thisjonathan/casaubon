@@ -23,6 +23,49 @@ def presentations(a, b):
 
 
 class FacultyMapTests(unittest.TestCase):
+    def test_canonical_representatives(self):
+        canonical = {1: (0, 0), 2: (0, 1)}
+        observed = []
+        for source, pick in presentations("a", "b"):
+            tags = tuple(pick[x] for x in source)
+            count = 1 if tags[0] == tags[1] else 2
+            observed.append((source, tags, count))
+            self.assertEqual(count, len(set(source)))
+            target = canonical[count]
+            forward = {x: target[pick[x]] for x in pick}
+            backward = {y: source[y] for y in set(target)}
+            self.assertEqual(list(maps(source, target)), [forward])
+            self.assertEqual(list(maps(target, source)), [backward])
+            for x in set(source):
+                self.assertEqual(backward[forward[x]], x)
+            for y in set(target):
+                self.assertEqual(forward[backward[y]], y)
+        self.assertEqual(observed, [
+            (("a", "a"), (0, 0), 1), (("a", "a"), (1, 1), 1),
+            (("a", "b"), (0, 1), 2), (("b", "a"), (0, 1), 2),
+        ])
+
+    def test_split_quotient_classification(self):
+        agda = Path(__file__).resolve().parents[1] / "agda"
+        for name in ("Independence.agda", "README.md"):
+            self.assertTrue((agda / name).is_file(), name)
+        source = (agda / "Independence.agda").read_text(encoding="utf-8")
+        self.assertIn("module FacultyMap where", source)
+        body = " ".join(source.partition("module FacultyMap where")[2].split())
+        for declaration in (
+            "classify : (Q : Quotient i) → Canonical Q",
+            "has : Has count Q",
+            "only : (n : Count) → Has n Q → n ≡ count",
+            "forward : Map Q (quotient i count)",
+            "backward : Map (quotient i count) Q",
+            "backForward : (x : Carrier Q) → apply backward (apply forward x) ≡ x",
+            "forwardBack : (y : Carrier (quotient i count)) → apply forward (apply backward y) ≡ y",
+        ):
+            self.assertIn(declaration, body)
+        guide = (agda / "README.md").read_text(encoding="utf-8")
+        self.assertIn("`FacultyMap.classify`", guide)
+        self.assertIn("Canonical.count", guide)
+
     def test_representatives_and_relabelings(self):
         for (source, pick), (target, section) in product(
                 presentations("w0", "w1"), presentations("e0", "e1")):

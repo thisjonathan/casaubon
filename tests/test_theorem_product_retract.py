@@ -11,6 +11,23 @@ def square(edges):
 
 
 class ProductRetractTests(unittest.TestCase):
+    def test_guide_introduction_distinguishes_merging_from_mediation(self):
+        guide = Path(__file__).resolve().parents[1] / "docs/laws/Patterns.md"
+        self.assertTrue(guide.is_file())
+        article = guide.read_text(encoding="utf-8")
+        opening = " ".join(article.partition("\n## ")[0].split())
+        self.assertIn("merge distinct product assignments", opening)
+        self.assertIn("a fixed pair may have no mediator", opening)
+        self.assertIn("any mediator is pointwise unique", opening)
+        self.assertIn("](#can-the-diagonal-still-pair-the-two-assignments)", opening)
+        self.assertIn("\n### Can the diagonal still pair the two assignments?\n", article)
+
+    def test_overview_links_existence_to_the_inherited_projections(self):
+        overview = Path(__file__).resolve().parents[1] / "README.md"
+        text = " ".join(overview.read_text(encoding="utf-8").split())
+        self.assertIn("(docs/laws/Patterns.md#can-the-diagonal-still-pair-the-two-assignments)", text)
+        self.assertNotIn("can lose uniqueness of the maps", text)
+
     def test_two_leaf_folds(self):
         # Two copies of the extended fork choose different images for d.
         fork = {("a", "b"), ("a", "c")}

@@ -94,6 +94,43 @@ class CompletionCostTests(unittest.TestCase):
             with self.subTest(costs=costs), self.assertRaises(ValueError):
                 completions.analyze(TITLE, POOL, docs=["431"], costs=costs)
 
+    def test_cli_candidate_alias(self):
+        def invoke(*options):
+            result = subprocess.run(
+                [sys.executable, "-B", "-m", "casaubon.completions", TITLE,
+                 "--doc", "Nestorius", *options],
+                cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout
+
+        for flags in ([], ["--json"]):
+            expected = invoke("--candidate", BIRTH, *flags)
+            for spelling in (["--c", BIRTH], ["--c=" + BIRTH], ["--ca", BIRTH]):
+                with self.subTest(flags=flags, spelling=spelling):
+                    self.assertEqual(invoke(*spelling, *flags), expected)
+
+        full = ["--candidate", BIRTH, "--candidate", CHILD, "--candidate", IDENTITY]
+        short = ["--c", BIRTH, "--c", CHILD, "--c", IDENTITY]
+        plain = invoke(*full, "--json")
+        self.assertEqual(invoke(*short, "--json"), plain)
+        report = json.loads(plain)
+        self.assertEqual(list(report), ["target", "documents", "local", "candidates", "eligible",
+                                        "baseline", "max_checks", "checked", "truncated", "solutions"])
+        self.assertEqual([s["add"] for s in report["solutions"]], [[BIRTH], [CHILD, IDENTITY]])
+        for solution in report["solutions"]:
+            self.assertEqual(list(solution), ["status", "clashes", "proof", "add", "without"])
+
+        price = BIRTH + "=5"
+        priced = invoke(*full, "--cost", price, "--json")
+        self.assertEqual(invoke(*short, "--co", price, "--json"), priced)
+        self.assertEqual([(s["cost"], s["add"]) for s in json.loads(priced)["solutions"]],
+                         [(2, [CHILD, IDENTITY]), (5, [BIRTH])])
+        partial = json.loads(invoke(*short, "--cost", price, "--max-checks", "2", "--json"))
+        self.assertEqual(partial["checked"], 2)
+        self.assertTrue(partial["truncated"])
+        self.assertEqual(partial["best_cost"], 5)
+        self.assertFalse(partial["optimality_proven"])
+
     def test_cli_signed_cost_and_errors(self):
         denial = "!mind(word)"
         args = ["!healed(intellect)", "--candidate", denial, "--local", "requires(intellect)",

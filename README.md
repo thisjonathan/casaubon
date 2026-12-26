@@ -1,7 +1,15 @@
 # Casaubon
 
-**When a theologian says “one,” what is being counted?** At Alexandria
-in 362, some speakers defended one [*hypostasis*](docs/glossary/theology.md#hypostasis)
+**What do we lose when we replace an argument with its conclusions?**
+Casaubon follows theological disputes from the wording of a passage
+to the premises a reader takes from it, the inferences those premises
+permit and the grounds on which witnesses can agree.
+
+[Explore the offline atlas](docs/atlas.html) · [A reader’s glossary](docs/glossary/theology.md) · [Studies by question](docs/studies/README.md)
+
+## When a theologian says “one,” what is being counted?
+
+At Alexandria in 362, some speakers defended one [*hypostasis*](docs/glossary/theology.md#hypostasis)
 and others three. What initially sounds like a dispute over number
 takes a different turn when the parties to the
 [Alexandrian exchange](docs/studies/02-hypostasis.md) explain themselves.
@@ -61,12 +69,18 @@ traces that change back to the Greek of Cyril and Gregory, where the
 difference between *being capable of suffering* and *having suffered*
 puts one side of the triangle in question.
 
-The [interactive atlas](docs/visualize.md#what-fills-the-triangle)
-opens on this experiment and works offline.
+The [interactive atlas](docs/atlas.html) starts with Cyril’s Greek.
+On GitHub, **Download raw file** saves the whole experiment for a
+browser. Choosing **Record only crucifixion** leaves Cyril’s conclusions
+intact under the editor’s rules. Following the reading into the
+triangle shows which proof Gregory and Cyril lose. The
+[guide](docs/visualize.md) explains how to reproduce the edition.
 
-```sh
-python3.12 -B -m casaubon visualize topology -o cycles.html
-```
+Why can a summary preserve every consequence and still lose something?
+[Pooling and comparison](docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+require different information. We can pool complete deductive summaries
+and draw further conclusions safely. To recover the argument two
+witnesses share, we may need to know what each stated directly.
 
 ## Three lines of inquiry
 
@@ -188,7 +202,11 @@ the conclusion depends on what else the two witnesses share.
 The last operation supplies one precise sense of “universal.” For fixed
 sorts, relations, names and allowed maps, maps into a product correspond
 to pairs of maps into its factors. Passing to the core preserves common
-existential conjunctions but can lose uniqueness of the maps.
+existential conjunctions and can merge distinct assignments. For example,
+the diagonal can repeat the choice of one recipient, but it cannot pair
+two different recipients. With the inherited projections, a given pair
+[may have no mediator](docs/laws/Patterns.md#can-the-diagonal-still-pair-the-two-assignments).
+Whenever a mediator exists, its values are uniquely determined by the pair.
 
 ## Evidence and reproducibility
 

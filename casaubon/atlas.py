@@ -334,7 +334,21 @@ function trialPanel(card, index, select) {
     }
     add(output, "b", "Hypothetical grants (" + local.size + ")");
     const list = add(output, "ul");
-    for (const p of local) add(list, "li", p + (Object.hasOwn(doc.grants, p) ? " · already granted" : ""));
+    for (const p of local) {
+      const position = list.children.length;
+      const item = add(list, "li");
+      const remove = add(item, "button", "Remove " + p);
+      remove.id = "remove" + index + "-" + position;
+      remove.setAttribute("aria-label", remove.textContent + " · " + side);
+      if (Object.hasOwn(doc.grants, p)) add(item, "small", "Already granted by the document.");
+      remove.addEventListener("click", () => {
+        local.delete(p);
+        update();
+        // Continue with the next grant, or the preceding one at the end.
+        const remaining = output.querySelectorAll("li button");
+        (remaining[position] || remaining[position - 1] || picker).focus();
+      });
+    }
     const proofs = trialProofs(doc, local);
     function verdict(p) {
       const denial = proofs["!" + p];

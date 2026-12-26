@@ -4,6 +4,7 @@ module All where
 import Trinity
 import Observations
 import Closure
+import Presentations
 import Contextual
 import Counting
 import Patterns
@@ -21,11 +22,13 @@ import KnowledgeOrder
 import Conversation
 import Attribution
 import Pooling
+import Agreement
 import Sessions
 import Healing
 import Separation
 import Recovery
 import GrantSupports
+import Sensitivity
 import EvidenceLattice
 
 module SignTransitions where

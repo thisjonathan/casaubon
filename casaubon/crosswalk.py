@@ -13,7 +13,7 @@ def _passage(key, literal):
     return dict(document=key, locator=doc.claims[literal], mapping=f"sources/{doc.case}/case.json")
 
 
-def _lemma(step, excerpts, documents):
+def _lemma(step, excerpts, documents, constructor_lines):
     row = dict(name=step.name, literal=step.literal, constructor=step.constructor)
     if step.constructor is None:
         row.update(kind="absent", excluded=list(step.excluded),
@@ -24,6 +24,7 @@ def _lemma(step, excerpts, documents):
         # Use the emitted read grant. Several books can grant the same sign.
         key = step.grant.removeprefix("read-")
         row.update(kind="document", grant=step.grant, **_passage(key, step.literal),
+                   constructor_line=constructor_lines[step.constructor],
                    url=DOCS[key].url, excerpts=excerpts.get((key, step.literal), []))
         row["unused_alternatives"] = [
             _passage(other, step.literal) for other in documents
@@ -74,9 +75,12 @@ def build(case=None):
     turns = list(_turns())
     samples = (record.sample for _, records in turns for record in records)
     source, answers = certify.session_trace(samples)
-    for filename, generated in (("Councils.agda", certify.kernel()), ("Sessions.agda", source)):
+    kernel = certify.kernel()
+    for filename, generated in (("Councils.agda", kernel), ("Sessions.agda", source)):
         if (AGDA / filename).read_bytes() != generated.encode("utf-8"):
             raise ValueError(f"{filename} differs from bundled replay. Run python3 -m casaubon check.")
+    constructor_lines = {line.split()[0]: i for i, line in enumerate(kernel.splitlines(), 1)
+                         if line.startswith("  from-") and " : Γ (book " in line}
     locations = {line.split()[0]: i for i, line in enumerate(source.splitlines(), 1)
                  if line.startswith("  answer-") and " : Status " in line}
 
@@ -91,7 +95,7 @@ def build(case=None):
                 query=a.query, verdict=a.verdict, note=a.note,
                 documents=list(a.documents), assumptions=list(a.assumptions),
                 left=a.left, right=a.right,
-                lemmas=[_lemma(s, excerpts, a.documents) for s in a.lemmas]))
+                lemmas=[_lemma(s, excerpts, a.documents, constructor_lines) for s in a.lemmas]))
         if selected is None or row["case"] == selected:
             rows.append(row)
     return dict(totals=_totals(rows), rows=rows)
@@ -122,8 +126,10 @@ def _text(report):
                 if s["kind"] == "absent":
                     continue
                 args = s["premises"] if s["kind"] == "derived" else [s["grant"]]
-                yield (f"    {s['name']} {s['literal']} · {s['kind']} · "
-                       + " ".join([s["constructor"], *args]))
+                proof = " ".join([s["constructor"], *args])
+                if s["kind"] == "document":
+                    proof += f" · agda/Councils.agda:{s['constructor_line']}"
+                yield f"    {s['name']} {s['literal']} · {s['kind']} · {proof}"
                 if s["kind"] == "document":
                     yield f"      {s['document']} · {s['locator']} · {s['mapping']}"
                     if s["excerpts"]:

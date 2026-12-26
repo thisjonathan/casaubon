@@ -16,40 +16,60 @@ references and closes the database before creating the final name. This
 requires a writable directory and same-directory hard link support.
 An existing file or symlink causes an error. To refresh, choose another name.
 
-## From a Latin phrase to a question
+## Does Cyril need an inference to affirm suffering?
 
-Run this after export. Bind values with `?` and a tuple, keeping the query
-text fixed. The lookup is an exact, case-sensitive substring of the original
-excerpt. For accent folding and token windows use the [catalog](../catalog/README.md).
+A search for παθόντα in [Cyril’s twelfth anathema](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+also brings up crucifixion. The catalog links grants to the **whole excerpt**,
+which includes both participles. The [Cyril12 reading](../../sources/04-ephesus/case.json)
+takes flesh as the human respect in each clause. What would a reader miss
+if the search showed only grants that feed a rule?
+
+After export, bind the language and an exact, case-sensitive substring
+to `PHRASE`. The query searches the transcription alone. For accent folding
+and token windows use the [catalog](../catalog/README.md).
 
 ```sh
 python3.12 -B - <<'PY'
-from casaubon.catalog_sqlite import readonly
+from casaubon.catalog_sqlite import PHRASE, readonly
 
 with readonly("catalog.sqlite") as db:
-    for row in db.execute("""
-        SELECT p.id, p.excerpt, p.gloss, p.reading, p.locator, p.url,
-               g.document, g.literal, g.locator, r.rule, r.conclusion, r.reason
-        FROM passages p JOIN links l ON p.id = l.passage
-        JOIN grants g ON g.document = l.document AND g.literal = l.literal
-        JOIN premises m ON m.literal = g.literal
-        JOIN rules r ON r.rule = m.rule
-        WHERE p.language = ? AND instr(p.excerpt, ?) > 0
-        ORDER BY p.position, l.position, r.position
-    """, ("la", "crucifixus")):
-        print(*row, sep="\n")
+    for params in [("grc", "παθόντα"), ("la", "crucifixus")]:
+        for row in db.execute(PHRASE, params):
+            print(*row, sep="\n")
 PY
+python3.12 -B -m casaubon source Cyril12 'suffered(word,human)'
 python3.12 -B -m casaubon source Leo28 'suffered(word,human)'
 ```
 
-Look for `leo-cross`, [Leo, Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
-The transcription includes *Filius Dei crucifixus dicitur*. The local
-reading identifies the Son with the Word and supplies the human respect
-from the following contrast. The [Leo28 mapping](../../sources/04-ephesus/case.json)
-grants `crucified(word,human)`. The join finds a possible rule use.
-The source command checks the premises and returns `SUPPORTED` through
-`cross`. Treating suffering as a direct grant here would hide that step.
-Compare `Cyril12`, which grants suffering directly in the same case.
+Each row begins with the passage ID, excerpt, local gloss, editorial reading,
+excerpt locator and edition URL. Next come the document key, signed grant
+and registry locator, followed by the rule name, conclusion and reason.
+The cursor streams all matches in the finite snapshot without truncation,
+in passage, link and rule order. An empty substring selects every excerpt
+in the chosen language.
+
+The first `cyril-cross` row gives `suffered(word,human)` directly. Its three
+rule fields are SQL `NULL` because no rule takes that grant as a premise.
+The second gives `crucified(word,human)`, which the rule `cross` can use
+to infer suffering. Keeping only the second row would preserve the answer
+while obscuring [which grounds Cyril shares with Gregory](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+
+Each rule that takes the grant as a premise gets a row. This records a
+possible use without checking the other premises or selecting a derivation.
+The distinction matters for [Leo, Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
+In `leo-cross`, the reading of *Filius Dei crucifixus dicitur* identifies
+the Son with the Word and supplies the human respect from the following
+contrast. Only crucifixion is granted. Both source commands return
+`SUPPORTED`, but Leo28 reaches suffering through `cross` where Cyril12
+already grants it.
+
+With `("grc", "πρὶν γεννηθῆναι")`, the sole grant of `nicaea-before`
+also has no rule use. The [closing anathemas](https://www.fourthcentury.com/urkunde-24/)
+condemn the reported proposition, so the [325 mapping](../../sources/01-nicaea/case.json)
+records `!priorabsence(word)`. The excerpt alone omits that framing.
+By contrast, `("la", "Deus erat")` finds `john-word-la` at John 1:1
+without any grant link. All six grant and rule fields are `NULL`.
+The local gloss remains available even where there is no typed premise.
 
 ## Compare languages and find gaps
 
@@ -83,7 +103,7 @@ python3.12 -B -m casaubon source 325 'created(word)'
   [coverage](../coverage/README.md). It establishes neither silence nor an
   `OPEN` judgment. OPEN concerns a particular fragment and rule set.
 
-Both constants are [parameterized SQL strings](../../casaubon/catalog_sqlite.py).
+All three constants are [parameterized SQL strings](../../casaubon/catalog_sqlite.py).
 Unknown keys give no rows. The examples stream all matches in the finite
 snapshot without truncation. The source commands read the current checkout,
 so use the same revision for export and comparison.

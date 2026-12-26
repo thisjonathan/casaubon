@@ -414,6 +414,50 @@ module SourceFork where
   lost : assign (transport up compressed) tt z ≢ assign original tt z
   lost = distinct
 
+module RetractImage {Σ : Signature} {C A : Model Σ} (r : ProductRetract.Retract C A) where
+  open ProductRetract.Retract r public
+  open import Agda.Builtin.Sigma using () renaming (Σ to Exists; _,_ to ⟨_,_⟩)
+
+  Preimage : (s : Sort Σ) → D A s → Set
+  Preimage s z = Exists (D C s) λ x → run include s x ≡ z
+
+  image→fixed : ∀ s z → Preimage s z → run fold s z ≡ z
+  image→fixed s _ ⟨ x , refl ⟩ = cong (run include s) (round-trip s x)
+
+  fixed→image : ∀ s z → run fold s z ≡ z → Preimage s z
+  fixed→image s z eq = ⟨ run project s z , eq ⟩
+
+module Diagonal {Σ : Signature} (A : Model Σ) where
+  open RetractImage (ProductRetract.diagonal {A = A})
+
+  section : ((π₁ {B = A} ∘ᵐ include) ≈ idᵐ) × ((π₂ {A = A} ∘ᵐ include) ≈ idᵐ)
+  section = round-trip , right-law {P = A} {A = A} {B = A} idᵐ idᵐ
+
+  -- A single preimage must account for both coordinates.
+  coordinates : ∀ s (z : D (A ⊗ A) s) → Preimage s z → fst z ≡ snd z
+  coordinates s z hit = cong snd (image→fixed s z hit)
+
+  repeat-first : ∀ s (z : D (A ⊗ A) s) → fst z ≡ snd z → Preimage s z
+  repeat-first s z eq = fixed→image s z (pair≡ refl eq)
+
+  Onto Subsingleton : Sort Σ → Set
+  Onto s = ∀ z → Preimage s z
+  Subsingleton s = (x y : D A s) → x ≡ y
+
+  criterion : ∀ s → (Onto s → Subsingleton s) × (Subsingleton s → Onto s)
+  criterion s = (λ onto x y → coordinates s (x , y) (onto (x , y))) ,
+                (λ same z → repeat-first s z (same (fst z) (snd z)))
+
+module DiagonalFork where
+  open SourceFork using (large; distinct)
+  open RetractImage (ProductRetract.diagonal {A = large})
+
+  reverse-fails : run fold tt (b , c) ≢ (b , c)
+  reverse-fails eq = distinct (cong snd eq)
+
+  missed : Preimage tt (b , c) → ⊥
+  missed hit = reverse-fails (image→fixed tt (b , c) hit)
+
 module RetractComposition where
   open ProductRetract using (Retract; split; from-core; diagonal)
   open Retract

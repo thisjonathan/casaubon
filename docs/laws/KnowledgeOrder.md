@@ -524,6 +524,67 @@ suffering and the denial of suffering. Of the 20 pairs that agree on
 suffering, eight still differ over crucifixion. The check runs with
 `python3.12 -B -m unittest tests.test_theorem_grant_equivalence`.
 
+### What would B learn by accepting Leo’s letter?
+
+If B already concedes that the Word suffered in his humanity, the answer
+about suffering cannot tell us whether B accepts Leo’s attribution of
+crucifixion. The word *dicitur* in [Letter 28, V, opening paragraph](../../sources/catalog.json#L141-L155)
+matters all the same. On the [local reading of `Leo28`](../../sources/04-ephesus/case.json),
+B gains a second argument for suffering and a first for crucifixion.
+Taking the phrase as mere report would leave crucifixion **OPEN** in
+this fragment. The question about suffering would miss that editorial
+difference entirely.
+
+Here B starts again without books, commitments or readings. The last
+two moves try an objection of B’s own.
+
+```text
+B + suffered(word,human)
+B ? suffered(word,human)
+B ? crucified(word,human)
+B uses Leo28
+B ? suffered(word,human)
+B ? crucified(word,human)
+B - suffered(word,human)
+B ? suffered(word,human)
+```
+
+The concession makes suffering **SUPPORTED**. When B adds the letter,
+crucifixion moves from **OPEN** to **SUPPORTED**, while suffering stays
+**SUPPORTED**. B can replace the new argument through `cross` with the
+original concession. No such replacement works for crucifixion. The
+objection then makes suffering **BOTH**. This time it is the denial
+that has no earlier proof, even though the affirmation still has one.
+
+This gives a precise test for what a question can reveal. Fix a signed
+question s and certificates `Status Γ s v` and `Status Δ s w`. Suppose
+`v ⊑ w`, so every sign present at the start remains available.
+**The verdicts are equal exactly when both signs reflect**, meaning
+that any proof in Δ of s can be replaced by a proof in Γ of s, and
+likewise for its opposite. The return maps need only supply a proof
+of the same sign. They need neither recover its premises nor work on
+other questions.
+
+The [proof](../../agda/KnowledgeOrder.agda) uses the preceding agreement
+theorem. Given an earlier proof, `VisibleExtension.forward` reads off
+its coordinate in v. The order carries that coordinate to w, whose
+certificate supplies the later proof. This gives the forward half of
+agreement even without grant inclusion. The return maps now suffice
+for equality, and equal certified answers recover them in turn
+(`VisibleExtension.equal-iff-reflected`). The direction of the order
+matters. Withdrawing Leo would take crucifixion back to **OPEN**.
+Both return maps would then hold vacuously despite the loss.
+
+In B’s case `VisibleExtension.strict` rules out returning the book grant
+itself. Yet `VisibleExtension.unchanged` identifies any certified answer
+about suffering after the addition with the earlier one, while
+`VisibleExtension.changed` rules out reflection for crucifixion.
+The [dialogue check](../../tests/test_theorem_visible_extension.py)
+also drops B’s initial concession and the final objection. Both
+questions then move from **OPEN** to **SUPPORTED** when B accepts Leo.
+The same passage can settle one question or two depending on what
+the reader already grants.
+
 ## Can two open answers settle where honour goes?
 
 Does honour directed to an icon reach the Word? The [local mapping for
@@ -1004,6 +1065,48 @@ cannot choose between the [editorial readings](../../sources/04-ephesus/README.m
 Only local excerpts and mappings were consulted. The linked editions
 remain unconsulted.
 
+### Does each premise have to survive?
+
+Suppose a reader records Cyril’s identification of the child with the
+Word twice alongside the child’s suffering. Crossing out the first
+entry leaves the argument intact. Does that make identity dispensable?
+The second entry still licenses the attribution. In
+[Sensitivity.agda](../../agda/Sensitivity.agda), `afterOneCopy` gives
+the surviving proof by `passion`, while `repeatedIdentity` shows that
+withdrawing either **grant** defeats every proof from this list.
+Repetition changes the record without supplying another ground.
+
+For any list that supports a claim, **inclusion minimality is equivalent
+to losing support on each single grant withdrawal**, provided support
+persists under grant inclusion. A list presents the grants available
+by membership (`In`). A proper subset must omit some identifiable grant,
+and withdrawing it excludes every occurrence. Each withdrawal therefore
+gives a proper subset, which proves `singleDeletions`. Conversely, any
+successful proper subset would still succeed if we restored everything
+except one grant it omits. That contradicts the corresponding failed
+test (`noProperSupport`). The argument works for arbitrary grant
+predicates. Finiteness bounds the tests by the number of distinct grants.
+Even an empty list must establish the claim before it counts as minimal.
+
+There is a constructive distinction here. Ruling out a missing grant
+need not produce a witness of its presence. For a competing list with
+decidable membership, `recover` looks up the grant and rules out the
+negative answer. For signed derivability the proof itself supplies a
+finite list to search, even when the competing context has no such
+lookup. This is what lets the extraction procedure below establish the
+stronger reverse inclusion required by `Minimal`.
+
+The [independent check](../../tests/test_theorem_indispensable.py)
+adds the option of granting crucifixion. Five of the eight selections
+establish the Word’s suffering. Only the original pair and crucifixion
+alone are minimal, though they differ in size. A different observation
+shows why monotonicity matters. Suppose we ask whether the evidence
+treats affirmation and denial alike. A reader who grants both the
+Word’s human suffering and its denial has evidence for both signs
+(**BOTH**). Withdrawing either breaks the symmetry, yet withdrawing
+both restores it (**OPEN** in this fragment). The two single tests
+would wrongly certify the pair as minimal for that observation.
+
 ### Which support survives a single pass?
 
 In the mixed proof, trying to withdraw `431` first leaves Chalcedon
@@ -1030,10 +1133,12 @@ any proof in a smaller context, even one whose membership we cannot
 decide. The lemma `indispensable` looks for a survivor in the finite
 leaves of this proof. Finding it gives access in the smaller context.
 If it were absent, the proof could be rebuilt without it, contradicting
-the refutation. Thus `extract` returns the existing `Minimal` certificate
-with its derivation. For an arbitrary initial proof, `fromProof` uses
-its leaf occurrences as both pool and schedule. A repeated entry can
-repeat a test but cannot restore a deleted grant.
+the refutation. Under the same decision hypotheses, `minimumFromTests`
+uses this lemma for any supporting list with failed withdrawals, however
+the tests were obtained. For a completed sweep, `extract` returns the
+`Minimal` certificate with its derivation. For an arbitrary initial
+proof, `fromProof` uses its leaf occurrences as both pool and schedule.
+A repeated entry can repeat a test but cannot restore a deleted grant.
 
 Conversely, `orderComplete` constructs an order for **every** minimum
 contained in a sufficient finite pool. We can recognize membership in
@@ -1093,6 +1198,7 @@ Python implementation for arbitrary inputs.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_supports
+python3.12 -B -m unittest tests.test_theorem_indispensable
 python3.12 -B -m casaubon.supports 'suffered(word,human)' \
   --doc 431 --doc 451 --doc Cyril12 --doc Leo28 --max-checks 16
 (cd agda && agda --no-libraries --safe --without-K All.agda)

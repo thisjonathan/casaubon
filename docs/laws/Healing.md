@@ -1,8 +1,12 @@
 # What can a denial of healing tell us?
 
-In [case 12](../../sources/12-gregory/README.md), the reader grants the
-maxim and healing. Denying assumption makes healing **BOTH**. Can we
-recover the objection just by seeing that clash?
+Gregory’s maxim in [Letter 101](../../sources/12-gregory/README.md)
+rules out healing for what the Word left unassumed. A reader who takes
+the human intellect to be healed therefore has a reason to resist the
+objection that the Word assumed no human mind. But when the reader
+admits the objection for the sake of argument, the calculus records
+both signs of healing. How much of the argument can we recover from
+that clash? Its two sides tell us very different things.
 
 ## Two ways to get the same clash
 
@@ -31,8 +35,49 @@ Reader ? mind(word)
 | `!mind(word)` | BOTH | OPPOSED | `healing` applied to the maxim and objection |
 | `!healed(intellect)` | BOTH | OPEN | Local grant |
 
-The last commitment is **OPPOSED** before it is added. Both signs survive
-afterward. **OPEN** means neither sign follows in this fragment.
+In the last row the reader already affirms healing, so the proposed
+denial is **OPPOSED** before the commitment. Once admitted, it produces
+the same clash as the objection to assumption, although the mind
+question remains **OPEN**. Neither sign of that claim follows in this
+fragment.
+
+## Where did the affirmation come from?
+
+The two objections leave one fact about the reader equally certain.
+**In any grant context Γ, the intellect’s healing is derivable exactly
+when Γ grants it locally.** The [general account of a single sufficient
+grant](../../agda/GrantSupports.agda#L642-L655) asks which grant can
+explain every successful context. Here we can identify it even in the
+presence of arbitrary books and conflicting commitments, and recover
+the very evidence used.
+
+In [Healing.PositiveHealing](../../agda/Healing.agda), `localGrant`
+takes a proof of `Derive Γ healing` back to `Γ (local healing)`.
+Only `given` can end such a proof. No book affirms healing, and the
+rule named `healing` concludes its denial. In the other direction
+`given` accepts any such grant. Extracting the grant from `given g`
+returns g, and `rebuild` proves that giving the extracted grant back
+recovers the original derivation. Different witnesses need never be
+identified.
+
+In the original trial, removing the reader’s hope leaves the maxim
+and the objection intact. Even where neither premise is present,
+**every denial of healing survives** the removal. A direct denial
+is a separate grant. An inferred denial needs a local objection to
+assumption and a maxim supplied either locally or by `Gregory101`.
+Both remain available wherever they supported the inference.
+Thus `retainDenial` preserves the negative
+evidence while the positive proof becomes impossible. By `withoutHope`
+the verdict changes from **BOTH** to **OPPOSED**. The witness `trial`
+applies this result to the original `Reports.conflict`.
+
+The [Python check](../../tests/test_theorem_positive_healing.py)
+also takes all 22 books together. Even though the letter supplies both
+the maxim and the affirmation of assumption, withholding hope leaves
+healing **OPEN** in this pool. Assumption is a necessary condition
+in the reader’s interpretation. Treating it as sufficient would let
+the letter itself establish healing. What, then, can we infer about
+assumption when the answer on healing includes a denial?
 
 ## The exact extra premise
 

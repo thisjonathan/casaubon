@@ -230,6 +230,61 @@ and `full_status` null. The empty list for the affirmation tells us
 nothing yet about Arius. Only after all four checks would an empty
 list establish that a sign has no support in this pool.
 
+### Which documents can a proof use?
+
+Leo’s case shows why searching only for direct answers would lose
+evidence. His grant of crucifixion matters because it supplies a premise
+of `cross`. Conversely, a shared numeral can conceal a change of subject.
+In the [Florence mapping](../../sources/09-florence/case.json), `1439`
+(*Laetentur caeli*, procession) counts one principle of the Spirit’s
+procession. The [Cairo mapping](../../sources/07-wills/case.json) of
+`2014` (§8) counts one personal will. Only a different exact count
+**of personal wills** could yield a denial by the count rules.
+Neither of Florence’s grants bears on either sign of this question.
+
+With two checks the default search visits the empty set and Florence
+alone, leaving the full verdict unknown. The optional search spends
+the second check on Cairo instead and finishes.
+
+```sh
+python3.12 -B -m casaubon.supports 'count(personalwills,one)' \
+  --doc 1439 --doc 2014 --max-checks 2 --relevant-only
+python3.12 -B -m casaubon.supports 'count(personalwills,one)' \
+  --doc 1439 --doc 2014 --max-checks 2 --relevant-only --json
+```
+
+The text shows the requested `Pool`, the keys `Searched` and those
+`Excluded`. JSON and Python retain the requested keys in `documents`
+and add the two lists below only when the option is on.
+
+```python
+from casaubon.supports import analyze
+
+q = "count(personalwills,one)"
+r = analyze(q, docs=["1439", "2014"], max_checks=2, relevant_only=True)
+assert r["documents"] == ["1439", "2014"]
+assert r["searched_documents"] == ["2014"]
+assert r["excluded_documents"] == ["1439"]
+assert r["checked"] == 2 and not r["truncated"]
+assert r["full_status"] == "supported"
+assert [row["documents"] for row in r["supports"][q]] == [["2014"]]
+```
+
+Starting from both signs, the search follows every rule backwards
+through all its premises, recursively. It keeps a document if any
+direct grant occurs among the signs reached, even if a companion
+premise is missing. Every document leaf of every proof must occur
+along such a path. Removing excluded documents from any subset therefore
+preserves every proof of either sign, so no minimal support can contain
+an excluded key. This argument also covers proofs whose premises come
+from different documents, independently of the pooling theorem above.
+
+The full verdict still concerns the requested pool. With *k* retained
+keys completion costs 2^k checks, including one for the empty set if
+all keys drop out. Both Nicene witnesses survive the filter, as do
+Cyril and Leo for suffering. When every key survives, the exponential
+bound and the cutoff are unchanged.
+
 The tests in `python3.12 -B -m unittest tests.test_supports` compare
 the results with independent forward closure. They include a hypothetical
 split of the two premises of `passion` across documents.

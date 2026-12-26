@@ -17,6 +17,7 @@ from casaubon import patristics
 
 KEY = "oration-30"
 TERM = "κτίζειν"
+CAUTION = "Reading text includes quotations and may include editorial prose.\n"
 
 
 class Oration30VoiceTests(unittest.TestCase):
@@ -62,6 +63,31 @@ class Oration30VoiceTests(unittest.TestCase):
         sections = patristics.read_edition(KEY)[2]
         self.assertEqual(sections["2"][53:69], "Κύριος ἔκτισέ με")
         self.assertEqual(sections["5"][1060:1071], "ἐγκατέλιπές")
+
+    def test_search_warns_once_before_quoted_objection(self):
+        title, urn, sections = patristics.read_edition(KEY)
+        reading = f"{title}\n{urn}\n\n[2] {sections['2']}\n"
+        args = [KEY, "--search", "Κύριος ἔκτισέ με"]
+        # A shared buffer records the order of writes across both streams.
+        with redirect_stdout(StringIO()) as combined, redirect_stderr(combined):
+            patristics.main(args)
+        self.assertEqual(combined.getvalue(), CAUTION + reading)
+
+        for command, warning in ((args, CAUTION), ([KEY, "2"], "")):
+            with self.subTest(command=command):
+                with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+                    patristics.main(command)
+                self.assertEqual(out.getvalue(), reading)
+                self.assertEqual(err.getvalue(), warning)
+
+    def test_quoted_objection_concordance_keeps_warning_on_stdout(self):
+        phrase = "Κύριος ἔκτισέ με"
+        urn = patristics.read_edition(KEY)[1]
+        with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+            patristics.main(["--concordance", phrase, "--limit", "1", "--width", "16"])
+        self.assertEqual(err.getvalue(), "")
+        self.assertEqual(out.getvalue(), CAUTION + f"{KEY} [2] {urn} [53:69] {phrase}\n"
+                         "Truncated after 1 matches.\n")
 
     def test_digest_and_bounds(self):
         with patch.object(Path, "read_bytes", return_value=b"<TEI/>"):

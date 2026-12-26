@@ -163,6 +163,242 @@ loops. Each couples the title with one of a human mind, two natures,
 the denial of one nature or the denial of three natures. Withholding
 the direct title from 1994 as well cuts the detour.
 
+## Which proofs travel together?
+
+A witness can carry more than one proof. Cyril’s two clauses give
+an example. Instead of drawing one point per witness, draw one per
+sufficient argument, and fill a face when a single witness carries all
+the arguments on it. Then Cyril himself supplies the edge between
+the direct and inferred routes to suffering.
+
+More precisely, let $\mathcal M_q$ consist of the inclusion-minimal
+sets of direct grants sufficient for the signed assertion $q$. For a
+selection $Q$ of questions form the incidence relation
+
+$$
+d\,R\,(q,S)\quad\Longleftrightarrow\quad
+q\in Q,\quad S\in\mathcal M_q,\quad S\subseteq D_d.
+$$
+
+The label matters even when two questions have identical supports.
+On the document side, the families with a common neighbour form
+$\bigcup_{q\in Q}K_q$. On the support side, families with a common
+neighbour are the proofs a witness can supply together. Unused
+columns supply no vertices. These are the two **Dowker complexes**
+of the same relation. Their realizations are homotopy equivalent.
+For nested relations the equivalences respect inclusion up to
+homotopy, as shown by [Chowdhury and Mémoli, Theorem 3](https://samirchowdhury.github.io/assets/2018-dowker.pdf#page=6).
+A change of documentary unit can change the vertex set itself, so
+comparisons across scales require a separate argument.
+
+There is a smaller drawing still. Retain one support per maximal
+supplier family and repeat the construction. This leaves every
+document face unchanged. The new support complex is the **nerve**
+of those maximal families. It has a face whenever those families
+share a witness. The [atlas](../visualize.md#what-fills-the-triangle)
+keeps the full list of labelled supports alongside this reduced view.
+For example, the title proof from the Word’s birth and divinity has
+two suppliers, 553 and 1994. Both also grant the title directly.
+
+### A certificate for the shape of the loop
+
+For the union of all three questions the five letters in the diagram
+stand for these maximal families.
+
+| Family | Sufficient argument | Documents |
+| --- | --- | --- |
+| A | The child’s birth, his identity with the Word and the Word’s divinity establish the title | 431, 451 |
+| B | Direct attribution of suffering | Gregory, Cyril XII |
+| C | Crucifixion establishes suffering | Cyril XII, Leo, 553 |
+| D | Direct Marian title | Gregory, 553, 681, 1994 |
+| E | Direct affirmation of a human mind | Gregory, 382, 451, 553, 681 |
+
+For $P$ with $T$ the nerve has an isolated A and the three edges
+BC, BD and CD. The witnesses to these edges are Cyril, Gregory and
+553 respectively. No document belongs to all three families. For
+$P$ with $M$ the mind family replaces D and the isolated point is
+the singleton 431, which supplies a proof of suffering through the
+identity of the child. In each case we obtain a circle and one
+isolated point.
+
+For $P,T,M$ together, the maximal faces are AE, BC, BDE and CDE.
+For instance, Gregory carries all three arguments in BDE, and 451
+supplies the link AE. We can remove A with AE, BD with BDE, CD with
+CDE, then D with DE. At every step the smaller face has exactly one
+proper coface. Each removal is an elementary collapse, leaving the
+three sides BC, BE and CE of a circle.
+
+This gives the homotopy types $S^1\sqcup\{\ast\}$ for each exceptional
+pair and $S^1$ for the triple. In particular these spaces have no
+higher homology or integral torsion. The conclusion uses the incidence
+relation and the collapses. The first Betti number alone could never
+establish it. The [test](../../tests/test_presentations.py) reconstructs
+the co-occurrences and replays every proposed collapse.
+
+## What counts as one witness?
+
+The Gregory–Cyril edge belongs to a particular record of a particular
+passage. A comparison of clauses, arguments, documents or authors
+asks different historical questions. Within each comparison we hold
+the combined stock of direct grants fixed. The two trials with the
+title from I include that grant on both sides of their comparison.
+The three numerical columns count independent cycles over $\mathbf F_2$.
+
+| Unit chosen for Cyril | Witnesses | $P,T$ | $P,M$ | $P,T,M$ |
+| --- | ---: | ---: | ---: | ---: |
+| Each clause of XII separately | 23 | 0 | 0 | 0 |
+| XII intact, the registered reading | 22 | 1 | 1 | 1 |
+| Title from I and intact XII as two witnesses | 23 | 1 | 1 | 1 |
+| Title from I attached to XII | 22 | 0 | 1 | 0 |
+| Second letter (431) and XII as one witness | 21 | 1 | 1 | 2 |
+
+The first two rows isolate what the two clauses accomplish together.
+Separating them leaves every assertion available somewhere but takes
+away the witness common to B and C. Rows three and four both include
+the very same title from I. Only the fourth lets one witness present
+that title alongside both arguments about suffering.
+
+The last row poses a difficulty for a reading by author. Cyril’s
+Second Letter and XII each already establish the Passion. Why should
+counting them together create a loop, and why should we need the
+question about the human mind to see it? The
+[supplier theorem](theory.md#one-theorem-about-all-selections)
+explains why pooling registered documents adds no signed conclusion
+beyond those available separately. It leaves open which proofs one
+witness can now present together. The extra loop is a consequence of
+that distinction.
+
+### Which loops survive a merger?
+
+The calculation for two questions below uses Mayer–Vietoris with
+two pieces whose first homology vanishes. The same sequence works
+for a change of witness, provided we change what the pieces represent.
+Here the old complex may already have loops. We need to follow their
+images to tell whether a loop survives.
+
+Fix the questions, the vocabulary of direct grants and the accepted
+rules. Write $R(D)$ for all labelled minimal supports $(q,S)$ with
+$S\subseteq D$. In the **full dual** $K$ each witness contributes
+the simplex on its row $R(D)$. Keeping the labels lets us follow a
+proof even when its supplier family ceases to be maximal. Indices in
+two independently reduced nerves need not identify the same proof.
+
+Suppose the editor replaces grants $X,Y$ by one record $X\cup Y$.
+Put $U=R(X\cup Y)$. Both old rows lie in $U$, so every old face
+remains and the new complex is exactly $K'=K\cup\Delta U$. The
+intersection $L=K\cap\Delta U$ consists of all old faces whose
+vertices lie in $U$. It includes any such faces supplied by **other**
+witnesses. If $U$ is empty nothing changes.
+
+Over $\mathbf F_2$, let $i$ denote inclusion of $L$ in $K$ and $j$
+inclusion of $K$ in $K'$. Since a nonempty simplex is contractible,
+reduced Mayer–Vietoris gives the exact segment
+
+$$
+H_1(L)\xrightarrow{i_*} H_1(K)\xrightarrow{j_*} H_1(K')
+\longrightarrow \widetilde H_0(L)\xrightarrow{i_*}\widetilde H_0(K).
+$$
+
+Thus **an old class dies exactly when it has a representative in
+the intersection**. A cycle there that already bounds in $K$ costs
+nothing. The new classes modulo surviving ones form the kernel of
+the last arrow. If $L$ has $c$ components meeting $b$ components
+of $K$, this gives $c-b$ independent additions. Within each old
+component reached, one can connect a chosen component of $L$ to
+each of the others by an old path and return across the new simplex.
+The endpoint pairs form a basis of that kernel. An empty intersection
+contributes zero. In particular,
+
+$$
+\beta_1(K')-\beta_1(K)=c-b-
+\operatorname{rank}\bigl(H_1(L)\to H_1(K)\bigr).
+$$
+
+There is a sharper conclusion when **every pooled proof was available
+on at least one side**, meaning $U=R(X)\cup R(Y)$. Two simplices
+then cover the vertices of $L$. An empty row leaves the complex
+unchanged. For two nonempty rows, an overlap or an old edge joining
+them makes $L$ connected, so only losses are possible. In the
+remaining case $L$ is exactly two disjoint simplices, so no old
+class dies. **One loop appears precisely when an old path in $K$
+connects those separated rows.** If they lie in different components
+the merger merely joins them. Whenever the pool adds no support to
+the union of the rows, an unchanged first Betti number therefore
+guarantees an isomorphism on first homology.
+
+### The route through Chalcedon
+
+For the [Second Letter](../../sources/04-ephesus/README.md) the
+catalog’s [indexed closing passage](../../sources/catalog.json#L96-L109)
+concerns the denial that Mary gives divinity its origin. The argument
+for the title comes from the fuller local mapping of “Cyril II, union
+and birth”. The child’s identity with the Word transfers the birth
+to the Word by `birth`, and `title` uses his divinity to give A.
+The same identity joins the child’s human suffering in “Cyril II,
+suffering” to give a proof of the Passion by `passion`. Call this
+last support F. Only 431 supplies it. When the title is in play,
+its supplier family lies inside A’s and drops out of the reduced
+drawing.
+
+For all three questions XII carries BC and 431 carries AF. Checking
+all $2^{11}$ subsets of their combined direct grants gives just those
+four minimal arguments. Neither passage supplies E. The remaining
+title route, from the Word’s human birth and divinity, requires the
+birth as a **direct** grant to count as that support. In 431 the
+birth of the Word is already an inference. Treating it as a premise
+would erase the distinction between that route and A.
+
+No old witness carries a proof from BC with one from AF. With the
+title alone alongside the Passion, AF is a separate component.
+With the mind alone alongside the Passion, F stands alone because
+A is outside the question. Each merger therefore connects two
+components and preserves the old loop. With both questions present,
+the [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
+supplies AE. The record for [553](../../sources/06-one-nature/case.json)
+supplies EC by taking Anathemas 4–5 and 10 together. The path A–E–C
+now closes across the new edge CA. Its endpoints lie in different
+components of $L$, so this loop is independent of the surviving
+B–C–E loop. **The mind enters the comparison through 451 and 553.**
+The extra loop gives us no reason to add a premise about the mind
+to either Cyril passage.
+
+The earlier collapse argument gives a check on the resulting
+shape. In the reduced nerve the maximal faces are now ABC, AE,
+BDE and CDE. Collapsing AB with ABC, BD with BDE, CD with CDE and
+D with DE leaves AC, AE, BC, BE and CE. The two unfilled triangles
+share CE. The full dual tells us which one the merger added.
+
+The opposite effect of attaching the trial title from I to XII
+also follows. Wherever the title is in play, the old intersection
+on BCD contains all three edges supplied by XII, Gregory and 553,
+but lacks the face. Its cycle survives in the old complex by the
+edge argument above, since only XII supplies BC and its row ends
+there. The merger fills BCD. With only the Passion and the mind in
+play the title row is empty. This contrast depends on the selected
+grants and shared rules throughout. A record assembled by author
+cannot establish what Cyril argued in a single passage.
+
+### When the rank hides a change of argument
+
+In the [distributed birth argument](../studies/10-premises.md), the
+speakers need each other to establish the Marian title. What if one
+already grants the title but still needs the other to explain it
+from the birth? Alongside the 22 records we introduce two hypothetical
+speakers. One grants the Word’s human suffering and the child’s
+human birth. The other grants the
+Word’s crucifixion in humanity, the identity of child and Word, the
+Word’s divinity and the Marian title itself. With all three questions
+their rows B and CD contribute only faces already present.
+
+Pooling now supplies A as well as BCD. Although 431 and 451 already
+carry A, neither speaker could give that argument alone. The old
+intersection on ABCD consists of the perimeter BCD and the isolated
+point A. Filling the simplex kills BCD while the path through E
+again closes across CA. The rank stays at one, yet the map on first
+homology is zero. Simply uniting the two lists of proofs would have
+predicted the loss alone. The attachment formula still works because
+it uses the proofs of the pooled grants.
+
 ## How the calculation works
 
 For each witness $d$ let $D_d$ be its direct grants, and let $C$ be
@@ -224,10 +460,12 @@ five editorial choices.
 ```sh
 python3.12 -B -m casaubon visualize topology -o cycles.html
 python3.12 -B -m unittest tests.test_agreement_topology
+python3.12 -B -m unittest tests.test_grounds_coalescence
 ```
 
 The [offline atlas](../visualize.md#what-fills-the-triangle) separates
-the pictured witnesses from the full count. An inventory of verdicts
-would leave the first eight readings of the corpus indistinguishable.
+the pictured witnesses from the full count. The eight combinations
+of redundant grants are indistinguishable in an inventory of verdicts.
 A history of the grounds on which the witnesses agree would have to
-tell them apart.
+tell them apart. A [proposed independent reading test](reading-test.md)
+asks how well such distinctions travel to a different passage.

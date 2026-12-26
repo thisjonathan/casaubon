@@ -173,8 +173,13 @@ while the available books change.
 
 Both questions ask `count(naturalwills,two)`. At line 6 only 681 is active,
 so answer-62 has no unused alternative. At line 15 the books sort with 2014 first,
-but [answer-68](../../agda/Sessions.agda#L925) uses `from-681-7 read-681`
-from “Exposition, natural volitions and action”. The text view labels
+but [answer-68](../../agda/Sessions.agda#L925) uses
+[`from-681-7 read-681`](../../agda/Sessions.agda#L910-L911)
+from “Exposition, natural volitions and action”. The two declarations
+in [the council’s entry](../../agda/Councils.agda#L258) and
+[Cairo’s](../../agda/Councils.agda#L276) have the same conclusion.
+Only the first takes the grant `read-681` that the proof supplies.
+The text view therefore points to `agda/Councils.agda:258` and labels
 [2014, §8, natural faculties and personal will](../../sources/07-wills/case.json)
 as an **Unused alternative** for this leaf. The same book supplies the
 selected proof of the personal count one turn earlier.
@@ -288,7 +293,9 @@ B ? one will
 In a fresh `python3.12 -B dialogue.py` session both versions give
 AMBIGUOUS, OPPOSED, OPEN and SUPPORTED for “one will”.
 The case selector below gives the same rows and totals as `build("07")`.
-The Python example prints the selected leaf and its unused alternatives.
+The Python example prints the selected leaf, its declaration and its
+unused alternatives. Both answers point to line 258 even though only
+the later one has a second book available.
 
 ```sh
 python3.12 -B -m casaubon.crosswalk --case 07
@@ -300,6 +307,7 @@ for row in build("07")["rows"]:
         answer = row["answers"][0]
         leaf = next(s for s in answer["lemmas"] if s["name"] == answer["left"])
         print(answer["name"], leaf["constructor"], leaf["grant"], leaf["locator"])
+        print(f"agda/Councils.agda:{leaf['constructor_line']}")
         print(leaf["unused_alternatives"])
 PY
 ```
@@ -351,7 +359,17 @@ The full replay always runs before filtering. Answer numbers follow sample
 order. Equal document and local grant sets intentionally share scopes and
 lemmas across turns, even when readings or speakers differ. Names are local
 to the displayed scope. Physical declaration order can differ from
-answer order. Editing the inputs can change names and line numbers.
+answer order.
+
+An answer’s `agda_line` locates its status declaration in `Sessions.agda`.
+Each selected document lemma also has a one-based `constructor_line` in
+`agda/Councils.agda`. The crosswalk looks up the exact constructor name
+used in the proof, so the location also works for premises of a rule.
+Unused alternatives, personal grants, rules and absence proofs have no
+such field. Both locations belong to the current generated files.
+After input changes, [regenerating the two modules together](../../sources/README.md#add-a-case)
+can move declarations or change names. A fresh crosswalk supplies the
+updated locations.
 
 Rows cover questions, rule requests, reports and commitments. JSON adds
 supposition depth, active readings, full normalized grants and reachable

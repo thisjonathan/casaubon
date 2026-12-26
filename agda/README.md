@@ -8,6 +8,7 @@ they can prove together has a precise form in Agda.
 
 | Question | Formal development | Reading guide |
 | --- | --- | --- |
+| When can equal conclusions replace equal premises? | [Presentations](Presentations.agda) | [Pooling and comparison](../docs/research/theory.md#when-is-a-particular-comparison-safe) |
 | What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Grant inclusion](../docs/laws/KnowledgeOrder.md) · [Who keeps which grants?](../docs/laws/Conversation.md) |
@@ -16,9 +17,11 @@ they can prove together has a precise form in Agda.
 | Can one copying error obscure the reading? | [Separation](Separation.agda) | [Two explanations for one record](#which-answer-was-copied-wrongly) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) · [Agreement](#must-two-wills-agree) |
+| When does renaming preserve distinct sources? | [Trinity](Trinity.agda) | [Repeated participants](#when-does-renaming-preserve-distinct-sources) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 | Which verdicts can share a label? | [Manifestation](Manifestation.agda) | [A coarsest report](#can-every-harmless-merger-be-made-at-once) |
+| Can a verdict reveal a direct grant? | [Manifestation](Manifestation.agda) | [Leo and Cyril](#can-a-report-recover-what-a-passage-grants-directly) |
 | When does disclosure recover a reading? | [Manifestation](Manifestation.agda) | [Copies and editorial choices](#when-does-naming-the-editors-choice-resolve-a-tie) |
 
 Three general proofs connect these examples. [Closure](Closure.agda)
@@ -399,16 +402,41 @@ same order even when the arrow reverses.
 | 2 | 1 | yes | no |
 | 2 | 2 | yes | yes |
 
-The criterion also works for arbitrary split quotients of these slots.
-`preserves` and `factor` give both directions. A map exists exactly when
-identifying the source images implies identifying the target images.
+Do these four rows exhaust the possibilities even if we change the
+names of the faculty values? A section picks an occurrence for each
+value. Its nature tag (`origin`) tells us how to find that value again,
+since each nature has just one slot of the given kind. Thus if the
+chosen tags for $q(D)$ and $q(H)$ agree, sending the common representative
+back gives both values, so they coincide. Conversely, equal values must
+receive the same tag from a single function. Comparing the two tags
+therefore decides the count without assuming decidable equality on the
+carrier. Either nature can represent a shared value. Choosing the human
+slot in place of the divine one changes both tags together.
+
+`FacultyMap.classify` returns the count with evidence for it. The
+`only` proof excludes a second answer because it would make the same
+images both equal and distinct. To see why this puts every quotient in
+the table, we also need maps that preserve the two named inputs.
+
+For any two split quotients of these slots, a map exists exactly when
+identifying the source images implies identifying the target images
+(`preserves` and `factor`).
 Each nature has one occurrence per faculty, so the source section picks
 a representative whose nature determines the output. If the other nature
 represents the same input, the implication makes the outputs equal.
 The target section supplies a preimage for every output (`split`).
 That choice can fail to respect both natures, as the third row shows.
 When compatible maps exist both ways, `roundTrip` proves they are inverse
-on each element. Even one will and one activity pass that stronger test.
+on each element.
+
+For a quotient and its canonical representative the counts agree by
+construction. At one, both targets identify the images. At two, neither
+source can identify them. In either case `factor` supplies both maps
+(`Canonical.forward` and `Canonical.backward`). The two applications of
+`roundTrip`, `backForward` and `forwardBack`, recover each original value
+and each canonical value respectively. This explains why the first and
+last rows both admit maps in both directions despite their different
+counts.
 
 The reader question is a special case of this comparison. Sending each
 will to the tagged slot of its recovered nature gives a compatible map
@@ -422,9 +450,10 @@ If the inputs coincide, only the latter can work, and only when
 $E(D)=E(H)$. Agreement is pointwise, without any claim of equality
 between functions or between proof records.
 
-In the third row every compatible map agrees with `merge` even though
-there is no compatible return map. On the will side, every reader
-agrees with the nature of the chosen slot.
+The example computes the count for two distinct wills. In the third row
+every compatible map from those wills to the single activity agrees with
+`merge` even though there is no compatible return map.
+On the will side, every reader agrees with the nature of the chosen slot.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -435,6 +464,12 @@ open import Trinity
 open import Independence
 open At (standard sole)
 open FacultyMap
+
+willCount : Quotient volition → Count
+willCount Q = Canonical.count (classify Q)
+
+twoWills : willCount (quotient volition two) ≡ two
+twoWills = refl
 
 merge : CountMap volition activity two one
 merge = fst (snd (snd (classification volition activity)))
@@ -457,11 +492,14 @@ readsWill r law = NatureReader.unique W r (origin W) law
 
 The [Python check](../tests/test_theorem_faculty_map.py) enumerates every
 function on the four pairs of image sets in both directions. It also
-varies the representative of each shared image and the labeling of each
-two-element carrier in the forward direction. The subject
-is fixed throughout the Agda argument. Neither its unity nor the agreement
-of the wills supplies the hypothetical function. The [personal will in
-Cairo §8](../docs/studies/07-wills.md) belongs to a separate count.
+checks both round trips for each choice of shared representative and
+each labeling of a two-element carrier. The theorem classifies a given
+assignment of natural faculties. Since all four rows retain the same
+acting subject, its unity cannot select the last row. The mapping of
+the *Exposition* supplies those two counts directly, while the
+[personal will in Cairo §8](../docs/studies/07-wills.md) belongs to a
+separate count. Neither passage needs the hypothetical map for the
+dialogue to reach its verdicts.
 
 ### Must two wills agree?
 
@@ -559,6 +597,47 @@ varies just the three rows. The resulting model differs from the
 [product comparison](Origins.agda), where a single witness pairs the
 two sources across separate models. Neither construction adds a denial
 to the creed. Exclusivity remains `OPEN` for the selected `381` fragment.
+
+### When does renaming preserve distinct sources?
+
+In [Augustine, *De Trinitate* V.14.15](../sources/13-procession/README.md),
+Father and Son are one principle relative to the Spirit. What would we
+lose by representing that unity with a single name? The [case 13
+mapping](../sources/13-procession/case.json) records the count of one
+separately from the claim that Father and Son act together as origin.
+On a narrower reading that grants only the count, two principles would
+still be excluded. But procession from the Son would remain open in
+this fragment because the rule `jointson` would lack its premise.
+
+The [source type](Trinity.agda) lets us isolate the effect of changing
+names. A source has either one participant or two ordered places in a
+single expression. If a map sends both Father and Son to `x`, then
+`joint a b` and `joint a a` both become `joint x x`. The latter still
+differs from `single x`. Repetition is legal in the type even though the
+[closed procession table](../docs/patterns/README.md#a-source-can-have-two-participant-positions)
+for `jointPrinciple` admits only `joint a b` as the Spirit’s source.
+
+For any function between person types in Agda’s `Set`, `lift` applies
+the function in each place. By `SourceFunctor.identity` and
+`SourceFunctor.composition`, leaving names unchanged preserves each
+expression, and two successive changes give the same result as their
+composite. Both laws compare values at each source.
+
+Where [`splitInjective`](Origins.agda) recovers a source from two
+projections together, `SourceFunctor.preserves` and
+`SourceFunctor.reflects` tell us when one map suffices. Its lift is
+injective exactly when the person map is injective. Equality of the
+images then forces equality in each place. Conversely, even restricting the test to
+`joint p p` suffices (`SourceFunctor.repeated`), since identifying
+two people also identifies their repeated joints.
+
+In either closed profile, `Profile.distinct` separates the three names.
+Hence `SourceFunctor.profileSources` separates every source built from
+them, including expressions absent from the table. This leaves the
+reading of Augustine fixed. Neither the number of principles nor the
+truth of an origin claim follows from the distinctness of expressions.
+The [finite check](../tests/test_theorem_source_functor.py) tests all
+27 maps of three people to themselves on all 12 sources.
 
 ## Which single context suffices?
 
@@ -745,10 +824,204 @@ distinctions between rows even though a single mark no longer tells
 the reader which sign was present.
 
 Reading Leo’s contrast with divinity as a denial would duplicate Cyril’s
-row and restore the original obstruction. The [finite comparison](../tests/test_theorem_coarsening.py)
-uses the registered reading and enumerates all five partitions over
-separate closures. Agda checks the two-row argument for the displayed
-answers. Neither calculation changes a grant or settles the reading.
+row and restore the original obstruction. On the [registered reading](../docs/language.md#what-a-document-can-settle),
+the contrast locates the crucifixion in the human nature. Neither sign
+of divine suffering follows in this fragment. Even with that reading
+fixed, the qualification *occurring* matters.
+
+Suppose the report must also assign a label to BOTH, the verdict for
+a claim whose two signs are derivable. No cell here contains it. Giving
+BOTH the label of OPEN therefore leaves every answer intact, as does
+giving it the label of SUPPORTED instead. A coarsest report would have
+to allow both choices at once. It would then give OPEN and SUPPORTED
+the same label, erasing the one difference between Leo and Arius.
+
+The [finite comparison](../tests/test_theorem_coarsening.py) takes the
+same three rows from separate closures in each calculation. Of the five
+partitions of the occurring verdicts, two preserve the rows and one is
+greatest. Of the fifteen partitions of all four verdicts, seven preserve
+the rows and none is greatest. The seven arise because BOTH can stand
+alone or join any existing block. That gives four extensions of the
+three separate verdicts and three of the partition combining the signs.
+Agda reaches the same two decisions on the displayed rows
+([RecodingChecks.occurringStates](Manifestation.agda) and
+[RecodingChecks.unusedState](Manifestation.agda)). The correspondence
+between those rows and the passages still depends on the readings above.
+
+### When does a coarsest report exist?
+
+With the human question alone, the decision again rules out a coarsest
+report ([RecodingChecks.inadequate](Manifestation.agda)), but for a
+different reason. Omitting the divine question already makes Cyril and
+Leo indistinguishable, so [Postprocessing.necessary](Manifestation.agda)
+rules out **every** lossless report. With both questions retained,
+reporting each verdict unchanged works. The difficulty with BOTH arises
+only when we ask for one report that admits every harmless merger.
+
+In fact, given decidable state equality, if any state is absent from
+all selected answers, a coarsest report exists **exactly when all
+original rows agree pointwise**. Suppose such a report exists. Its
+losslessness guarantees that the selection itself suffices, so replacing
+the absent state by any other state is harmless. The report must give
+every state the absent state’s label. All reported rows now agree, and
+losslessness forces agreement at every original context
+([Unused.agreement](Manifestation.agda)). Conversely, if all original
+rows agree, [Unused.constant](Manifestation.agda) supplies a coarsest
+report with one label. The common row may still vary from one question
+to another. This argument needs no finite bound.
+
+Consider three copies of Cyril’s row, with all four verdicts available.
+Each copy affirms human suffering and denies divine suffering. Giving
+both answers one label erases the contrast within each copy, yet it
+loses no distinction between copies. [RecodingChecks.identicalRows](Manifestation.agda)
+checks that the decision returns the constant report sending every
+verdict to SUPPORTED, the first state listed. Here SUPPORTED serves as
+a label. Cyril’s denial remains in the original row.
+
+This example suggests a shortcut that works even when every state
+occurs. For a nonempty enumeration, [FiniteRecoding.decide](Manifestation.agda)
+first tests the report that sends every state to the first one listed.
+If it is lossless, it is already coarsest because it identifies every
+pair of states. The choice of first state affects only the name of the
+label. An empty covering enumeration leaves no state to choose and no
+pairs to merge, so the identity on the empty type suffices
+([RecodingChecks.emptyStates](Manifestation.agda)).
+
+When the original rows differ, the constant report fails. The decision
+then checks whether the unchanged selection suffices. If it does,
+we still need to find which mergers can coexist. Starting with separate states,
+[FiniteRecoding.candidate](Manifestation.agda)
+joins the current classes of each pair whose **isolated** merger passes
+[FiniteRecoding.decideLossless](Manifestation.agda). Testing the pair
+against the original table matters. If we tested it after earlier
+mergers, we could keep the first harmless choice for Cyril and Arius
+and silently discard the second.
+
+The resulting partition contains every required pair
+([FiniteRecoding.coversPairs](Manifestation.agda)). It also makes the
+fewest identifications consistent with those requirements. At each
+join, any report covering the pairs already gives the two representatives
+the same label, so the join preserves its answer for every state
+([FiniteRecoding.least](Manifestation.agda)). If the candidate loses a
+row distinction, every prospective coarsest report loses it too.
+Otherwise the pair criterion certifies the candidate itself.
+
+With covering enumerations of origins, original contexts, selected
+indices and states, and a decision procedure for state equality, the
+Agda application is
+
+```agda
+FiniteRecoding.decide M g pick origins contexts indices states _≟_
+```
+
+The pair construction considers all ordered pairs of listed states
+before testing the combined report. Each losslessness test checks
+whether any two origins agree on the recoded selection yet differ at an
+original context. Repetitions are allowed. The result supplies a report
+using states as labels or rules out a coarsest report into **any** small
+label type, even one without decidable equality.
+
+### Can a report recover what a passage grants directly?
+
+In Cyril’s twelfth anathema the two participles *παθόντα σαρκὶ* and
+*ἐσταυρωμένον σαρκὶ* put suffering and crucifixion together in the
+confession required of the reader. Leo’s *crucifixus dicitur ac sepultus*
+pairs crucifixion with burial. The [catalog excerpts](../sources/catalog.json)
+(`cyril-cross` and `leo-cross`) help explain why the
+[editorial mapping](../sources/04-ephesus/README.md#god-suffered)
+grants human suffering directly for `Cyril12` but derives it from
+crucifixion for `Leo28`. What would a reader of the verdicts alone
+be able to tell about that choice?
+
+| Fragment | Human suffering | Divine suffering | Direct grant of `suffered(word,human)` |
+| --- | --- | --- | --- |
+| Cyril’s second letter (`431`) | SUPPORTED by `passion` | OPPOSED | No |
+| `Arius` | OPEN | OPEN | No |
+| `Leo28` | SUPPORTED by `cross` | OPEN | No |
+| `Cyril12` | SUPPORTED directly | OPEN | Yes |
+
+Only the two verdicts enter the report. The notes on their grounds
+explain why the last two rows coincide even though the direct grants
+differ. Each row comes from closing one document separately. In
+particular, the denial in the second letter does not carry over to the
+anathema. OPEN records the absence of both signs in the selected
+fragment, and a “No” in the last column records absence from the grants.
+Neither supplies a signed denial.
+
+With **both verdicts** as the target, duplicating Leo’s row changes
+nothing. Of the five partitions of the three occurring verdicts,
+the discrete partition and the one combining the two signs still
+suffice. The latter is greatest ([TargetChecks.bothAnswers](Manifestation.agda)).
+But suppose the reader needs **only the human verdict**. Both columns
+remain available as evidence. OPPOSED can now share a label with OPEN
+because the distinction between the second letter and Leo no longer
+matters. The partition combining the signs still works too. A greatest
+report would have to accept both mergers, thereby identifying SUPPORTED
+with OPEN and losing the distinction between Leo and Arius. Weakening
+the target has increased the number of adequate partitions to three
+while destroying the greatest one ([TargetChecks.humanAnswer](Manifestation.agda)).
+
+For **direct attribution** even the unchanged verdicts fail
+([TargetChecks.directGrant](Manifestation.agda)). Every uniform change
+of labels leaves Leo and the anathema tied
+([TargetChecks.collision](Manifestation.agda)). The same difficulty
+would persist if a reader could ask about every consequence of these
+two grants, since `cross` already supplies the only grant Leo lacks
+([pooling and comparison](../docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)).
+
+In Leo, Letter 28, V, opening paragraph, the
+[source notes](../sources/04-ephesus/README.md#god-suffered) take the
+suffering phrase to identify the human respect. Counting it also as
+a direct assertion would give the last two rows the same attribution
+without changing either verdict. On these four documents that trial
+reading makes the direct grant recognizable by the combination of
+SUPPORTED for human suffering and OPEN for divine suffering.
+The [partition test](../tests/test_theorem_coarsening.py)
+then finds the same two adequate partitions as for both answers.
+The Latin excerpt alone does not decide how to read the following contrast.
+
+### Which distinctions must a report preserve?
+
+[TargetRecovery.targetCriterion](Recovery.agda) asks which questions
+suffice for a target within a budget. Here the selection stays fixed
+and one map relabels the answers across all selected questions. A
+report is **adequate** if every pair of origins tied on those reported
+answers satisfies a specified relation `Agree x y`. For a value to
+be recovered, this means `target x ≡ target y`. For an entire response
+law it means pointwise agreement, exactly `At.Same` in the earlier
+proof. No equality of functions is required.
+
+The merger argument now explains all three cases. Any identification
+made by an adequate report is safe in isolation, since applying the
+original report after that merger leaves every label unchanged
+([TargetRecoding.isolate](Manifestation.agda)). Hence an adequate
+report is greatest exactly when it identifies every individually
+safe pair ([TargetRecoding.necessary](Manifestation.agda) and
+[TargetRecoding.sufficient](Manifestation.agda)). This criterion
+requires decidable state equality. It needs neither a finite table
+nor a decision about target agreement.
+
+For a finite table the following application uses covering enumerations
+of origins, selected indices and states. Here `compare x y` decides
+`Agree x y`. Only the full-law specialization needs an enumeration
+of original contexts to implement that comparison by scanning them.
+
+```agda
+FiniteTargetRecoding.decide M g pick origins indices states _≟_ Agree compare
+```
+
+After the constant shortcut, [FiniteTargetRecoding.decideAdequate](Manifestation.agda)
+tests the identity. Its failure rules out every report (`none`), since
+a tie survives any relabelling. Otherwise the least partition containing
+the safe pairs either passes the same test (`found`, with a greatest
+report) or loses a required distinction. In the latter case
+[FiniteTargetRecoding.decide](Manifestation.agda) returns `noGreatest`
+with the identity’s adequacy proof and a refutation of every proposed
+greatest report. The original `FiniteRecoding.decide` specializes this
+decision to full laws and returns `impossible` for both negative cases.
+The Agda examples check the displayed inputs by reduction. The Python
+test independently reads the grants and computes the two verdicts for
+each document. Neither check adjudicates the reading of Leo.
 
 ### How many states must a record distinguish?
 

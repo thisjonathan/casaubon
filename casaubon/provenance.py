@@ -238,11 +238,19 @@ def compare_proofs(report, sign, left, right):
     return dict(sign=sign, left=left, right=right, truncated=side["truncated"], rows=rows)
 
 
+# Escape the line boundaries recognized by str.splitlines() before sizing cells.
+_LINE_BREAKS = str.maketrans({
+    "\n": r"\n", "\r": r"\r", "\v": r"\x0b", "\f": r"\x0c",
+    "\x1c": r"\x1c", "\x1d": r"\x1d", "\x1e": r"\x1e",
+    "\x85": r"\x85", "\u2028": r"\u2028", "\u2029": r"\u2029",
+})
+
+
 def _label(step):
     if "document" in step:
         return f"{step['document']} · {step['locator']}"
     if "local" in step:
-        return f"local · {step['local']}"
+        return f"local · {step['local'].translate(_LINE_BREAKS)}"
     return f"{step['rule']} ← {', '.join(step['premises'])} · {step['reason']}"
 
 
@@ -301,16 +309,31 @@ def main(argv=None):
     parser.add_argument("query", help="signed formula")
     parser.add_argument("--local", action="append", default=[], metavar="CLAIM",
                         help="add a signed assumption (repeatable)")
-    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
+    parser.add_argument("--limit", type=int,
                         help=f"positive expansion limit per sign (default {DEFAULT_LIMIT})")
-    parser.add_argument("--json", action="store_true", help="show the graph and trees as JSON")
-    parser.add_argument("--compare", type=int, nargs=2, metavar=("LEFT", "RIGHT"),
+    parser.add_argument("--json", action="store_true", help="show the result as JSON")
+    # Preserve the abbreviations that --count-cap would make ambiguous.
+    parser.add_argument("--compare", "--co", "--c", type=int, nargs=2, metavar=("LEFT", "RIGHT"),
                         help="compare two zero-based proof indices for the signed query")
+    parser.add_argument("--count-cap", type=int, metavar="N",
+                        help="count up to N proofs per sign without expanding trees")
     args = parser.parse_args(argv)
+    if args.count_cap is not None and (args.limit is not None or args.compare is not None):
+        parser.error("--count-cap cannot be combined with --limit or --compare")
     try:
         docs = documents(" ".join(args.docs))
         local = {typed(p): "command line" for p in args.local}
-        report = explore(args.query, docs, local, limit=args.limit)
+        if args.count_cap is not None:
+            counts = capped_proof_counts(args.query, docs, local, cap=args.count_cap)
+            if args.json:
+                print(json.dumps(counts, ensure_ascii=False, indent=2))
+            else:
+                for sign, side in counts.items():
+                    marker = " · TRUNCATED" if side["truncated"] else ""
+                    print(f"{sign} · {side['count']}{marker}")
+            return
+        limit = DEFAULT_LIMIT if args.limit is None else args.limit
+        report = explore(args.query, docs, local, limit=limit)
         if args.compare:
             report["comparison"] = compare_proofs(report, report["query"], *args.compare)
     except ValueError as error:

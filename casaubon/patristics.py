@@ -128,6 +128,56 @@ def _visible_parts(paragraphs, *, include_breaks=False):
         offset += 1  # paragraph newline
 
 
+def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
+    """Locate a printed page in the pinned Mason edition of Oration 28.
+
+    >>> from casaubon.patristics import oration_28_page, read_edition
+    >>> oration_28_page(28)
+    [('5', 1, 46, 800)]
+    >>> ref, paragraph, start, end = oration_28_page(65)[0]
+    >>> passage = read_edition("oration-28")[2][ref][start:end]
+
+    Each row gives the chapter reference, one-based paragraph within it
+    and zero-based, half-open Unicode offsets in the chapter reading text.
+    Rows follow XML order and exclude boundary whitespace, headings and
+    notes. Page numbers follow TEI pb markers (integers 21 through 72).
+    Invalid pages raise ValueError. The ordinary reader still selects
+    chapters only.
+    """
+    if type(page) is not int:
+        raise ValueError("Expected an integer page number.")
+    _, body = _load_edition("oration-28")
+    # The first marker precedes the chapters. Later ones can follow a
+    # chapter's last paragraph and govern the start of the next chapter.
+    current = int(body.find(TEI + "pb").attrib["n"])
+    rows = []
+    for chapter in body.findall(TEI + "div"):
+        ref = chapter.attrib["n"]
+        ordinal = offset = 0
+        for child in chapter:
+            if child.tag == TEI + "pb":
+                current = int(child.attrib["n"])
+            if child.tag != TEI + "p":
+                continue
+            ordinal += 1
+            first = None
+            end = 0
+            for _, _, after, start, end in _visible_parts([child], include_breaks=True):
+                if start == end:
+                    current = int(after.attrib["n"])
+                elif current == page:
+                    if first is None:
+                        first = offset + start
+                    last = offset + end
+            if first is not None:
+                rows.append((ref, ordinal, first, last))
+            # The final run ends at the trimmed paragraph length.
+            offset += end + 1  # paragraph newline
+    if not rows:
+        raise ValueError(f"No page {page} in oration-28.")
+    return rows
+
+
 def note_tail_spans(key):
     """Return ordered (reference, start, end) triples for direct paragraph note tails.
 
@@ -269,12 +319,14 @@ def _checked_span_text(paragraphs, start, end):
     return text
 
 
-def marcellus_locator(reference, start, end):
+def marcellus_locator(reference, start, end, *, paired=False):
     """Return the TEI page markers covering a span of Against Marcellus.
 
     >>> from casaubon.patristics import marcellus_locator
     >>> marcellus_locator("2.2.41", 163, 166)
     {'facs': ('eusebiuswerke04euse_0080', 'eusebiuswerke04euse_0081'), 'n': ('43v',)}
+    >>> marcellus_locator("2.2.41", 163, 166, paired=True)
+    (('eusebiuswerke04euse_0080', '43v'), ('eusebiuswerke04euse_0081', '43v'))
 
     The zero-based, half-open span counts Unicode code points in
     text = read_edition("marcellus")[2][reference]. Integer bounds must
@@ -282,10 +334,13 @@ def marcellus_locator(reference, start, end):
     bounds and blank slices raise ValueError. Spaces and paragraph
     newlines count toward offsets but select no page on their own.
 
-    Each pb attribute carries forward independently across sections. The
-    tuples list successive values covering nonblank characters in reading
-    order. An unmarked series gives (). Gaps stay unfilled. The XML alone
-    does not establish a correspondence between images and folios.
+    Each pb attribute carries forward independently across sections. By
+    default the two tuples list successive values separately, with () for
+    an unmarked series. With paired=True, each run of nonspace characters
+    under the same markers contributes one (facs, n) pair in reading order.
+    Whitespace alone never splits a run. A missing coordinate is None.
+    These pairs record co-occurrence in the XML. They do not establish
+    a physical correspondence between images and folios.
     """
     _, body = _load_edition("marcellus")
     paragraphs = _find_paragraphs(body, "marcellus", reference)
@@ -299,17 +354,25 @@ def marcellus_locator(reference, start, end):
         if element.tag == TEI + "pb":
             current.update(element.attrib)
 
-    result = {"facs": [], "n": []}
+    pairs = []
     for _, _, after, a, b in _visible_parts(paragraphs, include_breaks=True):
         if a >= end:
             break
         if a == b:
             current.update(after.attrib)
         elif b > start and text[max(a, start):min(b, end)].strip():
-            for name, values in result.items():
-                value = current.get(name)
-                if value is not None and (not values or values[-1] != value):
-                    values.append(value)
+            pair = (current.get("facs"), current.get("n"))
+            if not pairs or pairs[-1] != pair:
+                pairs.append(pair)
+    if paired:
+        return tuple(pairs)
+
+    result = {"facs": [], "n": []}
+    for facs, n in pairs:
+        for name, value in (("facs", facs), ("n", n)):
+            values = result[name]
+            if value is not None and (not values or values[-1] != value):
+                values.append(value)
     return {name: tuple(values) for name, values in result.items()}
 
 
@@ -349,13 +412,18 @@ def marcellus_structure(reference, start, end):
     return dict(region=region, quote_span=quote_span, brackets=brackets)
 
 
-def _search_needle(term, limit, width):
+def _search_needle(term, limit, width, *, whole_words=False):
     for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
     needle = fold(term.strip())
-    if not needle or needle.isspace() or len(needle) > width:
+    if len(needle) > width or (not whole_words and not needle.strip()):
         raise ValueError("Concordance requires a nonempty folded term within --width.")
+    if whole_words:
+        words = [word for word, _, _ in _word_tokens(term)]
+        if not words:
+            raise ValueError("Whole-word concordance requires at least one word.")
+        return words
     return needle
 
 
@@ -386,6 +454,47 @@ def _word_matches(text, terms):
     for i in range(len(words) - size + 1):
         if words[i] == terms[0] and words[i:i + size] == terms:
             yield tokens[i][1], tokens[i + size - 1][2]
+
+
+def lookup_phrase(key, term, *, limit=20):
+    """Find consecutive whole words in one edition without a context window.
+
+    >>> from casaubon.patristics import lookup_phrase
+    >>> result = lookup_phrase("decrees-lat", "sunt sicut", limit=1)
+    >>> [(h["reference"], h["start"], h["end"], h["form"]) for h in result["hits"]]
+    [('1.14', 530, 541, 'sunt, sicut')]
+
+    De decretis, decrees-lat §1.14, Open Greek and Latin, First1KGreek,
+    CC BY-SA 4.0. The query omits the comma. The reading retains it.
+    https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml
+
+    As in whole-word concordance, punctuation separates words and case
+    and accents fold for lookup. The trimmed, folded query must contain
+    a word and fit 240 Unicode code points. The original form may be
+    longer. Its zero-based, half-open offsets slice the reading text
+    in read_edition(key)[2][reference]. Marked notes and deletions are
+    omitted. Inline editorial prose remains searchable, so a match
+    alone cannot identify a speaker.
+
+    Overlapping hits follow reading order and stay within one section.
+    The limit is 1–1000 hits (default 20). Only a further hit sets truncated.
+    """
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValueError("limit expects an integer from 1 to 1000")
+    if len(fold(term.strip())) > 240:
+        raise ValueError("The folded phrase exceeds 240 code points.")
+    terms = [word for word, _, _ in _word_tokens(term)]
+    if not terms:
+        raise ValueError("Expected at least one word.")
+    _, urn, sections = read_edition(key)
+    hits = []
+    for ref, text in sections.items():
+        for start, end in _word_matches(text, terms):
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            hits.append(dict(edition=key, urn=urn, reference=ref, start=start,
+                             end=end, form=text[start:end]))
+    return {"hits": hits, "truncated": False}
 
 
 def adjacent_pair(key, term, *, limit=20):
@@ -714,7 +823,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     marks. Punctuation (including ʼ) and other nonletters separate words.
     Case and accents fold for comparison only. The query must contain a word.
     Both the folded query and the original match, including any intervening
-    punctuation, must fit the width (default 80). The default limit is 20.
+    punctuation, must fit the width (1–240 code points, default 80).
+    The limit is 1–1000 hits (default 20).
 
     An edition key restricts the scan before counting hits. An exact
     reference within that edition restricts it to one reading section.
@@ -726,7 +836,23 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     >>> [(h["start"], h["end"]) for h in result["hits"]]
     [(242, 252)]
 
+    In Oration 30 §13 a comma separates the two parts of John 17:3.
+    The last ten words of the local Westcott–Hort verse span 59 code
+    points in the query and 60 in the reading text. The default substring
+    search misses the join. Whole-word search retains the comma in form
+    and context. It can cross a clause boundary but cannot skip a word.
+
     >>> from casaubon.library import read_book
+    >>> from casaubon.patristics import concordance
+    >>> phrase = " ".join(read_book("wh")["17:3"].split()[8:])
+    >>> result = concordance(phrase, edition="oration-30", reference="13",
+    ...                      whole_words=True, width=60)
+    >>> [(h["start"], h["end"]) for h in result["hits"]]
+    [(38, 98)]
+
+    With include_region=True the reader can also check whether the
+    edition marks a match as a quotation, as here for John 1:1.
+
     >>> verse = read_book("wh")["1:1"]
     >>> result = concordance(verse, whole_words=True, include_region=True)
     >>> [(h["start"], h["end"], h["region"]) for h in result["hits"]
@@ -769,7 +895,7 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     Other text is "outside". Matches spanning distinct labels, quotations
     or regions are "mixed". As in quotation_spans, the pinned editions
     have non-nested quotations and non-nested labels. Markup identifies
-    neither a speaker nor endorsement. Limit is 1–1000 and width is 1–240.
+    neither a speaker nor endorsement.
 
     With include_editorial=True, each hit gains an editorial field with
     an attribution and a local evidence path#line, or None if unassigned.
@@ -782,13 +908,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     >>> [(h["start"], h["editorial"]["attribution"]) for h in hits if h["editorial"]]
     [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
     """
-    needle = _search_needle(term, limit, width)
-    matches = _matches
-    if whole_words:
-        needle = [word for word, _, _ in _word_tokens(term)]
-        if not needle:
-            raise ValueError("Whole-word concordance requires at least one word.")
-        matches = _word_matches
+    needle = _search_needle(term, limit, width, whole_words=whole_words)
+    matches = _word_matches if whole_words else _matches
     hits = []
     need_markup = include_region or include_region_spans or include_quote
     if reference is not None and edition is None:
@@ -890,10 +1011,11 @@ def main(argv=None):
     mode.add_argument("--search", help=(
         "Find a substring, ignoring case and accents. The reading text includes "
         "embedded speech and omits marked notes and deletions. A match does not "
-        "identify the speaker."))
+        "identify the speaker. Punctuation must match."))
     mode.add_argument("--phrase", metavar="TERM", help=(
         "Find consecutive whole words in the selected edition or section, ignoring "
-        "case and accents. Each match stays within one section but may cross a "
+        "case and accents. The query must contain at least one word. "
+        "Each match stays within one section but may cross a "
         "clause boundary because punctuation separates words. The folded query "
         "and the original match, including punctuation, must each fit --width. "
         "Offsets count Unicode code points from zero and exclude the end."))
@@ -915,6 +1037,8 @@ def main(argv=None):
     needle = fold(args.search.strip()) if args.search is not None else None
     if needle is not None and (not args.edition or not needle.strip()):
         parser.error("Search requires an edition and a nonempty term.")
+    if args.reference == "":
+        parser.error(f"No section in {args.edition} has an empty reference.")
     try:
         if args.concordance is not None or args.phrase is not None:
             if args.phrase is not None:
@@ -947,7 +1071,7 @@ def main(argv=None):
             sections = _reading_sections(args.edition, body)
         else:
             title, urn, sections = read_edition(args.edition)
-        if args.reference:
+        if args.reference is not None:
             if args.reference not in sections:
                 message = f"No section {args.reference} in {args.edition}."
                 if args.edition == "oration-27" and args.reference == "10":
@@ -959,7 +1083,7 @@ def main(argv=None):
                   file=sys.stderr)
         print(title, urn, sep="\n")
         if args.diagnose:
-            return _diagnose(needle, sections, body, header, args.reference or None)
+            return _diagnose(needle, sections, body, header, args.reference)
         found = False
         for ref, text in sections.items():
             if needle is None or needle in fold(text):

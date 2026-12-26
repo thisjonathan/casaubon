@@ -132,10 +132,18 @@ transcription. Neither case gives a document link or a verdict.
 ## Navigate and check the scope
 
 Tab moves to a list or link and Enter opens it. Each list remembers its
-own filter during the page session. Substring lookup includes notes and
-related links, so a cross-reference can account for a match. It ignores
-case, combining marks and final sigma and shows all matches. With `zzz`
-in the filter, Tab reaches **Clear** and Enter restores the list.
+own filter during the page session. With `zzz` in the filter, Tab reaches
+**Clear** and Enter restores the list.
+
+Why does `she` find only `arius-before` in **Transcriptions**?
+The letters occur in “established” in the editorial gloss. On the
+`arius-ages` card, the heading “Editorial gloss” ends in *s* and
+the gloss begins with “He”. A match cannot cross that
+boundary. Headings, paragraphs, quotations and list items are separate
+searchable blocks. The filter includes notes, link text and the contents
+of closed disclosures, so a match can come from outside the transcription.
+It shows all matching cards and ignores case, combining marks and the
+distinction between final and medial sigma.
 
 Back and Forward navigate entries and lists. A fragment bookmark opens
 an item independently of filters. Keys are case-sensitive. An unknown

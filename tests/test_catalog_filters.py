@@ -2,10 +2,13 @@
 
 import inspect
 import json
+import subprocess
+import sys
 import unittest
 from dataclasses import replace
 
 from casaubon import catalog
+from casaubon.registry import ROOT
 from tests.test_sources import invoke
 
 
@@ -77,6 +80,32 @@ class CatalogFilterTests(unittest.TestCase):
                              ("passage_id", "missing")):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 list(catalog.search([], **{field: value}))
+
+    def test_blank_field_in_either_position(self):
+        for field, short in (("--edition", "--e"), ("--locator", "--lo")):
+            valid = (field + "=zzz",)
+            for blank in ((field + "=",), (field, " "), (short + "=",), (short, "\u0301")):
+                for args in (blank + valid, valid + blank):
+                    with self.subTest(args=args):
+                        result = subprocess.run(
+                            [sys.executable, "-B", "-m", "casaubon", "catalog", *args, "--json"],
+                            cwd=ROOT, capture_output=True, encoding="utf-8",
+                        )
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertEqual(result.stdout, "")
+                        self.assertIn(f"{field} expects nonblank text", result.stderr)
+
+    def test_last_valid_field_wins(self):
+        command = ("-B", "-m", "casaubon", "catalog", "--json")
+        for field, short, match, ids in (
+            ("--edition", "--e", "Urkunde 24", ["nicaea-son", "nicaea-before"]),
+            ("--locator", "--lo", "anathemas", ["nicaea-before"]),
+        ):
+            with self.subTest(field=field):
+                self.assertEqual(json.loads(invoke(*command, field, "zzz")), [])
+                self.assertEqual(json.loads(invoke(*command, field, match, short, "zzz")), [])
+                rows = json.loads(invoke(*command, short, "zzz", field, match))
+                self.assertEqual([row["id"] for row in rows], ids)
 
     def test_cli_modes_and_empty_vs_invalid(self):
         command = ("-B", "-m", "casaubon", "catalog")

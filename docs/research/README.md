@@ -2,6 +2,18 @@
 
 [The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
 
+## Which distinctions matter when we compare arguments?
+
+The [opening experiment](../atlas.html) follows one passage from the
+Greek to two records that imply exactly the same things. A
+[general test](theory.md#when-is-a-particular-comparison-safe)
+determines when a later comparison can tell such records apart.
+The [support families](agreement-topology.md#which-proofs-travel-together)
+show how the same difference can change the shape of agreement
+across a collection. A [proposed independent reading of Leo](reading-test.md)
+sets out what would count as evidence that the distinction helps
+a reader interpret a new passage.
+
 ## What does agreement on a doctrine tell us about its grounds?
 
 Cyril’s Twelfth Anathema confesses both the suffering of the Word
@@ -327,8 +339,12 @@ remains with the historian.
 
 | Question | Finding | Reproduction |
 | --- | --- | --- |
+| [Which echoes of John disappear with the notes?](concordance-noise.md) | Removing notes costs eleven leads in the baseline search. In nine, only the combination of reading and notes reaches three shared words. | [Greek retrieval test](../../tests/test_inquiry_concordance_noise.py) |
+| [How many kinds of missing evidence give the same OPEN verdict?](unknown-reasons.md) | Four kinds become five when additions need direct attestation. With one common choice of allowed premises, route counts and one question about suffering at Nestorius recover every minimal route. | [Completion and recovery test](../../tests/test_inquiry_unknown_reasons.py) |
 | [Which conclusions change if silence counts as denial?](negation-policy.md) | Denying before inference puts 15 inferred affirmations in conflict and supplies a new argument for union without fusion or division in four fragments. | [Timing and minimal premises](../../tests/test_inquiry_negation_policy.py) |
 | [Which witnesses distinguish the readings?](witnesses.md) | Two minimal pairs, but eighteen minimal selections that survive one loss. | [Exhaustive check](../../tests/test_research_witnesses.py) |
+| [Which names force a fourth vertex?](preserving-forks.md) | In the original alignment the Spirit alone fixes the witness. Adding either Father or Son forces four vertices. With apartness even the unnamed product needs nine. | [Partial names and alignments](../../tests/test_inquiry_preserving_forks.py) |
+| [Can catalog excerpts preserve every distinction?](catalog-sufficiency.md) | Nine of eleven survive somewhere. Restoring each witness’s distinctions takes 14 grants and recovering every phrase verdict takes 23. | [Restoration test](../../tests/test_inquiry_catalog_sufficiency.py) |
 | [Can named endpoints reveal when two paths fall out of step?](synchronous-paths.md) | The six alignments expose all 12 losses among the three acyclic graphs. With a two-cycle and an inward fork, every named atom agrees yet a common successor disappears. Two identical two-cycles agree on all existential conjunctions. | [Path and alignment test](../../tests/test_inquiry_synchronous_paths.py) |
 | [Can withdrawing a grant change the answer to “one will”?](question-order.md) | Reading and clearing Cairo commute. In 252 pairs two discharges are needed to reveal a difference. | [Order test](../../tests/test_inquiry_question_order.py) |
 | [Do two natural wills imply two operations?](count-bridges.md) | With two slots, a surjection from operations to wills suffices. With three, even surjections both ways can fix the number while leaving three ways to assign the operations. | [Map and omission tests](../../tests/test_inquiry_count_bridges.py) |
@@ -341,12 +357,14 @@ remains with the historian.
 | [Can a third fragment distinguish two tied witnesses?](silent-pairs.md) | No split in 780 comparisons. | [Exhaustive check](../../tests/test_research_silent_pairs.py) |
 | [Can three documents establish what every pair misses?](hidden-bridges.md) | All 177 minimal signed supports are singletons. | [Exhaustive check](../../tests/test_research_hidden_bridges.py) |
 | [What can a triangle of agreements tell us?](agreement-topology.md) | Only two of 2,080 unions have nonzero first cohomology. The same cycle generates both and survives in the union of all three assertions. | [Independent calculation](../../tests/test_agreement_topology.py) |
+| [What can a surviving verdict hide?](shadowed-proofs.md) | 513 losses leave the verdict intact. In 25 even the minimal supports survive. | [Exhaustive check](../../tests/test_inquiry_shadowed_proofs.py) |
 | [When does agreement survive intersecting grants first?](common-ground.md) | 18 of 231 pairs lose agreement on at least one sign. Four losses share a final rule. | [Exhaustive check](../../tests/test_inquiry_common_ground.py) |
 | [Can every source of agreement change?](masked-consensus.md) | Exactly 2, 7 or 9 common signs can survive complete replacement with unchanged pooled answers. The Passion needs sharing in at least one record, joint origin in both. | [Support test](../../tests/test_inquiry_masked_consensus.py) |
 | [Can naming the Father carry the inference to Florence?](extra-axiom.md) | The Son’s participation takes two edits in the trial. No acyclic extension retaining the projections can make the Father premise necessary for joint origin. | [Bridge test](../../tests/test_inquiry_extra_axiom.py) |
 | [Does a smallest repair preserve agreement?](sign-repair.md) | Under an exclusive reading of John, both, one or neither of two minimum withdrawals can preserve agreement across the four clashing pairs. With a hypothetical third speaker denying procession from the Father, recording that relation separately reduces three minimum repairs to two. | [Repair test](../../tests/test_inquiry_sign_repair.py) |
 | [Do the dialogues reveal every rule?](minimal-rule-set.md) | 18 of 61 rules suffice and are necessary. Four pairs emerge on unasked questions. | [Exhaustive check](../../tests/test_inquiry_minimal_rule_set.py) |
 | [Who endorses prior absence?](attribution.md) | Shared and pooled verdicts divide nine assignments into six classes. | [Exhaustive check](../../tests/test_research_attribution.py) |
+| [Does one supplier per sign preserve disagreement?](voice-compression.md) | Of 169 choices, 52 preserve pooled BOTH and 52 preserve opposition between speakers. Only 34 preserve both tests. | [Withdrawal test](../../tests/test_inquiry_voice_compression.py) |
 | [How many speaker choices identify a clash?](voice-cost.md) | Three fixed pair questions suffice with exclusive grants, nine with sharing. | [Exhaustive check](../../tests/test_inquiry_voice_cost.py) |
 | [How much must each speaker report for the pooled Marian title?](minimal-pool.md) | 8 messages each, even with a direct birth of the Word. Allowing denial raises the minimum to 16. | [Exhaustive check](../../tests/test_inquiry_minimal_pool.py) |
 

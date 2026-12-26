@@ -7,6 +7,50 @@ from tests.test_atlas import snapshot
 
 
 class AtlasLocalTests(unittest.TestCase):
+    def replay_trial(self, data, doc, grants):
+        known = set(doc["grants"])
+        for grant in grants:
+            self.assertIn(grant, data["trial"]["choices"])
+            known.add(grant)
+        while True:
+            before = len(known)
+            for p, i in data["trial"]["steps"]:
+                if known.issuperset(data["rules"][p][i]["premises"]):
+                    known.add(p)
+            if len(known) == before:
+                return known
+
+    def test_remove_one_hypothetical_grant(self):
+        page = atlas.render()
+        script = page.rpartition("<script>")[2]
+        self.assertIn('add(item, "button", "Remove " + p)', script)
+        self.assertIn("local.delete(p)", script)
+        data = snapshot(page)
+        doc = data["documents"]["Nestorius"]
+        target = "suffered(word,human)"
+        cross, denial = "crucified(word,human)", "!" + target
+        pair = {cross, denial}
+        for removed, expected in [
+            (set(), {cross: "SUPPORTED", target: "BOTH"}),
+            ({denial}, {cross: "SUPPORTED", target: "SUPPORTED"}),
+            ({cross}, {target: "OPPOSED"}),
+            (pair, {}),
+        ]:
+            with self.subTest(removed=removed):
+                grants = pair - removed
+                known = self.replay_trial(data, doc, grants)
+                reference = dialogue.close(["Nestorius"], dict.fromkeys(grants, "trial"))
+                self.assertEqual(known, set(reference))
+                answers = {p: dialogue.status(known, p).upper() for p in doc["statuses"]}
+                changes = {p: v for p, v in answers.items() if v != doc["statuses"][p]}
+                self.assertEqual(changes, expected)
+                self.assertEqual(doc["statuses"][target], "OPEN")
+                self.assertEqual(doc["statuses"][cross], "OPEN")
+                if cross in grants:
+                    self.assertTrue(reference[target].origin.startswith("cross · "))
+                    self.assertEqual(reference[target].premises, (reference[cross],))
+                    self.assertEqual(reference[cross].origin, "trial")
+
     def test_trial_inputs_and_published_answers(self):
         page = atlas.render()
         data = snapshot(page)
@@ -38,17 +82,7 @@ class AtlasLocalTests(unittest.TestCase):
             ([], "OPEN"),
         ]:
             with self.subTest(grants=grants):
-                known = set(doc["grants"])
-                for grant in grants:
-                    self.assertIn(grant, data["trial"]["choices"])
-                    known.add(grant)
-                while True:
-                    before = len(known)
-                    for p, i in data["trial"]["steps"]:
-                        if known.issuperset(data["rules"][p][i]["premises"]):
-                            known.add(p)
-                    if len(known) == before:
-                        break
+                known = self.replay_trial(data, doc, grants)
                 reference = dialogue.close(["Nestorius"], dict.fromkeys(grants, "trial"))
                 self.assertEqual(known, set(reference))
                 self.assertEqual(dialogue.status(known, target).upper(), expected)

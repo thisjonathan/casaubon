@@ -40,6 +40,25 @@ Only `trial-text` appears in `additions`. Record 2 has a direct grant
 mismatch at `grants[0]`. Replace its grant with `crucified(word,human)`
 and rerun to see both entries accepted and 26 projected.
 
+## What does the edition link establish?
+
+Even a copy with the correct grant can fail review. To isolate the link
+in the hypothetical example above, replace the two-line `draft` assignment
+with this one, leaving the rest of the example unchanged.
+
+```python
+draft = [dict(leo, id="trial-link", url="https://|"),
+         dict(leo, id="trial-text")]
+```
+
+The first record gets a `url` error because the HTTPS host contains a
+literal `|`. The same check rejects `<`, `>` and `^` anywhere in the host.
+The second copy keeps Leo’s catalog link and passes, so the preview
+projects 25 entries and exits 1. Even `https://a` passes this structural
+check. The preview runs offline and neither resolves the host nor checks
+that the page contains the cited edition. The catalog loader applies
+additional host restrictions.
+
 ## Prepare and review a draft
 
 Use a nonempty array of objects with exactly the [catalog fields](../../casaubon/catalog.py).
@@ -79,7 +98,7 @@ denial. It supplies no constructive proof that the opposite is underivable.
   assumes a valid local catalog and registry, reads the file into memory
   and cannot recover later records after a syntax error.
 
-## Why the second row fails
+## Why the grant in `trial-inference` fails
 
 [The local transcription](../../sources/catalog.json) for `Leo28`,
 [Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),

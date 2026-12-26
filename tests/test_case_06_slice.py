@@ -72,6 +72,31 @@ class OneNatureSliceTests(unittest.TestCase):
                       source)
         self.assertIn("answer-4 = proof-1 , absent-4", source)
 
+    def test_open_passion_changes_blocking_premise_after_dropping_identity(self):
+        rows = dialogue.run(["T + sameperson(child,word)", "T ? suffered(word,human)"],
+                            quiet=True).samples
+        self.assertEqual(rows[1][:4], ((), ("sameperson(child,word)",),
+                                       "suffered(word,human)", "open"))
+        full = certify.session_slice(rows, 2)
+        self.assertIn("input-1 : Grants (local (affirm (p-sameperson t-child t-word)))", full)
+        self.assertIn("absent-2 : Derive Grants (affirm (p-suffered t-child t-human)) → ⊥", full)
+        self.assertIn("absent-4 (rule-passion _ h) = absent-2 h", full)
+
+        reduced = certify.session_slice(rows, 2, reduce_grants=True)
+        self.assertNotIn(": Grants (", reduced)
+        self.assertIn("absent-1 : Derive Grants (affirm (p-sameperson t-child t-word)) → ⊥",
+                      reduced)
+        self.assertIn("absent-3 (rule-passion h _) = absent-1 h", reduced)
+
+        for source, yes, no in ((full, 4, 5), (reduced, 3, 4)):
+            self.assertIn(f"absent-{yes} : Derive Grants (affirm (p-suffered t-word t-human)) → ⊥",
+                          source)
+            self.assertIn(f"absent-{no} : Derive Grants (deny (p-suffered t-word t-human)) → ⊥",
+                          source)
+            self.assertIn("answer-2 : Status Grants (affirm (p-suffered t-word t-human)) unsettled",
+                          source)
+            self.assertIn(f"answer-2 = absent-{yes} , absent-{no}", source)
+
     def test_cross_drops_the_unused_identity_and_rebuilds_local_references(self):
         # Crucifixion sorts before identity. A third grant forces actual renumbering.
         moves = ["T + sameperson(child,word)", "T + crucified(word,human)",

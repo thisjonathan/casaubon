@@ -46,6 +46,30 @@ class StagingTests(unittest.TestCase):
         self.assertEqual(len(catalog.load(self.path)), 3)
         self.assertTrue(all(not r["errors"] for r in report["records"]))
 
+    def test_edition_hosts(self):
+        bad = [dict(self.leo, id=f"bad-{i}", url=f"https://{char}")
+               for i, char in enumerate("<>^|")]
+        sources = {p: p.read_bytes() for p in SOURCES.rglob("*.json")}
+        for rows, additions, projected, status in (
+            ([bad[-1]], [], 24, 1),
+            (bad + [self.leo], ["trial-leo"], 25, 1),
+            ([self.leo, dict(self.leo, id="short", url="https://a")],
+             ["trial-leo", "short"], 26, 0),
+        ):
+            with self.subTest(urls=[row["url"] for row in rows]):
+                data = json.dumps(rows).encode()
+                report = self.run_cli(data, status)
+                self.assertEqual(report, self.preview(self.path))
+                self.assertEqual(report["additions"], additions)
+                self.assertEqual(report["projected"], projected)
+                self.assertEqual([r["id"] for r in report["records"]],
+                                 [row["id"] for row in rows])
+                for record in report["records"]:
+                    self.assertEqual([e["field"] for e in record["errors"]],
+                                     [] if record["id"] in additions else ["url"])
+                self.assertEqual(self.path.read_bytes(), data)
+        self.assertEqual({p: p.read_bytes() for p in SOURCES.rglob("*.json")}, sources)
+
     def test_numeric_locator_keeps_later_records(self):
         rows = [dict(self.leo, locator="TOKEN"),
                 dict(self.leo, id="trial-text", document=None, grants=[])]

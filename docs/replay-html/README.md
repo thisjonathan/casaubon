@@ -88,6 +88,20 @@ selection goes out of scope the menu returns to **All speakers**, where
 you can also see which voices left. Filtering keeps shared documents and
 the original response visible, including any pooled proof.
 
+At [line 40 of case 11](../../sources/11-counterpositions/dialogue.txt#L40),
+why does **BOTH** survive when only Third is visible? Open the following
+export at `objections.html#line-40`, select Third and expand **681**.
+
+```sh
+python3.12 -B -m casaubon.replay_html 11 --output objections.html
+```
+
+The council grants two natural wills. The proof of the opposite still
+uses Monothelite’s one natural will at turn 38, since the filter changes
+whose records appear beside the question and leaves the pool intact.
+The response explains that premises marked with a turn number are
+hypothetical. The speaker’s name alone supplies no historical attribution.
+
 **Changes on this line** compares the preceding physical line with the
 current one, even after a jump. The arrows show old and new readings,
 ordered document lists and origins of signed commitments. Repeating a
@@ -104,6 +118,22 @@ question can introduce a speaker without adding evidence. These comparisons
 are Python calculations and create no new transcript judgments or Agda
 certificates. Alternative proofs may be absent from the display. The file
 contains every snapshot, so filtering provides no confidentiality.
+
+The same qualification stays with a withdrawn commitment. This reduction
+of [case 05](../../sources/05-chalcedon/dialogue.txt#L15-L20) keeps only
+lines 15, 16 and 20, so B first appears inside the supposition.
+
+```text
+push
+B + fusion
+pop
+```
+
+Starting empty, the final line leaves no speakers in scope. Under
+**Speaker B left scope**, **Evidence changed** still shows `fusion` from
+turn 2 as **Before only**. The hypothetical premise explains the earlier
+proof without granting anything after discharge. In the full dialogue
+B already spoke before `push`, and 451’s direct denial survives `pop`.
 
 ## What changes on a line?
 

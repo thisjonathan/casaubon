@@ -2,7 +2,7 @@
 from html import unescape
 import re
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from casaubon import catalog, dialogue
 from casaubon.corpus import DOCS, PREDS, RULES, SORTS
@@ -16,6 +16,67 @@ class GlossaryTests(unittest.TestCase):
         from casaubon import glossary
         self.assertTrue(hasattr(glossary, "render"))
         self.render = glossary.render
+
+    def trial_rows(self):
+        rows = re.findall(r"<li>(.*?)</li>", self.render())
+        return [unescape(re.sub(r"<[^>]+>", "", row.replace("<br>", "\n")))
+                for row in rows]
+
+    def test_will_reading_across_documents(self):
+        rows = self.trial_rows()
+        for line, verdict, books in [(11, "OPEN", "681"), (14, "SUPPORTED", "681, 2014")]:
+            with self.subTest(line=line):
+                locator = f"07-wills/dialogue.txt line {line}, B"
+                row, = [r for r in rows if locator in r]
+                self.assertIn("B ? one will · Reading · will=personal", row)
+                self.assertIn(f"count(personalwills,one) · {verdict} · {locator}", row)
+                self.assertIn(f"Documents · {books}", row.splitlines())
+
+    def fixture_rows(self, *lines):
+        case = Mock()
+        case.name = case.path.parent.name = "07-wills"
+        case.path.name = "dialogue.txt"
+        case.path.read_text.return_value = "\n".join(lines)
+        with patch.object(dialogue, "CASES", {"07": case}):
+            return dialogue.examples(), self.trial_rows()
+
+    def test_phrase_and_explicit_question_share_only_the_judgment(self):
+        start = ("use 681", "B read will personal")
+        phrase, (first,) = self.fixture_rows(*start, "B ? one will")
+        explicit, (second,) = self.fixture_rows(*start, "B ? count(personalwills,one)")
+        self.assertEqual(phrase, explicit)
+        self.assertEqual(phrase, [(("681",), (), "count(personalwills,one)", "open",
+                                   "07-wills/dialogue.txt line 3, B")])
+        self.assertNotEqual(first, second)
+        self.assertIn("B ? one will · Reading · will=personal", first)
+        self.assertNotIn("Reading", second)
+        self.assertNotIn("one will", second)
+        self.assertEqual(first.splitlines()[:-1], second.splitlines())
+
+    def test_scoped_readings_and_original_trial_contexts(self):
+        rows = self.trial_rows()
+        samples = dialogue.examples()
+        self.assertEqual(len(samples), 150)
+        self.assertCountEqual(["\n".join(row.splitlines()[:3]) for row in rows], [
+            f"{claim} · {verdict.upper()} · {locator}\nDocuments · {', '.join(books) or 'none'}"
+            f"\nHypothetical commitments · {', '.join(local) or 'none'}"
+            for books, local, claim, verdict, locator in samples])
+        for line, op, sense in [(5, "+", "essence"), (13, "?", "person"), (15, "?", "essence")]:
+            with self.subTest(line=line):
+                row, = [r for r in rows if f"02-hypostasis/dialogue.txt line {line}, Lucian" in r]
+                self.assertIn(f"Lucian {op} one hypostasis · Reading · hypostasis={sense}", row)
+                prior = "none" if line == 5 else "count(essences,one)"
+                self.assertIn(f"Hypothetical commitments · {prior}", row.splitlines())
+
+    def test_phrase_denial_and_resulting_clash(self):
+        _, (before, clash) = self.fixture_rows(
+            "use 681", "A read will natural", "A - Two Wills # temporary")
+        self.assertIn("A - Two Wills · Reading · will=natural", before)
+        self.assertIn("!count(naturalwills,two) · OPPOSED", before)
+        self.assertIn("Hypothetical commitments · none", before)
+        self.assertIn("count(naturalwills,two) · BOTH", clash)
+        self.assertIn("Hypothetical commitments · !count(naturalwills,two)", clash)
+        self.assertNotIn("Reading", clash)
 
     def test_signature_links_and_examples(self):
         page = self.render()

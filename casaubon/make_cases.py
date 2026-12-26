@@ -106,6 +106,13 @@ def _publish(files, modes):
             raise OSError(message) from error
 
 
+def _first_differing_line(actual: bytes, expected: bytes) -> int:
+    """Count LF bytes in the common prefix, including when one file ends early."""
+    offset = next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b),
+                  min(len(actual), len(expected)))
+    return 1 + expected.count(b"\n", 0, offset)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
@@ -128,8 +135,13 @@ def main(argv=None):
         modes[path] = stat.S_IMODE(mode)
     if args.check:
         for path, text in files.items():
-            if path.read_bytes() != text.encode("utf-8"):
-                raise SystemExit(f"{path.name} is stale. Run python3 -m casaubon generate")
+            actual = path.read_bytes()
+            expected = text.encode("utf-8")
+            if actual != expected:
+                line = _first_differing_line(actual, expected)
+                raise SystemExit(
+                    f"{path.name} is stale at line {line}. Run python3 -m casaubon generate"
+                )
     else:
         _publish(files, modes)
     print(f"{len(cases)} judgments from the example dialogues.")

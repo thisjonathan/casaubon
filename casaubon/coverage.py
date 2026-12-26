@@ -89,7 +89,7 @@ def _ground_counts(linked, full, total):
 
 def compare_closures(documents, passages, *, include_readings=False, hypothetical=(),
                      include_inferences=False, include_reading_gaps=False,
-                     include_excerpts=False, include_ground_counts=False):
+                     include_excerpts=False, include_ground_counts=False, question=None):
     """Compare each document with the union of its explicitly linked grants.
 
     >>> from casaubon import catalog, registry
@@ -104,6 +104,21 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     {'full': 'supported', 'linked': 'open'}
     >>> len(trial["325"]["readings"])
     32
+
+    Does the excerpt on divine suffering also establish Mary's title?
+    The wider mapping of Nestorius's reply grants Christotokos, while
+    the excerpt supplies only the denial of divine suffering.
+
+    >>> from casaubon import catalog, coverage, registry
+    >>> replies = coverage.compare_closures(
+    ...     registry.DOCS, catalog.load(), question="christotokos(mary)")
+    >>> replies["Nestorius"]["question"]
+    {'claim': 'christotokos(mary)', 'full': 'supported', 'linked': 'open'}
+
+    question takes one canonical signed literal. Each row reports both
+    verdicts even when they agree. Only excerpts linked to the same
+    document can supply premises together. OPEN leaves the question
+    undecided within that fragment and the registered rules.
 
     Why does identifying the child with the Word matter on both sides
     when only the full profession yields the title?
@@ -192,6 +207,10 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     """
     from . import dialogue
 
+    if question is not None:
+        from .terms import require_canonical
+
+        require_canonical(question)
     assumptions = dict.fromkeys(hypothetical, "hypothetical")
     if include_ground_counts:
         from .terms import GroundAtoms
@@ -224,6 +243,9 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
             changed={p: dict(full=dialogue.status(full, p), linked=dialogue.status(linked, p))
                      for p in sorted(questions)},
         )
+        if question is not None:
+            row["question"] = dict(claim=question, full=dialogue.status(full, question),
+                                   linked=dialogue.status(linked, question))
         if include_ground_counts:
             row["ground_counts"] = _ground_counts(linked, full, total)
         if include_excerpts:
@@ -247,6 +269,37 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
             row["unphrased_lost"] = sorted(lost - phrased)
         result[doc["key"]] = row
     return result
+
+
+def compare_readings(documents, passages):
+    """Which answers depend on evidence beyond a document's linked excerpts?
+
+    >>> from casaubon import catalog, coverage, registry
+    >>> rows = coverage.compare_readings({"2014": registry.DOCS["2014"]}, catalog.load())
+    >>> [(r["sense"], r["linked"], r["full"], r["missing"])
+    ...  for r in rows if r["phrase"] == "one will"]
+    [('natural', 'open', 'opposed', ['!count(naturalwills,one)']), ('personal', 'open', 'supported', ['count(personalwills,one)'])]
+
+    Each document stands alone, including those without links. The rows
+    follow document order and then registered phrase and sense order.
+    Each reading appears once, even when both signs follow. Missing signs
+    are conclusions present only in the full closure, claim first and
+    opposite second. They need not be direct grants. OPEN concerns only
+    the supplied mapping and registered rules. No further contexts or
+    possible additions to the catalog are searched.
+    """
+    from .dialogue import flip
+
+    rows = []
+    for key, comparison in compare_closures(documents, passages, include_readings=True).items():
+        lost = set(comparison["lost"])
+        for reading in comparison["readings"]:
+            if reading["phrase"].startswith("!"):
+                continue
+            claim = reading["claim"]
+            missing = [sign for sign in (claim, flip(claim)) if sign in lost]
+            rows.append(dict(document=key, **reading, missing=missing))
+    return rows
 
 
 def intersections(documents, passages, *, include_empty_grants=False):
@@ -297,6 +350,25 @@ def _paths(proof, rules=()):
         yield from _paths(child, rules + (name,))
 
 
+def _history_samples(moves):
+    for move in moves:
+        for sample in move.samples:
+            # Only accepted, applicable by commands have a judgment.
+            rule = move.text.partition("#")[0].strip().split(None, 2)[2] if move.op == "by" else None
+            yield sample, rule
+
+
+def history_worklist(passages, moves, *, include_empty_grants=False, include_comparisons=False):
+    """Audit a finite dialogue.iter_history stream, including explicit by proofs.
+
+    Each gap's requested_routes has the same shape as routes but records
+    only displayed derivations differing from the first proof of that sign.
+    Scores, alternatives and comparisons still use the ordinary samples.
+    """
+    return _worklist(passages, _history_samples(moves), include_empty_grants,
+                     include_comparisons, requested=True)
+
+
 def worklist(passages, samples, *, include_empty_grants=False, include_comparisons=False):
     """Extend the registry audit with gaps ranked by usage in Session.samples.
 
@@ -317,6 +389,16 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     was decisive. OPEN concerns only that context. No further contexts
     are searched, and the ranking and text report stay fixed.
     """
+    return _worklist(passages, ((sample, None) for sample in samples), include_empty_grants,
+                     include_comparisons, requested=False)
+
+
+def _routes(paths):
+    return [dict(root=root, rules=list(rules), uses=list(uses.values()))
+            for (root, rules), uses in paths.items()]
+
+
+def _worklist(passages, records, include_empty_grants, include_comparisons, *, requested):
     from . import dialogue, registry
 
     report = audit(registry.DOCS, passages, include_empty_grants=include_empty_grants)
@@ -327,7 +409,9 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
                   for doc in report["documents"]}
         report["comparisons"] = []
     alternatives = defaultdict(dict)
-    for number, (docs, local, query, verdict, source) in enumerate(samples, 1):
+    requests = defaultdict(dict)
+    for number, (sample, rule_name) in enumerate(records, 1):
+        docs, local, query, verdict, source = sample
         commitments = dict.fromkeys(local, "local")
         known = dialogue.close(docs, commitments)
         if include_comparisons:
@@ -340,6 +424,17 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
                     full=full, linked=dialogue.status(restricted, query),
                 ))
         use = dict(sample=number, source=source, query=query, verdict=verdict)
+        if rule_name is not None:
+            # Session.turn forces only the root. Its premises use the same
+            # first proofs as close, even if the root was already granted.
+            rule = dialogue.RULES[rule_name]
+            displayed = dialogue.Proof(query, rule_name + " · " + rule.reason,
+                                       tuple(known[p] for p in rule.premises))
+            if displayed != known[query]:
+                for grant, rules in _paths(displayed):
+                    key = next((k for k in docs if grant in registry.DOCS[k].claims), None)
+                    if (key, grant) in gaps:
+                        requests[key, grant].setdefault((query, rules), {})[number] = use
         for root in (query, dialogue.flip(query)):
             if root not in known:
                 continue
@@ -358,11 +453,12 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     rows = []
     for (key, grant), paths in gaps.items():
         judgments = {n for uses in paths.values() for n in uses}
-        routes = [dict(root=root, rules=list(rules), uses=list(uses.values()))
-                  for (root, rules), uses in paths.items()]
+        routes = _routes(paths)
         rows.append(dict(document=key, grant=grant, locator=registry.DOCS[key].claims[grant],
                          judgments=len(judgments), proof_routes=len(routes), routes=routes,
                          alternative_witnesses=list(alternatives[key, grant].values())))
+        if requested:
+            rows[-1]["requested_routes"] = _routes(requests[key, grant])
     rows.sort(key=lambda r: (-r["judgments"], -r["proof_routes"]))
     report["worklist"] = rows
     report["policy"] = (
@@ -375,6 +471,15 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     return report
 
 
+def _route_lines(routes, prefix=""):
+    for route in routes:
+        steps = " → ".join(route["rules"]) or "direct"
+        yield f"  {prefix}{route['root']} · {steps}"
+        for use in route["uses"]:
+            yield (f"    #{use['sample']} {use['source']} · "
+                   f"{use['verdict'].upper()} {use['query']}")
+
+
 def _priorities(report):
     yield "Transcription worklist · " + _fraction(report["totals"])
     yield report["policy"]
@@ -383,12 +488,8 @@ def _priorities(report):
                f"judgments {row['judgments']} · distinct routes {row['proof_routes']}")
         if not row["routes"]:
             yield "  No selected proof uses this grant."
-        for route in row["routes"]:
-            steps = " → ".join(route["rules"]) or "direct"
-            yield f"  {route['root']} · {steps}"
-            for use in route["uses"]:
-                yield (f"    #{use['sample']} {use['source']} · "
-                       f"{use['verdict'].upper()} {use['query']}")
+        yield from _route_lines(row["routes"])
+        yield from _route_lines(row.get("requested_routes", ()), "Requested route · ")
         if row["alternative_witnesses"]:
             yield f"  Alternative direct witnesses ({len(row['alternative_witnesses'])})"
             for ref in row["alternative_witnesses"]:
@@ -400,6 +501,21 @@ def _priorities(report):
 def _fraction(totals):
     return ("{covered}/{grants} direct grants covered · {zero} without excerpts, "
             "{one} with one, {multiple} with multiple").format(**totals)
+
+
+def _closure_lines(rows):
+    yield "\nSigned closure by document · linked excerpts → full mapping"
+    yield "Lost signs follow only from the full mapping. OPEN is relative to each fragment."
+    for key, row in rows.items():
+        yield (f"\n[{key}] linked grants {len(row['linked_grants'])} · "
+               f"linked signs {len(row['linked'])} · full signs {len(row['full'])} · "
+               f"lost {len(row['lost'])}")
+        for sign in row["lost"]:
+            yield f"  Lost · {sign}"
+        yield f"  Changed signed readings · {len(row['changed_readings'])}"
+        for cell in row["changed_readings"]:
+            yield (f"    {cell['phrase']} ({cell['sense']}) · {cell['claim']} · "
+                   f"{cell['linked'].upper()} → {cell['full'].upper()}")
 
 
 def format_text(report):
@@ -433,13 +549,20 @@ def format_text(report):
         lines.extend(["", f"Document-linked excerpts without grants · {len(report['empty_grants'])}"])
         for p in report["empty_grants"]:
             lines.append("  [{document}] {id} ({language}) · {work} · {locator}".format(**p))
+    if "closures" in report:
+        lines.extend(_closure_lines(report["closures"]))
     return "\n".join(lines)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description=__doc__, epilog="Example: python3.12 -B -m casaubon.coverage --empty-grants --json")
+        description=__doc__, epilog="Example: python3.12 -B -m casaubon.coverage --empty-grants --json "
+                                    "or python3.12 -B -m casaubon.coverage --closures --json")
     parser.add_argument("--json", action="store_true", help="emit the inventory as JSON")
+    parser.add_argument("--closures", action="store_true",
+                        help="compare the union of linked grants with each full mapping "
+                             "under registered rules, showing lost signs and changed "
+                             "registered readings for each document separately")
     parser.add_argument("--worklist", action="store_true",
                         help="rank uncovered grants by replay judgments and proof routes")
     parser.add_argument("--intersections", action="store_true",
@@ -458,6 +581,8 @@ def main(argv=None):
             report = audit(registry.DOCS, passages, include_empty_grants=args.empty_grants)
         if args.intersections:
             report["intersections"] = _overlaps(registry.DOCS, passages, report)
+        if args.closures:
+            report["closures"] = compare_closures(registry.DOCS, passages, include_reading_gaps=True)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     output = json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report)

@@ -64,6 +64,49 @@ record Profile (d : Reading) (T : Tri) : Set where
   sonNotMade s h with only {making} {s} {b} h
   ... | ()
 
+module SourceFunctor where
+  private
+    variable
+      P Q R : Set
+
+  identity : (s : Source P) → lift (λ p → p) s ≡ s
+  identity (single p) = refl
+  identity (joint p q) = refl
+
+  composition : (f : P → Q) (g : Q → R) (s : Source P) →
+                lift (λ p → g (f p)) s ≡ lift g (lift f s)
+  composition f g (single p) = refl
+  composition f g (joint p q) = refl
+
+  Injective : (P → Q) → Set
+  Injective f = ∀ {x y} → f x ≡ f y → x ≡ y
+
+  private
+    first last : Source P → P
+    first (single p) = p
+    first (joint p q) = p
+    last (single p) = p
+    last (joint p q) = q
+
+  preserves : (f : P → Q) → Injective f → Injective (lift f)
+  preserves f inj {single p} {single q} eq = cong single (inj (cong first eq))
+  preserves f inj {single _} {joint _ _} ()
+  preserves f inj {joint _ _} {single _} ()
+  preserves f inj {joint p q} {joint u v} eq =
+    trans (cong (λ x → joint x q) (inj (cong first eq)))
+          (cong (joint u) (inj (cong last eq)))
+
+  -- Even the restriction to repeated joints detects every identification.
+  repeated : (f : P → Q) → Injective (λ p → lift f (joint p p)) → Injective f
+  repeated f inj eq = inj (cong (λ x → joint x x) eq)
+
+  reflects : (f : P → Q) → Injective (lift f) → Injective f
+  reflects f inj = repeated f (λ {x} {y} eq →
+    cong first (inj {joint x x} {joint y y} eq))
+
+  profileSources : ∀ {d T} → Profile d T → Injective (lift (who T))
+  profileSources {T = T} t = preserves (who T) (Profile.distinct t)
+
 -- Models witnessing consistency of the two small profiles.
 standard : Reading → Tri
 standard d = record

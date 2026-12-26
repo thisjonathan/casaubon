@@ -45,6 +45,36 @@ class CrosswalkTests(unittest.TestCase):
                 if step["kind"] == "document":
                     self.assertEqual(DOCS[step["document"]].claims[step["literal"]], step["locator"])
 
+    def test_document_constructor_lines(self):
+        lines = (AGDA / "Councils.agda").read_text(encoding="utf-8").splitlines()
+        for case, turn, side, name, constructor, number in (
+                ("01", 10, "right", "answer-6", "from-325-2", 90),
+                ("07", 15, "left", "answer-68", "from-681-7", 258)):
+            answer, = self.rows[case, turn]["answers"]
+            leaf = next(s for s in answer["lemmas"] if s["name"] == answer[side])
+            self.assertIn("constructor_line", leaf)
+            self.assertEqual((answer["name"], leaf["constructor"], leaf["constructor_line"]),
+                             (name, constructor, number))
+            self.assertTrue(lines[number - 1].startswith(f"  {constructor} : Γ (book "))
+        self.assertTrue(lines[275].startswith("  from-2014-6 : Γ (book d-2014)"))
+        self.assertEqual(lines[275].split(" → ")[1], lines[257].split(" → ")[1])
+
+        expected = []
+        for row in self.report["rows"]:
+            for answer in row["answers"]:
+                for step in answer["lemmas"]:
+                    if step["kind"] != "document":
+                        self.assertNotIn("constructor_line", step)
+                        continue
+                    self.assertIn("constructor_line", step)
+                    prefix = f"  {step['constructor']} : Γ (book d-{step['document']}) → Derive Γ "
+                    matches = [i for i, line in enumerate(lines, 1) if line.startswith(prefix)]
+                    self.assertEqual(matches, [step["constructor_line"]])
+                    expected.append(f"    {step['name']} {step['literal']} · document · "
+                                    f"{step['constructor']} {step['grant']} · agda/Councils.agda:{matches[0]}")
+        text = invoke("-B", "-m", "casaubon.crosswalk")
+        self.assertEqual([line for line in text.splitlines() if "agda/Councils.agda:" in line], expected)
+
     def test_unused_direct_grants(self):
         early, later = (self.rows["07", n]["answers"][0] for n in (6, 15))
         self.assertEqual((early["documents"], later["documents"]), (["681"], ["2014", "681"]))

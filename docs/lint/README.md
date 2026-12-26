@@ -137,6 +137,36 @@ bindings or uses. For Python callers, `lint(lines, label, bindings=True)`
 and `check_input(path, bindings=True)` in `casaubon.lint` return the same
 rows as JSON mode.
 
+### How can a reading matter when the question uses a formula?
+
+In this hypothetical exchange A asks about one natural will explicitly.
+The question needs no reading. The difficulty lies in the earlier
+assertion of “two wills”. A counts natural faculties there, so the
+assertion excludes one on the same axis. Had A counted personal wills
+instead, the question about natural wills would have remained open
+in this fragment.
+
+```sh
+printf 'A read will natural\nA + two wills\nA ? count(naturalwills,one)\n' | python3.12 -B -m casaubon.lint --proof-links --json
+```
+
+On the reading at line 1, `queries` stays empty and `utterances` contains
+line 2. The new field `"proof_links": [{"commitment": 2, "query": 3}]`
+shows how that utterance enters the proof of the denial. Inserting
+`A read will personal` before the question moves the query to line 4.
+The link still belongs to line 1 because the earlier assertion keeps
+its meaning. The replacement reading has an empty list.
+
+`--proof-links` implies `--bindings`. Without `--json` or `--ranges` the
+reading says “query 3 via commitment 2”. The Python equivalents are
+`lint(lines, "trial", proof_links=True)` and `check_input(path, proof_links=True)`.
+Only reading rows gain the field, ordered by commitment line and then
+query line. Each pair traces a `+` or `-` resolved by that reading to
+an explicit question whose displayed proof of either sign uses that
+commitment. Reports supply no premise. If a document or earlier speaker
+supplies the selected premise, the masked commitment contributes no link.
+An empty list leaves open whether another proof could use the commitment.
+
 ## Matching replay
 
 Use the same input method for lint and replay. Piped stdin uses LF to

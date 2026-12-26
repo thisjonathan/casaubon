@@ -81,6 +81,46 @@ class SnapshotTests(unittest.TestCase):
                 self.assertEqual(gaps, [(g["grant"], g["locator"]) for g in doc["grants"]
                                         if not g["count"]])
 
+    def test_phrase(self):
+        self.assertTrue(hasattr(self.sql, "PHRASE"), "PHRASE")
+        self.sql.export(self.path)
+        with self.sql.readonly(self.path) as db:
+            def matches(language, phrase):
+                return [(row[0], row[6], row[7], row[9], row[10])
+                        for row in db.execute(self.sql.PHRASE, (language, phrase))]
+
+            self.assertEqual(matches("grc", "πρὶν γεννηθῆναι"), [
+                ("nicaea-before", "325", "!priorabsence(word)", None, None),
+            ])
+            self.assertEqual(matches("grc", "παθόντα"), [
+                ("cyril-cross", "Cyril12", "suffered(word,human)", None, None),
+                ("cyril-cross", "Cyril12", "crucified(word,human)", "cross",
+                 "suffered(word,human)"),
+            ])
+            self.assertEqual(matches("la", "Deus erat"), [
+                ("john-word-la", None, None, None, None),
+            ])
+            self.assertEqual(matches("la", "CRUCIFIXUS"), [])
+            self.assertEqual(matches("grc", "crucifixus"), [])
+            self.assertEqual(matches("la", "%"), [])
+
+            # An empty substring visits every excerpt in the selected language.
+            for language in ("grc", "la"):
+                expected = []
+                for p in catalog.load():
+                    if p.language != language:
+                        continue
+                    passage = (p.id, p.excerpt, p.gloss, p.reading, p.locator, p.url)
+                    if not p.grants:
+                        expected.append(passage + (None,) * 6)
+                    for literal in p.grants:
+                        grant = (p.document, literal, DOCS[p.document].claims[literal])
+                        uses = [(name, r.conclusion, r.reason) for name, r in RULES.items()
+                                if literal in r.premises]
+                        for use in uses or [(None, None, None)]:
+                            expected.append(passage + grant + use)
+                self.assertEqual(list(db.execute(self.sql.PHRASE, (language, ""))), expected)
+
     def test_cross_document_and_inferred_links_fail(self):
         self.sql.export(self.path)
         with closing(sqlite3.connect(":memory:")) as db:

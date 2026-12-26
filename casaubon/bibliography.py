@@ -72,6 +72,11 @@ def _inline(text):
     return indent + re.sub(r"([\\`*_{}\[\]|#!~])", r"\\\1", escape(_visible(content), quote=False))
 
 
+def _locator(text):
+    # Keep the first space breakable and insert references after inline escaping.
+    return re.sub(r"(?<=\S) ( +)(?=\S)", lambda m: " " + "&#160;" * len(m[1]), _inline(text))
+
+
 def _url(text):
     # Use a longer fence than any run in the URL. CommonMark removes paired padding.
     text = _visible(text)
@@ -100,7 +105,7 @@ def format_markdown(data):
             if row["document"] is not None:
                 grants = _ids(row["grants"]) or "No direct grants linked"
                 link = f"Document `{row['document']}` · {grants}"
-            lines.extend([f"- `{row['id']}` · {_inline(row['locator'])}  ",
+            lines.extend([f"- `{row['id']}` · {_locator(row['locator'])}  ",
                           f"  {link}  ", f"  Local reading · {_inline(row['reading'])}"])
 
     lines.extend(["", "## Registry documents", "",
@@ -113,7 +118,7 @@ def format_markdown(data):
         for row in doc["grants"]:
             ids = _ids(row["excerpt_ids"]) or "No excerpt link"
             # Start the item with trusted text so a locator cannot open a nested list.
-            lines.append(f"- Locator · {_inline(row['locator'])} · `{row['grant']}` · {ids}")
+            lines.append(f"- Locator · {_locator(row['locator'])} · `{row['grant']}` · {ids}")
     return "\n".join(lines)
 
 

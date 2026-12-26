@@ -64,6 +64,48 @@ class GrantDiagnostics(unittest.TestCase):
                 self.assertEqual(str(error), f"{path} — Trial passage '§8' has invalid "
                                              f"literal {rendered}: {error.__cause__}")
 
+    def test_grant_context_uses_underlying_string_text(self):
+        class RaisingKey(str):
+            def __format__(self, spec):
+                raise RuntimeError("cannot format key")
+
+        class MisleadingKey(str):
+            def __format__(self, spec):
+                return "Other"
+
+        class RaisingLocator(str):
+            def __repr__(self):
+                raise RuntimeError("cannot quote locator")
+
+        class MisleadingLocator(str):
+            def __repr__(self):
+                return "'§9'"
+
+        path = registry.SOURCES / "99-draft" / "case.json"
+        message = "mind argument 1 needs Person, got icon (Image)."
+        for key, locator in (
+            ("Trial", "§8"),
+            (RaisingKey("Trial"), "§8"),
+            (MisleadingKey("Trial"), "§8"),
+            ("Trial", RaisingLocator("§8")),
+            ("Trial", MisleadingLocator("§8")),
+        ):
+            with self.subTest(key_type=type(key).__name__, locator_type=type(locator).__name__):
+                doc = registry.Document("Draft", registry.DOCS["681"].url,
+                                        {"union": "§1", "mind(icon)": locator, "!": "§9"},
+                                        "99-draft")
+                with patch.object(dialogue, "DOCS", {key: doc}):
+                    with self.assertRaises(Exception) as caught:
+                        dialogue.validate()
+                error = caught.exception
+                self.assertIsInstance(error, ValueError)
+                self.assertIsInstance(error.__cause__, terms.SortError)
+                self.assertIs(error.__cause__, error.__context__)
+                self.assertEqual(error.__cause__.code, "wrong_sort")
+                self.assertEqual(str(error.__cause__), message)
+                self.assertEqual(str(error), f"{path} — Trial passage '§8' has invalid "
+                                             f"literal 'mind(icon)': {message}")
+
     def test_rule_errors_keep_their_original_diagnostics(self):
         rule = Rule(("mind(icon)",), "union", "Trial")
         with patch.object(dialogue, "RULES", {"trial": rule}):

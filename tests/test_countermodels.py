@@ -78,6 +78,33 @@ class CountermodelTests(unittest.TestCase):
             self.search(explore.Model((), {"P": set()}, arities={"P": 2}),
                         explore.Model((), {"P": {()}}))
 
+    def test_named_sorted_three_atom_separator(self):
+        self.assertTrue(hasattr(explore, "distinguish"))
+        vertices = (0, 1, 2, 3)
+        sorts = {0: "A", 1: "A", 2: "B", 3: "B"}
+        # Masks 69 and 198 in product(("R", "S"), (0, 1), (2, 3)) order.
+        left = explore.Model(vertices, {"R": {(0, 2), (1, 2)}, "S": {(1, 2)}}, {"a": 0})
+        right = explore.Model(vertices, {"R": {(0, 3), (1, 2)}, "S": {(1, 2), (1, 3)}},
+                              {"a": 0})
+        bounds = dict(sorts=(sorts, sorts), max_variables=3)
+        self.assertEqual(self.search(left, right, max_atoms=2, **bounds).status, "exhausted")
+        cut = self.search(left, right, max_atoms=3, limit=64, **bounds)
+        self.assertEqual((cut.status, cut.steps, cut.side), ("truncated", 64, None))
+        result = self.search(left, right, max_atoms=3, limit=65, **bounds)
+        self.assertEqual((result.status, result.steps, result.side), ("found", 65, "left"))
+        atoms = (("R", ("a", 0)), ("R", (1, 0)), ("S", (1, 0)))
+        self.assertEqual(result.atoms, atoms)
+        self.assertEqual(result.variable_sorts, ("B", "A"))
+        self.assertEqual(result.witness, (2, 1))
+        self.assertEqual(result.failed_maps, 4)
+        self.assertTrue(holds(left, atoms, result.witness))
+
+        # Every pair has a witness, but all three atoms must share one assignment.
+        assignments = tuple(product((2, 3), (0, 1)))
+        for pair, witness in zip(combinations(atoms, 2), ((3, 0), (3, 1), (2, 1)), strict=True):
+            self.assertEqual([f for f in assignments if holds(right, pair, f)], [witness])
+        self.assertFalse(any(holds(right, atoms, f) for f in assignments))
+
     def test_empty_sort_equality_and_nullary(self):
         v = float("nan")
         left = explore.Model((v,), {"Ready": {()}}, {"x": v, "y": v})

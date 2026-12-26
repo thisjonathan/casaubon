@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+import re
 
 from . import catalog, dialogue, library
 from .registry import CASES, DOCS
@@ -198,6 +199,9 @@ def render():
     cards = []
     for kind, key, title, body in _cards(passages, closures):
         lists[kind].append(f"<li>{_link(kind, key, title)}</li>")
+        # textContent joins adjacent blocks even on hidden cards. Separate
+        # the generated blocks and source addresses, keeping inline links intact.
+        body = re.sub(r"(?=<(?:blockquote|details|h3|li|p|pre|small|summary)\b)", "\n", body)
         cards.append(f'<article id="{kind}-{escape(key)}" hidden>'
                      f'<h2 tabindex="-1">{escape(title)}</h2>{body}</article>')
     nav, sections = [], []

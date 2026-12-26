@@ -21,7 +21,31 @@ def _words(text):
     return words, text[end:]
 
 
-def _align(left, right):
+def _multiple_optima(a, b, lengths):
+    """Count distinct occurrence pairs that can lie on an optimal chain."""
+    optimum = lengths[0][0]
+    if not optimum:
+        return False
+    viable = 0
+    prefix = [0] * (len(b) + 1)
+    for i, left in enumerate(a):
+        current = [0]
+        for j, right in enumerate(b):
+            if left[2] == right[2]:
+                # Best prefix, this pair, and best suffix use disjoint indices.
+                current.append(prefix[j] + 1)
+                if current[-1] + lengths[i + 1][j + 1] == optimum:
+                    viable += 1
+                    # A second chain must introduce at least one new pair.
+                    if viable > optimum:
+                        return True
+            else:
+                current.append(max(prefix[j + 1], current[-1]))
+        prefix = current
+    return False
+
+
+def _align(left, right, *, multiplicity):
     a, tail_a = _words(left)
     b, tail_b = _words(right)
     m, n = len(a), len(b)
@@ -55,7 +79,10 @@ def _align(left, right):
         rows.append([tail_a, None])
     if tail_b:
         rows.append([None, tail_b])
-    return rows
+    result = dict(rows=rows)
+    if multiplicity:
+        result["multiple_optima"] = _multiple_optima(a, b, lengths)
+    return result
 
 
 def _select(ids):
@@ -72,7 +99,7 @@ def _select(ids):
     return list(selected.values())
 
 
-def _compare(passages):
+def _compare(passages, *, multiplicity):
     links = {}
     for p in passages:
         for grant in p.grants:
@@ -86,25 +113,26 @@ def _compare(passages):
                 for key, refs in origins.items()
             }
     alignments = [
-        dict(left=a.id, right=b.id, language=a.language, rows=_align(a.excerpt, b.excerpt))
+        dict(left=a.id, right=b.id, language=a.language,
+             **_align(a.excerpt, b.excerpt, multiplicity=multiplicity))
         for a, b in combinations(passages, 2) if a.language == b.language
     ]
     return dict(shared=shared, alignments=alignments)
 
 
-def collate(ids):
-    """Return a JSON-ready report for distinct catalog IDs in selection order."""
+def collate(ids, *, multiplicity=False):
+    """Report distinct IDs in order, optionally flagging multiple optimal word pairings."""
     passages = _select(ids)
     records = [
         dict(asdict(p), grants=list(p.grants), case=p.case,
              locators={g: DOCS[p.document].claims[g] for g in p.grants})
         for p in passages
     ]
-    return dict(passages=records, **_compare(passages))
+    return dict(passages=records, **_compare(passages, multiplicity=multiplicity))
 
 
-def _report(passages):
-    report = _compare(passages)
+def _report(passages, *, multiplicity):
+    report = _compare(passages, multiplicity=multiplicity)
     if len({p.language for p in passages}) > 1:
         yield "Different languages · juxtaposition only, no word alignment or translation."
     yield "Direct links only · passages under one document key share its premises."
@@ -120,6 +148,8 @@ def _report(passages):
             yield f"    [{key}] {origin['locator']} · {', '.join(origin['ids'])}"
     for pair in report["alignments"]:
         yield f"\n{pair['language']} · Left {pair['left']} · Right {pair['right']}"
+        if multiplicity:
+            yield "  Optimal occurrence pairings: " + ("multiple" if pair["multiple_optima"] else "unique")
         for left, right in pair["rows"]:
             if left and right:
                 yield f"  Match       {left} | {right}"
@@ -135,12 +165,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="+", metavar="ID", help="exact catalog passage ID")
     parser.add_argument("--json", action="store_true", help="include lossless alignment rows")
+    parser.add_argument("--multiplicity", action="store_true",
+                        help="show whether optimal word occurrence pairings are unique")
     args = parser.parse_args(argv)
     try:
         if args.json:
-            print(json.dumps(collate(args.ids), ensure_ascii=False, indent=2))
+            report = collate(args.ids, multiplicity=args.multiplicity)
+            print(json.dumps(report, ensure_ascii=False, indent=2))
         else:
-            print("\n".join(_report(_select(args.ids))))
+            print("\n".join(_report(_select(args.ids), multiplicity=args.multiplicity)))
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

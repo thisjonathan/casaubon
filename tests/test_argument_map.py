@@ -43,6 +43,33 @@ class ArgumentMapTests(unittest.TestCase):
         self.assertIn("Et rursum Filius Dei", leo)
         self.assertIn("Letter 28 to Flavian, V, opening paragraph", leo)
 
+    def test_cyril_source_labels_distinguish_grants_at_the_cutoff(self):
+        query = "suffered(word,human)"
+        premise = "crucified(word,human)"
+        prefix = "Direct grant · Cyril12 · Twelve Anathemas, 12 · "
+        passage = next(p for p in catalog.load() if p.id == "cyril-cross")
+        for limit, grants in ((5, [query, premise]), (4, [query])):
+            with self.subTest(limit=limit):
+                page = self.api.render(query, ["Cyril12"], limit=limit)
+                panel = page.split('<section id="query"')[1].split("</section>")[0]
+                labels = re.findall(r"<details><summary>(.*?)</summary>", panel)
+                self.assertEqual(labels, [prefix + grant for grant in grants])
+                self.assertIn(f"SUPPORTED · {query}", panel)
+                self.assertIn(f"{limit} of {limit} nodes used", panel)
+                self.assertIn("TRUNCATED · Further branches omitted.", panel)
+                excerpts = re.findall(r"<aside>(.*?)</aside>", panel)
+                self.assertEqual(len(excerpts), len(grants))
+                for excerpt, grant in zip(excerpts, grants):
+                    self.assertIn("Transcription · cyril-cross", excerpt)
+                    self.assertIn(escape(passage.excerpt), excerpt)
+                    self.assertIn(f"Current ground</b> · {grant}", excerpt)
+                    self.assertEqual(re.findall(r"<li>(.*?)</li>", excerpt),
+                                     [premise if grant == query else query])
+
+        guide = (ROOT / "docs/argument-map/README.md").read_text("utf-8")
+        self.assertIn(f"Cyril12 '{query}' --limit 5 --output cyril.html", guide)
+        self.assertIn("Tab Tab Tab Enter Space Tab Tab Enter Space", guide)
+
     def test_quicumque_mappings_are_context_only(self):
         query = "proceeds(spirit,word)"
         page = self.api.render(query, ["Quicumque"])
@@ -110,7 +137,7 @@ class ArgumentMapTests(unittest.TestCase):
             ("a", "Query"), ("a", "Opposite"),
             ("summary", "Blocked rule · title"),
             ("summary", "Blocked rule · birth"),
-            ("summary", "Direct grant · Nestorius · Reply on impassibility and the Marian title"),
+            ("summary", "Direct grant · Nestorius · Reply on impassibility and the Marian title · god(word)"),
         ])
         self.assertIn('href="#query"', controls[0][1])
         self.assertIn('href="#opposite"', controls[1][1])
@@ -134,6 +161,7 @@ class ArgumentMapTests(unittest.TestCase):
         self.assertNotIn("TRUNCATED", page)
         first, second = page.split('<section id="opposite"')
         self.assertIn("Direct grant · 325", first)
+        self.assertIn(f" · {q}</summary>", first)
         self.assertIn("Direct grant · Arius", second)
         small = self.api.render(q, docs, {"priorabsence(word)": "trial"}, limit=2)
         self.assertEqual(small.count("TRUNCATED"), 1)

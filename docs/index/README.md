@@ -85,9 +85,24 @@ Both speakers get `SUPPORTED`.
 * **Inference.** UnionText uses `1439`. Florence directly grants
   [`jointorigin(spirit,father,word)`](../../sources/09-florence/case.json#L8-L11).
   Under **Possible rules**, the premise of `jointfather` leads to this grant.
-  The rule reads “from” inclusively. Florence has no direct entry under
-  `proceeds`. The alternative `solefather` requires exclusive origin,
-  a hypothetical assumption later in the [Florence exercise](../../sources/09-florence/README.md).
+  Its **Editorial reason** says “Read 'from' inclusively for this comparison.”
+  On that reading, naming the Son alongside the Father still permits the
+  answer GreekText gave. The explanation belongs to the [rule](../../casaubon/corpus.py#L78-L85).
+  It adds no words to the decree and gives `1439` no direct grant of `proceeds(spirit,father)`.
+
+If “from the Father” meant “from the Father alone,” joint origin would
+no longer suffice. The other route, `solefather`, explains why an exclusive
+source would also count as a source. Its premise is stronger than the
+claim under discussion. Although GreekText temporarily assumes exclusive
+origin in the [Florence exercise](../../sources/09-florence/dialogue.txt#L11-L14),
+no document supplies it. That is why this route reads **Applies in none**.
+
+The two routes appear together in this offline extract from the repository root.
+
+```sh
+python3.12 -B -c 'from casaubon.index import render
+print(render().split("### `proceeds(spirit,father)`\n", 1)[1].split("<a id=", 1)[0])'
+```
 
 **Possible rules** lists every rule with that signed conclusion. **Applies in**
 checks all premises against each document’s forward closure separately,

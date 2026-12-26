@@ -41,6 +41,242 @@ assignments we admit together. In Augustine and the Quicumque, for
 instance, requiring one convention across texts changes what a reader
 can distinguish while leaving the local options intact.
 
+## Which distinctions between presentations matter under which operations?
+
+Cyril’s [Twelfth Anathema](agreement-topology.md#three-witnesses-three-grounds)
+offers a small test. Let $K$ mean that the Word was crucified in the
+flesh and $P$ that he suffered in the flesh. The editor accepts
+$K\Rightarrow P$. A record $A=\{K\}$ and the fuller record
+$B=\{K,P\}$ therefore yield exactly the same consequences. Could an
+archive store just those consequences and retain everything a later
+reader needs?
+
+For pooling, **yes**. For any closure operator $C$ and any further
+premises $X$,
+
+$$
+C(A\cup X)=C(C(A)\cup X).
+$$
+
+The inclusion from left to right follows from $A\subseteq C(A)$.
+In the other direction, $C(A\cup X)$ already contains both $C(A)$
+and $X$, and applying closure again changes nothing. Hence replacing
+$A$ by any $B$ with $C(A)=C(B)$ preserves every answer after pooling.
+This says that we can close the pooled summaries. Whether we can
+dispense with that last closure is the separate
+[supplier question](#one-theorem-about-all-selections).
+
+For comparison on common premises the answer depends on $X$. Let
+$X$ be the direct grants of Gregory’s Letter 101 under the registered
+reading. They include $P$ but omit $K$. Consequently
+$P\in C(B\cap X)$ while $P\notin C(A\cap X)$. The shorter record
+preserves the conclusion at the cost of a particular way of sharing it.
+
+### When is a particular comparison safe?
+
+Fix $X$ and allow **every sign** as a possible direct premise.
+Call the comparison safe if equal closures always give equal
+closures after intersection with $X$. For the positive Horn rules
+used here there is a local test. For each rule with premises $U$
+and conclusion $q$, check
+
+$$
+q\in X \quad\Longrightarrow\quad q\in C(U\cap X).
+$$
+
+**Necessity.** If a rule fails the test, compare $U$ with
+$U\cup\{q\}$. They have the same closure. Only the second record
+establishes $q$ after intersection. The failed rule thus supplies
+an explicit counterexample.
+
+**Sufficiency.** Suppose $q\in C(A)\cap X$. We can recover $q$ from
+$A\cap X$ by induction on its proof. A directly granted $q$ survives
+the intersection. At a rule step the test gives a proof of $q$ from
+$U\cap X$. For each of those retained premises the original proof
+has a smaller derivation. By induction each is recoverable from
+$A\cap X$. Substituting their proofs gives the result, even when
+the test found a different final rule. Closing both sides now yields
+$C(C(A)\cap X)=C(A\cap X)$. The middle presentation depends only on
+$C(A)$, as required.
+
+Eight fragments fail as the fixed comparison $X$. Each entry names
+a rule whose body gives the smaller of the two hypothetical records.
+
+| Retained grants of | Failing rules |
+| --- | --- |
+| 381 and John 15:26 | `jointfather`, `solefather` |
+| Quicumque | `jointfather`, `jointson`, `solefather` |
+| 553 and 1994 | `birth` |
+| 681 | `title` |
+| Cyril’s XII | `passion` |
+| Gregory’s Letter 101 | `passion`, `cross`, `title` |
+
+The other fourteen are safe under this test. A failure need not
+supply two historically attested records. Ephesus made more explicit
+in the [Proof experiment](../visualize.md#how-the-same-answers-can-conceal-different-premises)
+is precisely such a departure from the generated lattice. If only
+certain records or questions are admissible, the same test remains
+sufficient but a counterexample may fall outside that smaller class.
+
+[Presentations.agda](../../agda/Presentations.agda) proves the pooling
+law for an abstract closure operator and both directions of the test
+for Horn proofs. The [finite implementation](../../casaubon/theory.py)
+returns the failed rules. The [tests](../../tests/test_presentations.py)
+also check every program on two signs against every pair of inputs.
+
+### Which premises may a reader enter directly?
+
+Why does Cyril’s XII appear among the unsafe witnesses when it
+preserves **both** ways of recording his confession, $K$ alone and
+$K$ with $P$? The troublesome rule in that row is `passion`.
+It belongs to a different argument. In the [second letter](../../sources/04-ephesus/README.md),
+the reading indexed by `431` identifies Mary’s child with the
+Word ($I$) and attributes human suffering to the child ($S$).
+Together these premises yield $P$. Neither is a direct grant of
+[Anathema XII](../../sources/04-ephesus/case.json). The unrestricted
+test presumes that a reader can offer that entire argument to XII.
+
+Let $V$ be the finite stock of signs available as direct premises.
+Readers may enter **any subset** of $V$, and proofs may still pass
+through signs outside it. For each sign $q$, a minimal support is a
+set $M\subseteq V$ with $q\in C(M)$ and no proper subset proving $q$.
+For a fixed witness with grants $X$, equal full closures remain equal
+after comparison **if and only if**
+
+$$
+\text{for every } q\in V\cap X,\quad
+\text{every minimal support of } q \text{ lies inside } X.
+$$
+
+Indeed, if a minimal support $M$ contains a sign outside $X$,
+then $M$ and $M\cup\{q\}$ are legal records with equal closure.
+By minimality the proper subset $M\cap X$ cannot prove $q$,
+whereas the second record retains $q$ directly. This explains why
+the test examines only heads in $V\cap X$. A conclusion outside
+$V$ could never be added in this way.
+
+Conversely, take any $A\subseteq V$. Each sign in $C(A)\cap V\cap X$
+has a minimal support inside $A$, by finiteness. Under the test that
+support lies in $A\cap X$, so its conclusion survives comparison.
+Since $A\cap X$ itself lies in $C(A)\cap V\cap X$, monotonicity and
+idempotence give the reconstruction formula
+
+$$
+C(A\cap X)=C(C(A)\cap V\cap X).
+$$
+
+The right side depends on $A$ only through its closure. Thus even
+inclusion of closures survives comparison, and the argument works
+for any closure operator on signs with finite $V$.
+
+There is also a reduction to the Agda theorem once we change the
+program. For each $q\in V$ the induced program has a rule
+$M\Rightarrow q$ for every minimal support other than $\{q\}$.
+Direct grants already cover that case. One round yields exactly
+$C(A)\cap V$, since every provable input sign has a minimal
+support in $A$. Further rounds add nothing by idempotence.
+Closing this projection in the original calculus recovers $C(A)$,
+since the projection contains $A$ and lies in $C(A)$. The old rule
+test on this induced program with witness $X\cap V$ now asks whether
+$M\cap X$ still proves $q$, which by minimality means $M\subseteq X$.
+This reduction is a paper argument. Simply dropping the original
+rules that mention signs outside $V$ could erase an intermediate
+step of a proof.
+
+The [least support theorem](common-ground.md) asks for agreement to
+survive between **any two suppliers** of one sign. Here several
+minimal supports can coexist, provided the fixed witness keeps
+every one for each eligible sign it grants.
+
+For example, let $V=\{K,P,I\}$ and take `Cyril12` as $X$.
+The two minimal supports of $P$ are $\{P\}$ and $\{K\}$, and $K$
+requires itself. Both routes to suffering survive, even though the
+unrestricted test rejects `passion`. Admitting just $S$ as well
+makes $\{I,S\}$ a third support. Now $\{I,S\}$ and $\{I,S,P\}$
+agree before comparison, yet the first leaves suffering OPEN on
+common premises and the second supports it. These are trial records
+assembled from two passages. The second letter supplies the grounds
+for the inference without granting its conclusion directly.
+
+For Gregory’s [Letter 101](../../sources/12-gregory/case.json),
+the smaller stock already poses a difficulty. Where the catalog
+has παθόντα σαρκὶ in [Cyril’s confession](../../sources/catalog.json#L126-L139),
+it records παθητὸν σαρκί in [Gregory’s contrast of flesh and
+divinity](../../sources/catalog.json#L176-L189). The local glosses
+distinguish having suffered from being capable of suffering.
+The registered reading of the letter goes beyond the adjective
+and grants the event $P$. Since Gregory’s fragment lacks $K$, the
+reader who abbreviates Cyril to $K$ loses their common assertion.
+If we withhold $P$ from `Gregory101` on the capacity reading,
+none of $K,P,I$ remains in the letter’s grants. Every comparison
+then starts from empty common ground and leaves the event OPEN.
+Safety here coexists with silence. The test cannot decide which
+reading the letter warrants.
+
+~~~python
+from casaubon.corpus import DOCS
+from casaubon.theory import intersection_failures, supports
+
+xii = set(DOCS["Cyril12"].claims)
+gregory = set(DOCS["Gregory101"].claims)
+k, p = "crucified(word,human)", "suffered(word,human)"
+i, s = "sameperson(child,word)", "suffered(child,human)"
+basis = supports(xii | {i})
+assert set(intersection_failures(xii)) == {"passion"}
+assert basis.intersection_failures(xii) == {}
+assert supports(xii | {i, s}).intersection_failures(xii) == {p: {frozenset({i, s})}}
+assert basis.intersection_failures(gregory) == {p: {frozenset({k})}}
+assert basis.intersection_failures(gregory - {p}) == {}
+~~~
+
+The [calculation](../../casaubon/theory.py) groups all offending
+supports by sign. Building the basis can take exponential space.
+The [checks](../../tests/test_grounds_retained.py) vary both the
+stock and the witness while keeping the rules fixed within each
+comparison. If editorial choices must travel together, the two
+records witnessing failure may no longer both be admissible.
+
+### What if the inference itself is in dispute?
+
+All these results fix the consequence relation. The
+[Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
+lets two constructed readers accept the very same grants while
+disagreeing over `cross`. A accepts the rule, B withholds it. The
+editor’s verdict uses the full calculus on the common premises.
+Each reader uses their own grants and accepted rules. The last
+column uses only the grants **and** the rules both accept.
+
+| Direct record of XII | Editor | A | B | Common grounds |
+| --- | --- | --- | --- | --- |
+| Suffering and crucifixion | Supported | Supported | Supported | Supported |
+| Crucifixion alone | Supported | Supported | Open | Open |
+
+Withholding a rule gives no argument against its conclusion. Under
+B’s rules even the premise that the editor called redundant is
+indispensable. The disagreement concerns permission to infer and
+implies nothing about which inferences Cyril or Gregory endorsed.
+
+```python
+from casaubon.corpus import RULES
+from casaubon.standpoints import Reader, compare, grounds
+
+K, P = "crucified(word,human)", "suffered(word,human)"
+a = Reader({K}, RULES)
+b = Reader({K}, RULES.keys() - {"cross"})
+assert compare(a, b, P)["shared"] == "open"
+assert grounds({K, P}, {"cross"}, P) == {
+    Reader({P}, set()), Reader({K}, {"cross"})
+}
+```
+
+The [bounded comparison](../../casaubon/standpoints.py) computes verdicts
+by restricting the named rules. To find minimal grounds it also
+represents each disputed rule by an auxiliary permission required at
+that step. The two routes above are the direct assertion and the pair
+consisting of crucifixion and permission to use `cross`. Undisputed
+rules remain available. Permissions belong only to this experiment.
+They never enter the historical grants or the dialogue certificates.
+
 ## One theorem about all selections
 
 Suppose every document that establishes the Word’s human birth also
@@ -478,6 +714,6 @@ historical question.
 The finite checks and the Agda proof check run from the repository root.
 
 ~~~sh
-python3.12 -B -m unittest tests.test_structures
+python3.12 -B -m unittest tests.test_structures tests.test_presentations tests.test_grounds_retained
 (cd agda && agda --no-libraries All.agda)
 ~~~

@@ -378,9 +378,12 @@ two speakers agree.
 
 ## Two routes to the title
 
-Start a fresh `python3.12 -B dialogue.py` session with no commitments or
-readings. In this hypothetical exchange only A adopts `431`. B first
-affirms the title directly and then objects to it.
+If the pool both affirms and denies the title, does the reader of
+Cyril’s letter have grounds for both judgments? In this
+hypothetical exchange only A adopts [`431`, Cyril II, union and
+birth](../../sources/04-ephesus/case.json#L8-L15). B first affirms the
+title directly and then objects to it. The session starts in
+`python3.12 -B dialogue.py` with no commitments or readings.
 
 ```text
 use none
@@ -412,6 +415,120 @@ B's denial reaches the pool through B alone. `stillSupported` uses
 `privateToSpeaker` to rule out a denial at A. The interpreter also prints
 judgments before commitments and when a clash appears. The table counts
 only the six explicit questions.
+
+### Who made the objection?
+
+Exchanging A and B on the three lines that supply evidence leaves
+the pool at BOTH in Δ₃. The speakers still share only the affirmation.
+Yet the answer at A has changed from SUPPORTED to BOTH. The objection
+now belongs to A, while B can defend the title from the letter alone.
+Although the [mapping of Cyril’s letter](../../sources/04-ephesus/case.json#L8-L15)
+denies that Mary gave divinity its beginning, the title depends on
+whom she bore in the flesh. In either assignment only the other
+speaker denies the title.
+
+In [Pooling.agda](../../agda/Pooling.agda), `VoiceExchange` assigns
+each name the other’s entire stock of books and local grants. For
+any two-voice world and any fixed signed question, `pooledSign`
+carries a derivation in either direction by changing the supplier
+at every leaf. This works even when the premises come from different
+voices. By contrast, `shared` exchanges two independent proofs.
+Both arguments apply equally to the question and its opposite.
+To preserve a verdict such as SUPPORTED, `pooledStatus` also has to
+exclude a denial. Any proposed denial would travel back to the
+original pool, where the certificate rules it out.
+
+The verdict follows the speaker to the new name (`named`). Given
+both original verdicts, `fixed` shows that keeping the old name
+preserves its answer exactly when the two verdicts agree. That
+explains why A’s verdict conceals the exchange in Δ₂ and exposes
+it in Δ₃ (`fixedA`).
+The [Python check](../../tests/test_theorem_swap_voices.py) compares
+the full sets of signed consequences. The argument leaves open
+which proof the interpreter displays. Exchanging the order of the
+moves while keeping their authors fixed poses a different question.
+
+### Who objects to the title?
+
+Cyril’s [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)
+denies that divinity took its beginning from Mary. If that were what
+the title meant, the qualification would count against it. Under
+[`431`, “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L8-L15),
+the title identifies the person Mary bore. Two readers can therefore
+accept both the qualification and the title without either reader
+objecting to the title. Can we tell from their common conclusions
+whether one of them also has grounds to object?
+
+The two rows above leave room for doubt. Perhaps some other shared
+conclusion would reveal B’s additional commitment. To test that possibility,
+suppose **each reader adopts the same letter**. This gives both the
+argument from birth and identity, removing the difference in their
+grounds. In this fresh session there are no initial books, commitments
+or readings. Both objections are hypothetical additions to the
+readers’ commitments. Neither occurs in the mapping. We consulted
+the local excerpt, gloss and mapping. The [indexed edition](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+was not consulted.
+
+```text
+A uses 431
+B uses 431
+A - theotokos(mary)
+B - theotokos(mary)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+Deleting either or both minus lines gives the other three trials.
+The comparison column records **every** sign each reader can derive
+independently. The pool instead admits premises from either reader.
+
+| Objection retained | A | B | Common conclusions | Pooled title |
+| --- | --- | --- | --- | --- |
+| Neither | SUPPORTED | SUPPORTED | All 14 consequences of `431` | SUPPORTED |
+| A alone | BOTH | SUPPORTED | The same 14 | BOTH |
+| B alone | SUPPORTED | BOTH | The same 14 | BOTH |
+| Both | BOTH | BOTH | Those 14 and `!theotokos(mary)` | BOTH |
+
+The first three rows agree for a reason that applies far beyond
+this letter. As long as one reader keeps the original commitments
+alone, that reader sets an upper bound on what the two can share.
+Every original proof survives at the other voice, so the bound is
+attained. Even a further inference enabled by a lone objection could
+add nothing to the comparison. The pool can detect that someone
+objects here, though the middle rows show why it cannot name the
+objector from the title verdict.
+
+For any fixed signed claim *p* that both derive,
+[`SharedDisagreement.classify`](../../agda/Agreement.agda) gives the
+four possibilities above, provided we can decide at each voice
+whether the opposite follows. A decision against derivability is a
+proof that any proposed derivation leads to contradiction. By contrast,
+deriving a signed denial leaves the affirmation available, as the last
+row shows. The theorem assumes no decision procedure for arbitrary grants.
+
+The [meet of the private verdicts](KnowledgeOrder.md) already tells
+us when the opposite survives. The new question concerns **any
+function of the four possibilities**. Suppose some context supports
+*p* and excludes a derivation of its opposite. Then the function
+has the same value whenever two worlds share exactly the same signed
+conclusions **if and only if it takes one value on the first three
+rows**. The proof of `SharedDisagreement.necessary` uses two copies
+of that context as above. With A’s proof in Δ₂ as the starting point,
+`SharedDisagreement.cyril` supplies all four examples. The converse,
+`SharedDisagreement.sufficient`, uses `VerdictMeet.shared-opposite`
+without requiring a starting context.
+The fourth row alone shares the opposite, so that single observation
+settles every such function.
+
+Thus even the complete comparison cannot in general recover the
+private pair (`SharedDisagreement.noRecovery`). This concerns which
+signs follow, leaving aside proof identities and private citations.
+Restricting the admissible worlds could change the answer. For example,
+whole books alone exclude all three added objections to this title.
+The [Python check](../../tests/test_theorem_shared_disagreement.py)
+compares the four complete sets and the pooled verdicts. The next
+exchange asks what even the private answers at the end can conceal.
 
 ## Can the final verdict tell us who spoke first?
 

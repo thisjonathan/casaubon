@@ -1,5 +1,19 @@
 # Which assignments survive a round trip?
 
+Suppose two copies of a fork each offer a choice of recipient, b or c.
+The product records both choices. Keeping only the first and repeating
+it sends (b,b) and (b,c) to the same point on the diagonal. Compression
+can thus merge distinct product assignments while preserving the answer
+to “Is there a recipient?”
+
+Recovering the original choices asks more. In a retract of the product,
+a **mediator** is an assignment whose two coordinates, read through the
+inherited projections, recover the two given assignments. Since the
+diagonal repeats one choice, it can recover (b,b) but never (b,c).
+Thus a fixed pair may have no mediator, but any mediator is pointwise unique. The
+[criterion for mediation](#can-the-diagonal-still-pair-the-two-assignments)
+explains why the round trip must fix every paired value.
+
 Fix one signature in [Patterns](../../agda/Patterns.agda). A map
 `f : A ⇒ B` sends each element to one of the same sort, fixes the
 interpretation of every name and preserves facts at all typed argument
@@ -102,6 +116,48 @@ w → γ cover four distinct vertices, choosing their images among the
 four product edges exhausts the assignments in 16 ordered pairs.
 One survives with all three names and two with a and c. The check runs with
 `python3.12 -B -m unittest tests.test_theorem_named_witness`.
+
+### Can both recipients be recovered together?
+
+The two choices for β conceal a loss. In the product, (a,a) points
+to **both** x = (b,b) and y = (c,b). With only a and c fixed, an
+endomorphism can send each of x and y to either target independently.
+Neither has an outgoing arrow or another predecessor, so leaving all
+other vertices in place realizes all four ordered pairs.
+
+Projection sends x and y to the same vertex β. The inclusion sends β
+back to x and the alternate map sends it to y. Thus either position
+still admits both values (`ReleaseB.bothImages`). But one map must
+give β one value, and the arrow from the fixed (a,a) rules out every
+other target. Only (x,x) and (y,y) survive (`ReleaseB.diagonal`).
+Even the identity of the product gives a pair, (x,y), that no such
+map can recover (`ReleaseB.identityFails`).
+
+The fixed-vertex test asks whether **every** map gives the same answer.
+Here the question is whether **a single map** can restore all the
+entries of a specified tuple. That suffices to recover every attainable
+image. Indeed, if h from C to M sends each projected entry p(tᵢ) back
+to tᵢ, then for any endomorphism e of M, e after h sends them all to
+e(tᵢ) (`TupleImage.restore→images`). Conversely, recovering every image
+includes recovering the identity image (`TupleImage.images→restore`).
+The reverse inclusion always holds because h after p is an endomorphism
+(`TupleImage.reverse`). This argument uses only p and allows the entries
+to have different sorts.
+
+Applied to each recipient separately, the criterion succeeds with
+different restoring maps (`ReleaseB.individual`). Requiring one map
+for the pair exposes what the separate answers miss. The shared
+existential claim that (a,a) has a recipient survives either way.
+What changes is how we can align the recipients of the hypothetical
+arrows, leaving the distinct grants for generation and procession in
+381 untouched.
+
+The [same finite check](../../tests/test_theorem_named_witness.py)
+tries all 9⁴ images of the four unnamed vertices incident to arrows.
+The other three unnamed vertices are isolated, so fixing them loses
+no possible pair. Comparing the result with the 16 choices of images
+for the two retract edges gives the same two values at each position
+despite the loss of both unequal pairs.
 
 ### What returns to the core?
 
@@ -361,12 +417,42 @@ The two factors can each satisfy `CoreOf.minimal` while their product fails it.
 From (a,a) the square has an edge to (b,c). Its first projection
 chooses the Son as recipient and its second chooses the Spirit. Both
 copies of the fork still answer yes to “Does a point to someone?”
-Yet every vertex on the diagonal gives the same recipient twice.
-Keeping generation and procession as separate predicates would remove
-this mixed edge from the product, since its two coordinates would no
-longer witness the same predicate. The choice of arrow matters here.
-Nothing in the comparison changes the two grants in `381`.
+Can one choice of recipient recover both answers?
 
+The diagonal Δ sends x to (x,x). Either projection after Δ
+returns x, so Δ is a section of both projections
+([`Diagonal.section`](../../agda/Patterns.agda)). We can recover b
+from the first coordinate of Δ(b) and c from the second of Δ(c).
+But to recover **(b,c)** we need both equalities for **one** input.
+Equality of pairs amounts to equality in each coordinate. What fails
+here is the attempt to use two different inputs for those equalities.
+
+For [any retract](../../agda/Patterns.agda#L417), a value lies in the image of the inclusion exactly
+when the fold fixes it. An included value returns unchanged by the
+retraction law. Conversely, the projection of a fixed value supplies
+its preimage. For the diagonal the fold sends (x,y) to (x,x), so
+equality in the first coordinate is automatic and the second requires
+x = y. When that holds, x itself witnesses the equality of pairs.
+
+Thus [`Diagonal.criterion`](../../agda/Patterns.agda) says that Δ
+reaches every pair **on a chosen sort** exactly when any two elements
+of that sort are equal. An empty sort qualifies, since it offers no
+pair to recover. The proof needs neither finiteness nor a decision
+procedure for equality and places no restriction on other sorts.
+In the fork, even if only the source has a name, (b,c) returns as
+(b,b) and has no diagonal preimage (`DiagonalFork.reverse-fails` and
+`DiagonalFork.missed`).
+
+Keeping generation and procession separate would remove the mixed
+edge because its coordinates would no longer witness the same
+predicate. The pair (b,c) would still belong to the square and still
+lie outside the diagonal. The choice of predicate determines whether
+the lost pair answers this particular question about recipients.
+Neither comparison changes the grants in `381`.
+
+### When can a retract recover whole assignments?
+
+The same test applies to every value chosen by two assignments.
 For any retract C of A ⊗ B, let i include C in the product and p
 project back to C. The inherited projections read the two coordinates
 of i. A **mediator** for f from Q to A and g from Q to B is a map h
@@ -444,6 +530,9 @@ fork. Among the edge-preserving maps, the first projection alone
 mediates two copies of itself. None mediates the two different
 projections. The test runs from the root with
 `python3.12 -B -m unittest tests.test_theorem_product_retract`.
+The [sort check](../../tests/test_theorem_diagonal.py) compares the
+diagonal image with the fixed pairs for sizes zero through three.
+It runs with `python3.12 -B -m unittest tests.test_theorem_diagonal`.
 
 ## Does it matter which two witnesses we compare first?
 

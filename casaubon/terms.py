@@ -40,6 +40,28 @@ class SortError(ValueError):
         self.actual = actual
         self.value = value
 
+    def diagnostic(self) -> str:
+        r"""Show the message on one line with Python escapes for nonprinting characters.
+
+        Backslashes are escaped too, so literal escape sequences stay distinct.
+        An empty string at an argument position gets an explicit marker. Only
+        the parsed value survives trimming. This view leaves str(error) and
+        dialogue output unchanged.
+
+            from casaubon.terms import SortError, parse_claim
+
+            try:
+                parse_claim("god(wor\u200bd)")
+            except SortError as error:
+                print(error.diagnostic())
+        """
+        message = str(self)
+        if self.position is not None and type(self.value) is str and self.value == "":
+            message += " [empty argument: '']"
+        if message.isprintable() and "\\" not in message:
+            return message
+        return repr(message)[1:-1]
+
     def suggestions(self, *, limit: int = 3) -> Suggestions:
         """List close predicate or sort-compatible argument spellings without retrying."""
         if type(limit) is not int or limit < 0:
@@ -198,7 +220,7 @@ class GroundAtoms:
             pool = tuple(SORTS[sort])
             for name in pool:
                 _check_argument(head, position, sort, name, parsed=True)
-            pools.append(pool)
+            pools.append(tuple(dict.fromkeys(pool)))
         if bindings is not None:
             if not isinstance(bindings, Mapping):
                 raise ValueError("bindings must map argument positions to term names.")

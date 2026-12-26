@@ -1,9 +1,11 @@
 """Opt-in dialogue binding histories, from accepted turns only."""
 import json
+from inspect import signature
 import subprocess
 import sys
 import unittest
 
+from casaubon.lint import check_input, lint
 from casaubon.registry import ROOT
 
 
@@ -17,6 +19,57 @@ class BindingTests(unittest.TestCase):
     def bindings(self, *paths, data=""):
         rows = json.loads(self.cli("--bindings", "--json", *paths, data=data))
         return {row["line"]: row for row in rows if row["code"] == "BINDING"}
+
+    def test_reading_proof_links(self):
+        self.assertIn("proof_links", signature(lint).parameters)
+        self.assertIn("proof_links", signature(check_input).parameters)
+        lines = ["A read will natural", "A + two wills", "A ? count(naturalwills,one)"]
+        data = "\n".join(lines) + "\n"
+        rows = lint(lines, "<stdin>", proof_links=True)
+        self.assertEqual(rows, json.loads(self.cli("--proof-links", "--json", data=data)))
+        reading, commitment = rows
+        self.assertEqual((reading["line"], reading["proof_links"]),
+                         (1, [{"commitment": 2, "query": 3}]))
+        self.assertEqual((reading["queries"], reading["utterances"]), ([], [2]))
+        self.assertEqual(commitment["queries"], [3])
+        self.assertIn("query 3 via commitment 2", self.cli("--proof-links", data=data))
+        ordinary = lint(lines, "<stdin>", bindings=True)
+        self.assertNotIn("proof_links", ordinary[0])
+        self.assertIn("never queried", ordinary[0]["message"])
+        self.assertEqual(ordinary[1], commitment)
+        self.assertEqual(lint(lines, "<stdin>"), [])
+
+        lines.insert(2, "A read will personal")
+        first, _, replacement = lint(lines, "trial", proof_links=True)
+        self.assertEqual(first["proof_links"], [{"commitment": 2, "query": 4}])
+        self.assertEqual(replacement["proof_links"], [])
+
+    def test_proof_links_follow_selected_commitments_across_scopes(self):
+        self.assertIn("proof_links", signature(lint).parameters)
+        lines = """A read will natural
+A ~ two wills
+A + two wills
+push
+A read will natural
+A + two wills
+push
+use 681
+A ? count(naturalwills,one)
+pop
+B read will natural
+B + two wills
+A&B&A&B ? count(naturalwills,one)
+pop
+A ? one will
+""".splitlines()
+        rows = {r["line"]: r for r in lint(lines, "trial", proof_links=True)}
+        self.assertEqual(rows[1]["utterances"], [2, 3])
+        self.assertEqual(rows[1]["queries"], [15])
+        self.assertEqual(rows[1]["proof_links"], [{"commitment": 3, "query": 15}])
+        self.assertEqual(rows[5]["proof_links"], [{"commitment": 6, "query": 13}])
+        self.assertEqual(rows[11]["proof_links"], [])
+        self.assertEqual([m["line"] for m in rows[6]["masked"]], [9])
+        self.assertEqual(rows[12]["masked"], [{"line": 13, "origin": "A, turn 6"}])
 
     def test_shipped_readings_and_pooled_derivations(self):
         wills = self.bindings("sources/07-wills/dialogue.txt")

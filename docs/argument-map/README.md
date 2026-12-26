@@ -7,6 +7,7 @@ It needs no server, scripts or network. Edition addresses are plain text.
 ```sh
 python3.12 -B -m casaubon catalog crucifixus
 python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --output passion.html
+python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --limit 5 --output cyril.html
 python3.12 -B -m casaubon.argument_map Nestorius 'theotokos(mary)' --output title.html
 python3.12 -B -m casaubon.argument_map Quicumque 'proceeds(spirit,word)' --limit 4 --output spirit.html
 python3.12 -B -m casaubon.argument_map 325 Arius '!priorabsence(word)' --output conflict.html
@@ -16,8 +17,32 @@ python3.12 -B -m casaubon.argument_map none '!fusion' --local fusion --limit 1 -
 Tab to Query or Opposite and press Enter to jump to that panel. Tab and
 Shift+Tab move between controls. Enter or Space toggles a rule or source.
 On a wide screen the query appears on the left. At 320 pixels it comes first
-in a single column. Rules start open. Open a grant to inspect its signed
-formula, mapping and any catalog excerpts linked to that exact document and sign.
+in a single column. Rules start open.
+Each source label gives the document key, locator and signed formula before
+you open it. Expand the source to inspect its mapping and linked excerpts.
+
+## Why does Cyril appear twice?
+
+In `cyril.html`, both routes to suffering lead to **Cyril12 · Twelve Anathemas, 12**.
+The [case reading](../../sources/04-ephesus/README.md#god-suffered) takes
+both parts of the confession as direct grants. The first label ends in
+`suffered(word,human)`. Under the rule `cross`, the second ends in
+`crucified(word,human)`, the premise from which suffering also follows.
+Recording only crucifixion would preserve the SUPPORTED verdict while
+removing the direct route to suffering.
+
+With `cyril.html` freshly opened, use this sequence and leave `cross` open.
+
+```text
+Tab Tab Tab Enter Space Tab Tab Enter Space
+```
+
+Enter opens each source and Space closes it. The two Tabs between sources
+pass through `cross`. Both sources show the same `cyril-cross` transcription.
+When crucifixion becomes the current ground, suffering moves to the list
+of other editorial mappings. The query uses all five nodes and warns that further branches
+are truncated. At `--limit 4`, only the first source control remains.
+Its list still mentions crucifixion because the excerpt costs no nodes.
 
 ## Inspect one passage with several grants
 
