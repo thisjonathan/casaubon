@@ -37,12 +37,16 @@ def _routes(graph, root, links=None):
 def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
-    With relevant_only, search documents granting either sign or any of
-    their recursive premises. Each subset, including the empty one, costs
-    one check.
+    excerpts and relevant_only require booleans. With relevant_only, search
+    documents granting either sign or any of their recursive premises.
+    Each subset, including the empty one, costs one check.
     """
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
+    if type(relevant_only) is not bool:
+        raise ValueError("relevant_only must be a boolean.")
+    if type(excerpts) is not bool:
+        raise ValueError("excerpts must be a boolean.")
     query = typed(query)
     if isinstance(docs, str):
         raise ValueError("Pass an iterable of document keys, not a single string.")
