@@ -70,6 +70,63 @@ class SupportTests(unittest.TestCase):
                 self.replay(row["graph"], sign, row["documents"])
         return report
 
+    def test_relevant_only_two_checks(self):
+        query = "count(personalwills,one)"
+        docs = ["1439", "2014"]
+        baseline = self.exhaustive(query, docs, 2)
+        self.assertTrue(baseline["truncated"])
+        self.assertIsNone(baseline["full_status"])
+        self.assertNotIn("searched_documents", baseline)
+        self.assertNotIn("excluded_documents", baseline)
+        complete = self.exhaustive(query, docs, 4)
+        self.assertIn("relevant_only", signature(self.api.analyze).parameters)
+        with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+            report = self.api.analyze(query, docs=docs, max_checks=2, relevant_only=True)
+        self.assertEqual([call.args[0] for call in build.call_args_list], [(), ("2014",)])
+        self.assertEqual(report["documents"], docs)
+        self.assertEqual(report["searched_documents"], ["2014"])
+        self.assertEqual(report["excluded_documents"], ["1439"])
+        self.assertEqual(report["checked"], 2)
+        self.assertFalse(report["truncated"])
+        self.assertEqual(report["full_status"], "supported")
+        self.assertEqual([row["documents"] for row in report["supports"][query]], [["2014"]])
+        self.assertEqual(report["supports"], complete["supports"])
+        args = ("-B", "-m", "casaubon.supports", query, "--doc", "1439", "--doc", "2014",
+                "--max-checks", "2", "--relevant-only")
+        self.assertEqual(json.loads(invoke(*args, "--json")), report)
+        output = invoke(*args)
+        for line in ("Pool: 1439, 2014", "Searched: 2014", "Excluded: 1439", "Full pool: SUPPORTED"):
+            self.assertIn(line, output.splitlines())
+
+    def test_relevant_only_both_signs_and_alternative_rules(self):
+        self.assertIn("relevant_only", signature(self.api.analyze).parameters)
+        for query, docs in [("!" + PRIOR, ["325", "Arius"]), (HUMAN, ["431", "Leo28"])]:
+            with self.subTest(query=query):
+                complete = self.exhaustive(query, docs, 4)
+                report = self.api.analyze(query, docs=docs, max_checks=4, relevant_only=True)
+                self.assertEqual(report, dict(complete, searched_documents=docs, excluded_documents=[]))
+                partial = self.api.analyze(query, docs=docs, max_checks=2, relevant_only=True)
+                self.assertTrue(partial["truncated"])
+                self.assertIsNone(partial["full_status"])
+
+    def test_relevant_only_recursive_premises(self):
+        self.assertIn("relevant_only", signature(self.api.analyze).parameters)
+        # Only birth uses the child's birth directly. The title needs its conclusion.
+        trials = {"Child": replace(DOCS["431"], claims={"born(child,mary,human)": "trial"}),
+                  "Other": replace(DOCS["431"], claims={"sameperson(child,word)": "trial",
+                                                       "god(word)": "trial"})}
+        query = "theotokos(mary)"
+        with patch.dict(DOCS, trials):
+            docs = ["Other", "1439", "Child"]
+            complete = self.exhaustive(query, docs, 8)
+            report = self.api.analyze(query, docs=iter(docs), max_checks=4, relevant_only=True)
+            self.assertEqual(report["searched_documents"], ["Child", "Other"])
+            self.assertEqual(report["supports"], complete["supports"])
+            self.assertEqual(report["full_status"], "supported")
+            lone = self.api.analyze(query, docs=["Child"], max_checks=2, relevant_only=True)
+            self.assertEqual(lone["searched_documents"], ["Child"])
+            self.assertEqual(lone["full_status"], "open")
+
     def test_alternative_proofs_and_cli(self):
         docs = ["Leo28", "431", "Cyril12", "Leo28"]
         report = self.exhaustive(HUMAN, docs, 8)

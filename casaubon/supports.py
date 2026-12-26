@@ -5,9 +5,10 @@ import json
 import sys
 
 from . import catalog, coverage
+from .corpus import DOCS, RULES
 from .dialogue import flip, status, typed
 from .provenance import build_graph
-from .registry import DOCS
+from .rulecheck import dependencies
 
 
 def _excerpt_index(pool):
@@ -33,10 +34,12 @@ def _routes(graph, root, links=None):
     return routes
 
 
-def analyze(query, *, docs, max_checks, excerpts=False):
+def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
-    Each subset, including the empty one, costs one check.
+    With relevant_only, search documents granting either sign or any of
+    their recursive premises. Each subset, including the empty one, costs
+    one check.
     """
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
@@ -49,11 +52,23 @@ def analyze(query, *, docs, max_checks, excerpts=False):
             raise ValueError(f"Unknown document {key!r}.")
         keys.add(key)
     pool = sorted(keys)
-    links = _excerpt_index(pool) if excerpts else None
     supports = {query: [], flip(query): []}
     minima = {sign: [] for sign in supports}
     report = dict(query=query, documents=pool, max_checks=max_checks, checked=0,
                   truncated=False, full_status=None, supports=supports)
+    if relevant_only:
+        # Include all alternatives, even when another premise is unavailable.
+        needed = {claim for sign in supports for layer in dependencies(RULES, sign).layers
+                  for claim in layer}
+        searched, excluded = [], []
+        for key in pool:
+            if needed.isdisjoint(DOCS[key].claims):
+                excluded.append(key)
+            else:
+                searched.append(key)
+        report.update(searched_documents=searched, excluded_documents=excluded)
+        pool = searched
+    links = _excerpt_index(pool) if excerpts else None
     for size in range(len(pool) + 1):
         for subset in combinations(pool, size):
             if report["checked"] == max_checks:
@@ -75,6 +90,9 @@ def analyze(query, *, docs, max_checks, excerpts=False):
 def _display(report):
     print("Query:", report["query"])
     print("Pool:", ", ".join(report["documents"]) or "(empty)")
+    if "searched_documents" in report:
+        print("Searched:", ", ".join(report["searched_documents"]) or "(empty)")
+        print("Excluded:", ", ".join(report["excluded_documents"]) or "(none)")
     print(f"Checked {report['checked']} subsets (limit {report['max_checks']}).")
     if report["truncated"]:
         print("TRUNCATED. Further supports may exist. Full pool verdict unknown.")
@@ -105,11 +123,13 @@ def main(argv=None):
                         help="positive subset limit, counting the empty set")
     parser.add_argument("--excerpts", action="store_true",
                         help="show catalog references for each direct document grant")
+    parser.add_argument("--relevant-only", action="store_true",
+                        help="search only documents granting either sign or a recursive premise")
     parser.add_argument("--json", action="store_true", help="print structured proof graphs")
     args = parser.parse_args(argv)
     try:
         report = analyze(args.query, docs=args.doc, max_checks=args.max_checks,
-                         excerpts=args.excerpts)
+                         excerpts=args.excerpts, relevant_only=args.relevant_only)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.json:
