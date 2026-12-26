@@ -64,6 +64,12 @@ author endorsed. The [independent reading exercise](reading-test.md) invites rea
 identify and justify their own inferences in Leo’s Letter 28, §IV,
 before comparing accounts. The registered `Leo28` excerpt comes from §V.
 
+How could we test such a distinction against the arguments of an
+actual reader? [Maximus on Cyril](../history/command-and-touch.md)
+separates what a singular expression denotes from what the miracle
+shows and what restores life. The [reception studies](../history/reception.md)
+take the individual act of interpretation as the unit of comparison.
+
 ## What can a reader recover from a damaged record?
 
 A scholar has recorded how 22 fragments bear on the expression “one

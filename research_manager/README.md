@@ -303,6 +303,23 @@ fails. The original campaign definition, call cap and deadline stay intact.
 
 ### Open research questions
 
+The [patristic reception batch](examples/patristic-reception.json)
+asks which competing reconstructions of a published historical claim
+fit the available evidence. Its first case is [Maximus reading
+Cyril](../docs/history/command-and-touch.md). Each assignment calls for
+a textual objection and a result a specialist can assess independently
+of the program. The five tasks share the campaign’s existing limits.
+
+```sh
+./rmgr enqueue grounds-and-conclusions research_manager/examples/patristic-reception.json
+./rmgr enqueue grounds-and-conclusions research_manager/examples/patristic-reception.json --apply
+```
+
+The current campaign needs the study and its reception records on the
+tip used for fresh work. The [operator checkpoint](#bring-a-reviewed-local-commit-into-a-paused-campaign)
+procedure covers importing them into a running campaign. Repeating
+the same batch leaves the original assignments in place.
+
 The [research series](examples/research-series.json) interleaves longer
 investigations with ordinary work. Each assignment produces an article and
 an independent, executable test of its central result. A counterexample or

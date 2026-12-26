@@ -1,0 +1,147 @@
+"""Readings of Cyril on John 6:53 in four texts of Maximus.
+
+Each premise is a local editorial reading of a clause in the dossier.
+Optional premises are decisions of the interpreter. These strings belong
+only to this experiment and never enter the registered dialogue language.
+"""
+from dataclasses import dataclass
+import json
+
+from . import theory
+from .corpus import Rule
+from .registry import SOURCES
+
+
+DOSSIER = SOURCES / "_reception" / "command-and-touch.json"
+
+# The same permission may be applied in several texts. Evidence never travels
+# between texts. In particular "division" in Op. 7 cannot supplement Op. 8.
+BRIDGES = {
+    "essential-is-divine": "Read the essential activity in Op. 7 as divine.",
+    "lesson-as-referent": "Take the union taught by the phrase to be its referent.",
+    "power-as-referent": "Identify the singular with the life-giving power alone.",
+    "broad-exclusion": "Exclude even a reference to the divine activity alone.",
+}
+
+RULES = {
+    "iron": Rule(("iron",), "life-by-touch", "The flesh gives life by union."),
+    "coworker": Rule(("coworker",), "life-by-touch", "The united flesh gives life."),
+    "flesh": Rule(("flesh",), "life-by-touch", "Life is given bodily through touch."),
+    "two-means": Rule(("divine-both",), "life-by-touch", "One means is touch."),
+    "identity": Rule(("same", "iron"), "divine-both",
+                     "Read the activity shown in both means with the iron analogy."),
+    "possession": Rule(("coworker", "division", "essential-is-divine"), "divine-both",
+                       "The power working through touch is also divine in this reading."),
+    "later": Rule(("divine",), "divine-both", "One divine power works in both ways."),
+    "later-gloss": Rule(("divine",), "divine-referent",
+                        "The reply identifies what Cyril calls one."),
+    "distinct": Rule(("division",), "human-activity", "Touch manifests human activity."),
+    "movement": Rule(("human",), "human-activity", "Human action is preserved."),
+    "lesson": Rule(("union",), "shows-union", "The singular teaches union."),
+    "composition": Rule(("shows-union", "lesson-as-referent"), "union-referent",
+                        BRIDGES["lesson-as-referent"]),
+    "power": Rule(("divine-both", "power-as-referent"), "divine-referent",
+                  BRIDGES["power-as-referent"]),
+    "scope": Rule(("restriction", "broad-exclusion"), "!divine-referent",
+                  BRIDGES["broad-exclusion"]),
+}
+QUESTIONS = ("life-by-touch", "divine-both", "human-activity", "shows-union",
+             "union-referent", "divine-referent")
+
+# The trial changes the warrant for identity while retaining both clauses.
+# Two rival assignments of the same expression cannot be selected together.
+TRIAL_BRIDGES = {
+    **BRIDGES,
+    "iron-identifies-power": "Identify the shared activity with the power in the analogy.",
+    "essential-is-human": "Take the essential activity to be proper to the flesh.",
+}
+_TRIAL_RULES = {
+    **RULES,
+    "identity": Rule(("same", "iron", "iron-identifies-power"), "divine-both",
+                     TRIAL_BRIDGES["iron-identifies-power"]),
+    "flesh-reading": Rule(("coworker", "division", "essential-is-human"), "flesh-essential",
+                          TRIAL_BRIDGES["essential-is-human"]),
+}
+_RIVALS = frozenset({"essential-is-divine", "essential-is-human"})
+
+
+def _program(trial):
+    if trial:
+        return QUESTIONS + ("flesh-essential",), TRIAL_BRIDGES, _TRIAL_RULES
+    return QUESTIONS, BRIDGES, RULES
+
+
+def _choices(bridges, available):
+    choices = frozenset(bridges)
+    if not choices <= available.keys():
+        raise ValueError("Unknown editorial bridge")
+    if _RIVALS <= choices:
+        raise ValueError("Choose at most one reading of the essential activity")
+    return choices
+
+
+def acts():
+    """Fresh, independent records in the chronology proposed in the dossier."""
+    records = json.loads(DOSSIER.read_text(encoding="utf-8"))["acts"]
+    result = {row["id"]: row for row in records}
+    if not result or len(result) != len(records):
+        raise ValueError("Expected distinct reception records")
+    return result
+
+
+def _select(record, omit, permissions, rules):
+    keys = [c["key"] for c in record["clauses"]]
+    available = frozenset(keys)
+    omitted = frozenset(omit)
+    evidence = {p for rule in rules.values() for p in rule.premises}
+    evidence.difference_update(permissions, (rule.conclusion for rule in rules.values()))
+    if len(available) != len(keys) or not available <= evidence:
+        raise ValueError("Unknown or repeated clause in the dossier")
+    if not omitted <= available:
+        raise ValueError(f"Unknown clause for {record['id']}")
+    return available - omitted
+
+
+@dataclass(frozen=True)
+class Grounds:
+    clauses: frozenset[str]
+    bridges: frozenset[str]
+
+
+def grounds(act, claim, *, omit=(), trial=False):
+    """Minimal clause and permission sets for a sign, including any opposition."""
+    questions, available, rules = _program(trial)
+    if claim not in questions and claim not in {"!" + q for q in questions}:
+        raise ValueError(f"Unknown claim {claim!r}")
+    clauses = _select(acts()[act], omit, available, rules)
+    basis = theory.supports(clauses.union(available), rules)
+    return frozenset(Grounds(m & clauses, m.difference(clauses))
+                     for m in basis.requirements.get(claim, ()) if not _RIVALS <= m)
+
+
+def read(act, *, bridges=(), omit=(), trial=False):
+    """Evaluate one act. The trial makes the iron inference optional."""
+    questions, available, rules = _program(trial)
+    choices = _choices(bridges, available)
+    clauses = _select(acts()[act], omit, available, rules)
+    known = theory.closure(clauses | choices, rules)
+    verdicts = {(True, False): "supported", (False, True): "opposed",
+                (True, True): "both", (False, False): "open"}
+    return {q: verdicts[q in known, "!" + q in known] for q in questions}
+
+
+def common_bridges(claim, *, trial=False, given=()):
+    """Minimal additions to given permissions proving a sign in every text.
+
+    An empty family means impossible. A family containing the empty set
+    requires no further permission. Combine permissions only after finding
+    the separate proofs, so no document can borrow another's clauses.
+    """
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    family = {given}
+    for act in acts():
+        routes = grounds(act, claim, trial=trial)
+        unions = (prior | route.bridges for prior in family for route in routes)
+        family = theory.minimal(s for s in unions if not _RIVALS <= s)
+    return theory.residual(family, given)

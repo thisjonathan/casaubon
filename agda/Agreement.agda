@@ -267,6 +267,113 @@ module Permissions where
     transfer l r = (λ back name prod g f _ → C.inspect (C.necessary back) name prod g f) ,
       λ join → C.recover λ name prod g f → join name prod g f (separate l r name prod g f)
 
+  -- Choose one argument per text. A single static policy must cover
+  -- all rule occurrences, but citations stay at their original index.
+  module Readings {Text Atom Rule : Set}
+                  (body : Rule → List Atom) (head : Rule → Atom)
+                  (grants : Text → Atom → Set) (accept : Rule → Set) where
+    module Local (t : Text) = Program body head (grants t) accept
+    module Raw = Horn grants body head
+    open Raw using (read; fire)
+
+    Tree : Text → Atom → Set
+    Tree t p = Raw.W p t
+
+    data Uses {t : Text} (r : Rule) : ∀ {p} → Tree t p → Set where
+      root : ∀ {f : ∀ {p} → p ∈ body r → Tree t p} → Uses r (fire r f)
+      below : ∀ {s} {f : ∀ {p} → p ∈ body s → Tree t p} →
+              ∀ {p} (i : p ∈ body s) → Uses r (f i) → Uses r (fire s f)
+
+    record Routes (p : Atom) : Set where
+      constructor routes
+      field
+        tree : (t : Text) → Tree t p
+        covers : (t : Text) → ∀ {r} → Uses r (tree t) → accept r
+
+    module At (t : Text) where
+      open Local t
+      open Filtered using () renaming (read to cite; fire to step)
+
+      forget : ∀ {p} → Restricted p → Tree t p
+      forget (cite g refl) = read refl g
+      forget (step (enable r _) f) = fire r (λ i → forget (f i))
+
+      used : ∀ {p r} (d : Restricted p) → Uses r (forget d) → accept r
+      used (cite _ refl) ()
+      used (step (enable _ a) _) root = a
+      used (step _ f) (below i u) = used (f i) u
+
+      restore : ∀ {p} (d : Tree t p) → (∀ {r} → Uses r d → accept r) → Restricted p
+      restore (read refl g) _ = cite g refl
+      restore (fire r f) ok =
+        step (enable r (ok root)) (λ i → restore (f i) (λ u → ok (below i u)))
+
+    Every : Atom → Set
+    Every p = (t : Text) → Local.Restricted t p
+
+    pointwise : ∀ p → Every p ↔ Routes p
+    pointwise p =
+      (λ ds → routes (λ t → At.forget t (ds t)) (λ t → At.used t (ds t))) ,
+      λ rs t → At.restore t (Routes.tree rs t) (Routes.covers rs t)
+
+  -- The two routes to divine efficacy in the selected pair of texts.
+  -- Only the inference from the possessive requires editorial permission.
+  module Touch where
+    open import Base using (⊤)
+    data Text : Set where op7 pyrrhus : Text
+    data Atom : Set where coworker division divine efficacy : Atom
+    data Rule : Set where possession laterReply : Rule
+    body : Rule → List Atom
+    body possession = coworker ∷ division ∷ []
+    body laterReply = divine ∷ []
+
+    data Evidence : Text → Atom → Set where
+      united : Evidence op7 coworker
+      signs : Evidence op7 division
+      reply : Evidence pyrrhus divine
+
+    module Trial (essential : Set) where
+      allow : Rule → Set
+      allow possession = essential
+      allow laterReply = ⊤
+      open Readings body (λ _ → efficacy) Evidence allow public
+      open Local op7 using (enable; module Filtered)
+      open Filtered using (read; fire)
+      module Reply = Local pyrrhus
+
+      required : Every efficacy → essential
+      required ds with ds op7
+      ... | read () refl
+      ... | fire (enable possession a) _ = a
+      ... | fire (enable laterReply _) f with f here
+      ...   | read () refl
+
+      enough : essential → Every efficacy
+      enough a op7 = fire (enable possession a) λ where
+        here → read united refl
+        (later here) → read signs refl
+        (later (later ()))
+      enough _ pyrrhus = Reply.Filtered.fire (Reply.enable laterReply tt) λ where
+        here → Reply.Filtered.read reply refl
+        (later ())
+
+      criterion : Routes efficacy ↔ essential
+      criterion = (λ rs → required (snd (pointwise efficacy) rs)) ,
+                  λ a → fst (pointwise efficacy) (enough a)
+
+    module Without = Trial ⊥
+    open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to supply)
+    module Pooled = Program body (λ _ → efficacy) (λ p → Σ Text (λ t → Evidence t p))
+                            Without.allow
+
+    borrowed : Pooled.Restricted efficacy
+    borrowed = Pooled.Filtered.fire (Pooled.enable laterReply tt) λ where
+      here → Pooled.Filtered.read (supply pyrrhus reply) refl
+      (later ())
+
+    no-local-family : Without.Routes efficacy → ⊥
+    no-local-family = fst Without.criterion
+
   module XII where
     data Step : Set where cross : Step
     K P : Signed

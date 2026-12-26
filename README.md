@@ -1,48 +1,38 @@
 # Casaubon
 
-**What do we lose when we replace an argument with its conclusions?**
-Casaubon follows theological disputes from the wording of a passage
-to the premises a reader takes from it, the inferences those premises
-permit and the grounds on which witnesses can agree.
+Cyril of Alexandria asks his readers to affirm that the
+[Word of God](docs/glossary/theology.md#the-word) suffered in the flesh
+and that he was crucified in the flesh. If crucifixion implies
+suffering, does a summary need both clauses?
+
+For a reader asking what follows from the passage, the second clause
+alone will do. For a reader comparing Cyril with Gregory of Nazianzus,
+the first may be indispensable. On the reading we explore here,
+**the shorter version preserves every conclusion but loses a shared
+argument**.
+
+Casaubon is a research tool for comparing theological arguments.
+It lets us test competing readings of a passage and ask how far
+agreement on a doctrine extends to the grounds for believing it.
 
 [Explore the offline atlas](docs/atlas.html) · [A reader’s glossary](docs/glossary/theology.md) · [Studies by question](docs/studies/README.md)
 
-## When a theologian says “one,” what is being counted?
-
-At Alexandria in 362, some speakers defended one [*hypostasis*](docs/glossary/theology.md#hypostasis)
-and others three. What initially sounds like a dispute over number
-takes a different turn when the parties to the
-[Alexandrian exchange](docs/studies/02-hypostasis.md) explain themselves.
-Those who spoke of one had in mind the divine essence shared by Father,
-Son and Spirit, while those who spoke of three were counting the
-persons themselves.
-
-The [reader’s glossary of theology](docs/glossary/theology.md) introduces
-the terms behind these debates, from *Theotokos* (“Mother of God”)
-to the difference between union and [fusion](docs/glossary/theology.md#fusion).
-
-Historians often have to interpret such disputes without the benefit
-of an author’s definition. Casaubon uses a
-**type system for reading theological arguments** to investigate what
-each proposed meaning would commit a speaker to. Once we specify what a
-predicate can describe and which premises a passage supplies, we can
-follow the argument to its conclusions, examine the proof and ask where
-a different reading would have led. The historical case for choosing
-between those readings still rests on the texts.
-
 ## A triangle of agreements
 
-**Three witnesses can agree on a doctrine without agreeing on the
-grounds for it.** In Casaubon’s reading, Gregory of Nazianzus, Cyril
-of Alexandria and the Second Council of Constantinople all affirm
-that the Word, the Son of God, suffered in the flesh. What happens
-if we ask each pair to make its case from premises the two share?
+In [Letter 101](docs/studies/12-gregory.md), Gregory describes Christ
+as *capable of suffering* in the flesh. Does the letter also affirm
+that Christ *did suffer*? The adjective alone leaves that question
+open. If the wider argument warrants that reading, Gregory and
+Cyril both affirm directly what we could have inferred from
+Cyril’s second clause.
 
-Gregory and Cyril can appeal to the affirmation of suffering itself.
-Cyril and the council can point to the crucifixion. Gregory and the
-council have no common proof of suffering, but they do share a
-confession about the birth of Christ. Both call Mary
-[*Theotokos*](docs/glossary/theology.md#theotokos).
+That second clause connects Cyril’s [Twelfth Anathema](docs/research/agreement-topology.md#three-witnesses-three-grounds)
+to a third witness. Both Cyril and the Second Council of
+Constantinople affirm the crucifixion, so the same inference is
+available to both. Gregory and the council have no common proof
+of Christ’s suffering. They do, however, agree about the identity
+of the child Mary bore. Both call her [*Theotokos*](docs/glossary/theology.md#theotokos),
+Mother of God.
 
 ```mermaid
 graph TD
@@ -54,33 +44,51 @@ graph TD
     G ---|"Mary is Theotokos"| K
 ```
 
-Each side records an agreement. To fill the triangle we would need
-one argument for either doctrine that all three share. Even the other
-nineteen fragments together cannot fill it with smaller triangles.
-The same loop appears when we replace the Marian title with Christ’s
-possession of a human mind. **These are the only two pairs among
-2,080 that leave a hole.**
+Each side of the triangle records grounds that two witnesses share.
+To fill the triangle we would need a single argument for either
+doctrine that all three share. Even the other nineteen passages in
+the collection cannot fill the gap with smaller triangles.
 
-Cyril’s wording makes the difference. Suppose we keep his confession
-of crucifixion and let suffering follow by inference. Every document
-still yields exactly the same conclusions, yet both holes disappear.
+The same loop appears when we replace Mary’s title with the claim
+that Christ had a human mind. Of the 2,080 pairs of claims we
+examined, **only these two leave a hole**. Both loops depend
+on the clause our editor was tempted to cut. Without it, Cyril and
+Gregory still agree that Christ suffered, but the side joining them
+disappears.
+
+The [interactive atlas](docs/atlas.html) opens with Cyril’s Greek.
+Choosing **Record only crucifixion** and then **Follow this reading
+into the triangle** shows the effect of the edit. On GitHub,
+**Download raw file** saves the whole experiment for a browser.
+The [guide](docs/visualize.md) explains how to reproduce the edition.
+
 [The geometry of agreement](docs/research/agreement-topology.md)
-traces that change back to the Greek of Cyril and Gregory, where the
-difference between *being capable of suffering* and *having suffered*
-puts one side of the triangle in question.
+asks how the picture changes if we read Gregory more cautiously or
+include Cyril’s own affirmation of Mary’s title in his First Anathema.
+The [mathematical argument](docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+explains why a complete list of conclusions suffices when we pool
+what two texts teach, yet can fail us when we ask what grounds
+they share.
 
-The [interactive atlas](docs/atlas.html) starts with Cyril’s Greek.
-On GitHub, **Download raw file** saves the whole experiment for a
-browser. Choosing **Record only crucifixion** leaves Cyril’s conclusions
-intact under the editor’s rules. Following the reading into the
-triangle shows which proof Gregory and Cyril lose. The
-[guide](docs/visualize.md) explains how to reproduce the edition.
+## When a theologian says “one,” what is being counted?
 
-Why can a summary preserve every consequence and still lose something?
-[Pooling and comparison](docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-require different information. We can pool complete deductive summaries
-and draw further conclusions safely. To recover the argument two
-witnesses share, we may need to know what each stated directly.
+At Alexandria in 362, one party spoke of one [*hypostasis*](docs/glossary/theology.md#hypostasis)
+and another of three. According to [Athanasius’s account](docs/studies/02-hypostasis.md),
+each accepted the other’s explanation. Those who said “one” meant
+the divine essence shared by Father, Son and Spirit, while those who
+said “three” were counting the persons themselves.
+
+The bishops at Alexandria could ask the speakers what they meant.
+How can we study a dispute when no such explanation survives?
+Casaubon’s [type system](docs/language.md) lets us specify what
+each speaker might be counting and trace the consequences of each
+choice. If both count essences, one rules out three. If they count
+different things, their answers can stand together. The case for
+choosing between those readings still rests on the texts.
+
+The [reader’s glossary](docs/glossary/theology.md) introduces the
+terms behind these debates, from *Theotokos* to the difference
+between union and [fusion](docs/glossary/theology.md#fusion).
 
 ## Three lines of inquiry
 

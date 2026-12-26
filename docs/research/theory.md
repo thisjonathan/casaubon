@@ -978,6 +978,155 @@ supplied in the first place.
 
 ## When a convention must travel between texts
 
+In the [*Disputation with Pyrrhus*, PG 91, 344A–345A](https://migne.app/pg/91/disputatio/),
+Maximus answers an appeal to Cyril’s “one kindred operation through
+both.” He identifies the activity with that which the Word shares
+with the Father, yet finds evidence of human activity in the movement
+of the hand. Could Maximus already have meant this in his earlier
+defence of Cyril? [Hans van Loon](https://doi.org/10.31802/BCA.2021.10.2.004)
+finds a change of gloss. On his account the early singular embraces
+two activities in union, the later one designates the divine activity
+alone. The persistence of human activity cannot decide between that
+history and a uniform reading. Both predict it.
+
+In [Cyril’s commentary on John 6:53, IV, pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm),
+the comparison of command and touch prepares an argument about what
+the communicant receives. If a touch can give life, how much more
+can the flesh itself do when received? The argument needs the efficacy
+of the flesh. To conclude that the singular names only the power
+responsible for that efficacy takes a further step. The later fire
+analogy in [*Opusculum* 9, PG 91, 124C–125C](https://migne.app/pg/91/opuscula/)
+helps explain that step. The power to burn remains the same whether
+fire acts directly or through matter.
+
+The earlier analogy in [*Opusculum* 8, PG 91, 101A–D](https://migne.app/pg/91/opuscula/)
+poses a different problem. Iron burns by union with fire. This explains
+how the flesh can exercise divine power, but leaves room for Maximus
+to use the singular to teach union. Even the cue *δηλοῦσα τὴν ἕνωσιν*
+leaves a distance between what manifests the union and what it
+manifests. Van Loon’s reading gains force from the surrounding account
+of both activities. Its rival would gain force if the objection to a
+natural construction at 108C–109A targeted only an operation natural
+to the incarnate whole. If the objection extends even to identifying
+the singular with the divine activity alone, it counts directly
+against the rival.
+
+There is a second test of that defence. In [*Opusculum* 7,
+PG 91, 85C–88A](https://migne.app/pg/91/opuscula/), taking the possessive in
+*οὐσιώδους αὐτοῦ ἐνεργείας* to indicate divine power would help explain
+how the flesh gives life even as touch displays humanity. It would
+still leave the scope of *οὐ φυσικὴν* at 85D–88A to establish. My
+inference is that a defence of uniform divine reference must answer
+the **scope question twice**, even if the possessive is settled in
+its favour. The [pilot comparison](../history/command-and-touch.md)
+lets one editorial decision govern both objections. That convention
+can hide which passage still resists the defence.
+
+This argument follows the [local dossier](../../sources/_reception/command-and-touch.json),
+including its report of van Loon’s discussion around notes 50–70 and
+the reply as represented in the disputation. The Greek cues are
+fragments. Neither the linked editions nor the full modern study
+were independently consulted here. In particular the dossier cannot
+settle the syntax of the adjoining relative clause in *Opusculum* 7.
+
+### When do shared permissions force a clash?
+
+The [residual supports](#constructing-the-classes-without-a-table-of-partners)
+above describe what a partner must still supply for each sign.
+Taking each work’s evidence as fixed gives an instance of that
+calculation for each sign. Here the partner supplies only permissions.
+The further question concerns how to combine the results. We need a proof in
+**every** work, whereas a denial in **any** work defeats unopposed
+support. Pooling the clauses would let the explicit later gloss
+answer for both early texts even before we chose a convention.
+
+Fix a finite set of permissions $V$ and, for each act $i$, separate
+fixed evidence $D_i$ and a monotone signed closure $C_i$. Under
+$S\subseteq V$ we observe whether $q$ and its explicit denial occur
+in $C_i(D_i\cup S)$. Failure of proof supplies neither a denial nor
+a constructive negation. Let $P_i,N_i$ be the inclusion-minimal choices
+giving the respective signs. Equivalently, compute supports over the
+local evidence and permissions, remove the fixed evidence and minimize
+again. Finiteness gives a minimal witness inside every successful
+choice, and monotonicity makes every extension of that witness succeed
+for the same sign.
+
+Write $\min$ for inclusion minima and form
+
+$$
+P=\min\left\{\bigcup_i p_i : p_i\in P_i\text{ for every }i\right\},
+\qquad N=\min\bigcup_i N_i .
+$$
+
+**A choice works exactly when it contains some member of $P$ and
+contains no member of $N$.** Indeed the separate positive witnesses
+fit inside the choice precisely when their union does. A single
+negative witness suffices to spoil it. An empty positive family in
+one work therefore precludes agreement, while an empty support in
+any negative family precludes escape from opposition.
+
+Suppose the editor requires $L$ and allows at most $U$, with
+$L\subseteq U\subseteq V$. There is a solution exactly when some
+$p\in P$ has $L\cup p\subseteq U$ and no $n\in N$ lies inside
+$L\cup p$. This candidate itself works. Conversely every solution
+contains such a candidate, since shrinking cannot introduce a denial.
+This also justifies pruning at each intermediate union. Replacing a
+partial union by a smaller one still proving the same acts leaves
+it smaller after every remaining addition. Although unopposed support
+can be lost on extension, a larger positive route cannot rescue a
+smaller one already opposed.
+
+With arbitrary admissible assignments we must instead test whether
+one of **those assignments** contains a positive minimum and avoids
+all forbidden sets. The minima still describe the signs, but need
+not themselves be admissible. For instance, a policy tying permission
+for a gloss to acceptance of an objection could rule out the smaller
+choice. Even without such a policy, if one act needs $x$ and objects
+when both $x$ and $y$ are granted while another needs $y$, each has an unopposed
+reading alone. Every joint proof forces a clash in the first.
+
+### What would settle the early readings?
+
+In the [four records](../../casaubon/reception.py), the least common
+requirement for divine efficacy is to read the essential activity
+in *Opusculum* 7 as divine. Reference requires that permission and
+the step from power to referent. Either early restriction, read
+broadly, then supplies a denial. The fourth permission, identifying
+the lesson about union with the referent, supplies no such denial.
+The experiment gives rival glosses separate questions and imposes
+no rule of mutual exclusion.
+
+| Question and policy | Choices | Proof in every work | Unopposed in every work |
+| --- | ---: | ---: | ---: |
+| Same divine power | 16 | 8 | 8 |
+| Divine reference | 16 | 4 | 2 |
+| Divine reference with broad exclusion required | 8 | 2 | 0 |
+
+The two choices yielding proofs in the last row are precisely those
+lost between the last columns of the preceding row. Both yield a
+clash in each early work, leaving the later glosses unopposed.
+Suppose we keep the clauses but allow a broad construction in
+*Opusculum* 7 alone. The defence now succeeds in *Opusculum* 8,
+yet still meets an objection in 7. Reversing the decisions moves
+the clash to 8. Withholding the broad reading in both works removes
+both clashes. For these choices the six questions give exactly the
+same answers if we instead withdraw the corresponding restrictions
+from the evidence. The answers alone cannot tell us whether a reader
+considered an objection and limited its force or never saw it.
+
+Thus resolving the possessive could close the gap in the argument
+for common efficacy while leaving the history of reference disputed.
+Conversely a broad objection weakens uniform reference without proving
+that the early singular denotes the activities in union. That positive
+reading still needs its own argument. The [finite checks](../../tests/test_reception_supports.py)
+keep these permissions local to the experiment.
+
+### Can two readings coincide in each text but differ under every common policy?
+
+The same demand for a common convention matters even when neither
+text supplies a denial. This time the observation is whether two
+questions receive the same answer.
+
 The [procession study](../studies/13-procession.md) distinguishes
 **two propositions** easily run together in reading Augustine. One
 counts a single principle relative to the Spirit. The other identifies
@@ -1102,5 +1251,6 @@ The finite checks and the Agda proof check run from the repository root.
 ~~~sh
 python3.12 -B -m unittest tests.test_structures tests.test_presentations tests.test_grounds_retained
 python3.12 -B -m unittest tests.test_retained_profile
+python3.12 -B -m unittest tests.test_reception tests.test_reception_supports
 (cd agda && agda --no-libraries All.agda)
 ~~~

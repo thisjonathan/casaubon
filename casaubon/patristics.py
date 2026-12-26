@@ -222,6 +222,110 @@ def decrees_grc_locator(reference: str) -> tuple[tuple[int | None, ...], ...]:
     return tuple(rows)
 
 
+def _decrees_lat_sections():
+    _, body = _load_edition("decrees-lat")
+    # All seven pb markers are inside paragraphs. Only the page carries
+    # across sections, while reading offsets restart at zero.
+    current = None
+    for ref, paragraphs in _divisions(body):
+        spans = []
+        for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
+            if start == end:
+                current = marker.attrib["n"]
+            elif spans and spans[-1][0] == current:
+                spans[-1] = (current, spans[-1][1], end)
+            else:
+                spans.append((current, start, end))
+        yield ref, spans
+
+
+def decrees_lat_page_spans(reference: str) -> list[tuple[str | None, int, int]]:
+    """Return (page, start, end) in reading order for an exact Latin section.
+
+    >>> from casaubon.patristics import decrees_lat_page_spans, read_edition
+    >>> decrees_lat_page_spans("1.6")
+    [('194', 0, 242), ('195', 243, 324)]
+    >>> page, start, end = decrees_lat_page_spans("1.6")[1]
+    >>> passage = read_edition("decrees-lat")[2]["1.6"][start:end]
+
+    Page labels follow the pinned translation's TEI pb numbers as strings.
+    None marks text before the first pb in 1.1. The alternate folio in
+    1.10 does not change the printed page. Zero-based, half-open Unicode
+    offsets exclude separator whitespace in the normalized reading, which
+    omits notes and deletions. A missing section or page number used as a
+    section raises ValueError. Use decrees_lat_page(195) for a whole page.
+    """
+    for ref, spans in _decrees_lat_sections():
+        if ref == reference:
+            return spans
+    raise ValueError(f"No section {reference} in decrees-lat.")
+
+
+def decrees_lat_page(page: int) -> list[tuple[str, int, int]]:
+    """Return (section, start, end) in reading order for one printed page.
+
+    >>> from casaubon.patristics import decrees_lat_page, read_edition
+    >>> decrees_lat_page(195)
+    [('1.6', 243, 324), ('1.7', 0, 391), ('1.8', 0, 482)]
+    >>> ref, start, end = decrees_lat_page(195)[0]
+    >>> passage = read_edition("decrees-lat")[2][ref][start:end]
+
+    Only integer pages 193 through 199 in the pinned Latin De decretis
+    translation are available. Other inputs raise ValueError. TEI pb
+    markers govern the text until the next pb or the end of 1.17. The
+    prefix before the first marker has no assigned page. The alternate
+    folio in 1.10 leaves the printed page unchanged.
+
+    Zero-based, half-open Unicode offsets exclude boundary whitespace
+    and use the ordinary reading text, which omits notes and deletions.
+    The edition CLI continues to select exact section references.
+    """
+    if type(page) is not int or not 193 <= page <= 199:
+        raise ValueError("Expected an integer page from 193 to 199 in decrees-lat.")
+    label = str(page)
+    return [(ref, start, end) for ref, spans in _decrees_lat_sections()
+            for number, start, end in spans if number == label]
+
+
+def arians_2_page(page: int) -> list[tuple[str, int, int]]:
+    """Locate a printed page in Bright's Against the Arians II (1884).
+
+    >>> from casaubon.patristics import arians_2_page, read_edition
+    >>> arians_2_page(73)
+    [('4', 2765, 2870), ('5', 0, 1772), ('6', 0, 175)]
+    >>> chapters = read_edition("arians-2")[2]
+    >>> passages = [chapters[ref][start:end] for ref, start, end in arians_2_page(73)]
+
+    Each row gives a chapter in XML order and zero-based, half-open
+    Unicode offsets into its reading text. Notes and deletions are omitted,
+    their tails retained, and spaces between pages excluded. Only integer
+    pages 68 through 153 of the pinned arians-2 edition are supported.
+    Other inputs raise ValueError. The edition CLI still selects chapters.
+    """
+    if type(page) is not int or not 68 <= page <= 153:
+        raise ValueError("Expected an integer page from 68 to 153 in arians-2.")
+    _, body = _load_edition("arians-2")
+    rows = []
+    current = None
+    for node in body:
+        # Four breaks, including the first, stand outside the chapters.
+        if node.tag == TEI + "pb":
+            current = int(node.attrib["n"])
+        elif node.tag == TEI + "div":
+            first = None
+            paragraphs = node.findall(TEI + "p")
+            for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
+                if start == end:
+                    current = int(marker.attrib["n"])
+                elif current == page:
+                    if first is None:
+                        first = start
+                    last = end
+            if first is not None:
+                rows.append((node.attrib["n"], first, last))
+    return rows
+
+
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
     """Locate a printed page in the pinned Mason edition of Oration 28.
 

@@ -201,8 +201,10 @@ fail. The browser must permit local downloads and file selection.
 
 Start each JSON plan with a fresh copy of the generated page, no fragment,
 and focus on the page body. Each step continues from the last. Use the
-letters as native select type-ahead keys. The two Greek example buttons
-supply the literal queries with an ASCII keyboard. Check for visible focus,
+letters as native select type-ahead keys. The **Expand
+Greek iota subscripts** checkbox comes just after **Reset desk**.
+Leave it unchecked for both plans. The two Greek example buttons supply
+the literal queries with an ASCII keyboard. Check for visible focus,
 zero horizontal overflow, no script errors and no network requests.
 The [unit tests](../../tests/test_reader.py) compare the embedded records
 against `catalog.load()` and the registry independently of these browser checks.
@@ -216,8 +218,8 @@ of `function compare(left, right)` in a disposable HTML copy. The first
 though both article links still match. Discard the copy.
 
 For a short check of the note editor at 320 × 800 CSS pixels, start with
-a fresh desk and focus on the page body. Press Tab 14 times for **Add or
-edit A**, then Enter. Repeat from a fresh desk with 15 Tabs for **Add or
+a fresh desk and focus on the page body. Press Tab 15 times for **Add or
+edit A**, then Enter. Repeat from a fresh desk with 16 Tabs for **Add or
 edit B**. On each run, check the text area as soon as it receives focus,
 then press Tab once for **Save to list** and once more for **Cancel**.
 At all three stops the focus outline should be visible and the entire
@@ -236,22 +238,22 @@ its citation now come first.
 {"width":320,"height":850,"steps":[
   {"keys":[],"expect":{"#count":["24 passages"],"article a":["#nicaea-son","#nicaea-latin"],"#shared code":["!created(word)","sameessence(word,father)"],"#opposite code":[],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [325] · Profession §1","B [325] · Profession §1","A [325] · Profession §1","B [325] · Profession §1"]},"screenshot":true},
   {"keys":["Tab","Tab","g","Tab","3"],"focus":"document","contains":["2 passages"],"screenshot":true},
-  {"keys":["Tab","Tab","Enter"],"focus":"plain","contains":["1 passage"]},
+  {"keys":["Tab","Tab","Tab","Enter"],"focus":"plain","contains":["1 passage"]},
   {"keys":["Tab","Enter"],"focus":"accented","contains":["1 passage"],"screenshot":true},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-son"],"#A code":["!created(word)","sameessence(word,father)"]},"screenshot":true},
   {"keys":["Tab","Enter"],"focus":"A","contains":["No passage selected"],"expect":{"#pair":["Open both A and B to compare their linked grants."],"#comparison code":[]}},
   {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
   {"keys":["Enter"],"focus":"query"},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]},"screenshot":true},
-  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","Tab","a","r","i","u","s","-","b","Tab","Enter"],"focus":"A"},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","Tab","Tab","a","r","i","u","s","-","b","Tab","Enter"],"focus":"A"},
   {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","n","i","c","a","e","a","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#arius-before","#nicaea-before"],"#shared code":[],"#opposite code":["priorabsence(word)","!priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [Arius] · Church History I.4, close of letter","B [325] · Closing anathemas §2"]}},
   {"keys":["Tab","Tab"],"focus":"back","screenshot":true},
-  {"keys":["Enter","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-before"]}},
+  {"keys":["Enter","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Tab","Enter"],"focus":"A","expect":{"#A a":["#nicaea-before"]}},
   {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","a","r","i","u","s","-","b","Tab","Tab","Enter"],"focus":"B","expect":{"article a":["#nicaea-before","#arius-before"],"#shared code":[],"#opposite code":["!priorabsence(word)","priorabsence(word)"],"#onlyA code":[],"#onlyB code":[],"#comparison small":["A [325] · Closing anathemas §2","B [Arius] · Church History I.4, close of letter"]}}
 ]}
 ```
 
-At 1280 CSS pixels, Tab seven times to **Direct signed grant**. Type
+At 1280 CSS pixels, Tab eight times to **Direct signed grant**. Type
 `pri` for `priorabsence(word)`, `!p` for `!priorabsence(word)` and `suf` for
 `suffered(word,human)`. Between selections, Tab to the results and Shift+Tab
 back to start a fresh type-ahead sequence. Check each preview while the grant
@@ -261,9 +263,9 @@ The opening cards and their two shared grants should stay in place throughout.
 In a disposable copy, removing `grant` from the search listener list should
 leave the count at 24 and fail the first preview check.
 
-Shift+Tab seven times to search for `zzz` and reset. From the search box,
+Shift+Tab eight times to search for `zzz` and reset. From the search box,
 Tab to **Language** and type `l`, then Tab to **Document** and type `u`.
-Check the John 1:1 preview. Tab five times to the results and type `john-f`
+Check the John 1:1 preview. Tab six times to the results and type `john-f`
 without pausing for John 1:14. Tab twice and press Enter to open it in B. Check the locator
 and **Catalog only** message, then Tab and press Enter to follow its link
 into A alone. Tab three times to **Add or edit A**, press Enter and save
@@ -272,14 +274,14 @@ the blank note with Tab and Enter.
 ```json
 {"width":1280,"height":1000,"steps":[
   {"keys":[],"expect":{"#count":["24 passages"],"article a":["#nicaea-son","#nicaea-latin"]},"screenshot":true},
-  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","Tab","p","r","i"],"focus":"grant","expect":{"#count":["1 passage"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Arius, Letter to Eusebius of Nicomedia · §4, opening clause"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","Tab","Tab","p","r","i"],"focus":"grant","expect":{"#count":["1 passage"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Arius, Letter to Eusebius of Nicomedia · §4, opening clause"]},"screenshot":true},
   {"keys":["Tab","Shift+Tab","!","p"],"focus":"grant","expect":{"#count":["1 passage"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Nicaea I, Creed (325) · Closing anathemas, second reported proposition"]},"screenshot":true},
   {"keys":["Tab","Shift+Tab","s","u","f"],"focus":"grant","expect":{"#count":["2 passages"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Cyril of Alexandria, Twelve Anathemas · Anathema 12, object of the required confession"]},"screenshot":true},
   {"keys":["Tab","g"],"focus":"matches","expect":{"#count":["2 passages"],"article a":["#nicaea-son","#nicaea-latin"],"#comparison code":["!created(word)","sameessence(word,father)"],"#preview":["Greek · Gregory of Nazianzus, Letter 101 to Cledonius · Contrast of flesh and divinity"]},"screenshot":true},
-  {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","z","z","z"],"focus":"query","contains":["No matches"],"screenshot":true},
+  {"keys":["Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","Shift+Tab","z","z","z"],"focus":"query","contains":["No matches"],"screenshot":true},
   {"keys":["Tab","Tab","Tab","Enter"],"focus":"query","expect":{"#count":["24 passages"]}},
   {"keys":["Tab","l","Tab","u"],"focus":"document","expect":{"#count":["2 passages"],"#preview":["Latin · Gospel according to John · John 1:1, final clause"]}},
-  {"keys":["Tab","Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
+  {"keys":["Tab","Tab","Tab","Tab","Tab","Tab","j","o","h","n","-","f"],"focus":"matches","expect":{"#preview":["Latin · Gospel according to John · John 1:14, opening clause"]},"screenshot":true},
   {"keys":["Tab","Tab","Enter"],"focus":"B","expect":{"#A a":["#nicaea-son"],"#B a":["#john-flesh-la"],"#B aside div:nth-of-type(2)":["John 1:14, opening clause"],"#B aside div:last-child":["Catalog only · no document or direct grants"]},"screenshot":true},
   {"keys":[],"expect":{"article a":["#nicaea-son","#john-flesh-la"],"#shared code":[],"#opposite code":[],"#onlyA code":["!created(word)","sameessence(word,father)"],"#onlyB code":[],"#comparison small":["A [325] · Profession §1","A [325] · Profession §1"]}},
   {"keys":["Tab","Enter"],"focus":"A","expect":{"article a":["#john-flesh-la"],"#B h2":["B · No passage selected"]},"screenshot":true},

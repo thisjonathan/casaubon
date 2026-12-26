@@ -207,6 +207,15 @@ the phrase describes the union of the natures without fusion or division.
 The very denial of fusion that helps establish this reading defeats
 the third, on which the phrase means fusion itself.
 
+## What happened to Cyril’s argument about the Eucharist?
+
+Why did Christ take a child’s hand if his command could raise her?
+For Cyril the touch helps explain the Eucharist. In the seventh century
+Maximus the Confessor uses the same passage to discuss the number of
+Christ’s activities. [Command and touch](history/command-and-touch.md)
+traces the argument across four texts. The [reception of the Fathers](history/reception.md)
+also asks when Leo’s words could authorize a formula of faith.
+
 ## 680–787 · Whose act is it?
 
 When one subject acts in two natures, do we count wills by the

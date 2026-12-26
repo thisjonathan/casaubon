@@ -5,7 +5,9 @@
 [Closure and observations](../docs/research/theory.md) connects the
 [rule audit, residual supports and editorial compatibility](theory.py)
 with [relative counts](counting.py). These experiments use the current
-case mappings without changing the interpreter.
+case mappings without changing the interpreter. The [reception
+experiment](reception.py) uses the same support calculation with local
+rules to compare [four readings of Cyril](../docs/history/command-and-touch.md).
 
 The shortest route through the code follows one question. **What does
 “one will” count?** The [language package](language/__init__.py) exposes

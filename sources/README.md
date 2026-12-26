@@ -6,6 +6,11 @@ does not say *alone*. Reading that restriction into the clause would
 decide the question of the Son's participation before the comparison
 with [Florence](09-florence/README.md) had begun.
 
+The [reception records](_reception/command-and-touch.json) preserve
+a different unit of evidence. Each records how a later reader used an
+earlier text. The [first study](../docs/history/command-and-touch.md)
+keeps these interpretations separate from the document grants below.
+
 | Reader's question | Evidence in this directory | Further analysis |
 | --- | --- | --- |
 | Which words survive here? | [Greek and Latin catalog](catalog.json) and [two editions of John](_texts/README.md) | [Text and translation](../docs/john/README.md) |

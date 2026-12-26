@@ -1,0 +1,176 @@
+"""Independent truth conditions for the command-and-touch experiment."""
+from itertools import combinations
+import json
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from zipfile import ZipFile
+import unittest
+
+from casaubon import reception as r
+from casaubon.corpus import DOCS
+from scripts import package
+
+
+def subsets(items):
+    return (frozenset(xs) for size in range(len(items) + 1) for xs in combinations(items, size))
+
+
+def expected(keys, choices, *, trial=False):
+    # Evaluate the proposed readings directly, without a rule engine.
+    identity = {"iron", "same"} <= keys and (not trial or "iron-identifies-power" in choices)
+    possessive = {"coworker", "division"} <= keys and "essential-is-divine" in choices
+    divine = "divine" in keys or identity or possessive
+    yes = {
+        "life-by-touch": divine or bool(keys & {"coworker", "iron", "flesh"}),
+        "divine-both": divine,
+        "human-activity": bool(keys & {"division", "human"}),
+        "shows-union": "union" in keys,
+        "union-referent": "union" in keys and "lesson-as-referent" in choices,
+        "divine-referent": "divine" in keys or (divine and "power-as-referent" in choices),
+    }
+    if trial:
+        yes["flesh-essential"] = ({"coworker", "division"} <= keys
+                                  and "essential-is-human" in choices)
+    result = {q: "supported" if holds else "open" for q, holds in yes.items()}
+    if "restriction" in keys and "broad-exclusion" in choices:
+        result["divine-referent"] = "both" if yes["divine-referent"] else "opposed"
+    return result
+
+
+class ReceptionTests(unittest.TestCase):
+    def test_disputed_early_readings(self):
+        self.assertTrue(hasattr(r, "TRIAL_BRIDGES"))
+        link = "iron-identifies-power"
+        human = "essential-is-human"
+        divine = "essential-is-divine"
+        self.assertEqual(set(r.TRIAL_BRIDGES), set(r.BRIDGES) | {link, human})
+        self.assertEqual(r.read("op8", trial=True)["divine-both"], "open")
+        self.assertEqual(r.read("op8", trial=True)["life-by-touch"], "supported")
+        self.assertEqual(r.grounds("op8", "divine-both", trial=True),
+                         {r.Grounds(frozenset({"same", "iron"}), frozenset({link}))})
+        silent = r.read("op7", trial=True)
+        rival = r.read("op7", trial=True, bridges={human})
+        self.assertEqual(silent["flesh-essential"], "open")
+        self.assertEqual(rival, {**silent, "flesh-essential": "supported"})
+        self.assertEqual(rival["divine-both"], "open")
+        self.assertEqual(r.common_bridges("divine-both", trial=True),
+                         {frozenset({link, divine})})
+        self.assertFalse(r.common_bridges("divine-both", trial=True, given={human}))
+        gloss = {"power-as-referent", "broad-exclusion"}
+        self.assertEqual(r.read("op8", trial=True, bridges=gloss)["divine-referent"], "opposed")
+        self.assertEqual(r.read("op8", trial=True, bridges=gloss | {link})["divine-referent"],
+                         "both")
+        with self.assertRaises(ValueError):
+            r.read("op7", trial=True, bridges={human, divine})
+        with self.assertRaises(ValueError):
+            r.read("op8", bridges={link})
+        study = (Path(__file__).resolve().parents[1] / "docs/history/command-and-touch.md")
+        for term in (link, human, "οὐσιώδους αὐτοῦ ἐνεργείας", "trial=True"):
+            self.assertIn(term, study.read_text(encoding="utf-8"))
+
+    def test_trial_signed_supports_and_completions(self):
+        self.assertTrue(hasattr(r, "TRIAL_BRIDGES"))
+        choices = [s for s in subsets(r.TRIAL_BRIDGES)
+                   if not {"essential-is-divine", "essential-is-human"} <= s]
+        self.assertEqual(len(choices), 48)
+        common = {}
+        for act, row in r.acts().items():
+            keys = {c["key"] for c in row["clauses"]}
+            routes = {sign: r.grounds(act, sign, trial=True)
+                      for q in expected(keys, set(), trial=True) for sign in (q, "!" + q)}
+            proofs = {sign: set() for sign in routes}
+            for keep in subsets(keys):
+                for selected in choices:
+                    answers = expected(keep, selected, trial=True)
+                    self.assertEqual(r.read(act, bridges=selected, omit=keys - keep, trial=True),
+                                     answers, (act, keep, selected))
+                    signs = {sign for q, answer in answers.items()
+                             for sign, status in ((q, "supported"), ("!" + q, "opposed"))
+                             if answer in (status, "both")}
+                    via_grounds = {sign for sign, paths in routes.items()
+                                   if any(g.clauses <= keep and g.bridges <= selected
+                                          for g in paths)}
+                    self.assertEqual(via_grounds, signs, (act, keep, selected))
+                    if keep == keys:
+                        for sign in signs:
+                            proofs[sign].add(selected)
+            for sign, successes in proofs.items():
+                common.setdefault(sign, set(choices)).intersection_update(successes)
+        for sign, successes in common.items():
+            for given in choices:
+                additions = [s - given for s in successes if given <= s]
+                minima = {s for s in additions if not any(t < s for t in additions)}
+                self.assertEqual(r.common_bridges(sign, trial=True, given=given), minima,
+                                 (sign, given))
+
+    def test_acts_and_sources(self):
+        data = json.loads(r.DOSSIER.read_text(encoding="utf-8"))
+        self.assertIn("John 6:53", data["source"]["work"])
+        self.assertEqual(data["dispute"]["author"], "Hans van Loon")
+        acts = r.acts()
+        self.assertEqual(list(acts), ["op8", "op7", "pyrrhus", "op9"])
+        self.assertTrue(DOCS.keys().isdisjoint(acts))
+        for act in acts.values():
+            for field in ("reader", "work", "date", "locator", "url", "context",
+                          "advanced", "excluded", "inference"):
+                self.assertTrue(act[field].strip())
+            for clause in act["clauses"]:
+                self.assertTrue(clause["location"] and clause["reading"])
+                self.assertRegex(clause["greek"], "[α-ω]")
+        self.assertEqual(acts["op8"]["clauses"][0]["greek"], "δηλοῦσα τὴν ἕνωσιν")
+
+    def test_every_boundary_and_permission_choice(self):
+        for act, row in r.acts().items():
+            keys = {c["key"] for c in row["clauses"]}
+            for keep in subsets(keys):
+                for choices in subsets(r.BRIDGES):
+                    self.assertEqual(r.read(act, bridges=choices, omit=keys - keep),
+                                     expected(keep, choices), (act, keep, choices))
+
+    def test_common_permissions_without_borrowing_evidence(self):
+        # Read all four texts separately under the same editorial conventions.
+        for q in r.QUESTIONS:
+            working = []
+            for choices in subsets(r.BRIDGES):
+                if all(expected({c["key"] for c in row["clauses"]}, choices)[q]
+                       in ("both", "supported") for row in r.acts().values()):
+                    working.append(choices)
+            minima = {xs for xs in working if not any(ys < xs for ys in working)}
+            self.assertEqual(r.common_bridges(q), minima, q)
+        self.assertEqual(r.common_bridges("life-by-touch"), {frozenset()})
+        self.assertEqual(r.common_bridges("divine-both"), {frozenset({"essential-is-divine"})})
+        self.assertEqual(r.common_bridges("divine-referent"),
+                         {frozenset({"essential-is-divine", "power-as-referent"})})
+        self.assertFalse(r.common_bridges("shows-union"))
+
+    def test_the_two_objections_are_independent(self):
+        bridges = {"broad-exclusion", "power-as-referent"}
+        self.assertEqual(r.read("op8", bridges=bridges)["divine-referent"], "both")
+        self.assertEqual(r.read("op8", bridges=bridges, omit={"restriction"})["divine-referent"],
+                         "supported")
+        self.assertEqual(r.read("op8", bridges=bridges, omit={"same"})["divine-referent"],
+                         "opposed")
+        self.assertEqual(r.read("op8", bridges=bridges)["union-referent"], "open")
+        self.assertEqual(r.read("op7", bridges=bridges)["divine-both"], "open")
+        self.assertEqual(r.grounds("op8", "!divine-referent"),
+                         {r.Grounds(frozenset({"restriction"}), frozenset({"broad-exclusion"}))})
+        self.assertEqual(r.grounds("op8", "divine-both"),
+                         {r.Grounds(frozenset({"same", "iron"}), frozenset())})
+
+    def test_foreign_clause_and_unrecognized_choices(self):
+        with self.assertRaises(ValueError):
+            r.read("op7", omit={"iron"})
+        with self.assertRaises(ValueError):
+            r.read("op9", bridges={"union"})
+        with self.assertRaises(ValueError):
+            r.common_bridges("divine")
+
+    def test_offline_dossier(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "casaubon.zip"
+            package.build(path)
+            with ZipFile(path) as archive:
+                self.assertEqual(archive.read("Casaubon/sources/_reception/command-and-touch.json"),
+                                 r.DOSSIER.read_bytes())
+                for name in ("reception", "command-and-touch"):
+                    self.assertIn(f"Casaubon/docs/history/{name}.md", archive.namelist())
