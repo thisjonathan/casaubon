@@ -222,6 +222,45 @@ def decrees_grc_locator(reference: str) -> tuple[tuple[int | None, ...], ...]:
     return tuple(rows)
 
 
+def decrees_lat_page(page: int) -> list[tuple[str, int, int]]:
+    """Return (section, start, end) in reading order for one printed page.
+
+    >>> from casaubon.patristics import decrees_lat_page, read_edition
+    >>> decrees_lat_page(195)
+    [('1.6', 243, 324), ('1.7', 0, 391), ('1.8', 0, 482)]
+    >>> ref, start, end = decrees_lat_page(195)[0]
+    >>> passage = read_edition("decrees-lat")[2][ref][start:end]
+
+    Only integer pages 193 through 199 in the pinned Latin De decretis
+    translation are available. Other inputs raise ValueError. TEI pb
+    markers govern the text until the next pb or the end of 1.17. The
+    prefix before the first marker has no assigned page. The alternate
+    folio in 1.10 leaves the printed page unchanged.
+
+    Zero-based, half-open Unicode offsets exclude boundary whitespace
+    and use the ordinary reading text, which omits notes and deletions.
+    The edition CLI continues to select exact section references.
+    """
+    if type(page) is not int or not 193 <= page <= 199:
+        raise ValueError("Expected an integer page from 193 to 199 in decrees-lat.")
+    _, body = _load_edition("decrees-lat")
+    # All seven breaks are inside paragraphs and occur in ascending order.
+    current = None
+    rows = []
+    for ref, paragraphs in _divisions(body):
+        first = None
+        for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
+            if start == end:
+                current = int(marker.attrib["n"])
+            elif current == page:
+                if first is None:
+                    first = start
+                last = end
+        if first is not None:
+            rows.append((ref, first, last))
+    return rows
+
+
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
     """Locate a printed page in the pinned Mason edition of Oration 28.
 
