@@ -48,13 +48,14 @@ with this one, leaving the rest of the example unchanged.
 
 ```python
 draft = [dict(leo, id="trial-link", url="https://a_b:0"),
-         dict(leo, id="trial-text")]
+         dict(leo, id="trial-text", document=None, grants=[])]
 ```
 
-Both copies retain Leo’s direct grant. The first receives two `url`
-diagnostics, `invalid edition hostname` for the underscore and
-`port must be positive` for the zero. The second keeps Leo’s catalog link
-and passes, so the preview projects 25 entries and exits 1.
+Although `trial-link` retains Leo’s direct grant, its edition link fails
+two independent checks. Both the Python preview and the command report
+`edition host contains forbidden character '_'` and `port must be positive`
+on the `url` field. Only the unlinked `trial-text` passes, so the preview
+projects 25 entries and the command exits 1.
 
 Removing the port leaves only the hostname error at `https://a_b`, while
 changing the link to `https://a:0` leaves only the port error. With
@@ -66,7 +67,8 @@ The preview and [catalog loader](../../casaubon/catalog.py) use the same
 [HTTPS checks](../../casaubon/registry.py) for the host and optional port.
 They reject user information, host characters such as `_`, `|`, `<`, `>`
 and `^`, and backslashes anywhere in the link. An underscore in the path
-is fine, as Leo’s own link illustrates. Offline
+is fine, as Leo’s own link illustrates. For example, `https://a/a_b`
+passes and `https://a:0/a_b` raises only the port error. Offline
 validation cannot establish whether the host resolves, whether the page
 is reachable or whether it contains the cited edition.
 

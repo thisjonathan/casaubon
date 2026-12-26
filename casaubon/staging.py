@@ -65,7 +65,9 @@ def _url(value, error):
             # Check the original host separately, preserving brackets around IPv6.
             authority = url.netloc.rpartition("@")[2]
             raw_host = re.match(r"\[[^]]*\]|[^:]*", authority)[0]
-            if any(c in host for c in "<>^|"):
+            if "_" in host:
+                messages.append("edition host contains forbidden character '_'")
+            elif any(c in host for c in "<>^|"):
                 messages.append("edition host contains a forbidden character")
             elif not _https("https://" + raw_host):
                 messages.append("invalid edition hostname")
