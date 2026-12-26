@@ -292,11 +292,30 @@ the same table in both worlds.
 Any function of this table must return the same verdict twice. Yet
 `Trial.baseline` certifies OPEN and `Trial.extended` certifies SUPPORTED
 for the pool. A’s answer about the Word’s birth distinguishes the trials.
-This necessity result concerns the chosen observation scheme. Other
-questions or encodings might also distinguish them.
+Would B’s answer do as well?
 
-What if the last column records the Word’s human birth in place of the
-title? Can those eight answers tell us whether A granted the Word’s birth?
+Even with divinity granted, B has no way to establish the Word’s
+human birth. Adding B’s OPEN answer to the eight entries above thus
+leaves the trials indistinguishable.
+[WordBirthObservations.noPredictorWithoutA](../../agda/Pooling.agda)
+rules out any function of those nine verdicts that always gives the
+pooled title under `WordBirthObservations.Only`. The earlier result
+alone left room for that ninth answer to settle the question.
+
+Exchanging A and B in the trial exchanges the rows of the table.
+Now A grants divinity and leaves the Word’s birth OPEN whether or
+not B grants that birth. With A supplying the ninth answer, all nine
+verdicts agree within this new pair. The pool still changes from OPEN
+to SUPPORTED because renaming the suppliers carries proofs of either
+sign across the exchange in both directions.
+[WordBirthObservations.noPredictorWithoutB](../../agda/Pooling.agda)
+therefore rules out dropping B’s answer too. Each speaker’s answer
+matters in this fixed scheme. Other questions or encodings might
+distinguish the trials too.
+
+What do we learn if we replace the title column with **both** answers
+about the Word’s human birth? Even these eight premise answers can
+leave the grounds of an affirmation obscure.
 Suppose instead that A grants the child’s human birth and identity
 with the Word, while B grants divinity. A can now infer the Word’s
 birth. Adding `A + born(word,mary,human)` changes none of the eight

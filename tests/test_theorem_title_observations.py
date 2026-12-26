@@ -128,6 +128,32 @@ class TitleObservationsTests(unittest.TestCase):
         self.assertIn("[WordBirthObservations.predict](../../agda/Pooling.agda)",
                       guide.read_text(encoding="utf-8"))
 
+    def test_each_word_birth_answer_is_indispensable(self):
+        for omitted, kept in (("A", "B"), ("B", "A")):
+            with self.subTest(omitted=omitted):
+                baseline = [(kept, "god(word)")]
+                before, titles = observe(baseline, EXTENDED)
+                after, more = observe(baseline + [(omitted, WORD_BIRTH)], EXTENDED)
+                self.assertEqual(before, {q: "supported" if q in baseline else "open"
+                                          for q in EXTENDED})
+                self.assertEqual(after, {**before, (omitted, WORD_BIRTH): "supported"})
+                self.assertEqual(titles, ("open", "open", "open"))
+                self.assertEqual(more, ("open", "open", "supported"))
+
+    def test_nine_answer_theorems_and_links(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition("module WordBirthObservations where")[2]
+        body = body.partition("\nmodule ")[0]
+        article = guide.read_text(encoding="utf-8")
+        for name in ("noPredictorWithoutA", "noPredictorWithoutB"):
+            with self.subTest(declaration=name):
+                self.assertIn(f"\n  {name} :", body)
+            with self.subTest(link=name):
+                self.assertIn(f"[WordBirthObservations.{name}](../../agda/Pooling.agda)", article)
+
     def test_word_birth_answers_do_not_identify_grants(self):
         child, identity, deity = PREMISES
         grants = [("A", child), ("A", identity), ("B", deity)]

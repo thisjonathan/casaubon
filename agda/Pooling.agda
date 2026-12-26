@@ -378,6 +378,10 @@ module WordBirthObservations where
                     (given byB , (λ { (given ()) })) ,
                     (noTitleB , (λ { (given ()) }))
 
+    birthOpenB : ∀ {P} → Status (Grants P B) wordBirth unsettled
+    birthOpenB = (λ { (rule-birth _ b) → Individual.noChild B b }) ,
+                 (λ { (given ()) })
+
   noOriginalPredictor : (f : Table → Verdict) →
     (∀ {Γ} → Only Γ → (t : Table) → Matches Γ t → Status (Pool Γ) title (f t)) → ⊥
   noOriginalPredictor f correct = distinct (trans first (sym second))
@@ -389,6 +393,57 @@ module WordBirthObservations where
                (correct {withBirth} permitted answers sameAnswers)
     distinct : unsettled ≡ supported → ⊥
     distinct ()
+
+  -- The table already includes both personal titles. Keep one more verdict.
+  PredictsNine : Voice → (Table → Verdict → Verdict) → Set₁
+  PredictsNine kept f = ∀ {Γ} → Only Γ → (t : Table) (v : Verdict) →
+    Matches Γ t → Status (Γ kept) wordBirth v → Status (Pool Γ) title (f t v)
+
+  private
+    open Trial
+    open StatusLaws.GrantEquivalence using (allQuestions)
+
+    -- Assign each speaker a role in Trial. Renaming the suppliers preserves
+    -- both signs in the pool, even though it can exchange the table rows.
+    module Rename (role : Voice → Voice) (undo : ∀ s → role (role s) ≡ s)
+                  (kept : Voice) (fixed : role kept ≡ B) where
+      world : Set → World
+      world P s = Grants P (role s)
+
+      table : Table
+      table s = answers (role s)
+
+      ninth : ∀ {P} → Status (world P kept) wordBirth unsettled
+      ninth rewrite fixed = birthOpenB
+
+      rename : ∀ {P g} → Pool (Grants P) g → Pool (world P) g
+      rename {P} {g} (via s h) = via (role s) (move s h)
+        where
+        move : ∀ t → Grants P t g → Grants P (role (role t)) g
+        move t x rewrite undo t = x
+
+      refute : ∀ f → PredictsNine kept f → ⊥
+      refute f correct = distinct (trans (agrees baseline) (sym (agrees extended)))
+        where
+        agrees : ∀ {P v} → Status (Pool (Grants P)) title v → v ≡ f table unsettled
+        agrees {P} {v} status =
+          allQuestions {Pool (Grants P)} {Pool (world P)}
+            (transport rename) (transport λ { (via s h) → via (role s) h })
+            title v (f table unsettled) status
+            (correct {world P} permitted table unsettled (λ s → sameAnswers (role s)) ninth)
+
+        distinct : unsettled ≡ supported → ⊥
+        distinct ()
+
+    exchange : Voice → Voice
+    exchange A = B
+    exchange B = A
+
+  noPredictorWithoutA : ∀ f → PredictsNine B f → ⊥
+  noPredictorWithoutA = Rename.refute (λ s → s) (λ _ → refl) B refl
+
+  noPredictorWithoutB : ∀ f → PredictsNine A f → ⊥
+  noPredictorWithoutB = Rename.refute exchange (λ { A → refl ; B → refl }) A refl
 
 module DenialObservation where
   open import Base using (tt; fst; snd; ⊥-elim)
