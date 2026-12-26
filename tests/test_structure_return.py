@@ -13,6 +13,29 @@ def common_times(rows):
 
 
 class RestorationTimes(unittest.TestCase):
+    def test_general_bounded_range_characterization(self):
+        study = ROOT / "docs/studies/14-restoration.md"
+        self.assertTrue(study.is_file())
+        prose = " ".join(study.read_text(encoding="utf-8").split()).replace("**", "")
+        self.assertIn(
+            "The exchange works for all persistent predicates with given individual "
+            "witnesses exactly when every function from $X$ to that scale has a "
+            "range bounded above in the scale.",
+            prose,
+        )
+
+    def test_persistent_healing_at_incomparable_dates(self):
+        # Order dates by inclusion. Each person is healed at every t >= f(x).
+        left, right = frozenset("a"), frozenset("b")
+        greatest = left | right
+        starts = (left, right)
+        for dates, expected in ((starts, set()), ((*starts, greatest), {greatest})):
+            with self.subTest(dates=dates):
+                rows = [{t for t in dates if start <= t} for start in starts]
+                for start, row in zip(starts, rows, strict=True):
+                    self.assertIn(start, row)
+                self.assertEqual(common_times(rows), expected)
+
     def test_persistence_and_relapse(self):
         # The same first recoveries can have disjoint or overlapping futures.
         temporary = ({0}, {1})
