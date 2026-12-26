@@ -889,12 +889,13 @@ letter already gives the pool a proof of precisely what A now affirms.
 [PriorDerivation.equivalence](../../agda/Attribution.agda) gives an exact
 condition for a single cumulative commitment of a signed claim p at either
 voice. **Every pooled derivation goes back exactly when the earlier pool
-already derives p.** For necessity, the later pool has a one-step proof of
-p from the new grant. Any backward map must take that proof to an earlier
-proof of p.
+already derives p.** The new grant gives the later pool a one-step proof
+of p. [PriorDerivation.necessary](../../agda/Attribution.agda) applies
+the proposed backward map to this proof to recover an earlier proof of p.
 
 An earlier proof of p suffices even when p serves as a premise in an
-argument for another claim. The function `substitute` inserts that proof
+argument for another claim. [PriorDerivation.backward](../../agda/Attribution.agda)
+uses `substitute` to insert that proof
 at every local leaf that uses the new grant. Each old local grant keeps
 its voice and each documentary clause keeps its book. Since the premises
 still establish the same claims, the function can rebuild each inference
@@ -958,6 +959,11 @@ A&B ? theotokos(mary)
 The [Python regression](../../tests/test_theorem_quote_voice.py) finds
 the same seven pooled signs in the two documentary trials. The five
 claims of `325` and three of `Arius` overlap on `begotten(word,father)`.
+Even after A assents, the pooled explanation still cites Arius for
+the affirmation. The [interpreter](../../casaubon/dialogue.py#L116-L135)
+considers books before local grants and keeps the first proof it finds.
+Here even the citation conceals the change in what the readers share.
+
 With `B ~ priorabsence(word)` in place of `B uses Arius`, B remains a
 participant but the letter drops out. Now A’s report leaves the pool
 OPPOSED and A’s commitment makes it BOTH.
@@ -1005,8 +1011,10 @@ reverse inclusion ([Distributed.noReverseInclusion](../../agda/Attribution.agda)
 A’s own lack of a prior proof rules out backward private transport
 ([Distributed.noPrivateBackward](../../agda/Attribution.agda)).
 
-In the extended pool the direct commitment and the older argument by
-`rule-title` have distinct last steps. Under substitution the commitment
+Here the pooled explanation does reveal A’s assent. Since local grants
+enter before any inference runs, the display cites A’s commitment on
+turn four in place of the inference by `title`. Both proofs remain available
+in Agda and have distinct last steps. Under substitution the commitment
 expands to the original joint argument
 ([Distributed.replaceCommitment](../../agda/Attribution.agda)).
 [Distributed.collapse](../../agda/Attribution.agda) shows that substitution
@@ -1015,6 +1023,8 @@ takes both to the same earlier proof. The backward map can erase provenance.
 A second pair of runs replaces the title on line four alone with
 `born(word,mary,human)`, again comparing `~` and `+`. The five signs
 remain the same. A still lacks divinity and leaves the title OPEN.
+The pooled explanation now ends in `title` in both runs. Only by following
+its birth premise can we see A’s commitment replace the joint inference.
 [Distributed.titleAfterBirth](../../agda/Attribution.agda) applies the
 verdict theorem to the title using the earlier proof of the Word’s birth.
 [Distributed.nested](../../agda/Attribution.agda) checks the change
