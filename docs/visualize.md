@@ -92,8 +92,14 @@ mapping throughout.
 relation. Its vertices are the maximal supplier families in the full
 corpus. Selecting a letter reveals the argument, the witnesses and the
 intersections with other families. **All labelled supports** includes
-proofs with smaller or identical supplier sets. With the original
-reading, **Passion + title + mind** followed by **Collapse free faces**
+proofs with smaller or identical supplier sets. Each entry pairs a
+conclusion with a set of premises. For example, Leo’s assertion of
+crucifixion can support two conclusions, crucifixion itself and the
+Word’s suffering. These count as two entries even though the premise
+is the same. Repeating the proof of suffering from crucifixion adds
+no further entry.
+
+With the original reading, **Passion + title + mind** followed by **Collapse free faces**
 reduces the five-family nerve to a circle. A crossing of lines alone
 carries no information. The list of maximal faces specifies exactly
 which groups have a witness in common.

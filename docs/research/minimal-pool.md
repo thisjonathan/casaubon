@@ -16,10 +16,12 @@ the Word’s human birth, leaves the minimum at eight. A speaker who
 grants that birth directly leaves a partner just as much to supply
 as one who affirms both the child’s birth and his identity with the
 Word. In either case support for the title turns on the Word’s
-divinity.
+divinity. But if a speaker can later question the inference from
+the child’s birth to the Word’s, the reader needs to know whether
+the latter had independent support. The minimum then rises to ten.
 
 The [contextual equivalence theorem](theory.md#the-smallest-report-for-arbitrary-pooling)
-explains both results. Each private state determines a row of pooled
+explains how to count these messages. Each private state determines a row of pooled
 answers, one for every possible partner. Two states can share a message
 exactly when their rows agree. [Contextual.Pool](../../agda/Contextual.agda)
 proves that states with identical rows can replace one another and
@@ -127,7 +129,8 @@ of the Catholic–Assyrian declaration (`1994`) under
 includes both W and the title. Our hypothetical trial admits only W
 as an extra input. With B supplying D alone, A’s silence leaves the
 title open, whereas W completes the argument. So does CI.
-No partner can distinguish W from CI by asking about the title.
+Under the agreed rules no partner can distinguish W from CI by asking
+about the title.
 Either contribution settles the birth premise, leaving only the
 question whether D is available.
 
@@ -151,7 +154,8 @@ eight reports.
 
 A denial works differently. For each of the eight reports, the reader
 can tell whether A supplied N if B supplies CID without a denial.
-The verdict is SUPPORTED without N and BOTH with it. Even in the presence of a denial, the earlier partners can still
+The verdict is SUPPORTED without N and BOTH with it. Even in the
+presence of a denial, the earlier partners can still
 expose every difference in positive support. Allowing N independently
 at either voice therefore doubles the minimum alphabet for each
 speaker. One extra bit suffices to record N, bringing the cost from
@@ -469,6 +473,117 @@ on CD. Neither editorial trial alters the indexed denial about the
 origin of divinity. The editor chooses the grants before we take
 closure, and that choice stays fixed as we vary the questions.
 
+## What if one speaker withdraws permission?
+
+Suppose an editor keeps every grant in the reading of Cyril II and
+also records W directly. This change would be invisible even to a
+reader who knew **every consequence** of `431`. Under the
+[pooling law](theory.md#which-distinctions-between-presentations-matter-under-which-operations),
+adding further grants could never expose it while the rules stayed
+fixed. Yet a reader might accept the identity of the child and still
+ask what warrants attributing this particular birth to the Word.
+Could the report already sent answer that objection?
+
+Both speakers initially accept all the rules. Once they have sent
+their messages, either may publicly withhold one specified rule.
+The reader then starts again from the union of the direct grants,
+using only rules both speakers still accept. The
+[comparison on common grounds](theory.md#what-if-the-inference-itself-is-in-dispute)
+also requires agreement on the grants, which would lose the division
+of labour in case 10. Here either voice can contribute a premise
+and either can veto an inference. If one voice’s permission sufficed,
+the other speaker would keep the rule in force. The veto is a
+hypothetical condition outside the dialogue language.
+
+In the shortened exchange, withholding `birth` leaves C with A and
+ID with B. The pool still has CID, but the proof stops before W.
+To see what the old message hides, let A supply CI and B supply D,
+then compare that exchange with one in which A supplies CIW.
+Before the veto A’s two presentations have identical closure and
+both pools support the title. After the veto, CI leaves the title
+OPEN with this partner, whereas CIW keeps it SUPPORTED. Carrying W
+forward as a premise from the first proof would silently give the
+shorter reading the independent warrant at issue.
+
+The same difference survives when we restore the rest of `431`.
+The indexed denial about the origin of divinity stands in both
+readings. Withholding `title` instead leaves both readings able to
+establish W and neither able to prove the title. By contrast, the
+full [mapping for `1994`](../../sources/04-ephesus/case.json#L37-L48)
+grants the title itself, so it survives either veto. For the
+[declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
+we consulted only the local mapping. The trials concern how an editor
+records the argument and attribute no veto to either witness.
+
+### When does the old report suffice?
+
+The [row theorem](../../agda/Contextual.agda) applies directly if
+we take the observation to be the pair of verdicts before and after
+withdrawal. Since the choice comes after the messages, the reader
+must be able to recover either answer from them. Two states may
+therefore share a message exactly when they agree in both tables
+against every partner. To decide whether any old class splits, we
+can use the maximal zeros introduced above, this time on the direct
+grant sets themselves.
+
+**Criterion.** Allow every subset of a finite inventory at either
+voice. For each monotone sign of the later verdict, consider every
+inclusion-maximal grant set that fails to establish it. The original
+row report suffices exactly when **each such failure is the greatest
+member of its original class**.
+
+**Proof.** Equal rows stay equal when we add the same grants to both
+states. In particular, the union of two equivalent sets belongs to their
+class, so each finite class has a greatest member. If a maximal
+failure has a strictly larger equivalent set, the latter succeeds even
+with the empty partner.
+
+Conversely, suppose a partner separates two equivalent sets on a later
+sign. After adding that partner we still have two equivalent sets,
+a failure $F$ and a success $S$. Extend $F$ to a maximal failure
+$M$. Adding $M$ to both gives equivalent sets $M$ and $S\cup M$.
+The latter succeeds by monotonicity and therefore strictly contains
+$M$. This proves the criterion.
+
+One extra grant always suffices to witness a split. If $L$ is a
+strictly larger set equivalent to $M$, choose any $g$ in $L\setminus M$.
+Adding it to both leaves $L$ unchanged, so $M\cup\{g\}$ still has
+the old row of $M$. Maximality makes that one addition decisive
+for the later sign.
+
+Without `birth`, support requires WD. The two maximal failures omit
+just W or just D. The first contains CI, so it can conceal the
+addition of W. The second already contains W and adding D changes
+the original verdict. Without `title`, even the entire inventory
+fails to prove the title, so the only maximal failure is already
+greatest. Denial is independent throughout. Where N is available,
+its one maximal failure lacks just N, whose addition changes the
+original verdict even with an empty partner.
+
+| Inputs | Rule withheld | Changed pairs | Later alone | Both stages |
+| --- | --- | ---: | ---: | ---: |
+| CIDW | `birth` | 27 | 4 | 10 |
+| CIDW | `title` | 171 | 1 | 8 |
+| CIDWN | `birth` | 108 | 8 | 20 |
+| CIDWN | `title` | 684 | 2 | 16 |
+
+The last two columns count messages per speaker. Losing `title`
+changes more verdicts but requires no extra information because
+positive support disappears uniformly. Losing `birth` leaves the
+reader who wants only the later answer with two questions about
+support. Was W granted, and was D granted? A partner can test each
+by supplying the other. To recover both stages, the old CI row in
+the birth table splits into CI alone and the four entries containing
+W. Together with the other three rows that gives five possibilities,
+each with or without D. Independent denial doubles the message counts
+and quadruples the changed pairs because either speaker can supply N
+without concealing a loss of support.
+
+Asking about C alongside the original title also took twenty messages
+with N. The coincidence hides a difference in what the reader learns.
+W and CW disagree on C but survive the same vetoes. CI and CIW agree
+on C yet separate when a partner supplies D and withholds `birth`.
+
 ## Exhaustive check
 
 | Inputs | States each | Pairs | Messages each | OPEN | SUPPORTED | OPPOSED | BOTH |
@@ -505,10 +620,14 @@ pairs, 63 use W alone, 27 use CI alone and 81 admit both. Thus the
 144 displays of W conceal 81 opportunities to recover the inference
 from identity. The other 85 pairs are OPEN.
 
-Both test modules run offline from the repository root.
+The [withdrawal test](../../tests/test_grounds_weakening.py) uses
+the last two inventories, exhausting 256 and 1,024 ordered pairs
+respectively for each rule. It checks the later and paired rows,
+the maximal failures of each sign and the counts printed above.
+All three test modules run offline from the repository root.
 
 ```sh
-python3.12 -B -m unittest tests.test_inquiry_minimal_pool tests.test_structure_join
+python3.12 -B -m unittest tests.test_inquiry_minimal_pool tests.test_structure_join tests.test_grounds_weakening
 ```
 
 [Pooling.agda](../../agda/Pooling.agda) rules out recovering the pooled
@@ -523,6 +642,9 @@ and `Contextual.Pool.lower` gives the general constraint on encoders.
 The numerical minima, the trials with N and Python’s choice among
 birth proofs lie outside those Agda results. Forward closure and
 backward certificates share inputs. Agda checks the emitted contexts.
+[Agreement](../../agda/Agreement.agda)
+proves the equivalence of restricting rules and guarding them with
+input permissions. The withdrawal criterion is a paper proof.
 
 The [proof guide](../laws/Conversation.md#which-questions-recover-the-pooled-proof)
 leaves open how much a speaker must send if any encoding is allowed.
@@ -539,10 +661,12 @@ In the opening exchange, B supplies identity and divinity. With only
 the original three premises available, the title therefore turns on
 whether A supplies the child’s birth. Now suppose B supplies divinity
 alone and A may grant the Word’s birth directly. The reader must be
-able to distinguish W from silence. Yet no partner can make the title
-verdict turn on whether that birth was granted or derived. That is why
-admitting W changes what each speaker must notice while leaving the
-unrestricted minimum at eight messages per speaker without N.
+able to distinguish W from silence. So long as both speakers accept
+the transfer of birth, the report can leave the grounds of W
+unspecified. That is why the unrestricted minimum without N
+remains eight messages per speaker. Once either speaker can withdraw
+permission, we must also know whether the Word’s human birth had
+an independent warrant. That question raises the minimum to ten.
 
 The same eight messages would hide whether Cyril’s identity premise
 still does any work. Recovering the displayed route takes ten, and
