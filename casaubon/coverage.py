@@ -450,6 +450,21 @@ def _fraction(totals):
             "{one} with one, {multiple} with multiple").format(**totals)
 
 
+def _closure_lines(rows):
+    yield "\nSigned closure by document · linked excerpts → full mapping"
+    yield "Lost signs follow only from the full mapping. OPEN is relative to each fragment."
+    for key, row in rows.items():
+        yield (f"\n[{key}] linked grants {len(row['linked_grants'])} · "
+               f"linked signs {len(row['linked'])} · full signs {len(row['full'])} · "
+               f"lost {len(row['lost'])}")
+        for sign in row["lost"]:
+            yield f"  Lost · {sign}"
+        yield f"  Changed signed readings · {len(row['changed_readings'])}"
+        for cell in row["changed_readings"]:
+            yield (f"    {cell['phrase']} ({cell['sense']}) · {cell['claim']} · "
+                   f"{cell['linked'].upper()} → {cell['full'].upper()}")
+
+
 def format_text(report):
     totals = report["totals"]
     lines = list(_priorities(report)) if "worklist" in report else []
@@ -481,13 +496,20 @@ def format_text(report):
         lines.extend(["", f"Document-linked excerpts without grants · {len(report['empty_grants'])}"])
         for p in report["empty_grants"]:
             lines.append("  [{document}] {id} ({language}) · {work} · {locator}".format(**p))
+    if "closures" in report:
+        lines.extend(_closure_lines(report["closures"]))
     return "\n".join(lines)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description=__doc__, epilog="Example: python3.12 -B -m casaubon.coverage --empty-grants --json")
+        description=__doc__, epilog="Example: python3.12 -B -m casaubon.coverage --empty-grants --json "
+                                    "or python3.12 -B -m casaubon.coverage --closures --json")
     parser.add_argument("--json", action="store_true", help="emit the inventory as JSON")
+    parser.add_argument("--closures", action="store_true",
+                        help="compare the union of linked grants with each full mapping "
+                             "under registered rules, showing lost signs and changed "
+                             "registered readings for each document separately")
     parser.add_argument("--worklist", action="store_true",
                         help="rank uncovered grants by replay judgments and proof routes")
     parser.add_argument("--intersections", action="store_true",
@@ -506,6 +528,8 @@ def main(argv=None):
             report = audit(registry.DOCS, passages, include_empty_grants=args.empty_grants)
         if args.intersections:
             report["intersections"] = _overlaps(registry.DOCS, passages, report)
+        if args.closures:
+            report["closures"] = compare_closures(registry.DOCS, passages, include_reading_gaps=True)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     output = json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report)
