@@ -145,3 +145,28 @@ def common_bridges(claim, *, trial=False, given=()):
         unions = (prior | route.bridges for prior in family for route in routes)
         family = theory.minimal(s for s in unions if not _RIVALS <= s)
     return theory.residual(family, given)
+
+
+def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
+    """Minimal additions proving claim everywhere and its opposite nowhere.
+
+    Supply a finite iterable of complete permission sets, or None for all
+    compatible choices. Only sets extending given qualify. An empty family
+    means impossible, while {frozenset()} means given already works.
+    """
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    routes = common_bridges(claim, trial=trial, given=given)
+    opposite = claim[1:] if claim.startswith("!") else "!" + claim
+    forbidden = {g.bridges for act in acts() for g in grounds(act, opposite, trial=trial)}
+
+    # Without further restrictions, shrinking to a proof cannot add opposition.
+    # A supplied family, however, need not contain that smaller assignment.
+    if admissible is None:
+        candidates = (given | route for route in routes)
+    else:
+        candidates = (_choices(s, available) for s in admissible)
+    solutions = (s for s in candidates
+                 if given <= s and any(route <= s for route in routes)
+                 and not any(block <= s for block in forbidden))
+    return theory.residual(solutions, given)

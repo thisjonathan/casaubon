@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from zipfile import ZipFile
 import unittest
+from unittest.mock import patch
 
 from casaubon import reception as r
 from casaubon.corpus import DOCS
@@ -38,6 +39,79 @@ def expected(keys, choices, *, trial=False):
 
 
 class ReceptionTests(unittest.TestCase):
+    def test_unopposed_reference(self):
+        self.assertTrue(hasattr(r, "unopposed_bridges"))
+        question = "divine-referent"
+        broad = {"broad-exclusion"}
+        for trial in (False, True):
+            route = frozenset({"essential-is-divine", "power-as-referent"})
+            if trial:
+                route |= {"iron-identifies-power"}
+            self.assertEqual(r.common_bridges(question, trial=trial, given=broad), {route})
+            self.assertEqual([r.read(a, trial=trial, bridges=route | broad)[question]
+                              for a in r.acts()], ["both", "both", "supported", "supported"])
+            self.assertEqual(r.unopposed_bridges(question, trial=trial), {route})
+            self.assertEqual(r.unopposed_bridges(question, trial=trial, given=broad), set())
+            self.assertEqual(r.unopposed_bridges(question, trial=trial, given=route),
+                             {frozenset()})
+        study = Path(__file__).resolve().parents[1] / "docs/history/command-and-touch.md"
+        self.assertIn("unopposed_bridges(", study.read_text(encoding="utf-8"))
+
+    def test_unopposed_assignments_against_local_readings(self):
+        self.assertTrue(hasattr(r, "unopposed_bridges"))
+        for trial, vocabulary, count in ((False, r.BRIDGES, 16), (True, r.TRIAL_BRIDGES, 48)):
+            choices = [s for s in subsets(vocabulary)
+                       if not {"essential-is-divine", "essential-is-human"} <= s]
+            self.assertEqual(len(choices), count)
+            rows = {s: [r.read(a, bridges=s, trial=trial) for a in r.acts()] for s in choices}
+            for question in rows[frozenset()][0]:
+                for sign, verdict in ((question, "supported"), ("!" + question, "opposed")):
+                    working = {s for s, answers in rows.items()
+                               if all(row[question] == verdict for row in answers)}
+                    for given in choices:
+                        additions = {s - given for s in working if given <= s}
+                        minima = {s for s in additions if not any(t < s for t in additions)}
+                        self.assertEqual(r.unopposed_bridges(sign, given=given, trial=trial,
+                                                             admissible=iter(choices)),
+                                         minima, (trial, sign, given))
+
+    def test_unopposed_restricted_families(self):
+        self.assertTrue(hasattr(r, "unopposed_bridges"))
+        reference = "divine-referent"
+        power = "power-as-referent"
+        essential = frozenset({"essential-is-divine"})
+        minimum = essential | {power}
+        larger = minimum | {"lesson-as-referent"}
+        restricted = [s for s in subsets(r.BRIDGES) if s != minimum]
+        self.assertEqual(r.unopposed_bridges(reference, admissible=restricted), {larger})
+        self.assertEqual(r.unopposed_bridges(reference, given=minimum, admissible=restricted),
+                         {frozenset({"lesson-as-referent"})})
+        dependent = [s for s in subsets(r.BRIDGES) if power not in s or "broad-exclusion" in s]
+        self.assertEqual(r.unopposed_bridges(reference, admissible=dependent), set())
+        self.assertEqual(r.unopposed_bridges("divine-both", admissible=dependent), {essential})
+        alternatives = [essential, {power, "broad-exclusion"}, minimum]
+        self.assertEqual(r.unopposed_bridges("life-by-touch", admissible=alternatives),
+                         {essential, frozenset({power, "broad-exclusion"})})
+        self.assertEqual(r.unopposed_bridges("life-by-touch", admissible=[]), set())
+        self.assertEqual(r.unopposed_bridges("life-by-touch", given=essential,
+                                             admissible=[set()]), set())
+        with self.assertRaises(ValueError):
+            r.unopposed_bridges("unknown", admissible=[])
+        with self.assertRaises(ValueError):
+            r.unopposed_bridges(reference, admissible=[{"iron-identifies-power"}])
+        with self.assertRaises(ValueError):
+            r.unopposed_bridges(reference, trial=True,
+                                 admissible=[essential | {"essential-is-human"}])
+
+    def test_unopposed_denial_in_the_early_works(self):
+        self.assertTrue(hasattr(r, "unopposed_bridges"))
+        early = {key: row for key, row in r.acts().items() if key in ("op8", "op7")}
+        with patch.object(r, "acts", return_value=early):
+            denial = "!divine-referent"
+            self.assertEqual(r.unopposed_bridges(denial), {frozenset({"broad-exclusion"})})
+            # Only Op. 8 now has a positive proof. A single objection suffices.
+            self.assertEqual(r.unopposed_bridges(denial, given={"power-as-referent"}), set())
+
     def test_disputed_early_readings(self):
         self.assertTrue(hasattr(r, "TRIAL_BRIDGES"))
         link = "iron-identifies-power"

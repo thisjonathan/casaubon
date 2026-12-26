@@ -231,6 +231,38 @@ that cause in *Opusculum* 8. On the broader reading of the exclusion
 this leaves only the objection to divine reference, where the original
 comparison yielded a conflict.
 
+## Can the same gloss stand in all four works?
+
+Suppose the burning iron does identify the power at work in both
+means, and that this power determines what Cyril calls one. A reader
+who also takes the exclusion at 108C–109A in its wider sense now has
+two arguments in *Opusculum* 8 pointing in opposite directions. The
+same difficulty arises in *Opusculum* 7 if the essential activity is
+divine and the qualification at 85D–88A has equally wide scope.
+Although the later works supply the proposed gloss without objection,
+neither can answer an objection in an earlier work.
+
+The [criterion for shared permissions](../research/theory.md#when-do-shared-permissions-force-a-clash)
+explains the asymmetry. A defence of uniform reference needs a proof
+in each work, whereas a single local argument against that reference
+defeats the claim that it stands unopposed throughout. The distinction
+matters even for a reader who has yet to decide the scope of either
+objection. Suppose an editor insists that whoever takes the divine
+power to determine the meaning of the singular must also reckon with
+the prohibition of a natural reading in its widest sense. Under that
+hypothetical convention every defence of uniform divine reference
+brings the early objections with it. Agreement about divine efficacy
+survives because identifying the power that restores life commits us
+to neither decision about the singular.
+
+One could resist the convention on historical grounds. If Maximus
+objects only to positing an operation natural to the incarnate whole,
+the objection leaves room for reference to the divine activity alone.
+The iron analogy would still have to establish identity of power, and
+the reader would still have to explain why that power exhausts the
+meaning of Cyril’s expression. The comparison locates the cost of this
+defence without deciding between it and van Loon’s account.
+
 ## Reproducing the comparison
 
 From the repository root the following prints the six answers
@@ -287,9 +319,46 @@ PY
 python3.12 -B -m unittest tests.test_reception
 ```
 
+For unopposed agreement, `unopposed_bridges` accepts a question or its
+denial prefixed with `!`. With all clauses fixed, the original comparison
+allows 16 choices of four permissions. The trial allows 48, since the
+essential activity has three readings including suspension and the four
+other permissions vary independently. Omitting `admissible` allows all
+compatible choices. A supplied finite family lists complete assignments,
+of which only those containing `given` qualify. Unknown permissions and
+joint selection of the rival readings raise `ValueError`.
+
+```sh
+python3.12 -B - <<'PY'
+from itertools import combinations
+from casaubon.reception import BRIDGES, common_bridges, unopposed_bridges
+
+q = "divine-referent"
+route = frozenset({"essential-is-divine", "power-as-referent"})
+broad = {"broad-exclusion"}
+assert common_bridges(q, given=broad) == {route}
+assert unopposed_bridges(q, given=broad) == set()
+assert unopposed_bridges(q, given=route) == {frozenset()}
+assert unopposed_bridges(q, trial=True) == {route | {"iron-identifies-power"}}
+
+choices = [set(s) for n in range(len(BRIDGES) + 1) for s in combinations(BRIDGES, n)]
+policy = [s for s in choices if "power-as-referent" not in s or broad <= s]
+assert unopposed_bridges(q, admissible=policy) == set()
+assert unopposed_bridges("divine-both", admissible=policy) == {frozenset({"essential-is-divine"})}
+PY
+```
+
+An empty family here means no permitted solution, while the empty
+addition means the accepted permissions already suffice. The calculation
+minimizes additions **after** checking admissibility. For example, if
+only the two-permission route itself is withheld from the original 16
+choices, adding `lesson-as-referent` to it gives the smallest remaining
+unopposed solution. That extra permission reflects the editor’s
+restriction. The proof of divine reference never uses it.
+
 The [independent checks](../../tests/test_reception.py) compare both signs
-with direct truth conditions for every clause subset in each record.
-The trial has 48 admissible choices, three assignments including suspension
-times sixteen combinations of the remaining four permissions. The records remain
+with direct truth conditions for every clause subset in each record
+and check the new calculation against separate readings of all four
+works. These permissions are hypothetical. The records remain
 outside the registered corpus and the shared rules. No judgment of
 the example dialogues depends on this reconstruction.
