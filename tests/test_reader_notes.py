@@ -11,11 +11,45 @@ from casaubon.registry import DOCS, ROOT
 from tests.test_reader import snapshot
 
 
+def keyboard_plans(guide):
+    return [json.loads(block) for block in re.findall(
+        r"```json\n(\{.*?\})\n```", guide, re.DOTALL)]
+
+
 class ReadingListTests(unittest.TestCase):
     def test_edit_note_centers_editor_after_textarea_focus(self):
         edit = re.search(r"function editNote\(id\) \{(.*?)\n\}", reader.render(), re.DOTALL)
         self.assertIsNotNone(edit, "missing note editor handler")
         self.assertRegex(edit[1], r'note\.focus\(\);\s*editor\.scrollIntoView\(\{block:"center"\}\);')
+
+    def test_keyboard_routes_past_search_controls(self):
+        # The filters precede both the card links and the note buttons.
+        # Derive the distances from the rendered controls so a new checkbox
+        # cannot silently invalidate the guide's keyboard instructions.
+        page = reader.render()
+        filters = page.split('<section aria-label="Find passages">', 1)[1].split("</section>", 1)[0]
+        controls = re.findall(r'<(?:input|select|button)\b[^>]*\bid="([^"]+)"', filters)
+        guide = (ROOT / "docs/reader/README.md").read_text(encoding="utf-8")
+        narrow, wide = (plan["steps"] for plan in keyboard_plans(guide))
+
+        def route(steps, start, target, tail, prefix=()):
+            origin = controls.index(start) if start else -1
+            distance = controls.index(target) - origin
+            keys = ["Tab" if distance > 0 else "Shift+Tab"] * abs(distance)
+            self.assertIn([*prefix, *keys, *tail], [step["keys"] for step in steps])
+
+        route(narrow, "document", "plain", ["Enter"])
+        route(narrow, "query", "matches", list("arius-b") + ["Tab", "Enter"])
+        route(narrow, "query", "openA", ["Enter"], prefix=["Enter"])
+        route(wide, None, "grant", list("pri"))
+        route(wide, "matches", "query", list("zzz"))
+        route(wide, "document", "matches", list("john-f"))
+
+        # On the fresh desk the two card links and Back to search intervene.
+        first = len(controls) + 4
+        prose = " ".join(guide.split())
+        self.assertIn(f"Press Tab {first} times for **Add or edit A**", prose)
+        self.assertIn(f"with {first + 1} Tabs for **Add or edit B**", prose)
 
     def latin_prefix_matches(self, steps, ids):
         # Earlier searches can also focus the results. Only follow Latin + Unlinked.
@@ -39,8 +73,7 @@ class ReadingListTests(unittest.TestCase):
         rows = snapshot(reader.render())
         latin = [r["passage"] for r in rows
                  if r["passage"]["language"] == "la" and r["mapping"] is None]
-        plans = [json.loads(block) for block in re.findall(
-            r"```json\n(\{.*?\})\n```", guide, re.DOTALL)]
+        plans = keyboard_plans(guide)
         self.assertEqual([plan["width"] for plan in plans], [320, 1280])
         total = [f"{len(rows)} passages"]
         for plan in plans:
