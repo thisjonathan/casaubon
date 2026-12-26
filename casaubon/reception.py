@@ -170,3 +170,33 @@ def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
                  if given <= s and any(route <= s for route in routes)
                  and not any(block <= s for block in forbidden))
     return theory.residual(solutions, given)
+
+
+def local_exceptions(claim, *, given, trial=False):
+    """Minimal (act, permission) withdrawals leaving only the requested sign.
+
+    Start every act with the same valid assignment and retain all clauses.
+    An empty family means impossible. A single empty set needs no exception.
+    """
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    opposite = claim[1:] if claim.startswith("!") else "!" + claim
+    repairs = {frozenset()}
+    for act in acts():
+        proofs = [g.bridges for g in grounds(act, claim, trial=trial) if g.bridges <= given]
+        if not proofs:
+            return frozenset()
+
+        # Break every enabled opposing proof. Larger cuts cannot revive a
+        # lost proof of the requested sign, so minimize after each step.
+        cuts = {frozenset()}
+        for objection in grounds(act, opposite, trial=trial):
+            if objection.bridges <= given:
+                cuts = theory.minimal(cut | {b} for cut in cuts for b in objection.bridges)
+        local = [frozenset((act, b) for b in cut) for cut in cuts
+                 if any(proof.isdisjoint(cut) for proof in proofs)]
+        # Act labels make these coordinates disjoint, preserving minimality.
+        repairs = {prior | extra for prior in repairs for extra in local}
+        if not repairs:
+            break
+    return frozenset(repairs)

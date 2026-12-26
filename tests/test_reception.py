@@ -1,5 +1,5 @@
 """Independent truth conditions for the command-and-touch experiment."""
-from itertools import combinations
+from itertools import combinations, product
 import json
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -39,6 +39,68 @@ def expected(keys, choices, *, trial=False):
 
 
 class ReceptionTests(unittest.TestCase):
+    def test_local_exceptions_keep_both_restrictions(self):
+        self.assertTrue(hasattr(r, "local_exceptions"))
+        q = "divine-referent"
+        broad = "broad-exclusion"
+        given = {"essential-is-divine", "power-as-referent", broad}
+        self.assertEqual(r.local_exceptions(q, given=iter(given)),
+                         {frozenset({("op7", broad), ("op8", broad)})})
+        for here, other in (("op7", "op8"), ("op8", "op7")):
+            self.assertEqual(r.read(here, bridges=given - {broad})[q], "supported")
+            self.assertEqual(r.read(other, bridges=given)[q], "both")
+            self.assertEqual(r.read(here, bridges=given, omit={"restriction"})[q],
+                             "supported")
+            self.assertTrue(r.grounds(here, "!" + q))
+            self.assertFalse(r.grounds(here, "!" + q, omit={"restriction"}))
+        self.assertEqual(r.local_exceptions("divine-both", given=given), {frozenset()})
+        self.assertEqual(r.local_exceptions(q, given=given - {"essential-is-divine"}), set())
+        self.assertEqual(r.local_exceptions(q, given=given, trial=True), set())
+        study = Path(__file__).resolve().parents[1] / "docs/history/command-and-touch.md"
+        self.assertIn("local_exceptions(", study.read_text(encoding="utf-8"))
+
+    def test_local_exceptions_validate_before_withholding(self):
+        self.assertTrue(hasattr(r, "local_exceptions"))
+        with self.assertRaises(ValueError):
+            r.local_exceptions("unknown", given=())
+        with self.assertRaises(ValueError):
+            r.local_exceptions("life-by-touch", given={"iron-identifies-power"})
+        with self.assertRaises(ValueError):
+            r.local_exceptions("life-by-touch", trial=True,
+                               given={"essential-is-human", "essential-is-divine"})
+
+    def test_local_exceptions_for_a_denial_have_alternative_cuts(self):
+        self.assertTrue(hasattr(r, "local_exceptions"))
+        early = {a: row for a, row in r.acts().items() if a in ("op7", "op8")}
+        power = "power-as-referent"
+        essential = "essential-is-divine"
+        given = {power, essential, "broad-exclusion"}
+        with patch.object(r, "acts", return_value=early):
+            self.assertEqual(r.local_exceptions("!divine-referent", given=given),
+                             {frozenset({("op8", power), ("op7", b)})
+                              for b in (power, essential)})
+
+    def test_local_exceptions_against_maximal_retained_choices(self):
+        self.assertTrue(hasattr(r, "local_exceptions"))
+        for trial, vocabulary, count in ((False, r.BRIDGES, 16), (True, r.TRIAL_BRIDGES, 48)):
+            choices = [s for s in subsets(vocabulary)
+                       if not {"essential-is-divine", "essential-is-human"} <= s]
+            self.assertEqual(len(choices), count)
+            rows = {a: {s: r.read(a, bridges=s, trial=trial) for s in choices}
+                    for a in r.acts()}
+            for q in rows["op8"][frozenset()]:
+                for sign, verdict in ((q, "supported"), ("!" + q, "opposed")):
+                    for given in choices:
+                        maxima = {}
+                        for act, table in rows.items():
+                            good = [s for s in choices if s <= given and table[s][q] == verdict]
+                            maxima[act] = [s for s in good if not any(s < t for t in good)]
+                        repairs = {frozenset((a, b) for a, keep in zip(rows, kept)
+                                             for b in given - keep)
+                                   for kept in product(*maxima.values())}
+                        self.assertEqual(r.local_exceptions(sign, given=given, trial=trial),
+                                         repairs, (trial, sign, given))
+
     def test_unopposed_reference(self):
         self.assertTrue(hasattr(r, "unopposed_bridges"))
         question = "divine-referent"

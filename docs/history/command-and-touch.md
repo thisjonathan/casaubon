@@ -260,8 +260,36 @@ objects only to positing an operation natural to the incarnate whole,
 the objection leaves room for reference to the divine activity alone.
 The iron analogy would still have to establish identity of power, and
 the reader would still have to explain why that power exhausts the
-meaning of Cyril’s expression. The comparison locates the cost of this
-defence without deciding between it and van Loon’s account.
+meaning of Cyril’s expression.
+
+How much turns on reading the two prohibitions alike? Suppose we
+begin with the three permissions that produce the clash and now
+allow exceptions passage by passage. Even if the danger of collapsing
+the natures warrants a narrower reading in *Opusculum* 8, that argument
+alone leaves the qualification *οὐ φυσικὴν* in *Opusculum* 7 to be
+explained. Conversely, reading the latter in light of the distinction
+between command and touch leaves the objection in *Opusculum* 8 intact.
+Uniform divine reference stands unopposed only if we withhold the broad
+inference **in both places** while preserving the grounds for the gloss.
+Agreement about the power that gives life needs neither exception.
+
+An excerpt ending before the objection in *Opusculum* 8 would likewise
+leave the gloss unopposed there. Yet a reader of the full selection
+can recover the objection simply by reconsidering the scope of
+*φυσικὴν ἢ ὑποστατικὴν* at 108C–109A. A reader of the excerpt must
+first recover the missing evidence. The identical answers conceal
+that difference in what it takes to challenge them. Neither answer
+decides between continuity of reference and van Loon’s account.
+
+This is another application of the shared permission criterion, with
+each permission now indexed by work. Every argument for the opposite
+sign must lose at least one permission, while some argument for the
+requested sign must survive in each work. Since an exception in one
+work affects no other, the minimal solutions are exactly the unions of
+local minima. Any smaller successful union would improve at least one
+local solution. Conversely, replacing a nonminimal local choice by a
+smaller successful one would improve the whole. Withholding permissions
+can never supply a missing proof.
 
 ## Reproducing the comparison
 
@@ -356,9 +384,34 @@ choices, adding `lesson-as-referent` to it gives the smallest remaining
 unopposed solution. That extra permission reflects the editor’s
 restriction. The proof of divine reference never uses it.
 
+For local exceptions, `given` fixes the entire starting assignment.
+The earlier hypothetical dependency between permissions is relaxed
+here. Each work can retain any subset of that assignment, at most
+16 possibilities per work in the original comparison or 32 in the
+trial, where at most five permissions can coexist. The calculation
+retains every clause and returns all inclusion-minimal sets of pairs
+giving the work and the permission withheld there.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.reception import local_exceptions
+
+given = {"essential-is-divine", "power-as-referent", "broad-exclusion"}
+assert local_exceptions("divine-referent", given=given) == {
+    frozenset({("op7", "broad-exclusion"), ("op8", "broad-exclusion")})
+}
+assert local_exceptions("divine-both", given=given) == {frozenset()}
+assert local_exceptions("divine-referent", given=given, trial=True) == set()
+PY
+```
+
+The empty exception set leaves the original assignment intact. The
+empty family in the trial means no repair is possible because the
+assignment lacks `iron-identifies-power` in *Opusculum* 8.
+
 The [independent checks](../../tests/test_reception.py) compare both signs
 with direct truth conditions for every clause subset in each record
-and check the new calculation against separate readings of all four
+and check both calculations against separate readings of all four
 works. These permissions are hypothetical. The records remain
 outside the registered corpus and the shared rules. No judgment of
 the example dialogues depends on this reconstruction.
