@@ -45,6 +45,31 @@ class RegistryStructureTests(unittest.TestCase):
                 path = self.trial(passages={"§8 · θέλημα": ["union", value]})
                 self.rejected(path, "Trial", "§8 · θέλημα", "literal")
 
+    def test_invalid_literal_index_after_repair(self):
+        def write(statements):
+            record = {"title": "Trial", "url": "https://a", "passages": {"p": statements}}
+            return self.write_case("01-trial", {"question": "?", "documents": {"X": record}})
+
+        def diagnostic(statements):
+            write(statements)
+            with self.assertRaises(ValueError) as error:
+                registry.discover(self.root)
+            return str(error.exception)
+
+        path = self.root / "01-trial" / "case.json"
+        detail = f"{path} — X passage 'p' has invalid literal None"
+        both = diagnostic([None, None])
+        second = diagnostic(["union", None])
+        first = diagnostic([None, "union"])
+        self.assertEqual(both, f"{detail} at index 0")
+        self.assertEqual(second, f"{detail} at index 1")
+        self.assertEqual(first, both)
+        self.assertNotEqual(first, second)
+
+        write(["union", "!fusion"])
+        _, books = registry.discover(self.root)
+        self.assertEqual(list(books["X"].claims.items()), [("union", "p"), ("!fusion", "p")])
+
     def test_structure_preserves_unicode_order_and_defers_typing(self):
         self.write_case("02-empty", {"question": "Reuse?", "documents": {}})
         grants = ["!trial2(term3)", "mind(icon)", "union", "!union", "god(word,mary)"]
