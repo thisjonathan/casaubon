@@ -588,6 +588,174 @@ abstract obstruction. These trials add no certified contexts.
 python3.12 -B -m unittest tests.test_grounds_assignment
 ```
 
+## Can Gregory stand alone?
+
+If Gregory’s return to the Father warrants adding “alone”, where
+else would we accept that reading? Requiring John himself to bear
+the exclusive sense settles the comparison above. But an editor
+might accept **either** the Gospel clause **or** a parallel
+confession as sufficient corroboration. In that case even a reader
+who knows every permitted reading of every pair can miss the cost
+of strengthening Gregory’s words.
+
+The [tree argument](#a-criterion-for-every-row) tests whether rows
+from several tables fit together. Here we start with one table of
+admissible readings for the whole collection and ask how much of it
+survives in its pair projections. In the [reconstruction of ordered
+sources](../laws/Origins.md#does-pairwise-agreement-supply-the-shape)
+a single report fixes the common shape once the shapes agree in pairs.
+Here two reports can agree while relying on different choices at a
+third passage.
+
+The third witness is the creed attributed to Constantinople I,
+[`381`, Spirit clause](../../sources/catalog.json#L79-L94). In the
+[parallel creeds, 381 column](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
+the catalog places *ἐκ τοῦ πατρὸς* in the account of procession.
+The Son appears with the Father in the account of worship. The
+[mapping](../../sources/03-constantinople/case.json) therefore grants
+procession from the Father and shared worship. Under the registered
+rules the latter supplies no denial of creaturehood. The
+[letter of 382](../../sources/03-constantinople/README.md) supplies
+that denial in its own confession of the Trinity. The distinction
+between the witnesses matters even if a reader thinks that worship
+already implies as much. Only the local catalog and mappings were
+consulted for the creed and letter.
+
+In the order John, creed, Gregory, write 1 for adding the exclusive
+premise and 0 for leaving it out. We keep the two questions and
+the boundary of Gregory’s argument fixed as above. Closing the full
+`381` fragment separately gives the same answers as John under
+both readings. Consequently **001** is the only way to tie the
+answers at all three passages. The last bit owes its force to
+Gregory’s denial of creaturehood, which makes a second denial
+necessary for a tie.
+
+Suppose now that an exclusive reading in Gregory requires an exclusive
+reading in at least one of the other two passages. This hypothetical
+editorial condition excludes exactly 001. It assumes neither literary
+dependence nor agreement between authors. Every pair still admits
+the desired ties, even when we require a complete admissible reading
+as evidence for each pair.
+
+| Passages required to tie | Complete reading | Where the answers differ |
+| --- | --- | --- |
+| John and creed | 000 | Gregory |
+| John and Gregory | 011 | Creed |
+| Creed and Gregory | 101 | John |
+
+The last two rows both give Gregory two denials. In each case
+the passage outside the comparison bears the cost of corroboration.
+Keeping John and the creed unqualified together forces Gregory back
+to 0. His denial of creaturehood stands, while procession from the
+Son remains OPEN. If the editor instead allows the argument of §8
+alone to justify an exclusive reading, admitting 001 restores all
+three ties **without changing any pair projection**.
+
+Changing the scale of the evidence has a different effect. Adding
+`382` to the creed’s context makes 011 work under the original
+condition, since now the middle passage too can give two denials.
+This control pools the two council fragments only. It gives no reason
+to assign the letter’s premise to the creed.
+
+### What survives restriction?
+
+Forgetting the creed in 011 leaves 01 on John and Gregory. If we
+demand corroboration afresh **within** that pair, we reject 01.
+Such a test is unstable under restriction. It can disqualify part of
+an admissible reading. Conversely, if the full policy requires John
+specifically as corroboration, accepting all pairs passes the
+restriction test but admits 01 on John and Gregory without any full
+extension. Using the actual projections of this stricter policy
+exposes the conflict on that pair alone.
+
+Thus stability lets us pass from a full reading to a local permission.
+In the reverse direction, given a target that passes all local tests,
+each of its pairs must lift to some full reading. Actual projections
+give both properties by construction, yet the three lifts in the
+table still fail to give one reading.
+What additional condition makes that last step sound?
+
+**Pair reconstruction theorem.** On a finite nonempty collection
+with one binary observation per excerpt, every target passing the
+pair projections is attainable if and only if the attainable vectors
+are closed under coordinatewise majority of three rows. A target passes
+when each pair of its entries occurs together in some admissible row.
+Pairs include repetitions, so a lone excerpt is tested too. Underlying
+readings may differ even when every observed bit agrees.
+
+**Proof.** Each majority bit occurs in at least two of the three rows.
+Any two such groups share a row, so the majority passes every pair
+test. Exact reconstruction must therefore admit it. In the table
+the majority is precisely the missing 001.
+
+Conversely, suppose majorities are attainable and the target passes.
+For any list of excerpts we can match the list and one more excerpt
+$i$. With the empty list the pair $i,i$ suffices. To add $j$ to the
+list, take one row matching the old list and $i$, another matching
+the old list and $j$, and a third matching $i,j$. Their majority
+retains the old list and matches both new requirements. A list
+covering the collection completes the proof.
+
+For separately written pair tests stable under restriction, the
+exact criterion is **majority closure plus lifts for the pairs of
+each passing target**. Together these suffice by the theorem.
+Conversely, if every passing target is attainable, its witness
+supplies all the lifts. And since every projected pair passes by
+stability, the majority of any three rows passes too. The qualification
+about passing targets matters. If John and the creed must each agree
+with Gregory, their own pair table can allow 01 with no effect.
+No target containing that pair passes both comparisons with Gregory.
+
+This explains why correlation alone need cause no loss. The two
+constant rows of a uniform policy survive majority, as do all rows
+of an unrestricted product. The policy allowing either parallel
+fails because the supporting passage can change between comparisons.
+Majority here tests a property of the editor’s choices. It gives no
+historical weight to a reading by counting its advocates.
+
+In [`Descent.Policy`](../../agda/Interpretations.agda), `necessary`
+and `sufficient` prove the two directions. In `Restrictions`,
+`conditions` uses stability to derive the two requirements, while
+`assemble` needs only the requirements themselves for a finite
+nonempty collection. `Procession` supplies `everyPair` and
+`noJoint` for the three bits. The proof concerns binary reports.
+It neither chooses a reading of the Greek nor identifies all four
+verdicts with bits.
+
+### Checking the additional witness
+
+C begins with no documents, grants or readings. With the creed
+alone we expect two OPEN answers. Adding exclusivity should change
+only the second to OPPOSED by `solenotson`. The replay gives that
+sequence.
+
+```dialogue
+C uses 381
+C ? created(spirit)
+C ? proceeds(spirit,word)
+C + soleorigin(spirit,father)
+C ? created(spirit)
+C ? proceeds(spirit,word)
+```
+
+From the same start, deleting the questions about creation isolates
+the change from OPEN to OPPOSED.
+
+```dialogue
+C uses 381
+C ? proceeds(spirit,word)
+C + soleorigin(spirit,father)
+C ? proceeds(spirit,word)
+```
+
+The [executable check](../../tests/test_grounds_descent.py) also
+compares reconstruction with majority closure for all 256 subsets
+of the eight binary triples. Both tests accept the same 166 policies.
+
+```sh
+python3.12 -B -m unittest tests.test_grounds_descent
+```
+
 ## What wording would distinguish all three readings for Vincent?
 
 In Gregory a single denial separates two answers until the editor

@@ -132,3 +132,170 @@ module Wills where
 
   failsReflection : (Proof (target ⊤) (at plus natural one) → Proof source (n plus one)) → ⊥
   failsReflection back = fst before (back (fst clash))
+
+-- Rows may carry hidden choices. Reconstruction concerns their observed
+-- coordinates, without identifying rows or requiring function equality.
+module Descent where
+  open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to ⟨_,_⟩)
+  open import Base using (sym)
+
+  data Bit : Set where off on : Bit
+
+  majority : Bit → Bit → Bit → Bit
+  majority off off _ = off
+  majority on on _ = on
+  majority off on z = z
+  majority on off z = z
+
+  firstTwo : ∀ x z → majority x x z ≡ x
+  firstTwo off _ = refl
+  firstTwo on _ = refl
+
+  outer : ∀ x y → majority x y x ≡ x
+  outer off off = refl
+  outer off on = refl
+  outer on off = refl
+  outer on on = refl
+
+  lastTwo : ∀ x y → majority x y y ≡ y
+  lastTwo off off = refl
+  lastTwo off on = refl
+  lastTwo on off = refl
+  lastTwo on on = refl
+
+  private
+    data Two (x y z b : Bit) : Set where
+      xy : x ≡ b → y ≡ b → Two x y z b
+      xz : x ≡ b → z ≡ b → Two x y z b
+      yz : y ≡ b → z ≡ b → Two x y z b
+
+    supporters : ∀ x y z → Two x y z (majority x y z)
+    supporters off off _ = xy refl refl
+    supporters on  on  _ = xy refl refl
+    supporters off on off = xz refl refl
+    supporters off on on  = yz refl refl
+    supporters on off off = yz refl refl
+    supporters on off on  = xz refl refl
+
+  module Policy {I Row : Set} (bit : Row → I → Bit) where
+    Matches : (I → Bit) → Row → I → Set
+    Matches t r i = bit r i ≡ t i
+
+    Joint : (I → Bit) → Set
+    Joint t = Σ Row λ r → ∀ i → Matches t r i
+
+    Pair : (I → Bit) → I → I → Set
+    Pair t i j = Σ Row λ r → Matches t r i × Matches t r j
+
+    Exact : Set
+    Exact = ∀ t → (∀ i j → Pair t i j) → Joint t
+
+    vote : Row → Row → Row → I → Bit
+    vote x y z i = majority (bit x i) (bit y i) (bit z i)
+
+    Closed : Set
+    Closed = ∀ x y z → Joint (vote x y z)
+
+    -- Two sets of two supporters among three rows always intersect.
+    pairVotes : ∀ x y z i j → Pair (vote x y z) i j
+    pairVotes x y z i j with supporters (bit x i) (bit y i) (bit z i)
+                           | supporters (bit x j) (bit y j) (bit z j)
+    ... | xy a _ | xy b _ = ⟨ x , (a , b) ⟩
+    ... | xy a _ | xz b _ = ⟨ x , (a , b) ⟩
+    ... | xy _ a | yz b _ = ⟨ y , (a , b) ⟩
+    ... | xz a _ | xy b _ = ⟨ x , (a , b) ⟩
+    ... | xz a _ | xz b _ = ⟨ x , (a , b) ⟩
+    ... | xz _ a | yz _ b = ⟨ z , (a , b) ⟩
+    ... | yz a _ | xy _ b = ⟨ y , (a , b) ⟩
+    ... | yz _ a | xz _ b = ⟨ z , (a , b) ⟩
+    ... | yz a _ | yz b _ = ⟨ y , (a , b) ⟩
+
+    necessary : Exact → Closed
+    necessary exact x y z = exact _ (pairVotes x y z)
+
+    module Build (closed : Closed) (t : I → Bit) (pairs : ∀ i j → Pair t i j) where
+      -- Maintain agreement on the list and one arbitrary extra index.
+      extend : (is : List I) (i : I) →
+               Σ Row λ r → Matches t r i × (∀ {k} → k ∈ is → Matches t r k)
+      extend [] i with pairs i i
+      ... | ⟨ r , (ok , _) ⟩ = ⟨ r , (ok , (λ ())) ⟩
+      extend (j ∷ js) i with extend js i | extend js j | pairs i j
+      ... | ⟨ x , (xi , xs) ⟩ | ⟨ y , (yj , ys) ⟩ | ⟨ z , (zi , zj) ⟩ with closed x y z
+      ... | ⟨ r , eq ⟩ = ⟨ r , (atI , rest) ⟩
+        where
+          atI : Matches t r i
+          atI rewrite eq i | xi | zi = outer (t i) (bit y i)
+          rest : ∀ {k} → k ∈ (j ∷ js) → Matches t r k
+          rest here rewrite eq j | yj | zj = lastTwo (bit x j) (t j)
+          rest {k} (later p) rewrite eq k | xs p | ys p = firstTwo (t k) (bit z k)
+
+    sufficient : I → (is : List I) → (∀ k → k ∈ is) → Closed → Exact
+    sufficient i is covers closed t pairs with Build.extend closed t pairs is i
+    ... | ⟨ r , (_ , ok) ⟩ = ⟨ r , (λ k → ok (covers k)) ⟩
+
+    -- A separately specified pair policy needs two different comparisons.
+    module Restrictions (allow : I → I → Bit → Bit → Set) where
+      Stable : Set
+      Stable = ∀ r i j → allow i j (bit r i) (bit r j)
+      Local : (I → Bit) → Set
+      Local t = ∀ i j → allow i j (t i) (t j)
+
+      -- Only pairs belonging to a target that passes every test matter.
+      Lifts : Set
+      Lifts = ∀ t → Local t → ∀ i j → Pair t i j
+
+      Complete : Set
+      Complete = ∀ t → Local t → Joint t
+
+      restrict : Stable → ∀ t → Joint t → Local t
+      restrict stable t ⟨ r , eq ⟩ i j rewrite sym (eq i) | sym (eq j) = stable r i j
+
+      conditions : Stable → Complete → Closed × Lifts
+      conditions stable complete = necessary exact , lifts
+        where
+          exact : Exact
+          exact t pairs = complete t local
+            where
+              local : Local t
+              local i j with pairs i j
+              ... | ⟨ r , (a , b) ⟩ rewrite sym a | sym b = stable r i j
+
+          lifts : Lifts
+          lifts t ok i j with complete t ok
+          ... | ⟨ r , eq ⟩ = ⟨ r , (eq i , eq j) ⟩
+
+      assemble : I → (is : List I) → (∀ k → k ∈ is) → Closed × Lifts → Complete
+      assemble i is covers (closed , lift) t ok =
+        sufficient i is covers closed t (lift t ok)
+
+  -- An exclusive reading in Gregory requires at least one parallel.
+  module Procession where
+    data Passage : Set where john creed gregory : Passage
+    data Reading : Set where
+      unqualified : Bit → Bit → Reading
+      withJohn withCreed : Bit → Reading
+
+    read : Reading → Passage → Bit
+    read (unqualified j c) john = j
+    read (unqualified j c) creed = c
+    read (unqualified j c) gregory = off
+    read (withJohn c) creed = c
+    read (withJohn c) _ = on
+    read (withCreed j) john = j
+    read (withCreed j) _ = on
+
+    open Policy read
+
+    target : Passage → Bit
+    target = vote (unqualified off off) (withCreed off) (withJohn off)
+
+    everyPair : ∀ i j → Pair target i j
+    everyPair = pairVotes (unqualified off off) (withCreed off) (withJohn off)
+
+    noJoint : Joint target → ⊥
+    noJoint ⟨ unqualified _ _ , eq ⟩ with eq gregory
+    ... | ()
+    noJoint ⟨ withJohn _ , eq ⟩ with eq john
+    ... | ()
+    noJoint ⟨ withCreed _ , eq ⟩ with eq creed
+    ... | ()
