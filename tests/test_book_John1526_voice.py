@@ -34,6 +34,33 @@ class John1526VoiceTests(unittest.TestCase):
                 self.assertEqual(result["minimum"], len(minima[0]))
                 self.assertEqual(result["minimum_sets"], minima)
 
+    def test_direct_and_inferred_denials_separate_different_rivals(self):
+        self.assertTrue(callable(getattr(compare, "distinguish_documents", None)))
+        created, two = "created(spirit)", "count(principles,two)"
+        # The creed denies creation directly. Augustine's count of one
+        # excludes two by inference. John leaves both questions open.
+        for view, creation, count, ties, minimum, checks in (
+            ("closure", "opposed", "opposed", [], [created, two], 4),
+            ("direct", "opposed", "open", ["Augustine5"], [created], 2),
+            ("additional", "open", "opposed", ["Quicumque"], [two], 2),
+        ):
+            with self.subTest(projection=view):
+                result = compare.distinguish_documents(
+                    "John1526", ["Quicumque", "Augustine5"], ["!" + created, two],
+                    projection=view, max_size=2, max_checks=checks, include_verdicts=True,
+                )
+                self.assertEqual(result["questions"], [created, two])
+                self.assertEqual(result["verdicts"], {
+                    "John1526": ["open", "open"],
+                    "Quicumque": [creation, "open"],
+                    "Augustine5": ["open", count],
+                })
+                self.assertEqual(result["ties"], ties)
+                self.assertEqual(result["checked"], checks)
+                self.assertFalse(result["truncated"])
+                self.assertEqual(result["minimum"], len(minimum))
+                self.assertEqual(result["minimum_sets"], [minimum])
+
     def test_inferred_tie_survives_an_incomplete_list_of_minima(self):
         self.assertTrue(callable(getattr(compare, "distinguish_documents", None)))
         result = compare.distinguish_documents(
