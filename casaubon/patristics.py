@@ -128,6 +128,38 @@ def _visible_parts(paragraphs, *, include_breaks=False):
         offset += 1  # paragraph newline
 
 
+def incarnation_locator(reference: str) -> tuple[str, str, tuple[tuple[int, str], ...]]:
+    """Return the passage URN, inherited facs and ordered (offset, facs) events.
+
+    >>> from casaubon.patristics import incarnation_locator
+    >>> incarnation_locator("12.5")
+    ('urn:cts:greekLit:tlg2035.tlg002.1st1K-grc1:12.5', '552464779_0033', ((326, '552464779_0033'), (326, '552464779_0034')))
+
+    Only exact section references in the pinned Robertson edition of
+    On the Incarnation are accepted. Missing sections raise ValueError.
+    The last pb before the section supplies its inherited identifier.
+    Each internal pb records the Unicode length of the reading prefix
+    after collapsing whitespace and trimming both ends. Repeated,
+    coincident, quotation-internal and terminal markers retain XML order.
+    The facs values are opaque XML identifiers. They establish neither
+    printed page numbers nor the availability of scanned images.
+    """
+    _, body = _load_edition("incarnation")
+    paragraphs = _find_paragraphs(body, "incarnation", reference)
+    # The opening pb precedes the first chapter. A terminal pb in an
+    # earlier paragraph still governs the start of the next section.
+    inherited = body.find(TEI + "pb").attrib["facs"]
+    for node in body.iter():
+        if node is paragraphs[0]:
+            break
+        if node.tag == TEI + "pb":
+            inherited = node.attrib["facs"]
+    events = tuple((start, marker.attrib["facs"])
+                   for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True)
+                   if start == end)
+    return f"{body.attrib['n']}:{reference}", inherited, events
+
+
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
     """Locate a printed page in the pinned Mason edition of Oration 28.
 
