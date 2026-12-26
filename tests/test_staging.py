@@ -49,8 +49,12 @@ class StagingTests(unittest.TestCase):
     def test_edition_hosts(self):
         bad = [dict(self.leo, id=f"bad-{i}", url=f"https://{char}")
                for i, char in enumerate("<>^|")]
+        editions = [dict(row, id=f"edition-{i}") for i, row in enumerate(self.rows.values())]
         sources = {p: p.read_bytes() for p in SOURCES.rglob("*.json")}
         for rows, additions, projected, status in (
+            ([dict(self.leo, id="trial-link", url="https://a_b"), self.leo],
+             ["trial-leo"], 25, 1),
+            (editions, [row["id"] for row in editions], 48, 0),
             ([bad[-1]], [], 24, 1),
             (bad + [self.leo], ["trial-leo"], 25, 1),
             ([self.leo, dict(self.leo, id="short", url="https://a")],
@@ -69,6 +73,18 @@ class StagingTests(unittest.TestCase):
                                      [] if record["id"] in additions else ["url"])
                 self.assertEqual(self.path.read_bytes(), data)
         self.assertEqual({p: p.read_bytes() for p in SOURCES.rglob("*.json")}, sources)
+
+    def test_authority_keeps_independent_diagnostics(self):
+        rows = [dict(self.leo, url="https://a_b", locator=" ", grants=["suffered(word,human)"]),
+                dict(self.leo, id="trial-port", url="http://user@host:0")]
+        report = self.run_cli(json.dumps(rows).encode(), 1)
+        self.assertEqual(report, self.preview(self.path))
+        first, second = report["records"]
+        self.assertCountEqual([e["field"] for e in first["errors"]],
+                              ["url", "locator", "grants[0]"])
+        self.assertEqual([e["message"] for e in second["errors"]],
+                         ["expected an HTTPS edition URL with a host",
+                          "remove user information", "port must be positive"])
 
     def test_numeric_locator_keeps_later_records(self):
         rows = [dict(self.leo, locator="TOKEN"),

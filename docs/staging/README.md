@@ -47,17 +47,21 @@ in the hypothetical example above, replace the two-line `draft` assignment
 with this one, leaving the rest of the example unchanged.
 
 ```python
-draft = [dict(leo, id="trial-link", url="https://|"),
+draft = [dict(leo, id="trial-link", url="https://a_b"),
          dict(leo, id="trial-text")]
 ```
 
-The first record gets a `url` error because the HTTPS host contains a
-literal `|`. The same check rejects `<`, `>` and `^` anywhere in the host.
-The second copy keeps Leo’s catalog link and passes, so the preview
-projects 25 entries and exits 1. Even `https://a` passes this structural
-check. The preview runs offline and neither resolves the host nor checks
-that the page contains the cited edition. The catalog loader applies
-additional host restrictions.
+Both copies retain Leo’s direct grant. Only the first gets a `url` error
+because the underscore falls inside the host name. The second keeps Leo’s
+catalog link and passes, so the preview projects 25 entries and exits 1.
+
+The preview and [catalog loader](../../casaubon/catalog.py) use the same
+[HTTPS checks](../../casaubon/registry.py) for the host and optional port.
+They reject user information, host characters such as `_`, `|`, `<`, `>`
+and `^`, and backslashes anywhere in the link. An underscore in the path
+is fine, as Leo’s own link illustrates. Even `https://a` passes. Offline
+validation cannot establish whether the host resolves, whether the page
+is reachable or whether it contains the cited edition.
 
 ## Prepare and review a draft
 

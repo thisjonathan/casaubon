@@ -10,7 +10,7 @@ import unicodedata
 from urllib.parse import urlsplit
 
 from . import catalog
-from .registry import DOCS
+from .registry import DOCS, _https
 from .terms import SortError, require_canonical
 
 
@@ -49,21 +49,28 @@ def _duplicates(value, error, path=""):
 
 
 def _url(value, error):
+    if _https(value) and "\\" not in value:
+        return
+
+    # Explain specific failures before falling back to the catalog diagnostic.
+    messages = []
     if any(c.isspace() or c == "\\" for c in value):
-        error("url", "remove whitespace and backslashes")
+        messages.append("remove whitespace and backslashes")
     try:
         url = urlsplit(value)
         host = url.hostname
         if url.scheme != "https" or not host:
-            error("url", "expected an HTTPS edition URL with a host")
+            messages.append("expected an HTTPS edition URL with a host")
         elif any(c in host for c in "<>^|"):
-            error("url", "edition host contains a forbidden character")
+            messages.append("edition host contains a forbidden character")
         if url.username is not None:
-            error("url", "remove user information")
+            messages.append("remove user information")
         if url.port == 0:
-            error("url", "port must be positive")
+            messages.append("port must be positive")
     except ValueError as exc:
-        error("url", str(exc))
+        messages.append(str(exc))
+    for message in messages or ["expected a public HTTPS edition URL"]:
+        error("url", message)
 
 
 def _grants(values, documents, error):
