@@ -48,6 +48,37 @@ RULES = {
 QUESTIONS = ("life-by-touch", "divine-both", "human-activity", "shows-union",
              "union-referent", "divine-referent")
 
+# The trial changes the warrant for identity while retaining both clauses.
+# Two rival assignments of the same expression cannot be selected together.
+TRIAL_BRIDGES = {
+    **BRIDGES,
+    "iron-identifies-power": "Identify the shared activity with the power in the analogy.",
+    "essential-is-human": "Take the essential activity to be proper to the flesh.",
+}
+_TRIAL_RULES = {
+    **RULES,
+    "identity": Rule(("same", "iron", "iron-identifies-power"), "divine-both",
+                     TRIAL_BRIDGES["iron-identifies-power"]),
+    "flesh-reading": Rule(("coworker", "division", "essential-is-human"), "flesh-essential",
+                          TRIAL_BRIDGES["essential-is-human"]),
+}
+_RIVALS = frozenset({"essential-is-divine", "essential-is-human"})
+
+
+def _program(trial):
+    if trial:
+        return QUESTIONS + ("flesh-essential",), TRIAL_BRIDGES, _TRIAL_RULES
+    return QUESTIONS, BRIDGES, RULES
+
+
+def _choices(bridges, available):
+    choices = frozenset(bridges)
+    if not choices <= available.keys():
+        raise ValueError("Unknown editorial bridge")
+    if _RIVALS <= choices:
+        raise ValueError("Choose at most one reading of the essential activity")
+    return choices
+
 
 def acts():
     """Fresh, independent records in the chronology proposed in the dossier."""
@@ -58,12 +89,12 @@ def acts():
     return result
 
 
-def _select(record, omit):
+def _select(record, omit, permissions, rules):
     keys = [c["key"] for c in record["clauses"]]
     available = frozenset(keys)
     omitted = frozenset(omit)
-    evidence = {p for rule in RULES.values() for p in rule.premises}
-    evidence.difference_update(BRIDGES, (rule.conclusion for rule in RULES.values()))
+    evidence = {p for rule in rules.values() for p in rule.premises}
+    evidence.difference_update(permissions, (rule.conclusion for rule in rules.values()))
     if len(available) != len(keys) or not available <= evidence:
         raise ValueError("Unknown or repeated clause in the dossier")
     if not omitted <= available:
@@ -77,36 +108,40 @@ class Grounds:
     bridges: frozenset[str]
 
 
-def grounds(act, claim, *, omit=()):
+def grounds(act, claim, *, omit=(), trial=False):
     """Minimal clause and permission sets for a sign, including any opposition."""
-    if claim not in QUESTIONS and claim not in {"!" + q for q in QUESTIONS}:
+    questions, available, rules = _program(trial)
+    if claim not in questions and claim not in {"!" + q for q in questions}:
         raise ValueError(f"Unknown claim {claim!r}")
-    clauses = _select(acts()[act], omit)
-    basis = theory.supports(clauses.union(BRIDGES), RULES)
+    clauses = _select(acts()[act], omit, available, rules)
+    basis = theory.supports(clauses.union(available), rules)
     return frozenset(Grounds(m & clauses, m.difference(clauses))
-                     for m in basis.requirements.get(claim, ()))
+                     for m in basis.requirements.get(claim, ()) if not _RIVALS <= m)
 
 
-def read(act, *, bridges=(), omit=()):
-    """Evaluate one act. Omitting a clause withdraws its evidence only."""
-    choices = frozenset(bridges)
-    if not choices <= BRIDGES.keys():
-        raise ValueError("Unknown editorial bridge")
-    known = theory.closure(_select(acts()[act], omit) | choices, RULES)
+def read(act, *, bridges=(), omit=(), trial=False):
+    """Evaluate one act. The trial makes the iron inference optional."""
+    questions, available, rules = _program(trial)
+    choices = _choices(bridges, available)
+    clauses = _select(acts()[act], omit, available, rules)
+    known = theory.closure(clauses | choices, rules)
     verdicts = {(True, False): "supported", (False, True): "opposed",
                 (True, True): "both", (False, False): "open"}
-    return {q: verdicts[q in known, "!" + q in known] for q in QUESTIONS}
+    return {q: verdicts[q in known, "!" + q in known] for q in questions}
 
 
-def common_bridges(claim):
-    """Least sets by inclusion enabling a proof in every text, even if opposed.
+def common_bridges(claim, *, trial=False, given=()):
+    """Minimal additions to given permissions proving a sign in every text.
 
     An empty family means impossible. A family containing the empty set
-    requires no optional inference. Combine permissions only after finding
+    requires no further permission. Combine permissions only after finding
     the separate proofs, so no document can borrow another's clauses.
     """
-    family = {frozenset()}
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    family = {given}
     for act in acts():
-        routes = grounds(act, claim)
-        family = theory.minimal(prior | route.bridges for prior in family for route in routes)
-    return frozenset(family)
+        routes = grounds(act, claim, trial=trial)
+        unions = (prior | route.bridges for prior in family for route in routes)
+        family = theory.minimal(s for s in unions if not _RIVALS <= s)
+    return theory.residual(family, given)

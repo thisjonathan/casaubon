@@ -3,18 +3,28 @@
 [Reception of the Fathers](reception.md) · [Four records with Greek cues](../../sources/_reception/command-and-touch.json) · [Reproduce the comparison](#reproducing-the-comparison)
 
 If a command can raise the dead, what does the touch of a hand add?
-Cyril of Alexandria asks his readers to think about this miracle as they
-consider what happens when they eat the Eucharist. Two centuries later
-Maximus the Confessor returns to the same hand to explain how the acts of
-Christ can be both divine and human.
+When Maximus the Confessor takes up Cyril of Alexandria’s account of the
+ruler’s daughter in *Opusculum* 7, he assigns the command to the display
+of divinity and the touch to the display of humanity. Yet Cyril had
+spoken of **one** operation through both. Does the hand show us a second
+activity even as it conveys the very power at work in the command?
 
-The four passages considered here sustain a modest continuity. **In all
-four, Christ gives life through bodily touch while his humanity remains
-active.** A stronger claim, that all four identify the power at work in
-touch and command as the same divine activity, turns on a difficulty in
-*Opusculum* 7. The still stronger claim that Cyril’s singular expression
-always names that power alone requires a further inference. The early
-texts give us reasons to resist it.
+[Hans van Loon](https://doi.org/10.31802/BCA.2021.10.2.004) sees a
+change in what Maximus takes Cyril’s singular to designate. We might
+accept that change and still find the same explanation of what restored
+the girl to life throughout Maximus’s writings. The four passages here
+agree that Christ gives life through touch while his humanity remains
+active. To find one divine power working through both means in all four,
+however, we must settle two questions independently. Even a decisive
+reading of the possessive in *Opusculum* 7 would leave us with the
+problem of what the burning iron illustrates in *Opusculum* 8.
+
+The evidence for this comparison comes from the [local dossier](../../sources/_reception/command-and-touch.json).
+It preserves an English excerpt of Cyril, editorial accounts of Maximus’s
+arguments with short Greek search cues, and a summary of van Loon’s
+published interpretation. The links identify the dossier’s references.
+The editions, translation and article have not been consulted independently
+here. The cues supply neither continuous syntax nor a critical text.
 
 ## From the table to the miracle
 
@@ -37,9 +47,8 @@ singular but removes the comparison that gives it a point.
 
 ## What did Maximus take Cyril to mean?
 
-[Hans van Loon’s study](https://doi.org/10.31802/BCA.2021.10.2.004)
-distinguishes two interpretations in Maximus. In the earlier writings
-the singular encompasses divine and human activities in their union.
+Van Loon reads the singular in Maximus’s earlier writings as encompassing
+divine and human activities in their union.
 Later it designates the divine activity alone, even though the act of
 touching still displays human activity. Both readings allow Maximus to
 affirm two natural activities. The disputed development concerns his
@@ -58,14 +67,32 @@ in miracles can belong to the flesh by union. Read alongside the claim
 that the same activity appears in command and touch, the analogy already
 supplies a reason to see one divine power at work in both.
 
-What then does the singular teach? At 101D the participial phrase
-*δηλοῦσα τὴν ἕνωσιν* means “making the union manifest.” Grammatically,
-the activity manifests something. To identify that activity with what
-it manifests requires an argument. There is such an argument available
-to the developmental reading. Maximus has just explained the unity by
-union, relates the expression to both constituents and continues by
-insisting on their difference. Quoting just the participle understates
-the force of that context.
+The difficulty is the scope of that comparison. Iron and fire answer
+a question about **what can be said to burn**. The flesh too can be
+called life-giving without possessing that power by nature. But when
+Maximus speaks of the same activity in command and touch, what makes
+it one? The dossier associates *τῇ ἑνώσει* with the explanation of
+unity by union. On a reading sympathetic to van Loon, what the two
+signs exhibit together could be the united exercise of distinct
+activities. One could accept both the sameness and the attribution of
+miraculous power to the flesh while suspending judgment on whether
+the former picks out the latter.
+
+The decisive evidence would be the transition between the two arguments
+at 101A–D. Does the expression for the activity shown in both means
+resume specifically the divine working of miracles, or does the analogy
+explain only how the predicate passes to the flesh? The cue *σιδήρου*
+locates the example but cannot supply that link. Even if the transition
+establishes identity of power, a further question remains about the
+purpose of Cyril’s wording.
+
+At 101D I tentatively gloss *δηλοῦσα τὴν ἕνωσιν* as “making the union
+manifest.” An activity can disclose the union without being identical
+to what it discloses. Yet the developmental reading has a stronger
+case than the participle alone would suggest. Maximus has just explained
+the unity by union, relates the expression to both constituents and
+continues by insisting on their difference. In that setting the very
+point of the singular could be to name the two activities together.
 
 A further difficulty for a uniform interpretation comes at **108C–109A**.
 Maximus objects to construing the singular as natural or hypostatic.
@@ -89,12 +116,25 @@ displays it. Yet the relative clause adjoining the reference to essential
 activity brings in touch and voice, and the subsequent distribution of
 the two signs makes that identification a real decision.
 
-This is where a philological objection would change the result. A
-construction of the possessive and relative clause at 85C–D that fixes
-the relevant activity as divine would strengthen the case for continuity
-of efficacy. A reading on which the clause concerns the activity proper
-to the flesh would weaken that argument. The fact that the flesh gives
-life through union would still need explaining in either case.
+The cue is *οὐσιώδους αὐτοῦ ἐνεργείας*, tentatively “of his essential
+activity.” Even if “his” identifies Christ, it need not decide which
+activity is his here. On the strongest rival reading I can reconstruct,
+the point is precisely that the flesh contributes an activity proper
+to it. The ensuing assignment of touch to humanity then illustrates
+the contribution just described. Union explains how that flesh can
+give life. There is no need to ascribe an independent power of raising
+the dead to human nature, or to deny divine action through the hand.
+
+What would tell against this reading is a relative clause at 85C–D
+that unambiguously carries the divine activity of the command through
+both means. We would need the antecedent of *αὐτοῦ*, the attachment of
+the relative clause and the scope of its references to touch and voice.
+If the clause instead describes how the flesh acts, the distribution
+that follows at 85D–88A gains force as a guide to “essential.” The
+dossier reports that distribution but lacks the continuous Greek needed
+to judge the construction. This objection concerns the same words under
+two construals. It is my challenge to the comparison, independent of
+van Loon’s reported thesis about the singular.
 
 ### The later distinction, 645 and 646–648
 
@@ -117,15 +157,12 @@ participation.
 
 ## Which inference changes the comparison?
 
-The [dossier](../../sources/_reception/command-and-touch.json) records
-each act of interpretation with its setting, local clause readings,
-exclusions, and a proposed inference. The short Greek cues locate these
-readings in electronic texts of the *Patrologia Graeca* (PG). They do
-not constitute a critical edition. The [experiment](../../casaubon/reception.py)
-uses the project’s [minimal support calculation](../research/theory.md)
-with local rules. Its starting points already involve interpretation,
-especially the decision to read the two parts of the fire passage
-together in *Opusculum* 8.
+The later comparison of two ways of burning makes it tempting to hear
+an argument for identity of power in the earlier comparison of two
+things that burn. The original [experiment](../../casaubon/reception.py)
+reads the iron example together with the statement of sameness in
+precisely this sense. Here are its answers with the full selections
+and no further permissions.
 
 | What the selected clauses support before further inferences | Op. 8 | Op. 7 | Pyrrhus | Op. 9 |
 | --- | --- | --- | --- | --- |
@@ -152,11 +189,47 @@ early records now yield grounds **both for and against** that last
 identification. The clash diagnoses the interpreter’s combined
 assumptions. It cannot be attributed to Maximus.
 
-The text most worth checking therefore depends on the question. To
-challenge continuity of causal power, the difficult clause is in
-*Opusculum* 7. To challenge continuity of reference, the objection at
-108C–109A in *Opusculum* 8 has independent force. A chronology of doctrinal
-counts alone would direct a reader to neither passage.
+## What survives if the iron proves less?
+
+In a second comparison I keep every clause, including the assertion
+of sameness. I allow the reader to withhold the step from that assertion
+and the iron example to identity of divine power. This leaves the second
+row open in **both** early works. The first and third rows survive
+because each early work has its own account of the activity of the
+life-giving flesh. The later works still identify the power directly.
+
+| Starting reading | Smallest additions for the same divine power in all four |
+| --- | --- |
+| Original comparison | Read the essential activity as divine |
+| Both early identifications suspended | Read the essential activity as divine and identify the shared activity with the power illustrated by the iron |
+| Essential activity assigned to the flesh, iron question suspended | No compatible addition |
+
+In the last two rows the question of divine efficacy is equally open,
+yet only the reader who suspended judgment can complete the argument
+by adding permissions. The reader who assigned the expression in
+*Opusculum* 7 to the activity of the flesh would have to **revise**
+that judgment, since for this trial I allow at most one assignment of
+that expression at a time.
+That convention concerns the interpretation of one phrase, while both
+natural activities can still be affirmed. None of the four selections
+supplies a denial of common divine efficacy under any of these choices.
+
+This difference between an answer and what could complete it is an
+instance of the [calculation of outstanding premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
+Each work must have a proof of its own. Any successful choice must
+therefore include the permissions for one proof in each work, and any
+compatible union of such permissions suffices. Removing permissions
+already accepted and discarding supersets gives the table. The same
+argument explains why uniform reference to divine activity alone costs
+one further step in the second row. Even after both identifications,
+we still need a reason to take the cause of the miracle as the meaning
+of Cyril’s singular. The objection at 108C–109A bears on that last
+step even if the hand and the command restore life by one power.
+Conversely, a reader who takes the cause to determine the meaning
+but withholds the link to the iron still lacks an identification of
+that cause in *Opusculum* 8. On the broader reading of the exclusion
+this leaves only the objection to divine reference, where the original
+comparison yielded a conflict.
 
 ## Reproducing the comparison
 
@@ -193,7 +266,30 @@ assert read("op8", omit={"same"})["divine-both"] == "open"
 assert read("op8", omit={"same"})["life-by-touch"] == "supported"
 ```
 
-The [independent checks](../../tests/test_reception.py) enumerate the
-choices and recompute the minimum requirements. The records remain
+The second comparison uses `trial=True`. The permission
+`iron-identifies-power` restores the original inference in *Opusculum* 8.
+In *Opusculum* 7, `essential-is-human` licenses the positive reading
+`flesh-essential` from the coworker and division clauses. With neither
+assignment selected, this reading too stays open. The following example
+keeps the clauses fixed and asks what can be added to a given choice.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.reception import common_bridges, grounds, read
+
+print(grounds("op8", "divine-both", trial=True))
+for given in (set(), {"essential-is-human"}, {"iron-identifies-power"}):
+    print(read("op7", trial=True, bridges=given))
+    for sign in ("divine-both", "!divine-both", "divine-referent"):
+        groups = common_bridges(sign, trial=True, given=given)
+        print(sign, sorted(sorted(g) for g in groups))
+PY
+python3.12 -B -m unittest tests.test_reception
+```
+
+The [independent checks](../../tests/test_reception.py) compare both signs
+with direct truth conditions for every clause subset in each record.
+The trial has 48 admissible choices, three assignments including suspension
+times sixteen combinations of the remaining four permissions. The records remain
 outside the registered corpus and the shared rules. No judgment of
 the example dialogues depends on this reconstruction.
