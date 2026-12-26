@@ -171,9 +171,34 @@ Where typeahead works, try Tab to the selector, `cru`, then Tab and Enter.
 The published answer stays OPEN. **Changed answers** lists two changes
 from OPEN to SUPPORTED, crucifixion and suffering. Expand the hypothetical
 Affirmation to see the rule `cross` and its hypothetical premise.
-Add `!suffered(word,human)` to see BOTH. **Reset trial** clears this
-panel's choices, trial proofs and changes, leaving the published proof
-controls alone. In a fresh [dialogue session](../dialogues/README.md)
+Adding `!suffered(word,human)` gives BOTH because the denial leaves the
+argument from crucifixion intact. The reply’s own denial concerns the
+divine nature, so it cannot supply this hypothetical denial.
+
+For either keyboard example, add crucifixion first and the denial
+second. From **Add grant**, Shift+Tab returns to the selector, where
+typing `!suffered(word,h` selects the denial in browsers with typeahead.
+Press Tab and Enter to add it. With focus still on **Add grant**, try
+one line below. Reset and rebuild the same pair before trying the other.
+
+```text
+Tab Tab Tab Enter    Remove !suffered(word,human)
+Tab Tab Space        Remove crucified(word,human)
+```
+
+Removing the denial restores the two changes from OPEN to SUPPORTED.
+Tab from the remaining button and press Enter to see how `cross` still
+establishes suffering. Removing crucifixion instead leaves just one
+change, from OPEN to OPPOSED for suffering. The published answer stays
+OPEN in both trials.
+
+Focus moves to the next removal button, or the preceding one if there
+is no next button. Removing the last assumption returns focus to
+**Hypothetical grant** and clears the trial results. **Reset trial**
+clears all assumptions at once and restores the first menu option.
+Neither action changes the other panel or closes published disclosures.
+
+In a fresh [dialogue session](../dialogues/README.md)
 (`python3 -B dialogue.py`), the four questions yield OPEN, SUPPORTED,
 BOTH and OPEN again.
 
@@ -192,8 +217,8 @@ N ? God suffered
 
 Each panel starts with its own document, even if both select the same key.
 Changing the question retains signed choices. Switching documents clears
-that panel's trial. Reloading starts fresh. Grants are additive and repeated
-selections count once. A matching direct grant keeps its locator. A trial
+that panel's trial. Reloading starts fresh. Repeated selections count once.
+Removing a duplicate leaves the document’s own grant and locator intact. A trial
 grant can replace a derived step without changing the verdict. The list
 counts changed verdicts once per typed formula, across all readings.
 Ambiguous and ill-typed prompts have no verdict and cannot be added.
