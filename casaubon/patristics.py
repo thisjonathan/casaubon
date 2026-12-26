@@ -657,8 +657,8 @@ def _word_tokens(text):
         yield keys[0], start, end
 
 
-def _line_breaks(paragraphs):
-    """Map source line-end hyphens to reading offsets before whitespace collapses."""
+def _line_breaks(paragraphs, *, decrees_marker=False):
+    """Yield reading spans of separators verified before whitespace collapses."""
     offset = 0
     for paragraph in paragraphs:
         chunks = []
@@ -677,18 +677,28 @@ def _line_breaks(paragraphs):
             boundaries = range(gap.start(), gap.end() + 1)
             if not excluded.isdisjoint(boundaries):
                 continue
-            if "\n" in gap.group() or not lines.isdisjoint(boundaries[1:]):
-                yield offset + len(" ".join(raw[:gap.end()].split())) - 1
+            if "\n" not in gap.group() and lines.isdisjoint(boundaries[1:]):
+                continue
+            continuation = gap.end()
+            if decrees_marker and raw.startswith(">", continuation):
+                continuation += 1
+            if continuation == len(raw) or continuation in excluded:
+                continue
+            start = offset + len(" ".join(raw[:gap.end()].split())) - 1
+            # The hyphen survives, its following whitespace occupies at most
+            # one position, and the optional marker occupies one more.
+            separator = "-" if gap.group() == "-" else "- "
+            separator += raw[gap.end():continuation]
+            yield start, start + len(separator)
         offset += len(" ".join(raw.split())) + 1
 
 
 def _word_matches(text, terms, breaks=None, *, caseless=False, spelling_sensitive=False):
     tokens = []
     for word, start, end in _key_tokens(text, caseless, spelling_sensitive):
-        if breaks and tokens and tokens[-1][2] in breaks:
-            left, first, last = tokens[-1]
-            if (text[last:start] in ("-", "- ") and
-                    re.fullmatch("[α-ω]+", fold(left[0] + word[0]))):
+        if breaks and tokens and (tokens[-1][2], start) in breaks:
+            left, first, _ = tokens[-1]
+            if re.fullmatch("[α-ω]+", fold(left[0] + word[0])):
                 joined = tuple(a + b for a, b in zip(left, word))
                 tokens[-1] = (joined, first, end)
                 continue
@@ -1172,8 +1182,9 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     With whole_words=True, join_line_breaks=True confines phrases to one
     paragraph and treats Greek word parts separated by a hyphen and a
     source newline or TEI lb as one token. An intervening note or deletion
-    blocks joining. This is a search convention, not a correction to the
-    edition. Hyphens and spaces still count toward width and token offsets.
+    blocks joining. In decrees-grc a literal > immediately before the
+    continuation is included in the span. This search convention leaves
+    the reading unchanged. All separators count toward width and offsets.
 
     >>> result = concordance("ανδριαντα", edition="oration-27", reference="7",
     ...                      whole_words=True, join_line_breaks=True)
@@ -1286,7 +1297,9 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             if whole_words:
                 breaks = None
                 if join_line_breaks:
-                    breaks = set(_line_breaks(paragraphs[ref])) if "-" in text else set()
+                    breaks = set(_line_breaks(
+                        paragraphs[ref], decrees_marker=key == "decrees-grc"
+                    )) if "-" in text else set()
                 occurrences = _word_matches(text, needle, breaks, caseless=caseless,
                                             spelling_sensitive=spelling_sensitive)
             else:
