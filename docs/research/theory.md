@@ -1160,9 +1160,146 @@ the propositions. Under the collective policy the creed does.
 Requiring one policy is itself an editorial hypothesis. The passages
 need share neither author nor genre. The comparison instantiates the
 [abstract example](../../agda/Observations.agda) without changing
-the case registry. Here two passages suffice to expose the cost of
-a common convention. Once we add a constraint on how to count, the
-difficulty can escape every comparison in pairs.
+the case registry. A related difficulty arises when we allow the
+reading to vary but want to keep the citation fixed.
+
+### Whom can we cite alongside the Quicumque?
+
+An editor cites John and Augustine together for procession from the
+Father. Which passage could stand alone beside the creed’s *a Patre
+et Filio*? If all we need is agreement on the conclusion, either
+will do. Asking for a premise the two texts share makes the choice
+depend on how we construe the Latin.
+
+In the [local excerpts](../../sources/catalog.json#L206-L253),
+[John 15:26](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html)
+gives us *qui a Patre procedit*. The Nova Vulgata relative clause
+supplies the relation directly, without saying “alone”.
+[Augustine, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm)
+supplies *unum principium* relative to the Spirit. Here we hold
+Augustine’s [registered reading](../../sources/13-procession/case.json)
+fixed, taking Father and Son together as origin from the surrounding
+argument. The inference `jointfather` licenses the step from that joint
+origin to procession from the Father. The count plays no part in it.
+
+We vary only the reading of the [Quicumque, Spirit clause after *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp).
+On the distributive reading it gives each relation directly.
+On the collective reading joint origin replaces both relations among
+the premises. Both readings retain the explicit denial of creation.
+The linked editions have not been independently consulted here, and
+the attribution of the creed remains open.
+
+For these three passages we first pool the grants of `John1526` and
+`Augustine5` into one record. The other record is `Quicumque`.
+A group succeeds if the intersection of its direct grants proves
+procession from the Father. Each record can be tested alone, and the
+pair together gives the third comparison.
+
+| Reading of the creed | Successful groups after pooling | Possible citation for the merged record |
+| --- | --- | --- |
+| Distributive | 3 | John1526 |
+| Collective | 3 | Augustine5 |
+
+The identical totals conceal a reversal. John shares the direct
+relation with the distributive creed. Augustine shares joint origin
+with the collective creed. In each case the other passage reaches
+the conclusion by a route unavailable in the intersection. **No
+single citation works across both readings.** The difficulty concerns
+which grounds the editor can credit to a passage. It gives us no
+reason to prefer either construal of the creed.
+
+#### A criterion for a fixed selection
+
+The [maximal group test](common-ground.md#a-test-on-maximal-groups)
+asks, in one of its conditions, whether each successful comparison
+admits representatives. It allows us to choose afresh each time.
+To keep the names fixed we can apply the natural join of alternative
+assignments to those comparisons. The reduction to maximal groups
+is what lets us dispense with all the smaller comparisons at once.
+
+Fix a partition of finitely many names into nonempty blocks. Each
+admissible reading specifies a finite set of grants for each name and a
+monotone closure under its accepted rules. For each reading and
+observed sign, form all inclusion-minimal sets of direct premises
+that prove the sign from the available stock. A block supplies a
+support when its union of grants contains the support. The maximal
+nonempty sets of blocks supplying a common support are exactly the
+maximal successful groups. Indeed, a successful intersection contains
+a minimal support by finiteness, and every intersection containing
+one succeeds by monotonicity.
+
+Each maximal group gives a family of rows, with one column per block
+in the group. For a given minimal support, the options in a column
+are the names in that block whose own grants contain the whole
+support. Every combination of these options gives a row. We take
+the union of the rows over all minimal supports for that sign in
+that reading. A support missing a supplier in any block contributes
+no rows.
+
+**A fixed selection preserving every success exists exactly when
+we can choose one row per family with matching names in all shared
+columns.** Equivalently,
+their natural join across all groups, signs and readings is nonempty.
+If editorial restrictions govern which names may be selected together,
+at least one joined row must extend to an admissible total selection.
+
+For necessity, restrict a working selection to each maximal group.
+The chosen names share a proof, so their intersection contains some
+minimal support and the restriction occurs among the rows. All these
+restrictions agree wherever they mention the same block. Conversely,
+compatible rows unite to a function. Without further restrictions any
+name will do for a block left unspecified. Every successful group
+extends to a maximal one for the same reading and sign. Dropping
+blocks only enlarges the intersection, so the chosen proof still
+works. A failed comparison stays failed because replacing a pool by
+one member can only shrink its grants. This proves the criterion.
+
+The join fixes names alone. A hypothetical witness granting both
+joint origin and the direct relation could stand beside the creed
+on both readings by changing proofs. Requiring one proof throughout
+would exclude that witness. At the other extreme, preservation on
+**all original names** requires every expansion of a maximal group
+to succeed with all members of its blocks present together. Even on
+the distributive reading alone John works as a fixed choice among
+the three passages, yet using the pool under Augustine’s name gives
+him a shared proof he lacked.
+
+#### Which comparisons force the choice?
+
+Restoring the other nineteen records removes even the freedom to
+choose once per reading. The [Spirit clause of `381`](../../sources/03-constantinople/case.json#L8-L18)
+requires John for the direct route, while [Florence, `1439`, §1300](../../sources/catalog.json#L255-L269)
+requires Augustine for joint origin. Each of the nine successful
+groups on either reading has representatives separately. Two of
+those groups already force incompatible choices before the creed
+enters either comparison.
+
+Among the three passages alone, withdrawing `jointfather` leaves
+only the merged record successful on the collective reading. Keeping
+the rule but restricting Augustine to the count leaves both records
+successful separately, since the creed can still use the rule.
+In neither trial does the pair succeed on that reading. John now
+works throughout because the comparison that required Augustine has
+disappeared. Neither withdrawal supplies a denial.
+
+The [Marian examples](common-ground.md#when-can-an-editor-use-the-old-groups-alone)
+show what happens at either limit. For the title *Theotokos* either
+the [`1994` declaration, Union and Marian titles](../../sources/04-ephesus/case.json#L37-L50)
+or [`681`, Exposition following the five synods](../../sources/07-wills/case.json#L4-L15)
+works throughout the ten successful groups. Both grant the title
+directly. By contrast, suppose two records grant the title, one
+adding the child’s identity with the Word and the other adding the
+child’s human birth and the Word’s divinity. A third grants just
+those three additional premises. Only the pool shares the complete
+argument by `birth` and `title` with the third record. Here a single
+family is empty, whereas the two readings of the creed gave us two
+nonempty families with no compatible choice.
+
+The [finite checks](../../tests/test_reception_supports.py) compare
+the join with direct enumeration of selections and forward closure
+on every potentially successful group. In the three-passage example
+two demands suffice to expose the conflict. When the editorial choice
+concerns how to count, even checking every pair can miss it.
 
 ### An obstruction that every pair misses
 
