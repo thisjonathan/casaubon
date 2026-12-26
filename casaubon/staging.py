@@ -61,8 +61,14 @@ def _url(value, error):
         host = url.hostname
         if url.scheme != "https" or not host:
             messages.append("expected an HTTPS edition URL with a host")
-        elif any(c in host for c in "<>^|"):
-            messages.append("edition host contains a forbidden character")
+        if host:
+            # Check the original host separately, preserving brackets around IPv6.
+            authority = url.netloc.rpartition("@")[2]
+            raw_host = re.match(r"\[[^]]*\]|[^:]*", authority)[0]
+            if any(c in host for c in "<>^|"):
+                messages.append("edition host contains a forbidden character")
+            elif not _https("https://" + raw_host):
+                messages.append("invalid edition hostname")
         if url.username is not None:
             messages.append("remove user information")
         if url.port == 0:
