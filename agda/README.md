@@ -350,11 +350,30 @@ Decidable equality of **readings** lets `uniqueReading` return an equality
 of labels. Neither keys nor answers need decidable equality. The result
 guarantees at most one compatible reading and supplies no existence test.
 
+Why can’t two distinguishing keys give the same guarantee? Suppose we
+can name keys `a` and `b` that cover every disagreement between two
+readings. [ResilientObservations.sharedCopy](Separation.agda) takes the
+first reading’s answer at `a` and the second’s everywhere else. The
+second reading can fault only `a`. Any error for the first must be a
+disagreement away from `a`, which the cover places at `b`. The result
+packages this copy with both proofs of compatibility. Taking the council
+as `a` and Cairo as `b` gives precisely **(OPPOSED, SUPPORTED)** above.
+
+The construction needs a decision only on whether a key equals `a`.
+It compares neither answers nor readings. A single disagreement permits
+the same name twice, and repeated occurrences of a key receive the same
+answer. When there are no disagreements, the empty cover (`none`) lets
+us copy the first reading throughout, even with no keys to name. This
+converse requires evidence of a cover. Merely refuting the existence of
+three witnesses does not supply the names or the decision procedure.
+
 The [regression](../tests/test_theorem_resilient_observations.py) finds
 exactly one other collision, **(OPEN, OPPOSED)**, among all 16 records.
-It also checks the implication on binary tables with zero through three
-readings and zero through five keys by generating every unchanged and
-single-bit copy.
+For zero through five binary keys it checks uniqueness on tables of up
+to three readings by generating every unchanged and single-bit copy.
+For each pair it also tries every binary record, with the keys listed
+once and then twice. A shared copy exists exactly when the readings
+disagree on two or fewer distinct keys.
 
 ### Does a second count protect the reading?
 
@@ -386,8 +405,9 @@ depend on the same passage.
 Suppose instead that a copyist could replace a whole row. A copy with
 (OPPOSED, SUPPORTED) for the council and (SUPPORTED, OPPOSED) for Cairo
 retains the natural reader’s council and the personal reader’s Cairo.
-[JointWill.blockCollision](Separation.agda) proves both explanations.
-Each requires changing two answers in just one document. The second
+[JointWill.blockCollision](Separation.agda) uses the same two-key cover
+as `OneWill.collision`, now copying a pair of verdicts at each key.
+Each explanation requires changing two answers in just one document. The second
 question added a distinction within each row without giving us a third
 document. The regression checks all 256 copies under both allowances,
 including the reverse mixture. The [collection-wide study](../docs/research/error-correction.md)
