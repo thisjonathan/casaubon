@@ -125,11 +125,13 @@ uncertain and establish no borrowing.
 Gregory explores the limits of such arguments across the orations.
 Oration 27 asks [who may reason about God, and when](history/reasoning-about-god.md),
 Oration 28 [what lies beyond our grasp](history/negative-language.md),
-Oration 29 [when the Son was begotten](history/generation.md),
+Oration 29 [when the Son was begotten](history/generation.md)
+and [what the name “Father” implies](history/relational-language.md),
 Oration 30 [whom the Son brings back](history/names.md)
 and Oration 31 §29 [why the Spirit is called Lord](history/spirit-names.md).
 Gregory’s argument in §12 invites comparison with
 [Athanasius on “all things” in John 1:3](history/quotation-john.md).
+At the close of Oration 31, [how far can an image take the argument?](history/image-model.md)
 
 ### Reading the passages offline
 

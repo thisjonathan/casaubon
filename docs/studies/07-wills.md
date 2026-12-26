@@ -245,11 +245,17 @@ B ? count(personalwills,one)
 NATURAL
 ```
 
-As long as B merely reports one natural will, it remains **OPPOSED**.
-Accepting it yields **BOTH**, since B’s affirmation stands alongside
-the signed denial that still follows from the council’s grant of two
-by `naturalwillsTwoExcludesOne`. One personal will remains **OPEN**
-in this fragment before and after the commitment.
+Reporting one natural will leaves it **OPPOSED**. When B accepts it
+on turn 5, the dialogue prints two conflicts. One natural will becomes
+**BOTH** because B now affirms what the council’s count of two excludes
+by `naturalwillsTwoExcludesOne`. Why does the count of two change as well?
+As in the trial of operations, each exact count excludes the other.
+Thus `count(naturalwills,two)` is also **BOTH**. B retains the council’s
+direct grant of two from `681`, while `naturalwillsOneExcludesTwo` derives
+its denial from B’s commitment to one.
+
+Both conflicts concern natural faculties. One personal will remains
+**OPEN** in this fragment before and after the commitment.
 
 What distinguishes this trial from the one at 1.1 is the premise
 B accepts. Without the `B +` line in each trial, the final questions

@@ -227,6 +227,85 @@ no grant. The pooled answer alone concealed whether the speakers
 agreed. Their agreement in turn leaves open how each came by the
 conclusion.
 
+## Who concedes that the Son is God?
+
+At the close of [Oration 29, §13](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1451-L1459),
+Gregory of Nazianzus seems to give his opponents the very premise
+B supplies. He writes *θεὸν μὲν εἶναι τὸν υἱὸν ὁμολογοῦσιν* (“they
+admit that the Son is God”). But the concession comes under pressure,
+and the answering *ὁμώνυμον δὲ* (“but a namesake”) restricts what
+Gregory says they allow the Son to share with the Father. They concede
+the name. Gregory has just argued in his own voice that what properly
+bears the name is God by nature.
+
+The objection in [§14](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1461-L1468)
+makes a stronger reading tempting. After Gregory’s side asks whether
+the Son is God only as a painted animal is an animal, the voice turns
+at *τί γὰρ κωλύει, φασί* (“for what prevents it, they say”). The
+objectors ask whether two things can be homonyms *καὶ κυρίως ἀμφότερα λέγεσθαι*
+(“and both be properly so called”). On their analogy a land animal and
+a fish can each quite properly be called a dog. Taking “properly” as
+assent to Gregory’s criterion would give both sides the same premise.
+Yet the example works precisely because the name can fit both creatures
+for different reasons. [Gregory’s reply](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1526-L1544)
+presses the inequality he attributes to his opponents. Neither creature
+is less a dog, whereas they give the Son second place in honour.
+
+We have the exchange as Gregory stages it, without an independent
+account from his opponents. In a hypothetical replay B takes Gregory’s
+side and grants `god(word)`, with `word` naming the Son and `god`
+understood in Gregory’s stronger sense. A stands for the objectors.
+Using `~` lets A mention the stronger claim without granting or denying
+it, though it leaves their positive account of naming unrepresented.
+A’s premise about the Word’s human birth comes entirely from the
+divided control above. Neither voice in these chapters is arguing
+for Mary’s title.
+
+```sh
+python3.12 -B -m casaubon.patristics oration-29 13
+python3.12 -B -m casaubon.patristics oration-29 14
+python3.12 -B dialogue.py <<'END'
+A + born(word,mary,human)
+B + god(word)
+A ~ god(word)
+A ? god(word)
+B ? god(word)
+A ? theotokos(mary)
+A&B ? theotokos(mary)
+END
+```
+
+Only the two moves about divinity vary across fresh sessions.
+Each speaker either reports (`~`) or grants (`+`) the claim.
+
+| A | B | A on divinity | B on divinity | A on the title | Pool on the title |
+| --- | --- | --- | --- | --- | --- |
+| `~` | `+` | OPEN | SUPPORTED | OPEN | SUPPORTED |
+| `+` | `+` | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| `+` | `~` | SUPPORTED | OPEN | SUPPORTED | SUPPORTED |
+| `~` | `~` | OPEN | OPEN | OPEN | OPEN |
+
+Crediting A as well as B creates exactly one shared conclusion,
+`god(word)`. Transferring the grant to A instead leaves the intersection
+empty, yet A can still prove the title alone. B lacks the birth in
+every row. Only when both merely report the claim does the pooled
+proof fail. This is the direct birth case of
+[WordBirthObservations.reconstruct](../../agda/Pooling.agda#L272-L279).
+Once the birth is available, either supplier of divinity suffices.
+More generally, any redistribution preserving the union of grants
+leaves its closure fixed. Recovering who could dispense with a partner
+requires looking at the speakers separately.
+
+The Greek excerpts follow the local *De Filio (Orat. 29)*, §§13–14,
+without changes. The English glosses are
+my tentative renderings. The [XML header](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L6-L80)
+dates Arthur James Mason’s print edition to 1899 and the digital
+publication to 2014. Neither dates the oration. Only the local XML
+was consulted for the Greek. The [reader guide](../../sources/_texts/first1k/README.md)
+identifies the key `oration-29` and credits
+[Open Greek and Latin, First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg009/tlg2022.tlg009.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## How many witnesses does a coalition need?
 
 A single witness can supply several premises. In the
