@@ -137,3 +137,140 @@ module SharedDisagreement where
   noRecovery : Determined title (λ r → r) → ⊥
   noRecovery knows with fst (necessary {f = λ r → r} (initialSupport A) knows)
   ... | ()
+
+module Permissions where
+  open import Agda.Builtin.List using (List; []; _∷_)
+  open import Closure using (_∈_; here; later; module Horn)
+
+  module Program {Atom Rule : Set}
+                 (body : Rule → List Atom) (head : Rule → Atom)
+                 (grants : Atom → Set) (accept : Rule → Set) where
+    record Enabled : Set where
+      constructor enable
+      field
+        name : Rule
+        accepted : accept name
+    open Enabled
+
+    module Filtered = Horn (λ (a p : Atom) → a ≡ p)
+                           (λ e → body (name e)) (λ e → head (name e))
+    open Filtered using (read; fire)
+    Restricted = Filtered.Proof grants
+
+    -- Permissions have a separate type. Only ordinary atoms can occur
+    -- in the body of a producer or in the original body of a rule.
+    module Explicit (producer : Rule → List Atom → Set) where
+      mutual
+        data Guarded : Atom → Set where
+          fact : ∀ {p} → grants p → Guarded p
+          apply : (r : Rule) → Permission r →
+                  (∀ {p} → p ∈ body r → Guarded p) → Guarded (head r)
+
+        data Permission (r : Rule) : Set where
+          input : accept r → Permission r
+          issue : ∀ {xs} → producer r xs →
+                  (∀ {p} → p ∈ xs → Guarded p) → Permission r
+
+      insert : ∀ {p} → Restricted p → Guarded p
+      insert (read g refl) = fact g
+      insert (fire (enable r a) f) = apply r (input a) (λ i → insert (f i))
+
+      Closed : Set
+      Closed = (r : Rule) → Permission r →
+               (∀ {p} → p ∈ body r → Restricted p) → Restricted (head r)
+
+      necessary : (∀ {p} → Guarded p → Restricted p) → Closed
+      necessary back r a f = back (apply r a (λ i → insert (f i)))
+
+      sufficient : Closed → ∀ {p} → Guarded p → Restricted p
+      sufficient closed (fact g) = read g refl
+      sufficient closed (apply r a f) = closed r a (λ i → sufficient closed (f i))
+
+      -- Test only the original restricted closure. For each producer,
+      -- combine its premises with those of the rule it licenses.
+      Test : Set
+      Test = ∀ r {xs} → producer r xs →
+             (∀ {p} → p ∈ xs → Restricted p) →
+             (∀ {p} → p ∈ body r → Restricted p) → Restricted (head r)
+
+      inspect : Closed → Test
+      inspect closed r prod g = closed r (issue prod (λ i → insert (g i)))
+
+      recover : Test → ∀ {p} → Guarded p → Restricted p
+      recover test (fact g) = read g refl
+      recover test (apply r (input a) f) =
+        fire (enable r a) (λ i → recover test (f i))
+      recover test (apply r (issue prod g) f) =
+        test r prod (λ i → recover test (g i)) (λ i → recover test (f i))
+
+    module Static = Explicit (λ _ _ → ⊥)
+    open Static using (Guarded; Permission; input; issue)
+
+    invert : ∀ {r} → Permission r → accept r
+    invert (input a) = a
+    invert (issue () _)
+
+    erase : ∀ {p} → Guarded p → Restricted p
+    erase = Static.sufficient (λ r a → fire (enable r (invert a)))
+
+    equivalent : ∀ p → (Restricted p → Guarded p) × (Guarded p → Restricted p)
+    equivalent p = Static.insert , erase
+
+  module XII where
+    data Step : Set where cross : Step
+    K P : Signed
+    K = affirm (p-crucified t-word t-human)
+    P = affirm (p-suffered t-word t-human)
+
+    module Record (extra allow : Set) where
+      data Grants : Signed → Set where
+        crucified : Grants K
+        suffered : extra → Grants P
+
+      open Program (λ _ → K ∷ []) (λ _ → P) Grants (λ (_ : Step) → allow) public
+      open Filtered using (read; fire)
+
+      cases : ∀ {X : Set} → (extra → X) → (allow → X) → Restricted P → X
+      cases grant infer (read (suffered g) refl) = grant g
+      cases grant infer (fire (enable cross a) _) = infer a
+
+      direct : extra → Restricted P
+      direct g = read (suffered g) refl
+
+      infer : allow → Restricted P
+      infer a = fire (enable cross a) λ where
+        here → read crucified refl
+        (later ())
+
+      -- Hypothetical producer K → permission(cross).
+      module Trial = Explicit (λ _ xs → xs ≡ (K ∷ []))
+
+      revived : Trial.Guarded P
+      revived = Trial.apply cross (Trial.issue refl k) k
+        where
+        k : ∀ {p} → p ∈ (K ∷ []) → Trial.Guarded p
+        k here = Trial.fact crucified
+        k (later ())
+
+    open import Base using (⊤)
+    module Full = Record ⊤ ⊥
+    module Short = Record ⊥ ⊥
+    module Editor = Record ⊥ ⊤
+
+    retained : Full.Static.Guarded P
+    retained = Full.Static.insert (Full.direct tt)
+
+    inferred : Editor.Static.Guarded P
+    inferred = Editor.Static.insert (Editor.infer tt)
+
+    missing : Short.Restricted P → ⊥
+    missing = Short.cases (λ ()) (λ ())
+
+    withheld : Short.Static.Guarded P → ⊥
+    withheld d = missing (Short.erase d)
+
+    failure : Short.Trial.Closed → ⊥
+    failure closed = missing (Short.Trial.sufficient closed Short.revived)
+
+    harmless : Full.Trial.Closed
+    harmless cross _ _ = Full.direct tt

@@ -9,6 +9,7 @@ they can prove together has a precise form in Agda.
 | Question | Formal development | Reading guide |
 | --- | --- | --- |
 | When can equal conclusions replace equal premises? | [Presentations](Presentations.agda) | [Pooling and comparison](../docs/research/theory.md#when-is-a-particular-comparison-safe) |
+| What if a reader withholds an inference? | [Agreement](Agreement.agda) | [Two records of Cyril](#what-if-a-reader-withholds-an-inference) |
 | What makes a question well typed? | [Vocabulary and inference rules](Councils.agda) | [Types and readings](../docs/language.md) |
 | How can a speaker lack either answer? | [Transcript certificates](Sessions.agda) and [four verdicts](Fourfold.agda) | [Evidence for each sign](../docs/laws/Fourfold.md) |
 | Which conclusions survive a move? | [Conversation](Conversation.agda) and [knowledge order](KnowledgeOrder.agda) | [Grant inclusion](../docs/laws/KnowledgeOrder.md) · [Who keeps which grants?](../docs/laws/Conversation.md) |
@@ -132,6 +133,74 @@ to `Leo28`, using crucifixion to recover the human suffering that Cyril
 grants directly.
 The [Python test](../tests/test_knowledge_order.py) checks all 16 ordered
 pairs using local grants independently of the Agda proof.
+
+### What if a reader withholds an inference?
+
+The substitution of Leo for Cyril depends on a step that Cyril’s own
+wording lets a reader avoid. In Anathema XII the object of the required
+confession includes both *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ*.
+The repeated *σαρκὶ* in the [local Greek excerpt](../sources/catalog.json#L126-L139)
+gives the editor reason to specify a human respect for each event.
+Accordingly [`Cyril12`](../sources/04-ephesus/case.json#L51-L60)
+grants both suffering (P) and crucifixion (K) of the Word in his
+humanity. The [linked Greek edition](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+was not consulted.
+
+An editor might keep only K because the rule `cross` recovers P.
+The [pooling theorem](Presentations.agda) explains just how far this
+economy goes. Since the two records have equal closure under the
+editor’s rules, adding any further grants to both preserves that
+equality. The rules stay fixed throughout the proof.
+
+Now let two readers take the shorter record and let only one accept
+`cross`. Pooling their grants and permissions supplies the inference,
+but a [comparison on common grounds](../docs/research/theory.md#what-if-the-inference-itself-is-in-dispute)
+has to do without it. Like the reader who withheld the rule, the pair
+can establish neither sign of P. The answer is OPEN in this fragment.
+With the full record both readers can cite the first participle directly.
+The compression thus costs them an independent warrant for suffering.
+Both the shorter record and the choices about `cross` are hypothetical.
+
+How can we count permission among the premises when a reader actually
+chooses which rules to use? [`Permissions.Program.equivalent`](Agreement.agda)
+translates finite proofs in both directions. In `Restricted`, each
+available rule name carries evidence of acceptance. In `Static.Guarded`,
+an application requires a separate permission premise. At every step
+`Static.insert` moves the evidence from the name to that premise.
+Since only inputs can supply permission, `invert` recovers acceptance
+and `erase` rebuilds the restricted proof. This preserves derivability
+of every ordinary atom, without identifying proofs or their minimal
+grounds. Rule bodies are finite lists, possibly empty.
+
+Suppose instead that ordinary premises can issue a permission. Insertion
+still works. At fixed grants and acceptances the reverse translation
+works for all ordinary atoms exactly when the restricted closure respects
+every rule whose permission has a guarded proof. Necessity follows by
+inserting the body proofs, applying the rule and translating back.
+For sufficiency, induction recovers each body premise in the restricted
+closure, where any route to the head suffices (`Explicit.necessary`
+and `Explicit.sufficient`).
+
+We can test this condition using the restricted closure alone. For each
+producer, whenever that closure contains both the producer’s premises
+and the licensed rule’s premises, it must contain the head. The producer
+would then supply a permission (`inspect`). Conversely, induction on
+the two sets of premise proofs recovers the head by this test (`recover`).
+For example, if K itself licenses `cross`, both sets require just K.
+The shorter record with `cross` withheld fails the test because it lacks P
+(`Permissions.XII.failure`). The full record passes by the direct grant
+(`Permissions.XII.harmless`). A new permission can leave every answer intact.
+
+The Agda example isolates `cross`. The [executable comparison](../tests/test_grounds_common_rule.py)
+keeps the other registered rules available across all sixteen ordered
+pairs formed from the two records and two acceptance choices. Permissions
+and the trial producer stay outside the dialogue certificates. From the
+repository root the checks run with
+
+```sh
+python3.12 -B -m unittest tests.test_grounds_common_rule
+(cd agda && agda --no-libraries All.agda)
+```
 
 ### What survives a temporary agreement?
 
