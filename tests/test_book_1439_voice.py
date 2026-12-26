@@ -5,6 +5,32 @@ from casaubon import compare
 
 
 class FlorenceVoiceTests(unittest.TestCase):
+    def test_agreement_on_the_father_hides_opposite_routes(self):
+        self.assertTrue(callable(getattr(compare, "distinguish_documents", None)))
+        rivals = ["John1526", "Quicumque", "Augustine5"]
+        father = "proceeds(spirit,father)"
+
+        # John and the Quicumque grant what Florence and Augustine infer
+        # by jointfather. Only closure leaves no rival to separate.
+        for projection, inferred, granted, ties, minima in (
+            ("closure", "supported", "supported", rivals, [[]]),
+            ("direct", "open", "supported", ["Augustine5"], [[father]]),
+            ("additional", "supported", "open", ["Augustine5"], [[father]]),
+        ):
+            with self.subTest(projection=projection):
+                result = compare.distinguish_documents(
+                    "1439", rivals, [father], projection=projection,
+                    max_size=1, max_checks=2, include_verdicts=True,
+                )
+                self.assertEqual(result["verdicts"], {
+                    "1439": [inferred], "Augustine5": [inferred],
+                    "John1526": [granted], "Quicumque": [granted],
+                })
+                self.assertEqual(result["ties"], ties)
+                self.assertFalse(result["truncated"])
+                self.assertEqual(result["minimum"], len(minima[0]))
+                self.assertEqual(result["minimum_sets"], minima)
+
     def test_nearest_rival_changes_while_augustine_stays_tied(self):
         self.assertTrue(callable(getattr(compare, "distinguish_documents", None)))
         rivals = ["John1526", "Quicumque", "Augustine5"]
