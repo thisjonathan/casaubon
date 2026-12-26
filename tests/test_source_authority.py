@@ -19,9 +19,9 @@ class SourceAuthorityTests(unittest.TestCase):
         source = registry.SOURCES / folder.name / "case.json"
         self.data = json.loads(source.read_text(encoding="utf-8"))
 
-    def discover_url(self, url):
+    def discover_url(self, url, title="θε\u0301λημα"):
         record = self.data["documents"]["681"]
-        record.update(title="θε\u0301λημα", url=url)
+        record.update(title=title, url=url)
         self.path.write_text(json.dumps(self.data), encoding="utf-8")
         return registry.discover(self.root)[1]["681"]
 
@@ -33,6 +33,25 @@ class SourceAuthorityTests(unittest.TestCase):
                 book = self.discover_url(url)
                 self.assertEqual((book.title, book.url), ("θε\u0301λημα", url))
                 self.assertEqual(book.claims, registry.DOCS["681"].claims)
+
+    def test_documented_whole_url_printability(self):
+        title = "A\u200bB"
+        for url in ("https://a/\u200b", "https://a/?q=\u200b", "https://a/#\u200b"):
+            with self.subTest(url=url):
+                with self.assertRaisesRegex(ValueError, r"case\.json.*681.*url.*must be printable"):
+                    self.discover_url(url, title)
+        for url in ("https://a/%E2%80%8B", "https://a/θε\u0301λημα"):
+            with self.subTest(url=url):
+                book = self.discover_url(url, title)
+                self.assertEqual((book.url, book.title), (url, title))
+
+        page = registry.ROOT / "docs/registry/README.md"
+        self.assertTrue(page.is_file())
+        guide = page.read_text(encoding="utf-8")
+        links = guide.partition("### Check a source link")[2].partition("\n### ")[0]
+        for example in ("str.isprintable()", "U+200B", r"https://a/\u200b",
+                        "https://a/%E2%80%8B", r"https://a/θε\u0301λημα", r"A\u200bB"):
+            self.assertIn(example, links)
 
     def test_rejects_ambiguous_or_invalid_authorities(self):
         for authority in (
