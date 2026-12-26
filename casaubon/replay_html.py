@@ -72,6 +72,10 @@ def _disclosure(label, content, printing):
 _TURN_NOTE = "<p>Premises marked with a turn number are hypothetical.</p>"
 
 
+_TRIAL_NOTE = ("<p>Trial claims are hypothetical even at depth zero. "
+               "Speaker names do not establish historical attribution.</p>")
+
+
 def _response(step, *, printing=False):
     if not step.reply:
         return '<p class="note">Comment</p>' if step.text.strip() else '<p>Blank line</p>'
@@ -105,6 +109,10 @@ def _response(step, *, printing=False):
             parts.append("<p>Neither sign follows in this fragment.</p>")
         if committing and not index:
             parts.append(f"<p>Hypothetical local commitment · <code>{escape(claim)}</code></p>")
+    # The first judgment precedes a new commitment. For other moves use
+    # only the local grants in the recorded question, regardless of filters.
+    if not printing and (committing or step.answers[0].sample[1]):
+        parts.append(_TRIAL_NOTE)
     return "".join(parts)
 
 
@@ -390,8 +398,7 @@ def _context(step):
     shared = escape(", ".join(step.shared) or "none")
     rows = [f"<p>{_depth(step)} · Shared documents · {shared}</p>"]
     if any(voice.claims for voice in step.voices.values()):
-        rows.append("<p>Trial claims are hypothetical even at depth zero. "
-                    "Speaker names do not establish historical attribution.</p>")
+        rows.append(_TRIAL_NOTE)
     if not step.voices:
         rows.append("<p>No speakers in scope.</p>")
     for name, voice in step.voices.items():
