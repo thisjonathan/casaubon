@@ -73,12 +73,15 @@ and grant locators from the [registry](../../casaubon/registry.py).
 Edition addresses are copyable text. No external editions were consulted.
 
 The generator writes a temporary copy in the output directory and creates
-`desk.html` with a hard link only after the copy closes successfully. If a
-write fails, the command exits with status 2 and leaves no partial desk.
-After fixing the cause, run the same command again. If another writer has
-already taken the name, the generator refuses to overwrite that file.
-Choose a new name for a revised catalog and a filesystem that supports
-hard links.
+`desk.html` with a hard link only after the copy closes successfully. If
+writing or closing the copy fails, the command reports the requested path
+and the system error, exits with status 2 and leaves no partial desk.
+After fixing the cause, run the same command again. For example, if the
+disk filled up, free some space first.
+
+If another writer has taken the name, the generator leaves that file
+untouched. Choose a new name for a revised catalog and a filesystem that
+supports hard links.
 
 The opening cards show the Greek profession in Urkunde 24 and the Latin
 rendering in Early Church Texts. Both point to `325`, Profession §1.

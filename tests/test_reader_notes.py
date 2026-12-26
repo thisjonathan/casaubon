@@ -31,6 +31,7 @@ class DeskOutputTests(unittest.TestCase):
         self.assertIn("error: " + message, diagnostic)
         self.assertNotIn("Traceback", diagnostic)
         self.assertEqual(len(diagnostic.splitlines()), 2)
+        return diagnostic
 
     def test_failed_write_leaves_name_free_for_retry(self):
         original_open = Path.open
@@ -55,12 +56,39 @@ class DeskOutputTests(unittest.TestCase):
                     return stream
 
                 with patch.object(Path, "open", failing_open):
-                    self.assert_cli_error(destination, "disk full")
+                    diagnostic = self.assert_cli_error(destination, "disk full")
                 self.assertEqual(prefixes, [b"<"[:size]])
                 self.assertFalse(destination.exists())
                 self.assertEqual(list(Path(folder).iterdir()), [])
                 reader.main(["--output", str(destination)])
                 self.assertEqual(destination.read_text(encoding="utf-8"), page)
+                self.assertEqual(destination.read_bytes(), page.encode("utf-8"))
+                self.assertIn(str(destination), diagnostic)
+
+    def test_close_error_names_output_and_allows_retry(self):
+        original_open = Path.open
+        with TemporaryDirectory() as folder:
+            destination = Path(folder) / "reading desk.html"
+
+            def failing_open(path, mode="r", *args, **kwargs):
+                stream = original_open(path, mode, *args, **kwargs)
+                if mode == "x":
+                    close = stream.close
+
+                    def fail_close():
+                        close()
+                        raise OSError("disk full on close")
+
+                    stream.close = fail_close
+                return stream
+
+            with patch.object(Path, "open", failing_open):
+                diagnostic = self.assert_cli_error(destination, "disk full on close")
+            self.assertFalse(destination.exists())
+            self.assertEqual(list(Path(folder).iterdir()), [])
+            reader.main(["--output", str(destination)])
+            self.assertEqual(destination.read_bytes(), reader.render().encode("utf-8"))
+            self.assertIn(str(destination), diagnostic)
 
     def test_existing_desk_and_argument_precedence(self):
         with TemporaryDirectory() as folder:

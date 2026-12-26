@@ -542,13 +542,15 @@ def main(argv=None):
         page = render()
         with TemporaryDirectory(dir=args.output.parent) as folder:
             staged = Path(folder) / "desk.html"
-            with staged.open("x", encoding="utf-8") as stream:
+            with staged.open("x", encoding="utf-8", newline="") as stream:
                 stream.write(page)
             # Publish only after close, without replacing a concurrent writer's file.
             os.link(staged, args.output)
     except FileExistsError:
         parser.error(f"refusing to overwrite {args.output}")
-    except (OSError, ValueError) as error:
+    except OSError as error:
+        parser.error(f"{error} (output {args.output})")
+    except ValueError as error:
         parser.error(str(error))
 
 
