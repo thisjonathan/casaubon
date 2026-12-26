@@ -74,6 +74,25 @@ python3 -B -m casaubon.atlas --output atlas.html
 python3 -B -m unittest tests.test_atlas tests.test_atlas_passages tests.test_reader_alignment tests.test_atlas_local
 ```
 
+The command validates the catalog and renders the whole page before
+opening a temporary file beside the destination. An invalid catalog
+entry therefore takes precedence over a missing output directory.
+The directory must already exist and allow file creation and replacement.
+When a directory link precedes `..` in the path, the command follows
+the link before moving up one directory.
+
+Once the temporary file closes successfully, the command atomically
+replaces the destination. A write failure leaves the previous atlas
+intact or, on first publication, leaves the destination absent. The
+command removes the temporary file, reports the error and exits with a
+nonzero status.
+
+The new page keeps the temporary file’s permissions (normally owner-only).
+If the filename itself is a symbolic link, the page replaces the link
+and leaves its target untouched. This guarantee requires a filesystem
+with atomic replacement. Concurrent writers can overwrite each other’s
+pages, and a successful exit does not guarantee durability after power loss.
+
 Open the HTML file directly with JavaScript enabled. All data, styles and
 code travel with it. Edition addresses are plain text. Regenerate after
 changing a transcription, mapping or rule. The external editions linked

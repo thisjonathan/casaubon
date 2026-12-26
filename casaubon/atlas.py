@@ -1,8 +1,11 @@
 """Write an offline comparison of individual document fragments."""
 import argparse
+import io
 import json
+import os
 from dataclasses import asdict
 from pathlib import Path
+from secrets import token_hex
 
 from . import catalog, dialogue
 from .corpus import PREDS, RULES, SORTS
@@ -512,11 +515,34 @@ restore();
 """
 
 
+def _publish(path, page):
+    # Keep the parent spelling intact so the filesystem handles link/..
+    # identically for creation and replacement.
+    stage = path.parent / f".atlas-{token_hex(16)}.tmp"
+    stream = io.open(stage, "x", encoding="utf-8",
+                     opener=lambda name, flags: os.open(name, flags, 0o600))
+    try:
+        with stream:
+            stream.write(page)
+        stage.replace(path)
+    except BaseException:
+        stage.unlink(missing_ok=True)
+        raise
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path, metavar="FILE")
     args = parser.parse_args(argv)
-    args.output.write_text(render(), encoding="utf-8")
+    try:
+        page = render()
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+    try:
+        _publish(args.output, page)
+    except OSError as error:
+        detail = error.strerror or str(error)
+        parser.exit(1, f"{parser.prog}: cannot publish {args.output}: {detail}\n")
 
 
 if __name__ == "__main__":
