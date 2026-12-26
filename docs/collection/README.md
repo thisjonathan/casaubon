@@ -97,6 +97,10 @@ fixed along each path. Each answer uses one whole mapped document,
 without speaker commitments or pooling. `OPEN` is relative to that
 fragment and the rules. A direct grant can also have an alternative proof.
 
+On a fresh `collection.html` page, five presses of Tab reach **Reading
+tours**. Enter brings the **Reading tours** heading into view and gives
+it keyboard focus. The next Tab reaches **Person**, the first path.
+
 | Start | Question | What changes along the path |
 | --- | --- | --- |
 | `collection.html#tour-person` | `suffered(word,human)` | [Nestorius](../../sources/catalog.json#L111) denies suffering in divinity, leaving this question open. [Cyril12](../../sources/catalog.json#L126) grants human suffering directly. [Leo28](../../sources/catalog.json#L142) reaches it through crucifixion in the [Ephesus study](../studies/04-ephesus.md). |

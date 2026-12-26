@@ -250,6 +250,7 @@ blockquote {margin:1rem 0; color:#174f46; line-height:1.5}
 pre {white-space:pre-wrap; font-size:.92rem; background:#edf3ef; padding:.7rem}
 small,footer {color:#45545b; font-size:.92rem}
 footer {margin-top:1rem}
+#tour-title {scroll-margin-block:1rem}
 aside h3 {font-size:1.2rem; scroll-margin-top:1rem}
 aside ol {padding-left:1.4rem}
 aside blockquote {font-size:1.2rem; margin:.5rem 0}
@@ -345,7 +346,8 @@ function show(initial) {
     target.scrollIntoView();
   } else if (!initial || location.hash) {
     (current === section ? query : heading).focus({preventScroll:true});
-    window.scrollTo(0, 0);
+    if (current === tours) heading.scrollIntoView({block:"nearest"});
+    else window.scrollTo(0, 0);
   }
 }
 query.oninput = filter;
