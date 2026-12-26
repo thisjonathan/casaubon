@@ -5,6 +5,7 @@ whitespace and omit notes. Queries fold accents and omit line markers.
 https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-grc1.xml
 """
 
+import inspect
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
@@ -13,6 +14,9 @@ from casaubon import patristics
 
 
 class DecreesGreekTokenTests(unittest.TestCase):
+    def setUp(self):
+        self.assertIn("join_line_breaks", inspect.signature(patristics.concordance).parameters)
+
     def search(self, term, **options):
         return patristics.concordance(term, edition="decrees-grc", whole_words=True, **options)
 
@@ -72,3 +76,14 @@ class DecreesGreekTokenTests(unittest.TestCase):
             self.assertEqual([(h["start"], h["form"]) for h in hits], [(6, "α- >β")])
             separate = self.search("α β", join_line_breaks=True)["hits"]
             self.assertEqual([h["start"] for h in separate], [0, 12, 18, 24])
+
+    def test_internal_hyphen_and_paragraph_end_are_not_line_breaks(self):
+        body = ET.fromstring("""<div xmlns="http://www.tei-c.org/ns/1.0" n="test">
+            <div n="1"><p>α-β α-<lb/>β α-</p><p>&gt;β</p></div>
+        </div>""")
+        with patch.object(patristics, "_load_edition", return_value=("Test", body)):
+            self.assertEqual([h["start"] for h in self.search("α β")["hits"]], [0, 4, 8])
+            joined = self.search("αβ", join_line_breaks=True)["hits"]
+            self.assertEqual([(h["start"], h["form"]) for h in joined], [(4, "α-β")])
+            separate = self.search("α β", join_line_breaks=True)["hits"]
+            self.assertEqual([h["start"] for h in separate], [0])
