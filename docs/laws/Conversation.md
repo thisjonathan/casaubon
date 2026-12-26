@@ -448,6 +448,88 @@ the full sets of signed consequences. The argument leaves open
 which proof the interpreter displays. Exchanging the order of the
 moves while keeping their authors fixed poses a different question.
 
+### Who objects to the title?
+
+Cyril’s [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)
+denies that divinity took its beginning from Mary. If that were what
+the title meant, the qualification would count against it. Under
+[`431`, “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L8-L15),
+the title identifies the person Mary bore. Two readers can therefore
+accept both the qualification and the title without either reader
+objecting to the title. Can we tell from their common conclusions
+whether one of them also has grounds to object?
+
+The two rows above leave room for doubt. Perhaps some other shared
+conclusion would reveal B’s additional commitment. To test that possibility,
+suppose **each reader adopts the same letter**. This gives both the
+argument from birth and identity, removing the difference in their
+grounds. In this fresh session there are no initial books, commitments
+or readings. Both objections are hypothetical additions to the
+readers’ commitments. Neither occurs in the mapping. We consulted
+the local excerpt, gloss and mapping. The [indexed edition](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+was not consulted.
+
+```text
+A uses 431
+B uses 431
+A - theotokos(mary)
+B - theotokos(mary)
+A ? theotokos(mary)
+B ? theotokos(mary)
+A&B ? theotokos(mary)
+```
+
+Deleting either or both minus lines gives the other three trials.
+The comparison column records **every** sign each reader can derive
+independently. The pool instead admits premises from either reader.
+
+| Objection retained | A | B | Common conclusions | Pooled title |
+| --- | --- | --- | --- | --- |
+| Neither | SUPPORTED | SUPPORTED | All 14 consequences of `431` | SUPPORTED |
+| A alone | BOTH | SUPPORTED | The same 14 | BOTH |
+| B alone | SUPPORTED | BOTH | The same 14 | BOTH |
+| Both | BOTH | BOTH | Those 14 and `!theotokos(mary)` | BOTH |
+
+The first three rows agree for a reason that applies far beyond
+this letter. As long as one reader keeps the original commitments
+alone, that reader sets an upper bound on what the two can share.
+Every original proof survives at the other voice, so the bound is
+attained. Even a further inference enabled by a lone objection could
+add nothing to the comparison. The pool can detect that someone
+objects here, though the middle rows show why it cannot name the
+objector from the title verdict.
+
+For any fixed signed claim *p* that both derive,
+[`SharedDisagreement.classify`](../../agda/Agreement.agda) gives the
+four possibilities above, provided we can decide at each voice
+whether the opposite follows. A decision against derivability is a
+proof that any proposed derivation leads to contradiction. By contrast,
+deriving a signed denial leaves the affirmation available, as the last
+row shows. The theorem assumes no decision procedure for arbitrary grants.
+
+The [meet of the private verdicts](KnowledgeOrder.md) already tells
+us when the opposite survives. The new question concerns **any
+function of the four possibilities**. Suppose some context supports
+*p* and excludes a derivation of its opposite. Then the function
+has the same value whenever two worlds share exactly the same signed
+conclusions **if and only if it takes one value on the first three
+rows**. The proof of `SharedDisagreement.necessary` uses two copies
+of that context as above. With A’s proof in Δ₂ as the starting point,
+`SharedDisagreement.cyril` supplies all four examples. The converse,
+`SharedDisagreement.sufficient`, uses `VerdictMeet.shared-opposite`
+without requiring a starting context.
+The fourth row alone shares the opposite, so that single observation
+settles every such function.
+
+Thus even the complete comparison cannot in general recover the
+private pair (`SharedDisagreement.noRecovery`). This concerns which
+signs follow, leaving aside proof identities and private citations.
+Restricting the admissible worlds could change the answer. For example,
+whole books alone exclude all three added objections to this title.
+The [Python check](../../tests/test_theorem_shared_disagreement.py)
+compares the four complete sets and the pooled verdicts. The next
+exchange asks what even the private answers at the end can conceal.
+
 ## Can the final verdict tell us who spoke first?
 
 Suppose A adopts Cyril’s second letter and B affirms the Marian title.

@@ -186,6 +186,61 @@ module At (T : Tri) where
                 apply g (apply f x) ≡ x
     roundTrip f g x = trans (cong (apply g) (determined f x)) (split g x)
 
+    private
+      sameCount : (n : Count) → Has n A → Has n B → Map A B
+      sameCount one _ q = factor (λ _ → q)
+      sameCount two d _ = factor (λ p → ⊥-elim (d p))
+
+      exclusive : (m n : Count) → Has m A → Has n A → m ≡ n
+      exclusive one one _ _ = refl
+      exclusive one two p d = ⊥-elim (d p)
+      exclusive two one d p = ⊥-elim (d p)
+      exclusive two two _ _ = refl
+
+    record Canonical {i : Faculty} (Q : Quotient i) : Set where
+      constructor canonical
+      field
+        count : Count
+        has : Has count Q
+
+      only : (n : Count) → Has n Q → n ≡ count
+      only n p = exclusive {A = Q} n count p has
+
+      forward : Map Q (quotient i count)
+      forward = sameCount count has (counts i count)
+
+      backward : Map (quotient i count) Q
+      backward = sameCount count (counts i count) has
+
+      backForward : (x : Carrier Q) → apply backward (apply forward x) ≡ x
+      backForward = roundTrip forward backward
+
+      forwardBack : (y : Carrier (quotient i count)) →
+                    apply forward (apply backward y) ≡ y
+      forwardBack = roundTrip backward forward
+
+    -- The section embeds the carrier in the two tags. Compare there.
+    classify : (Q : Quotient i) → Canonical Q
+    classify Q = compareTags (origin Q d) (origin Q h) refl refl
+      where
+        d = image Q divine
+        h = image Q human
+
+        same : origin Q d ≡ origin Q h → Canonical Q
+        same p = canonical one (trans (sym (represents Q d))
+                               (trans (cong (image Q) p) (represents Q h)))
+
+        different : origin Q d ≢ origin Q h → Canonical Q
+        different neq = canonical two (λ p → neq (cong (origin Q) p))
+
+        compareTags : (m n : Nature C) → origin Q d ≡ m → origin Q h ≡ n → Canonical Q
+        compareTags divine divine p q = same (trans p (sym q))
+        compareTags human human p q = same (trans p (sym q))
+        compareTags divine human p q =
+          different (λ e → distinctNatures (trans (sym p) (trans e q)))
+        compareTags human divine p q =
+          different (λ e → distinctNatures (trans (sym q) (trans (sym e) p)))
+
     -- Counts are in source, target order. Exchange i and j for the converse.
     CountMap : Faculty → Faculty → Count → Count → Set
     CountMap i j m n = Map (quotient i m) (quotient j n)

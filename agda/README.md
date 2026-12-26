@@ -17,6 +17,7 @@ they can prove together has a precise form in Agda.
 | Can one copying error obscure the reading? | [Separation](Separation.agda) | [Two explanations for one record](#which-answer-was-copied-wrongly) |
 | Can healing establish assumption? | [Gregory's maxim](Healing.agda) | [Two accounts of negation](../docs/laws/Healing.md) |
 | Do two activities require two wills? | [Independence](Independence.agda) | [Maps between faculties](#do-two-activities-require-two-wills) · [Agreement](#must-two-wills-agree) |
+| When does renaming preserve distinct sources? | [Trinity](Trinity.agda) | [Repeated participants](#when-does-renaming-preserve-distinct-sources) |
 | What persists across different witnesses? | [Patterns](Patterns.agda) | [How maps compose](../docs/laws/Patterns.md) |
 | Which observations determine a response law? | [Manifestation](Manifestation.agda) | [One context suffices](#which-single-context-suffices) |
 | Which verdicts can share a label? | [Manifestation](Manifestation.agda) | [A coarsest report](#can-every-harmless-merger-be-made-at-once) |
@@ -401,16 +402,41 @@ same order even when the arrow reverses.
 | 2 | 1 | yes | no |
 | 2 | 2 | yes | yes |
 
-The criterion also works for arbitrary split quotients of these slots.
-`preserves` and `factor` give both directions. A map exists exactly when
-identifying the source images implies identifying the target images.
+Do these four rows exhaust the possibilities even if we change the
+names of the faculty values? A section picks an occurrence for each
+value. Its nature tag (`origin`) tells us how to find that value again,
+since each nature has just one slot of the given kind. Thus if the
+chosen tags for $q(D)$ and $q(H)$ agree, sending the common representative
+back gives both values, so they coincide. Conversely, equal values must
+receive the same tag from a single function. Comparing the two tags
+therefore decides the count without assuming decidable equality on the
+carrier. Either nature can represent a shared value. Choosing the human
+slot in place of the divine one changes both tags together.
+
+`FacultyMap.classify` returns the count with evidence for it. The
+`only` proof excludes a second answer because it would make the same
+images both equal and distinct. To see why this puts every quotient in
+the table, we also need maps that preserve the two named inputs.
+
+For any two split quotients of these slots, a map exists exactly when
+identifying the source images implies identifying the target images
+(`preserves` and `factor`).
 Each nature has one occurrence per faculty, so the source section picks
 a representative whose nature determines the output. If the other nature
 represents the same input, the implication makes the outputs equal.
 The target section supplies a preimage for every output (`split`).
 That choice can fail to respect both natures, as the third row shows.
 When compatible maps exist both ways, `roundTrip` proves they are inverse
-on each element. Even one will and one activity pass that stronger test.
+on each element.
+
+For a quotient and its canonical representative the counts agree by
+construction. At one, both targets identify the images. At two, neither
+source can identify them. In either case `factor` supplies both maps
+(`Canonical.forward` and `Canonical.backward`). The two applications of
+`roundTrip`, `backForward` and `forwardBack`, recover each original value
+and each canonical value respectively. This explains why the first and
+last rows both admit maps in both directions despite their different
+counts.
 
 The reader question is a special case of this comparison. Sending each
 will to the tagged slot of its recovered nature gives a compatible map
@@ -424,9 +450,10 @@ If the inputs coincide, only the latter can work, and only when
 $E(D)=E(H)$. Agreement is pointwise, without any claim of equality
 between functions or between proof records.
 
-In the third row every compatible map agrees with `merge` even though
-there is no compatible return map. On the will side, every reader
-agrees with the nature of the chosen slot.
+The example computes the count for two distinct wills. In the third row
+every compatible map from those wills to the single activity agrees with
+`merge` even though there is no compatible return map.
+On the will side, every reader agrees with the nature of the chosen slot.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -437,6 +464,12 @@ open import Trinity
 open import Independence
 open At (standard sole)
 open FacultyMap
+
+willCount : Quotient volition → Count
+willCount Q = Canonical.count (classify Q)
+
+twoWills : willCount (quotient volition two) ≡ two
+twoWills = refl
 
 merge : CountMap volition activity two one
 merge = fst (snd (snd (classification volition activity)))
@@ -459,11 +492,14 @@ readsWill r law = NatureReader.unique W r (origin W) law
 
 The [Python check](../tests/test_theorem_faculty_map.py) enumerates every
 function on the four pairs of image sets in both directions. It also
-varies the representative of each shared image and the labeling of each
-two-element carrier in the forward direction. The subject
-is fixed throughout the Agda argument. Neither its unity nor the agreement
-of the wills supplies the hypothetical function. The [personal will in
-Cairo §8](../docs/studies/07-wills.md) belongs to a separate count.
+checks both round trips for each choice of shared representative and
+each labeling of a two-element carrier. The theorem classifies a given
+assignment of natural faculties. Since all four rows retain the same
+acting subject, its unity cannot select the last row. The mapping of
+the *Exposition* supplies those two counts directly, while the
+[personal will in Cairo §8](../docs/studies/07-wills.md) belongs to a
+separate count. Neither passage needs the hypothetical map for the
+dialogue to reach its verdicts.
 
 ### Must two wills agree?
 
@@ -561,6 +597,47 @@ varies just the three rows. The resulting model differs from the
 [product comparison](Origins.agda), where a single witness pairs the
 two sources across separate models. Neither construction adds a denial
 to the creed. Exclusivity remains `OPEN` for the selected `381` fragment.
+
+### When does renaming preserve distinct sources?
+
+In [Augustine, *De Trinitate* V.14.15](../sources/13-procession/README.md),
+Father and Son are one principle relative to the Spirit. What would we
+lose by representing that unity with a single name? The [case 13
+mapping](../sources/13-procession/case.json) records the count of one
+separately from the claim that Father and Son act together as origin.
+On a narrower reading that grants only the count, two principles would
+still be excluded. But procession from the Son would remain open in
+this fragment because the rule `jointson` would lack its premise.
+
+The [source type](Trinity.agda) lets us isolate the effect of changing
+names. A source has either one participant or two ordered places in a
+single expression. If a map sends both Father and Son to `x`, then
+`joint a b` and `joint a a` both become `joint x x`. The latter still
+differs from `single x`. Repetition is legal in the type even though the
+[closed procession table](../docs/patterns/README.md#a-source-can-have-two-participant-positions)
+for `jointPrinciple` admits only `joint a b` as the Spirit’s source.
+
+For any function between person types in Agda’s `Set`, `lift` applies
+the function in each place. By `SourceFunctor.identity` and
+`SourceFunctor.composition`, leaving names unchanged preserves each
+expression, and two successive changes give the same result as their
+composite. Both laws compare values at each source.
+
+Where [`splitInjective`](Origins.agda) recovers a source from two
+projections together, `SourceFunctor.preserves` and
+`SourceFunctor.reflects` tell us when one map suffices. Its lift is
+injective exactly when the person map is injective. Equality of the
+images then forces equality in each place. Conversely, even restricting the test to
+`joint p p` suffices (`SourceFunctor.repeated`), since identifying
+two people also identifies their repeated joints.
+
+In either closed profile, `Profile.distinct` separates the three names.
+Hence `SourceFunctor.profileSources` separates every source built from
+them, including expressions absent from the table. This leaves the
+reading of Augustine fixed. Neither the number of principles nor the
+truth of an origin claim follows from the distinctness of expressions.
+The [finite check](../tests/test_theorem_source_functor.py) tests all
+27 maps of three people to themselves on all 12 sources.
 
 ## Which single context suffices?
 
