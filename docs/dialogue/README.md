@@ -29,9 +29,18 @@ so a lone `!` in JSON fails during loading. For documents already in
 invalid grant as a `ValueError`. Its `__cause__` and `__context__` both refer
 to the original `SortError`.
 
-For subclasses of `str`, the diagnostic uses the underlying text of the
-document key, passage locator and literal. In a hypothetical draft, the
-message still reads `Trial passage '§8' has invalid literal 'mind(icon)'`
+An in-memory draft can supply a subclass of `str` that treats uppercase
+and lowercase spellings as equal. Because the literal serves as a key
+for both inference and proof generation, `validate()` checks its stored
+characters as a built-in string. Even with a case-insensitive `__ne__`,
+`MIND(word)` therefore fails with a suggestion to use `mind(word)`.
+Likewise, a custom `lower()` cannot change the type error for `mind(icon)`.
+The original claim mapping and its keys stay intact.
+
+The diagnostic uses the same text as the parser, so a custom `__repr__`
+cannot substitute `fusion` for the offending literal. It also uses the
+underlying text of the document key and passage locator. In a hypothetical
+draft, the message still reads `Trial passage '§8' has invalid literal 'mind(icon)'`
 even if the key's `__format__` or the locator's `__repr__` raises an
 exception or returns misleading text. The key appears unquoted, while
 Python's built-in string representation quotes the locator and literal.
@@ -42,8 +51,8 @@ data. For these proxies and other non-string literals, validation shows `repr` w
 available and `<unprintable>` if it raises. This affects only how validation
 displays the grant. The parser's original error code stays intact.
 
-`validate()` checks canonical spelling without rewriting grants. The path uses the
-document's case folder name under the repository's `sources/` directory.
+The path uses the document's case folder name under the repository's
+`sources/` directory.
 For synthetic documents this identifies the expected location even if no
 file exists. Calling `discover` on another directory does not replace the
 loaded collection.

@@ -86,11 +86,12 @@ def validate():
         raise ValueError("A term appears at two sorts.")
     for key, doc in DOCS.items():
         for literal, locator in doc.claims.items():
+            text = _grant_text(literal)
             try:
-                require_canonical(literal)
+                require_canonical(text)
             except SortError as error:
                 path = SOURCES / doc.case / "case.json"
-                rendered = _display(_grant_text(literal), repr)
+                rendered = _display(text, repr)
                 raise ValueError(
                     f"{path} — {_grant_text(key)} passage {_grant_text(locator)!r} "
                     f"has invalid literal {rendered}: {error}"
