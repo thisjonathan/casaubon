@@ -60,7 +60,7 @@ def _checked_map(source: Model, target: Model, mapping: Mapping, sorts, phase) -
     if sorts is not None:
         try:
             _domains((source, target), sorts)
-        except ValueError as error:
+        except (TypeError, ValueError) as error:
             raise WitnessError("sort_signature", str(error), phase=phase) from error
 
     # Dictionary lookup requires hashable keys. Set membership alone would
