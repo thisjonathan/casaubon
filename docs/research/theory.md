@@ -337,6 +337,75 @@ $4^n$ pairs before pruning. The search is exact and can take
 exponential time and space. A policy that admits only whole passages
 may exclude either trial record.
 
+### How much must accompany the conclusions?
+
+An archive that kept the whole closure of Cyril’s letter could
+still lose the distinction exposed by the declaration of 1994.
+It need not preserve every editorial decision to repair that loss.
+What it must retain depends on the comparisons a reader can make
+and on what the reader already knows.
+
+Fix a nonempty finite family of admissible presentations, a closure
+$C$, questions $Q$ about membership of signs and a family of retained
+sets $\mathcal X$. The **response row** of $A$ gives
+$C(A\cap X)\cap Q$ for each $X\in\mathcal X$. Each comparison starts
+afresh from $A$. For successive restrictions the effective test
+retains the intersection of the sets used along the way.
+
+**Conditional response bound.** Given a baseline report $b(A)$
+available to both encoder and reader, let $r$ be the largest number
+of distinct rows among presentations with any one baseline value.
+The least deterministic fixed-width supplement has
+$\lceil\log_2 r\rceil$ bits. Within a single group two different
+rows must receive different messages, since some test separates
+them. Conversely, numbering the rows afresh within each group lets
+the reader recover the row from the baseline and its number. This
+allows a shared decoding table of unrestricted size. The earlier
+safety question for a single sign and witness is the zero-bit case
+with full closure given.
+
+For **all** retained subsets of a finite vocabulary $V$, the row
+has a useful description. For each question take its minimal supports
+over the whole powerset of $V$, even if some could never be offered
+as presentations. The **proof profile** records which of these
+supports are contained in $A$. A sign survives a test exactly when
+one of its available supports lies inside the retained set. Conversely,
+retaining just a minimal support $m$ and asking its own question
+detects whether $m\subseteq A$, since no proper subset succeeds.
+Thus rows and profiles determine one another. With fewer tests the
+profile can disclose more than the row.
+
+The [atlas](../visualize.md#what-can-another-question-distinguish)
+asks about the Word’s human suffering and birth, the Marian title
+and procession from the Father and from the Son separately. These
+are five positive signs. The eleven distinct minimal supports use
+eleven premises in all. Projecting the direct grants of the 22
+fragments onto these premises and closing under union and
+intersection gives 336 presentations. All 2,048 retained sets
+together distinguish 216 profiles.
+
+| Report already available | Most rows in one group | Extra bits | Fixed support flags |
+| --- | ---: | ---: | ---: |
+| Five answers | 96 | 7 | 9 |
+| Full signed closure | 18 | 5 | 5 |
+
+The first report groups the presentations into 18 classes by their five answers
+before any loss. Among records giving the same answers, as many
+as 96 different accounts of their grounds remain possible. Seven
+bits can name them, but a reader who wants the same named proofs
+marked present or absent in every record needs nine flags. A choice
+of flags works precisely when it includes a difference for every
+pair of distinct profiles within each group. The
+[finite check](../../tests/test_retained_profile.py) tries selections
+in increasing size. Starting instead with all signed consequences
+of the projected grants gives 116 groups and reduces the largest
+ambiguity to 18 rows. Here five flags attain the coding bound.
+
+A complete profile tells us what remains when a reader removes
+premises. Whether it also predicts what a second speaker can
+[contribute](#when-can-a-partner-complete-a-proof) depends on who
+can supply the parts of an argument separately.
+
 ### What if the inference itself is in dispute?
 
 All these results fix the consequence relation. The
@@ -625,10 +694,89 @@ equivalence, replacement and this lower bound using laws on
 observations. Interaction and restricted partner choices change
 the problem.
 
+### When can a partner complete a proof?
+
+In the [constructed exchange](../../sources/10-premises/README.md)
+A grants only the child’s human birth $H$. B grants the Word’s
+divinity $D$ and, for the duration of a supposition, the identity
+$I$ of the child with the Word. On the five atlas questions B’s
+$\{I,D\}$ looks exactly like the empty record even after every
+possible restriction. Yet pooled with A it establishes both the
+Word’s human birth and the title, where A alone leaves both OPEN.
+What prevents the same difficulty in the atlas is that no combination
+of its fragments offers $H$ without $I$ and $D$.
+
+Taking the entire proof profile as $v$ in the preceding pooling
+theorem gives the smallest report for pooling followed by arbitrary
+retention. We can say exactly when the profile itself suffices.
+Let the admissible presentations form a finite family $L$ of
+subsets of $V$ containing $\varnothing$ and $V$ and closed under
+union and intersection. All members of $L$ are allowed as partners.
+The tests still range over **all** subsets of $V$, with questions
+and rules held fixed. For each minimal support $m$ its **threshold**
+
+$$
+t_m=\bigcap\{A\in L:m\subseteq A\}
+$$
+
+is the least admissible presentation containing it. On $L$, testing
+for $m$ amounts to testing for $t_m$. This intersection records
+which grants travel together under the permitted assignments. It
+makes no inference about what follows from $m$.
+
+**Maximal join-irreducible components.** A nonempty member $j$ of
+$L$ is join-irreducible if it cannot be written as the union of two
+strictly smaller members. For each threshold take the maximal such
+members contained in it. Two presentations give identical profiles
+after every admissible pool **if and only if** they contain exactly
+the same components across all thresholds.
+
+Indeed, splitting reducible members terminates by finiteness, so
+each threshold is the union of its maximal components. A component
+contained in $A\cup X$ must lie in one of the two records, since
+$j=(j\cap A)\cup(j\cap X)$ and both pieces belong to $L$. Thus the
+partners’ component flags combine by OR, and a threshold is present
+when all its components are present. Conversely, to test one
+component a partner can supply the union of the other maximal
+components of that threshold, using the empty record if necessary.
+By the same union property and maximality, this partner lacks the
+chosen component. The pooled threshold therefore detects exactly
+whether the first speaker supplied it.
+
+It follows that **the profile suffices for pooling exactly when
+each component is itself a threshold**. If one is missing, compare
+$j$ with the union of all its strict predecessors. That union is
+strictly smaller by irreducibility, yet contains every threshold
+inside $j$. The profiles agree until the partner just constructed
+separates them. This criterion and the conditional bound are paper
+arguments extending the scope of the Agda results cited above.
+
+In the documentary lattice the supports $\{I,H\}$ for birth and
+$\{I,H,D\}$ for the title have the same threshold $\{I,H,D\}$.
+It is irreducible because any member supplying $H$ supplies the
+rest. The [calculation](../../tests/test_retained_profile.py)
+finds every required component among the thresholds, so all 216
+classes survive pooling unchanged. Adding the projected letter
+with $W$ granted directly **alongside** the registered reading
+changes the comparison with 1994 and raises the counts to 432
+presentations and 288 profiles. All 288 still suffice without
+further distinctions.
+
+Admitting just $\{H\}$ as an additional generator instead splits
+the old birth threshold into $\{H\}$ and $\{I,D\}$. Neither part
+is a threshold for these questions. Both the empty record and
+$\{I,D\}$ were already available, so the new speaker alone enables
+the distinction in the exchange. Among 456 presentations there
+are still 216 profiles, but pooling before comparison now requires
+360 classes. The letter’s wording and the rules remain fixed.
+What changes is the freedom to divide the premises between voices.
+
 ### Constructing the classes without a table of partners
 
-For a monotone sign we can describe a class by what a partner could
-still supply to complete a proof. Let $M$ be the family of minimal
+When partners may offer **any subset** of the vocabulary, even a
+single premise can travel alone. For a monotone sign we can describe
+a class by what a partner could still supply to complete a proof.
+Let $M$ be the family of minimal
 grant sets that prove the sign. No member properly contains another,
 so they form an antichain. Removing the grants already in $A$ from
 each member may leave some requests larger than necessary. We keep
@@ -816,5 +964,6 @@ The finite checks and the Agda proof check run from the repository root.
 
 ~~~sh
 python3.12 -B -m unittest tests.test_structures tests.test_presentations tests.test_grounds_retained
+python3.12 -B -m unittest tests.test_retained_profile
 (cd agda && agda --no-libraries All.agda)
 ~~~
