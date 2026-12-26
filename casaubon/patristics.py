@@ -287,6 +287,45 @@ def decrees_lat_page(page: int) -> list[tuple[str, int, int]]:
             for number, start, end in spans if number == label]
 
 
+def arians_2_page(page: int) -> list[tuple[str, int, int]]:
+    """Locate a printed page in Bright's Against the Arians II (1884).
+
+    >>> from casaubon.patristics import arians_2_page, read_edition
+    >>> arians_2_page(73)
+    [('4', 2765, 2870), ('5', 0, 1772), ('6', 0, 175)]
+    >>> chapters = read_edition("arians-2")[2]
+    >>> passages = [chapters[ref][start:end] for ref, start, end in arians_2_page(73)]
+
+    Each row gives a chapter in XML order and zero-based, half-open
+    Unicode offsets into its reading text. Notes and deletions are omitted,
+    their tails retained, and spaces between pages excluded. Only integer
+    pages 68 through 153 of the pinned arians-2 edition are supported.
+    Other inputs raise ValueError. The edition CLI still selects chapters.
+    """
+    if type(page) is not int or not 68 <= page <= 153:
+        raise ValueError("Expected an integer page from 68 to 153 in arians-2.")
+    _, body = _load_edition("arians-2")
+    rows = []
+    current = None
+    for node in body:
+        # Four breaks, including the first, stand outside the chapters.
+        if node.tag == TEI + "pb":
+            current = int(node.attrib["n"])
+        elif node.tag == TEI + "div":
+            first = None
+            paragraphs = node.findall(TEI + "p")
+            for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
+                if start == end:
+                    current = int(marker.attrib["n"])
+                elif current == page:
+                    if first is None:
+                        first = start
+                    last = end
+            if first is not None:
+                rows.append((node.attrib["n"], first, last))
+    return rows
+
+
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
     """Locate a printed page in the pinned Mason edition of Oration 28.
 
