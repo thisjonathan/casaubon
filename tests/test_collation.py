@@ -41,7 +41,31 @@ class CollationTests(unittest.TestCase):
         invalid = subprocess.run(command + ["arius-before", "missing"], cwd=ROOT,
                                  env=env, capture_output=True)
         self.assertEqual(invalid.returncode, 2)
+        self.assertEqual(invalid.stdout, b"")
         self.assertIn(b"unknown passage", invalid.stderr)
+
+    def test_passage_id_validation_and_recovery(self):
+        ids = ["nicaea-son", "nicaea-latin"]
+        for selection in ([{}], [[]], [ids[0], {"id": ids[1]}, "missing"], [None]):
+            with self.subTest(selection=selection):
+                with self.assertRaises((ValueError, TypeError)) as caught:
+                    self.collate(selection)
+                self.assertIsInstance(caught.exception, ValueError)
+                self.assertIn("passage ID must be a string", str(caught.exception))
+
+        for selection, message in [
+            (["nicaea-son", "missing", "nicaea-son", {}], "unknown passage 'missing'"),
+            (["nicaea-son", "nicaea-son", "missing", {}], "duplicate passage 'nicaea-son'"),
+        ]:
+            with self.subTest(selection=selection), self.assertRaisesRegex(ValueError, message):
+                self.collate(selection)
+
+        report = self.collate(iter(ids))
+        self.assertEqual(report["alignments"], [])
+        self.assertEqual(report["shared"], {
+            grant: {"325": {"locator": "Profession §1", "ids": ids}}
+            for grant in ("!created(word)", "sameessence(word,father)")
+        })
 
     def test_bilingual_clause_is_one_mapping_without_word_pairs(self):
         ids = ["nicaea-son", "nicaea-latin"]
