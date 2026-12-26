@@ -70,6 +70,27 @@ class EditorDiagnosticsTests(unittest.TestCase):
             self.assertEqual(row["byte_range"], {"start": 6, "end": 8})
         self.assertTrue(all(r["range"] is None for r in [*rows[:2], stdin]))
 
+    def test_pooled_phrase_reasons_preserve_rejections_and_ranges(self):
+        data = (b"A ~ fusion\nB ~ fusion\n"
+                b"A&B ? one will\nA&B ? one  will\nA&B ? one\twill\n"
+                b"A&B ? ! one will\nA&B ? !!one will\n"
+                b"A&B ? !OnE  WiLL\nA&B ? ! !one will\n"
+                b"A&C ? one  will\nA&B ? god(icon)\n")
+        baseline = self.cli("--json", data=data, status=1)
+        rows = self.cli("--ranges", data=data, status=1)
+        self.assertEqual([row["code"] for row in rows], ["REJECTED"] * 9)
+        self.assertEqual([row["reason"] for row in rows], [
+            "pooled_phrase", "pooled_phrase", "pooled_phrase", "pooled_phrase", "syntax",
+            "pooled_phrase", "syntax", "invalid_pool", "wrong_sort"])
+        for index, end in ((1, 15), (4, 16)):
+            self.assertEqual(rows[index]["range"], {
+                "start": {"line": index + 2, "character": 0},
+                "end": {"line": index + 2, "character": end}})
+        for row in rows:
+            row.pop("range")
+            row.pop("reason")
+        self.assertEqual(rows, baseline)
+
     def test_rejected_moves_and_strict_warnings(self):
         self.assertIn("ranges", inspect.signature(lint.check_input).parameters)
         data = b"pop\nA&B ? fusion\nA ? fusion\nB ? fusion\nA&B ? one will\n"
