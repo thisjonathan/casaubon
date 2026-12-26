@@ -96,6 +96,7 @@ def intersection_failures(retained, rules=RULES):
     Every sign may be granted. For a failing body A and head p the presentations
     A and A ∪ {p} agree after closure but differ after restriction to retained.
     The converse uses induction on proofs (agda/Presentations.agda).
+    For restricted direct inputs use supports(vocabulary, rules).intersection_failures(retained).
     """
     keep = frozenset(retained)
     return {name: rule for name, rule in rules.items()
@@ -116,6 +117,22 @@ def minimal(family):
 class Basis:
     vocabulary: frozenset
     requirements: Mapping
+
+    def intersection_failures(self, retained):
+        """Map each affected input sign to all minimal supports lost on intersection.
+
+        An empty result means equal closures remain equal after intersecting
+        any two records from this vocabulary with the same retained grants.
+        Each returned support M for q witnesses failure via M and M ∪ {q}.
+        Only eligible heads can be added directly in this construction.
+        """
+        keep = self.vocabulary.intersection(retained)
+        failures = {}
+        for q in keep:
+            lost = frozenset(m for m in self.requirements[q] if not m <= keep)
+            if lost:
+                failures[q] = lost
+        return failures
 
     def report(self, grants, queries):
         """Canonical summary for a sequence of unsigned queries."""
