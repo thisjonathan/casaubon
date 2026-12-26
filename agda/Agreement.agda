@@ -175,6 +175,9 @@ module Permissions where
       insert (read g refl) = fact g
       insert (fire (enable r a) f) = apply r (input a) (λ i → insert (f i))
 
+      Conservative : Set
+      Conservative = ∀ {p} → Guarded p → Restricted p
+
       Closed : Set
       Closed = (r : Rule) → Permission r →
                (∀ {p} → p ∈ body r → Restricted p) → Restricted (head r)
@@ -215,6 +218,54 @@ module Permissions where
 
     equivalent : ∀ p → (Restricted p → Guarded p) × (Guarded p → Restricted p)
     equivalent p = Static.insert , erase
+
+  module Comparison {Atom Rule : Set}
+                    (body : Rule → List Atom) (head : Rule → Atom)
+                    (producer : Rule → List Atom → Set)
+                    (G H : Atom → Set) (U V : Rule → Set) where
+    module Left = Program body head G U
+    module Right = Program body head H V
+    module Common = Program body head (λ p → G p × H p) (λ r → U r × V r)
+    module L = Left.Explicit producer
+    module R = Right.Explicit producer
+    module C = Common.Explicit producer
+
+    module Project {D : Atom → Set} {A : Rule → Set}
+                   (grant : ∀ {p} → G p × H p → D p)
+                   (permit : ∀ {r} → U r × V r → A r) where
+      module Target = Program body head D A
+      open Common.Filtered using (read; fire)
+
+      project : ∀ {p} → Common.Restricted p → Target.Restricted p
+      project (read g refl) = Target.Filtered.read (grant g) refl
+      project (fire (Common.enable r a) f) =
+        Target.Filtered.fire (Target.enable r (permit a)) (λ i → project (f i))
+
+    module ToLeft = Project {G} {U} fst fst
+    module ToRight = Project {H} {V} snd snd
+
+    Premises : List Atom → Set
+    Premises xs = ∀ {p} → p ∈ xs → Common.Restricted p
+
+    Both : Atom → Set
+    Both p = Left.Restricted p × Right.Restricted p
+
+    separate : L.Conservative → R.Conservative →
+               ∀ r {xs} → producer r xs → Premises xs → Premises (body r) → Both (head r)
+    separate l r name prod g f =
+      L.inspect (L.necessary l) name prod
+        (λ i → ToLeft.project (g i)) (λ i → ToLeft.project (f i)) ,
+      R.inspect (R.necessary r) name prod
+        (λ i → ToRight.project (g i)) (λ i → ToRight.project (f i))
+
+    -- Only heads enabled on common grounds need a joint proof.
+    Reconcile : Set
+    Reconcile = ∀ r {xs} → producer r xs → Premises xs → Premises (body r) →
+                Both (head r) → Common.Restricted (head r)
+
+    transfer : L.Conservative → R.Conservative → C.Conservative ↔ Reconcile
+    transfer l r = (λ back name prod g f _ → C.inspect (C.necessary back) name prod g f) ,
+      λ join → C.recover λ name prod g f → join name prod g f (separate l r name prod g f)
 
   module XII where
     data Step : Set where cross : Step
@@ -274,3 +325,37 @@ module Permissions where
 
     harmless : Full.Trial.Closed
     harmless cross _ _ = Full.direct tt
+
+    module Pair = Comparison (λ (_ : Step) → K ∷ []) (λ _ → P)
+                             (λ _ xs → xs ≡ (K ∷ []))
+                             Full.Grants Editor.Grants (λ _ → ⊥) (λ _ → ⊤)
+    open Pair using (module Common; module C)
+
+    individual : Pair.L.Conservative × Pair.R.Conservative
+    individual = Full.Trial.sufficient harmless ,
+                 Editor.Trial.sufficient (λ { cross _ _ → Editor.infer tt })
+
+    -- The short record blocks a direct citation and the full reader
+    -- blocks the rule. Neither reader supplies a denial.
+    open Common.Filtered using (read; fire)
+
+    common-open : (Common.Restricted P → ⊥) × (Common.Restricted (opposite P) → ⊥)
+    common-open = absent , λ { (read (() , _) refl) }
+      where
+      absent : Common.Restricted P → ⊥
+      absent (read (_ , Editor.suffered ()) refl)
+      absent (fire (Common.enable cross (() , _)) _)
+
+    common-supported : C.Guarded P × (C.Guarded (opposite P) → ⊥)
+    common-supported = C.apply cross (C.issue refl k) k , λ { (C.fact (() , _)) }
+      where
+      k : ∀ {p} → p ∈ (K ∷ []) → C.Guarded p
+      k here = C.fact (Full.crucified , Editor.crucified)
+      k (later ())
+
+    no-transfer : C.Conservative → ⊥
+    no-transfer back = fst common-open (back (fst common-supported))
+
+    no-reconciliation : Pair.Reconcile → ⊥
+    no-reconciliation join =
+      no-transfer (snd (Pair.transfer (fst individual) (snd individual)) join)

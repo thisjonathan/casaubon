@@ -191,15 +191,57 @@ The shorter record with `cross` withheld fails the test because it lacks P
 (`Permissions.XII.failure`). The full record passes by the direct grant
 (`Permissions.XII.harmless`). A new permission can leave every answer intact.
 
+### Can both readers keep their answers while their common answer changes?
+
+Suppose the reader who withholds `cross` keeps both participles of
+Anathema XII, while the reader who accepts it keeps only crucifixion.
+Each can now affirm suffering. The first cites *παθόντα σαρκὶ* and
+the second infers suffering from crucifixion. Yet the first reader
+cannot offer the inference as common ground, and the second cannot
+offer the direct grant. Intersecting their grants and accepted rules
+before drawing conclusions leaves only K in play. Neither P nor its
+denial follows, so the common answer is OPEN.
+
+If K itself licenses `cross`, the same shared premise supplies both
+permission and the evidence needed to use it. The common answer becomes
+SUPPORTED even though neither reader gains a single conclusion
+(`Permissions.XII.individual`, `common-open` and `common-supported`).
+Pooling would already have supplied both routes to P and concealed
+the change. The experiment leaves the reading of Cyril’s words fixed.
+It shows why preserving each reader’s answers gives an editor too
+little reason to treat an inference as common ground.
+
+The one-context test above applies directly to the intersection. What
+can the two individual tests contribute? In
+[`Permissions.Comparison.transfer`](Agreement.agda), a producer is
+conservative for a reader if every conclusion obtainable with it already
+has a restricted proof. Consider any producer whose premises and whose
+licensed rule body have restricted proofs on common grounds. Projecting
+each grant and each rule acceptance in those proofs to either reader
+lets that reader apply the individual test. Thus `separate` supplies
+two restricted proofs of the head, possibly by entirely different routes.
+
+Under these individual hypotheses, common conservativity is equivalent
+to recovering **one proof from common inputs** for each such head
+(`Reconcile`). Necessity follows from the test at the intersection
+alone. Conversely, applying this recovery to the two proofs just
+obtained supplies precisely the common test that `recover` needs.
+There is no obligation to reconcile other conclusions the readers
+happen to share. In XII the obligation arises for P itself, and
+`no-reconciliation` proves that it cannot be met. The impossibility
+of a proof here supplies no signed denial of suffering.
+
 The Agda example isolates `cross`. The [executable comparison](../tests/test_grounds_common_rule.py)
 keeps the other registered rules available across all sixteen ordered
-pairs formed from the two records and two acceptance choices. Permissions
+pairs formed from the two records and two acceptance choices. Both
+individual closures stay fixed in nine pairs. Only the two orders of
+the pair above change their common closure among those nine. Permissions
 and the trial producer stay outside the dialogue certificates. From the
 repository root the checks run with
 
 ```sh
 python3.12 -B -m unittest tests.test_grounds_common_rule
-(cd agda && agda --no-libraries All.agda)
+(cd agda && agda --safe --without-K --no-libraries All.agda)
 ```
 
 ### What survives a temporary agreement?

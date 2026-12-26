@@ -69,3 +69,53 @@ class CommonRule(unittest.TestCase):
             self.assertEqual(issued, {K, P} if K in record else record)
             self.assertEqual(issued - restricted, {P} if record == {K} else set())
             self.assertEqual(issued == restricted, K not in restricted or P in restricted)
+
+    def test_transfer_and_xii_declarations(self):
+        source = (AGDA / "Agreement.agda").read_text()
+        self.assertIn("module Comparison ", source)
+        comparison, _, example = source.partition("module XII where")
+        self.assertIn("Conservative = ∀ {p} → Guarded p → Restricted p", comparison)
+        self.assertIn("separate :", comparison)
+        self.assertIn("Reconcile = ∀ r {xs} → producer r xs → Premises xs → Premises (body r) →",
+                      comparison)
+        self.assertIn("Both (head r) → Common.Restricted (head r)", comparison)
+        self.assertIn("transfer : L.Conservative → R.Conservative → C.Conservative ↔ Reconcile",
+                      comparison)
+        self.assertIn("individual : Pair.L.Conservative × Pair.R.Conservative", example)
+        self.assertIn("common-open : (Common.Restricted P → ⊥) ×", example)
+        self.assertIn("common-supported : C.Guarded P × (C.Guarded (opposite P) → ⊥)", example)
+        self.assertIn("no-transfer : C.Conservative → ⊥", example)
+        self.assertIn("no-reconciliation : Pair.Reconcile → ⊥", example)
+        self.assertIn("Permissions.Comparison.transfer", (AGDA / "README.md").read_text())
+
+    def test_conservativity_on_common_grounds(self):
+        full = frozenset(DOCS["Cyril12"].claims)
+        without = RULES.keys() - {"cross"}
+        readers = [Reader(record, rules) for record, rules in product(
+            (full, full - {P}), (RULES, without))]
+        self.assertEqual(len(set(readers)), 4)
+
+        def conservative(reader):
+            before = reader.closure()
+            after = explicit(reader.grants, reader.accepts, issue=True)
+            # Every record and intersection grants K, so the trial licenses cross.
+            self.assertIn(K, reader.grants)
+            self.assertEqual(after, Reader(reader.grants, reader.accepts | {"cross"}).closure())
+            self.assertEqual(after, {K, P})
+            return before == after
+
+        failures = []
+        stable_pairs = 0
+        for a, b in product(readers, repeat=2):
+            common = Reader(a.grants & b.grants, a.accepts & b.accepts)
+            left, right, shared = map(conservative, (a, b, common))
+            if left and right:
+                stable_pairs += 1
+                if not shared:
+                    self.assertEqual(common.closure(), {K})
+                    self.assertEqual(compare(a, b, P), dict(
+                        editor="supported", left="supported", right="supported", shared="open"))
+                    failures.append((a, b))
+        self.assertEqual(stable_pairs, 9)
+        direct, inferred = Reader({K, P}, without), Reader({K}, RULES)
+        self.assertCountEqual(failures, [(direct, inferred), (inferred, direct)])
