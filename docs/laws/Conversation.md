@@ -1557,13 +1557,33 @@ judgments the two certificate roots per question give 97 direct proofs,
 depth-two proofs establish the title. Answer 29 uses the letter.
 Answers 93 and 95 [pool the speakers’ grants](../../sources/10-premises/dialogue.txt#L8-L13).
 A’s denial changes SUPPORTED to BOTH while the affirmative tree
-keeps its depth. Each proof selected for these roots attains the first
-available round. The theorem promises no such optimal choice by a
-search procedure.
+keeps its depth. Each **selected proof** attains the first round in
+which its sign is available. This optimality is a finding about the
+emitted roots. The theorem guarantees a proof within the bound without
+prescribing which proof a search procedure will select.
+
+What might a depth of zero conceal? In the [`1994` declaration, Union
+and Marian titles](../../sources/04-ephesus/case.json#L37-L49), the
+editor records together the title, the Word’s human birth and his
+divinity. The [mapping for `553`](../../sources/06-one-nature/case.json#L12-L34)
+distributes them across the anathemas. Anathema 6 supplies the title
+directly, but a reader can also join the birth in 2–3 to the divinity
+in 10. Reading the title solely as an inference would obscure the
+independent force the mapping gives to Anathema 6. Only the local
+mappings were consulted for this comparison.
+
+[Answer 35](../../agda/Sessions.agda#L492-L514) cites the declaration
+and [answer 60](../../agda/Sessions.agda#L796-L804) cites Anathema 6.
+In each unchanged context, [`Recovery.TitleAlternatives`](../../agda/Recovery.agda)
+applies `rule-title` to the birth and divinity grants. Since this
+proof ends in a rule application where the emitted proof cites a
+clause, Agda can distinguish the two proofs of the same affirmation.
+The inference has depth one even though the title was available
+before the interpreter visited any rule.
 
 ### Why can one scan do the work of two rounds?
 
-The argument for Mary’s title has two inferences even though
+Cyril’s argument for Mary’s title has two inferences even though
 [Python](../../casaubon/dialogue.py#L112-L135) finds the title on its
 first pass. When the interpreter reaches `title`, it can already use
 the human birth of the Word established earlier in that pass. Reversing
