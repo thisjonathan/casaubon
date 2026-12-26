@@ -661,8 +661,9 @@ def _word_tokens(text):
         yield keys[0], start, end
 
 
-def _line_breaks(paragraphs, *, decrees_marker=False):
+def _line_breaks(paragraphs, edition):
     """Yield reading spans of separators verified before whitespace collapses."""
+    latin = edition == "decrees-lat"
     offset = 0
     for paragraph in paragraphs:
         chunks = []
@@ -670,9 +671,11 @@ def _line_breaks(paragraphs, *, decrees_marker=False):
         pos = 0
         for _, _, after, chunk in _parts(paragraph):
             if after is not None:
-                if after.tag == TEI + "lb":
+                if after.tag == TEI + "lb" and not latin:
                     lines.add(pos)
-                elif after.tag in (TEI + "note", TEI + "del"):
+                # In Latin §1.11 the footnote interrupts a word at a page turn.
+                # Only a newline outside the omitted note can license the join.
+                elif after.tag == TEI + "del" or (after.tag == TEI + "note" and not latin):
                     excluded.add(pos)
             chunks.append(chunk)
             pos += len(chunk)
@@ -684,7 +687,7 @@ def _line_breaks(paragraphs, *, decrees_marker=False):
             if "\n" not in gap.group() and lines.isdisjoint(boundaries[1:]):
                 continue
             continuation = gap.end()
-            if decrees_marker and raw.startswith(">", continuation):
+            if edition == "decrees-grc" and raw.startswith(">", continuation):
                 continuation += 1
             if continuation == len(raw) or continuation in excluded:
                 continue
@@ -697,13 +700,13 @@ def _line_breaks(paragraphs, *, decrees_marker=False):
         offset += len(" ".join(raw.split())) + 1
 
 
-def _word_matches(text, terms, breaks=None, *, caseless=False, spelling_sensitive=False,
+def _word_matches(text, terms, breaks=None, *, latin=False, caseless=False, spelling_sensitive=False,
                   subscript_sensitive=False):
     tokens = []
     for word, start, end in _key_tokens(text, caseless, spelling_sensitive, subscript_sensitive):
         if breaks and tokens and (tokens[-1][2], start) in breaks:
             left, first, _ = tokens[-1]
-            if re.fullmatch("[α-ω]+", fold(left[0] + word[0])):
+            if re.fullmatch("[a-z]+" if latin else "[α-ω]+", fold(left[0] + word[0])):
                 joined = tuple(a + b for a, b in zip(left, word))
                 tokens[-1] = (joined, first, end)
                 continue
@@ -1214,6 +1217,20 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     >>> [(h["start"], h["end"]) for h in result["hits"]]
     [(206, 217)]
 
+    In decrees-lat, Latin parts (a–z after folding) require a physical
+    newline outside notes. A footnote may intervene, but a deletion
+    blocks the join. In §1.11 the seven letters occupy nine positions
+    in the reading, so the minimum width for this match is nine.
+
+    >>> result = concordance("subtile", edition="decrees-lat", reference="1.11",
+    ...                      whole_words=True, join_line_breaks=True, width=9, limit=1)
+    >>> [(h["start"], h["end"]) for h in result["hits"]], result["truncated"]
+    ([(80, 89)], False)
+
+    De decretis, decrees-lat §1.11, Open Greek and Latin, First1KGreek,
+    CC BY-SA 4.0. The query joins the word across the page break.
+    https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml
+
     In Oration 30 §13 a comma separates the two parts of John 17:3.
     The last ten words of the local Westcott–Hort verse span 59 code
     points in the query and 60 in the reading text. The default substring
@@ -1325,10 +1342,9 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             if whole_words:
                 breaks = None
                 if join_line_breaks:
-                    breaks = set(_line_breaks(
-                        paragraphs[ref], decrees_marker=key == "decrees-grc"
-                    )) if "-" in text else set()
-                occurrences = _word_matches(text, needle, breaks, **comparison)
+                    breaks = set(_line_breaks(paragraphs[ref], key)) if "-" in text else set()
+                occurrences = _word_matches(text, needle, breaks, latin=key == "decrees-lat",
+                                            **comparison)
             else:
                 occurrences = ((a, b, ()) for a, b in _matches(text, needle))
             for start, end, tokens in occurrences:
