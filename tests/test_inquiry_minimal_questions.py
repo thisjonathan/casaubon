@@ -352,6 +352,10 @@ class MinimalQuestionsTests(unittest.TestCase):
             "nature": {"united", "fusion", "count(natures,one)"},
             "suffering": {"suffered(word,human)", "suffered(word,divine)"},
         })
+        self.assertEqual({f: len(group) for f, group in families.items()},
+                         {"hypostasis": 4, "will": 4, "nature": 3, "suffering": 2})
+        self.assertEqual({p for p, (f, _) in dialogue.PHRASES.items() if f == "nature"},
+                         {"one nature", "one incarnate nature"})
         for alias in ("one nature", "one incarnate nature"):
             self.assertEqual(dialogue.PHRASES[alias], ("nature", "one"))
             self.assertEqual(set(self.phrases[alias]), families["nature"])
@@ -394,6 +398,22 @@ class MinimalQuestionsTests(unittest.TestCase):
             size, = {len(w) for w in winners}
             self.assertEqual(size, depth)
             self.assertLess(3 ** (depth - 1), len(group))
+            if size == 2:
+                # A different second key may work on each unresolved branch.
+                # A fixed pair needs one key common to all those branches.
+                adaptive, shared = set(), set()
+                for root in KEYS:
+                    branches = {}
+                    for row in group.values():
+                        branches.setdefault(row[root], []).append(row)
+                    choices = [{k for k in KEYS if len({r[k] for r in branch}) == len(branch)}
+                               for branch in branches.values() if len(branch) > 1]
+                    self.assertTrue(choices, root)
+                    if all(choices):
+                        adaptive.add(root)
+                    shared.update(frozenset((root, k)) for k in set.intersection(*choices))
+                self.assertEqual(adaptive, roots)
+                self.assertEqual(shared, winners)
             keys = ", ".join(k for k in KEYS if k in roots)
             choices = " / ".join(" + ".join(g) for g in combinations(KEYS, size)
                                  if frozenset(g) in winners)
@@ -428,6 +448,21 @@ class MinimalQuestionsTests(unittest.TestCase):
         self.assertIn("The only minimum list is " + ", ".join(f"`{k}`" for k in common), paper)
         self.assertIn("](minimal-questions.md#when-only-the-family-is-known)",
                       (RESEARCH / "README.md").read_text(encoding="utf-8"))
+
+    def test_family_reduction_and_index(self):
+        paper = " ".join((RESEARCH / "minimal-questions.md").read_text(encoding="utf-8").split())
+        guide = " ".join((RESEARCH / "README.md").read_text(encoding="utf-8").split())
+        self.assertIn("## When only the family is known", paper)
+        section = paper.split("## When only the family is known")[1].split("## A tree for")[0]
+        with self.subTest("reduction"):
+            self.assertIn("If a minimum fixed list has size at most two", section)
+            self.assertIn("one key must work on every unresolved branch", section)
+        with self.subTest("index"):
+            self.assertIn("](minimal-questions.md#when-only-the-family-is-known), "
+                          "two consultations suffice for hypostasis or will and one for nature "
+                          "or suffering", guide)
+            self.assertIn("Withholding the count at `Tert25` leaves two pairs tied "
+                          "in hypostasis alone.", guide)
 
     def test_editorial_disclosure_after_one_erasure(self):
         # Only the fragment losing a grant changes its signed closure.

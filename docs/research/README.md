@@ -254,10 +254,12 @@ lower bound for fixed selections need not hold for the depth of the
 question tree. How much this saves depends on what survives of the
 question itself. [When only the family is known](minimal-questions.md#when-only-the-family-is-known),
 two consultations suffice for hypostasis or will and one for nature
-or suffering, even with a fixed list chosen for that family. Losing
-the numeral makes Tertullian indispensable for hypostasis. Losing
-the family as well gives the adaptive examiner a two-question saving
-in the worst case when the record is accurate.
+or suffering, even with a fixed list chosen for that family. A tree
+could improve on two questions only if a single witness already
+settled the matter. Withholding the count at `Tert25` leaves two
+pairs tied in hypostasis alone. With the count restored but the family
+lost, the adaptive examiner saves two questions in the worst case
+when the record is accurate.
 
 With [one wrong verdict](minimal-questions.md#one-wrong-verdict), even
 all 22 witnesses can leave nine pairs of hidden claims indistinguishable.

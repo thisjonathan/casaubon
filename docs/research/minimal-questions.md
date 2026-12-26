@@ -83,7 +83,23 @@ will | 4 | 2 | 2 | 681, 2014 | 681 + 2014
 nature | 3 | 1 | 1 | 2014 | 2014
 suffering | 2 | 1 | 1 | 431, Nestorius, Cyril12, Leo28, 451, 553, Gregory101 | 431 / Nestorius / Cyril12 / Leo28 / 451 / 553 / Gregory101
 
-One bound explains all four equalities. If each question has at most
+Why does the freedom to change witnesses never reduce the worst
+case here? **If a minimum fixed list has size at most two, the
+optimal adaptive depth equals that size.** Asking the list in order
+gives the upper bound. A shorter tree would ask at most one question,
+so it would have to finish before any answer could influence the
+choice of a second witness. Its questions would themselves form a
+shorter fixed list. This argument also covers every known phrase above,
+regardless of how many verdicts the examiner allows.
+
+The equality of costs alone does not tell us which witnesses can
+come first. When two questions are needed, a first key works in a
+tree exactly when each group of claims still tied after its verdict
+can be separated by some single key. For a fixed pair, one key must
+work on every unresolved branch. In these families every optimal
+first key admits such a common choice.
+
+We can check the lower bounds independently. If each question has at most
 $v$ possible verdicts, a tree of depth $d$ has at most $v^d$ leaves,
 since each level can multiply the number of paths by at most $v$.
 Each distinct claim needs its own leaf. Whenever a separating list
@@ -99,13 +115,19 @@ For **hypostasis**, `362` divides the field evenly. After SUPPORTED,
 open. After OPPOSED, the same key opposes three essences and leaves
 one personal subsistence open. In both branches it is the silence
 of the Latin fragment about personal counts that breaks the tie.
+Beginning with `Tert25` instead settles both essence counts at once.
+Only OPEN leaves a choice, between one and three personal subsistences,
+which any of `362`, `382` and `553` can settle.
 
 For **will**, [Constantinople III, `681`, Exposition](../../sources/07-wills/case.json)
 already identifies one natural will by OPPOSED and two by SUPPORTED.
 Only OPEN requires a second question. Cairo (`2014`, §8) then supports
 one personal will and opposes two. Beginning with the council can
 therefore save a consultation on either natural reading even though
-it saves nothing in the worst case.
+it saves nothing in the worst case. Cairo first leaves a tie on
+either answer. It supports both two natural wills and one personal
+will, and opposes both one natural will and two personal wills.
+The council separates each pair by leaving the personal count open.
 
 The shorter trees explain why losing the wording need not cost
 anything. [“One nature” and “one incarnate nature”](../../casaubon/dialogue.py#L53)
