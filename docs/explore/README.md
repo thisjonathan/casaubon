@@ -192,15 +192,61 @@ An explicit positive relation such as `Apart` can require distinct images.
 budget boundaries and a brute-force comparison over all pairs of
 two-vertex directed graphs with and without a fixed root.
 
+## Can the model fold even once?
+
+On two unnamed vertices with no relations, either constant map fixes
+its image and preserves every fact. Adding just the arrow `0 → 1`
+rules out both maps. Each would turn the arrow into a loop that the
+model lacks.
+
+```python
+from casaubon.explore import Model, search_core, search_retraction
+
+pair = Model((0, 1), {})
+assert search_retraction(pair, limit=2).status == "truncated"
+fold = search_retraction(pair, limit=3)
+assert (fold.status, fold.steps, fold.pruned) == ("found", 3, 0)
+assert fold.witness == {0: 0, 1: 0}
+assert search_core(pair, limit=3).truncated
+
+edge = Model((0, 1), {"E": {(0, 1)}})
+assert search_retraction(edge, limit=4).status == "truncated"
+last = search_retraction(edge, limit=5)
+assert (last.status, last.steps, last.pruned) == ("exhausted", 5, 2)
+assert last.witness is None
+```
+
+`search_retraction` runs one round. It visits the root, fixes 0 and
+then sends 1 to 0. On the bare pair this gives the first proper
+retraction in vertex order (`found`). The search stops before checking
+whether the image can fold again. On the edge, the same third visit
+loses a fact and counts as one prune. The fourth visit reaches the
+identity, which keeps both vertices. Only the fifth rules out the
+other constant map.
+
+Both `truncated` and `exhausted` leave `witness` as `None`. With
+`truncated`, another visit would exceed the limit. With `exhausted`,
+no proper retraction exists, so the finite model is already a core by
+the [finite powers criterion](../laws/Patterns.md#when-has-the-last-fold-been-found).
+Omitting `limit` or passing `None` gives the same witness as
+`proper_retraction`. A nonnegative integer limit (excluding booleans)
+counts visits, including the root, under the same rules as `search_core`.
+
 ## Limit a core search
 
-For the named product, two folds have already succeeded after 25
-visits. The last visit decides whether another fold is possible.
+The named fork and chain show why the stopping point matters. The
+first fold leaves five vertices after 13 visits. A second fold brings
+the image down to four, including the unnamed predecessor of `c`.
+Even after 25 visits, one branch remains to be checked before we know
+that all four are needed.
 
 ```python
 from casaubon.explore import CHAIN, FORK, core, graph, product, search_core
+from casaubon.explore import search_retraction
 
 p = product(graph(FORK, named=True), graph(CHAIN, named=True))
+first = search_retraction(p, limit=13)
+assert first.status == "found" and len(set(first.witness.values())) == 5
 trial = search_core(p, limit=25)
 assert trial.truncated and trial.result is None
 assert (trial.steps, trial.pruned, trial.retractions) == (25, 12, 2)
