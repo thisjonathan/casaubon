@@ -199,12 +199,96 @@ Agda checks the abstract argument and the small example, leaving
 Python’s support minimization and the historical mapping outside the
 proof. Neither experiment adds grants or rules to the dialogues.
 
+### Can the argument for one reading also license an objection to it?
+
+In [*Opusculum* 8, `op8`, PG 91, 101A–D](https://migne.app/pg/91/opuscula/),
+iron burns through its union with fire. The pilot takes the analogy
+together with the sameness of the activity displayed in command and
+touch to identify one divine power at work in both. Suppose that
+power also determines what Cyril calls one. At 108C–109A Maximus
+objects to a natural or hypostatic construal of the singular. If the
+danger is assigning a single natural activity to the incarnate whole,
+the reader can still identify the activity of divinity alone. If the
+objection extends to **any** identification with a natural activity,
+it reaches the very gloss the reader has just defended. The restriction
+in *Opusculum* 7 at 85D–88A raises the same question of scope.
+
+As a hypothetical test, suppose an editor who lets the nature of the
+life-giving power settle reference must give the objection equally
+wide scope. Under this convention `power-as-referent` entails
+`broad-exclusion`. A reader who declines the inference from power
+remains free to take either view of the objection. This dependency
+belongs only to the test. Neither the dossier nor the registered
+calculus imposes it.
+
+With all four records intact, the [pilot’s four permissions](../../casaubon/reception.py)
+give sixteen independent choices. Exactly two sustain divine reference
+in every work without opposition. Both accept `essential-is-divine`
+and `power-as-referent` while withholding `broad-exclusion`. They differ
+over whether the lesson about union also names the referent
+(`lesson-as-referent`), since the pilot treats that gloss as a separate
+question. The new convention excludes both choices. Of the twelve
+that remain, two still supply all four positive proofs, but each
+early work now supplies a denial as well. Neither later gloss incurs
+that objection. Like the reply to Pyrrhus, [*Opusculum* 9, `op9`,
+PG 91, 124C–125C](https://migne.app/pg/91/opuscula/) identifies the
+divine working directly in the local reading. The comparison there
+is with fire acting through different media.
+
+Six of the twelve choices still sustain common divine efficacy without
+opposition. In particular, accepting only the divine reading of the
+possessive suffices. The convention therefore puts pressure on a
+uniform account of **reference** while leaving the argument about
+efficacy intact. It cannot establish van Loon’s early gloss, which
+needs positive grounds of its own.
+
+### Which permissions must be tested together?
+
+`pointwise` tells us whether a given policy covers the proofs. To
+find an unopposed policy we must also ask what else those proofs
+commit the editor to. Let L contain the required rules and U all
+permitted rules, including the undisputed rules in both bounds.
+In the pilot, for example, accepting `power-as-referent` licenses
+the rule `power`, and accepting `broad-exclusion` licenses `scope`.
+For each choice of one positive tree per work, add every rule used
+in those trees to L and close the result under the editorial
+dependencies. Call the resulting policy S. This closure acts on
+permissions. Each work still has its own derivations of signed claims.
+
+[`Permissions.Policies.Closed.criterion`](../../agda/Agreement.agda)
+proves that **an unopposed closed policy between the bounds exists
+exactly when some such S lies inside U and no work can derive the
+opposite sign under S**. The permission closure must be extensive,
+monotone and idempotent. Extensivity licenses every step of the
+chosen trees, and idempotence makes S closed. Conversely, the local
+proofs under any successful policy give a family of trees. Since
+that policy already contains L and every rule used, monotonicity
+and closedness put S inside it.
+Any proof of the opposite sign under S could therefore be replayed
+at the same text under the successful policy. Its exclusion there
+rules it out here. A signed denial is a proof one could replay.
+Constructive exclusion is a function taking any such proof to absurdity.
+
+In the early works every route to divine reference uses `power`.
+Closing even the smallest such choice therefore licenses `scope`
+under the hypothetical convention. Only the early works supply its
+other premise, the local restriction. This is why the same policy
+produces a clash there and leaves the later answers unopposed.
+
+S is least for the chosen trees. Different trees may need incomparable
+permissions. With identity closure, `Permissions.Policies.independent`
+recovers the [interval test](../research/theory.md#when-do-shared-permissions-force-a-clash)
+directly from the union with L. Arbitrary restrictions on assignments
+need not admit a least extension. The [finite check](../../tests/test_reception_locality.py)
+enumerates the assignments separately, keeping the pilot’s original
+reading of the iron and testing each work on its own clauses.
+
 ```sh
 python3.12 -B -m unittest tests.test_reception_locality tests.test_reception
 ```
 
-Here the pool could answer by citing just one work. The Marian
-title illustrates a different use of a pool, in which each speaker
+Pooling would bypass the early arguments by citing just one later work.
+The Marian title illustrates a different use of a pool, in which each speaker
 supplies something the other lacks.
 
 ## Can two open answers predict a joint verdict?
