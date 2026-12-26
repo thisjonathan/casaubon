@@ -74,6 +74,43 @@ def reading_trial(phrase: str, document: str, premise: str) -> dict:
             "premise": premise, "rows": rows}
 
 
+def commitment_table(phrase: str, document: str, controls: Iterable[str]) -> dict:
+    """Compare typed questions after committing to each reading of a signed phrase.
+
+    >>> from casaubon.readings import commitment_table
+    >>> trial = commitment_table("one nature", "553", ["count(natures,two)"])
+    >>> for row in trial["rows"]:
+    ...     control = row["controls"][0]
+    ...     print(row["sense"], row["commitment"], control["before"], control["after"])
+    union united supported supported
+    fusion fusion supported supported
+    number count(natures,one) supported both
+
+    Each row starts from the same document and adds just one hypothetical
+    local commitment. A leading ! denies the selected literal. The controls
+    are one or more canonical signed formulas, kept in input order even
+    when unchanged. Open is relative to this fragment and its rules.
+    """
+    parsed = parse_phrase(phrase)
+    if not isinstance(document, str) or document not in dialogue.DOCS:
+        raise ValueError(f"Unknown document {document!r}. See python3 -m casaubon list.")
+    questions = [controls] if isinstance(controls, str) else list(controls)
+    if not questions:
+        raise ValueError("Give at least one typed control question.")
+    baseline = dialogue.close((document,))
+    before = [(q, dialogue.status(baseline, q)) for q in questions]
+    rows = []
+    for sense, interpretation in parsed.readings.items():
+        commitment = str(interpretation)
+        amended = dialogue.close((document,), local=_hypothetical(commitment))
+        rows.append({
+            "sense": sense, "commitment": commitment,
+            "controls": [{"question": q, "before": verdict, "after": dialogue.status(amended, q)}
+                         for q, verdict in before],
+        })
+    return {"phrase": parsed.text, "key": parsed.key, "document": document, "rows": rows}
+
+
 def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
                   with_passages: bool = False, credits: bool = False,
                   direct: bool = False, premise: str | None = None) -> dict:
