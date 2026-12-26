@@ -1,11 +1,12 @@
 """Compare two fragments or show signed judgments across a document matrix."""
 import argparse
-from collections.abc import Sequence
-from itertools import combinations
+from collections.abc import Collection, Mapping, Sequence
+from itertools import combinations, islice, product
 import json
+from math import prod
 import sys
 
-from . import dialogue
+from . import dialogue, theory
 from .observations import realizations
 from .registry import DOCS
 
@@ -242,6 +243,100 @@ def matrix(documents: Sequence[str], claims: Sequence[str], *, projection: str =
         for p in queries
     ]
     return {"documents": keys, "rows": rows}
+
+
+def common_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
+                           query: str, *, max_checks: int = 10000) -> dict:
+    """Find one choice of witnesses that works across successful readings.
+
+    Supply disjoint, nonempty blocks of witness names in selection order.
+    Each reading name maps to (direct grants by witness, accepted rule names).
+    Supply all selected witnesses explicitly, including those with no grants.
+    Names can be local. Only the rules are looked up in the registry.
+
+    For each reading, merge direct grants by union within each block, then
+    close their intersection under that reading's rules. If it contains the
+    signed query, selections lists the choices proving it from the original
+    witnesses' shared grants. The intersection keeps whole choices, one
+    name per block in input order. Proofs may differ between readings.
+    If no merged comparison succeeds, every choice qualifies vacuously.
+
+    max_checks bounds complete choices tested in Cartesian product order,
+    excluding the merged checks. Each choice costs one closure per successful
+    reading. Both lists and intersection cover only the checked prefix.
+    On truncation possible is True for a found witness and None otherwise.
+    False requires exhausting the product. This tests one sign and group
+    of blocks, without deciding preservation for all groups of original names.
+
+    >>> from casaubon.compare import common_representatives
+    >>> from casaubon.corpus import DOCS, RULES
+    >>> blocks = [("John1526", "Augustine5"), ("Quicumque",)]
+    >>> grants = {k: DOCS[k].claims for block in blocks for k in block}
+    >>> trial = dict(grants, Quicumque={"jointorigin(spirit,father,word)", "!created(spirit)"})
+    >>> readings = {"direct": (grants, RULES), "collective": (trial, RULES)}
+    >>> report = common_representatives(blocks, readings, "proceeds(spirit,father)", max_checks=2)
+    >>> report["selections"]
+    {'direct': [['John1526', 'Quicumque']], 'collective': [['Augustine5', 'Quicumque']]}
+    >>> report["intersection"], report["possible"], report["truncated"]
+    ([], False, False)
+    """
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+    if not isinstance(blocks, Sequence) or isinstance(blocks, str) or not blocks:
+        raise ValueError("Give a nonempty sequence of blocks.")
+    names = set()
+    for block in blocks:
+        if not isinstance(block, Sequence) or isinstance(block, str) or not block:
+            raise ValueError("Each block needs a nonempty sequence of witnesses.")
+        for key in block:
+            if not isinstance(key, str) or not key or key in names:
+                raise ValueError("Use each nonempty witness name exactly once.")
+            names.add(key)
+    if not isinstance(readings, Mapping) or not readings:
+        raise ValueError("Supply at least one reading.")
+    claim = dialogue.typed(query)
+    merged, successful = {}, {}
+    for label, (records, accepted) in readings.items():
+        if not isinstance(records, Mapping) or not names.issubset(records):
+            raise ValueError("Supply direct grants for every selected witness.")
+        if not isinstance(accepted, Collection) or isinstance(accepted, str):
+            raise ValueError("Supply a collection of accepted rule names.")
+        rules = {}
+        for rule in accepted:
+            if rule not in dialogue.RULES:
+                raise ValueError(f"Unknown rule {rule!r}.")
+            rules[rule] = dialogue.RULES[rule]
+        grants = {}
+        for key in names:
+            raw = records[key]
+            if not isinstance(raw, Collection) or isinstance(raw, str):
+                raise ValueError("Supply a collection of direct grants per witness.")
+            grants[key] = set(map(dialogue.typed, raw))
+        pools = [set.union(*(grants[k] for k in block)) for block in blocks]
+        merged[label] = claim in theory.closure(set.intersection(*pools), rules)
+        if merged[label]:
+            successful[label] = grants, rules
+
+    total = prod(map(len, blocks))
+    checked = min(total, max_checks)
+    selections = {label: [] for label in successful}
+    intersection = []
+    for choice in islice(product(*blocks), checked):
+        uniform = True
+        for label, (grants, rules) in successful.items():
+            shared = set.intersection(*(grants[k] for k in choice))
+            if claim in theory.closure(shared, rules):
+                selections[label].append(list(choice))
+            else:
+                uniform = False
+        if uniform:
+            intersection.append(list(choice))
+    truncated = checked < total
+    return {
+        "claim": claim, "merged": merged, "selections": selections, "intersection": intersection,
+        "possible": True if intersection else None if truncated else False,
+        "max_checks": max_checks, "checked": checked, "total": total, "truncated": truncated,
+    }
 
 
 def _minimum_sets(coverage, rivals, max_size, max_checks, *, first_only=False):
