@@ -164,6 +164,13 @@ through the three “God suffered” options, then the formula god(word).</p>
 </section>
 <main></main>
 <footer>
+<p>Copy the address to reopen this published comparison in the same atlas.
+This example compares Nicaea with the Alexandrian synod.</p>
+<code>#q=created(word)&amp;left=325&amp;right=362</code>
+<p>Use the exact question label (q) and document keys (left and right), each
+once, with values URL-encoded. Missing, invalid or extra fields restore the
+opening comparison. The address omits hypothetical grants, filters and
+expanded evidence.</p>
 <p>OPEN means neither sign follows in this fragment. A denial (!) is a separate claim.
 Missing evidence never supplies a denial. An ill-typed question receives no verdict.</p>
 <p>Passage locators and grants reflect the local interpretation. Edition addresses are
@@ -378,8 +385,7 @@ function trialPanel(card, index, select) {
     update();
   });
   reset.addEventListener("click", clear);
-  select.addEventListener("change", clear);
-  return update;
+  return {update, clear};
 }
 function panel(key, index) {
   const card = add(document.querySelector("main"), "article");
@@ -392,7 +398,7 @@ function panel(key, index) {
   select.value = key;
   const result = add(card, "div");
   result.setAttribute("aria-live", "polite");
-  const updateTrial = trialPanel(card, index, select);
+  const trial = trialPanel(card, index, select);
   function update() {
     const doc = data.documents[select.value];
     const side = label.textContent + " · " + select.value;
@@ -425,14 +431,28 @@ function panel(key, index) {
       ask.addEventListener("click", () => {
         choice.selectedIndex = formulaIndex.get(formula);
         compare();
+        publish();
         const proof = document.getElementById("proof" + index + sign);
         proof.open = true;
         proof.querySelector("summary").focus();
       });
     }
   }
-  select.addEventListener("change", update);
-  return () => { update(); updateTrial(); };
+  // Compare with the rendered key, even if history restored a form value.
+  function refresh(next, questionChanged) {
+    select.value = next;
+    const changed = key !== next;
+    if (!changed && !questionChanged) return;
+    key = next;
+    const focused = document.activeElement;
+    update();
+    if (changed) trial.clear();
+    else trial.update();
+    if (!focused.isConnected) select.focus();
+  }
+  select.addEventListener("change", () => refresh(select.value, false));
+  select.addEventListener("change", publish);
+  return {select, refresh};
 }
 // A named reading can elaborate to the same formula as a typed option.
 const formulaIndex = new Map();
@@ -442,7 +462,9 @@ for (const q of data.questions) {
 }
 choice.selectedIndex = 0;
 const panels = data.start.map(panel);
-function compare() {
+let renderedQuestion;
+function compare(keys = panels.map(p => p.select.value)) {
+  renderedQuestion = choice.selectedIndex;
   const q = data.questions[choice.selectedIndex];
   types.replaceChildren();
   if (q.error) {
@@ -454,10 +476,37 @@ function compare() {
     q.arguments.forEach((arg, i) => add(types, "div",
       (i + 1) + ". " + arg.term + " (" + arg.actual + ") · requires " + arg.expected));
   }
-  for (const update of panels) update();
+  panels.forEach((panel, i) => panel.refresh(keys[i], true));
 }
-choice.addEventListener("change", compare);
-compare();
+function publish() {
+  const [left, right] = panels.map(p => encodeURIComponent(p.select.value));
+  location.hash = "q=" + encodeURIComponent(choice.value) + "&left=" + left + "&right=" + right;
+}
+function selection() {
+  const fields = new URLSearchParams(location.hash.slice(1));
+  const names = ["q", "left", "right"];
+  const index = data.questions.findIndex(q => q.label === fields.get("q"));
+  const keys = [fields.get("left"), fields.get("right")];
+  if ([...fields].length === names.length && names.every(name => fields.getAll(name).length === 1)
+      && index >= 0 && keys.every(key => Object.hasOwn(data.documents, key))) {
+    return [index, ...keys];
+  }
+  return [0, ...data.start];
+}
+function restore() {
+  const [index, ...keys] = selection();
+  choice.selectedIndex = index;
+  // Our own hashchange must leave the shortcut's open proof and focus intact.
+  if (index !== renderedQuestion) compare(keys);
+  else panels.forEach((panel, i) => panel.refresh(keys[i], false));
+  // Collapsing a long transcription can move a surviving control off screen.
+  const focused = document.activeElement;
+  if (focused.matches(":focus-visible")) focused.scrollIntoView({block:"nearest"});
+}
+choice.addEventListener("change", () => compare());
+choice.addEventListener("change", publish);
+window.addEventListener("hashchange", restore);
+restore();
 </script>
 </html>
 """
