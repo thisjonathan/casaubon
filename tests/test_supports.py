@@ -1,7 +1,9 @@
 """Check document supports independently with forward closure and strict subsets."""
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 from importlib.util import find_spec
 from inspect import signature
+from io import StringIO
 import json
 import unittest
 from unittest.mock import patch
@@ -234,6 +236,17 @@ class SupportTests(unittest.TestCase):
         filtered = self.api.analyze(HUMAN, docs=["325"], max_checks=1, relevant_only=True)
         self.assertFalse(filtered["truncated"])
         self.assertEqual(filtered["full_status"], "open")
+
+    def test_boolean_errors_allow_silent_retry_with_same_iterator(self):
+        for key, limit, option in [("325", 1, "relevant_only"), ("Leo28", 2, "excerpts")]:
+            with self.subTest(option=option):
+                docs = iter([key])
+                with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+                    with self.assertRaisesRegex(ValueError, option):
+                        self.api.analyze(HUMAN, docs=docs, max_checks=limit, **{option: "false"})
+                    report = self.api.analyze(HUMAN, docs=docs, max_checks=limit, **{option: False})
+                self.assertEqual((out.getvalue(), err.getvalue()), ("", ""))
+                self.assertEqual(report, self.exhaustive(HUMAN, [key], limit))
 
     def test_validation_before_cutoff(self):
         for bound in (False, True, 0, -1, 1.5):
