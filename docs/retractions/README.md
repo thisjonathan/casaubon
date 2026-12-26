@@ -139,11 +139,18 @@ A ? God suffered
 Both sessions end with SUPPORTED on the strength of `Cyril12`.
 In dialogue, A’s choice of `flesh` tells us which question “God suffered”
 expresses. Neither the retraction command nor `analyze` has a speaker’s
-readings to consult, so both require a signed typed formula. The choice
-matters even with Leo alone. His crucifixion premise supports
-`suffered(word,human)` through `cross`, while `suffered(word,divine)`
-is OPEN because the selected passage supplies no ground for either
-sign in the divine respect. A leading `!` asks about an explicit denial.
+readings to consult, so both require a signed typed formula. A leading
+`!` asks about an explicit denial.
+
+With Leo alone, the two readings keep the Word as the subject but
+change the respect in which he is said to suffer. On the `flesh` reading,
+`cross` takes us from crucifixion to `suffered(word,human)`. Withdrawing
+Leo’s one grant changes SUPPORTED to OPEN. On the `divinity` reading,
+`suffered(word,divine)` is OPEN from the start. The fragment supplies
+no ground for either sign, so there is no eligible grant to withdraw.
+Reading Leo’s contrast as an explicit denial of divine suffering would
+make this second answer OPPOSED. The [local reading](../../sources/04-ephesus/README.md#god-suffered)
+uses the contrast only to locate the crucifixion in the flesh.
 
 The following searches recover the excerpts and test the fragments
 separately before pooling them. Only minimal changes appear in the
@@ -154,6 +161,7 @@ python3.12 -B -m casaubon catalog cyril-cross
 python3.12 -B -m casaubon catalog crucifixus
 python3.12 -B -m casaubon.retractions 'suffered(word,human)' --doc Cyril12 --max-checks 3
 python3.12 -B -m casaubon.retractions 'suffered(word,human)' --doc Leo28 --max-checks 1
+python3.12 -B -m casaubon.retractions 'suffered(word,divine)' --doc Leo28 --max-checks 1
 python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
   --doc 431 --doc Cyril12 --doc Leo28 --max-checks 31
 python3.12 -B -m casaubon.retractions '!priorabsence(word)' \

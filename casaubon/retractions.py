@@ -26,7 +26,8 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False):
     except SortError as error:
         if error.code != "syntax":
             raise
-        raise SortError("Expected a signed typed formula such as suffered(word,human). "
+        raise SortError("Retractions require a signed typed formula such as "
+                        "suffered(word,human) or suffered(word,divine). "
                         "Prefix the formula with ! for a denial.",
                         code=error.code, value=error.value) from None
     if isinstance(docs, str):
