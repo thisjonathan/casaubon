@@ -488,6 +488,119 @@ and notes are the evidence here. The linked editions of
 [Nestorius](https://www.papalencyclicals.net/councils/ecum03.htm) and
 [Gregory](https://www.newadvent.org/fathers/3103a.htm) were not consulted.
 
+## Can a partner tell whether Gregory accepts Cyril’s identification?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L96-L109),
+Cyril denies that the Word’s divinity took its beginning from Mary.
+That qualification leaves a question about the child she bore. The
+[reading of “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L8-L15)
+identifies the child with the Word, allowing the reader to attribute
+the human birth to him. Gregory’s entry grants the title directly.
+Could a judicious choice of interlocutor bring out this difference
+if we heard only the joint verdict on Mary’s title?
+
+Three hypothetical partners exhaust what **any** partner could reveal
+through that verdict. Each supplies two affirmations and nothing else.
+Let C mean that Mary bore the child in his humanity, I that the child
+is the Word, and D that the Word is divine. Each speaker in turn pools
+with CI, CD and ID, always starting from the same personal grants.
+The [earlier study](../research/minimal-pool.md) distinguishes reports
+over a restricted vocabulary. Here even a book or a direct affirmation
+of the title is admissible. The [preceding proof](#what-can-the-reader-of-nestorius-contribute-to-the-title)
+explains which premises suffice, but a verdict in one of these trials
+need not tell us which premise the speaker supplied.
+
+[PooledTitle.ThreePartners.covered](../../agda/Pooling.agda) proves
+that the two original speakers together affirm the title exactly when
+**each column has an affirmation from at least one speaker**. The speaker
+can change between columns. To see why, consider a successful trial with
+CI. Unless the speaker already brings the title, the argument needs D
+from that speaker. With CD the speaker must bring the title, the Word’s
+human birth or I. With ID the last possibility becomes C. So if
+neither speaker already affirms the title, we have D and either the Word’s
+birth or both premises for inferring it. Conversely, someone with the
+title succeeds in all three trials. In a distributed proof, the supplier
+of D succeeds with CI, while the supplier of the Word’s birth succeeds
+with both other partners. If the birth itself requires pooling, the
+suppliers of I and C succeed with CD and ID respectively.
+
+Since none of the partners denies the title and no rule concludes its
+denial, [PooledTitle.ThreePartners.negative](../../agda/Pooling.agda)
+lets us read the negative sign from either speaker’s objection in any
+one fixed column. BOTH contributes to each sign. Failure to affirm
+alone gives no evidence of denial.
+[PooledTitle.ThreePartners.decode](../../agda/Pooling.agda) takes the
+six certified answers and constructs a certificate for the original
+pool. Thus matching rows guarantee the same verdict against every
+partner. Conversely, a difference in a column already names a partner
+who can distinguish the speakers.
+
+In a fresh `python3.12 -B dialogue.py` session with no commitments or
+selected readings, A’s first question introduces an empty partner.
+The first joint answer gives the baseline. Each `pop` withdraws just
+the preceding experiment. Replacing `Nestorius` on the second line
+with each of the other keys in turn gives the remaining rows.
+
+```text
+use none
+B uses Nestorius
+A ? theotokos(mary)
+A&B ? theotokos(mary)
+push
+A + born(child,mary,human)
+A + sameperson(child,word)
+A&B ? theotokos(mary)
+pop
+push
+A + born(child,mary,human)
+A + god(word)
+A&B ? theotokos(mary)
+pop
+push
+A + sameperson(child,word)
+A + god(word)
+A&B ? theotokos(mary)
+pop
+```
+
+| B’s document | Empty partner | CI | CD | ID |
+| --- | --- | --- | --- | --- |
+| `431` | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| `Gregory101` | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| `1994` | SUPPORTED | SUPPORTED | SUPPORTED | SUPPORTED |
+| `Nestorius` | OPEN | SUPPORTED | OPEN | OPEN |
+
+The first three rows agree even though they preserve three different
+arguments. Cyril’s reader needs the identification to infer the Word’s
+birth. Gregory’s reader has the title without a proof of that birth.
+The [1994 declaration, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L48)
+supplies the title **and** enough to infer it independently, since it
+grants the Word’s human birth and divinity. In the last row only CI
+completes the argument. It is A who supplies the identification there.
+No trial adds historical evidence to the reply, and OPEN records only
+what the selected fragment leaves undecided. These readings use the
+local entries and [notes](../../sources/04-ephesus/README.md). The
+[indexed edition of Cyril](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+and the linked editions of the letters and declaration were unconsulted.
+
+The [finite check](../../tests/test_theorem_title_observations.py)
+allows each speaker any subset of C, I, D, the Word’s human birth and
+the two signs of the title. Across all 4,096 ordered pairs the decoded
+verdict agrees with forward closure. The 64 personal states give 16
+distinct rows of three answers, falling to eight on deletion of any
+column. For example, without CI the reply looks like an empty scope.
+
+Could two different fixed partners do better? Consider just the eight
+subsets of C, I and D. On these inputs CI detects D exactly, CD detects
+I and ID detects C. All eight must therefore remain distinguishable.
+For any fixed partner the negative sign is constant across those eight
+inputs, since only the partner can deny the title. Two such partners
+can give at most four different pairs of verdicts. Three trials are
+thus necessary if the only answers we hear are pooled title verdicts.
+Even those three leave Gregory’s position on the identification
+undecided. To see what turns on that premise we can follow Cyril from
+the birth to the passion.
+
 ## Who suffered, and in what respect?
 
 If Mary’s child is the Word and the Word is God, why does attributing

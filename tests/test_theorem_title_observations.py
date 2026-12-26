@@ -2,10 +2,10 @@
 
 import unittest
 from collections import Counter
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 
-from casaubon.dialogue import Session
+from casaubon.dialogue import Session, close, status
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +14,7 @@ PREMISES = ("born(child,mary,human)", "sameperson(child,word)", "god(word)")
 QUESTIONS = tuple(product(("A", "B"), PREMISES))
 WORD_BIRTH = "born(word,mary,human)"
 EXTENDED = QUESTIONS + (("A", WORD_BIRTH), ("B", WORD_BIRTH))
+PARTNERS = tuple(combinations(PREMISES, 2))
 
 
 def observe(grants, questions=QUESTIONS):
@@ -32,6 +33,68 @@ def observe(grants, questions=QUESTIONS):
 
 
 class TitleObservationsTests(unittest.TestCase):
+    def test_three_partner_theorem_and_documentary_trials(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition(
+            "  module ThreePartners where")[2].partition("\nmodule ")[0]
+        self.assertTrue(body, "Missing ThreePartners module")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("covered", "negative", "decode"):
+            self.assertIn(f"\n    {name} :", body)
+            link = f"[PooledTitle.ThreePartners.{name}](../../agda/Pooling.agda)"
+            self.assertIn(link, article)
+        section = article.partition("[PooledTitle.ThreePartners.decode]")[2].partition("\n## ")[0]
+        trial, end, _ = section.partition("```text\n")[2].partition("```")
+        self.assertTrue(end)
+        lines = trial.splitlines()
+        self.assertEqual(lines[:4], ["use none", "B uses Nestorius",
+                                     f"A ? {TITLE}", f"A&B ? {TITLE}"])
+        for book in ("431", "Gregory101", "1994", "Nestorius"):
+            session = Session()
+            results = []
+            for line in lines:
+                session.turn(line.replace("Nestorius", book))
+                if " ? " in line:
+                    results.append(session.samples[-1][:4])
+            expected = (("open", "supported", "open", "open") if book == "Nestorius"
+                        else ("supported",) * 4)
+            self.assertEqual(results, [((), (), TITLE, "open")] + [
+                ((book,), grants, TITLE, verdict)
+                for grants, verdict in zip(((), *PARTNERS), expected)
+            ])
+
+    def test_three_partner_decoder_against_closure(self):
+        vocabulary = (*PREMISES, WORD_BIRTH, TITLE, "!" + TITLE)
+        states = [frozenset(grants) for n in range(len(vocabulary) + 1)
+                  for grants in combinations(vocabulary, n)]
+
+        def verdict(grants):
+            return status(close(local=dict.fromkeys(grants, "trial")), TITLE)
+
+        reports = {x: tuple(verdict(x.union(pair)) for pair in PARTNERS) for x in states}
+        self.assertEqual(len(set(reports.values())), 16)
+        # On the eight subsets of C, I, D, each partner tests its missing premise.
+        for x in states:
+            if x.issubset(PREMISES):
+                self.assertEqual(reports[x], tuple("supported" if p in x else "open"
+                                                   for p in reversed(PREMISES)))
+        for i in range(3):
+            self.assertEqual(len({row[:i] + row[i + 1:] for row in reports.values()}), 8)
+
+        counts = Counter()
+        for x, y in product(states, repeat=2):
+            a, b = reports[x], reports[y]
+            positive = all(p in ("supported", "both") or q in ("supported", "both")
+                           for p, q in zip(a, b))
+            negative = any(v in ("opposed", "both") for v in (a[0], b[0]))
+            decoded = (("open", "opposed"), ("supported", "both"))[positive][negative]
+            self.assertEqual(decoded, verdict(x | y), (x, y))
+            counts[decoded] += 1
+        self.assertEqual(counts, {"open": 85, "supported": 939, "opposed": 255, "both": 2817})
+
     def test_unrestricted_title_theorems_and_trial(self):
         module = ROOT / "agda/Pooling.agda"
         guide = ROOT / "docs/laws/Conversation.md"

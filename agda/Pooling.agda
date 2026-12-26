@@ -622,6 +622,122 @@ module PooledTitle where
       fromStatus (swap (V.verdict (titles s)))
         (status-opposite title (V.verdict (titles s)) (V.evidence (titles s)))
 
+  module ThreePartners where
+    data Probe : Set where CI CD ID : Probe
+
+    data Partner : Probe → Scope where
+      ciBirth : Partner CI (local birth)
+      ciSame  : Partner CI (local identity)
+      cdBirth : Partner CD (local birth)
+      cdGod   : Partner CD (local deity)
+      idSame  : Partner ID (local identity)
+      idGod   : Partner ID (local deity)
+
+    trial : Scope → Probe → World
+    trial C k A = Partner k
+    trial C k B = C
+
+    trials : World → Probe → World
+    trials Γ k s = Pool (trial (Γ s) k)
+
+    Hits : World → Probe → Set
+    Hits Γ k = Seen (trials Γ k) title
+
+    Coverage : World → Set
+    Coverage Γ = Hits Γ CI × Hits Γ CD × Hits Γ ID
+
+    private
+      open KnowledgeOrder.Semantics using (fact-given)
+
+      -- Keep the two hypothetical leaves separate from the speaker's
+      -- evidence. In particular no book can enter through the partner.
+      data Trace (C : Scope) (k : Probe) : Signed → Set where
+        own   : ∀ {p} → Derive C p → Trace C k p
+        extra : ∀ {p} → Partner k (local p) → Trace C k p
+        step  : ∀ {p} → Enabled (Trace C k) p → Trace C k p
+
+      trace : ∀ {C k} → Model (Pool (trial C k)) (Trace C k)
+      trace (grant (via B g) f) = own (read-fact g f)
+      trace (grant (via A g) fact-given) = extra g
+      trace (fire e) = step e
+
+      -- CI leaves divinity outstanding. CD and ID each leave one
+      -- premise of birth outstanding, unless Word birth already holds.
+      first : ∀ {Γ} → Hits Γ CI → Either (Seen Γ title) (Seen Γ deity)
+      first {Γ} (at s h) with least (trace {Γ s} {CI}) h
+      ... | own t = left (at s t)
+      ... | step (enable-title _ (own d)) = right (at s d)
+
+      Rest : World → Signed → Set
+      Rest Γ p = Either (Seen Γ title) (Either (Seen Γ wordBirth) (Seen Γ p))
+
+      second : ∀ {Γ} → Hits Γ CD → Rest Γ identity
+      second {Γ} (at s h) with least (trace {Γ s} {CD}) h
+      ... | own t = left (at s t)
+      ... | step (enable-title (own w) _) = right (left (at s w))
+      ... | step (enable-title (step (enable-birth (own i) _)) _) = right (right (at s i))
+
+      third : ∀ {Γ} → Hits Γ ID → Rest Γ birth
+      third {Γ} (at s h) with least (trace {Γ s} {ID}) h
+      ... | own t = left (at s t)
+      ... | step (enable-title (own w) _) = right (left (at s w))
+      ... | step (enable-title (step (enable-birth _ (own b))) _) = right (right (at s b))
+
+      assemble : ∀ {Γ} → Coverage Γ → Grounds Γ
+      assemble {Γ} (ci , cd , id) with first {Γ} ci | second {Γ} cd | third {Γ} id
+      ... | left t | _ | _ = left t
+      ... | _ | left t | _ = left t
+      ... | _ | _ | left t = left t
+      ... | right d | right (left w) | _ = right (d , left w)
+      ... | right d | _ | right (left w) = right (d , left w)
+      ... | right d | right (right i) | right (right b) = right (d , right (b , i))
+
+      carry : ∀ {Γ p k} → Seen Γ p →
+              (∀ {C} → Derive (Pool (trial C k)) p → Derive (Pool (trial C k)) title) →
+              Hits Γ k
+      carry {Γ} {k = k} (at s h) finish =
+        at s (finish {Γ s} (transport (via B) h))
+
+      cover : ∀ {Γ} → Grounds Γ → Coverage Γ
+      cover (left t) = carry t (λ h → h) , carry t (λ h → h) , carry t (λ h → h)
+      cover (right (d , route′)) =
+        carry d (rule-title (rule-birth (given (via A ciSame)) (given (via A ciBirth)))) ,
+        complete route′
+        where
+        complete : ∀ {Γ} → Birth Γ → Hits Γ CD × Hits Γ ID
+        complete (left w) =
+          carry w (λ h → rule-title h (given (via A cdGod))) ,
+          carry w (λ h → rule-title h (given (via A idGod)))
+        complete (right (b , i)) =
+          carry i (λ h → rule-title (rule-birth h (given (via A cdBirth))) (given (via A cdGod))) ,
+          carry b (λ h → rule-title (rule-birth (given (via A idSame)) h) (given (via A idGod)))
+
+    covered : ∀ {Γ} → Coverage Γ ↔ Derive (Pool Γ) title
+    covered {Γ} = (λ x → combine (assemble {Γ} x)) ,
+                  (λ h → cover (snd affirmation h))
+
+    negative : ∀ {Γ} (k : Probe) →
+               Seen (trials Γ k) (opposite title) ↔ Derive (Pool Γ) (opposite title)
+    negative {Γ} k = remove , add
+      where
+      remove : Seen (trials Γ k) (opposite title) → Derive (Pool Γ) (opposite title)
+      remove (at s (given (via A ())))
+      remove (at s (given (via B g))) = given (via s g)
+      add : Derive (Pool Γ) (opposite title) → Seen (trials Γ k) (opposite title)
+      add (given (via s g)) = at s (given (via B g))
+
+    decode : ∀ {Γ} → ((k : Probe) (s : Voice) → V.Certificate (trials Γ k s) title) →
+             V.Certificate (Pool Γ) title
+    decode {Γ} ask = V.toCertificate
+      (decide (covered {Γ}) (pair (hit CI) (pair (hit CD) (hit ID))) ,
+       decide (negative {Γ} CI) (eitherVoice {trials Γ CI} {opposite title} λ s →
+         fromStatus (swap (V.verdict (ask CI s)))
+           (status-opposite title (V.verdict (ask CI s)) (V.evidence (ask CI s)))))
+      where
+      hit : (k : Probe) → Decision (Hits Γ k)
+      hit k = eitherVoice {trials Γ k} {title} λ s →
+        fromStatus (V.verdict (ask k s)) (V.evidence (ask k s))
+
 module VoiceExchange where
   open import Base using (fst; snd)
   open import KnowledgeOrder using (Inclusion)
