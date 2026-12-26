@@ -259,6 +259,10 @@ evidence. Adding $W$ preserves the trial record’s full closure, yet
 the title becomes SUPPORTED because the witnesses now share both
 premises of `title`. The declaration’s own affirmation cannot supply a shared
 premise when the other record leaves the title to inference.
+By contrast, [Chalcedon’s final confession](../../sources/05-chalcedon/case.json)
+under `451` already shares $I,H,D$ with the registered reading.
+Both readings therefore yield birth and title on that common ground.
+Direct attribution of $W$ remains a hypothetical addition to `431`.
 This comparison uses the local catalog and mappings. The linked
 editions were not consulted.
 
@@ -345,12 +349,31 @@ It need not preserve every editorial decision to repair that loss.
 What it must retain depends on the comparisons a reader can make
 and on what the reader already knows.
 
-Fix a nonempty finite family of admissible presentations, a closure
-$C$, questions $Q$ about membership of signs and a family of retained
-sets $\mathcal X$. The **response row** of $A$ gives
+Fix a nonempty family of admissible presentations over a finite
+vocabulary $V$, a closure $C$, questions $Q$ about membership
+of signs and a family of retained
+sets $\mathcal X\subseteq 2^V$. The **response row** of $A$ gives
 $C(A\cap X)\cap Q$ for each $X\in\mathcal X$. Each comparison starts
-afresh from $A$. For successive restrictions the effective test
-retains the intersection of the sets used along the way.
+afresh from $A$. For each sign $q$ the reader needs only the
+inclusion-minimal sets in $\mathcal X$ on which $q$ survives.
+Every successful set contains a minimal success by finiteness,
+and every allowed set containing one succeeds by monotonicity.
+If none succeeds the list is empty. Since the row itself identifies
+these minima, the lists and the row carry exactly the same information.
+The minima are relative to the offered comparisons. A witness may
+bring along premises that the proof never uses.
+
+Successive restrictions require the intersections of the sets used
+along the way. To see why, let $S$ denote the child’s suffering and
+start with $\{S,I,H,D\}$, adding either the Word’s suffering $P$ or
+his crucifixion $K$. Both presentations occur in the documentary
+lattice below. Each establishes suffering, birth and title. Retaining
+$\{P,K\}$ leaves suffering alone in both, since crucifixion implies
+suffering. Retaining $\{P,S,I,H,D\}$ from the original records leaves
+all three answers intact, since the second record attributes the child’s
+suffering to the Word through $I$. Applied in succession the tests
+retain only $P$. The first record supplies it directly and the
+second has lost both routes to it.
 
 **Conditional response bound.** Given a baseline report $b(A)$
 available to both encoder and reader, let $r$ be the largest number
@@ -364,7 +387,7 @@ allows a shared decoding table of unrestricted size. The earlier
 safety question for a single sign and witness is the zero-bit case
 with full closure given.
 
-For **all** retained subsets of a finite vocabulary $V$, the row
+For **all** retained subsets of $V$, the row
 has a useful description. For each question take its minimal supports
 over the whole powerset of $V$, even if some could never be offered
 as presentations. The **proof profile** records which of these
@@ -382,7 +405,30 @@ are five positive signs. The eleven distinct minimal supports use
 eleven premises in all. Projecting the direct grants of the 22
 fragments onto these premises and closing under union and
 intersection gives 336 presentations. All 2,048 retained sets
-together distinguish 216 profiles.
+together distinguish 216 profiles. The atlas reaches the same
+partition with three comparisons. Each row below adds one comparison
+to the preceding observations, retaining the union of the named
+fragments’ projected grants for that test.
+
+| Observations added | Distinct rows | Most rows given five answers | Most rows given closure |
+| --- | ---: | ---: | ---: |
+| Original answers | 18 | 1 | 1 |
+| 431 and Quicumque | 45 | 9 | 3 |
+| 553 and Augustine5 | 144 | 56 | 9 |
+| Gregory101 | 216 | 96 | 18 |
+
+The two nines measure different losses. Given only the original
+answers, the first comparison can already distinguish nine rows
+within a single group. A reader who knows every signed consequence
+can face that much uncertainty only after the second comparison.
+The successive costs are therefore 0, 4, 6 and 7 bits given the
+answers, or 0, 2, 4 and 5 given closure. At the last stage the cost
+also covers every other restriction, since the profile determines
+the three comparisons and they separate all 216 profiles.
+
+What if each extra bit must say whether a particular minimal support
+is present? The final costs then depend on which proofs can vary
+independently.
 
 | Report already available | Most rows in one group | Extra bits | Fixed support flags |
 | --- | ---: | ---: | ---: |
@@ -395,11 +441,19 @@ as 96 different accounts of their grounds remain possible. Seven
 bits can name them, but a reader who wants the same named proofs
 marked present or absent in every record needs nine flags. A choice
 of flags works precisely when it includes a difference for every
-pair of distinct profiles within each group. The
-[finite check](../../tests/test_retained_profile.py) tries selections
-in increasing size. Starting instead with all signed consequences
-of the projected grants gives 116 groups and reduces the largest
-ambiguity to 18 rows. Here five flags attain the coding bound.
+pair of distinct profiles within each group.
+
+The [finite check](../../tests/test_retained_profile.py) finds seven
+flags that can each be the sole difference within a group. The
+remaining four occur in pairs. On these presentations $W$ always
+travels with $D$, so the support $\{W\}$ for birth and $\{W,D\}$
+for the title have identical flags. The same holds for $\{I,H\}$
+and $\{I,H,D\}$. Each pair can be the entire difference between
+two profiles with equal answers. Thus seven single flags and one
+from each pair are necessary and sufficient. Starting instead with
+all signed consequences of the projected grants gives 116 groups.
+Only four single flags and the pair involving $W$ remain as minimal
+differences. Here five flags attain the coding bound.
 
 A complete profile tells us what remains when a reader removes
 premises. Whether it also predicts what a second speaker can
@@ -706,9 +760,13 @@ Word’s human birth and the title, where A alone leaves both OPEN.
 What prevents the same difficulty in the atlas is that no combination
 of its fragments offers $H$ without $I$ and $D$.
 
-Taking the entire proof profile as $v$ in the preceding pooling
-theorem gives the smallest report for pooling followed by arbitrary
-retention. We can say exactly when the profile itself suffices.
+Taking the [response row](#how-much-must-accompany-the-conclusions)
+as $v$ in the preceding pooling theorem gives the smallest report
+for pooling followed by the chosen comparisons. The row itself
+suffices precisely when equal rows remain equal after union with
+each admissible partner. For arbitrary retention the row is equivalent
+to the proof profile, and we can test this condition on the supports
+alone once we know which presentations are admissible.
 Let the admissible presentations form a finite family $L$ of
 subsets of $V$ containing $\varnothing$ and $V$ and closed under
 union and intersection. All members of $L$ are allowed as partners.
