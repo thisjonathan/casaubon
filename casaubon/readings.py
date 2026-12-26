@@ -7,8 +7,10 @@ import sys
 
 from . import catalog, dialogue
 from .language import parse_phrase, reading_delta as reading_delta
+from .terms import require_canonical
 
 _DEFAULT_CHECKS = 10_000
+_PASSAGE_FIELDS = ("id", "language", "locator", "url", "excerpt", "gloss", "reading")
 
 
 def _proof(tree, document, passages, fields):
@@ -20,6 +22,51 @@ def _proof(tree, document, passages, fields):
             for p in catalog.search(passages, document=document, grant=tree.claim)
         ]
     return node
+
+
+def _answer(known, claim, document, passages, fields):
+    return {
+        "verdict": dialogue.status(known, claim),
+        "proofs": [_proof(known[p], document, passages, fields)
+                   for p in (claim, dialogue.flip(claim)) if p in known],
+    }
+
+
+def reading_trial(phrase: str, document: str, premise: str) -> dict:
+    """Compare every sense before and after one hypothetical local commitment.
+
+    >>> from casaubon.readings import reading_trial
+    >>> trial = reading_trial("one hypostasis", "Tert25", "count(hypostases,one)")
+    >>> for row in trial["rows"]:
+    ...     print(row["claim"], row["baseline"]["verdict"], row["amended"]["verdict"])
+    count(essences,one) supported supported
+    count(hypostases,one) open supported
+
+    The premise must be one canonical signed formula, independent of the
+    reading. Only the amended closure uses it. direct_verdict always checks
+    the document's grants alone. Each closure retains one proof per sign.
+    Documentary leaves include catalog matches and take precedence if the
+    premise repeats a grant. Open concerns only this fragment and its rules.
+    """
+    require_canonical(premise)
+    parsed = parse_phrase(phrase)
+    if not isinstance(document, str) or document not in dialogue.DOCS:
+        raise ValueError(f"Unknown document {document!r}. See python3 -m casaubon list.")
+    grants = dialogue.DOCS[document].claims
+    baseline = dialogue.close((document,))
+    amended = dialogue.close((document,), local={premise: "hypothetical local premise"})
+    passages = catalog.load()
+    rows = []
+    for sense, interpretation in parsed.readings.items():
+        claim = str(interpretation)
+        rows.append({
+            "sense": sense, "claim": claim,
+            "direct_verdict": dialogue.status(grants, claim),
+            "baseline": _answer(baseline, claim, document, passages, _PASSAGE_FIELDS),
+            "amended": _answer(amended, claim, document, passages, _PASSAGE_FIELDS),
+        })
+    return {"phrase": parsed.text, "key": parsed.key, "document": document,
+            "premise": premise, "rows": rows}
 
 
 def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
@@ -59,7 +106,7 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
             raise ValueError(f"Unknown document {code!r}. See python3 -m casaubon list.")
 
     passages = catalog.load() if with_passages or credits else None
-    fields = ("id", "language", "locator", "url", "excerpt", "gloss", "reading")
+    fields = _PASSAGE_FIELDS
     if credits:
         fields += ("work", "edition")
     closures = {code: dialogue.close((code,)) for code in keys}
@@ -68,12 +115,7 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
         claim = str(interpretation)
         cells = []
         for code, known in closures.items():
-            cell = {
-                "document": code,
-                "verdict": dialogue.status(known, claim),
-                "proofs": [_proof(known[p], code, passages, fields)
-                           for p in (claim, dialogue.flip(claim)) if p in known],
-            }
+            cell = {"document": code, **_answer(known, claim, code, passages, fields)}
             if direct:
                 cell["direct_verdict"] = dialogue.status(dialogue.DOCS[code].claims, claim)
             cells.append(cell)
