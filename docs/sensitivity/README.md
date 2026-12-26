@@ -75,12 +75,58 @@ With both rules withheld, 14 conclusions remain. Only the Word’s
 human suffering moves from SUPPORTED to OPEN. Adding Cyril12 preserves
 all 15 even then, because the anathema supplies the conclusion itself.
 
-This is an instance of the [argument from minimal supports](../research/minimal-rule-set.md#how-far-does-the-example-generalize).
-With the premises fixed, a conclusion disappears exactly when every
-proof uses at least one withdrawn rule. A direct grant uses none.
-Comparing documents asks which conclusions each reaches independently.
-Pooling combines their premises before inference, so a proof available
-to just one witness can sustain the answer for the whole group.
+### When can readers agree without sharing an argument?
+
+The [argument from minimal supports](../research/minimal-rule-set.md#how-far-does-the-example-generalize)
+explains the paired loss. Collecting all such losses lets us compare two
+records of the same passage under **every** choice of rules. Suppose
+an editor keeps the crucifixion in XII but leaves suffering to be
+inferred. Pooled with the second letter, this shorter record supplies
+exactly the same premises as Leo28 pooled with 431. The coincidence
+concerns the signed grants alone. Leo’s attribution and Cyril’s demand
+for confession remain distinct acts.
+
+Two readers now receive that same pool. One withholds `cross`, the
+other `passion`. Each can affirm that the Word suffered in his
+humanity, yet the rules they both accept leave the event OPEN. With
+both participles recorded directly, they can cite XII together.
+Neither the full set of conclusions nor either reader’s separate
+verdict reveals what the shorter record costs them. The trial varies
+how much of the confession the editor records. It assigns no refusal
+of an inference to either author.
+
+For a signed conclusion present at baseline, a **minimal rule cut**
+is an inclusion-minimal set of withdrawals that loses it. Fix the
+grants and choose which rule labels may be withdrawn. Each
+[minimal ground](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
+specifies grants and permissions. Since all its grants remain available,
+only its permissions can be lost. A proof survives exactly when some
+ground uses none of the withdrawn rules. Indeed, any surviving proof uses a
+finite set of inputs containing a minimal ground, and that ground
+alone suffices for the converse.
+
+Thus a cut must meet every permission set, and each member of a
+minimal cut must be the **only** member meeting some set. Otherwise
+that withdrawal could be undone without restoring a proof. Conversely,
+those witnesses restore a proof whenever any one member is returned.
+For the shorter record the two permission sets are `{cross}` and
+`{passion}`, so both labels must go. For Mary’s title in the same
+pool, [Cyril’s account of birth](../../sources/04-ephesus/README.md)
+requires `birth` followed by `title`. The single set `{birth, title}`
+gives two singleton cuts. Counting two rules in each argument would
+miss the difference between alternatives and successive steps.
+
+Two records therefore give the same answer to a signed question
+under every withdrawal exactly when they agree at baseline and, for
+a present sign, have identical minimal cuts. Every losing withdrawal
+contains a minimal one by finiteness, and every superset still loses
+the sign. Conversely, the complete answers determine the minimal
+losing sets. This assumes independently selectable labels. If an
+editor allows only bundled changes, a distinguishing withdrawal may
+be unavailable. A four-way verdict needs the test on both signs.
+
+In the case of suffering the two arguments can stand together. Does
+the same test work when their premises conflict?
 
 ## What changes under a collective reading of the Quicumque?
 
@@ -106,6 +152,42 @@ from the Father. Only the joint withdrawal of `jointfather` and
 `solefather` loses `proceeds(spirit,father)`, the sole loss in that
 trial. The conflicting premise belongs to the experiment. The creed
 has acquired no new assertion.
+
+## Finding cuts for one sign
+
+The [focused check](../../tests/test_grounds_rule_interaction.py)
+compares the result with direct closure under all sixteen withdrawals
+from `cross`, `passion`, `birth` and `title`. The example below allows
+every registered rule to be withdrawn.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.corpus import DOCS, RULES
+from casaubon.sensitivity import minimal_rule_cuts
+
+event = "suffered(word,human)"
+full = set(DOCS["431"].claims) | set(DOCS["Cyril12"].claims)
+short = full - {event}
+assert minimal_rule_cuts(grants=short, rules=RULES, claim=event) == {
+    frozenset({"cross", "passion"})}
+assert minimal_rule_cuts(grants=full, rules=RULES, claim=event) == frozenset()
+assert minimal_rule_cuts(grants=short, rules=RULES, claim="!" + event) is None
+PY
+```
+
+`grants` contains canonical signed premises, before closure. An absent
+sign returns `None`. A present sign with an empty family of cuts
+survives every allowed withdrawal, whether through a direct grant or
+through rules outside the selection. Otherwise the result is a frozen
+set of frozen sets of labels. The calculation builds minimal grounds
+and then minimal sets meeting them, adding one permission from each
+ground in turn. It is exact, with no trial budget or truncation.
+Although minimal grounds can require exponential time and space, the
+[present registry](../research/minimal-rule-set.md#why-the-search-stops)
+has at most two labels upstream of any sign, including its final rules.
+So the singleton losses and `joint_only` pairs together exhaust the
+minimal cuts here when both reports run to completion. The reports
+also retain document origins and show changes to proofs that survive.
 
 ## Reading the JSON-ready report
 

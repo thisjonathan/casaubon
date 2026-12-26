@@ -1,4 +1,4 @@
-"""Measure single or paired rule omissions in one hypothetical pool of grants."""
+"""Measure rule omissions in one hypothetical pool of grants."""
 
 from collections.abc import Mapping
 from itertools import combinations, islice
@@ -7,6 +7,8 @@ from math import comb
 from .corpus import DOCS, RULES
 from .dialogue import status
 from .provenance import build_graph
+from .standpoints import grounds
+from .theory import minimal
 
 
 def _selection(values, registry, kind):
@@ -18,6 +20,25 @@ def _selection(values, registry, kind):
             raise ValueError(f"Unknown {kind} {key!r}.")
         keys.add(key)
     return sorted(keys)
+
+
+def minimal_rule_cuts(*, grants, rules, claim):
+    """All inclusion-minimal withdrawals losing one signed claim on fixed grants.
+
+    Unselected rules stay enabled. Return None for an absent baseline sign,
+    an empty frozenset for an uncuttable sign, otherwise frozensets of labels.
+    Like grounds, this exact calculation can take exponential space.
+    """
+    routes = grounds(grants, _selection(rules, RULES, "rule"), claim)
+    if not routes:
+        return None
+    # Fixing the grants can make formerly incomparable routes redundant.
+    permissions = minimal(route.accepts for route in routes)
+    cuts = frozenset({frozenset()})
+    for required in sorted(permissions, key=lambda s: (len(s), sorted(s))):
+        # Meet this route too. Supersets stay redundant under later unions.
+        cuts = minimal(cut | {rule} for cut in cuts for rule in required)
+    return cuts
 
 
 def _without(graph, omitted):
