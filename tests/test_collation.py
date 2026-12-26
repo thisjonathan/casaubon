@@ -1,6 +1,7 @@
 """Passage links and lossless, same-language word comparisons."""
 
 import importlib.util
+import inspect
 import json
 import os
 import subprocess
@@ -83,6 +84,52 @@ class CollationTests(unittest.TestCase):
         self.assertEqual((pair["left"], pair["right"]), ("cyril-cross", "gregory-passion"))
         self.assertIn(["σαρκὶ", "σαρκί"], pair["rows"])
         self.assertIn(["σαρκὶ", None], pair["rows"])
+
+    def test_optimal_occurrence_pairs(self):
+        self.assertIn("multiplicity", inspect.signature(self.collate).parameters)
+        for first, second, multiple in [
+            ("cyril-cross", "gregory-passion", True),
+            ("arius-before", "nicaea-before", False),
+            ("john-spirit", "quicumque-spirit", False),
+        ]:
+            for ids in ([first, second], [second, first]):
+                with self.subTest(ids=ids):
+                    baseline = self.collate(ids)
+                    report = self.collate(ids, multiplicity=True)
+                    pair, = report["alignments"]
+                    self.assertIs(pair.pop("multiple_optima"), multiple)
+                    self.assertEqual(report, baseline)
+                    if multiple:
+                        side = ids.index("cyril-cross")
+                        rows = pair["rows"]
+                        match, = [i for i, row in enumerate(rows) if all(row)]
+                        self.assertEqual(sum(row[side] == "σαρκὶ" for row in rows[:match]),
+                                         1 if side == 0 else 0)
+
+        ids = ["cyril-cross", "gregory-passion"]
+        args = ["-B", "-m", "casaubon.collation", *ids, "--multiplicity"]
+        self.assertIn("Optimal occurrence pairings: multiple", invoke(*args))
+        self.assertEqual(json.loads(invoke(*args, "--json")), self.collate(ids, multiplicity=True))
+
+    def test_gap_orders_and_repeated_matches(self):
+        self.assertIn("multiplicity", inspect.signature(self.collate).parameters)
+        a, b = catalog.load()[:2]
+        for left, right, multiple in [
+            ("a", "b", False),
+            ("a x b", "c x d", False),
+            ("x x", "x x", False),
+            ("x y y", "x y", True),
+            ("x y", "y x", True),
+            ("x " * 249, "x " * 399, True),
+        ]:
+            passages = (replace(a, excerpt=left), replace(b, excerpt=right))
+            with self.subTest(left=left, right=right), patch.object(catalog, "load", return_value=passages):
+                pair, = self.collate([a.id, b.id], multiplicity=True)["alignments"]
+                self.assertIs(pair["multiple_optima"], multiple)
+        longer = replace(b, excerpt="x " * 400)
+        with patch.object(catalog, "load", return_value=(replace(a, excerpt="x " * 249), longer)):
+            with self.assertRaisesRegex(ValueError, "100000"):
+                self.collate([a.id, b.id], multiplicity=True)
 
     def test_opposite_signs_and_invalid_ids(self):
         report = self.collate(["arius-before", "nicaea-before"])

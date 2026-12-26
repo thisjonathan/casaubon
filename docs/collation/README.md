@@ -79,6 +79,25 @@ takes Father and Son together as the origin. The rule `jointfather`
 draws the conclusion. Adding Augustine leaves the direct group
 unchanged because collation neither pools premises nor runs inference.
 
+## Which occurrence of “in flesh” matches Gregory’s?
+
+In [Cyril’s twelfth anathema](../../sources/catalog.json#L126-L139),
+σαρκὶ qualifies suffering and then crucifixion. In the
+[contrast of flesh and divinity in Gregory’s Letter 101](../../sources/catalog.json#L176-L189),
+σαρκί occurs once. These are the only words the excerpts can match.
+With Cyril on the left, the displayed match falls beside crucifixion
+(word 9). With Gregory on the left, it falls beside suffering (word 6).
+Both pairings achieve the same score. The preference for skipping the
+left word when skips tie explains the switch.
+
+The second display might suggest that Gregory too describes an event.
+Yet the catalog gloss of his adjective is “capable of suffering.”
+The [reading of the letter](../../sources/12-gregory/case.json) grants
+`suffered(word,human)` to `Gregory101`, a stronger claim than capacity
+alone would license. Restricting the reading to capacity would remove
+the basis in this phrase for a direct agreement with `Cyril12`.
+Reversing the display leaves that editorial decision intact.
+
 ## Reproduction
 
 The examples run offline from the repository root. The [catalog](../../sources/catalog.json)
@@ -148,6 +167,39 @@ assert [a for a, b in pair["rows"] if a and b] == ["a", "Patre"]
 for i, passage in enumerate(report["passages"]):
     assert "".join(row[i] or "" for row in pair["rows"]) == passage["excerpt"]
 ```
+
+### Check whether the pairing is unique
+
+```sh
+python3.12 -B -m casaubon.collation --multiplicity cyril-cross gregory-passion
+python3.12 -B -m casaubon.collation --multiplicity --json gregory-passion cyril-cross
+```
+
+```python
+from casaubon.collation import collate
+
+ids = ["cyril-cross", "gregory-passion"]
+for order in (ids, ids[::-1]):
+    pair, = collate(order, multiplicity=True)["alignments"]
+    assert pair["multiple_optima"] is True
+    assert pair["rows"] == collate(order)["alignments"][0]["rows"]
+```
+
+With this option each same-language pair reports `multiple` or `unique`.
+In JSON and Python the extra field `multiple_optima` is true when two
+longest matches differ in at least one pair of word positions. Changing
+the order of gaps leaves the pairing unchanged. With no matching words
+there is one empty sequence, so the field is false. The default reports
+omit this information.
+
+For a longest match of length *k*, any one solution uses *k* pairs in
+increasing order. A pair can occur in a solution exactly when the best
+matches strictly before and after it contribute *k* − 1 words together.
+Finding more than *k* such pairs therefore establishes multiplicity.
+The check uses the existing suffix table and two rows of prefix lengths,
+taking at most one extra pass over the table without listing solutions.
+
+### Report structure and limits
 
 * `passages` retains the selected entries, case folders and direct grant
   locators. `shared` groups exact signed formulas linked by at least two
