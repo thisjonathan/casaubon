@@ -426,11 +426,20 @@ collection would conceal it too, since the total stock stays fixed.
 
 For `proceeds(spirit,father)` the maximal successful groups on the
 registered reading are {381, John1526, Quicumque} by direct grant and
-{1439, Augustine5} by joint origin. Counting all their nonempty subsets
-gives seven plus three. After the merger each group gains the other
-name in the block. The groups of four and three now overlap in two
-names, so we count $15+7-3=19$ distinct successes. Among the gains is
-the pair `Augustine5` and `Quicumque`. Their common proof now begins
+{1439, Augustine5} by joint origin. Their nonempty subsets give us
+seven groups and three more. If the John–Augustine record counts as
+one witness, we obtain **nine successful groups** on the quotient.
+The two maximal groups still have three and two members, but the
+merged witness now belongs to both. Each of the nine comparisons
+was already possible with a suitable choice of passage. John can
+stand for the merged record in every proof by direct grant and
+Augustine in every proof by joint origin.
+
+What happens if we cite Augustine where John stood for the record?
+Pulling the comparisons back to the original names puts both names
+in each maximal group. The groups of four and three now overlap in
+two names, so we count $15+7-3=19$ distinct successes. Among the gains
+is the pair `Augustine5` and `Quicumque`. Their common proof now begins
 with the premise supplied by John.
 
 On the [collective reading](../../sources/13-procession/README.md#three-readings)
@@ -470,7 +479,19 @@ meets an old maximal group, adding the rest of the block to that group
 preserves success after pooling. Preservation on the original names
 and old maximality then force the whole block to lie inside the group.
 Thus two names may be joined only if they belong to exactly the same
-old maximal groups. When is this restriction enough?
+old maximal groups.
+
+We can now separate two ways a merger changes an answer. **Preservation
+is equivalent to matching those memberships within each block and
+requiring every successful group of blocks to admit a common proof
+with one representative from each block before pooling.** Necessity
+of the second condition follows by taking any such selection from a
+successful expansion. Conversely, the representatives lie together
+in some old maximal group. Matching memberships put their entire
+blocks there, which proves containment. In the procession example
+the representatives exist on either reading, but John and Augustine
+belong to different maximal groups. The danger lies in substituting
+one passage for the other.
 
 ### When can an editor use the old groups alone?
 
@@ -486,16 +507,12 @@ applied to the conjunction of a proof’s starting premises. Knowing
 only that some member already proves the conclusion would allow that
 member to use an entirely different argument.
 
-Under this premise condition, equality of membership in old maximal
-groups defines the **coarsest partition** preserving every comparison
-for the sign. Indeed, in any partition respecting those memberships,
-a successful group of blocks shares a support. Choosing one supplier
-of that whole support in each block gives an old successful group.
-An old maximal group containing these suppliers contains their entire
-blocks by equal membership. This proves sufficiency by the expansion
-test, and necessity was proved above. For several signs observed
-separately, the same reasoning requires matching memberships for
-each sign at once.
+Under this premise condition, every successful group of blocks has
+representatives automatically. Each block contains a supplier of the
+very support the blocks share. Equality of membership in old maximal
+groups therefore defines the **coarsest partition** preserving every
+comparison for the sign. For several signs observed separately, the
+same reasoning requires matching memberships for each sign at once.
 
 The [finite check](../../tests/test_document_partition.py) finds the
 premise condition in all 72 minimal supports counted with their
@@ -507,7 +524,8 @@ both grant the title directly. Only the former also supplies the Word’s
 human birth and divinity together. Since everyone supplying that route
 already grants the title and neither record supplies the route through
 the child’s identity, their maximal memberships coincide. Joining
-them preserves all 18 successful groups for the title.
+them preserves all 18 successful groups for the title, although only
+ten remain distinct when we count the merged record once.
 
 The same rules allow a different outcome on **hypothetical** records.
 Records a and b both grant the title. In addition, a identifies
@@ -516,20 +534,30 @@ the Word’s divinity. Record c combines those three premises without
 granting the title directly. The maximal groups are
 {a, b} and {c}. Only c supplies the entire argument by `birth` and
 `title`, yet each premise also occurs in a or b. Joining a and b
-assembles the argument they can now share with c. Four successes
-become seven as both pairs with c and the triple gain a common proof.
+assembles the argument they can now share with c. Here the memberships
+match, yet **no choice of representatives** recovers the comparison
+between the two blocks. Record c shares only identity with a. With
+b it shares the child’s birth and the Word’s divinity, but lacks
+the shared premise that would let them attribute the birth to the
+Word. Four successes become seven
+as both pairs with c and the triple gain a common proof.
 
 The [Cyril scale table](agreement-topology.md#what-counts-as-one-witness)
 shows why the choice of observation matters even with the registered
 premises. Joining the Second Letter (`431`) to Anathema XII (`Cyril12`)
 leaves the number of independent loops for suffering with the title
-at one. Yet Gregory can now share the direct attribution of suffering
-with the letter under its old name, because XII supplies it. Across
-the original names the successful groups for suffering grow from 10
-to 19 and those for the title from 18 to 22, while all 31 groups for
-a human mind remain unchanged. The merger changes which arguments
-a reader can cite under Cyril’s name without changing the reading
-of either passage.
+at one. For suffering alone we find precisely the difficulty we met
+in John and Augustine. Each of the nine successful groups on the
+quotient has representatives, yet the ten original successes grow
+to 19 when we restore the names. Gregory can now share the direct
+attribution of suffering with the letter under its old name, because
+XII supplies it. For the title the transfer runs the other way.
+XII gains the letter’s proof through the child’s identity and can
+now share it with [`451`, the final confession at Chalcedon](../../sources/05-chalcedon/case.json#L10-L24).
+The successful groups for the title grow
+from 18 to 22, while all 31 groups for a human mind remain unchanged.
+The merger changes which arguments a reader can cite under Cyril’s
+name without changing the reading of either passage.
 
 **Reproduction.** The test starts with every direct grant or rule
 conclusion, since no other sign can enter closure. Working backwards
@@ -548,7 +576,10 @@ also checks verdicts in the emitted contexts. The census and the
 mapping of passages to grants remain outside those proofs, as do
 the family bound and the partition argument. The partition test compares
 expanded groups with forward closure on every nonempty subset of the
-individual suppliers before and after each merger.
+individual suppliers before and after each merger. It also projects
+each old success to the blocks it meets. Those images are exactly
+the groups admitting representatives, since we can drop all but one
+name per block without losing the common proof.
 
 From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
