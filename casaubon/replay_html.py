@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from html import escape
 from itertools import pairwise
 from pathlib import Path
+import re
 
 from .dialogue import Proof, Session, Speaker, close, flip
 from .registry import DOCS, get_case
@@ -76,6 +77,12 @@ _TRIAL_NOTE = ("<p>Trial claims are hypothetical even at depth zero. "
                "Speaker names do not establish historical attribution.</p>")
 
 
+def _uses_turn(lines):
+    # Session.turn supplies the requested rule only as flattened Proof.lines().
+    return any(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*, turn [0-9]+", line.partition("  ←  ")[2])
+               for line in lines)
+
+
 def _response(step, *, printing=False):
     if not step.reply:
         return '<p class="note">Comment</p>' if step.text.strip() else '<p>Blank line</p>'
@@ -87,13 +94,17 @@ def _response(step, *, printing=False):
         return f"<p>{escape(first)}</p>"
 
     parts = []
-    # A pooled judgment remains visible when a contributor's section is hidden.
-    if not printing and any(a.sample[1] and a.proofs for a in step.answers):
+    # The requested rule can use different premises from closure's first proof.
+    requested = step.reply[1:-1] if first.startswith("APPLIES ") else []
+    uses_turn = not printing and (
+        _uses_turn(requested) or any(_uses_turn(proof.lines())
+                                     for answer in step.answers for proof in answer.proofs)
+    )
+    if uses_turn:
         parts.append(_TURN_NOTE)
-    if first.startswith("APPLIES "):
-        # The requested rule can differ from closure's first proof.
+    if requested:
         parts.append(_disclosure(f"{escape(first)} · requested rule",
-                                 _pre(step.reply[1:-1]), printing))
+                                 _pre(requested), printing))
     committing = first.startswith("BEFORE COMMITMENT ")
     for index, answer in enumerate(step.answers):
         _, _, claim, verdict, _ = answer.sample
@@ -109,9 +120,8 @@ def _response(step, *, printing=False):
             parts.append("<p>Neither sign follows in this fragment.</p>")
         if committing and not index:
             parts.append(f"<p>Hypothetical local commitment · <code>{escape(claim)}</code></p>")
-    # The first judgment precedes a new commitment. For other moves use
-    # only the local grants in the recorded question, regardless of filters.
-    if not printing and (committing or step.answers[0].sample[1]):
+    # A new commitment is hypothetical even when its prior judgment is OPEN.
+    if not printing and (committing or uses_turn):
         parts.append(_TRIAL_NOTE)
     return "".join(parts)
 

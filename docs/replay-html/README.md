@@ -123,11 +123,26 @@ export at `objections.html#line-40`, select Third and expand **681**.
 python3.12 -B -m casaubon.replay_html 11 --output objections.html
 ```
 
-The council grants two natural wills. The proof of the opposite still
-uses Monothelite’s one natural will at turn 38, since the filter changes
-whose records appear beside the question and leaves the pool intact.
-The response explains that premises marked with a turn number are
-hypothetical. The speaker’s name alone supplies no historical attribution.
+The [681 Exposition](../../sources/07-wills/case.json) grants both two
+natural wills and two operations. At line 40 the proof against two wills
+depends on Monothelite’s claim of one natural will at turn 38. Selecting
+Third hides the objector’s records but leaves the pool intact, so the
+response still identifies the turn premise as hypothetical. The name
+alone supplies no historical attribution.
+
+At [line 41](../../sources/11-counterpositions/dialogue.txt#L41-L43)
+the same pair asks about operations. The objection about wills plays
+no part in the proof, so **SUPPORTED** appears with the direct grant
+from 681 and no turn note. With Monoenergist the order reverses. The
+council alone supplies the proof about wills at line 42, while the
+objection about operations at turn 39 brings back **BOTH** and the
+note at line 43.
+
+The note covers every proof in the response, including the requested
+rule under a successful `by`. Even when the first proof cites a document
+directly, the requested rule may depend on a turn premise. A new local
+commitment carries its own hypothetical label regardless of the earlier
+verdict.
 
 **Changes on this line** compares the preceding physical line with the
 current one, even after a jump. The arrows show old and new readings,
