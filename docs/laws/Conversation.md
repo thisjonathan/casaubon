@@ -325,6 +325,90 @@ In six of the 171, both speakers leave the Word’s birth OPEN. There
 are two ways to split the child’s birth and identity between them
 and three ways to supply divinity (A, B or both).
 
+## Who suffered, and in what respect?
+
+If Mary’s child is the Word and the Word is God, why does attributing
+the child’s suffering to the Word leave room to deny that he suffered
+in his divinity? In the [reading of Cyril’s second letter to Nestorius,
+`431`](../../sources/04-ephesus/case.json#L4-L22), the identification comes
+from the account of union and birth. The [case notes](../../sources/04-ephesus/README.md#L3-L10)
+locate the suffering argument in §2. The editor records what happened
+there as `suffered(child,human)`. The first place names the sufferer,
+while the second specifies in what respect he suffered. To say that
+the sufferer is God answers the first question. It leaves the second
+answer intact.
+
+The distinction matters even for readers who agree about Mary.
+In the [*Birth alone* reading](../studies/04-ephesus.md#does-the-same-subject-carry-over-to-the-passion),
+the editor names the Word directly at the birth and dispenses with
+the identification. Mary’s title still follows, yet the affirmation
+in §2 reaches only the child. Naming the Word directly there too would
+restore the conclusion at the cost of making a second editorial
+decision. The [indexed closing clause](../../sources/catalog.json#L95-L109)
+concerns the origin of divinity and cannot settle that choice. This
+argument uses the local mapping and notes. The [external collection](https://www.papalencyclicals.net/councils/ecum03.htm)
+was not consulted.
+
+[Passion.invert](../../agda/GrantSupports.agda) recovers the identity
+and the child’s suffering when only those two grants are eligible.
+We cannot demand both from every reader who affirms the Word’s human
+suffering. A reader of [Leo’s Letter 28, V, opening paragraph](../../sources/04-ephesus/README.md#god-suffered)
+can already infer it from crucifixion by `cross`. What we can recover
+in an arbitrary context depends on **what the identification adds**.
+
+[Respect.criterion](../../agda/Attribution.agda) starts with any one
+speaker’s books and local commitments. The speaker adds just
+`sameperson(child,word)`. An affirmation or denial about the Word’s
+birth from Mary or his suffering is then derivable exactly when at
+least one of two conditions holds.
+
+* The speaker could already prove that claim with the same sign and respect.
+* The claim affirms a human event and the speaker could already prove
+  that event of the child in his humanity.
+
+Either ground suffices. An earlier proof survives the addition, and
+the child’s human event passes to the Word by `birth` or `passion`.
+Conversely, inspection of the last step shows why every **new** proof
+of a previously unavailable sign must use the second ground. The identification
+cannot supply a book, a crucifixion or the child’s event. Those premises
+must already have been available. Thus even a prior denial of human
+suffering survives a new affirmation, giving BOTH. Neither rule runs
+backwards or transfers a divine predicate of the child to the Word.
+
+[Respect.divineLocal](../../agda/Attribution.agda) gives a sharper
+limit. In the registered calculus a proof of either divine affirmation
+exists exactly when that very affirmation is a local grant. No book or
+rule supplies it. For the letter alone, [Respect.letter](../../agda/Attribution.agda)
+therefore has two separate grounds for OPPOSED on divine suffering.
+The absence of a local affirmation rules out every proof of it, while
+the reading of §2 supplies the signed denial. Human suffering is
+SUPPORTED in the same context.
+
+A hypothetical reader can separate those two grounds. In a fresh
+`python3.12 -B dialogue.py` session A begins with no books, commitments
+or chosen readings. The explicit predicates fix the respect throughout.
+
+```text
+A + suffered(child,human)
+A ? suffered(word,human)
+A + sameperson(child,word)
+A ? suffered(word,human)
+A ? suffered(word,divine)
+A + !suffered(word,divine)
+A ? suffered(word,divine)
+A + suffered(word,divine)
+A ? suffered(word,divine)
+```
+
+The human answer moves from OPEN to SUPPORTED. The divine question
+is still OPEN in this fragment until A supplies the denial. Only then
+is it OPPOSED. The last commitment deliberately goes beyond Cyril’s
+mapping and produces BOTH. The [executable check](../../tests/test_grounds_respect.py)
+also varies the availability of crucifixion and direct testimony.
+Where the reader already has another route, the human answer can hide
+the loss of an argument. The same difficulty arises when we try to
+infer from Mary’s title how a reader identified her child.
+
 ## When does the title require the child’s identity?
 
 In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)

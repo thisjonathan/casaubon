@@ -548,3 +548,81 @@ module WithoutIdentity where
 
   noBackward : Transport (Pool Assent.Δ) (Pool (without identity)) → ⊥
   noBackward back = fst NoIdentity.lost (Assent.necessary back)
+
+-- Adding the identification alone. An earlier proof can have any origin,
+-- including a book or an inference from crucifixion.
+module Respect where
+  data Event : Set where nativity passion : Event
+
+  event : Event → Ty-Person → Ty-Nature → Claim
+  event nativity p n = p-born p t-mary n
+  event passion p n = p-suffered p n
+
+  data Question : Signed → Set where
+    born    : ∀ {n} → Question (affirm (p-born t-word t-mary n))
+    pain    : ∀ {n} → Question (affirm (p-suffered t-word n))
+    noBirth : ∀ {n} → Question (deny (p-born t-word t-mary n))
+    noPain  : ∀ {n} → Question (deny (p-suffered t-word n))
+
+  data Ground (C : Scope) : Signed → Set where
+    prior : ∀ {q} → Derive C q → Ground C q
+    child : (e : Event) → Derive C (affirm (event e t-child t-human)) →
+            Ground C (affirm (event e t-word t-human))
+
+  module _ {Γ : World} {s : Voice} where
+    private
+      C = Γ s
+      D = Extend Γ s (local identity) s
+
+    recover : ∀ {q} → Question q → Derive D q → Ground C q
+    recover _ (given (old g)) = prior (given g)
+    recover () (given (new _))
+    recover born (from-1994-4 (old g)) = prior (from-1994-4 g)
+    recover born (from-553-3 (old g)) = prior (from-553-3 g)
+    recover born (rule-birth _ (given (old g))) = child nativity (given g)
+    recover born (rule-birth _ (from-431-3 (old g))) = child nativity (from-431-3 g)
+    recover born (rule-birth _ (from-451-5 (old g))) = child nativity (from-451-5 g)
+    recover pain (from-Cyril12-1 (old g)) = prior (from-Cyril12-1 g)
+    recover pain (from-Gregory101-3 (old g)) = prior (from-Gregory101-3 g)
+    recover pain (rule-passion _ (given (old g))) = child passion (given g)
+    recover pain (rule-passion _ (from-431-7 (old g))) = child passion (from-431-7 g)
+    recover pain (rule-cross (given (old g))) = prior (rule-cross (given g))
+    recover pain (rule-cross (from-Cyril12-2 (old g))) = prior (rule-cross (from-Cyril12-2 g))
+    recover pain (rule-cross (from-Leo28-1 (old g))) = prior (rule-cross (from-Leo28-1 g))
+    recover pain (rule-cross (from-553-14 (old g))) = prior (rule-cross (from-553-14 g))
+    recover noBirth (from-431-4 (old g)) = prior (from-431-4 g)
+    recover noBirth (from-Nestorius-3 (old g)) = prior (from-Nestorius-3 g)
+    recover noPain (from-431-8 (old g)) = prior (from-431-8 g)
+    recover noPain (from-Nestorius-2 (old g)) = prior (from-Nestorius-2 g)
+    recover noPain (from-451-1 (old g)) = prior (from-451-1 g)
+    recover noPain (from-Gregory101-4 (old g)) = prior (from-Gregory101-4 g)
+
+    realize : ∀ {q} → Ground C q → Derive D q
+    realize (prior d) = transport old d
+    realize (child nativity d) = rule-birth (given (new refl)) (transport old d)
+    realize (child passion d) = rule-passion (given (new refl)) (transport old d)
+
+  criterion : ∀ (Γ : World) (s : Voice) {q} → Question q →
+              let D = Extend Γ s (local identity) s in
+              (Derive D q → Ground (Γ s) q) × (Ground (Γ s) q → Derive D q)
+  criterion Γ s ask = recover ask , realize
+
+  -- Even without fixing how the context was obtained, only a direct
+  -- local affirmation could supply either event in the divine respect.
+  divineLocal : ∀ {C : Scope} (e : Event) →
+                let q = affirm (event e t-word t-divine) in
+                (Derive C q → C (local q)) × (C (local q) → Derive C q)
+  divineLocal nativity = (λ { (given g) → g }) , given
+  divineLocal passion = (λ { (given g) → g }) , given
+
+  data Cyril : Scope where
+    second : Cyril (book d-431)
+
+  letter : Status Cyril (affirm (p-suffered t-word t-human)) supported ×
+           Status Cyril (affirm (p-suffered t-word t-divine)) opposed
+  letter = (rule-passion (from-431-1 second) (from-431-7 second) ,
+            (λ { (given ()) })) ,
+           ((λ d → absent (fst (divineLocal passion) d)) , from-431-8 second)
+    where
+    absent : Cyril (local (affirm (p-suffered t-word t-divine))) → ⊥
+    absent ()
