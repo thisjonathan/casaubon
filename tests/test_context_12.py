@@ -90,6 +90,42 @@ class GregoryContextTests(unittest.TestCase):
         self.assertIn("absolute ignorance", rival)
         self.assertIn("Neither reading alone warrants `mind(word)`", rival)
 
+    def test_section_15_absolute_title(self):
+        filename = "tlg2022.tlg010.1st1K-grc1.xml"
+        xml = ET.parse(ROOT / "sources/_texts/first1k" / filename)
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        p = xml.find("text/body/div[@type='edition']/div[@subtype='chapter'][@n='15']/p", ns)
+        self.assertIsNotNone(p)
+        prose = " ".join(((p.text or "") + "".join(c.tail or "" for c in p)).split())
+        self.assertIn("τὸ γὰρ ἀπόλυτον εἶναι τὴν τοῦ υἱοῦ προσηγορίαν", prose)
+        self.assertIn("οὐ προσκειμένου τῳ υἱῷ τοῦ τίνος, ταύτην ἡμῖν δίδωσι τὴν ὑπόνοιαν", prose)
+        self.assertTrue(prose.endswith("τῷ ἀνθρωπίνῳ, μὴ τῷ θείῳ, ταύτην λογιζομένους."))
+        notes = [" ".join("".join(n.itertext()).split())
+                 for n in p.findall("note[@type='footnote']", ns)
+                 if (n.text or "").startswith("12. τὸ γὰρ ἀπόλυτον")]
+        self.assertEqual(len(notes), 1)
+        gloss, pivot, objection = notes[0].partition("In the light of later criticism")
+        self.assertTrue(pivot)
+        self.assertIn("nothing being added to say whose Son", gloss)
+        self.assertIn("attribute it to the human nature, not to the divine", gloss)
+        self.assertIn("may be thought to tell in the opp. direction", objection)
+        self.assertIn("the absolute title seems to denote the eternal relation, "
+                      "not the temporary condition", objection)
+
+        section = self.study.partition("**§15**")[2].partition("**§21**")[0]
+        link = f"../../sources/_texts/first1k/{filename}"
+        self.assertIn(f"[Mason’s separate note on line 12]({link}#L1835-L1861)", section)
+        argument, _, note = " ".join(section.split()).partition("[Mason’s separate note on line 12]")
+        self.assertIn(f"{link}#L1794", argument)
+        self.assertIn(f"{link}#L1864-L1867", argument)
+        self.assertIn("Gregory takes the unqualified title", argument)
+        self.assertIn("whose Son", argument)
+        self.assertIn("assign the ignorance to the human", argument)
+        self.assertIn("raises a possibility", note)
+        self.assertIn("may denote the eternal relation", note)
+        self.assertIn("temporary condition", note)
+        self.assertIn("neither `mind(word)` nor `!mind(word)`", note)
+
     def test_objection_with_and_without_maxim(self):
         block = re.search(r"^```dialogue\n(Trial .*?)^```$", self.study, re.M | re.S)
         self.assertIsNotNone(block)
@@ -112,4 +148,14 @@ class GregoryContextTests(unittest.TestCase):
         self.assertEqual([s[:4] for s in without_objection.samples if s[2] == healed], [
             ((), (mind,), healed, "open"),
             ((), (mind, maxim), healed, "open"),
+        ])
+        without_affirmation = dialogue.run(moves[1:], quiet=True)
+        self.assertEqual([s[:4] for s in without_affirmation.samples if s[2] == healed], [
+            ((), ("!" + mind,), healed, "open"),
+            ((), ("!" + mind, maxim), healed, "opposed"),
+        ])
+        without_either = dialogue.run(moves[2:], quiet=True)
+        self.assertEqual([s[:4] for s in without_either.samples if s[2] == healed], [
+            ((), (), healed, "open"),
+            ((), (maxim,), healed, "open"),
         ])

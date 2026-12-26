@@ -193,6 +193,25 @@ to “as man” reveals a qualification. The condition would then tell us
 how to hear the saying without specifying which faculties the Son
 assumed. Neither reading alone warrants `mind(word)`.
 
+What makes the human attribution seem so clear to Gregory? The
+[*γὰρ* (“for”)](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1794)
+introduces a reason that [continues across the page break](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1864-L1867).
+Gregory takes the unqualified title “the Son” as an invitation to
+assign the ignorance to the human. Since the saying does not specify
+whose Son, it leaves room to understand him here as the Son who
+became man.
+
+[Mason’s separate note on line 12](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1835-L1861)
+first explains Gregory’s inference, then raises a possibility that
+cuts against it. The absolute title may denote the eternal relation
+of the Son to the Father rather than the temporary condition of his
+human life. Gregory’s closing contrast still favours the distinction
+between natures on line 11, but we can no longer appeal to the title
+itself to confirm that preference. Identifying the Son by his eternal
+relation would no more exclude a human intellect than reporting his
+words as man would establish one. The title supplies neither
+`mind(word)` nor `!mind(word)`.
+
 **§21** When Gregory explains the name “man”, he includes
 *σῶμα, ψυχή, νοῦς* (“body, soul, mind”) in what the Son became,
 sin excepted. The list gives us independent grounds for `mind(word)`.
@@ -214,7 +233,7 @@ Nazianzus). Arthur James Mason’s print edition dates from 1899 and
 the digital publication from 2014. Neither date belongs to the speech.
 The short extracts follow the numbered chapters in the XML, with line
 breaks collapsed and apparatus omitted. The discussion of §15 separately
-paraphrases Mason’s note, which the offline reader omits. Neither Elias’s own text
+paraphrases Mason’s notes, which the offline reader omits. Neither Elias’s own text
 nor the printed pages were consulted. The English glosses are tentative local
 renderings. Open Greek and Latin, [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -247,9 +266,16 @@ Trial ? healed(intellect)
 The opposing claims already give **BOTH** on assumption when Trial
 first asks about healing. Yet healing remains **OPEN** until the
 application of the maxim makes it **OPPOSED**. Without the second move
-both answers about healing are **OPEN**. Even where the Greek names
-the mind, the conditional needs the objection to yield a denial of
-healing.
+both answers about healing are **OPEN**.
+
+Suppose instead that Trial withholds the affirmation drawn from §21.
+With the objection alone, assumption falls from BOTH to OPPOSED,
+yet healing still goes from **OPEN** to **OPPOSED**. With both mind
+moves removed, healing stays **OPEN** before and after the maxim.
+The [remaining premises](#when-can-the-answers-reveal-the-application)
+explain the difference. The objection completes the maxim’s argument
+against healing even when no one has affirmed a human mind. Merely
+declining to draw that affirmation from §15 cannot do the same work.
 
 ## Two objections, one clash
 
@@ -643,8 +669,9 @@ context.
 
 The [Python test](../../tests/test_study_12.py) replays the three
 blocks for Reader and Author. The [Oration 30 test](../../tests/test_context_12.py)
-checks the excerpts against the XML and replays Trial with and without
-the objection. Trial lies outside the checked-in session certificates.
+checks the excerpts and both editorial notes against the XML and replays
+Trial with both mind moves, each alone and neither. Trial lies outside
+the checked-in session certificates.
 The replays can neither verify the constructive theorem nor establish
 the historical attribution. Whether Gregory’s words warrant applying
 the maxim to each faculty remains a question for the reader of the
