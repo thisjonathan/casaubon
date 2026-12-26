@@ -202,6 +202,30 @@ module FixedVertex {Σ : Signature} {C M : Model Σ}
   maps→fixed : Maps → Fixed
   maps→fixed all e = trans (cong (run e s) (sym (all include))) (all (e ∘ᵐ include))
 
+-- One map must work at every position, even when the sorts differ.
+module TupleImage {Σ : Signature} {C M : Model Σ}
+                  (r : ProductRetract.Retract C M)
+                  {I : Set} (s : I → Sort Σ) (x : (i : I) → D M (s i)) where
+  open ProductRetract.Retract r
+
+  record Match (e : M ⇒ M) : Set where
+    constructor via
+    field
+      back : C ⇒ M
+      agrees : ∀ i → run back (s i) (run project (s i) (x i)) ≡ run e (s i) (x i)
+
+  Images = (e : M ⇒ M) → Match e
+
+  images→restore : Images → Match idᵐ
+  images→restore all = all idᵐ
+
+  restore→images : Match idᵐ → Images
+  restore→images (via h eq) e = via (e ∘ᵐ h) (λ i → cong (run e (s i)) (eq i))
+
+  reverse : (h : C ⇒ M) → ∀ i →
+            run (h ∘ᵐ project) (s i) (x i) ≡ run h (s i) (run project (s i) (x i))
+  reverse h i = refl
+
 -- Keep the same retract and arrows, but require only a and c as names.
 module ReleaseB where
   open Named using (Four; α; β; γ; w; E; first; last; ins)
@@ -252,6 +276,39 @@ module ReleaseB where
 
   stays : (e : large ⇒ large) → run e tt (ins w) ≡ ins w
   stays = FixedVertex.maps→fixed retract tt (ins w) forced
+
+  recipient : Side → Nine.Cell
+  recipient = ends (b , b) (c , b)
+
+  module Single (j : Side) = TupleImage retract (λ (_ : ⊤) → tt) (λ _ → recipient j)
+  module Joint = TupleImage retract (λ _ → tt) recipient
+
+  individual : (j : Side) → Single.Images j
+  individual src = Single.restore→images src (Single.via {src} inc (λ _ → refl))
+  individual dst = Single.restore→images dst (Single.via {dst} other (λ _ → refl))
+
+  bothImages : (j : Side) →
+               (run inc tt (run proj tt (recipient j)) ≡ recipient src) ×
+               (run other tt (run proj tt (recipient j)) ≡ recipient dst)
+  bothImages src = refl , refl
+  bothImages dst = refl , refl
+
+  -- The two maps above realize both cases at either projected position.
+  data DiagonalCells : Nine.Cell → Nine.Cell → Set where
+    bothB : DiagonalCells (b , b) (b , b)
+    bothC : DiagonalCells (c , b) (c , b)
+
+  diagonal : (h : small ⇒ large) →
+             DiagonalCells (run h tt (run proj tt (recipient src)))
+                      (run h tt (run proj tt (recipient dst)))
+  diagonal h = targets (keep h tt (ends α β) first) (fixed h A)
+    where
+      targets : ∀ {x y} → Nine.Edge x y → x ≡ ins α → DiagonalCells y y
+      targets (ab , step₁) refl = bothB
+      targets (ac , step₁) refl = bothC
+
+  identityFails : Joint.Match idᵐ → ⊥
+  identityFails (Joint.via h eq) = disagree (trans (sym (eq src)) (eq dst))
 
 -- 3. Distinction is a *positive relation*. The product separates
 -- precisely the pairs distinguished in both coordinates.

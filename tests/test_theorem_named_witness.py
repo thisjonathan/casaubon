@@ -43,6 +43,38 @@ class NamedWitnessTests(unittest.TestCase):
         self.assertEqual({beta for beta, _ in ac}, {b, ("c", "b")})
         self.assertEqual({w for _, w in ac}, {("a", "b")})
 
+    def test_joint_recipient_images_after_releasing_b(self):
+        fork = {("a", "b"), ("a", "c")}
+        chain = {("a", "b"), ("b", "c")}
+        edges = {((i, k), (j, l)) for (i, j), (k, l) in product(fork, chain)}
+        a, x, c = ((i, i) for i in "abc")
+        y, w, z = ("c", "b"), ("a", "b"), ("b", "c")
+        self.assertEqual(edges, {(a, x), (a, y), (w, z), (w, c)})
+
+        # Only four incident vertices are free. Isolated vertices can stay put.
+        cells = list(product("abc", repeat=2))
+        before = set()
+        for images in product(cells, repeat=4):
+            f = dict(zip((x, y, w, z), images))
+            f.update({a: a, c: c})
+            if all((f[u], f[v]) in edges for u, v in edges):
+                before.add((f[x], f[y]))
+
+        # Restrict Named.out to the six incident vertices.
+        project = {a: "α", w: "w", x: "β", y: "β", z: "γ", c: "γ"}
+        self.assertEqual({(project[u], project[v]) for u, v in edges},
+                         {("α", "β"), ("w", "γ")})
+        after = set()
+        for (alpha, beta), (source, gamma) in product(edges, repeat=2):
+            if alpha == a and gamma == c:
+                h = {"α": alpha, "β": beta, "w": source, "γ": gamma}
+                after.add((h[project[x]], h[project[y]]))
+        self.assertEqual(before, {(x, x), (x, y), (y, x), (y, y)})
+        self.assertEqual(after, {(x, x), (y, y)})
+        for pairs in (before, after):
+            for i in (0, 1):
+                self.assertEqual({pair[i] for pair in pairs}, {x, y})
+
     def test_guide_identifies_witness_laws(self):
         root = Path(__file__).resolve().parents[1]
         source = (root / "agda/Comparisons.agda").read_text(encoding="utf-8")
@@ -56,6 +88,8 @@ class NamedWitnessTests(unittest.TestCase):
         for module, laws in (
             ("FixedVertex", ("fixed→maps", "maps→fixed")),
             ("ReleaseB", ("disagree", "forced", "stays")),
+            ("TupleImage", ("images→restore", "restore→images", "reverse")),
+            ("ReleaseB", ("individual", "bothImages", "diagonal", "identityFails")),
         ):
             _, marker, body = source.partition(f"\nmodule {module} ")
             self.assertTrue(marker, f"missing {module} module")

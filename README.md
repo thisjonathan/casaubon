@@ -202,7 +202,11 @@ the conclusion depends on what else the two witnesses share.
 The last operation supplies one precise sense of “universal.” For fixed
 sorts, relations, names and allowed maps, maps into a product correspond
 to pairs of maps into its factors. Passing to the core preserves common
-existential conjunctions but can lose uniqueness of the maps.
+existential conjunctions and can merge distinct assignments. For example,
+the diagonal can repeat the choice of one recipient, but it cannot pair
+two different recipients. With the inherited projections, a given pair
+[may have no mediator](docs/laws/Patterns.md#can-the-diagonal-still-pair-the-two-assignments).
+Whenever a mediator exists, its values are uniquely determined by the pair.
 
 ## Evidence and reproducibility
 

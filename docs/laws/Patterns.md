@@ -1,5 +1,19 @@
 # Which assignments survive a round trip?
 
+Suppose two copies of a fork each offer a choice of recipient, b or c.
+The product records both choices. Keeping only the first and repeating
+it sends (b,b) and (b,c) to the same point on the diagonal. Compression
+can thus merge distinct product assignments while preserving the answer
+to “Is there a recipient?”
+
+Recovering the original choices asks more. In a retract of the product,
+a **mediator** is an assignment whose two coordinates, read through the
+inherited projections, recover the two given assignments. Since the
+diagonal repeats one choice, it can recover (b,b) but never (b,c).
+Thus a fixed pair may have no mediator, but any mediator is pointwise unique. The
+[criterion for mediation](#can-the-diagonal-still-pair-the-two-assignments)
+explains why the round trip must fix every paired value.
+
 Fix one signature in [Patterns](../../agda/Patterns.agda). A map
 `f : A ⇒ B` sends each element to one of the same sort, fixes the
 interpretation of every name and preserves facts at all typed argument
@@ -102,6 +116,48 @@ w → γ cover four distinct vertices, choosing their images among the
 four product edges exhausts the assignments in 16 ordered pairs.
 One survives with all three names and two with a and c. The check runs with
 `python3.12 -B -m unittest tests.test_theorem_named_witness`.
+
+### Can both recipients be recovered together?
+
+The two choices for β conceal a loss. In the product, (a,a) points
+to **both** x = (b,b) and y = (c,b). With only a and c fixed, an
+endomorphism can send each of x and y to either target independently.
+Neither has an outgoing arrow or another predecessor, so leaving all
+other vertices in place realizes all four ordered pairs.
+
+Projection sends x and y to the same vertex β. The inclusion sends β
+back to x and the alternate map sends it to y. Thus either position
+still admits both values (`ReleaseB.bothImages`). But one map must
+give β one value, and the arrow from the fixed (a,a) rules out every
+other target. Only (x,x) and (y,y) survive (`ReleaseB.diagonal`).
+Even the identity of the product gives a pair, (x,y), that no such
+map can recover (`ReleaseB.identityFails`).
+
+The fixed-vertex test asks whether **every** map gives the same answer.
+Here the question is whether **a single map** can restore all the
+entries of a specified tuple. That suffices to recover every attainable
+image. Indeed, if h from C to M sends each projected entry p(tᵢ) back
+to tᵢ, then for any endomorphism e of M, e after h sends them all to
+e(tᵢ) (`TupleImage.restore→images`). Conversely, recovering every image
+includes recovering the identity image (`TupleImage.images→restore`).
+The reverse inclusion always holds because h after p is an endomorphism
+(`TupleImage.reverse`). This argument uses only p and allows the entries
+to have different sorts.
+
+Applied to each recipient separately, the criterion succeeds with
+different restoring maps (`ReleaseB.individual`). Requiring one map
+for the pair exposes what the separate answers miss. The shared
+existential claim that (a,a) has a recipient survives either way.
+What changes is how we can align the recipients of the hypothetical
+arrows, leaving the distinct grants for generation and procession in
+381 untouched.
+
+The [same finite check](../../tests/test_theorem_named_witness.py)
+tries all 9⁴ images of the four unnamed vertices incident to arrows.
+The other three unnamed vertices are isolated, so fixing them loses
+no possible pair. Comparing the result with the 16 choices of images
+for the two retract edges gives the same two values at each position
+despite the loss of both unequal pairs.
 
 ### What returns to the core?
 
