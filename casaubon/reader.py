@@ -407,6 +407,7 @@ function editNote(id) {
   byId("noteLabel").textContent = "Personal note for " + id + " (optional, up to 4000 UTF-16 units)";
   note.value = entries.get(id) ?? "";
   note.focus();
+  editor.scrollIntoView({block:"center"});
 }
 function finishEdit(message) {
   editor.hidden = true;

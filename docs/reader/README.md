@@ -215,6 +215,15 @@ of `function compare(left, right)` in a disposable HTML copy. The first
 320-pixel step must fail on `#shared code` and `#comparison small` even
 though both article links still match. Discard the copy.
 
+For a short check of the note editor at 320 × 800 CSS pixels, start with
+a fresh desk and focus on the page body. Press Tab 14 times for **Add or
+edit A**, then Enter. Repeat from a fresh desk with 15 Tabs for **Add or
+edit B**. On each run, check the text area as soon as it receives focus,
+then press Tab once for **Save to list** and once more for **Cancel**.
+At all three stops the focus outline should be visible and the entire
+editor, including the label, text area and both buttons, should fit in
+the viewport without horizontal scrolling.
+
 At 320 CSS pixels, Greek and 325 leave two passages. Each spelling narrows
 them to `nicaea-son`. Inspect the stacked cards, wrapping edition URL and
 grants, single-passage link, return to search and reset. Then type ahead
