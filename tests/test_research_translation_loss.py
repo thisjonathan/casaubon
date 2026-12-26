@@ -117,6 +117,7 @@ class TranslationLossTests(unittest.TestCase):
         ):
             counts = Counter()
             changes = Counter()
+            trial_pairs = Counter()
             for target in questions:
                 signed = prefix + target
                 rows = []
@@ -142,19 +143,30 @@ class TranslationLossTests(unittest.TestCase):
                             changes["inside" if claim[1:] in questions else "outside"] += 1
                         else:
                             changes["other"] += 1
-                pairs.update((a[q], b[q]) for a, b in combinations(rows, 2)
-                             for q in questions if a[q] != b[q])
+                trial_pairs.update(tuple(sorted((a[q], b[q]))) for a, b in combinations(rows, 2)
+                                   for q in questions if a[q] != b[q])
+            pairs.update(trial_pairs)
             self.assertEqual(tuple(counts[s] for s in ".-+B"), expected)
             self.assertEqual(tuple(changes[k] for k in ("direct", "inside", "outside", "other")),
                              additions)
             label = "Assertion" if op == "+" else "Denial"
             self.assertIn(f"| {label} | " + " | ".join(map(str, additions)) + " |", self.paper)
+            if op == "+":
+                self.assertEqual(trial_pairs, {
+                    ("-", "."): 4502, ("+", "."): 3794, ("+", "B"): 391, ("-", "B"): 190,
+                })
+                positive = [missed(trial_pairs, code) for code in CODES]
+                self.assertEqual(positive, [4692, 4185, 8296, 0, 4893, 3984, 581])
+                self.assertIn("| Assertions alone | " + " | ".join(map(str, positive)) + " |",
+                              self.paper)
         losses = [missed(pairs, code) for code in CODES]
         self.assertEqual(losses, [9716, 8169, 16972, 0, 9585, 8300, 913])
         self.assertIn("| Lost pairs | " + " | ".join(map(str, losses)) + " |", self.paper)
 
     def test_two_personal_wills(self):
         one, two = "count(personalwills,one)", "count(personalwills,two)"
+        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertIn("one personal will OPPOSED at `681` and BOTH at `2014`", index)
         self.assertIn("| One | OPEN | SUPPORTED | OPPOSED | BOTH |\n"
                       "| Two | OPEN | OPPOSED | SUPPORTED | BOTH |", self.paper)
         for key, before, after in (
