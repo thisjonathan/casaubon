@@ -645,13 +645,48 @@ def _word_tokens(text):
         yield fold(text[start:end]), start, end
 
 
-def _word_matches(text, terms):
-    tokens = list(_word_tokens(text))
+def _line_breaks(paragraphs):
+    """Map source line-end hyphens to reading offsets before whitespace collapses."""
+    offset = 0
+    for paragraph in paragraphs:
+        chunks = []
+        lines, excluded = set(), set()
+        pos = 0
+        for _, _, after, chunk in _parts(paragraph):
+            if after is not None:
+                if after.tag == TEI + "lb":
+                    lines.add(pos)
+                elif after.tag in (TEI + "note", TEI + "del"):
+                    excluded.add(pos)
+            chunks.append(chunk)
+            pos += len(chunk)
+        raw = "".join(chunks)
+        for gap in re.finditer(r"-\s*", raw):
+            boundaries = range(gap.start(), gap.end() + 1)
+            if not excluded.isdisjoint(boundaries):
+                continue
+            if "\n" in gap.group() or not lines.isdisjoint(boundaries[1:]):
+                yield offset + len(" ".join(raw[:gap.end()].split())) - 1
+        offset += len(" ".join(raw.split())) + 1
+
+
+def _word_matches(text, terms, breaks=None):
+    tokens = []
+    for word, start, end in _word_tokens(text):
+        if breaks and tokens and tokens[-1][2] in breaks:
+            left, first, last = tokens[-1]
+            if (text[last:start] in ("-", "- ") and
+                    re.fullmatch("[α-ω]+", left + word)):
+                tokens[-1] = (left + word, first, end)
+                continue
+        tokens.append((word, start, end))
     words = [word for word, _, _ in tokens]
     size = len(terms)
     for i in range(len(words) - size + 1):
         if words[i] == terms[0] and words[i:i + size] == terms:
-            yield tokens[i][1], tokens[i + size - 1][2]
+            start, end = tokens[i][1], tokens[i + size - 1][2]
+            if breaks is None or "\n" not in text[start:end]:
+                yield start, end, tokens[i:i + size]
 
 
 def lookup_phrase(key, term, *, limit=20):
@@ -687,7 +722,7 @@ def lookup_phrase(key, term, *, limit=20):
     _, urn, sections = read_edition(key)
     hits = []
     for ref, text in sections.items():
-        for start, end in _word_matches(text, terms):
+        for start, end, _ in _word_matches(text, terms):
             if len(hits) == limit:
                 return {"hits": hits, "truncated": True}
             hits.append(dict(edition=key, urn=urn, reference=ref, start=start,
@@ -1010,7 +1045,8 @@ def editorial_spans(key, reference):
 
 def concordance(term, *, limit=20, width=80, include_region=False,
                 include_region_spans=False, include_editorial=False, whole_words=False,
-                include_quote=False, edition=None, reference=None, include_tokens=False):
+                include_quote=False, edition=None, reference=None, include_tokens=False,
+                join_line_breaks=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -1042,6 +1078,17 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     ...                      whole_words=True, width=6, include_tokens=True)
     >>> [(t["start"], t["end"]) for t in result["hits"][0]["tokens"]]
     [(9, 10), (12, 15)]
+
+    With whole_words=True, join_line_breaks=True confines phrases to one
+    paragraph and treats Greek word parts separated by a hyphen and a
+    source newline or TEI lb as one token. An intervening note or deletion
+    blocks joining. This is a search convention, not a correction to the
+    edition. Hyphens and spaces still count toward width and token offsets.
+
+    >>> result = concordance("ανδριαντα", edition="oration-27", reference="7",
+    ...                      whole_words=True, join_line_breaks=True)
+    >>> [(h["start"], h["end"]) for h in result["hits"]]
+    [(206, 217)]
 
     In Oration 30 §13 a comma separates the two parts of John 17:3.
     The last ten words of the local Westcott–Hort verse span 59 code
@@ -1117,15 +1164,16 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     """
     if include_tokens and not whole_words:
         raise ValueError("Token locations require whole_words=True.")
+    if join_line_breaks and not whole_words:
+        raise ValueError("Joining line breaks requires whole_words=True.")
     needle = _search_needle(term, limit, width, whole_words=whole_words)
-    matches = _word_matches if whole_words else _matches
     hits = []
     need_markup = include_region or include_region_spans or include_quote
     if reference is not None and edition is None:
         raise ValueError("A section reference requires an edition.")
     keys = editions() if edition is None else (edition,)
     for key in keys:
-        if need_markup:
+        if need_markup or join_line_breaks:
             _, body = _load_edition(key)
             urn = body.attrib["n"]
             sections = _reading_sections(key, body)
@@ -1138,7 +1186,14 @@ def concordance(term, *, limit=20, width=80, include_region=False,
             sections = {reference: sections[reference]}
         for ref, text in sections.items():
             parts = None
-            for start, end in matches(text, needle):
+            if whole_words:
+                breaks = None
+                if join_line_breaks:
+                    breaks = set(_line_breaks(paragraphs[ref])) if "-" in text else set()
+                occurrences = _word_matches(text, needle, breaks)
+            else:
+                occurrences = ((a, b, ()) for a, b in _matches(text, needle))
+            for start, end, tokens in occurrences:
                 if len(hits) == limit:
                     return {"hits": hits, "truncated": True}
                 if whole_words and end - start > width:
@@ -1157,11 +1212,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                 hit = dict(edition=key, urn=urn, reference=ref, start=start,
                            end=end, form=text[start:end], context=_context(text, start, end, width))
                 if include_tokens:
-                    from .catalog import _phrase_spans
-
                     hit["tokens"] = [
-                        dict(start=start + a, end=start + b, form=hit["form"][a:b])
-                        for a, b in _phrase_spans(hit["form"])
+                        dict(start=a, end=b, form=text[a:b]) for _, a, b in tokens
                     ]
                 if include_editorial:
                     entry = _EDITORIAL_ATTRIBUTIONS.get((key, ref, start, end))
