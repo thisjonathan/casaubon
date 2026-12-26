@@ -13,6 +13,47 @@ def catalog_output(*args):
 
 
 class PhraseTests(unittest.TestCase):
+    def test_phrase_argument_types(self):
+        self.assertTrue(hasattr(catalog, "phrase_windows"))
+        for phrase in (None, ["τωι"]):
+            with self.subTest(phrase=phrase):
+                with self.assertRaises(Exception) as error:
+                    catalog.phrase_windows([], phrase)
+                self.assertIsInstance(error.exception, ValueError)
+                self.assertIn("phrase", str(error.exception))
+        for name in ("caseless", "with_mapping", "excerpt_closure"):
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, name):
+                    catalog.phrase_windows([], "τωι", question="created(word)", **{name: "false"})
+
+    def test_nicaea_phrase_switches_and_recovery(self):
+        self.assertTrue(hasattr(catalog, "phrase_windows"))
+        passages = [p for p in catalog.load() if p.id == "nicaea-son"]
+        windows = catalog.phrase_windows
+        self.assertEqual(windows(passages, "τωι", caseless=False)["hits"], [])
+        baseline = windows(passages, "τωι", caseless=True)
+        (hit,) = baseline["hits"]
+        self.assertEqual((hit["form"], hit["start"], hit["end"]), ("τῷ", 35, 37))
+        self.assertNotIn("mapping", hit)
+        (mapped,) = windows(passages, "τωι", caseless=True, with_mapping=True)["hits"]
+        self.assertEqual(mapped.pop("mapping")["document"], "325")
+        self.assertEqual(mapped, hit)
+        question = "created(word)"
+        (plain,) = windows(passages, "τωι", caseless=True, question=question)["hits"]
+        self.assertNotIn("excerpt_closure", plain["question"])
+        (closed,) = windows(passages, "τωι", caseless=True, question=question,
+                            excerpt_closure=True)["hits"]
+        self.assertEqual(closed["question"].pop("excerpt_closure"), "OPPOSED")
+        self.assertEqual(closed, plain)
+
+        with self.assertRaisesRegex(ValueError, "caseless"):
+            windows(passages, "τωι", caseless="false")
+        with self.assertRaisesRegex(ValueError, "gap"):
+            windows(passages, None, gap=9)
+        with self.assertRaisesRegex(ValueError, "phrase"):
+            windows(passages, None, gap=0)
+        self.assertEqual(windows(passages, "τωι", caseless=True), baseline)
+
     def test_phrase_mapping(self):
         self.assertIn("--with-mapping", catalog_output("--help"))
         args = ("--phrase", "ουκ ην")

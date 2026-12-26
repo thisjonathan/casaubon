@@ -235,6 +235,18 @@ optionally filtered with `catalog.search`. Offsets count Unicode code points
 from zero in the original excerpt and exclude the end. Editing a transcription
 can move these positions.
 
+In the Greek profession at Nicaea (`nicaea-son`), a search for `τωι` finds
+`τῷ` at `[35:37]` only when `caseless=True` allows the written iota to
+match the subscript. The switches `caseless`, `with_mapping` and
+`excerpt_closure` default to `False` and accept only Python booleans.
+Passing the string `"false"` raises `ValueError` naming the switch.
+
+`phrase_windows` checks the integer bounds for `gap`, `context` and `limit`
+in that order, then requires a `str` for `phrase` and checks the switches
+before tokenizing or reading any passages. Even with an empty iterable,
+`phrase=None` and `gap=9` together raise `ValueError` for `gap`. Correcting
+the gap to zero exposes the `phrase` error.
+
 ```python
 from casaubon import catalog
 
