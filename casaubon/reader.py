@@ -80,6 +80,8 @@ label {font-weight:600; min-width:0}
 input,select,button {border:1px solid #637e77; border-radius:.35rem; padding:.6rem;
                      background:white; color:inherit; font:400 1rem/1.4 system-ui; min-height:2.8rem}
 input,select {display:block; width:100%; margin-top:.3rem}
+#expandIota {display:inline-block; width:1.2rem; height:1.2rem; min-height:0;
+             margin:0 .25rem 0 0; vertical-align:middle}
 button {cursor:pointer; font-weight:600; padding-inline:1rem}
 .pick button {background:#15594f; color:white}
 button:disabled {background:#596762; cursor:default}
@@ -138,6 +140,12 @@ Save passages and personal notes in My reading list below the cards.</p>
 <label>Document<select id="document"><option value="">All</option></select></label>
 <button id="reset">Reset desk</button>
 </div>
+<div class="examples">
+<label><input id="expandIota" type="checkbox" aria-describedby="iotaHelp"> Expand Greek iota subscripts</label>
+<small id="iotaHelp">For lookup only, each subscript in the query or passage can match a written
+ι or be omitted. Written iotas and punctuation stay literal. Try
+<span lang="grc">ὉΜΟΟΎΣΙΟΝ ΤΩ͂Ι ΠΑΤΡῚ</span> to find <span lang="grc">ὁμοούσιον τῷ πατρὶ</span>.</small>
+</div>
 <div class="examples">Try
 <button lang="grc" id="plain">ομοουσιον</button> or
 <button lang="grc" id="accented">ὁμοούσιον</button></div>
@@ -191,6 +199,7 @@ const rows = JSON.parse(byId("catalog").textContent);
 const comparisons = JSON.parse(byId("comparisons").textContent);
 const index = new Map(rows.map(row => [row.passage.id, row]));
 const query = byId("query"), language = byId("language"), doc = byId("document");
+const expandIota = byId("expandIota");
 const grant = byId("grant"), matches = byId("matches");
 const names = {grc:"Greek", la:"Latin"};
 const keys = new Set(rows.map(r => r.passage.document));
@@ -200,20 +209,49 @@ if (keys.has(null)) doc.add(new Option("Unlinked", "-"));
 function fold(text) {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ς/g, "σ");
 }
+const subscript = "\u0345";
+function searchKey(text) {
+  if (!expandIota.checked) return fold(text);
+  return text.normalize("NFD").split(subscript).map(fold).join(subscript);
+}
+function letter(char) {
+  return char === subscript ? "ι" : char;
+}
+function contains(text, needle) {
+  if (!text.includes(subscript) && !needle.includes(subscript)) return text.includes(needle);
+  if (needle.replaceAll(subscript, "").length > text.length) return false;
+  needle = Array.from(needle);
+  // As in matching._contains, row[j] matches a prefix of length j to a suffix
+  // of the field so far. Only U+0345 can be skipped, independently on either side.
+  let row = [true];
+  for (let j = 0; j < needle.length; j++) row.push(row[j] && needle[j] === subscript);
+  for (const char of text) {
+    const previous = row;
+    row = [true];
+    for (let j = 1; j <= needle.length; j++) {
+      const q = needle[j - 1];
+      row.push((previous[j - 1] && letter(char) === letter(q)) ||
+               (char === subscript && previous[j]) ||
+               (q === subscript && row[j - 1]));
+    }
+    if (row[needle.length]) return true;
+  }
+  return row[needle.length];
+}
 function preview() {
   const p = index.get(matches.value)?.passage;
   byId("preview").textContent = p ? [names[p.language], p.work, p.locator].join(" · ") : "";
 }
 matches.addEventListener("input", preview);
 function search() {
-  const needle = fold(query.value.trim());
+  const needle = searchKey(query.value.trim());
   matches.replaceChildren();
   for (const {passage:p} of rows) {
     if (language.value && p.language !== language.value) continue;
     if (doc.value && (p.document ?? "-") !== doc.value) continue;
     if (grant.value && !p.grants.includes(grant.value)) continue;
     if (![p.id,p.work,p.edition,p.locator,p.excerpt,p.gloss,p.reading]
-        .some(field => fold(field).includes(needle))) continue;
+        .some(field => contains(searchKey(field), needle))) continue;
     matches.add(new Option(p.id, p.id));
   }
   const n = matches.length;
@@ -222,7 +260,7 @@ function search() {
   matches.disabled = byId("openA").disabled = byId("openB").disabled = !n;
   preview();
 }
-for (const input of [query, language, doc, grant]) input.addEventListener("input", search);
+for (const input of [query, language, doc, grant, expandIota]) input.addEventListener("input", search);
 for (const id of ["plain","accented"]) {
   byId(id).onclick = () => {
     query.value = byId(id).textContent;
@@ -362,6 +400,7 @@ byId("openA").onclick = () => openPassage("A");
 byId("openB").onclick = () => openPassage("B");
 byId("reset").onclick = () => {
   query.value = language.value = doc.value = grant.value = "";
+  expandIota.checked = false;
   search();
   navigate("", "query");
 };
