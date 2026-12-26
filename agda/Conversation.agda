@@ -270,6 +270,70 @@ module ExtensionExchange where
   reversedSupport : (u : Voice) → Status (Agreement.second u) title supported
   reversedSupport u = Agreement.statusForward u title supported (initialSupport u)
 
+module AnswerHistory where
+  open import Base using (trans; sym)
+  open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to pair)
+  open KnowledgeOrder using (status-monotone; ⊑-antisym)
+
+  -- Mark a private answer between whole scripts. The actual endpoint
+  -- may present the grants of Δ in a different order.
+  record Checkpoint (Γ Δ : World) (s : Voice) (p : Signed) (v : Verdict) : Set₁ where
+    constructor mark
+    field
+      {middle finish} : World
+      prefix : Script Γ middle
+      evidence : Status (middle s) p v
+      suffix : Script middle finish
+      toFinal : (u : Voice) → Inclusion (finish u) (Δ u)
+      fromFinal : (u : Voice) → Inclusion (Δ u) (finish u)
+
+    script : Script Γ finish
+    script = prefix then answer s p v evidence then suffix
+
+    observe : (u : Voice) (q : Signed) (w : Verdict) →
+              Status (finish u) q w → Status (Δ u) q w
+    observe u = ExtensionExchange.carry (toFinal u) (fromFinal u)
+
+    restore : (u : Voice) (q : Signed) (w : Verdict) →
+              Status (Δ u) q w → Status (finish u) q w
+    restore u = ExtensionExchange.carry (fromFinal u) (toFinal u)
+
+  Determined : World → World → Voice → Signed → Set₁
+  Determined Γ Δ s p = ∀ {v w} → Checkpoint Γ Δ s p v → Checkpoint Γ Δ s p w → v ≡ w
+
+  -- A report supplies a nonempty turn on either side of the question.
+  criterion : ∀ {Γ Δ s p v w} → Script Γ Δ → Status (Γ s) p v → Status (Δ s) p w →
+              Σ (Determined Γ Δ s p → v ≡ w) (λ _ → v ≡ w → Determined Γ Δ s p)
+  criterion {Γ} {Δ} {s} {p} {v} {w} x start end = pair necessary sufficient
+    where
+    necessary : Determined Γ Δ s p → v ≡ w
+    necessary same = same (mark (report s p) start x (λ _ g → g) (λ _ g → g))
+                          (mark x end (report s p) (λ _ g → g) (λ _ g → g))
+
+    fixed : ∀ {u} → v ≡ w → Checkpoint Γ Δ s p u → v ≡ u
+    fixed {u} refl c = ⊑-antisym
+      (status-monotone p v u (preserveSpeaker prefix s) start evidence)
+      (status-monotone p u v (preserveSpeaker suffix s) evidence (restore s p v end))
+      where open Checkpoint c
+
+    sufficient : v ≡ w → Determined Γ Δ s p
+    sufficient eq a b = trans (sym (fixed eq a)) (fixed eq b)
+
+  open ExtensionExchange using (module Agreement; afterBook; afterCommit)
+
+  bookFirst : Checkpoint Empty Δ₂ B title unsettled
+  bookFirst = mark (adopt A d-431) afterBook (commit B title) (λ _ g → g) (λ _ g → g)
+
+  assentFirst : Checkpoint Empty Δ₂ B title supported
+  assentFirst = mark (commit B title) afterCommit (adopt A d-431)
+                     Agreement.backward Agreement.forward
+
+  separation : Determined Empty Δ₂ B title → ⊥
+  separation same = different (same bookFirst assentFirst)
+    where
+    different : unsettled ≡ supported → ⊥
+    different ()
+
 module PrivatePath where
   open import Base using (⊤; tt; _≢_; fst)
 

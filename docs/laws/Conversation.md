@@ -799,10 +799,11 @@ B ? theotokos(mary)
 After the book alone, B has no premises. Neither sign follows for B
 in this fragment. A can already infer the title by `birth` and `title`.
 Treating A’s book as shared (`use 431`) would give B that argument too
-and erase the difference. The two intermediate certificates are
-`ExtensionExchange.afterBook` and `afterCommit`. The witness
-`reversedSupport` carries `initialSupport` from Δ₂ to the other endpoint
-at each voice. An `answer` between the moves needs its own certificate.
+and erase the difference. In [AnswerHistory.separation](../../agda/Conversation.agda)
+the two scripts put B’s question on the very same turn. Each uses the
+corresponding certificate from `ExtensionExchange` (`afterBook` or
+`afterCommit`). The difference survives even if we keep the final grants
+of **each** speaker and every signed answer they support.
 
 Why do the final answers agree? For **any** starting world Γ and two
 fixed speaker–grant pairs (s, g) and (t, h), the endpoints are
@@ -848,6 +849,54 @@ endpoint grants and signed closures for A, B and the pool across all
 title or denying it. It also checks the intermediate answers and the
 replacement example. It runs with
 `python3.12 -B -m unittest tests.test_theorem_commutation`.
+
+### When is the earlier answer recoverable?
+
+Even the order of the grants can stay fixed. Suppose B reports the title
+without endorsing it, then adopts Cyril’s letter. In a fresh session with
+no books, commitments or readings, the only grant is the letter.
+
+```text
+B ~ theotokos(mary)
+B ? theotokos(mary)
+B uses 431
+B ? theotokos(mary)
+```
+
+With the report first, B moves from OPEN to SUPPORTED. Exchanging the
+report and the adoption gives SUPPORTED at both questions. By the end
+of either exchange B can identify Mary’s child with the Word and so
+attribute human birth to the one whom the mapping identifies as God.
+The [editor’s decision](../../sources/README.md#where-the-interpretation-enters)
+to reconstruct that argument leaves the title itself out of the grants.
+Counting the report as assent would supply the title immediately and
+conceal the difference. With `Nestorius` in place of `431`, both orders
+instead give OPEN twice. The report adds nothing and the reply never
+supplies the missing birth. The [independent check](../../tests/test_theorem_same_grants_different_history.py)
+compares both speakers’ final grants and signed consequences in each pair.
+
+This control illustrates a general limit on what a lost transcript can
+hide. Fix an initial world, a reachable final world, one speaker and one
+signed question with certified answers at both ends. Allow any script
+from that start whose final grants include and are included in the
+specified ones at each voice. Then **all certified intermediate answers
+agree exactly when the two endpoint verdicts agree**.
+
+For [AnswerHistory.criterion](../../agda/Conversation.agda), the question
+falls between two complete stretches of dialogue. Each sign proved at
+the start survives to the question, and each sign proved there survives
+to the end. Transport across the final grant inclusions lets us compare
+that end with the specified one. If the endpoints agree on both signs,
+there is no room for a different verdict between them. Conversely, any
+script reaching the chosen end can run entirely before or entirely after
+the question, with a report on the other side. These two histories
+realize the endpoint verdicts even with identical final worlds.
+
+The result concerns a single question. Other answers can change along
+the way. It excludes questions inside a supposition whose premises are
+later discharged, since the proof needs both stretches to preserve grants.
+In a historical text the reader must first justify the very distinction
+that the symbol `~` settles here by stipulation.
 
 ## Does the speaker endorse the quotation?
 
