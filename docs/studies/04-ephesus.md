@@ -441,8 +441,102 @@ for extra, shared in [(P, "supported"), ("!" + P, "opposed")]:
 
 The [regression test](../../tests/test_grounds_permission.py) compares
 the audit with closure for all pairs of readers drawn from the three
-grants and two permissions. The trial leaves the dialogue and its
-certificates unchanged.
+grants and two permissions. But a reader of the second letter has a
+reason to ask about more than suffering. The identity premise in one
+of those arguments has already done work at the birth.
+
+### What would give the readers common grounds for both claims?
+
+Suppose A and B agree that Mary bore the child (C), that the Word is
+God (D) and that the child suffered in his humanity (H). A follows
+the [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L19)
+in identifying the child with the Word (I). B instead names the Word
+directly at the birth (W) and takes only the crucifixion (K) from
+Anathema XII. These are the readers’ entire hypothetical records.
+In particular, B’s abbreviation leaves out the very affirmation of
+suffering that the registered reading of `Cyril12` supplies.
+
+Both readers initially permit **birth**, **title**, **passion** and
+**cross**. Each can defend Mary’s title (T) and the Word’s human
+suffering (P), yet both questions remain `OPEN` on their common
+premises. Pooling their records would obscure the choice they face.
+For a common proof of T, either B must accept I or A must accept W.
+For P, either B must accept I or A must accept K. **B can meet both
+requests by accepting I once.** The readers can then name the Word
+as the subject of both events while keeping the human respect fixed.
+If B withholds I, A must accept both W and K. Neither of these two
+alternatives contains the other, even though one asks for fewer grants.
+
+Now suppose B still accepts **birth** but withholds **passion**.
+Both readers retain both conclusions because B can still argue from
+crucifixion. What changes is the force of the identification in §2.
+If B accepts I, the readers can derive the title together, but to
+attribute the child’s suffering to the Word they also need B’s assent
+to **passion**. A can spare B that step by accepting K. This gives
+three minimal ways forward, since A can still accept W and K together
+without any change on B’s side. Withholding the transfer supplies no
+denial of suffering.
+
+The [residual support argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+explains both results for any finite list of signed conclusions.
+Every successful extension of the common premises and permissions
+contains a minimal ground for each sign. It must therefore supply
+each reader with the union of that reader’s missing inputs for those
+grounds. Conversely, those two unions suffice to replay every chosen
+proof in common. A larger request can be discarded as soon as it
+contains a smaller one on both sides, since adding the same further
+requirements preserves inclusion. This assumes the readers may accept
+inputs independently. A policy requiring the two clauses of XII to
+travel together would exclude B’s starting record.
+
+### Reproducing the joint comparison
+
+`joint_ground_gaps` uses the same stock of direct grants and registered
+permissions as `ground_gaps`. Each pair in `additions` gives A’s and
+B’s additions in order. The comparison asks for derivations of the
+listed signs, even if an opposite sign is also derivable.
+
+```python
+from casaubon.standpoints import Reader, joint_ground_gaps
+
+C, D = "born(child,mary,human)", "god(word)"
+I, H = "sameperson(child,word)", "suffered(child,human)"
+W, K = "born(word,mary,human)", "crucified(word,human)"
+T, P = "theotokos(mary)", "suffered(word,human)"
+rules = {"birth", "title", "passion", "cross"}
+a = Reader({C, D, H, I}, rules)
+b = Reader({C, D, H, W, K}, rules)
+empty = Reader([], [])
+events = (Reader({W, K}, []), empty)
+first = joint_ground_gaps(a, b, (T, P), max_checks=6)
+assert not first.truncated
+assert first.additions == {(empty, Reader({I}, [])), events}
+b = Reader(b.grants, rules - {"passion"})
+second = joint_ground_gaps(a, b, (T, P), max_checks=6)
+assert not second.truncated
+assert second.additions == {
+    (empty, Reader({I}, {"passion"})),
+    (Reader({K}, []), Reader({I}, [])),
+    events,
+}
+```
+
+The default budget allows 4,096 pairwise unions across distinct signs
+in sorted order. Each example uses two unions from the empty request
+and four for the next sign. If a round would exceed the budget,
+`truncated` is true and the result omits provisional answers. The
+count `checked` covers completed unions only. Individual ground searches
+can still grow exponentially. On completion an empty family means a
+sign is unreachable in this stock, whereas a pair of empty additions
+means the proofs are already shared.
+
+The [test](../../tests/test_grounds_permission.py) checks the second
+result by closing the common inputs for all 16 choices of additions.
+The [Agda translation](../../agda/Agreement.agda#L205-L217) explains
+why a rule permission supplied only as input can serve as a premise.
+It does not certify the Python minimization or these hypothetical
+assignments. The original dialogue certificates cover their own
+emitted contexts.
 
 ## Try the readings side by side
 

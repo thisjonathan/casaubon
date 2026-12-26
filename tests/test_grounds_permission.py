@@ -13,9 +13,69 @@ K, P = "crucified(word,human)", "suffered(word,human)"
 EMPTY = Reader([], [])
 PASSION = Reader({I, H}, {"passion"})
 CROSS = Reader({K}, {"cross"})
+C, D = "born(child,mary,human)", "god(word)"
+W, T = "born(word,mary,human)", "theotokos(mary)"
+TRANSFERS = {"birth", "title", "cross", "passion"}
+A = Reader({C, D, H, I}, TRANSFERS)
+B = Reader({C, D, H, W, K}, TRANSFERS)
 
 
 class PermissionTests(unittest.TestCase):
+    def test_one_identification_for_both_events(self):
+        self.assertTrue(hasattr(standpoints, "joint_ground_gaps"))
+        for sign in T, P:
+            self.assertEqual(standpoints.compare(A, B, sign), dict(
+                editor="open", left="supported", right="supported", shared="open"))
+        result = standpoints.joint_ground_gaps(A, B, (T, P))
+        self.assertFalse(result.truncated)
+        self.assertEqual(result.additions, {
+            (EMPTY, Reader({I}, [])), (Reader({W, K}, []), EMPTY),
+        })
+        study = (ROOT / "docs/studies/04-ephesus.md").read_text(encoding="utf-8")
+        self.assertIn("joint_ground_gaps(a, b, (T, P)", study)
+
+    def test_withholding_passion_against_all_sixteen_extensions(self):
+        self.assertTrue(hasattr(standpoints, "joint_ground_gaps"))
+        b = Reader(B.grants, B.accepts - {"passion"})
+        result = standpoints.joint_ground_gaps(A, b, (T, P))
+        self.assertFalse(result.truncated)
+        self.assertEqual(result.additions, {
+            (EMPTY, Reader({I}, {"passion"})),
+            (Reader({K}, []), Reader({I}, [])),
+            (Reader({W, K}, []), EMPTY),
+        })
+        # Only A lacks W and K. Only B lacks I and the passion rule.
+        successful = set()
+        for n in range(5):
+            for subset in combinations((W, K, I, "passion"), n):
+                extra = frozenset(subset)
+                left = Reader(A.grants | (extra & {W, K}), A.accepts)
+                right = Reader(b.grants | (extra & {I}), b.accepts | (extra & {"passion"}))
+                if {T, P} <= left.common(right).closure():
+                    successful.add(extra)
+        minimal = {s for s in successful if not any(t < s for t in successful)}
+        self.assertEqual(minimal, {x.grants | y.grants | y.accepts
+                                   for x, y in result.additions})
+
+    def test_joint_bound_and_empty_requests(self):
+        self.assertTrue(hasattr(standpoints, "joint_ground_gaps"))
+        joint = standpoints.joint_ground_gaps
+        self.assertEqual(joint(A, A, (T, P)).additions, {(EMPTY, EMPTY)})
+        self.assertEqual(joint(A, B, ()).additions, {(EMPTY, EMPTY)})
+        impossible = joint(A, B, (T, "!" + P))
+        self.assertFalse(impossible.truncated)
+        self.assertEqual(impossible.additions, set())
+        self.assertEqual(joint(EMPTY, EMPTY, ()).checked, 0)
+        limited = joint(A, B, (T, P), max_checks=5)
+        self.assertTrue(limited.truncated)
+        self.assertEqual(limited.additions, set())
+        complete = joint(A, B, (P, T, P), max_checks=6)
+        self.assertEqual(complete.checked, 6)
+        self.assertFalse(complete.truncated)
+        self.assertEqual(complete, joint(A, B, (T, P)))
+        with self.assertRaises(ValueError):
+            joint(A, B, (T,), max_checks=-1)
+
     def test_same_grants_same_closure_no_common_route(self):
         self.assertTrue(hasattr(standpoints, "ground_gaps"))
         self.assertTrue({I, H} <= DOCS["431"].claims.keys())
