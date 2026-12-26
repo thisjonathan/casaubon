@@ -50,6 +50,27 @@ class Oration30RecallTests(unittest.TestCase):
             with self.subTest(term=term):
                 self.assertEqual(self.phrase(term)["hits"], [])
 
+    def test_folded_query_and_printed_span_have_separate_width_checks(self):
+        tail = " ".join(library.read_book("wh")["17:3"].split()[-10:])
+        # The combining acute disappears on folding. The printed comma stays.
+        for term, folded, start, end in [(tail, 59, 38, 98), ("θεον και", 8, 60, 69),
+                                         ("θεο\u0301ν και", 8, 60, 69)]:
+            with self.subTest(term=term):
+                self.assertEqual(len(patristics.fold(term)), folded)
+                with self.assertRaises(ValueError) as query:
+                    self.phrase(term, width=folded - 1)
+                self.assertEqual(str(query.exception),
+                                 "Concordance requires a nonempty folded term within --width.")
+                with self.assertRaises(ValueError) as span:
+                    self.phrase(term, width=folded)
+                self.assertEqual(str(span.exception),
+                                 f"The original match at oration-30 [13] [{start}:{end}] "
+                                 f"exceeds --width. This occurrence needs at least --width {end - start}.")
+                result = self.phrase(term, width=end - start, limit=1)
+                self.assertFalse(result["truncated"])
+                self.assertEqual([(h["start"], h["end"], h["context"]) for h in result["hits"]],
+                                 [(start, end, self.sections["13"][start:end])])
+
     def test_spirit_clause_and_apparatus(self):
         passage = next(p for p in catalog.load() if p.id == "constantinople-spirit")
         term = " ".join(passage.excerpt.split()[-4:-1])
