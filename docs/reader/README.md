@@ -70,9 +70,15 @@ python3 -B -m unittest tests.test_reader tests.test_reader_notes tests.test_read
 
 Each new HTML file carries a snapshot of the [catalog](../../sources/catalog.json)
 and grant locators from the [registry](../../casaubon/registry.py).
-The generator refuses to overwrite a file, so a revised catalog needs a
-new filename. Edition addresses are copyable text. No external editions
-were consulted.
+Edition addresses are copyable text. No external editions were consulted.
+
+The generator writes a temporary copy in the output directory and creates
+`desk.html` with a hard link only after the copy closes successfully. If a
+write fails, the command exits with status 2 and leaves no partial desk.
+After fixing the cause, run the same command again. If another writer has
+already taken the name, the generator refuses to overwrite that file.
+Choose a new name for a revised catalog and a filesystem that supports
+hard links.
 
 The opening cards show the Greek profession in Urkunde 24 and the Latin
 rendering in Early Church Texts. Both point to `325`, Profession §1.
