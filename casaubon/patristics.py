@@ -730,6 +730,54 @@ def lookup_phrase(key, term, *, limit=20):
     return {"hits": hits, "truncated": False}
 
 
+def marcellus_page_candidates(term, *, limit=20):
+    """Find editorial candidates for one word split across a TEI page break.
+
+    >>> from casaubon.patristics import marcellus_page_candidates
+    >>> hit, = marcellus_page_candidates("γεννηθῆναι")["hits"]
+    >>> hit["reference"], hit["start"], hit["end"], hit["form"], hit["facs"]
+    ('1.1.17', 795, 806, 'γεννη θῆναι', 'eusebiuswerke04euse_0041')
+
+    Eusebius, Against Marcellus 1.1.17, Klostermann (1906), Open Greek
+    and Latin, First1KGreek, CC BY-SA 4.0. Only the key omits the space.
+    https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2018/tlg007/tlg2018.tlg007.1st1K-grc1.xml
+
+    The trimmed key must be one word of at most 240 folded code points.
+    Only two complete tokens separated by one reading space with exactly
+    one pb qualify. Case and accents fold for comparison. A page can also
+    divide independent words, so the proposed join needs editorial review.
+    The form preserves the original read_edition("marcellus")[2][reference]
+    slice at zero-based, half-open Unicode offsets. facs and n come from
+    that marker alone, with None for an absent attribute. Results follow
+    reading order. Only a further hit beyond limit (1–1000) sets truncated.
+    """
+    terms = _search_needle(term, limit, 240, whole_words=True)
+    if len(terms) != 1 or terms[0] != fold(term.strip()):
+        raise ValueError("Expected exactly one word.")
+    _, body = _load_edition("marcellus")
+    hits = []
+    for ref, paragraphs in _divisions(body):
+        pages = {}
+        for _, _, marker, a, b in _visible_parts(paragraphs, include_breaks=True):
+            if a == b:
+                # Pending whitespace counts only when the next visible run starts.
+                pages.setdefault(a, []).append(marker)
+        if not pages:
+            continue
+        text = _section_text(paragraphs)
+        for (left, start, gap), (right, resume, end) in pairwise(_word_tokens(text)):
+            markers = pages.get(gap, ())
+            if len(markers) != 1 or text[gap:resume] != " " or left + right != terms[0]:
+                continue
+            if len(hits) == limit:
+                return {"hits": hits, "truncated": True}
+            marker, = markers
+            hits.append(dict(edition="marcellus", urn=body.attrib["n"], reference=ref,
+                             start=start, end=end, form=text[start:end],
+                             facs=marker.get("facs"), n=marker.get("n")))
+    return {"hits": hits, "truncated": False}
+
+
 def adjacent_pair(key, term, *, limit=20):
     """Find two adjacent whole words in either order in one reading edition.
 
