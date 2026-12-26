@@ -32,6 +32,11 @@ def _answer(known, claim, document, passages, fields):
     }
 
 
+def _hypothetical(premise):
+    require_canonical(premise)
+    return {premise: "hypothetical local premise"}
+
+
 def reading_trial(phrase: str, document: str, premise: str) -> dict:
     """Compare every sense before and after one hypothetical local commitment.
 
@@ -48,13 +53,13 @@ def reading_trial(phrase: str, document: str, premise: str) -> dict:
     Documentary leaves include catalog matches and take precedence if the
     premise repeats a grant. Open concerns only this fragment and its rules.
     """
-    require_canonical(premise)
+    local = _hypothetical(premise)
     parsed = parse_phrase(phrase)
     if not isinstance(document, str) or document not in dialogue.DOCS:
         raise ValueError(f"Unknown document {document!r}. See python3 -m casaubon list.")
     grants = dialogue.DOCS[document].claims
     baseline = dialogue.close((document,))
-    amended = dialogue.close((document,), local={premise: "hypothetical local premise"})
+    amended = dialogue.close((document,), local=local)
     passages = catalog.load()
     rows = []
     for sense, interpretation in parsed.readings.items():
@@ -71,11 +76,11 @@ def reading_trial(phrase: str, document: str, premise: str) -> dict:
 
 def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
                   with_passages: bool = False, credits: bool = False,
-                  direct: bool = False) -> dict:
+                  direct: bool = False, premise: str | None = None) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
-    supplies its own grants, with no local commitments or shared premises.
+    supplies its own grants. By default there are no local commitments.
     reading_table("one will", "681", direct=True) adds direct_verdict to
     each cell. It checks both signs against that document's grants alone.
     On the natural reading, neither sign is granted (open), but the count
@@ -84,12 +89,26 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     With passages, direct leaves list matching transcriptions in catalog order.
     reading_table("one hypostasis", "Tert25", credits=True) includes passages
     with their catalog work and edition. Unlinked grants keep an empty list.
+
+    >>> from casaubon.readings import reading_table
+    >>> table = reading_table("one hypostasis", ["Tert25", "362"], direct=True,
+    ...                       premise="count(hypostases,one)")
+    >>> [(c["document"], c["direct_verdict"], c["verdict"])
+    ...  for c in table["rows"][1]["cells"]]
+    [('Tert25', 'open', 'supported'), ('362', 'open', 'both')]
+
+    A single canonical signed premise applies to every sense in each
+    document separately for this call. The result records it under premise
+    only when supplied. It affects closure alone. A hypothetical leaf has
+    no passage, and a repeated grant keeps its documentary origin. Only one
+    proof per sign is shown. Open concerns the selected fragment and rules.
     """
     selections = () if reading is None else (reading,)
-    return _reading_table(phrase, documents, selections, with_passages, credits, direct)
+    return _reading_table(phrase, documents, selections, with_passages, credits, direct, premise)
 
 
-def _reading_table(phrase, documents, selections, with_passages, credits, direct):
+def _reading_table(phrase, documents, selections, with_passages, credits, direct, premise=None):
+    local = None if premise is None else _hypothetical(premise)
     parsed = parse_phrase(phrase)
     key, senses = parsed.key, parsed.readings
     reading = None
@@ -109,7 +128,7 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     fields = _PASSAGE_FIELDS
     if credits:
         fields += ("work", "edition")
-    closures = {code: dialogue.close((code,)) for code in keys}
+    closures = {code: dialogue.close((code,), local=local) for code in keys}
     rows = []
     for sense, interpretation in senses.items():
         claim = str(interpretation)
@@ -120,11 +139,14 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
                 cell["direct_verdict"] = dialogue.status(dialogue.DOCS[code].claims, claim)
             cells.append(cell)
         rows.append({"sense": sense, "claim": claim, "cells": cells})
-    return {
+    table = {
         "phrase": parsed.text, "key": key, "documents": keys,
         "status": "ambiguous" if reading is None else "resolved",
         "reading": reading, "rows": rows,
     }
+    if premise is not None:
+        table["premise"] = premise
+    return table
 
 
 def _validate_budget(max_checks):
