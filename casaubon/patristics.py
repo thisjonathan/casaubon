@@ -181,6 +181,47 @@ def incarnation_locator(
     return (*locator, tuple(occupied)) if include_occupied else locator
 
 
+def decrees_grc_locator(reference: str) -> tuple[tuple[int | None, ...], ...]:
+    """Return successive page numbers for each reading paragraph of decrees-grc.
+
+    >>> from casaubon.patristics import decrees_grc_locator
+    >>> decrees_grc_locator("1.1")
+    ((None,), (None,), (None, 193))
+
+    The tuples correspond in order to the paragraphs returned by
+    read_edition("decrees-grc")[2][reference].splitlines().
+    Only nonblank reading text occupies a page. Notes and deletions are
+    omitted. A terminal break in 1.17 carries forward to 2.1 without
+    placing any of 1.17 on page 200.
+
+    Numbers follow the pinned Greek XML's pb markers only. None means
+    the text precedes the first marker. The locator neither infers an
+    earlier number nor checks the printed edition. Missing or incomplete
+    section references raise ValueError.
+    """
+    _, body = _load_edition("decrees-grc")
+    paragraphs = _find_paragraphs(body, "decrees-grc", reference)
+    current = None
+    rows = []
+    # Walk chapter/section children in order. A break can stand between
+    # paragraphs or occur inside one, even in an earlier chapter.
+    for node in body.iterfind(f"{TEI}div/{TEI}div/*"):
+        if node.tag == TEI + "pb":
+            current = int(node.attrib["n"])
+        elif node.tag == TEI + "p":
+            pages = []
+            for _, _, marker, text in _parts(node):
+                if marker is not None and marker.tag == TEI + "pb":
+                    current = int(marker.attrib["n"])
+                if text.strip() and (not pages or pages[-1] != current):
+                    pages.append(current)
+            if node in paragraphs:
+                rows.append(tuple(pages))
+            if node is paragraphs[-1]:
+                break
+    return tuple(rows)
+
+
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:
     """Locate a printed page in the pinned Mason edition of Oration 28.
 
