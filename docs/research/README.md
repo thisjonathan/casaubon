@@ -4,31 +4,56 @@
 
 ## Which distinctions matter when we compare arguments?
 
-The [opening experiment](../atlas.html) follows one passage from the
-Greek to two records that imply exactly the same things. A
-[general test](theory.md#when-is-a-particular-comparison-safe)
-determines when a later comparison can tell such records apart.
-The [support families](agreement-topology.md#which-proofs-travel-together)
-show how the same difference can change the shape of agreement
-across a collection. A [proposed independent reading of Leo](reading-test.md)
-sets out what would count as evidence that the distinction helps
-a reader interpret a new passage.
+Cyril’s [Twelfth Anathema](../../sources/catalog.json#L126-L139)
+asks for a confession both that the Word suffered in the flesh and
+that he was crucified in the flesh. What would an editor lose by
+keeping only the second participle? In the [offline atlas](../atlas.html),
+choosing **Record only crucifixion** leaves every conclusion intact
+because the editor’s rule `cross` infers suffering from crucifixion.
+Under fixed rules the two records remain equivalent however much
+evidence we pool with each before drawing conclusions.
+
+The [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
+puts the shorter record beside Gregory of Nazianzus’s
+[Letter 101](../../sources/catalog.json#L176-L189). Where Cyril speaks
+of having suffered, Gregory describes the capacity to suffer. The
+[registered reading](../../sources/12-gregory/case.json) takes the letter
+to affirm the event as well. On that reading both witnesses still
+affirm suffering, yet they can no longer prove it from premises they
+share. On a reading confined to capacity, Gregory’s fragment leaves
+the event undecided. Then even the fuller record of Cyril yields
+no common proof to lose.
 
 ## What does agreement on a doctrine tell us about its grounds?
 
-Cyril’s Twelfth Anathema confesses both the suffering of the Word
-and his crucifixion in the flesh. Since crucifixion already entails
-suffering in our calculus, an editor might think the shorter record
-would do just as well. Every verdict on every document would indeed
-survive the abbreviation. What disappears is a link with Gregory of
-Nazianzus that helps explain how the witnesses agree.
+The [test for safe comparison](theory.md#when-is-a-particular-comparison-safe)
+examines each rule whose conclusion a witness grants directly.
+Can we recover that conclusion using only those premises of the rule
+that the witness also grants? When any affirmation or denial may be
+entered directly, passing every such test is necessary and sufficient
+for equivalent records to stay equivalent on common ground.
+The registered reading of Gregory fails at `cross` because it grants
+suffering without crucifixion. [Constantinople II, anathema 10](../../sources/06-one-nature/case.json)
+supplies crucifixion, so this particular proof survives abbreviation.
 
-[The geometry of agreement](agreement-topology.md) follows that link
-through two questions about the Incarnation. Who was born of Mary?
-What did the Word assume? Either question completes the same triangle
-of agreements about the Passion. The [interactive experiment](../visualize.md#what-fills-the-triangle)
-shows why a change in the boundaries of Cyril’s excerpt can fill the
-triangle for one question while leaving it open for the other.
+In [the geometry of agreement](agreement-topology.md), the intact
+confession thus links two [families of witnesses](agreement-topology.md#which-proofs-travel-together)
+through different proofs. Gregory and the council complete the
+[triangle](../visualize.md#what-fills-the-triangle) by calling Mary
+*Theotokos*. Counting [each clause of XII separately](agreement-topology.md#what-counts-as-one-witness)
+keeps both proofs available but leaves no single witness to connect them.
+
+What if the inference from crucifixion is itself disputed?
+In the [two-reader comparison](theory.md#what-if-the-inference-itself-is-in-dispute),
+A and B take identical premises from XII, but only A accepts `cross`.
+Both can affirm suffering from the full confession. With crucifixion
+alone, A still can. For B, and hence on the premises and rules they
+share, neither affirmation nor denial follows (OPEN).
+
+These hypothetical choices cannot tell us which inferences a historical
+author endorsed. The [independent reading exercise](reading-test.md) invites readers to
+identify and justify their own inferences in Leo’s Letter 28, §IV,
+before comparing accounts. The registered `Leo28` excerpt comes from §V.
 
 ## What can a reader recover from a damaged record?
 
