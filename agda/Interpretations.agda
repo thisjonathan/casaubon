@@ -299,3 +299,71 @@ module Descent where
     ... | ()
     noJoint ⟨ withCreed _ , eq ⟩ with eq creed
     ... | ()
+
+module MeaningResolution where
+  open import Base using (_≢_; ⊥-elim)
+  open import Councils
+  open import Conversation using (Scope)
+  import Separation
+  open Separation.OneWill using (natural; personal; question)
+  open import StatusLaws using (status-unique)
+  import Sessions
+
+  -- Both elaborations of "one will" use the very same emitted grants.
+  councilSplit : Status Sessions.Scope-15.Grants (question natural) opposed ×
+                 Status Sessions.Scope-15.Grants (question personal) unsettled ×
+                 (opposed ≢ unsettled)
+  councilSplit = Sessions.Scope-15.answer-61 , Sessions.Scope-15.answer-66 , λ ()
+
+  -- The questions may differ. Compare each sign in both directions.
+  invariant : ∀ {Γ p q} (v w : Verdict) →
+              (Derive Γ p → Derive Γ q) → (Derive Γ q → Derive Γ p) →
+              (Derive Γ (opposite p) → Derive Γ (opposite q)) →
+              (Derive Γ (opposite q) → Derive Γ (opposite p)) →
+              Status Γ p v → Status Γ q w → v ≡ w
+  invariant {Γ} {p} {q} v w f g h k left right = status-unique v w moved right
+    where
+    moved : Status Γ q v
+    moved rewrite agrees Γ q v | agrees Γ p v = carry f g h k v left
+
+  Common : Scope → Verdict → Set
+  Common Γ v = Status Γ (question natural) v × Status Γ (question personal) v
+
+  NeitherBook : Scope → Set
+  NeitherBook Γ = (Γ (book d-681) → ⊥) × (Γ (book d-2014) → ⊥)
+
+  documentBoundary : ∀ {Γ : Scope} → (∀ {p} → Γ (local p) → ⊥) →
+                     (∀ v → Common Γ v → NeitherBook Γ) ×
+                     (NeitherBook Γ → Common Γ unsettled)
+  documentBoundary {Γ} noLocal = necessary , sufficient
+    where
+    noNaturalOne : Derive Γ (question natural) → ⊥
+    noNaturalOne (given g) = noLocal g
+
+    noPersonalDenial : Derive Γ (opposite (question personal)) → ⊥
+    noPersonalDenial (given g) = noLocal g
+    noPersonalDenial (rule-personalwillsTwoExcludesOne (given g)) = noLocal g
+    noPersonalDenial (rule-personalwillsThreeExcludesOne (given g)) = noLocal g
+
+    necessary : ∀ v → Common Γ v → NeitherBook Γ
+    necessary supported ((p , _) , _) = ⊥-elim (noNaturalOne p)
+    necessary both ((p , _) , _) = ⊥-elim (noNaturalOne p)
+    necessary opposed (_ , (_ , d)) = ⊥-elim (noPersonalDenial d)
+    necessary unsettled ((_ , nd) , (np , _)) =
+      (λ g → nd (rule-naturalwillsTwoExcludesOne (from-681-7 g))) ,
+      (λ g → np (from-2014-8 g))
+
+    sufficient : NeitherBook Γ → Common Γ unsettled
+    sufficient (noCouncil , noCairo) =
+      (noNaturalOne , noNaturalDenial) , (noPersonalOne , noPersonalDenial)
+      where
+      noNaturalDenial : Derive Γ (opposite (question natural)) → ⊥
+      noNaturalDenial (given g) = noLocal g
+      noNaturalDenial (rule-naturalwillsTwoExcludesOne (given g)) = noLocal g
+      noNaturalDenial (rule-naturalwillsTwoExcludesOne (from-681-7 g)) = noCouncil g
+      noNaturalDenial (rule-naturalwillsTwoExcludesOne (from-2014-6 g)) = noCairo g
+      noNaturalDenial (rule-naturalwillsThreeExcludesOne (given g)) = noLocal g
+
+      noPersonalOne : Derive Γ (question personal) → ⊥
+      noPersonalOne (given g) = noLocal g
+      noPersonalOne (from-2014-8 g) = noCairo g

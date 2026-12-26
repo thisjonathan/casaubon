@@ -24,6 +24,72 @@ rebuilds each derivation using the retained grants and the same rules.
   voices. To move a shared conclusion into the pool, either proof suffices.
   `sharedToPool` chooses A.
 
+## Does the same question survive a change of reading?
+
+In the [local account of Constantinople III](../../sources/07-wills/README.md),
+the human will follows the divine. Their agreement presupposes a
+distinction. Yet if one subject acts, why should a reader hesitate
+to attribute “one will” to him? The [mapping of the Exposition](../../sources/07-wills/case.json)
+under `681` counts one subject after the summary of the five synods
+and two natural wills in the passage on natural volitions and action.
+To infer one personal will from the first count would already answer
+the question that the [dialogue](../../sources/07-wills/dialogue.txt)
+leaves for Cairo.
+
+A and B deliberately share the council’s clauses. Before A chooses
+a reading, AMBIGUOUS signals that the words still admit two questions.
+A counts natural faculties, so the exact count of two yields a denial
+of `count(naturalwills,one)`. B counts the will of the acting subject.
+Neither sign of `count(personalwills,one)` follows in this fragment.
+[Answers 61 and 66](../../agda/Sessions.agda#L806-L885) therefore give
+OPPOSED and OPEN in a single context. `MeaningResolution.councilSplit`
+in [Interpretations](../../agda/Interpretations.agda) pairs these
+certificates with a proof that the verdicts differ. What changed was
+the claim observed in the same closure.
+
+How much of that distinction depends on reading the council alone?
+[OneWill.certified](../../agda/Separation.agda) treats the council and
+Cairo separately. **For any selection of registered documents without
+local commitments, the two readings have a common verdict exactly when
+the selection contains neither `681` nor `2014`.** In that case both
+are OPEN. For example, the [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
+(`451`) counts two natures and one subject. Neither count settles
+either question about wills, as [ChalcedonReadings.bothOpen](../../agda/All.agda)
+checks in the context of that document.
+
+The argument for `MeaningResolution.documentBoundary` turns on how
+a proof could end. No book or rule affirms one natural will, and
+none can establish a denial of one personal will from books alone.
+That leaves OPEN as the only possible agreement. Either witness
+supplies two natural wills and so excludes that agreement. When
+neither is present, the premises for excluding one natural will are
+unavailable and the sole documentary affirmation of one personal
+will disappears.
+
+On B’s reading, adding the [Cairo statement](../../sources/07-wills/README.md)
+(`2014`, §8, p. 5) supplies that affirmation directly. Reading the
+council’s one subject as sufficient would make B’s answer SUPPORTED
+before Cairo entered the conversation. The local notes and mappings
+are the basis for this comparison. The linked editions were not consulted.
+
+The restriction on commitments matters. Suppose a reader of `681`
+also grants two personal wills. The same exclusion rule on that
+axis now makes both answers OPPOSED. This hypothetical agreement
+illustrates a more general test. For any two certified questions in
+one scope, `MeaningResolution.invariant` gives equal verdicts if proofs
+of affirmation can be carried in both directions and proofs of denial
+can be carried in both directions. A proof travels forward, while
+a proof of impossibility uses the reverse map to rule out a proposed
+witness. A signed denial alone gives no such impossibility.
+The [earlier transport law](../../agda/StatusLaws.agda) holds the
+question fixed across scopes. Here the questions themselves can differ.
+
+The [Python check](../../tests/test_theorem_meaning_resolution.py)
+varies the two documents against an empty background and against all
+the other documents together. It also checks the hypothetical objection.
+What if the speakers settle on a single question but bring different
+premises to the conversation?
+
 ## Can two open answers predict a joint verdict?
 
 Imagine a reader who sees only A's and B's answers on the Marian title.

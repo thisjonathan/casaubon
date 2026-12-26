@@ -53,3 +53,11 @@ module SignTransitions where
 
   noReversal : ∀ {s} → Change s supported opposed → ⊥
   noReversal = impossible (λ { (include f _) → f tt })
+
+module ChalcedonReadings where
+  open Interpretations.MeaningResolution
+  open import Base using (snd; _,_)
+  open Sessions.Scope-12 using (Grants)
+
+  bothOpen : Common Grants Councils.unsettled
+  bothOpen = snd (documentBoundary {Grants} (λ ())) ((λ ()) , (λ ()))
