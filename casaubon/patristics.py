@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from unicodedata import combining
+from unicodedata import combining, normalize
 from xml.etree import ElementTree as ET
 
 from .matching import _keys, _matches as _token_matches, fold
@@ -610,7 +610,8 @@ def marcellus_structure(reference, start, end):
     return dict(region=region, quote_span=quote_span, brackets=brackets)
 
 
-def _search_needle(term, limit, width, *, whole_words=False, caseless=False):
+def _search_needle(term, limit, width, *, whole_words=False, caseless=False,
+                   spelling_sensitive=False):
     for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
@@ -618,7 +619,7 @@ def _search_needle(term, limit, width, *, whole_words=False, caseless=False):
     if len(needle) > width or (not whole_words and not needle.strip()):
         raise ValueError("Concordance requires a nonempty folded term within --width.")
     if whole_words:
-        words = [keys for keys, _, _ in _key_tokens(term, caseless)]
+        words = [keys for keys, _, _ in _key_tokens(term, caseless, spelling_sensitive)]
         if not words:
             raise ValueError("Whole-word concordance requires at least one word.")
         return words
@@ -638,11 +639,17 @@ def _matches(text, needle):
         pos = folded.find(needle, pos + 1)
 
 
-def _key_tokens(text, caseless):
+def _key_tokens(text, caseless, spelling_sensitive=False):
     from .catalog import _phrase_spans
 
     for start, end in _phrase_spans(text):
-        yield _keys(text[start:end], caseless), start, end
+        word = text[start:end]
+        if spelling_sensitive:
+            # Lower each character separately so a terminal Σ stays σ.
+            keys = ("".join(c.lower() for c in normalize("NFD", word)),)
+        else:
+            keys = _keys(word, caseless)
+        yield keys, start, end
 
 
 def _word_tokens(text):
@@ -675,13 +682,13 @@ def _line_breaks(paragraphs):
         offset += len(" ".join(raw.split())) + 1
 
 
-def _word_matches(text, terms, breaks=None, *, caseless=False):
+def _word_matches(text, terms, breaks=None, *, caseless=False, spelling_sensitive=False):
     tokens = []
-    for word, start, end in _key_tokens(text, caseless):
+    for word, start, end in _key_tokens(text, caseless, spelling_sensitive):
         if breaks and tokens and tokens[-1][2] in breaks:
             left, first, last = tokens[-1]
             if (text[last:start] in ("-", "- ") and
-                    re.fullmatch("[α-ω]+", left[0] + word[0])):
+                    re.fullmatch("[α-ω]+", fold(left[0] + word[0]))):
                 joined = tuple(a + b for a, b in zip(left, word))
                 tokens[-1] = (joined, first, end)
                 continue
@@ -1100,7 +1107,7 @@ def editorial_spans(key, reference):
 def concordance(term, *, limit=20, width=80, include_region=False,
                 include_region_spans=False, include_editorial=False, whole_words=False,
                 include_quote=False, edition=None, reference=None, include_tokens=False,
-                join_line_breaks=False, caseless=False):
+                join_line_breaks=False, caseless=False, spelling_sensitive=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -1109,7 +1116,7 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     With whole_words=True, consecutive words must match within one section.
     As in catalog.phrase_windows, words consist of letters with attached
     marks. Punctuation (including ʼ) and other nonletters separate words.
-    Case and accents fold for comparison only. The query must contain a word.
+    By default, case and accents fold for comparison. The query must contain a word.
     Both the folded query and the original match, including any intervening
     punctuation, must fit the width (1–240 code points, default 80).
     The limit is 1–1000 hits (default 20).
@@ -1124,6 +1131,25 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     ...                      whole_words=True, caseless=True)
     >>> [(h["start"], h["end"]) for h in result["hits"]]
     [(574, 577)]
+
+    The Python option spelling_sensitive=True requires whole_words=True
+    and cannot be combined with caseless=True. It compares words after
+    canonical decomposition (NFD) and per-character lowercasing, keeping
+    accents, iota subscripts and the distinction between σ and ς. Only
+    matching spellings count toward the limit and truncation. The same
+    width bounds apply to the folded query and original reading slice.
+
+    >>> from casaubon.patristics import concordance
+    >>> result = concordance("θεοῖ", edition="oration-31", whole_words=True,
+    ...                      spelling_sensitive=True, limit=1, width=80)
+    >>> [(h["reference"], h["start"], h["end"]) for h in result["hits"]]
+    [('28', 501, 505)]
+    >>> result["truncated"]
+    False
+
+    Gregory of Nazianzus, Oration 31 §28 (Mason, 1899), oration-31.
+    Open Greek and Latin, First1KGreek, CC BY-SA 4.0. Query unchanged.
+    https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml
 
     An edition key restricts the scan before counting hits. An exact
     reference within that edition restricts it to one reading section.
@@ -1232,7 +1258,12 @@ def concordance(term, *, limit=20, width=80, include_region=False,
         raise ValueError("Joining line breaks requires whole_words=True.")
     if caseless and not whole_words:
         raise ValueError("Expanded iota comparison requires whole_words=True.")
-    needle = _search_needle(term, limit, width, whole_words=whole_words, caseless=caseless)
+    if spelling_sensitive and not whole_words:
+        raise ValueError("Spelling comparison requires whole_words=True.")
+    if spelling_sensitive and caseless:
+        raise ValueError("spelling_sensitive and caseless cannot be combined.")
+    needle = _search_needle(term, limit, width, whole_words=whole_words, caseless=caseless,
+                            spelling_sensitive=spelling_sensitive)
     hits = []
     need_markup = include_region or include_region_spans or include_quote
     if reference is not None and edition is None:
@@ -1256,7 +1287,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                 breaks = None
                 if join_line_breaks:
                     breaks = set(_line_breaks(paragraphs[ref])) if "-" in text else set()
-                occurrences = _word_matches(text, needle, breaks, caseless=caseless)
+                occurrences = _word_matches(text, needle, breaks, caseless=caseless,
+                                            spelling_sensitive=spelling_sensitive)
             else:
                 occurrences = ((a, b, ()) for a, b in _matches(text, needle))
             for start, end, tokens in occurrences:
