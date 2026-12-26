@@ -302,14 +302,18 @@ def compare_readings(documents, passages):
     return rows
 
 
-def intersections(documents, passages, *, include_empty_grants=False):
-    """Extend the audit with language and exact bibliography citation overlaps."""
+def intersections(documents, passages, *, include_empty_grants=False, include_edition_excerpts=False):
+    """Compare direct grants by language and exact bibliography citation.
+
+    With include_edition_excerpts, each shared edition grant maps the pair's
+    citation keys to the matching excerpt IDs in catalog order.
+    """
     report = audit(documents, passages, include_empty_grants=include_empty_grants)
-    report["intersections"] = _overlaps(documents, passages, report)
+    report["intersections"] = _overlaps(documents, passages, report, include_edition_excerpts)
     return report
 
 
-def _overlaps(documents, passages, report):
+def _overlaps(documents, passages, report, include_edition_excerpts=False):
     from . import bibliography
 
     editions = {}
@@ -321,23 +325,28 @@ def _overlaps(documents, passages, report):
             by_id[excerpt["id"]] = key
     languages = {p.language: {} for p in passages}
 
-    def section(labels, identify):
+    def section(labels, identify, include_ids=False):
         groups = {key: dict(labels[key], covered=0) for key in sorted(labels)}
         pairs = defaultdict(list)
         # Each inventory row already represents one document and signed grant.
         for doc in report["documents"]:
             for row in doc["grants"]:
-                members = sorted({identify(ref) for ref in row["excerpts"]})
+                members = defaultdict(list)
+                for ref in row["excerpts"]:
+                    members[identify(ref)].append(ref["id"])
                 for key in members:
                     groups[key]["covered"] += 1
-                for pair in combinations(members, 2):
-                    pairs[pair].append(dict(document=doc["key"], grant=row["grant"]))
+                for pair in combinations(sorted(members), 2):
+                    shared = dict(document=doc["key"], grant=row["grant"])
+                    if include_ids:
+                        shared["excerpt_ids"] = {key: members[key] for key in pair}
+                    pairs[pair].append(shared)
         return dict(groups=groups, pairs=[
             dict(left=a, right=b, grants=grants) for (a, b), grants in sorted(pairs.items())
         ])
 
     return dict(languages=section(languages, lambda ref: ref["language"]),
-                editions=section(editions, lambda ref: by_id[ref["id"]]))
+                editions=section(editions, lambda ref: by_id[ref["id"]], include_edition_excerpts))
 
 
 def _paths(proof, rules=()):
@@ -535,6 +544,8 @@ def format_text(report):
             lines.append(f"  {pair['left']} ∩ {pair['right']} · {len(pair['grants'])}")
             for grant in pair["grants"]:
                 lines.append("    [{document}] {grant}".format(**grant))
+                for key, ids in grant.get("excerpt_ids", {}).items():
+                    lines.append(f"      {key} · {', '.join(ids)}")
     for doc in report["documents"]:
         lines.extend(["", f"[{doc['key']}] {doc['title']} · {doc['case']}",
                       "  " + _fraction(doc["totals"])])
@@ -567,7 +578,11 @@ def main(argv=None):
                         help="rank uncovered grants by replay judgments and proof routes")
     parser.add_argument("--intersections", action="store_true",
                         help="show direct grant overlaps by language and edition citation")
-    parser.add_argument("--empty-grants", action="store_true",
+    parser.add_argument("--edition-excerpts", action="store_true",
+                        help="include --intersections and list matching excerpt IDs by citation "
+                             "for each shared edition grant")
+    # --e uniquely selected --empty-grants before --edition-excerpts existed.
+    parser.add_argument("--empty-grants", "--e", action="store_true",
                         help="list document-linked excerpts with no direct grant links "
                              "in catalog order, without changing coverage")
     args = parser.parse_args(argv)
@@ -579,8 +594,9 @@ def main(argv=None):
             report = worklist(passages, dialogue.examples(), include_empty_grants=args.empty_grants)
         else:
             report = audit(registry.DOCS, passages, include_empty_grants=args.empty_grants)
-        if args.intersections:
-            report["intersections"] = _overlaps(registry.DOCS, passages, report)
+        if args.intersections or args.edition_excerpts:
+            report["intersections"] = _overlaps(registry.DOCS, passages, report,
+                                                args.edition_excerpts)
         if args.closures:
             report["closures"] = compare_closures(registry.DOCS, passages, include_reading_gaps=True)
     except (OSError, ValueError) as error:
