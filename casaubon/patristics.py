@@ -782,7 +782,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     marks. Punctuation (including ʼ) and other nonletters separate words.
     Case and accents fold for comparison only. The query must contain a word.
     Both the folded query and the original match, including any intervening
-    punctuation, must fit the width (default 80). The default limit is 20.
+    punctuation, must fit the width (1–240 code points, default 80).
+    The limit is 1–1000 hits (default 20).
 
     An edition key restricts the scan before counting hits. An exact
     reference within that edition restricts it to one reading section.
@@ -794,7 +795,23 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     >>> [(h["start"], h["end"]) for h in result["hits"]]
     [(242, 252)]
 
+    In Oration 30 §13 a comma separates the two parts of John 17:3.
+    The last ten words of the local Westcott–Hort verse span 59 code
+    points in the query and 60 in the reading text. The default substring
+    search misses the join. Whole-word search retains the comma in form
+    and context. It can cross a clause boundary but cannot skip a word.
+
     >>> from casaubon.library import read_book
+    >>> from casaubon.patristics import concordance
+    >>> phrase = " ".join(read_book("wh")["17:3"].split()[8:])
+    >>> result = concordance(phrase, edition="oration-30", reference="13",
+    ...                      whole_words=True, width=60)
+    >>> [(h["start"], h["end"]) for h in result["hits"]]
+    [(38, 98)]
+
+    With include_region=True the reader can also check whether the
+    edition marks a match as a quotation, as here for John 1:1.
+
     >>> verse = read_book("wh")["1:1"]
     >>> result = concordance(verse, whole_words=True, include_region=True)
     >>> [(h["start"], h["end"], h["region"]) for h in result["hits"]
@@ -837,7 +854,7 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     Other text is "outside". Matches spanning distinct labels, quotations
     or regions are "mixed". As in quotation_spans, the pinned editions
     have non-nested quotations and non-nested labels. Markup identifies
-    neither a speaker nor endorsement. Limit is 1–1000 and width is 1–240.
+    neither a speaker nor endorsement.
 
     With include_editorial=True, each hit gains an editorial field with
     an attribution and a local evidence path#line, or None if unassigned.
