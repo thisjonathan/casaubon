@@ -423,12 +423,176 @@ proof above. Agda covers the independent and correlated examples.
 python3.12 -B -m unittest tests.test_structure_descent
 ```
 
+## Does the inference travel with the quotation?
+
+When Gregory of Nazianzus quotes John on the Spirit’s procession
+from the Father, he concludes that the Spirit is no creature.
+Does the same clause also exclude procession from the Son?
+An editor might hesitate to supply “alone” in John yet hear
+it in Gregory’s return to the Father as the source. That
+change of reading would put exclusion of the Son on exactly the same
+footing as denial of creaturehood in a record of verdicts.
+
+The [Latin comparison above](#which-choice-would-change-the-latin-comparison)
+already explains how two local ties can require opposite choices.
+Here we have a reason to ask for consistency beyond the convenience
+of a uniform policy. Gregory appeals to a Gospel saying. The
+[case 13 study](../studies/13-procession.md#what-does-gregory-take-from-john-1526)
+isolates the effect of adding “alone”. Comparing the citation with
+the argument that follows it shows how much depends on **where we
+accept Gregory’s inference**.
+
+In [Oration 31 §8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L789)
+Gregory challenges an interlocutor who allows only the begotten and
+the unbegotten. He attributes the words about procession to the
+Saviour. The edition’s note identifies John 15:26. After the citation
+Gregory resumes with *ἐκεῖθεν* (“from there”) and concludes *οὐ κτίσμα*
+(“no creature”). These tentative glosses follow the printed text,
+whose apparatus records that *f* omits the repeated verb of procession.
+The return to the source helps explain why the Spirit escapes the
+interlocutor’s division. Neither the citation nor “from there”
+expressly says “alone”.
+
+The Greek is from the local `oration-31` edition (Arthur James Mason,
+1899, digital edition 2014), with XML markup omitted, via Open Greek
+and Latin [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The [registered John1526](../../sources/catalog.json#L206-L220) takes
+*qui a Patre procedit* from the [Nova Vulgata, 15:26](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html).
+The local [Greek](../../sources/_texts/john-wh.txt#L681) and
+[Clementine Latin](../../sources/_texts/john-clementine.txt#L681)
+distinguish sending from procession. Only the latter enters our
+comparison. We consulted the local files and catalog only. The
+citation identifies neither Gregory’s exemplar nor a Latin source.
+
+### What would make the two answers coincide?
+
+We ask whether the Spirit is created (`created(spirit)`) and whether
+the Spirit proceeds from the Son (`proceeds(spirit,word)`). These are
+distinct questions outside the seven phrases. A tie means only that
+the answers carry the same signs of evidence. We close each passage
+separately, taking `proceeds(spirit,father)` as the entire Gospel
+mapping and as our rendering of the cited relation in Gregory.
+For the argument in §8 we also record Gregory’s own conclusion as
+a signed grant, `!created(spirit)`. This second mapping is a trial.
+The reader key supplies no registered document.
+
+Reading 0 leaves the relation unqualified. Reading 1 adds
+`soleorigin(spirit,father)`, from which
+[`solenotson`](../../casaubon/corpus.py#L86-L87) derives a denial of
+the Son’s participation. Each cell gives creation first, then
+procession from the Son.
+
+| Scope | 0 · From the Father | 1 · From the Father alone |
+| --- | --- | --- |
+| John 15:26, relative clause | OPEN, OPEN | OPEN, OPPOSED |
+| Oration 31 §8, citation and inference | OPPOSED, OPEN | OPPOSED, OPPOSED |
+
+The two ties conceal opposite situations. In John neither claim has
+evidence on the registered reading. In Gregory the editor must supply
+“alone” to obtain two denials. Thus the only simultaneous tie reads
+John as 0 and Gregory as 1. An editor who requires the cited relation
+to keep its force must give up one tie. Keeping John at 0 then leaves
+the Son’s participation OPEN even in Gregory’s argument. His denial
+of creaturehood survives intact.
+
+This is an instance of [`Correlated`](../../agda/Observations.agda).
+With separate variables $j,g$ the three requirements $j=0$, $j=g$,
+$g=1$ are minimally incompatible. Dropping each in turn admits 11,
+01 and 00 respectively. With equality fixed, the two passages alone
+form a minimal obstruction. Admitting just 01 repairs the policy,
+at the cost of allowing the surrounding argument to strengthen the
+quotation. Nothing in this test attributes that strengthening to Gregory.
+
+### How far does the argument extend?
+
+In both comparisons one sign does all the work. For Augustine and
+the creed it is affirmation. The count has a fixed answer in each
+passage, while joint origin receives support exactly under choice 1.
+For John and Gregory it is denial. The evidence against creaturehood
+stays fixed in each passage, while the Son’s participation meets
+opposition exactly under choice 1. Keeping affirmations alone would
+preserve the Latin obstruction and erase the one in Gregory.
+
+Suppose in any nonempty finite collection the relevant evidence
+coordinate for the first question has a fixed value $d_i$ at passage
+$i$, while for the second it equals the common choice $b$ in
+$\{0,1\}$. Suppose the other coordinate agrees between questions
+at every passage under either choice. Then the verdicts differ
+exactly where $d_i \ne b$. Choice 0 separates the questions at
+all the ones, and choice 1 at all the zeros. The smaller group
+therefore gives the [minimum distance](error-correction.md) between
+the two lists of verdicts. Every minimal obstruction consists of
+one passage from each group, since any such pair defeats both
+choices and a single group admits its own value throughout.
+
+This explains why the boundary of the quotation matters. Stopping
+before Gregory’s inference gives two copies of the relation alone,
+so 00 works. Conversely, suppose an editor accepts the inference
+from procession from the Father to denial of creaturehood as a rule
+wherever the relation occurs. Both passages now yield the denial,
+so 11 works. Accepting that rule only for Gregory reproduces the
+table exactly. Even complete local closures there cannot tell us
+whether the editor recorded his conclusion or licensed his inference.
+Applying the inference to John reveals the difference. This proposed
+rule belongs only to the comparison.
+
+### Replaying the two ties
+
+In this hypothetical exchange R starts without documents, grants
+or chosen senses. The first supposition tests exclusivity in John.
+After discharge, R reuses the one relation to model the citation
+and adds Gregory’s conclusion. The four pairs of answers reproduce
+the table in row order. OPEN concerns only the selected fragment
+and rules. A signed denial supplies evidence against a claim, distinct
+from a constructive proof that no derivation of the claim exists.
+
+```dialogue
+R uses John1526
+R ? created(spirit)
+R ? proceeds(spirit,word)
+push
+R + soleorigin(spirit,father)
+R ? created(spirit)
+R ? proceeds(spirit,word)
+pop
+R - created(spirit)
+R ? created(spirit)
+R ? proceeds(spirit,word)
+R + soleorigin(spirit,father)
+R ? created(spirit)
+R ? proceeds(spirit,word)
+```
+
+Deleting the supposition and the two questions immediately after
+the denial leaves just the two ties. From the same empty start
+we obtain OPEN twice and OPPOSED twice. The transcript permits
+the switch from 0 to 1 that a uniform policy forbids.
+
+```dialogue
+R uses John1526
+R ? created(spirit)
+R ? proceeds(spirit,word)
+R - created(spirit)
+R + soleorigin(spirit,father)
+R ? created(spirit)
+R ? proceeds(spirit,word)
+```
+
+The [Python check](../../tests/test_grounds_assignment.py) covers
+both transcripts, all four local reading pairs and the four ways
+to accept the trial inference across two passages. Agda checks the
+abstract obstruction. These trials add no certified contexts.
+
+```sh
+python3.12 -B -m unittest tests.test_grounds_assignment
+```
+
 ## What wording would distinguish all three readings for Vincent?
 
-In Augustine the premise that completes the inference to the Son’s
-participation also gives joint origin the same verdict as the count.
-In Vincent of Lérins the difficulty is to complete an argument for
-one reading while keeping it distinct from its rivals. The
+In Gregory a single denial separates two answers until the editor
+supplies “alone”. In Vincent of Lérins the difficulty is to complete
+an argument for one reading while keeping it distinct from its rivals. The
 [Chalcedon study](../studies/05-chalcedon.md#ask-the-same-question-twice)
 finds that a denial of division would complete the weak union reading
 for `Vincent14`. Would that denial still suffice if we hesitated over
