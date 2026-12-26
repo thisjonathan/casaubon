@@ -142,6 +142,37 @@ It caps the returned tuple of names. `truncated` reports whether more
 matches qualified, even at zero. For example, `usion` ties `fusion` and
 `union`, so a limit of one returns only `fusion` with `truncated=True`.
 
+### Why does a dialogue accept `god(WOrd)`?
+
+The parser looks up `WOrd` exactly as written and raises `SortError`
+with code `unknown_term`. The hint search offers `word` because changing
+the two capitals takes two substitutions. In a [single speaker’s assertion](../../casaubon/dialogue.py#L64-L69),
+the interpreter lowercases the utterance before parsing it, so the parser
+receives `god(word)` and succeeds without consulting any hints.
+
+```python
+from casaubon.dialogue import Session
+from casaubon.terms import SortError, parse_claim
+
+try:
+    parse_claim('god(WOrd)')
+except SortError as error:
+    print(error.code, error.suggestions().names)  # unknown_term ('word',)
+
+session = Session()
+print(session.turn('A + god(WOrd)')[-1])  # A commits to god(word).
+```
+
+The transposition in `god(wrod)` yields the same hint, but lowercasing
+leaves the letters in place. The interpreter therefore answers
+`A + god(wrod)` with `ILL-TYPED` and adds no commitment or judgment sample.
+
+A [pooled question](../../casaubon/dialogue.py#L266-L271) passes its formula
+directly to the parser. In a fresh session, the reports `A ~ fusion` and
+`B ~ fusion` declare both speakers without committing either. Calling
+`session.turn('A&B ? god(WOrd)')` then raises `SortError` and leaves the
+sample list empty.
+
 ### List typed questions
 
 `GroundAtoms` can hold the natural-will axis fixed while varying the
