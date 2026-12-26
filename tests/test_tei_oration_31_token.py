@@ -1,8 +1,8 @@
-"""Gregory of Nazianzus, Oration 31 §§5, 13, 19, 28 (Mason, 1899), oration-31.
+"""Gregory of Nazianzus, Oration 31 §§5, 8–9, 13, 19, 28 (Mason, 1899), oration-31.
 
 Open Greek and Latin, First1KGreek, CC BY-SA 4.0. Reading slices omit
-notes and deletions and collapse whitespace. Only queries vary case or
-Unicode composition. The spelling in §19 is retained as transmitted here.
+notes and deletions and collapse whitespace. Only queries vary case,
+breathing or Unicode composition. The spelling in §19 is retained as transmitted here.
 https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml
 """
 
@@ -50,6 +50,20 @@ class Oration31TokenTests(unittest.TestCase):
         # Lowercasing the whole string would turn the last capital into ς.
         self.assertEqual(self.search("ΟὐσίαΣ", reference="19", spelling_sensitive=True),
                          ([("19", 801, 807, "οὐσίασ")], False))
+
+    def test_procession_verb_in_citation_and_inference(self):
+        verb = "ἐκπορεύεται"
+        rows = [("8", 546, 557, verb), ("8", 583, 594, verb)]
+        for sensitive in (False, True):
+            with self.subTest(spelling_sensitive=sensitive):
+                options = dict(spelling_sensitive=sensitive, limit=2)
+                self.assertEqual(self.search(verb, reference="8", **options), (rows, False))
+                self.assertEqual(self.search(verb, reference="9", **options), ([], False))
+
+        rough = "ἑ" + verb[1:]
+        self.assertEqual(self.search(rough, reference="8"), (rows, False))
+        self.assertEqual(self.search(rough, reference="8", spelling_sensitive=True),
+                         ([], False))
 
     def test_requires_whole_words_without_iota_expansion(self):
         with self.assertRaisesRegex(ValueError, "whole_words"):
