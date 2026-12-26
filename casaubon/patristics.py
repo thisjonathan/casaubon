@@ -812,7 +812,7 @@ def editorial_spans(key, reference):
 
 def concordance(term, *, limit=20, width=80, include_region=False,
                 include_region_spans=False, include_editorial=False, whole_words=False,
-                include_quote=False, edition=None, reference=None):
+                include_quote=False, edition=None, reference=None, include_tokens=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -835,6 +835,15 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     ...                      whole_words=True)
     >>> [(h["start"], h["end"]) for h in result["hits"]]
     [(242, 252)]
+
+    With whole_words=True, include_tokens=True adds a list of matched
+    words in reading order. Each form retains its spelling. Its start
+    and end index the original section, excluding intervening separators.
+
+    >>> result = concordance("ο του", edition="decrees-grc", reference="1.2",
+    ...                      whole_words=True, width=6, include_tokens=True)
+    >>> [(t["start"], t["end"]) for t in result["hits"][0]["tokens"]]
+    [(9, 10), (12, 15)]
 
     In Oration 30 §13 a comma separates the two parts of John 17:3.
     The last ten words of the local Westcott–Hort verse span 59 code
@@ -908,6 +917,8 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     >>> [(h["start"], h["editorial"]["attribution"]) for h in hits if h["editorial"]]
     [(546, 'Gospel citation (John 15:26)'), (583, 'Gregory’s inference')]
     """
+    if include_tokens and not whole_words:
+        raise ValueError("Token locations require whole_words=True.")
     needle = _search_needle(term, limit, width, whole_words=whole_words)
     matches = _word_matches if whole_words else _matches
     hits = []
@@ -947,6 +958,13 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                         quotes = _quotation_spans(parts, False, True)
                 hit = dict(edition=key, urn=urn, reference=ref, start=start,
                            end=end, form=text[start:end], context=_context(text, start, end, width))
+                if include_tokens:
+                    from .catalog import _phrase_spans
+
+                    hit["tokens"] = [
+                        dict(start=start + a, end=start + b, form=hit["form"][a:b])
+                        for a, b in _phrase_spans(hit["form"])
+                    ]
                 if include_editorial:
                     entry = _EDITORIAL_ATTRIBUTIONS.get((key, ref, start, end))
                     hit["editorial"] = (dict(attribution=entry[0], evidence=entry[1])
@@ -1003,6 +1021,8 @@ def main(argv=None):
         epilog=("With no arguments list the editions. See sources/_texts/first1k/README.md.\n"
                 "python3.12 -B -m casaubon.patristics oration-28 1 --phrase 'λογος και'\n"
                 "python3.12 -B -m casaubon.patristics oration-29 17 --phrase 'θεον και' --width 9\n"
+                "python3.12 -B -m casaubon.patristics decrees-grc 1.2 --phrase 'ο του' --width 6 --tokens\n"
+                "python3.12 -B -m casaubon.patristics incarnation 18.2 --phrase 'γινωσκητε οτι' --width 14 --tokens\n"
                 "python3.12 -B -m casaubon.patristics oration-29 17 --search Hort --diagnose"),
     )
     parser.add_argument("edition", nargs="?")
@@ -1026,9 +1046,14 @@ def main(argv=None):
         f"{_DIAGNOSTIC_LIMIT} notes. Note numbers follow XML order within each division. "
         "Whole-edition searches also check the header and headings. Marked deletions "
         "are excluded. Locations alone cannot identify a speaker."))
+    parser.add_argument("--tokens", action="store_true", help=(
+        "With --phrase, append each word's [start:end] offsets in the reading section, "
+        "excluding separators."))
     parser.add_argument("--limit", type=int, help="Phrase or concordance matches (1–1000, default 20)")
     parser.add_argument("--width", type=int, help="Phrase or concordance context length (1–240, default 80)")
     args = parser.parse_args(argv)
+    if args.tokens and args.phrase is None:
+        parser.error("--tokens requires --phrase.")
     if args.diagnose and args.search is None:
         parser.error("--diagnose requires --search.")
     bounds = {k: v for k, v in vars(args).items() if k in ("limit", "width") and v is not None}
@@ -1045,7 +1070,7 @@ def main(argv=None):
                 if not args.edition:
                     parser.error("--phrase requires an edition.")
                 result = concordance(args.phrase, whole_words=True, edition=args.edition,
-                                     reference=args.reference, **bounds)
+                                     reference=args.reference, include_tokens=args.tokens, **bounds)
             elif args.edition is not None:
                 parser.error("--concordance takes no edition or reference.")
             else:
@@ -1053,6 +1078,9 @@ def main(argv=None):
             print(_ARIANS_1_CAUTION if args.edition == "arians-1" else _READING_CAUTION)
             for hit in result["hits"]:
                 context = hit["context"].replace("\n", " ")
+                if args.tokens:
+                    context += "  tokens " + " ".join(
+                        f"[{t['start']}:{t['end']}]" for t in hit["tokens"])
                 print(f"{hit['edition']} [{hit['reference']}] {hit['urn']} "
                       f"[{hit['start']}:{hit['end']}] {context}")
             if result["truncated"]:
