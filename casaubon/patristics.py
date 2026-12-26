@@ -10,7 +10,7 @@ import sys
 from unicodedata import combining
 from xml.etree import ElementTree as ET
 
-from .matching import fold
+from .matching import _keys, _matches as _token_matches, fold
 
 ROOT = Path(__file__).resolve().parents[1] / "sources" / "_texts" / "first1k"
 TEI = "{http://www.tei-c.org/ns/1.0}"
@@ -610,7 +610,7 @@ def marcellus_structure(reference, start, end):
     return dict(region=region, quote_span=quote_span, brackets=brackets)
 
 
-def _search_needle(term, limit, width, *, whole_words=False):
+def _search_needle(term, limit, width, *, whole_words=False, caseless=False):
     for name, value, maximum in (("limit", limit, 1000), ("width", width, 240)):
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError(f"--{name} expects an integer from 1 to {maximum}")
@@ -618,7 +618,7 @@ def _search_needle(term, limit, width, *, whole_words=False):
     if len(needle) > width or (not whole_words and not needle.strip()):
         raise ValueError("Concordance requires a nonempty folded term within --width.")
     if whole_words:
-        words = [word for word, _, _ in _word_tokens(term)]
+        words = [keys for keys, _, _ in _key_tokens(term, caseless)]
         if not words:
             raise ValueError("Whole-word concordance requires at least one word.")
         return words
@@ -638,11 +638,16 @@ def _matches(text, needle):
         pos = folded.find(needle, pos + 1)
 
 
-def _word_tokens(text):
+def _key_tokens(text, caseless):
     from .catalog import _phrase_spans
 
     for start, end in _phrase_spans(text):
-        yield fold(text[start:end]), start, end
+        yield _keys(text[start:end], caseless), start, end
+
+
+def _word_tokens(text):
+    for keys, start, end in _key_tokens(text, False):
+        yield keys[0], start, end
 
 
 def _line_breaks(paragraphs):
@@ -670,20 +675,21 @@ def _line_breaks(paragraphs):
         offset += len(" ".join(raw.split())) + 1
 
 
-def _word_matches(text, terms, breaks=None):
+def _word_matches(text, terms, breaks=None, *, caseless=False):
     tokens = []
-    for word, start, end in _word_tokens(text):
+    for word, start, end in _key_tokens(text, caseless):
         if breaks and tokens and tokens[-1][2] in breaks:
             left, first, last = tokens[-1]
             if (text[last:start] in ("-", "- ") and
-                    re.fullmatch("[α-ω]+", left + word)):
-                tokens[-1] = (left + word, first, end)
+                    re.fullmatch("[α-ω]+", left[0] + word[0])):
+                joined = tuple(a + b for a, b in zip(left, word))
+                tokens[-1] = (joined, first, end)
                 continue
         tokens.append((word, start, end))
-    words = [word for word, _, _ in tokens]
     size = len(terms)
-    for i in range(len(words) - size + 1):
-        if words[i] == terms[0] and words[i:i + size] == terms:
+    for i in range(len(tokens) - size + 1):
+        if (_token_matches(tokens[i][0], terms[0]) and
+                all(_token_matches(tokens[i + j][0], terms[j]) for j in range(1, size))):
             start, end = tokens[i][1], tokens[i + size - 1][2]
             if breaks is None or "\n" not in text[start:end]:
                 yield start, end, tokens[i:i + size]
@@ -716,7 +722,7 @@ def lookup_phrase(key, term, *, limit=20):
         raise ValueError("limit expects an integer from 1 to 1000")
     if len(fold(term.strip())) > 240:
         raise ValueError("The folded phrase exceeds 240 code points.")
-    terms = [word for word, _, _ in _word_tokens(term)]
+    terms = [keys for keys, _, _ in _key_tokens(term, False)]
     if not terms:
         raise ValueError("Expected at least one word.")
     _, urn, sections = read_edition(key)
@@ -752,7 +758,7 @@ def marcellus_page_candidates(term, *, limit=20):
     reading order. Only a further hit beyond limit (1–1000) sets truncated.
     """
     terms = _search_needle(term, limit, 240, whole_words=True)
-    if len(terms) != 1 or terms[0] != fold(term.strip()):
+    if len(terms) != 1 or terms[0][0] != fold(term.strip()):
         raise ValueError("Expected exactly one word.")
     _, body = _load_edition("marcellus")
     hits = []
@@ -767,7 +773,7 @@ def marcellus_page_candidates(term, *, limit=20):
         text = _section_text(paragraphs)
         for (left, start, gap), (right, resume, end) in pairwise(_word_tokens(text)):
             markers = pages.get(gap, ())
-            if len(markers) != 1 or text[gap:resume] != " " or left + right != terms[0]:
+            if len(markers) != 1 or text[gap:resume] != " " or left + right != terms[0][0]:
                 continue
             if len(hits) == limit:
                 return {"hits": hits, "truncated": True}
@@ -1094,7 +1100,7 @@ def editorial_spans(key, reference):
 def concordance(term, *, limit=20, width=80, include_region=False,
                 include_region_spans=False, include_editorial=False, whole_words=False,
                 include_quote=False, edition=None, reference=None, include_tokens=False,
-                join_line_breaks=False):
+                join_line_breaks=False, caseless=False):
     """Find overlapping substrings in manifest, section and occurrence order.
 
     Offsets are half-open Python indices into read_edition section text.
@@ -1108,11 +1114,21 @@ def concordance(term, *, limit=20, width=80, include_region=False,
     punctuation, must fit the width (1–240 code points, default 80).
     The limit is 1–1000 hits (default 20).
 
+    With whole_words=True, caseless=True also compares each word with
+    Greek iota subscripts expanded, as in catalog.phrase_windows. Written
+    iotas stay literal. Only the comparison keys change.
+
+    >>> from casaubon.patristics import concordance, read_edition
+    >>> query = read_edition("flacillus")[2]["1"][574:577].upper()
+    >>> result = concordance(query, edition="flacillus", reference="1",
+    ...                      whole_words=True, caseless=True)
+    >>> [(h["start"], h["end"]) for h in result["hits"]]
+    [(574, 577)]
+
     An edition key restricts the scan before counting hits. An exact
     reference within that edition restricts it to one reading section.
     Neither mode searches headings, notes or marked deletions.
 
-    >>> from casaubon.patristics import concordance
     >>> result = concordance("λογος και", edition="oration-28", reference="1",
     ...                      whole_words=True)
     >>> [(h["start"], h["end"]) for h in result["hits"]]
@@ -1214,7 +1230,9 @@ def concordance(term, *, limit=20, width=80, include_region=False,
         raise ValueError("Token locations require whole_words=True.")
     if join_line_breaks and not whole_words:
         raise ValueError("Joining line breaks requires whole_words=True.")
-    needle = _search_needle(term, limit, width, whole_words=whole_words)
+    if caseless and not whole_words:
+        raise ValueError("Expanded iota comparison requires whole_words=True.")
+    needle = _search_needle(term, limit, width, whole_words=whole_words, caseless=caseless)
     hits = []
     need_markup = include_region or include_region_spans or include_quote
     if reference is not None and edition is None:
@@ -1238,7 +1256,7 @@ def concordance(term, *, limit=20, width=80, include_region=False,
                 breaks = None
                 if join_line_breaks:
                     breaks = set(_line_breaks(paragraphs[ref])) if "-" in text else set()
-                occurrences = _word_matches(text, needle, breaks)
+                occurrences = _word_matches(text, needle, breaks, caseless=caseless)
             else:
                 occurrences = ((a, b, ()) for a, b in _matches(text, needle))
             for start, end, tokens in occurrences:
