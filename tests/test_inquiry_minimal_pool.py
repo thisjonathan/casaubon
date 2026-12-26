@@ -32,6 +32,12 @@ def pool(a, b):
     return run(transcript(a, b), quiet=True).samples[-1][3]
 
 
+def solo_and_pool(a, b):
+    lines = transcript(a, b)
+    lines[-1:-1] = ["A ? theotokos(mary)", "B ? theotokos(mary)"]
+    return tuple(s[3] for s in run(lines, quiet=True).samples[-3:])
+
+
 def message(grants):
     return frozenset(grants.replace("W", "CI"))
 
@@ -166,6 +172,59 @@ class MinimalPoolTests(unittest.TestCase):
         self.assertRegex(table, r"\]\(minimal-pool\.md\).*8.*16.*"
                                 r"\(\.\./\.\./tests/test_inquiry_minimal_pool\.py\)")
 
+    def test_two_open_answers_and_public_counts(self):
+        for keys, total, opened, supported, minimum in (
+            ("CID", 49, 37, 12, 3), ("CIDW", 121, 85, 36, 4),
+        ):
+            states = ["".join(s) for k in range(len(keys) + 1)
+                      for s in combinations(keys, k)]
+            matrix = {}
+            for a, b in product(states, repeat=2):
+                left, right, verdict = solo_and_pool(a, b)
+                if left == right == "open":
+                    matrix[a, b] = verdict
+                    self.assertEqual(decode(message(a), message(b)), verdict, (a, b))
+            self.assertEqual(len(matrix), total)
+            self.assertEqual(Counter(matrix.values()),
+                             {"open": opened, "supported": supported})
+
+            def dimensions(rows, columns):
+                return (len({tuple(matrix[a, b] for b in columns) for a in rows}),
+                        len({tuple(matrix[a, b] for a in rows) for b in columns}))
+
+            legal = [a for a in states if (a, a) in matrix]
+            self.assertEqual(set(matrix), set(product(legal, repeat=2)))
+            self.assertEqual(dimensions(legal, legal), (7, 7))
+            groups = {n: [a for a in legal if len(a) == n] for n in set(map(len, legal))}
+            self.assertEqual(max(len({message(a) for a in group}) for group in groups.values()),
+                             minimum)
+            blocks = {(i, j): dimensions(rows, columns)
+                      for i, rows in groups.items() for j, columns in groups.items()}
+            self.assertEqual(tuple(map(max, zip(*blocks.values()))), (minimum, minimum))
+            self.assertEqual(blocks[1, 2], (minimum, 3))
+            self.assertEqual(blocks[2, 1], (3, minimum))
+            expected = {"C": {"ID"}, "I": {"CD"}, "D": {"CI"}, "W": {"CD", "ID"}}
+            for key in keys:
+                for partner in ("CI", "CD", "ID"):
+                    answer = "supported" if partner in expected[key] else "open"
+                    self.assertEqual(matrix[key, partner], answer)
+                    self.assertEqual(matrix[partner, key], answer)
+
+    def test_two_open_study(self):
+        paper = RESEARCH / "minimal-pool.md"
+        index = RESEARCH / "README.md"
+        for path in (paper, index):
+            self.assertTrue(path.is_file(), path)
+        section = paper.read_text(encoding="utf-8").partition(
+            "## What if neither speaker can prove the title?")[2].partition("\n## ")[0]
+        table = index.read_text(encoding="utf-8").partition(
+            "## Investigations")[2].strip().partition("\n\n")[0]
+        with self.subTest(document="study"):
+            self.assertIn("| CID | 49 | 37 | 12 | 7 | 3 |", section)
+            self.assertIn("| CIDW | 121 | 85 | 36 | 7 | 4 |", section)
+        with self.subTest(document="investigations"):
+            self.assertRegex(table, r"\]\(minimal-pool\.md\).*both.*OPEN.*7.*public.*3.*CID.*4.*CIDW")
+
     def test_equal_solo_verdicts_and_grant_counts_can_mislead(self):
         # C and I each contribute one grant, but only C completes ID.
         original = (ROOT / "sources/10-premises/dialogue.txt").read_text(
@@ -177,6 +236,8 @@ class MinimalPoolTests(unittest.TestCase):
             self.assertEqual([s[3] for s in samples[-3:]], ["open", "open", expected])
         self.assertEqual(pool("", "D"), "open")
         self.assertEqual(pool("W", "D"), "supported")
+        self.assertEqual(solo_and_pool("W", "D"), ("open", "open", "supported"))
+        self.assertEqual(solo_and_pool("C", "D"), ("open", "open", "open"))
         paper = RESEARCH / "minimal-pool.md"
         self.assertTrue(paper.is_file(), paper)
         self.assertIn("\n".join(reduced), paper.read_text(encoding="utf-8"))

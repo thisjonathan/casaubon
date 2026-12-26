@@ -157,6 +157,71 @@ at either voice therefore doubles the minimum alphabet for each
 speaker. One extra bit suffices to record N, bringing the cost from
 three fixed bits per speaker to four.
 
+## What if neither speaker can prove the title?
+
+The opening exchange gives the reader information the eight-message
+argument did without. Both speakers answer OPEN before they pool
+their grants. Suppose we know this in advance and allow only the
+positive inputs CID or CIDW. How much of each speaker’s evidence
+must we still hear?
+
+The promise excludes exactly one of the eight reports. Once W is
+encoded as CI, a speaker who reports CID already proves the title.
+All seven proper subsets remain possible, and the reader can still
+test their union for CID. Even the partners used to distinguish
+reports survive the restriction. ID, CD and CI each leave the title
+OPEN alone and test respectively for C, I and D in the other report.
+Thus seven messages per speaker are necessary and sufficient.
+
+| Inputs | Promised pairs | Pooled OPEN | Pooled SUPPORTED | Messages each | With public counts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CID | 49 | 37 | 12 | 7 | 3 |
+| CIDW | 121 | 85 | 36 | 7 | 4 |
+
+The extra exchanges in the second row arise because eleven private
+sets can now leave the title open. W, CW, IW and CIW all join CI in
+one report. Yet W does something unusual for a **single** grant.
+Against D it proves the title where C alone fails, even though in
+each exchange both speakers answer OPEN and each grants one premise.
+
+The last column assumes that both speakers and the reader know the
+two counts before any message is sent. Each count records distinct
+direct grants at that voice, before inference or encoding. W counts
+once, CI twice, and a grant repeated by the other voice counts at
+each. The same message can now have different meanings at different
+counts. For each count the speaker sends the index of the report
+in the list for that count. The reader looks up the two reports and
+applies the same union test.
+
+With CID the lists for one and two grants each have three entries,
+and the empty set stands alone. With CIDW the single grants give
+four reports, C, I, D and CI (from W). Two grants still give only
+CI, CD and ID because CW and IW encode as CI and DW already proves
+the title. The only legal triple, CIW, also encodes as CI.
+
+Why must the longest list fit into the alphabet? In general the
+row argument applies separately to each fixed pair of public counts.
+Within such a rectangle, identical rows can share a message, as can
+identical columns. The reader takes the entry at the intersection
+of any two representatives, since changing either representative
+preserves the answer. Different rows require different messages
+against a fixed distinguishing column, and conversely for columns.
+The largest number of distinct rows or columns across rectangles
+therefore determines the common alphabet size. This argument needs
+only independent choices within each rectangle. The promised states
+need not be closed under pooling.
+
+Here one grant against two attains the bound. Among the legal
+partners CI, CD and ID, C succeeds only with ID, I only with CD
+and D only with CI. W succeeds with **both** CD and ID. So the
+three rows for CID become four for CIDW, while the three columns
+remain distinct and CW and IW merely repeat the CI column. Reversing
+the voices forces the same minimum at the other speaker. The fourth
+message is needed because W can do the work of CI at a count of one.
+At a count of two, however, the reader can still receive exactly the
+same report for CW and CI. What happens if the reader wants to know
+how the speakers established the Word’s birth?
+
 ## Which birth proof survives in the report?
 
 Suppose an editor adds W to the C and I already drawn from Cyril’s
@@ -429,8 +494,9 @@ dialogue for each ordered pair, declaring both speakers even for
 empty subsets. It compares every answer with the prediction of the
 private code and counts distinct full rows and columns separately.
 At each voice it also checks the distinguishing partners for every
-pair of states. The verdict enumeration stops after the four complete
-tables.
+pair of states. For CID and CIDW it also asks both private questions
+before pooling, keeps just the pairs with two OPEN answers and counts
+distinct rows and columns again within every pair of grant counts.
 
 For the 256 ordered CIDW pairs the test also compares the displayed
 title proof with provenance on the same pooled inputs. At a limit of
@@ -476,7 +542,7 @@ alone and A may grant the Word’s birth directly. The reader must be
 able to distinguish W from silence. Yet no partner can make the title
 verdict turn on whether that birth was granted or derived. That is why
 admitting W changes what each speaker must notice while leaving the
-minimum at eight messages per speaker without N.
+unrestricted minimum at eight messages per speaker without N.
 
 The same eight messages would hide whether Cyril’s identity premise
 still does any work. Recovering the displayed route takes ten, and
