@@ -271,6 +271,37 @@ def compare_closures(documents, passages, *, include_readings=False, hypothetica
     return result
 
 
+def compare_readings(documents, passages):
+    """Which answers depend on evidence beyond a document's linked excerpts?
+
+    >>> from casaubon import catalog, coverage, registry
+    >>> rows = coverage.compare_readings({"2014": registry.DOCS["2014"]}, catalog.load())
+    >>> [(r["sense"], r["linked"], r["full"], r["missing"])
+    ...  for r in rows if r["phrase"] == "one will"]
+    [('natural', 'open', 'opposed', ['!count(naturalwills,one)']), ('personal', 'open', 'supported', ['count(personalwills,one)'])]
+
+    Each document stands alone, including those without links. The rows
+    follow document order and then registered phrase and sense order.
+    Each reading appears once, even when both signs follow. Missing signs
+    are conclusions present only in the full closure, claim first and
+    opposite second. They need not be direct grants. OPEN concerns only
+    the supplied mapping and registered rules. No further contexts or
+    possible additions to the catalog are searched.
+    """
+    from .dialogue import flip
+
+    rows = []
+    for key, comparison in compare_closures(documents, passages, include_readings=True).items():
+        lost = set(comparison["lost"])
+        for reading in comparison["readings"]:
+            if reading["phrase"].startswith("!"):
+                continue
+            claim = reading["claim"]
+            missing = [sign for sign in (claim, flip(claim)) if sign in lost]
+            rows.append(dict(document=key, **reading, missing=missing))
+    return rows
+
+
 def intersections(documents, passages, *, include_empty_grants=False):
     """Extend the audit with language and exact bibliography citation overlaps."""
     report = audit(documents, passages, include_empty_grants=include_empty_grants)
