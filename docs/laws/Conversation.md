@@ -87,8 +87,125 @@ question fixed across scopes. Here the questions themselves can differ.
 The [Python check](../../tests/test_theorem_meaning_resolution.py)
 varies the two documents against an empty background and against all
 the other documents together. It also checks the hypothetical objection.
-What if the speakers settle on a single question but bring different
-premises to the conversation?
+What happens when the question stays fixed but the same reader
+offers different arguments in two works?
+
+## Can the later Maximus speak for the earlier one?
+
+When Maximus defends Cyril’s “one kindred operation through both,”
+he has to explain how Christ’s hand can display a human activity
+if the power that raises the dead is divine. In [Cyril’s commentary
+on John 6:53, book IV, pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm),
+the command and the touch that restore the ruler’s daughter to life
+prepare an argument about the Eucharist. If even a touch can give
+life, how much more may one expect from receiving Christ’s flesh?
+Maximus’s difficulty arises when the singular in that argument is
+made to bear on the number of activities in Christ.
+
+[Hans van Loon’s study of Cyril’s phrase](https://doi.org/10.31802/BCA.2021.10.2.004)
+(2021, discussion around notes 50–70) distinguishes an early gloss
+encompassing the two activities in union from a later identification
+of the one activity as divine. As the [local dossier](../../sources/_reception/command-and-touch.json)
+reports the reply of Maximus in the [*Disputation with Pyrrhus*,
+`pyrrhus`, PG 91, 344A–D](https://migne.app/pg/91/disputatio/),
+the activity Cyril calls one is common to the Word and the Father.
+That is strong evidence for the later gloss. Yet a change in **what
+Maximus takes the singular to name** is compatible with continuity
+in his account of **what gives life** through command and touch.
+The represented reply cannot tell us whether he had already
+identified the same power in the earlier work.
+
+The difficulty in [*Opusculum* 7, `op7`, PG 91, 85C–88A](https://migne.app/pg/91/opuscula/)
+lies in the relation between two explanations. At 85C–D the cue
+*οὐσιώδους αὐτοῦ ἐνεργείας* (my tentative gloss, “of his essential
+activity”) belongs to an account of how the united flesh gives life.
+The [local study](../history/command-and-touch.md) reports that the
+adjoining relative clause brings in touch and voice. From 85D the
+command displays divinity and the touch humanity. If the possessive
+refers to the Word and the relative clause places both means under
+his divine working, the distribution explains how a human act can
+manifest the effect of that power. If the activity belongs properly
+to the flesh, assigning each sign to a different activity leaves the
+identity of the power at work in both unsettled. The antecedent of
+the possessive and the scope of the relative clause would help
+decide between these readings. The Greek cues are fragments.
+I have not consulted the continuous PG text, the English translation
+of Cyril beyond the excerpt or van Loon’s article independently.
+
+Even on the divine reading, I question one dependency in the
+[pilot](../../casaubon/reception.py). It requires both the account
+of the life-giving flesh (`coworker`) and the distribution of signs
+(`division`) before a reader who accepts `essential-is-divine` can
+infer that one divine power works through both means (`divine-both`).
+My alternative takes the relative clause itself to connect the power
+to both means. The complete record conceals the difference because
+both arguments succeed. Withholding the distribution still leaves
+life by touch secure in both accounts, but only the alternative
+retains the identification of the power. Neither argument with this
+permission alone settles the referent of Cyril’s singular. Since the
+two entries overlap, the experiment withdraws an editorial judgment
+without pretending to excise a separable stretch of Greek.
+
+Pooling the testimony would conceal an even larger difference.
+Without any permission to identify the essential activity as divine,
+the later reply alone answers the question of efficacy in the pool.
+Asked separately, *Opusculum* 7 leaves it OPEN in this fragment.
+With the permission, each work supplies its own grounds. A reader
+can apply one policy across both works without requiring Maximus
+to have argued in the same way twice.
+
+### What may travel between the proofs?
+
+[`Permissions.Program.equivalent`](../../agda/Agreement.agda) already
+allows a static permission to be carried on a rule or supplied as
+a separate premise in one context. Applying it to each work translates
+the proofs individually. To identify exactly what a single policy
+must cover, `Permissions.Readings.pointwise` tracks rule occurrences
+throughout the chosen trees. The sets of texts, atoms and rules are
+arbitrary. Each rule has a finite premise list and a head. Grants
+depend on the text, while a single acceptance predicate on rules
+is fixed independently of derivation. An atom has a finite restricted
+proof in every text exactly when one can choose a local proof tree
+per text whose combined rule occurrences the policy covers.
+
+Forgetting permissions leaves each citation at its original text.
+Following a path to any rule in the tree recovers its acceptance
+from the corresponding step of the restricted proof. Conversely,
+coverage supplies permission at the root and, by extending paths
+through each premise, throughout every subtree. The text index
+stays fixed on descent. This explains why a rule can be licensed
+everywhere even when only one work supplies its premises. The
+[pooling law](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+allows each work’s full closure to replace its grants when computing
+the pooled answer under fixed rules. It gives no way to send that
+answer back to each contributing work.
+
+In `Permissions.Touch.Trial.criterion` the only routes to efficacy
+are the two-clause argument and the always licensed inference from
+the later reply. Inspecting the last step in `op7` forces the disputed
+permission because that work lacks the reply. Conversely the permission
+suffices to construct both proofs. With it withheld, `borrowed` gives
+the pooled proof and `no-local-family` rules out a pair of local proofs.
+This constructive exclusion assigns no signed denial to Maximus.
+
+The [independent check](../../tests/test_reception_locality.py)
+varies all eight selections of the three clauses with the permission
+withheld and granted. Nine of the sixteen cases give a pooled proof,
+eight of them simply because the reply is available. Only one gives
+a proof in each work, since that requires all three clauses and the
+permission. The check also tests the rival reading on the fuller
+record. Python represents the disputed permission as an extra premise.
+Agda checks the abstract argument and the small example, leaving
+Python’s support minimization and the historical mapping outside the
+proof. Neither experiment adds grants or rules to the dialogues.
+
+```sh
+python3.12 -B -m unittest tests.test_reception_locality tests.test_reception
+```
+
+Here the pool could answer by citing just one work. The Marian
+title illustrates a different use of a pool, in which each speaker
+supplies something the other lacks.
 
 ## Can two open answers predict a joint verdict?
 
