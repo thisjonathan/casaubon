@@ -311,6 +311,73 @@ verdicts when we withhold the exact count. A reader who took unity
 to fall short of numerical identity would still owe us an account
 of what *unum* contributes.
 
+### Can we exclude “the Father alone” without saying “from the Son”?
+
+In Context we inferred two separate attributions from joint origin.
+Could a reader accept the premise and still hesitate over that step?
+The [comparison of two readings of Cyril](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
+shows why the distinction matters. A reader who declines to infer
+suffering from crucifixion can still cite Cyril’s words about
+suffering. Augustine’s excerpt offers no corresponding second way
+to say “from the Son”. We can isolate the difficulty by keeping
+both editorial grants, N and J, and varying only the inferences
+permitted from J.
+
+For one reader the catalog’s “Father and Son together” identifies
+two contributors. On this reading “from the Father” and “from the
+Son” each acknowledge participation without implying that either
+acts separately. This reader accepts both `jointfather` and
+`jointson`. A second reader takes the singular *unum principium*
+as a description of the pair. Since *relative ad Spiritum Sanctum*
+specifies the relation in which the pair is one and supplies no
+separate “from” clause for either person, this reader withholds
+both inferences. Even so, the pair includes the Son. Both readers
+therefore accept `jointnotsole`, since “the Father alone” would
+exclude him, and both retain the exclusions warranted by an exact
+count. These are hypothetical editorial choices. If “from” already
+means participation in any capacity, the second reader owes us an
+explanation of what more the separate attributions would assert.
+
+The [reader model](../../casaubon/standpoints.py) keeps every other
+rule fixed. Each row gives both readers the same direct grants,
+pooling the indicated passages **before** comparing the readers.
+With all the rules the first reader supports both attributions in
+every row and opposes both sole origin and two principles. The table
+shows what the second reader can establish. These are also the answers
+on common grounds, since the first reader accepts every inference
+the second allows.
+
+| Passages | From Father | From Son | Father alone | Two principles |
+| --- | --- | --- | --- | --- |
+| Augustine5 | OPEN | OPEN | OPPOSED | OPPOSED |
+| Augustine5 + John1526 | SUPPORTED | OPEN | OPPOSED | OPPOSED |
+| Augustine5 + Quicumque | SUPPORTED | SUPPORTED | OPPOSED | OPPOSED |
+
+The first row reverses the difficulty we met with Participants.
+There we could affirm procession from the Son without ruling out
+the Father alone. Here we can rule out the Father alone while
+leaving procession from the Son open. The denial D supplies no
+proof of S, and withholding the inference to S supplies no denial
+of S either. John’s *a Patre* settles just the Father’s column.
+The creed’s *et Filio*, read distributively, settles the Son’s as
+well. Thus even complete agreement on the last row tells us nothing
+about whether either reader would distribute Augustine’s predication.
+On the collective reading of the creed [examined below](#does-the-quicumque-rule-out-the-father-as-sole-origin),
+the creed repeats J in place of F and S. Pooling it with Augustine
+then leaves both attributions OPEN for the second reader.
+
+This is an instance of the [permission argument](../../agda/Agreement.agda#L143-L218).
+With permissions fixed as inputs, accepting a rule can equally be
+represented by requiring its permission at each use. A supported
+sign survives withdrawal of permissions exactly when some minimal
+proof requirement avoids them. Such a proof still works, and any
+surviving proof can be reduced to a minimal set of inputs because
+the inputs are finite. For S in the last row those sets are S alone
+and J with permission to use `jointson`. In the first two rows only
+the latter is available. The general Agda equivalence explains the
+method. The particular comparisons here are Python calculations
+outside the dialogue certificates.
+
 ## Reproduction
 
 All commands run offline from the repository root. The group beside
@@ -325,6 +392,29 @@ python3.12 -B -m casaubon catalog --case 13
 python3.12 -B -m casaubon run 13
 python3.12 -B dialogue.py --common Quicumque Augustine5
 python3.12 -B -m unittest tests.test_foundations_augustine tests.test_study_13
+python3.12 -B -m unittest tests.test_grounds_permissions_history
+```
+
+The [test](../../tests/test_grounds_permissions_history.py) checks
+the three rows and their minimal grounds. For the Son the following
+example prints the shared verdict and the number of minimal routes,
+counting only the two disputed permissions as additional inputs.
+The expected pairs are `open 1`, `open 1` and `supported 2`. The
+route count includes routes available only to the first reader.
+
+```sh
+python3.12 -B - <<'READERS'
+from casaubon.corpus import DOCS, RULES
+from casaubon.standpoints import Reader, compare, grounds
+
+disputed = {"jointfather", "jointson"}
+son = "proceeds(spirit,word)"
+for extra in ((), ("John1526",), ("Quicumque",)):
+    grants = set(DOCS["Augustine5"].claims).union(*(DOCS[k].claims for k in extra))
+    a = Reader(grants, RULES)
+    b = Reader(grants, RULES.keys() - disputed)
+    print(compare(a, b, son)["shared"], len(grounds(grants, disputed, son)))
+READERS
 ```
 
 ### Certificates for the five Augustine contexts
