@@ -222,6 +222,45 @@ def decrees_grc_locator(reference: str) -> tuple[tuple[int | None, ...], ...]:
     return tuple(rows)
 
 
+def _decrees_lat_sections():
+    _, body = _load_edition("decrees-lat")
+    # All seven pb markers are inside paragraphs. Only the page carries
+    # across sections, while reading offsets restart at zero.
+    current = None
+    for ref, paragraphs in _divisions(body):
+        spans = []
+        for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
+            if start == end:
+                current = marker.attrib["n"]
+            elif spans and spans[-1][0] == current:
+                spans[-1] = (current, spans[-1][1], end)
+            else:
+                spans.append((current, start, end))
+        yield ref, spans
+
+
+def decrees_lat_page_spans(reference: str) -> list[tuple[str | None, int, int]]:
+    """Return (page, start, end) in reading order for an exact Latin section.
+
+    >>> from casaubon.patristics import decrees_lat_page_spans, read_edition
+    >>> decrees_lat_page_spans("1.6")
+    [('194', 0, 242), ('195', 243, 324)]
+    >>> page, start, end = decrees_lat_page_spans("1.6")[1]
+    >>> passage = read_edition("decrees-lat")[2]["1.6"][start:end]
+
+    Page labels follow the pinned translation's TEI pb numbers as strings.
+    None marks text before the first pb in 1.1. The alternate folio in
+    1.10 does not change the printed page. Zero-based, half-open Unicode
+    offsets exclude separator whitespace in the normalized reading, which
+    omits notes and deletions. A missing section or page number used as a
+    section raises ValueError. Use decrees_lat_page(195) for a whole page.
+    """
+    for ref, spans in _decrees_lat_sections():
+        if ref == reference:
+            return spans
+    raise ValueError(f"No section {reference} in decrees-lat.")
+
+
 def decrees_lat_page(page: int) -> list[tuple[str, int, int]]:
     """Return (section, start, end) in reading order for one printed page.
 
@@ -243,22 +282,9 @@ def decrees_lat_page(page: int) -> list[tuple[str, int, int]]:
     """
     if type(page) is not int or not 193 <= page <= 199:
         raise ValueError("Expected an integer page from 193 to 199 in decrees-lat.")
-    _, body = _load_edition("decrees-lat")
-    # All seven breaks are inside paragraphs and occur in ascending order.
-    current = None
-    rows = []
-    for ref, paragraphs in _divisions(body):
-        first = None
-        for _, _, marker, start, end in _visible_parts(paragraphs, include_breaks=True):
-            if start == end:
-                current = int(marker.attrib["n"])
-            elif current == page:
-                if first is None:
-                    first = start
-                last = end
-        if first is not None:
-            rows.append((ref, first, last))
-    return rows
+    label = str(page)
+    return [(ref, start, end) for ref, spans in _decrees_lat_sections()
+            for number, start, end in spans if number == label]
 
 
 def oration_28_page(page: int) -> list[tuple[str, int, int, int]]:

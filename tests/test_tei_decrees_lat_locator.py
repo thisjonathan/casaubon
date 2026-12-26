@@ -43,6 +43,40 @@ class DecreesLatinPageTests(unittest.TestCase):
 
 
 class DecreesLatinSectionTests(unittest.TestCase):
+    def test_printed_pages_by_section(self):
+        self.assertTrue(callable(getattr(patristics, "decrees_lat_page_spans", None)))
+        locate = patristics.decrees_lat_page_spans
+        # From the Latin XML's paragraph text and pb markers, excluding notes.
+        expected = {
+            "1.1": [(None, 0, 279), ("193", 280, 576)],
+            "1.2": [("193", 0, 439)],
+            "1.3": [("193", 0, 308)],
+            "1.4": [("193", 0, 48), ("194", 49, 272)],
+            "1.5": [("194", 0, 463)],
+            "1.6": [("194", 0, 242), ("195", 243, 324)],
+            "1.7": [("195", 0, 391)],
+            "1.8": [("195", 0, 482)],
+            "1.9": [("196", 0, 540)],
+            "1.10": [("196", 0, 218)],
+            "1.11": [("196", 0, 84), ("197", 85, 484)],
+            "1.12": [("197", 0, 329)],
+            "1.13": [("197", 0, 150), ("198", 151, 450)],
+            "1.14": [("198", 0, 606)],
+            "1.15": [("198", 0, 68), ("199", 69, 268)],
+            "1.16": [("199", 0, 295)],
+            "1.17": [("199", 0, 590)],
+        }
+        sections = patristics.read_edition("decrees-lat")[2]
+        self.assertEqual(list(sections), list(expected))
+        for ref, text in sections.items():
+            with self.subTest(reference=ref):
+                spans = locate(ref)
+                self.assertEqual(spans, expected[ref])
+                self.assertEqual(" ".join(text[a:b] for _, a, b in spans), text)
+        for ref in ("195", "1", "1.18", "1.6 "):
+            with self.subTest(reference=ref), self.assertRaises(ValueError):
+                locate(ref)
+
     def test_page_is_not_a_section(self):
         with redirect_stderr(StringIO()) as err, self.assertRaises(SystemExit) as error:
             patristics.main(["decrees-lat", "195"])
