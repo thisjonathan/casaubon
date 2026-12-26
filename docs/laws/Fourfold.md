@@ -108,6 +108,56 @@ compares endpoint sets at all three vertices for all 27 inclusions among
 the eight boundaries, separately for each relation. Each vertex can be
 outside both sets, in the larger alone, or in both.
 
+## Who supplies both arrows?
+
+The distinction between the Son’s generation and the Spirit’s procession
+matters even after we agree to draw both as arrows. In the
+[Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+as mapped for `381`, both start at the Father. Pooling those two arrows
+therefore gives the Father two recipients and still gives the Son none.
+The [Spirit clause](../../sources/catalog.json#L79-L94) names the Son
+alongside the Father in worship. Does the Son also participate in
+procession? Reading “from the Father” as exclusive would
+[rule that out](../../casaubon/corpus.py#L84-L89).
+The selected fragment leaves it open. An arrow from the Son to the
+Spirit would require an additional premise.
+
+The hypothetical chain isolates the effect of such a premise by keeping
+only the arrow of generation a → b in E and placing the proposed b → c
+in F. At the full boundary the Son (b) has profile 01 in E and 10 in F,
+with the outgoing bit first. The union gives him 11, witnessed by c
+and a (`SplitChain.pooled`), although each relation
+separately lacks a middle anywhere (`SplitChain.neither`). The earlier
+boundary argument kept the arrows fixed. Here the boundary stays fixed
+and the two arrows come from different relations.
+
+For any two immediate relations E and F on the same type X in `Set`,
+fix one boundary B and one point x. Each bit of the union is a
+**disjunction**. An outgoing witness carries an endpoint in B and a
+choice of E or F for its arrow. Moving that choice outside the witness
+keeps the endpoint and its membership proof intact
+(`RelationUnion.outgoing` and `RelationUnion.combineOut`). Reversing
+both relations gives the same two implications for the incoming bit
+(`RelationUnion.incoming` and `RelationUnion.combineIn`). The choices
+are independent, even when an arrow belongs to both relations.
+
+When can we always attribute 11 at x to a single input? Exactly when
+**every mixed pair** there can be replaced by a pair in E or a pair
+in F, still at x with endpoints in B. The replacements may use different
+neighbours. This suffices because pairs drawn from one relation already
+give the required answer (`MiddleOrigin.sufficient`). It is necessary
+because any mixed pair, in either order, supplies 11 in the union
+(`MiddleOrigin.necessary`). For example, if E is included in F, both
+arrows can always be taken in F. No decision procedure is assumed.
+
+The [finite check](../../tests/test_theorem_relation_union.py) compares
+endpoint sets for all ordered pairs of the 16 relations on two points,
+all four boundaries and both queries, then checks the split chain on
+three points. Sets forget which input supplied a shared arrow. Neither
+calculation closes the arrows under inference. In the product comparison
+that follows, each arrow needs evidence in **both** coordinates. The
+remaining question is whether their endpoints can be admitted together.
+
 ## A converse for either bit
 
 Fix types X and Y in Agda's `Set` and a predicate D on X × Y.
@@ -241,7 +291,7 @@ quantifies over relations even when the fixed chain has real witnesses.
 Run from the repository root.
 
 ```sh
-python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_growth tests.test_theorem_transpose tests.test_theorem_product_empty
+python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_growth tests.test_theorem_transpose tests.test_theorem_product_empty tests.test_theorem_relation_union
 (cd agda && agda --no-libraries All.agda)
 ```
 

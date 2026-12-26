@@ -339,3 +339,66 @@ module ProductEmpty where
   chainExample : Either (¬ (Outgoing Chain Small a)) (¬ (Outgoing Chain Small b))
   chainExample = decideLeft Chain Chain Small Small a b (inL (at b (refl , step₁)))
                    (λ { (at _ ((_ , ()) , step₁ , step₂)) })
+
+module RelationUnion where
+  open Comparisons.Disjunction using (Either; inL; inR)
+  open Transpose using (reverse)
+
+  union : {X : Set} → Rel X → Rel X → Rel X
+  union E F x y = Either (E x y) (F x y)
+
+  outgoing : ∀ {X} (E F : Rel X) {B x} → Outgoing (union E F) B x →
+             Either (Outgoing E B x) (Outgoing F B x)
+  outgoing E F (at y (p , inL e)) = inL (at y (p , e))
+  outgoing E F (at y (p , inR f)) = inR (at y (p , f))
+
+  combineOut : ∀ {X} (E F : Rel X) {B x} →
+               Either (Outgoing E B x) (Outgoing F B x) → Outgoing (union E F) B x
+  combineOut E F (inL (at y (p , e))) = at y (p , inL e)
+  combineOut E F (inR (at y (p , f))) = at y (p , inR f)
+
+  incoming : ∀ {X} (E F : Rel X) {B x} → Incoming (union E F) B x →
+             Either (Incoming E B x) (Incoming F B x)
+  incoming E F = outgoing (reverse E) (reverse F)
+
+  combineIn : ∀ {X} (E F : Rel X) {B x} →
+              Either (Incoming E B x) (Incoming F B x) → Incoming (union E F) B x
+  combineIn E F = combineOut (reverse E) (reverse F)
+
+module MiddleOrigin {X : Set} (E F : Rel X) (B : X → Set) (x : X) where
+  open Comparisons.Disjunction using (Either; inL; inR)
+  open BoundaryGrowth using (Middle)
+  open RelationUnion
+
+  Same Mixed : Set
+  Same = Either (Middle E B x) (Middle F B x)
+  Mixed = Either (Incoming E B x × Outgoing F B x)
+                 (Incoming F B x × Outgoing E B x)
+
+  -- Only the two mixed cases require a replacement pair.
+  sufficient : (Mixed → Same) → Middle (union E F) B x → Same
+  sufficient replace (i , o) with incoming E F i | outgoing E F o
+  ... | inL p | inL q = inL (p , q)
+  ... | inR p | inR q = inR (p , q)
+  ... | inL p | inR q = replace (inL (p , q))
+  ... | inR p | inL q = replace (inR (p , q))
+
+  necessary : (Middle (union E F) B x → Same) → Mixed → Same
+  necessary recover (inL (i , o)) = recover (combineIn E F (inL i) , combineOut E F (inR o))
+  necessary recover (inR (i , o)) = recover (combineIn E F (inR i) , combineOut E F (inL o))
+
+module SplitChain where
+  open Comparisons.Disjunction using (inL; inR)
+  open ChainGrowth using (Single; only; Full; noSingleMiddle)
+  open BoundaryGrowth using (Middle)
+  open RelationUnion
+
+  data Last : Rel Three where
+    last : Last b c
+
+  pooled : Middle (union Single Last) Full b
+  pooled = at a (tt , inL only) , at c (tt , inR last)
+
+  neither : ∀ x → MiddleOrigin.Same Single Last Full x → ⊥
+  neither x (inL m) = noSingleMiddle x m
+  neither _ (inR (at _ (_ , last) , at _ (_ , ())))
