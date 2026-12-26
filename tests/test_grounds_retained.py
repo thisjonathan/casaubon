@@ -13,6 +13,66 @@ def subsets(items):
 
 
 class RetainedGrounds(unittest.TestCase):
+    def test_title_against_1994(self):
+        self.assertTrue(hasattr(theory.Basis, "query_failures"))
+        i, c = "sameperson(child,word)", "born(child,mary,human)"
+        d, w = "god(word)", "born(word,mary,human)"
+        title = "theotokos(mary)"
+        trial = frozenset({i, c, d})
+        partner = trial | {w}
+        witness = set(DOCS["1994"].claims)
+        self.assertEqual(partner & DOCS["431"].claims.keys(), trial)
+        self.assertEqual(partner & witness, {d, w})
+        self.assertIn(title, witness)
+        basis = theory.supports(partner)
+        self.assertEqual(basis.intersection_failures(witness), {w: {frozenset({i, c})}})
+        self.assertEqual(basis.query_failures(witness, title), {trial: partner})
+        self.assertEqual(basis.query_failures(witness, d), {})
+
+        def close(record):
+            return dialogue.close(local=dict.fromkeys(record, "trial"))
+
+        self.assertEqual(close(trial).keys(), close(partner).keys())
+        self.assertEqual(dialogue.status(close(trial & witness), title), "open")
+        self.assertEqual(dialogue.status(close(partner & witness), title), "supported")
+
+    def test_query_failures_against_all_equal_pairs(self):
+        self.assertTrue(hasattr(theory.Basis, "query_failures"))
+
+        def check(signs, rules):
+            # Intersect all satisfying supersets, independently of forward search.
+            states = subsets(signs)
+            models = [s for s in states
+                      if all(not s.issuperset(r.premises) or r.conclusion in s
+                             for r in rules)]
+            closed = {a: frozenset.intersection(*(m for m in models if a <= m))
+                      for a in states}
+            for v in states:
+                basis = theory.supports(v, dict(enumerate(rules)))
+                pairs = [(a, b) for a, b in combinations(subsets(v), 2)
+                         if closed[a] == closed[b]]
+                for x in states:
+                    for q in signs:
+                        losing = set()
+                        for a, b in pairs:
+                            if (q in closed[a & x]) != (q in closed[b & x]):
+                                losing.add(b if q in closed[a & x] else a)
+                        expected = {m: closed[m] & v for m in losing
+                                    if not any(n < m for n in losing)}
+                        self.assertEqual(basis.query_failures(x, q), expected,
+                                         (rules, v, x, q))
+
+        signs = ("p", "!p")
+        options = [Rule(tuple(body), q, "") for body in subsets(signs) for q in signs]
+        for indices in subsets(range(len(options))):
+            check(signs, [options[j] for j in sorted(indices)])
+        # !d can be observed without being eligible. Either a or c can supply b.
+        check(("a", "b", "c", "!d"), [
+            Rule(("a",), "b", ""), Rule(("c",), "b", ""), Rule(("b",), "!d", "")])
+        # Shared evidence for two premises makes mixed expansions nonminimal.
+        check(("a", "b", "c", "!d"), [
+            Rule(("a",), "b", ""), Rule(("a",), "c", ""), Rule(("b", "c"), "!d", "")])
+
     def test_cyril_and_gregory(self):
         self.assertTrue(hasattr(theory.Basis, "intersection_failures"))
         k, p = "crucified(word,human)", "suffered(word,human)"

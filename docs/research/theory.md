@@ -236,6 +236,107 @@ stock and the witness while keeping the rules fixed within each
 comparison. If editorial choices must travel together, the two
 records witnessing failure may no longer both be admissible.
 
+### Can we still tell whether the witnesses share a proof of the title?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109),
+Cyril denies that the Word’s divinity took its beginning from Mary.
+That denial alone supplies no positive argument for the title. The
+[wider reading of the second letter](../studies/04-ephesus.md#431--cyrils-second-letter-to-nestorius)
+under `431`, “Cyril II, union and birth”, identifies the child with
+the Word ($I$), attributes human birth from Mary to the child ($H$)
+and affirms the Word’s divinity ($D$). The rule `birth` lets us
+attribute the child’s human birth to the Word ($W$). Combining
+$W$ with $D$ by `title` then yields *Theotokos*.
+
+An editor could reasonably record $W$ directly on the strength of
+Cyril’s attribution. What would that change? The [1994 Catholic–Assyrian
+declaration](../../sources/04-ephesus/README.md#try-an-extra-premise)
+provides a revealing comparison. Its [mapping](../../sources/04-ephesus/case.json)
+under `1994`, “Union and Marian titles”, grants $D$, $W$ and the title
+itself, but neither $I$ nor $H$. Of the trial record $\{I,H,D\}$,
+only $D$ survives comparison, leaving the title OPEN on the shared
+evidence. Adding $W$ preserves the trial record’s full closure, yet
+the title becomes SUPPORTED because the witnesses now share both
+premises of `title`. The declaration’s own affirmation cannot supply a shared
+premise when the other record leaves the title to inference.
+This comparison uses the local catalog and mappings. The linked
+editions were not consulted.
+
+With $V=\{I,H,D,W\}$, the preceding test reports only $W$, lost
+on $\{I,H\}$. That pair of premises already exposes a difference
+about birth, but neither record in that comparison can prove the
+title without $D$. We need to know which differences reach a given
+**signed observation** $q$, even when $q$ itself lies outside $V$.
+
+Fix the witness’s direct grants $X$. For any $A\subseteq V$, put
+$E(A)=C(A)\cap V$. This is the greatest
+eligible record with the same closure as $A$, since
+$A\subseteq E(A)\subseteq C(A)$ and every record with that closure
+lies in $E(A)$. Consider two families of inclusion-minimal inputs.
+
+$$
+\begin{aligned}
+F_q &= \min_{\subseteq}\{A\subseteq V : q\in C(A\cap X)\},\\
+G_q &= \min_{\subseteq}\{A\subseteq V : q\in C(E(A)\cap X)\}.
+\end{aligned}
+$$
+
+**Equal full closures give the same answer at $q$ after comparison
+exactly when $F_q=G_q$.** Indeed, invariance requires agreement
+between $A$ and $E(A)$ for every $A$, since every subset of $V$
+is admissible. Conversely, agreement recovers the answer from
+$E(A)$ alone. Both tests are monotone on a finite powerset, so their
+successful inputs coincide exactly when their minimal inputs do.
+The same argument works for any monotone yes-or-no observation of
+the compared closure. The whole-closure theorem requires agreement
+at every sign. Its failure alone cannot settle a particular one.
+
+To compute $F_q$ we keep the minimal supports of $q$ contained in
+$X$. For $G_q$ we take each such support, replace each of its grants
+by any minimal support for that grant over $V$, and minimize the
+resulting unions across all choices. Indeed, a grant belongs to
+$E(A)$ precisely when some support for it lies in $A$. An empty
+support expands to the empty union, so an unconditional conclusion
+survives even on empty common ground.
+
+Every member of $F_q$ remains minimal in $G_q$, since success
+after recovery still implies $q\in C(A)$ and no proper subset of a
+direct minimal support can do that. Thus **$G_q\setminus F_q$ gives
+exactly the minimal losing records**. Each such $M$ fails directly
+and succeeds through its partner $E(M)$. Conversely, any record
+that loses against some equal-closure partner succeeds through its
+greatest partner and contains a member of $G_q$. That member cannot
+lie in $F_q$, or the record would already succeed directly.
+
+For the title, $F_q$ contains only $\{W,D\}$. Recovery adds
+$\{I,H,D\}$, precisely the shorter record of the letter. Divinity
+itself has the same sole support $\{D\}$ in both families. Thus
+the choice about recording birth affects the common argument for
+the title while leaving agreement about divinity intact.
+
+~~~python
+from casaubon.corpus import DOCS
+from casaubon.theory import supports
+
+i, h = "sameperson(child,word)", "born(child,mary,human)"
+d, w = "god(word)", "born(word,mary,human)"
+trial = frozenset({i, h, d})
+basis = supports(trial | {w})
+x = DOCS["1994"].claims
+assert basis.intersection_failures(x) == {w: {frozenset({i, h})}}
+assert basis.query_failures(x, "theotokos(mary)") == {trial: trial | {w}}
+assert basis.query_failures(x, d) == {}
+~~~
+
+The [method](../../casaubon/theory.py) returns a mapping from each
+minimal losing input to its greatest partner. An empty mapping
+indicates safety for that sign. A four-way verdict requires separate
+checks for affirmation and denial. With $n=|V|$, each family has
+at most $2^n$ members and combining two families can examine up to
+$4^n$ pairs before pruning. The search is exact and can take
+exponential time and space. A policy that admits only whole passages
+may exclude either trial record.
+
 ### What if the inference itself is in dispute?
 
 All these results fix the consequence relation. The
