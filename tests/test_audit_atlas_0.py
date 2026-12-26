@@ -73,3 +73,20 @@ class AtlasRouteTests(unittest.TestCase):
                 self.assertIn('transcriptions(branch, doc.passages[literal] || [], '
                               'context + route + " · " + role', trace)
                 self.assertIn('const route = path.length ? " · Path " + path.join(".") : "";', trace)
+
+                # Both signs reuse the paths. Follow the published document
+                # and signed target through to the transcription summary.
+                panel = page.split("function panel(")[1].split("const formulaIndex")[0]
+                self.assertIn('index ? "Second document" : "First document"', panel)
+                self.assertIn('const side = label.textContent + " · " + select.value;', panel)
+                self.assertIn('signs(result, doc, q, side, index);', panel)
+                signs = page.split("function signs(")[1].split("function trialProofs(")[0]
+                self.assertIn('for (const [sign, p] of [["Affirmation", q.formula], '
+                              '["Denial", q.opposite]])', signs)
+                self.assertIn('const context = side + " · " + sign + " · " + p;', signs)
+                self.assertIn('trace(box, doc, p, context,', signs)
+                self.assertIn('context + route + " · " + role + '
+                              '(role === "Local conclusion" ? "" : " · " + literal)', trace)
+                controls = page.split("function disclosure(")[1].split("function coverageControl(")[0]
+                self.assertIn('disclosure(parent, "Transcriptions (" + rows.length + ")", context)', controls)
+                self.assertIn('summary.setAttribute("aria-label", title + " · " + context)', controls)
