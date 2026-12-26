@@ -83,11 +83,24 @@ already qualify. Even the one remaining loss is new. Conversely, the
 same three losses for 15:26 under both spellings conceal a change in
 the number of surviving leads. For 1:1 the difference reaches the loss
 list itself. [Oration 31 §26](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2415-L2417)
-places events at the beginning of the Gospel. The lemma *ἐν ἀρχῇ*
-appears in [§27, note 4](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2444-L2450).
-Writing the iota breaks the match with *αρχη* in both places.
-Treating the note as evidence for the passage it explains would call
-for a different assignment from the one tested here.
+describes how the Spirit comes to the disciples by degrees, at the
+beginning of the Gospel (*ἐν ἀρχῇ*), after the Passion and after
+the ascent. [Note 4 in §27](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2444-L2455)
+repeats the phrase and pairs each occasion with a manifestation of
+the Spirit. That correspondence gives us reason to read the note
+with §26 even though the XML places it in §27. Writing the iota
+breaks the match with *αρχη* in both places.
+
+What if we keep the baseline spelling and assign just this note to
+the passage it explains? The reading in §27 supplies *εν* and *ην*.
+Only the note adds *αρχη*, whereas §26 already has all three words
+without notes. Moving the note therefore removes one mixed lead
+without creating another. For John 1:1 only 31.27 leaves the loss
+list, bringing losses from eight to seven and mixed losses from
+seven to six. With John 15:26 unchanged, this hypothetical editorial
+assignment yields ten losses across both verses, eight of them mixed.
+Either change takes §27 off the list. Only writing the iota also
+costs us a lead in the reading of §26 itself.
 
 ## Can a higher threshold isolate the citation?
 
