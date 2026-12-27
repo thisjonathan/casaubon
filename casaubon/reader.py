@@ -276,6 +276,22 @@ matches.addEventListener("keydown", event => {
   matches.selectedIndex = event.key === "Home" ? 0 : matches.length - 1;
   matches.dispatchEvent(new Event("input"));
 });
+// PageDown can still be scrolling when Tab leaves the selector, even
+// without a selection change. Only the focused button may correct it.
+for (const button of [byId("openA"), byId("openB")]) {
+  button.addEventListener("blur", cancelReveal);
+  button.addEventListener("keydown", cancelReveal);
+  button.addEventListener("focus", () => {
+    if (!button.matches(":focus-visible")) return;
+    function reveal() {
+      if (document.activeElement !== button) return;
+      const {top, bottom} = button.getBoundingClientRect();
+      if (top < 0 || bottom > window.innerHeight) button.scrollIntoView({block:"center"});
+    }
+    pendingReveal = reveal;
+    document.addEventListener("scrollend", reveal);
+  });
+}
 function search() {
   const needle = searchKey(query.value.trim());
   matches.replaceChildren();

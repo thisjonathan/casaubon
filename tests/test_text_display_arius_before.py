@@ -7,6 +7,21 @@ from tests.test_reader import snapshot
 
 
 class AriusSelectionTests(unittest.TestCase):
+    def test_tab_after_pagedown_rechecks_the_open_button_without_activation(self):
+        script = reader.render().partition("<script>")[2]
+        buttons = script.partition('for (const button of [byId("openA"), byId("openB")]) {')[2].partition("\n}")[0]
+        self.assertIn('button.addEventListener("focus",', buttons)
+        self.assertIn('button.addEventListener("blur", cancelReveal)', buttons)
+        self.assertIn('button.addEventListener("keydown", cancelReveal)', buttons)
+        self.assertIn('pendingReveal = reveal;', buttons)
+        self.assertIn('document.addEventListener("scrollend", reveal)', buttons)
+        self.assertRegex(buttons, (
+            r'function reveal\(\) \{\s*if \(document.activeElement !== button\) return;\s*'
+            r'const \{top, bottom\} = button\.getBoundingClientRect\(\);\s*'
+            r'if \(top < 0 \|\| bottom > window.innerHeight\) button\.scrollIntoView'
+        ))
+        self.assertNotRegex(buttons, r"openPassage\(|\.click\(|\.focus\(|matches\.value")
+
     def test_rapid_selection_rechecks_focus_when_page_scroll_ends(self):
         # Plain End is handled locally. Native page scrolling (e.g. PageDown)
         # can still finish after type-ahead has updated the Nicene preview.
