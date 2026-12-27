@@ -1,9 +1,14 @@
 """Check the two bibliography views against the catalog and registry."""
 
 import json
+import shutil
+import subprocess
+import sys
 import unittest
 from dataclasses import replace
 from importlib.util import find_spec
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from casaubon import catalog, registry
 from casaubon.registry import DOCS
@@ -147,6 +152,71 @@ class BibliographyTests(unittest.TestCase):
         self.assertIn("`` " + doc.url + " ``", md)
         self.assertIn("No direct grants linked", md)
         self.assertIn("No excerpt link", md)
+
+    def test_validation_diagnostics_and_recovery(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        shutil.copytree(registry.ROOT / "casaubon", root / "casaubon",
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        case = registry.CASES["01"]
+        folder = root / "sources" / case.name
+        folder.mkdir(parents=True)
+        shutil.copy(case.path, folder)
+        mapping = folder / "case.json"
+        original = (case.folder / "case.json").read_bytes()
+        invalid = json.loads(original)
+        invalid["documents"]["325"]["url"] = "http://example.org/"
+        path = root / "sources" / "catalog.json"
+        row = next(r for r in json.loads((registry.SOURCES / path.name).read_bytes())
+                   if r["id"] == "arius-ages")
+        valid = json.dumps([row])
+
+        def export(*args):
+            return subprocess.run([sys.executable, "-B", "-m", "casaubon.bibliography", *args],
+                                  cwd=root, capture_output=True)
+
+        def failure(*args):
+            result = export(*args)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b"")
+            self.assertNotIn(b"Traceback", result.stderr)
+            return result.stderr.decode("utf-8").removesuffix("\r\n").removesuffix("\n")
+
+        for args in ((), ("--json",)):
+            mapping.write_bytes(original)
+            path.write_text(valid, encoding="utf-8")
+            baseline = export(*args)
+            self.assertEqual(baseline.returncode, 0, baseline.stderr)
+            self.assertTrue(baseline.stdout)
+            self.assertEqual(baseline.stderr, b"")
+
+            mapping.write_text(json.dumps(invalid), encoding="utf-8")
+            details = []
+            for term, visible in (("a\nb", r"a\nb"), ("a\nc", r"a\nc"), (r"a\nb", r"a\\nb")):
+                bad = dict(row, grants=[f"god({term})"])
+                path.write_text(json.dumps([bad]), encoding="utf-8")
+                if not details:
+                    error = failure(*args)
+                    self.assertIn(str(mapping.resolve()).replace("\\", "\\\\"), error)
+                    self.assertIn("325 field 'url' needs an HTTPS source URL", error)
+                    self.assertNotIn("catalog.json", error)
+                    mapping.write_bytes(original)
+                error = failure(*args)
+                source = str(path.resolve()).replace("\\", "\\\\")
+                self.assertIn(source, error)
+                detail = error[error.index(source):]
+                details.append(detail)
+                with self.subTest(args=args, term=term):
+                    self.assertTrue(detail.isprintable(), repr(detail))
+                    self.assertIn("entry 1", detail)
+                    self.assertIn(f"got {visible} (unknown term)", detail)
+            self.assertEqual(len(set(details)), 3)
+            path.write_text(valid, encoding="utf-8")
+            recovered = export(*args)
+            self.assertEqual(recovered.returncode, 0, recovered.stderr)
+            self.assertEqual(recovered.stderr, b"")
+            self.assertEqual(recovered.stdout, baseline.stdout)
 
     def test_mismatched_inputs(self):
         p = catalog.load()[0]

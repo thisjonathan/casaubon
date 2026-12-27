@@ -85,6 +85,14 @@ python3.12 -B -m casaubon.bibliography
 python3.12 -B -m casaubon.bibliography --json
 ```
 
+If validation fails, both commands exit with status 2 and leave standard
+output empty. After the usage message, the error detail occupies one
+printable line on standard error. For example, if a catalog grant contains
+a line feed between `a` and `b`, the diagnostic shows `a\nb` alongside the
+catalog path and entry number. A literal backslash followed by `n` gives
+`a\\nb`. Escaping nonprintable characters and doubling backslashes keeps
+the rest of the term visible even in a log that retains only the error line.
+
 **John 15:26.** The index includes the editorial reading. The catalog
 adds the transcription and gloss, while the local reader shows the
 surrounding verse in each volume. The final query uses only the
