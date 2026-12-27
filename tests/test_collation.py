@@ -8,6 +8,7 @@ import subprocess
 import sys
 import unittest
 from dataclasses import replace
+from itertools import combinations
 from unittest.mock import patch
 
 from casaubon import catalog
@@ -140,6 +141,32 @@ class CollationTests(unittest.TestCase):
         self.assertEqual((pair["left"], pair["right"]), ("cyril-cross", "gregory-passion"))
         self.assertIn(["σαρκὶ", "σαρκί"], pair["rows"])
         self.assertIn(["σαρκὶ", None], pair["rows"])
+
+    def test_word_scans_are_local_to_each_report(self):
+        from casaubon import collation
+
+        ids = ["cyril-cross", "gregory-passion", "nicaea-before"]
+        mixed = [*ids, "leo-cross"]
+        excerpts = [p.excerpt for p in catalog.load() if p.id in ids]
+        for multiplicity in (False, True):
+            expected = [
+                self.collate(pair, multiplicity=multiplicity)["alignments"][0]
+                for pair in combinations(ids, 2)
+            ]
+            with patch.object(collation, "_words", wraps=collation._words) as scans:
+                for selection in (ids, mixed, ids):
+                    scans.reset_mock()
+                    with self.subTest(multiplicity=multiplicity, selection=selection):
+                        report = self.collate(selection, multiplicity=multiplicity)
+                        self.assertEqual(report["alignments"], expected)
+                        self.assertEqual(scans.call_count, 3)
+                        self.assertCountEqual([c.args[0] for c in scans.call_args_list], excerpts)
+
+                scans.reset_mock()
+                with self.subTest(multiplicity=multiplicity, output="text"):
+                    lines = list(collation._report(collation._select(mixed), multiplicity=multiplicity))
+                    self.assertEqual(sum(" · Left " in line for line in lines), 3)
+                    self.assertCountEqual([c.args[0] for c in scans.call_args_list], excerpts)
 
     def test_optimal_occurrence_pairs(self):
         self.assertIn("multiplicity", inspect.signature(self.collate).parameters)
