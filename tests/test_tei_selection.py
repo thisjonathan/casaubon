@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stderr, redirect_stdout
 from io import BytesIO, StringIO, TextIOWrapper
+from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -115,6 +116,27 @@ class SelectionTests(unittest.TestCase):
                         self.assertEqual(data, b"")
                         self.assertFalse(path.exists())
                         self.assertIn(f"{args[0]} may only be specified once", errors)
+
+    def test_catalog_selectors_rejected_before_search(self):
+        languages = ((), ("--language", "grc"), ("--language", "la"))
+        for key, joined, language in product(("seven", "none"), (False, True), languages):
+            document = (f"--document={key}",) if joined else ("--document", key)
+            with TemporaryDirectory() as folder:
+                path = Path(folder) / "selection.xml"
+                for output in ((), ("--output", str(path))):
+                    args = document + language + output
+                    with self.subTest(args=args):
+                        with patch.object(catalog, "search", wraps=catalog.search) as search:
+                            status, data, errors = self.run_cli(*args)
+                        self.assertEqual(status, 2)
+                        self.assertIn(f"unknown document {key!r}", errors)
+                        self.assertEqual(data, b"")
+                        self.assertFalse(path.exists())
+                        search.assert_not_called()
+
+        latin = next(p for p in catalog.load() if p.id == "nicaea-latin")
+        self.assertEqual(self.run_cli("--document", "325", "--language", "la"),
+                         (0, tei.render((latin,)), ""))
 
     def test_empty_or_invalid_selection_writes_nothing(self):
         with TemporaryDirectory() as folder:
