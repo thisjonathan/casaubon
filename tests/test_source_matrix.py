@@ -5,11 +5,78 @@ import unittest
 from unittest.mock import patch
 
 from casaubon import compare
+from casaubon.corpus import RULES
 from casaubon.registry import DOCS, ROOT, Document
 from casaubon.terms import SortError
 
 
 class SourceMatrixTests(unittest.TestCase):
+    def test_fixed_representatives_across_maximal_groups(self):
+        self.assertTrue(callable(getattr(compare, "fixed_representatives", None)))
+        blocks = [("John1526", "Augustine5"), ("381",), ("1439",)]
+        grants = {k: DOCS[k].claims for block in blocks for k in block}
+        query = "proceeds(spirit,father)"
+        readings = {"registered": (grants, RULES)}
+        john = ["John1526", "381", "1439"]
+        augustine = ["Augustine5", "381", "1439"]
+        whole = compare.common_representatives(blocks, readings, query)
+        self.assertEqual(whole["merged"], {"registered": False})
+        self.assertEqual(whole["intersection"], [john, augustine])
+        for index, name in ((1, "John1526"), (2, "Augustine5")):
+            pair = compare.common_representatives([blocks[0], blocks[index]], readings, query)
+            self.assertEqual(pair["intersection"], [[name, blocks[index][0]]])
+
+        result = compare.fixed_representatives(blocks, readings, query, max_checks=2)
+        self.assertEqual(result["maximal_groups"], {"registered": [[0, 1], [0, 2]]})
+        self.assertEqual((result["checked"], result["total"]), (2, 2))
+        self.assertFalse(result["truncated"])
+        self.assertIs(result["possible"], False)
+        self.assertEqual(result["selections"], [])
+
+        reduced = {"withheld": (grants, RULES.keys() - {"jointfather"})}
+        hit = compare.fixed_representatives(blocks, reduced, query, max_checks=1)
+        self.assertEqual(hit["maximal_groups"], {"withheld": [[0, 1]]})
+        self.assertTrue(hit["truncated"])
+        self.assertIs(hit["possible"], True)
+        self.assertEqual(hit["selections"], [john])
+        reverse = [blocks[0][::-1], *blocks[1:]]
+        for limit in (0, 1):
+            miss = compare.fixed_representatives(reverse, reduced, query, max_checks=limit)
+            self.assertEqual((miss["checked"], miss["total"]), (limit, 2))
+            self.assertTrue(miss["truncated"])
+            self.assertIsNone(miss["possible"])
+            self.assertEqual(miss["selections"], [])
+        complete = compare.fixed_representatives(reverse, reduced, query, max_checks=2)
+        self.assertEqual(complete["selections"], [john])
+        self.assertIn("jointfather", RULES)
+
+    def test_fixed_names_allow_different_proofs_of_a_denial(self):
+        self.assertTrue(callable(getattr(compare, "fixed_representatives", None)))
+        denial, joint = "!soleorigin(spirit,father)", "jointorigin(spirit,father,word)"
+        blocks = [("a", "b"), ("c",)]
+        def trial(a):
+            records = {"a": a, "b": {joint}, "c": {denial, joint}}
+            return {"direct": (records, []),
+                    "derived": (dict(records, c={joint}), ["jointnotsole"])}
+
+        result = compare.fixed_representatives(blocks, trial({denial}), denial)
+        self.assertIs(result["possible"], False)
+        readings = trial({denial, joint})
+        result = compare.fixed_representatives(blocks, readings, denial)
+        self.assertEqual(result["selections"], [["a", "c"]])
+        for limit in (-1, True, 1.5):
+            with self.assertRaises(ValueError):
+                compare.fixed_representatives(blocks, readings, denial, max_checks=limit)
+
+    def test_fixed_representatives_check_singletons_with_split_premises(self):
+        self.assertTrue(callable(getattr(compare, "fixed_representatives", None)))
+        blocks = [("a", "b"), ("c",)]
+        records = {"a": {"god(word)"}, "b": {"born(word,mary,human)"}, "c": set()}
+        readings = {"accepted": (records, ["title"]), "withheld": (records, [])}
+        result = compare.fixed_representatives(blocks, readings, "theotokos(mary)")
+        self.assertEqual(result["maximal_groups"], {"accepted": [[0]], "withheld": []})
+        self.assertIs(result["possible"], False)
+
     def cli(self, *args):
         return subprocess.run([sys.executable, "-B", "-m", "casaubon.compare", *args],
                               cwd=ROOT, capture_output=True, encoding="utf-8")
