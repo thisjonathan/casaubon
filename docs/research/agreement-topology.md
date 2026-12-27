@@ -277,7 +277,7 @@ sets of direct grants sufficient for the signed assertion $q$. For a
 selection $Q$ of questions form the incidence relation
 
 $$
-d\,R\,(q,S)\quad\Longleftrightarrow\quad
+d\mathrel{R}(q,S)\quad\Longleftrightarrow\quad
 q\in Q,\quad S\in\mathcal M_q,\quad S\subseteq D_d.
 $$
 
@@ -329,7 +329,7 @@ CDE, then D with DE. At every step the smaller face has exactly one
 proper coface. Each removal is an elementary collapse, leaving the
 three sides BC, BE and CE of a circle.
 
-This gives the homotopy types $S^1\sqcup\{\ast\}$ for each exceptional
+This gives the homotopy types $S^1\sqcup\lbrace\ast\rbrace$ for each exceptional
 pair and $S^1$ for the triple. In particular these spaces have no
 higher homology or integral torsion. The conclusion uses the incidence
 relation and the collapses. The first Betti number alone could never
@@ -396,8 +396,8 @@ inclusion of $K$ in $K'$. Since a nonempty simplex is contractible,
 reduced Mayer–Vietoris gives the exact segment
 
 $$
-H_1(L)\xrightarrow{i_*} H_1(K)\xrightarrow{j_*} H_1(K')
-\longrightarrow \widetilde H_0(L)\xrightarrow{i_*}\widetilde H_0(K).
+H_1(L)\xrightarrow{i_{\ast}} H_1(K)\xrightarrow{j_{\ast}} H_1(K')
+\longrightarrow \widetilde H_0(L)\xrightarrow{i_{\ast}}\widetilde H_0(K).
 $$
 
 Thus **an old class dies exactly when it has a representative in
@@ -412,7 +412,7 @@ contributes zero. In particular,
 
 $$
 \beta_1(K')-\beta_1(K)=c-b-
-\operatorname{rank}\bigl(H_1(L)\to H_1(K)\bigr).
+\mathrm{rank}\bigl(H_1(L)\to H_1(K)\bigr).
 $$
 
 There is a sharper conclusion when **every pooled proof was available
@@ -550,7 +550,7 @@ both agreements at once.
 The [implementation](../../casaubon/agreement.py) also computes the
 rank directly from all edges and triangles. Over the field of two
 elements, the common dimension of first homology and cohomology is
-$|E|-\operatorname{rank}\partial_1-\operatorname{rank}\partial_2$.
+$|E|-\mathrm{rank}(\partial_1)-\mathrm{rank}(\partial_2)$.
 Adjoining the three-edge cycle to the triangle boundaries raises
 their rank precisely when the cycle survives. An
 [independent test](../../tests/test_agreement_topology.py) reconstructs
