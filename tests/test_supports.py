@@ -432,6 +432,93 @@ class SupportTests(unittest.TestCase):
                            preserve=[flip(PRIOR)])
         self.assertEqual(conflict["families"]["left_only"][PRIOR], (((), ()),))
 
+    def test_absent_against_exhaustive_forward_closure(self):
+        self.assertIn("absent", signature(self.api.compare_withdrawals).parameters)
+        compare = self.api.compare_withdrawals
+        cross = "crucified(word,human)"
+        anathemas = ("325", "Closing anathemas §2")
+        for query, docs, omitted, forbidden, unit, total, expected in (
+            (PRIOR, ("Arius", "325"), ("Arius", PRIOR), flip(PRIOR), "passage", 8, anathemas),
+            (HUMAN, ("Cyril12",), ("Cyril12", HUMAN), cross, "passage", 2, None),
+            (HUMAN, ("Cyril12",), ("Cyril12", HUMAN), cross, "grant", 4, ("Cyril12", cross)),
+        ):
+            grants = {(d, p) for d in docs for p in DOCS[d].claims}
+
+            def key(d, p):
+                return d, p if unit == "grant" else DOCS[d].claims[p]
+
+            keys = sorted({key(*g) for g in grants})
+            self.assertEqual(1 << len(keys), total)
+            trials = {}
+            for mask in range(total):
+                lost = frozenset(k for i, k in enumerate(keys) if mask & (1 << i))
+                kept = {g for g in grants if key(*g) not in lost}
+                trials[lost] = (closure({p for d, p in kept}),
+                                closure({p for d, p in kept - {omitted}}))
+            if query == PRIOR:
+                for lost, verdicts in (((), ("both", "opposed")), ((anathemas,), ("supported", "open"))):
+                    self.assertEqual(tuple(status(c, query) for c in trials[frozenset(lost)]), verdicts)
+
+            report = compare(query, docs=docs, unit=unit, right_omit=[omitted], absent=[forbidden])
+            self.assertFalse(report["truncated"])
+            families = report["families"]
+            self.assertEqual(families["left_only"][query], () if expected is None else (((expected,), ()),))
+            swapped = compare(query, docs=docs, unit=unit, left_omit=[omitted], absent=[forbidden])
+            self.assertEqual(swapped["families"], dict(left_only=families["right_only"],
+                                                       right_only=families["left_only"]))
+            for side in ("left_only", "right_only"):
+                for sign in (query, flip(query)):
+                    valid = {lost for lost, (left, right) in trials.items()
+                             if forbidden not in left | right and
+                             sign in (left - right if side == "left_only" else right - left)}
+                    minima = {s for s in valid if not any(t < s for t in valid)}
+                    self.assertEqual({frozenset(e + r) for e, r in families[side][sign]}, minima)
+
+    def test_absent_joint_constraints_and_shared_limits(self):
+        self.assertIn("absent", signature(self.api.compare_withdrawals).parameters)
+        compare = self.api.compare_withdrawals
+        denial = flip(PRIOR)
+        options = dict(docs=["325", "Arius"], right_omit=[("Arius", PRIOR)])
+        plain = compare(PRIOR, **options)
+        self.assertNotIn("absent", plain)
+        self.assertEqual(plain, compare(PRIOR, absent=[], **options))
+        self.assertEqual(plain["families"]["left_only"][PRIOR], (((), ()),))
+        empty = {PRIOR: (), denial: ()}
+        for change in (dict(preserve=[denial]), dict(local={denial: "fixed"}),
+                       dict(absent=[PRIOR, denial])):
+            report = compare(PRIOR, **(options | dict(absent=[denial]) | change))
+            self.assertEqual(report["families"], dict(left_only=empty, right_only=empty))
+        for invalid in (None, denial, [None], ["suffered(divine,human)"]):
+            with self.assertRaises(ValueError):
+                compare(PRIOR, absent=invalid, **options)
+
+        # A derived sign outside the query graph needs its own cut. Keeping
+        # the birth and suffering passages forces all three rule withdrawals.
+        derived = compare(HUMAN, docs=["431", "Cyril12"], right_omit=[("Cyril12", HUMAN)],
+                          rules=["title", "passion", "cross"], absent=["theotokos(mary)"],
+                          preserve=["sameperson(child,word)", "!suffered(word,divine)"])
+        self.assertEqual(derived["families"]["left_only"][HUMAN],
+                         (((), ("cross", "passion", "title")),))
+
+        # Each side alone supplies one forbidden sign. Both must lose it.
+        created = "!created(word)"
+        options.update(left_omit=[("325", created)], right_omit=[("Arius", PRIOR), ("325", denial)],
+                       preserve=["beforeages(word)"], absent=[denial, created])
+        full = compare(PRIOR, **options)
+        self.assertEqual(full["absent"], (created, denial))
+        self.assertEqual(full, compare(PRIOR, **dict(options, absent=iter([created, denial, created]))))
+        pair = (("325", "Closing anathemas §2"), ("325", "Profession §1"))
+        self.assertEqual(full["families"], dict(left_only={PRIOR: ((pair, ()),), denial: ()},
+                                                right_only=empty))
+        for budget, count in (("max_requirements", "requirement_checks"),
+                              ("max_combinations", "combination_checks")):
+            limit = full[count]
+            self.assertGreater(limit, 0)
+            partial = compare(PRIOR, **options, **{budget: limit - 1})
+            self.assertTrue(partial["truncated"])
+            self.assertIsNone(partial["families"])
+            self.assertEqual(compare(PRIOR, **options, **{budget: limit})["families"], full["families"])
+
     def test_supplier_inclusion_two_letters(self):
         self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
         query = "theotokos(mary)"

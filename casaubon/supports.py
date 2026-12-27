@@ -56,25 +56,30 @@ def distinguishing_withdrawals(query, *, docs, omit, rules=(), unit="passage", l
 
 
 def compare_withdrawals(query, *, docs, left_omit=(), right_omit=(), rules=(), unit="passage",
-                        local=None, preserve=(), max_requirements=4096, max_combinations=4096):
+                        local=None, preserve=(), absent=(), max_requirements=4096, max_combinations=4096):
     """Compare two collections of omitted (document, signed claim) grants.
 
     families maps left_only and right_only to signed families of minimal
     shared withdrawals. The named side alone retains a proof of that sign.
     Each signed claim in preserve must still have a proof on both sides.
-    Its opposite is unconstrained unless separately listed.
+    Each signed claim in absent must lack a proof on both sides.
+    These constraints leave the opposite sign free unless separately listed.
     Both budgets span both accounts, signs and directions. Either cutoff
     suppresses all families. Local grants and unlisted rules stay fixed.
     """
-    if isinstance(preserve, str):
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
+                        accounts=(left_omit, right_omit), preserve=_signed_claims(preserve),
+                        absent=_signed_claims(absent))
+
+
+def _signed_claims(values):
+    if isinstance(values, str):
         raise ValueError("Expected a collection of signed claims.")
     try:
-        claims = iter(preserve)
+        claims = iter(values)
     except TypeError as error:
         raise ValueError("Expected a collection of signed claims.") from error
-    protected = tuple(sorted({typed(p) for p in claims}))
-    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
-                        accounts=(left_omit, right_omit), preserve=protected)
+    return tuple(sorted({typed(p) for p in claims}))
 
 
 def _omissions(values, pool):
@@ -96,7 +101,7 @@ def _omissions(values, pool):
 
 
 def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
-                 *, accounts=None, single=False, preserve=()):
+                 *, accounts=None, single=False, preserve=(), absent=()):
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
         if type(limit) is not int or limit < 0:
@@ -120,7 +125,9 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
 
     if preserve:
         report["preserve"] = preserve
-    roots = tuple(dict.fromkeys(signs + preserve))
+    if absent:
+        report["absent"] = absent
+    roots = tuple(dict.fromkeys(signs + preserve + absent))
     graph = _subgraph(build_graph(pool, local=local), roots)
     # Filter direct steps before minimization. A different proof from the
     # same passage may otherwise have been absorbed. Empty alternatives
@@ -151,6 +158,7 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
             directions.append(("right_only", first, second))
 
     protected = tuple(account[p] for account in results.values() for p in preserve)
+    forbidden = tuple(route for account in results.values() for p in absent for route in account[p])
     unavailable = any(not proofs for proofs in protected)
     families = {}
     for direction, losing, winning in directions:
@@ -163,6 +171,10 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
                 signed[sign] = ()
             else:
                 survivors = () if winning is None else (winning[sign],) + protected
+                # Restoring inputs can revive a forbidden proof. Hit all such
+                # routes together with the losing side's before testing survivors.
+                if forbidden:
+                    routes = dict.fromkeys(routes + forbidden)
                 signed[sign] = _cut_family(routes, survivors, report)
                 if signed[sign] is None:
                     return report

@@ -319,8 +319,43 @@ withdrawal meets these conditions, restoring inputs down to a minimal
 cut preserves every one of those proofs by monotonicity. Thus filtering
 the minimal cuts is complete. This is the downward closure under withdrawal
 corresponding to [upward closure under addition](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
-Requiring the opposite sign to stay absent would break the argument,
-because restoration could bring back a proof of that sign.
+
+### When must the other account fall silent?
+
+The [opening clause of §4 in Arius’s letter](../../sources/catalog.json#L18-L31)
+and the [second proposition quoted at Nicaea](../../sources/catalog.json#L65-L78)
+both speak of the Son’s nonexistence before generation. Whose assertion
+is it? The reading of `Arius` isolates the first alternative in his list.
+The short excerpt from `325` omits the frame in which the council condemns
+the proposition. Treating the quotation as an affirmation would let the
+council supply the very claim we are trying to isolate in the letter.
+
+With the condemnation recorded as a denial, omitting Arius’s affirmation
+on the right already distinguishes the accounts. The left has evidence
+for both signs and the right has only the denial. For the left to give
+unopposed support and the right to fall silent, **the closing anathemas
+must go**. Withdrawing that passage alone changes `BOTH` and `OPPOSED`
+to `SUPPORTED` and `OPEN`. The latter records what the remaining
+fragment leaves undecided.
+
+Filtering the old minima would miss this answer. The only old minimum
+is the empty withdrawal, and restoring the anathemas would restore the
+denial. For a left-only result, a single cut must meet **every proof
+of the selected sign on the right and every proof of each forbidden
+sign on either side**. Any successful withdrawal contains a minimal
+such cut. Restoring everything
+outside it preserves the distinguishing proof and every required proof
+on both sides, while the cut still blocks all the specified routes.
+Conversely, removing any member of that cut revives at least one blocked
+proof. This is the same minimal-cut argument applied to a larger family.
+
+Whether such a cut leaves a witness standing depends on what can be
+withdrawn separately. In `Cyril12` alone, suppose the shorter account
+omits suffering and neither account may establish crucifixion. Withholding
+`cross` would leave the crucifixion clause intact. Losing the whole
+anathema would also cost the fuller account its testimony to suffering.
+Only at grant scale can the editor withdraw crucifixion alone and leave
+the first clause to speak for itself.
 
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
@@ -602,8 +637,8 @@ surviving proofs fall outside the counters. Growth can be exponential.
 `preserve` accepts a collection of typed signed claims. An empty collection
 leaves the comparison unchanged. The report records nonempty requirements
 as a sorted tuple without duplicates. Their proof routes share the query’s
-requirement budget and common premises, while only the two query signs
-generate cuts. If either account lacks a required proof at baseline,
+requirement budget and common premises. With `preserve` alone, only the
+two query signs generate cuts. If either account lacks a required proof at baseline,
 a completed search returns empty families in both directions. Either
 budget cutoff still gives `truncated=True` and `families=None`.
 
@@ -635,6 +670,34 @@ the affirmation from Arius. Even before a withdrawal the answer to
 `priorabsence(word)` is `BOTH` on the left and `OPPOSED` on the right.
 The signed denial supplies evidence in its own right. It cannot establish
 that a proof of the affirmation is impossible.
+
+### Require a sign to be absent from both accounts
+
+```python
+from casaubon.supports import compare_withdrawals
+
+p = "priorabsence(word)"
+report = compare_withdrawals(
+    p, docs=["Arius", "325"], right_omit=[("Arius", p)], absent=["!" + p],
+    max_requirements=3, max_combinations=3)
+assert not report["truncated"]
+loss = ("325", "Closing anathemas §2")
+assert report["families"]["left_only"][p] == (((loss,), ()),)
+```
+
+The keyword `absent` accepts an iterable of typed signed claims. A bare
+string or an ill-typed claim raises `ValueError`. The report lists distinct
+signs in sorted order under `absent` only when the collection is nonempty.
+Each constraint concerns just the sign named. A fixed local proof of a
+forbidden sign or a request to preserve that same sign leaves no solution.
+An empty family then means no distinction meets all the constraints.
+
+Both limits default to 4096 and span both accounts and directions.
+The extra roots share the requirement budget. Each cut calculation
+counts identical routes only once across the losing and forbidden proofs.
+The combination limit covers cut products, excluding survivor tests.
+Either cutoff returns `truncated=True` and `families=None`. The number
+of minimal cuts can grow exponentially.
 
 ### Combine passage requirements across all 22 documents
 
