@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,3 +118,28 @@ class InventoryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, b"")
         self.assertIn(b"unrecognized arguments", result.stderr)
+
+    def test_describe_recovery_after_argument_errors(self):
+        def describe_json():
+            result = self.invoke("describe", "--json")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr, b"")
+            return json.loads(result.stdout)
+
+        baseline = describe_json()
+        result = self.invoke("describe", "--json", "--bogus", "extra")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, b"")
+        self.assertIn(b"--bogus", result.stderr)
+        self.assertIn(b"extra", result.stderr)
+
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "inventory.json"
+            sentinel = b"existing inventory\n"
+            destination.write_bytes(sentinel)
+            result = self.invoke("describe", "--json=1", "--output", str(destination))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"")
+            self.assertIn(b"argument --json", result.stderr)
+            self.assertEqual(destination.read_bytes(), sentinel)
+            self.assertEqual(describe_json(), baseline)
