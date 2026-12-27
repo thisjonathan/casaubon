@@ -57,6 +57,33 @@ class ComparisonTests(unittest.TestCase):
                         timeline.evidence_history(saved, **filters)
                     grounds.assert_not_called()
 
+    def test_saved_pool_order_must_match_duplicate_local_attribution(self):
+        title = "theotokos(mary)"
+        lines = ["A + theotokos(mary)", "B + theotokos(mary)"]
+        a = ["theotokos(mary)  ←  A, turn 1"]
+        b = ["theotokos(mary)  ←  B, turn 2"]
+        first = (1, "gained", a)
+        for pool, expected in (("A&B", [first]),
+                               ("B&A", [first, (2, "retracted", a), (2, "gained", b)])):
+            _, record = timeline.trace(lines, pool, title)
+            saved = json.loads(json.dumps(record, sort_keys=True))
+            self.assertEqual(timeline.evidence_history(saved), timeline.evidence_history(record))
+            events = timeline.evidence_history(saved, speaker=pool)
+            self.assertEqual([(e["line"], e["change"], e["proof"]) for e in events], expected)
+            self.assertTrue(all(e["verdict"] == "SUPPORTED" for e in events))
+
+        _, record = timeline.trace(lines, "A&B", title)
+        saved = json.loads(json.dumps(record, sort_keys=True))
+        saved["perspective"] = "B&A"
+        with self.assertRaisesRegex(ValueError, "Expected one of B, A, B&A"):
+            timeline.evidence_history(saved, speaker="A&B")
+        with patch.object(timeline, "_grounds", wraps=timeline._grounds) as grounds:
+            with self.assertRaisesRegex(ValueError, "perspective.*after line 2.*local"):
+                timeline.evidence_history(saved)
+            grounds.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "perspective.*after line 2.*local"):
+            timeline.compare(saved)
+
     def test_saved_perspective_requires_a_string(self):
         _, record = timeline.trace(["C + theotokos(mary)"], "A&B&C", "theotokos(mary)")
         for fields in ({}, {"perspective": None}, {"perspective": ["A", "B", "C"]}):

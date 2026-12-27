@@ -168,6 +168,16 @@ def _check_snapshot_speakers(record, pool, people):
         speakers = snapshot.get("speakers")
         if not isinstance(speakers, dict) or speakers.keys() != expected:
             raise ValueError(f"Trace perspective {pool!r} disagrees with {location} snapshot speakers.")
+        # Session.context keeps the first holder in pool order, even after JSON key sorting.
+        local = {}
+        for name in people:
+            voice = speakers[name]
+            if not isinstance(voice, dict) or not isinstance(voice.get("claims"), dict):
+                raise ValueError(f"Invalid claims for {name!r} in {location} snapshot.")
+            for claim, origin in voice["claims"].items():
+                local.setdefault(claim, origin)
+        if snapshot.get("local") != local:
+            raise ValueError(f"Trace perspective {pool!r} disagrees with {location} snapshot local attribution.")
 
     check_speakers(record["initial"], "initial")
     for turn in record["turns"]:

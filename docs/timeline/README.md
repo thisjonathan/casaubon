@@ -254,9 +254,10 @@ scans any turns, even on an empty trace.
 
 Selecting a speaker filters the events of a recorded pool. To change
 the pool itself, replay the moves with `trace`. After checking the filters,
-`evidence_history` checks the speaker names in every snapshot against
-`perspective`, even when `speaker` selects just one view. A mismatch
-raises `ValueError` before any evidence is computed.
+`evidence_history` checks both the speaker names and the pooled local
+attributions in every snapshot against `perspective`, even when `speaker`
+selects just one view. A mismatch raises `ValueError` before any evidence
+is computed.
 
 The Python function takes a complete trace and returns the list under
 `events` in evidence JSON. The envelope also carries `source`, `perspective`
@@ -325,14 +326,35 @@ assert row["distributed"] == {}
 assert evidence_history(record, speaker="A&B") == []
 ```
 
-The saved `perspective` string supplies the order of the speakers. For
-example, `"B&A"` still puts B first when a JSON writer sorts the keys
-of `speakers` alphabetically. Both `compare` and `evidence_history`
-raise `ValueError` before computing results if `perspective` is
-missing or is not a string, or if its names differ from the `speakers`
-keys in the initial snapshot or any `before` or `after` snapshot.
-`compare` checks the search budget first.
-Matching names alone cannot establish the original order or verify saved proofs.
+Even with the same speakers, the order can matter. Suppose A affirms
+the title and B then does the same. Both pools retain `SUPPORTED`, but
+the first speaker in pool order who holds the claim supplies its origin.
+For `A&B`, A keeps that place throughout. For `B&A`, A supplies the only
+ground on turn 1. On turn 2 the pool retracts A’s attribution and gains
+B’s, although A still affirms the title.
+
+```python
+import json
+from casaubon.timeline import evidence_history, trace
+
+lines = ["A + theotokos(mary)", "B + theotokos(mary)"]
+_, record = trace(lines, "B&A", "theotokos(mary)")
+saved = json.loads(json.dumps(record, sort_keys=True))
+events = evidence_history(saved, speaker="B&A")
+assert [(e["line"], e["change"]) for e in events] == [
+    (1, "gained"), (2, "retracted"), (2, "gained")]
+```
+
+Both `compare` and `evidence_history` take the order from the saved
+`perspective` string, so sorting JSON keys leaves the result intact.
+In the initial snapshot and every `before` and `after` snapshot, they
+check the `speakers` keys and reconstruct `local` from the individual
+`claims` in that order. Relabeling an `A&B` trace as `B&A` leaves A’s
+origin on turn 2 and fails this check. A mismatch or a missing or
+non-string perspective raises `ValueError` before either function
+computes results. The search budget or evidence filters are checked
+before the snapshots. When two orders select the same origins, this
+check cannot distinguish them. It cannot authenticate saved proofs.
 
 `compare(record)` returns the comparison JSON's `turns` list. The envelope
 keeps `source`, `perspective` and `question`. Each row has `line`, `text`,
