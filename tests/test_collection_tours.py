@@ -13,6 +13,54 @@ from casaubon.registry import ROOT
 
 
 class TourTests(unittest.TestCase):
+    def test_close_error_after_full_write_allows_retry(self):
+        expected = collection.render().encode("utf-8")
+        original_open = Path.open
+
+        def failing_open(path, mode="r", **kwargs):
+            stream = original_open(path, mode, **kwargs)
+            if "x" in mode:
+                close = stream.close
+
+                def fail_close():
+                    close()
+                    self.assertEqual(path.read_bytes(), expected)
+                    raise OSError("close failed")
+
+                stream.close = fail_close
+            return stream
+
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / "reading tours.html"
+            args = ["--output", str(output)]
+            err = StringIO()
+            with patch.object(Path, "open", failing_open), patch("sys.stderr", err):
+                with self.assertRaises(SystemExit) as failure:
+                    collection.main(args)
+            self.assertEqual(failure.exception.code, 2)
+            self.assertIn(str(output), err.getvalue())
+            self.assertIn("close failed", err.getvalue())
+            self.assertFalse(output.exists())
+            self.assertEqual(list(output.parent.iterdir()), [])
+            collection.main(args)
+            self.assertEqual(output.read_bytes(), expected)
+            self.assertEqual(list(output.parent.iterdir()), [output])
+
+    def test_existing_output_survives_invalid_and_valid_arguments(self):
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / "reading tours.html"
+            sentinel = b"existing\x00\xff"
+            output.write_bytes(sentinel)
+            for extra in (["--tour", "person"], []):
+                with self.subTest(extra=extra):
+                    err = StringIO()
+                    with patch("sys.stderr", err), self.assertRaises(SystemExit) as failure:
+                        collection.main(["--output", str(output), *extra])
+                    self.assertEqual(failure.exception.code, 2)
+                    self.assertIn("--tour" if extra else str(output), err.getvalue())
+                    self.assertEqual(output.read_bytes(), sentinel)
+                    self.assertEqual(list(output.parent.iterdir()), [output])
+
     def test_write_error_identifies_output_and_allows_retry(self):
         expected = collection.render().encode("utf-8")
         original_open = Path.open
