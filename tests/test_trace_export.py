@@ -4,6 +4,7 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree
 
 from casaubon import dialogue, replay_html
@@ -144,6 +145,55 @@ class PrintRangeTests(unittest.TestCase):
         self.assertIn("APPLIES  title · requested rule", text(moves[9]))
         self.assertEqual(len(moves[9].findall("pre")), 2)
         self.assertNotIn("1994", self.initial + "".join(map(text, moves)) + self.key)
+
+    def test_retry_after_partial_buffer_flush(self):
+        args = ["07", "--print-range", "1", "1", "--output"]
+        control = self.path.with_name("control.html")
+        replay_html.main([*args, str(control)])
+        expected = control.read_bytes()
+        self.assertGreater(len(expected), 1024)
+        original_open = Path.open
+        prefixes = []
+
+        def limited_open(path, mode="r", *args, **kwargs):
+            stream = original_open(path, mode, *args, **kwargs)
+            if path == self.path and mode == "x":
+                # Let the buffer retry a real short byte write, then fail
+                # every remaining flush, including any retry during close.
+                raw = stream.buffer.raw
+                write = raw.write
+
+                def limited_write(data):
+                    remaining = 1024 - raw.tell()
+                    if remaining > 0:
+                        return write(data[:remaining])
+                    prefixes.append(path.read_bytes())
+                    raise OSError("injected file size limit")
+
+                raw.write = limited_write
+            return stream
+
+        def failed_export():
+            err = StringIO()
+            with redirect_stderr(err), self.assertRaises(SystemExit) as error:
+                replay_html.main([*args, str(self.path)])
+            self.assertEqual(error.exception.code, 2)
+            self.assertIn(str(self.path), err.getvalue())
+            return err.getvalue()
+
+        with patch.object(Path, "open", limited_open):
+            self.assertIn("injected file size limit", failed_export())
+        self.assertTrue(prefixes)
+        self.assertEqual(set(prefixes), {expected[:1024]})
+        self.assertFalse(self.path.exists())
+        self.assertEqual(list(self.path.parent.iterdir()), [control])
+
+        replay_html.main([*args, str(self.path)])
+        self.assertEqual(self.path.read_bytes(), expected)
+        self.path.write_bytes(b"keep\x00original")
+        failed_export()
+        self.assertEqual(self.path.read_bytes(), b"keep\x00original")
+        self.assertCountEqual(self.path.parent.iterdir(), [control, self.path])
 
     def test_invalid_bounds_leave_no_file(self):
         for first, last in [(0, 1), (3, 2), (1, 18)]:
