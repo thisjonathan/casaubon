@@ -1,6 +1,12 @@
 """Check the offline reference against the live language and document closures."""
 from html import unescape
+import json
+from pathlib import Path
 import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
@@ -16,6 +22,59 @@ class GlossaryTests(unittest.TestCase):
         from casaubon import glossary
         self.assertTrue(hasattr(glossary, "render"))
         self.render = glossary.render
+
+    def test_cli_reports_first_input_error_without_traceback(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(ROOT / "casaubon", root / "casaubon",
+                            ignore=shutil.ignore_patterns("__pycache__"))
+            for case in dialogue.CASES.values():
+                folder = root / "sources" / case.name
+                folder.mkdir(parents=True)
+                for name in ("case.json", "dialogue.txt"):
+                    shutil.copyfile(case.folder / name, folder / name)
+
+            def run():
+                return subprocess.run([sys.executable, "-B", "-m", "casaubon.glossary"],
+                                      cwd=root, capture_output=True)
+
+            def check_error(*details):
+                result = run()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, b"")
+                message = result.stderr.decode("utf-8")
+                for detail in details:
+                    self.assertIn(detail, message)
+                self.assertNotIn("Traceback", message)
+                return message
+
+            path = root / "sources/catalog.json"
+            with self.subTest("missing catalog"):
+                check_error("catalog.json")
+            path.write_text("[]", encoding="utf-8")
+            with self.subTest("empty catalog"):
+                check_error("catalog.json", "nonempty passage list")
+
+            original = (ROOT / "sources/catalog.json").read_bytes()
+            rows = json.loads(original)
+            index = next(i for i, row in enumerate(rows) if row["id"] == "leo-cross")
+            rows[index]["grants"] = ["suffered(word,human)"]
+            path.write_text(json.dumps(rows), encoding="utf-8")
+            transcript = root / "sources/07-wills/dialogue.txt"
+            lines = transcript.read_bytes()
+            transcript.write_bytes(b"B read will persnal\n")
+            with self.subTest("catalog precedes transcript"):
+                message = check_error("catalog.json", f"entry {index + 1}",
+                                      "suffered(word,human) is not a direct grant of Leo28")
+                self.assertNotIn("Unknown reading", message)
+            path.write_bytes(original)
+            with self.subTest("transcript"):
+                check_error("07-wills/dialogue.txt:1", "Unknown reading")
+            transcript.write_bytes(lines)
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr, b"")
+            self.assertEqual(result.stdout, self.render().encode("utf-8"))
 
     def trial_rows(self):
         rows = re.findall(r"<li>(.*?)</li>", self.render())

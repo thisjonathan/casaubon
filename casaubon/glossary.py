@@ -199,8 +199,13 @@ def render():
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    sys.stdout.buffer.write(render().encode("utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    try:
+        page = render()
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    sys.stdout.buffer.write(page.encode("utf-8"))
 
 
 if __name__ == "__main__":
