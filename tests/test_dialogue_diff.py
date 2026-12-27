@@ -153,12 +153,21 @@ class DialogueDiffTests(unittest.TestCase):
         prefix = (b"use 681\nA read will natural\nA ? one will\nB read will personal\n"
                   b"B ? one will\nB uses 2014\nB ? one will\n")
         damaged = prefix + "# §8 ".encode() + b"\x96 Cairo\n"
+        valid_prefix = damaged[:damaged.index(b"\x96")]
+        self.assertEqual(valid_prefix, prefix + b"# \xc2\xa78 ")
+        self.assertEqual((len(valid_prefix.decode()), len(valid_prefix)), (105, 106))
         revised = (b"use 681\nB read will personal\nB ? one will\nA read will personal\n"
                    b"A ? one will\nB ? one will\nA ? count(naturalwills,one) # exact\n")
         with tempfile.TemporaryDirectory() as directory:
             left = Path(directory) / "left.txt"
             right = Path(directory) / "right.txt"
             cmd = [sys.executable, "-B", "-m", "casaubon.dialogue_diff", str(left), str(right)]
+
+            def assert_inputs_unchanged(before, after):
+                self.assertEqual(set(Path(directory).iterdir()), {left, right})
+                self.assertEqual(left.read_bytes(), before)
+                self.assertEqual(right.read_bytes(), after)
+
             for options in ([], ["--json"]):
                 for before, after, path, location in (
                     (b"", b"\x96", right, "1 Invalid UTF-8 at byte 1."),
@@ -178,6 +187,7 @@ class DialogueDiffTests(unittest.TestCase):
                         self.assertEqual(result.stdout, b"")
                         self.assertIn(f"{path}:{location}", result.stderr.decode())
                         self.assertNotIn(b"Traceback", result.stderr)
+                        assert_inputs_unchanged(before, after)
 
                 repaired = damaged.replace(b"\x96", "–".encode())
                 left.write_bytes(repaired)
@@ -185,10 +195,15 @@ class DialogueDiffTests(unittest.TestCase):
                 result = subprocess.run(cmd + options, cwd=ROOT, capture_output=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(result.stderr, b"")
+                assert_inputs_unchanged(repaired, revised)
                 rows = self.diff.compare(repaired.decode().splitlines(), revised.decode().splitlines())
                 self.assertEqual([(r["kind"], (r["left"] or {}).get("line"), r["right"]["line"])
                                   for r in rows],
                                  [("typed", 3, 7), ("typed", 5, 3), ("typed", 7, 6), ("insertion", None, 5)])
+                self.assertEqual([((r["left"] or {}).get("verdict"), r["right"]["verdict"],
+                                   r["changes"]) for r in rows],
+                                 [("OPPOSED", "OPPOSED", []), ("OPEN", "OPEN", []),
+                                  ("SUPPORTED", "OPEN", ["verdict", "grounds"]), (None, "OPEN", [])])
                 if options:
                     self.assertEqual(json.loads(result.stdout), rows)
                 else:
