@@ -137,6 +137,35 @@ class SensitivityTests(unittest.TestCase):
             self.assertEqual(report["rules"], ["cross"])
             self.assertEqual(set(report["baseline"]), set(dialogue.close(["431"])))
 
+    def test_selection_diagnostics_and_empty_rule_recovery(self):
+        documents = "Give a collection of document keys."
+        rules = "Give a collection of rule keys."
+        for api in (self.analyze, self.pair_api()):
+            with self.subTest(api=api.__name__, limit=-1):
+                with self.assertRaises(ValueError) as caught:
+                    api(docs=431, rules=None, max_checks=-1)
+                self.assertEqual(str(caught.exception), "max_checks must be a nonnegative integer.")
+
+            for limit in (1, 0):
+                for docs, labels, expected in (
+                    (431, [], documents),
+                    (None, [], documents),
+                    (["431"], None, rules),
+                    ([431], [], "Unknown document 431."),
+                    (["431"], [None], "Unknown rule None."),
+                    (431, ["Cross"], documents),
+                ):
+                    with self.subTest(api=api.__name__, limit=limit, docs=docs, rules=labels):
+                        with self.assertRaises(ValueError) as caught:
+                            api(docs=docs, rules=labels, max_checks=limit)
+                        self.assertEqual(str(caught.exception), expected)
+
+            report = api(docs=["431"], rules=[], max_checks=0)
+            self.assertEqual(len(report["baseline"]), 14)
+            self.assertEqual(set(report["baseline"]), set(dialogue.close(["431"])))
+            self.assertEqual(report["checked"], 0)
+            self.assertFalse(report["truncated"])
+
     def test_selection_iterator_errors_propagate(self):
         def broken(key):
             yield key
