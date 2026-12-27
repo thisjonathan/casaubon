@@ -1,5 +1,6 @@
 """Find inclusion-minimal pooled contexts proving both signs of a typed query."""
 import argparse
+from collections.abc import Mapping
 from itertools import combinations, product
 import json
 import re
@@ -29,7 +30,11 @@ def _inputs(docs, assumptions, max_checks):
         if code not in DOCS:
             raise ValueError(f"Unknown document {code!r}.")
     trials = {}
-    for name, literal in assumptions:
+    for row in assumptions:
+        if isinstance(row, Mapping):
+            raise ValueError("Each assumption must be a (name, formula) pair. "
+                             "Pass assumptions=mapping.items() for a mapping.")
+        name, literal = row
         if not re.fullmatch("[A-Za-z][A-Za-z0-9]*", name) or name in trials:
             raise ValueError(f"Invalid or repeated assumption name {name!r}.")
         trials[name] = typed(literal)

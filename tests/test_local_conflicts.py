@@ -17,6 +17,36 @@ class RepairTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(hasattr(conflicts, "repairs"))
 
+    def test_mapping_rows_cannot_supply_assumption_pairs(self):
+        trials = {"union": "union", "fusion": "!fusion"}
+        diagnostic = r"assumption.*pair.*\.items\(\)"
+        for row in (trials, dict(reversed(trials.items()))):
+            options = dict(docs=["2014"], assumptions=[row], max_checks=1)
+            for protected in ([], ["2014"]):
+                with self.subTest(row=row, protected=protected):
+                    with self.assertRaisesRegex(ValueError, diagnostic):
+                        conflicts.repairs(**options, protected=protected)
+            with self.subTest(row=row, query="fusion"):
+                with self.assertRaisesRegex(ValueError, diagnostic):
+                    conflicts.analyze("fusion", **options)
+
+    def test_cairo_assumption_pairs_preserve_signs(self):
+        trials = {"union": "union", "fusion": "!fusion"}
+        clean = conflicts.repairs(docs=["2014"], assumptions=list(trials.items()), max_checks=1)
+        self.assertEqual(clean["assumptions"], trials)
+        self.assertEqual(clean["baseline"], [])
+        self.assertEqual(clean["repairs"], [{"drop": [], "keep": ["2014"]}])
+        self.assertEqual(clean["checked"], 0)
+        pairs = (iter(pair) for pair in trials.items())
+        query = conflicts.analyze("fusion", docs=["2014"], assumptions=pairs, max_checks=8)
+        self.assertEqual(query["assumptions"], trials)
+        self.assertEqual(query["full_status"], "opposed")
+
+        clash = conflicts.repairs(docs=["2014"], assumptions=[("union", "fusion")], max_checks=1)
+        self.assertEqual(clash["baseline"], ["fusion"])
+        self.assertEqual(clash["repairs"], [{"drop": ["2014"], "keep": []}])
+        self.assertEqual(clash["checked"], 1)
+
     def test_explain_independent_natural_will_restorations(self):
         self.assertIn("explain", signature(conflicts.repairs).parameters)
         one = "count(naturalwills,one)"
