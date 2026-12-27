@@ -1,8 +1,10 @@
 """Compare actual questions without treating other judgments as queries."""
 import importlib.util
 import json
+from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from casaubon.registry import CASES, ROOT
@@ -146,6 +148,63 @@ class DialogueDiffTests(unittest.TestCase):
         self.assertTrue(all(pooled[2]["left"]["proofs"].values()))
         self.assertEqual(pooled[3]["changes"], [])
         self.assertEqual(pooled[3]["left"]["pushes"], [])
+
+    def test_file_diagnostics_and_repair(self):
+        prefix = (b"use 681\nA read will natural\nA ? one will\nB read will personal\n"
+                  b"B ? one will\nB uses 2014\nB ? one will\n")
+        damaged = prefix + "# §8 ".encode() + b"\x96 Cairo\n"
+        revised = (b"use 681\nB read will personal\nB ? one will\nA read will personal\n"
+                   b"A ? one will\nB ? one will\nA ? count(naturalwills,one) # exact\n")
+        with tempfile.TemporaryDirectory() as directory:
+            left = Path(directory) / "left.txt"
+            right = Path(directory) / "right.txt"
+            cmd = [sys.executable, "-B", "-m", "casaubon.dialogue_diff", str(left), str(right)]
+            for options in ([], ["--json"]):
+                for before, after, path, location in (
+                    (b"", b"\x96", right, "1 Invalid UTF-8 at byte 1."),
+                    (b"\x96", b"", left, "1 Invalid UTF-8 at byte 1."),
+                    (prefix, damaged, right, "8 Invalid UTF-8 at byte 107."),
+                    (damaged, b"\x96", left, "8 Invalid UTF-8 at byte 107."),
+                    (b"pop", b"\x96", right, "1 Invalid UTF-8 at byte 1."),
+                    (b"pop", b"B uses missing", left, "1 No open supposition."),
+                    (prefix, b"B uses missing", right, "1 Unknown source missing."),
+                    (b"", "#\r\n#\r#\u2028".encode() + b"\xe2", right, "4 Invalid UTF-8 at byte 10."),
+                ):
+                    with self.subTest(options=options, before=before, after=after):
+                        left.write_bytes(before)
+                        right.write_bytes(after)
+                        result = subprocess.run(cmd + options, cwd=ROOT, capture_output=True)
+                        self.assertEqual(result.returncode, 2)
+                        self.assertEqual(result.stdout, b"")
+                        self.assertIn(f"{path}:{location}", result.stderr.decode())
+                        self.assertNotIn(b"Traceback", result.stderr)
+
+                repaired = damaged.replace(b"\x96", "–".encode())
+                left.write_bytes(repaired)
+                right.write_bytes(revised)
+                result = subprocess.run(cmd + options, cwd=ROOT, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                rows = self.diff.compare(repaired.decode().splitlines(), revised.decode().splitlines())
+                self.assertEqual([(r["kind"], (r["left"] or {}).get("line"), r["right"]["line"])
+                                  for r in rows],
+                                 [("typed", 3, 7), ("typed", 5, 3), ("typed", 7, 6), ("insertion", None, 5)])
+                if options:
+                    self.assertEqual(json.loads(result.stdout), rows)
+                else:
+                    self.assertEqual(result.stdout.decode(),
+                                     f"left = {left}\nright = {right}\n{self.diff.render(rows)}\n")
+
+    def test_decode_error_escapes_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad\u202e.txt"
+            path.write_bytes(b"\x96")
+            result = subprocess.run([sys.executable, "-B", "-m", "casaubon.dialogue_diff",
+                                     str(path), str(path)], cwd=ROOT, capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b"")
+            self.assertIn(rb"bad\u202e.txt:1 Invalid UTF-8 at byte 1.", result.stderr)
+            self.assertNotIn("\u202e".encode(), result.stderr)
 
     def test_rejections_and_cli(self):
         for bad in ("pop", "push", "B uses missing", "A&B ? concord"):

@@ -122,6 +122,16 @@ python3.12 -B -m casaubon.dialogue_diff sources/07-wills/dialogue.txt sources/07
 python3.12 -B -m casaubon.dialogue_diff sources/07-wills/dialogue.txt sources/10-premises/dialogue.txt --json
 ```
 
+The comparator decodes the left file and then the right as strict UTF-8
+before replaying either. A damaged comment can therefore take precedence
+over a rejected command in the other file. For example,
+`right.txt:8 Invalid UTF-8 at byte 107.` locates the start of the invalid
+sequence on line 8, counting bytes from the start of the file. Both counts
+start at 1. Physical lines follow Python’s `str.splitlines()`, so CRLF
+counts as one break and a Unicode line separator also starts a new line.
+In both text and JSON modes the first decoding failure goes to stderr
+with nonprinting characters escaped. The command exits 2 with empty stdout.
+
 Each replay starts empty, without documents, commitments, readings or open
 suppositions. Every physical line goes through `Session.turn`. Only explicit
 `?` moves get rows. Commitments, reports, rule attempts and clash checks
