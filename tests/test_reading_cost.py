@@ -145,6 +145,73 @@ class ReadingCostCliTests(unittest.TestCase):
 
 
 class ReadingCostTests(unittest.TestCase):
+    def test_cyril_edit_crossed_with_rule_and_document_loss(self):
+        params = inspect.signature(readings.reading_cost).parameters
+        self.assertIn("survive_omissions", params)
+        self.assertEqual(params["survive_omissions"].kind, inspect.Parameter.KEYWORD_ONLY)
+        keys = ["Cyril12", "Gregory101"]
+        edit = [("Cyril12", "suffered(word,human)")]
+        for paired in (False, True):
+            options = dict(paired=paired, survive_loss=True, all_minima=True)
+            baseline = readings.reading_cost("God suffered", keys, survive_rules=["cross"], **options)
+            self.assertTrue(baseline["feasible"])
+            self.assertEqual(baseline["minima"], [keys])
+            self.assertNotIn("survive_omissions", baseline)
+            self.assertEqual(baseline, readings.reading_cost(
+                "God suffered", keys, survive_rules=["cross"], survive_omissions=[], **options))
+            edited = readings.reading_cost("God suffered", keys, survive_omissions=edit, **options)
+            self.assertTrue(edited["feasible"])
+            self.assertEqual(edited["minima"], [keys])
+            failed = readings.reading_cost("God suffered", keys, survive_omissions=edit,
+                                           survive_rules=["cross"], max_checks=0, **options)
+            self.assertEqual(failed["rows"], baseline["rows"])
+            self.assertFalse(failed["feasible"])
+            self.assertFalse(failed["truncated"])
+            self.assertEqual((failed["checked"], failed["minimum"], failed["minima"]), (0, None, []))
+            self.assertEqual((failed["lower_bound"], failed["upper_bound"]), (None, None))
+
+    def test_gregory_simultaneous_omissions(self):
+        self.assertIn("survive_omissions", inspect.signature(readings.reading_cost).parameters)
+        keys = ["Cyril12", "Gregory101"]
+        original = {key: dict(dialogue.DOCS[key].claims) for key in keys}
+        event = ("Gregory101", "suffered(word,human)")
+        denial = ("Gregory101", "!suffered(word,divine)")
+        for paired in (False, True):
+            for grant in (event, denial):
+                result = readings.reading_cost("God suffered", keys, paired=paired,
+                                               survive_loss=True, survive_omissions=[grant])
+                self.assertEqual(result["minimum"], keys)
+            both = readings.reading_cost("God suffered", keys, paired=paired, survive_loss=True,
+                                         survive_omissions=iter([event, denial, event]))
+            self.assertEqual(both["survive_omissions"], [denial, event])
+            self.assertFalse(both["feasible"])
+            self.assertEqual(both["checked"], 0)
+            alone = readings.reading_cost("God suffered", "Gregory101", paired=paired,
+                                          survive_omissions=[denial, event])
+            self.assertFalse(alone["feasible"])
+            self.assertEqual(alone["indistinguishable"], [])
+        self.assertEqual(original, {key: dialogue.DOCS[key].claims for key in keys})
+
+    def test_edited_subset_budget_and_validation(self):
+        self.assertIn("survive_omissions", inspect.signature(readings.reading_cost).parameters)
+        keys = ["Cyril12", "Gregory101", "431"]
+        edit = [("Cyril12", "suffered(word,human)"), ("Gregory101", "suffered(word,human)")]
+        for budget, minima in [(0, []), (3, [["Gregory101"]]), (4, [["Gregory101"], ["431"]])]:
+            result = readings.reading_cost("!God suffered", keys, survive_omissions=edit,
+                                           survive_rules=["cross", "passion"], max_checks=budget,
+                                           all_minima=True)
+            self.assertTrue(result["feasible"])
+            self.assertEqual(result["minima"], minima)
+            self.assertEqual(result["checked"], budget)
+            self.assertEqual(result["truncated"], budget < 4)
+        for invalid in (None, "Cyril12", [("Cyril12",)], [(None, "x")],
+                        [("Gregory101", "suffered(word,human)")],
+                        [("Cyril12", "!suffered(word,human)")],
+                        [("Leo28", "suffered(word,human)")]):
+            with self.assertRaises(ValueError):
+                readings.reading_cost("God suffered", ["Cyril12", "Leo28"],
+                                      survive_omissions=invalid, max_checks=0)
+
     def test_shared_rule_dependency_and_document_loss(self):
         self.assertIn("survive_rules", inspect.signature(readings.reading_cost).parameters)
         keys = ["Leo28", "553"]

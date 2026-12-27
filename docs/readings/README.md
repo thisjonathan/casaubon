@@ -420,7 +420,7 @@ must differ at two distinct selected keys. Losing one leaves the other,
 whereas losing a sole witness erases the distinction. Repeating a key
 adds no witness, and both coordinates of a paired answer disappear
 together. Losing a document removes its column. Withdrawing an individual
-grant would instead require recomputing what follows in that fragment.
+grant requires recomputing what follows in that fragment.
 
 With just `553` and `681`, only `553` distinguishes union from fusion
 in either mode. Even the full selection fails. The report shows
@@ -485,6 +485,63 @@ budget, failure on the full set gives `feasible=False` without truncation.
 The report lists the distinct labels in sorted order under `survive_rules`.
 An empty collection preserves the ordinary report. A bare string or an
 unknown label raises `ValueError`.
+
+#### Can an editor shorten Cyril’s confession?
+
+If crucifixion entails suffering, an editor might keep only the second
+clause of [Anathema 12](../../sources/catalog.json#L126). The shorter
+account still supports suffering in the flesh. But a reader who declines
+`cross` now finds both senses of “God suffered” **OPEN** in this fragment.
+With the full confession, either Cyril or Gregory could distinguish the
+readings without that inference. After the cut, losing Gregory would
+erase the distinction for that reader.
+
+[Gregory’s Letter 101](../../sources/catalog.json#L176) presents a different
+difficulty. The contrast between flesh and divinity concerns capacity.
+Our reading of the letter goes further in attributing an event. If we
+withhold that attribution while retaining the explicit denial of suffering
+in divinity, the flesh reading becomes **OPEN** and the divine reading
+remains **OPPOSED**. Gregory still distinguishes them. Withholding both
+grants together leaves only Cyril to do so.
+
+```python
+from casaubon.readings import reading_cost
+
+docs = ["Cyril12", "Gregory101"]
+cyril = ("Cyril12", "suffered(word,human)")
+event = ("Gregory101", "suffered(word,human)")
+denial = ("Gregory101", "!suffered(word,divine)")
+
+def survives(edit=(), rules=()):
+    return reading_cost("God suffered", docs, survive_loss=True,
+                        survive_omissions=edit, survive_rules=rules)["feasible"]
+
+print(survives(rules=["cross"]), survives([cyril]), survives([cyril], ["cross"]))
+# True True False
+print(survives([event]), survives([event, denial]))
+# True False
+```
+
+The Python option `survive_omissions` treats the tuples as **one
+simultaneous hypothetical edit**. Withholding a grant leaves the other
+grants from its passage available. Losing the entire passage would also
+remove Cyril’s crucifixion premise, while losing a document removes its
+whole column. The registered texts and grants stay fixed.
+
+One selection must separate every originally distinct pair before and
+after the edit, both with all rules and with each named rule withdrawn
+individually. The same one-deletion theorem applies in each setting when
+`survive_loss=True`. Each document is evaluated separately, and paired
+mode recomputes both direct and closure verdicts from the remaining grants.
+The reported vectors and ties always describe the original table.
+
+A nonempty edit adds at most *n*(*r* + 1) closures, for at most
+2*n*(*r* + 1) in total. Each subset still costs one check across all
+settings. The report lists distinct tuples in sorted order under
+`survive_omissions`. An empty collection leaves the report unchanged.
+Malformed entries and claims absent from the named document’s direct
+grants, including inferred claims, raise `ValueError`, as do keys outside
+the selected documents.
 
 #### How are ties and bounds reported?
 

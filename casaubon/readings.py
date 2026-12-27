@@ -9,6 +9,7 @@ from . import catalog, dialogue
 from .language import parse_phrase, reading_delta as reading_delta
 from .language.comparison import _environment
 from .sensitivity import _selection
+from .supports import _omissions
 from .terms import require_canonical
 from .theory import closure
 
@@ -368,12 +369,11 @@ def _validate_budget(max_checks):
         raise ValueError("max_checks must be a nonnegative integer.")
 
 
-def _omission_differences(keys, pairs, omitted, paired):
-    """Re-evaluate the original pairs with one rule withheld in every column."""
+def _omission_differences(columns, pairs, omitted, paired):
+    """Re-evaluate the original pairs with at most one rule withheld."""
     rules = {name: rule for name, rule in dialogue.RULES.items() if name != omitted}
     differences = [set() for _ in pairs]
-    for i, key in enumerate(keys):
-        grants = dialogue.DOCS[key].claims
+    for i, grants in enumerate(columns):
         known = closure(grants, rules)
         for diff, (left, right) in zip(differences, pairs):
             if (dialogue.status(known, left) != dialogue.status(known, right)
@@ -385,7 +385,8 @@ def _omission_differences(keys, pairs, omitted, paired):
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
                  max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False,
                  paired: bool = False, survive_loss: bool = False,
-                 survive_rules: Iterable[str] = ()) -> dict:
+                 survive_rules: Iterable[str] = (),
+                 survive_omissions: Iterable[tuple[str, str]] = ()) -> dict:
     """Find a smallest subset preserving every available verdict distinction.
 
     reading_cost("one nature", ["553", "681"]) needs both documents.
@@ -394,7 +395,9 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
     With survive_loss=True, every distinction needs two different keys.
     With survive_rules=["cross"], require the same baseline distinctions
     also without cross. Each distinct label adds one independent trial per
-    document outside the subset budget. Rows and ties describe the baseline.
+    document outside the subset budget. With survive_omissions, repeat all
+    settings after withholding the listed (document, signed claim) grants
+    together. Rows and ties describe the unedited baseline.
     If even the full table fails, feasible is False and both bounds are None.
     Omit documents for the full registry. The budget counts subsets, including
     the empty set. On truncation the full vectors and their ties remain exact.
@@ -406,6 +409,7 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
     table = reading_table(phrase, dialogue.DOCS if documents is None else documents,
                           direct=paired)
     keys = table["documents"]
+    omissions = _omissions(survive_omissions, keys)
     rows = []
     groups = {}
     for row in table["rows"]:
@@ -439,12 +443,20 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
             differences.append(diff)
     if labels:
         report["survive_rules"] = labels
+        columns = [dialogue.DOCS[key].claims for key in keys]
         for label in labels:
-            differences.extend(_omission_differences(keys, pairs, label, paired))
+            differences.extend(_omission_differences(columns, pairs, label, paired))
+    if omissions:
+        report["survive_omissions"] = list(omissions)
+        edited = {key: set(dialogue.DOCS[key].claims) for key in keys}
+        for key, claim in omissions:
+            edited[key].remove(claim)
+        for label in [None, *labels]:
+            differences.extend(_omission_differences(edited.values(), pairs, label, paired))
     required = 2 if survive_loss else 1
     if survive_loss:
         report["survive_loss"] = True
-    if survive_loss or labels:
+    if survive_loss or labels or omissions:
         report["feasible"] = all(len(diff) >= required for diff in differences)
         if not report["feasible"]:
             report.update(lower_bound=None, upper_bound=None)
