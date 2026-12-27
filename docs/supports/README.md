@@ -256,21 +256,43 @@ and the shorter one `OPEN`. Withdrawing the anathema as well makes
 both answers `OPEN`. A further loss can erase the very difference
 that the first two exposed.
 
-This is a consequence of the [rule cut criterion](../sensitivity/README.md)
-with evidence and permissions treated alike. For either sign, an
-omission can only remove proofs. Every distinguishing withdrawal
-therefore contains a minimal cut of the shorter account, taking the
-empty cut if the sign was already absent there. Restoring everything
-outside that cut preserves the fuller account’s surviving proof.
-Conversely, any minimal cut that leaves such a proof distinguishes
-the accounts, and every proper subset restores the shorter proof.
-This explains why we can filter the cuts of the shorter account even
-though the distinctions themselves need not persist under further loss.
+### What if the editors shorten different witnesses?
+
+In [Letter 101, the contrast of flesh and divinity](../../sources/catalog.json#L175),
+Gregory’s adjective describes a capacity. Does the letter warrant
+attributing an event as well? The left account withholds that stronger
+grant from `Gregory101` but keeps both of [Cyril’s participles](../../sources/catalog.json#L125)
+in `Cyril12`, Anathema 12. The right accepts Gregory’s attribution and
+records only crucifixion from Cyril. Each account pools the two witnesses
+and establishes suffering. Yet either account can lose its proof first.
+
+Withdrawing the anathema leaves **only the right** with a proof,
+since Cyril’s direct testimony and his crucifixion clause disappear
+together. Withdrawing Gregory’s passion passage leaves both accounts
+able to infer suffering from Cyril. For **only the left** to succeed,
+the reader must also withhold `cross`. If individual grants can go,
+the asymmetry disappears. In either direction the reader can remove
+the other account’s direct testimony and then withdraw either Cyril’s
+crucifixion grant or permission to use `cross`. Neither account supplies
+a denial of suffering in the human respect. Here the loss of the last
+proof leaves the question `OPEN` within the selected fragment.
+
+Both comparisons follow from the [rule cut criterion](../sensitivity/README.md)
+applied to evidence and permissions together. For either sign, a minimal
+withdrawal leaving only the left with a proof is **a minimal cut of the
+right disjoint from some left proof requirement**. Indeed, any such
+distinction contains a minimal right cut, possibly empty if the right
+lacked a proof at baseline. Restoring everything outside the cut preserves
+the surviving left proof. Conversely, every proper subset of such a cut
+restores a right proof. Exchanging the accounts proves the other direction.
+The shorter confession above is the special case where every proof in
+one account is available in the other, so only the fuller account can
+succeed alone.
 
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
-Returning to passage loss, suppose “Cyril II, union and birth” drops
-out of `431`. We still have the child’s suffering.
+Suppose “Cyril II, union and birth” drops out of `431`.
+We still have the child’s suffering.
 The [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
 (`451`, “Definition, final confession”) supplies the identity of the
 child with the Word. As long as the reader accepts `passion`, the two
@@ -491,6 +513,56 @@ both signs and both accounts together. Equal requirement families need
 no cut calculation. The combination budget counts cut products as above,
 excluding comparisons against surviving proofs. Either cutoff gives
 `truncated=True` and `families=None`, leaving agreement undecided.
+
+### Compare two sets of editorial omissions
+
+`compare_withdrawals` takes two collections of direct grants from the
+selected documents. Either collection can be empty, and the same grant
+can appear in both. These hypothetical edits leave the registered grants unchanged.
+Each account loses its specified direct steps **before** proof requirements
+are minimized, so removing Cyril’s direct testimony can expose the inference
+from the same passage.
+
+```python
+from casaubon.supports import compare_withdrawals
+
+q = "suffered(word,human)"
+for unit in ("passage", "grant"):
+    report = compare_withdrawals(
+        q, docs=["Cyril12", "Gregory101"], rules=["cross"], unit=unit,
+        left_omit=[("Gregory101", q)], right_omit=[("Cyril12", q)],
+        max_requirements=8, max_combinations=6)
+    assert not report["truncated"]
+    for side in ("left_only", "right_only"):
+        signs = report["families"][side]
+        assert signs["!" + q] == ()
+        print(unit, side, len(signs[q]), signs[q])
+```
+
+Each direction prints one passage minimum and two grant minima.
+`left_only` names the account that **keeps** the sign. An empty family
+means that direction never occurs, while `(((), ()),)` records a difference
+at baseline. Each subsequent withdrawal acts identically on both accounts.
+Every `(document, locator)` at passage scale or `(document, signed claim)`
+at grant scale and each listed rule label can be withdrawn independently.
+Local premises and unlisted rules stay fixed.
+
+Adding `Leo28` and including `("Leo28", "crucified(word,human)")` in
+both omission lists reproduces these families. Keeping Leo’s grant in
+both accounts makes the evidence-only grant minimum in each direction
+grow to three losses, since Leo can still supply the premise of `cross`.
+Withholding the rule blocks both suppliers at once. For this last trial
+with Leo retained, `max_requirements=12` and `max_combinations=14`
+suffice for either scale.
+
+The report sorts and deduplicates each omission list. Each family orders
+its pairs by total size, then lexicographically by sorted evidence and
+sorted labels. The two limits above default to 4096 each and span both
+accounts, signs and directions. Identical relevant omissions share one
+requirement calculation. Cut products run left-only first, query before
+opposite sign within each direction. As above, either cutoff suppresses
+all families. Graph construction, minimization comparisons and tests for
+surviving proofs fall outside the counters. Growth can be exponential.
 
 ### Combine passage requirements across all 22 documents
 

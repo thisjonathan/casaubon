@@ -51,12 +51,43 @@ def distinguishing_withdrawals(query, *, docs, omit, rules=(), unit="passage", l
     ((), ()) for a baseline difference. Both presentations share the requirement
     budget. As in minimal_withdrawals, either cutoff leaves families=None.
     """
-    if not isinstance(omit, tuple) or len(omit) != 2 or not all(isinstance(x, str) for x in omit):
-        raise ValueError("Expected omit=(document, signed claim).")
-    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations, omit)
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
+                        accounts=((), (omit,)), single=True)
 
 
-def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations, omit=None):
+def compare_withdrawals(query, *, docs, left_omit=(), right_omit=(), rules=(), unit="passage",
+                        local=None, max_requirements=4096, max_combinations=4096):
+    """Compare two collections of omitted (document, signed claim) grants.
+
+    families maps left_only and right_only to signed families of minimal
+    shared withdrawals. The named side alone retains a proof of that sign.
+    Both budgets span both accounts, signs and directions. Either cutoff
+    suppresses all families. Local grants and unlisted rules stay fixed.
+    """
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
+                        accounts=(left_omit, right_omit))
+
+
+def _omissions(values, pool):
+    if isinstance(values, str):
+        raise ValueError("Expected a collection of direct grants.")
+    try:
+        grants = iter(values)
+    except TypeError as error:
+        raise ValueError("Expected a collection of direct grants.") from error
+    result = set()
+    for grant in grants:
+        if not isinstance(grant, tuple) or len(grant) != 2 or not all(isinstance(x, str) for x in grant):
+            raise ValueError("Expected omit=(document, signed claim).")
+        doc, claim = grant
+        if doc not in pool or claim not in DOCS[doc].claims:
+            raise ValueError("Omit a direct grant of a selected document.")
+        result.add(grant)
+    return tuple(sorted(result))
+
+
+def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
+                 *, accounts=None, single=False):
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
         if type(limit) is not int or limit < 0:
@@ -65,61 +96,86 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
     signs = (query, flip(query))
     pool = _selection(docs, DOCS, "document")
     labels = _selection(rules, RULES, "rule")
-    if omit is not None and (omit[0] not in pool or omit[1] not in DOCS[omit[0]].claims):
-        raise ValueError("Omit a direct grant of a selected document.")
-    graph = _subgraph(build_graph(pool, local=local), signs)
-    result = minimal_requirements(dict(graph=graph, signs=signs), unit=unit,
-                                  rules=labels, max_checks=max_requirements)
     report = dict(query=query, documents=pool, rules=labels, unit=unit,
-                  max_requirements=max_requirements, requirement_checks=result["checked"],
+                  max_requirements=max_requirements, requirement_checks=0,
                   max_combinations=max_combinations, combination_checks=0,
                   truncated=True, families=None)
-    if omit is not None:
-        report["omit"] = omit
-    if result["truncated"]:
-        return report
+    records = ((),)
+    if accounts is not None:
+        left, right = (_omissions(values, pool) for values in accounts)
+        records = (left, right)
+        if single:
+            report["omit"] = right[0]
+        else:
+            report.update(left_omit=left, right_omit=right)
 
-    original = result["families"]
-    if omit is not None:
-        # Remove the direct step before minimizing. At passage scale a
-        # different proof from the same locator may have been absorbed.
-        doc, claim = omit
-        if claim in graph:
-            graph[claim] = [step for step in graph[claim] if step.get("document") != doc]
-            # Empty alternatives propagate through premise products.
-            result = minimal_requirements(dict(graph=graph, signs=signs), unit=unit,
-                                          rules=labels, max_checks=max_requirements - result["checked"])
-            report["requirement_checks"] += result["checked"]
-            if result["truncated"]:
-                return report
+    graph = _subgraph(build_graph(pool, local=local), signs)
+    # Filter direct steps before minimization. A different proof from the
+    # same passage may otherwise have been absorbed. Empty alternatives
+    # propagate through premise products, leaving local steps intact.
+    exclusions = [frozenset((d, p) for d, p in record if p in graph) for record in records]
+    results = {}
+    for excluded in exclusions:
+        if excluded in results:
+            continue
+        filtered = graph
+        if excluded:
+            filtered = {p: [step for step in steps if (step.get("document"), p) not in excluded]
+                        for p, steps in graph.items()}
+        remaining = max_requirements - report["requirement_checks"]
+        result = minimal_requirements(dict(graph=filtered, signs=signs), unit=unit,
+                                      rules=labels, max_checks=remaining)
+        report["requirement_checks"] += result["checked"]
+        if result["truncated"]:
+            return report
+        results[excluded] = result["families"]
+
+    if accounts is None:
+        directions = [(None, results[exclusions[0]], None)]
+    else:
+        first, second = (results[key] for key in exclusions)
+        directions = [("left_only", second, first)]
+        if not single:
+            directions.append(("right_only", first, second))
 
     families = {}
-    for sign, routes in result["families"].items():
-        if omit is None and not routes:
-            families[sign] = None
-            continue
-        if omit is not None and routes == original[sign]:
-            families[sign] = ()
-            continue
-        cuts = {frozenset()}
-        for evidence, permissions in routes:
-            # Hit every route. Evidence pairs and rule strings are disjoint.
-            # An empty requirement defeats every candidate withdrawal.
-            choices = evidence + permissions
-            cost = len(cuts) * len(choices)
-            if report["combination_checks"] + cost > max_combinations:
-                return report
-            report["combination_checks"] += cost
-            cuts = minimal(cut | {key} for cut in cuts for key in choices)
-        if omit is not None:
-            # A smaller cut of the shortened record can only restore proofs
-            # in the original. Thus filtering minimal cuts is sufficient.
-            cuts = [cut for cut in cuts if any(cut.isdisjoint(e + r) for e, r in original[sign])]
-        pairs = ((tuple(sorted(x for x in cut if isinstance(x, tuple))),
-                  tuple(sorted(x for x in cut if isinstance(x, str)))) for cut in cuts)
-        families[sign] = tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+    for direction, losing, winning in directions:
+        signed = {}
+        for sign, routes in losing.items():
+            if winning is None and not routes:
+                signed[sign] = None
+            elif winning is not None and routes == winning[sign]:
+                signed[sign] = ()
+            else:
+                survivors = None if winning is None else winning[sign]
+                signed[sign] = _cut_family(routes, survivors, report)
+                if signed[sign] is None:
+                    return report
+        if direction is None or single:
+            families = signed
+        else:
+            families[direction] = signed
     report.update(truncated=False, families=families)
     return report
+
+
+def _cut_family(routes, survivors, report):
+    cuts = {frozenset()}
+    for evidence, permissions in routes:
+        # Hit every route. Evidence pairs and rule strings are disjoint.
+        # An empty requirement defeats every candidate withdrawal.
+        choices = evidence + permissions
+        cost = len(cuts) * len(choices)
+        if report["combination_checks"] + cost > report["max_combinations"]:
+            return None
+        report["combination_checks"] += cost
+        cuts = minimal(cut | {key} for cut in cuts for key in choices)
+    if survivors is not None:
+        # Restoring inputs outside a minimal cut preserves the other proof.
+        cuts = [cut for cut in cuts if any(cut.isdisjoint(e + r) for e, r in survivors)]
+    pairs = ((tuple(sorted(x for x in cut if isinstance(x, tuple))),
+              tuple(sorted(x for x in cut if isinstance(x, str)))) for cut in cuts)
+    return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
 
 
 def _routes(graph, root, links=None):

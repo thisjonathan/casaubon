@@ -247,6 +247,103 @@ class SupportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 search(HUMAN, docs=["Leo28"], omit=invalid)
 
+    def test_compare_withdrawals_against_independent_closure(self):
+        self.assertTrue(callable(getattr(self.api, "compare_withdrawals", None)))
+        compare = self.api.compare_withdrawals
+        cyril, gregory = ("Cyril12", HUMAN), ("Gregory101", HUMAN)
+        crucified = ("Cyril12", "crucified(word,human)")
+        leo = ("Leo28", crucified[1])
+        docs = (cyril[0], gregory[0])
+        options = dict(docs=docs, rules=("cross",), left_omit=[gregory], right_omit=[cyril])
+        for unit, total in (("passage", 8), ("grant", 16)):
+            def key(doc, claim):
+                return doc, claim if unit == "grant" else DOCS[doc].claims[claim]
+
+            keys = sorted({key(*g) for g in (cyril, gregory, crucified)}) + ["cross"]
+            self.assertEqual(2 ** len(keys), total)
+            expected = {side: {HUMAN: set(), flip(HUMAN): set()}
+                        for side in ("left_only", "right_only")}
+            for mask in range(total):
+                lost = frozenset(k for i, k in enumerate(keys) if mask & (1 << i))
+                rules = {k: r for k, r in RULES.items() if k not in lost}
+                grants = {(d, p) for d in docs for p in DOCS[d].claims if key(d, p) not in lost}
+                left = closure({p for d, p in grants - {gregory}}, rules)
+                right = closure({p for d, p in grants - {cyril}}, rules)
+                for side, difference in (("left_only", left - right), ("right_only", right - left)):
+                    for sign in difference.intersection(expected[side]):
+                        expected[side][sign].add(lost)
+
+            report = compare(HUMAN, unit=unit, **options)
+            self.assertFalse(report["truncated"])
+            families = report["families"]
+            for side, signs in expected.items():
+                for sign, losses in signs.items():
+                    minima = {s for s in losses if not any(t < s for t in losses)}
+                    actual = families[side][sign]
+                    self.assertEqual({frozenset(e + r) for e, r in actual}, minima)
+                    self.assertEqual(actual, tuple(sorted(set(actual),
+                                     key=lambda pair: (len(pair[0]) + len(pair[1]), pair))))
+                self.assertEqual(families[side][flip(HUMAN)], ())
+            if unit == "passage":
+                self.assertEqual(families["left_only"][HUMAN], (((key(*gregory),), ("cross",)),))
+                self.assertEqual(families["right_only"][HUMAN], (((key(*cyril),), ()),))
+            else:
+                for side in families:
+                    self.assertEqual(len(families[side][HUMAN]), 2)
+
+            swapped = compare(HUMAN, docs=reversed(docs), unit=unit, rules=["cross"],
+                              left_omit=[cyril], right_omit=[gregory])
+            self.assertEqual(swapped["families"], dict(left_only=families["right_only"],
+                                                       right_only=families["left_only"]))
+            expanded = dict(options, docs=(*docs, leo[0]), unit=unit)
+            shared = compare(HUMAN, **dict(expanded, left_omit=[leo, gregory],
+                                           right_omit=[cyril, leo]))
+            self.assertEqual(shared["families"], families)
+            self.assertEqual(shared, compare(HUMAN, **dict(expanded, left_omit=[gregory, leo, leo],
+                                                           right_omit=[leo, cyril])))
+            if unit == "grant":
+                retained = compare(HUMAN, **expanded)["families"]
+                for side in families:
+                    evidence_only, with_rule = families[side][HUMAN]
+                    self.assertEqual(retained[side][HUMAN], (
+                        with_rule, (tuple(sorted((*evidence_only[0], leo))), ())))
+
+    def test_compare_withdrawals_signed_local_and_shared_limits(self):
+        self.assertTrue(callable(getattr(self.api, "compare_withdrawals", None)))
+        compare = self.api.compare_withdrawals
+        denial = flip(PRIOR)
+        options = dict(docs=["325", "Arius"], left_omit=[("325", denial)],
+                       right_omit=[("Arius", PRIOR)])
+        empty = {PRIOR: (), denial: ()}
+        baseline = (((), ()),)
+        old = self.api.distinguishing_withdrawals(PRIOR, docs=options["docs"], omit=("325", denial))
+        one = compare(PRIOR, docs=options["docs"], right_omit=[("325", denial)])
+        self.assertEqual(one["families"], dict(left_only=old["families"], right_only=empty))
+        self.assertEqual(compare(PRIOR, **options)["families"], {
+            "left_only": {PRIOR: baseline, denial: ()},
+            "right_only": {PRIOR: (), denial: baseline}})
+        for change in (dict(local={PRIOR: "trial", denial: "trial"}),
+                       dict(right_omit=options["left_omit"])):
+            self.assertEqual(compare(PRIOR, **dict(options, **change))["families"],
+                             dict(left_only=empty, right_only=empty))
+        for invalid in ([("325", PRIOR)], [("Cyril12", HUMAN)], [None], None):
+            with self.assertRaises(ValueError):
+                compare(PRIOR, **dict(options, right_omit=invalid))
+
+        options = dict(docs=["Gregory101", "Cyril12"], rules=["cross"], unit="grant",
+                       left_omit=[("Gregory101", HUMAN)], right_omit=[("Cyril12", HUMAN)])
+        full = compare(HUMAN, **options)
+        for budget, count in (("max_requirements", "requirement_checks"),
+                              ("max_combinations", "combination_checks")):
+            limit = full[count]
+            self.assertGreater(limit, 0)
+            partial = compare(HUMAN, **options, **{budget: limit - 1})
+            self.assertTrue(partial["truncated"])
+            self.assertIsNone(partial["families"])
+            self.assertLess(partial[count], limit)
+            self.assertEqual(compare(HUMAN, **options, **{budget: limit})["families"],
+                             full["families"])
+
     def test_supplier_inclusion_two_letters(self):
         self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
         query = "theotokos(mary)"
