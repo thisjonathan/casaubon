@@ -8,6 +8,7 @@ import sys
 from . import catalog, dialogue
 from .language import parse_phrase, reading_delta as reading_delta
 from .language.comparison import _environment
+from .provenance import build_graph
 from .sensitivity import _selection
 from .supports import _omissions
 from .terms import require_canonical
@@ -47,7 +48,7 @@ def _local_grants(local):
     grants = dict(local)
     if any(not isinstance(origin, str) for origin in grants.values()):
         raise ValueError("Local origins must be strings.")
-    # dialogue.close validates the canonical signed keys.
+    # Both dialogue.close and build_graph validate the canonical signed keys.
     return grants
 
 
@@ -251,7 +252,8 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
                   direct: bool = False, premise: str | None = None,
                   local: Mapping[str, str] | None = None,
                   hypotheses: Iterable[str] | None = None,
-                  omissions: Iterable[tuple[str, str]] = ()) -> dict:
+                  omissions: Iterable[tuple[str, str]] = (),
+                  without_rules: Iterable[str] = ()) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
@@ -307,6 +309,10 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     grant before local additions and inference. Only retained grants count
     toward direct verdicts and passage links. Nonempty omissions are reported
     as sorted, distinct pairs.
+
+    without_rules withholds all listed rule names together in every column.
+    A nonempty selection is reported in sorted order without duplicates.
+    Direct verdicts still depend only on the retained documentary grants.
     """
     selections = () if reading is None else (reading,)
     if hypotheses is not None:
@@ -316,14 +322,32 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         for literal in ([hypotheses] if isinstance(hypotheses, str) else hypotheses):
             local.update(_hypothetical(literal))
     table = _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                           premise, local, omissions)
+                           premise, local, omissions, without_rules)
     if hypotheses is not None and local:
         table["hypotheses"] = sorted(local)
     return table
 
 
+def _restricted_proofs(origins, withheld):
+    # Withdrawal can only remove steps. Visit every alternative in premise-first
+    # order so a surviving proof can replace a blocked one at any depth.
+    known = {}
+    for claim, steps in build_graph(local=origins).items():
+        for step in steps:
+            if "local" in step:
+                known[claim] = dialogue.Proof(claim, step["local"])
+            elif step["rule"] not in withheld and all(p in known for p in step["premises"]):
+                known[claim] = dialogue.Proof(
+                    claim, step["rule"] + " · " + step["reason"],
+                    tuple(known[p] for p in step["premises"]))
+            else:
+                continue
+            break
+    return known
+
+
 def _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                   premise=None, local=None, omissions=()):
+                   premise=None, local=None, omissions=(), without_rules=()):
     if local is not None:
         if premise is not None:
             raise ValueError("Give either premise or local.")
@@ -346,11 +370,13 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
             raise ValueError(f"Unknown document {code!r}. See python3 -m casaubon list.")
 
     omissions = _omissions(omissions, keys)
-    edited = {}
+    labels = _selection(without_rules, dialogue.RULES, "rule")
+    withheld = set(labels)
+    affected = keys if withheld else {code for code, _ in omissions}
+    edited = {code: {p: code + " · " + anchor
+                     for p, anchor in dialogue.DOCS[code].claims.items()}
+              for code in affected}
     for code, claim in omissions:
-        if code not in edited:
-            edited[code] = {p: code + " · " + anchor
-                            for p, anchor in dialogue.DOCS[code].claims.items()}
         del edited[code][claim]
 
     passages = catalog.load() if with_passages or credits else None
@@ -361,7 +387,9 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     for code in keys:
         if code in edited:
             # Retained documentary origins take precedence over repeated local claims.
-            closures[code] = dialogue.close(local={**(local or {}), **edited[code]})
+            origins = {**(local or {}), **edited[code]}
+            closures[code] = (_restricted_proofs(origins, withheld) if withheld
+                              else dialogue.close(local=origins))
         else:
             closures[code] = dialogue.close((code,), local=local)
     rows = []
@@ -384,6 +412,8 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
         table["premise"] = premise
     if omissions:
         table["omissions"] = list(omissions)
+    if labels:
+        table["without_rules"] = labels
     return table
 
 

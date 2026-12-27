@@ -541,9 +541,66 @@ pairs in sorted order under `omissions`. An empty edit leaves the output
 unchanged. Invalid pairs, unselected keys and claims absent from that
 document’s direct grants raise `ValueError`. The registry stays fixed.
 
-What if a reader also declines `cross`? After the cut to Cyril alone,
-losing Gregory would erase the distinction for that reader. The
-selection test below asks which distinctions survive such losses.
+#### What if the reader declines the inference?
+
+Cyril’s shorter confession preserves the conclusion only while the
+reader accepts `cross`. A reader who declines it can still point to the
+words about suffering in the full confession. In the shortened version
+the same reader has no grounds left for either sign.
+
+```python
+from casaubon.readings import reading_table
+
+event = "suffered(word,human)"
+for edit in ([], [("Cyril12", event)]):
+    table = reading_table("God suffered", "Cyril12", omissions=edit,
+                          without_rules=["cross"], direct=True, with_passages=True)
+    cell = table["rows"][0]["cells"][0]
+    print(cell["direct_verdict"], cell["verdict"],
+          [proof["passages"][0]["id"] for proof in cell["proofs"]])
+# supported supported ['cyril-cross']
+# open open []
+```
+
+The absence of one inference can be harder to detect when two arguments
+reach the same conclusion. [Constantinople II](../../sources/06-one-nature/case.json)
+supplies crucifixion in Anathema 10 and identifies the child with the Word
+in Anathemas 2–3. Suppose we add, **as a hypothesis**, that the child
+suffered in his humanity. The identity now lets `passion` attribute that
+suffering to the Word even if the reader declines `cross`.
+
+```python
+from casaubon.readings import reading_table
+
+for cut in ([], ["cross"], ["passion"], ["cross", "passion"]):
+    table = reading_table("God suffered", "553", premise="suffered(child,human)",
+                          direct=True, without_rules=cut)
+    cell = table["rows"][0]["cells"][0]
+    print(cell["direct_verdict"], cell["verdict"],
+          [proof["origin"].split(" · ")[0] for proof in cell["proofs"]])
+# open supported ['passion']
+# open supported ['passion']
+# open supported ['cross']
+# open open []
+```
+
+The first two answers look identical because the table displays one
+proof per sign. Withholding `passion` reveals the other proof. Only
+withholding both rules leaves the question **OPEN** in this fragment.
+Recording suffering directly from Anathema 3 would change even that
+answer, just as retaining Cyril’s first clause does.
+
+The Python keyword `without_rules` takes a finite collection of registered
+rule names and withdraws them **together** from every column after grant
+omissions and local additions. The table reports distinct names in sorted
+order under `without_rules`. An empty collection preserves the usual output.
+A bare string or unknown name raises `ValueError`. The trial leaves the
+registry and batch format unchanged.
+
+By contrast, `reading_cost` tests each name in `survive_rules` independently.
+After the cut to Cyril alone, losing Gregory would erase the distinction
+for a reader who declines `cross`. The selection test below asks which
+distinctions survive such losses.
 
 ```python
 from casaubon.readings import reading_cost

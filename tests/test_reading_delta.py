@@ -140,6 +140,79 @@ class ReadingOmissionTests(unittest.TestCase):
             readings.reading_table("God suffered", "Leo28", omissions=[("Leo28", self.event)])
 
 
+class ReadingRuleTests(unittest.TestCase):
+    def setUp(self):
+        parameters = inspect.signature(readings.reading_table).parameters
+        self.assertIn("without_rules", parameters)
+        self.assertEqual(parameters["without_rules"].kind, inspect.Parameter.KEYWORD_ONLY)
+        self.event = "suffered(word,human)"
+        self.child = "suffered(child,human)"
+
+    def test_selection_is_local_and_empty_is_unchanged(self):
+        rules = list(dialogue.RULES.items())
+        args = ("God suffered", ["553", "Cyril12"])
+        baseline = readings.reading_table(*args)
+        self.assertNotIn("without_rules", baseline)
+        self.assertEqual(readings.reading_table(*args, without_rules=[]), baseline)
+        for invalid in ("cross", "", ["cross", "unknown"]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                readings.reading_table(*args, without_rules=invalid)
+        trial = readings.reading_table(*args, without_rules=iter(["passion", "cross", "cross"]))
+        self.assertEqual(trial["without_rules"], ["cross", "passion"])
+        self.assertEqual(list(dialogue.RULES.items()), rules)
+        self.assertEqual(readings.reading_table(*args), baseline)
+
+    def test_alternative_proofs_and_joint_loss(self):
+        for cut, route in [((), "passion"), (("cross",), "passion"),
+                           (("passion",), "cross"), (("cross", "passion"), None)]:
+            with self.subTest(cut=cut):
+                table = readings.reading_table("God suffered", "553", premise=self.child,
+                                               direct=True, with_passages=True, without_rules=cut)
+                cell = table["rows"][0]["cells"][0]
+                self.assertEqual(cell["direct_verdict"], "open")
+                if route is None:
+                    self.assertEqual((cell["verdict"], cell["proofs"]), ("open", []))
+                    continue
+                self.assertEqual(cell["verdict"], "supported")
+                proof, = cell["proofs"]
+                self.assertTrue(proof["origin"].startswith(route + " ·"))
+                if route == "passion":
+                    identity, child = proof["premises"]
+                    self.assertEqual(identity["origin"], "553 · Anathemas 2–3")
+                    self.assertEqual(child, {"claim": self.child, "premises": [],
+                                             "origin": "hypothetical local premise"})
+                else:
+                    cross, = proof["premises"]
+                    self.assertEqual(cross["origin"], "553 · Anathema 10")
+
+    def test_cyril_retained_omitted_and_restored(self):
+        def flesh(**options):
+            table = readings.reading_table("God suffered", "Cyril12", without_rules=["cross"],
+                                           direct=True, with_passages=True, **options)
+            return table["rows"][0]["cells"][0]
+
+        full = flesh()
+        self.assertEqual((full["direct_verdict"], full["verdict"]), ("supported", "supported"))
+        proof, = full["proofs"]
+        self.assertEqual(proof["passages"][0]["id"], "cyril-cross")
+        self.assertEqual(flesh(hypotheses=[self.event]), full)
+        edit = [("Cyril12", self.event)]
+        self.assertEqual(flesh(omissions=edit), {"document": "Cyril12", "direct_verdict": "open",
+                                                "verdict": "open", "proofs": []})
+        restored = flesh(omissions=edit, local={self.event: "trial"})
+        self.assertEqual((restored["direct_verdict"], restored["verdict"]), ("open", "supported"))
+        self.assertEqual(restored["proofs"], [{"claim": self.event, "origin": "trial", "premises": []}])
+
+    def test_signed_question_keeps_only_surviving_sign(self):
+        for cut, verdict, signs in [(["passion"], "both", ["!" + self.event, self.event]),
+                                    (["cross"], "supported", ["!" + self.event])]:
+            table = readings.reading_table("!God suffered", "553", hypotheses=["!" + self.event],
+                                           without_rules=cut)
+            cell = table["rows"][0]["cells"][0]
+            self.assertEqual(cell["verdict"], verdict)
+            self.assertEqual([p["claim"] for p in cell["proofs"]], signs)
+
+
 class ReadingDeltaTests(unittest.TestCase):
     def test_will_keeps_original_occurrences_and_skips_controls(self):
         self.assertTrue(hasattr(readings, "reading_delta"))
@@ -345,6 +418,7 @@ class ReadingBatchTests(unittest.TestCase):
             ('{"questions": [], "left": {}, "right": {}, "right": {}}', "right"),
             (json.dumps(dict(self.request, extra=True)), "exactly"),
             (json.dumps(dict(self.request, joint=True)), "exactly"),
+            (json.dumps(dict(self.request, without_rules=["cross"])), "exactly"),
             (json.dumps(dict(self.request, questions="one will")), "questions"),
             (json.dumps(dict(self.request, left=[])), "left"),
             (json.dumps(dict(self.request, left={"bad": 1}, right={"wills": 2})), "on left"),
