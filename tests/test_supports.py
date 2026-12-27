@@ -309,6 +309,74 @@ class SupportTests(unittest.TestCase):
             self.assertEqual([r["documents"] for r in report["supports"][HUMAN]],
                              [["Cyril12"]] if limit == 4 else [["Cyril12"], ["431", "Leo28"]])
 
+    def test_trial_inclusion_all_documents(self):
+        self.assertIn("trial_inclusion", signature(self.api.analyze).parameters)
+        rules = ["cross", "passion"]
+        five = ["431", "553", "Cyril12", "Gregory101", "Leo28"]
+        exhaustive = self.api.analyze(HUMAN, docs=five, max_checks=32, survive_rules=rules)
+        self.assertEqual(exhaustive["checked"], 32)
+        self.assertEqual(len(DOCS), 22)
+        with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+            result = self.api.analyze(HUMAN, docs=DOCS, max_checks=26, survive_rules=rules,
+                                      trial_inclusion=True)
+        self.assertEqual([c.args[0] for c in build.call_args_list],
+                         [()] + [(d,) for d in sorted(DOCS)] +
+                         [("431", "553"), ("431", "Leo28"), ("553", "Leo28")])
+        self.assertEqual(result["checked"], build.call_count)
+        self.assertTrue(result["certified"])
+        self.assertFalse(result["truncated"])
+        self.assertEqual(result["full_status"], "supported")
+        self.assertEqual(result["supports"], exhaustive["supports"])
+        self.assertEqual([r["documents"] for r in result["supports"][HUMAN]],
+                         [["Cyril12"], ["Gregory101"], ["431", "553"], ["431", "Leo28"]])
+        self.assertEqual(result["supports"][flip(HUMAN)], [])
+
+    def test_trial_inclusion_cutoff_and_signed_query(self):
+        self.assertIn("trial_inclusion", signature(self.api.analyze).parameters)
+        with self.assertRaisesRegex(ValueError, "trial_inclusion"):
+            self.api.analyze(HUMAN, docs=[], max_checks=1, trial_inclusion=1)
+        docs = ["431", "553", "Leo28"]
+        options = dict(docs=docs, supplier_inclusion=True)
+        ordinary = self.api.analyze(HUMAN, max_checks=4, **options)
+        self.assertEqual(self.api.analyze(HUMAN, max_checks=4, trial_inclusion=True, **options),
+                         ordinary)
+        options.update(trial_inclusion=True, survive_rules=["passion", "cross", "cross"])
+        for limit in (3, 4, 5, 7):
+            with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+                result = self.api.analyze(flip(HUMAN), max_checks=limit, **options)
+            self.assertEqual(build.call_count, limit)
+            self.assertEqual(result["checked"], limit)
+            self.assertEqual(result["truncated"], limit < 7)
+            self.assertEqual(result["certified"], limit == 7)
+            self.assertEqual(result["full_status"], None if limit < 7 else "opposed")
+            self.assertEqual([r["documents"] for r in result["supports"][HUMAN]],
+                             [["431", "553"], ["431", "Leo28"]][:max(0, limit - 4)])
+
+    def test_trial_inclusion_falls_back_on_split_premises(self):
+        self.assertIn("trial_inclusion", signature(self.api.analyze).parameters)
+        # Child can use cross alone until it is withdrawn. Only then does
+        # passion need a supplier of identity from outside that document.
+        docs = {
+            "Child": replace(DOCS["431"], claims={"suffered(child,human)": "trial",
+                                                  "crucified(word,human)": "trial"}),
+            "Identity": replace(DOCS["431"], claims={"sameperson(child,word)": "trial"}),
+        }
+        with patch.dict(DOCS, docs):
+            for rule in ("cross", "passion"):
+                single = self.api.analyze(HUMAN, docs=docs, max_checks=3,
+                                          survive_rules=[rule], trial_inclusion=True)
+                self.assertEqual(single["certified"], rule == "passion")
+            options = dict(docs=docs, max_checks=4, survive_rules=["cross", "passion"])
+            baseline = self.api.analyze(HUMAN, **options)
+            with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+                result = self.api.analyze(HUMAN, trial_inclusion=True, **options)
+            self.assertEqual([c.args[0] for c in build.call_args_list],
+                             [(), ("Child",), ("Identity",), ("Child", "Identity")])
+            self.assertEqual(result, dict(baseline, certified=False))
+            self.assertEqual(result["full_status"], "supported")
+            self.assertEqual([r["documents"] for r in result["supports"][HUMAN]],
+                             [["Child", "Identity"]])
+
     def test_survive_rules_validation_and_signed_query(self):
         self.assertIn("survive_rules", signature(self.api.analyze).parameters)
         for bad in ("cross", ["unknown"], [1], None):

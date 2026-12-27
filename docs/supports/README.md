@@ -90,8 +90,8 @@ suffices by `cross`. Each letter is indispensable to the pair because
 each answers the objection that defeats the other. Withhold both rules
 at once and the pair leaves the question `OPEN` in this fragment.
 Reading *dicitur* as mere report would remove Leo’s contribution and
-leave the anathema as
-the only minimal support that survives either objection.
+leave the anathema as the only minimal support among these three
+documents that survives either objection.
 
 The [argument about permissions](../studies/04-ephesus.md) explains
 why the proofs can differ. The pooling theorem fixes the rules, whereas
@@ -104,6 +104,39 @@ contains a minimal support for each trial and hence contains one such
 union. Keeping the inclusion-minimal unions therefore gives exactly
 the answers. Here choosing the anathema twice yields the singleton,
 while choosing the other witness in each trial yields the pair.
+
+## How many witnesses can be indispensable?
+
+Across the whole collection Leo has a counterpart. The [mapping of
+Constantinople II](../../sources/06-one-nature/case.json) credits `553`
+with crucifixion in the flesh at Anathema 10. Like Leo, the council
+can therefore complement Cyril’s second letter when `passion` is
+withheld. By contrast, the [mapping of Gregory’s Letter 101](../../sources/12-gregory/case.json)
+at “Ep. CI, attribution of the passion and the Marian title” grants
+suffering directly. Gregory therefore stands alongside the twelfth
+anathema, although his mapping gives no second route through
+crucifixion. This result depends on the editor’s reading of the wider
+argument. The [catalog excerpt](../../sources/catalog.json#L175-L190)
+speaks of capacity. [Withholding the attribution of an event](../studies/12-gregory.md#who-suffered)
+would remove Gregory from both lists of suppliers.
+
+Could a different argument require three witnesses? The
+[all-selections theorem](../research/theory.md#one-theorem-about-all-selections)
+applies separately in each trial once its remaining rules pass the
+supplier test. For a given sign, a pool then succeeds exactly when it
+meets every trial’s set of individual suppliers. In a minimal such
+pool each document must be the **only** supplier in the pool for some
+trial, since otherwise we could remove it. Two documents cannot be
+the sole supplier for the same trial. Thus the number of distinct
+trials bounds the size of every minimum.
+
+Without `cross`, the suppliers are `431`, `Cyril12` and `Gregory101`.
+Without `passion`, they are `553`, `Cyril12`, `Gregory101` and `Leo28`.
+The two witnesses common to both lists already suffice alone. Of the
+three possible pairs among the remaining witnesses, only the two
+containing `431` cover both trials. Putting Leo beside the council
+duplicates the very inference that the first objection removes.
+Neither trial has a supplier of the denial.
 
 ## Reproducing the comparison
 
@@ -133,10 +166,53 @@ On completion, `full_status` counts each sign only if the requested
 pool proves it in every trial. For Leo alone the ordinary verdict is
 `SUPPORTED`, but the withdrawal of `cross` leaves neither sign with
 support across all trials, giving `OPEN` under this criterion.
-Each subset still costs one graph build. A nonempty selection disables
-the singleton shortcut even with `supplier_inclusion=True`, so `certified`
-then stays false. Four checks find only the anathema and leave
+Each subset still costs one graph build. With withdrawals,
+`supplier_inclusion=True` alone leaves `certified` false because the
+ordinary singleton shortcut would miss the pair. Four checks in the
+example find only the anathema and leave
 `full_status` null with `truncated` true. Eight exhaust the search.
+
+### Bound the search across all 22 documents
+
+```python
+from casaubon.corpus import DOCS
+from casaubon.supports import analyze
+
+q = "suffered(word,human)"
+r = analyze(q, docs=DOCS, max_checks=26, survive_rules=["cross", "passion"],
+            trial_inclusion=True)
+assert r["certified"] and not r["truncated"] and r["checked"] == 26
+assert r["full_status"] == "supported" and not r["supports"]["!" + q]
+assert [s["documents"] for s in r["supports"][q]] == [
+    ["Cyril12"], ["Gregory101"], ["431", "553"], ["431", "Leo28"]
+]
+```
+
+The Python switch `trial_inclusion` defaults to `False` and has no effect
+without withdrawals. With it enabled, each singleton graph supplies
+all the trial indexes. For each claim the graph proves, the document
+enters a trial’s index unless every proof requires the omitted rule. Each audit
+checks [supplier inclusion](#when-do-the-individual-witnesses-settle-the-pool)
+using its own index and only the rules still available. If any audit
+fails, ordinary enumeration resumes at pairs under the same budget.
+For instance, splitting the identity and the child’s suffering between
+two documents can make `passion` work only when they are pooled.
+
+When all audits pass, a sign missing suppliers in any trial needs no
+further search. For each other sign the search keeps documents supplying
+some but not all trials. With *k* searched documents, *t* distinct trials
+and *m* such remaining suppliers for a sign, the empty set and singletons
+cost *k* + 1 builds in total. Each sign adds at most the sum of the
+binomial coefficients C(*m*, *i*) for sizes 2 through min(*m*, *t*).
+Candidates shared by the signs cost one build. This can still grow
+exponentially as the number of trials grows, and fallback can require
+all 2^k builds. The indexes can store each singleton consequence up to
+*t* times.
+
+Only completion under the audit sets `certified` true. At 24 checks
+the first pair has appeared but the search is truncated and
+`full_status` remains null. At 26 the last candidate has been checked,
+so the verdict covers the whole pool.
 
 ### Follow direct grants to excerpts
 
@@ -276,7 +352,7 @@ aliases, local grants or implicit readings. Invalid command-line input
 exits with code 2. The Python API also accepts `docs=[]` for the empty
 baseline alone.
 
-In Python, `relevant_only`, `excerpts` and `supplier_inclusion` default
+In Python, `relevant_only`, `excerpts`, `supplier_inclusion` and `trial_inclusion` default
 to `False` and accept only booleans. A string such as `"false"` or an integer
 such as `0` raises `ValueError` before the search or catalog lookup begins.
 The API validates the switches in the order listed.
@@ -285,8 +361,8 @@ On the command line, omitting a switch leaves that option off.
 Each subset costs one check, including the empty set. The search visits
 subsets by size, then lexicographically, keeping a separate list for each
 sign. A successful set is discarded if it contains an earlier result
-for that sign. Since every proper subset came earlier and every successful
-proper subset contains a minimal one, the reported sets remain minimal
+for that sign. Since every successful proper subset contains a minimum
+that the search visits earlier, the reported sets remain minimal
 even at cutoff. In general, minimal sets can have different sizes.
 
 By default, completion takes 2^n checks for n distinct keys. Time and output

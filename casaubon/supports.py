@@ -1,6 +1,7 @@
 """Find inclusion-minimal document sets for each sign of a typed query."""
 import argparse
-from itertools import combinations
+from heapq import merge
+from itertools import combinations, groupby
 import json
 import sys
 
@@ -35,25 +36,36 @@ def _routes(graph, root, links=None):
     return routes
 
 
-def _covers_heads(suppliers):
+def _covers_heads(suppliers, omitted=None):
     """Each rule needs one premise whose every supplier also proves its head."""
-    for rule in RULES.values():
+    for name, rule in RULES.items():
+        if name == omitted:
+            continue
         heads = suppliers.get(rule.conclusion, set())
         if not any(suppliers.get(p, set()) <= heads for p in rule.premises):
             return False
     return True
 
 
+def _remaining_suppliers(trials, sign):
+    """A larger minimum can use only partial suppliers of this sign."""
+    groups = [index.get(sign, set()) for index in trials.values()]
+    if not all(groups):
+        return []
+    return sorted(set.union(*groups) - set.intersection(*groups))
+
+
 def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
-            supplier_inclusion=False, survive_rules=()):
+            supplier_inclusion=False, survive_rules=(), trial_inclusion=False):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
     All switches require booleans. With relevant_only, search
     documents granting either sign or any of their recursive premises.
     With supplier_inclusion, try to certify completeness before checking pairs.
-    The extra certified field records whether this allowed early completion.
     Nonempty survive_rules disables that shortcut and requires each sign
-    to survive every named rule's individual omission. Graphs retain all
+    to survive every named rule's individual omission. With trial_inclusion,
+    audit each such trial separately to bound larger minima. The certified
+    field records completion by the selected audit. Graphs retain all
     baseline proofs. The full verdict uses only the surviving signs.
     Each subset, including the empty one, costs one check.
     """
@@ -65,6 +77,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         raise ValueError("excerpts must be a boolean.")
     if type(supplier_inclusion) is not bool:
         raise ValueError("supplier_inclusion must be a boolean.")
+    if type(trial_inclusion) is not bool:
+        raise ValueError("trial_inclusion must be a boolean.")
     withdrawals = _selection(survive_rules, RULES, "rule")
     query = typed(query)
     if isinstance(docs, str):
@@ -94,37 +108,47 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         report.update(searched_documents=searched, excluded_documents=excluded)
         pool = searched
     links = _excerpt_index(pool) if excerpts else None
-    suppliers = None
-    if supplier_inclusion:
+    trials = candidates = None
+    if supplier_inclusion or (trial_inclusion and withdrawals):
         report["certified"] = False
         # Index only if we can visit every singleton and have pairs to skip.
-        # Different singletons can witness different withdrawals.
-        if not withdrawals and 2 <= len(pool) < max_checks:
-            suppliers = {}
+        if (not withdrawals or trial_inclusion) and 2 <= len(pool) < max_checks:
+            trials = {key: {} for key in withdrawals or [None]}
     for size in range(len(pool) + 1):
         # Test before charging for the first pair, even at the exact limit.
-        if size == 2 and suppliers is not None:
-            if _covers_heads(suppliers):
-                report["certified"] = True
-                report["full_status"] = status(suppliers, query)
-                return report
-            suppliers = None
-        for subset in combinations(pool, size):
+        if size == 2 and trials is not None:
+            if all(_covers_heads(index, key) for key, index in trials.items()):
+                candidates = [_remaining_suppliers(trials, sign) for sign in supports]
+            trials = None
+        if candidates is None:
+            subsets = combinations(pool, size)
+        else:
+            # Every member needs a distinct trial where it alone supplies
+            # the sign. Merge the two sorted streams to build shared sets once.
+            if size > len(withdrawals):
+                break
+            streams = (combinations(keys, size) for keys in candidates)
+            subsets = (subset for subset, _ in groupby(merge(*streams)))
+        for subset in subsets:
             if report["checked"] == max_checks:
                 report["truncated"] = True
                 return report
             graph = build_graph(subset)
             report["checked"] += 1
-            if size == 0 and graph:
-                suppliers = None
-            if size == 1 and suppliers is not None:
-                for claim in graph:
-                    suppliers.setdefault(claim, set()).add(subset[0])
-            members = frozenset(subset)
             required = None
+            if size == 0 and graph:
+                trials = None
+            if size == 1 and trials is not None:
+                if withdrawals:
+                    required = _required_rules(graph)
+                for key, index in trials.items():
+                    for claim in graph:
+                        if required is None or key not in required[claim]:
+                            index.setdefault(claim, set()).add(subset[0])
+            members = frozenset(subset)
             for sign, rows in supports.items():
-                # Every proper subset has already been visited. Any successful
-                # one contains a minimum recorded for this same sign.
+                # Every successful proper subset contains a minimum
+                # already visited for this same sign.
                 if sign not in graph or any(s <= members for s in minima[sign]):
                     continue
                 if withdrawals:
@@ -134,6 +158,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
                         continue
                 minima[sign].append(members)
                 rows.append(dict(documents=list(subset), graph=_routes(graph, sign, links)))
+    if candidates is not None:
+        report["certified"] = True
     # Each individual trial is monotone in the documents, hence so is
     # their conjunction. A surviving minimum suffices for the full pool.
     report["full_status"] = status({sign for sign, rows in supports.items() if rows}, query)
