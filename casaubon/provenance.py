@@ -186,7 +186,7 @@ def proof_counts(report):
 
 def compare_proofs(report, sign, left, right):
     """Compare two distinct zero-based tree indices for one sign of explore()."""
-    if sign not in report["signs"]:
+    if not isinstance(sign, str) or sign not in report["signs"]:
         raise ValueError("Select the query or its signed opposite.")
     side = report["signs"][sign]
     proofs = side["proofs"]
@@ -337,7 +337,11 @@ def main(argv=None):
         if args.compare:
             report["comparison"] = compare_proofs(report, report["query"], *args.compare)
     except ValueError as error:
-        parser.error(str(error))
+        message = str(error)
+        # The shared document parser assumes the dialogue CLI owns this option.
+        if message.endswith("See --sources."):
+            message = message.removesuffix("See --sources.") + "Run python3.12 -B dialogue.py --sources"
+        parser.error(message)
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report))
 
 

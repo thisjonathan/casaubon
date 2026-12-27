@@ -316,8 +316,8 @@ Each row gives a path list (empty at the root), claim, relation and
 Only the selected trees are compared. The comparison never expands
 omitted trees. For example, adding `--limit 1` to the first command above
 reports `TRUNCATED` and rejects the selection. That pair requires a limit
-of at least 4. Invalid selections raise `ValueError` in Python. A common premise
-in one pair need not appear in every proof, even when the list is complete.
+of at least 4. A common premise in one pair need not appear in every
+proof, even when the list is complete.
 
 When a local assumption carries a multiline note, `format_text` keeps
 each graph choice and comparison row on one line. For example, a reader
@@ -337,6 +337,28 @@ as `\r`, so CRLF gives `\r\n`. Other line boundaries recognized by Python’s
 and `\u2029`. Literal backslashes stay visible unchanged, so a typed `\n`
 looks like an escaped newline. The graph and decoded JSON preserve the
 original string when that distinction matters.
+
+#### Recover a comparison
+
+Which two proofs use `cross` when we read Cyril and Leo without 431?
+The explorer checks document keys before it checks proof indices.
+With `Cyril12 Leo82` and `--compare 1 1`, the first error concerns
+`Leo82`. The source inventory lists Leo’s letter under `Leo28`.
+Correcting the key reveals that both indices select the same proof.
+
+```sh
+python3.12 -B dialogue.py --sources
+python3.12 -B -m casaubon.provenance Cyril12 Leo28 'suffered(word,human)' --compare 1 2
+```
+
+Without 431 the proof by `passion` drops out, so the two proofs by
+`cross` move from positions 2 and 3 to 1 and 2. They still differ at
+the premise of crucifixion. Proof 0 remains Cyril’s direct affirmation.
+
+In Python, invalid selections raise `ValueError`. The sign must be a
+string matching the query or its signed opposite. The function checks
+it before either index, so after a sign error the same report can be
+used to retry with `report["query"]` and two distinct visible indices.
 
 ### Count without expanding trees
 
