@@ -496,6 +496,8 @@ def _invalid_constant(value):
 
 
 def _batch(document):
+    if sys.stdin is None:
+        raise ValueError("Cannot read --batch request because stdin is unavailable.")
     try:
         request = json.load(sys.stdin, object_pairs_hook=_unique_object,
                             parse_constant=_invalid_constant)

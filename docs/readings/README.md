@@ -204,10 +204,13 @@ space in “one will” separates the words for lookup and survives in the
 returned question. The input object has exactly three fields.
 `questions` is an array of question bodies without speaker names or
 `?`, and `left` and `right` are objects mapping axes to senses. Keys
-must be unique within each object. Invalid input exits with status 2
-and a diagnostic on stderr, leaving stdout empty even if an earlier
-question changed. The command returns the same list as `reading_delta`
-in Python.
+must be unique within each object. The command returns the same list
+as `reading_delta` in Python.
+
+If standard input is unavailable or the request is invalid, batch mode
+exits with status 2 and writes a diagnostic to stderr. Stdout stays empty
+even if an earlier question changed. Tables and `--cost` work without
+standard input.
 
 ```python
 from casaubon.readings import reading_delta

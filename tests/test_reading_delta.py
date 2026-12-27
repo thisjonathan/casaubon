@@ -135,7 +135,8 @@ class ReadingBatchTests(unittest.TestCase):
 
     def invoke(self, body, *args):
         out, err = io.StringIO(), io.StringIO()
-        with patch("sys.stdin", io.StringIO(body)), redirect_stdout(out), redirect_stderr(err):
+        stream = None if body is None else io.StringIO(body)
+        with patch("sys.stdin", stream), redirect_stdout(out), redirect_stderr(err):
             try:
                 readings.main(args)
             except SystemExit as error:
@@ -196,6 +197,22 @@ class ReadingBatchTests(unittest.TestCase):
         self.assertNotIn("Traceback", err)
         self.assertIn(message, err.splitlines()[-1])
         self.assertEqual(len(self.compare("681", self.request)), 1)
+
+    def test_unavailable_stdin_reports_batch_error_and_recovers(self):
+        try:
+            self.reject(None, "stdin is unavailable", "681")
+        except AttributeError as error:
+            self.fail(f"Missing stdin escaped batch validation: {error}")
+        self.reject("", "Invalid --batch JSON", "681")
+
+    def test_table_and_cost_do_not_require_stdin(self):
+        for options in ((), ("--cost",)):
+            with self.subTest(options=options):
+                args = ("one will", "681", *options)
+                status, out, err = self.invoke(None, *args)
+                self.assertEqual((status, err), (0, ""))
+                self.assertTrue(out)
+                self.assertEqual((status, out, err), self.invoke("", *args))
 
     def test_invalid_requests_emit_no_partial_list_and_recover(self):
         for body, message in [
