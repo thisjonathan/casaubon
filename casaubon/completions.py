@@ -1,8 +1,10 @@
 """Find minimal hypothetical local grants for a signed ground query."""
 import argparse
+import codecs
 from collections.abc import Mapping
 from itertools import combinations
 import json
+import sys
 
 from .corpus import DOCS, RULES
 from .dialogue import clashes, close, flip, status, typed
@@ -151,11 +153,23 @@ def _search(report, initial):
                                                     add=list(additions), without=without))
 
 
+def _ascii_stdout():
+    encoding = getattr(sys.stdout, "encoding", None)
+    return bool(encoding) and codecs.lookup(encoding).name == "ascii"
+
+
+def _proof_text(line):
+    if _ascii_stdout():
+        line = line.replace("←", "<-").replace("·", "*")
+        return line.encode("ascii", "backslashreplace").decode("ascii")
+    return line
+
+
 def _show(label, result):
     print(label, result["status"].upper())
     for lines in result["proof"].values():
         for line in lines:
-            print("  " + line)
+            print("  " + _proof_text(line))
     if result["clashes"]:
         print("  Clashes:", ", ".join(result["clashes"]))
 
@@ -200,7 +214,7 @@ def _display(report):
         for leaf, evidence in detail.get("leaf_evidence", {}).items():
             print(f"    {leaf}: {evidence['status'].upper()}")
             for line in evidence["opposite_proof"]:
-                print("      " + line)
+                print("      " + _proof_text(line))
         for rule in detail["rules"]:
             print(f"  {rule['conclusion']} via {rule['rule']} needs {', '.join(rule['missing'])}")
 
@@ -254,7 +268,7 @@ def main(argv=None):
         except ValueError:
             parser.error("A total cost exceeds Python's decimal digit limit.")
     if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+        print(json.dumps(report, ensure_ascii=_ascii_stdout(), indent=2))
     else:
         _display(report)
 

@@ -4,6 +4,7 @@ from inspect import signature
 from io import StringIO
 from itertools import combinations
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -147,6 +148,47 @@ class CompletionCostTests(unittest.TestCase):
             self.assertEqual(raised.exception.code, 2)
         with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
             completions.main(args + ["--cost", denial + "=1"])
+
+    def test_cli_proof_encoding(self):
+        def invoke(encoding, *args):
+            return subprocess.run(
+                [sys.executable, "-B", "-m", "casaubon.completions", *args],
+                cwd=ROOT, capture_output=True, encoding=encoding,
+                env=dict(os.environ, PYTHONIOENCODING=encoding))
+
+        for target, candidates, costs in ((TITLE, [BIRTH], {BIRTH: 5}), ("god(word)", [], None)):
+            args = [target, "--doc", "Nestorius"]
+            if costs:
+                args.extend(["--candidate", BIRTH, "--cost", BIRTH + "=5"])
+            report = completions.analyze(target, candidates, docs=["Nestorius"], costs=costs)
+            for encoding, arrow, dot in (("ascii", "<-", "*"), ("utf-8", "←", "·")):
+                for flags in ([], ["--json"]):
+                    with self.subTest(target=target, encoding=encoding, flags=flags):
+                        result = invoke(encoding, *args, *flags)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(result.stderr, "")
+                        if flags:
+                            self.assertEqual(json.loads(result.stdout), report)
+                            self.assertIn(r"\u2190" if encoding == "ascii" else "←", result.stdout)
+                        else:
+                            self.assertIn(f"god(word)  {arrow}  Nestorius {dot} Reply", result.stdout)
+                            if costs:
+                                self.assertIn("Minimum cost: 5", result.stdout)
+                                self.assertIn(f"  Without {BIRTH}: OPEN", result.stdout)
+                            self.assertEqual(result.stdout.splitlines()[-1],
+                                             f"Checked {report['checked']} nonempty subsets (limit 4096).")
+
+        leaves = invoke("ascii", "!healed(intellect)", "--doc", "681",
+                        "--candidate", "requires(intellect)", "--explain-leaves")
+        self.assertEqual(leaves.returncode, 0, leaves.stderr)
+        self.assertIn("mind(word)  <-  681 * Exposition", leaves.stdout)
+        for flags in ([], ["--json"]):
+            invalid = invoke("ascii", TITLE, "--doc", "Nestorius", "--candidate", BIRTH,
+                             "--cost", BIRTH + "=-1", *flags)
+            self.assertEqual(invalid.returncode, 2)
+            self.assertEqual(invalid.stdout, "")
+            self.assertIn("NONNEGATIVE_INTEGER", invalid.stderr)
+            self.assertNotIn("Traceback", invalid.stderr)
 
     def test_cli_decimal_limit_on_total(self):
         # Set a finite limit only in child interpreters, even if disabled here.

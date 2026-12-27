@@ -90,6 +90,19 @@ solution with `add: []` means the baseline already proves the sign, including
 when both signs hold. An empty `solutions` list on its own establishes absence
 of a solution only when `truncated` is false.
 
+In the opening example, `god(word)` comes from the reply of Nestorius.
+On UTF-8 stdout its proof begins `god(word)  ←  Nestorius · Reply`. On ASCII stdout
+the same line begins `god(word)  <-  Nestorius * Reply`, with backslash
+escapes for any other non-ASCII characters in the proof.
+
+```sh
+PYTHONIOENCODING=ascii python3.12 -B -m casaubon.completions 'god(word)' --doc Nestorius
+```
+
+With `--json`, ASCII output uses JSON escapes such as `\u2190` for the
+arrow. Decoding the report restores the original Unicode proof strings
+returned by `analyze()`, whether or not the trial includes prices.
+
 ## Why can’t these grants complete the proof?
 
 Try the blocked `title` step in [case 04](../../sources/04-ephesus/dialogue.txt)
