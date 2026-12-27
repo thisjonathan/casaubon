@@ -72,6 +72,15 @@ port error. Both `https://a:1` and `https://[::1]:443` supply ports in
 the permitted range of 1 through 65535. In the second link, only the
 colon after the closing bracket introduces the port.
 
+That boundary remains visible even when the address is invalid.
+`https://[::gg]` reports only the address error. With `https://[::gg]:`
+or `https://[::gg]:000001`, the same error comes first, followed by
+`port must contain 1 to 5 ASCII digits`. If the URL parser rejects the
+address, the preview can still check the spelling of a port immediately
+after the bracket, up to the path, query or fragment. It checks the
+numeric range only if parsing succeeds. Both `https://[::1]` and `https://[::1]:443`
+pass, while `https://[::1]:` reports only the empty port.
+
 The preview and [catalog loader](../../casaubon/catalog.py) use the same
 [HTTPS checks](../../casaubon/registry.py) for the host and optional port.
 They reject user information, host characters such as `_`, `|`, `<`, `>`

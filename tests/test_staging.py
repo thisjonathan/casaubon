@@ -79,6 +79,7 @@ class StagingTests(unittest.TestCase):
             return {p: p.read_bytes() for p in SOURCES.rglob("*") if p.is_file()}
 
         host = dict(field="url", message="edition host contains forbidden character '_'")
+        address = dict(field="url", message="'::gg' does not appear to be an IPv4 or IPv6 address")
         port = dict(field="url", message="port must be positive")
         spelling = dict(field="url", message="port must contain 1 to 5 ASCII digits")
         companion = dict(self.leo, id="trial-text", document=None, grants=[])
@@ -91,6 +92,13 @@ class StagingTests(unittest.TestCase):
             ("https://a:123456", [spelling]),
             ("https://a:00001", []),
             ("https://a:1", []),
+            ("https://[::gg]:", [address, spelling]),
+            ("https://[::gg]:000001", [address, spelling]),
+            ("https://[::gg]", [address]),
+            ("https://[::gg]:443", [address]),
+            ("https://[::gg]:/edition", [address, spelling]),
+            ("https://[::gg]/edition?ref=[::1]:", [address]),
+            ("https://[::1]", []),
             ("https://[::1]:443", []),
             ("https://[::1]:", [spelling]),
             ("https://user:pass@[::1]", [dict(field="url", message="remove user information")]),

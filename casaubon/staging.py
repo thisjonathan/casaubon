@@ -58,6 +58,16 @@ def _url(value, error):
         messages.append("remove whitespace and backslashes")
     try:
         url = urlsplit(value)
+    except ValueError as exc:
+        messages.append(str(exc))
+        # urlsplit can reject the address before returning the authority.
+        # Recover only a port explicitly delimited by a bracketed host.
+        url = None
+        match = re.match(r"https://([^/?#]*)", value, re.IGNORECASE)
+        authority = match.group(1).rpartition("@")[2] if match else ""
+        port = re.fullmatch(r"\[[^\[\]]*\]:(.*)", authority)
+        raw_port = port.group(1) if port else None
+    else:
         host = url.hostname
         if url.scheme != "https" or not host:
             messages.append("expected an HTTPS edition URL with a host")
@@ -73,12 +83,14 @@ def _url(value, error):
                 messages.append("invalid edition hostname")
         if url.username is not None:
             messages.append("remove user information")
-        if raw_port is not None and not re.fullmatch(r"[0-9]{1,5}", raw_port):
-            messages.append("port must contain 1 to 5 ASCII digits")
-        elif url.port == 0:
-            messages.append("port must be positive")
-    except ValueError as exc:
-        messages.append(str(exc))
+    if raw_port is not None and not re.fullmatch(r"[0-9]{1,5}", raw_port):
+        messages.append("port must contain 1 to 5 ASCII digits")
+    elif url is not None:
+        try:
+            if url.port == 0:
+                messages.append("port must be positive")
+        except ValueError as exc:
+            messages.append(str(exc))
     for message in messages or ["expected a public HTTPS edition URL"]:
         error("url", message)
 
