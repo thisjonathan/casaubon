@@ -203,7 +203,8 @@ def commitment_table(phrase: str, document: str, controls: Iterable[str]) -> dic
 def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None = None,
                   with_passages: bool = False, credits: bool = False,
                   direct: bool = False, premise: str | None = None,
-                  local: Mapping[str, str] | None = None) -> dict:
+                  local: Mapping[str, str] | None = None,
+                  hypotheses: Iterable[str] | None = None) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
@@ -238,10 +239,35 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     ...                       local={"count(personalwills,two)": "B's trial"})
     >>> [(c["direct_verdict"], c["verdict"]) for c in trial["rows"][1]["cells"]]
     [('open', 'supported'), ('open', 'both')]
+
+    For a trial without caller-supplied origin labels, hypotheses accepts
+    a finite iterable of canonical signed literals. A string counts as one
+    literal. Use only one of hypotheses, premise and local per call.
+
+    >>> trial = reading_table("one nature", "553", direct=True,
+    ...                       hypotheses=["fusion", "count(natures,one)"])
+    >>> [(r["sense"], r["cells"][0]["verdict"]) for r in trial["rows"]]
+    [('union', 'supported'), ('fusion', 'both'), ('number', 'both')]
+    >>> trial["hypotheses"]
+    ['count(natures,one)', 'fusion']
+
+    Each document receives all hypotheses together. The table lists distinct
+    inputs in sorted order even if unused. An empty iterable leaves the table
+    unchanged. Local leaves say "hypothetical local premise" and carry no
+    passages. A matching document grant still takes priority in that column.
     """
     selections = () if reading is None else (reading,)
-    return _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                          premise, local)
+    if hypotheses is not None:
+        if premise is not None or local is not None:
+            raise ValueError("Give only one of hypotheses, premise or local.")
+        local = {}
+        for literal in ([hypotheses] if isinstance(hypotheses, str) else hypotheses):
+            local.update(_hypothetical(literal))
+    table = _reading_table(phrase, documents, selections, with_passages, credits, direct,
+                           premise, local)
+    if hypotheses is not None and local:
+        table["hypotheses"] = sorted(local)
+    return table
 
 
 def _reading_table(phrase, documents, selections, with_passages, credits, direct,

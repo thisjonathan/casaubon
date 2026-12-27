@@ -2,10 +2,12 @@
 import json
 from collections import Counter
 from importlib.util import find_spec
+import subprocess
+import sys
 import unittest
 
 from casaubon import dialogue
-from casaubon.registry import AGDA, CASES, DOCS
+from casaubon.registry import AGDA, CASES, DOCS, ROOT
 from tests.test_sources import invoke
 
 
@@ -127,6 +129,25 @@ class CrosswalkTests(unittest.TestCase):
                          ["personal", "personal", "derived", "personal", "derived", "personal"])
         self.assertEqual(self.rows["10", 6]["answers"][0]["scope"],
                          self.rows["10", 16]["answers"][0]["scope"])
+
+    def test_case_selector_errors_and_recovery(self):
+        from casaubon import crosswalk
+        command = ("-B", "-m", "casaubon.crosswalk")
+        repeated = "--case may be specified only once"
+        for args, diagnostic in (
+                (("--case", "99", "--case", "07"), repeated),
+                (("--case", "04", "--case", "07", "--json"), repeated),
+                (("--case", "99"), "No such case '99'. Run python3 -m casaubon list.")):
+            with self.subTest(args=args):
+                result = subprocess.run([sys.executable, *command, *args], cwd=ROOT,
+                                        capture_output=True, encoding="utf-8")
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(diagnostic, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
+        report = json.loads(invoke(*command, "--case", "wills", "--json"))
+        self.assertEqual(report, crosswalk.build("07"))
 
     def test_readings_and_omissions(self):
         args = ("-B", "-m", "casaubon.crosswalk", "--case", "07")

@@ -1,8 +1,54 @@
-"""Check the offline map data and keyboard bindings."""
+"""Check the offline map data, keyboard bindings and export recovery."""
+from contextlib import redirect_stderr
+from errno import ENOSPC
+from io import StringIO
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from casaubon import pattern_atlas
+
+
+class ExportTests(unittest.TestCase):
+    def assert_rejected(self, path):
+        errors = StringIO()
+        with redirect_stderr(errors), self.assertRaises(SystemExit) as stopped:
+            pattern_atlas.main(["--output", str(path)])
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn(str(path), errors.getvalue())
+        self.assertNotIn("Traceback", errors.getvalue())
+        return errors.getvalue()
+
+    def test_retry_after_partial_write(self):
+        expected = pattern_atlas.render().encode("utf-8")
+        original_open = Path.open
+
+        def faulty_open(path, mode="r", *args, **kwargs):
+            stream = original_open(path, mode, *args, **kwargs)
+            if mode == "x":
+                def fail_after_prefix(page):
+                    stream.buffer.write(page.encode("utf-8")[:128])
+                    stream.flush()
+                    self.assertEqual(path.read_bytes(), expected[:128])
+                    raise OSError(ENOSPC, "injected write failure")
+
+                stream.write = fail_after_prefix
+            return stream
+
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "patterns.html"
+            with patch.object(Path, "open", faulty_open):
+                self.assertIn("injected write failure", self.assert_rejected(target))
+            self.assertEqual(list(Path(folder).iterdir()), [])
+
+            pattern_atlas.main(["--output", str(target)])
+            self.assertEqual(target.read_bytes(), expected)
+            target.write_bytes(b"keep")
+            self.assert_rejected(target)
+            self.assertEqual(target.read_bytes(), b"keep")
+            self.assertEqual(list(Path(folder).iterdir()), [target])
 
 
 def missing(trial, changes):

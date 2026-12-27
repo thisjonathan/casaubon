@@ -264,6 +264,26 @@ assert r["baseline"] == ["priorabsence(word)"] and r["truncated"]
 assert r["repairs"] == [{"drop": ["Arius"], "keep": ["325", "381"]}]
 ```
 
+### How does a trial preserve a denial?
+
+The [Cairo mapping for §§4–5](../../sources/07-wills/case.json) affirms
+union and denies fusion. A reader who accepts both grants can keep
+Cairo. A trial affirming `fusion` instead would clash with the text.
+
+Both `analyze` and `repairs` take `assumptions` as an iterable of
+`(name, formula)` pairs. For a dictionary, `mapping.items()` keeps
+each name with its signed formula. Passing `[mapping]` raises
+`ValueError` because iterating the dictionary alone yields only its keys.
+
+```python
+from casaubon.conflicts import repairs
+
+mapping = {"union": "union", "fusion": "!fusion"}
+r = repairs(docs=["2014"], assumptions=mapping.items(), max_checks=1)
+assert r["assumptions"] == mapping and r["baseline"] == []
+assert r["repairs"] == [{"drop": [], "keep": ["2014"]}] and r["checked"] == 0
+```
+
 ## Limits and verification
 
 Subsets run in increasing size, with document keys sorted first and trial
@@ -307,7 +327,7 @@ readings remain open to review.
   claims. Every allowed survivor pool contains their proofs. No repair
   exists, even if other clashes could be removed.
 * Otherwise count nonempty drop sets by size and then key. At limit 1
-  in the Python example only dropping 381 was tried. An empty list with
+  in the example with `325` protected, only dropping 381 was tried. An empty list with
   `truncated` true leaves the search unresolved. Limit 3 finishes it.
   The bound is 2^n − 1 candidates for n distinct unprotected keys.
   Time and output can grow exponentially.

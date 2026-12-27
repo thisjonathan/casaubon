@@ -3,6 +3,7 @@
 import argparse
 from itertools import permutations
 import json
+import os
 from pathlib import Path
 
 from . import explore
@@ -419,11 +420,24 @@ def main(argv=None):
     parser.add_argument("--output", required=True, type=Path, metavar="FILE")
     args = parser.parse_args(argv)
     page = render()
+    created = None
     try:
         with args.output.open("x", encoding="utf-8", newline="\n") as output:
-            output.write(page)
+            created = os.fstat(output.fileno())
+            if output.write(page) != len(page):
+                raise OSError("short write")
     except OSError as error:
-        parser.error(f"{args.output}: {error.strerror}")
+        reason = error.strerror or str(error)
+        # A failed open or a replacement at this name gives us nothing to remove.
+        if created is not None:
+            try:
+                if os.path.samestat(created, args.output.lstat()):
+                    args.output.unlink()
+            except FileNotFoundError:
+                pass
+            except OSError as cleanup:
+                reason += f" (cleanup failed: {cleanup})"
+        parser.error(f"{args.output}: {reason}")
 
 
 if __name__ == "__main__":

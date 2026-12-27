@@ -110,6 +110,34 @@ open suppositions from zero.
 Only the active scope is captured. Saved frames, judgment history, document
 contents and inferred proofs are outside the view.
 
+## Select one speaker or pool several
+
+Suppose A accepts Cairo while a speaker named AB chooses the personal
+reading of “one will”. That reading fixes AB’s question. Only A has
+adopted the document that answers it.
+
+```python
+from casaubon.dialogue import Session
+
+s = Session()
+s.turn("A uses 2014")
+s.turn("AB read will personal")
+claim = "count(personalwills,one)"
+assert s.context(("AB",)) == ((), {})
+assert s.judge(("AB",), claim)[0] == "OPEN  count(personalwills,one)"
+assert s.judge(("A", "B"), claim)[0] == "SUPPORTED  count(personalwills,one)"
+```
+
+The comma in `("AB",)` makes a tuple with one name. The pair `("A", "B")`
+pools two names in order. Here B is undeclared and contributes nothing,
+so A supplies the entire basis for the pooled answer. A transcript question
+with `A&B` requires both speakers to have been declared.
+
+Both `Session.context` and `Session.judge` accept an iterable of names
+and reject a bare string such as `"AB"` with `TypeError` before examining
+the claim. Neither call advances the line. Only a successful `judge` call
+records a sample.
+
 ## Follow questions through a transcript
 
 Use `iter_history` to read [case 07](../../sources/07-wills/dialogue.txt)

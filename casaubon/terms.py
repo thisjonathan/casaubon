@@ -208,6 +208,8 @@ class GroundAtoms:
 
     Bind one-based positions to names. Omit signs for Atom values or select
     SignedClaim.denied flags. The limit counts individual output values.
+    SORTS selections must be finite and reusable. An iterator raises
+    ValueError before any of its names are consumed.
     """
 
     def __init__(self, head: str, *, limit: int, bindings: Mapping[int, str] | None = None,
@@ -219,7 +221,8 @@ class GroundAtoms:
         for position, sort in enumerate(domain, 1):
             selection = SORTS[sort]
             if isinstance(selection, Iterator):
-                raise ValueError(f"{sort} needs a reusable selection, such as a tuple.")
+                raise ValueError(f"{sort} needs a reusable finite selection. "
+                                 "Convert the iterator with tuple(selection).")
             pool = tuple(selection)
             for name in pool:
                 _check_argument(head, position, sort, name, parsed=True)

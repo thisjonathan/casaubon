@@ -220,8 +220,12 @@ def document_references(
 
     refs: dict[str, list[DocumentReference]] = {key: [] for key in DOCS}
     for case in CASES.values() if cases is None else cases:
-        lines = case.path.read_text(encoding="utf-8").splitlines()
-        run(lines, f"{case.name}/dialogue.txt", quiet=True)
+        label = f"{case.name}/dialogue.txt"
+        try:
+            lines = case.path.read_text(encoding="utf-8").splitlines()
+        except UnicodeDecodeError as err:
+            raise ValueError(f"{label} — {err}") from err
+        run(lines, label, quiet=True)
         # Replay validates whole moves. Its session state loses repeated
         # selections and the spelling of aliases, so revisit the same lines.
         for number, line in enumerate(lines, 1):

@@ -49,6 +49,62 @@ class DocumentReferenceTests(unittest.TestCase):
                           (6, "681"), (7, "681")])
         self.assertEqual(registry.document_references(), before)
 
+    def test_decode_failure_identifies_transcript_and_aborts_batch(self):
+        self.assertTrue(hasattr(registry, "document_references"))
+        with TemporaryDirectory() as directory:
+            first = registry.Case(Path(directory) / "14-first", "First?", ())
+            second = registry.Case(Path(directory) / "15-second", "Second?", ())
+            cases = [first, second]
+            for case in cases:
+                case.folder.mkdir()
+            first.path.write_bytes(b"use 681\n")
+            second.path.write_bytes(b"B uses 2014\n")
+            before = registry.document_references(cases)
+            expected = dict(before)
+
+            def check_drafts(first_bytes, second_bytes):
+                for case, data in zip(cases, (first_bytes, second_bytes)):
+                    self.assertEqual(list(case.folder.iterdir()), [case.path])
+                    self.assertEqual(case.path.read_bytes(), data)
+                self.assertEqual(before, expected)
+
+            for data, offset in ((b"use 681\n# caf\xe9\n", 13), (b"\xe9", 0)):
+                with self.subTest(data=data):
+                    second.path.write_bytes(data)
+                    with self.assertRaises(ValueError) as caught:
+                        registry.document_references(cases)
+                    error = caught.exception
+                    self.assertIn("15-second/dialogue.txt", str(error))
+                    self.assertIsInstance(error.__cause__, UnicodeDecodeError)
+                    self.assertEqual(error.__cause__.encoding, "utf-8")
+                    self.assertEqual(error.__cause__.start, offset)
+                    self.assertIn(str(error.__cause__), str(error))
+                    self.assertEqual(second.path.read_bytes(), data)
+                    check_drafts(b"use 681\n", data)
+
+            repaired = "use 681\n# café\n".encode("utf-8")
+            second.path.write_bytes(repaired)
+            refs = registry.document_references(cases)
+            self.assertEqual([(r.case, r.line, r.speaker, r.selector) for r in refs["681"]],
+                             [("14-first", 1, None, "681"), ("15-second", 1, None, "681")])
+            self.assertEqual(refs["2014"], ())
+            check_drafts(b"use 681\n", repaired)
+
+            first.path.write_bytes(b"\xe9")
+            with self.assertRaises(ValueError) as caught:
+                registry.document_references(cases)
+            error = caught.exception
+            self.assertIn("14-first/dialogue.txt", str(error))
+            self.assertIsInstance(error.__cause__, UnicodeDecodeError)
+            self.assertEqual(error.__cause__.encoding, "utf-8")
+            self.assertEqual(error.__cause__.start, 0)
+            self.assertIn(str(error.__cause__), str(error))
+            check_drafts(b"\xe9", repaired)
+
+            first.path.write_bytes(b"use 681\n")
+            self.assertEqual(registry.document_references(cases), refs)
+            check_drafts(b"use 681\n", repaired)
+
     def test_reject_invalid_selection_with_location(self):
         self.assertTrue(hasattr(registry, "document_references"))
         for command in ("use 681 missing", "A uses none 681", "A uses # 681",

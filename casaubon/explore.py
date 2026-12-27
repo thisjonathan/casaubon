@@ -6,7 +6,7 @@ relation has one arity, declared or inferred from its rows. Only undeclared
 empty tables have unknown arity. Homomorphisms preserve names and facts.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from itertools import combinations, permutations, product as pairs
 
 
@@ -174,8 +174,10 @@ def distinguish(left: Model, right: Model, *, sorts=None, max_atoms=3,
     for bound in (max_atoms, max_variables, limit):
         if type(bound) is not int or bound < 0:
             raise ValueError("expected nonnegative integer bounds")
-    _check_signature(left, right)
-    models = left, right
+    # Recheck mutable rows through Model, inferring arities on private copies
+    # of the arity dictionaries while retaining the original vertices.
+    models = replace(left), replace(right)
+    _check_signature(*models)
     sorts, domains = _domains(models, sorts)
     steps = 0
     for i, atoms, witness in _patterns(models, domains, max_atoms, max_variables):

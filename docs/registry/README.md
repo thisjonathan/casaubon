@@ -320,7 +320,14 @@ Restoration and pooled questions add no selections.
 
 Pass an iterable of `Case` objects to restrict the scan or try draft
 transcripts against the loaded `DOCS`. This does not install draft document
-definitions. Each selected file is replayed from an empty session. A rejected
-command raises `ValueError` with the transcript and line, even if only one
-code in a list is invalid. An unclosed supposition also fails the lookup.
-Reuse the snapshot for multiple keys to avoid replaying the files again.
+definitions. Reuse the snapshot for multiple keys to avoid replaying the
+files again.
+
+The lookup decodes each transcript as UTF-8 before replaying it from an
+empty session. Even a damaged byte in a comment stops the lookup without
+returning a partial mapping. The resulting `ValueError` names the transcript
+(for example, `15-second/dialogue.txt`) and includes the codec diagnostic
+with its byte position. Its `__cause__` is the original `UnicodeDecodeError`.
+Once decoding succeeds, a rejected command raises `ValueError` with the
+transcript and line, even if only one code in a list is invalid. An unclosed
+supposition also fails the lookup.
