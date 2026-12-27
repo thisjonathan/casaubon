@@ -143,6 +143,30 @@ no true atoms. Invalid signatures and bounds raise `ValueError`. Sorts
 apply only to this search. The existing Python product and core remain
 single-sort operations.
 
+An empty table can leave the number of arguments undecided. Adding
+`()` to an undeclared empty table asserts that a relation with **zero**
+arguments holds. An empty unary table cannot answer that same question.
+Even at `limit=0`, `distinguish` checks the current rows against each
+model's recorded arities and compares the two signatures before search.
+It leaves both models unchanged.
+
+```python
+from casaubon.explore import Model, distinguish
+
+ready = Model((), {"R": set()})
+ready.relations["R"].add(())
+empty = Model((), {"R": set()})
+r = distinguish(ready, empty, max_atoms=1, max_variables=0, limit=2)
+assert (r.atoms, r.side, r.steps) == ((("R", ()),), "left", 2)
+assert ready.arities == empty.arities == {}
+```
+
+Here the undeclared empty table permits the nullary reading. Declaring
+`arities={"R": 1}` on `empty` would give `ValueError` with
+`different arities for R`. A row that contradicts its own table's
+arity fails earlier. For instance, adding `("father",)` to a binary
+`E` gives `mixed arities in E` when the search validates the model.
+
 ### Read the result and bounds
 
 * `found` gives a minimum **atom count** across both directions within

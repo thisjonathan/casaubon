@@ -1,6 +1,7 @@
 """Check image search against direct enumeration of formulas."""
 
 import unittest
+from copy import deepcopy
 from itertools import combinations, product
 
 from casaubon import explore
@@ -77,6 +78,55 @@ class CountermodelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.search(explore.Model((), {"P": set()}, arities={"P": 2}),
                         explore.Model((), {"P": {()}}))
+
+    def test_late_nullary_row(self):
+        late = explore.Model((), {"R": set()})
+        late.relations["R"].add(())
+        fresh = explore.Model((), {"R": {()}})
+        unary = explore.Model((), {"R": set()}, arities={"R": 1})
+        empty = explore.Model((), {"R": set()})
+        bounds = dict(sorts=({}, {}), max_atoms=1, max_variables=0)
+        for model in (fresh, late):
+            for left, right in ((model, unary), (unary, model)):
+                for limit in (0, 2):
+                    with self.subTest(late=model is late, reverse=left is unary, limit=limit):
+                        with self.assertRaisesRegex(ValueError, "^different arities for R$"):
+                            self.search(left, right, limit=limit, **bounds)
+        result = self.search(late, empty, limit=2, **bounds)
+        self.assertEqual((result.status, result.steps, result.side), ("found", 2, "left"))
+        self.assertEqual((result.atoms, result.witness, result.failed_maps), ((("R", ()),), (), 1))
+        self.assertEqual((late.arities, empty.arities), ({}, {}))
+
+    def test_late_row_declaration_and_recovery(self):
+        vertices = ("father", "spirit")
+        left, right = (explore.Model(vertices, {"E": set()}, {"source": "father"}, {"E": 2})
+                       for _ in range(2))
+        sorts = tuple(dict.fromkeys(vertices, "Person") for _ in range(2))
+        bounds = dict(sorts=sorts, max_atoms=1, max_variables=1)
+        rows = left.relations["E"]
+        rows.add(("father",))
+        before = deepcopy((left, right, bounds))
+        with self.assertRaisesRegex(ValueError, "^expected nonnegative integer bounds$"):
+            self.search(left, right, limit=-1, **bounds)
+        for limit in (0, 2):
+            with self.subTest(limit=limit):
+                with self.assertRaisesRegex(ValueError, "^mixed arities in E$"):
+                    self.search(left, right, limit=limit, **bounds)
+        self.assertEqual((left, right, bounds), before)
+
+        rows.remove(("father",))
+        rows.add(("father", "spirit"))
+        before = deepcopy((left, right, bounds))
+        cut = self.search(left, right, limit=2, **bounds)
+        self.assertEqual((cut.status, cut.steps), ("truncated", 2))
+        result = self.search(left, right, limit=3, **bounds)
+        self.assertEqual((result.status, result.steps, result.side), ("found", 3, "left"))
+        self.assertEqual(result.atoms, (("E", ("source", 0)),))
+        self.assertEqual((result.variable_sorts, result.witness, result.failed_maps),
+                         (("Person",), ("spirit",), 2))
+        same = self.search(left, left, limit=6, **bounds)
+        self.assertEqual((same.status, same.steps), ("exhausted", 6))
+        self.assertEqual((left, right, bounds), before)
 
     def test_named_sorted_three_atom_separator(self):
         self.assertTrue(hasattr(explore, "distinguish"))
