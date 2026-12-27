@@ -223,14 +223,17 @@ def surviving_proof_counts(report, *, grants=(), rules=()):
     return _counts(report["graph"], report["signs"], excluded=excluded)
 
 
-def minimal_requirements(report, *, rules=(), max_checks=4096):
-    """Find minimal (passages, permissions) pairs for both signs of explore().
+def minimal_requirements(report, *, rules=(), unit="passage", max_checks=4096):
+    """Find minimal (evidence, permissions) pairs for both signs of explore().
 
-    Each (document, locator) and each selected rule label varies independently.
+    Vary each (document, locator) for unit="passage" or each (document,
+    signed claim) for unit="grant", alongside the selected rule labels.
     Local grants and unselected rules stay fixed. Count one seed per step and
     one union per pair in each premise product. Stop before an unaffordable
     product and return families=None if the complete graph exceeds the budget.
     """
+    if unit not in ("passage", "grant"):
+        raise ValueError("Expected unit='passage' or unit='grant'.")
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
     optional = _rule_labels(rules)
@@ -242,10 +245,11 @@ def minimal_requirements(report, *, rules=(), max_checks=4096):
             if checked == max_checks:
                 return dict(truncated=True, checked=checked, families=None)
             checked += 1
-            # Passage tuples and label strings occupy disjoint coordinates.
+            # Evidence tuples and label strings occupy disjoint coordinates.
             seed = frozenset()
             if "document" in step:
-                seed = frozenset({(step["document"], step["locator"])})
+                key = claim if unit == "grant" else step["locator"]
+                seed = frozenset({(step["document"], key)})
             elif step.get("rule") in optional:
                 seed = frozenset({step["rule"]})
             routes = (seed,)

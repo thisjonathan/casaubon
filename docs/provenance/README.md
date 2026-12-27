@@ -132,12 +132,31 @@ recovers the two families, so equality of those families is both necessary
 and sufficient. If passages must travel together, some distinguishing
 selections may be inadmissible.
 
-Even complete agreement under these withdrawals leaves the number of
-proofs undetermined. Omitting Cyril’s crucifixion grant while retaining
+Even complete agreement under passage withdrawals leaves the number
+of proofs undetermined. Omitting Cyril’s crucifixion grant while retaining
 his direct affirmation would remove proof 2 without changing either
-family for human suffering. It would also erase the argument he shares
-with Leo. The [calculation below](#find-minimal-passage-and-rule-requirements)
-leaves the original graph available for that comparison.
+passage family for human suffering. It would also erase the argument
+he shares with Leo.
+
+What if the editor keeps the crucifixion and omits the direct affirmation
+instead? In a pool limited to the anathema and Leo’s letter, both witnesses
+now depend on `cross`. If we take *dicitur* as a report and withhold Leo’s
+grant, Cyril’s second clause carries the whole argument. Accepting
+`cross` yields **SUPPORTED**.
+Declining it leaves the question **OPEN** in this fragment. Withdrawing
+the anathema as a passage would remove both clauses, leaving no premise
+on which `cross` could act.
+
+We can recover the [passage requirements](#find-minimal-passage-and-rule-requirements)
+from any complete family of grant requirements. Each grant maps to its
+document and locator, while each rule permission stays fixed. A reader
+who selects whole passages meets a mapped requirement exactly when the
+grants in those passages and the accepted rules meet the original one.
+Keeping only the minimal mapped requirements therefore gives the passage
+family for each sign. This last step matters even here. Cyril’s
+two grants map to the same passage, but the route through crucifixion
+also asks for `cross`. The direct route makes that extra demand unnecessary
+whenever the two clauses travel together.
 
 ## Can a new proof belong to neither witness alone?
 
@@ -560,16 +579,40 @@ short = minimal_requirements(report, rules=optional, max_checks=10)
 assert short["truncated"] and short["families"] is None
 ```
 
-Each passage is a document key paired with its exact mapping locator.
-All grants at that pair stand or fall together. Only labels listed in
+By default (`unit="passage"`) each passage is a document key paired with
+its exact mapping locator. All grants at that pair stand or fall together.
+With `unit="grant"` the key pairs the document with a signed claim, as in
+`surviving_proof_counts`. Other units raise `ValueError`. Only labels listed in
 `rules` are optional. Unmatched labels have no effect, and local grants
 remain fixed. The pairs of sorted tuples appear in order of total size,
 then lexicographically. An empty family `()` means the sign is unreachable.
 The single empty requirement `(((), ()),)` means even withdrawing every
 optional input leaves the sign established.
 
+The following comparison leaves out the second letter so that only the
+two witnesses to crucifixion can supply grounds for human suffering.
+
+```python
+from casaubon.provenance import explore, minimal_requirements
+
+human = "suffered(word,human)"
+report = explore(human, ("Cyril12", "Leo28"), limit=1)
+for unit, expected in [("passage", 2), ("grant", 3)]:
+    result = minimal_requirements(report, unit=unit, rules=("cross",))
+    assert not result["truncated"]
+    assert result["families"]["!" + human] == ()
+    assert len(result["families"][human]) == expected
+    for evidence, permissions in result["families"][human]:
+        print(unit, evidence, permissions)
+```
+
+At either scale Leo needs `cross`. Only the grant calculation lists
+Cyril’s own use of `cross` alongside his direct affirmation. Keeping the
+document key distinguishes the two witnesses even though each supplies
+the same formula, `crucified(word,human)`.
+
 The helper visits the complete graph from `explore` in premises-first
-order without expanding trees. Each step starts with its passage, its
+order without expanding trees. Each step starts with its passage or grant, its
 optional permission or the empty set. A rule combines these requirements
 with one alternative from each premise by taking unions. After each
 premise and again across alternative steps, a smaller set can replace
@@ -585,10 +628,12 @@ budget. Then `checked` records work completed and neither family is
 returned. The budget limits candidate generation. Comparing candidates
 for inclusion can take quadratic time in their number.
 
-The [regression](../../tests/test_pathways.py) checks all 64 selections
-of four passages and two permissions against fresh closure and surviving
-proof counts. Human suffering follows in 43 selections, the denial of
-divine suffering in 32. These hypothetical withdrawals leave the registered
+The [regressions](../../tests/test_pathways.py) compare both signs with
+fresh closure and surviving proof counts. With the second letter included,
+human suffering follows in 43 of the 64 selections of four passages and
+two permissions, the denial of divine suffering in 32. For the anathema
+and Leo alone, the tests cover all 16 selections of three attributed
+grants and `cross`. These hypothetical withdrawals leave the registered
 calculus and its certificates unchanged.
 
 ### Python API

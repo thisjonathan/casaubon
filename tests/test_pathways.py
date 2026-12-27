@@ -1,4 +1,5 @@
 """Compare occurrences in complete trees, independently of graph numbering."""
+import inspect
 import json
 from itertools import product
 import subprocess
@@ -22,10 +23,81 @@ LEO = ("Leo28", "Letter 28 to Flavian, V, opening paragraph")
 IDENTITY = ("431", "Cyril II, union and birth")
 SUFFERING = ("431", "Cyril II, suffering")
 OPTIONAL = ("cross", "passion")
+DIRECT = ("Cyril12", HUMAN)
+CYRIL_CROSS = ("Cyril12", "crucified(word,human)")
+LEO_CROSS = ("Leo28", "crucified(word,human)")
 CLI = ("-B", "-m", "casaubon.provenance")
 
 
 class PathwayTests(unittest.TestCase):
+    def check_requirement_unit(self):
+        parameters = inspect.signature(provenance.minimal_requirements).parameters
+        self.assertIn("unit", parameters)
+        self.assertEqual(parameters["unit"].kind, inspect.Parameter.KEYWORD_ONLY)
+        self.assertEqual(parameters["unit"].default, "passage")
+
+    def test_grant_requirements_project_to_minimal_passages(self):
+        self.check_requirement_unit()
+        report = provenance.explore(HUMAN, ("Cyril12", "Leo28"))
+        requirements = provenance.minimal_requirements
+        grants = requirements(report, rules=("cross",), unit="grant")
+        self.assertEqual(grants["families"], {HUMAN: (
+            ((DIRECT,), ()),
+            ((CYRIL_CROSS,), ("cross",)),
+            ((LEO_CROSS,), ("cross",)),
+        ), "!" + HUMAN: ()})
+        default = requirements(report, rules=("cross",))
+        self.assertEqual(default, requirements(report, rules=("cross",), unit="passage"))
+        self.assertEqual(default, dict(truncated=False, checked=6, families={
+            HUMAN: (((XII,), ()), ((LEO,), ("cross",))), "!" + HUMAN: ()}))
+        for sign, routes in grants["families"].items():
+            projected = theory.minimal(
+                {(doc, DOCS[doc].claims[claim]) for doc, claim in leaves} | set(labels)
+                for leaves, labels in routes)
+            self.assertEqual(projected, {frozenset((*p, *r))
+                                         for p, r in default["families"][sign]})
+
+    def test_grant_assignments_match_signed_closure_and_counts(self):
+        self.check_requirement_unit()
+        report = provenance.explore(HUMAN, ("Cyril12", "Leo28"), limit=1)
+        families = provenance.minimal_requirements(
+            report, unit="grant", rules=("cross",))["families"]
+        grants = (DIRECT, CYRIL_CROSS, LEO_CROSS)
+        for bits in product((False, True), repeat=len(grants) + 1):
+            kept = {g for g, enabled in zip(grants, bits[:-1]) if enabled}
+            cross = bits[-1]
+            rules = {k: v for k, v in RULES.items() if cross or k != "cross"}
+            known = theory.closure({claim for _, claim in kept}, rules)
+            counts = provenance.surviving_proof_counts(
+                report, grants=set(grants) - kept, rules=() if cross else ("cross",))
+            for sign, routes in families.items():
+                with self.subTest(bits=bits, sign=sign):
+                    holds = any(kept.issuperset(g) and set(r).issubset(rules)
+                                for g, r in routes)
+                    self.assertEqual(holds, sign in known)
+                    self.assertEqual(holds, counts[sign] > 0)
+                    if kept == {CYRIL_CROSS} and sign == HUMAN:
+                        self.assertEqual(holds, cross)
+                        self.assertEqual(counts[sign], int(cross))
+
+    def test_grant_limits_and_signed_local_requirements(self):
+        self.check_requirement_unit()
+        requirements = provenance.minimal_requirements
+        docs = ("Cyril12", "Leo28")
+        report = provenance.explore(HUMAN, docs, limit=1)
+        self.assertTrue(report["signs"][HUMAN]["truncated"])
+        options = dict(unit="grant", rules=("cross",))
+        full = requirements(provenance.explore(HUMAN, docs), **options)
+        self.assertEqual(requirements(report, max_checks=6, **options), full)
+        self.assertEqual(requirements(report, max_checks=5, **options),
+                         dict(truncated=True, checked=4, families=None))
+        local = provenance.explore(DIVINE, ("431",), {DIVINE: "431"})
+        self.assertEqual(requirements(local, **options)["families"], {
+            DIVINE: (((), ()),), "!" + DIVINE: (((("431", "!" + DIVINE),), ()),)})
+        for unit in ("document", None, []):
+            with self.assertRaises(ValueError):
+                requirements(report, unit=unit)
+
     def test_minimal_passages_preserve_all_four_proofs(self):
         self.assertTrue(hasattr(provenance, "minimal_requirements"))
         full = provenance.explore(HUMAN, BOOKS)
