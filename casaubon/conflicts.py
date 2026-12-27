@@ -6,6 +6,7 @@ import json
 import re
 import sys
 
+from .corpus import RULES
 from .dialogue import clashes, close, flip, status, typed
 from .provenance import build_graph
 from .registry import DOCS
@@ -194,6 +195,48 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
         previous = current
     report["full_status"] = previous[frozenset(domain)]
     return report
+
+
+def audit_objections(document, *, max_trials):
+    """Try one hypothetical grant at a time against a single document.
+
+    >>> from casaubon.conflicts import audit_objections
+    >>> report = audit_objections("431", max_trials=98)
+    >>> [r["query"] for r in report["trials"]["count(subjects,two)"]]
+    ['count(subjects,one)', 'count(subjects,two)']
+
+    Test both signs of each atom in the document, rule premises and rule
+    conclusions, in lexical order of signed literals. A positive max_trials
+    bounds this prefix. Missing trials remain unresolved when truncated.
+    Each checked literal maps to sorted analyze reports for all clashes
+    after adding it, including any already listed in baseline. An empty
+    list means no clash. Grounds count the whole document as one member
+    and the hypothetical grant T as the other, with one proof per ground.
+    """
+    if type(max_trials) is not int or max_trials < 1:
+        raise ValueError("Give a positive integer for max_trials.")
+    if not isinstance(document, str) or document not in DOCS:
+        raise ValueError(f"Unknown document {document!r}.")
+
+    vocabulary = set(DOCS[document].claims)
+    for rule in RULES.values():
+        vocabulary.update((*rule.premises, rule.conclusion))
+    candidates = sorted(vocabulary | {flip(p) for p in vocabulary})
+    books = [document]
+    baseline = sorted(clashes(close(books)))
+    trials = {}
+    for literal in candidates[:max_trials]:
+        queries = clashes(close(books, {literal: "T"}))
+        # Two members have four subsets and at most two incomparable
+        # minimal grounds per sign, hence at most four pairs.
+        trials[literal] = [
+            analyze(query, docs=books, assumptions=[("T", literal)],
+                    max_checks=4, max_pairs=4, explain_pooling=True, full_without=True)
+            for query in sorted(queries)
+        ]
+    return dict(document=document, baseline=baseline, candidates=len(candidates),
+                max_trials=max_trials, checked=len(trials),
+                truncated=len(trials) < len(candidates), trials=trials)
 
 
 def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
