@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from casaubon import catalog, dialogue, readings
+from casaubon.theory import closure
 
 
 class ReadingPassageTests(unittest.TestCase):
@@ -211,6 +212,100 @@ class ReadingRuleTests(unittest.TestCase):
             cell = table["rows"][0]["cells"][0]
             self.assertEqual(cell["verdict"], verdict)
             self.assertEqual([p["claim"] for p in cell["proofs"]], signs)
+
+
+class ReadingRequirementTests(unittest.TestCase):
+    def setUp(self):
+        parameters = inspect.signature(readings.reading_table).parameters
+        for name in ("requirements", "max_checks"):
+            self.assertIn(name, parameters)
+            self.assertIs(parameters[name].kind, inspect.Parameter.KEYWORD_ONLY)
+        self.event = "suffered(word,human)"
+        self.cross = "crucified(word,human)"
+        self.edit = [("Cyril12", self.event)]
+
+    def flesh(self, **options):
+        table = readings.reading_table("God suffered", "Cyril12", requirements=["cross"],
+                                       **options)
+        return table["rows"][0]["cells"][0]["requirements"]
+
+    def test_edit_before_passage_minimization(self):
+        passage = (("Cyril12", "Twelve Anathemas, 12"),)
+        direct = ((("Cyril12", self.event),), ())
+        inferred = ((("Cyril12", self.cross),), ("cross",))
+        full = self.flesh()["families"]
+        self.assertEqual(full[self.event], {"grant": (direct, inferred),
+                                            "passage": ((passage, ()),)})
+        empty = {"grant": (), "passage": ()}
+        self.assertEqual(full["!" + self.event], empty)
+        edited = self.flesh(omissions=self.edit)["families"][self.event]
+        self.assertEqual(edited, {"grant": (inferred,), "passage": ((passage, ("cross",)),)})
+        cut = self.flesh(omissions=self.edit, without_rules=["cross"])
+        self.assertEqual(cut["families"][self.event], empty)
+
+    def test_every_cyril_selection_against_signed_closure(self):
+        grants = dialogue.DOCS["Cyril12"].claims
+        self.assertEqual(set(grants), {self.event, self.cross})
+        baseline = self.flesh()["families"]
+        for mask in range(4):
+            kept = {g for i, g in enumerate(grants) if mask & (1 << i)}
+            edit = [("Cyril12", g) for g in grants.keys() - kept]
+            for cut in ([], ["cross"]):
+                rules = {k: r for k, r in dialogue.RULES.items() if k not in cut}
+                known = closure(kept, rules)
+                actual = self.flesh(omissions=edit, without_rules=cut)["families"]
+                for sign, scales in baseline.items():
+                    with self.subTest(kept=kept, cut=cut, sign=sign):
+                        fits = any(all(doc == "Cyril12" and g in kept for doc, g in evidence)
+                                   and set(labels) <= rules.keys()
+                                   for evidence, labels in scales["grant"])
+                        self.assertEqual(fits, sign in known)
+                        for unit in ("grant", "passage"):
+                            self.assertEqual(bool(actual[sign][unit]), sign in known)
+
+    def test_signed_columns_and_fixed_hypotheses(self):
+        args = ("!God suffered", ["Cyril12", "Gregory101"])
+        ordinary = readings.reading_table(*args)
+        table = readings.reading_table(*args, requirements=iter(["cross", "cross"]))
+        for row, sign in zip(table["rows"], (self.event, "!suffered(word,divine)"), strict=True):
+            cyril, gregory = (cell.pop("requirements")["families"] for cell in row["cells"])
+            self.assertEqual(gregory[sign]["grant"], (((("Gregory101", sign),), ()),))
+            self.assertEqual(gregory[dialogue.flip(sign)]["grant"], ())
+            if sign == self.event:
+                self.assertEqual(len(cyril[sign]["grant"]), 2)
+            else:
+                self.assertEqual(cyril[sign]["grant"], ())
+        self.assertEqual(table.pop("requirements")["rules"], ["cross"])
+        self.assertEqual(table, ordinary)
+        for edit in ([], self.edit):
+            trial = readings.reading_table(*args, requirements=[], omissions=edit,
+                                           local={self.event: "Cyril12 · Twelve Anathemas, 12"})
+            self.assertEqual(trial["requirements"]["fixed_premises"], [self.event])
+            for cell in trial["rows"][0]["cells"]:
+                routes = cell["requirements"]["families"][self.event]
+                self.assertEqual(routes, {"grant": (((), ()),), "passage": (((), ()),)})
+
+    def test_budget_and_unlisted_withdrawal(self):
+        full = self.flesh(max_checks=4)
+        self.assertEqual((full["checked"], full["truncated"]), (4, False))
+        for limit in (0, 3):
+            limited = self.flesh(max_checks=limit)
+            self.assertEqual(limited, {"checked": limit, "truncated": True, "families": None})
+        trial = readings.reading_table("God suffered", ["Cyril12", "Gregory101"],
+                                       requirements=[], max_checks=1)
+        cyril, gregory = trial["rows"][0]["cells"]
+        self.assertEqual(cyril["verdict"], "supported")
+        self.assertTrue(cyril["requirements"]["truncated"])
+        self.assertFalse(gregory["requirements"]["truncated"])
+        args = ("God suffered", "Cyril12")
+        cut = readings.reading_table(*args, requirements=[], omissions=self.edit,
+                                     without_rules=["cross"])
+        cell = cut["rows"][0]["cells"][0]
+        self.assertEqual(cell["requirements"]["families"][self.event]["grant"], ())
+        for bad in ({"max_checks": True}, {"max_checks": -1}, {"requirements": "cross"},
+                    {"requirements": ["unknown"]}):
+            with self.assertRaises(ValueError):
+                readings.reading_table(*args, **bad)
 
 
 class ReadingDeltaTests(unittest.TestCase):

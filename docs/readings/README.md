@@ -597,7 +597,75 @@ order under `without_rules`. An empty collection preserves the usual output.
 A bare string or unknown name raises `ValueError`. The trial leaves the
 registry and batch format unchanged.
 
-By contrast, `reading_cost` tests each name in `survive_rules` independently.
+#### Does one citation suffice for both arguments?
+
+An editor who cites [Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
+can point to the same passage before and after shortening the confession.
+Yet a reader who declines `cross` can verify the conclusion from that
+citation only in the full version. To see why, we can ask which grants
+and permissions together suffice for a proof.
+
+```python
+from casaubon.readings import reading_table
+
+event = "suffered(word,human)"
+for edit in ([], [("Cyril12", event)]):
+    table = reading_table("God suffered", ["Cyril12", "Gregory101"],
+                          requirements=["cross"], omissions=edit, max_checks=4096)
+    report = table["rows"][0]["cells"][0]["requirements"]
+    if report["truncated"]:
+        print("Incomplete search")
+        continue
+    routes = report["families"][event]
+    for evidence, permissions in routes["passage"]:
+        print(len(routes["grant"]), evidence[0], permissions)
+# 2 ('Cyril12', 'Twelve Anathemas, 12') ()
+# 1 ('Cyril12', 'Twelve Anathemas, 12') ('cross',)
+```
+
+Each pair gives the evidence first and the required permissions second.
+At **grant** scale the direct event and the crucifixion with `cross`
+are incomparable because they use different signed claims. At **passage**
+scale both cite the same (document, case locator). The direct route
+requires less, so it alone survives minimization. Dropping the event
+from that shorter list would lose the second argument. The table instead
+discards routes using omitted grants or withheld rules **before** replacing
+claims by locators and minimizing again.
+
+This is an application of [grant replay](../../agda/GrantSupports.agda)
+with [disputed permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute).
+Any selection that contains a route also contains every smaller route
+included in it. Consequently, if a withdrawal blocks a minimal route,
+it blocks all its supersets too. Mapping each remaining grant to its
+locator preserves inclusion. The resulting pairs tell us whether a proof
+exists under further selections of whole passages and permissions.
+The passage pairs alone cannot recover proof counts, the argument a
+writer intended or the effect of cutting another clause. In the
+[mapping of Gregory’s Letter 101](../../sources/12-gregory/case.json#L12),
+withdrawing the locator would also remove the Marian title, which a
+more cautious reading of the passion alone need never touch.
+
+The Python keyword `requirements` lists disputed rule names. An empty
+list fixes all available rules, while omitting the keyword leaves the
+ordinary table unchanged. `without_rules` always takes precedence.
+The table records the disputed names and `fixed_premises` separately.
+Even when a hypothetical premise repeats a grant, it remains available
+without documentary evidence. Each column treats both signs independently.
+An empty family means that sign lacks a proof in this fragment, whereas
+`(((), ()),)` means the fixed inputs suffice.
+
+Each cell shares `max_checks` (a nonnegative integer, default 4096) between
+its two signs. The [provenance calculation](../../casaubon/provenance.py)
+counts one seed per relevant step and one union per pair in a premise
+product before withdrawals. Graph construction and passage minimization
+fall outside this count. If the next seed or product would exceed the
+limit, the cell reports `checked`, `truncated=True` and `families=None`.
+The ordinary verdict and displayed proofs remain available.
+
+#### Which distinctions survive an edit and a rule withdrawal?
+
+Where `without_rules` withdraws rules together, `reading_cost` tests
+each name in `survive_rules` independently.
 After the cut to Cyril alone, losing Gregory would erase the distinction
 for a reader who declines `cross`. The selection test below asks which
 distinctions survive such losses.

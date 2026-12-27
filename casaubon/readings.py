@@ -8,11 +8,11 @@ import sys
 from . import catalog, dialogue
 from .language import parse_phrase, reading_delta as reading_delta
 from .language.comparison import _environment
-from .provenance import build_graph
+from .provenance import build_graph, minimal_requirements
 from .sensitivity import _selection
-from .supports import _omissions
+from .supports import _omissions, _subgraph
 from .terms import require_canonical
-from .theory import closure
+from .theory import closure, minimal
 
 _DEFAULT_CHECKS = 10_000
 _PASSAGE_FIELDS = ("id", "language", "locator", "url", "excerpt", "gloss", "reading")
@@ -253,7 +253,9 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
                   local: Mapping[str, str] | None = None,
                   hypotheses: Iterable[str] | None = None,
                   omissions: Iterable[tuple[str, str]] = (),
-                  without_rules: Iterable[str] = ()) -> dict:
+                  without_rules: Iterable[str] = (),
+                  requirements: Iterable[str] | None = None,
+                  max_checks: int = 4096) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
@@ -313,7 +315,14 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     without_rules withholds all listed rule names together in every column.
     A nonempty selection is reported in sorted order without duplicates.
     Direct verdicts still depend only on the retained documentary grants.
+
+    Supply requirements=["cross"] to vary permission for cross, or [] to
+    fix all remaining rules. Each cell reports minimal (evidence, rules)
+    pairs for both signs at grant and passage scale, holding local inputs
+    fixed. max_checks bounds provenance seeds and unions per cell across
+    both signs. Truncation leaves families=None and verdicts intact.
     """
+    _validate_budget(max_checks)
     selections = () if reading is None else (reading,)
     if hypotheses is not None:
         if premise is not None or local is not None:
@@ -322,7 +331,7 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         for literal in ([hypotheses] if isinstance(hypotheses, str) else hypotheses):
             local.update(_hypothetical(literal))
     table = _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                           premise, local, omissions, without_rules)
+                           premise, local, omissions, without_rules, requirements, max_checks)
     if hypotheses is not None and local:
         table["hypotheses"] = sorted(local)
     return table
@@ -346,8 +355,33 @@ def _restricted_proofs(origins, withheld):
     return known
 
 
+def _passage_family(routes):
+    # Keep permissions in the inclusion test even when locators coincide.
+    projected = minimal(
+        {(doc, dialogue.DOCS[doc].claims[claim]) for doc, claim in evidence} | set(rules)
+        for evidence, rules in routes)
+    pairs = ((tuple(sorted(x for x in route if isinstance(x, tuple))),
+              tuple(sorted(x for x in route if isinstance(x, str)))) for route in projected)
+    return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+
+
+def _requirements(graph, claim, optional, withheld, omitted, max_checks):
+    signs = (claim, dialogue.flip(claim))
+    report = {"graph": _subgraph(graph, signs), "signs": signs}
+    # Track even undisputed cuts so a forbidden route cannot absorb a legal one.
+    result = minimal_requirements(report, unit="grant", rules=optional | withheld,
+                                  max_checks=max_checks)
+    if not result["truncated"]:
+        for sign, family in result["families"].items():
+            routes = tuple((evidence, rules) for evidence, rules in family
+                           if omitted.isdisjoint(evidence) and withheld.isdisjoint(rules))
+            result["families"][sign] = {"grant": routes, "passage": _passage_family(routes)}
+    return result
+
+
 def _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                   premise=None, local=None, omissions=(), without_rules=()):
+                   premise=None, local=None, omissions=(), without_rules=(),
+                   requirements=None, max_checks=4096):
     if local is not None:
         if premise is not None:
             raise ValueError("Give either premise or local.")
@@ -372,6 +406,10 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     omissions = _omissions(omissions, keys)
     labels = _selection(without_rules, dialogue.RULES, "rule")
     withheld = set(labels)
+    if requirements is not None:
+        optional = set(_selection(requirements, dialogue.RULES, "rule"))
+        omitted = set(omissions)
+        graphs = {code: build_graph((code,), local) for code in keys}
     affected = keys if withheld else {code for code, _ in omissions}
     edited = {code: {p: code + " · " + anchor
                      for p, anchor in dialogue.DOCS[code].claims.items()}
@@ -401,6 +439,9 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
             cell = {"document": code, **_answer(known, claim, code, grants, passages, fields)}
             if direct:
                 cell["direct_verdict"] = dialogue.status(grants, claim)
+            if requirements is not None:
+                cell["requirements"] = _requirements(
+                    graphs[code], claim, optional, withheld, omitted, max_checks)
             cells.append(cell)
         rows.append({"sense": sense, "claim": claim, "cells": cells})
     table = {
@@ -414,6 +455,9 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
         table["omissions"] = list(omissions)
     if labels:
         table["without_rules"] = labels
+    if requirements is not None:
+        table["requirements"] = {"rules": sorted(optional), "fixed_premises": sorted(local or {}),
+                                 "max_checks": max_checks}
     return table
 
 
