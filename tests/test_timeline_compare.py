@@ -37,6 +37,26 @@ class ComparisonTests(unittest.TestCase):
                 self.assertEqual(row["verdicts"], {"A": "OPEN", "B": "OPEN", "A&B": "OPEN"})
                 self.assertEqual(row["distributed"], {})
 
+    def test_evidence_history_rejects_relabeled_pool_before_computing_grounds(self):
+        lines = ["C + theotokos(mary)"]
+        title = "theotokos(mary)"
+        _, original = timeline.trace(lines, "A&B&C", title)
+        saved = json.loads(json.dumps(original, sort_keys=True))
+        events = timeline.evidence_history(saved)
+        self.assertEqual(events, timeline.evidence_history(original))
+        self.assertEqual([(e["speaker"], e["kind"], e["change"]) for e in events],
+                         [("C", "direct", "gained"), ("A&B&C", "direct", "gained")])
+
+        _, fresh = timeline.trace(lines, "A&B", title)
+        saved["perspective"] = "A&B"
+        for filters in ({}, {"speaker": "A&B"}):
+            with self.subTest(filters=filters):
+                self.assertEqual(timeline.evidence_history(fresh, **filters), [])
+                with patch.object(timeline, "_grounds", wraps=timeline._grounds) as grounds:
+                    with self.assertRaisesRegex(ValueError, "perspective.*initial snapshot"):
+                        timeline.evidence_history(saved, **filters)
+                    grounds.assert_not_called()
+
     def test_saved_perspective_requires_a_string(self):
         _, record = timeline.trace(["C + theotokos(mary)"], "A&B&C", "theotokos(mary)")
         for fields in ({}, {"perspective": None}, {"perspective": ["A", "B", "C"]}):

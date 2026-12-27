@@ -154,6 +154,27 @@ def _alternatives(state, contexts, sign, max_checks):
     return results
 
 
+def _perspective(record):
+    pool = record.get("perspective")
+    if not isinstance(pool, str):
+        raise ValueError("Trace perspective must be a string such as 'A' or 'A&B'.")
+    return pool, pool.split("&")
+
+
+def _check_snapshot_speakers(record, pool, people):
+    expected = set(people)
+
+    def check_speakers(snapshot, location):
+        speakers = snapshot.get("speakers")
+        if not isinstance(speakers, dict) or speakers.keys() != expected:
+            raise ValueError(f"Trace perspective {pool!r} disagrees with {location} snapshot speakers.")
+
+    check_speakers(record["initial"], "initial")
+    for turn in record["turns"]:
+        for side in ("before", "after"):
+            check_speakers(turn[side], f"{side} line {turn['line']}")
+
+
 def compare(record, *, max_checks=None):
     """Compare each member with the ordered pool after every recorded move.
 
@@ -188,22 +209,8 @@ def compare(record, *, max_checks=None):
     """
     if max_checks is not None and (type(max_checks) is not int or max_checks < 0):
         raise ValueError("max_checks must be a nonnegative integer.")
-    pool = record.get("perspective")
-    if not isinstance(pool, str):
-        raise ValueError("Trace perspective must be a string such as 'A' or 'A&B'.")
-    people = pool.split("&")
-    expected = set(people)
-
-    def check_speakers(snapshot, location):
-        speakers = snapshot.get("speakers")
-        if not isinstance(speakers, dict) or speakers.keys() != expected:
-            raise ValueError(f"Trace perspective {pool!r} disagrees with {location} snapshot speakers.")
-
-    check_speakers(record["initial"], "initial")
-    for turn in record["turns"]:
-        for side in ("before", "after"):
-            check_speakers(turn[side], f"{side} line {turn['line']}")
-
+    pool, people = _perspective(record)
+    _check_snapshot_speakers(record, pool, people)
     query = record["question"]
     first = {}
     rows = []
@@ -265,8 +272,8 @@ def _render_comparison(report):
 
 def evidence_history(record, *, speaker=None, kind=None, side=None, first_only=False):
     """List changes for each member and the ordered pool of a trace, in line order."""
-    pool = record["perspective"]
-    views = list(dict.fromkeys([*pool.split("&"), pool]))
+    pool, people = _perspective(record)
+    views = list(dict.fromkeys([*people, pool]))
     if speaker is not None:
         if speaker not in views:
             raise ValueError(f"Expected one of {', '.join(views)}.")
@@ -277,6 +284,7 @@ def evidence_history(record, *, speaker=None, kind=None, side=None, first_only=F
         raise ValueError("Expected query or opposite.")
     if type(first_only) is not bool:
         raise ValueError("first_only must be a Boolean.")
+    _check_snapshot_speakers(record, pool, people)
     query = record["question"]
     signs = (query, dialogue.flip(query))
     events = []

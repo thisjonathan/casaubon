@@ -252,6 +252,12 @@ Only Python Booleans are valid for `first_only`. A string such as
 `"false"`, an integer or `None` raises `ValueError` before the function
 scans any turns, even on an empty trace.
 
+Selecting a speaker filters the events of a recorded pool. To change
+the pool itself, replay the moves with `trace`. After checking the filters,
+`evidence_history` checks the speaker names in every snapshot against
+`perspective`, even when `speaker` selects just one view. A mismatch
+raises `ValueError` before any evidence is computed.
+
 The Python function takes a complete trace and returns the list under
 `events` in evidence JSON. The envelope also carries `source`, `perspective`
 and `question`. Each event records `line`, `text`, post-turn `depth`,
@@ -306,24 +312,26 @@ assert detail["additions"] == {
 Suppose the only move is `C + theotokos(mary)`. C’s commitment supports
 the title for `A&B&C`, while A, B and `A&B` each leave it `OPEN`.
 Changing only the saved `perspective` to `A&B` would leave C’s proof in
-the pooled snapshot. A fresh trace of the same move gives the smaller
-pool its own verdict.
+the pooled snapshot. A fresh trace gives the smaller pool its own
+verdict and shows that it gained no evidence for the title.
 
 ```python
-from casaubon.timeline import compare, trace
+from casaubon.timeline import compare, evidence_history, trace
 
 _, record = trace(["C + theotokos(mary)"], "A&B", "theotokos(mary)")
 row = compare(record)[0]
 assert row["verdicts"] == {"A": "OPEN", "B": "OPEN", "A&B": "OPEN"}
 assert row["distributed"] == {}
+assert evidence_history(record, speaker="A&B") == []
 ```
 
 The saved `perspective` string supplies the order of the speakers. For
 example, `"B&A"` still puts B first when a JSON writer sorts the keys
-of `speakers` alphabetically. After checking the search budget and before
-computing any rows, `compare` raises `ValueError` if `perspective` is
+of `speakers` alphabetically. Both `compare` and `evidence_history`
+raise `ValueError` before computing results if `perspective` is
 missing or is not a string, or if its names differ from the `speakers`
 keys in the initial snapshot or any `before` or `after` snapshot.
+`compare` checks the search budget first.
 Matching names alone cannot establish the original order or verify saved proofs.
 
 `compare(record)` returns the comparison JSON's `turns` list. The envelope
