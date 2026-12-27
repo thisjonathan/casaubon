@@ -405,6 +405,7 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     ...  if r["sample"] == 22]
     [('381', 'supported', 'supported'), ('382', 'supported', 'supported')]
 
+    Within each sample, only the first occurrence of each document counts.
     The optional comparisons follow sample order and then document order.
     Each trial restricts one document to all its explicitly linked grants,
     retaining the other documents, local commitments and resolved query.
@@ -432,10 +433,11 @@ def _checked_sample(sample, number):
     try:
         if isinstance(docs, (set, frozenset)):
             raise ValueError("documents must be ordered to select the first witness")
-        docs = tuple(docs)  # Preserve witness order across closure and attribution.
+        docs = tuple(docs)
         for key in docs:
             if not isinstance(key, str) or key not in registry.DOCS:
                 raise ValueError(f"unknown document {key!r}")
+        docs = tuple(dict.fromkeys(docs))  # Match the dialogue's witness order.
         commitments = dict.fromkeys(local, "local")
         known = dialogue.close(docs, commitments)
     except (TypeError, ValueError) as error:

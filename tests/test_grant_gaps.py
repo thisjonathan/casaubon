@@ -36,6 +36,27 @@ class GrantGapTests(unittest.TestCase):
                     self.assertEqual(other["alternative_witnesses"],
                                      [dict(use, selected_document=docs[0])])
 
+    def test_repeated_documents_keep_only_the_first_occurrence(self):
+        passages = catalog.load()
+        grant = "count(naturalwills,two)"
+        fields = ((), grant, "supported", "trial line 3, B")
+        for compare in (False, True):
+            for docs, unique in [(("681", "681", "2014"), ("681", "2014")),
+                                 (("2014", "681", "2014"), ("2014", "681"))]:
+                with self.subTest(compare=compare, docs=docs):
+                    report = coverage.worklist(passages, [(docs, *fields)],
+                                               include_comparisons=compare)
+                    expected = coverage.worklist(passages, [(unique, *fields)],
+                                                 include_comparisons=compare)
+                    gaps = {r["document"]: r for r in report["worklist"] if r["grant"] == grant}
+                    first, second = unique
+                    self.assertEqual(gaps[first]["alternative_witnesses"], [])
+                    self.assertEqual([a["selected_document"]
+                                      for a in gaps[second]["alternative_witnesses"]], [first])
+                    if compare:
+                        self.assertEqual([r["document"] for r in report["comparisons"]], list(unique))
+                    self.assertEqual(report, expected)
+
     def test_stale_open_cannot_label_a_direct_denial(self):
         passages = catalog.load()
         stale = (("681",), (), "opposition", "open", "trial line 2, A")

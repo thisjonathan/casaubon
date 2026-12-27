@@ -377,8 +377,15 @@ alternative references naming `681`. Reversing the documents in a trial
 sample would credit Cairo and list the council as the alternative. The
 answer would still be SUPPORTED.
 
-Each sample therefore needs its document keys in witness order, for
-example `("681", "2014")`. A `set` or `frozenset` can yield a different
+Repeating the council’s key adds no witness. Like the dialogue, the
+worklist keeps the first occurrence of each key within a sample. Thus
+`("681", "681", "2014")` gives the same report as `("681", "2014")`.
+Only Cairo appears as an alternative for this grant, and enabling
+comparisons gives one row for the council followed by one for Cairo.
+Asking the question again still counts as a separate judgment.
+
+Each sample therefore needs its document keys in witness order.
+A `set` or `frozenset` can yield a different
 first witness on another run. With comparisons enabled or disabled, the
 worklist rejects either collection before selecting a proof and raises
 `ValueError` with the sample number and saved source.
