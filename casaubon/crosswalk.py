@@ -140,11 +140,14 @@ def _text(report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", help="select a case by number, folder or slug")
+    parser.add_argument("--case", action="append", default=[],
+                        help="select one case by number, folder or slug (at most once)")
     parser.add_argument("--json", action="store_true", help="include both full dependency traces")
     args = parser.parse_args(argv)
+    if len(args.case) > 1:
+        parser.error("--case may be specified only once")
     try:
-        report = build(args.case)
+        report = build(args.case[0] if args.case else None)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else "\n".join(_text(report)))

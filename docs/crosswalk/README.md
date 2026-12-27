@@ -353,10 +353,16 @@ where an image occupies the place of a person.
 
 ### Scope of the index
 
-A case selector accepts a number, slug or folder name. Omitting the
-selector includes all 13 cases.
-The full replay always runs before filtering. Answer numbers follow sample
-order. Equal document and local grant sets intentionally share scopes and
+A single `--case` selects a dialogue by number, slug or folder name.
+For example, `7`, `07`, `wills` and `07-wills` all select the same exchange.
+Omitting `--case` includes all 13 cases. To compare Ephesus and the wills
+dialogue side by side, run the command once for each case. Repeating
+`--case` in one command gives an error on stderr and exits with status 2
+before building a report, leaving stdout empty even with `--json`.
+
+The crosswalk numbers answers in sample order across the full replay
+before filtering, so the wills dialogue still begins with answer 61
+when viewed alone. Equal document and local grant sets intentionally share scopes and
 lemmas across turns, even when readings or speakers differ. Names are local
 to the displayed scope. Physical declaration order can differ from
 answer order.
