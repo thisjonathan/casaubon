@@ -247,9 +247,18 @@ function preview() {
 matches.addEventListener("input", () => {
   preview();
   if (document.activeElement !== matches) return;
-  // End can leave focus on the selector while scrolling the page away.
+  // Native type-ahead can change a focused selector after scrolling away.
   const {top, bottom} = matches.getBoundingClientRect();
   if (top < 0 || bottom > window.innerHeight) matches.scrollIntoView({block:"center"});
+});
+matches.addEventListener("keydown", event => {
+  if (event.key !== "Home" && event.key !== "End") return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (matches.disabled || event.isComposing) return;
+  // A collapsed select can scroll the page instead of moving the selection.
+  event.preventDefault();
+  matches.selectedIndex = event.key === "Home" ? 0 : matches.length - 1;
+  matches.dispatchEvent(new Event("input"));
 });
 function search() {
   const needle = searchKey(query.value.trim());
