@@ -31,6 +31,28 @@ class RepairTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, diagnostic):
                     conflicts.analyze("fusion", **options)
 
+    def test_unordered_assumption_rows_are_rejected(self):
+        for row in ({"union", "fusion"}, frozenset({"union", "fusion"})):
+            for operation, args in ((conflicts.repairs, ()), (conflicts.analyze, ("fusion",))):
+                with self.subTest(row=type(row), operation=operation):
+                    with self.assertRaisesRegex(ValueError, r"assumption.*ordered \(name, formula\) pair"):
+                        operation(*args, docs=["2014"], assumptions=[row], max_checks=4)
+
+    def test_ordered_assumption_rows_preserve_the_formula(self):
+        def inputs(pair):
+            return [pair], [list(pair)], dict([pair]).items(), [iter(pair)]
+
+        for pair, status, drop in ((("union", "fusion"), "both", ["2014"]),
+                                   (("fusion", "union"), "opposed", [])):
+            for rows, fresh in zip(inputs(pair), inputs(pair)):
+                with self.subTest(pair=pair, rows=rows):
+                    query = conflicts.analyze("fusion", docs=["2014"], assumptions=rows, max_checks=4)
+                    repair = conflicts.repairs(docs=["2014"], assumptions=fresh, max_checks=1)
+                    self.assertEqual(query["assumptions"], dict([pair]))
+                    self.assertEqual(repair["assumptions"], dict([pair]))
+                    self.assertEqual(query["full_status"], status)
+                    self.assertEqual([r["drop"] for r in repair["repairs"]], [drop])
+
     def test_mapping_rejection_is_silent_and_preserves_input(self):
         items = [("union", "union"), ("fusion", "!fusion")]
         class NoUnpacking(UserDict):

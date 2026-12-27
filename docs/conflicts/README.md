@@ -295,9 +295,18 @@ The [Cairo mapping for §§4–5](../../sources/07-wills/case.json) affirms
 union and denies fusion. A reader who accepts both grants can keep
 Cairo. A trial affirming `fusion` instead would clash with the text.
 
-Both `analyze` and `repairs` take `assumptions` as an iterable of
-`(name, formula)` pairs. For a dictionary, `mapping.items()` keeps
-each name with its signed formula. Passing `[mapping]` raises
+Both `analyze` and `repairs` take `assumptions` as an iterable of ordered
+`(name, formula)` pairs. The first field labels the trial and the
+second supplies its hypothetical grant.
+For example, `("union", "fusion")` affirms fusion under the name
+`union`, so the only repair drops Cairo. Reversing the pair affirms
+union and leaves Cairo’s denial of fusion unchallenged. A tuple, list
+or one-shot iterator can supply the two fields in order. A `set` or
+`frozenset` row raises `ValueError` because its iteration order could
+reverse the trial between runs.
+
+For a dictionary, `mapping.items()` keeps each name with its signed
+formula. Passing `[mapping]` raises
 `ValueError` because iterating the dictionary alone yields only its keys.
 
 ```python
