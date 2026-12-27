@@ -234,7 +234,29 @@ assert [row[s]["kind"] for s in ("left", "right")] == ["direct", "derived"]
 assert row["right"]["steps"][0]["origin"].startswith("jointson · ")
 ```
 
-The API accepts the same keys or speakers as `compare`. JSON includes
+Replacing the creed with John leaves just the Father row. John grants
+the relation directly, while Augustine’s account of joint origin supplies
+the premise for `jointfather`. A speaker who adopts John alone gives
+the same result as the document key.
+
+```python
+from casaubon.compare import proof_diff
+from casaubon.dialogue import Speaker
+
+john = Speaker(books=("John1526",))
+assert proof_diff(john, "Augustine5") == proof_diff("John1526", "Augustine5")
+```
+
+Each side of `compare`, `proof_diff` or `pooled_proof` takes a document
+key or a `Speaker`. The comma in `("John1526",)` makes a one-element tuple.
+Validation reads the keys once and each context needs them again, so
+`Speaker.books` requires a tuple of document keys with standard tuple
+iteration. Iterators and tuple subclasses that override iteration raise
+`ValueError` before the first key is read. A bare string in `Speaker.books`
+or a list or `None` passed as a side also raises `ValueError` before
+the query is checked.
+
+The JSON report from `proof_diff` includes
 `documents`, the normalized `query` (or null) and sorted `rows`. Each side
 reports its status and the chosen proof, conclusion first, visiting each
 signed premise once per side per row. `premises` links each step to its

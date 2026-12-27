@@ -87,6 +87,48 @@ class ProofDiffTests(unittest.TestCase):
         self.assertEqual([s["origin"].split(" · ")[0] for s in steps],
                          ["title", "birth", "431", "431", "431"])
 
+    def test_books_iterator_survives_validation(self):
+        class SharedCursor(tuple):
+            def __init__(self, keys):
+                self.cursor = super().__iter__()
+
+            def __iter__(self):
+                return self.cursor
+
+        class CursorTuple(SharedCursor):
+            def __iter__(self):
+                return self
+
+            def __next__(self):
+                return next(self.cursor)
+
+        for factory in (iter, CursorTuple, SharedCursor):
+            for query in (None, "god(icon)"):
+                with self.subTest(factory=factory, query=query):
+                    books = factory(["John1526"])
+                    speaker = dialogue.Speaker(books=books)
+                    with self.assertRaisesRegex(ValueError, r"left.*Speaker\.books.*tuple"):
+                        self.diff(speaker, "Augustine5", query)
+                    self.assertEqual(next(iter(books), None), "John1526")
+
+        left = dialogue.Speaker(books=("John1526",))
+        recovered = self.diff(left, "Augustine5")
+        self.assertEqual(recovered, self.diff("John1526", "Augustine5"))
+        self.assertEqual([r["claim"] for r in recovered["rows"]], ["proceeds(spirit,father)"])
+        row = recovered["rows"][0]
+        self.assertEqual((row["left"]["kind"], row["right"]["kind"]), ("direct", "derived"))
+        self.assertTrue(row["right"]["steps"][0]["origin"].startswith("jointfather · "))
+
+    def test_invalid_comparison_sides(self):
+        for side in (["John1526"], None):
+            with self.subTest(side=side):
+                with self.assertRaises((ValueError, AttributeError)) as caught:
+                    self.diff("Augustine5", side)
+                self.assertIsInstance(caught.exception, ValueError)
+                self.assertRegex(str(caught.exception), "right.*document key.*Speaker")
+        with self.assertRaisesRegex(ValueError, r"left.*Speaker\.books.*tuple"):
+            self.diff(dialogue.Speaker(books="John1526"), "Augustine5")
+
     def test_empty_and_invalid(self):
         self.assertEqual(self.diff("John1526", "Quicumque")["rows"], [])
         for args in [("325", "Arius", "god(icon)"), ("--matrix", "325", "--claim", "union")]:

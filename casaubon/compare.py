@@ -1,6 +1,6 @@
 """Compare two fragments or show signed judgments across a document matrix."""
 import argparse
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Iterator, Mapping, Sequence
 from itertools import combinations, islice, product
 import json
 from math import prod
@@ -18,9 +18,17 @@ def _check_documents(keys):
             raise ValueError(f"Unknown document {key!r}. Run python3 -m casaubon list.")
 
 
-def _speaker(side: str | dialogue.Speaker) -> dialogue.Speaker:
+def _speaker(side: str | dialogue.Speaker, name: str) -> dialogue.Speaker:
     voice = dialogue.Speaker(books=(side,)) if isinstance(side, str) else side
-    _check_documents(voice.books)
+    if not isinstance(voice, dialogue.Speaker):
+        raise ValueError(f"The {name} side must be a document key or Speaker.")
+    books = voice.books
+    # Validation and context construction each need a fresh traversal.
+    if (not isinstance(books, tuple) or isinstance(books, Iterator)
+            or type(books).__iter__ is not tuple.__iter__):
+        raise ValueError(f"The {name} Speaker.books must be a tuple of document keys "
+                         "with standard tuple iteration, e.g. ('John1526',).")
+    _check_documents(books)
     return voice
 
 
@@ -62,7 +70,7 @@ def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
     >>> [r["document"] for r in result["direct_origins"]["left"]["!created(word)"]]
     ['325', '381']
     """
-    voices = {"left": _speaker(left), "right": _speaker(right)}
+    voices = {"left": _speaker(left, "left"), "right": _speaker(right, "right")}
     session = dialogue.Session(voices=voices)
     inputs = {"left": session.context(("left",)), "right": session.context(("right",)),
               "pooled": session.context(("left", "right"))}
