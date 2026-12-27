@@ -395,9 +395,9 @@ def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool =
     if reduce_grants and minimize_grants:
         raise ValueError("reduce_grants and minimize_grants are mutually exclusive")
     if require_rule is not None:
-        require_rule = _text(require_rule, "require_rule")
+        require_rule = _text(require_rule, f"sample {number}: require_rule")
         if require_rule not in RULES:
-            raise ValueError(f"unknown rule {require_rule!r}")
+            raise ValueError(f"sample {number}: unknown rule {require_rule!r}")
     return _sessions(samples, module, None, number, reduce_grants, minimize_grants,
                      label_context, require_rule)
 

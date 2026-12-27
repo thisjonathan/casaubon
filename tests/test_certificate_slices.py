@@ -25,7 +25,10 @@ class CertificateSliceTests(unittest.TestCase):
                 self.assertIn("read-431 : Grants", source)
                 self.assertEqual("read-681 : Grants" in source, not options)
                 self.assertNotIn("= from-681-6", source)
+                self.assertIn("proof-1 = from-431-1 read-431", source)
+                self.assertIn("proof-2 = from-431-3 read-431", source)
                 self.assertIn("proof-3 = rule-birth proof-1 proof-2", source)
+                self.assertIn("proof-4 = from-431-2 read-431", source)
                 self.assertIn("proof-5 = rule-title proof-3 proof-4", source)
                 self.assertIn("answer-1 = proof-5 , absent-6", source)
 
@@ -46,6 +49,34 @@ class CertificateSliceTests(unittest.TestCase):
         reverse = (*row[:2], "!theotokos(mary)", "opposed", "")
         with self.assertRaisesRegex(ValueError, "conclusion"):
             certify.session_slice([reverse], 1, require_rule="title")
+
+    def test_invalid_rule_key_identifies_requested_sample_before_iteration(self):
+        self.assertIn("require_rule", signature(certify.session_slice).parameters)
+        row = (("431",), (), "theotokos(mary)", "supported", "")
+        for key, error in (("titel", "unknown rule 'titel'"),
+                           (False, "require_rule must be a string")):
+            with self.subTest(key=key):
+                rows = iter([row, row])
+                with self.assertRaisesRegex(ValueError, f"^sample 2: {error}$"):
+                    certify.session_slice(rows, 2, require_rule=key)
+                self.assertIn("answer-2 =", certify.session_slice(rows, 2, require_rule="title"))
+
+    def test_requested_denial_retains_opposite_under_reduction(self):
+        self.assertIn("require_rule", signature(certify.session_slice).parameters)
+        # Two (681) and a hypothetical three each exclude one. Keep the
+        # requested reason for denial alongside the local affirmation.
+        row = (("681",), ("count(naturalwills,one)", "count(naturalwills,three)"),
+               "!count(naturalwills,one)", "both", "trial")
+        self.assertIn("= rule-naturalwillsTwoExcludesOne", certify.session_slice([row], 1))
+        for options in ({"reduce_grants": True}, {"minimize_grants": True}):
+            with self.subTest(options=options):
+                source = certify.session_slice([row], 1, **options,
+                                               require_rule="naturalwillsThreeExcludesOne")
+                self.assertNotIn("read-681", source)
+                self.assertIn("proof-1 = given input-2", source)
+                self.assertIn("proof-2 = rule-naturalwillsThreeExcludesOne proof-1", source)
+                self.assertIn("proof-3 = given input-1", source)
+                self.assertIn("answer-1 = proof-2 , proof-3", source)
 
     def test_required_rule_with_shared_scope_and_conflict(self):
         self.assertIn("require_rule", signature(certify.session_slice).parameters)

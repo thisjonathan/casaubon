@@ -109,7 +109,12 @@ why adding 681 to 431 preserves Cyril’s reconstructed argument. It leaves
 the choice between available proofs to the generator.
 
 `require_rule` takes a registered rule key whose conclusion matches the
-signed query exactly. Unknown keys and mismatches raise `ValueError`.
+signed query exactly. A misspelling such as `require_rule="titel"` raises
+`ValueError` with `sample 1: unknown rule 'titel'` in this example.
+The number identifies the requested answer. The generator checks the key
+before consuming any rows, so the caller can correct it and reuse the
+iterator. Checking the conclusion and premises requires the selected row.
+
 Only the last step is fixed. Premises and the opposite sign use ordinary
 search in a fresh scope, so lemma numbers can change. For example, a direct
 grant of the Word’s human birth would let `title` proceed without `birth`.
