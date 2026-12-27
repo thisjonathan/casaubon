@@ -81,11 +81,13 @@ The directory must already exist and allow file creation and replacement.
 When a directory link precedes `..` in the path, the command follows
 the link before moving up one directory.
 
-Once the temporary file closes successfully, the command atomically
-replaces the destination. A write failure leaves the previous atlas
-intact or, on first publication, leaves the destination absent. The
-command removes the temporary file, reports the error and exits with a
-nonzero status.
+The command replaces the destination atomically only after the stream
+reports writing the full page and the temporary file closes successfully.
+If the stream accepts only part of the page, the command reports a
+short write with the actual and expected character counts. As with
+other write failures, it removes the temporary file and exits with
+status 1. The previous atlas stays intact. On first publication,
+the destination remains absent.
 
 The new page keeps the temporary file’s permissions (normally owner-only).
 If the filename itself is a symbolic link, the page replaces the link

@@ -523,7 +523,9 @@ def _publish(path, page):
                      opener=lambda name, flags: os.open(name, flags, 0o600))
     try:
         with stream:
-            stream.write(page)
+            written = stream.write(page)
+            if written != len(page):
+                raise OSError(f"short write ({written} of {len(page)} characters)")
         stage.replace(path)
     except BaseException:
         stage.unlink(missing_ok=True)

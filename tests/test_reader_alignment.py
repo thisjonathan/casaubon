@@ -28,7 +28,15 @@ class AtlasPublicationTests(unittest.TestCase):
         return message
 
     def test_partial_write_and_recovery(self):
-        page = atlas.render().encode("utf-8")
+        self.check_partial_write("injected write failure")
+
+    def test_short_write_and_recovery(self):
+        self.check_partial_write("short write", short=True)
+
+    def check_partial_write(self, diagnostic, *, short=False):
+        text = atlas.render()
+        page = text.encode("utf-8")
+        expected = text[:4096].encode("utf-8") if short else page[:4096]
         real_open = io.open
         prefixes = []
 
@@ -36,7 +44,14 @@ class AtlasPublicationTests(unittest.TestCase):
         def failing_open(file, mode="r", *args, **kwargs):
             stream = real_open(file, mode, *args, **kwargs)
             if "w" in mode or "x" in mode:
+                original_write = stream.write
+
                 def write(text):
+                    if short:
+                        count = original_write(text[:4096])
+                        stream.flush()
+                        prefixes.append(Path(file).read_bytes())
+                        return count
                     prefix = text.encode("utf-8")[:4096]
                     stream.buffer.write(prefix)
                     stream.flush()
@@ -54,9 +69,11 @@ class AtlasPublicationTests(unittest.TestCase):
                 prefixes.clear()
                 with patch("io.open", failing_open):
                     message = self.failed_output(path)
-                self.assertEqual(prefixes, [page[:4096]])
+                self.assertEqual(prefixes, [expected])
                 self.assertIn(str(path), message)
-                self.assertIn("injected write failure", message)
+                self.assertIn(diagnostic, message)
+                if short:
+                    self.assertIn(f"4096 of {len(text)} characters", message)
                 self.assertEqual(list(root.iterdir()), [path] if existing else [])
                 if existing:
                     self.assertEqual(path.read_bytes(), b"earlier edition")
