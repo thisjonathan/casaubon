@@ -244,6 +244,14 @@ assert [(r["line"], r["change"]) for r in rows] == [
 assert [r["line"] for r in evidence_history(record, first_only=True)] == [1, 1, 5]
 ```
 
+With the default `first_only=False`, the history shows when A withdraws
+the title and when `pop` restores it. With `first_only=True`, line 1
+appears twice because A gains both a direct grant and a deduction.
+The denial on line 5 is the first ground for the other sign.
+Only Python Booleans are valid for `first_only`. A string such as
+`"false"`, an integer or `None` raises `ValueError` before the function
+scans any turns, even on an empty trace.
+
 The Python function takes a complete trace and returns the list under
 `events` in evidence JSON. The envelope also carries `source`, `perspective`
 and `question`. Each event records `line`, `text`, post-turn `depth`,

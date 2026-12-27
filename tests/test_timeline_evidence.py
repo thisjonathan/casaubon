@@ -54,6 +54,35 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.history(record, **filters)
 
+    def test_first_only_withdrawal_and_recovery(self):
+        lines = ["A uses 1994", "A uses none"]
+        _, record = timeline.trace(lines, "A&B", "!theotokos(mary)")
+        baseline = json.dumps(record)
+        filters = dict(speaker="A", kind="direct", side="opposite")
+        with self.assertRaisesRegex(ValueError, "first_only"):
+            self.history(record, **filters, first_only="false")
+        self.assertEqual(json.dumps(record), baseline)
+        events = self.history(record, **filters)
+        self.assertEqual([(e["line"], e["change"]) for e in events],
+                         [(1, "gained"), (2, "retracted")])
+        self.assertEqual(self.history(record, **filters, first_only=False), events)
+        self.assertEqual(self.history(record, **filters, first_only=True), events[:1])
+        self.assertEqual(json.dumps(record), baseline)
+
+    def test_first_only_validation(self):
+        for lines in ([], ["A uses 1994", "A uses none"]):
+            _, record = timeline.trace(lines, "A&B", "!theotokos(mary)")
+            for value in ("false", "0", 1, 0, None):
+                with self.subTest(lines=lines, value=value):
+                    with self.assertRaisesRegex(ValueError, "first_only"):
+                        self.history(record, first_only=value)
+            for filters, message in ((dict(speaker="C"), "Expected one of A, B, A&B"),
+                                     (dict(kind="proof"), "Expected direct or deduction"),
+                                     (dict(side="negative"), "Expected query or opposite")):
+                with self.subTest(lines=lines, filters=filters):
+                    with self.assertRaisesRegex(ValueError, message):
+                        self.history(record, **filters, first_only="false")
+
     def test_shared_premise_replacement_and_pop(self):
         _, record = timeline.trace(["use 681", "push", "use 2014", "pop"],
                                    "A&B", "count(naturalwills,one)")
@@ -74,6 +103,7 @@ class EvidenceTests(unittest.TestCase):
                          [(1, True, "gained"), (1, True, "gained"), (2, False, "retracted")])
         self.assertEqual(events[2]["proof"], events[1]["proof"])
         self.assertEqual(events[2]["verdict"], "SUPPORTED")
+        self.assertEqual(self.history(record, kind="direct", first_only=True), events[:2])
 
     def test_cli(self):
         cmd = [sys.executable, "-B", "-m", "casaubon.timeline", "07", "A&B",
