@@ -39,6 +39,12 @@ class AriansTwoTokenTests(unittest.TestCase):
         self.assertEqual(self.search("οὐσία", subscript_sensitive=True, **section), ([], False))
         self.assertEqual(self.search("οὐσίᾳ", subscript_sensitive=True, **section), (expected, False))
 
+        section = dict(reference="3", width=5)
+        expected = [("3", 682, 687, "οὐσία"), ("3", 823, 828, "οὐσία")]
+        self.assertEqual(self.search("οὐσίᾳ", **section), (expected, False))
+        self.assertEqual(self.search("οὐσίᾳ", subscript_sensitive=True, **section), ([], False))
+        self.assertEqual(self.search("οὐσία", subscript_sensitive=True, **section), (expected, False))
+
         plain = ("3", 823, 836, "οὐσία γέννημα")
         dative = ("11", 268, 281, "οὐσίᾳ γέννημα")
         self.assertEqual(self.search(plain[3]), ([plain, dative], False))
