@@ -6,6 +6,65 @@ from casaubon import readings
 
 
 class WillReadingTests(unittest.TestCase):
+    def test_report_identifies_even_an_unused_premise(self):
+        self.assertIn("premise", inspect.signature(readings.reading_table).parameters)
+        self.assertTrue(hasattr(readings, "_report"))
+        denial = "!count(personalwills,one)"
+        ordinary = readings.reading_table("two wills", "681")
+        trial = readings.reading_table("two wills", "681", premise=denial)
+        self.assertNotIn("premise", ordinary)
+        self.assertEqual(trial, {**ordinary, "premise": denial})
+        lines = list(readings._report(ordinary))
+        self.assertNotIn("Hypothetical premise", "\n".join(lines))
+        self.assertEqual(list(readings._report(trial)),
+                         [lines[0], f"Hypothetical premise  {denial}", *lines[1:]])
+
+    def test_single_premise_distinguishes_personal_counts(self):
+        self.assertIn("premise", inspect.signature(readings.reading_table).parameters)
+        options = dict(documents=["681", "2014"], direct=True, credits=True)
+        for phrase, natural, cairo, answers in (
+            ("one will", "opposed", "supported", ("opposed", "opposed", "opposed")),
+            ("!one will", "supported", "opposed", ("supported", "supported", "supported")),
+            ("two wills", "supported", "opposed", ("open", "supported", "opposed")),
+            ("!two wills", "opposed", "supported", ("open", "opposed", "supported")),
+        ):
+            baseline = readings.reading_table(phrase, **options)
+            faculties, subject = baseline["rows"]
+            self.assertEqual([c["verdict"] for c in faculties["cells"]], [natural, natural])
+            self.assertEqual([c["verdict"] for c in subject["cells"]], ["open", cairo])
+            premises = ("!count(personalwills,one)", "count(personalwills,two)",
+                        "count(personalwills,three)")
+            for premise, expected in zip(premises, answers, strict=True):
+                with self.subTest(phrase=phrase, premise=premise):
+                    trial = readings.reading_table(phrase, premise=premise, **options)
+                    self.assertEqual(trial["premise"], premise)
+                    self.assertEqual(trial["rows"][0], faculties)
+                    council, agreement = trial["rows"][1]["cells"]
+                    self.assertEqual(council["verdict"], expected)
+                    self.assertEqual(council["direct_verdict"], "open")
+                    self.assertEqual(agreement["direct_verdict"], cairo if "one" in phrase else "open")
+                    self.assertEqual(agreement["verdict"], "both" if "one" in phrase or
+                                     premise == "count(personalwills,two)" else cairo)
+                    if expected == "open":
+                        self.assertEqual(council["proofs"], [])
+                    else:
+                        proof, = council["proofs"]
+                        if proof["claim"] != premise:
+                            proof, = proof["premises"]
+                        self.assertEqual(proof, {"claim": premise, "premises": [],
+                                                 "origin": "hypothetical local premise"})
+            self.assertEqual(readings.reading_table(phrase, **options), baseline)
+
+    def test_reject_invalid_will_premises(self):
+        self.assertIn("premise", inspect.signature(readings.reading_table).parameters)
+        args = ("one will", "681")
+        baseline = readings.reading_table(*args)
+        for bad in ("one will", "!!count(personalwills,one)", "count(personalwills, two)",
+                    "count(word,two)", ["count(personalwills,two)"]):
+            with self.subTest(premise=bad), self.assertRaises(ValueError):
+                readings.reading_table(*args, premise=bad)
+        self.assertEqual(readings.reading_table(*args), baseline)
+
     def test_local_will_counts(self):
         parameters = inspect.signature(readings.reading_table).parameters
         self.assertIn("local", parameters)

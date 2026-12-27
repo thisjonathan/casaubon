@@ -281,6 +281,8 @@ def _lines(proof, indent="    "):
 
 def _report(table):
     yield f"{table['status'].upper()}  {table['phrase']}"
+    if "premise" in table:
+        yield f"Hypothetical premise  {table['premise']}"
     width = max(map(len, table["documents"]))
     for row in table["rows"]:
         mark = " (selected)" if row["sense"] == table["reading"] else ""
