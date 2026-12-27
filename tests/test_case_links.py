@@ -1,5 +1,10 @@
 """Check question links against the physical transcript lines."""
+from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
+from io import BytesIO, StringIO, TextIOWrapper
+from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -9,6 +14,50 @@ from tests.test_source_index import sections
 
 
 class CaseLinksTests(unittest.TestCase):
+    def test_first_undecodable_transcript_and_recovery(self):
+        def export():
+            with TextIOWrapper(BytesIO(), write_through=True) as out, StringIO() as err:
+                with redirect_stdout(out), redirect_stderr(err):
+                    try:
+                        index.main([])
+                    except SystemExit as error:
+                        status = error.code
+                    else:
+                        status = 0
+                return status, out.buffer.getvalue(), err.getvalue()
+
+        baseline = index.render().encode("utf-8")
+        with TemporaryDirectory() as folder:
+            # Put 10 before 07 so insertion order cannot stand in for case order.
+            cases = dict(reversed(CASES.items()))
+            originals = {}
+            for number in ("10", "07"):
+                case = cases[number]
+                originals[number] = case.path.read_bytes()
+                cases[number] = replace(case, folder=Path(folder) / case.name)
+                cases[number].folder.mkdir()
+
+            with patch.dict(CASES, cases, clear=True):
+                for damaged, first in [(("07",), "07"), (("10",), "10"), (("10", "07"), "07")]:
+                    with self.subTest(damaged=damaged):
+                        for number, data in originals.items():
+                            cases[number].path.write_bytes(b"\x96" if number in damaged else data)
+                        with self.assertRaises(ValueError) as caught:
+                            index.render()
+                        message = str(caught.exception)
+                        self.assertIn(f"sources/{cases[first].name}/dialogue.txt", message)
+                        self.assertIn("byte 0x96 in position 0: invalid start byte", message)
+                        status, stdout, stderr = export()
+                        self.assertEqual(status, 2)
+                        self.assertEqual(stdout, b"")
+                        self.assertIn(message, stderr)
+                        self.assertEqual(stderr.count("dialogue.txt"), 1)
+                        self.assertNotIn("Traceback", stderr)
+
+                for number, data in originals.items():
+                    cases[number].path.write_bytes(data)
+                self.assertEqual(export(), (0, baseline, ""))
+
     def questions(self):
         blocks = sections(index.render())
         self.assertIn("ref-questions", blocks.keys())

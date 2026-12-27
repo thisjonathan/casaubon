@@ -234,7 +234,29 @@ assert [row[s]["kind"] for s in ("left", "right")] == ["direct", "derived"]
 assert row["right"]["steps"][0]["origin"].startswith("jointson · ")
 ```
 
-The API accepts the same keys or speakers as `compare`. JSON includes
+Replacing the creed with John leaves just the Father row. John grants
+the relation directly, while Augustine’s account of joint origin supplies
+the premise for `jointfather`. A speaker who adopts John alone gives
+the same result as the document key.
+
+```python
+from casaubon.compare import proof_diff
+from casaubon.dialogue import Speaker
+
+john = Speaker(books=("John1526",))
+assert proof_diff(john, "Augustine5") == proof_diff("John1526", "Augustine5")
+```
+
+Each side of `compare`, `proof_diff` or `pooled_proof` takes a document
+key or a `Speaker`. The comma in `("John1526",)` makes a one-element tuple.
+Validation reads the keys once and each context needs them again, so
+`Speaker.books` requires a tuple of document keys with standard tuple
+iteration. Iterators and tuple subclasses that override iteration raise
+`ValueError` before the first key is read. A bare string in `Speaker.books`
+or a list or `None` passed as a side also raises `ValueError` before
+the query is checked.
+
+The JSON report from `proof_diff` includes
 `documents`, the normalized `query` (or null) and sorted `rows`. Each side
 reports its status and the chosen proof, conclusion first, visiting each
 signed premise once per side per row. `premises` links each step to its
@@ -281,6 +303,70 @@ that side granting the exact sign, once per book in first-use order.
 A purely local grant has an empty list. Rule steps keep their usual
 fields, and the selected proof stays the same. Omitting the option
 preserves the default output.
+
+### Can one citation serve every comparison?
+
+Suppose an editor combines [John 15:26 and Augustine V.14.15](../../sources/13-procession/case.json)
+in one entry on procession from the Father. Which passage should appear
+in the margin? The [Spirit clause of 381](../../sources/03-constantinople/case.json#L15-L18)
+shares John’s direct affirmation. [Florence, *Laetentur caeli* §1300](../../sources/catalog.json#L255-L269)
+shares Augustine’s premise of joint origin, from which `jointfather`
+derives the same conclusion. The choice of citation depends on which
+council the reader sets beside the entry.
+
+Each block pools its members’ direct grants. A group of blocks succeeds
+when the grants common to those pools prove the signed claim under the
+reading’s accepted rules. Since the two councils share neither route,
+the group of all three blocks fails. That leaves `common_representatives`,
+which tests only that group, free to accept both citations vacuously.
+The two successful pairs impose incompatible demands on the first block.
+
+```python
+from casaubon.compare import common_representatives, fixed_representatives
+from casaubon.corpus import DOCS, RULES
+
+blocks = [("John1526", "Augustine5"), ("381",), ("1439",)]
+grants = {k: DOCS[k].claims for block in blocks for k in block}
+readings = {"registered": (grants, RULES)}
+claim = "proceeds(spirit,father)"
+whole = common_representatives(blocks, readings, claim)
+assert whole["merged"] == {"registered": False}
+assert len(whole["intersection"]) == 2
+fixed = fixed_representatives(blocks, readings, claim, max_checks=2)
+assert fixed["maximal_groups"] == {"registered": [[0, 1], [0, 2]]}
+assert fixed["checked"] == 2 and fixed["possible"] is False
+
+trial = {"withheld": (grants, RULES.keys() - {"jointfather"})}
+early = fixed_representatives(blocks, trial, claim, max_checks=1)
+assert early["truncated"] and early["possible"] is True
+assert early["selections"] == [["John1526", "381", "1439"]]
+```
+
+Withholding the inference removes the comparison that required Augustine,
+so John works throughout. Restricting Augustine to the count alone would
+also free the editor to cite John, but Florence would still prove the
+claim on its own under the registered rules. Neither change supplies a
+denial.
+
+The [fixed-selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+explains why the report gives only maximal successful groups, indexed
+from zero. Dropping a block leaves every shared premise available.
+One selection must therefore work on each maximal group in every supplied
+reading. The names stay fixed while the proof can vary. A passage granting
+both premises could share a different argument with each council.
+The test preserves the existence of a proof of one sign, without requiring
+a particular derivation or testing the opposite sign.
+
+Both helpers take nonempty, disjoint blocks of names and at least one
+reading. Each reading pairs direct grants for every name (possibly empty)
+with accepted registered rule names. The product of block sizes gives
+`total`. The nonnegative integer `max_checks` (default 10,000) limits
+complete choices in input product order, excluding the computation of
+supports and maximal groups. Support enumeration can be exponential.
+`fixed_representatives` lists every successful selection among the
+`checked` choices. When `truncated` is true, a witness still establishes
+`possible=True`, while an unsuccessful prefix gives `None`. Only an
+exhaustive failure gives `False`.
 
 ### Use the API with distributed premises
 

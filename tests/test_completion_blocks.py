@@ -4,11 +4,15 @@ from inspect import signature
 from io import StringIO
 from itertools import combinations
 import json
+import os
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
 from casaubon import completions
 from casaubon.dialogue import close, flip
+from casaubon.registry import ROOT
 
 
 TITLE = "theotokos(mary)"
@@ -18,6 +22,43 @@ IDENTITY = "sameperson(child,word)"
 
 
 class CompletionBlockTests(unittest.TestCase):
+    def test_local_opposing_proof_stdout_encoding(self):
+        def invoke(encoding, *args):
+            return subprocess.run(
+                [sys.executable, "-B", "-m", "casaubon.completions", TITLE,
+                 "--explain-leaves", *args],
+                cwd=ROOT, capture_output=True, encoding=encoding,
+                env=dict(os.environ, PYTHONIOENCODING=encoding))
+
+        args = ["--local", flip(IDENTITY)]
+        report = completions.analyze(TITLE, [], local=[flip(IDENTITY)], explain_leaves=True)
+        proof = f"!{IDENTITY}  ←  initial local grant"
+        self.assertEqual(report["checked"], 0)
+        for encoding in ("ascii", "utf-8"):
+            result = invoke(encoding, *args, "--json")
+            self.assertEqual((result.returncode, result.stderr), (0, ""))
+            decoded = json.loads(result.stdout)
+            self.assertEqual(decoded, report)
+            leaf = decoded["blocks"][TITLE]["leaf_evidence"][IDENTITY]
+            self.assertEqual(leaf, {"status": "opposed", "opposite_proof": [proof]})
+            self.assertIn(r"\u2190" if encoding == "ascii" else "←", result.stdout)
+
+        utf = invoke("utf-8", *args)
+        self.assertEqual((utf.returncode, utf.stderr), (0, ""))
+        self.assertIn(f"    {IDENTITY}: OPPOSED\n      {proof}\n", utf.stdout)
+        self.assertTrue(utf.stdout.endswith(f"    !{TITLE}: OPEN\n"))
+        baseline = invoke("ascii")
+        self.assertEqual((baseline.returncode, baseline.stderr), (0, ""))
+        self.assertIn(f"    {IDENTITY}: OPEN\n", baseline.stdout)
+        self.assertIn("Checked 0 nonempty subsets", baseline.stdout)
+
+        failure = invoke("ascii", *args)
+        self.assertEqual(failure.returncode, 2)
+        self.assertEqual(failure.stdout, "")
+        self.assertIn("stdout encoding", failure.stderr)
+        self.assertIn("ascii", failure.stderr)
+        self.assertNotIn("Traceback", failure.stderr)
+
     def test_legacy_block_abbreviations(self):
         args = ["!healed(intellect)", "--candidate", "requires(intellect)", "--doc", "681"]
 

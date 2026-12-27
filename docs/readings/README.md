@@ -198,13 +198,21 @@ both sides the result is `[]`. Since each comparison holds one document
 fixed, neither choice can supply Cairo’s additional premise.
 
 `--batch DOCUMENT` takes no other options or positional arguments. It
-reads one JSON object from standard input with exactly three fields.
+reads one UTF-8 JSON object from standard input and writes UTF-8 JSON
+even when the shell uses another encoding. For example, a nonbreaking
+space in “one will” separates the words for lookup and survives in the
+returned question. The input object has exactly three fields.
 `questions` is an array of question bodies without speaker names or
 `?`, and `left` and `right` are objects mapping axes to senses. Keys
-must be unique within each object. Invalid input exits with status 2
-and a diagnostic on stderr, leaving stdout empty even if an earlier
-question changed. The command returns the same list as `reading_delta`
-in Python.
+must be unique within each object. The command returns the same list
+as `reading_delta` in Python.
+
+If standard input is missing, a read raises `OSError`, or the request
+is invalid, batch mode exits with status 2 and writes a diagnostic to
+stderr. For a read failure, the diagnostic identifies stdin and includes
+the operating system’s error message. An empty stream counts as invalid
+JSON. Stdout stays empty even if an earlier question changed. Tables and
+`--cost` work without standard input.
 
 ```python
 from casaubon.readings import reading_delta
@@ -247,11 +255,61 @@ An omitted axis stays unresolved. Invalid axes or senses on either side
 raise `ValueError` even when unused, as do unknown document keys and invalid
 questions. An ill-typed question stops the comparison.
 
+### When does a new premise matter only on the other reading?
+
+The [Definition of Chalcedon](../../sources/05-chalcedon/case.json)
+poses a difficulty for a reader asking whether “God suffered”. Its
+exclusions deny suffering in the divine nature, while the final
+confession identifies Mary’s child with the Word. On this mapping,
+`sameperson(child,word)` tells us **who** suffered if the child suffered.
+It leaves the event itself open.
+
+Suppose for one trial that the child suffered in his humanity. For a
+second trial, suppose instead that the Word lacked a human mind. This
+second premise conflicts with the confession’s `mind(word)`, but supplies
+no evidence of suffering. The following Python example keeps the two
+suppositions separate.
+
+```python
+from casaubon.readings import reading_premise_comparison
+
+left, right = {"suffering": "divinity"}, {"suffering": "flesh"}
+columns = ("baseline", "reading_only", "premise_only", "reading_and_premise")
+for premise in ("suffered(child,human)", "!mind(word)"):
+    row, = reading_premise_comparison(
+        ["God suffered"], "451", left, right, premise, joint=True)
+    print(premise, *(row[key]["verdict"] for key in columns))
+```
+
+| Hypothetical premise | `baseline` | `reading_only` | `premise_only` | `reading_and_premise` |
+| --- | --- | --- | --- | --- |
+| `suffered(child,human)` | opposed | open | opposed | supported |
+| `!mind(word)` | opposed | open | opposed | open |
+
+The first two answers use the document alone, first on the divine
+reading and then on the flesh reading. The last two repeat that order
+after adding the trial premise and applying the rules. Both trials
+leave the divine denial intact. Only in the first does the
+[`passion` rule](../../casaubon/corpus.py#L70-L71) combine the confession’s
+identity grant with the hypothetical event to derive `suffered(word,human)`.
+The attribution depends on the supposition. Recording the event as a
+grant of `451` would already make `reading_only` supported in both rows.
+Here `open` means neither sign follows in the selected fragment under
+these rules. A denial would give evidence against the claim.
+
+The three default answers therefore cannot predict the fourth.
+The keyword-only option `joint=True` adds `reading_and_premise` for
+every question. Unlike `reading_delta`, this comparison retains even
+unchanged formulas and repeated questions in order. An unresolved right
+reading stays ambiguous in both right-hand answers, even with a premise.
+The call accepts one canonical signed premise and returns no proof
+certificates. The `--batch` command still compares readings alone.
+
 ### How many documents separate the readings?
 
 `reading_cost` finds a smallest set of columns that preserves every
-verdict distinction visible in the full table. Each document costs one. The search
-compares verdicts alone, so different formulas or proofs can still tie.
+verdict distinction visible in the full table. Each document costs one. By default
+the search compares closure verdicts alone, so different formulas or proofs can still tie.
 
 With `--cost`, omitting the document keys searches the full registry.
 
@@ -304,17 +362,88 @@ three rows. If Cairo is available, its §§4–5 supply the premises for
 Each column uses its own grants. The search neither pools them nor chooses
 a preferred sense.
 
+#### Does the council deny both readings directly?
+
+The two **OPPOSED** entries under `553` conceal a difference in what
+the editor records. The [mapping of anathemas 7–8](../../sources/06-one-nature/case.json)
+denies fusion directly (`!fusion`). For the numerical reading it grants
+two natures. Neither sign of the count of one appears among the grants,
+so the direct answer is **OPEN**. Only the [rule for exact counts](../../casaubon/corpus.py#L94-L101)
+turns two into a denial of one on the same axis. Reading “one” as a
+claim about union instead leaves room for two distinguishable natures.
+
+```sh
+python3.12 -B -m casaubon.readings 'one nature' 553 681 --cost --paired
+python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --paired --all-minima --json
+```
+
+The first search needs only `553`. With the direct verdict first, fusion
+gives **(OPPOSED, OPPOSED)** and number **(OPEN, OPPOSED)**. The grants
+also leave `united` open until the rule for union combines premises from
+anathemas 4–5 and 7–8, giving **(OPEN, SUPPORTED)**. Either coordinate alone loses a
+distinction. With Cairo available, the second search finds two equally
+small choices, `["553"]` and `["2014"]`.
+
+In Python, `reading_cost("one nature", ["553", "681"], paired=True)`
+returns the same paired vectors as the first command with `--json`.
+Each entry now has two fields, `direct_verdict` for the signed grants
+and `verdict` for closure. The [same separation argument](../research/observations.md#what-does-a-collection-let-us-observe)
+applies because a difference in either field at one document suffices.
+The pair costs one column and reveals no further differences between
+proofs. The mapping and rules stay fixed. The table option `--direct`
+remains incompatible with `--cost`, and `--paired` requires `--cost`.
+
+#### Which distinctions survive the loss of a document?
+
+Cairo alone distinguishes all three readings of “one nature” by their
+conclusions. Could one council take its place if the Cairo column were
+lost? In `553` fusion and number are both opposed, while in `681` union
+and fusion are both open. Each council resolves the other's tie, so
+both are needed to replace Cairo. Keeping all three documents preserves
+every distinction after **any one loss**.
+
+The direct denial of fusion in `553` changes that answer when we keep
+paired observations. Now `553` and `2014` each distinguish every reading
+alone, so either can be lost from the pair. The interpretation of
+anathemas 7–8 stays fixed. What changes is whether the reader can tell
+which denial depended on the rule for exact counts.
+
+```sh
+python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --survive-loss --all-minima
+python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --survive-loss --all-minima --paired
+```
+
+The Python option `survive_loss=True` and the cost-only flag
+`--survive-loss` apply the [one-deletion theorem](../../agda/Separation.agda#L148)
+to the distinct rows of the original table. Each pair that differs there
+must differ at two distinct selected keys. Losing one leaves the other,
+whereas losing a sole witness erases the distinction. Repeating a key
+adds no witness, and both coordinates of a paired answer disappear
+together. Losing a document removes its column. Withdrawing an individual
+grant would instead require recomputing what follows in that fragment.
+
+With just `553` and `681`, only `553` distinguishes union from fusion
+in either mode. Even the full selection fails. The report shows
+`INFEASIBLE` (`feasible=false`, `truncated=false`, with the minimum and
+both bounds null). This check uses the full vectors before trying any
+subsets, even with a zero budget. When `feasible=true`, the usual
+limit of 10,000 subset checks by default still applies, with at most
+2ⁿ subsets for *n* distinct keys. A truncated search may leave the
+minimum unknown or the list of minima incomplete.
+
+#### How are ties and bounds reported?
+
 The Python function accepts the same signed phrase and nonempty key
 input as `reading_table`. Omitting `documents` includes all keys in
 registry order. The JSON-ready
 result gives the normalized `phrase`, axis `key` and each typed row's
 `vector` in `documents` order. Groups in `indistinguishable` have identical
-full vectors. No subset can separate their members. In that case `minimum`
-separates the groups, and is `[]` if all readings tie. For a nonempty
+full vectors. No subset can separate their members. Any successful selection
+separates the groups, and the minimum is `[]` if all readings tie. For a nonempty
 minimum, use `reading_table` as above to inspect the proofs.
 
-The search tries the empty set first, then larger subsets in input order
-within each size. By default it stops at the first success. With *n* distinct keys
+For a feasible table the search tries the empty set first, then larger subsets
+in input order within each size. By default it stops at the first success. With *n* distinct keys
 there are at most 2ⁿ subsets. `max_checks` defaults to 10,000 and must be
 a nonnegative integer. It limits only subset checks, after the full table
 is built. If the next required check exceeds the budget, `truncated` is true.

@@ -1,7 +1,7 @@
 from pathlib import Path
 import re
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, Mock, patch
 
 from casaubon import dialogue, terms
 
@@ -65,6 +65,81 @@ class TypedHintTests(unittest.TestCase):
         self.assertIn("ILL-TYPED", session.turn("A + !suffered(wrod,human)")[0])
         self.assertFalse(session.voices["A"].claims)
         self.assertFalse(session.samples)
+
+    def test_string_mock_predicate_has_no_suggestions(self):
+        value = Mock(spec=str)
+        with self.assertRaises(terms.SortError) as caught:
+            terms.Atom(value)
+        error = caught.exception
+        self.assertEqual(error.code, "unknown_predicate")
+        self.assertIs(error.value, value)
+        try:
+            hints = error.suggestions()
+        except TypeError as exc:
+            self.fail(f"asking for hints raised a second exception: {exc}")
+        self.assertEqual(hints, ((), False))
+
+    def test_string_mock_binding_rejected_before_lookup(self):
+        for kind, limit in ((Mock, 1), (MagicMock, 0), (MagicMock, 1)):
+            with self.subTest(kind=kind.__name__, limit=limit):
+                value = kind(spec=str)
+                if kind is MagicMock:
+                    value.__hash__.return_value = hash("word")
+                    value.__eq__.return_value = True
+                with self.assertRaises(terms.SortError) as caught:
+                    terms.GroundAtoms("god", bindings={1: value}, limit=limit)
+                error = caught.exception
+                self.assertEqual((error.code, error.head, error.position,
+                                  error.expected, error.actual),
+                                 ("unknown_term", "god", 1, "str", kind.__name__))
+                self.assertIs(error.value, value)
+                self.assertEqual(error.suggestions(), ((), False))
+                if kind is MagicMock:
+                    value.__hash__.assert_not_called()
+                    value.__eq__.assert_not_called()
+
+    def test_unhashable_string_proxy_as_binding_and_hint_candidate(self):
+        class Proxy:
+            __class__ = str
+            __hash__ = None
+
+        value = Proxy()
+        self.assertIsInstance(value, str)
+        with self.assertRaises(terms.SortError) as caught:
+            terms.GroundAtoms("god", bindings={1: value}, limit=1)
+        error = caught.exception
+        self.assertEqual((error.code, error.position, error.expected, error.actual),
+                         ("unknown_term", 1, "str", "Proxy"))
+        self.assertIs(error.value, value)
+        self.assertEqual(error.suggestions(), ((), False))
+
+        typo = self.error("god(wrod)")
+        with patch.dict(terms.SORTS, Person=(value, "word")):
+            try:
+                hints = typo.suggestions()
+            except TypeError as exc:
+                self.fail(f"hint search tried to hash a proxy: {exc}")
+            self.assertEqual(hints, (("word",), False))
+
+    def test_string_mock_cannot_hide_a_genuine_hint_candidate(self):
+        value = MagicMock(spec=str)
+        value.__hash__.return_value = hash("word")
+        value.__eq__.return_value = True
+        typo = self.error("god(wrod)")
+        with patch.dict(terms.SORTS, Person=(value, "word")):
+            self.assertEqual(typo.suggestions(), (("word",), False))
+            value.__hash__.assert_not_called()
+            value.__eq__.assert_not_called()
+
+    def test_string_subclass_bindings_and_hints(self):
+        class Name(str):
+            pass
+
+        page = terms.GroundAtoms("god", bindings={1: Name("word")}, limit=1)
+        self.assertEqual(list(map(str, page)), ["god(word)"])
+        with self.assertRaises(terms.SortError) as caught:
+            terms.GroundAtoms("god", bindings={1: Name("wrod")}, limit=1)
+        self.assertEqual(caught.exception.suggestions(), (("word",), False))
 
     def test_distance_then_spelling_and_truncation(self):
         self.assertTrue(hasattr(terms.SortError, "suggestions"))

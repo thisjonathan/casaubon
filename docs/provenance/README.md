@@ -103,10 +103,65 @@ a direct assertion as well as a clue to the respect, a hypothetical
 extra grant gives Leo two proofs and the pool five. The verdict alone
 would conceal both changes to the pooled argument.
 
+## Which of the four proofs can decide the verdict?
+
+Suppose a reader can set aside a passage or decline an inference,
+but keeps the two clauses of the anathema together. Whenever proof 2
+is available, proof 0 already settles the question. The converse fails
+as soon as the reader declines `cross`. Leo’s use of the very same
+rule can be decisive. With the anathema absent and the argument from
+the second letter incomplete, accepting `cross` makes the reading of
+*dicitur* the difference between **SUPPORTED** and **OPEN**.
+
+There are therefore **three minimal alternatives** for human suffering.
+The anathema suffices alone, whereas the opening of section V of Leo’s
+letter needs `cross`. In Cyril’s second letter, `passion` requires both
+the passage identifying the child with the Word and the passage on
+suffering. Only the latter supplies the explicit denial of divine suffering.
+Withholding the identification thus breaks the letter’s argument for
+human suffering while leaving its denial intact. No selection in this
+pool establishes the opposite of either of these two signed conclusions.
+
+This is an instance of the [antichain argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
+Here the inputs are attributed passages and permissions to use rules.
+For each sign, a selection succeeds exactly when it contains one of
+the minimal alternatives. If two accounts agree on the verdict under
+every independent selection of the same inputs, they agree on which
+selections establish each sign. Taking the minimal successful selections
+recovers the two families, so equality of those families is both necessary
+and sufficient. If passages must travel together, some distinguishing
+selections may be inadmissible.
+
+Even complete agreement under passage withdrawals leaves the number
+of proofs undetermined. Omitting Cyril’s crucifixion grant while retaining
+his direct affirmation would remove proof 2 without changing either
+passage family for human suffering. It would also erase the argument
+he shares with Leo.
+
+What if the editor keeps the crucifixion and omits the direct affirmation
+instead? In a pool limited to the anathema and Leo’s letter, both witnesses
+now depend on `cross`. If we take *dicitur* as a report and withhold Leo’s
+grant, Cyril’s second clause carries the whole argument. Accepting
+`cross` yields **SUPPORTED**.
+Declining it leaves the question **OPEN** in this fragment. Withdrawing
+the anathema as a passage would remove both clauses, leaving no premise
+on which `cross` could act.
+
+We can recover the [passage requirements](#find-minimal-passage-and-rule-requirements)
+from any complete family of grant requirements. Each grant maps to its
+document and locator, while each rule permission stays fixed. A reader
+who selects whole passages meets a mapped requirement exactly when the
+grants in those passages and the accepted rules meet the original one.
+Keeping only the minimal mapped requirements therefore gives the passage
+family for each sign. This last step matters even here. Cyril’s
+two grants map to the same passage, but the route through crucifixion
+also asks for `cross`. The direct route makes that extra demand unnecessary
+whenever the two clauses travel together.
+
 ## Can a new proof belong to neither witness alone?
 
-For suffering, each tree draws on just one document. The title
-*Theotokos* shows why we cannot take that for granted. The
+Each proof of suffering draws on one document. For the title
+*Theotokos*, pooling can bring two witnesses into a single proof. The
 [reading of Cyril’s second letter](../../sources/README.md#where-the-interpretation-enters)
 deliberately leaves the title to be inferred, although Cyril discusses
 it. The [1994 declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
@@ -136,6 +191,37 @@ asks what happens if we keep the witnesses but withhold an inference.
 In the comparison that opened this inquiry, removing `cross` would
 leave Cyril’s direct testimony intact while depriving Leo of his
 only proof of suffering.
+
+## Where do the losses overlap?
+
+Proof 4 of the title depends on two choices a reader might question
+independently. It uses `birth` to attribute the child’s human birth to
+the Word on the strength of Cyril’s identification of the two, and
+cites 1994 for the Word’s divinity. Withholding
+either removes two of the five proofs. Yet the two resulting sets of
+three differ. Without `birth`, both inferences start from the declaration’s
+account of human birth. Without its grant of divinity, both rely on
+Cyril for that premise. Since proof 4 belongs to both losses, withholding
+both leaves **two** proofs, the declaration’s direct grant of the title
+and an inference combining its birth claim with Cyril’s grant of divinity.
+
+The same distinction between a witness and a particular use of that
+witness matters for [Vincent of Lérins, *Commonitorium* XIV](https://thelatinlibrary.com/vicentius.html).
+In the [catalog excerpt](../../sources/catalog.json#L285-L301) on soul
+and flesh, a reader might accept *uniendo se homini* as evidence for
+union while hesitating to give *non confundendo* the technical force
+of `!fusion` assigned in [Vincent14](../../sources/05-chalcedon/case.json).
+The rule `united` requires union and explicit denials of fusion and
+division. The [mapping of 553](../../sources/06-one-nature/case.json) supplies
+both union and the denial of division from Anathemas 4–5 and a denial
+of fusion from 7–8. With Vincent’s denial withheld, either witness can
+still supply union, but only the council supplies both denials. Two of
+the four proofs of `united` survive, one still citing Vincent. Withholding
+the rule `united` itself leaves neither sign derivable in this pool.
+The [study of surviving verdicts](../research/shadowed-proofs.md)
+explains why a list of minimal document supports misses this difference.
+The reading here uses the local excerpt and mappings. The linked
+edition was unconsulted.
 
 ## Reproduction
 
@@ -414,6 +500,142 @@ while the graph can still grow with the evidence. Invalid caps raise
 large regardless of the report's display limit. Neither counter emits
 Agda certificates.
 
+#### Recover a count
+
+With `Leo` and `--count-cap 0`, the explorer reports the unknown
+document first. The case list gives the key `Leo28`. Correcting the
+key reveals that the cap must be positive. When expanding or comparing
+proofs, the explorer suggests both the case list and the dialogue
+inventory with its source anchors.
+
+For an unknown predicate
+in the query or a `--local` assumption, the language listing gives
+the spelling and argument sorts, here `suffered(Person,Nature)`.
+Each error exits with status 2 and leaves standard output empty.
+
+```sh
+python3.12 -B -m casaubon list
+python3.12 -B dialogue.py --language
+python3.12 -B -m casaubon.provenance Leo28 'suffered(word,human)' --count-cap 1 --json
+```
+
+At cap 1 Leo’s single proof by `cross` fits exactly. The opposite
+has count zero, and both `truncated` flags are false.
+
+### Count proofs after hypothetical withdrawals
+
+```python
+from casaubon.provenance import explore, surviving_proof_counts
+
+title = "theotokos(mary)"
+report = explore(title, ("431", "1994"), limit=1)
+divinity = {("1994", "god(word)")}
+for grants, rules, expected in [
+    ((), (), 5), (divinity, (), 3), ((), {"birth"}, 3), (divinity, {"birth"}, 2)
+]:
+    assert surviving_proof_counts(report, grants=grants, rules=rules) == {
+        title: expected, "!" + title: 0
+    }
+
+union = explore("united", ("Vincent14", "553"), limit=1)
+assert surviving_proof_counts(union, grants={("Vincent14", "!fusion")}) == {
+    "united": 2, "!united": 0
+}
+```
+
+`grants` selects exact (document key, signed claim) tuples and `rules`
+selects rule labels. Both are collections. Unmatched entries have no
+effect. Local assumptions remain available even if their origin text
+matches a document key. The trial leaves the registry, report and its
+original verdict unchanged.
+
+The complete acyclic graph for both signs must retain the premises-first
+order from `explore`. Withdrawal can only discard trees, so every surviving
+last step already occurs there. A retained leaf contributes one and a
+withdrawn step contributes zero. Once the premise counts are known,
+their product counts every surviving ordered choice for a retained rule.
+Different last steps give disjoint trees, so adding these contributions
+counts each tree once. This argument applies in graph order even when a
+premise loses every proof. The helper expands no trees and returns exact
+Python integers whose size and arithmetic cost can grow regardless of
+the display limit. These hypothetical counts have no Agda certificate.
+
+### Find minimal passage and rule requirements
+
+```python
+from casaubon.provenance import explore, minimal_requirements, proof_counts
+
+human = "suffered(word,human)"
+report = explore(human, ("Cyril12", "Leo28", "431"), limit=1)
+optional = ("cross", "passion")
+result = minimal_requirements(report, rules=optional)
+assert not result["truncated"]
+assert result["families"]["!" + human] == ()
+assert len(result["families"][human]) == 3
+for passages, permissions in result["families"][human]:
+    print(passages, permissions)
+assert proof_counts(report)[human] == 4
+short = minimal_requirements(report, rules=optional, max_checks=10)
+assert short["truncated"] and short["families"] is None
+```
+
+By default (`unit="passage"`) each passage is a document key paired with
+its exact mapping locator. All grants at that pair stand or fall together.
+With `unit="grant"` the key pairs the document with a signed claim, as in
+`surviving_proof_counts`. Other units raise `ValueError`. Only labels listed in
+`rules` are optional. Unmatched labels have no effect, and local grants
+remain fixed. The pairs of sorted tuples appear in order of total size,
+then lexicographically. An empty family `()` means the sign is unreachable.
+The single empty requirement `(((), ()),)` means even withdrawing every
+optional input leaves the sign established.
+
+The following comparison leaves out the second letter so that only the
+two witnesses to crucifixion can supply grounds for human suffering.
+
+```python
+from casaubon.provenance import explore, minimal_requirements
+
+human = "suffered(word,human)"
+report = explore(human, ("Cyril12", "Leo28"), limit=1)
+for unit, expected in [("passage", 2), ("grant", 3)]:
+    result = minimal_requirements(report, unit=unit, rules=("cross",))
+    assert not result["truncated"]
+    assert result["families"]["!" + human] == ()
+    assert len(result["families"][human]) == expected
+    for evidence, permissions in result["families"][human]:
+        print(unit, evidence, permissions)
+```
+
+At either scale Leo needs `cross`. Only the grant calculation lists
+Cyril’s own use of `cross` alongside his direct affirmation. Keeping the
+document key distinguishes the two witnesses even though each supplies
+the same formula, `crucified(word,human)`.
+
+The helper visits the complete graph from `explore` in premises-first
+order without expanding trees. Each step starts with its passage or grant, its
+optional permission or the empty set. A rule combines these requirements
+with one alternative from each premise by taking unions. After each
+premise and again across alternative steps, a smaller set can replace
+any superset because further unions preserve inclusion. This gives the
+minimal successful selections by induction on the graph.
+
+With $n$ independent inputs there are $2^n$ subsets and even the minimal
+family can have exponential size. The nonnegative integer `max_checks`
+defaults to 4096 and covers both signs together. The helper charges one
+check per initial step and one per pair of sets combined at each premise.
+It stops before a step or a whole premise product that would exceed the
+budget. Then `checked` records work completed and neither family is
+returned. The budget limits candidate generation. Comparing candidates
+for inclusion can take quadratic time in their number.
+
+The [regressions](../../tests/test_pathways.py) compare both signs with
+fresh closure and surviving proof counts. With the second letter included,
+human suffering follows in 43 of the 64 selections of four passages and
+two permissions, the denial of divine suffering in 32. For the anathema
+and Leo alone, the tests cover all 16 selections of three attributed
+grants and `cross`. These hypothetical withdrawals leave the registered
+calculus and its certificates unchanged.
+
 ### Python API
 
 ```python
@@ -431,9 +653,24 @@ assert result["status"] == "both"
 print(format_text(result))
 ```
 
-The inputs are an ordered sequence of document keys and a mapping from canonical
-signed literals to origin strings. As in `Session.context`, there is one
-local origin per literal. Queries use explicit formulas after readings have been resolved.
+The document keys form an ordered sequence, and queries use explicit
+formulas after readings have been resolved. As in `Session.context`,
+`local` maps canonical signed literals to origin strings, one per literal.
+Omitting `local`, passing `None` or supplying an empty mapping adds no
+assumptions. Any other non-mapping value, even an empty list, raises
+`ValueError`.
+
+For example, a reader can try a single affirmation without attributing
+it to any document.
+
+```python
+from casaubon.provenance import capped_proof_counts
+
+trial = capped_proof_counts("fusion", local={"fusion": "trial"}, cap=1)
+assert trial["fusion"] == {"count": 1, "truncated": False}
+assert trial["!fusion"] == {"count": 0, "truncated": False}
+```
+
 `build_graph` returns every reachable signed literal in dependency order.
 Each value lists alternative steps with `document`, `locator` and `url`,
 or `local`, or `rule`, `reason` and an ordered list of `premises` keys.

@@ -200,8 +200,19 @@ for axis, section in report["intersections"].items():
         print(axis, pair["left"], pair["right"], pair["grants"])
 ```
 
-The function takes a validated passage sequence with its matching registry. The API
-and JSON add `intersections.languages` and `intersections.editions`.
+The function takes a validated passage sequence with its matching registry.
+The Greek and Latin excerpts of the Nicene profession both link to
+`[325] !created(word)`. Their distinct IDs let a reader trace two excerpts
+for one covered grant. Listing the denial twice inside `nicaea-son` would
+give the appearance of a second witness without supplying another passage.
+
+For callers constructing passages directly, `coverage.intersections` checks
+for repeated grants within a passage and for grants on excerpts with
+`document=None`. Before building the inventory it raises `ValueError` naming
+the first passage in input order with either fault and, for a repetition,
+the signed grant. An unlinked excerpt with empty grants remains catalog-only.
+
+The API and JSON add `intersections.languages` and `intersections.editions`.
 Each has sorted `groups` keyed by language code or
 [bibliography key](../bibliography/README.md). Each group reports
 `covered` out of the common `totals.grants`. An edition also gives its
@@ -362,8 +373,25 @@ for row in report["worklist"]:
 At [case 07 line 15](../../sources/07-wills/dialogue.txt#L15) and again
 at line 17, shared `681` precedes B's supplementary `2014`. Both grant
 `count(naturalwills,two)`, so the Cairo row has zero selected uses and two
-alternative references naming `681`. Cairo's `count(operations,two)` has
-neither. At line 7 only `681` is available, and the later questions with
+alternative references naming `681`. Reversing the documents in a trial
+sample would credit Cairo and list the council as the alternative. The
+answer would still be SUPPORTED.
+
+Repeating the council’s key adds no witness. Like the dialogue, the
+worklist keeps the first occurrence of each key within a sample. Thus
+`("681", "681", "2014")` gives the same report as `("681", "2014")`.
+Only Cairo appears as an alternative for this grant, and enabling
+comparisons gives one row for the council followed by one for Cairo.
+Asking the question again still counts as a separate judgment.
+
+Each sample therefore needs its document keys in witness order.
+A `set` or `frozenset` can yield a different
+first witness on another run. With comparisons enabled or disabled, the
+worklist rejects either collection before selecting a proof and raises
+`ValueError` with the sample number and saved source.
+
+Cairo's `count(operations,two)` has neither selected uses nor alternative
+references. At line 7 only `681` is available, and the later questions with
 both documents never use that leaf. An empty list concerns only the
 selected leaves in the supplied samples. It says nothing about proofs
 through other rules or documents outside those contexts.

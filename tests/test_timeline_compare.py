@@ -4,12 +4,127 @@ import json
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from casaubon import dialogue, timeline
 from casaubon.registry import CASES, ROOT
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_saved_perspective_must_match_snapshot_speakers(self):
+        title = "theotokos(mary)"
+        lines = ["C + theotokos(mary)"]
+        _, original = timeline.trace(lines, "A&B&C", title)
+        _, fresh = timeline.trace(lines, "A&B", title)
+        for options in ({}, {"max_checks": 3}):
+            with self.subTest(options=options):
+                saved = json.loads(json.dumps(original, sort_keys=True))
+                rows = timeline.compare(saved, **options)
+                self.assertEqual(rows, timeline.compare(original, **options))
+                self.assertEqual(rows[0]["verdicts"], {
+                    "A": "OPEN", "B": "OPEN", "C": "SUPPORTED", "A&B&C": "SUPPORTED"})
+                self.assertEqual(rows[0]["distributed"], {})
+
+                saved["perspective"] = "A&B"
+                before = json.dumps(saved)
+                with self.assertRaisesRegex(ValueError, "max_checks must be a nonnegative integer"):
+                    timeline.compare(saved, max_checks=-1)
+                with self.assertRaisesRegex(ValueError, "perspective|snapshot"):
+                    timeline.compare(saved, **options)
+                self.assertEqual(json.dumps(saved), before)
+
+                row, = timeline.compare(fresh, **options)
+                self.assertEqual(row["verdicts"], {"A": "OPEN", "B": "OPEN", "A&B": "OPEN"})
+                self.assertEqual(row["distributed"], {})
+
+    def test_evidence_history_rejects_relabeled_pool_before_computing_grounds(self):
+        lines = ["C + theotokos(mary)"]
+        title = "theotokos(mary)"
+        _, original = timeline.trace(lines, "A&B&C", title)
+        saved = json.loads(json.dumps(original, sort_keys=True))
+        events = timeline.evidence_history(saved)
+        self.assertEqual(events, timeline.evidence_history(original))
+        self.assertEqual([(e["speaker"], e["kind"], e["change"]) for e in events],
+                         [("C", "direct", "gained"), ("A&B&C", "direct", "gained")])
+
+        _, fresh = timeline.trace(lines, "A&B", title)
+        saved["perspective"] = "A&B"
+        for filters in ({}, {"speaker": "A&B"}):
+            with self.subTest(filters=filters):
+                self.assertEqual(timeline.evidence_history(fresh, **filters), [])
+                with patch.object(timeline, "_grounds", wraps=timeline._grounds) as grounds:
+                    with self.assertRaisesRegex(ValueError, "perspective.*initial snapshot"):
+                        timeline.evidence_history(saved, **filters)
+                    grounds.assert_not_called()
+
+    def test_saved_pool_order_must_match_duplicate_local_attribution(self):
+        title = "theotokos(mary)"
+        lines = ["A + theotokos(mary)", "B + theotokos(mary)"]
+        a = ["theotokos(mary)  ←  A, turn 1"]
+        b = ["theotokos(mary)  ←  B, turn 2"]
+        first = (1, "gained", a)
+        for pool, expected in (("A&B", [first]),
+                               ("B&A", [first, (2, "retracted", a), (2, "gained", b)])):
+            _, record = timeline.trace(lines, pool, title)
+            saved = json.loads(json.dumps(record, sort_keys=True))
+            self.assertEqual(timeline.evidence_history(saved), timeline.evidence_history(record))
+            events = timeline.evidence_history(saved, speaker=pool)
+            self.assertEqual([(e["line"], e["change"], e["proof"]) for e in events], expected)
+            self.assertTrue(all(e["verdict"] == "SUPPORTED" for e in events))
+
+        _, record = timeline.trace(lines, "A&B", title)
+        saved = json.loads(json.dumps(record, sort_keys=True))
+        saved["perspective"] = "B&A"
+        with self.assertRaisesRegex(ValueError, "Expected one of B, A, B&A"):
+            timeline.evidence_history(saved, speaker="A&B")
+        with patch.object(timeline, "_grounds", wraps=timeline._grounds) as grounds:
+            with self.assertRaisesRegex(ValueError, "perspective.*after line 2.*local"):
+                timeline.evidence_history(saved)
+            grounds.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "perspective.*after line 2.*local"):
+            timeline.compare(saved)
+
+    def test_saved_perspective_requires_a_string(self):
+        _, record = timeline.trace(["C + theotokos(mary)"], "A&B&C", "theotokos(mary)")
+        for fields in ({}, {"perspective": None}, {"perspective": ["A", "B", "C"]}):
+            with self.subTest(fields=fields):
+                saved = json.loads(json.dumps(record, sort_keys=True))
+                del saved["perspective"]
+                saved.update(fields)
+                before = json.dumps(saved)
+                with self.assertRaisesRegex(ValueError, "max_checks"):
+                    timeline.compare(saved, max_checks=-1)
+                with patch.object(dialogue, "close", wraps=dialogue.close) as close:
+                    with self.assertRaises((ValueError, KeyError, AttributeError)) as error:
+                        timeline.compare(saved)
+                    self.assertIsInstance(error.exception, ValueError)
+                    self.assertIn("perspective", str(error.exception))
+                    close.assert_not_called()
+                self.assertEqual(json.dumps(saved), before)
+
+    def test_sorted_json_preserves_provider_order(self):
+        lines = ["A + born(child,mary,human)", "B + sameperson(child,word)", "use Nestorius"]
+        _, record = timeline.trace(lines, "B&A", "theotokos(mary)")
+        saved = json.loads(json.dumps(record, sort_keys=True))
+        rows = timeline.compare(saved)
+        self.assertEqual(rows, timeline.compare(record))
+        grants = rows[-1]["distributed"]["theotokos(mary)"]["grants"]
+        shared = next(g for g in grants if g["claim"] == "god(word)")
+        self.assertEqual(shared["providers"], ["B", "A"])
+        self.assertEqual(shared["origin_providers"], ["B", "A"])
+
+    def test_compare_checks_all_snapshots_before_computing_rows(self):
+        _, record = timeline.trace(["A + god(word)", "B + god(word)"], "B&A", "god(word)")
+        for location in ("initial", "before", "after"):
+            with self.subTest(location=location):
+                saved = json.loads(json.dumps(record, sort_keys=True))
+                state = saved["initial"] if location == "initial" else saved["turns"][-1][location]
+                state["speakers"]["C"] = state["speakers"]["A"].copy()
+                with patch.object(dialogue, "close", wraps=dialogue.close) as close:
+                    with self.assertRaisesRegex(ValueError, "perspective|snapshot"):
+                        timeline.compare(saved)
+                    close.assert_not_called()
+
     def test_alternatives_beyond_the_selected_birth_proof(self):
         self.assertIn("max_checks", inspect.signature(timeline.compare).parameters)
         title = "theotokos(mary)"

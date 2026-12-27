@@ -84,7 +84,8 @@ class CatalogFilterTests(unittest.TestCase):
     def test_invisible_field_selectors(self):
         passages = catalog.load()
         for field, match in (("edition", "Urkunde 24"), ("locator", "anathemas")):
-            for value in ("\u200b", "\ufeff", " \u200b\t\u0301\ufeff "):
+            for value in ("\u200b", "\ufeff", " \u200b\t\u0301\ufeff ",
+                          "\u200d", " \u2060\t\u0301\u200d "):
                 for rows in (passages, ()):
                     with self.subTest(field=field, value=value, size=len(rows)):
                         with self.assertRaisesRegex(ValueError, f"--{field} expects nonblank text"):
@@ -94,24 +95,28 @@ class CatalogFilterTests(unittest.TestCase):
 
     def test_invisible_cli_selector_before_valid_abbreviation(self):
         command = ("-B", "-m", "casaubon", "catalog", "--json")
-        for field, value, short, match in (
-            ("--edition", "\u200b", "--e", "Urkunde 24"),
-            ("--locator", "\ufeff", "--lo", "anathemas"),
+        for field, short, match in (
+            ("--edition", "--e", "Urkunde 24"),
+            ("--locator", "--lo", "anathemas"),
         ):
-            for suffix in ((), (short, match)):
-                with self.subTest(field=field, suffix=suffix):
-                    result = subprocess.run(
-                        [sys.executable, *command, field, value, *suffix],
-                        cwd=ROOT, capture_output=True, encoding="utf-8",
-                    )
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertEqual(result.stdout, "")
-                    self.assertIn(f"{field} expects nonblank text", result.stderr)
-                    self.assertNotIn("Traceback", result.stderr)
+            for value in ("\u200b", "\ufeff", "\u200d"):
+                for suffix in ((), (short, match)):
+                    with self.subTest(field=field, value=value, suffix=suffix):
+                        result = subprocess.run(
+                            [sys.executable, *command, field, value, *suffix],
+                            cwd=ROOT, capture_output=True, encoding="utf-8",
+                        )
+                        self.assertEqual(result.returncode, 1)
+                        self.assertEqual(result.stdout, "")
+                        self.assertEqual(result.stderr, f"{field} expects nonblank text\n")
+                        self.assertNotIn("Traceback", result.stderr)
 
         rows = json.loads(invoke(*command, "--edition", "Urkunde 24", "--locator", "anathemas",
                                  "--linked", "--id", "nicaea-before"))
         self.assertEqual([row["id"] for row in rows], ["nicaea-before"])
+        punctuation = json.loads(invoke(*command, "--edition", "·", "--locator", ",",
+                                        "--linked", "--id", "nicaea-before"))
+        self.assertEqual(punctuation, rows)
 
     def test_blank_field_in_either_position(self):
         for field, short in (("--edition", "--e"), ("--locator", "--lo")):

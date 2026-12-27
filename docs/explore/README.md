@@ -140,32 +140,46 @@ on both sides. Relation and name keys must agree, as must known arities.
 The search infers a single argument sort per position from all rows on
 both sides. Two empty tables impose no port constraints and contribute
 no true atoms. Invalid signatures and bounds raise `ValueError`. Sorts
-apply only to this search. The existing Python product and core remain
-single-sort operations.
+apply to both `distinguish` and `enumerate_homomorphisms`. The Python
+product and core remain single-sort operations.
 
 An empty table can leave the number of arguments undecided. Adding
 `()` to an undeclared empty table asserts that a relation with **zero**
 arguments holds. An empty unary table cannot answer that same question.
-Even at `limit=0`, `distinguish` checks the current rows against each
-model's recorded arities and compares the two signatures before search.
-It leaves both models unchanged.
+`distinguish`, `enumerate_homomorphisms` and `product` check the current
+rows against each model's recorded arities and compare the two signatures
+without changing either input. Both searches do this before charging
+any steps, even at `limit=0`.
 
 ```python
-from casaubon.explore import Model, distinguish
+from casaubon.explore import Model, distinguish, enumerate_homomorphisms, product
 
 ready = Model((), {"R": set()})
 ready.relations["R"].add(())
 empty = Model((), {"R": set()})
 r = distinguish(ready, empty, max_atoms=1, max_variables=0, limit=2)
 assert (r.atoms, r.side, r.steps) == ((("R", ()),), "left", 2)
+forward = enumerate_homomorphisms(ready, empty, limit=1)
+backward = enumerate_homomorphisms(empty, ready, limit=1)
+assert forward.maps == () and backward.maps == ({},)
+assert forward.steps == backward.steps == 1
+joint = product(ready, empty)
+assert joint.relations == {"R": set()} and joint.arities == {"R": 0}
 assert ready.arities == empty.arities == {}
 ```
 
-Here the undeclared empty table permits the nullary reading. Declaring
-`arities={"R": 1}` on `empty` would give `ValueError` with
-`different arities for R`. A row that contradicts its own table's
-arity fails earlier. For instance, adding `("father",)` to a binary
-`E` gives `mixed arities in E` when the search validates the model.
+Here the undeclared empty table permits the nullary reading. With no
+vertices, there is exactly one assignment in either direction, the empty
+map. It costs one step to test. From `ready` to `empty` it loses the fact
+`R()`, whereas in reverse there is no fact to lose. At zero steps both
+enumerations would report truncation.
+
+The product records zero argument positions because `ready` fixes the
+arity. Its table stays empty because only one factor supplies the fact.
+Declaring `arities={"R": 1}` on `empty` would instead make all three
+operations raise `ValueError` with `different arities for R`. A row that
+contradicts its own table's arity fails earlier. For instance, adding
+`("father",)` to a binary `E` gives `mixed arities in E` during validation.
 
 ### Read the result and bounds
 
@@ -263,6 +277,30 @@ first fold leaves five vertices after 13 visits. A second fold brings
 the image down to four, including the unnamed predecessor of `c`.
 Even after 25 visits, one branch remains to be checked before we know
 that all four are needed.
+
+The standalone command shows where each search stops. From the
+repository root, compare the two reports with
+
+```sh
+python3.12 -B -m casaubon.explore --limit 25
+python3.12 -B -m casaubon.explore --limit 26
+```
+
+The `Immediate, named` row changes from `truncated` to `complete`.
+Both runs find two retractions, but only the second rules out another
+fold. Its thirteenth prune closes the last branch, so the report can
+give the core size of four vertices. A truncated row leaves the size
+undecided, even when the search has already found a smaller image.
+
+`--limit N` gives each of the five examples and six alignments a fresh
+budget of N visits. The rounds within a row share that budget. N must
+be a nonnegative integer. At zero all eleven rows report truncation
+with zero visits. Without the option, both `python3.12 -B -m casaubon.explore`
+and `python3.12 -B -m casaubon explore` print the exhaustive report.
+Only the standalone command accepts the option.
+
+The Python search exposes the same counts and, on completion, the
+projection that shows which witnesses survive.
 
 ```python
 from casaubon.explore import CHAIN, FORK, core, graph, product, search_core

@@ -66,13 +66,13 @@ class SortError(ValueError):
         """List close predicate or sort-compatible argument spellings without retrying."""
         if type(limit) is not int or limit < 0:
             raise ValueError("limit must be a nonnegative integer.")
-        if not isinstance(self.value, str) or not self.value:
+        if not issubclass(type(self.value), str) or not self.value:
             return Suggestions((), False)
         if self.code == "unknown_predicate":
             candidates = PREDS
         elif self.code == "unknown_term" and self.position is not None:
             candidates = {name for name in SORTS.get(self.expected, ())
-                          if TERM_SORT.get(name) == self.expected}
+                          if issubclass(type(name), str) and TERM_SORT.get(name) == self.expected}
         else:
             return Suggestions((), False)
 
@@ -148,7 +148,7 @@ def _domain(head, args):
 
 
 def _check_argument(head, position, expected, value, *, parsed=False):
-    if parsed and not isinstance(value, str):
+    if parsed and not issubclass(type(value), str):
         raise SortError(f"{head} argument {position} needs a term name.",
                         code="unknown_term", head=head, position=position,
                         expected="str", actual=type(value).__name__, value=value)
@@ -208,8 +208,8 @@ class GroundAtoms:
 
     Bind one-based positions to names. Omit signs for Atom values or select
     SignedClaim.denied flags. The limit counts individual output values.
-    SORTS selections must be finite and reusable. An iterator raises
-    ValueError before any of its names are consumed.
+    SORTS selections must be finite and reusable. Iterators and wrappers
+    that return the same iterator twice raise ValueError before consumption.
     """
 
     def __init__(self, head: str, *, limit: int, bindings: Mapping[int, str] | None = None,
@@ -220,7 +220,7 @@ class GroundAtoms:
         pools = []
         for position, sort in enumerate(domain, 1):
             selection = SORTS[sort]
-            if isinstance(selection, Iterator):
+            if isinstance(selection, Iterator) or iter(selection) is iter(selection):
                 raise ValueError(f"{sort} needs a reusable finite selection. "
                                  "Convert the iterator with tuple(selection).")
             pool = tuple(selection)

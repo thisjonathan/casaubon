@@ -7,6 +7,56 @@ from tests.test_sources import invoke
 
 
 class GrantGapTests(unittest.TestCase):
+    def test_document_sets_cannot_choose_a_witness(self):
+        passages = catalog.load()
+        grant = "count(naturalwills,two)"
+        first = (("681",), (), grant, "supported", "trial line 2, B")
+        for compare in (False, True):
+            for kind in (set, frozenset):
+                with self.subTest(compare=compare, kind=kind):
+                    bad = (kind(("681", "2014")), (), grant, "supported", "trial line 4, B")
+                    with self.assertRaisesRegex(ValueError, "sample 2.*ordered") as caught:
+                        coverage.worklist(passages, [first, bad], include_comparisons=compare)
+                    self.assertIn(bad[-1], str(caught.exception))
+
+    def test_ordered_documents_credit_the_first_direct_witness(self):
+        passages = catalog.load()
+        grant = "count(naturalwills,two)"
+        for compare in (False, True):
+            for docs in (("681", "2014"), ("2014", "681")):
+                with self.subTest(compare=compare, docs=docs):
+                    sample = (docs, (), grant, "supported", "trial line 2, B")
+                    report = coverage.worklist(passages, [sample], include_comparisons=compare)
+                    gaps = {r["document"]: r for r in report["worklist"] if r["grant"] == grant}
+                    selected, other = (gaps[key] for key in docs)
+                    use = dict(sample=1, source=sample[-1], query=grant, verdict="supported")
+                    self.assertEqual(selected["routes"], [dict(root=grant, rules=[], uses=[use])])
+                    self.assertEqual(selected["alternative_witnesses"], [])
+                    self.assertEqual(other["routes"], [])
+                    self.assertEqual(other["alternative_witnesses"],
+                                     [dict(use, selected_document=docs[0])])
+
+    def test_repeated_documents_keep_only_the_first_occurrence(self):
+        passages = catalog.load()
+        grant = "count(naturalwills,two)"
+        fields = ((), grant, "supported", "trial line 3, B")
+        for compare in (False, True):
+            for docs, unique in [(("681", "681", "2014"), ("681", "2014")),
+                                 (("2014", "681", "2014"), ("2014", "681"))]:
+                with self.subTest(compare=compare, docs=docs):
+                    report = coverage.worklist(passages, [(docs, *fields)],
+                                               include_comparisons=compare)
+                    expected = coverage.worklist(passages, [(unique, *fields)],
+                                                 include_comparisons=compare)
+                    gaps = {r["document"]: r for r in report["worklist"] if r["grant"] == grant}
+                    first, second = unique
+                    self.assertEqual(gaps[first]["alternative_witnesses"], [])
+                    self.assertEqual([a["selected_document"]
+                                      for a in gaps[second]["alternative_witnesses"]], [first])
+                    if compare:
+                        self.assertEqual([r["document"] for r in report["comparisons"]], list(unique))
+                    self.assertEqual(report, expected)
+
     def test_stale_open_cannot_label_a_direct_denial(self):
         passages = catalog.load()
         stale = (("681",), (), "opposition", "open", "trial line 2, A")

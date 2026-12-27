@@ -129,9 +129,11 @@ The original input still fails with the same diagnostic. A hint neither
 chooses a reading nor adds a grant. Predicate hints search all `PREDS`
 before any arity or argument check. For an unknown argument, only registered
 names in the required sort's `SORTS` selection at the time of the hint
-request qualify. An isolated `Term("onee")` lacks a
-required sort. It gets no hints, as do empty names, non-string inputs,
-known names of the wrong sort and other error codes.
+request qualify. The search accepts strings and instances of `str`
+subclasses. It skips other objects before lookup, even if they advertise
+`__class__ = str` or compare equal to a registered name. An isolated
+`Term("onee")` lacks a required sort. It gets no hints, as do empty names,
+non-string inputs, known names of the wrong sort and other error codes.
 
 The search compares the offending spelling case-sensitively with each
 eligible name. It skips length differences above two and ranks matches
@@ -208,10 +210,16 @@ Each runtime selection in `SORTS` must be finite and reusable. Both
 arguments of `proceeds` draw independently from `Person`, so consuming
 an iterator for the first would leave no choices for the second.
 Even for a unary predicate like `god`, a caller who corrects an invalid
-binding needs the original selection to try again. `GroundAtoms` raises
-`ValueError` for an iterator before consuming it or checking bindings
-and signs, even at `limit=0`. The caller can therefore use
-`tuple(selection)` on that same iterator before trying again.
+binding needs the original selection to try again.
+
+`GroundAtoms` rejects both an iterator and a wrapper that returns the
+same iterator object on two successive calls to `iter(selection)`.
+It raises `ValueError` before consuming any names from that selection
+or checking bindings and signs, even at `limit=0`. The caller can therefore
+use `tuple(selection)` to save the names for reuse. A wrapper that returns
+a fresh `iter(("word",))` each time works directly. Distinct iterators can
+still share underlying state, so callers remain responsible for ensuring
+that each traversal yields the same finite sequence.
 
 ```python
 from unittest.mock import patch
@@ -253,6 +261,10 @@ with patch.dict(SORTS, Person=tuple(selection)):
   iteration starts over and constructs atoms on demand. Input domains
   are held in memory and the Cartesian product is never materialized.
 * Filters are validated at construction even for zero results.
+  A bound name must be a string or an instance of a subclass of `str`.
+  Even if another object hashes and compares like `"word"`, `GroundAtoms`
+  rejects it before looking up the name. The error reports `unknown_term`
+  with `expected="str"` and offers no spelling hints.
   `SortError` identifies unknown predicates, unknown terms, wrong sorts
   and invalid positions. For code `position`, `expected` gives the arity
   and `actual` the supplied index. Invalid limits, binding containers or

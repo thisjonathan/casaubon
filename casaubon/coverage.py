@@ -307,7 +307,18 @@ def intersections(documents, passages, *, include_empty_grants=False, include_ed
 
     With include_edition_excerpts, each shared edition grant maps the pair's
     citation keys to the matching excerpt IDs in catalog order.
+    A repeated grant within a passage or a grant without a document raises
+    ValueError before the inventory is built.
     """
+    for passage in passages:
+        if passage.document is None and passage.grants:
+            raise ValueError(f"{passage.id}: an unlinked excerpt cannot supply grants")
+        seen = set()
+        for grant in passage.grants:
+            if grant in seen:
+                raise ValueError(f"{passage.id}: repeated grant {grant}")
+            seen.add(grant)
+
     report = audit(documents, passages, include_empty_grants=include_empty_grants)
     report["intersections"] = _overlaps(documents, passages, report, include_edition_excerpts)
     return report
@@ -382,8 +393,8 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     """Extend the registry audit with gaps ranked by usage in Session.samples.
 
     Both modes raise ValueError with the one-based sample number and saved
-    source for an unknown document, invalid signed query or verdict inconsistent
-    with closure.
+    source for a set or frozenset of documents, an unknown document, an
+    invalid signed query or a verdict inconsistent with closure.
 
     Judgment 22 selects the creed for shared essence. The letter also
     grants it, so the verdict survives restricting either witness alone.
@@ -394,6 +405,7 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     ...  if r["sample"] == 22]
     [('381', 'supported', 'supported'), ('382', 'supported', 'supported')]
 
+    Within each sample, only the first occurrence of each document counts.
     The optional comparisons follow sample order and then document order.
     Each trial restricts one document to all its explicitly linked grants,
     retaining the other documents, local commitments and resolved query.
@@ -419,10 +431,13 @@ def _checked_sample(sample, number):
     except (TypeError, ValueError) as error:
         raise ValueError(f"sample {number}: expected five fields") from error
     try:
-        docs = tuple(docs)  # Preserve witness order across closure and attribution.
+        if isinstance(docs, (set, frozenset)):
+            raise ValueError("documents must be ordered to select the first witness")
+        docs = tuple(docs)
         for key in docs:
             if not isinstance(key, str) or key not in registry.DOCS:
                 raise ValueError(f"unknown document {key!r}")
+        docs = tuple(dict.fromkeys(docs))  # Match the dialogue's witness order.
         commitments = dict.fromkeys(local, "local")
         known = dialogue.close(docs, commitments)
     except (TypeError, ValueError) as error:

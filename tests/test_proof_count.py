@@ -1,3 +1,4 @@
+from collections import UserDict
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
@@ -52,6 +53,22 @@ class CappedProofTests(unittest.TestCase):
             with self.subTest(cap=cap), self.assertRaises(ValueError):
                 self.count("fusion", cap=cap)
 
+    def test_local_requires_mapping_or_none(self):
+        for local in ([], ["fusion"]):
+            with self.subTest(local=local):
+                with self.assertRaises((ValueError, AttributeError)) as caught:
+                    self.count("fusion", local=local, cap=1)
+                self.assertIsInstance(caught.exception, ValueError)
+                self.assertIn("mapping", str(caught.exception))
+
+        zero = {"count": 0, "truncated": False}
+        for local in (None, {}):
+            self.assertEqual(self.count("fusion", local=local, cap=1),
+                             {"fusion": zero, "!fusion": zero})
+        for local in ({"fusion": "trial"}, UserDict({"fusion": "trial"})):
+            self.assertEqual(self.count("fusion", local=local, cap=1),
+                             {"fusion": {"count": 1, "truncated": False}, "!fusion": zero})
+
 
 class CountCliTests(unittest.TestCase):
     def setUp(self):
@@ -92,6 +109,48 @@ class CountCliTests(unittest.TestCase):
             "suffered(word,divine)": zero,
             "!suffered(word,divine)": {"count": 1, "truncated": True}})
         trees.assert_not_called()
+
+    def rejected(self, *args):
+        output, error = StringIO(), StringIO()
+        with redirect_stdout(output), redirect_stderr(error), self.assertRaises(SystemExit) as result:
+            provenance.main(list(args))
+        self.assertEqual(result.exception.code, 2)
+        self.assertEqual(output.getvalue(), "")
+        return error.getvalue()
+
+    def test_document_recovery_without_count_options(self):
+        error = self.rejected("Leo", "suffered(word,human)")
+        self.assertIn("Unknown source Leo", error)
+        self.assertIn("python3.12 -B -m casaubon list", error)
+        self.assertNotIn("See --sources", error)
+
+    def test_document_before_cap_and_recovery(self):
+        query = "suffered(word,human)"
+        for options in (("--count-cap", "0", "--json"), ("--count-cap", "1")):
+            with self.subTest(options=options):
+                error = self.rejected("Leo", query, *options)
+                self.assertIn("Unknown source Leo", error)
+                self.assertIn("python3.12 -B -m casaubon list", error)
+                self.assertNotIn("--sources", error)
+                self.assertNotIn("positive integer", error)
+
+        error = self.rejected("Leo28", query, "--count-cap", "0")
+        self.assertIn("The proof count cap must be a positive integer.", error)
+        with redirect_stderr(StringIO()) as stderr:
+            raw = self.run_cli("Leo28", query, "--count-cap", "1", "--json")
+        self.assertEqual(stderr.getvalue(), "")
+        self.assertEqual(json.loads(raw), {
+            query: {"count": 1, "truncated": False},
+            "!" + query: {"count": 0, "truncated": False}})
+
+    def test_predicate_recovery_for_query_and_local(self):
+        for args in (("bad",), ("suffered(word,human)", "--local", "bad")):
+            for options in ((), ("--count-cap", "1", "--json")):
+                with self.subTest(args=args, options=options):
+                    error = self.rejected("Leo28", *args, *options)
+                    self.assertIn("Unknown predicate bad", error)
+                    self.assertIn("python3.12 -B dialogue.py --language", error)
+                    self.assertNotIn("See --language", error)
 
     def test_invalid_count_options(self):
         for options in (("0",), ("-1",), ("1.5",), ("4", "--limit", "10"),

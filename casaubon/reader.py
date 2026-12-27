@@ -543,7 +543,9 @@ def main(argv=None):
         with TemporaryDirectory(dir=args.output.parent) as folder:
             staged = Path(folder) / "desk.html"
             with staged.open("x", encoding="utf-8", newline="") as stream:
-                stream.write(page)
+                written = stream.write(page)
+                if written != len(page):
+                    raise OSError(f"short write ({written} of {len(page)} characters)")
             # Publish only after close, without replacing a concurrent writer's file.
             os.link(staged, args.output)
     except FileExistsError:

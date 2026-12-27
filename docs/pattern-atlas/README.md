@@ -6,12 +6,19 @@ From the repository root, choose a new output file in an existing directory.
 python3.12 -B -m casaubon.pattern_atlas --output patterns.html
 ```
 
-The command writes a temporary file in the destination directory and
-publishes it with a hard link once the file closes. The filesystem must
-support hard links. If writing or closing fails, the command reports
-the path and reason and exits with status 2. The destination stays
-available for a retry. If another writer takes the name first, its file
-remains intact.
+The command writes the page in a private subdirectory beside the destination.
+Once the file closes, a hard link gives the complete page its requested name.
+The filesystem must support hard links. If another writer claims the name
+first, publication fails and the other file remains intact. Cleanup removes
+only the private subdirectory and its contents, so even a replacement made
+during cleanup survives. Other writers can still change the destination
+after publication.
+
+If writing or closing fails, the command reports the path and reason and
+exits with status 2. The same name is available for a retry unless another
+writer has taken it. A cleanup error also returns status 2 and identifies
+the temporary directory that may remain. The message includes the original
+export error or says `published` if the hard link already succeeded.
 
 Open the UTF-8 file in a browser with JavaScript enabled. It contains the diagrams,
 tables and all twelve comparisons. It needs no network or server.

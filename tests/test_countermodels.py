@@ -101,6 +101,80 @@ class CountermodelTests(unittest.TestCase):
         self.assertEqual((result.atoms, result.witness, result.failed_maps), ((("R", ()),), (), 1))
         self.assertEqual((late.arities, empty.arities), ({}, {}))
 
+    def test_homomorphisms_with_late_nullary_row(self):
+        late = explore.Model((), {"R": set()})
+        late.relations["R"].add(())
+        fresh = explore.Model((), {"R": {()}})
+        unary = explore.Model((), {"R": set()}, arities={"R": 1})
+        empty = explore.Model((), {"R": set()})
+        sorts = ({}, {})
+        for model in (fresh, late):
+            for reverse in (False, True):
+                for limit in (0, 1):
+                    with self.subTest(late=model is late, reverse=reverse, limit=limit):
+                        args = (unary, model) if reverse else (model, unary)
+                        before = deepcopy((args, sorts))
+                        with self.assertRaisesRegex(ValueError, "^different arities for R$"):
+                            explore.enumerate_homomorphisms(*args, sorts=sorts, limit=limit)
+                        self.assertEqual((args, sorts), before)
+
+                    with self.subTest(late=model is late, reverse=reverse, limit=limit, valid=True):
+                        args = (empty, model) if reverse else (model, empty)
+                        before = deepcopy((args, sorts))
+                        result = explore.enumerate_homomorphisms(*args, sorts=sorts, limit=limit)
+                        self.assertEqual(result.maps, ({},) if reverse and limit else ())
+                        self.assertEqual((result.steps, result.truncated), (limit, limit == 0))
+                        self.assertEqual((args, sorts), before)
+
+    def test_homomorphisms_recheck_recorded_binary_arity(self):
+        peer = explore.Model((0, 1), {"E": {(0, 1), (1, 1)}})
+        declared = explore.Model((0, 1), {"E": set()}, arities={"E": 2})
+        inferred = explore.Model((0, 1), {"E": {(0, 1)}})
+        for model in (declared, inferred):
+            model.relations["E"] = {(0,)}
+            for args in ((model, peer), (peer, model)):
+                for limit in (-1, 0, 1):
+                    with self.subTest(declared=model is declared, reverse=args[0] is peer,
+                                      limit=limit):
+                        before = deepcopy(args)
+                        error = ("^expected a nonnegative integer limit$" if limit < 0
+                                 else "^mixed arities in E$")
+                        with self.assertRaisesRegex(ValueError, error):
+                            explore.enumerate_homomorphisms(*args, limit=limit)
+                        self.assertEqual(args, before)
+
+            model.relations["E"] = {(0, 1)}
+            before = deepcopy((model, peer))
+            maps = ({0: 0, 1: 1}, {0: 1, 1: 1})
+            for limit in (3, 4):
+                result = explore.enumerate_homomorphisms(model, peer, limit=limit)
+                self.assertEqual(result.maps, maps[:1] if limit == 3 else maps)
+                self.assertEqual((result.steps, result.truncated), (limit, limit == 3))
+                self.assertEqual((model, peer), before)
+
+    def test_product_with_late_nullary_row(self):
+        late = explore.Model((), {"R": set()})
+        late.relations["R"].add(())
+        fresh = explore.Model((), {"R": {()}})
+        unary = explore.Model((), {"R": set()}, arities={"R": 1})
+        empty = explore.Model((), {"R": set()})
+        for model in (fresh, late):
+            for reverse in (False, True):
+                with self.subTest(late=model is late, reverse=reverse, valid=False):
+                    args = (unary, model) if reverse else (model, unary)
+                    before = deepcopy(args)
+                    with self.assertRaisesRegex(ValueError, "^different arities for R$"):
+                        explore.product(*args)
+                    self.assertEqual(args, before)
+
+                with self.subTest(late=model is late, reverse=reverse, valid=True):
+                    args = (empty, model) if reverse else (model, empty)
+                    before = deepcopy(args)
+                    result = explore.product(*args)
+                    self.assertEqual(result.relations, {"R": set()})
+                    self.assertEqual(result.arities, {"R": 0})
+                    self.assertEqual(args, before)
+
     def test_late_row_declaration_and_recovery(self):
         vertices = ("father", "spirit")
         left, right = (explore.Model(vertices, {"E": set()}, {"source": "father"}, {"E": 2})
@@ -149,6 +223,8 @@ class CountermodelTests(unittest.TestCase):
         before = deepcopy((model, peer))
         with self.assertRaisesRegex(ValueError, "^mixed arities in E$"):
             self.search(peer, model, limit=0)
+        with self.assertRaisesRegex(ValueError, "^mixed arities in E$"):
+            explore.product(peer, model)
         self.assertEqual((model, peer), before)
 
     def test_named_sorted_three_atom_separator(self):

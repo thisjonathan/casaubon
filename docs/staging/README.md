@@ -63,6 +63,24 @@ changing the link to `https://a:0` leaves only the port error. With
 should expect `["trial-link", "trial-text"]` and exit 0. The projected
 count rises to 26.
 
+The colon after the host matters even when no number follows it.
+Both `https://a:` and `https://a:000001` report
+`port must contain 1 to 5 ASCII digits`. The first leaves the port
+empty, while the second spells the number 1 with six digits. Changing
+the host to `a_b` in either link adds the underscore error before the
+port error. Both `https://a:1` and `https://[::1]:443` supply ports in
+the permitted range of 1 through 65535. In the second link, only the
+colon after the closing bracket introduces the port.
+
+That boundary remains visible even when the address is invalid.
+`https://[::gg]` reports only the address error. With `https://[::gg]:`
+or `https://[::gg]:000001`, the same error comes first, followed by
+`port must contain 1 to 5 ASCII digits`. If the URL parser rejects the
+address, the preview can still check the spelling of a port immediately
+after the bracket, up to the path, query or fragment. It checks the
+numeric range only if parsing succeeds. Both `https://[::1]` and `https://[::1]:443`
+pass, while `https://[::1]:` reports only the empty port.
+
 The preview and [catalog loader](../../casaubon/catalog.py) use the same
 [HTTPS checks](../../casaubon/registry.py) for the host and optional port.
 They reject user information, host characters such as `_`, `|`, `<`, `>`

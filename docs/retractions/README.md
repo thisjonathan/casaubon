@@ -94,6 +94,70 @@ the shared conclusion because it retains only what each fragment
 establishes separately. Pooling lets a proof draw on all surviving
 premises together.
 
+## What else goes with the passage?
+
+The two ways of breaking Cyril’s argument look interchangeable until
+we ask whether the Word suffered **in his divinity**. The
+[case mapping](../../sources/04-ephesus/case.json) places the explicit
+denial `!suffered(word,divine)` alongside the child’s suffering in the
+flesh. If we withhold the whole passage, we lose both judgments.
+
+A passage comprises every direct grant under one document key and
+one exact locator in that editorial mapping. These boundaries reflect
+the editor’s grouping. In `Cyril12`, for instance, the two clauses of
+the confession now stand or fall together. With Cyril’s anathema alone,
+one passage trial takes SUPPORTED to OPEN where the default search
+takes three grant trials. The withdrawal is hypothetical. The registered
+text, grants and rules stay fixed.
+
+In the pool, both minimal withdrawals take away the anathema and
+Leo’s opening paragraph in V. Withholding **Cyril II, suffering** as
+the third passage leaves both the human and divine questions OPEN.
+Withholding **Cyril II, union and birth** instead removes all six of
+its grants, including the identification on which `passion` depends.
+The human question again becomes OPEN, but the surviving denial
+keeps the divine question OPPOSED. Requiring both verdicts to change
+would therefore select only the withdrawal that includes the suffering
+passage.
+
+This is an instance of the [partition argument](../research/fragile-readings.md#what-changes-when-a-whole-passage-is-withheld).
+A proof survives exactly when every passage supplying one of its
+premises survives. A change therefore requires hitting every proof
+of at least one initially derivable sign. When both signs have proofs,
+losing just one already matters.
+
+## What connects the passion to Mary’s title?
+
+Returning to Cyril’s second letter alone changes the significance of
+the other passage. In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109),
+Cyril denies that the Word’s divinity took its beginning from Mary.
+That denial leaves a question about the person she bore. The
+[editor’s reading of the letter](../../sources/README.md#where-the-interpretation-enters)
+uses the same identification twice. Just as `passion` attributes the
+child’s suffering to the Word, `birth` attributes the child’s human
+birth from Mary to him. Since the Word is God, `title` then gives
+Mary the title *Theotokos*.
+
+Both conclusions are SUPPORTED in `431`. Withholding
+`sameperson(child,word)` alone leaves both OPEN. **Even if we retain
+the identification, we can still break both arguments.** We must then
+withhold the child’s suffering and either his human birth from Mary
+or the Word’s divinity. Each pair is minimal because restoring the
+suffering restores one conclusion and restoring the other premise
+restores the title. Recording the title directly as an additional
+grant would preserve the initial answers, yet all three withdrawals
+would leave that direct ground intact.
+
+The partition argument explains why these three possibilities exhaust
+the choices. For any two verdicts, take one minimal withdrawal for each
+and form their union. Both changes persist because further deletions
+cannot restore a lost sign. Conversely, any withdrawal changing both
+contains a minimal withdrawal for each, found by restoring premises
+separately for each question. Thus the joint solutions are exactly
+the inclusion-minimal unions. At passage scale, “Cyril II, union and
+birth” already removes the identity along with both other premises
+for the title. Adding “Cyril II, suffering” would be redundant.
+
 ## A signed question with BOTH
 
 If the witnesses disagree, a verdict can change while one side still
@@ -195,6 +259,55 @@ pooled with Leo’s. The two eligible grants from `431` have `[]`
 premises available to `passion`. References change neither the
 withdrawals tested nor the check budget.
 
+## Withdrawing whole passages
+
+```sh
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
+  --doc 431 --doc Cyril12 --doc Leo28 --passages --max-checks 15 --excerpts
+```
+
+With `--passages` or `analyze(..., passages=True)`, the report sets
+`passages` to true. Each entry in `eligible` and `remove` gives a
+`document`, a `locator` and all its `grants` in claim order. One grant
+on a proof route for either sign suffices to qualify the passage.
+Excerpt links still belong to individual grants. For instance,
+`cyril-birth` accompanies only `!originates(mary,divine)`, even though
+the identity premise brings that passage into the search.
+
+Each nonempty subset costs one check, in order of size and then
+document key and locator. The four eligible passages give 15 trials.
+A limit of 10 exhausts the four singles and six pairs, so the report
+is truncated before either three-passage solution appears.
+
+## Testing two verdicts together
+
+```sh
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
+  --second-query 'theotokos(mary)' --doc 431 --max-checks 15
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
+  --second-query 'theotokos(mary)' --doc 431 --passages --max-checks 3 --json
+```
+
+The first search checks all 15 nonempty subsets of four grants.
+The second checks three subsets of two passages. With a limit of one,
+the passage search tries “Cyril II, suffering” first. The title still
+follows, so the truncated report contains no solution.
+
+```python
+from casaubon.retractions import analyze
+
+r = analyze("suffered(word,human)", second_query="theotokos(mary)", docs=["431"])
+assert r["baseline"] == r["second_baseline"] == "supported"
+assert len(r["solutions"]) == 3
+```
+
+Both signed formulas contribute routes for either sign to one list
+of eligible units. Each trial costs one check and evaluates both
+questions against the same closure of surviving grants. The text
+lists verdicts in query order. JSON and Python add `second_query`
+and `second_baseline` to the report and `second_status` to each
+solution only when a second question is supplied.
+
 ## Reading a partial report
 
 The Python function returns the same data as JSON. With just one
@@ -213,16 +326,17 @@ assert first["remove"][0]["locator"] == "Closing anathemas §2"
 
 ## Scope and limits
 
-Five eligible grants give **31 nonempty withdrawals**. Each grant can
-stay or go, and the unchanged baseline is free. In general the search
-takes 2^n − 1 checks for n eligible grants. Time, memory and output can
+In the default pooled example, five eligible grants give **31 nonempty
+withdrawals**. Each grant can stay or go, and the unchanged baseline is
+free. A complete search takes 2^n − 1 checks for n eligible grants or
+n eligible passages, depending on the mode. Time, memory and output can
 grow exponentially. The first 25 checks here exhaust withdrawals of
 one, two or three grants without finding a change. An empty list at
 that point would miss both solutions.
 
 The [search](../../casaubon/retractions.py) follows every enabled route
 to either sign in the [provenance graph](../provenance/README.md).
-Each `eligible` row gives a document, signed claim, locator and URL.
+In grant mode each `eligible` row gives a document, signed claim, locator and URL.
 A claim occurs at most once per document. Trials filter attributions
 before pooling identical surviving claims and computing fresh forward
 closure. They leave documents and sessions unchanged.
@@ -230,20 +344,24 @@ closure. They leave documents and sessions unchanged.
 The [law of preservation under inclusion](../../agda/README.md#when-can-a-verdict-change)
 explains why checking one restoration at a time suffices. Under the
 fixed rules, removing premises can only disable proofs.
-Hence no grant outside those routes is necessary for a change, and a
-lost sign stays lost. The search visits withdrawals by size, then by
-document key and claim. If a proper subset already changed the
-verdict, we could restore a grant outside that subset and the lost
-sign would still be absent. Every such restoration came earlier, so reported sets
-are inclusion-minimal even at cutoff. Their sizes can differ.
+A grant outside those routes cannot by itself affect the answer,
+though it may belong to a passage that does. Within each size the
+search orders grants by document key and claim, or passages by
+document key and locator. If a proper subset already changed the
+verdict, we could restore a grant or passage outside that subset and
+the lost sign would still be absent. Every such restoration came
+earlier, so reported sets are inclusion-minimal even at cutoff.
+Their sizes can differ.
 
 The command accepts a typed signed query and one or more `--doc`
 options. Keys are case-sensitive and duplicates count once. The API
 also accepts an empty document list. Neither interface supplies
 implicit grants, readings or aliases. The nonnegative integer
 `max_checks` defaults to 4096. TRUNCATED (`truncated: true` in JSON)
-means trials remain. An OPEN baseline has no eligible grants and
-completes even at zero. Complete and truncated reports both exit
+means trials remain. A single OPEN query has no eligible grants and
+completes even at zero. In a joint search the other question can
+still contribute trials, though an OPEN answer cannot change by
+withdrawal. Complete and truncated reports both exit
 successfully. Invalid command-line input exits with code 2.
 
 A signed denial is distinct from a constructive proof that no derivation

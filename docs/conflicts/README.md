@@ -229,6 +229,31 @@ the full context remains unchecked. Run
 `python3.12 -B -m unittest tests.test_conflict_paths` for independent closure
 checks and synthetic overlap examples.
 
+### What if the reader supplies the affirmation?
+
+In Python, replacing Arius’s letter with a named trial gives the same
+pooled verdict. The affirmative proof now ends at the reader’s assumption.
+With no documents selected, that assumption stands alone.
+
+```python
+from casaubon.conflicts import analyze
+
+query = "priorabsence(word)"
+trial = [("Yes", query)]
+pooled = analyze(query, docs=["325"], assumptions=trial, max_checks=4, max_pairs=1)
+alone = analyze(query, docs=[], assumptions=trial, max_checks=4)
+assert (pooled["full_status"], pooled["checked"]) == ("both", 4)
+assert (alone["full_status"], alone["checked"]) == ("supported", 2)
+```
+
+Both `analyze` and `repairs` accept an iterable of document key strings
+for `docs`, including a list, tuple, set or generator. Repeated keys count
+once. A single key needs a collection such as `["325"]`. Both `"325"` and
+`""` raise `ValueError` before the search begins. An empty collection
+in `analyze` requires at least one trial. Each trial pairs a name with a
+signed formula string, as in the [dictionary example](#how-does-a-trial-preserve-a-denial)
+below.
+
 ### Searching for repairs
 
 Repair mode omits the positional query and tests **all** clashes.
@@ -270,9 +295,22 @@ The [Cairo mapping for §§4–5](../../sources/07-wills/case.json) affirms
 union and denies fusion. A reader who accepts both grants can keep
 Cairo. A trial affirming `fusion` instead would clash with the text.
 
-Both `analyze` and `repairs` take `assumptions` as an iterable of
-`(name, formula)` pairs. For a dictionary, `mapping.items()` keeps
-each name with its signed formula. Passing `[mapping]` raises
+Both `analyze` and `repairs` take `assumptions` as an iterable of ordered
+`(name, formula)` pairs. The first field labels the trial and the
+second supplies its hypothetical grant.
+For example, `("union", "fusion")` affirms fusion under the name
+`union`, so the only repair drops Cairo. Reversing the pair affirms
+union and leaves Cairo’s denial of fusion unchallenged.
+
+A tuple, list or one-shot iterator can supply the two fields in order.
+Both searches reject a row implementing `collections.abc.Set`, including
+`set` and `frozenset`, with `ValueError` before the search begins. Set
+membership alone cannot say which field supplies the grant. A set of
+document keys such as `docs={"2014"}` remains valid because every key
+plays the same role.
+
+For a dictionary, `mapping.items()` keeps each name with its signed
+formula. Passing `[mapping]` raises
 `ValueError` because iterating the dictionary alone yields only its keys.
 
 ```python

@@ -84,10 +84,15 @@ the link before moving up one directory.
 The command replaces the destination atomically only after the stream
 reports writing the full page and the temporary file closes successfully.
 If the stream accepts only part of the page, the command reports a
-short write with the actual and expected character counts. As with
-other write failures, it removes the temporary file and exits with
-status 1. The previous atlas stays intact. On first publication,
+short write with the actual and expected character counts. If publication
+fails, the command names the destination on standard error and exits
+with status 1. The previous atlas stays intact. On first publication,
 the destination remains absent.
+
+Cleanup covers even a failure between creating the temporary file and
+opening it as a text stream. If another writer already owns the chosen
+temporary name, the command leaves that file alone. After resolving
+the reported problem, the same command can be run again.
 
 The new page keeps the temporary file’s permissions (normally owner-only).
 If the filename itself is a symbolic link, the page replaces the link

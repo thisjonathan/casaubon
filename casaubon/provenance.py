@@ -1,6 +1,7 @@
 """Explore alternative proofs of a signed formula and its opposite."""
 import argparse
 from collections import defaultdict, namedtuple
+from collections.abc import Mapping
 from graphlib import TopologicalSorter
 import json
 import sys
@@ -8,6 +9,7 @@ import sys
 from .corpus import DOCS, RULES
 from .dialogue import documents, flip, status, typed
 from .terms import require_canonical
+from .theory import minimal
 
 
 DEFAULT_LIMIT = 10
@@ -28,7 +30,11 @@ def build_graph(docs=(), local=None):
         doc = DOCS[code]
         for claim, locator in doc.claims.items():
             steps[claim].append(dict(document=code, locator=locator, url=doc.url))
-    for claim, origin in (local or {}).items():
+    if local is None:
+        local = {}
+    elif not isinstance(local, Mapping):
+        raise ValueError("Expected a mapping from local claims to origin strings.")
+    for claim, origin in local.items():
         require_canonical(claim)
         if not isinstance(origin, str):
             raise ValueError("Local origins must be strings.")
@@ -134,17 +140,18 @@ def verify_tree(tree, sign, graph, docs=(), local=None):
     check(tree, sign)
 
 
-def _counts(graph, roots, cap=None):
+def _counts(graph, roots, cap=None, *, excluded=None):
     counts = {}
     for claim, steps in graph.items():
         total = 0
         for step in steps:
+            if excluded is not None and excluded(claim, step):
+                continue
             ways = 1
             for premise in step.get("premises", ()):
                 ways *= counts[premise]
-                # Every enabled premise has at least one proof. Further
-                # factors and alternative steps cannot undo an overflow.
-                if cap is not None and ways > cap:
+                # Only an unfiltered graph guarantees positive later factors.
+                if cap is not None and excluded is None and ways > cap:
                     break
             total += ways
             if cap is not None and total > cap:
@@ -182,6 +189,90 @@ def proof_counts(report):
     {'count(naturalwills,two)': 2, '!count(naturalwills,two)': 0}
     """
     return _counts(report["graph"], report["signs"])
+
+
+def _rule_labels(rules):
+    if isinstance(rules, str):
+        raise ValueError("Supply a collection of rule labels.")
+    labels = set(rules)
+    if not all(isinstance(label, str) for label in labels):
+        raise ValueError("Expected rule labels as strings.")
+    return labels
+
+
+def surviving_proof_counts(report, *, grants=(), rules=()):
+    """Count both signs after hypothetical withdrawals from an explore report.
+
+    Supply iterables of (document, signed claim) pairs and rule labels to
+    exclude. Unmatched selectors have no effect. Local grants always remain.
+    As for proof_counts, the graph must be complete and premises first.
+    """
+    withdrawn = set()
+    for pair in grants:
+        if (not isinstance(pair, tuple) or len(pair) != 2
+                or not all(isinstance(key, str) for key in pair)):
+            raise ValueError("Expected (document, signed claim) tuples.")
+        withdrawn.add(pair)
+    labels = _rule_labels(rules)
+
+    def excluded(claim, step):
+        if "document" in step:
+            return (step["document"], claim) in withdrawn
+        return "rule" in step and step["rule"] in labels
+
+    return _counts(report["graph"], report["signs"], excluded=excluded)
+
+
+def minimal_requirements(report, *, rules=(), unit="passage", max_checks=4096):
+    """Find minimal (evidence, permissions) pairs for both signs of explore().
+
+    Vary each (document, locator) for unit="passage" or each (document,
+    signed claim) for unit="grant", alongside the selected rule labels.
+    Local grants and unselected rules stay fixed. Count one seed per step and
+    one union per pair in each premise product. Stop before an unaffordable
+    product and return families=None if the complete graph exceeds the budget.
+    """
+    if unit not in ("passage", "grant"):
+        raise ValueError("Expected unit='passage' or unit='grant'.")
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+    optional = _rule_labels(rules)
+    checked = 0
+    supports = {}
+    for claim, steps in report["graph"].items():
+        alternatives = set()
+        for step in steps:
+            if checked == max_checks:
+                return dict(truncated=True, checked=checked, families=None)
+            checked += 1
+            # Evidence tuples and label strings occupy disjoint coordinates.
+            seed = frozenset()
+            if "document" in step:
+                key = claim if unit == "grant" else step["locator"]
+                seed = frozenset({(step["document"], key)})
+            elif step.get("rule") in optional:
+                seed = frozenset({step["rule"]})
+            routes = (seed,)
+            for premise in step.get("premises", ()):
+                choices = supports[premise]
+                cost = len(routes) * len(choices)
+                if checked + cost > max_checks:
+                    return dict(truncated=True, checked=checked, families=None)
+                checked += cost
+                routes = minimal(a | b for a in routes for b in choices)
+            alternatives.update(routes)
+        supports[claim] = minimal(alternatives)
+
+    def separate(route):
+        return (tuple(sorted(x for x in route if isinstance(x, tuple))),
+                tuple(sorted(x for x in route if isinstance(x, str))))
+
+    def family(sign):
+        pairs = map(separate, supports.get(sign, ()))
+        return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+
+    return dict(truncated=False, checked=checked,
+                families={sign: family(sign) for sign in report["signs"]})
 
 
 def compare_proofs(report, sign, left, right):
@@ -338,9 +429,13 @@ def main(argv=None):
             report["comparison"] = compare_proofs(report, report["query"], *args.compare)
     except ValueError as error:
         message = str(error)
-        # The shared document parser assumes the dialogue CLI owns this option.
+        # Shared parsers give option names relative to the dialogue CLI.
         if message.endswith("See --sources."):
-            message = message.removesuffix("See --sources.") + "Run python3.12 -B dialogue.py --sources"
+            message = message.removesuffix("See --sources.") + "Run python3.12 -B -m casaubon list"
+            if args.count_cap is None:
+                message += " or python3.12 -B dialogue.py --sources"
+        elif message.endswith("See --language."):
+            message = message.removesuffix("See --language.") + "Run python3.12 -B dialogue.py --language"
         parser.error(message)
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report))
 

@@ -97,8 +97,13 @@ def _trials():
 
     trials = defaultdict(list)
     for case in dialogue.CASES.values():
-        lines = case.path.read_text(encoding="utf-8").splitlines()
-        for move in dialogue.iter_history(lines, case.name + "/dialogue.txt"):
+        location = case.name + "/dialogue.txt"
+        try:
+            lines = case.path.read_text(encoding="utf-8").splitlines()
+        except UnicodeDecodeError as error:
+            error.dialogue_path = location
+            raise
+        for move in dialogue.iter_history(lines, location):
             for index, (docs, local, p, verdict, location) in enumerate(move.samples):
                 # Subsequent samples are clashes in the revised context.
                 note = _phrase_note(move) if index == 0 else ""
@@ -211,10 +216,17 @@ def render():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
+    # Discovery checks that each transcript exists before rendering reads it.
+    try:
+        from . import registry
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"{parser.prog}: case registry: {error}\n")
     try:
         page = render()
     except (ValueError, OSError) as error:
-        parser.exit(1, f"{parser.prog}: {error}\n")
+        path = getattr(error, "dialogue_path", None)
+        detail = f"{path}: {error}" if path else str(error)
+        parser.exit(1, f"{parser.prog}: {detail}\n")
     sys.stdout.buffer.write(page.encode("utf-8"))
 
 

@@ -1,6 +1,7 @@
 """Compare rule diagnostics with forward closure on finite trial graphs."""
 from copy import deepcopy
 from itertools import combinations
+from types import MappingProxyType
 import unittest
 
 from casaubon import dialogue, rulecheck
@@ -18,6 +19,49 @@ def closure(rules, seeds):
 
 
 class RuleAuditTests(unittest.TestCase):
+    def test_mapping_diagnostics_and_read_only_recovery(self):
+        blank = Rule(["x"], " ", "trial")
+        duplicate = Rule(("a", "a"), "b", "trial")
+        for check, args in ((rulecheck.validate_rules, ()),
+                            (rulecheck.dependencies, ("c",)),
+                            (rulecheck.diagnose_rules, ())):
+            labels = iter(["A"])
+            for rules in ([], ["A"], None, labels):
+                with self.subTest(check=check.__name__, rules=rules):
+                    with self.assertRaises((ValueError, TypeError)) as error:
+                        check(rules, *args)
+                    self.assertIsInstance(error.exception, ValueError)
+                    self.assertEqual(str(error.exception), "rules must be a mapping")
+            with self.subTest(check=check.__name__):
+                self.assertEqual(list(labels), ["A"])
+
+            for rules, message in (
+                ({"Z": duplicate, "A": blank}, "rule A needs a conclusion"),
+                ({"A": blank, "Z": duplicate}, "rule A needs a conclusion"),
+                ({"Z": duplicate}, "rule Z has duplicate premise 'a'"),
+            ):
+                with self.subTest(check=check.__name__, labels=tuple(rules)):
+                    before = deepcopy(list(rules.items()))
+                    with self.assertRaises(ValueError) as error:
+                        check(rules, *args)
+                    self.assertEqual(str(error.exception), message)
+                    self.assertEqual(list(rules.items()), before)
+
+        self.assertEqual(rulecheck.validate_rules({}), ())
+        self.assertEqual(rulecheck.dependencies({}, "c"), rulecheck.RuleGraph({}, (("c",),)))
+        self.assertEqual(rulecheck.diagnose_rules({}), rulecheck.RuleAudit({}, {}, {}))
+
+        valid = MappingProxyType({"A": Rule(["a"], "b", "trial"),
+                                  "B": Rule(("a", "b"), "c", "trial")})
+        before = deepcopy(list(valid.items()))
+        self.assertEqual(rulecheck.validate_rules(valid), ("a", "b", "c"))
+        graph = rulecheck.dependencies(valid, "c")
+        self.assertEqual(graph.layers, (("a",), ("b",), ("c",)))
+        self.assertEqual(graph.routes, {"b": {"A": ("a",)}, "c": {"B": ("a", "b")}})
+        self.assertEqual(rulecheck.diagnose_rules(valid),
+                         rulecheck.RuleAudit({}, {("B", "b"): ("A",)}, {}))
+        self.assertEqual(list(valid.items()), before)
+
     def test_corpus_and_hypothetical_title(self):
         self.assertTrue(hasattr(rulecheck, "diagnose_rules"))
         original = deepcopy(list(RULES.items()))

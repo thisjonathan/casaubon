@@ -1,9 +1,16 @@
 """Check the browser examples against the desk's actual direct links."""
 import json
 import re
+import subprocess
+import sys
 import unittest
+from contextlib import redirect_stderr
 from html import unescape
+from io import StringIO
 from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from casaubon import catalog, dialogue, reader
 from casaubon.registry import DOCS, ROOT
@@ -11,6 +18,48 @@ from tests.test_reader import snapshot
 
 
 class ReaderComparisonTests(unittest.TestCase):
+    def test_short_write_leaves_destination_free_for_retry(self):
+        page = reader.render()
+        original_open = Path.open
+        prefixes = []
+
+        def short_open(path, mode="r", *args, **kwargs):
+            stream = original_open(path, mode, *args, **kwargs)
+            if mode == "x":
+                write = stream.write
+
+                def short_write(text):
+                    count = write(text[:4096])
+                    stream.flush()
+                    prefixes.append(path.read_bytes())
+                    return count
+
+                stream.write = short_write
+            return stream
+
+        with TemporaryDirectory() as folder:
+            destination = Path(folder) / "desk.html"
+            args = ["--output", str(destination)]
+            errors = StringIO()
+            with patch.object(Path, "open", short_open), redirect_stderr(errors):
+                try:
+                    status = reader.main(args)
+                except SystemExit as error:
+                    status = error.code
+            self.assertEqual(prefixes, [page[:4096].encode("utf-8")])
+            self.assertFalse(destination.exists(), "published a truncated reading desk")
+            self.assertEqual(list(Path(folder).iterdir()), [])
+            self.assertEqual(status, 2)
+            self.assertIn(str(destination), errors.getvalue())
+            self.assertIn(f"short write (4096 of {len(page)} characters)", errors.getvalue())
+            self.assertNotIn("Traceback", errors.getvalue())
+
+            retry = subprocess.run([sys.executable, "-B", "-m", "casaubon.reader", *args],
+                                   cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(retry.returncode, 0, retry.stderr)
+            self.assertEqual(destination.read_bytes(), reader.render().encode("utf-8"))
+            self.assertEqual(list(Path(folder).iterdir()), [destination])
+
     def test_signed_grant_filter(self):
         page = reader.render()
         control = re.search(r'<select id="grant">(.*?)</select>', page, re.DOTALL)

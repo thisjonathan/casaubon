@@ -1,9 +1,13 @@
 """Offline signed argument maps."""
+from contextlib import redirect_stderr
 from dataclasses import replace
 from html import escape
 from importlib.util import find_spec
+import io
 from pathlib import Path
 import re
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -183,6 +187,119 @@ class ArgumentMapTests(unittest.TestCase):
         guide = ROOT / "docs/argument-map/README.md"
         self.assertTrue(guide.is_file())
         self.assertIn("-m casaubon.argument_map Cyril12 Leo28 431", guide.read_text("utf-8"))
+
+    def test_cli_partial_write_preserves_destination_and_allows_retry(self):
+        real_open = io.open
+
+        def faulty_open(*args, **kwargs):
+            stream = real_open(*args, **kwargs)
+            if stream.writable():
+                write = stream.write
+
+                def partial_write(data):
+                    write(data[:64])
+                    stream.flush()
+                    prefixes.append([p.read_bytes() for p in maps.iterdir() if p != target])
+                    raise OSError("injected partial write")
+
+                stream.write = partial_write
+            return stream
+
+        expected = self.api.render("fusion").encode("utf-8")
+        for linked in (False, True):
+            for saved in (b"previous map", None):
+                with self.subTest(linked=linked, saved=saved), TemporaryDirectory() as folder:
+                    root = Path(folder)
+                    maps = root / "actual" / "maps"
+                    maps.mkdir(parents=True)
+                    target = maps / "map.html"
+                    path = target
+                    if linked:
+                        (root / "actual" / "sub").mkdir()
+                        (root / "link").symlink_to("actual/sub", target_is_directory=True)
+                        path = root / "link" / ".." / "maps" / target.name
+                    if saved is not None:
+                        target.write_bytes(saved)
+                    args = ["none", "fusion", "--output", str(path)]
+                    errors = io.StringIO()
+                    prefixes = []
+                    with patch("io.open", faulty_open), redirect_stderr(errors):
+                        with self.assertRaises(SystemExit) as caught:
+                            self.api.main(args)
+                    self.assertEqual(caught.exception.code, 2)
+                    self.assertIn("injected partial write", errors.getvalue())
+                    if saved is None:
+                        self.assertFalse(target.exists())
+                    else:
+                        self.assertEqual(target.read_bytes(), saved)
+                    self.assertEqual(prefixes, [[expected[:64]]])
+                    self.assertIn(str(path), errors.getvalue())
+                    self.assertEqual(list(maps.iterdir()), [] if saved is None else [target])
+
+                    self.api.main(args)
+                    self.assertEqual(target.read_bytes(), expected)
+                    self.assertEqual(list(maps.iterdir()), [target])
+
+    def test_cli_replaces_final_symlink_without_writing_through_it(self):
+        with TemporaryDirectory() as folder:
+            original = Path(folder) / "original.html"
+            original.write_bytes(b"saved")
+            path = Path(folder) / "map.html"
+            path.symlink_to(original.name)
+            self.api.main(["none", "fusion", "--output", str(path)])
+            self.assertEqual(original.read_bytes(), b"saved")
+            self.assertFalse(path.is_symlink())
+            self.assertEqual(path.read_bytes(), self.api.render("fusion").encode("utf-8"))
+            self.assertCountEqual(path.parent.iterdir(), [original, path])
+
+    def test_cli_validation_preserves_destination(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "map.html"
+            for saved in (None, b"previous map"):
+                if saved is not None:
+                    path.write_bytes(saved)
+                with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
+                    self.api.main(["none", "fusion", "--limit", "257", "--output", str(path)])
+                self.assertEqual(caught.exception.code, 2)
+                self.assertEqual(list(path.parent.iterdir()), [] if saved is None else [path])
+                if saved is not None:
+                    self.assertEqual(path.read_bytes(), saved)
+
+    def test_cli_correct_document_then_formula_before_replacing_map(self):
+        hint = "python3.12 -B -m casaubon list"
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "leo.html"
+            saved = b"previous map"
+            path.write_bytes(saved)
+
+            def rejected(document):
+                errors = io.StringIO()
+                with redirect_stderr(errors), self.assertRaises(SystemExit) as caught:
+                    self.api.main([document, "suffered(divine,human)", "--output", str(path)])
+                self.assertEqual(caught.exception.code, 2)
+                self.assertEqual(path.read_bytes(), saved)
+                return errors.getvalue()
+
+            error = rejected("Leo29")
+            self.assertIn("Unknown source Leo29", error)
+            self.assertNotIn("needs Person", error)
+            self.assertIn(hint, error)
+            self.assertNotIn("--sources", error)
+            listing = subprocess.run([sys.executable, "-B", "-m", "casaubon", "list"],
+                                     cwd=ROOT, capture_output=True, text=True, check=True)
+            self.assertRegex(listing.stdout, r"\bLeo28\b")
+            self.assertIn("suffered argument 1 needs Person, got divine (Nature)", rejected("Leo28"))
+
+            query = "suffered(word,human)"
+            self.api.main(["Leo28", query, "--output", str(path)])
+            page = path.read_bytes()
+            self.assertEqual(page, self.api.render(query, ["Leo28"]).encode("utf-8"))
+            self.assertIn(f"<h1>SUPPORTED · {query}</h1>", page.decode("utf-8"))
+            self.assertIn(b"leo-cross", page)
+
+        guide = (ROOT / "docs/argument-map/README.md").read_text("utf-8")
+        self.assertIn(hint, guide)
+        self.assertIn(f"Leo28 '{query}' --output leo.html", guide)
 
     def test_cli_and_cut_inside_a_rule(self):
         with TemporaryDirectory() as folder:

@@ -97,13 +97,20 @@ Both input failures have a null `range`. Only `invalid_utf8` adds
 byte stream. It covers the first sequence rejected by the decoder.
 The message still counts bytes from one. The entire input is skipped.
 
-Python callers can supply a filename containing NUL to `check_input` or
-`main(argv)`. Operating systems cannot pass that character in a command-line
-argument. This example constructs it inside Python.
+### What if Python cannot open the filename?
+
+An editor can pass a string or a `Path` to `check_input` and a list of
+argument strings to `main`. A Python string can contain NUL even though
+an operating system cannot pass it in a command-line argument. A filename
+can also contain a character the filesystem cannot encode, such as a lone
+high surrogate on a UTF-8 filesystem. Both failures occur before the
+linter can inspect any transcript bytes.
 
 ```python
-from casaubon.lint import main
+from pathlib import Path
+from casaubon.lint import check_input, main
 
+assert check_input(Path(chr(0)), ranges=True)[0]["reason"] == "unreadable"
 status = main(["--ranges", "--bindings", "bad" + chr(0) + "path",
                "sources/07-wills/dialogue.txt"])
 ```
@@ -111,6 +118,11 @@ status = main(["--ranges", "--bindings", "bad" + chr(0) + "path",
 The first row preserves the filename in `file` and reports `INPUT` with
 reason `unreadable` and null `line` and `range`. The same JSON array then
 includes the warning and both readings from case 07. The call returns 2.
+
+When an editor redirects standard output, `main` writes the remaining
+bytes after a short write to the binary buffer. If the buffer accepts
+zero bytes or returns `None`, the call raises `OSError`. The editor may
+have received only part of the array in that case.
 
 ### Why does a pool reject “one will”?
 

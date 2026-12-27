@@ -109,15 +109,24 @@ python3.12 -B -m unittest tests.test_glossary
 
 The command checks arguments before loading any cases, so `--help`
 works even with a broken registry. Unsupported arguments exit with
-status 2. If an input is unreadable or fails validation, the command
-reports the first error on standard error and exits with status 1
-without writing HTML or printing a traceback.
+status 2. At startup the **case registry** checks that each case has
+a transcript. If `sources/07-wills/dialogue.txt` is missing, the
+diagnostic names `07-wills/case.json` to identify the case and says
+`missing dialogue.txt`. No moves have been read at this point.
 
-For example, a catalog entry that lists `suffered(word,human)` as a
+During rendering, the glossary checks the catalog before replaying
+the transcripts. A catalog entry that lists `suffered(word,human)` as a
 direct grant of `Leo28` fails even though the rule **cross** proves it.
 The diagnostic identifies the catalog entry. Once the mapping is
 correct, a misspelled reading in a dialogue will surface with its
-filename and line number.
+filename and line number. If the transcript contains invalid UTF-8,
+the command names the file (for example, `07-wills/dialogue.txt`) and
+reports the decoder’s byte position. Decoding precedes line numbering.
+
+At either stage the command reports the first input error
+(`ValueError` or `OSError`) on standard error and exits with status 1
+without writing HTML or printing a traceback. This handling ends
+before the command writes the completed page to standard output.
 
 The shell opens `glossary.html` for redirection before Python starts,
 so even a failed run can empty an existing file. To keep an earlier
@@ -128,9 +137,11 @@ searches the vocabulary and Greek or Latin phrases. Tab moves between
 links and controls, Enter follows a link, and Enter or Space toggles
 a disclosure such as the rule lists under **count**. Edition addresses
 are plain text. Changes to the signature, mappings, transcripts, catalog
-or rules appear on regeneration. Python callers get the same HTML as
-a string. If generation fails, `render()` propagates the original
-`ValueError` or `OSError`.
+or rules appear on regeneration. Importing `render` alone does not
+load the registry. Python callers get the same HTML as a string.
+If discovery or rendering fails, `render()` propagates the original
+`ValueError` or `OSError`, including the original `UnicodeDecodeError`
+for a transcript that fails to decode.
 
 ```python
 from casaubon.glossary import render

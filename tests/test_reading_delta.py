@@ -3,6 +3,7 @@ from dataclasses import replace
 import inspect
 import io
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -127,6 +128,57 @@ class ReadingDeltaTests(unittest.TestCase):
                 readings.reading_delta(questions, document, {}, {})
 
 
+class JointComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(hasattr(readings, "reading_premise_comparison"))
+        self.compare = readings.reading_premise_comparison
+        parameters = inspect.signature(self.compare).parameters
+        self.assertIn("joint", parameters)
+        self.assertIs(parameters["joint"].kind, inspect.Parameter.KEYWORD_ONLY)
+        self.assertIs(parameters["joint"].default, False)
+        self.left = {"suffering": "divinity"}
+        self.right = {"suffering": "flesh"}
+
+    def test_same_three_verdicts_leave_the_joint_answer_undetermined(self):
+        question = "God suffered"
+        for premise, expected in [("suffered(child,human)", "supported"), ("!mind(word)", "open")]:
+            for document, verdict in [("451", expected), ("Nestorius", "open"), ("431", "supported")]:
+                with self.subTest(document=document, premise=premise):
+                    row, = self.compare([question], document, self.left, self.right, premise,
+                                        joint=True)
+                    if document == "451":
+                        columns = ("baseline", "reading_only", "premise_only")
+                        self.assertEqual([row[c]["verdict"] for c in columns],
+                                         ["opposed", "open", "opposed"])
+                    claim = dialogue.elaborate(question, self.right)
+                    known = dialogue.close([document], local={premise: "trial"})
+                    self.assertEqual(dialogue.status(known, claim), verdict)
+                    self.assertEqual(row["reading_and_premise"],
+                                     {"claim": claim, "verdict": verdict, "ambiguous": False})
+
+    def test_joint_preserves_occurrences_controls_and_default_schema(self):
+        questions = [" God suffered ", "god(word)", "!God suffered", " God suffered ", "one will"]
+        args = (questions, "451", dict(self.left, will="natural"), self.right, "suffered(child,human)")
+        default = self.compare(*args)
+        rows = self.compare(*args, joint=True)
+        self.assertEqual([(r["position"], r["question"]) for r in rows],
+                         list(enumerate(questions, 1)))
+        columns = ["baseline", "reading_only", "premise_only"]
+        for old, new in zip(default, rows, strict=True):
+            self.assertEqual(list(old), ["position", "question", *columns])
+            self.assertEqual(old, {k: new[k] for k in old})
+            self.assertEqual(list(new), [*old, "reading_and_premise"])
+        joint = [r["reading_and_premise"] for r in rows]
+        self.assertEqual(joint[0], joint[3])
+        self.assertEqual(joint[1], {"claim": "god(word)", "verdict": "supported", "ambiguous": False})
+        for column in columns:
+            self.assertEqual(rows[1][column], joint[1])
+        self.assertEqual(joint[2], {"claim": "!suffered(word,human)", "verdict": "opposed",
+                                   "ambiguous": False})
+        self.assertEqual(joint[4], {"claim": None, "verdict": None, "ambiguous": True})
+        self.assertEqual(rows[4]["reading_only"], joint[4])
+
+
 class ReadingBatchTests(unittest.TestCase):
     def setUp(self):
         self.request = {"questions": ["one will"], "left": {"will": "natural"},
@@ -134,7 +186,8 @@ class ReadingBatchTests(unittest.TestCase):
 
     def invoke(self, body, *args):
         out, err = io.StringIO(), io.StringIO()
-        with patch("sys.stdin", io.StringIO(body)), redirect_stdout(out), redirect_stderr(err):
+        stream = io.StringIO(body) if isinstance(body, str) else body
+        with patch("sys.stdin", stream), redirect_stdout(out), redirect_stderr(err):
             try:
                 readings.main(args)
             except SystemExit as error:
@@ -162,8 +215,21 @@ class ReadingBatchTests(unittest.TestCase):
             if left == request["right"]:
                 self.assertEqual(rows, [])
             else:
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(set(rows[0]), {"position", "question", "left", "right"})
                 self.assertEqual([rows[0][s]["verdict"] for s in ("left", "right")],
                                  ["opposed", "open"])
+
+    def test_batch_utf8_preserves_spacing_with_ascii_standard_streams(self):
+        request = dict(self.request, questions=[" One\u00a0WILL "])
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "casaubon.readings", "--batch", "681"],
+            env=dict(os.environ, PYTHONIOENCODING="ascii"),
+            input=json.dumps(request, ensure_ascii=False).encode("utf-8"), capture_output=True)
+        self.assertEqual((result.returncode, result.stderr), (0, b""))
+        rows = json.loads(result.stdout.decode("utf-8"))
+        self.assertEqual(rows, readings.reading_delta(document="681", **request))
+        self.assertEqual([row["question"] for row in rows], request["questions"])
 
     def test_changed_occurrences_and_equal_verdicts(self):
         questions = [" One   WILL ", "count(naturalwills,two)", " One   WILL "]
@@ -182,12 +248,38 @@ class ReadingBatchTests(unittest.TestCase):
         self.assertEqual((status, out), (2, ""))
         self.assertNotIn("Traceback", err)
         self.assertIn(message, err.splitlines()[-1])
+        self.assertEqual(len(self.compare("681", self.request)), 1)
+
+    def test_unavailable_stdin_reports_batch_error_and_recovers(self):
+        try:
+            self.reject(None, "stdin is unavailable", "681")
+        except AttributeError as error:
+            self.fail(f"Missing stdin escaped batch validation: {error}")
+        self.reject("", "Invalid --batch JSON", "681")
+
+    def test_batch_stdin_read_error_reports_cause_and_recovers(self):
+        stream = io.StringIO()
+        with patch.object(stream, "read", side_effect=OSError("input failure")):
+            try:
+                self.reject(stream, "Cannot read --batch request from stdin: input failure", "681")
+            except OSError as error:
+                self.fail(f"Stdin read error escaped batch validation: {error}")
+
+    def test_table_and_cost_do_not_require_stdin(self):
+        for options in ((), ("--cost",)):
+            with self.subTest(options=options):
+                args = ("one will", "681", *options)
+                status, out, err = self.invoke(None, *args)
+                self.assertEqual((status, err), (0, ""))
+                self.assertTrue(out)
+                self.assertEqual((status, out, err), self.invoke("", *args))
 
     def test_invalid_requests_emit_no_partial_list_and_recover(self):
         for body, message in [
             ("{", "JSON"), ("{} {}", "JSON"), ("[]", "questions"), ("{}", "right"),
             ('{"questions": [], "left": {}, "right": {}, "right": {}}', "right"),
             (json.dumps(dict(self.request, extra=True)), "exactly"),
+            (json.dumps(dict(self.request, joint=True)), "exactly"),
             (json.dumps(dict(self.request, questions="one will")), "questions"),
             (json.dumps(dict(self.request, left=[])), "left"),
             (json.dumps(dict(self.request, left={"bad": 1}, right={"wills": 2})), "on left"),

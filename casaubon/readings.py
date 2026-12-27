@@ -73,8 +73,8 @@ def local_reading_comparison(questions: Sequence[str], local: Mapping[str, str],
 
 def reading_premise_comparison(questions: Sequence[str], document: str,
                                left: Mapping[str, str], right: Mapping[str, str],
-                               premise: str) -> list[dict]:
-    """Vary a reading and a hypothetical premise separately on one document.
+                               premise: str, *, joint: bool = False) -> list[dict]:
+    """Vary a reading and a hypothetical premise separately or together on one document.
 
     >>> from casaubon.readings import reading_premise_comparison
     >>> rows = reading_premise_comparison(
@@ -87,9 +87,10 @@ def reading_premise_comparison(questions: Sequence[str], document: str,
     supported supported supported
     open open opposed
 
-    Baseline uses left. Only reading_only uses right, over the same closure.
-    Premise_only keeps left and adds one canonical signed literal to the
-    document before closure. Rows retain every occurrence in order, starting
+    Baseline uses left and reading_only uses right over the same document closure.
+    Adding one hypothetical canonical signed literal before closure gives
+    premise_only on the left and, with joint=True, reading_and_premise on
+    the right. Rows retain every occurrence in order, starting
     at 1. An unset reading gives no claim or verdict. Open means neither sign
     follows in that fragment. The answers do not include proof certificates.
     """
@@ -100,8 +101,11 @@ def reading_premise_comparison(questions: Sequence[str], document: str,
     local = _hypothetical(premise)
     known = dialogue.close((document,))
     amended = dialogue.close((document,), local=local)
-    return _comparison_rows(questions, baseline=(known, left), reading_only=(known, right),
-                            premise_only=(amended, left))
+    columns = {"baseline": (known, left), "reading_only": (known, right),
+               "premise_only": (amended, left)}
+    if joint:
+        columns["reading_and_premise"] = (amended, right)
+    return _comparison_rows(questions, **columns)
 
 
 def _comparison_rows(questions, **columns):
@@ -363,24 +367,37 @@ def _validate_budget(max_checks):
 
 
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
-                 max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False) -> dict:
+                 max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False,
+                 paired: bool = False, survive_loss: bool = False) -> dict:
     """Find a smallest subset preserving every available verdict distinction.
 
     reading_cost("one nature", ["553", "681"]) needs both documents.
+    With paired=True, each vector entry records direct_verdict and verdict
+    together, so 553 alone suffices. Each pair occupies one document column.
+    With survive_loss=True, every distinction needs two different keys.
+    If even the full table fails, feasible is False and both bounds are None.
     Omit documents for the full registry. The budget counts subsets, including
     the empty set. On truncation the full vectors and their ties remain exact.
     With all_minima=True, collect every success at the first winning size in
     minima. If truncated, this list can be incomplete even with a known minimum.
     """
     _validate_budget(max_checks)
-    table = reading_table(phrase, dialogue.DOCS if documents is None else documents)
+    table = reading_table(phrase, dialogue.DOCS if documents is None else documents,
+                          direct=paired)
     keys = table["documents"]
     rows = []
     groups = {}
     for row in table["rows"]:
-        vector = [cell["verdict"] for cell in row["cells"]]
+        if paired:
+            observations = tuple((cell["direct_verdict"], cell["verdict"])
+                                 for cell in row["cells"])
+            vector = [{"direct_verdict": direct, "verdict": closure}
+                      for direct, closure in observations]
+        else:
+            observations = tuple(cell["verdict"] for cell in row["cells"])
+            vector = list(observations)
         rows.append({"sense": row["sense"], "claim": row["claim"], "vector": vector})
-        groups.setdefault(tuple(vector), []).append(row["sense"])
+        groups.setdefault(observations, []).append(row["sense"])
 
     report = {
         "phrase": table["phrase"], "key": table["key"], "documents": keys, "rows": rows,
@@ -390,6 +407,16 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
     }
     if all_minima:
         report["minima"] = []
+    # Compare distinct full vectors. Losing a key removes its entire observation.
+    differences = [{i for i, (a, b) in enumerate(zip(left, right)) if a != b}
+                   for left, right in combinations(groups, 2)]
+    required = 2 if survive_loss else 1
+    if survive_loss:
+        report["survive_loss"] = True
+        report["feasible"] = all(len(diff) >= required for diff in differences)
+        if not report["feasible"]:
+            report.update(lower_bound=None, upper_bound=None)
+            return report
     for size in range(len(keys) + 1):
         report["lower_bound"] = size
         for indices in combinations(range(len(keys)), size):
@@ -397,8 +424,7 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
                 report["truncated"] = True
                 return report
             report["checked"] += 1
-            # Projection can merge full vectors but can never split a tie.
-            if len({tuple(v[i] for i in indices) for v in groups}) == len(groups):
+            if all(len(diff.intersection(indices)) >= required for diff in differences):
                 subset = [keys[i] for i in indices]
                 if report["minimum"] is None:
                     report["minimum"] = subset
@@ -428,6 +454,13 @@ def _lines(proof, indent="    "):
         yield from _lines(child, indent + "  ")
 
 
+def _verdict_text(cell):
+    verdict = cell["verdict"].upper()
+    if "direct_verdict" in cell:
+        return f"direct {cell['direct_verdict'].upper()}  closure {verdict}"
+    return verdict
+
+
 def _report(table):
     yield f"{table['status'].upper()}  {table['phrase']}"
     if "premise" in table:
@@ -437,23 +470,26 @@ def _report(table):
         mark = " (selected)" if row["sense"] == table["reading"] else ""
         yield f"\nread {table['key']} {row['sense']}{mark}  →  {row['claim']}"
         for cell in row["cells"]:
-            verdict = cell["verdict"].upper()
-            if "direct_verdict" in cell:
-                verdict = f"direct {cell['direct_verdict'].upper()}  closure {verdict}"
-            yield f"  {cell['document']:<{width}}  {verdict}"
+            yield f"  {cell['document']:<{width}}  {_verdict_text(cell)}"
             for proof in cell["proofs"]:
                 yield from _lines(proof)
 
 
 def _cost_report(result):
     yield f"Reading cost  {result['phrase']}"
+    if result.get("survive_loss"):
+        yield "Preserve distinctions after losing any one document"
     for row in result["rows"]:
         yield f"  {row['sense']}  →  {row['claim']}"
-        yield "    " + "  ".join(f"{key} {status.upper()}"
-                                for key, status in zip(result["documents"], row["vector"]))
+        labels = (entry.upper() if isinstance(entry, str) else _verdict_text(entry)
+                  for entry in row["vector"])
+        yield "    " + "  ".join(f"{key} {label}" for key, label in zip(result["documents"], labels))
     for group in result["indistinguishable"]:
         yield "Tied verdicts  " + ", ".join(group)
     yield f"Subsets checked  {result['checked']} of {result['max_checks']} allowed"
+    if result.get("feasible") is False:
+        yield "INFEASIBLE  Only one document distinguishes at least one pair of readings"
+        return
     if result["minimum"] is None:
         yield (f"TRUNCATED  Minimum unknown, size bounds "
                f"[{result['lower_bound']}, {result['upper_bound']}]")
@@ -480,9 +516,13 @@ def _invalid_constant(value):
 
 
 def _batch(document):
+    if sys.stdin is None:
+        raise ValueError("Cannot read --batch request because stdin is unavailable.")
     try:
         request = json.load(sys.stdin, object_pairs_hook=_unique_object,
                             parse_constant=_invalid_constant)
+    except OSError as error:
+        raise ValueError(f"Cannot read --batch request from stdin: {error}") from error
     except (ValueError, RecursionError) as error:
         raise ValueError(f"Invalid --batch JSON on stdin: {error}") from error
     if not isinstance(request, dict) or request.keys() != {"questions", "left", "right"}:
@@ -514,6 +554,10 @@ def main(argv=None):
                         help="include passages with work and edition for linked direct grants")
     parser.add_argument("--cost", action="store_true",
                         help="find the fewest documents preserving all verdict distinctions")
+    parser.add_argument("--paired", action="store_true",
+                        help="with --cost, compare direct and closure verdicts as a pair")
+    parser.add_argument("--survive-loss", action="store_true",
+                        help="with --cost, preserve each distinction after losing any one document")
     parser.add_argument("--all-minima", action="store_true",
                         help="with --cost, list every smallest set within the check budget")
     parser.add_argument("--max-checks", type=int, action="append", metavar="N",
@@ -524,7 +568,7 @@ def main(argv=None):
     if args.batch:
         if (len(args.batch) != 1 or args.phrase is not None or args.documents or args.reading
                 or args.direct or args.with_passages or args.credits or args.json
-                or args.cost or args.all_minima or args.max_checks):
+                or args.cost or args.paired or args.survive_loss or args.all_minima or args.max_checks):
             parser.error("Use --batch DOCUMENT once, without a phrase or table or cost options.")
         try:
             rows = _batch(args.batch[0])
@@ -542,6 +586,10 @@ def main(argv=None):
         parser.error("--max-checks requires --cost")
     if not args.cost and args.all_minima:
         parser.error("--all-minima requires --cost")
+    if not args.cost and args.paired:
+        parser.error("--paired requires --cost")
+    if not args.cost and args.survive_loss:
+        parser.error("--survive-loss requires --cost")
     try:
         if args.cost:
             limit = _DEFAULT_CHECKS
@@ -549,7 +597,8 @@ def main(argv=None):
                 _validate_budget(budget)
                 limit = budget
             result = reading_cost(args.phrase, args.documents or None, max_checks=limit,
-                                  all_minima=args.all_minima)
+                                  all_minima=args.all_minima, paired=args.paired,
+                                  survive_loss=args.survive_loss)
         else:
             result = _reading_table(args.phrase, args.documents, args.reading or (),
                                     args.with_passages, args.credits, args.direct)
@@ -562,5 +611,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if sys.stdin is not None:
+        sys.stdin.reconfigure(encoding="utf-8", errors="strict")
     sys.stdout.reconfigure(encoding="utf-8")
     main()

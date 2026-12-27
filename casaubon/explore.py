@@ -6,6 +6,7 @@ relation has one arity, declared or inferred from its rows. Only undeclared
 empty tables have unknown arity. Homomorphisms preserve names and facts.
 """
 
+import argparse
 from dataclasses import dataclass, field, replace
 from itertools import combinations, permutations, product as pairs
 
@@ -55,9 +56,17 @@ def _check_signature(left, right):
             raise ValueError(f"different arities for {key}")
 
 
+def _validated_models(left, right):
+    # Recheck mutable rows through Model, inferring arities on private copies
+    # of the arity dictionaries while retaining the original vertices.
+    models = replace(left), replace(right)
+    _check_signature(*models)
+    return models
+
+
 def product(left: Model, right: Model) -> Model:
     """Pair vertices, constants and corresponding positions of each fact."""
-    _check_signature(left, right)
+    left, right = _validated_models(left, right)
     names = {k: (x, right.names[k]) for k, x in left.names.items()}
     tables = {}
     for k, rows in left.relations.items():
@@ -174,10 +183,7 @@ def distinguish(left: Model, right: Model, *, sorts=None, max_atoms=3,
     for bound in (max_atoms, max_variables, limit):
         if type(bound) is not int or bound < 0:
             raise ValueError("expected nonnegative integer bounds")
-    # Recheck mutable rows through Model, inferring arities on private copies
-    # of the arity dictionaries while retaining the original vertices.
-    models = replace(left), replace(right)
-    _check_signature(*models)
+    models = _validated_models(left, right)
     sorts, domains = _domains(models, sorts)
     steps = 0
     for i, atoms, witness in _patterns(models, domains, max_atoms, max_variables):
@@ -235,7 +241,7 @@ def enumerate_homomorphisms(source: Model, target: Model, *, sorts=None,
     """
     if type(limit) is not int or limit < 0:
         raise ValueError("expected a nonnegative integer limit")
-    _check_signature(source, target)
+    source, target = _validated_models(source, target)
     sorts, domains = _domains((source, target), sorts)
     choices = [domains[1].get(sorts[0][x], ()) for x in source.vertices]
     maps = []
@@ -465,14 +471,36 @@ def examples():
         yield title, product(graph(FORK, **options), graph(other, **options))
 
 
-def alignments(*, reach=False):
-    """Vary only the correspondence between the three named positions."""
+def _alignment_products(*, reach=False):
     fork = graph(FORK, named=True, reach=reach)
     for order in permutations(fork.vertices):
         chain = graph(CHAIN, named=True, reach=reach)
         chain.names = dict(zip(fork.vertices, order))
-        comparison, _ = core(product(fork, chain))
+        yield order, product(fork, chain)
+
+
+def alignments(*, reach=False):
+    """Vary only the correspondence between the three named positions."""
+    for order, model in _alignment_products(reach=reach):
+        comparison, _ = core(model)
         yield order, comparison
+
+
+def _bounded_report(limit):
+    def summarize(title, model):
+        search = search_core(model, limit=limit)
+        counts = (f"steps={search.steps} pruned={search.pruned} "
+                  f"retractions={search.retractions}")
+        if search.result is None:
+            print(f"{title}    truncated {counts}")
+        else:
+            reduced, _ = search.result
+            print(f"{title}    complete {counts}, {len(reduced.vertices)} vertices")
+
+    for title, model in examples():
+        summarize(title, model)
+    for order, model in _alignment_products():
+        summarize("".join(order), model)
 
 
 def main():
@@ -496,5 +524,23 @@ def main():
         print(f"  {''.join(order)}   {len(result.vertices)} vertices, {n} edge{'s' if n != 1 else ''}")
 
 
+def _visit_limit(value):
+    try:
+        limit = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a nonnegative integer") from None
+    if limit < 0:
+        raise argparse.ArgumentTypeError("expected a nonnegative integer")
+    return limit
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Compute finite product cores.",
+                                     allow_abbrev=False)
+    parser.add_argument("--limit", type=_visit_limit, metavar="N",
+                        help="allow N visits per search and show counts (default: exhaustive)")
+    args = parser.parse_args()
+    if args.limit is None:
+        main()
+    else:
+        _bounded_report(args.limit)

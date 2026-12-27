@@ -1,11 +1,14 @@
 """Check editor coordinates against the original UTF-16 slices."""
+from contextlib import redirect_stdout
 import inspect
+from io import BytesIO, TextIOWrapper
 import json
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from casaubon import lint
 from casaubon.registry import ROOT
@@ -62,6 +65,8 @@ class EditorDiagnosticsTests(unittest.TestCase):
             bad.write_bytes(data)
             rows = self.cli("--json", "--ranges", bad, missing,
                             "sources/07-wills/dialogue.txt", status=2)
+            self.assertEqual(self.cli("--json", bad, status=2), [
+                {k: rows[0][k] for k in ("file", "line", "severity", "code", "message")}])
         stdin = self.cli("--ranges", data=data, status=2)[0]
         self.assertEqual([(r["line"], r["reason"]) for r in rows],
                          [(2, "invalid_utf8"), (None, "unreadable"), (3, "ambiguous")])
@@ -69,6 +74,91 @@ class EditorDiagnosticsTests(unittest.TestCase):
         for row in (rows[0], stdin):
             self.assertEqual(row["byte_range"], {"start": 6, "end": 8})
         self.assertTrue(all(r["range"] is None for r in [*rows[:2], stdin]))
+
+    def test_unreadable_python_filenames(self):
+        for name in (chr(0), chr(0xd800)):
+            for path in (name, Path(name)):
+                with self.subTest(path=path):
+                    rows = lint.check_input(path, ranges=True)
+                    self.assertEqual(len(rows), 1)
+                    row = rows[0]
+                    self.assertTrue(row["message"])
+                    self.assertEqual(row, dict(file=name, line=None, severity="error",
+                                               code="INPUT", message=row["message"],
+                                               reason="unreadable", range=None))
+                    self.assertEqual(lint.check_input(path), [
+                        {k: row[k] for k in ("file", "line", "severity", "code", "message")}])
+
+    def test_python_filename_batch_preserves_complete_array(self):
+        class ShortWriter(BytesIO):
+            def write(self, data):
+                return super().write(data[:17])
+
+        case = str(ROOT / "sources/07-wills/dialogue.txt")
+        with TemporaryDirectory() as folder:
+            first = Path(folder) / "α"
+            first.write_bytes(("# header\r\n\r\n  use 681 ξ́𐅀  # note\r\n\tpop\r\n"
+                               "A read will natural\r\nA ? one will\r\n  B ? ONE   WILL  \r\n").encode())
+            for name in (chr(0), chr(0xd800)):
+                for writer in (BytesIO, ShortWriter):
+                    with self.subTest(name=name, writer=writer):
+                        with TextIOWrapper(writer()) as out, redirect_stdout(out):
+                            status = lint.main(["--ranges", str(first), name, case])
+                            data = out.buffer.getvalue()
+                        self.assertEqual(status, 2)
+                        self.assertTrue(data.endswith(b"]\n"), data)
+                        rows = json.loads(data)
+                        self.assertEqual([(r["file"], r["line"], r["code"], r["reason"])
+                                          for r in rows], [
+                            (str(first), 3, "REJECTED", "unknown_source"),
+                            (str(first), 4, "REJECTED", "unmatched_pop"),
+                            (str(first), 7, "AMBIGUOUS", "ambiguous"),
+                            (name, None, "INPUT", "unreadable"),
+                            (case, 3, "AMBIGUOUS", "ambiguous")])
+                        self.assertEqual(rows, [row for path in (first, name, case)
+                                                for row in lint.check_input(path, ranges=True)])
+                        self.assertEqual([r["severity"] for r in rows],
+                                         ["error", "error", "warning", "error", "warning"])
+                        with TextIOWrapper(writer()) as out, redirect_stdout(out):
+                            status = lint.main(["--json", str(first), name, case])
+                            plain = out.buffer.getvalue()
+                        self.assertEqual(status, 2)
+                        self.assertTrue(plain.endswith(b"]\n"), plain)
+                        fields = ("file", "line", "severity", "code", "message")
+                        self.assertEqual(json.loads(plain), [{k: r[k] for k in fields} for r in rows])
+
+    def test_empty_stdin_one_byte_writes(self):
+        class OneByteWriter(BytesIO):
+            def write(self, data):
+                return super().write(data[:1])
+
+        for mode in ("--json", "--ranges"):
+            with (self.subTest(mode=mode),
+                  TextIOWrapper(BytesIO()) as stdin, patch.object(sys, "stdin", stdin),
+                  TextIOWrapper(OneByteWriter()) as out, redirect_stdout(out)):
+                self.assertEqual(lint.main([mode]), 0)
+                self.assertEqual(out.buffer.getvalue(), b"[]\n")
+
+    def test_stalled_output_does_not_report_batch_status(self):
+        class StalledWriter(BytesIO):
+            stalled = False
+            result = None
+
+            def write(self, data):
+                if self.stalled:
+                    raise AssertionError("retried a stalled write")
+                self.stalled = True
+                return self.result
+
+        with TextIOWrapper(StalledWriter()) as out, redirect_stdout(out):
+            with self.assertRaises(OSError):
+                lint.main(["--ranges", chr(0)])
+
+        with (TextIOWrapper(BytesIO()) as stdin, patch.object(sys, "stdin", stdin),
+              TextIOWrapper(StalledWriter()) as out, redirect_stdout(out)):
+            out.buffer.result = 0
+            with self.assertRaises(OSError):
+                lint.main(["--ranges"])
 
     def test_pooled_phrase_reasons_preserve_rejections_and_ranges(self):
         data = (b"A ~ fusion\nB ~ fusion\n"

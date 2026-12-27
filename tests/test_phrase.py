@@ -3,6 +3,7 @@
 import json
 import unittest
 from dataclasses import replace
+from unittest.mock import patch
 
 from casaubon import catalog
 from tests.test_sources import invoke
@@ -25,6 +26,28 @@ class PhraseTests(unittest.TestCase):
             with self.subTest(name=name):
                 with self.assertRaisesRegex(ValueError, name):
                     catalog.phrase_windows([], "τωι", question="created(word)", **{name: "false"})
+
+    def test_phrase_types_checked_before_tokenization_or_iteration(self):
+        self.assertTrue(hasattr(catalog, "phrase_windows"))
+        self.assertTrue(hasattr(catalog, "_phrase_spans"))
+
+        class UnreadablePassages:
+            def __iter__(self):
+                raise AssertionError("passages iterated before validation")
+
+        passages = UnreadablePassages()
+        with patch.object(catalog, "_phrase_spans",
+                          side_effect=AssertionError("phrase tokenized before validation")):
+            for phrase in (None, [], ["τωι"]):
+                with self.subTest(phrase=phrase):
+                    with self.assertRaisesRegex(ValueError, "phrase"):
+                        catalog.phrase_windows(passages, phrase)
+            for name in ("caseless", "with_mapping", "excerpt_closure"):
+                for phrase in ("τωι", "…"):
+                    with self.subTest(name=name, phrase=phrase):
+                        with self.assertRaisesRegex(ValueError, name):
+                            catalog.phrase_windows(passages, phrase, question="created(word)",
+                                                   **{name: "false"})
 
     def test_nicaea_phrase_switches_and_recovery(self):
         self.assertTrue(hasattr(catalog, "phrase_windows"))

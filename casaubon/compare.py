@@ -1,12 +1,12 @@
 """Compare two fragments or show signed judgments across a document matrix."""
 import argparse
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Iterator, Mapping, Sequence
 from itertools import combinations, islice, product
 import json
 from math import prod
 import sys
 
-from . import dialogue, theory
+from . import agreement, dialogue, theory
 from .observations import realizations
 from .registry import DOCS
 from .terms import SortError
@@ -18,9 +18,17 @@ def _check_documents(keys):
             raise ValueError(f"Unknown document {key!r}. Run python3 -m casaubon list.")
 
 
-def _speaker(side: str | dialogue.Speaker) -> dialogue.Speaker:
+def _speaker(side: str | dialogue.Speaker, name: str) -> dialogue.Speaker:
     voice = dialogue.Speaker(books=(side,)) if isinstance(side, str) else side
-    _check_documents(voice.books)
+    if not isinstance(voice, dialogue.Speaker):
+        raise ValueError(f"The {name} side must be a document key or Speaker.")
+    books = voice.books
+    # Validation and context construction each need a fresh traversal.
+    if (not isinstance(books, tuple) or isinstance(books, Iterator)
+            or type(books).__iter__ is not tuple.__iter__):
+        raise ValueError(f"The {name} Speaker.books must be a tuple of document keys "
+                         "with standard tuple iteration, e.g. ('John1526',).")
+    _check_documents(books)
     return voice
 
 
@@ -62,7 +70,7 @@ def compare(left: str | dialogue.Speaker, right: str | dialogue.Speaker,
     >>> [r["document"] for r in result["direct_origins"]["left"]["!created(word)"]]
     ['325', '381']
     """
-    voices = {"left": _speaker(left), "right": _speaker(right)}
+    voices = {"left": _speaker(left, "left"), "right": _speaker(right, "right")}
     session = dialogue.Session(voices=voices)
     inputs = {"left": session.context(("left",)), "right": session.context(("right",)),
               "pooled": session.context(("left", "right"))}
@@ -295,39 +303,9 @@ def common_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
     >>> report["intersection"], report["possible"], report["truncated"]
     ([], False, False)
     """
-    if type(max_checks) is not int or max_checks < 0:
-        raise ValueError("max_checks must be a nonnegative integer.")
-    if not isinstance(blocks, Sequence) or isinstance(blocks, str) or not blocks:
-        raise ValueError("Give a nonempty sequence of blocks.")
-    names = set()
-    for block in blocks:
-        if not isinstance(block, Sequence) or isinstance(block, str) or not block:
-            raise ValueError("Each block needs a nonempty sequence of witnesses.")
-        for key in block:
-            if not isinstance(key, str) or not key or key in names:
-                raise ValueError("Use each nonempty witness name exactly once.")
-            names.add(key)
-    if not isinstance(readings, Mapping) or not readings:
-        raise ValueError("Supply at least one reading.")
-    claim = dialogue.typed(query)
+    claim, inputs = _representative_inputs(blocks, readings, query, max_checks)
     merged, successful = {}, {}
-    for label, (records, accepted) in readings.items():
-        if not isinstance(records, Mapping) or not names.issubset(records):
-            raise ValueError("Supply direct grants for every selected witness.")
-        if not isinstance(accepted, Collection) or isinstance(accepted, str):
-            raise ValueError("Supply a collection of accepted rule names.")
-        rules = {}
-        for rule in accepted:
-            if rule not in dialogue.RULES:
-                raise ValueError(f"Unknown rule {rule!r}.")
-            rules[rule] = dialogue.RULES[rule]
-        grants = {}
-        for key in names:
-            raw = records[key]
-            if not isinstance(raw, Collection) or isinstance(raw, str):
-                raise ValueError("Supply a collection of direct grants per witness.")
-            grants[key] = set(map(dialogue.typed, raw))
-        pools = [set.union(*(grants[k] for k in block)) for block in blocks]
+    for label, (grants, rules, pools) in inputs.items():
         merged[label] = claim in theory.closure(set.intersection(*pools), rules)
         if merged[label]:
             successful[label] = grants, rules
@@ -350,6 +328,87 @@ def common_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
     return {
         "claim": claim, "merged": merged, "selections": selections, "intersection": intersection,
         "possible": True if intersection else None if truncated else False,
+        "max_checks": max_checks, "checked": checked, "total": total, "truncated": truncated,
+    }
+
+
+def _representative_inputs(blocks, readings, query, max_checks):
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+    if not isinstance(blocks, Sequence) or isinstance(blocks, str) or not blocks:
+        raise ValueError("Give a nonempty sequence of blocks.")
+    names = set()
+    for block in blocks:
+        if not isinstance(block, Sequence) or isinstance(block, str) or not block:
+            raise ValueError("Each block needs a nonempty sequence of witnesses.")
+        for key in block:
+            if not isinstance(key, str) or not key or key in names:
+                raise ValueError("Use each nonempty witness name exactly once.")
+            names.add(key)
+    if not isinstance(readings, Mapping) or not readings:
+        raise ValueError("Supply at least one reading.")
+    claim = dialogue.typed(query)
+    inputs = {}
+    for label, (records, accepted) in readings.items():
+        if not isinstance(records, Mapping) or not names.issubset(records):
+            raise ValueError("Supply direct grants for every selected witness.")
+        if not isinstance(accepted, Collection) or isinstance(accepted, str):
+            raise ValueError("Supply a collection of accepted rule names.")
+        rules = {}
+        for rule in accepted:
+            if rule not in dialogue.RULES:
+                raise ValueError(f"Unknown rule {rule!r}.")
+            rules[rule] = dialogue.RULES[rule]
+        grants = {}
+        for key in names:
+            raw = records[key]
+            if not isinstance(raw, Collection) or isinstance(raw, str):
+                raise ValueError("Supply a collection of direct grants per witness.")
+            grants[key] = set(map(dialogue.typed, raw))
+        pools = [set.union(*(grants[k] for k in block)) for block in blocks]
+        inputs[label] = grants, rules, pools
+    return claim, inputs
+
+
+def fixed_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
+                          query: str, *, max_checks: int = 10000) -> dict:
+    """Keep one name per block across every successful nonempty group.
+
+    Inputs follow common_representatives. For each reading, maximal_groups
+    lists zero-based block indices. Dropping blocks enlarges the shared
+    grants, so a proof on each maximal group covers all its subgroups.
+    The chosen names may use different supports across groups and readings.
+
+    max_checks bounds complete choices in product order, excluding support
+    and group computation. selections contains all witnesses in that prefix.
+    With no witness, possible is None on truncation and False on exhaustion.
+    """
+    claim, inputs = _representative_inputs(blocks, readings, query, max_checks)
+    maximal_groups = {}
+    requirements = []
+    for label, (grants, rules, pools) in inputs.items():
+        basis = theory.supports(set.union(*pools), rules)
+        supports = basis.requirements.get(claim, ())
+        groups = agreement.maximal(
+            {i for i, pool in enumerate(pools) if support <= pool} for support in supports
+        )
+        maximal_groups[label] = [list(group) for group in groups]
+        requirements.extend((group, grants, supports) for group in groups)
+
+    total = prod(map(len, blocks))
+    checked = min(total, max_checks)
+    selections = []
+    for _, choice in zip(range(checked), product(*blocks)):
+        for group, grants, supports in requirements:
+            shared = set.intersection(*(grants[choice[i]] for i in group))
+            if not any(s <= shared for s in supports):
+                break
+        else:
+            selections.append(list(choice))
+    truncated = checked < total
+    return {
+        "claim": claim, "maximal_groups": maximal_groups, "selections": selections,
+        "possible": True if selections else None if truncated else False,
         "max_checks": max_checks, "checked": checked, "total": total, "truncated": truncated,
     }
 
