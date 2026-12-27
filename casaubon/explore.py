@@ -66,7 +66,7 @@ def _validated_models(left, right):
 
 def product(left: Model, right: Model) -> Model:
     """Pair vertices, constants and corresponding positions of each fact."""
-    _check_signature(left, right)
+    left, right = _validated_models(left, right)
     names = {k: (x, right.names[k]) for k, x in left.names.items()}
     tables = {}
     for k, rows in left.relations.items():

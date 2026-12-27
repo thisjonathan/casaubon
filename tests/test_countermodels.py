@@ -126,6 +126,29 @@ class CountermodelTests(unittest.TestCase):
                         self.assertEqual((result.steps, result.truncated), (limit, limit == 0))
                         self.assertEqual((args, sorts), before)
 
+    def test_product_with_late_nullary_row(self):
+        late = explore.Model((), {"R": set()})
+        late.relations["R"].add(())
+        fresh = explore.Model((), {"R": {()}})
+        unary = explore.Model((), {"R": set()}, arities={"R": 1})
+        empty = explore.Model((), {"R": set()})
+        for model in (fresh, late):
+            for reverse in (False, True):
+                with self.subTest(late=model is late, reverse=reverse, valid=False):
+                    args = (unary, model) if reverse else (model, unary)
+                    before = deepcopy(args)
+                    with self.assertRaisesRegex(ValueError, "^different arities for R$"):
+                        explore.product(*args)
+                    self.assertEqual(args, before)
+
+                with self.subTest(late=model is late, reverse=reverse, valid=True):
+                    args = (empty, model) if reverse else (model, empty)
+                    before = deepcopy(args)
+                    result = explore.product(*args)
+                    self.assertEqual(result.relations, {"R": set()})
+                    self.assertEqual(result.arities, {"R": 0})
+                    self.assertEqual(args, before)
+
     def test_late_row_declaration_and_recovery(self):
         vertices = ("father", "spirit")
         left, right = (explore.Model(vertices, {"E": set()}, {"source": "father"}, {"E": 2})
@@ -174,6 +197,8 @@ class CountermodelTests(unittest.TestCase):
         before = deepcopy((model, peer))
         with self.assertRaisesRegex(ValueError, "^mixed arities in E$"):
             self.search(peer, model, limit=0)
+        with self.assertRaisesRegex(ValueError, "^mixed arities in E$"):
+            explore.product(peer, model)
         self.assertEqual((model, peer), before)
 
     def test_named_sorted_three_atom_separator(self):

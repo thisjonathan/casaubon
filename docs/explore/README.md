@@ -146,12 +146,13 @@ product and core remain single-sort operations.
 An empty table can leave the number of arguments undecided. Adding
 `()` to an undeclared empty table asserts that a relation with **zero**
 arguments holds. An empty unary table cannot answer that same question.
-Even at `limit=0`, both searches check the current rows against each
-model's recorded arities and compare the two signatures before charging
-any steps. Neither search changes the models.
+`distinguish`, `enumerate_homomorphisms` and `product` check the current
+rows against each model's recorded arities and compare the two signatures
+without changing either input. Both searches do this before charging
+any steps, even at `limit=0`.
 
 ```python
-from casaubon.explore import Model, distinguish, enumerate_homomorphisms
+from casaubon.explore import Model, distinguish, enumerate_homomorphisms, product
 
 ready = Model((), {"R": set()})
 ready.relations["R"].add(())
@@ -162,6 +163,8 @@ forward = enumerate_homomorphisms(ready, empty, limit=1)
 backward = enumerate_homomorphisms(empty, ready, limit=1)
 assert forward.maps == () and backward.maps == ({},)
 assert forward.steps == backward.steps == 1
+joint = product(ready, empty)
+assert joint.relations == {"R": set()} and joint.arities == {"R": 0}
 assert ready.arities == empty.arities == {}
 ```
 
@@ -171,10 +174,12 @@ map. It costs one step to test. From `ready` to `empty` it loses the fact
 `R()`, whereas in reverse there is no fact to lose. At zero steps both
 enumerations would report truncation.
 
-Declaring `arities={"R": 1}` on `empty` would make both searches raise
-`ValueError` with `different arities for R`. A row that contradicts its own table's
-arity fails earlier. For instance, adding `("father",)` to a binary
-`E` gives `mixed arities in E` when the search validates the model.
+The product records zero argument positions because `ready` fixes the
+arity. Its table stays empty because only one factor supplies the fact.
+Declaring `arities={"R": 1}` on `empty` would instead make all three
+operations raise `ValueError` with `different arities for R`. A row that
+contradicts its own table's arity fails earlier. For instance, adding
+`("father",)` to a binary `E` gives `mixed arities in E` during validation.
 
 ### Read the result and bounds
 
