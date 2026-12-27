@@ -126,6 +126,32 @@ class CountermodelTests(unittest.TestCase):
                         self.assertEqual((result.steps, result.truncated), (limit, limit == 0))
                         self.assertEqual((args, sorts), before)
 
+    def test_homomorphisms_recheck_recorded_binary_arity(self):
+        peer = explore.Model((0, 1), {"E": {(0, 1), (1, 1)}})
+        declared = explore.Model((0, 1), {"E": set()}, arities={"E": 2})
+        inferred = explore.Model((0, 1), {"E": {(0, 1)}})
+        for model in (declared, inferred):
+            model.relations["E"] = {(0,)}
+            for args in ((model, peer), (peer, model)):
+                for limit in (-1, 0, 1):
+                    with self.subTest(declared=model is declared, reverse=args[0] is peer,
+                                      limit=limit):
+                        before = deepcopy(args)
+                        error = ("^expected a nonnegative integer limit$" if limit < 0
+                                 else "^mixed arities in E$")
+                        with self.assertRaisesRegex(ValueError, error):
+                            explore.enumerate_homomorphisms(*args, limit=limit)
+                        self.assertEqual(args, before)
+
+            model.relations["E"] = {(0, 1)}
+            before = deepcopy((model, peer))
+            maps = ({0: 0, 1: 1}, {0: 1, 1: 1})
+            for limit in (3, 4):
+                result = explore.enumerate_homomorphisms(model, peer, limit=limit)
+                self.assertEqual(result.maps, maps[:1] if limit == 3 else maps)
+                self.assertEqual((result.steps, result.truncated), (limit, limit == 3))
+                self.assertEqual((model, peer), before)
+
     def test_product_with_late_nullary_row(self):
         late = explore.Model((), {"R": set()})
         late.relations["R"].add(())
