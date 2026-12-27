@@ -25,30 +25,58 @@ class ExportTests(unittest.TestCase):
         expected = pattern_atlas.render().encode("utf-8")
         original_open = Path.open
 
-        def faulty_open(path, mode="r", *args, **kwargs):
-            stream = original_open(path, mode, *args, **kwargs)
-            if mode == "x":
-                def fail_after_prefix(page):
-                    stream.buffer.write(page.encode("utf-8")[:128])
-                    stream.flush()
-                    self.assertEqual(path.read_bytes(), expected[:128])
-                    raise OSError(ENOSPC, "injected write failure")
+        def faulty_open(path, *args, **kwargs):
+            stream = original_open(path, *args, **kwargs)
+            if not stream.writable():
+                return stream
+            write, close = stream.write, stream.close
 
-                stream.write = fail_after_prefix
+            def write_prefix(page):
+                count = write(page[:128])
+                stream.flush()
+                self.assertEqual(path.read_bytes(), page[:128].encode("utf-8"))
+                self.assertFalse(target.exists())
+                if fault == "write failure":
+                    raise OSError(ENOSPC, fault)
+                # A buffered stream can report success until close.
+                return count if fault == "short write" else len(page)
+
+            def fail_close():
+                close()
+                raise OSError(ENOSPC, fault)
+
+            stream.write = write_prefix
+            if fault == "close failure":
+                stream.close = fail_close
             return stream
 
+        for fault in ("write failure", "short write", "close failure"):
+            with self.subTest(fault=fault), TemporaryDirectory() as folder:
+                target = Path(folder) / "Δ atlas.html"
+                with patch.object(Path, "open", faulty_open):
+                    self.assertIn(fault, self.assert_rejected(target))
+                self.assertEqual(list(target.parent.iterdir()), [])
+                pattern_atlas.main(["--output", str(target)])
+                self.assertEqual(target.read_bytes(), expected)
+                self.assert_rejected(target)
+                self.assertEqual(target.read_bytes(), expected)
+
+    def test_another_writer_can_claim_the_destination(self):
         with TemporaryDirectory() as folder:
             target = Path(folder) / "patterns.html"
-            with patch.object(Path, "open", faulty_open):
-                self.assertIn("injected write failure", self.assert_rejected(target))
-            self.assertEqual(list(Path(folder).iterdir()), [])
+            original_open = Path.open
 
-            pattern_atlas.main(["--output", str(target)])
-            self.assertEqual(target.read_bytes(), expected)
-            target.write_bytes(b"keep")
-            self.assert_rejected(target)
-            self.assertEqual(target.read_bytes(), b"keep")
-            self.assertEqual(list(Path(folder).iterdir()), [target])
+            def competing_open(path, mode="r", *args, **kwargs):
+                stream = original_open(path, mode, *args, **kwargs)
+                if mode == "x":
+                    with original_open(target, "xb") as other:
+                        other.write(b"another export")
+                return stream
+
+            with patch.object(Path, "open", competing_open):
+                self.assert_rejected(target)
+            self.assertEqual(target.read_bytes(), b"another export")
+            self.assertEqual(list(target.parent.iterdir()), [target])
 
 
 def missing(trial, changes):

@@ -480,10 +480,10 @@ def replay(path, quiet=False):
 def emit(samples, path):
     if path.suffix != ".agda" or not re.fullmatch("[A-Z][A-Za-z0-9]*", path.stem):
         raise ValueError("Choose a fresh module name, e.g. Trial.agda")
-    result = certify.sessions(samples, module=path.stem)
+    result, answers = certify.session_trace(samples, module=path.stem)
     with path.open("x", encoding="utf-8") as f:
         f.write(result)
-    print(f"Wrote {len(samples)} query certificates to {path}.")
+    print(f"Wrote {len(answers)} query certificates to {path}.")
 
 
 def main(argv=None):

@@ -193,6 +193,16 @@ def verify_json(title: str, text: str) -> None:
     verify_retraction(source, retained, mapping)
 
 
+def _check_message(error):
+    if not isinstance(error, WitnessError) or error.code != "duplicate_source":
+        return str(error)
+    first, repeated = error.first_index, error.repeated_index
+    if error.first_image == error.repeated_image:
+        return f"{error} with the same image (assignments {first} and {repeated}: {error.first_image!r})"
+    return (f"{error} with conflicting images (assignment {first}: {error.first_image!r}, "
+            f"assignment {repeated}: {error.repeated_image!r})")
+
+
 def main(argv=()):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--check", action="append", nargs=2, metavar=("TITLE", "FILE"),
@@ -207,7 +217,7 @@ def main(argv=()):
                 text = stream.read(_MAX_CHARS + 1)
             verify_json(title, text)
         except (OSError, ValueError) as error:
-            parser.error(str(error))
+            parser.error(_check_message(error))
         print(f"{title} | retraction verified (minimality unchecked)")
         return
 

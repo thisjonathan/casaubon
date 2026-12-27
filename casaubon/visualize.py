@@ -60,6 +60,11 @@ MIND = "mind(word)"
 # event grant is an independent sensitivity test, with a different closure.
 WITHDRAWALS = (("553", TITLE), ("Cyril12", PASSION), ("1994", TITLE), ("Gregory101", PASSION))
 FIRST_ANATHEMA = ("Cyril12", TITLE)
+THIRD_ANATHEMA = ("553", PASSION)
+# Local readings of Exposition IV.7 and III.6. Retain the second
+# chapter's explicit suffering as well as its discussion of mind.
+JOHN_IV_7 = frozenset({PASSION, "crucified(word,human)", TITLE})
+JOHN_III_6 = frozenset({MIND, PASSION})
 TRIANGLE = ("Gregory101", "Cyril12", "553")
 PAIR_EXAMPLES = (
     ((PASSION, TITLE), (*TRIANGLE, "1994")),
@@ -98,6 +103,9 @@ def passage(grants, requirements):
         "separate": dict(grants, Cyril1={TITLE}),
         "together": dict(grants, Cyril12=cyril | {TITLE}),
         "letter": combined,
+        "john4": dict(grants, John4=JOHN_IV_7),
+        "chapters": dict(grants, John4=JOHN_IV_7, John3=JOHN_III_6),
+        "john": dict(grants, John=JOHN_IV_7 | JOHN_III_6),
     }
     comparisons = [(PASSION, TITLE), (PASSION, MIND), (PASSION, TITLE, MIND)]
     scale = {name: dict(count=len(ds),
@@ -131,29 +139,35 @@ def topology(grants, known, requirements, domain):
             duals.append(result)
         return duals.index(result)
 
-    for mask in range(1 << (len(WITHDRAWALS) + 1)):
+    # Keep the first five bit positions stable for the original experiments.
+    additions = (FIRST_ANATHEMA, THIRD_ANATHEMA)
+    for mask in range(1 << (len(WITHDRAWALS) + len(additions))):
         current = grants.copy()
         for i, (key, q) in enumerate(WITHDRAWALS):
             if mask & (1 << i):
                 current[key] = current[key] - {q}
-        if mask & (1 << len(WITHDRAWALS)):
-            key, claim = FIRST_ANATHEMA
-            current[key] = current[key] | {claim}
+        for i, (key, claim) in enumerate(additions, start=len(WITHDRAWALS)):
+            if mask & (1 << i):
+                current[key] = current[key] | {claim}
         revised = {k: theory.closure(g) for k, g in current.items()}
         changes = {k: sorted(known[k] ^ revised[k]) for k in grants if known[k] != revised[k]}
-        # Consecutive configurations may agree on every verdict. Reuse a layer
-        # only when its actual suppliers agree.
+        # The council edit revisits earlier verdicts in nonadjacent trials.
+        # Share only the verdict layer, since direct proofs can still differ.
         suppliers = {q: (tuple(sorted(k for k in grants if q in revised[k])),) for q in domain}
-        if not verdicts or suppliers != verdicts[-1][0]:
+        for index, (previous, _) in enumerate(verdicts):
+            if suppliers == previous:
+                break
+        else:
+            index = len(verdicts)
             verdicts.append((suppliers, layer(suppliers)))
         families = {q: agreement.maximal(
             [k for k, g in current.items() if s <= g] for s in requirements[q]
         ) for q in domain}
-        trials.append(dict(changes=changes, proofs=layer(families), verdicts=len(verdicts)-1,
+        trials.append(dict(changes=changes, proofs=layer(families), verdicts=index,
                            supports=[support_view(current, qs) for qs, _ in PAIR_EXAMPLES],
                            triple_supports=support_view(current, (PASSION, TITLE, MIND))))
     return dict(pairs=len(domain)*(len(domain)-1)//2, withdrawals=WITHDRAWALS,
-                addition=FIRST_ANATHEMA, triangle=TRIANGLE,
+                addition=FIRST_ANATHEMA, council=THIRD_ANATHEMA, triangle=TRIANGLE,
                 examples=[dict(claims=pair, witnesses=keys) for pair, keys in PAIR_EXAMPLES],
                 trials=trials, duals=duals, verdicts=[v for _, v in verdicts])
 

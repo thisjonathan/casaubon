@@ -79,6 +79,12 @@ under 681 alone. Answer 67 also grants 2014 and supports the same question.
 It returns the identical source string and a tuple of immutable `AnswerTrace`
 records in input order. Invalid verdicts still raise a numbered `ValueError`.
 
+`dialogue.emit(samples, path)` accepts the same finite iterables, including
+one-shot iterators. It validates the whole session before opening a fresh
+Agda file. If a later verdict fails, the destination remains absent.
+An existing file is never overwritten. After the file closes, the notice
+reports the number of validated answers, including zero for an empty session.
+
 * `number` is the one-based sample index. `scope` and `name` locate the
   declaration inside the chosen module. `documents` and `assumptions` are
   sorted and deduplicated. Equal grants share a scope even across speakers

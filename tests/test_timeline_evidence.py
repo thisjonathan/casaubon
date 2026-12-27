@@ -72,16 +72,42 @@ class EvidenceTests(unittest.TestCase):
     def test_first_only_validation(self):
         for lines in ([], ["A uses 1994", "A uses none"]):
             _, record = timeline.trace(lines, "A&B", "!theotokos(mary)")
+            baseline = json.dumps(record)
             for value in ("false", "0", 1, 0, None):
                 with self.subTest(lines=lines, value=value):
                     with self.assertRaisesRegex(ValueError, "first_only"):
                         self.history(record, first_only=value)
+                    self.assertEqual(json.dumps(record), baseline)
             for filters, message in ((dict(speaker="C"), "Expected one of A, B, A&B"),
                                      (dict(kind="proof"), "Expected direct or deduction"),
                                      (dict(side="negative"), "Expected query or opposite")):
                 with self.subTest(lines=lines, filters=filters):
                     with self.assertRaisesRegex(ValueError, message):
                         self.history(record, **filters, first_only="false")
+
+    def test_cli_first_flag_and_withdrawal(self):
+        cmd = [sys.executable, "-B", "-m", "casaubon.timeline", "10", "A&B",
+               "!theotokos(mary)", "--evidence", "--json", "--speaker", "A",
+               "--kind", "direct", "--side", "query"]
+
+        def invoke(*flags):
+            return subprocess.run([*cmd, *flags], cwd=ROOT, capture_output=True,
+                                  encoding="utf-8")
+
+        error = invoke("--first=false")
+        self.assertEqual(error.returncode, 2)
+        self.assertEqual(error.stdout, "")
+        self.assertIn("--first", error.stderr)
+        self.assertNotIn("Traceback", error.stderr)
+
+        for flags, expected in [((), [(12, "gained"), (15, "retracted")]),
+                                (("--first",), [(12, "gained")])]:
+            with self.subTest(flags=flags):
+                result = invoke(*flags)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, "")
+                events = json.loads(result.stdout)["events"]
+                self.assertEqual([(e["line"], e["change"]) for e in events], expected)
 
     def test_shared_premise_replacement_and_pop(self):
         _, record = timeline.trace(["use 681", "push", "use 2014", "pop"],

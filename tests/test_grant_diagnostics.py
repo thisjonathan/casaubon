@@ -154,9 +154,14 @@ class GrantDiagnostics(unittest.TestCase):
                         self.assertEqual(str(error.__cause__), message)
                         self.assertEqual(str(error), f"{path} — Trial passage {locator!r} has invalid "
                                                      f"literal {text!r}: {message}")
+                        if code == "noncanonical":
+                            self.assertEqual(error.__cause__.expected, "mind(word)")
+                            self.assertIs(type(error.__cause__.actual), str)
+                            self.assertEqual(error.__cause__.actual, text)
                 self.assertIs(doc.claims, claims)
-                self.assertEqual(tuple(claims.items()), before)
-                self.assertIs(next(iter(claims)), before[0][0])
+                for (key, value), (old_key, old_value) in zip(claims.items(), before, strict=True):
+                    self.assertIs(key, old_key)
+                    self.assertIs(value, old_value)
 
     def test_rule_errors_keep_their_original_diagnostics(self):
         rule = Rule(("mind(icon)",), "union", "Trial")

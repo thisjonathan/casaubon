@@ -163,9 +163,12 @@ limit. Omit a filter to leave that field unrestricted.
 * `--edition` searches the edition label only, excluding the URL. It and
   `--locator` trim surrounding spaces and ignore case and accents like the
   positional query. Punctuation and interior spacing matter. Neither parses
-  references or follows links. Every occurrence must contain text after
-  trimming and accent folding, including the abbreviations `--e` and `--lo`.
-  If a field repeats, its last value wins. For example,
+  references or follows links. Every occurrence, including `--e` and `--lo`,
+  must contain more than whitespace, accents removed by folding, U+200B
+  (zero width space) or U+FEFF (byte order mark), in any combination.
+  The blank check singles out only these two extra characters. Both still
+  match literally when pasted alongside text.
+  If all occurrences are valid, the last value for each field wins. For example,
   `python3.12 -B -m casaubon catalog --edition zzz --e 'Urkunde 24' --lo anathemas`
   finds `nicaea-before`. Replacing `--edition zzz` with `--edition=` gives
   an error even though the later edition matches.

@@ -4,7 +4,7 @@ from functools import cache
 from itertools import combinations
 import unittest
 
-from casaubon import agreement, dialogue, visualize
+from casaubon import agreement, dialogue, theory, visualize
 from casaubon.corpus import DOCS
 
 GRANTS = {k: frozenset(d.claims) for k, d in DOCS.items()}
@@ -86,10 +86,11 @@ class SimultaneousAgreement(unittest.TestCase):
 
     def test_full_census_under_all_edits(self):
         self.assertEqual(self.model["pairs"], 2080)
-        self.assertEqual(len(self.model["trials"]), 32)
+        self.assertEqual(len(self.model["trials"]), 64)
         edits = [("553", T), ("Cyril12", P), ("1994", T), ("Gregory101", P)]
         self.assertEqual(list(self.model["withdrawals"]), edits)
         self.assertEqual(self.model["addition"], ("Cyril12", T))
+        self.assertEqual(self.model["council"], ("553", P))
         checked = set()
         for mask, trial in enumerate(self.model["trials"]):
             with self.subTest(mask=mask):
@@ -99,6 +100,8 @@ class SimultaneousAgreement(unittest.TestCase):
                         grants[key] -= {sign}
                 if mask & 16:
                     grants["Cyril12"] |= {T}
+                if mask & 32:
+                    grants["553"] |= {P}
                 changes = {k: sorted(close(xs) ^ close(GRANTS[k])) for k, xs in grants.items()
                            if close(xs) != close(GRANTS[k])}
                 expected = {}
@@ -128,6 +131,34 @@ class SimultaneousAgreement(unittest.TestCase):
         self.assertFalse(layers[8]["nonzero"])
         self.assertEqual(layers[16]["nonzero"], [dict(claims=[M, P], betti1=1)])
         self.assertEqual(layers[16]["triple"], dict(betti1=0, triangle="boundary"))
+
+    def test_same_verdicts_broken_side_or_filled_face(self):
+        for i, status, rank in ((0, "nonzero", 1), (2, "absent", 0), (32, "boundary", 0)):
+            trial = self.model["trials"][i]
+            self.assertEqual(trial["changes"], {})
+            for diagram in trial["proofs"]["diagrams"][:2]:
+                self.assertEqual((diagram["triangle"], diagram["betti1"]), (status, rank))
+                self.assertEqual(any(set(visualize.TRIANGLE) <= set(face)
+                                     for face in diagram["facets"][0]), i == 32)
+
+    def test_which_single_witness_fills_the_old_cycle(self):
+        # The vocabulary comes from supports. Reconstruct the faces independently
+        # by closing intersections, then test the original boundary vector.
+        basis = theory.supports(frozenset.union(*GRANTS.values())).requirements
+        leaves = sorted(set().union(*(s for q in (P, T, M) for s in basis[q])))
+        self.assertEqual(len(leaves), 9)
+        cross = "crucified(word,human)"
+        fillings = {T: 0, M: 0}
+        for n in range(len(leaves) + 1):
+            for selected in combinations(leaves, n):
+                extra = frozenset(selected)
+                faces = skeleton(dict(GRANTS, extra=extra))
+                for q in (T, M):
+                    _, cycle = measure(faces[P] | faces[q])
+                    fills = {P, cross, q} <= extra
+                    self.assertEqual(cycle, "boundary" if fills else "nonzero", (q, selected))
+                    fillings[q] += fills
+        self.assertEqual(fillings, {T: 64, M: 64})
 
     def test_fill_through_another_vertex(self):
         rim = (("a", "b"), ("b", "c"), ("a", "c"))

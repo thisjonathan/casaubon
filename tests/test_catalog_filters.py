@@ -81,6 +81,38 @@ class CatalogFilterTests(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 list(catalog.search([], **{field: value}))
 
+    def test_invisible_field_selectors(self):
+        passages = catalog.load()
+        for field, match in (("edition", "Urkunde 24"), ("locator", "anathemas")):
+            for value in ("\u200b", "\ufeff", " \u200b\t\u0301\ufeff "):
+                for rows in (passages, ()):
+                    with self.subTest(field=field, value=value, size=len(rows)):
+                        with self.assertRaisesRegex(ValueError, f"--{field} expects nonblank text"):
+                            list(catalog.search(rows, **{field: value}))
+                with self.subTest(field=field, literal=value):
+                    self.assertEqual(list(catalog.search(passages, **{field: value + match})), [])
+
+    def test_invisible_cli_selector_before_valid_abbreviation(self):
+        command = ("-B", "-m", "casaubon", "catalog", "--json")
+        for field, value, short, match in (
+            ("--edition", "\u200b", "--e", "Urkunde 24"),
+            ("--locator", "\ufeff", "--lo", "anathemas"),
+        ):
+            for suffix in ((), (short, match)):
+                with self.subTest(field=field, suffix=suffix):
+                    result = subprocess.run(
+                        [sys.executable, *command, field, value, *suffix],
+                        cwd=ROOT, capture_output=True, encoding="utf-8",
+                    )
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(f"{field} expects nonblank text", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+
+        rows = json.loads(invoke(*command, "--edition", "Urkunde 24", "--locator", "anathemas",
+                                 "--linked", "--id", "nicaea-before"))
+        self.assertEqual([row["id"] for row in rows], ["nicaea-before"])
+
     def test_blank_field_in_either_position(self):
         for field, short in (("--edition", "--e"), ("--locator", "--lo")):
             valid = (field + "=zzz",)

@@ -126,11 +126,10 @@ refers to the Word and the relative clause places both means under
 his divine working, the distribution explains how a human act can
 manifest the effect of that power. If the activity belongs properly
 to the flesh, assigning each sign to a different activity leaves the
-identity of the power at work in both unsettled. The antecedent of
-the possessive and the scope of the relative clause would help
-decide between these readings. The Greek cues are fragments.
-I have not consulted the continuous PG text, the English translation
-of Cyril beyond the excerpt or van Loon’s article independently.
+identity of the power at work in both unsettled. The [comparison with *Opusculum* 8 at PG 91, 109](../history/command-and-touch.md#the-hardest-passage-642)
+now gives a reason to prefer the second reading. Maximus assigns
+bodily movement and the uttered voice to the flesh’s own activity.
+The following test retains the divine reading as a rival hypothesis.
 
 Even on the divine reading, I question one dependency in the
 [pilot](../../casaubon/reception.py). It requires both the account

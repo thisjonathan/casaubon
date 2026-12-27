@@ -106,7 +106,9 @@ def load(path=SOURCES / "catalog.json"):
 
 
 def _validate_selector(name, value):
-    if not isinstance(value, str) or not fold(value.strip()).strip():
+    if not isinstance(value, str) or not any(
+        not c.isspace() and c not in "\u200b\ufeff" for c in fold(value)
+    ):
         raise ValueError(f"--{name} expects nonblank text")
 
 

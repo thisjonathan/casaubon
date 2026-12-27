@@ -5,6 +5,7 @@ from itertools import permutations
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from . import explore
 
@@ -420,24 +421,16 @@ def main(argv=None):
     parser.add_argument("--output", required=True, type=Path, metavar="FILE")
     args = parser.parse_args(argv)
     page = render()
-    created = None
     try:
-        with args.output.open("x", encoding="utf-8", newline="\n") as output:
-            created = os.fstat(output.fileno())
-            if output.write(page) != len(page):
-                raise OSError("short write")
+        with TemporaryDirectory(dir=args.output.parent) as folder:
+            staged = Path(folder) / "patterns.html"
+            with staged.open("x", encoding="utf-8", newline="\n") as output:
+                if output.write(page) != len(page):
+                    raise OSError("short write")
+            # Publish only a closed file, and never replace another writer's output.
+            os.link(staged, args.output)
     except OSError as error:
-        reason = error.strerror or str(error)
-        # A failed open or a replacement at this name gives us nothing to remove.
-        if created is not None:
-            try:
-                if os.path.samestat(created, args.output.lstat()):
-                    args.output.unlink()
-            except FileNotFoundError:
-                pass
-            except OSError as cleanup:
-                reason += f" (cleanup failed: {cleanup})"
-        parser.error(f"{args.output}: {reason}")
+        parser.error(f"{args.output}: {error.strerror or error}")
 
 
 if __name__ == "__main__":

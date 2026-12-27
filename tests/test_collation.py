@@ -44,14 +44,46 @@ class CollationTests(unittest.TestCase):
         self.assertEqual(invalid.stdout, b"")
         self.assertIn(b"unknown passage", invalid.stderr)
 
+    def test_selection_requires_an_iterable_of_passage_ids(self):
+        for ids in ("nicaea-son", None, b"nicaea-son", bytearray(b"a"), memoryview(b"a"), 325):
+            with self.subTest(ids=ids):
+                with self.assertRaisesRegex(ValueError, "iterable of passage IDs") as error:
+                    self.collate(ids)
+                self.assertNotIn("unknown passage", str(error.exception))
+
+    def test_cli_invalid_selection_writes_no_report(self):
+        command = [sys.executable, "-B", "-m", "casaubon.collation"]
+        ids = ["nicaea-son", "nicaea-latin"]
+        for flags in ([], ["--json"]):
+            for extra, message in [
+                ([ids[0], "missing"], "duplicate passage 'nicaea-son'"),
+                (["missing", ids[0]], "unknown passage 'missing'"),
+            ]:
+                with self.subTest(flags=flags, extra=extra):
+                    result = subprocess.run(command + flags + ids + extra, cwd=ROOT,
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(message, result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+
     def test_passage_id_validation_and_recovery(self):
         ids = ["nicaea-son", "nicaea-latin"]
-        for selection in ([{}], [[]], [ids[0], {"id": ids[1]}, "missing"], [None]):
+        for selection, position in [
+            ([{}], 1), ([[]], 1), ([None], 1),
+            ([ids[0], {"id": ids[1]}, "missing"], 2), ([*ids, None], 3),
+        ]:
             with self.subTest(selection=selection):
-                with self.assertRaises((ValueError, TypeError)) as caught:
+                with self.assertRaisesRegex(ValueError, f"item {position}: passage ID must be a string"):
                     self.collate(selection)
-                self.assertIsInstance(caught.exception, ValueError)
-                self.assertIn("passage ID must be a string", str(caught.exception))
+
+        def stop_at_error():
+            yield ids[0]
+            yield None
+            self.fail("consumed the selection after an invalid ID")
+
+        with self.assertRaisesRegex(ValueError, "item 2"):
+            self.collate(stop_at_error())
 
         for selection, message in [
             (["nicaea-son", "missing", "nicaea-son", {}], "unknown passage 'missing'"),

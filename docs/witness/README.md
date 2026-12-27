@@ -72,10 +72,22 @@ For a different retained set or signature use the model API above.
 Suppose the eighth row of `fold.json` sends (c,b) to (a,a). Appending
 the correct assignment leaves two competing images for the same source.
 Even if the two rows agree, the file still breaks the rule that each
-source occurs once. The command reports the first repeated source in
-either case. The Python exception lets a reader distinguish the two.
+source occurs once. At the first repeated source, `--check` exits with
+status 2 and leaves stdout empty. The diagnostic on stderr identifies
+both assignments. For the competing rows in the full file it ends with
 
-Here are just the competing rows, renumbered from one.
+```text
+assignment 10: duplicate source ('c', 'b') with conflicting images (assignment 8: ('a', 'a'), assignment 10: ('b', 'b'))
+```
+
+If row 10 simply repeats row 8, the diagnostic instead says
+`with the same image (assignments 8 and 10: ('a', 'a'))`. In either
+case the checker stops before testing whether the images belong to
+the target. The file stays unchanged.
+
+In Python, `verify_json` exposes both proposals on `WitnessError`, a
+subclass of `ValueError`. Here are just the competing rows, renumbered
+from one.
 
 ```python
 from casaubon.witness import WitnessError, verify_json

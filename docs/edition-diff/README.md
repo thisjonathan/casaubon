@@ -11,8 +11,15 @@ python3.12 -B -m casaubon.edition_diff sources/catalog.json draft.json --json
 For a baseline, supply `sources/catalog.json` twice. Expect
 `No catalog changes.` or three empty JSON objects under `added`, `removed`
 and `changed`. A successful comparison exits 0 even when differences exist.
-Read, validation or alignment errors exit 2 with a diagnostic on stderr
-and no partial report. Keep any redirected output separate from both inputs.
+Argument, read, validation and alignment errors exit 2 with a diagnostic
+on stderr and no report on stdout. Keep any redirected output separate
+from both inputs.
+
+In either mode, diagnostics escape nonprintable characters in arguments
+and filenames. A line feed appears as `\n` and an escape character as `\x1b`,
+so a stray argument cannot put `Changed nicaea-before` on a new line.
+Only the diagnostic changes. The command opens the filenames as supplied
+and validates the earlier snapshot first.
 
 ## Try a hypothetical remapping
 

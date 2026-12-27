@@ -126,3 +126,61 @@ class EditionDiffTests(unittest.TestCase):
         self.assertEqual(run.stdout, "")
         self.assertIn("not a direct grant", run.stderr)
         self.assertNotIn("Traceback", run.stderr)
+
+    def test_surplus_argument_cannot_add_a_report_heading(self):
+        self.write([self.rows["nicaea-before"]], [self.rows["arius-before"]])
+        originals = self.left.read_bytes(), self.right.read_bytes()
+        for flags in ([], ["--json"]):
+            with self.subTest(flags=flags):
+                run = self.cli(*flags, "extra.json\nChanged nicaea-before")
+                self.assertEqual(run.returncode, 2)
+                self.assertEqual(run.stdout, "")
+                self.assertNotIn("Changed nicaea-before", run.stderr.splitlines())
+                self.assertIn(r"extra.json\nChanged nicaea-before", run.stderr)
+                self.assertEqual((self.left.read_bytes(), self.right.read_bytes()), originals)
+
+    def test_single_control_and_ordinary_surplus_arguments(self):
+        self.right = self.left
+        self.left.write_text(json.dumps([self.rows["nicaea-before"]]), encoding="utf-8")
+        for flags in ([], ["--json"]):
+            for argument, expected in (("\n", r"\n"), ("\x1b", r"\x1b"),
+                                       ("extra.json", "extra.json")):
+                with self.subTest(flags=flags, argument=argument):
+                    run = self.cli(*flags, argument)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertEqual(run.stdout, "")
+                    diagnostic = run.stderr.partition("unrecognized arguments: ")[2]
+                    self.assertEqual(diagnostic, expected + "\n")
+
+    def test_filename_escaping_and_repair_in_validation_order(self):
+        row = self.rows["nicaea-before"]
+        self.right = self.right.with_name("right\n\x1b.json")
+        for flags in ([], ["--json"]):
+            with self.subTest(flags=flags):
+                self.write([row, row], [dict(row, grants=["priorabsence(word)"])])
+                for path, name, reason in (
+                    (self.left, "left", "duplicate passage nicaea-before"),
+                    (self.right, r"right\n\x1b.json", "not a direct grant of 325"),
+                ):
+                    originals = self.left.read_bytes(), self.right.read_bytes()
+                    run = self.cli(*flags)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertEqual(run.stdout, "")
+                    self.assertIn(name, run.stderr)
+                    self.assertIn(reason, run.stderr)
+                    if path == self.left:
+                        self.assertNotIn("not a direct grant", run.stderr)
+                    self.assertNotIn("right\n", run.stderr)
+                    self.assertNotIn("\x1b", run.stderr)
+                    self.assertEqual((self.left.read_bytes(), self.right.read_bytes()), originals)
+                    path.write_text(json.dumps([row]), encoding="utf-8")
+                originals = self.left.read_bytes(), self.right.read_bytes()
+                run = self.cli(*flags)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertEqual(run.stderr, "")
+                if flags:
+                    self.assertEqual(json.loads(run.stdout),
+                                     {"added": {}, "removed": {}, "changed": {}})
+                else:
+                    self.assertEqual(run.stdout, "No catalog changes.\n")
+                self.assertEqual((self.left.read_bytes(), self.right.read_bytes()), originals)

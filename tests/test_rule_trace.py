@@ -1,13 +1,49 @@
 """Check dependencies against session declarations, including shared scopes."""
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import unittest
 
-from casaubon import certify
+from casaubon import certify, dialogue
 from casaubon.dialogue import examples
 from casaubon.registry import AGDA
 
 
 class RuleTraceTests(unittest.TestCase):
+    def test_emit_counts_one_shot_samples_before_writing(self):
+        rows = dialogue.run(["C uses 431", "C by title"], quiet=True).samples
+        self.assertEqual(len(rows), 1)
+        with TemporaryDirectory() as folder:
+            for module, samples in (("Empty", []), ("Short", rows)):
+                path = Path(folder) / f"{module}.agda"
+                expected = certify.sessions(samples, module=module).encode("utf-8")
+                for kind in (list, iter):
+                    with self.subTest(module=module, kind=kind):
+                        notice = StringIO()
+                        with redirect_stdout(notice):
+                            dialogue.emit(kind(samples), path)
+                        self.assertEqual(path.read_bytes(), expected)
+                        self.assertEqual(notice.getvalue(),
+                                         f"Wrote {len(samples)} query certificates to {path}.\n")
+                        path.unlink()
+
+                path.write_bytes(b"keep")
+                notice = StringIO()
+                with redirect_stdout(notice), self.assertRaises(FileExistsError):
+                    dialogue.emit(iter(samples), path)
+                self.assertEqual(path.read_bytes(), b"keep")
+                self.assertEqual(notice.getvalue(), "")
+
+            bad = Path(folder) / "Invalid.agda"
+            invalid = (*rows[0][:3], "open", "invalid")
+            notice = StringIO()
+            with redirect_stdout(notice), self.assertRaisesRegex(ValueError, "sample 2"):
+                dialogue.emit(iter([*rows, invalid]), bad)
+            self.assertFalse(bad.exists())
+            self.assertEqual(notice.getvalue(), "")
+
     def test_checked_in_answers(self):
         self.assertTrue(hasattr(certify, "session_trace"))
         rows = examples()

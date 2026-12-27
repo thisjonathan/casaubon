@@ -174,6 +174,30 @@ class SnapshotTests(unittest.TestCase):
                 invoke("-B", "-m", "casaubon.catalog_sqlite", str(target))
                 with self.sql.readonly(target) as db:
                     self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+                    self.assertEqual(
+                        db.execute("SELECT document, literal, locator FROM grants "
+                                   "ORDER BY position").fetchall(),
+                        [(key, grant, loc) for key, doc in DOCS.items()
+                         for grant, loc in doc.claims.items()],
+                    )
+
+    def test_cli_missing_parent_and_recovery(self):
+        target = self.path.parent / "missing" / "x"
+        for suffix in ("/", "/.", ""):
+            with self.subTest(suffix=suffix):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-m", "casaubon.catalog_sqlite", str(target) + suffix],
+                    cwd=ROOT, capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertIn("filename" if suffix else target.parent.name, result.stderr)
+                self.assertEqual(list(self.path.parent.iterdir()), [])
+        target.parent.mkdir()
+        invoke("-B", "-m", "casaubon.catalog_sqlite", str(target))
+        with self.sql.readonly(target) as db:
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
 
     def test_export_requires_filename(self):
         for suffix in ("/", "/."):

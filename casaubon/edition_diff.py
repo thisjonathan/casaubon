@@ -113,8 +113,14 @@ def _report(report):
                     yield f"    Sign reversal  {reversal['before']} → {reversal['after']}"
 
 
+class _ArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        printable = "".join(c if c.isprintable() else ascii(c)[1:-1] for c in message)
+        super().error(printable)
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("--json", action="store_true", help="emit structured changes")
@@ -122,7 +128,7 @@ def main(argv=None):
     try:
         report = compare(args.before, args.after)
     except (OSError, ValueError, RecursionError) as error:
-        parser.error("".join(c if c.isprintable() else ascii(c)[1:-1] for c in str(error)))
+        parser.error(str(error))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

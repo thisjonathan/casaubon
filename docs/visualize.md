@@ -25,6 +25,13 @@ side. With the full record, **Support families** shows what happened
 to the proof carried by both witnesses. The smaller diagram can be
 checked against the [explicit list of collapses](research/agreement-topology.md#a-certificate-for-the-shape-of-the-loop).
 
+The last three rows in **How large is a witness?** try a [fourth
+witness](research/agreement-topology.md#a-fourth-witness). John of
+Damascus supplies the Marian title, suffering and crucifixion in
+IV.7. His discussion of Christ’s mind in III.6 changes the second
+loop only if both chapters count as one witness. These rows always
+start with the registered collection.
+
 ## How to generate a fresh edition
 
 What can we learn about the grounds of a judgment from the judgment
@@ -72,10 +79,13 @@ cohomology over the field of two elements for the full collection.
 A separate calculation checks whether this particular triangle
 survives among all the other witnesses.
 
-The two ways of making the hole disappear have different meanings.
-Withholding **Cyril12 · suffering** removes a side while preserving
-every individual verdict. After a reset, **Shared verdicts** fills
-the triangle because all three witnesses affirm suffering. The
+Withholding **Cyril12 · suffering** removes a side. After **Reset**,
+recording suffering directly at **553 · Anathema 3** fills the face.
+The council’s own [wording](research/agreement-topology.md#what-did-the-council-itself-say)
+warrants testing this second reading. Both edits preserve every
+individual verdict. Selecting 553 shows which proofs the council can
+now supply. With all edits reset, **Shared verdicts** fills the same
+face by asking only whether each witness affirms suffering. The
 **Anathema I** option adds the Marian title to the excerpt from XII.
 With the human mind selected, the loop then survives for the pair
 but bounds a face in the three-question union.

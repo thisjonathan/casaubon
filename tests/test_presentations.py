@@ -145,7 +145,8 @@ class Dowker(unittest.TestCase):
     def test_documentary_scale(self):
         scale = self.atlas["passage"]["scale"]
         expected = {"clauses": [0, 0, 0], "xii": [1, 1, 1], "separate": [1, 1, 1],
-                    "together": [0, 1, 0], "letter": [1, 1, 2]}
+                    "together": [0, 1, 0], "letter": [1, 1, 2],
+                    "john4": [0, 1, 0], "chapters": [0, 1, 0], "john": [0, 0, 0]}
         self.assertEqual({k: v["ranks"] for k, v in scale.items()}, expected)
         # Compute faces from intersections without calling the support finder.
         for unit, ranks in expected.items():
@@ -159,6 +160,12 @@ class Dowker(unittest.TestCase):
                 grants["Cyril12"] |= {T}
             if unit == "letter":
                 grants["Cyril12"] |= grants.pop("431")
+            if unit in ("john4", "chapters", "john"):
+                grants["IV.7"] = frozenset({P, K, T})
+            if unit == "chapters":
+                grants["III.6"] = frozenset({P, M})
+            if unit == "john":
+                grants["IV.7"] |= {P, M}
             self.assertEqual(len(grants), scale[unit]["count"])
             groups = ((P, T), (P, M), (P, T, M))
             families = [[] for _ in groups]
