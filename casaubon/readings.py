@@ -466,14 +466,41 @@ def _cost_report(result):
         yield "Minimum  " + (", ".join(subset) or "(empty set)")
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key {key!r}.")
+        result[key] = value
+    return result
+
+
+def _invalid_constant(value):
+    raise ValueError(f"Invalid JSON number {value}.")
+
+
+def _batch(document):
+    try:
+        request = json.load(sys.stdin, object_pairs_hook=_unique_object,
+                            parse_constant=_invalid_constant)
+    except (ValueError, RecursionError) as error:
+        raise ValueError(f"Invalid --batch JSON on stdin: {error}") from error
+    if not isinstance(request, dict) or request.keys() != {"questions", "left", "right"}:
+        raise ValueError("Give one JSON object with exactly questions, left and right.")
+    return reading_delta(document=document, **request)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python3 -m casaubon.readings", description=__doc__,
         epilog="Examples: %(prog)s 'one hypostasis' Tert25 --credits and "
                "%(prog)s 'one will' 681 2014 --direct")
-    parser.add_argument("phrase", help="quoted phrase, e.g. 'one will' or '!God suffered'")
+    parser.add_argument("phrase", nargs="?", help="quoted phrase, e.g. 'one will' or '!God suffered'")
     parser.add_argument("documents", metavar="DOCUMENT", nargs="*",
                         help="case-sensitive keys (omit with --cost for all documents)")
+    parser.add_argument("--batch", metavar="DOCUMENT", action="append",
+                        help="compare questions, left and right from one JSON object on stdin "
+                             "and print changed answers as JSON")
     parser.add_argument("--reading", metavar="SENSE", action="append",
                         help="mark a sense without hiding the others. If repeated, all senses "
                              "must be valid and the last is selected")
@@ -494,6 +521,19 @@ def main(argv=None):
                              "Each N must be nonnegative. The last value applies")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
     args = parser.parse_intermixed_args(argv)
+    if args.batch:
+        if (len(args.batch) != 1 or args.phrase is not None or args.documents or args.reading
+                or args.direct or args.with_passages or args.credits or args.json
+                or args.cost or args.all_minima or args.max_checks):
+            parser.error("Use --batch DOCUMENT once, without a phrase or table or cost options.")
+        try:
+            rows = _batch(args.batch[0])
+        except ValueError as error:
+            parser.error(str(error))
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return
+    if args.phrase is None:
+        parser.error("Give a phrase or use --batch DOCUMENT.")
     if args.cost and args.direct:
         parser.error("--cost cannot be combined with --direct")
     if args.cost and (args.reading is not None or args.with_passages or args.credits):

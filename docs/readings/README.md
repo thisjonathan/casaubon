@@ -180,8 +180,31 @@ With `credits=True` or `--credits`, entries also include `work` and
 
 ### Which questions change when the readings change?
 
-`reading_delta` holds one document fixed while the readings vary. Its
-inputs are the original question bodies without speaker names or `?`.
+Before B introduces Cairo, the two speakers disagree about what “one
+will” counts. Repeating `--reading` in a table checks every choice but
+marks only the last one. The following command compares A’s reading on
+the left with B’s on the right over the same council clauses. It runs
+offline from the repository root.
+
+```sh
+python3.12 -B -m casaubon.readings --batch 681 <<'JSON'
+{"questions":["one will"],"left":{"will":"natural"},"right":{"will":"personal"}}
+JSON
+```
+
+The JSON list contains one change at position 1, from `opposed` on the
+natural reading to `open` on the personal reading. With `personal` on
+both sides the result is `[]`. Since each comparison holds one document
+fixed, neither choice can supply Cairo’s additional premise.
+
+`--batch DOCUMENT` takes no other options or positional arguments. It
+reads one JSON object from standard input with exactly three fields.
+`questions` is an array of question bodies without speaker names or
+`?`, and `left` and `right` are objects mapping axes to senses. Keys
+must be unique within each object. Invalid input exits with status 2
+and a diagnostic on stderr, leaving stdout empty even if an earlier
+question changed. The command returns the same list as `reading_delta`
+in Python.
 
 ```python
 from casaubon.readings import reading_delta
@@ -194,7 +217,7 @@ print(reading_delta(["one will"], "681", {}, {"will": "personal"}))
 print(reading_delta(["one nature"], "553", {"nature": "fusion"}, {"nature": "number"}))
 ```
 
-Only position 1 changes in the first comparison. Under the
+Only position 1 changes in the first Python comparison. Under the
 [681 Exposition](../../sources/07-wills/case.json), `count(naturalwills,one)`
 is **OPPOSED** and `count(personalwills,one)` is **OPEN**. The explicit
 formula stays fixed and both sides leave “one nature” ambiguous. In the
@@ -214,11 +237,12 @@ keeps its original `question` spelling and one-based `position`, including
 repetitions. Each side has `claim`, `verdict` and `ambiguous`. Identical
 answers disappear, so an empty list means no changes among the questions
 asked. Both sides use the same document closure without local commitments
-or pooling. This comparison produces no certificates.
+or pooling. Neither `--batch` nor `reading_delta` produces proof trees
+or Agda certificates.
 
-The questions form a list or tuple of signed phrases or typed formulas.
-Each environment
-maps case-sensitive reading axes to senses as in `A read will natural`.
+In Python the questions form a list or tuple of signed phrases or typed
+formulas. Each environment maps case-sensitive reading axes to senses
+as in `A read will natural`.
 An omitted axis stays unresolved. Invalid axes or senses on either side
 raise `ValueError` even when unused, as do unknown document keys and invalid
 questions. An ill-typed question stops the comparison.
