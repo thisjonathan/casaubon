@@ -1,8 +1,9 @@
 """Check the offline map data, keyboard bindings and export recovery."""
 from contextlib import redirect_stderr
-from errno import ENOSPC
+from errno import EIO, ENOSPC
 from io import StringIO
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -60,6 +61,55 @@ class ExportTests(unittest.TestCase):
                 self.assertEqual(target.read_bytes(), expected)
                 self.assert_rejected(target)
                 self.assertEqual(target.read_bytes(), expected)
+
+    def test_replacement_at_failed_write_cleanup(self):
+        original_open, unlink = Path.open, os.unlink
+
+        def faulty_open(path, *args, **kwargs):
+            stream = original_open(path, *args, **kwargs)
+            write = stream.write
+
+            def fail(page):
+                write(page[:128])
+                stream.flush()
+                raise OSError(ENOSPC, "write failure")
+
+            stream.write = fail
+            return stream
+
+        def replace_before_unlink(path, *args, **kwargs):
+            # Interleave the other writer at the last possible moment.
+            if not target.exists():
+                target.touch(exist_ok=False)
+            replacement.replace(target)
+            if cleanup_fails:
+                raise OSError(EIO, "cleanup failure")
+            unlink(path, *args, **kwargs)
+
+        for cleanup_fails in (False, True):
+            with self.subTest(cleanup_fails=cleanup_fails), TemporaryDirectory() as folder:
+                target = Path(folder) / "patterns.html"
+                replacement = Path(folder) / "other.html"
+                replacement.write_bytes(b"sentinel")
+                with patch.object(Path, "open", faulty_open), patch.object(
+                        os, "unlink", replace_before_unlink):
+                    message = self.assert_rejected(target)
+                self.assertTrue(target.is_file())
+                self.assertEqual(target.read_bytes(), b"sentinel")
+                self.assertIn("write failure", message)
+                if cleanup_fails:
+                    self.assertIn("cleanup failure", message)
+                else:
+                    self.assertEqual(list(target.parent.iterdir()), [target])
+
+    def test_cleanup_error_identifies_completed_export(self):
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "patterns.html"
+            with patch.object(os, "unlink", side_effect=OSError(EIO, "cleanup failure")):
+                message = self.assert_rejected(target)
+            self.assertEqual(target.read_bytes(), pattern_atlas.render().encode("utf-8"))
+            self.assertIn("published", message)
+            self.assertIn("cleanup failure", message)
 
     def test_another_writer_can_claim_the_destination(self):
         with TemporaryDirectory() as folder:

@@ -416,21 +416,35 @@ update();
 """
 
 
+def _publish(staged, destination, page):
+    with staged.open("x", encoding="utf-8", newline="\n") as output:
+        if output.write(page) != len(page):
+            raise OSError("short write")
+    # Only this operation claims the destination. Cleanup owns the staging tree.
+    os.link(staged, destination)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path, metavar="FILE")
     args = parser.parse_args(argv)
     page = render()
+    folder = failure = None
     try:
         with TemporaryDirectory(dir=args.output.parent) as folder:
-            staged = Path(folder) / "patterns.html"
-            with staged.open("x", encoding="utf-8", newline="\n") as output:
-                if output.write(page) != len(page):
-                    raise OSError("short write")
-            # Publish only a closed file, and never replace another writer's output.
-            os.link(staged, args.output)
+            try:
+                _publish(Path(folder) / "patterns.html", args.output, page)
+            except OSError as error:
+                # Keep the original reason even if directory cleanup also fails.
+                failure = error.strerror or str(error) or "export failed"
     except OSError as error:
-        parser.error(f"{args.output}: {error.strerror or error}")
+        reason = error.strerror or str(error)
+        if folder is None:
+            parser.error(f"{args.output}: {reason}")
+        parser.error(f"{args.output}: {failure or 'published'}. "
+                     f"Cleanup of {folder} failed: {reason}")
+    if failure is not None:
+        parser.error(f"{args.output}: {failure}")
 
 
 if __name__ == "__main__":
