@@ -8,6 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from casaubon import lint
 from casaubon.registry import ROOT
@@ -64,6 +65,8 @@ class EditorDiagnosticsTests(unittest.TestCase):
             bad.write_bytes(data)
             rows = self.cli("--json", "--ranges", bad, missing,
                             "sources/07-wills/dialogue.txt", status=2)
+            self.assertEqual(self.cli("--json", bad, status=2), [
+                {k: rows[0][k] for k in ("file", "line", "severity", "code", "message")}])
         stdin = self.cli("--ranges", data=data, status=2)[0]
         self.assertEqual([(r["line"], r["reason"]) for r in rows],
                          [(2, "invalid_utf8"), (None, "unreadable"), (3, "ambiguous")])
@@ -114,15 +117,48 @@ class EditorDiagnosticsTests(unittest.TestCase):
                             (case, 3, "AMBIGUOUS", "ambiguous")])
                         self.assertEqual(rows, [row for path in (first, name, case)
                                                 for row in lint.check_input(path, ranges=True)])
+                        self.assertEqual([r["severity"] for r in rows],
+                                         ["error", "error", "warning", "error", "warning"])
+                        with TextIOWrapper(writer()) as out, redirect_stdout(out):
+                            status = lint.main(["--json", str(first), name, case])
+                            plain = out.buffer.getvalue()
+                        self.assertEqual(status, 2)
+                        self.assertTrue(plain.endswith(b"]\n"), plain)
+                        fields = ("file", "line", "severity", "code", "message")
+                        self.assertEqual(json.loads(plain), [{k: r[k] for k in fields} for r in rows])
+
+    def test_empty_stdin_one_byte_writes(self):
+        class OneByteWriter(BytesIO):
+            def write(self, data):
+                return super().write(data[:1])
+
+        for mode in ("--json", "--ranges"):
+            with (self.subTest(mode=mode),
+                  TextIOWrapper(BytesIO()) as stdin, patch.object(sys, "stdin", stdin),
+                  TextIOWrapper(OneByteWriter()) as out, redirect_stdout(out)):
+                self.assertEqual(lint.main([mode]), 0)
+                self.assertEqual(out.buffer.getvalue(), b"[]\n")
 
     def test_stalled_output_does_not_report_batch_status(self):
         class StalledWriter(BytesIO):
+            stalled = False
+            result = None
+
             def write(self, data):
-                return None
+                if self.stalled:
+                    raise AssertionError("retried a stalled write")
+                self.stalled = True
+                return self.result
 
         with TextIOWrapper(StalledWriter()) as out, redirect_stdout(out):
             with self.assertRaises(OSError):
                 lint.main(["--ranges", chr(0)])
+
+        with (TextIOWrapper(BytesIO()) as stdin, patch.object(sys, "stdin", stdin),
+              TextIOWrapper(StalledWriter()) as out, redirect_stdout(out)):
+            out.buffer.result = 0
+            with self.assertRaises(OSError):
+                lint.main(["--ranges"])
 
     def test_pooled_phrase_reasons_preserve_rejections_and_ranges(self):
         data = (b"A ~ fusion\nB ~ fusion\n"
