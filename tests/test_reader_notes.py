@@ -1,9 +1,14 @@
 """Check the portable reading list embedded in the offline desk."""
 import hashlib
 import json
+import os
 import re
 import unittest
+from contextlib import redirect_stderr
 from dataclasses import replace
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from casaubon import catalog, reader
@@ -14,6 +19,100 @@ from tests.test_reader import snapshot
 def keyboard_plans(guide):
     return [json.loads(block) for block in re.findall(
         r"```json\n(\{.*?\})\n```", guide, re.DOTALL)]
+
+
+class DeskOutputTests(unittest.TestCase):
+    def assert_cli_error(self, destination, message, *extra):
+        errors = StringIO()
+        with redirect_stderr(errors), self.assertRaises(SystemExit) as caught:
+            reader.main(["--output", str(destination), *extra])
+        self.assertEqual(caught.exception.code, 2)
+        diagnostic = errors.getvalue()
+        self.assertIn("error: " + message, diagnostic)
+        self.assertNotIn("Traceback", diagnostic)
+        self.assertEqual(len(diagnostic.splitlines()), 2)
+        return diagnostic
+
+    def test_failed_write_leaves_name_free_for_retry(self):
+        original_open = Path.open
+        page = reader.render()
+        for size in (1, 0):
+            with self.subTest(size=size), TemporaryDirectory() as folder:
+                destination = Path(folder) / "desk.html"
+                prefixes = []
+
+                def failing_open(path, mode="r", *args, **kwargs):
+                    stream = original_open(path, mode, *args, **kwargs)
+                    if mode == "x":
+                        write = stream.write
+
+                        def fail(text):
+                            write(text[:size])
+                            stream.flush()
+                            prefixes.append(path.read_bytes())
+                            raise OSError("disk full")
+
+                        stream.write = fail
+                    return stream
+
+                with patch.object(Path, "open", failing_open):
+                    diagnostic = self.assert_cli_error(destination, "disk full")
+                self.assertEqual(prefixes, [b"<"[:size]])
+                self.assertFalse(destination.exists())
+                self.assertEqual(list(Path(folder).iterdir()), [])
+                reader.main(["--output", str(destination)])
+                self.assertEqual(destination.read_text(encoding="utf-8"), page)
+                self.assertEqual(destination.read_bytes(), page.encode("utf-8"))
+                self.assertIn(str(destination), diagnostic)
+
+    def test_close_error_names_output_and_allows_retry(self):
+        original_open = Path.open
+        with TemporaryDirectory() as folder:
+            destination = Path(folder) / "reading desk.html"
+
+            def failing_open(path, mode="r", *args, **kwargs):
+                stream = original_open(path, mode, *args, **kwargs)
+                if mode == "x":
+                    close = stream.close
+
+                    def fail_close():
+                        close()
+                        raise OSError("disk full on close")
+
+                    stream.close = fail_close
+                return stream
+
+            with patch.object(Path, "open", failing_open):
+                diagnostic = self.assert_cli_error(destination, "disk full on close")
+            self.assertFalse(destination.exists())
+            self.assertEqual(list(Path(folder).iterdir()), [])
+            reader.main(["--output", str(destination)])
+            self.assertEqual(destination.read_bytes(), reader.render().encode("utf-8"))
+            self.assertIn(str(destination), diagnostic)
+
+    def test_existing_desk_and_argument_precedence(self):
+        with TemporaryDirectory() as folder:
+            destination = Path(folder) / "desk.html"
+            destination.write_bytes(b"keep")
+            self.assert_cli_error(destination, "unrecognized arguments: --bad", "--bad")
+            self.assertEqual(destination.read_bytes(), b"keep")
+            self.assert_cli_error(destination, "refusing to overwrite")
+            self.assertEqual(destination.read_bytes(), b"keep")
+
+    def test_another_writer_claims_name_before_publication(self):
+        with TemporaryDirectory() as folder:
+            destination = Path(folder) / "desk.html"
+            link = os.link
+
+            def publish_after_competitor(source, target):
+                with destination.open("xb") as other:
+                    other.write(b"keep")
+                link(source, target)
+
+            with patch.object(os, "link", publish_after_competitor):
+                self.assert_cli_error(destination, "refusing to overwrite")
+            self.assertEqual(destination.read_bytes(), b"keep")
+            self.assertEqual(list(Path(folder).iterdir()), [destination])
 
 
 class ReadingListTests(unittest.TestCase):

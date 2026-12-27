@@ -269,10 +269,9 @@ module Permissions where
 
   -- Choose one argument per text. A single static policy must cover
   -- all rule occurrences, but citations stay at their original index.
-  module Readings {Text Atom Rule : Set}
-                  (body : Rule → List Atom) (head : Rule → Atom)
-                  (grants : Text → Atom → Set) (accept : Rule → Set) where
-    module Local (t : Text) = Program body head (grants t) accept
+  module Trees {Text Atom Rule : Set}
+               (body : Rule → List Atom) (head : Rule → Atom)
+               (grants : Text → Atom → Set) where
     module Raw = Horn grants body head
     open Raw using (read; fire)
 
@@ -283,6 +282,13 @@ module Permissions where
       root : ∀ {f : ∀ {p} → p ∈ body r → Tree t p} → Uses r (fire r f)
       below : ∀ {s} {f : ∀ {p} → p ∈ body s → Tree t p} →
               ∀ {p} (i : p ∈ body s) → Uses r (f i) → Uses r (fire s f)
+
+  module Readings {Text Atom Rule : Set}
+                  (body : Rule → List Atom) (head : Rule → Atom)
+                  (grants : Text → Atom → Set) (accept : Rule → Set) where
+    module Local (t : Text) = Program body head (grants t) accept
+    open Trees body head grants public
+    open Raw using (read; fire)
 
     record Routes (p : Atom) : Set where
       constructor routes
@@ -315,6 +321,83 @@ module Permissions where
     pointwise p =
       (λ ds → routes (λ t → At.forget t (ds t)) (λ t → At.used t (ds t))) ,
       λ rs t → At.restore t (Routes.tree rs t) (Routes.covers rs t)
+
+  -- Quantifying over policies raises the universe on the left only.
+  record Exact (A : Set₁) (B : Set) : Set₁ where
+    constructor exact
+    field
+      necessary : A → B
+      sufficient : B → A
+
+  module Policies {Text Atom Rule : Set}
+                  (body : Rule → List Atom) (head : Rule → Atom)
+                  (grants : Text → Atom → Set) (oppositeOf : Atom → Atom)
+                  (q : Atom) (required allowed : Rule → Set) where
+    open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to pack)
+    import Presentations
+    open Presentations.Sets Rule using (Pred; _⊆_; Join; first; other)
+    open Trees body head grants using (Tree; Uses)
+    module Under (S : Pred) = Readings body head grants S
+
+    -- A signed objection is itself a local proof. Refuting such a
+    -- proof at every index is a separate constructive obligation.
+    Clear : Pred → Set
+    Clear S = (t : Text) → Under.Local.Restricted S t (oppositeOf q) → ⊥
+
+    shrink : ∀ {S T} → S ⊆ T → Clear T → Clear S
+    shrink {S} {T} inc clear t d =
+      clear t (Under.At.restore T t (Under.At.forget S t d)
+                 (λ u → inc (Under.At.used S t d u)))
+
+    Family = (t : Text) → Tree t q
+
+    seed : Family → Pred
+    seed ds = Join required (λ r → Σ Text (λ t → Uses r (ds t)))
+
+    Solution : (Pred → Pred) → Set₁
+    Solution C = Σ Pred λ S → (required ⊆ S) × (S ⊆ allowed) × (C S ⊆ S) ×
+                              Under.Every S q × Clear S
+
+    Candidate : (Pred → Pred) → Set
+    Candidate C = Σ Family λ ds → (C (seed ds) ⊆ allowed) × Clear (C (seed ds))
+
+    module Closed (C : Pred → Pred)
+                  (extensive : ∀ {S} → S ⊆ C S)
+                  (monotone : ∀ {S T} → S ⊆ T → C S ⊆ C T)
+                  (idempotent : ∀ {S} → C (C S) ⊆ C S) where
+      -- Least for these trees. Another family may use different rules.
+      least : ∀ {S} → C S ⊆ S → required ⊆ S →
+              (rs : Under.Routes S q) → C (seed (Under.Routes.tree rs)) ⊆ S
+      least {S} closed lower rs x = closed (monotone include x)
+        where
+        include : seed (Under.Routes.tree rs) ⊆ S
+        include (first a) = lower a
+        include (other (pack t u)) = Under.Routes.covers rs t u
+
+      extract : Solution C → Candidate C
+      extract (pack S (lower , upper , closed , proofs , clear)) =
+        pack (Under.Routes.tree rs) ((λ x → upper (inc x)) , shrink inc clear)
+        where
+        rs = fst (Under.pointwise S q) proofs
+        inc = least closed lower rs
+
+      realize : Candidate C → Solution C
+      realize (pack ds (upper , clear)) =
+        pack S ((λ a → extensive (first a)) , upper , idempotent ,
+                snd (Under.pointwise S q) rs , clear)
+        where
+        S = C (seed ds)
+        rs : Under.Routes S q
+        rs = Under.routes ds (λ t u → extensive (other (pack t u)))
+
+      criterion : Exact (Solution C) (Candidate C)
+      criterion = exact extract realize
+
+    identityClosure : Pred → Pred
+    identityClosure S = S
+
+    independent : Exact (Solution identityClosure) (Candidate identityClosure)
+    independent = Closed.criterion identityClosure (λ x → x) (λ inc → inc) (λ x → x)
 
   -- The two routes to divine efficacy in the selected pair of texts.
   -- Only the inference from the possessive requires editorial permission.

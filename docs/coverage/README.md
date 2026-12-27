@@ -302,6 +302,41 @@ There is no cutoff. The score compares two counts in order, highest first.
 Ties retain registry order. Gaps with no selected uses have two zeros and an
 empty route list.
 
+#### Can a saved OPEN judgment cite a denial?
+
+At [case 07 line 8](../../sources/07-wills/dialogue.txt#L8), A asks whether
+the wills are opposed. The [mapping of the Exposition, natural volitions
+and action](../../sources/07-wills/case.json) records both `concord` and
+`!opposition` for `681`. The second grant answers A directly. With no
+documents or local commitments the same question is OPEN. Copying that
+answer into the council sample would give an editor a route to a denial
+while claiming that neither sign could be derived.
+
+```python
+from casaubon import catalog, coverage, dialogue
+
+samples = dialogue.run(["use 681", "A ? opposition"], label="trial", quiet=True).samples
+docs, local, query, verdict, source = samples[0]
+print(verdict)  # opposed
+try:
+    coverage.worklist(catalog.load(), [(docs, local, query, "open", source)])
+except ValueError as error:
+    print(error)  # sample 1: 'opposition' supplied 'open', derived 'opposed' (source 'trial line 2, A')
+```
+
+Before crediting a route, the worklist checks document keys in order,
+requires a canonical signed query and checks the saved verdict against
+both signs in the full closure. With or without `include_comparisons`, the
+first failure raises `ValueError` and returns no report. A comparison may
+still yield OPEN after restricting the evidence.
+
+The sample number counts judgments from one across the input, so it can
+diverge from the line number even in a short dialogue. Here the first
+judgment occurs on line 2 because line 1 selects the council. For a
+five-field sample the diagnostic also gives the saved source label to
+help locate the turn. The check establishes consistency with the supplied
+context but cannot verify the label itself.
+
 #### Check for alternative direct witnesses
 
 Each worklist row also lists `alternative_witnesses` in sample order. Each

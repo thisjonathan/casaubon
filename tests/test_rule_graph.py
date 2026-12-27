@@ -1,4 +1,6 @@
 """Query dependencies before any document or local grants are selected."""
+from collections import UserDict
+from types import MappingProxyType
 import unittest
 
 from casaubon import rulecheck
@@ -9,6 +11,51 @@ class RuleGraphTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(hasattr(rulecheck, "dependencies"))
         self.dependencies = rulecheck.dependencies
+
+    def test_rejects_nonmappings_before_iteration_or_query_validation(self):
+        query = "suffered(word,human)"
+        for check, args in ((rulecheck.validate_rules, ()), (rulecheck.diagnose_rules, ()),
+                            (self.dependencies, (query,)), (self.dependencies, (" ",))):
+            labels = iter(["cross"])
+            for rules in ([], labels, ["cross"], None):
+                with self.subTest(check=check.__name__, args=args, rules=rules):
+                    with self.assertRaises((ValueError, TypeError)) as error:
+                        check(rules, *args)
+                    self.assertIsInstance(error.exception, ValueError)
+                    self.assertEqual(str(error.exception), "rules must be a mapping")
+            with self.subTest(check=check.__name__, args=args):
+                self.assertEqual(list(labels), ["cross"])
+
+    def test_empty_and_single_rule_mappings(self):
+        query = "suffered(word,human)"
+        leaf = "crucified(word,human)"
+        empty = self.dependencies({}, query)
+        self.assertEqual(empty.routes, {})
+        self.assertEqual(empty.layers, ((query,),))
+        self.assertEqual(empty.leaves, (query,))
+
+        cross = {"cross": RULES["cross"]}
+        for rules in (cross, UserDict(cross), MappingProxyType(cross)):
+            with self.subTest(mapping=type(rules)):
+                graph = self.dependencies(rules, query)
+                self.assertEqual(graph.routes, {query: {"cross": (leaf,)}})
+                self.assertEqual(graph.layers, ((leaf,), (query,)))
+                self.assertEqual(graph.leaves, (leaf,))
+                self.assertEqual(rulecheck.validate_rules(rules), (leaf, query))
+                self.assertEqual(rulecheck.diagnose_rules(rules).alternatives, {})
+
+    def test_rule_errors_precede_blank_query_in_label_order(self):
+        duplicate = Rule(("x", "x"), "y", "trial")
+        blank_reason = Rule(("a",), "b", " ")
+        for rules in ({"A": duplicate, "Z": blank_reason},
+                      {"Z": blank_reason, "A": duplicate}):
+            with self.subTest(labels=tuple(rules)):
+                with self.assertRaises(ValueError) as error:
+                    self.dependencies(rules, " ")
+                self.assertEqual(str(error.exception), "rule A has duplicate premise 'x'")
+        with self.assertRaises(ValueError) as error:
+            self.dependencies({"Z": blank_reason}, " ")
+        self.assertEqual(str(error.exception), "rule Z needs a nonempty reason")
 
     def test_case_four_alternatives(self):
         original = list(RULES.items())

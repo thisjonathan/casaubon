@@ -3,9 +3,11 @@
 import argparse
 import hashlib
 import json
+import os
 from dataclasses import asdict
 from html import escape
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def _comparisons(passages):
@@ -538,11 +540,17 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         page = render()
-        with args.output.open("x", encoding="utf-8") as stream:
-            stream.write(page)
+        with TemporaryDirectory(dir=args.output.parent) as folder:
+            staged = Path(folder) / "desk.html"
+            with staged.open("x", encoding="utf-8", newline="") as stream:
+                stream.write(page)
+            # Publish only after close, without replacing a concurrent writer's file.
+            os.link(staged, args.output)
     except FileExistsError:
         parser.error(f"refusing to overwrite {args.output}")
-    except (OSError, ValueError) as error:
+    except OSError as error:
+        parser.error(f"{error} (output {args.output})")
+    except ValueError as error:
         parser.error(str(error))
 
 

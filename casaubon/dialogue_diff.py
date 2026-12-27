@@ -160,6 +160,17 @@ def render(rows):
     return "\n".join(lines)
 
 
+def _read_lines(path):
+    data = path.read_bytes()
+    try:
+        return data.decode("utf-8").splitlines()
+    except UnicodeDecodeError as error:
+        prefix = data[:error.start].decode("utf-8")
+        # Give splitlines a character on the failing line even after a separator.
+        line = len((prefix + "?").splitlines())
+        raise ValueError(f"{path}:{line} Invalid UTF-8 at byte {error.start + 1}.") from error
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("left", type=Path)
@@ -167,8 +178,7 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="include effective documents and claims")
     args = parser.parse_args(argv)
     try:
-        rows = compare(args.left.read_text(encoding="utf-8").splitlines(),
-                       args.right.read_text(encoding="utf-8").splitlines(),
+        rows = compare(_read_lines(args.left), _read_lines(args.right),
                        str(args.left), str(args.right))
     except (OSError, ValueError) as error:
         parser.error(_display(str(error)))

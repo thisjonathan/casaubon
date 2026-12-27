@@ -188,7 +188,11 @@ def render():
     questions = defaultdict(list)
     asked = defaultdict(set)
     for number, case in sorted(CASES.items()):
-        transcript = case.path.read_text(encoding="utf-8").splitlines()
+        transcript_path = f"sources/{case.name}/dialogue.txt"
+        try:
+            transcript = case.path.read_text(encoding="utf-8").splitlines()
+        except UnicodeDecodeError as error:
+            raise ValueError(f"{transcript_path}: {error}") from error
         used, turns = _replay(transcript, case.name)
         for key in used:
             used_in[key].append(number)
@@ -196,7 +200,7 @@ def render():
         definition = documents(case.books) if case.books else "Exercise without new documents"
         lines.extend([f"- Defines · {definition}", f"- Transcript uses · {documents(used)}", ""])
         if turns:
-            lines.extend([f"Questions in `sources/{case.name}/dialogue.txt`", ""])
+            lines.extend([f"Questions in `{transcript_path}`", ""])
         for line in sorted({turn.read_line for turn in turns if turn.read_line is not None}):
             mark(f"ref-read-{number}-{line}")
             lines.extend([f"Reading on line {line} · {_text(transcript[line - 1])}", ""])

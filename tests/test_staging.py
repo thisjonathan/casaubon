@@ -74,6 +74,37 @@ class StagingTests(unittest.TestCase):
                 self.assertEqual(self.path.read_bytes(), data)
         self.assertEqual({p: p.read_bytes() for p in SOURCES.rglob("*.json")}, sources)
 
+    def test_hostname_and_port_diagnostics(self):
+        def source_contents():
+            return {p: p.read_bytes() for p in SOURCES.rglob("*") if p.is_file()}
+
+        host = dict(field="url", message="edition host contains forbidden character '_'")
+        port = dict(field="url", message="port must be positive")
+        companion = dict(self.leo, id="trial-text", document=None, grants=[])
+        sources = source_contents()
+        for url, errors in (
+            ("https://a_b:0", [host, port]),
+            ("https://a_b", [host]),
+            ("https://a:0", [port]),
+            ("https://a", []),
+            ("https://a/a_b", []),
+            ("https://a:0/a_b", [port]),
+        ):
+            with self.subTest(url=url):
+                data = json.dumps([dict(self.leo, url=url), companion]).encode()
+                report = self.run_cli(data, 1 if errors else 0)
+                self.assertEqual(source_contents(), sources)
+                self.assertEqual(report, self.preview(self.path))
+                self.assertEqual(self.path.read_bytes(), data)
+                self.assertEqual(source_contents(), sources)
+                self.assertEqual(report["current"], 24)
+                self.assertEqual(report["projected"], 25 if errors else 26)
+                self.assertEqual(report["additions"], ["trial-text"] if errors else
+                                 ["trial-leo", "trial-text"])
+                self.assertEqual(report["records"], [
+                    dict(record=1, id="trial-leo", errors=errors),
+                    dict(record=2, id="trial-text", errors=[])])
+
     def test_authority_keeps_independent_diagnostics(self):
         rows = [dict(self.leo, url="https://a_b", locator=" ", grants=["suffered(word,human)"]),
                 dict(self.leo, id="trial-port", url="http://user@host:0")]

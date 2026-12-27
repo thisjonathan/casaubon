@@ -914,14 +914,14 @@ module PooledTitle where
       decideSign plus (V.certify v h) = fromStatus v h
       decideSign minus (V.certify v h) = fromStatus (swap v) (status-opposite title v h)
 
-      search : ∀ {n} {F : Fin n → Set} {G : Fin n → Set} →
-               (∀ z → Either (F z) (G z)) → Either (Σ (Fin n) F) (∀ z → G z)
-      search {zero} f = right (λ ())
-      search {suc n} {F} {G} f with f first
-      ... | left h = left (witness first h)
-      ... | right g with search {n} {λ z → F (next z)} {λ z → G (next z)} (λ z → f (next z))
-      ...   | left (witness z h) = left (witness (next z) h)
-      ...   | right rest = right λ { first → g ; (next z) → rest z }
+    search : ∀ {n} {F : Fin n → Set} {G : Fin n → Set} →
+             (∀ z → Either (F z) (G z)) → Either (Σ (Fin n) F) (∀ z → G z)
+    search {zero} f = right (λ ())
+    search {suc n} {F} {G} f with f first
+    ... | left h = left (witness first h)
+    ... | right g with search {n} {λ z → F (next z)} {λ z → G (next z)} (λ z → f (next z))
+    ...   | left (witness z h) = left (witness (next z) h)
+    ...   | right rest = right λ { first → g ; (next z) → rest z }
 
     module Family {n} (P : Fin n → Scope) where
       -- Pointwise agreement of both signs must persist against every partner.
@@ -981,6 +981,280 @@ module PooledTitle where
         add k s = transport (via B) , λ where
           (given (via A ()))
           (given (via B g)) → given g
+
+-- A hypothetical experiment on direct grants. Permission is a parameter
+-- of the whole trial, never a premise or a change to Councils.Derive.
+module PermissionTrials where
+  open import Agda.Builtin.Bool using (Bool) renaming (true to on; false to off)
+  open import Base using (_≢_; cong; ⊥-elim)
+  open PooledTitle.FinitePartners using (Sign; plus; minus)
+
+  infixr 6 _∧_
+  infixr 5 _∨_
+  _∨_ _∧_ : Bool → Bool → Bool
+  off ∨ b = b
+  on  ∨ b = on
+  off ∧ b = off
+  on  ∧ b = b
+
+  record Grants : Set where
+    constructor grants
+    field
+      child same divine word direct denied : Bool
+  open Grants
+
+  union : Grants → Grants → Grants
+  union (grants c i d w t n) (grants C I D W T N) =
+    grants (c ∨ C) (i ∨ I) (d ∨ D) (w ∨ W) (t ∨ T) (n ∨ N)
+
+  data Setting : Set where full titleOnly birthOnly neitherRule : Setting
+
+  -- With title withheld, permission for birth has no effect on either sign.
+  result : Setting → Grants → Sign → Bool
+  result _ x minus = denied x
+  result full x plus = direct x ∨ divine x ∧ (word x ∨ child x ∧ same x)
+  result titleOnly x plus = direct x ∨ divine x ∧ word x
+  result birthOnly x plus = direct x
+  result neitherRule x plus = direct x
+
+  Trial : Set
+  Trial = Setting × Grants
+
+  observe : Trial → Grants → Sign → Bool
+  observe (s , p) x = result s (union p x)
+
+  data Index : Set where CI CD ID D-only silent : Index
+
+  empty C I D W T : Grants
+  empty = grants off off off off off off
+  C = grants on  off off off off off
+  I = grants off on  off off off off
+  D = grants off off on  off off off
+  W = grants off off off on  off off
+  T = grants off off off off on  off
+
+  fixed : Index → Trial
+  fixed CI     = full , union C I
+  fixed CD     = full , union C D
+  fixed ID     = full , union I D
+  fixed D-only = titleOnly , D
+  fixed silent = neitherRule , empty
+
+  -- Each positive observation is a disjunction of direct grants.
+  -- Consequently it commutes with union, even across different settings.
+  bit : Grants → Index → Bool
+  bit x CI     = direct x ∨ divine x
+  bit x CD     = direct x ∨ word x ∨ same x
+  bit x ID     = direct x ∨ word x ∨ child x
+  bit x D-only = direct x ∨ word x
+  bit x silent = direct x
+
+  private
+    measured : ∀ x k → observe (fixed k) x plus ≡ bit x k
+    measured (grants _ _ off _ _ _) CI = refl
+    measured (grants _ _ on off _ _) CI = refl
+    measured (grants _ _ on on _ _) CI = refl
+    measured x CD = refl
+    measured (grants off _ _ _ _ _) ID = refl
+    measured (grants on _ _ _ _ _) ID = refl
+    measured x D-only = refl
+    measured x silent = refl
+
+    shuffle : ∀ a b c d → (a ∨ b) ∨ (c ∨ d) ≡ (a ∨ c) ∨ (b ∨ d)
+    shuffle on _ _ _ = refl
+    shuffle off off _ _ = refl
+    shuffle off on off _ = refl
+    shuffle off on on _ = refl
+
+    joined : ∀ p x k → bit (union p x) k ≡ (bit p k ∨ bit x k)
+    joined p x CI = shuffle (direct p) (direct x) (divine p) (divine x)
+    joined p x CD rewrite shuffle (word p) (word x) (same p) (same x) =
+      shuffle (direct p) (direct x) (word p ∨ same p) (word x ∨ same x)
+    joined p x ID rewrite shuffle (word p) (word x) (child p) (child x) =
+      shuffle (direct p) (direct x) (word p ∨ child p) (word x ∨ child x)
+    joined p x D-only = shuffle (direct p) (direct x) (word p) (word x)
+    joined p x silent = refl
+
+    decode : Setting → (Index → Bool) → Bool
+    decode full f = f CI ∧ f CD ∧ f ID
+    decode titleOnly f = f CI ∧ f D-only
+    decode birthOnly f = f silent
+    decode neitherRule f = f silent
+
+    correct : ∀ s x → result s x plus ≡ decode s (bit x)
+    correct full (grants _ _ _ _ on _) = refl
+    correct full (grants _ _ off _ off _) = refl
+    correct full (grants _ _ on on off _) = refl
+    correct full (grants off off on off off _) = refl
+    correct full (grants off on on off off _) = refl
+    correct full (grants on off on off off _) = refl
+    correct full (grants on on on off off _) = refl
+    correct titleOnly (grants _ _ _ _ on _) = refl
+    correct titleOnly (grants _ _ _ _ off _) = refl
+    correct birthOnly x = refl
+    correct neitherRule x = refl
+
+    agree : ∀ s f g → (∀ k → f k ≡ g k) → decode s f ≡ decode s g
+    agree full f g eq rewrite eq CI | eq CD | eq ID = refl
+    agree titleOnly f g eq rewrite eq CI | eq D-only = refl
+    agree birthOnly f g eq = eq silent
+    agree neitherRule f g eq = eq silent
+
+  sufficient : ∀ r x y → (∀ k → observe (fixed k) x r ≡ observe (fixed k) y r) →
+               ∀ q → observe q x r ≡ observe q y r
+  sufficient minus x y eq (s , p) = cong (denied p ∨_) (eq silent)
+  sufficient plus x y eq (s , p) =
+    trans (correct s (union p x))
+      (trans (agree s _ _ sameBits) (sym (correct s (union p y))))
+    where
+    sameBits : ∀ k → bit (union p x) k ≡ bit (union p y) k
+    sameBits k = trans (joined p x k)
+      (trans (cong (bit p k ∨_) (trans (sym (measured x k))
+        (trans (eq k) (measured y k)))) (sym (joined p y k)))
+
+  -- One speaker pair for each indispensable observation.
+  before after : Index → Grants
+  before CI = empty
+  before CD = empty
+  before ID = empty
+  before D-only = union C I
+  before silent = union W D
+  after CI = D
+  after CD = I
+  after ID = C
+  after D-only = W
+  after silent = T
+
+  Separates : Trial → Index → Set
+  Separates q k = observe q (before k) plus ≢ observe q (after k) plus
+
+  detected : ∀ k → Separates (fixed k) k
+  detected CI ()
+  detected CD ()
+  detected ID ()
+  detected D-only ()
+  detected silent ()
+
+  private
+    -- None of the ten speakers denies the title, even when the partner does.
+    unchanged : ∀ q k → observe q (before k) minus ≡ observe q (after k) minus
+    unchanged q CI = refl
+    unchanged q CD = refl
+    unchanged q ID = refl
+    unchanged q D-only = refl
+    unchanged q silent = refl
+
+    different : Bool → Bool → Bool
+    different off b = b
+    different on off = on
+    different on on = off
+
+    changed : ∀ a b → a ≢ b → different a b ≡ on
+    changed off off f = ⊥-elim (f refl)
+    changed off on _ = refl
+    changed on off _ = refl
+    changed on on f = ⊥-elim (f refl)
+
+    flag : Trial → Index → Bool
+    flag q k = different (observe q (before k) plus) (observe q (after k) plus)
+
+    -- Index the possible changes in a column by the five pairs in order.
+    data Sparse : Bool → Bool → Bool → Bool → Bool → Set where
+      firstOnly  : ∀ {b} → Sparse b off off off off
+      secondOnly : Sparse off on off off off
+      thirdOnly  : Sparse off off on off off
+      fourthOnly : Sparse off off off on off
+      fifthOnly  : Sparse off off off off on
+
+    sparse : ∀ q → Sparse (flag q CI) (flag q CD) (flag q ID)
+                           (flag q D-only) (flag q silent)
+    sparse (birthOnly , grants _ _ _ _ off _) = fifthOnly
+    sparse (birthOnly , grants _ _ _ _ on _) = firstOnly
+    sparse (neitherRule , grants _ _ _ _ off _) = fifthOnly
+    sparse (neitherRule , grants _ _ _ _ on _) = firstOnly
+    sparse (titleOnly , grants _ _ _ _ on _) = firstOnly
+    sparse (titleOnly , grants _ _ off off off _) = firstOnly
+    sparse (titleOnly , grants _ _ off on off _) = firstOnly
+    sparse (titleOnly , grants _ _ on off off _) = fourthOnly
+    sparse (titleOnly , grants _ _ on on off _) = firstOnly
+    sparse (full , grants _ _ _ _ on _) = firstOnly
+    sparse (full , grants _ _ off off off _) = firstOnly
+    sparse (full , grants _ _ off on off _) = firstOnly
+    sparse (full , grants _ _ on on off _) = firstOnly
+    sparse (full , grants off off on off off _) = firstOnly
+    sparse (full , grants on off on off off _) = secondOnly
+    sparse (full , grants off on on off off _) = thirdOnly
+    sparse (full , grants on on on off off _) = firstOnly
+
+    data Mark : Index → Bool → Bool → Bool → Bool → Bool → Set where
+      m₁ : ∀ {b c d e} → Mark CI on b c d e
+      m₂ : ∀ {a c d e} → Mark CD a on c d e
+      m₃ : ∀ {a b d e} → Mark ID a b on d e
+      m₄ : ∀ {a b c e} → Mark D-only a b c on e
+      m₅ : ∀ {a b c d} → Mark silent a b c d on
+
+    mark : ∀ q k → flag q k ≡ on → Mark k (flag q CI) (flag q CD) (flag q ID)
+                                           (flag q D-only) (flag q silent)
+    mark q CI e rewrite e = m₁
+    mark q CD e rewrite e = m₂
+    mark q ID e rewrite e = m₃
+    mark q D-only e rewrite e = m₄
+    mark q silent e rewrite e = m₅
+
+    unique : ∀ {a b c d e i j} → Sparse a b c d e →
+             Mark i a b c d e → Mark j a b c d e → i ≡ j
+    unique firstOnly m₁ m₁ = refl
+    unique secondOnly m₂ m₂ = refl
+    unique thirdOnly m₃ m₃ = refl
+    unique fourthOnly m₄ m₄ = refl
+    unique fifthOnly m₅ m₅ = refl
+
+  exclusive : ∀ q i j → Separates q i → Separates q j → i ≡ j
+  exclusive q i j x y = unique (sparse q)
+    (mark q i (changed _ _ x)) (mark q j (changed _ _ y))
+
+  open import Counting using (Fin)
+  open import Agda.Builtin.Sigma using (Σ) renaming (_,_ to witness; fst to index; snd to proof)
+  open PooledTitle using (Either; left; right)
+  open PooledTitle.FinitePartners using (search)
+
+  Same : Trial → Grants → Grants → Set
+  Same q x y = ∀ r → observe q x r ≡ observe q y r
+
+  Adequate : ∀ {n} → (Fin n → Trial) → Set
+  Adequate family = ∀ x y → (∀ z → Same (family z) x y) → ∀ q → Same q x y
+
+  -- Even a decoder allowed to consult both signs must distinguish the
+  -- five pairs. Search its finite family for five distinct positions.
+  lowerBound : ∀ {n} (family : Fin n → Trial) → Adequate family →
+               Σ (Index → Fin n) (λ f → ∀ i j → f i ≡ f j → i ≡ j)
+  lowerBound {n} family enough = witness position injective
+    where
+    decide : (a b : Bool) → Either (a ≢ b) (a ≡ b)
+    decide on off = left (λ ())
+    decide off on = left (λ ())
+    decide on on = right refl
+    decide off off = right refl
+
+    compare : ∀ k z → Either (Separates (family z) k) (Same (family z) (before k) (after k))
+    compare k z with decide (observe (family z) (before k) plus) (observe (family z) (after k) plus)
+    ... | left diff = left diff
+    ... | right eq = right λ { plus → eq ; minus → unchanged (family z) k }
+
+    find : ∀ k → Σ (Fin n) (λ z → Separates (family z) k)
+    find k with search {n} {λ z → Separates (family z) k}
+      {λ z → Same (family z) (before k) (after k)} (compare k)
+    ... | left hit = hit
+    ... | right eq = ⊥-elim (detected k (enough (before k) (after k) eq (fixed k) plus))
+
+    position : Index → Fin n
+    position k = index (find k)
+
+    injective : ∀ i j → position i ≡ position j → i ≡ j
+    injective i j e = exclusive (family (position j)) i j (move e (proof (find i))) (proof (find j))
+      where
+      move : ∀ {a b} → a ≡ b → Separates (family a) i → Separates (family b) i
+      move refl h = h
 
 module VoiceExchange where
   open import Base using (fst; snd)

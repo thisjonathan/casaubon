@@ -2,14 +2,18 @@
 from importlib.util import find_spec
 import inspect
 import json
+import subprocess
+import sys
 import unittest
 
 from casaubon.dialogue import close, status
 from casaubon.registry import DOCS, ROOT
+from casaubon.terms import SortError
 from tests.test_sources import invoke
 
 
 HUMAN = "suffered(word,human)"
+DIVINE = "suffered(word,divine)"
 CROSS = "crucified(word,human)"
 PRIOR = "!priorabsence(word)"
 
@@ -20,6 +24,68 @@ class RetractionTests(unittest.TestCase):
         from casaubon import retractions
         self.assertTrue(callable(getattr(retractions, "analyze", None)))
         self.analyze = retractions.analyze
+
+    def test_phrase_requires_a_typed_formula(self):
+        with self.assertRaises(SortError) as raised:
+            self.analyze("God suffered", docs=["Leo28"])
+        error = raised.exception
+        self.assertEqual((error.code, error.value), ("syntax", "God suffered"))
+        self.assertIn("signed typed formula", str(error))
+        self.assertNotIn("registered phrase", str(error))
+        for formula in (HUMAN, DIVINE):
+            self.assertIn(formula, str(error))
+
+    def test_wrong_sort_keeps_argument_details(self):
+        with self.assertRaises(SortError) as raised:
+            self.analyze("suffered(word,mary)", docs=["Leo28"])
+        error = raised.exception
+        self.assertEqual((error.code, error.head, error.position), ("wrong_sort", "suffered", 2))
+        self.assertEqual((error.expected, error.actual, error.value), ("Nature", "Person", "mary"))
+        self.assertEqual(str(error), "suffered argument 2 needs Nature, got mary (Person).")
+
+    def test_phrase_and_document_recovery(self):
+        command = [sys.executable, "-B", "-m", "casaubon.retractions"]
+        for mode in ([], ["--json"]):
+            for query, extra, diagnostic in (
+                ("God suffered", [], "signed typed formula"),
+                ("God suffered", ["--doc", "leo28"], "signed typed formula"),
+                (HUMAN, ["--doc", "leo28"], "Unknown document 'leo28'"),
+            ):
+                with self.subTest(mode=mode, query=query, extra=extra):
+                    result = subprocess.run(
+                        [*command, query, "--doc", "Leo28", *extra, *mode],
+                        cwd=ROOT, capture_output=True, encoding="utf-8")
+                    self.assertEqual((result.returncode, result.stdout), (2, ""))
+                    self.assertIn(diagnostic, result.stderr)
+                    self.assertNotIn("registered phrase", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+                    if query != HUMAN:
+                        self.assertNotIn("Unknown document", result.stderr)
+                        for formula in (HUMAN, DIVINE):
+                            self.assertIn(formula, result.stderr)
+
+        args = ("-B", "-m", "casaubon.retractions", HUMAN, "--doc", "Leo28", "--max-checks", "1")
+        text = invoke(*args)
+        self.assertIn("Baseline: SUPPORTED", text)
+        self.assertIn("Hypothetically withdraw [1] → OPEN", text)
+        report = json.loads(invoke(*args, "--json"))
+        self.assertEqual((report["baseline"], report["checked"], report["truncated"]),
+                         ("supported", 1, False))
+        self.assertEqual(report["solutions"], [dict(remove=report["eligible"], status="open")])
+
+    def test_guide_distinguishes_the_two_suffering_queries(self):
+        guide = (ROOT / "docs/retractions/README.md").read_text(encoding="utf-8")
+        self.assertIn("suffered(word,divine)", guide)
+        self.assertEqual(self.analyze("suffered(word,divine)", docs=["Leo28"])["baseline"], "open")
+        self.assertIn(f"casaubon.retractions '{DIVINE}' --doc Leo28 --max-checks 1", guide)
+        report = self.analyze(DIVINE, docs=["Leo28"], max_checks=1)
+        self.assertEqual((report["eligible"], report["solutions"]), ([], []))
+        self.assertEqual((report["checked"], report["truncated"]), (0, False))
+        args = ("-B", "-m", "casaubon.retractions", DIVINE, "--doc", "Leo28", "--max-checks", "1")
+        self.assertEqual(json.loads(invoke(*args, "--json")), report)
+        text = invoke(*args)
+        self.assertIn("Baseline: OPEN", text)
+        self.assertIn("No withdrawal changes this verdict.", text)
 
     def test_leo_excerpt_on_eligible_and_withdrawn_grant(self):
         self.assertIn("excerpts", inspect.signature(self.analyze).parameters)

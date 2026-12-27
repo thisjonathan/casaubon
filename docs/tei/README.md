@@ -157,8 +157,13 @@ bibliography record. The second includes even unmapped Latin passages.
 The third restricts the export to unmapped Greek passages and therefore
 has no back matter.
 
-`--document` takes an exact, case-sensitive key and excludes `--unlinked`.
-Either can accompany `--language` (`grc` or `la`, both by default).
+`--document` takes the exact, case-sensitive key of one registered document.
+In `catalog.search`, `seven` selects the seven councils and `none` selects
+an empty collection. The TEI exporter rejects both as unknown document keys.
+To select passages without a document mapping, use `--unlinked`.
+
+`--document` and `--unlinked` are mutually exclusive. Either can accompany
+`--language` (`grc` or `la`, both by default).
 Matching rows retain catalog order and only referenced documents appear.
 An unknown key, an empty intersection such as `--document Tert25 --language grc`
 or a repeated `--output`, `--document` or `--language` (even with identical

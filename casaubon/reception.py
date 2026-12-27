@@ -4,6 +4,7 @@ Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
 only to this experiment and never enter the registered dialogue language.
 """
+from collections.abc import Mapping
 from dataclasses import dataclass
 import json
 
@@ -145,3 +146,94 @@ def common_bridges(claim, *, trial=False, given=()):
         unions = (prior | route.bridges for prior in family for route in routes)
         family = theory.minimal(s for s in unions if not _RIVALS <= s)
     return theory.residual(family, given)
+
+
+def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
+    """Minimal additions proving claim everywhere and its opposite nowhere.
+
+    Supply a finite iterable of complete permission sets, or None for all
+    compatible choices. Only sets extending given qualify. An empty family
+    means impossible, while {frozenset()} means given already works.
+    """
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    routes = common_bridges(claim, trial=trial, given=given)
+    opposite = claim[1:] if claim.startswith("!") else "!" + claim
+    forbidden = {g.bridges for act in acts() for g in grounds(act, opposite, trial=trial)}
+
+    # Without further restrictions, shrinking to a proof cannot add opposition.
+    # A supplied family, however, need not contain that smaller assignment.
+    if admissible is None:
+        candidates = (given | route for route in routes)
+    else:
+        candidates = (_choices(s, available) for s in admissible)
+    solutions = (s for s in candidates
+                 if given <= s and any(route <= s for route in routes)
+                 and not any(block <= s for block in forbidden))
+    return theory.residual(solutions, given)
+
+
+def _joint_withdrawals(joint, given, allowed_cuts, claim, opposite, trial):
+    """Yield every successful withdrawal before comparing complete rows."""
+    _, available, _ = _program(trial)
+    works = acts()
+    proofs = {a: grounds(a, claim, trial=trial) for a in works}
+    objections = {a: grounds(a, opposite, trial=trial) for a in works}
+    for row in joint:
+        if not isinstance(row, Mapping) or row.keys() != works.keys():
+            raise ValueError("Expected one permission assignment for each work")
+        # Validate every coordinate, even if another already rules out the row.
+        try:
+            kept = {a: _choices(row[a], available) for a in works}
+        except TypeError as error:
+            raise ValueError("Expected an iterable of permissions per work") from error
+        if all(s <= given and (allowed_cuts is None or given - s in allowed_cuts)
+               and any(g.bridges <= s for g in proofs[a])
+               and not any(g.bridges <= s for g in objections[a])
+               for a, s in kept.items()):
+            yield frozenset((a, b) for a, s in kept.items() for b in given - s)
+
+
+def local_exceptions(claim, *, given, trial=False, admissible=None, joint=None):
+    """Minimal (act, permission) withdrawals leaving only the requested sign.
+
+    Start every act with the same valid assignment and retain all clauses.
+    Each act may retain any subset of given allowed by the optional finite
+    family admissible. Choices are independent unless joint supplies a finite
+    iterable of mappings from every act ID to its retained permissions.
+    When both restrictions are supplied, each row must satisfy both.
+    An empty family means impossible. A single empty set needs no exception.
+    """
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    allowed_cuts = None
+    if admissible is not None:
+        # Validate even ineligible assignments and reuse one-shot iterables.
+        choices = (_choices(s, available) for s in admissible)
+        allowed_cuts = {given - s for s in choices if s <= given}
+    opposite = claim[1:] if claim.startswith("!") else "!" + claim
+    if joint is not None:
+        return theory.minimal(_joint_withdrawals(joint, given, allowed_cuts, claim, opposite, trial))
+    repairs = {frozenset()}
+    for act in acts():
+        proofs = [g.bridges for g in grounds(act, claim, trial=trial) if g.bridges <= given]
+        if not proofs:
+            return frozenset()
+
+        # Every withdrawal breaking all opposing proofs contains a minimal cut.
+        cuts = {frozenset()}
+        for objection in grounds(act, opposite, trial=trial):
+            if objection.bridges <= given:
+                cuts = theory.minimal(cut | {b} for cut in cuts for b in objection.bridges)
+        if admissible is not None:
+            # A minimal cut may require further withdrawals under the policy.
+            cuts = theory.minimal(extra for extra in allowed_cuts
+                                  if any(cut <= extra for cut in cuts))
+        # Larger cuts cannot revive a lost proof of the requested sign.
+        local = [frozenset((act, b) for b in cut) for cut in cuts
+                 if any(proof.isdisjoint(cut) for proof in proofs)]
+        # Act labels make these coordinates disjoint, preserving minimality.
+        repairs = {prior | extra for prior in repairs for extra in local}
+        if not repairs:
+            break
+    return frozenset(repairs)

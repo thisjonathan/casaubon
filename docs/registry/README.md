@@ -141,7 +141,14 @@ The following checks apply to both the checked-in sources and
   names in parentheses. Names start with a lowercase ASCII letter and
   continue with lowercase ASCII letters or digits. Use no spaces. One
   optional leading `!` marks a signed denial, as in `!opposition`.
-  An empty string or a lone `!` reports the case file, document and locator.
+
+When discovery encounters an invalid literal, such as an empty string
+or a lone `!`, it reports the case file, document, locator and zero-based
+index within that passage’s list. For example, if document `X` has
+`"p": [null, null]`, the first error ends with
+`X passage 'p' has invalid literal None at index 0`. Changing the list
+to `["union", null]` moves the error to index 1. With `["union", "!fusion"]`,
+discovery accepts both grants in order.
 
 Discovery checks structure only. It does not fetch URLs, verify editions,
 read dialogue moves or decide whether a mapping is justified. For example,

@@ -1,5 +1,8 @@
 """Check collection coverage against the registry and interpreter."""
+from contextlib import contextmanager
 from html import escape, unescape
+from io import StringIO
+import os
 import re
 from tempfile import TemporaryDirectory
 import unittest
@@ -146,3 +149,122 @@ class CollectionTests(unittest.TestCase):
             with patch("sys.stderr"), self.assertRaises(SystemExit):
                 self.collection.main(args)
             self.assertEqual(path.read_text(encoding="utf-8"), "keep")
+            self.assertEqual(path.read_bytes(), b"keep")
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_failed_output_can_be_retried(self):
+        expected = self.collection.render().encode("utf-8")
+        original_open = Path.open
+
+        @contextmanager
+        def limited_open(path, mode="r", **kwargs):
+            nonlocal write_returned
+            if "x" not in mode:
+                with original_open(path, mode, **kwargs) as stream:
+                    yield stream
+                return
+            size = len(expected) + 1 if buffered else 8192
+            with original_open(path, mode, buffering=size, **kwargs) as stream:
+                raw = stream.buffer.raw
+                write = raw.write
+
+                def fail(data):
+                    write(data[:limit])
+                    raise OSError("output limit reached")
+
+                raw.write = fail
+                yield stream
+                # With the larger buffer, write returns before close flushes it.
+                self.assertEqual(path.stat().st_size, 0)
+                write_returned = True
+
+        for limit, buffered, alias in ((0, False, False), (1, False, False),
+                                       (1, True, False), (1, True, True)):
+            with self.subTest(limit=limit, buffered=buffered, alias=alias), TemporaryDirectory() as folder:
+                root = Path(folder)
+                parent = root
+                path = root / "collection.html"
+                if alias:
+                    parent = root / "real"
+                    (parent / "sub").mkdir(parents=True)
+                    (root / "alias").symlink_to("real/sub", target_is_directory=True)
+                    path = root / "alias" / ".." / "page"
+                before = set(parent.iterdir())
+                destination = parent / path.name
+                args = ["--output", str(path)]
+                write_returned = False
+                err = StringIO()
+                with patch.object(Path, "open", limited_open), patch("sys.stderr", err):
+                    with self.assertRaises(SystemExit) as failure:
+                        self.collection.main(args)
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("output limit reached", err.getvalue())
+                self.assertEqual(write_returned, buffered)
+                self.assertFalse(destination.exists())
+                self.assertEqual(set(parent.iterdir()), before)
+                self.collection.main(args)
+                self.assertEqual(destination.read_bytes(), expected)
+                self.assertEqual(set(parent.iterdir()), before | {destination})
+
+    def test_short_write_does_not_publish(self):
+        original_open = Path.open
+
+        def short_open(path, mode="r", **kwargs):
+            stream = original_open(path, mode, **kwargs)
+            if "x" in mode:
+                write = stream.write
+                stream.write = lambda text: write(text[:1])
+            return stream
+
+        for existing in (False, True):
+            with self.subTest(existing=existing), TemporaryDirectory() as folder:
+                path = Path(folder) / "collection.html"
+                args = ["--output", str(path)]
+                if existing:
+                    path.write_bytes(b"keep")
+                err = StringIO()
+                with patch.object(Path, "open", short_open), patch("sys.stderr", err):
+                    with self.assertRaises(SystemExit) as failure:
+                        self.collection.main(args)
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("incomplete collection", err.getvalue())
+                self.assertEqual(list(path.parent.iterdir()), [path] if existing else [])
+                if existing:
+                    self.assertEqual(path.read_bytes(), b"keep")
+                else:
+                    self.collection.main(args)
+                    self.assertEqual(path.read_bytes(), self.collection.render().encode("utf-8"))
+
+    def test_existing_destination_through_symlink_parent(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            real = root / "real"
+            (real / "sub").mkdir(parents=True)
+            (root / "alias").symlink_to("real/sub", target_is_directory=True)
+            path = root / "alias" / ".." / "page"
+            sentinel = b"existing\x00\xff"
+            (real / "page").write_bytes(sentinel)
+            with patch("sys.stderr"), self.assertRaises(SystemExit) as failure:
+                self.collection.main(["--output", str(path)])
+            self.assertEqual(failure.exception.code, 2)
+            self.assertEqual((real / "page").read_bytes(), sentinel)
+            self.assertCountEqual(real.iterdir(), [real / "sub", real / "page"])
+            self.assertCountEqual(root.iterdir(), [real, root / "alias"])
+
+    def test_destination_created_at_publication(self):
+        link = os.link
+        sentinel = b"other writer\x00\xff"
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "collection.html"
+
+            def competing_link(source, target):
+                self.assertFalse(path.exists())
+                path.write_bytes(sentinel)
+                link(source, target)
+
+            with patch("os.link", competing_link), patch("sys.stderr"):
+                with self.assertRaises(SystemExit) as failure:
+                    self.collection.main(["--output", str(path)])
+            self.assertEqual(failure.exception.code, 2)
+            self.assertEqual(path.read_bytes(), sentinel)
+            self.assertEqual(list(path.parent.iterdir()), [path])

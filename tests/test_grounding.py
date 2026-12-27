@@ -50,6 +50,23 @@ class GroundingTests(unittest.TestCase):
                 page = terms.GroundAtoms("count", bindings=bindings, limit=1)
                 self.assertEqual((list(page), page.total, page.truncated), ([], 0, False))
 
+    def test_one_shot_domain_rejected_without_consumption(self):
+        self.assertTrue(hasattr(terms, "GroundAtoms"))
+        for options in ({"limit": 1}, {"limit": 0},
+                        {"limit": 1, "bindings": {1: "one"}, "signs": (0,)}):
+            selection = iter(("word",))
+            with self.subTest(options=options), patch.dict(SORTS, Person=selection):
+                with patch.object(terms, "Atom") as atom:
+                    with self.assertRaisesRegex(ValueError, "Person.*reusable"):
+                        terms.GroundAtoms("proceeds", **options)
+                    atom.assert_not_called()
+                self.assertEqual(next(selection, None), "word")
+
+        with patch.dict(SORTS, Person=("word",)):
+            page = terms.GroundAtoms("proceeds", limit=1)
+            self.assertEqual((page.total, page.truncated, list(map(str, page))),
+                             (1, False, ["proceeds(word,word)"]))
+
     def test_repeated_domain_names_count_once(self):
         self.assertTrue(hasattr(terms, "GroundAtoms"))
         with patch.dict(SORTS, Faculty=("intellect", "intellect")):

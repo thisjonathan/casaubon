@@ -3,7 +3,8 @@ from itertools import combinations, product
 from pathlib import Path
 import unittest
 
-from casaubon import reception as r, theory
+from casaubon import agreement, reception as r, theory
+from casaubon.corpus import DOCS, RULES
 
 
 E = "essential-is-divine"
@@ -129,4 +130,96 @@ class ReceptionSupports(unittest.TestCase):
             clean = [s for s in proofs if all(r.read(a, bridges=s)[q] == "supported"
                                                for a in r.acts())]
             row = f"| {label} | {len(policies)} | {len(proofs)} | {len(clean)} |"
+            self.assertTrue(row in lines, row)
+
+
+GRANTS = {key: frozenset(doc.claims) for key, doc in DOCS.items()}
+JOHN, AUGUSTINE, CREED = "John1526", "Augustine5", "Quicumque"
+FATHER = "proceeds(spirit,father)"
+JOINT = "jointorigin(spirit,father,word)"
+TITLE = "theotokos(mary)"
+
+
+def representative_rows(blocks, pooled, records, sign, rules):
+    """One family per maximal success. The old proof may use any support."""
+    stock = frozenset.union(*records.values())
+    supports = theory.supports(stock, rules).requirements.get(sign, ())
+    suppliers = [{b for b in blocks if s <= pooled[b]} for s in supports]
+    for group in agreement.maximal(suppliers):
+        rows = []
+        for support in supports:
+            options = [[d for d in blocks[b] if support <= records[d]] for b in group]
+            rows.extend(dict(zip(group, names)) for names in product(*options))
+        yield rows
+
+
+def forward_groups(records, sign, rules):
+    # Failure alone rules out every group containing that record.
+    active = [d for d, grants in records.items() if sign in theory.closure(grants, rules)]
+    return {group for size in range(1, len(active) + 1)
+            for group in combinations(active, size)
+            if sign in theory.closure(frozenset.intersection(*(records[d] for d in group)), rules)}
+
+
+class UniformRepresentatives(unittest.TestCase):
+    def compare(self, pair, readings, sign, rules=RULES):
+        blocks = {"merged": pair}
+        blocks.update({d: (d,) for d in readings[0] if d not in pair})
+        # Complete unconstrained variables even when a block never succeeds.
+        families = [[{b: d} for d in names] for b, names in blocks.items()]
+        selections = [dict(zip(blocks, names)) for names in product(*blocks.values())]
+        counts = []
+        for records in readings:
+            pooled = {b: frozenset.union(*(records[d] for d in names))
+                      for b, names in blocks.items()}
+            families.extend(representative_rows(blocks, pooled, records, sign, rules))
+            successes = forward_groups(pooled, sign, rules)
+            counts.append(len(successes))
+            selections = [row for row in selections
+                          if forward_groups({b: records[d] for b, d in row.items()},
+                                            sign, rules) == successes]
+        self.assertEqual(theory.compatible(families),
+                         {frozenset(row.items()) for row in selections})
+        return counts, {row["merged"] for row in selections}
+
+    def test_creed_across_readings(self):
+        direct = {d: GRANTS[d] for d in (JOHN, AUGUSTINE, CREED)}
+        collective = {**direct, CREED: frozenset({JOINT, "!created(spirit)"})}
+        pair = (JOHN, AUGUSTINE)
+        self.assertEqual(self.compare(pair, [direct], FATHER), ([3], {JOHN}))
+        self.assertEqual(self.compare(pair, [collective], FATHER), ([3], {AUGUSTINE}))
+        self.assertEqual(self.compare(pair, [direct, collective], FATHER), ([3, 3], set()))
+        for reading, name in [(direct, JOHN), (collective, AUGUSTINE)]:
+            original = forward_groups(reading, FATHER, RULES)
+            self.assertEqual({g for g in original if len(g) > 1}, {(name, CREED)})
+            full = {**GRANTS, **reading}
+            self.assertEqual(self.compare(pair, [full], FATHER), ([9], set()))
+        # Either withdrawal removes the comparison with the collective creed.
+        without = {k: v for k, v in RULES.items() if k != "jointfather"}
+        self.assertEqual(self.compare(pair, [direct, collective], FATHER, without),
+                         ([3, 1], {JOHN}))
+        narrow = [{**row, AUGUSTINE: frozenset({"count(principles,one)"})}
+                  for row in (direct, collective)]
+        self.assertEqual(self.compare(pair, narrow, FATHER), ([3, 2], {JOHN}))
+        # A hypothetical witness with both premises can change proofs.
+        both = [{"trial": frozenset({FATHER, JOINT}), AUGUSTINE: row[AUGUSTINE],
+                 CREED: row[CREED]} for row in (direct, collective)]
+        self.assertEqual(self.compare(("trial", AUGUSTINE), both, FATHER), ([3, 3], {"trial"}))
+
+    def test_marian_mergers(self):
+        self.assertEqual(self.compare(("1994", "681"), [GRANTS], TITLE),
+                         ([10], {"1994", "681"}))
+        identity, child, god = "sameperson(child,word)", "born(child,mary,human)", "god(word)"
+        trial = {"a": frozenset({TITLE, identity}), "b": frozenset({TITLE, child, god}),
+                 "c": frozenset({identity, child, god})}
+        self.assertEqual(self.compare(("a", "b"), [trial], TITLE), ([3], set()))
+
+    def test_published_representatives(self):
+        paper = Path(__file__).resolve().parents[1] / "docs/research/theory.md"
+        lines = paper.read_text(encoding="utf-8").splitlines()
+        for label, creed in [("Distributive", GRANTS[CREED]),
+                             ("Collective", frozenset({JOINT, "!created(spirit)"}))]:
+            records = {JOHN: GRANTS[JOHN], AUGUSTINE: GRANTS[AUGUSTINE], CREED: creed}
+            counts, choices = self.compare((JOHN, AUGUSTINE), [records], FATHER)
+            row = f"| {label} | {counts[0]} | {', '.join(sorted(choices))} |"
             self.assertTrue(row in lines, row)

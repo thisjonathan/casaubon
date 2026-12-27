@@ -4,11 +4,6 @@ from collections import defaultdict
 from html import escape
 import sys
 
-from . import catalog, dialogue
-from .corpus import DOCS, PREDS, RULES, SORTS
-from .language import lookup_phrase
-from .terms import parse_claim, require_canonical
-
 
 _HEADER = """<!doctype html>
 <html lang="en"><meta charset="utf-8">
@@ -47,16 +42,22 @@ def _link(target, label):
 
 
 def _claim(p, target=None):
+    from .terms import require_canonical
+
     require_canonical(p)
     code = f'<code class="claim">{escape(p)}</code>'
     return f'<a href="#{escape(target)}">{code}</a>' if target else code
 
 
 def _head(p):
+    from .terms import parse_claim
+
     return parse_claim(p).atom.head
 
 
 def _fact(key, p, proof, anchors, excerpts):
+    from .corpus import DOCS
+
     doc = DOCS[key]
     head = _head(p)
     predicate = _link("pred-" + head, "Predicate " + head)
@@ -77,6 +78,8 @@ def _fact(key, p, proof, anchors, excerpts):
 
 
 def _phrase_note(move):
+    from .language import lookup_phrase
+
     if move.op not in ("?", "+", "-") or len(move.actors) != 1:
         return ""
     command = move.text.partition("#")[0].strip()
@@ -90,6 +93,8 @@ def _phrase_note(move):
 
 
 def _trials():
+    from . import dialogue
+
     trials = defaultdict(list)
     for case in dialogue.CASES.values():
         lines = case.path.read_text(encoding="utf-8").splitlines()
@@ -107,6 +112,11 @@ def _trials():
 
 def render():
     """Build the complete offline page from the current registry and signature."""
+    # These imports discover case files, so defer them until after CLI parsing.
+    from . import catalog, dialogue
+    from .corpus import DOCS, PREDS, RULES, SORTS
+    from .terms import parse_claim
+
     dialogue.validate()
     facts = defaultdict(list)
     anchors = {}
@@ -199,8 +209,13 @@ def render():
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    sys.stdout.buffer.write(render().encode("utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    try:
+        page = render()
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+    sys.stdout.buffer.write(page.encode("utf-8"))
 
 
 if __name__ == "__main__":

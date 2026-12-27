@@ -99,13 +99,29 @@ answer and change the proof.
 ## Offline reference
 
 These examples run from the repository root with Python 3.10 or newer
-and the standard library. The first command writes UTF-8 HTML. Shell
-redirection replaces any existing file of that name.
+and the standard library. The first command builds the entire page
+before writing UTF-8 HTML to standard output.
 
 ```sh
 python3.12 -B -m casaubon.glossary > glossary.html
 python3.12 -B -m unittest tests.test_glossary
 ```
+
+The command checks arguments before loading any cases, so `--help`
+works even with a broken registry. Unsupported arguments exit with
+status 2. If an input is unreadable or fails validation, the command
+reports the first error on standard error and exits with status 1
+without writing HTML or printing a traceback.
+
+For example, a catalog entry that lists `suffered(word,human)` as a
+direct grant of `Leo28` fails even though the rule **cross** proves it.
+The diagnostic identifies the catalog entry. Once the mapping is
+correct, a misspelled reading in a dialogue will surface with its
+filename and line number.
+
+The shell opens `glossary.html` for redirection before Python starts,
+so even a failed run can empty an existing file. To keep an earlier
+copy, redirect to a new filename.
 
 The page works without JavaScript or network access. Browser Find
 searches the vocabulary and Greek or Latin phrases. Tab moves between
@@ -113,7 +129,8 @@ links and controls, Enter follows a link, and Enter or Space toggles
 a disclosure such as the rule lists under **count**. Edition addresses
 are plain text. Changes to the signature, mappings, transcripts, catalog
 or rules appear on regeneration. Python callers get the same HTML as
-a string.
+a string. If generation fails, `render()` propagates the original
+`ValueError` or `OSError`.
 
 ```python
 from casaubon.glossary import render

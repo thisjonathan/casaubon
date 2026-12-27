@@ -9,6 +9,7 @@ import sys
 from . import dialogue, theory
 from .observations import realizations
 from .registry import DOCS
+from .terms import SortError
 
 
 def _check_documents(keys):
@@ -233,7 +234,21 @@ def matrix(documents: Sequence[str], claims: Sequence[str], *, projection: str =
     keys = list(documents)
     _check_documents(keys)
     _check_projection(projection)
-    queries = [dialogue.typed(claim) for claim in claims]
+    queries = []
+    for number, claim in enumerate(claims, 1):
+        try:
+            queries.append(dialogue.typed(claim))
+        except SortError as error:
+            message = f"Matrix claim {number} requires an explicit signed formula."
+            if error.code == "syntax":
+                message += " Use a predicate with typed arguments and an optional leading '!' for denial."
+            elif error.code == "unknown_predicate":
+                message += f" Unknown predicate {error.head}."
+            else:
+                message += f" {error}"
+            # Keep the parser's fields, including the argument position within this row.
+            error.args = (message,)
+            raise
     unique = tuple(dict.fromkeys(keys))
     individual = {key: _evidence((key,), projection) for key in unique}
     pooled = _evidence(unique, projection)
@@ -621,6 +636,8 @@ def main(argv=None):
             result = operation(args.left, args.right, args.query)
             report = _proof_report if args.proof_diff else _report
     except ValueError as error:
+        if args.matrix and isinstance(error, SortError):
+            parser.error(error.diagnostic())
         parser.error(str(error))
     if args.json:
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))

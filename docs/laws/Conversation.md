@@ -199,12 +199,96 @@ Agda checks the abstract argument and the small example, leaving
 Python’s support minimization and the historical mapping outside the
 proof. Neither experiment adds grants or rules to the dialogues.
 
+### Can the argument for one reading also license an objection to it?
+
+In [*Opusculum* 8, `op8`, PG 91, 101A–D](https://migne.app/pg/91/opuscula/),
+iron burns through its union with fire. The pilot takes the analogy
+together with the sameness of the activity displayed in command and
+touch to identify one divine power at work in both. Suppose that
+power also determines what Cyril calls one. At 108C–109A Maximus
+objects to a natural or hypostatic construal of the singular. If the
+danger is assigning a single natural activity to the incarnate whole,
+the reader can still identify the activity of divinity alone. If the
+objection extends to **any** identification with a natural activity,
+it reaches the very gloss the reader has just defended. The restriction
+in *Opusculum* 7 at 85D–88A raises the same question of scope.
+
+As a hypothetical test, suppose an editor who lets the nature of the
+life-giving power settle reference must give the objection equally
+wide scope. Under this convention `power-as-referent` entails
+`broad-exclusion`. A reader who declines the inference from power
+remains free to take either view of the objection. This dependency
+belongs only to the test. Neither the dossier nor the registered
+calculus imposes it.
+
+With all four records intact, the [pilot’s four permissions](../../casaubon/reception.py)
+give sixteen independent choices. Exactly two sustain divine reference
+in every work without opposition. Both accept `essential-is-divine`
+and `power-as-referent` while withholding `broad-exclusion`. They differ
+over whether the lesson about union also names the referent
+(`lesson-as-referent`), since the pilot treats that gloss as a separate
+question. The new convention excludes both choices. Of the twelve
+that remain, two still supply all four positive proofs, but each
+early work now supplies a denial as well. Neither later gloss incurs
+that objection. Like the reply to Pyrrhus, [*Opusculum* 9, `op9`,
+PG 91, 124C–125C](https://migne.app/pg/91/opuscula/) identifies the
+divine working directly in the local reading. The comparison there
+is with fire acting through different media.
+
+Six of the twelve choices still sustain common divine efficacy without
+opposition. In particular, accepting only the divine reading of the
+possessive suffices. The convention therefore puts pressure on a
+uniform account of **reference** while leaving the argument about
+efficacy intact. It cannot establish van Loon’s early gloss, which
+needs positive grounds of its own.
+
+### Which permissions must be tested together?
+
+`pointwise` tells us whether a given policy covers the proofs. To
+find an unopposed policy we must also ask what else those proofs
+commit the editor to. Let L contain the required rules and U all
+permitted rules, including the undisputed rules in both bounds.
+In the pilot, for example, accepting `power-as-referent` licenses
+the rule `power`, and accepting `broad-exclusion` licenses `scope`.
+For each choice of one positive tree per work, add every rule used
+in those trees to L and close the result under the editorial
+dependencies. Call the resulting policy S. This closure acts on
+permissions. Each work still has its own derivations of signed claims.
+
+[`Permissions.Policies.Closed.criterion`](../../agda/Agreement.agda)
+proves that **an unopposed closed policy between the bounds exists
+exactly when some such S lies inside U and no work can derive the
+opposite sign under S**. The permission closure must be extensive,
+monotone and idempotent. Extensivity licenses every step of the
+chosen trees, and idempotence makes S closed. Conversely, the local
+proofs under any successful policy give a family of trees. Since
+that policy already contains L and every rule used, monotonicity
+and closedness put S inside it.
+Any proof of the opposite sign under S could therefore be replayed
+at the same text under the successful policy. Its exclusion there
+rules it out here. A signed denial is a proof one could replay.
+Constructive exclusion is a function taking any such proof to absurdity.
+
+In the early works every route to divine reference uses `power`.
+Closing even the smallest such choice therefore licenses `scope`
+under the hypothetical convention. Only the early works supply its
+other premise, the local restriction. This is why the same policy
+produces a clash there and leaves the later answers unopposed.
+
+S is least for the chosen trees. Different trees may need incomparable
+permissions. With identity closure, `Permissions.Policies.independent`
+recovers the [interval test](../research/theory.md#when-do-shared-permissions-force-a-clash)
+directly from the union with L. Arbitrary restrictions on assignments
+need not admit a least extension. The [finite check](../../tests/test_reception_locality.py)
+enumerates the assignments separately, keeping the pilot’s original
+reading of the iron and testing each work on its own clauses.
+
 ```sh
 python3.12 -B -m unittest tests.test_reception_locality tests.test_reception
 ```
 
-Here the pool could answer by citing just one work. The Marian
-title illustrates a different use of a pool, in which each speaker
+Pooling would bypass the early arguments by citing just one later work.
+The Marian title illustrates a different use of a pool, in which each speaker
 supplies something the other lacks.
 
 ## Can two open answers predict a joint verdict?
@@ -790,11 +874,91 @@ Reading the preference for *Christotokos* as a denial of *Theotokos*
 would break the agreement with silence even against the empty
 partner. The baseline would become OPPOSED and CI would give BOTH.
 The [case notes](../../sources/04-ephesus/README.md) keep the titles
-compatible. Neither reading changes the object of Cyril’s closing
-denial, which concerns the origin of divinity. And even unrestricted
-trials leave Gregory’s position on the identification undecided.
-To see what turns on that premise we can follow Cyril from the birth
-to the passion.
+compatible. Either way, the argument with CI depends on a step
+that we have so far allowed every reader to take.
+
+### Does Cyril’s reader need permission to infer the birth?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L96-L109),
+what Cyril excludes is a beginning of the Word’s divinity in Mary.
+Whether the editor should record the Word’s human birth directly
+remains a separate question. The [mapping of “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L8-L15)
+gives the reader of `431` C, I and D. Suppose we also recorded the
+Word’s human birth (W) as a direct affirmation. Since the reader can
+already infer W by `birth`, even the complete list of consequences
+would stay the same. Yet an interlocutor might accept the identification
+and still ask whether it licenses this attribution of birth.
+
+The [withdrawal study](../research/minimal-pool.md#what-if-one-speaker-withdraws-permission)
+shows why we must then return to the direct grants. With `birth`
+withheld and `title` available, the existing reading leaves the title
+OPEN, whereas the extra W lets the reader combine it with D and still
+answer SUPPORTED. Withholding `title` leaves both readings OPEN in
+this fragment even if the birth is secure. A third editor who grants *Theotokos* itself
+(T) keeps the affirmation through either objection. That last choice
+has a parallel in the mapping of `Gregory101`. The [1994 declaration](../../sources/04-ephesus/case.json#L37-L48)
+illustrates why the inference can be hard to detect even here. Since
+the mapping grants T alongside W and D, the direct title conceals
+the loss of its independent proof. These objections concern the
+editor’s choices. The registered readings stand, and we attribute
+no veto to a witness.
+
+How many joint verdicts suffice if the reader may withhold either
+rule or both? A trial fixes a partner and the rules available to the
+pool. Either voice may supply a premise. The permission applies to
+the whole argument, and each trial begins again from the same direct
+grants. These are hypothetical conditions outside the dialogue
+language. The earlier three trials keep both rules in force, so
+they cannot see the difference between CI and W. Two further trials
+complete the inquiry.
+
+| Partner | Available rules | What the speaker must bring for affirmation |
+| --- | --- | --- |
+| CI | Both | T or D |
+| CD | Both | T, W or I |
+| ID | Both | T, W or C |
+| D | Only `title` | T or W |
+| Silence | Neither | T |
+
+CD and ID both succeed with W, but their joint success can also
+come from CI. The fourth trial resolves that ambiguity whenever
+the speaker lacks T. The fifth tells us when T alone would explain
+every success. Since no partner in the table denies the title, any
+row also reveals the speaker’s denial, including one recorded in BOTH.
+
+Each entry in the last column asks whether at least one listed grant
+is present. For a new pool, an entry therefore holds if either voice
+satisfies it. With both rules available the first three entries must
+all hold, possibly through different voices. With only `title` the
+first and fourth must both hold, since in the absence of
+T they require D and W respectively. Without `title` only the fifth
+matters, whatever the reader decides about `birth`. A denial from
+either voice survives throughout.
+[PermissionTrials.sufficient](../../agda/Pooling.agda) proves this
+reconstruction independently for each sign on the six direct grants.
+
+Could a different choice do it in four trials? Consider silence
+against D, I and C in turn, then CI against W, and finally WD
+against T. Each successive row of the table distinguishes the
+corresponding pair. With both rules, CI and W are interchangeable
+for this question, as are WD and T. A partner can expose at most one
+missing premise among D, I and C, since exposing one requires the
+rest of the argument to be in place. With only `title`, exposing D
+requires W without D, whereas separating CI from W requires D
+without W. Once `title` is withheld, only WD against T can differ.
+None of the pairs differs in denial.
+[PermissionTrials.exclusive](../../agda/Pooling.agda) proves that
+no trial separates two pairs, and
+[PermissionTrials.lowerBound](../../agda/Pooling.agda) finds five
+distinct positions in any adequate finite family.
+
+The [independent calculation](../../tests/test_theorem_title_observations.py)
+compares all 64 presentations with all 64 partners. The sixteen
+classes under both rules split into twenty-two across all four
+settings. The five trials recover exactly those same groups. Even
+so, a direct title still tells us nothing about Gregory’s acceptance
+of I. To see what else turns on the identification we can follow
+Cyril from the birth to the passion.
 
 ## Who suffered, and in what respect?
 

@@ -6,6 +6,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from html import escape
 from itertools import pairwise
+import os
 from pathlib import Path
 import re
 
@@ -484,6 +485,37 @@ Agda checks emitted judgment contexts only.</p>
 """
 
 
+def _write_page(path, page):
+    # A failed exclusive open gives us no file to clean up.
+    stream = path.open("x", encoding="utf-8", newline="\n")
+    created = None
+    write_error = None
+    try:
+        with stream as output:
+            created = os.fstat(output.fileno())
+            try:
+                written = output.write(page)
+                if written != len(page):
+                    raise OSError(f"short write ({written} of {len(page)} characters)")
+            except (OSError, ValueError) as error:
+                # Closing a buffered stream can fail again while flushing.
+                write_error = error
+                raise
+    except (OSError, ValueError) as error:
+        detail = str(error)
+        if write_error is not None and error is not write_error:
+            detail = f"{write_error} (close failed: {error})"
+        try:
+            # A replacement at this name belongs to someone else.
+            if created is not None and os.path.samestat(created, path.lstat()):
+                path.unlink()
+        except FileNotFoundError:
+            pass
+        except OSError as cleanup:
+            raise OSError(f"{path}: {detail} (cleanup failed: {cleanup})") from error
+        raise OSError(f"{path}: {detail}") from error
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", metavar="CASE", help="case number or slug")
@@ -504,8 +536,7 @@ def main(argv=None):
                                 excerpts=args.excerpts)
         else:
             page = render(case.name, case.question, steps)
-        with args.output.open("x", encoding="utf-8", newline="\n") as output:
-            output.write(page)
+        _write_page(args.output, page)
     except (ValueError, OSError) as error:
         parser.error(str(error))
 

@@ -316,6 +316,14 @@ def phrase_windows(passages, phrase, *, gap=0, context=3, limit=100, with_mappin
     ):
         if type(value) is not int or not low <= value <= high:
             raise ValueError(f"--{name} expects an integer from {low} to {high}")
+    if not isinstance(phrase, str):
+        raise ValueError("--phrase expects text")
+    for name, value in (
+        ("caseless", caseless), ("with_mapping", with_mapping), ("excerpt_closure", excerpt_closure)
+    ):
+        if type(value) is not bool:
+            raise ValueError(f"{name} expects True or False")
+
     terms = [_keys(phrase[a:b], caseless) for a, b in _phrase_spans(phrase)]
     if not 1 <= len(terms) <= 8:
         raise ValueError("--phrase expects 1 to 8 words")

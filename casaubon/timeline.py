@@ -261,6 +261,8 @@ def evidence_history(record, *, speaker=None, kind=None, side=None, first_only=F
         raise ValueError("Expected direct or deduction.")
     if side not in (None, "query", "opposite"):
         raise ValueError("Expected query or opposite.")
+    if type(first_only) is not bool:
+        raise ValueError("first_only must be a Boolean.")
     query = record["question"]
     signs = (query, dialogue.flip(query))
     events = []

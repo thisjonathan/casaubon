@@ -41,6 +41,88 @@ def observe(grants, questions=QUESTIONS):
 
 
 class TitleObservationsTests(unittest.TestCase):
+    def test_permission_trials_theorem_and_guide(self):
+        module = ROOT / "agda/Pooling.agda"
+        guide = ROOT / "docs/laws/Conversation.md"
+        self.assertTrue(module.is_file())
+        self.assertTrue(guide.is_file())
+        body = module.read_text(encoding="utf-8").partition(
+            "\nmodule PermissionTrials where")[2].partition("\nmodule ")[0]
+        self.assertTrue(body, "Missing PermissionTrials module")
+        article = guide.read_text(encoding="utf-8")
+        for name in ("sufficient", "exclusive", "lowerBound"):
+            self.assertIn(f"\n  {name} :", body)
+            self.assertIn(f"[PermissionTrials.{name}](../../agda/Pooling.agda)", article)
+
+    def test_permission_trials_against_filtered_closure(self):
+        c, i, d = PREMISES
+        vocabulary = (*PREMISES, WORD_BIRTH, TITLE, "!" + TITLE)
+        states = [frozenset(xs) for n in range(7) for xs in combinations(vocabulary, n)]
+        self.assertEqual(len(states), 64)
+        settings = tuple(product((True, False), repeat=2))
+        full, _, title_only, neither = settings
+        fixed = [(full, frozenset(p)) for p in PARTNERS] + [
+            (title_only, frozenset([d])), (neither, frozenset())]
+        pairs = [(frozenset(), frozenset([x])) for x in (d, i, c)] + [
+            (frozenset([c, i]), frozenset([WORD_BIRTH])),
+            (frozenset([WORD_BIRTH, d]), frozenset([TITLE]))]
+
+        columns = {}
+        hits = Counter()
+        for setting in settings:
+            allowed = dict(zip(("birth", "title"), setting))
+            rules = {k: v for k, v in RULES.items() if allowed.get(k, True)}
+            # Pool direct grants first. Cache the closure of each possible union.
+            answers = {x: status(closure(x, rules), TITLE) for x in states}
+            for partner in states:
+                trial = setting, partner
+                col = columns[trial] = {x: answers[x | partner] for x in states}
+                changed = [j for j, (a, b) in enumerate(pairs) if col[a] != col[b]]
+                self.assertLessEqual(len(changed), 1, trial)
+                if trial in fixed:
+                    self.assertEqual(changed, [fixed.index(trial)])
+                hits.update(changed)
+        self.assertEqual(len(columns), 256)
+        self.assertEqual([hits[j] for j in range(5)], [18, 2, 2, 8, 64])
+
+        def partition(trials):
+            groups = {}
+            for x in states:
+                row = tuple(columns[k][x] for k in trials)
+                groups.setdefault(row, set()).add(x)
+            return {frozenset(group) for group in groups.values()}
+
+        self.assertEqual(len(partition([(full, p) for p in states])), 16)
+        exhaustive = partition(columns)
+        self.assertEqual(len(exhaustive), 22)
+        self.assertEqual(partition(fixed), exhaustive)
+
+        # Decode each sign from that sign alone, including conflicting rows.
+        positive = {x: tuple(columns[k][x] in ("supported", "both") for k in fixed)
+                    for x in states}
+        negative = {x: columns[fixed[-1]][x] in ("opposed", "both") for x in states}
+        for x, y in product(states, repeat=2):
+            ci, cd, identity_divinity, word, direct = (
+                a or b for a, b in zip(positive[x], positive[y]))
+            expected = (ci and cd and identity_divinity, direct, ci and word, direct)
+            for setting, support in zip(settings, expected):
+                actual = columns[setting, y][x]
+                self.assertEqual((actual in ("supported", "both"), actual in ("opposed", "both")),
+                                 (support, negative[x] or negative[y]), (setting, x, y))
+
+        def baseline(grants):
+            return tuple(columns[s, frozenset()][grants] for s in settings)
+
+        cyril = frozenset(vocabulary).intersection(DOCS["431"].claims)
+        self.assertEqual(cyril, {c, i, d})
+        self.assertEqual(baseline(cyril), ("supported", "open", "open", "open"))
+        self.assertEqual(baseline(cyril | {WORD_BIRTH}),
+                         ("supported", "open", "supported", "open"))
+        self.assertEqual(baseline(cyril | {TITLE}), ("supported",) * 4)
+        for key in ("Gregory101", "1994"):
+            self.assertEqual(baseline(frozenset(vocabulary).intersection(DOCS[key].claims)),
+                             ("supported",) * 4)
+
     def test_finite_partner_theorem_and_guide(self):
         module = ROOT / "agda/Pooling.agda"
         guide = ROOT / "docs/laws/Conversation.md"

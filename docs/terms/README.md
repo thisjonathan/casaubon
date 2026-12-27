@@ -204,6 +204,24 @@ is `OPEN` in that fragment. The mapping for `2014` §8 grants it directly.
 Enumeration chooses no reading, supplies no grants and checks no proofs.
 The `!` asks about a signed denial, distinct from proving impossibility.
 
+Both arguments of `proceeds` draw independently from `Person`. A one-shot
+iterator would leave the second argument with no choices. Each runtime
+selection in `SORTS` must be finite and reusable. `GroundAtoms` raises
+`ValueError` before consuming an iterator, even at `limit=0`. A filtered
+selection can be saved as a tuple before constructing the page.
+
+```python
+from unittest.mock import patch
+from casaubon.corpus import SORTS
+from casaubon.terms import GroundAtoms
+
+people = tuple(name for name in SORTS["Person"] if name == "word")
+with patch.dict(SORTS, Person=people):
+    page = GroundAtoms("proceeds", limit=1)
+    print(page.total, page.truncated, list(map(str, page)))
+    # 1 False ['proceeds(word,word)']
+```
+
 * Each predicate in [PREDS](../../casaubon/corpus.py) admits bindings
   from one-based positions to exact term names. Omitting `bindings`
   or passing `{}` leaves all positions free. Each varies independently in

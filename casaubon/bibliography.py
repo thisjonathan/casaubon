@@ -130,7 +130,7 @@ def main(argv=None):
         from . import catalog, registry
         data = build(registry.DOCS, catalog.load())
     except (OSError, ValueError) as error:
-        parser.error(str(error))
+        parser.error(_visible(str(error)))
     output = json.dumps(data, ensure_ascii=False, indent=2) if args.json else format_markdown(data)
     sys.stdout.buffer.write((output + "\n").encode("utf-8"))
 

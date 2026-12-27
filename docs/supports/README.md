@@ -216,6 +216,12 @@ aliases, local grants or implicit readings. Invalid command-line input
 exits with code 2. The Python API also accepts `docs=[]` for the empty
 baseline alone.
 
+In Python, `relevant_only` and `excerpts` each default to `False` and
+accept only `True` or `False`. A string such as `"false"` or an integer
+such as `0` raises `ValueError` before the search or catalog lookup begins.
+If both options are invalid, `analyze` reports `relevant_only` first.
+On the command line, omitting a switch leaves that option off.
+
 Each subset costs one check, including the empty set. The search visits
 subsets by size, then lexicographically, keeping a separate list for each
 sign. A successful set is discarded if it contains an earlier result

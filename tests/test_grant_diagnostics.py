@@ -106,6 +106,58 @@ class GrantDiagnostics(unittest.TestCase):
                 self.assertEqual(str(error), f"{path} — Trial passage '§8' has invalid "
                                              f"literal 'mind(icon)': {message}")
 
+    def test_grant_parser_uses_underlying_string_text(self):
+        class Fold(str):
+            def __ne__(self, other):
+                return self.lower() != other.lower()
+
+        class MisleadingRepr(str):
+            def __repr__(self):
+                return "'fusion'"
+
+        class RaisingLower(str):
+            def lower(self):
+                raise RuntimeError("cannot lowercase")
+
+        class MisleadingLower(str):
+            def lower(self):
+                return "union"
+
+        spelling = "Noncanonical literal 'MIND(word)'. Use 'mind(word)'."
+        wrong_sort = "mind argument 1 needs Person, got icon (Image)."
+        syntax = "Expected a predicate with typed arguments, or a registered phrase."
+        path = registry.SOURCES / "99-draft" / "case.json"
+        for claims, text, locator, code, message in (
+            ({Fold("MIND(word)"): "§8"}, "MIND(word)", "§8", "noncanonical", spelling),
+            ({MisleadingRepr("MIND(word)"): "§8"}, "MIND(word)", "§8", "noncanonical", spelling),
+            ({RaisingLower("mind(icon)"): "§8", "!": "§9"},
+             "mind(icon)", "§8", "wrong_sort", wrong_sort),
+            ({MisleadingLower("mind(icon)"): "§8", "!": "§9"},
+             "mind(icon)", "§8", "wrong_sort", wrong_sort),
+            ({RaisingLower("mind(word)"): "§8", "!": "§9"}, "!", "§9", "syntax", syntax),
+            ({Fold("mind(word)"): "§8", "!opposition": "§9"}, None, None, None, None),
+        ):
+            with self.subTest(kind=type(next(iter(claims))).__name__, expected=code):
+                doc = registry.Document("Draft", registry.DOCS["681"].url, claims, "99-draft")
+                before = tuple(claims.items())
+                with patch.object(dialogue, "DOCS", {"Trial": doc}):
+                    if code is None:
+                        self.assertIsNone(dialogue.validate())
+                    else:
+                        with self.assertRaises(Exception) as caught:
+                            dialogue.validate()
+                        error = caught.exception
+                        self.assertIsInstance(error, ValueError)
+                        self.assertIsInstance(error.__cause__, terms.SortError)
+                        self.assertIs(error.__cause__, error.__context__)
+                        self.assertEqual(error.__cause__.code, code)
+                        self.assertEqual(str(error.__cause__), message)
+                        self.assertEqual(str(error), f"{path} — Trial passage {locator!r} has invalid "
+                                                     f"literal {text!r}: {message}")
+                self.assertIs(doc.claims, claims)
+                self.assertEqual(tuple(claims.items()), before)
+                self.assertIs(next(iter(claims)), before[0][0])
+
     def test_rule_errors_keep_their_original_diagnostics(self):
         rule = Rule(("mind(icon)",), "union", "Trial")
         with patch.object(dialogue, "RULES", {"trial": rule}):

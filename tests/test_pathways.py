@@ -1,10 +1,13 @@
 """Compare occurrences in complete trees, independently of graph numbering."""
 import json
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
 from casaubon import provenance
 from casaubon.corpus import Rule
+from casaubon.registry import ROOT
 from tests.test_sources import invoke
 
 
@@ -15,6 +18,47 @@ CLI = ("-B", "-m", "casaubon.provenance")
 
 
 class PathwayTests(unittest.TestCase):
+    def test_invalid_sign_precedes_indices_and_preserves_report(self):
+        report = provenance.explore(HUMAN, ("Cyril12",), limit=2)
+        self.assertEqual(len(report["signs"][HUMAN]["proofs"]), 2)
+        before = json.dumps(report)
+        for sign, right in [([], 1), ([], 0), ([HUMAN], 1), ([HUMAN], 0),
+                            ({}, 1), ({}, 0)]:
+            with self.subTest(sign=sign, right=right):
+                with self.assertRaises((ValueError, TypeError)) as caught:
+                    provenance.compare_proofs(report, sign, 0, right)
+                self.assertIsInstance(caught.exception, ValueError)
+                self.assertEqual(str(caught.exception), "Select the query or its signed opposite.")
+                self.assertEqual(json.dumps(report), before)
+                pair = provenance.compare_proofs(report, HUMAN, 0, 1)
+                self.assertEqual((pair["sign"], pair["left"], pair["right"]), (HUMAN, 0, 1))
+                self.assertEqual(pair["rows"][0]["relation"], "first difference")
+                self.assertEqual(json.dumps(report), before)
+
+    def test_unknown_source_recovery_before_duplicate_indices(self):
+        def rejected(*args):
+            result = subprocess.run([sys.executable, *CLI, *args], cwd=ROOT,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertNotIn("Traceback", result.stderr)
+            return result.stderr
+
+        duplicate = (HUMAN, "--compare", "1", "1")
+        for args in [("Leo82", "union"), ("Cyril12", "Leo82", *duplicate)]:
+            with self.subTest(args=args):
+                error = rejected(*args)
+                self.assertIn("Unknown source Leo82", error)
+                self.assertIn("python3.12 -B dialogue.py --sources", error)
+                self.assertNotIn("distinct", error)
+        inventory = invoke("-B", "dialogue.py", "--sources")
+        self.assertRegex(inventory, r"(?m)^Leo28\s")
+        self.assertIn("two distinct", rejected("Cyril12", "Leo28", *duplicate))
+        output = invoke(*CLI, "Cyril12", "Leo28", HUMAN, "--compare", "1", "2")
+        row = next(line for line in output.splitlines() if "first difference" in line)
+        self.assertIn("crucified(word,human)", row)
+        self.assertLess(row.index("Cyril12"), row.index("Leo28"))
+
     def test_newline_origin_keeps_both_choices_on_one_row(self):
         report = provenance.explore("union", ("431",), {"union": "\n"})
         report["comparison"] = provenance.compare_proofs(report, "union", 0, 1)

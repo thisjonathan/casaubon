@@ -3,8 +3,10 @@
 import argparse
 from collections import defaultdict
 from html import escape
+import os
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
 from . import catalog, dialogue, library
 from .registry import CASES, DOCS
@@ -374,8 +376,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         page = render()
-        with args.output.open("x", encoding="utf-8") as stream:
-            stream.write(page)
+        # Resolve symlinks before tempfile normalizes any following "..".
+        parent = os.path.realpath(args.output.parent)
+        if not args.output.parent.samefile(parent):
+            raise ValueError(f"Cannot resolve output directory {args.output.parent}")
+        with TemporaryDirectory(dir=parent) as folder:
+            staged = Path(folder) / "collection.html"
+            with staged.open("x", encoding="utf-8", newline="") as stream:
+                written = stream.write(page)
+                if written != len(page):
+                    raise OSError(f"incomplete collection for {args.output} "
+                                  f"({written} of {len(page)} characters written)")
+            # Publish only after close. An existing destination wins the race.
+            os.link(staged, args.output)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

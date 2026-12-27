@@ -89,6 +89,8 @@ def _select(ids):
     passages = {p.id: p for p in catalog.load()}
     selected = {}
     for key in ids:
+        if not isinstance(key, str):
+            raise ValueError("passage ID must be a string")
         if key not in passages:
             raise ValueError(f"unknown passage {key!r}")
         if key in selected:

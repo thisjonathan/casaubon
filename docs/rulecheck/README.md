@@ -35,6 +35,12 @@ stays the same in both cases. The source commands show the selected proofs.
 
 ## Contract and limits
 
+* `validate_rules`, `dependencies` and `diagnose_rules` accept a
+  `collections.abc.Mapping` from rule labels to rule records. An empty
+  mapping is valid, so `dependencies({}, query)` leaves the query as its
+  sole leaf. An iterator of labels cannot supply the corresponding records.
+  The shared validator rejects any nonmapping with `ValueError` and the
+  message `rules must be a mapping` before reading labels or checking the query.
 * `dependencies(rules, query)` runs [whole-graph validation](../rules/README.md)
   first. Even a disconnected cycle raises `ValueError`. Use an exact nonblank
   string. The function accepts temporary vocabulary without parsing or type

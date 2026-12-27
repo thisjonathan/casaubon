@@ -381,6 +381,10 @@ def history_worklist(passages, moves, *, include_empty_grants=False, include_com
 def worklist(passages, samples, *, include_empty_grants=False, include_comparisons=False):
     """Extend the registry audit with gaps ranked by usage in Session.samples.
 
+    Both modes raise ValueError with the one-based sample number and saved
+    source for an unknown document, invalid signed query or verdict inconsistent
+    with closure.
+
     Judgment 22 selects the creed for shared essence. The letter also
     grants it, so the verdict survives restricting either witness alone.
 
@@ -407,6 +411,35 @@ def _routes(paths):
             for (root, rules), uses in paths.items()]
 
 
+def _checked_sample(sample, number):
+    from . import dialogue, registry
+
+    try:
+        docs, local, query, verdict, source = sample
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"sample {number}: expected five fields") from error
+    try:
+        docs = tuple(docs)  # Preserve witness order across closure and attribution.
+        for key in docs:
+            if not isinstance(key, str) or key not in registry.DOCS:
+                raise ValueError(f"unknown document {key!r}")
+        commitments = dict.fromkeys(local, "local")
+        known = dialogue.close(docs, commitments)
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"sample {number}: {error} (source {source!r})") from error
+    try:
+        full = dialogue.status(known, query)
+    except ValueError as error:
+        raise ValueError(
+            f"sample {number}: invalid query {query!r}: {error} (source {source!r})"
+        ) from error
+    if verdict != full:
+        raise ValueError(
+            f"sample {number}: {query!r} supplied {verdict!r}, derived {full!r} (source {source!r})"
+        )
+    return docs, commitments, query, full, source, known
+
+
 def _worklist(passages, records, include_empty_grants, include_comparisons, *, requested):
     from . import dialogue, registry
 
@@ -420,11 +453,8 @@ def _worklist(passages, records, include_empty_grants, include_comparisons, *, r
     alternatives = defaultdict(dict)
     requests = defaultdict(dict)
     for number, (sample, rule_name) in enumerate(records, 1):
-        docs, local, query, verdict, source = sample
-        commitments = dict.fromkeys(local, "local")
-        known = dialogue.close(docs, commitments)
+        docs, commitments, query, full, source, known = _checked_sample(sample, number)
         if include_comparisons:
-            full = dialogue.status(known, query)
             for key in docs:
                 others = tuple(k for k in docs if k != key)
                 restricted = dialogue.close(others, commitments | linked[key])
@@ -432,7 +462,7 @@ def _worklist(passages, records, include_empty_grants, include_comparisons, *, r
                     sample=number, source=source, document=key, query=query,
                     full=full, linked=dialogue.status(restricted, query),
                 ))
-        use = dict(sample=number, source=source, query=query, verdict=verdict)
+        use = dict(sample=number, source=source, query=query, verdict=full)
         if rule_name is not None:
             # Session.turn forces only the root. Its premises use the same
             # first proofs as close, even if the root was already granted.

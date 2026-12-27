@@ -63,6 +63,19 @@ python3.12 -B -m casaubon.collection --output collection.html
 python3.12 -B -m unittest tests.test_collection
 ```
 
+The builder needs permission to create a temporary directory in the
+destination directory and a filesystem that supports hard links. Before
+creating the final name with a hard link, the builder checks that the
+stream accepted every character and that the file closed successfully.
+If another writer claims that name first, their file stays intact.
+
+If the stream accepts only part of the page, the `incomplete collection`
+message gives the character count. As with other write or close errors,
+the builder removes its temporary files and exits with status 2.
+Once the cause is fixed, you can retry the same command without first
+deleting a partial page.
+An abrupt interruption can leave temporary files behind.
+
 `collection.html` opens in a modern browser with JavaScript enabled.
 It needs no server or connection. Edition addresses are copyable text.
 Source changes require a fresh build. In Python, after

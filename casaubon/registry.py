@@ -143,9 +143,9 @@ def _document(key, record, folder):
         _require_text(anchor, location)
         if not isinstance(statements, list) or not statements:
             raise ValueError(f"invalid {location}, expected a nonempty list")
-        for statement in statements:
+        for index, statement in enumerate(statements):
             if not isinstance(statement, str) or not _LITERAL.fullmatch(statement):
-                raise ValueError(f"{location} has invalid literal {statement!r}")
+                raise ValueError(f"{location} has invalid literal {statement!r} at index {index}")
             if statement in claims:
                 raise ValueError(f"{location} repeats literal {statement!r} from {claims[statement]!r}")
             claims[statement] = anchor
