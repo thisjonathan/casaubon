@@ -56,16 +56,25 @@ def distinguishing_withdrawals(query, *, docs, omit, rules=(), unit="passage", l
 
 
 def compare_withdrawals(query, *, docs, left_omit=(), right_omit=(), rules=(), unit="passage",
-                        local=None, max_requirements=4096, max_combinations=4096):
+                        local=None, preserve=(), max_requirements=4096, max_combinations=4096):
     """Compare two collections of omitted (document, signed claim) grants.
 
     families maps left_only and right_only to signed families of minimal
     shared withdrawals. The named side alone retains a proof of that sign.
+    Each signed claim in preserve must still have a proof on both sides.
+    Its opposite is unconstrained unless separately listed.
     Both budgets span both accounts, signs and directions. Either cutoff
     suppresses all families. Local grants and unlisted rules stay fixed.
     """
+    if isinstance(preserve, str):
+        raise ValueError("Expected a collection of signed claims.")
+    try:
+        claims = iter(preserve)
+    except TypeError as error:
+        raise ValueError("Expected a collection of signed claims.") from error
+    protected = tuple(sorted({typed(p) for p in claims}))
     return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
-                        accounts=(left_omit, right_omit))
+                        accounts=(left_omit, right_omit), preserve=protected)
 
 
 def _omissions(values, pool):
@@ -87,7 +96,7 @@ def _omissions(values, pool):
 
 
 def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
-                 *, accounts=None, single=False):
+                 *, accounts=None, single=False, preserve=()):
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
         if type(limit) is not int or limit < 0:
@@ -109,7 +118,10 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
         else:
             report.update(left_omit=left, right_omit=right)
 
-    graph = _subgraph(build_graph(pool, local=local), signs)
+    if preserve:
+        report["preserve"] = preserve
+    roots = tuple(dict.fromkeys(signs + preserve))
+    graph = _subgraph(build_graph(pool, local=local), roots)
     # Filter direct steps before minimization. A different proof from the
     # same passage may otherwise have been absorbed. Empty alternatives
     # propagate through premise products, leaving local steps intact.
@@ -123,7 +135,7 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
             filtered = {p: [step for step in steps if (step.get("document"), p) not in excluded]
                         for p, steps in graph.items()}
         remaining = max_requirements - report["requirement_checks"]
-        result = minimal_requirements(dict(graph=filtered, signs=signs), unit=unit,
+        result = minimal_requirements(dict(graph=filtered, signs=roots), unit=unit,
                                       rules=labels, max_checks=remaining)
         report["requirement_checks"] += result["checked"]
         if result["truncated"]:
@@ -138,16 +150,19 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
         if not single:
             directions.append(("right_only", first, second))
 
+    protected = tuple(account[p] for account in results.values() for p in preserve)
+    unavailable = any(not proofs for proofs in protected)
     families = {}
     for direction, losing, winning in directions:
         signed = {}
-        for sign, routes in losing.items():
+        for sign in signs:
+            routes = losing[sign]
             if winning is None and not routes:
                 signed[sign] = None
-            elif winning is not None and routes == winning[sign]:
+            elif unavailable or (winning is not None and routes == winning[sign]):
                 signed[sign] = ()
             else:
-                survivors = None if winning is None else winning[sign]
+                survivors = () if winning is None else (winning[sign],) + protected
                 signed[sign] = _cut_family(routes, survivors, report)
                 if signed[sign] is None:
                     return report
@@ -170,9 +185,9 @@ def _cut_family(routes, survivors, report):
             return None
         report["combination_checks"] += cost
         cuts = minimal(cut | {key} for cut in cuts for key in choices)
-    if survivors is not None:
-        # Restoring inputs outside a minimal cut preserves the other proof.
-        cuts = [cut for cut in cuts if any(cut.isdisjoint(e + r) for e, r in survivors)]
+    # Restoring inputs outside a minimal cut preserves every required proof.
+    for proofs in survivors:
+        cuts = [cut for cut in cuts if any(cut.isdisjoint(e + r) for e, r in proofs)]
     pairs = ((tuple(sorted(x for x in cut if isinstance(x, tuple))),
               tuple(sorted(x for x in cut if isinstance(x, str)))) for cut in cuts)
     return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))

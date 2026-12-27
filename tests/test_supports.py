@@ -344,6 +344,94 @@ class SupportTests(unittest.TestCase):
             self.assertEqual(compare(HUMAN, **options, **{budget: limit})["families"],
                              full["families"])
 
+    def test_preserved_denial_against_signed_closure(self):
+        self.assertIn("preserve", signature(self.api.compare_withdrawals).parameters)
+        compare = self.api.compare_withdrawals
+        docs = ("431", "Cyril12", "Leo28")
+        omitted = ("Cyril12", HUMAN)
+        denial = "!suffered(word,divine)"
+        labels = ("cross", "passion")
+        relevant = {HUMAN, denial, "crucified(word,human)", "sameperson(child,word)",
+                    "suffered(child,human)"}
+        grants = {(d, p) for d in docs for p in DOCS[d].claims}
+        for unit, total, counts in (("passage", 64, (3, 2)), ("grant", 256, (6, 6))):
+            def key(d, p):
+                return d, p if unit == "grant" else DOCS[d].claims[p]
+
+            keys = sorted({key(d, p) for d, p in grants if p in relevant}) + list(labels)
+            self.assertEqual(1 << len(keys), total)
+            trials = []
+            for mask in range(total):
+                lost = frozenset(k for i, k in enumerate(keys) if mask & (1 << i))
+                rules = {k: r for k, r in RULES.items() if k not in lost}
+                kept = {(d, p) for d, p in grants if key(d, p) not in lost}
+                left = closure({p for d, p in kept}, rules)
+                right = closure({p for d, p in kept - {omitted}}, rules)
+                trials.append((lost, left, right))
+
+            options = dict(docs=docs, unit=unit, rules=labels)
+            for protected, count in zip(((), (denial,)), counts):
+                report = compare(HUMAN, right_omit=[omitted], preserve=protected, **options)
+                self.assertFalse(report["truncated"])
+                families = report["families"]
+                self.assertEqual(len(families["left_only"][HUMAN]), count)
+                for side in ("left_only", "right_only"):
+                    self.assertEqual(set(families[side]), {HUMAN, flip(HUMAN)})
+                    for sign in families[side]:
+                        losses = {lost for lost, left, right in trials
+                                  if set(protected) <= left & right and
+                                  sign in (left - right if side == "left_only" else right - left)}
+                        minima = {s for s in losses if not any(t < s for t in losses)}
+                        self.assertEqual({frozenset(e + r) for e, r in families[side][sign]}, minima)
+                swapped = compare(HUMAN, left_omit=[omitted], preserve=protected, **options)
+                self.assertEqual(swapped["families"], dict(left_only=families["right_only"],
+                                                          right_only=families["left_only"]))
+                if not protected:
+                    self.assertEqual(report, compare(HUMAN, right_omit=[omitted], **options))
+
+    def test_preserve_both_accounts_signed_proofs_and_limits(self):
+        self.assertIn("preserve", signature(self.api.compare_withdrawals).parameters)
+        compare = self.api.compare_withdrawals
+        denial = "!suffered(word,divine)"
+        options = dict(docs=["431", "Cyril12", "Leo28"], rules=["cross", "passion"],
+                       right_omit=[("Cyril12", HUMAN)])
+        plain = compare(HUMAN, **options)
+        full = compare(HUMAN, preserve=[denial], **options)
+        self.assertEqual(full["preserve"], (denial,))
+        self.assertEqual(full, compare(HUMAN, preserve=iter([denial, denial]), **options))
+        self.assertEqual(full["requirement_checks"], plain["requirement_checks"] + 2)
+        self.assertEqual(full["combination_checks"], plain["combination_checks"])
+        for budget, count in (("max_requirements", "requirement_checks"),
+                              ("max_combinations", "combination_checks")):
+            limit = full[count]
+            partial = compare(HUMAN, preserve=[denial], **options, **{budget: limit - 1})
+            self.assertTrue(partial["truncated"])
+            self.assertIsNone(partial["families"])
+            exact = compare(HUMAN, preserve=[denial], **options, **{budget: limit})
+            self.assertEqual(exact["families"], full["families"])
+
+        empty = {HUMAN: (), flip(HUMAN): ()}
+        for protected, change in (([denial, PRIOR], {}), ([HUMAN], {}),
+                                  ([denial], dict(left_omit=[("431", denial)])),
+                                  ([denial], dict(right_omit=[("Cyril12", HUMAN), ("431", denial)]))):
+            report = compare(HUMAN, preserve=protected, **dict(options, **change))
+            self.assertEqual(report["families"], dict(left_only=empty, right_only=empty))
+        for invalid in (None, denial, [None], ["suffered(divine,human)"]):
+            with self.assertRaises(ValueError):
+                compare(HUMAN, preserve=invalid, **options)
+
+        # The title depends on the identity passage. A second supplier of
+        # the denial lets the suffering passage go instead.
+        both = compare(HUMAN, preserve=[denial, "theotokos(mary)"], **options)
+        self.assertEqual(both["families"]["left_only"][HUMAN], (((), ("cross", "passion")),))
+        alternate = compare(HUMAN, preserve=[denial], local={denial: "trial"}, **options)
+        self.assertEqual(alternate["families"], plain["families"])
+
+        # The denial survives BOTH on the left and OPPOSED on the right.
+        conflict = compare(PRIOR, docs=["325", "Arius"], right_omit=[("Arius", PRIOR)],
+                           preserve=[flip(PRIOR)])
+        self.assertEqual(conflict["families"]["left_only"][PRIOR], (((), ()),))
+
     def test_supplier_inclusion_two_letters(self):
         self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
         query = "theotokos(mary)"

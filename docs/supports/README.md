@@ -256,6 +256,29 @@ and the shorter one `OPEN`. Withdrawing the anathema as well makes
 both answers `OPEN`. A further loss can erase the very difference
 that the first two exposed.
 
+### Can the denial of divine suffering survive the comparison?
+
+One of those three pairs costs the reader a qualification central to
+Cyril’s argument. In [Cyril’s second letter, §2](../../sources/04-ephesus/README.md),
+the child suffers, yet the Word does not suffer in the divine respect.
+The [mapping for `431`](../../sources/04-ephesus/case.json#L16-L19)
+places both claims in “Cyril II, suffering”. Withdrawing that passage
+along with `cross` exposes the difference between the two readings of
+Anathema 12 at the price of the only explicit denial of divine suffering
+in this pool. Leo’s contrast with divinity could supply a second denial
+on a stronger reading. Here it serves only to locate the crucifixion
+in the human respect.
+
+If both accounts must still establish the denial, **two passage pairs**
+remain. With `cross` withheld, the reader can still question the inference
+`passion` or withdraw the passage identifying the child with the Word.
+At the level of individual grants, all **six** minimal withdrawals survive.
+Either withholding `cross` or removing both crucifixion grants blocks one
+route. Each choice combines with three ways of blocking the other route,
+since the reader can now withdraw the child’s suffering alone as well as
+withhold `passion` or the identity premise. The difference between the
+scales turns on what the editor can separate within the letter.
+
 ### What if the editors shorten different witnesses?
 
 In [Letter 101, the contrast of flesh and divinity](../../sources/catalog.json#L175),
@@ -288,6 +311,16 @@ restores a right proof. Exchanging the accounts proves the other direction.
 The shorter confession above is the special case where every proof in
 one account is available in the other, so only the fuller account can
 succeed alone.
+
+The same argument covers **any collection of signed claims required
+in both accounts**. For each claim on each side, at least one proof must
+avoid the cut. The proofs can differ between accounts. If a larger
+withdrawal meets these conditions, restoring inputs down to a minimal
+cut preserves every one of those proofs by monotonicity. Thus filtering
+the minimal cuts is complete. This is the downward closure under withdrawal
+corresponding to [upward closure under addition](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
+Requiring the opposite sign to stay absent would break the argument,
+because restoration could bring back a proof of that sign.
 
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
@@ -563,6 +596,45 @@ requirement calculation. Cut products run left-only first, query before
 opposite sign within each direction. As above, either cutoff suppresses
 all families. Graph construction, minimization comparisons and tests for
 surviving proofs fall outside the counters. Growth can be exponential.
+
+### Keep a signed denial in both accounts
+
+`preserve` accepts a collection of typed signed claims. An empty collection
+leaves the comparison unchanged. The report records nonempty requirements
+as a sorted tuple without duplicates. Their proof routes share the query’s
+requirement budget and common premises, while only the two query signs
+generate cuts. If either account lacks a required proof at baseline,
+a completed search returns empty families in both directions. Either
+budget cutoff still gives `truncated=True` and `families=None`.
+
+```python
+from casaubon.supports import compare_withdrawals
+
+q = "suffered(word,human)"
+denial = "!suffered(word,divine)"
+for unit in ("passage", "grant"):
+    for keep in ((), (denial,)):
+        report = compare_withdrawals(
+            q, docs=["431", "Cyril12", "Leo28"], right_omit=[("Cyril12", q)],
+            rules=["cross", "passion"], unit=unit, preserve=keep,
+            max_requirements=23, max_combinations=25)
+        assert not report["truncated"]
+        print(unit, keep, len(report["families"]["left_only"][q]))
+
+p = "priorabsence(word)"
+report = compare_withdrawals(
+    p, docs=["325", "Arius"], right_omit=[("Arius", p)], preserve=["!" + p])
+assert not report["truncated"]
+assert report["families"]["left_only"][p] == (((), ()),)
+```
+
+The counts are 3 and 2 for passages, then 6 and 6 for grants. The last
+example shows why protecting a denial leaves the full verdict free to
+vary. Both accounts retain Nicaea’s denial, while only the left keeps
+the affirmation from Arius. Even before a withdrawal the answer to
+`priorabsence(word)` is `BOTH` on the left and `OPPOSED` on the right.
+The signed denial supplies evidence in its own right. It cannot establish
+that a proof of the affirmation is impossible.
 
 ### Combine passage requirements across all 22 documents
 
