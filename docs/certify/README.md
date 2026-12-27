@@ -64,13 +64,66 @@ An invalid index (including a boolean or a missing answer) raises
 `ValueError`. The generator validates the entire finite input once, so
 even a later verdict mismatch fails the call.
 
-Slicing reduces the output only. It keeps the complete grant context,
+By default, slicing reduces the output only. It keeps the complete grant context,
 the selected comment and answer, and exactly the lemmas reachable from
 either sign in declaration order. Gaps in numbering preserve references
 to the full session. This does not minimize grants or search for a shorter
 proof. For example, answer 66 keeps both absence proofs and their rule
 blockers for [B's OPEN question](../../sources/07-wills/dialogue.txt#L11)
 under 681 alone. Answer 67 also grants 2014 and supports the same question.
+
+## Which argument establishes Mary’s title?
+
+In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109),
+Cyril denies that the Word’s divinity took its beginning from Mary.
+How, then, can Mary be called Mother of God? The [reading of the second
+letter](../../sources/04-ephesus/README.md) identifies her child with the
+Word. That identity lets `birth` attribute the child’s **human** birth to
+the Word. Together with the Word’s divinity, this gives `title` its two
+premises. A reader who also accepts [681, Exposition, following the five
+synods](../../sources/07-wills/case.json#L8-L15) can bypass the whole
+argument because that fragment grants the title directly.
+
+This constructed exchange starts with no books, assumptions or readings.
+The first move gives C both fragments. The second asks for the inference.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.certify import session_slice
+from casaubon.dialogue import run
+
+rows = run(["C uses 431 681", "C by title"], quiet=True).samples
+print(session_slice(rows, 1, module="Direct", reduce_grants=True))
+print(session_slice(rows, 1, module="Argument", reduce_grants=True,
+                    require_rule="title"))
+PY
+```
+
+Both answers are supported. `Direct` keeps only 681 because its proof
+uses `from-681-6`. In `Argument`, following `rule-title` back through
+`rule-birth` leads to three clauses of 431, so only that book remains.
+With 681 alone the ordinary question still succeeds, but requesting `title`
+raises `ValueError` for the missing `born(word,mary,human)`. The
+[transport theorem](../../agda/KnowledgeOrder.agda#L824-L829) explains
+why adding 681 to 431 preserves Cyril’s reconstructed argument. It leaves
+the choice between available proofs to the generator.
+
+`require_rule` takes a registered rule key whose conclusion matches the
+signed query exactly. Unknown keys and mismatches raise `ValueError`.
+Only the last step is fixed. Premises and the opposite sign use ordinary
+search in a fresh scope, so lemma numbers can change. For example, a direct
+grant of the Word’s human birth would let `title` proceed without `birth`.
+`reduce_grants=True` follows the leaves of both obligations, while
+`minimize_grants=True` tries deleting locals and then books in sorted
+order, preserving both the verdict and the requested application. These
+options are mutually exclusive. Inclusion minimality allows other, smaller
+solutions.
+
+Replacing the second move with `C ? theotokos(mary)` produces the same
+five fields, down to the speaker and line number. The caller therefore
+chooses which argument to exhibit. Agda checks that argument in the emitted
+context. Establishing which move the speaker made requires the transcript,
+and attributing the argument to Cyril requires a reading of the letter.
 
 ## Reading the records
 

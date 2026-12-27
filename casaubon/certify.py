@@ -237,6 +237,21 @@ class _Scope:
         for label, rule in RULES.items():
             self.rules[rule.conclusion].append(("rule-" + _name(label), rule.premises))
 
+    def missing(self, rule):
+        return tuple(p for p in RULES[rule].premises if not self.proof(p)[0])
+
+    def select_rule(self, query, rule):
+        """Choose the root in a fresh slice scope, leaving premise search ordinary."""
+        if RULES[rule].conclusion != query:
+            raise ValueError(f"rule {rule!r} has conclusion {RULES[rule].conclusion!r}, "
+                             f"expected {query!r}")
+        missing = self.missing(rule)
+        if missing:
+            raise ValueError(f"rule {rule!r} needs {', '.join(missing)}")
+        # Acyclicity ensures proving the premises has not memoized the root.
+        self.direct.pop(query, None)
+        self.rules[query] = [("rule-" + rule, RULES[rule].premises)]
+
     def proof(self, lit):
         """Return (derivable, lemma name), emitting required subproofs first."""
         if lit in self.memo:
@@ -334,7 +349,8 @@ def session_trace(samples, module="Sessions") -> tuple[str, tuple[AnswerTrace, .
 
 
 def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool = False,
-                  minimize_grants: bool = False, label_context: bool = False) -> str:
+                  minimize_grants: bool = False, label_context: bool = False,
+                  require_rule: str | None = None) -> str:
     """Validate all rows and emit one answer, keeping all its grants by default.
 
     >>> from casaubon.dialogue import examples
@@ -354,11 +370,15 @@ def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool =
     how many distinct grants remain from this answer's original scope.
     A whole book counts once. Proof leaves need not be minimal.
 
+    require_rule selects a registered last step for the signed query.
+    A mismatched conclusion or unavailable premise raises ValueError.
+    The five sample fields do not record the original dialogue move.
+
     The two reduction options are mutually exclusive. reduce_grants keeps
     the books and locals reached by the selected proofs. minimize_grants
     starts from all grants and tries deleting each distinct local in
     ascending lexical order, then each whole book in ascending key order.
-    Each deletion stands if rechecking both signs preserves the verdict.
+    Each deletion must preserve the verdict and any requested rule application.
     A lost derivation cannot return after further deletions, so one pass
     gives an inclusion-minimal context for this answer. Other answers can
     change and a different order may retain fewer grants. Both options
@@ -374,23 +394,33 @@ def session_slice(samples, number: int, module="Slice", *, reduce_grants: bool =
         raise ValueError("label_context must be a boolean")
     if reduce_grants and minimize_grants:
         raise ValueError("reduce_grants and minimize_grants are mutually exclusive")
-    return _sessions(samples, module, None, number, reduce_grants, minimize_grants, label_context)
+    if require_rule is not None:
+        require_rule = _text(require_rule, "require_rule")
+        if require_rule not in RULES:
+            raise ValueError(f"unknown rule {require_rule!r}")
+    return _sessions(samples, module, None, number, reduce_grants, minimize_grants,
+                     label_context, require_rule)
 
 
-def _minimal_grants(name, docs, assumptions, query, verdict):
+def _minimal_grants(name, docs, assumptions, query, verdict, require_rule):
+    def preserves(books, locals_used):
+        trial = _Scope(name, books, locals_used)
+        return (trial.resolve(query)[0] == verdict and
+                (require_rule is None or not trial.missing(require_rule)))
+
     for literal in assumptions:
         remaining = tuple(p for p in assumptions if p != literal)
-        if _Scope(name, docs, remaining).resolve(query)[0] == verdict:
+        if preserves(docs, remaining):
             assumptions = remaining
     for book in docs:
         remaining = tuple(d for d in docs if d != book)
-        if _Scope(name, remaining, assumptions).resolve(query)[0] == verdict:
+        if preserves(remaining, assumptions):
             docs = remaining
     return docs, assumptions
 
 
 def _sessions(samples, module, answers, number=None, reduce_grants=False, minimize_grants=False,
-              label_context=False):
+              label_context=False, require_rule=None):
     module = _text(module, "Agda module name")
     if module.casefold() in ("base", "councils"):
         raise ValueError(f"Agda module name {module!r} conflicts with Base or Councils")
@@ -409,10 +439,15 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False, minimi
             if n == number:
                 selected = scope
                 books, locals_used = key
+                if require_rule is not None:
+                    # Earlier answers may already have cached a different proof.
+                    selected = _Scope(scope.name, *key)
+                    selected.select_rule(query, require_rule)
+                    name, left, right = selected.answer(n, query, verdict, description)
                 method = "Full context"
                 if reduce_grants:
                     method = "Reduced context by proof leaves"
-                    required = scope.required(left, right)
+                    required = selected.required(left, right)
                     leaves = {step.grant for step in required if step.grant is not None}
                     docs, assumptions = key
                     books = tuple(doc for doc in docs if f"read-{doc}" in leaves)
@@ -420,7 +455,8 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False, minimi
                                         if f"input-{i}" in leaves)
                 elif minimize_grants:
                     method = "Inclusion-minimal context"
-                    books, locals_used = _minimal_grants(scope.name, *key, query, verdict)
+                    books, locals_used = _minimal_grants(scope.name, *key, query, verdict,
+                                                         require_rule)
                 if label_context:
                     retained = len(books) + len(locals_used)
                     total = sum(map(len, key))
@@ -429,6 +465,8 @@ def _sessions(samples, module, answers, number=None, reduce_grants=False, minimi
                 if reduce_grants or minimize_grants:
                     # Keep the shared scope intact for validation of later rows.
                     selected = _Scope(scope.name, books, locals_used)
+                    if require_rule is not None:
+                        selected.select_rule(query, require_rule)
                     name, left, right = selected.answer(n, query, verdict, description)
                 keep = {step.name for step in selected.required(left, right)}
                 keep.add(name)

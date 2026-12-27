@@ -1,4 +1,5 @@
 """Compare standalone answers with the declarations in the full session."""
+from inspect import signature
 import unittest
 
 from casaubon import certify, dialogue
@@ -6,6 +7,55 @@ from casaubon.registry import AGDA
 
 
 class CertificateSliceTests(unittest.TestCase):
+    def test_require_title_despite_direct_grant(self):
+        self.assertIn("require_rule", signature(certify.session_slice).parameters)
+        rows = dialogue.run(["C uses 431 681", "C by title"], quiet=True).samples
+        ordinary = dialogue.run(["C uses 431 681", "C ? theotokos(mary)"], quiet=True)
+        self.assertEqual(rows, ordinary.samples)
+        self.assertEqual(rows, [(("431", "681"), (), "theotokos(mary)", "supported",
+                                 "session line 2, C")])
+        for options in ({}, {"reduce_grants": True}, {"minimize_grants": True}):
+            with self.subTest(options=options):
+                default = certify.session_slice(rows, 1, **options)
+                self.assertIn("= from-681-6 read-681", default)
+                self.assertNotIn("rule-title", default)
+                if options:
+                    self.assertNotIn("read-431", default)
+                source = certify.session_slice(iter(rows), 1, require_rule="title", **options)
+                self.assertIn("read-431 : Grants", source)
+                self.assertEqual("read-681 : Grants" in source, not options)
+                self.assertNotIn("= from-681-6", source)
+                self.assertIn("proof-3 = rule-birth proof-1 proof-2", source)
+                self.assertIn("proof-5 = rule-title proof-3 proof-4", source)
+                self.assertIn("answer-1 = proof-5 , absent-6", source)
+
+    def test_required_rule_validation(self):
+        self.assertIn("require_rule", signature(certify.session_slice).parameters)
+        rows = dialogue.run(["C uses 681", "C ? theotokos(mary)"], quiet=True).samples
+        self.assertIn("supported", certify.session_slice(rows, 1))
+        with self.assertRaisesRegex(ValueError, r"sample 1.*title.*born\(word,mary,human\)"):
+            certify.session_slice(rows, 1, require_rule="title")
+        for rule, error in (("unknown", "unknown rule"), ("birth", "conclusion"),
+                            (False, "string")):
+            with self.subTest(rule=rule), self.assertRaisesRegex(ValueError, error):
+                certify.session_slice(rows, 1, require_rule=rule)
+        row = (("431", "681"), (), "theotokos(mary)", "supported", "")
+        stale = (*row[:3], "open", "")
+        with self.assertRaisesRegex(ValueError, "sample 3.*derived 'supported'"):
+            certify.session_slice(iter([row, row, stale]), 2, require_rule="title")
+        reverse = (*row[:2], "!theotokos(mary)", "opposed", "")
+        with self.assertRaisesRegex(ValueError, "conclusion"):
+            certify.session_slice([reverse], 1, require_rule="title")
+
+    def test_required_rule_with_shared_scope_and_conflict(self):
+        self.assertIn("require_rule", signature(certify.session_slice).parameters)
+        row = (("431", "681"), ("!theotokos(mary)",), "theotokos(mary)", "both", "")
+        source = certify.session_slice([row, row], 2, require_rule="title", minimize_grants=True)
+        self.assertIn("= rule-title", source)
+        self.assertIn("= given input-1", source)
+        self.assertIn("answer-2 = proof-5 , proof-6", source)
+        self.assertNotIn("answer-1", source)
+
     def test_shared_birth_proof(self):
         self.assertTrue(hasattr(certify, "session_slice"))
         rows = dialogue.examples()
