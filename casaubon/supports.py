@@ -30,6 +30,55 @@ def _subgraph(graph, roots):
     return {claim: graph[claim] for claim in graph if claim in needed}
 
 
+def minimal_withdrawals(query, *, docs, rules=(), unit="passage", local=None,
+                        max_requirements=4096, max_combinations=4096):
+    """Find minimal joint evidence and rule withdrawals for each baseline sign.
+
+    Local grants and unlisted rules stay fixed. Each family contains sorted
+    (evidence, rules) pairs as in minimal_requirements. None means the sign
+    was absent, () means it cannot be lost. On either budget cutoff the
+    entire families field is None. Both limits are shared across signs.
+    """
+    for name, limit in (("max_requirements", max_requirements),
+                        ("max_combinations", max_combinations)):
+        if type(limit) is not int or limit < 0:
+            raise ValueError(f"{name} must be a nonnegative integer.")
+    query = typed(query)
+    signs = (query, flip(query))
+    pool = _selection(docs, DOCS, "document")
+    labels = _selection(rules, RULES, "rule")
+    graph = _subgraph(build_graph(pool, local=local), signs)
+    result = minimal_requirements(dict(graph=graph, signs=signs), unit=unit,
+                                  rules=labels, max_checks=max_requirements)
+    report = dict(query=query, documents=pool, rules=labels, unit=unit,
+                  max_requirements=max_requirements, requirement_checks=result["checked"],
+                  max_combinations=max_combinations, combination_checks=0,
+                  truncated=True, families=None)
+    if result["truncated"]:
+        return report
+
+    families = {}
+    for sign, routes in result["families"].items():
+        if not routes:
+            families[sign] = None
+            continue
+        cuts = {frozenset()}
+        for evidence, permissions in routes:
+            # Hit every route. Evidence pairs and rule strings are disjoint.
+            # An empty requirement defeats every candidate withdrawal.
+            choices = evidence + permissions
+            cost = len(cuts) * len(choices)
+            if report["combination_checks"] + cost > max_combinations:
+                return report
+            report["combination_checks"] += cost
+            cuts = minimal(cut | {key} for cut in cuts for key in choices)
+        pairs = ((tuple(sorted(x for x in cut if isinstance(x, tuple))),
+                  tuple(sorted(x for x in cut if isinstance(x, str)))) for cut in cuts)
+        families[sign] = tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+    report.update(truncated=False, families=families)
+    return report
+
+
 def _routes(graph, root, links=None):
     routes = _subgraph(graph, (root,))
     if links is not None:

@@ -73,6 +73,93 @@ class SupportTests(unittest.TestCase):
                 self.replay(row["graph"], sign, row["documents"])
         return report
 
+    def test_minimal_withdrawals_against_restricted_closure(self):
+        self.assertTrue(callable(getattr(self.api, "minimal_withdrawals", None)))
+        search = self.api.minimal_withdrawals
+        docs = ("Cyril12", "Leo28", "431")
+        optional = ("cross", "passion")
+        crucified = "crucified(word,human)"
+        relevant = [("Cyril12", HUMAN), ("Cyril12", crucified), ("Leo28", crucified),
+                    ("431", "sameperson(child,word)"), ("431", "suffered(child,human)")]
+        for unit, total, successes, sizes in [
+            ("passage", 64, 43, [3] * 6), ("grant", 128, 93, [3] * 3 + [4] * 3)
+        ]:
+            def key(doc, claim):
+                return doc, claim if unit == "grant" else DOCS[doc].claims[claim]
+
+            coordinates = sorted({key(*pair) for pair in relevant}) + list(optional)
+            report = search(HUMAN, docs=docs, rules=optional, unit=unit)
+            self.assertEqual(report, search(HUMAN, docs=reversed(docs),
+                                            rules=["passion", "cross", "cross"], unit=unit))
+            self.assertFalse(report["truncated"])
+            self.assertEqual(list(report["families"]), [HUMAN, flip(HUMAN)])
+            self.assertIsNone(report["families"][flip(HUMAN)])
+            rows = report["families"][HUMAN]
+            self.assertEqual([len(e) + len(r) for e, r in rows], sizes)
+            cuts = [frozenset((*e, *r)) for e, r in rows]
+            self.assertEqual(len(set(cuts)), 6)
+            wins = set()
+            self.assertEqual(1 << len(coordinates), total)
+            for mask in range(total):
+                lost = frozenset(x for i, x in enumerate(coordinates) if mask & (1 << i))
+                grants = {p for doc in docs for p in DOCS[doc].claims if key(doc, p) not in lost}
+                known = closure(grants, {k: r for k, r in RULES.items() if k not in lost})
+                self.assertNotIn(flip(HUMAN), known)
+                self.assertEqual(HUMAN not in known, any(cut <= lost for cut in cuts), lost)
+                if HUMAN in known:
+                    wins.add(lost)
+            self.assertEqual(len(wins), successes)
+            for cut, (evidence, rules) in zip(cuts, rows):
+                self.assertEqual(evidence, tuple(sorted(cut.difference(optional))))
+                self.assertEqual(rules, tuple(sorted(cut.intersection(optional))))
+                for member in cut:
+                    self.assertIn(cut - {member}, wins)
+
+    def test_minimal_withdrawals_fixed_and_signed(self):
+        self.assertTrue(callable(getattr(self.api, "minimal_withdrawals", None)))
+        search = self.api.minimal_withdrawals
+        denial = flip(HUMAN)
+        fixed = search(denial, docs=["Leo28"], local={HUMAN: "trial"}, rules=["cross"])
+        self.assertFalse(fixed["truncated"])
+        self.assertEqual(fixed["families"], {denial: None, HUMAN: ()})
+        both = search(denial, docs=["Leo28"], local={denial: "trial"}, unit="grant")
+        self.assertEqual(list(both["families"]), [denial, HUMAN])
+        self.assertEqual(both["families"][denial], ())
+        self.assertEqual(both["families"][HUMAN], (((("Leo28", "crucified(word,human)"),), ()),))
+        conflict = dict(docs=["325", "Arius"], unit="grant")
+        complete = search(flip(PRIOR), max_combinations=2, **conflict)
+        self.assertEqual(complete["families"], {
+            flip(PRIOR): (((("325", flip(PRIOR)),), ()),),
+            PRIOR: (((("Arius", PRIOR),), ()),),
+        })
+        partial = search(flip(PRIOR), max_combinations=1, **conflict)
+        self.assertTrue(partial["truncated"])
+        self.assertIsNone(partial["families"])
+        for options in (dict(max_requirements=True), dict(max_combinations=-1),
+                        dict(rules=["missing"]), dict(unit="document")):
+            with self.assertRaises(ValueError):
+                search(HUMAN, docs=[], **options)
+
+    def test_minimal_withdrawals_bounds(self):
+        self.assertTrue(callable(getattr(self.api, "minimal_withdrawals", None)))
+        search = self.api.minimal_withdrawals
+        for unit, cost in [("passage", 9), ("grant", 13)]:
+            options = dict(docs=["431", "Cyril12", "Leo28"], rules=["cross", "passion"],
+                           unit=unit, max_requirements=11, max_combinations=cost)
+            exact = search(HUMAN, **options)
+            self.assertFalse(exact["truncated"])
+            self.assertEqual((exact["requirement_checks"], exact["combination_checks"]), (11, cost))
+            for name, limit, requirements, combinations in [
+                ("max_requirements", 0, 0, 0), ("max_requirements", 10, 9, 0),
+                ("max_combinations", 0, 11, 0), ("max_combinations", cost - 1, 11, cost - 6)
+            ]:
+                partial = search(HUMAN, **{**options, name: limit})
+                self.assertTrue(partial["truncated"])
+                self.assertIsNone(partial["families"])
+                self.assertEqual(partial[name], limit)
+                self.assertEqual(partial["requirement_checks"], requirements)
+                self.assertEqual(partial["combination_checks"], combinations)
+
     def test_supplier_inclusion_two_letters(self):
         self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
         query = "theotokos(mary)"

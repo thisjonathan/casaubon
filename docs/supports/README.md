@@ -194,6 +194,41 @@ the trial without `passion`. Reading
 *dicitur* as mere report would defeat that last argument while leaving
 Cyril’s pair sufficient under individual grant withdrawal.
 
+## What would it take to lose every proof?
+
+Suppose we read Leo’s *dicitur* as mere report, withhold the inference
+`passion` and omit Cyril’s direct assertion of suffering from our account
+of Anathema 12. The Word’s suffering still follows. Cyril’s own
+crucifixion clause supplies exactly what we declined to take from Leo.
+If instead the whole anathema drops out, that last proof disappears too.
+Neither sign then follows in these fragments. Losing support gives us
+no evidence for a denial.
+
+There are **six minimal withdrawals at either scale** in the original
+pool of `431`, `Cyril12` and `Leo28`. The count conceals a difference.
+At passage scale we must lose the anathema. We can then block Leo’s
+argument in two ways, by losing his passage or withholding `cross`.
+Each combines with three ways of blocking the second letter, since we
+can lose either of its two premises or withhold `passion`. Each of the
+six combinations therefore costs three withdrawals.
+
+At grant scale we must give up Cyril’s direct assertion of suffering.
+Withholding `cross` still blocks both crucifixion arguments in one move.
+Keeping it requires withdrawing **both** attributions of crucifixion.
+The same three choices for the second letter now give three minima
+of size three and three of size four. Restoring any one member of a
+minimum restores a proof.
+
+This applies the [antichain argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+to losses. A sign established at baseline disappears exactly when the
+withdrawals meet every minimal proof requirement. An untouched requirement
+still suffices, and every proof contains a minimal requirement. Choosing
+one loss from each requirement and taking their union therefore generates
+all minimal withdrawals after removing supersets. We can discard supersets
+at each step because further unions preserve inclusion. The argument
+depends on having all the alternatives, including any proof that draws
+its premises from different documents.
+
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
 Returning to passage loss, suppose “Cyril II, union and birth” drops
@@ -206,8 +241,10 @@ alone. Before the loss, `431` sufficed by itself. Reducing the proofs
 to minimal sets of documents at that point would discard the very
 argument we need after the loss.
 
-Yet **Chalcedon appears in none of the five minimal sets** that survive
-every trial across the collection. It can replace the identification,
+Across the collection, suppose we again allow at most one passage loss
+and one rule omission from `cross` and `passion` in each trial.
+**Chalcedon appears in none of the five minimal sets** that survive
+every such trial. It can replace the identification,
 but it cannot replace the suffering clause. If that clause is lost
 and the reader withholds `cross`, only a direct assertion will do.
 The twelfth anathema and Gregory’s letter together give us two such
@@ -339,6 +376,44 @@ The joint example needs two graphs (the full pool and the pair), 11
 requirement checks and 52 candidate unions. Lowering any one limit
 by one gives `truncated=True` and `full_status=None`. The returned
 graphs show the original proofs before any withdrawal.
+
+### Find minimal simultaneous withdrawals
+
+`minimal_withdrawals` fixes the pool and allows any combination of
+evidence losses and named rule omissions. These are hypothetical trials.
+The registered grants, rules and dialogue readings stay unchanged.
+
+```python
+from casaubon.supports import minimal_withdrawals
+
+q = "suffered(word,human)"
+for unit, budget in [("passage", 9), ("grant", 13)]:
+    report = minimal_withdrawals(
+        q, docs=["431", "Cyril12", "Leo28"], rules=["cross", "passion"],
+        unit=unit, max_requirements=11, max_combinations=budget)
+    assert not report["truncated"]
+    assert report["families"]["!" + q] is None
+    for evidence, rules in report["families"][q]:
+        print(unit, len(evidence) + len(rules), evidence, rules)
+```
+
+Each sign’s family is ordered by total size, then lexically by the
+two sorted tuples. Evidence keys are `(document, locator)` by default
+or `(document, signed claim)` for grants. Rule labels occupy the second
+tuple. Unlisted rules and any `local` mapping of signed claims to origins
+remain fixed. A family of `None` means the sign was absent at baseline.
+An empty tuple means it was established and no allowed withdrawal can
+defeat it, as when a local grant supplies the sign directly.
+
+Both limits default to 4096 and apply across both signs. After one
+graph build, `requirement_checks` counts seeds and premise products
+for the two signs and their dependencies. Then `combination_checks`
+counts each pairing of a candidate withdrawal with one member of the
+next requirement, before removing duplicates and supersets. A product
+that would exceed its limit is skipped in full. Lowering either limit
+in the example by one gives `truncated=True` and `families=None` for the
+whole report. The limits exclude graph construction and comparisons
+during minimization. Time and space can grow exponentially.
 
 ### Combine passage requirements across all 22 documents
 
