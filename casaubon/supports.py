@@ -34,11 +34,23 @@ def _routes(graph, root, links=None):
     return routes
 
 
-def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
+def _covers_heads(suppliers):
+    """Each rule needs one premise whose every supplier also proves its head."""
+    for rule in RULES.values():
+        heads = suppliers.get(rule.conclusion, set())
+        if not any(suppliers.get(p, set()) <= heads for p in rule.premises):
+            return False
+    return True
+
+
+def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
+            supplier_inclusion=False):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
-    excerpts and relevant_only require booleans. With relevant_only, search
+    All switches require booleans. With relevant_only, search
     documents granting either sign or any of their recursive premises.
+    With supplier_inclusion, try to certify completeness before checking pairs.
+    The extra certified field records whether this allowed early completion.
     Each subset, including the empty one, costs one check.
     """
     if type(max_checks) is not int or max_checks < 1:
@@ -47,6 +59,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
         raise ValueError("relevant_only must be a boolean.")
     if type(excerpts) is not bool:
         raise ValueError("excerpts must be a boolean.")
+    if type(supplier_inclusion) is not bool:
+        raise ValueError("supplier_inclusion must be a boolean.")
     query = typed(query)
     if isinstance(docs, str):
         raise ValueError("Pass an iterable of document keys, not a single string.")
@@ -73,13 +87,26 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
         report.update(searched_documents=searched, excluded_documents=excluded)
         pool = searched
     links = _excerpt_index(pool) if excerpts else None
+    suppliers = None
+    if supplier_inclusion:
+        report["certified"] = False
     for size in range(len(pool) + 1):
+        # Test before charging for the first pair, even at the exact limit.
+        if size == 2 and suppliers is not None and _covers_heads(suppliers):
+            report["certified"] = True
+            report["full_status"] = status(suppliers, query)
+            return report
         for subset in combinations(pool, size):
             if report["checked"] == max_checks:
                 report["truncated"] = True
                 return report
             graph = build_graph(subset)
             report["checked"] += 1
+            if supplier_inclusion and size == 0 and not graph:
+                suppliers = {}
+            if size == 1 and suppliers is not None:
+                for claim in graph:
+                    suppliers.setdefault(claim, set()).add(subset[0])
             members = frozenset(subset)
             for sign, rows in supports.items():
                 # Every proper subset has already been visited. Any successful
@@ -98,6 +125,8 @@ def _display(report):
         print("Searched:", ", ".join(report["searched_documents"]) or "(empty)")
         print("Excluded:", ", ".join(report["excluded_documents"]) or "(none)")
     print(f"Checked {report['checked']} subsets (limit {report['max_checks']}).")
+    if report.get("certified"):
+        print("Completeness certified by supplier inclusion.")
     if report["truncated"]:
         print("TRUNCATED. Further supports may exist. Full pool verdict unknown.")
     else:
@@ -129,11 +158,14 @@ def main(argv=None):
                         help="show catalog references for each direct document grant")
     parser.add_argument("--relevant-only", action="store_true",
                         help="search only documents granting either sign or a recursive premise")
+    parser.add_argument("--supplier-inclusion", action="store_true",
+                        help="try to certify completeness from the empty set and singletons")
     parser.add_argument("--json", action="store_true", help="print structured proof graphs")
     args = parser.parse_args(argv)
     try:
         report = analyze(args.query, docs=args.doc, max_checks=args.max_checks,
-                         excerpts=args.excerpts, relevant_only=args.relevant_only)
+                         excerpts=args.excerpts, relevant_only=args.relevant_only,
+                         supplier_inclusion=args.supplier_inclusion)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.json:

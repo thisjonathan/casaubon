@@ -72,6 +72,67 @@ class SupportTests(unittest.TestCase):
                 self.replay(row["graph"], sign, row["documents"])
         return report
 
+    def test_supplier_inclusion_two_letters(self):
+        self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
+        query = "theotokos(mary)"
+        docs = ["431", "Nestorius"]
+        baseline = self.exhaustive(query, docs, 4)
+        partial = self.api.analyze(query, docs=docs, max_checks=3, relevant_only=True)
+        self.assertTrue(partial["truncated"])
+        self.assertIsNone(partial["full_status"])
+        self.assertNotIn("certified", partial)
+        with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+            report = self.api.analyze(query, docs=docs, max_checks=3, relevant_only=True,
+                                      supplier_inclusion=True)
+        self.assertEqual([c.args[0] for c in build.call_args_list], [(), ("431",), ("Nestorius",)])
+        self.assertEqual(report["checked"], 3)
+        self.assertTrue(report["certified"])
+        self.assertFalse(report["truncated"])
+        self.assertEqual(report["full_status"], "supported")
+        self.assertEqual(report["supports"], baseline["supports"])
+        with self.assertRaisesRegex(ValueError, "supplier_inclusion"):
+            self.api.analyze(query, docs=docs, max_checks=3, supplier_inclusion=1)
+
+    def test_supplier_inclusion_marian_cli(self):
+        self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
+        query = "theotokos(mary)"
+        docs = ["1994", "325", "381", "431", "451", "553", "681", "Gregory101", "Nestorius"]
+        baseline = self.exhaustive(query, docs, 512)
+        with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+            report = self.api.analyze(query, docs=DOCS, relevant_only=True, max_checks=10,
+                                      supplier_inclusion=True)
+        self.assertEqual(report["searched_documents"], docs)
+        self.assertEqual(build.call_count, 10)
+        self.assertEqual(report["checked"], 10)
+        self.assertTrue(report["certified"])
+        self.assertFalse(report["truncated"])
+        self.assertEqual(report["full_status"], "supported")
+        self.assertEqual(report["supports"], baseline["supports"])
+        args = ["-B", "-m", "casaubon.supports", query, "--max-checks", "10",
+                "--relevant-only", "--supplier-inclusion"]
+        for key in DOCS:
+            args.extend(["--doc", key])
+        self.assertEqual(json.loads(invoke(*args, "--json")), report)
+        lines = invoke(*args).splitlines()
+        for line in ("Checked 10 subsets (limit 10).", "Completeness certified by supplier inclusion.",
+                     "Full pool: SUPPORTED"):
+            self.assertIn(line, lines)
+
+    def test_supplier_inclusion_signed_and_empty(self):
+        self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
+        query = "!" + PRIOR
+        docs = ["325", "Arius"]
+        baseline = self.exhaustive(query, docs, 4)
+        partial = self.api.analyze(query, docs=docs, max_checks=2, supplier_inclusion=True)
+        self.assertFalse(partial["certified"])
+        self.assertTrue(partial["truncated"])
+        self.assertIsNone(partial["full_status"])
+        report = self.api.analyze(query, docs=docs, max_checks=3, supplier_inclusion=True)
+        self.assertEqual(report, dict(baseline, checked=3, max_checks=3, certified=True))
+        self.assertEqual(report["full_status"], "both")
+        empty = self.api.analyze(query, docs=[], max_checks=1, supplier_inclusion=True)
+        self.assertEqual(empty, dict(self.exhaustive(query, [], 1), certified=False))
+
     def test_relevant_only_two_checks(self):
         query = "count(personalwills,one)"
         docs = ["1439", "2014"]
@@ -128,6 +189,21 @@ class SupportTests(unittest.TestCase):
             lone = self.api.analyze(query, docs=["Child"], max_checks=2, relevant_only=True)
             self.assertEqual(lone["searched_documents"], ["Child"])
             self.assertEqual(lone["full_status"], "open")
+
+            self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
+            prefix = [(), ("Child",), ("Other",), ("Child", "Other")]
+            for limit in (3, 4):
+                with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+                    result = self.api.analyze(query, docs=docs, max_checks=limit,
+                                              relevant_only=True, supplier_inclusion=True)
+                self.assertEqual([c.args[0] for c in build.call_args_list], prefix[:limit])
+                self.assertFalse(result["certified"])
+                self.assertEqual(result["checked"], limit)
+                self.assertEqual(result["truncated"], limit == 3)
+                self.assertEqual(result["full_status"], None if limit == 3 else "supported")
+                self.assertEqual([r["documents"] for r in result["supports"][query]],
+                                 [] if limit == 3 else [["Child", "Other"]])
+            self.assertEqual(result["supports"], complete["supports"])
 
     def test_alternative_proofs_and_cli(self):
         docs = ["Leo28", "431", "Cyril12", "Leo28"]

@@ -216,10 +216,10 @@ aliases, local grants or implicit readings. Invalid command-line input
 exits with code 2. The Python API also accepts `docs=[]` for the empty
 baseline alone.
 
-In Python, `relevant_only` and `excerpts` each default to `False` and
-accept only `True` or `False`. A string such as `"false"` or an integer
+In Python, `relevant_only`, `excerpts` and `supplier_inclusion` default
+to `False` and accept only booleans. A string such as `"false"` or an integer
 such as `0` raises `ValueError` before the search or catalog lookup begins.
-If both options are invalid, `analyze` reports `relevant_only` first.
+The API validates the switches in the order listed.
 On the command line, omitting a switch leaves that option off.
 
 Each subset costs one check, including the empty set. The search visits
@@ -229,12 +229,12 @@ for that sign. Since every proper subset came earlier and every successful
 proper subset contains a minimal one, the reported sets remain minimal
 even at cutoff. In general, minimal sets can have different sizes.
 
-A complete search takes 2^n checks for n distinct keys. Time and output
+By default, completion takes 2^n checks for n distinct keys. Time and output
 can grow exponentially. With limit 2 in the Nicene example, the search
 reaches only the empty set and `325`. The report has `truncated` true
 and `full_status` null. The empty list for the affirmation tells us
-nothing yet about Arius. Only after all four checks would an empty
-list establish that a sign has no support in this pool.
+nothing yet about Arius. In default mode only after all four checks
+would an empty list establish that a sign has no support in this pool.
 
 ### Which documents can a proof use?
 
@@ -286,10 +286,63 @@ an excluded key. This argument also covers proofs whose premises come
 from different documents, independently of the pooling theorem above.
 
 The full verdict still concerns the requested pool. With *k* retained
-keys completion costs 2^k checks, including one for the empty set if
+keys the filter alone takes 2^k checks to finish, including one if
 all keys drop out. Both Nicene witnesses survive the filter, as do
 Cyril and Leo for suffering. When every key survives, the exponential
 bound and the cutoff are unchanged.
+
+### When do the individual witnesses settle the pool?
+
+Cyril and Nestorius both supply a premise of the argument for Mary’s
+title, the divinity of the Word. Does their combination add anything?
+In the [Ephesus mapping](../../sources/04-ephesus/case.json), Cyril’s
+“union and birth” also supplies the identity of Mary’s child with the
+Word and the child’s human birth. Through `birth` and `title`, Cyril
+alone therefore establishes `theotokos(mary)`. The reply’s preference
+for *Christotokos* supplies no denial of the other title. Reading that
+preference as an explicit denial would change the pooled verdict from
+`SUPPORTED` to `BOTH`. The search keeps the mapping fixed.
+
+```sh
+python3.12 -B -m casaubon.supports 'theotokos(mary)' \
+  --doc 431 --doc Nestorius --max-checks 3 --relevant-only --supplier-inclusion
+```
+
+Both letters survive the relevance filter. Without the last switch the
+three checks leave the pair unexamined and the verdict unknown. With it,
+the same three graphs establish completeness. The reason extends beyond
+this question to every signed claim in the searched pool.
+
+Under the [all-selections theorem](../research/theory.md#one-theorem-about-all-selections),
+documents contribute fixed grants and the same positive Horn rules
+act on signed atoms throughout. The search checks that the empty set
+derives nothing, then records for each sign every document that proves
+it alone, including by inference. Each rule must have at least one
+premise whose suppliers all prove its conclusion. A premise with no
+suppliers qualifies. If a rule fires in the union of any selection’s
+individual closures, a supplier of its qualifying premise already
+provides the conclusion there. The union is thus closed, and monotonicity
+puts every individual consequence in the pooled closure. The two sets
+coincide. Consequently each supported sign has a singleton witness,
+even when the pool offers additional proofs.
+
+With `supplier_inclusion=True` in Python or `--supplier-inclusion --json`,
+`certified` is true when this argument saves checking pairs and larger
+sets. The text then says “Completeness certified by supplier inclusion.”
+For *k* searched documents this takes *k* + 1 checks. Here `checked` is
+3, `truncated` is false and `full_status` is `"supported"`. Only graphs
+actually built count toward the limit. With zero or one document the
+search already exhausts the subsets, so `certified` stays false. Omitting
+the option leaves the field out.
+
+If the budget runs out before all singletons, the result remains
+truncated. If the test fails, enumeration continues with pairs under
+the original limit, reusing all earlier work. For example, suppose
+one hypothetical document supplies only the child’s birth and another
+supplies identity and divinity. Neither alone proves the Word’s birth,
+so neither premise of `birth` passes the inclusion test. Three checks
+leave the verdict unknown. The fourth finds the pair as a minimal
+support for the title. In general the fallback can still take 2^k checks.
 
 The tests in `python3.12 -B -m unittest tests.test_supports` compare
 the results with independent forward closure. They include a hypothetical
