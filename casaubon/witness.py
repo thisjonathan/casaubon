@@ -14,7 +14,8 @@ class WitnessError(ValueError):
     """First failed obligation, with the original objects available for inspection."""
 
     def __init__(self, code, message, *, phase, vertex=None, image=None,
-                 symbol=None, symbol_kind=None, row=None, expected=None, actual=None):
+                 symbol=None, symbol_kind=None, row=None, expected=None, actual=None,
+                 first_index=None, repeated_index=None, first_image=None, repeated_image=None):
         super().__init__(message)
         self.code = code
         self.phase = phase
@@ -25,6 +26,10 @@ class WitnessError(ValueError):
         self.row = row
         self.expected = expected
         self.actual = actual
+        self.first_index = first_index
+        self.repeated_index = repeated_index
+        self.first_image = first_image
+        self.repeated_image = repeated_image
 
 
 def _failure(code, template, *, phase, **fields):
@@ -171,12 +176,17 @@ def verify_json(title: str, text: str) -> None:
                 and all(isinstance(c, str) for c in value))
 
     mapping = {}
+    first_index = {}
     for index, row in enumerate(rows, 1):
         if not isinstance(row, list) or len(row) != 2 or not all(map(is_vertex, row)):
             raise ValueError(f"assignment {index}: expected two pairs of strings")
         vertex, image = map(tuple, row)
         if vertex in mapping:
-            raise ValueError(f"assignment {index}: duplicate source {vertex!r}")
+            raise _failure("duplicate_source", "assignment {repeated_index}: duplicate source {vertex!r}",
+                           phase="input", vertex=vertex,
+                           first_index=first_index[vertex], repeated_index=index,
+                           first_image=mapping[vertex], repeated_image=image)
+        first_index[vertex] = index
         mapping[vertex] = image
 
     retained, _ = core(source)

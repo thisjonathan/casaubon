@@ -61,11 +61,41 @@ verify_json("Immediate, named", Path("fold.json").read_text(encoding="utf-8"))
 
 `verify_json(title, text)` takes JSON text with the same character limit.
 It returns `None` on success. Catch `ValueError` for invalid titles or data.
-After checking row shapes and duplicate sources, it uses the existing
-`verify_retraction` checks, with structured `WitnessError` details.
+It checks each row's shape and then its source in file order. Only after
+all rows pass does it call `verify_retraction`.
 Only the 17 bundled comparisons are available. Search determines the
 retained model for the selected title. The file supplies only the map.
 For a different retained set or signature use the model API above.
+
+## Did the second row change the assignment?
+
+Suppose the eighth row of `fold.json` sends (c,b) to (a,a). Appending
+the correct assignment leaves two competing images for the same source.
+Even if the two rows agree, the file still breaks the rule that each
+source occurs once. The command reports the first repeated source in
+either case. The Python exception lets a reader distinguish the two.
+
+Here are just the competing rows, renumbered from one.
+
+```python
+from casaubon.witness import WitnessError, verify_json
+
+proposal = '[[["c","b"],["a","a"]],[["c","b"],["b","b"]]]'
+try:
+    verify_json("Immediate, named", proposal)
+except WitnessError as error:
+    assert (error.phase, error.code) == ("input", "duplicate_source")
+    assert error.vertex == ("c", "b")
+    assert (error.first_index, error.repeated_index) == (1, 2)
+    assert error.first_image == ("a", "a")
+    assert error.repeated_image == ("b", "b")
+```
+
+The indices count assignments, regardless of line breaks. In the full
+file they are 8 and 10. The images record what each row proposes, so
+their order alone cannot settle which row to keep. Removing row 8
+restores the verified map. Removing row 10 instead leaves a map that
+would send an arrow to a missing loop, as the next example shows.
 
 ## Inspect the first failure
 

@@ -1,5 +1,10 @@
 """Inspect failed obligations without parsing diagnostic messages."""
 
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from casaubon import witness
@@ -17,6 +22,72 @@ class WitnessExplanationTests(unittest.TestCase):
             check(*args, **kwargs)
         self.assertIsInstance(caught.exception, self.error)
         return caught.exception
+
+    def test_duplicate_source(self):
+        title = "Immediate, named"
+        aa, bb, cb = ("a", "a"), ("b", "b"), ("c", "b")
+        first, second = (cb, aa), (cb, bb)
+        malformed = (cb, ["b"])
+        with self.assertRaises(ValueError) as caught:
+            witness.verify_json(title, json.dumps([first, malformed, second]))
+        self.assertEqual(str(caught.exception), "assignment 2: expected two pairs of strings")
+
+        for rows, original, repeated in [
+            ([first, second], aa, bb),
+            ([first, first], aa, aa),
+            ([second, first], bb, aa),
+            ([first, second, malformed], aa, bb),
+        ]:
+            with self.subTest(rows=rows):
+                e = self.failure(witness.verify_json, title, json.dumps(rows))
+                self.assertEqual(str(e), "assignment 2: duplicate source ('c', 'b')")
+                self.assertEqual((e.phase, e.code, e.vertex), ("input", "duplicate_source", cb))
+                for field in ("first_index", "repeated_index", "first_image", "repeated_image"):
+                    self.assertTrue(hasattr(e, field), field)
+                self.assertEqual((e.first_index, e.repeated_index), (1, 2))
+                self.assertEqual((e.first_image, e.repeated_image), (original, repeated))
+
+        for row in (first, second):
+            e = self.failure(witness.verify_json, title, json.dumps([row]))
+            self.assertEqual((e.phase, e.code, e.vertex), ("projection", "missing", aa))
+
+    def test_duplicate_recovery(self):
+        title = "Immediate, named"
+        aa, ab, ac, ba, bb, bc, ca, cb, cc = [(x, y) for x in "abc" for y in "abc"]
+        rows = [(aa, aa), (ab, ab), (ac, cc), (ba, aa), (bb, bb),
+                (bc, cc), (ca, aa), (cb, aa), (cc, cc), (cb, bb)]
+        conflict = json.dumps(rows)
+        recovered = json.dumps(rows[:7] + rows[8:])
+        self.assertIsNone(witness.verify_json(title, recovered))
+        e = self.failure(witness.verify_json, title, json.dumps(rows[:-1]))
+        self.assertEqual((e.phase, e.code, e.symbol, e.row, e.image),
+                         ("projection", "lost_tuple", "E", (aa, cb), (aa, aa)))
+
+        message = "assignment 10: duplicate source ('c', 'b')"
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "fold.json"
+            for data, status in [(conflict, 2), (recovered, 0)]:
+                path.write_bytes(data.encode())
+                result = subprocess.run(
+                    [sys.executable, "-B", "-m", "casaubon.witness", "--check", title, str(path)],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, status)
+                self.assertEqual(path.read_bytes(), data.encode())
+                if status:
+                    self.assertEqual(result.stdout, "")
+                    self.assertTrue(result.stderr.endswith("error: " + message + "\n"), result.stderr)
+                else:
+                    self.assertEqual(result.stderr, "")
+                    self.assertEqual(result.stdout, title + " | retraction verified (minimality unchecked)\n")
+
+        e = self.failure(witness.verify_json, title, conflict)
+        self.assertEqual(str(e), message)
+        self.assertEqual((e.phase, e.code, e.vertex), ("input", "duplicate_source", cb))
+        for field in ("first_index", "repeated_index", "first_image", "repeated_image"):
+            self.assertTrue(hasattr(e, field), field)
+        self.assertEqual((e.first_index, e.repeated_index), (8, 10))
+        self.assertEqual((e.first_image, e.repeated_image), (aa, bb))
 
     def test_signature_difference(self):
         binary = Model((), {"E": set()}, arities={"E": 2})
