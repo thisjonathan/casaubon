@@ -79,3 +79,68 @@ class CounterpositionTests(unittest.TestCase):
         baseline = readings.reading_table("one nature", "553", with_passages=True)
         repeated = readings.reading_table("one nature", "553", premise="!fusion", with_passages=True)
         self.assertEqual(repeated, {**baseline, "premise": "!fusion"})
+
+    def test_hypotheses_distinguish_fusion_from_number(self):
+        self.assertIn("hypotheses", inspect.signature(readings.reading_table).parameters)
+        number = "count(natures,one)"
+        for phrase, yes, no in (("one nature", "supported", "opposed"),
+                                ("!one nature", "opposed", "supported")):
+            for grants, expected in (
+                ([], [yes, no, no]),
+                (["fusion"], [yes, "both", no]),
+                ([number], [yes, no, "both"]),
+                (["fusion", number], [yes, "both", "both"]),
+            ):
+                with self.subTest(phrase=phrase, grants=grants):
+                    table = readings.reading_table(phrase, "553", hypotheses=iter(grants),
+                                                   direct=True, credits=True)
+                    self.assertEqual([r["sense"] for r in table["rows"]],
+                                     ["union", "fusion", "number"])
+                    cells = [r["cells"][0] for r in table["rows"]]
+                    self.assertEqual([c["verdict"] for c in cells], expected)
+                    self.assertEqual([c["direct_verdict"] for c in cells], ["open", no, "open"])
+                    if grants:
+                        self.assertEqual(table["hypotheses"], sorted(grants))
+                        for grant in grants:
+                            self.assertIn({"claim": grant, "origin": "hypothetical local premise",
+                                           "premises": []}, [p for c in cells for p in c["proofs"]])
+                    else:
+                        self.assertEqual(table, readings.reading_table(
+                            phrase, "553", direct=True, credits=True))
+
+    def test_hypotheses_keep_documentary_and_local_passion_premises_distinct(self):
+        self.assertIn("hypotheses", inspect.signature(readings.reading_table).parameters)
+        child = "suffered(child,human)"
+        args = ("God suffered", ["451", "Nestorius", "431"])
+        options = dict(direct=True, with_passages=True)
+        before = readings.reading_table(*args, **options)
+        table = readings.reading_table(*args, hypotheses=[child, child], **options)
+        self.assertEqual(table["hypotheses"], [child])
+        flesh, divine = table["rows"]
+        self.assertEqual(divine, before["rows"][1])
+        self.assertEqual(divine["cells"][0]["verdict"], "opposed")
+        self.assertEqual(flesh["cells"][1:], before["rows"][0]["cells"][1:])
+        council = flesh["cells"][0]
+        self.assertEqual((council["direct_verdict"], council["verdict"]), ("open", "supported"))
+        proof, = council["proofs"]
+        self.assertTrue(proof["origin"].startswith("passion · "))
+        identity, local = proof["premises"]
+        self.assertEqual(identity["claim"], "sameperson(child,word)")
+        self.assertEqual(identity["origin"], "451 · Definition, final confession")
+        self.assertIn("passages", identity)
+        self.assertEqual(local, {"claim": child, "origin": "hypothetical local premise",
+                                 "premises": []})
+        self.assertEqual(readings.reading_table(*args, **options), before)
+
+    def test_hypotheses_validate_even_unused_grants_and_retain_duplicates_of_document_grants(self):
+        self.assertIn("hypotheses", inspect.signature(readings.reading_table).parameters)
+        args = ("one nature", "553")
+        for bad in ("one nature", "!!fusion", "suffered(icon,human)", "count(natures, one)"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                readings.reading_table(*args, hypotheses=["fusion", bad])
+        for other in ({"premise": "fusion"}, {"local": {"fusion": "B"}}):
+            with self.assertRaises(ValueError):
+                readings.reading_table(*args, hypotheses=["!fusion"], **other)
+        baseline = readings.reading_table(*args, credits=True)
+        trial = readings.reading_table(*args, hypotheses=["!fusion", "!fusion"], credits=True)
+        self.assertEqual(trial, {**baseline, "hypotheses": ["!fusion"]})
