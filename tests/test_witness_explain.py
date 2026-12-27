@@ -64,9 +64,15 @@ class WitnessExplanationTests(unittest.TestCase):
                          ("projection", "lost_tuple", "E", (aa, cb), (aa, aa)))
 
         message = "assignment 10: duplicate source ('c', 'b')"
-        with TemporaryDirectory() as directory:
-            path = Path(directory) / "fold.json"
-            for data, status in [(conflict, 2), (recovered, 0)]:
+        repeat = json.dumps(rows[:-1] + [rows[7]])
+        cases = [
+            (conflict, 2, "conflicting images (assignment 8: ('a', 'a'), assignment 10: ('b', 'b'))"),
+            (repeat, 2, "the same image (assignments 8 and 10: ('a', 'a'))"),
+            (recovered, 0, None),
+        ]
+        for data, status, detail in cases:
+            with self.subTest(detail=detail), TemporaryDirectory() as directory:
+                path = Path(directory) / "fold.json"
                 path.write_bytes(data.encode())
                 result = subprocess.run(
                     [sys.executable, "-B", "-m", "casaubon.witness", "--check", title, str(path)],
@@ -76,7 +82,7 @@ class WitnessExplanationTests(unittest.TestCase):
                 self.assertEqual(path.read_bytes(), data.encode())
                 if status:
                     self.assertEqual(result.stdout, "")
-                    self.assertTrue(result.stderr.endswith("error: " + message + "\n"), result.stderr)
+                    self.assertTrue(result.stderr.endswith(f"error: {message} with {detail}\n"), result.stderr)
                 else:
                     self.assertEqual(result.stderr, "")
                     self.assertEqual(result.stdout, title + " | retraction verified (minimality unchecked)\n")
