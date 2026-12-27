@@ -372,6 +372,33 @@ The matrix reports verdicts only. The proof behind one cell appears in
 `python3.12 -B -m casaubon source Augustine5 'proceeds(spirit,word)'`.
 Two-way comparison provides proof indexes and accepts hypothetical grants.
 
+### Which formula replaces “one will”?
+
+In the [wills dialogue](../../sources/07-wills/dialogue.txt), A and B can
+choose different readings of “one will”. A matrix needs the same question
+across every column. With `--matrix 681 --claim union --claim 'one will'`,
+the error identifies **matrix claim 2** as the row that needs an explicit
+signed formula. An unprefixed formula asks about an affirmation and a
+leading `!` asks about its denial.
+
+Putting the two readings on separate rows shows why the choice matters.
+
+```sh
+python3.12 -B -m casaubon.compare --matrix 681 2014 \
+  --claim 'count(naturalwills,one)' --claim 'count(personalwills,one)'
+```
+
+Both fragments oppose a count of one natural will. Although the council
+describes the two wills as being in accord, the selected clauses leave
+the personal count OPEN. The pooled SUPPORTED answer on the second row
+comes from [Cairo §8](../../sources/07-wills/README.md).
+
+Document keys are checked before claims, which are numbered from one in
+input order. An invalid key or formula leaves standard output empty even
+with `--json`. The CLI escapes embedded line breaks in the error detail.
+In Python, `SortError` retains the offending value and, for an invalid
+argument, its position within the formula.
+
 ### Scope of the results
 
 OPEN concerns only the selected grants and rules. A signed denial is a
