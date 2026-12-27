@@ -146,9 +146,17 @@ def _database(path, *, reading):
             yield db
 
 
+def _snapshot_path(path):
+    # Path would discard a trailing separator or final dot component.
+    raw = os.fspath(path)
+    if os.path.basename(raw) in ("", ".", ".."):
+        raise ValueError("snapshot path must end in a filename")
+    return Path(raw)
+
+
 def export(path):
     """Publish a complete snapshot at a new path or raise FileExistsError."""
-    target = Path(path)
+    target = _snapshot_path(path)
     # SQLite only opens a private database, never a caller's file or journal.
     # A same-filesystem hard link creates the final name exclusively in one step.
     with TemporaryDirectory(dir=target.parent) as folder:
@@ -167,7 +175,7 @@ def export(path):
 @contextmanager
 def readonly(path):
     """Open a static, standalone snapshot for trusted SELECTs and close on exit."""
-    with _database(Path(path), reading=True) as db:
+    with _database(_snapshot_path(path), reading=True) as db:
         db.execute("PRAGMA foreign_keys = ON")
         db.execute("PRAGMA query_only = ON")
         yield db

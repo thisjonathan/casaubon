@@ -3,6 +3,8 @@
 from contextlib import closing
 from pathlib import Path
 import sqlite3
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import call, patch
@@ -155,6 +157,46 @@ class SnapshotTests(unittest.TestCase):
                     # The deserialized copy has no file-level write protection.
                     self.assertEqual(connect.call_args_list[1:], [call(":memory:")])
         self.assertEqual(self.path.read_bytes(), before)
+
+    def test_cli_requires_filename_and_recovers(self):
+        for suffix in ("/", "/."):
+            with self.subTest(suffix=suffix), TemporaryDirectory() as folder:
+                target = Path(folder) / "x"
+                result = subprocess.run(
+                    [sys.executable, "-B", "-m", "casaubon.catalog_sqlite", str(target) + suffix],
+                    cwd=ROOT, capture_output=True, text=True,
+                )
+                self.assertEqual(list(target.parent.iterdir()), [])
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("filename", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                invoke("-B", "-m", "casaubon.catalog_sqlite", str(target))
+                with self.sql.readonly(target) as db:
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+
+    def test_export_requires_filename(self):
+        for suffix in ("/", "/."):
+            with self.subTest(suffix=suffix), TemporaryDirectory() as folder:
+                target = Path(folder) / self.path.name
+                with self.assertRaisesRegex(ValueError, "filename"):
+                    self.sql.export(str(target) + suffix)
+                self.assertEqual(list(target.parent.iterdir()), [])
+                self.sql.export(Path(str(target) + suffix))
+                self.assertTrue(target.is_file())
+
+    def test_readonly_requires_filename(self):
+        self.sql.export(str(self.path))
+        before = self.path.read_bytes()
+        for suffix in ("/", "/."):
+            with self.subTest(suffix=suffix):
+                raw = str(self.path) + suffix
+                with self.assertRaisesRegex(ValueError, "filename"):
+                    with self.sql.readonly(raw):
+                        self.fail("opened a directory spelling as a snapshot")
+                self.assertEqual(self.path.read_bytes(), before)
+                with self.sql.readonly(Path(raw)) as db:
+                    self.assertEqual(db.execute("PRAGMA query_only").fetchone(), (1,))
 
     def test_exclusive_export_and_readonly(self):
         with self.assertRaises(sqlite3.OperationalError):
