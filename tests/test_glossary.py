@@ -34,8 +34,8 @@ class GlossaryTests(unittest.TestCase):
                 for name in ("case.json", "dialogue.txt"):
                     shutil.copyfile(case.folder / name, folder / name)
 
-            def run():
-                return subprocess.run([sys.executable, "-B", "-m", "casaubon.glossary"],
+            def run(*args):
+                return subprocess.run([sys.executable, "-B", "-m", "casaubon.glossary", *args],
                                       cwd=root, capture_output=True)
 
             def check_error(*details):
@@ -46,7 +46,27 @@ class GlossaryTests(unittest.TestCase):
                 for detail in details:
                     self.assertIn(detail, message)
                 self.assertNotIn("Traceback", message)
+                self.assertEqual(result.returncode, 1)
+                self.assertNotIn("usage:", message)
                 return message
+
+            case_path = root / "sources/07-wills/case.json"
+            case_bytes = case_path.read_bytes()
+            case_path.write_bytes(b"{}")
+            with self.subTest("registry discovery"):
+                check_error("07-wills/case.json", "exactly question and documents")
+            with self.subTest("help before discovery"):
+                help_result = run("--help")
+                self.assertEqual(help_result.returncode, 0, help_result.stderr)
+                self.assertIn(b"usage:", help_result.stdout)
+                self.assertEqual(help_result.stderr, b"")
+            with self.subTest("argument error before discovery"):
+                invalid = run("--predicate", "count")
+                self.assertEqual(invalid.returncode, 2, invalid.stderr)
+                self.assertEqual(invalid.stdout, b"")
+                self.assertIn(b"unrecognized arguments", invalid.stderr)
+                self.assertNotIn(b"Traceback", invalid.stderr)
+            case_path.write_bytes(case_bytes)
 
             path = root / "sources/catalog.json"
             with self.subTest("missing catalog"):
@@ -75,6 +95,13 @@ class GlossaryTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stderr, b"")
             self.assertEqual(result.stdout, self.render().encode("utf-8"))
+
+    def test_render_propagates_catalog_exception(self):
+        error = ValueError("invalid catalog entry")
+        with patch.object(catalog, "load", side_effect=error):
+            with self.assertRaises(ValueError) as caught:
+                self.render()
+        self.assertIs(caught.exception, error)
 
     def trial_rows(self):
         rows = re.findall(r"<li>(.*?)</li>", self.render())
