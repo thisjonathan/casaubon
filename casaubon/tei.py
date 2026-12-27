@@ -59,6 +59,11 @@ def _passage(body, passage, document):
     for grant in passage.grants:
         if grant in seen_grants:
             raise ValueError(f"TEI — passage {passage.id!r} has repeated grant {grant!r}")
+        if document is None:
+            raise ValueError(f"TEI — passage {passage.id!r} is unlinked but has grant {grant!r}")
+        if grant not in document.claims:
+            raise ValueError(f"TEI — passage {passage.id!r} — {grant!r} is not a direct grant "
+                             f"of {passage.document}")
         seen_grants.add(grant)
         note = ET.SubElement(paragraph, "note", type="grant", resp="#local.editor")
         ET.SubElement(note, "code").text = grant
@@ -69,7 +74,8 @@ def _passage(body, passage, document):
 def render(passages):
     """Serialize a nonempty iterable of validated passages in input order.
 
-    Reject duplicate passage IDs and repeated grants within a passage.
+    Reject duplicate passage IDs, unknown documents and repeated grants.
+    Each grant must be a direct grant of the passage's linked document.
     """
     from .registry import DOCS
 
@@ -85,7 +91,10 @@ def render(passages):
         passage_ids.add(passage.id)
         document = None
         if passage.document is not None:
-            document = DOCS[passage.document]
+            document = DOCS.get(passage.document)
+            if document is None:
+                raise ValueError(f"TEI — passage {passage.id!r} links to unknown document "
+                                 f"{passage.document!r}")
             documents[passage.document] = document
         _passage(body, passage, document)
 
