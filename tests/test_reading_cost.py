@@ -9,14 +9,33 @@ from casaubon.registry import ROOT
 
 
 class ReadingCostCliTests(unittest.TestCase):
-    def cli(self, *args, status=0):
+    def cli(self, *args, status=0, diagnostic=None):
         result = subprocess.run([sys.executable, "-B", "-m", "casaubon.readings", *args],
                                 cwd=ROOT, capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, status, result.stderr)
         if status:
             self.assertEqual(result.stdout, "")
             self.assertNotIn("Traceback", result.stderr)
+            if diagnostic:
+                self.assertIn(diagnostic, result.stderr)
         return result.stdout
+
+    def test_paired_cost_diagnostics_and_recovery(self):
+        args = ("one nature", "553", "681")
+        self.cli(*args, "--paired", "--json", status=2, diagnostic="--paired requires --cost")
+        self.cli(*args, "--cost", "--direct", status=2,
+                 diagnostic="--cost cannot be combined with --direct")
+        self.cli("--batch", "553", "--paired", status=2, diagnostic="without a phrase or table")
+        result = json.loads(self.cli(*args, "--cost", "--paired", "--json"))
+        self.assertEqual(result["minimum"], ["553"])
+        self.assertEqual(result["rows"][2]["vector"], [
+            {"direct_verdict": "open", "verdict": "opposed"},
+            {"direct_verdict": "open", "verdict": "opposed"},
+        ])
+        report = self.cli(*args, "--cost", "--paired")
+        self.assertIn("553 direct OPPOSED  closure OPPOSED", report)
+        self.assertIn("553 direct OPEN  closure OPPOSED", report)
+        self.assertIn("Minimum  553", report)
 
     def test_cost_json_and_cutoff(self):
         args = ("one nature", "553", "681", "--cost", "--json")
@@ -80,6 +99,52 @@ class ReadingCostCliTests(unittest.TestCase):
 
 
 class ReadingCostTests(unittest.TestCase):
+    def test_paired_grants_separate_equal_conclusions(self):
+        self.assertIn("paired", inspect.signature(readings.reading_cost).parameters)
+        keys = ["553", "681"]
+        self.assertEqual(readings.reading_cost("one nature", keys)["minimum"], keys)
+        result = readings.reading_cost("one nature", keys, paired=True)
+        self.assertEqual((result["minimum"], result["checked"]), (["553"], 2))
+        self.assertEqual(result["indistinguishable"], [])
+        self.assertEqual((result["lower_bound"], result["upper_bound"]), (1, 1))
+        self.assertFalse(result["truncated"])
+        default = readings.reading_cost("one nature", "553")
+        self.assertEqual(default["indistinguishable"], [["fusion", "number"]])
+        single = readings.reading_cost("one nature", "553", paired=True)
+        self.assertEqual(single["indistinguishable"], [])
+        self.assertEqual({r["sense"]: r["vector"] for r in single["rows"]}, {
+            "union": [{"direct_verdict": "open", "verdict": "supported"}],
+            "fusion": [{"direct_verdict": "opposed", "verdict": "opposed"}],
+            "number": [{"direct_verdict": "open", "verdict": "opposed"}],
+        })
+
+    def test_paired_all_minima_and_budget(self):
+        self.assertIn("paired", inspect.signature(readings.reading_cost).parameters)
+        keys = ["553", "681", "2014"]
+        full = readings.reading_cost("one nature", keys, paired=True, all_minima=True)
+        self.assertEqual(full["minima"], [["553"], ["2014"]])
+        self.assertEqual(full["checked"], 4)
+        self.assertFalse(full["truncated"])
+        reverse = readings.reading_cost("one nature", reversed(keys), paired=True, all_minima=True)
+        self.assertEqual(reverse["minima"], [["2014"], ["553"]])
+        self.assertEqual(reverse["minimum"], ["2014"])
+        for budget, minima in [(0, []), (2, [["553"]]), (4, [["553"], ["2014"]])]:
+            with self.subTest(budget=budget):
+                result = readings.reading_cost("one nature", iter(keys + ["553"]), paired=True,
+                                               all_minima=True, max_checks=budget)
+                self.assertEqual(result["documents"], keys)
+                self.assertEqual(result["rows"], full["rows"])
+                self.assertEqual(result["rows"][1]["vector"][0],
+                                 {"direct_verdict": "opposed", "verdict": "opposed"})
+                self.assertEqual(result["checked"], budget)
+                self.assertEqual(result["truncated"], budget < 4)
+                self.assertEqual(result["minima"], minima)
+                self.assertEqual(result["minimum"], ["553"] if minima else None)
+                self.assertEqual((result["lower_bound"], result["upper_bound"]),
+                                 (1, 1) if minima else (0, 3))
+        tied = readings.reading_cost("one will", "553", paired=True, max_checks=0)
+        self.assertEqual(tied["indistinguishable"], [["natural", "personal"]])
+
     def test_all_minima_in_input_order_and_cutoffs(self):
         self.assertIn("all_minima", inspect.signature(readings.reading_cost).parameters)
         for first, second in [("681", "2014"), ("2014", "681")]:

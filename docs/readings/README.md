@@ -253,8 +253,8 @@ questions. An ill-typed question stops the comparison.
 ### How many documents separate the readings?
 
 `reading_cost` finds a smallest set of columns that preserves every
-verdict distinction visible in the full table. Each document costs one. The search
-compares verdicts alone, so different formulas or proofs can still tie.
+verdict distinction visible in the full table. Each document costs one. By default
+the search compares closure verdicts alone, so different formulas or proofs can still tie.
 
 With `--cost`, omitting the document keys searches the full registry.
 
@@ -306,6 +306,39 @@ three rows. If Cairo is available, its §§4–5 supply the premises for
 `united` and deny fusion, while the numerical reading stays open.
 Each column uses its own grants. The search neither pools them nor chooses
 a preferred sense.
+
+#### Does the council deny both readings directly?
+
+The two **OPPOSED** entries under `553` conceal a difference in what
+the editor records. The [mapping of anathemas 7–8](../../sources/06-one-nature/case.json)
+denies fusion directly (`!fusion`). For the numerical reading it grants
+two natures. Neither sign of the count of one appears among the grants,
+so the direct answer is **OPEN**. Only the [rule for exact counts](../../casaubon/corpus.py#L94-L101)
+turns two into a denial of one on the same axis. Reading “one” as a
+claim about union instead leaves room for two distinguishable natures.
+
+```sh
+python3.12 -B -m casaubon.readings 'one nature' 553 681 --cost --paired
+python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --paired --all-minima --json
+```
+
+The first search needs only `553`. With the direct verdict first, fusion
+gives **(OPPOSED, OPPOSED)** and number **(OPEN, OPPOSED)**. The grants
+also leave `united` open until the rule for union combines premises from
+anathemas 4–5 and 7–8, giving **(OPEN, SUPPORTED)**. Either coordinate alone loses a
+distinction. With Cairo available, the second search finds two equally
+small choices, `["553"]` and `["2014"]`.
+
+In Python, `reading_cost("one nature", ["553", "681"], paired=True)`
+returns the same paired vectors as the first command with `--json`.
+Each entry now has two fields, `direct_verdict` for the signed grants
+and `verdict` for closure. The [same separation argument](../research/observations.md#what-does-a-collection-let-us-observe)
+applies because a difference in either field at one document suffices.
+The pair costs one column and reveals no further differences between
+proofs. The mapping and rules stay fixed. The table option `--direct`
+remains incompatible with `--cost`, and `--paired` requires `--cost`.
+
+#### How are ties and bounds reported?
 
 The Python function accepts the same signed phrase and nonempty key
 input as `reading_table`. Omitting `documents` includes all keys in

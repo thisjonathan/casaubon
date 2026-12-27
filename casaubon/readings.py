@@ -363,24 +363,35 @@ def _validate_budget(max_checks):
 
 
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
-                 max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False) -> dict:
+                 max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False,
+                 paired: bool = False) -> dict:
     """Find a smallest subset preserving every available verdict distinction.
 
     reading_cost("one nature", ["553", "681"]) needs both documents.
+    With paired=True, each vector entry records direct_verdict and verdict
+    together, so 553 alone suffices. Each pair occupies one document column.
     Omit documents for the full registry. The budget counts subsets, including
     the empty set. On truncation the full vectors and their ties remain exact.
     With all_minima=True, collect every success at the first winning size in
     minima. If truncated, this list can be incomplete even with a known minimum.
     """
     _validate_budget(max_checks)
-    table = reading_table(phrase, dialogue.DOCS if documents is None else documents)
+    table = reading_table(phrase, dialogue.DOCS if documents is None else documents,
+                          direct=paired)
     keys = table["documents"]
     rows = []
     groups = {}
     for row in table["rows"]:
-        vector = [cell["verdict"] for cell in row["cells"]]
+        if paired:
+            observations = tuple((cell["direct_verdict"], cell["verdict"])
+                                 for cell in row["cells"])
+            vector = [{"direct_verdict": direct, "verdict": closure}
+                      for direct, closure in observations]
+        else:
+            observations = tuple(cell["verdict"] for cell in row["cells"])
+            vector = list(observations)
         rows.append({"sense": row["sense"], "claim": row["claim"], "vector": vector})
-        groups.setdefault(tuple(vector), []).append(row["sense"])
+        groups.setdefault(observations, []).append(row["sense"])
 
     report = {
         "phrase": table["phrase"], "key": table["key"], "documents": keys, "rows": rows,
@@ -428,6 +439,13 @@ def _lines(proof, indent="    "):
         yield from _lines(child, indent + "  ")
 
 
+def _verdict_text(cell):
+    verdict = cell["verdict"].upper()
+    if "direct_verdict" in cell:
+        return f"direct {cell['direct_verdict'].upper()}  closure {verdict}"
+    return verdict
+
+
 def _report(table):
     yield f"{table['status'].upper()}  {table['phrase']}"
     if "premise" in table:
@@ -437,10 +455,7 @@ def _report(table):
         mark = " (selected)" if row["sense"] == table["reading"] else ""
         yield f"\nread {table['key']} {row['sense']}{mark}  →  {row['claim']}"
         for cell in row["cells"]:
-            verdict = cell["verdict"].upper()
-            if "direct_verdict" in cell:
-                verdict = f"direct {cell['direct_verdict'].upper()}  closure {verdict}"
-            yield f"  {cell['document']:<{width}}  {verdict}"
+            yield f"  {cell['document']:<{width}}  {_verdict_text(cell)}"
             for proof in cell["proofs"]:
                 yield from _lines(proof)
 
@@ -449,8 +464,9 @@ def _cost_report(result):
     yield f"Reading cost  {result['phrase']}"
     for row in result["rows"]:
         yield f"  {row['sense']}  →  {row['claim']}"
-        yield "    " + "  ".join(f"{key} {status.upper()}"
-                                for key, status in zip(result["documents"], row["vector"]))
+        labels = (entry.upper() if isinstance(entry, str) else _verdict_text(entry)
+                  for entry in row["vector"])
+        yield "    " + "  ".join(f"{key} {label}" for key, label in zip(result["documents"], labels))
     for group in result["indistinguishable"]:
         yield "Tied verdicts  " + ", ".join(group)
     yield f"Subsets checked  {result['checked']} of {result['max_checks']} allowed"
@@ -514,6 +530,8 @@ def main(argv=None):
                         help="include passages with work and edition for linked direct grants")
     parser.add_argument("--cost", action="store_true",
                         help="find the fewest documents preserving all verdict distinctions")
+    parser.add_argument("--paired", action="store_true",
+                        help="with --cost, compare direct and closure verdicts as a pair")
     parser.add_argument("--all-minima", action="store_true",
                         help="with --cost, list every smallest set within the check budget")
     parser.add_argument("--max-checks", type=int, action="append", metavar="N",
@@ -524,7 +542,7 @@ def main(argv=None):
     if args.batch:
         if (len(args.batch) != 1 or args.phrase is not None or args.documents or args.reading
                 or args.direct or args.with_passages or args.credits or args.json
-                or args.cost or args.all_minima or args.max_checks):
+                or args.cost or args.paired or args.all_minima or args.max_checks):
             parser.error("Use --batch DOCUMENT once, without a phrase or table or cost options.")
         try:
             rows = _batch(args.batch[0])
@@ -542,6 +560,8 @@ def main(argv=None):
         parser.error("--max-checks requires --cost")
     if not args.cost and args.all_minima:
         parser.error("--all-minima requires --cost")
+    if not args.cost and args.paired:
+        parser.error("--paired requires --cost")
     try:
         if args.cost:
             limit = _DEFAULT_CHECKS
@@ -549,7 +569,7 @@ def main(argv=None):
                 _validate_budget(budget)
                 limit = budget
             result = reading_cost(args.phrase, args.documents or None, max_checks=limit,
-                                  all_minima=args.all_minima)
+                                  all_minima=args.all_minima, paired=args.paired)
         else:
             result = _reading_table(args.phrase, args.documents, args.reading or (),
                                     args.with_passages, args.credits, args.direct)
