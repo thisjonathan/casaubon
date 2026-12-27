@@ -192,7 +192,13 @@ class SessionSnapshot:
     voices: Mapping[str, SpeakerSnapshot]
 
 
+def _check_people(people):
+    if isinstance(people, str):
+        raise TypeError("Pass a sequence of speaker names, e.g. ('Alice',).")
+
+
 def _context(books, voices, people):
+    _check_people(people)
     docs, local = dict.fromkeys(books), {}
     for name in people:
         speaker = voices.get(name)
@@ -227,6 +233,7 @@ class Session:
         return _context(self.books, self.voices, people)
 
     def judge(self, people, p, *, detail=True):
+        _check_people(people)
         people = tuple(people)
         docs, local = self.context(people)
         known = close(docs, local)
@@ -388,8 +395,6 @@ class HistoryMove:
         """
         if people is None:
             people = self.actors
-        elif isinstance(people, str):
-            raise TypeError("Pass a sequence of speaker names, e.g. ('Alice',).")
         docs, local = _context(self.after.books, self.after.voices, people)
         return docs, MappingProxyType(local)
 

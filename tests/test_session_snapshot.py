@@ -1,11 +1,55 @@
 """Viewer snapshots preserve the current scope without taking a turn."""
 from collections import defaultdict
+from copy import deepcopy
 import unittest
 
 from casaubon.dialogue import Session, Speaker, close, status
 
 
 class SessionSnapshotTests(unittest.TestCase):
+    def test_live_speaker_selection_rejects_strings_before_judgment(self):
+        session = Session()
+        session.turn("A uses 2014")
+        session.turn("AB read will personal")
+        claim = "count(personalwills,one)"
+        before = deepcopy(session)
+        for method, args in ((session.context, ("AB",)),
+                             (session.judge, ("AB", claim)),
+                             (session.judge, ("AB", "god(icon)"))):
+            with self.subTest(method=method.__name__, args=args):
+                with self.assertRaises((TypeError, ValueError)) as error:
+                    method(*args)
+                self.assertIsInstance(error.exception, TypeError)
+                self.assertEqual(str(error.exception),
+                                 "Pass a sequence of speaker names, e.g. ('Alice',).")
+                self.assertEqual(session, before)
+
+        self.assertEqual(session.context(("AB",)), ((), {}))
+        self.assertEqual(session.judge(("AB",), claim)[0], f"OPEN  {claim}")
+        self.assertEqual(session.judge(("A", "B"), claim)[0], f"SUPPORTED  {claim}")
+        self.assertEqual(session.samples, [
+            ((), (), claim, "open", "session line 2, AB"),
+            (("2014",), (), claim, "supported", "session line 2, A & B"),
+        ])
+
+    def test_live_speaker_selection_preserves_names_and_iterator_order(self):
+        session = Session()
+        session.turn("AB uses 2014")
+        claim = "count(personalwills,one)"
+        self.assertEqual(session.judge(("AB",), claim)[0], f"SUPPORTED  {claim}")
+        before = deepcopy(session)
+        with self.subTest(people="AB"):
+            with self.assertRaises(TypeError):
+                session.judge("AB", claim)
+            self.assertEqual(session, before)
+        session.turn("A uses 681")
+        saved = session.snapshot()
+        self.assertEqual(session.context(iter(("A", "AB"))), (("681", "2014"), {}))
+        self.assertEqual(session.judge(iter(("A", "AB")), claim)[0], f"SUPPORTED  {claim}")
+        self.assertEqual(session.samples[-1],
+                         (("681", "2014"), (), claim, "supported", "session line 2, A & AB"))
+        self.assertEqual(session.snapshot(), saved)
+
     def test_missing_lookups_do_not_create_grants_or_readings(self):
         self.assertTrue(callable(getattr(Session, "snapshot", None)))
         speaker = Speaker(lexicon=defaultdict(str), claims=defaultdict(str))
