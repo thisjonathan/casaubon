@@ -368,12 +368,14 @@ def _validate_budget(max_checks):
 
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
                  max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False,
-                 paired: bool = False) -> dict:
+                 paired: bool = False, survive_loss: bool = False) -> dict:
     """Find a smallest subset preserving every available verdict distinction.
 
     reading_cost("one nature", ["553", "681"]) needs both documents.
     With paired=True, each vector entry records direct_verdict and verdict
     together, so 553 alone suffices. Each pair occupies one document column.
+    With survive_loss=True, every distinction needs two different keys.
+    If even the full table fails, feasible is False and both bounds are None.
     Omit documents for the full registry. The budget counts subsets, including
     the empty set. On truncation the full vectors and their ties remain exact.
     With all_minima=True, collect every success at the first winning size in
@@ -405,6 +407,16 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
     }
     if all_minima:
         report["minima"] = []
+    # Compare distinct full vectors. Losing a key removes its entire observation.
+    differences = [{i for i, (a, b) in enumerate(zip(left, right)) if a != b}
+                   for left, right in combinations(groups, 2)]
+    required = 2 if survive_loss else 1
+    if survive_loss:
+        report["survive_loss"] = True
+        report["feasible"] = all(len(diff) >= required for diff in differences)
+        if not report["feasible"]:
+            report.update(lower_bound=None, upper_bound=None)
+            return report
     for size in range(len(keys) + 1):
         report["lower_bound"] = size
         for indices in combinations(range(len(keys)), size):
@@ -412,8 +424,7 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
                 report["truncated"] = True
                 return report
             report["checked"] += 1
-            # Projection can merge full vectors but can never split a tie.
-            if len({tuple(v[i] for i in indices) for v in groups}) == len(groups):
+            if all(len(diff.intersection(indices)) >= required for diff in differences):
                 subset = [keys[i] for i in indices]
                 if report["minimum"] is None:
                     report["minimum"] = subset
@@ -466,6 +477,8 @@ def _report(table):
 
 def _cost_report(result):
     yield f"Reading cost  {result['phrase']}"
+    if result.get("survive_loss"):
+        yield "Preserve distinctions after losing any one document"
     for row in result["rows"]:
         yield f"  {row['sense']}  →  {row['claim']}"
         labels = (entry.upper() if isinstance(entry, str) else _verdict_text(entry)
@@ -474,6 +487,9 @@ def _cost_report(result):
     for group in result["indistinguishable"]:
         yield "Tied verdicts  " + ", ".join(group)
     yield f"Subsets checked  {result['checked']} of {result['max_checks']} allowed"
+    if result.get("feasible") is False:
+        yield "INFEASIBLE  Only one document distinguishes at least one pair of readings"
+        return
     if result["minimum"] is None:
         yield (f"TRUNCATED  Minimum unknown, size bounds "
                f"[{result['lower_bound']}, {result['upper_bound']}]")
@@ -538,6 +554,8 @@ def main(argv=None):
                         help="find the fewest documents preserving all verdict distinctions")
     parser.add_argument("--paired", action="store_true",
                         help="with --cost, compare direct and closure verdicts as a pair")
+    parser.add_argument("--survive-loss", action="store_true",
+                        help="with --cost, preserve each distinction after losing any one document")
     parser.add_argument("--all-minima", action="store_true",
                         help="with --cost, list every smallest set within the check budget")
     parser.add_argument("--max-checks", type=int, action="append", metavar="N",
@@ -548,7 +566,7 @@ def main(argv=None):
     if args.batch:
         if (len(args.batch) != 1 or args.phrase is not None or args.documents or args.reading
                 or args.direct or args.with_passages or args.credits or args.json
-                or args.cost or args.paired or args.all_minima or args.max_checks):
+                or args.cost or args.paired or args.survive_loss or args.all_minima or args.max_checks):
             parser.error("Use --batch DOCUMENT once, without a phrase or table or cost options.")
         try:
             rows = _batch(args.batch[0])
@@ -568,6 +586,8 @@ def main(argv=None):
         parser.error("--all-minima requires --cost")
     if not args.cost and args.paired:
         parser.error("--paired requires --cost")
+    if not args.cost and args.survive_loss:
+        parser.error("--survive-loss requires --cost")
     try:
         if args.cost:
             limit = _DEFAULT_CHECKS
@@ -575,7 +595,8 @@ def main(argv=None):
                 _validate_budget(budget)
                 limit = budget
             result = reading_cost(args.phrase, args.documents or None, max_checks=limit,
-                                  all_minima=args.all_minima, paired=args.paired)
+                                  all_minima=args.all_minima, paired=args.paired,
+                                  survive_loss=args.survive_loss)
         else:
             result = _reading_table(args.phrase, args.documents, args.reading or (),
                                     args.with_passages, args.credits, args.direct)

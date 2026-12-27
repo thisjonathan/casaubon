@@ -391,6 +391,44 @@ The pair costs one column and reveals no further differences between
 proofs. The mapping and rules stay fixed. The table option `--direct`
 remains incompatible with `--cost`, and `--paired` requires `--cost`.
 
+#### Which distinctions survive the loss of a document?
+
+Cairo alone distinguishes all three readings of “one nature” by their
+conclusions. Could one council take its place if the Cairo column were
+lost? In `553` fusion and number are both opposed, while in `681` union
+and fusion are both open. Each council resolves the other's tie, so
+both are needed to replace Cairo. Keeping all three documents preserves
+every distinction after **any one loss**.
+
+The direct denial of fusion in `553` changes that answer when we keep
+paired observations. Now `553` and `2014` each distinguish every reading
+alone, so either can be lost from the pair. The interpretation of
+anathemas 7–8 stays fixed. What changes is whether the reader can tell
+which denial depended on the rule for exact counts.
+
+```sh
+python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --survive-loss --all-minima
+python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --survive-loss --all-minima --paired
+```
+
+The Python option `survive_loss=True` and the cost-only flag
+`--survive-loss` apply the [one-deletion theorem](../../agda/Separation.agda#L148)
+to the distinct rows of the original table. Each pair that differs there
+must differ at two distinct selected keys. Losing one leaves the other,
+whereas losing a sole witness erases the distinction. Repeating a key
+adds no witness, and both coordinates of a paired answer disappear
+together. Losing a document removes its column. Withdrawing an individual
+grant would instead require recomputing what follows in that fragment.
+
+With just `553` and `681`, only `553` distinguishes union from fusion
+in either mode. Even the full selection fails. The report shows
+`INFEASIBLE` (`feasible=false`, `truncated=false`, with the minimum and
+both bounds null). This check uses the full vectors before trying any
+subsets, even with a zero budget. When `feasible=true`, the usual
+limit of 10,000 subset checks by default still applies, with at most
+2ⁿ subsets for *n* distinct keys. A truncated search may leave the
+minimum unknown or the list of minima incomplete.
+
 #### How are ties and bounds reported?
 
 The Python function accepts the same signed phrase and nonempty key
@@ -398,12 +436,12 @@ input as `reading_table`. Omitting `documents` includes all keys in
 registry order. The JSON-ready
 result gives the normalized `phrase`, axis `key` and each typed row's
 `vector` in `documents` order. Groups in `indistinguishable` have identical
-full vectors. No subset can separate their members. In that case `minimum`
-separates the groups, and is `[]` if all readings tie. For a nonempty
+full vectors. No subset can separate their members. Any successful selection
+separates the groups, and the minimum is `[]` if all readings tie. For a nonempty
 minimum, use `reading_table` as above to inspect the proofs.
 
-The search tries the empty set first, then larger subsets in input order
-within each size. By default it stops at the first success. With *n* distinct keys
+For a feasible table the search tries the empty set first, then larger subsets
+in input order within each size. By default it stops at the first success. With *n* distinct keys
 there are at most 2ⁿ subsets. `max_checks` defaults to 10,000 and must be
 a nonnegative integer. It limits only subset checks, after the full table
 is built. If the next required check exceeds the budget, `truncated` is true.
