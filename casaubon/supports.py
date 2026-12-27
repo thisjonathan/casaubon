@@ -9,6 +9,7 @@ from .corpus import DOCS, RULES
 from .dialogue import flip, status, typed
 from .provenance import build_graph
 from .rulecheck import dependencies
+from .sensitivity import _required_rules, _selection
 
 
 def _excerpt_index(pool):
@@ -44,13 +45,16 @@ def _covers_heads(suppliers):
 
 
 def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
-            supplier_inclusion=False):
+            supplier_inclusion=False, survive_rules=()):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
     All switches require booleans. With relevant_only, search
     documents granting either sign or any of their recursive premises.
     With supplier_inclusion, try to certify completeness before checking pairs.
     The extra certified field records whether this allowed early completion.
+    Nonempty survive_rules disables that shortcut and requires each sign
+    to survive every named rule's individual omission. Graphs retain all
+    baseline proofs. The full verdict uses only the surviving signs.
     Each subset, including the empty one, costs one check.
     """
     if type(max_checks) is not int or max_checks < 1:
@@ -61,6 +65,7 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         raise ValueError("excerpts must be a boolean.")
     if type(supplier_inclusion) is not bool:
         raise ValueError("supplier_inclusion must be a boolean.")
+    withdrawals = _selection(survive_rules, RULES, "rule")
     query = typed(query)
     if isinstance(docs, str):
         raise ValueError("Pass an iterable of document keys, not a single string.")
@@ -74,6 +79,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     minima = {sign: [] for sign in supports}
     report = dict(query=query, documents=pool, max_checks=max_checks, checked=0,
                   truncated=False, full_status=None, supports=supports)
+    if withdrawals:
+        report["survive_rules"] = withdrawals
     if relevant_only:
         # Include all alternatives, even when another premise is unavailable.
         needed = {claim for sign in supports for layer in dependencies(RULES, sign).layers
@@ -91,7 +98,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     if supplier_inclusion:
         report["certified"] = False
         # Index only if we can visit every singleton and have pairs to skip.
-        if 2 <= len(pool) < max_checks:
+        # Different singletons can witness different withdrawals.
+        if not withdrawals and 2 <= len(pool) < max_checks:
             suppliers = {}
     for size in range(len(pool) + 1):
         # Test before charging for the first pair, even at the exact limit.
@@ -113,13 +121,22 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
                 for claim in graph:
                     suppliers.setdefault(claim, set()).add(subset[0])
             members = frozenset(subset)
+            required = None
             for sign, rows in supports.items():
                 # Every proper subset has already been visited. Any successful
                 # one contains a minimum recorded for this same sign.
-                if sign in graph and not any(s <= members for s in minima[sign]):
-                    minima[sign].append(members)
-                    rows.append(dict(documents=list(subset), graph=_routes(graph, sign, links)))
-    report["full_status"] = status(graph, query)
+                if sign not in graph or any(s <= members for s in minima[sign]):
+                    continue
+                if withdrawals:
+                    if required is None:
+                        required = _required_rules(graph)
+                    if not required[sign].isdisjoint(withdrawals):
+                        continue
+                minima[sign].append(members)
+                rows.append(dict(documents=list(subset), graph=_routes(graph, sign, links)))
+    # Each individual trial is monotone in the documents, hence so is
+    # their conjunction. A surviving minimum suffices for the full pool.
+    report["full_status"] = status({sign for sign, rows in supports.items() if rows}, query)
     return report
 
 

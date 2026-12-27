@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from casaubon.corpus import DOCS, RULES
 from casaubon.dialogue import close, flip, status
+from casaubon.theory import closure
 from tests.test_sources import invoke
 
 
@@ -254,6 +255,73 @@ class SupportTests(unittest.TestCase):
         output = invoke(*args)
         for phrase in ("SUPPORTED", "passion", "Twelve Anathemas, 12", "cross", DOCS["Leo28"].url):
             self.assertIn(phrase, output)
+
+    def test_survive_rules_against_restricted_closure(self):
+        self.assertIn("survive_rules", signature(self.api.analyze).parameters)
+        docs = ["431", "Cyril12", "Leo28"]
+        rules = {"cross", "passion"}
+
+        def restricted(pool, withheld):
+            grants = {p for key in pool for p in DOCS[key].claims}
+            return closure(grants, {k: r for k, r in RULES.items() if k not in withheld})
+
+        pair = ("431", "Leo28")
+        for rule in rules:
+            self.assertIn(HUMAN, restricted(pair, {rule}))
+        self.assertNotIn(HUMAN, restricted(pair, rules))
+        report = self.api.analyze(HUMAN, docs=docs, max_checks=8, survive_rules=rules)
+        rows = report["supports"][HUMAN]
+        self.assertEqual([r["documents"] for r in rows], [["Cyril12"], list(pair)])
+        self.assertEqual(report["supports"][flip(HUMAN)], [])
+        self.assertEqual({s["rule"] for s in rows[1]["graph"][HUMAN]}, rules)
+        for row in rows:
+            self.replay(row["graph"], HUMAN, row["documents"])
+        for mask in range(8):
+            pool = {d for i, d in enumerate(docs) if mask & (1 << i)}
+            known = restricted(pool, {"cross"}) & restricted(pool, {"passion"})
+            result = self.api.analyze(HUMAN, docs=pool, max_checks=8, survive_rules=rules)
+            self.assertEqual(result["full_status"], status(known, HUMAN), pool)
+            for sign in (HUMAN, flip(HUMAN)):
+                expected = [r for r in report["supports"][sign] if set(r["documents"]) <= pool]
+                self.assertEqual(bool(expected), sign in known, (pool, sign))
+                self.assertEqual(result["supports"][sign], expected)
+
+    def test_survive_rules_budget_and_default(self):
+        self.assertIn("survive_rules", signature(self.api.analyze).parameters)
+        docs = ["Leo28", "431", "Cyril12"]
+        baseline = self.exhaustive(HUMAN, docs, 8)
+        self.assertNotIn("survive_rules", baseline)
+        self.assertEqual(self.api.analyze(HUMAN, docs=docs, max_checks=8, survive_rules=[]),
+                         baseline)
+        order = [(), ("431",), ("Cyril12",), ("Leo28",), ("431", "Cyril12"),
+                 ("431", "Leo28"), ("Cyril12", "Leo28"), ("431", "Cyril12", "Leo28")]
+        for limit in (4, 8):
+            with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+                report = self.api.analyze(HUMAN, docs=docs, max_checks=limit,
+                                          survive_rules=iter(["passion", "cross", "cross"]),
+                                          supplier_inclusion=True)
+            self.assertEqual(report["survive_rules"], ["cross", "passion"])
+            self.assertEqual([c.args[0] for c in build.call_args_list], order[:limit])
+            self.assertEqual(report["checked"], limit)
+            self.assertFalse(report["certified"])
+            self.assertEqual(report["truncated"], limit == 4)
+            self.assertEqual(report["full_status"], None if limit == 4 else "supported")
+            self.assertEqual([r["documents"] for r in report["supports"][HUMAN]],
+                             [["Cyril12"]] if limit == 4 else [["Cyril12"], ["431", "Leo28"]])
+
+    def test_survive_rules_validation_and_signed_query(self):
+        self.assertIn("survive_rules", signature(self.api.analyze).parameters)
+        for bad in ("cross", ["unknown"], [1], None):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.api.analyze(HUMAN, docs=[], max_checks=1, survive_rules=bad)
+        # A rule below the last step can be indispensable for the opposite sign.
+        query = "!theotokos(mary)"
+        for rule, verdict in [("birth", "open"), ("cross", "opposed")]:
+            report = self.api.analyze(query, docs=["431"], max_checks=2, survive_rules=[rule])
+            self.assertEqual(report["full_status"], verdict)
+            self.assertEqual(report["supports"][query], [])
+            self.assertEqual([r["documents"] for r in report["supports"][flip(query)]],
+                             [] if rule == "birth" else [["431"]])
 
     def test_excerpt_references_on_direct_steps_only(self):
         self.assertIn("excerpts", signature(self.api.analyze).parameters)

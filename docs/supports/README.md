@@ -76,7 +76,67 @@ in the only document that supplies the child’s suffering. The theorem
 explains why no larger minimal set is needed. It cannot tell us which
 proof would survive a change in the reading of *dicitur*.
 
+## When do two letters suffice where neither alone will do?
+
+Suppose a reader accepts the recorded premises but questions one of
+the two inferences. Can we choose the documents before we learn which
+inference the reader disputes? **The twelfth anathema still suffices on its own.** Its
+direct confession survives even if the reader rejects both inferences.
+
+Cyril’s second letter and Leo’s letter together give a different answer.
+Without `cross`, Cyril’s identification of the sufferer carries the
+argument by `passion`. Without `passion`, Leo’s attribution of crucifixion
+suffices by `cross`. Each letter is indispensable to the pair because
+each answers the objection that defeats the other. Withhold both rules
+at once and the pair leaves the question `OPEN` in this fragment.
+Reading *dicitur* as mere report would remove Leo’s contribution and
+leave the anathema as
+the only minimal support that survives either objection.
+
+The [argument about permissions](../studies/04-ephesus.md) explains
+why the proofs can differ. The pooling theorem fixes the rules, whereas
+here **the pool must stay fixed while the rules vary**. More generally,
+for finitely many trials on a finite collection, take one minimal support
+for the same sign in each trial and form their union. Every such union
+succeeds throughout, since adding documents preserves a proof under
+each fixed set of rules. Conversely, any pool that succeeds throughout
+contains a minimal support for each trial and hence contains one such
+union. Keeping the inclusion-minimal unions therefore gives exactly
+the answers. Here choosing the anathema twice yields the singleton,
+while choosing the other witness in each trial yields the pair.
+
 ## Reproducing the comparison
+
+### Test individual withdrawals in Python
+
+```python
+from casaubon.supports import analyze
+
+q = "suffered(word,human)"
+r = analyze(q, docs=["431", "Cyril12", "Leo28"], max_checks=8,
+            survive_rules=["cross", "passion"])
+assert [s["documents"] for s in r["supports"][q]] == [["Cyril12"], ["431", "Leo28"]]
+assert r["supports"]["!" + q] == []
+assert r["full_status"] == "supported"
+```
+
+The Python keyword accepts an iterable of registered rule keys. A bare
+string or an unknown key raises `ValueError`. An empty iterable gives
+the ordinary report. Otherwise `survive_rules` lists the distinct keys
+in sorted order. Each trial withholds just one key and restores all
+others. The graphs retain all original proofs, so the pair shows both
+arguments. A sign survives precisely when none of the selected rules
+occurs in every proof of that sign. The [sensitivity calculation](../../casaubon/sensitivity.py)
+checks this once per candidate graph, including rules used in premises.
+
+On completion, `full_status` counts each sign only if the requested
+pool proves it in every trial. For Leo alone the ordinary verdict is
+`SUPPORTED`, but the withdrawal of `cross` leaves neither sign with
+support across all trials, giving `OPEN` under this criterion.
+Each subset still costs one graph build. A nonempty selection disables
+the singleton shortcut even with `supplier_inclusion=True`, so `certified`
+then stays false. Four checks find only the anathema and leave
+`full_status` null with `truncated` true. Eight exhaust the search.
 
 ### Follow direct grants to excerpts
 
