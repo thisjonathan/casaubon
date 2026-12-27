@@ -393,8 +393,8 @@ def worklist(passages, samples, *, include_empty_grants=False, include_compariso
     """Extend the registry audit with gaps ranked by usage in Session.samples.
 
     Both modes raise ValueError with the one-based sample number and saved
-    source for an unknown document, invalid signed query or verdict inconsistent
-    with closure.
+    source for a set or frozenset of documents, an unknown document, an
+    invalid signed query or a verdict inconsistent with closure.
 
     Judgment 22 selects the creed for shared essence. The letter also
     grants it, so the verdict survives restricting either witness alone.
@@ -430,6 +430,8 @@ def _checked_sample(sample, number):
     except (TypeError, ValueError) as error:
         raise ValueError(f"sample {number}: expected five fields") from error
     try:
+        if isinstance(docs, (set, frozenset)):
+            raise ValueError("documents must be ordered to select the first witness")
         docs = tuple(docs)  # Preserve witness order across closure and attribution.
         for key in docs:
             if not isinstance(key, str) or key not in registry.DOCS:
