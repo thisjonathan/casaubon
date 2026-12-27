@@ -116,15 +116,47 @@ the third passage leaves both the human and divine questions OPEN.
 Withholding **Cyril II, union and birth** instead removes all six of
 its grants, including the identification on which `passion` depends.
 The human question again becomes OPEN, but the surviving denial
-keeps the divine question OPPOSED. The report gives the verdict for
-the requested formula. The second verdict follows by checking the
-surviving grants of the same trial.
+keeps the divine question OPPOSED. Requiring both verdicts to change
+would therefore select only the withdrawal that includes the suffering
+passage.
 
 This is an instance of the [partition argument](../research/fragile-readings.md#what-changes-when-a-whole-passage-is-withheld).
 A proof survives exactly when every passage supplying one of its
 premises survives. A change therefore requires hitting every proof
 of at least one initially derivable sign. When both signs have proofs,
 losing just one already matters.
+
+## What connects the passion to Mary’s title?
+
+Returning to Cyril’s second letter alone changes the significance of
+the other passage. In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109),
+Cyril denies that the Word’s divinity took its beginning from Mary.
+That denial leaves a question about the person she bore. The
+[editor’s reading of the letter](../../sources/README.md#where-the-interpretation-enters)
+uses the same identification twice. Just as `passion` attributes the
+child’s suffering to the Word, `birth` attributes the child’s human
+birth from Mary to him. Since the Word is God, `title` then gives
+Mary the title *Theotokos*.
+
+Both conclusions are SUPPORTED in `431`. Withholding
+`sameperson(child,word)` alone leaves both OPEN. **Even if we retain
+the identification, we can still break both arguments.** We must then
+withhold the child’s suffering and either his human birth from Mary
+or the Word’s divinity. Each pair is minimal because restoring the
+suffering restores one conclusion and restoring the other premise
+restores the title. Recording the title directly as an additional
+grant would preserve the initial answers, yet all three withdrawals
+would leave that direct ground intact.
+
+The partition argument explains why these three possibilities exhaust
+the choices. For any two verdicts, take one minimal withdrawal for each
+and form their union. Both changes persist because further deletions
+cannot restore a lost sign. Conversely, any withdrawal changing both
+contains a minimal withdrawal for each, found by restoring premises
+separately for each question. Thus the joint solutions are exactly
+the inclusion-minimal unions. At passage scale, “Cyril II, union and
+birth” already removes the identity along with both other premises
+for the title. Adding “Cyril II, suffering” would be redundant.
 
 ## A signed question with BOTH
 
@@ -247,6 +279,35 @@ document key and locator. The four eligible passages give 15 trials.
 A limit of 10 exhausts the four singles and six pairs, so the report
 is truncated before either three-passage solution appears.
 
+## Testing two verdicts together
+
+```sh
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
+  --second-query 'theotokos(mary)' --doc 431 --max-checks 15
+python3.12 -B -m casaubon.retractions 'suffered(word,human)' \
+  --second-query 'theotokos(mary)' --doc 431 --passages --max-checks 3 --json
+```
+
+The first search checks all 15 nonempty subsets of four grants.
+The second checks three subsets of two passages. With a limit of one,
+the passage search tries “Cyril II, suffering” first. The title still
+follows, so the truncated report contains no solution.
+
+```python
+from casaubon.retractions import analyze
+
+r = analyze("suffered(word,human)", second_query="theotokos(mary)", docs=["431"])
+assert r["baseline"] == r["second_baseline"] == "supported"
+assert len(r["solutions"]) == 3
+```
+
+Both signed formulas contribute routes for either sign to one list
+of eligible units. Each trial costs one check and evaluates both
+questions against the same closure of surviving grants. The text
+lists verdicts in query order. JSON and Python add `second_query`
+and `second_baseline` to the report and `second_status` to each
+solution only when a second question is supplied.
+
 ## Reading a partial report
 
 The Python function returns the same data as JSON. With just one
@@ -297,8 +358,10 @@ options. Keys are case-sensitive and duplicates count once. The API
 also accepts an empty document list. Neither interface supplies
 implicit grants, readings or aliases. The nonnegative integer
 `max_checks` defaults to 4096. TRUNCATED (`truncated: true` in JSON)
-means trials remain. An OPEN baseline has no eligible grants and
-completes even at zero. Complete and truncated reports both exit
+means trials remain. A single OPEN query has no eligible grants and
+completes even at zero. In a joint search the other question can
+still contribute trials, though an OPEN answer cannot change by
+withdrawal. Complete and truncated reports both exit
 successfully. Invalid command-line input exits with code 2.
 
 A signed denial is distinct from a constructive proof that no derivation

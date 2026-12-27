@@ -1,4 +1,4 @@
-"""Find inclusion-minimal withdrawals of direct grants that change a signed verdict."""
+"""Find inclusion-minimal withdrawals that change every requested signed verdict."""
 import argparse
 from itertools import combinations
 import json
@@ -14,11 +14,13 @@ from .terms import SortError
 DEFAULT_CHECKS = 4096
 
 
-def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=False):
+def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=False,
+            second_query=None):
     """Return withdrawals with optional catalog references on direct grants.
 
     The budget counts nonempty subsets of eligible grants, or of whole
-    (document, locator) passages when passages=True.
+    (document, locator) passages when passages=True. With second_query,
+    both verdicts must change under the same withdrawal.
     """
     if type(max_checks) is not int or max_checks < 0:
         raise ValueError("max_checks must be a nonnegative integer.")
@@ -26,6 +28,8 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=
         raise ValueError("passages must be a boolean.")
     try:
         query = typed(query)
+        if second_query is not None:
+            second_query = typed(second_query)
     except SortError as error:
         if error.code != "syntax":
             raise
@@ -42,10 +46,11 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=
         keys.add(key)
     documents = sorted(keys)
     graph = build_graph(documents)
-    baseline = status(graph, query)
+    queries = (query,) if second_query is None else (query, second_query)
+    baselines = tuple(status(graph, q) for q in queries)
     # Withdrawal can only disable proofs. Include direct leaves even when
     # the same sign also follows by a rule or from another document.
-    routes = _routes(graph, query) | _routes(graph, flip(query))
+    routes = {claim for q in queries for sign in (q, flip(q)) for claim in _routes(graph, sign)}
     grants = {(key, claim): f"{key} · {locator}" for key in documents
               for claim, locator in DOCS[key].claims.items()}
     # Select units by proof relevance, then include all their grants.
@@ -68,11 +73,13 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=
             eligible[unit] = grant
     eligible = dict(sorted(eligible.items()))
     solutions = []
-    report = dict(query=query, documents=documents, baseline=baseline,
+    report = dict(query=query, documents=documents, baseline=baselines[0],
                   eligible=list(eligible.values()), solutions=solutions,
                   max_checks=max_checks, checked=0, truncated=False)
     if passages:
         report["passages"] = True
+    if second_query is not None:
+        report.update(second_query=second_query, second_baseline=baselines[1])
     changed = set()
     for size in range(1, len(eligible) + 1):
         for subset in combinations(eligible, size):
@@ -83,13 +90,18 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=
             # Collapse identical claims only after filtering their attributions.
             survivors = {pair[1]: origin for pair, origin in grants.items()
                          if units[pair] not in removed}
-            verdict = status(close(local=survivors), query)
+            known = close(local=survivors)
+            verdicts = tuple(status(known, q) for q in queries)
             report["checked"] += 1
-            if verdict != baseline:
-                # A lost sign stays lost. Every immediate subset came earlier.
-                if all(removed - {unit} not in changed for unit in subset):
-                    solutions.append(dict(remove=[eligible[unit] for unit in subset], status=verdict))
-                changed.add(removed)
+            if any(before == after for before, after in zip(baselines, verdicts)):
+                continue
+            # Each lost sign stays lost. Every immediate subset came earlier.
+            if all(removed - {unit} not in changed for unit in subset):
+                solution = dict(remove=[eligible[unit] for unit in subset], status=verdicts[0])
+                if second_query is not None:
+                    solution["second_status"] = verdicts[1]
+                solutions.append(solution)
+            changed.add(removed)
     return report
 
 
@@ -97,6 +109,10 @@ def _display(report):
     print("Query:", report["query"])
     print("Documents:", ", ".join(report["documents"]) or "none")
     print("Baseline:", report["baseline"].upper())
+    joint = "second_query" in report
+    if joint:
+        print("Second query:", report["second_query"])
+        print("Second baseline:", report["second_baseline"].upper())
     passages = report.get("passages", False)
     print("Eligible passages:" if passages else "Eligible direct grants:")
     field = "locator" if passages else "claim"
@@ -115,18 +131,22 @@ def _display(report):
                 print("      Excerpts:", refs or "no linked excerpt")
     for solution in report["solutions"]:
         ids = [numbers[g["document"], g[field]] for g in solution["remove"]]
-        print(f"Hypothetically withdraw [{', '.join(ids)}] → {solution['status'].upper()}")
+        result = solution["status"].upper()
+        if joint:
+            result += ", " + solution["second_status"].upper()
+        print(f"Hypothetically withdraw [{', '.join(ids)}] → {result}")
     print(f"Checked {report['checked']} nonempty subsets (limit {report['max_checks']}).")
     if report["truncated"]:
         print("TRUNCATED. Further minimal withdrawals may exist.")
     elif not report["solutions"]:
-        print("No withdrawal changes this verdict.")
+        print("No withdrawal changes both verdicts." if joint else "No withdrawal changes this verdict.")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3 -m casaubon.retractions",
                                      description=__doc__, allow_abbrev=False)
     parser.add_argument("query", help="signed typed formula")
+    parser.add_argument("--second-query", help="require the same withdrawal to change this signed verdict too")
     parser.add_argument("--doc", action="append", required=True, help="document key (repeatable)")
     parser.add_argument("--max-checks", type=int, default=DEFAULT_CHECKS,
                         help="nonempty withdrawal limit (default %(default)s)")
@@ -138,7 +158,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         report = analyze(args.query, docs=args.doc, max_checks=args.max_checks,
-                         excerpts=args.excerpts, passages=args.passages)
+                         excerpts=args.excerpts, passages=args.passages, second_query=args.second_query)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.json:

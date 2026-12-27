@@ -13,6 +13,7 @@ from tests.test_sources import invoke
 
 
 HUMAN = "suffered(word,human)"
+TITLE = "theotokos(mary)"
 DIVINE = "suffered(word,divine)"
 CROSS = "crucified(word,human)"
 PRIOR = "!priorabsence(word)"
@@ -222,6 +223,58 @@ class RetractionTests(unittest.TestCase):
         guide = (ROOT / "docs/retractions/README.md").read_text(encoding="utf-8")
         self.assertIn("--doc 431 --doc Cyril12 --doc Leo28 --passages --max-checks 15", guide)
         self.assertIn("passages=True", guide)
+
+    def test_joint_passion_and_title_grants(self):
+        self.assertIn("second_query", inspect.signature(self.analyze).parameters)
+        report = self.analyze(HUMAN, second_query=TITLE, docs=["431"], max_checks=15)
+        self.assertEqual((report["query"], report["second_query"]), (HUMAN, TITLE))
+        self.assertEqual((report["baseline"], report["second_baseline"]), ("supported", "supported"))
+        self.assertEqual((report["checked"], report["truncated"]), (15, False))
+        rows = report["eligible"]
+        self.assertEqual([g["claim"] for g in rows], [
+            "born(child,mary,human)", "god(word)", "sameperson(child,word)", "suffered(child,human)"])
+        birth, god, identity, suffering = rows
+        self.assertEqual(report["solutions"], [
+            dict(remove=withdrawal, status="open", second_status="open")
+            for withdrawal in ([identity], [birth, suffering], [god, suffering])])
+        args = ("-B", "-m", "casaubon.retractions", HUMAN, "--second-query", TITLE,
+                "--doc", "431", "--max-checks", "15")
+        self.assertEqual(json.loads(invoke(*args, "--json")), report)
+        self.assertIn("Hypothetically withdraw [3] → OPEN, OPEN", invoke(*args))
+
+    def test_joint_passion_and_title_passages(self):
+        self.assertIn("second_query", inspect.signature(self.analyze).parameters)
+        args = ("-B", "-m", "casaubon.retractions", HUMAN, "--second-query", TITLE,
+                "--doc", "431", "--passages", "--max-checks")
+        for limit in (1, 2, 3):
+            report = self.analyze(HUMAN, second_query=TITLE, docs=["431"], passages=True,
+                                  max_checks=limit)
+            self.assertEqual((report["checked"], report["truncated"]), (limit, limit < 3))
+            rows = report["eligible"]
+            self.assertEqual([r["locator"] for r in rows],
+                             ["Cyril II, suffering", "Cyril II, union and birth"])
+            self.assertEqual(report["solutions"], [] if limit == 1 else [
+                dict(remove=[rows[1]], status="open", second_status="open")])
+            self.assertEqual(json.loads(invoke(*args, str(limit), "--json")), report)
+
+    def test_second_query_signed_routes_and_validation(self):
+        self.assertIn("second_query", inspect.signature(self.analyze).parameters)
+        docs = ["431", "325", "Arius"]
+        report = self.analyze(HUMAN, second_query=PRIOR, docs=docs)
+        self.assertEqual((report["baseline"], report["second_baseline"]), ("supported", "both"))
+        self.assertEqual([(s["status"], s["second_status"]) for s in report["solutions"]],
+                         [("open", "opposed")] * 2 + [("open", "supported")] * 2)
+        with self.assertRaisesRegex(SortError, "signed typed formula"):
+            self.analyze(HUMAN, second_query="God suffered", docs=docs)
+        single = self.analyze(HUMAN, docs=docs)
+        self.assertNotIn("second_query", single)
+        self.assertNotIn("second_baseline", single)
+        self.assertTrue(all("second_status" not in s for s in single["solutions"]))
+
+    def test_joint_guide_example(self):
+        guide = (ROOT / "docs/retractions/README.md").read_text(encoding="utf-8")
+        self.assertIn(f"--second-query '{TITLE}' --doc 431", guide)
+        self.assertIn('second_query="theotokos(mary)"', guide)
 
     def test_different_minimal_sizes_through_birth_and_title(self):
         report = self.analyze("theotokos(mary)", docs=["431", "Nestorius"], max_checks=15)
