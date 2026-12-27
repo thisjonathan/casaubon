@@ -37,6 +37,35 @@ class ComparisonTests(unittest.TestCase):
                 self.assertEqual(row["verdicts"], {"A": "OPEN", "B": "OPEN", "A&B": "OPEN"})
                 self.assertEqual(row["distributed"], {})
 
+    def test_saved_perspective_requires_a_string(self):
+        _, record = timeline.trace(["C + theotokos(mary)"], "A&B&C", "theotokos(mary)")
+        for fields in ({}, {"perspective": None}, {"perspective": ["A", "B", "C"]}):
+            with self.subTest(fields=fields):
+                saved = json.loads(json.dumps(record, sort_keys=True))
+                del saved["perspective"]
+                saved.update(fields)
+                before = json.dumps(saved)
+                with self.assertRaisesRegex(ValueError, "max_checks"):
+                    timeline.compare(saved, max_checks=-1)
+                with patch.object(dialogue, "close", wraps=dialogue.close) as close:
+                    with self.assertRaises((ValueError, KeyError, AttributeError)) as error:
+                        timeline.compare(saved)
+                    self.assertIsInstance(error.exception, ValueError)
+                    self.assertIn("perspective", str(error.exception))
+                    close.assert_not_called()
+                self.assertEqual(json.dumps(saved), before)
+
+    def test_sorted_json_preserves_provider_order(self):
+        lines = ["A + born(child,mary,human)", "B + sameperson(child,word)", "use Nestorius"]
+        _, record = timeline.trace(lines, "B&A", "theotokos(mary)")
+        saved = json.loads(json.dumps(record, sort_keys=True))
+        rows = timeline.compare(saved)
+        self.assertEqual(rows, timeline.compare(record))
+        grants = rows[-1]["distributed"]["theotokos(mary)"]["grants"]
+        shared = next(g for g in grants if g["claim"] == "god(word)")
+        self.assertEqual(shared["providers"], ["B", "A"])
+        self.assertEqual(shared["origin_providers"], ["B", "A"])
+
     def test_compare_checks_all_snapshots_before_computing_rows(self):
         _, record = timeline.trace(["A + god(word)", "B + god(word)"], "B&A", "god(word)")
         for location in ("initial", "before", "after"):

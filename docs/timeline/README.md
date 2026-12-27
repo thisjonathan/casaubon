@@ -318,11 +318,13 @@ assert row["verdicts"] == {"A": "OPEN", "B": "OPEN", "A&B": "OPEN"}
 assert row["distributed"] == {}
 ```
 
-Before computing any rows, `compare` raises `ValueError` if the names in
-`perspective` differ from the `speakers` keys in the initial snapshot or
-any `before` or `after` snapshot. Sorted JSON keys are safe because the
-perspective supplies the order. This check covers membership only.
-It cannot recover the original order or verify saved proofs.
+The saved `perspective` string supplies the order of the speakers. For
+example, `"B&A"` still puts B first when a JSON writer sorts the keys
+of `speakers` alphabetically. After checking the search budget and before
+computing any rows, `compare` raises `ValueError` if `perspective` is
+missing or is not a string, or if its names differ from the `speakers`
+keys in the initial snapshot or any `before` or `after` snapshot.
+Matching names alone cannot establish the original order or verify saved proofs.
 
 `compare(record)` returns the comparison JSON's `turns` list. The envelope
 keeps `source`, `perspective` and `question`. Each row has `line`, `text`,

@@ -188,7 +188,9 @@ def compare(record, *, max_checks=None):
     """
     if max_checks is not None and (type(max_checks) is not int or max_checks < 0):
         raise ValueError("max_checks must be a nonnegative integer.")
-    pool = record["perspective"]
+    pool = record.get("perspective")
+    if not isinstance(pool, str):
+        raise ValueError("Trace perspective must be a string such as 'A' or 'A&B'.")
     people = pool.split("&")
     expected = set(people)
 
