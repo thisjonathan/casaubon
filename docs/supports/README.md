@@ -335,8 +335,38 @@ actually built count toward the limit. With zero or one document the
 search already exhausts the subsets, so `certified` stays false. Omitting
 the option leaves the field out.
 
-If the budget runs out before all singletons, the result remains
-truncated. If the test fails, enumeration continues with pairs under
+The subset limit counts graph builds. The supplier audit also takes
+time and space. It stores one entry per document and signed consequence
+in the singleton graphs, then tests at most one set inclusion per
+premise occurrence. Each comparison can inspect up to *k* suppliers.
+For the two letters that means 18 entries and at most 68 comparisons
+across 61 rules, with no additional graphs. The search skips the index
+when there are no pairs to save or the budget cannot reach every
+singleton. It releases the index if the audit fails.
+
+How much work does the audit save for the whole collection? Of the
+22 documents, these nine survive the filter for Mary’s title.
+
+```sh
+python3.12 -B -m casaubon.supports 'theotokos(mary)' \
+  --doc 1994 --doc 325 --doc 381 --doc 431 --doc 451 --doc 553 \
+  --doc 681 --doc Gregory101 --doc Nestorius \
+  --relevant-only --supplier-inclusion --max-checks 10 --json
+```
+
+With 107 supplier entries, ten checks settle what exhaustive search
+settles in 512. Each of `1994`, `431`, `451`, `553`, `681` and `Gregory101`
+establishes the title alone and no selection establishes its denial.
+The six supports differ in their grounds. Where `431` depends on
+`title`, `1994` and `553` each supply the title directly as well.
+The graphs retain both routes within each of those two documents.
+
+At nine checks the same six supports have already appeared, but the
+search has yet to visit Nestorius. Until it does, the list could grow
+on either side, so `truncated` is true and `full_status` is null.
+
+Even a complete list of individual verdicts can leave a pooled
+question unsettled. If the audit fails, enumeration continues with pairs under
 the original limit, reusing all earlier work. For example, suppose
 one hypothetical document supplies only the child’s birth and another
 supplies identity and divinity. Neither alone proves the Word’s birth,

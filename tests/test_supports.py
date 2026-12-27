@@ -90,6 +90,8 @@ class SupportTests(unittest.TestCase):
         self.assertFalse(report["truncated"])
         self.assertEqual(report["full_status"], "supported")
         self.assertEqual(report["supports"], baseline["supports"])
+        self.assertEqual([row["documents"] for row in report["supports"][query]], [["431"]])
+        self.assertEqual(report["supports"][flip(query)], [])
         with self.assertRaisesRegex(ValueError, "supplier_inclusion"):
             self.api.analyze(query, docs=docs, max_checks=3, supplier_inclusion=1)
 
@@ -108,6 +110,16 @@ class SupportTests(unittest.TestCase):
         self.assertFalse(report["truncated"])
         self.assertEqual(report["full_status"], "supported")
         self.assertEqual(report["supports"], baseline["supports"])
+        self.assertEqual([row["documents"] for row in report["supports"][query]],
+                         [["1994"], ["431"], ["451"], ["553"], ["681"], ["Gregory101"]])
+        self.assertEqual(report["supports"][flip(query)], [])
+        partial = self.api.analyze(query, docs=DOCS, relevant_only=True, max_checks=9,
+                                   supplier_inclusion=True)
+        self.assertEqual(partial["checked"], 9)
+        self.assertTrue(partial["truncated"])
+        self.assertFalse(partial["certified"])
+        self.assertIsNone(partial["full_status"])
+        self.assertEqual(partial["supports"], report["supports"])
         args = ["-B", "-m", "casaubon.supports", query, "--max-checks", "10",
                 "--relevant-only", "--supplier-inclusion"]
         for key in DOCS:
@@ -117,6 +129,27 @@ class SupportTests(unittest.TestCase):
         for line in ("Checked 10 subsets (limit 10).", "Completeness certified by supplier inclusion.",
                      "Full pool: SUPPORTED"):
             self.assertIn(line, lines)
+
+    def test_skip_supplier_index_when_certification_cannot_save_checks(self):
+        self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
+        build = self.api.build_graph
+        scans = []
+
+        class Graph(dict):
+            def __iter__(self):
+                scans.append(len(self))
+                return super().__iter__()
+
+        # Neither sign occurs, so no proof routes need to be extracted.
+        for docs in (["325"], ["325", "Arius"]):
+            with self.subTest(docs=docs):
+                baseline = self.exhaustive("fusion", docs, 2)
+                scans.clear()
+                with patch.object(self.api, "build_graph", side_effect=lambda s: Graph(build(s))):
+                    report = self.api.analyze("fusion", docs=docs, max_checks=2,
+                                              supplier_inclusion=True)
+                self.assertEqual(report, dict(baseline, certified=False))
+                self.assertEqual(scans, [])
 
     def test_supplier_inclusion_signed_and_empty(self):
         self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
@@ -212,6 +245,9 @@ class SupportTests(unittest.TestCase):
         self.assertEqual([r["documents"] for r in rows], [["431"], ["Cyril12"], ["Leo28"]])
         direct, cross = rows[1]["graph"][HUMAN]
         self.assertEqual((direct["document"], cross["rule"]), ("Cyril12", "cross"))
+        self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
+        certified = self.api.analyze(HUMAN, docs=docs, max_checks=4, supplier_inclusion=True)
+        self.assertEqual(certified, dict(report, checked=4, max_checks=4, certified=True))
         args = ("-B", "-m", "casaubon.supports", HUMAN, "--doc", "Leo28", "--doc", "431",
                 "--doc", "Cyril12", "--max-checks", "8")
         self.assertEqual(json.loads(invoke(*args, "--json")), report)
@@ -276,6 +312,17 @@ class SupportTests(unittest.TestCase):
             report = self.exhaustive(HUMAN, ["Leo28", *trials], 8)
             self.assertEqual([r["documents"] for r in report["supports"][HUMAN]],
                              [["Leo28"], ["Child", "Identity"]])
+            self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
+            for limit in (4, 5, 8):
+                with self.subTest(limit=limit):
+                    docs = ["Leo28", *trials]
+                    baseline = self.exhaustive(HUMAN, docs, limit)
+                    result = self.api.analyze(HUMAN, docs=docs, max_checks=limit,
+                                              supplier_inclusion=True)
+                    self.assertEqual(result, dict(baseline, certified=False))
+                    self.assertEqual(result["truncated"], limit < 8)
+                    self.assertEqual(result["supports"][HUMAN],
+                                     report["supports"][HUMAN][:1 if limit == 4 else 2])
 
     def test_opposition_and_cutoffs(self):
         for limit in range(1, 10):

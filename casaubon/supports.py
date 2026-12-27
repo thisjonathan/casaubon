@@ -90,20 +90,25 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     suppliers = None
     if supplier_inclusion:
         report["certified"] = False
+        # Index only if we can visit every singleton and have pairs to skip.
+        if 2 <= len(pool) < max_checks:
+            suppliers = {}
     for size in range(len(pool) + 1):
         # Test before charging for the first pair, even at the exact limit.
-        if size == 2 and suppliers is not None and _covers_heads(suppliers):
-            report["certified"] = True
-            report["full_status"] = status(suppliers, query)
-            return report
+        if size == 2 and suppliers is not None:
+            if _covers_heads(suppliers):
+                report["certified"] = True
+                report["full_status"] = status(suppliers, query)
+                return report
+            suppliers = None
         for subset in combinations(pool, size):
             if report["checked"] == max_checks:
                 report["truncated"] = True
                 return report
             graph = build_graph(subset)
             report["checked"] += 1
-            if supplier_inclusion and size == 0 and not graph:
-                suppliers = {}
+            if size == 0 and graph:
+                suppliers = None
             if size == 1 and suppliers is not None:
                 for claim in graph:
                     suppliers.setdefault(claim, set()).add(subset[0])
