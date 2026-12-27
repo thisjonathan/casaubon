@@ -137,6 +137,37 @@ In the comparison that opened this inquiry, removing `cross` would
 leave Cyril’s direct testimony intact while depriving Leo of his
 only proof of suffering.
 
+## Where do the losses overlap?
+
+Proof 4 of the title depends on two choices a reader might question
+independently. It uses `birth` to attribute the child’s human birth to
+the Word on the strength of Cyril’s identification of the two, and
+cites 1994 for the Word’s divinity. Withholding
+either removes two of the five proofs. Yet the two resulting sets of
+three differ. Without `birth`, both inferences start from the declaration’s
+account of human birth. Without its grant of divinity, both rely on
+Cyril for that premise. Since proof 4 belongs to both losses, withholding
+both leaves **two** proofs, the declaration’s direct grant of the title
+and an inference combining its birth claim with Cyril’s grant of divinity.
+
+The same distinction between a witness and a particular use of that
+witness matters for [Vincent of Lérins, *Commonitorium* XIV](https://thelatinlibrary.com/vicentius.html).
+In the [catalog excerpt](../../sources/catalog.json#L285-L301) on soul
+and flesh, a reader might accept *uniendo se homini* as evidence for
+union while hesitating to give *non confundendo* the technical force
+of `!fusion` assigned in [Vincent14](../../sources/05-chalcedon/case.json).
+The rule `united` requires union and explicit denials of fusion and
+division. The [mapping of 553](../../sources/06-one-nature/case.json) supplies
+both union and the denial of division from Anathemas 4–5 and a denial
+of fusion from 7–8. With Vincent’s denial withheld, either witness can
+still supply union, but only the council supplies both denials. Two of
+the four proofs of `united` survive, one still citing Vincent. Withholding
+the rule `united` itself leaves neither sign derivable in this pool.
+The [study of surviving verdicts](../research/shadowed-proofs.md)
+explains why a list of minimal document supports misses this difference.
+The reading here uses the local excerpt and mappings. The linked
+edition was unconsulted.
+
 ## Reproduction
 
 The commands run offline from the repository root with Python 3.10 or
@@ -435,6 +466,44 @@ python3.12 -B -m casaubon.provenance Leo28 'suffered(word,human)' --count-cap 1 
 
 At cap 1 Leo’s single proof by `cross` fits exactly. The opposite
 has count zero, and both `truncated` flags are false.
+
+### Count proofs after hypothetical withdrawals
+
+```python
+from casaubon.provenance import explore, surviving_proof_counts
+
+title = "theotokos(mary)"
+report = explore(title, ("431", "1994"), limit=1)
+divinity = {("1994", "god(word)")}
+for grants, rules, expected in [
+    ((), (), 5), (divinity, (), 3), ((), {"birth"}, 3), (divinity, {"birth"}, 2)
+]:
+    assert surviving_proof_counts(report, grants=grants, rules=rules) == {
+        title: expected, "!" + title: 0
+    }
+
+union = explore("united", ("Vincent14", "553"), limit=1)
+assert surviving_proof_counts(union, grants={("Vincent14", "!fusion")}) == {
+    "united": 2, "!united": 0
+}
+```
+
+`grants` selects exact (document key, signed claim) tuples and `rules`
+selects rule labels. Both are collections. Unmatched entries have no
+effect. Local assumptions remain available even if their origin text
+matches a document key. The trial leaves the registry, report and its
+original verdict unchanged.
+
+The complete acyclic graph for both signs must retain the premises-first
+order from `explore`. Withdrawal can only discard trees, so every surviving
+last step already occurs there. A retained leaf contributes one and a
+withdrawn step contributes zero. Once the premise counts are known,
+their product counts every surviving ordered choice for a retained rule.
+Different last steps give disjoint trees, so adding these contributions
+counts each tree once. This argument applies in graph order even when a
+premise loses every proof. The helper expands no trees and returns exact
+Python integers whose size and arithmetic cost can grow regardless of
+the display limit. These hypothetical counts have no Agda certificate.
 
 ### Python API
 

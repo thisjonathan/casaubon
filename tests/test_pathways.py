@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from casaubon import provenance
 from casaubon.corpus import Rule
+from casaubon.dialogue import status
 from casaubon.registry import ROOT
 from tests.test_sources import invoke
 
@@ -18,6 +19,63 @@ CLI = ("-B", "-m", "casaubon.provenance")
 
 
 class PathwayTests(unittest.TestCase):
+    def check_survivors(self, query, docs, cases):
+        full = provenance.explore(query, docs)
+        small = provenance.explore(query, docs, limit=1)
+        self.assertTrue(small["signs"][query]["truncated"])
+        self.assertFalse(any(side["truncated"] for side in full["signs"].values()))
+        before = json.dumps([full, small])
+
+        def survives(node):
+            claim = node["claim"]
+            step = full["graph"][claim][node["choice"]]
+            if "document" in step:
+                return (step["document"], claim) not in grants
+            return step["rule"] not in rules and all(map(survives, node["premises"]))
+
+        for grants, rules, count in cases:
+            with self.subTest(grants=grants, rules=rules):
+                expected = {sign: sum(map(survives, side["proofs"]))
+                            for sign, side in full["signs"].items()}
+                self.assertEqual(expected, {query: count, "!" + query: 0})
+                for report in (full, small):
+                    with patch.object(provenance, "_trees", side_effect=AssertionError("expanded")):
+                        actual = provenance.surviving_proof_counts(
+                            report, grants=grants, rules=rules)
+                    self.assertEqual(actual, expected)
+                    self.assertEqual(status({p for p, n in actual.items() if n}, query),
+                                     "supported" if count else "open")
+        self.assertEqual(json.dumps([full, small]), before)
+
+    def test_overlapping_title_withdrawals(self):
+        self.assertTrue(hasattr(provenance, "surviving_proof_counts"))
+        divinity = {("1994", "god(word)")}
+        self.check_survivors(TITLE, ("431", "1994"), [
+            ((), (), 5), (divinity, (), 3), ((), {"birth"}, 3),
+            (divinity, {"birth"}, 2), ({("431", "sameperson(child,word)")}, (), 3),
+        ])
+
+    def test_vincent_withdrawal_preserves_union_and_council_denial(self):
+        self.assertTrue(hasattr(provenance, "surviving_proof_counts"))
+        self.check_survivors("united", ("Vincent14", "553"), [
+            ((), (), 4), ({("Vincent14", "!fusion")}, (), 2),
+            ((), {"united"}, 0), ({("553", "!divided")}, (), 0),
+        ])
+
+    def test_withdrawals_keep_local_grants_and_count_both_signs(self):
+        self.assertTrue(hasattr(provenance, "surviving_proof_counts"))
+        p = "priorabsence(word)"
+        report = provenance.explore("!" + p, ("325", "Arius"), {p: "Arius"}, limit=1)
+        count = provenance.surviving_proof_counts
+        self.assertEqual(count(report), provenance.proof_counts(report))
+        self.assertEqual(count(report, grants={("Arius", p)}), {"!" + p: 1, p: 1})
+        self.assertEqual(count(report, grants={("325", "!" + p)}), {"!" + p: 0, p: 2})
+        self.assertEqual(count(report, grants={("325", p)}, rules={"birth"}),
+                         provenance.proof_counts(report))
+        for invalid in ({"rules": "birth"}, {"grants": ("325", p)}, {"rules": [1]}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                count(report, **invalid)
+
     def test_invalid_sign_precedes_indices_and_preserves_report(self):
         report = provenance.explore(HUMAN, ("Cyril12",), limit=2)
         self.assertEqual(len(report["signs"][HUMAN]["proofs"]), 2)

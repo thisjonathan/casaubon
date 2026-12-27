@@ -139,17 +139,18 @@ def verify_tree(tree, sign, graph, docs=(), local=None):
     check(tree, sign)
 
 
-def _counts(graph, roots, cap=None):
+def _counts(graph, roots, cap=None, *, excluded=None):
     counts = {}
     for claim, steps in graph.items():
         total = 0
         for step in steps:
+            if excluded is not None and excluded(claim, step):
+                continue
             ways = 1
             for premise in step.get("premises", ()):
                 ways *= counts[premise]
-                # Every enabled premise has at least one proof. Further
-                # factors and alternative steps cannot undo an overflow.
-                if cap is not None and ways > cap:
+                # Only an unfiltered graph guarantees positive later factors.
+                if cap is not None and excluded is None and ways > cap:
                     break
             total += ways
             if cap is not None and total > cap:
@@ -187,6 +188,33 @@ def proof_counts(report):
     {'count(naturalwills,two)': 2, '!count(naturalwills,two)': 0}
     """
     return _counts(report["graph"], report["signs"])
+
+
+def surviving_proof_counts(report, *, grants=(), rules=()):
+    """Count both signs after hypothetical withdrawals from an explore report.
+
+    Supply iterables of (document, signed claim) pairs and rule labels to
+    exclude. Unmatched selectors have no effect. Local grants always remain.
+    As for proof_counts, the graph must be complete and premises first.
+    """
+    withdrawn = set()
+    for pair in grants:
+        if (not isinstance(pair, tuple) or len(pair) != 2
+                or not all(isinstance(key, str) for key in pair)):
+            raise ValueError("Expected (document, signed claim) tuples.")
+        withdrawn.add(pair)
+    if isinstance(rules, str):
+        raise ValueError("Supply a collection of rule labels.")
+    labels = set(rules)
+    if not all(isinstance(label, str) for label in labels):
+        raise ValueError("Expected rule labels as strings.")
+
+    def excluded(claim, step):
+        if "document" in step:
+            return (step["document"], claim) in withdrawn
+        return "rule" in step and step["rule"] in labels
+
+    return _counts(report["graph"], report["signs"], excluded=excluded)
 
 
 def compare_proofs(report, sign, left, right):
