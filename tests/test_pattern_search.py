@@ -1,9 +1,77 @@
 """Visit limits for one proper retraction and for complete core reduction."""
 
+import hashlib
 from itertools import product
+import subprocess
+import sys
 import unittest
 
 from casaubon import explore
+
+
+class ExploreCommandTests(unittest.TestCase):
+    def invoke(self, *args, module="casaubon.explore"):
+        return subprocess.run([sys.executable, "-B", "-m", module, *args],
+                              capture_output=True)
+
+    def report(self, *args, module="casaubon.explore"):
+        result = self.invoke(*args, module=module)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, b"")
+        return result.stdout
+
+    def test_zero_visits_leave_all_eleven_searches_truncated(self):
+        lines = self.report("--limit=0").decode().splitlines()
+        self.assertEqual(len(lines), 11)
+        titles = [title for title, _ in explore.examples()]
+        titles.extend(("abc", "acb", "bac", "bca", "cab", "cba"))
+        self.assertEqual(lines, [
+            f"{title}    truncated steps=0 pruned=0 retractions=0" for title in titles
+        ])
+
+    def test_final_visit_and_independent_alignment_budgets(self):
+        for limit, bac_pruned, cab_pruned in ((25, 15, 12), (26, 16, 13)):
+            with self.subTest(limit=limit):
+                lines = self.report("--limit", str(limit)).decode().splitlines()
+                named = ("truncated steps=25 pruned=12 retractions=2" if limit == 25
+                         else "complete steps=26 pruned=13 retractions=2, 4 vertices")
+                self.assertIn(f"Immediate, named    {named}", lines)
+                self.assertEqual(lines[5:], [
+                    f"abc    {named}",
+                    f"acb    {named}",
+                    f"bac    truncated steps={limit} pruned={bac_pruned} retractions=1",
+                    "bca    truncated steps=25 pruned=13 retractions=2" if limit == 25
+                    else "bca    complete steps=26 pruned=13 retractions=2, 3 vertices",
+                    f"cab    truncated steps={limit} pruned={cab_pruned} retractions=2",
+                    "cba    complete steps=18 pruned=9 retractions=1, 4 vertices",
+                ])
+
+    def test_invalid_arguments_print_no_report(self):
+        for args, diagnostic in [
+            (("--limit",), b"expected one argument"),
+            (("--limit", "-1"), b"nonnegative integer"),
+            (("--limit", "0.5"), b"nonnegative integer"),
+            (("--bogus",), b"unrecognized arguments: --bogus"),
+            (("--limit", "bad", "--bogus"), b"nonnegative integer"),
+        ]:
+            with self.subTest(args=args):
+                result = self.invoke(*args)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(args[0].encode(), result.stderr)
+                self.assertIn(diagnostic, result.stderr)
+        self.assertIn(b"Immediate, named    complete", self.report("--limit", "26"))
+
+    def test_exhaustive_report_and_package_dispatch(self):
+        report = self.report()
+        self.assertEqual(len(report), 931)
+        self.assertEqual(hashlib.sha256(report).hexdigest(),
+                         "af67957b7d4853778fb3cb394026e958b80743f23d48c1252377049f6feea848")
+        self.assertEqual(self.report("explore", module="casaubon"), report)
+        result = self.invoke("explore", "--limit", "0", module="casaubon")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, b"")
+        self.assertIn(b"unrecognized arguments", result.stderr)
 
 
 class ProperRetractionSearchTests(unittest.TestCase):

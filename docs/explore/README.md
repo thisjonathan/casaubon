@@ -264,6 +264,30 @@ the image down to four, including the unnamed predecessor of `c`.
 Even after 25 visits, one branch remains to be checked before we know
 that all four are needed.
 
+The standalone command shows where each search stops. From the
+repository root, compare the two reports with
+
+```sh
+python3.12 -B -m casaubon.explore --limit 25
+python3.12 -B -m casaubon.explore --limit 26
+```
+
+The `Immediate, named` row changes from `truncated` to `complete`.
+Both runs find two retractions, but only the second rules out another
+fold. Its thirteenth prune closes the last branch, so the report can
+give the core size of four vertices. A truncated row leaves the size
+undecided, even when the search has already found a smaller image.
+
+`--limit N` gives each of the five examples and six alignments a fresh
+budget of N visits. The rounds within a row share that budget. N must
+be a nonnegative integer. At zero all eleven rows report truncation
+with zero visits. Without the option, both `python3.12 -B -m casaubon.explore`
+and `python3.12 -B -m casaubon explore` print the exhaustive report.
+Only the standalone command accepts the option.
+
+The Python search exposes the same counts and, on completion, the
+projection that shows which witnesses survive.
+
 ```python
 from casaubon.explore import CHAIN, FORK, core, graph, product, search_core
 from casaubon.explore import search_retraction
