@@ -211,6 +211,11 @@ def render():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
+    # Discovery checks that each transcript exists before rendering reads it.
+    try:
+        from . import registry
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"{parser.prog}: case registry: {error}\n")
     try:
         page = render()
     except (ValueError, OSError) as error:
