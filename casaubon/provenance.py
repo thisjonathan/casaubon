@@ -9,6 +9,7 @@ import sys
 from .corpus import DOCS, RULES
 from .dialogue import documents, flip, status, typed
 from .terms import require_canonical
+from .theory import minimal
 
 
 DEFAULT_LIMIT = 10
@@ -190,6 +191,15 @@ def proof_counts(report):
     return _counts(report["graph"], report["signs"])
 
 
+def _rule_labels(rules):
+    if isinstance(rules, str):
+        raise ValueError("Supply a collection of rule labels.")
+    labels = set(rules)
+    if not all(isinstance(label, str) for label in labels):
+        raise ValueError("Expected rule labels as strings.")
+    return labels
+
+
 def surviving_proof_counts(report, *, grants=(), rules=()):
     """Count both signs after hypothetical withdrawals from an explore report.
 
@@ -203,11 +213,7 @@ def surviving_proof_counts(report, *, grants=(), rules=()):
                 or not all(isinstance(key, str) for key in pair)):
             raise ValueError("Expected (document, signed claim) tuples.")
         withdrawn.add(pair)
-    if isinstance(rules, str):
-        raise ValueError("Supply a collection of rule labels.")
-    labels = set(rules)
-    if not all(isinstance(label, str) for label in labels):
-        raise ValueError("Expected rule labels as strings.")
+    labels = _rule_labels(rules)
 
     def excluded(claim, step):
         if "document" in step:
@@ -215,6 +221,54 @@ def surviving_proof_counts(report, *, grants=(), rules=()):
         return "rule" in step and step["rule"] in labels
 
     return _counts(report["graph"], report["signs"], excluded=excluded)
+
+
+def minimal_requirements(report, *, rules=(), max_checks=4096):
+    """Find minimal (passages, permissions) pairs for both signs of explore().
+
+    Each (document, locator) and each selected rule label varies independently.
+    Local grants and unselected rules stay fixed. Count one seed per step and
+    one union per pair in each premise product. Stop before an unaffordable
+    product and return families=None if the complete graph exceeds the budget.
+    """
+    if type(max_checks) is not int or max_checks < 0:
+        raise ValueError("max_checks must be a nonnegative integer.")
+    optional = _rule_labels(rules)
+    checked = 0
+    supports = {}
+    for claim, steps in report["graph"].items():
+        alternatives = set()
+        for step in steps:
+            if checked == max_checks:
+                return dict(truncated=True, checked=checked, families=None)
+            checked += 1
+            # Passage tuples and label strings occupy disjoint coordinates.
+            seed = frozenset()
+            if "document" in step:
+                seed = frozenset({(step["document"], step["locator"])})
+            elif step.get("rule") in optional:
+                seed = frozenset({step["rule"]})
+            routes = (seed,)
+            for premise in step.get("premises", ()):
+                choices = supports[premise]
+                cost = len(routes) * len(choices)
+                if checked + cost > max_checks:
+                    return dict(truncated=True, checked=checked, families=None)
+                checked += cost
+                routes = minimal(a | b for a in routes for b in choices)
+            alternatives.update(routes)
+        supports[claim] = minimal(alternatives)
+
+    def separate(route):
+        return (tuple(sorted(x for x in route if isinstance(x, tuple))),
+                tuple(sorted(x for x in route if isinstance(x, str))))
+
+    def family(sign):
+        pairs = map(separate, supports.get(sign, ()))
+        return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+
+    return dict(truncated=False, checked=checked,
+                families={sign: family(sign) for sign in report["signs"]})
 
 
 def compare_proofs(report, sign, left, right):

@@ -103,10 +103,46 @@ a direct assertion as well as a clue to the respect, a hypothetical
 extra grant gives Leo two proofs and the pool five. The verdict alone
 would conceal both changes to the pooled argument.
 
+## Which of the four proofs can decide the verdict?
+
+Suppose a reader can set aside a passage or decline an inference,
+but keeps the two clauses of the anathema together. Whenever proof 2
+is available, proof 0 already settles the question. The converse fails
+as soon as the reader declines `cross`. Leo’s use of the very same
+rule can be decisive. With the anathema absent and the argument from
+the second letter incomplete, accepting `cross` makes the reading of
+*dicitur* the difference between **SUPPORTED** and **OPEN**.
+
+There are therefore **three minimal alternatives** for human suffering.
+The anathema suffices alone, whereas the opening of section V of Leo’s
+letter needs `cross`. In Cyril’s second letter, `passion` requires both
+the passage identifying the child with the Word and the passage on
+suffering. Only the latter supplies the explicit denial of divine suffering.
+Withholding the identification thus breaks the letter’s argument for
+human suffering while leaving its denial intact. No selection in this
+pool establishes the opposite of either of these two signed conclusions.
+
+This is an instance of the [antichain argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
+Here the inputs are attributed passages and permissions to use rules.
+For each sign, a selection succeeds exactly when it contains one of
+the minimal alternatives. If two accounts agree on the verdict under
+every independent selection of the same inputs, they agree on which
+selections establish each sign. Taking the minimal successful selections
+recovers the two families, so equality of those families is both necessary
+and sufficient. If passages must travel together, some distinguishing
+selections may be inadmissible.
+
+Even complete agreement under these withdrawals leaves the number of
+proofs undetermined. Omitting Cyril’s crucifixion grant while retaining
+his direct affirmation would remove proof 2 without changing either
+family for human suffering. It would also erase the argument he shares
+with Leo. The [calculation below](#find-minimal-passage-and-rule-requirements)
+leaves the original graph available for that comparison.
+
 ## Can a new proof belong to neither witness alone?
 
-For suffering, each tree draws on just one document. The title
-*Theotokos* shows why we cannot take that for granted. The
+Each proof of suffering draws on one document. For the title
+*Theotokos*, pooling can bring two witnesses into a single proof. The
 [reading of Cyril’s second letter](../../sources/README.md#where-the-interpretation-enters)
 deliberately leaves the title to be inferred, although Cyril discusses
 it. The [1994 declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
@@ -504,6 +540,56 @@ counts each tree once. This argument applies in graph order even when a
 premise loses every proof. The helper expands no trees and returns exact
 Python integers whose size and arithmetic cost can grow regardless of
 the display limit. These hypothetical counts have no Agda certificate.
+
+### Find minimal passage and rule requirements
+
+```python
+from casaubon.provenance import explore, minimal_requirements, proof_counts
+
+human = "suffered(word,human)"
+report = explore(human, ("Cyril12", "Leo28", "431"), limit=1)
+optional = ("cross", "passion")
+result = minimal_requirements(report, rules=optional)
+assert not result["truncated"]
+assert result["families"]["!" + human] == ()
+assert len(result["families"][human]) == 3
+for passages, permissions in result["families"][human]:
+    print(passages, permissions)
+assert proof_counts(report)[human] == 4
+short = minimal_requirements(report, rules=optional, max_checks=10)
+assert short["truncated"] and short["families"] is None
+```
+
+Each passage is a document key paired with its exact mapping locator.
+All grants at that pair stand or fall together. Only labels listed in
+`rules` are optional. Unmatched labels have no effect, and local grants
+remain fixed. The pairs of sorted tuples appear in order of total size,
+then lexicographically. An empty family `()` means the sign is unreachable.
+The single empty requirement `(((), ()),)` means even withdrawing every
+optional input leaves the sign established.
+
+The helper visits the complete graph from `explore` in premises-first
+order without expanding trees. Each step starts with its passage, its
+optional permission or the empty set. A rule combines these requirements
+with one alternative from each premise by taking unions. After each
+premise and again across alternative steps, a smaller set can replace
+any superset because further unions preserve inclusion. This gives the
+minimal successful selections by induction on the graph.
+
+With $n$ independent inputs there are $2^n$ subsets and even the minimal
+family can have exponential size. The nonnegative integer `max_checks`
+defaults to 4096 and covers both signs together. The helper charges one
+check per initial step and one per pair of sets combined at each premise.
+It stops before a step or a whole premise product that would exceed the
+budget. Then `checked` records work completed and neither family is
+returned. The budget limits candidate generation. Comparing candidates
+for inclusion can take quadratic time in their number.
+
+The [regression](../../tests/test_pathways.py) checks all 64 selections
+of four passages and two permissions against fresh closure and surviving
+proof counts. Human suffering follows in 43 selections, the denial of
+divine suffering in 32. These hypothetical withdrawals leave the registered
+calculus and its certificates unchanged.
 
 ### Python API
 
