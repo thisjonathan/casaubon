@@ -307,7 +307,18 @@ def intersections(documents, passages, *, include_empty_grants=False, include_ed
 
     With include_edition_excerpts, each shared edition grant maps the pair's
     citation keys to the matching excerpt IDs in catalog order.
+    A repeated grant within a passage or a grant without a document raises
+    ValueError before the inventory is built.
     """
+    for passage in passages:
+        if passage.document is None and passage.grants:
+            raise ValueError(f"{passage.id}: an unlinked excerpt cannot supply grants")
+        seen = set()
+        for grant in passage.grants:
+            if grant in seen:
+                raise ValueError(f"{passage.id}: repeated grant {grant}")
+            seen.add(grant)
+
     report = audit(documents, passages, include_empty_grants=include_empty_grants)
     report["intersections"] = _overlaps(documents, passages, report, include_edition_excerpts)
     return report

@@ -10,6 +10,40 @@ from tests.test_sources import invoke
 
 
 class CoverageIntersectionTests(unittest.TestCase):
+    def test_invalid_grant_links_and_recovery(self):
+        greek, latin = [p for p in catalog.load() if p.id in ("nicaea-son", "nicaea-latin")]
+        grant = "!created(word)"
+        repeated = replace(greek, grants=(grant, grant))
+        unlinked = replace(latin, document=None, grants=(grant,))
+        for links in ([repeated], [unlinked], [repeated, unlinked], [unlinked, repeated]):
+            with self.subTest(ids=[p.id for p in links]):
+                with self.assertRaises(ValueError) as error:
+                    coverage.intersections(registry.DOCS, links, include_edition_excerpts=True)
+                message = str(error.exception)
+                self.assertIn(links[0].id, message)
+                if links[0] is repeated:
+                    self.assertIn("repeated grant", message)
+                    self.assertIn(grant, message)
+                else:
+                    self.assertIn("unlinked", message)
+
+        first = replace(repeated, grants=(grant,))
+        second = replace(unlinked, document="325")
+        report = coverage.intersections(registry.DOCS, [first, second])
+        self.assertEqual(report["totals"]["covered"], 1)
+        self.assertEqual(report["totals"]["multiple"], 1)
+
+        # A second Greek ID sorts earlier but comes last in the catalog.
+        links = [first, second, replace(first, id="another")]
+        report = coverage.intersections(registry.DOCS, links, include_edition_excerpts=True)
+        self.assertEqual(report["totals"]["covered"], 1)
+        editions = report["intersections"]["editions"]
+        pair, = editions["pairs"]
+        row, = pair["grants"]
+        self.assertEqual({editions["groups"][key]["language"]: ids
+                          for key, ids in row["excerpt_ids"].items()},
+                         {"grc": ["nicaea-son", "another"], "la": ["nicaea-latin"]})
+
     def test_edition_excerpts_follow_citation_when_labels_swap(self):
         self.assertIn("include_edition_excerpts", signature(coverage.intersections).parameters)
         greek = next(p for p in catalog.load() if p.id == "nicaea-son")

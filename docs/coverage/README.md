@@ -200,8 +200,19 @@ for axis, section in report["intersections"].items():
         print(axis, pair["left"], pair["right"], pair["grants"])
 ```
 
-The function takes a validated passage sequence with its matching registry. The API
-and JSON add `intersections.languages` and `intersections.editions`.
+The function takes a validated passage sequence with its matching registry.
+The Greek and Latin excerpts of the Nicene profession both link to
+`[325] !created(word)`. Their distinct IDs let a reader trace two excerpts
+for one covered grant. Listing the denial twice inside `nicaea-son` would
+give the appearance of a second witness without supplying another passage.
+
+For callers constructing passages directly, `coverage.intersections` checks
+for repeated grants within a passage and for grants on excerpts with
+`document=None`. Before building the inventory it raises `ValueError` naming
+the first passage in input order with either fault and, for a repetition,
+the signed grant. An unlinked excerpt with empty grants remains catalog-only.
+
+The API and JSON add `intersections.languages` and `intersections.editions`.
 Each has sorted `groups` keyed by language code or
 [bibliography key](../bibliography/README.md). Each group reports
 `covered` out of the common `totals.grants`. An edition also gives its
