@@ -385,6 +385,42 @@ anathema would also cost the fuller account its testimony to suffering.
 Only at grant scale can the editor withdraw crucifixion alone and leave
 the first clause to speak for itself.
 
+### When does keeping two claims settle the comparison?
+
+Suppose the editors now allow crucifixion to remain in both accounts
+and add Cyril’s second letter to each. They agree to retain the identity
+of Mary’s child with the Word and the denial of suffering in the divine
+nature. Can withdrawing whole passages or withholding `cross` still
+expose the difference over Anathema 12?
+
+In [the mapping of the letter](../../sources/04-ephesus/case.json#L4-L23),
+retaining the identity commits both editors to keeping “Cyril II, union
+and birth”. The denial commits them to §2, “Cyril II, suffering”, which
+also attributes human suffering to the child. Together the passages supply both
+premises of `passion`. As long as that rule stays fixed, even the
+shorter account must conclude that the Word suffered in the flesh.
+
+The result depends on who may speak for the denial. If both editors
+also admit [Nestorius’s reply](../../sources/04-ephesus/README.md),
+they can keep the denial while withdrawing Cyril’s suffering passage.
+They must also withhold `cross`, since the shorter account still
+records crucifixion. Those two losses suffice to leave only the fuller
+account with a proof. Nestorius supplies no new attribution of human
+suffering. His testimony changes which of Cyril’s passages the editors
+can afford to lose.
+
+The minimal-cut criterion gives a sufficient test for impossibility.
+Each required sign has a family of proofs in each account where it
+must survive. This includes the sign that distinguishes the winning
+account. Within each family, the evidence and rule labels common to
+every alternative are mandatory. Every admissible choice of surviving
+proofs therefore retains the union of these intersections.
+If that union contains a whole losing or forbidden proof requirement,
+no admissible withdrawal can hit it. The converse fails. Two alternative
+proofs could each depend on a different forbidden grant, leaving neither
+grant in their intersection. The bounded search still has to decide
+whether a cut can spare all the required signs.
+
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
 Suppose “Cyril II, union and birth” drops out of `431`.
@@ -757,6 +793,36 @@ counts identical routes only once across the losing and forbidden proofs.
 The combination limit covers cut products, excluding survivor tests.
 Either cutoff returns `truncated=True` and `families=None`. The number
 of minimal cuts can grow exponentially.
+
+### Keep the identity and the denial together
+
+```python
+from casaubon.supports import compare_withdrawals
+
+q = "suffered(word,human)"
+options = dict(right_omit=[("Cyril12", q)], rules=["cross"], unit="passage",
+               preserve=["sameperson(child,word)", "!suffered(word,divine)"])
+docs = ["431", "Cyril12"]
+report = compare_withdrawals(q, docs=docs, max_requirements=19,
+                             max_combinations=0, **options)
+empty = {q: (), "!" + q: ()}
+assert not report["truncated"] and report["combination_checks"] == 0
+assert report["families"] == {"left_only": empty, "right_only": empty}
+
+reply = compare_withdrawals(q, docs=docs + ["Nestorius"], **options)
+loss = (("431", "Cyril II, suffering"),)
+assert reply["families"]["left_only"][q] == ((loss, ("cross",)),)
+```
+
+The [mandatory labels](#when-does-keeping-two-claims-settle-the-comparison)
+are computed only after both accounts’ requirements are complete.
+Their intersections and subset tests cost no cut combinations. With
+18 requirement checks the first comparison still truncates. With
+Nestorius the denial has two suppliers, so zero combinations no longer
+suffice. Even without the reply, changing `unit` to `"grant"` lets the
+reader withdraw the child’s suffering separately from the denial.
+Making `passion` withdrawable instead lets both passages stand while
+the reader withholds both inferences.
 
 ### Combine passage requirements across all 22 documents
 

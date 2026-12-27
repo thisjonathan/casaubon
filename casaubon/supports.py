@@ -175,7 +175,10 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
                 # routes together with the losing side's before testing survivors.
                 if forbidden:
                     routes = dict.fromkeys(routes + forbidden)
-                signed[sign] = _cut_family(routes, survivors, report)
+                if (protected or forbidden) and _forces_route(survivors, routes):
+                    signed[sign] = ()
+                else:
+                    signed[sign] = _cut_family(routes, survivors, report)
                 if signed[sign] is None:
                     return report
         if direction is None or single:
@@ -198,6 +201,21 @@ def _implies(winning, losing):
         if not any(target <= kept for target in targets):
             return False
     return True
+
+
+def _forces_route(survivors, routes):
+    """Do the nonempty survivor families jointly force a route we must cut?"""
+    mandatory = set()
+    for proofs in survivors:
+        alternatives = iter(proofs)
+        evidence, permissions = next(alternatives)
+        common = set(evidence + permissions)
+        for evidence, permissions in alternatives:
+            common.intersection_update(evidence + permissions)
+            if not common:
+                break
+        mandatory.update(common)
+    return any(mandatory.issuperset(e + r) for e, r in routes)
 
 
 def _cut_family(routes, survivors, report):

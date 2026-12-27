@@ -417,6 +417,70 @@ class SupportTests(unittest.TestCase):
             self.assertEqual(compare(HUMAN, **options, **{budget: limit})["families"],
                              full["families"])
 
+    def test_mandatory_labels_before_cut_products(self):
+        compare = self.api.compare_withdrawals
+        options = dict(docs=["431", "Cyril12"], right_omit=[("Cyril12", HUMAN)],
+                       preserve=["sameperson(child,word)", "!suffered(word,divine)"],
+                       rules=["cross"], unit="passage")
+        empty = {HUMAN: (), flip(HUMAN): ()}
+        for limit in (18, 19):
+            report = compare(HUMAN, **options, max_requirements=limit, max_combinations=0)
+            self.assertEqual(report["combination_checks"], 0)
+            self.assertEqual(report["truncated"], limit == 18)
+            self.assertEqual(report["families"], None if limit == 18 else
+                             dict(left_only=empty, right_only=empty))
+        self.assertEqual(report["requirement_checks"], 19)
+
+        options["docs"].append("Nestorius")
+        self.assertTrue(compare(HUMAN, **options, max_combinations=0)["truncated"])
+        alternate = compare(HUMAN, **options)
+        loss = ((("431", "Cyril II, suffering"),), ("cross",))
+        self.assertEqual(alternate["families"], dict(
+            left_only={HUMAN: (loss,), flip(HUMAN): ()}, right_only=empty))
+
+    def test_mandatory_winning_permission_forbidden(self):
+        # Leo's only proof needs both the passage and permission to use cross.
+        options = dict(docs=["Leo28"], rules=["cross"], absent=[HUMAN],
+                       left_omit=[("Leo28", "crucified(word,human)")])
+        report = self.api.compare_withdrawals(HUMAN, **options, max_combinations=0)
+        empty = {HUMAN: (), flip(HUMAN): ()}
+        self.assertEqual(report["families"], dict(left_only=empty, right_only=empty))
+        self.assertEqual(report["combination_checks"], 0)
+
+    def test_joint_preservation_against_forward_closure(self):
+        omitted = ("Cyril12", HUMAN)
+        keep = {"sameperson(child,word)", "!suffered(word,divine)"}
+        # Only these grants feed the two signs or the preserved claims.
+        relevant = keep | {HUMAN, "suffered(child,human)", "crucified(word,human)"}
+        for docs in (("431", "Cyril12"), ("431", "Cyril12", "Nestorius")):
+            grants = {(d, p) for d in docs for p in DOCS[d].claims}
+            for unit in ("passage", "grant"):
+                def key(d, p):
+                    return d, p if unit == "grant" else DOCS[d].claims[p]
+
+                evidence = sorted({key(d, p) for d, p in grants if p in relevant})
+                for labels in (["cross"], ["cross", "passion"]):
+                    keys = evidence + labels
+                    trials = []
+                    for mask in range(1 << len(keys)):
+                        lost = frozenset(k for i, k in enumerate(keys) if mask & (1 << i))
+                        rules = {k: r for k, r in RULES.items() if k not in lost}
+                        kept = {(d, p) for d, p in grants if key(d, p) not in lost}
+                        left = closure({p for d, p in kept}, rules)
+                        right = closure({p for d, p in kept - {omitted}}, rules)
+                        if keep <= left & right:
+                            trials.append((lost, left - right, right - left))
+                    report = self.api.compare_withdrawals(
+                        HUMAN, docs=docs, unit=unit, rules=labels, preserve=keep, right_omit=[omitted])
+                    self.assertFalse(report["truncated"])
+                    for i, side in enumerate(("left_only", "right_only"), 1):
+                        for sign in (HUMAN, flip(HUMAN)):
+                            losses = {row[0] for row in trials if sign in row[i]}
+                            minima = {s for s in losses if not any(t < s for t in losses)}
+                            family = report["families"][side][sign]
+                            self.assertEqual({frozenset(e + r) for e, r in family}, minima,
+                                             (docs, unit, labels, side, sign))
+
     def test_preserved_denial_against_signed_closure(self):
         self.assertIn("preserve", signature(self.api.compare_withdrawals).parameters)
         compare = self.api.compare_withdrawals
