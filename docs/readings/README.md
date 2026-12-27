@@ -198,7 +198,10 @@ both sides the result is `[]`. Since each comparison holds one document
 fixed, neither choice can supply Cairo’s additional premise.
 
 `--batch DOCUMENT` takes no other options or positional arguments. It
-reads one JSON object from standard input with exactly three fields.
+reads one UTF-8 JSON object from standard input and writes UTF-8 JSON
+even when the shell uses another encoding. For example, a nonbreaking
+space in “one will” separates the words for lookup and survives in the
+returned question. The input object has exactly three fields.
 `questions` is an array of question bodies without speaker names or
 `?`, and `left` and `right` are objects mapping axes to senses. Keys
 must be unique within each object. Invalid input exits with status 2

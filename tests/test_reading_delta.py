@@ -3,6 +3,7 @@ from dataclasses import replace
 import inspect
 import io
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -162,8 +163,20 @@ class ReadingBatchTests(unittest.TestCase):
             if left == request["right"]:
                 self.assertEqual(rows, [])
             else:
+                self.assertEqual(len(rows), 1)
                 self.assertEqual([rows[0][s]["verdict"] for s in ("left", "right")],
                                  ["opposed", "open"])
+
+    def test_batch_utf8_preserves_spacing_with_ascii_standard_streams(self):
+        request = dict(self.request, questions=[" One\u00a0WILL "])
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "casaubon.readings", "--batch", "681"],
+            env=dict(os.environ, PYTHONIOENCODING="ascii"),
+            input=json.dumps(request, ensure_ascii=False).encode("utf-8"), capture_output=True)
+        self.assertEqual((result.returncode, result.stderr), (0, b""))
+        rows = json.loads(result.stdout.decode("utf-8"))
+        self.assertEqual(rows, readings.reading_delta(document="681", **request))
+        self.assertEqual([row["question"] for row in rows], request["questions"])
 
     def test_changed_occurrences_and_equal_verdicts(self):
         questions = [" One   WILL ", "count(naturalwills,two)", " One   WILL "]
@@ -182,6 +195,7 @@ class ReadingBatchTests(unittest.TestCase):
         self.assertEqual((status, out), (2, ""))
         self.assertNotIn("Traceback", err)
         self.assertIn(message, err.splitlines()[-1])
+        self.assertEqual(len(self.compare("681", self.request)), 1)
 
     def test_invalid_requests_emit_no_partial_list_and_recover(self):
         for body, message in [
