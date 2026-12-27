@@ -15,11 +15,12 @@ Argument, read, validation and alignment errors exit 2 with a diagnostic
 on stderr and no report on stdout. Keep any redirected output separate
 from both inputs.
 
-In either mode, diagnostics escape nonprintable characters in arguments
-and filenames. A line feed appears as `\n` and an escape character as `\x1b`,
-so a stray argument cannot put `Changed nicaea-before` on a new line.
-Only the diagnostic changes. The command opens the filenames as supplied
-and validates the earlier snapshot first.
+In either mode, the command writes diagnostics in UTF-8 even when
+`PYTHONIOENCODING` specifies ASCII. Printable arguments such as `λόγος.json`
+remain readable. In arguments and filenames, a tab appears as `\t`, a line
+feed as `\n` and an escape character as `\x1b`, so a stray argument cannot
+put `Changed nicaea-before` on a new line. The command opens the filenames
+as supplied and validates the earlier snapshot first.
 
 ## Try a hypothetical remapping
 

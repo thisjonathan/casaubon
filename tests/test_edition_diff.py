@@ -143,18 +143,27 @@ class EditionDiffTests(unittest.TestCase):
         self.right = self.left
         self.left.write_text(json.dumps([self.rows["nicaea-before"]]), encoding="utf-8")
         for flags in ([], ["--json"]):
-            for argument, expected in (("\n", r"\n"), ("\x1b", r"\x1b"),
-                                       ("extra.json", "extra.json")):
+            for argument, expected in (("\n", r"\n"), ("\t", r"\t"), ("\x1b", r"\x1b"),
+                                       ("extra.json", "extra.json"), ("λόγος.json", "λόγος.json")):
                 with self.subTest(flags=flags, argument=argument):
                     run = self.cli(*flags, argument)
                     self.assertEqual(run.returncode, 2)
                     self.assertEqual(run.stdout, "")
                     diagnostic = run.stderr.partition("unrecognized arguments: ")[2]
                     self.assertEqual(diagnostic, expected + "\n")
+            with self.subTest(flags=flags, recovery=True):
+                run = self.cli(*flags)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertEqual(run.stderr, "")
+                if flags:
+                    self.assertEqual(json.loads(run.stdout),
+                                     {"added": {}, "removed": {}, "changed": {}})
+                else:
+                    self.assertEqual(run.stdout, "No catalog changes.\n")
 
     def test_filename_escaping_and_repair_in_validation_order(self):
         row = self.rows["nicaea-before"]
-        self.right = self.right.with_name("right\n\x1b.json")
+        self.right = self.right.with_name("λόγος\tright\n\x1b.json")
         for flags in ([], ["--json"]):
             with self.subTest(flags=flags):
                 self.write([row, row], [dict(row, grants=["priorabsence(word)"])])
@@ -167,6 +176,8 @@ class EditionDiffTests(unittest.TestCase):
                     self.assertEqual(run.returncode, 2)
                     self.assertEqual(run.stdout, "")
                     self.assertIn(name, run.stderr)
+                    if path == self.right:
+                        self.assertIn(r"λόγος\tright\n\x1b.json", run.stderr)
                     self.assertIn(reason, run.stderr)
                     if path == self.left:
                         self.assertNotIn("not a direct grant", run.stderr)
