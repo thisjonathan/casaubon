@@ -217,7 +217,10 @@ class GroundAtoms:
         domain = _signature(head)
         pools = []
         for position, sort in enumerate(domain, 1):
-            pool = tuple(SORTS[sort])
+            selection = SORTS[sort]
+            if isinstance(selection, Iterator):
+                raise ValueError(f"{sort} needs a reusable selection, such as a tuple.")
+            pool = tuple(selection)
             for name in pool:
                 _check_argument(head, position, sort, name, parsed=True)
             pools.append(tuple(dict.fromkeys(pool)))
