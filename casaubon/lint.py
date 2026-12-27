@@ -244,7 +244,7 @@ def check_input(path, *, bindings=False, ranges=False, proof_links=False):
     try:
         data = sys.stdin.buffer.read() if path is None else Path(path).read_bytes()
     except (OSError, ValueError) as error:
-        # Opening a filename containing NUL raises ValueError.
+        # NUL raises ValueError, as does an unencodable name (UnicodeEncodeError).
         message = getattr(error, "strerror", None) or str(error)
         row = diagnostic(label, None, "INPUT", message)
         if ranges:
@@ -295,7 +295,14 @@ def main(argv=None):
         output = json.dumps(issues, ensure_ascii=False) + "\n"
     else:
         output = "".join(human(issue) + "\n" for issue in issues)
-    sys.stdout.buffer.write(output.encode("utf-8", errors="backslashreplace"))
+    # A raw binary stream can accept only part of the encoded array.
+    pending = memoryview(output.encode("utf-8", errors="backslashreplace"))
+    stream = sys.stdout.buffer
+    while pending:
+        written = stream.write(pending)
+        if written is None or written <= 0:
+            raise OSError("No progress writing lint diagnostics")
+        pending = pending[written:]
     if any(issue["code"] == "INPUT" for issue in issues):
         return 2
     return int(any(issue["severity"] == "error" or
