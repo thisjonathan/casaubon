@@ -164,10 +164,11 @@ limit. Omit a filter to leave that field unrestricted.
   `--locator` trim surrounding spaces and ignore case and accents like the
   positional query. Punctuation and interior spacing matter. Neither parses
   references or follows links. Every occurrence, including `--e` and `--lo`,
-  must contain more than whitespace, accents removed by folding, U+200B
-  (zero width space) or U+FEFF (byte order mark), in any combination.
-  The blank check singles out only these two extra characters. Both still
-  match literally when pasted alongside text.
+  must contain at least one character after folding that is neither whitespace
+  nor a Unicode format control (category `Cf`). A pasted zero width space
+  (U+200B), zero width joiner (U+200D) or byte order mark (U+FEFF) alone
+  therefore gives a blank selector error. Format controls still match
+  literally alongside text, and punctuation alone is a valid search.
   If all occurrences are valid, the last value for each field wins. For example,
   `python3.12 -B -m casaubon catalog --edition zzz --e 'Urkunde 24' --lo anathemas`
   finds `nicaea-before`. Replacing `--edition zzz` with `--edition=` gives
