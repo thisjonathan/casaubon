@@ -138,6 +138,35 @@ containing `431` cover both trials. Putting Leo beside the council
 duplicates the very inference that the first objection removes.
 Neither trial has a supplier of the denial.
 
+## What if the passage itself is lost?
+
+Returning to the three documents on suffering, how much protection
+do Cyril’s two proofs afford? Both clauses belong to the same passage,
+“Twelve Anathemas, 12”. Withdrawing it removes the direct
+assertion of suffering along with the crucifixion from which `cross`
+could recover it. The two proofs therefore count as one source of
+evidence for this question. In `431`, by contrast, the two premises of
+`passion` come from different passages. Losing either breaks the argument.
+Since each of the three documents can lose its proof but no single
+passage loss affects two documents, **every pair suffices**.
+
+If a reader can also withhold one inference, all three documents become
+indispensable. When the anathema is lost, only Leo can answer a reader
+who withholds `passion`, and only the second letter can answer one who
+withholds `cross`. When the anathema survives, its direct assertion
+settles the question even if another passage and one inference are lost.
+The two letters alone fail if Leo’s passage and the use of `passion`
+are lost together. Reading *dicitur* as mere report would defeat even
+the full pool in the trial that removes the anathema and `passion`.
+
+This is another instance of the minimal-union argument. Fix the lost
+passage and the disputed rule for each trial, allowing either or both
+to remain available. A passage outside a chosen pool has no effect,
+so the same trials apply to every subset. Adding documents still
+preserves each surviving proof. The earlier bound of two witnesses
+counted only the two rule trials, whereas each can now be combined
+with different losses of evidence.
+
 ## Reproducing the comparison
 
 ### Test individual withdrawals in Python
@@ -172,6 +201,43 @@ ordinary singleton shortcut would miss the pair. Four checks in the
 example find only the anathema and leave
 `full_status` null with `truncated` true. Eight exhaust the search.
 
+### Combine a passage loss with an individual rule withdrawal
+
+```python
+from casaubon.supports import analyze
+
+q = "suffered(word,human)"
+docs = ["431", "Cyril12", "Leo28"]
+options = dict(docs=docs, max_checks=8, survive_passage_loss=True)
+alone = analyze(q, **options)
+joint = analyze(q, survive_rules=["cross", "passion"], **options)
+assert [r["documents"] for r in alone["supports"][q]] == [
+    ["431", "Cyril12"], ["431", "Leo28"], ["Cyril12", "Leo28"]
+]
+assert [r["documents"] for r in joint["supports"][q]] == [docs]
+for result in (alone, joint):
+    assert result["supports"]["!" + q] == []
+    assert result["checked"] == 8 and result["full_status"] == "supported"
+```
+
+The Python switch `survive_passage_loss` defaults to `False`. When true,
+the report records it and tests each sign with all passages present
+and after removing all direct grants at any one `(document, locator)`.
+This uses the case mapping even where no catalog excerpt is linked.
+The test runs with all rules and again without each named rule
+individually. A different proof may succeed each time.
+
+Each subset costs one baseline graph build. In each rule trial the
+search tracks which passages a proof needs. A passage indispensable
+to any premise is indispensable to that inference, but only a passage
+required by every alternative can defeat the conclusion on its own.
+The returned graphs still show all baseline routes. Neither supplier
+audit accounts for passage loss, so requesting either applicable audit
+leaves `certified` false. For *k* searched documents completion takes
+2^k checks including the empty set. Seven checks here find the three
+pairs in the first search and no support in the second. Both reports
+remain truncated with `full_status` null until the eighth check.
+
 ### Bound the search across all 22 documents
 
 ```python
@@ -188,8 +254,8 @@ assert [s["documents"] for s in r["supports"][q]] == [
 ]
 ```
 
-The Python switch `trial_inclusion` defaults to `False` and has no effect
-without withdrawals. With it enabled, each singleton graph supplies
+The Python switch `trial_inclusion` defaults to `False` and applies only
+to rule withdrawals alone. With it enabled, each singleton graph supplies
 all the trial indexes. For each claim the graph proves, the document
 enters a trial’s index unless every proof requires the omitted rule. Each audit
 checks [supplier inclusion](#when-do-the-individual-witnesses-settle-the-pool)

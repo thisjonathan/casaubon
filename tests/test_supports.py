@@ -309,6 +309,77 @@ class SupportTests(unittest.TestCase):
             self.assertEqual([r["documents"] for r in report["supports"][HUMAN]],
                              [["Cyril12"]] if limit == 4 else [["Cyril12"], ["431", "Leo28"]])
 
+    def test_passage_loss_against_restricted_closure(self):
+        self.assertIn("survive_passage_loss", signature(self.api.analyze).parameters)
+        docs = ["431", "Cyril12", "Leo28"]
+        pairs = [["431", "Cyril12"], ["431", "Leo28"], ["Cyril12", "Leo28"]]
+        for rules, minima in [([], pairs), (["cross", "passion"], [docs])]:
+            options = dict(max_checks=8, survive_passage_loss=True, survive_rules=rules)
+            report = self.api.analyze(HUMAN, docs=reversed(docs), **options)
+            self.assertTrue(report["survive_passage_loss"])
+            rows = report["supports"][HUMAN]
+            self.assertEqual([r["documents"] for r in rows], minima)
+            self.assertEqual(report["supports"][flip(HUMAN)], [])
+            for row in rows:
+                self.replay(row["graph"], HUMAN, row["documents"])
+            for mask in range(8):
+                pool = {d for i, d in enumerate(docs) if mask & (1 << i)}
+                grants = [((d, loc), p) for d in pool for p, loc in DOCS[d].claims.items()]
+                known = set(close(pool))
+                for omitted in [None, *rules]:
+                    enabled = {k: r for k, r in RULES.items() if k != omitted}
+                    for lost in {None, *(key for key, _ in grants)}:
+                        remaining = {p for key, p in grants if key != lost}
+                        known.intersection_update(closure(remaining, enabled))
+                result = self.api.analyze(HUMAN, docs=pool, **options)
+                self.assertEqual(result["full_status"], status(known, HUMAN))
+                for sign in (HUMAN, flip(HUMAN)):
+                    expected = [r for r in report["supports"][sign] if set(r["documents"]) <= pool]
+                    self.assertEqual(bool(expected), sign in known, (pool, rules, sign))
+                    self.assertEqual(result["supports"][sign], expected)
+
+    def test_passage_loss_budget_and_shortcuts(self):
+        self.assertIn("survive_passage_loss", signature(self.api.analyze).parameters)
+        docs = ["431", "Cyril12", "Leo28"]
+        query = flip(HUMAN)
+        for rules in ([], ["cross", "passion"]):
+            options = dict(docs=docs, survive_rules=rules, supplier_inclusion=True,
+                           trial_inclusion=True)
+            ordinary = self.api.analyze(query, max_checks=8, **options)
+            self.assertNotIn("survive_passage_loss", ordinary)
+            self.assertEqual(self.api.analyze(query, max_checks=8, survive_passage_loss=False,
+                                              **options), ordinary)
+            for limit in (7, 8):
+                with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+                    result = self.api.analyze(query, max_checks=limit, survive_passage_loss=True,
+                                              **options)
+                self.assertEqual(build.call_count, limit)
+                self.assertEqual(result["checked"], limit)
+                self.assertFalse(result["certified"])
+                self.assertEqual(result["truncated"], limit == 7)
+                self.assertEqual(result["full_status"], None if limit == 7 else "opposed")
+                self.assertEqual(list(result["supports"]), [query, HUMAN])
+                self.assertEqual(result["supports"][query], [])
+                self.assertEqual(len(result["supports"][HUMAN]), limit - 7 if rules else 3)
+
+    def test_passage_loss_groups_by_document_and_locator(self):
+        self.assertIn("survive_passage_loss", signature(self.api.analyze).parameters)
+        with self.assertRaisesRegex(ValueError, "survive_passage_loss"):
+            self.api.analyze(HUMAN, docs=[], max_checks=1, survive_passage_loss=1)
+        # Distinguish different passages in one document and identical
+        # locator strings in different documents, even for a signed denial.
+        denial = flip(HUMAN)
+        trials = {
+            "Split": replace(DOCS["Cyril12"], claims={HUMAN: "a", "crucified(word,human)": "b"}),
+            "First": replace(DOCS["431"], claims={denial: "a"}),
+            "Second": replace(DOCS["431"], claims={denial: "a"}),
+        }
+        with patch.dict(DOCS, trials):
+            result = self.api.analyze(denial, docs=trials, max_checks=8, survive_passage_loss=True)
+        self.assertEqual(result["full_status"], "both")
+        self.assertEqual([r["documents"] for r in result["supports"][denial]], [["First", "Second"]])
+        self.assertEqual([r["documents"] for r in result["supports"][HUMAN]], [["Split"]])
+
     def test_trial_inclusion_all_documents(self):
         self.assertIn("trial_inclusion", signature(self.api.analyze).parameters)
         rules = ["cross", "passion"]

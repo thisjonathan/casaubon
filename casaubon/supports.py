@@ -55,8 +55,29 @@ def _remaining_suppliers(trials, sign):
     return sorted(set.union(*groups) - set.intersection(*groups))
 
 
+def _passage_survivors(graph, withdrawals):
+    """Keep claims proved without any indispensable passage in every trial."""
+    survivors = set(graph)
+    for omitted in [None, *withdrawals]:
+        required = {}
+        for claim, steps in graph.items():
+            routes = []
+            for step in steps:
+                if "document" in step:
+                    routes.append({(step["document"], step["locator"])})
+                elif step["rule"] != omitted and all(p in required for p in step["premises"]):
+                    # A loss defeating any premise defeats this last step.
+                    routes.append(set().union(*(required[p] for p in step["premises"])))
+            if routes:
+                # Only a loss defeating every alternative defeats the claim.
+                required[claim] = set.intersection(*routes)
+        survivors.intersection_update(p for p, passages in required.items() if not passages)
+    return survivors
+
+
 def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
-            supplier_inclusion=False, survive_rules=(), trial_inclusion=False):
+            supplier_inclusion=False, survive_rules=(), trial_inclusion=False,
+            survive_passage_loss=False):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
     All switches require booleans. With relevant_only, search
@@ -64,7 +85,9 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     With supplier_inclusion, try to certify completeness before checking pairs.
     Nonempty survive_rules disables that shortcut and requires each sign
     to survive every named rule's individual omission. With trial_inclusion,
-    audit each such trial separately to bound larger minima. The certified
+    audit each such trial separately to bound larger minima. With
+    survive_passage_loss, also require survival of any one (document, locator)
+    loss at baseline and in each omission trial, disabling both shortcuts. The certified
     field records completion by the selected audit. Graphs retain all
     baseline proofs. The full verdict uses only the surviving signs.
     Each subset, including the empty one, costs one check.
@@ -79,6 +102,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         raise ValueError("supplier_inclusion must be a boolean.")
     if type(trial_inclusion) is not bool:
         raise ValueError("trial_inclusion must be a boolean.")
+    if type(survive_passage_loss) is not bool:
+        raise ValueError("survive_passage_loss must be a boolean.")
     withdrawals = _selection(survive_rules, RULES, "rule")
     query = typed(query)
     if isinstance(docs, str):
@@ -95,6 +120,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
                   truncated=False, full_status=None, supports=supports)
     if withdrawals:
         report["survive_rules"] = withdrawals
+    if survive_passage_loss:
+        report["survive_passage_loss"] = True
     if relevant_only:
         # Include all alternatives, even when another premise is unavailable.
         needed = {claim for sign in supports for layer in dependencies(RULES, sign).layers
@@ -112,7 +139,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     if supplier_inclusion or (trial_inclusion and withdrawals):
         report["certified"] = False
         # Index only if we can visit every singleton and have pairs to skip.
-        if (not withdrawals or trial_inclusion) and 2 <= len(pool) < max_checks:
+        if (not survive_passage_loss and (not withdrawals or trial_inclusion)
+                and 2 <= len(pool) < max_checks):
             trials = {key: {} for key in withdrawals or [None]}
     for size in range(len(pool) + 1):
         # Test before charging for the first pair, even at the exact limit.
@@ -146,12 +174,18 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
                         if required is None or key not in required[claim]:
                             index.setdefault(claim, set()).add(subset[0])
             members = frozenset(subset)
+            survivors = None
             for sign, rows in supports.items():
                 # Every successful proper subset contains a minimum
                 # already visited for this same sign.
                 if sign not in graph or any(s <= members for s in minima[sign]):
                     continue
-                if withdrawals:
+                if survive_passage_loss:
+                    if survivors is None:
+                        survivors = _passage_survivors(graph, withdrawals)
+                    if sign not in survivors:
+                        continue
+                elif withdrawals:
                     if required is None:
                         required = _required_rules(graph)
                     if not required[sign].isdisjoint(withdrawals):
