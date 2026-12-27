@@ -303,6 +303,27 @@ assert detail["additions"] == {
     "A": ["god(word)", "sameperson(child,word)"], "B": ["born(child,mary,human)"]}
 ```
 
+Suppose the only move is `C + theotokos(mary)`. C’s commitment supports
+the title for `A&B&C`, while A, B and `A&B` each leave it `OPEN`.
+Changing only the saved `perspective` to `A&B` would leave C’s proof in
+the pooled snapshot. A fresh trace of the same move gives the smaller
+pool its own verdict.
+
+```python
+from casaubon.timeline import compare, trace
+
+_, record = trace(["C + theotokos(mary)"], "A&B", "theotokos(mary)")
+row = compare(record)[0]
+assert row["verdicts"] == {"A": "OPEN", "B": "OPEN", "A&B": "OPEN"}
+assert row["distributed"] == {}
+```
+
+Before computing any rows, `compare` raises `ValueError` if the names in
+`perspective` differ from the `speakers` keys in the initial snapshot or
+any `before` or `after` snapshot. Sorted JSON keys are safe because the
+perspective supplies the order. This check covers membership only.
+It cannot recover the original order or verify saved proofs.
+
 `compare(record)` returns the comparison JSON's `turns` list. The envelope
 keeps `source`, `perspective` and `question`. Each row has `line`, `text`,
 post-turn `depth`, `verdicts` by name and pool, and `distributed` keyed by

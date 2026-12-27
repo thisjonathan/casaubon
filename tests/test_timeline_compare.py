@@ -4,12 +4,51 @@ import json
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from casaubon import dialogue, timeline
 from casaubon.registry import CASES, ROOT
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_saved_perspective_must_match_snapshot_speakers(self):
+        title = "theotokos(mary)"
+        lines = ["C + theotokos(mary)"]
+        _, original = timeline.trace(lines, "A&B&C", title)
+        _, fresh = timeline.trace(lines, "A&B", title)
+        for options in ({}, {"max_checks": 3}):
+            with self.subTest(options=options):
+                saved = json.loads(json.dumps(original, sort_keys=True))
+                rows = timeline.compare(saved, **options)
+                self.assertEqual(rows, timeline.compare(original, **options))
+                self.assertEqual(rows[0]["verdicts"], {
+                    "A": "OPEN", "B": "OPEN", "C": "SUPPORTED", "A&B&C": "SUPPORTED"})
+                self.assertEqual(rows[0]["distributed"], {})
+
+                saved["perspective"] = "A&B"
+                before = json.dumps(saved)
+                with self.assertRaisesRegex(ValueError, "max_checks must be a nonnegative integer"):
+                    timeline.compare(saved, max_checks=-1)
+                with self.assertRaisesRegex(ValueError, "perspective|snapshot"):
+                    timeline.compare(saved, **options)
+                self.assertEqual(json.dumps(saved), before)
+
+                row, = timeline.compare(fresh, **options)
+                self.assertEqual(row["verdicts"], {"A": "OPEN", "B": "OPEN", "A&B": "OPEN"})
+                self.assertEqual(row["distributed"], {})
+
+    def test_compare_checks_all_snapshots_before_computing_rows(self):
+        _, record = timeline.trace(["A + god(word)", "B + god(word)"], "B&A", "god(word)")
+        for location in ("initial", "before", "after"):
+            with self.subTest(location=location):
+                saved = json.loads(json.dumps(record, sort_keys=True))
+                state = saved["initial"] if location == "initial" else saved["turns"][-1][location]
+                state["speakers"]["C"] = state["speakers"]["A"].copy()
+                with patch.object(dialogue, "close", wraps=dialogue.close) as close:
+                    with self.assertRaisesRegex(ValueError, "perspective|snapshot"):
+                        timeline.compare(saved)
+                    close.assert_not_called()
+
     def test_alternatives_beyond_the_selected_birth_proof(self):
         self.assertIn("max_checks", inspect.signature(timeline.compare).parameters)
         title = "theotokos(mary)"

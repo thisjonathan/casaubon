@@ -190,6 +190,18 @@ def compare(record, *, max_checks=None):
         raise ValueError("max_checks must be a nonnegative integer.")
     pool = record["perspective"]
     people = pool.split("&")
+    expected = set(people)
+
+    def check_speakers(snapshot, location):
+        speakers = snapshot.get("speakers")
+        if not isinstance(speakers, dict) or speakers.keys() != expected:
+            raise ValueError(f"Trace perspective {pool!r} disagrees with {location} snapshot speakers.")
+
+    check_speakers(record["initial"], "initial")
+    for turn in record["turns"]:
+        for side in ("before", "after"):
+            check_speakers(turn[side], f"{side} line {turn['line']}")
+
     query = record["question"]
     first = {}
     rows = []
