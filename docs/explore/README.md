@@ -140,30 +140,39 @@ on both sides. Relation and name keys must agree, as must known arities.
 The search infers a single argument sort per position from all rows on
 both sides. Two empty tables impose no port constraints and contribute
 no true atoms. Invalid signatures and bounds raise `ValueError`. Sorts
-apply only to this search. The existing Python product and core remain
-single-sort operations.
+apply to both `distinguish` and `enumerate_homomorphisms`. The Python
+product and core remain single-sort operations.
 
 An empty table can leave the number of arguments undecided. Adding
 `()` to an undeclared empty table asserts that a relation with **zero**
 arguments holds. An empty unary table cannot answer that same question.
-Even at `limit=0`, `distinguish` checks the current rows against each
-model's recorded arities and compares the two signatures before search.
-It leaves both models unchanged.
+Even at `limit=0`, both searches check the current rows against each
+model's recorded arities and compare the two signatures before charging
+any steps. Neither search changes the models.
 
 ```python
-from casaubon.explore import Model, distinguish
+from casaubon.explore import Model, distinguish, enumerate_homomorphisms
 
 ready = Model((), {"R": set()})
 ready.relations["R"].add(())
 empty = Model((), {"R": set()})
 r = distinguish(ready, empty, max_atoms=1, max_variables=0, limit=2)
 assert (r.atoms, r.side, r.steps) == ((("R", ()),), "left", 2)
+forward = enumerate_homomorphisms(ready, empty, limit=1)
+backward = enumerate_homomorphisms(empty, ready, limit=1)
+assert forward.maps == () and backward.maps == ({},)
+assert forward.steps == backward.steps == 1
 assert ready.arities == empty.arities == {}
 ```
 
-Here the undeclared empty table permits the nullary reading. Declaring
-`arities={"R": 1}` on `empty` would give `ValueError` with
-`different arities for R`. A row that contradicts its own table's
+Here the undeclared empty table permits the nullary reading. With no
+vertices, there is exactly one assignment in either direction, the empty
+map. It costs one step to test. From `ready` to `empty` it loses the fact
+`R()`, whereas in reverse there is no fact to lose. At zero steps both
+enumerations would report truncation.
+
+Declaring `arities={"R": 1}` on `empty` would make both searches raise
+`ValueError` with `different arities for R`. A row that contradicts its own table's
 arity fails earlier. For instance, adding `("father",)` to a binary
 `E` gives `mixed arities in E` when the search validates the model.
 

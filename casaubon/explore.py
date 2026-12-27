@@ -56,6 +56,14 @@ def _check_signature(left, right):
             raise ValueError(f"different arities for {key}")
 
 
+def _validated_models(left, right):
+    # Recheck mutable rows through Model, inferring arities on private copies
+    # of the arity dictionaries while retaining the original vertices.
+    models = replace(left), replace(right)
+    _check_signature(*models)
+    return models
+
+
 def product(left: Model, right: Model) -> Model:
     """Pair vertices, constants and corresponding positions of each fact."""
     _check_signature(left, right)
@@ -175,10 +183,7 @@ def distinguish(left: Model, right: Model, *, sorts=None, max_atoms=3,
     for bound in (max_atoms, max_variables, limit):
         if type(bound) is not int or bound < 0:
             raise ValueError("expected nonnegative integer bounds")
-    # Recheck mutable rows through Model, inferring arities on private copies
-    # of the arity dictionaries while retaining the original vertices.
-    models = replace(left), replace(right)
-    _check_signature(*models)
+    models = _validated_models(left, right)
     sorts, domains = _domains(models, sorts)
     steps = 0
     for i, atoms, witness in _patterns(models, domains, max_atoms, max_variables):
@@ -236,7 +241,7 @@ def enumerate_homomorphisms(source: Model, target: Model, *, sorts=None,
     """
     if type(limit) is not int or limit < 0:
         raise ValueError("expected a nonnegative integer limit")
-    _check_signature(source, target)
+    source, target = _validated_models(source, target)
     sorts, domains = _domains((source, target), sorts)
     choices = [domains[1].get(sorts[0][x], ()) for x in source.vertices]
     maps = []

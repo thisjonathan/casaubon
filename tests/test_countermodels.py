@@ -101,6 +101,31 @@ class CountermodelTests(unittest.TestCase):
         self.assertEqual((result.atoms, result.witness, result.failed_maps), ((("R", ()),), (), 1))
         self.assertEqual((late.arities, empty.arities), ({}, {}))
 
+    def test_homomorphisms_with_late_nullary_row(self):
+        late = explore.Model((), {"R": set()})
+        late.relations["R"].add(())
+        fresh = explore.Model((), {"R": {()}})
+        unary = explore.Model((), {"R": set()}, arities={"R": 1})
+        empty = explore.Model((), {"R": set()})
+        sorts = ({}, {})
+        for model in (fresh, late):
+            for reverse in (False, True):
+                for limit in (0, 1):
+                    with self.subTest(late=model is late, reverse=reverse, limit=limit):
+                        args = (unary, model) if reverse else (model, unary)
+                        before = deepcopy((args, sorts))
+                        with self.assertRaisesRegex(ValueError, "^different arities for R$"):
+                            explore.enumerate_homomorphisms(*args, sorts=sorts, limit=limit)
+                        self.assertEqual((args, sorts), before)
+
+                    with self.subTest(late=model is late, reverse=reverse, limit=limit, valid=True):
+                        args = (empty, model) if reverse else (model, empty)
+                        before = deepcopy((args, sorts))
+                        result = explore.enumerate_homomorphisms(*args, sorts=sorts, limit=limit)
+                        self.assertEqual(result.maps, ({},) if reverse and limit else ())
+                        self.assertEqual((result.steps, result.truncated), (limit, limit == 0))
+                        self.assertEqual((args, sorts), before)
+
     def test_late_row_declaration_and_recovery(self):
         vertices = ("father", "spirit")
         left, right = (explore.Model(vertices, {"E": set()}, {"source": "father"}, {"E": 2})
