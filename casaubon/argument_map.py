@@ -10,6 +10,7 @@ from . import catalog
 from .corpus import DOCS, RULES
 from .dialogue import documents, flip, status, typed
 from .provenance import build_graph
+from .sensitivity import _selection
 from .supports import _omissions
 
 
@@ -49,13 +50,14 @@ q {font:1.15rem/1.5 Georgia,serif}
 """
 
 
-def _surviving_graph(graph, withheld):
+def _surviving_graph(graph, withheld, without_rules):
     # Withdrawal cannot enable a new step. build_graph visits premises first,
-    # so each rule survives exactly when every premise still has a ground.
+    # so a permitted rule survives exactly when every premise has a ground.
     surviving = {}
     for claim, steps in graph.items():
         remaining = [step for step in steps
                      if (step.get("document"), claim) not in withheld
+                     and step.get("rule") not in without_rules
                      and all(p in surviving for p in step.get("premises", ()))]
         if remaining:
             surviving[claim] = remaining
@@ -89,7 +91,7 @@ def _source(literal, step, passages, withheld):
     return "".join(parts) + "</details>"
 
 
-def _panel(side, title, root, graph, passages, limit, withheld):
+def _panel(side, title, root, graph, passages, limit, withheld, without_rules):
     # Charge each occurrence before descending. Never enumerate combinations
     # of premise proofs. A failed reservation distinguishes cutoff from exact fit.
     used = 0
@@ -127,7 +129,9 @@ def _panel(side, title, root, graph, passages, limit, withheld):
         # A blocked rule is diagnostic even when another route succeeds.
         if not truncated:
             for name, rule in RULES.items():
-                if rule.conclusion != literal or all(p in graph for p in rule.premises):
+                if name in without_rules or rule.conclusion != literal:
+                    continue
+                if all(p in graph for p in rule.premises):
                     continue
                 if not reserve():
                     break
@@ -157,11 +161,12 @@ def _panel(side, title, root, graph, passages, limit, withheld):
             f'{warning}<div class="tree">{tree}</div></section>')
 
 
-def render(query, docs=(), local=None, *, limit=_DEFAULT, omissions=()):
+def render(query, docs=(), local=None, *, limit=_DEFAULT, omissions=(), without_rules=()):
     """Render a pooled query with 1–256 nodes per sign.
 
     Each (document, signed grant) tuple in omissions withholds that direct
-    grant alone. Local grants and other sources remain available.
+    grant alone. Pass registered names in without_rules to withhold those
+    inferences throughout the pool. Local grants and other sources remain available.
     """
     if type(limit) is not int or not 1 <= limit <= _MAX:
         raise ValueError(f"Use an integer limit from 1 to {_MAX}.")
@@ -170,8 +175,9 @@ def render(query, docs=(), local=None, *, limit=_DEFAULT, omissions=()):
     graph = build_graph(docs, local)
     omissions = _omissions(omissions, docs)
     withheld = set(omissions)
-    if withheld:
-        graph = _surviving_graph(graph, withheld)
+    without_rules = set(_selection(without_rules, RULES, "rule"))
+    if withheld or without_rules:
+        graph = _surviving_graph(graph, withheld, without_rules)
     passages = defaultdict(list)
     for passage in catalog.load():
         if passage.document in docs:
@@ -182,6 +188,7 @@ def render(query, docs=(), local=None, *, limit=_DEFAULT, omissions=()):
     assumptions = escape(", ".join(local or {}) or "none")
     trial = "".join(f"<br>Withheld direct grant · {escape(code)} · {escape(grant)}"
                     for code, grant in omissions)
+    trial += "".join(f"<br>Withheld rule · {escape(name)}" for name in sorted(without_rules))
     if trial:
         trial = "<br><b>Hypothetical reading</b>" + trial
     return f"""<!doctype html>
@@ -196,8 +203,8 @@ OPEN means neither sign follows in this fragment. ! marks signed denial.</p>
 <small>Tab to a source or rule. Enter or Space toggles details.</small></header>
 <nav aria-label="Jump to grounds"><a class="query" href="#query">Query</a>
 <a class="opposite" href="#opposite">Opposite</a></nav>
-<main>{_panel("query", "Query", query, graph, passages, limit, withheld)}
-{_panel("opposite", "Opposite", flip(query), graph, passages, limit, withheld)}</main>
+<main>{_panel("query", "Query", query, graph, passages, limit, withheld, without_rules)}
+{_panel("opposite", "Opposite", flip(query), graph, passages, limit, withheld, without_rules)}</main>
 </body></html>"""
 
 
@@ -222,6 +229,8 @@ def main(argv=None):
     parser.add_argument("--omit", action="append", nargs=2, default=[],
                         metavar=("DOCUMENT", "SIGNED_GRANT"),
                         help="withhold a selected document's direct grant (repeatable)")
+    parser.add_argument("--without-rule", action="append", default=[], metavar="NAME",
+                        help="withhold a registered inference throughout the pool (repeatable)")
     parser.add_argument("--limit", type=int, default=_DEFAULT,
                         help=f"nodes per sign, 1–{_MAX} (default {_DEFAULT})")
     # Keep the old --o abbreviation unambiguous alongside --omit.
@@ -235,7 +244,8 @@ def main(argv=None):
         parser.error(f"{message} Run python3.12 -B -m casaubon list")
     try:
         local = {typed(p): "command line" for p in args.local}
-        page = render(args.query, docs, local, limit=args.limit, omissions=map(tuple, args.omit))
+        page = render(args.query, docs, local, limit=args.limit, omissions=map(tuple, args.omit),
+                      without_rules=args.without_rule)
         _write_page(args.output, page)
     except OSError as error:
         parser.error(f"{args.output}: {error}")

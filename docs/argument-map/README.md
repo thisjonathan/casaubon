@@ -106,12 +106,44 @@ passion and the Marian title” would also remove the signed denial and
 the title. Withholding a grant changes one editorial decision and leaves
 the passage available to support the others.
 
-The [pooling theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+With the rules fixed, the [pooling theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
 explains why the shorter Cyril record preserves every conclusion even
 when further grants enter the pool. What disappears is the direct ground
 that the fuller record shares with the registered Gregory reading.
 Pooling the two documents would obscure that loss if we looked only
 at the verdict.
+
+## Does the shorter confession still suffice without `cross`?
+
+A reader can accept the crucifixion in Anathema 12 while declining to
+infer suffering from it. In that case the words about suffering do work
+that the second clause alone cannot do. The first map below keeps the
+shorter record. The second asks what it still says about crucifixion.
+
+```sh
+python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output restricted.html
+python3.12 -B -m casaubon.argument_map Cyril12 'crucified(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output premise.html
+```
+
+Both `restricted.html` and `neither.html` leave suffering OPEN, for
+different reasons. In `neither.html` the dashed `cross` branch identifies
+the missing premise. In `restricted.html` the header records the withheld
+rule and its branch disappears. The premise remains SUPPORTED in
+`premise.html`. Restoring the direct suffering grant by removing `--omit`
+and its two arguments from the first command restores SUPPORTED even
+without `cross`. This [trial of rule permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
+changes what a reader accepts, leaving Cyril’s wording fixed.
+
+Pooling can conceal that dependence. Although Leo’s crucifixion grant
+also loses its route to suffering, Cyril’s second letter (`431`) identifies
+the child who suffered with the Word. Its two premises support the sole
+remaining inference, `passion`. With both rules withheld the edited pool
+leaves suffering OPEN.
+
+```sh
+python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output letter.html
+python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --without-rule passion --output both-withheld.html
+```
 
 ## Inspect one passage with several grants
 
@@ -235,7 +267,13 @@ The keyword-only `omissions` accepts an iterable of
 for multiple withdrawals. Each pair must name a selected document and
 one of its exact direct grants, including any leading `!`. Repeated pairs
 count once. A withdrawal leaves other documents and local grants intact.
-Both panels use all surviving grounds before applying the display limit.
+
+The keyword-only `without_rules` takes an iterable of registered names,
+for example `render("suffered(word,human)", ["Leo28"], without_rules=["cross"])`.
+Repeat `--without-rule NAME` for several rules. Unknown names fail validation
+and repeated names count once. Both panels apply all grant and rule
+withdrawals together across the pool before imposing the display limit.
+Only rules still available to the reader can appear as blocked.
 
 The default limit is 64 nodes **per sign**, adjustable from 1 to 256.
 Count each occurrence of a claim, document grant, local grant or rule,
