@@ -12,8 +12,11 @@ class GrantGapTests(unittest.TestCase):
         stale = (("681",), (), "opposition", "open", "trial line 2, A")
         for compare in (False, True):
             with self.subTest(compare=compare):
-                with self.assertRaisesRegex(ValueError, "sample 1.*supplied.*open.*derived.*opposed"):
+                with self.assertRaisesRegex(
+                    ValueError, "sample 1.*supplied.*open.*derived.*opposed"
+                ) as caught:
                     coverage.worklist(passages, [stale], include_comparisons=compare)
+                self.assertIn(stale[-1], str(caught.exception))
 
     def test_sample_errors_in_order_and_recovery(self):
         passages = catalog.load()
@@ -31,6 +34,7 @@ class GrantGapTests(unittest.TestCase):
                         coverage.worklist(passages, [first, bad], include_comparisons=compare)
                     self.assertIsInstance(caught.exception, ValueError)
                     self.assertRegex(str(caught.exception), "sample 2.*" + error)
+                    self.assertIn(second[-1], str(caught.exception))
             with self.subTest(compare=compare, recovered=True):
                 report = coverage.worklist(passages, [first, second], include_comparisons=compare)
                 row, = [r for r in report["worklist"] if r["judgments"]]
@@ -39,6 +43,19 @@ class GrantGapTests(unittest.TestCase):
                 self.assertEqual(row["routes"], [dict(root="!opposition", rules=[], uses=[
                     dict(sample=n, source=s[-1], query="opposition", verdict="opposed")
                     for n, s in enumerate((first, second), 1)])])
+
+    def test_opposition_score_depends_on_the_saved_context(self):
+        passages = catalog.load()
+        for document, verdict, score in [("681", "opposed", (1, 1)), ("none", "open", (0, 0))]:
+            samples = dialogue.run([f"use {document}", "A ? opposition"],
+                                   label="trial", quiet=True).samples
+            self.assertEqual([s[3] for s in samples], [verdict])
+            for compare in (False, True):
+                with self.subTest(document=document, compare=compare):
+                    report = coverage.worklist(passages, samples, include_comparisons=compare)
+                    row, = [r for r in report["worklist"]
+                            if (r["document"], r["grant"]) == ("681", "!opposition")]
+                    self.assertEqual((row["judgments"], row["proof_routes"]), score)
 
     def test_genuine_open_has_no_selected_route(self):
         samples = dialogue.run(["use none", "A ? opposition", "use 681",

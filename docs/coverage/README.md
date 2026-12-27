@@ -321,16 +321,21 @@ print(verdict)  # opposed
 try:
     coverage.worklist(catalog.load(), [(docs, local, query, "open", source)])
 except ValueError as error:
-    print(error)  # sample 1: 'opposition' supplied 'open', derived 'opposed'
+    print(error)  # sample 1: 'opposition' supplied 'open', derived 'opposed' (source 'trial line 2, A')
 ```
 
 Before crediting a route, the worklist checks document keys in order,
 requires a canonical signed query and checks the saved verdict against
 both signs in the full closure. With or without `include_comparisons`, the
-first failure raises `ValueError` with the one-based sample number and
-returns no report. A comparison may still yield OPEN after restricting
-the evidence. The check establishes consistency with the supplied context.
-It cannot verify that the source label describes that context.
+first failure raises `ValueError` and returns no report. A comparison may
+still yield OPEN after restricting the evidence.
+
+The sample number counts judgments from one across the input, so it can
+diverge from the line number even in a short dialogue. Here the first
+judgment occurs on line 2 because line 1 selects the council. For a
+five-field sample the diagnostic also gives the saved source label to
+help locate the turn. The check establishes consistency with the supplied
+context but cannot verify the label itself.
 
 #### Check for alternative direct witnesses
 

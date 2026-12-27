@@ -381,8 +381,9 @@ def history_worklist(passages, moves, *, include_empty_grants=False, include_com
 def worklist(passages, samples, *, include_empty_grants=False, include_comparisons=False):
     """Extend the registry audit with gaps ranked by usage in Session.samples.
 
-    Both modes raise ValueError with the one-based sample number for an
-    unknown document, invalid signed query or verdict inconsistent with closure.
+    Both modes raise ValueError with the one-based sample number and saved
+    source for an unknown document, invalid signed query or verdict inconsistent
+    with closure.
 
     Judgment 22 selects the creed for shared essence. The letter also
     grants it, so the verdict survives restricting either witness alone.
@@ -425,13 +426,17 @@ def _checked_sample(sample, number):
         commitments = dict.fromkeys(local, "local")
         known = dialogue.close(docs, commitments)
     except (TypeError, ValueError) as error:
-        raise ValueError(f"sample {number}: {error}") from error
+        raise ValueError(f"sample {number}: {error} (source {source!r})") from error
     try:
         full = dialogue.status(known, query)
     except ValueError as error:
-        raise ValueError(f"sample {number}: invalid query {query!r}: {error}") from error
+        raise ValueError(
+            f"sample {number}: invalid query {query!r}: {error} (source {source!r})"
+        ) from error
     if verdict != full:
-        raise ValueError(f"sample {number}: {query!r} supplied {verdict!r}, derived {full!r}")
+        raise ValueError(
+            f"sample {number}: {query!r} supplied {verdict!r}, derived {full!r} (source {source!r})"
+        )
     return docs, commitments, query, full, source, known
 
 
