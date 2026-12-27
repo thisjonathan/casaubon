@@ -99,9 +99,21 @@ escapes for any other non-ASCII characters in the proof.
 PYTHONIOENCODING=ascii python3.12 -B -m casaubon.completions 'god(word)' --doc Nestorius
 ```
 
-With `--json`, ASCII output uses JSON escapes such as `\u2190` for the
-arrow. Decoding the report restores the original Unicode proof strings
-returned by `analyze()`, whether or not the trial includes prices.
+The same fallback applies whenever stdout cannot encode a proof line.
+For example, Latin-1 can represent the middle dot but lacks the arrow,
+so the whole line uses the ASCII spelling. The priced trial below ends
+with one checked subset. Removing the hypothetical birth leaves the
+title OPEN.
+
+```sh
+PYTHONIOENCODING=latin-1 python3.12 -B -m casaubon.completions 'theotokos(mary)' \
+  --doc Nestorius --candidate 'born(word,mary,human)' --cost 'born(word,mary,human)=5'
+```
+
+With `--json`, if stdout cannot encode the report, the command escapes
+all non-ASCII characters using JSON escapes such as `\u2190` for the arrow.
+Decoding restores the original Unicode proof strings returned by
+`analyze()`, whether or not the trial includes prices.
 
 ## Why can’t these grants complete the proof?
 

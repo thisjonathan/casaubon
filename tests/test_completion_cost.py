@@ -161,16 +161,37 @@ class CompletionCostTests(unittest.TestCase):
             if costs:
                 args.extend(["--candidate", BIRTH, "--cost", BIRTH + "=5"])
             report = completions.analyze(target, candidates, docs=["Nestorius"], costs=costs)
-            for encoding, arrow, dot in (("ascii", "<-", "*"), ("utf-8", "←", "·")):
+            origin = "god(word)  ←  Nestorius · Reply on impassibility and the Marian title"
+            expected = f"Target: {target}\nDocuments: Nestorius\nInitial local grants: none\n"
+            if costs:
+                expected += (
+                    f"Eligible candidates: {BIRTH}\nBaseline OPEN\nMinimum cost: 5\nCost: 5\n"
+                    f"Hypothetical additions: {BIRTH}\nResult SUPPORTED\n"
+                    f"  {TITLE}  ←  title · The title names the person Mary bore. The birth is human.\n"
+                    f"    {BIRTH}  ←  hypothetical local grant\n    {origin}\n"
+                    f"  Without {BIRTH}: OPEN\nChecked 1 nonempty subsets (limit 4096).\n")
+            else:
+                expected += (
+                    f"Eligible candidates: none\nBaseline SUPPORTED\n  {origin}\n"
+                    "No additional grants needed.\nChecked 0 nonempty subsets (limit 4096).\n")
+            decoded = {}
+            for encoding, arrow, dot in (("utf-8", "←", "·"), ("ascii", "<-", "*"),
+                                         ("latin-1", "<-", "*")):
                 for flags in ([], ["--json"]):
                     with self.subTest(target=target, encoding=encoding, flags=flags):
                         result = invoke(encoding, *args, *flags)
                         self.assertEqual(result.returncode, 0, result.stderr)
                         self.assertEqual(result.stderr, "")
                         if flags:
-                            self.assertEqual(json.loads(result.stdout), report)
-                            self.assertIn(r"\u2190" if encoding == "ascii" else "←", result.stdout)
+                            decoded[encoding] = json.loads(result.stdout)
+                            self.assertEqual(decoded[encoding], report)
+                            self.assertEqual(decoded[encoding], decoded["utf-8"])
+                            self.assertIn(origin, decoded[encoding]["solutions"][0]["proof"][target][-1])
+                            self.assertIn("←" if encoding == "utf-8" else r"\u2190", result.stdout)
+                            rendered = json.dumps(report, ensure_ascii=encoding != "utf-8", indent=2)
+                            self.assertEqual(result.stdout, rendered + "\n")
                         else:
+                            self.assertEqual(result.stdout, expected.replace("←", arrow).replace("·", dot))
                             self.assertIn(f"god(word)  {arrow}  Nestorius {dot} Reply", result.stdout)
                             if costs:
                                 self.assertIn("Minimum cost: 5", result.stdout)
@@ -183,6 +204,16 @@ class CompletionCostTests(unittest.TestCase):
         self.assertEqual(leaves.returncode, 0, leaves.stderr)
         self.assertIn("mind(word)  <-  681 * Exposition", leaves.stdout)
         for flags in ([], ["--json"]):
+            missing = invoke("ascii", TITLE, "--doc", "Nestorius", *flags)
+            self.assertEqual(missing.returncode, 0, missing.stderr)
+            self.assertEqual(missing.stderr, "")
+            if flags:
+                self.assertEqual(json.loads(missing.stdout)["baseline"],
+                                 {"status": "open", "clashes": [], "proof": {}})
+            else:
+                self.assertTrue(missing.stdout.endswith(
+                    "Baseline OPEN\nChecked 0 nonempty subsets (limit 4096).\n"
+                    "No solution with the supplied candidates.\n"))
             invalid = invoke("ascii", TITLE, "--doc", "Nestorius", "--candidate", BIRTH,
                              "--cost", BIRTH + "=-1", *flags)
             self.assertEqual(invalid.returncode, 2)
