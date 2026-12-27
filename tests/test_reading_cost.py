@@ -145,6 +145,63 @@ class ReadingCostCliTests(unittest.TestCase):
 
 
 class ReadingCostTests(unittest.TestCase):
+    def test_shared_rule_dependency_and_document_loss(self):
+        self.assertIn("survive_rules", inspect.signature(readings.reading_cost).parameters)
+        keys = ["Leo28", "553"]
+        for paired in (False, True):
+            ordinary = readings.reading_cost("God suffered", keys, paired=paired, survive_loss=True)
+            self.assertEqual(ordinary["minimum"], keys)
+            self.assertNotIn("survive_rules", ordinary)
+            self.assertEqual(ordinary, readings.reading_cost(
+                "God suffered", keys, paired=paired, survive_loss=True, survive_rules=[]))
+            trial = dict(paired=paired, survive_rules=["cross"], all_minima=True)
+            failed = readings.reading_cost("God suffered", keys, max_checks=0, **trial)
+            self.assertEqual(failed["rows"], ordinary["rows"])
+            self.assertEqual(failed["indistinguishable"], [])
+            self.assertFalse(failed["feasible"])
+            self.assertFalse(failed["truncated"])
+            self.assertEqual((failed["checked"], failed["minimum"], failed["minima"]), (0, None, []))
+            self.assertEqual((failed["lower_bound"], failed["upper_bound"]), (None, None))
+            three = keys + ["Cyril12"]
+            single = readings.reading_cost("God suffered", three, **trial)
+            self.assertEqual(single["minima"], [["Cyril12"]])
+            repeated = readings.reading_cost("God suffered", three * 2, survive_loss=True, **trial)
+            self.assertFalse(repeated["feasible"])
+            both = readings.reading_cost("God suffered", three + ["431"], survive_loss=True, **trial)
+            self.assertEqual(both["minima"], [["Cyril12", "431"]])
+            self.assertFalse(both["truncated"])
+
+    def test_individual_omissions_keep_baseline_pairs(self):
+        self.assertIn("survive_rules", inspect.signature(readings.reading_cost).parameters)
+        # In 553, dropping both rules together would tie union with number.
+        labels = ["united", "naturesTwoExcludesOne", "united"]
+        result = readings.reading_cost("one nature", "553", survive_rules=iter(labels))
+        self.assertEqual(result["survive_rules"], sorted(set(labels)))
+        self.assertEqual(result["indistinguishable"], [["fusion", "number"]])
+        self.assertEqual(result["minimum"], ["553"])
+        # The baseline tie breaks without the count rule. Only paired observations
+        # can separate fusion from number in 553 under the baseline as well.
+        for paired, winner in [(False, ["553", "681"]), (True, ["553"])]:
+            result = readings.reading_cost("one nature", ["553", "681"], paired=paired,
+                                           survive_rules=labels)
+            self.assertEqual(result["minimum"], winner)
+        for bad in (["cross", "missing"], [None], "cross"):
+            with self.assertRaisesRegex(ValueError, "rule"):
+                readings.reading_cost("God suffered", "553", survive_rules=bad, max_checks=0)
+
+    def test_rule_withdrawal_enumeration_budget(self):
+        self.assertIn("survive_rules", inspect.signature(readings.reading_cost).parameters)
+        keys = ["Leo28", "Cyril12", "431"]
+        for budget, minima in [(0, []), (3, [["Cyril12"]]), (4, [["Cyril12"], ["431"]])]:
+            result = readings.reading_cost("!God suffered", keys, survive_rules=["cross", "passion"],
+                                           max_checks=budget, all_minima=True)
+            self.assertTrue(result["feasible"])
+            self.assertEqual(result["checked"], budget)
+            self.assertEqual(result["truncated"], budget < 4)
+            self.assertEqual(result["minima"], minima)
+            self.assertEqual((result["lower_bound"], result["upper_bound"]),
+                             (1, 1) if minima else (0, 3))
+
     def test_survive_loss_against_actual_deletions(self):
         self.assertIn("survive_loss", inspect.signature(readings.reading_cost).parameters)
         keys = ["553", "681", "2014"]

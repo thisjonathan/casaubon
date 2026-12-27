@@ -431,6 +431,61 @@ limit of 10,000 subset checks by default still applies, with at most
 2ⁿ subsets for *n* distinct keys. A truncated search may leave the
 minimum unknown or the list of minima incomplete.
 
+#### Can two witnesses depend on the same inference?
+
+In [Leo’s Letter 28, V](../../sources/catalog.json#L141), the force of
+*dicitur* matters. Our [reading of the passage](../../sources/04-ephesus/README.md#god-suffered)
+allows Leo to attribute crucifixion to the Son in the human respect.
+Taking the words as a report alone would leave even that attribution
+open. On the adopted reading, Leo and [Constantinople II, anathema 10](../../sources/06-one-nature/case.json#L31)
+each distinguish the two senses of “God suffered”. Both support suffering
+in the flesh and leave suffering in divinity open. We can lose either
+document because the other still supplies crucifixion. Yet if we withhold
+the inference from crucifixion to suffering (`cross`), both answers become
+**OPEN** in each fragment. The scope of the council excerpt matters here.
+If we also [read anathema 3 as affirming suffering directly](../research/agreement-topology.md#what-did-the-council-itself-say),
+`553` would retain the distinction without `cross`.
+
+[Cyril’s Twelfth Anathema](../../sources/catalog.json#L126) names suffering
+in the flesh alongside crucifixion, so its direct grant alone preserves
+the distinction. A second witness comes from a different argument in
+[Cyril’s second letter](../../sources/04-ephesus/case.json#L8), under the
+key `431`. Identifying the child with the Word lets `passion` attribute
+the child’s suffering to the Word, while the letter directly denies
+suffering in divinity. Even if we withhold `passion` instead, **OPEN** and
+**OPPOSED** still differ. What survives is the distinction between the
+readings, even when the answer to one of them changes.
+
+```python
+from casaubon.readings import reading_cost
+
+docs = ["Leo28", "553"]
+print(reading_cost("God suffered", docs, survive_loss=True)["minimum"])  # ['Leo28', '553']
+trial = dict(survive_rules=["cross"], all_minima=True)
+print(reading_cost("God suffered", docs, **trial)["feasible"])  # False
+docs.append("Cyril12")
+print(reading_cost("God suffered", docs, **trial)["minima"])  # [['Cyril12']]
+docs.append("431")
+print(reading_cost("God suffered", docs, survive_loss=True, **trial)["minima"])  # [['Cyril12', '431']]
+```
+
+The Python option `survive_rules` fixes every pair of readings that differs
+in the full baseline table. One selection must distinguish each such pair
+at baseline and with each listed rule withheld **one at a time**. Each
+document keeps its own grants. With `paired=True` the direct verdict stays
+fixed while closure is recomputed. Applying the one-deletion criterion
+to each required pair in each setting gives the combined test for
+`survive_loss=True`. Two distinct keys must witness that difference in
+each setting, though the keys can vary between settings.
+
+For *n* distinct documents and *r* distinct rule labels, the trials add
+*nr* separate closures before the subset search. Each subset check covers
+up to *r* + 1 settings and counts once against `max_checks`. Even at zero
+budget, failure on the full set gives `feasible=False` without truncation.
+The report lists the distinct labels in sorted order under `survive_rules`.
+An empty collection preserves the ordinary report. A bare string or an
+unknown label raises `ValueError`.
+
 #### How are ties and bounds reported?
 
 The Python function accepts the same signed phrase and nonempty key
@@ -438,9 +493,11 @@ input as `reading_table`. Omitting `documents` includes all keys in
 registry order. The JSON-ready
 result gives the normalized `phrase`, axis `key` and each typed row's
 `vector` in `documents` order. Groups in `indistinguishable` have identical
-full vectors. No subset can separate their members. Any successful selection
-separates the groups, and the minimum is `[]` if all readings tie. For a nonempty
-minimum, use `reading_table` as above to inspect the proofs.
+full baseline vectors. No subset can separate their members at baseline.
+A trial may split a tie without creating a new requirement. Any successful
+selection separates the original groups, and the minimum is `[]` if all
+readings tie. For a nonempty minimum, `reading_table` as above shows the
+baseline proofs.
 
 For a feasible table the search tries the empty set first, then larger subsets
 in input order within each size. By default it stops at the first success. With *n* distinct keys
