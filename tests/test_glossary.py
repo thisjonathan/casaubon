@@ -90,6 +90,10 @@ class GlossaryTests(unittest.TestCase):
             path.write_bytes(original)
             with self.subTest("transcript"):
                 check_error("07-wills/dialogue.txt:1", "Unknown reading")
+            transcript.write_bytes(b"\xff")
+            with self.subTest("invalid UTF-8 in transcript"):
+                message = check_error("07-wills/dialogue.txt", "utf-8", "decode", "0xff")
+                self.assertEqual(len(message.splitlines()), 1)
             transcript.write_bytes(lines)
             result = run()
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -113,6 +117,16 @@ class GlossaryTests(unittest.TestCase):
             self.assertEqual(restored.returncode, 0, restored.stderr)
             self.assertEqual(restored.stderr, b"")
             self.assertEqual(restored.stdout, result.stdout)
+
+    def test_render_propagates_dialogue_decode_error(self):
+        error = UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
+        case = Mock()
+        case.name = "07-wills"
+        case.path.read_text.side_effect = error
+        with patch.object(dialogue, "CASES", {"07": case}):
+            with self.assertRaises(UnicodeDecodeError) as caught:
+                self.render()
+        self.assertIs(caught.exception, error)
 
     def test_render_propagates_catalog_exception(self):
         error = ValueError("invalid catalog entry")

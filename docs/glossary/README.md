@@ -119,7 +119,9 @@ the transcripts. A catalog entry that lists `suffered(word,human)` as a
 direct grant of `Leo28` fails even though the rule **cross** proves it.
 The diagnostic identifies the catalog entry. Once the mapping is
 correct, a misspelled reading in a dialogue will surface with its
-filename and line number.
+filename and line number. If the transcript contains invalid UTF-8,
+the command names the file (for example, `07-wills/dialogue.txt`) and
+reports the decoder’s byte position. Decoding precedes line numbering.
 
 At either stage the command reports the first input error
 (`ValueError` or `OSError`) on standard error and exits with status 1
@@ -138,7 +140,8 @@ are plain text. Changes to the signature, mappings, transcripts, catalog
 or rules appear on regeneration. Importing `render` alone does not
 load the registry. Python callers get the same HTML as a string.
 If discovery or rendering fails, `render()` propagates the original
-`ValueError` or `OSError`.
+`ValueError` or `OSError`, including the original `UnicodeDecodeError`
+for a transcript that fails to decode.
 
 ```python
 from casaubon.glossary import render
