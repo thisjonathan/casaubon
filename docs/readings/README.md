@@ -488,21 +488,62 @@ unknown label raises `ValueError`.
 
 #### Can an editor shorten Cyril’s confession?
 
-If crucifixion entails suffering, an editor might keep only the second
-clause of [Anathema 12](../../sources/catalog.json#L126). The shorter
-account still supports suffering in the flesh. But a reader who declines
-`cross` now finds both senses of “God suffered” **OPEN** in this fragment.
-With the full confession, either Cyril or Gregory could distinguish the
-readings without that inference. After the cut, losing Gregory would
-erase the distinction for that reader.
+Where Cyril’s [Anathema 12](../../sources/catalog.json#L126) asks the
+reader to confess that the Word suffered in the flesh, the contrast in
+[Gregory’s Letter 101](../../sources/catalog.json#L176) describes a
+capacity to suffer. Our reading of the wider letter goes further in
+attributing an event. Both documents therefore start with direct support
+for “God suffered” on the flesh reading. How much depends on recording
+that event separately in each case?
 
-[Gregory’s Letter 101](../../sources/catalog.json#L176) presents a different
-difficulty. The contrast between flesh and divinity concerns capacity.
-Our reading of the letter goes further in attributing an event. If we
-withhold that attribution while retaining the explicit denial of suffering
-in divinity, the flesh reading becomes **OPEN** and the divine reading
-remains **OPPOSED**. Gregory still distinguishes them. Withholding both
-grants together leaves only Cyril to do so.
+```python
+from casaubon.readings import reading_table
+
+docs = ["Cyril12", "Gregory101"]
+event = "suffered(word,human)"
+edit = [(key, event) for key in docs]
+trial = reading_table("God suffered", docs, omissions=edit,
+                      direct=True, with_passages=True)
+flesh, divine = trial["rows"]
+cyril, gregory = flesh["cells"]
+for cell in (cyril, gregory, divine["cells"][1]):
+    print(cell["document"], cell["direct_verdict"], cell["verdict"])
+# Cyril12 open supported
+# Gregory101 open open
+# Gregory101 opposed opposed
+print(cyril["proofs"][0]["premises"][0]["passages"][0]["id"])  # cyril-cross
+
+whole = reading_table("God suffered", "Cyril12",
+                      omissions=[("Cyril12", event), ("Cyril12", "crucified(word,human)")])
+print(whole["rows"][0]["cells"][0]["verdict"])  # open
+```
+
+The two **OPEN** direct answers conceal a difference in what remains.
+Cyril’s crucifixion clause still yields suffering by `cross`, so the
+passage link belongs to the crucifixion premise. Withdrawing the whole
+passage removes both grants and closes off that route. This illustrates
+the [closure replacement theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+Keeping crucifixion alone preserves every consequence even after further
+premises are added, although the displayed proof changes.
+
+Gregory’s fragment supplies no such route. Neither sign follows for
+suffering in the flesh, while the retained denial of suffering in
+divinity still distinguishes the readings. Withholding both grants of
+the catalog excerpt would leave both readings open. Adding
+`premise=event` to the first call instead restores support in Gregory’s
+column only as a hypothesis. Its proof has no passage link and the
+direct answer remains open. The premise applies independently to both
+columns, so Cyril too would now display the hypothetical leaf.
+
+The Python keyword `omissions` takes a finite iterable of (document,
+signed claim) tuples for one hypothetical edit. The table lists distinct
+pairs in sorted order under `omissions`. An empty edit leaves the output
+unchanged. Invalid pairs, unselected keys and claims absent from that
+document’s direct grants raise `ValueError`. The registry stays fixed.
+
+What if a reader also declines `cross`? After the cut to Cyril alone,
+losing Gregory would erase the distinction for that reader. The
+selection test below asks which distinctions survive such losses.
 
 ```python
 from casaubon.readings import reading_cost

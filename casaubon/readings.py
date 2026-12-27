@@ -17,10 +17,10 @@ _DEFAULT_CHECKS = 10_000
 _PASSAGE_FIELDS = ("id", "language", "locator", "url", "excerpt", "gloss", "reading")
 
 
-def _proof(tree, document, passages, fields):
+def _proof(tree, document, grants, passages, fields):
     node = {"claim": tree.claim, "origin": tree.origin,
-            "premises": [_proof(child, document, passages, fields) for child in tree.premises]}
-    if passages is not None and not tree.premises and tree.claim in dialogue.DOCS[document].claims:
+            "premises": [_proof(child, document, grants, passages, fields) for child in tree.premises]}
+    if passages is not None and not tree.premises and tree.claim in grants:
         node["passages"] = [
             {field: getattr(p, field) for field in fields}
             for p in catalog.search(passages, document=document, grant=tree.claim)
@@ -28,10 +28,10 @@ def _proof(tree, document, passages, fields):
     return node
 
 
-def _answer(known, claim, document, passages, fields):
+def _answer(known, claim, document, grants, passages, fields):
     return {
         "verdict": dialogue.status(known, claim),
-        "proofs": [_proof(known[p], document, passages, fields)
+        "proofs": [_proof(known[p], document, grants, passages, fields)
                    for p in (claim, dialogue.flip(claim)) if p in known],
     }
 
@@ -163,8 +163,8 @@ def reading_trial(phrase: str, document: str, premise: str) -> dict:
         rows.append({
             "sense": sense, "claim": claim,
             "direct_verdict": dialogue.status(grants, claim),
-            "baseline": _answer(baseline, claim, document, passages, _PASSAGE_FIELDS),
-            "amended": _answer(amended, claim, document, passages, _PASSAGE_FIELDS),
+            "baseline": _answer(baseline, claim, document, grants, passages, _PASSAGE_FIELDS),
+            "amended": _answer(amended, claim, document, grants, passages, _PASSAGE_FIELDS),
         })
     return {"phrase": parsed.text, "key": parsed.key, "document": document,
             "premise": premise, "rows": rows}
@@ -250,7 +250,8 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
                   with_passages: bool = False, credits: bool = False,
                   direct: bool = False, premise: str | None = None,
                   local: Mapping[str, str] | None = None,
-                  hypotheses: Iterable[str] | None = None) -> dict:
+                  hypotheses: Iterable[str] | None = None,
+                  omissions: Iterable[tuple[str, str]] = ()) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
@@ -301,6 +302,11 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     inputs in sorted order even if unused. An empty iterable leaves the table
     unchanged. Local leaves say "hypothetical local premise" and carry no
     passages. A matching document grant still takes priority in that column.
+
+    Each (document, signed claim) in omissions withholds a selected direct
+    grant before local additions and inference. Only retained grants count
+    toward direct verdicts and passage links. Nonempty omissions are reported
+    as sorted, distinct pairs.
     """
     selections = () if reading is None else (reading,)
     if hypotheses is not None:
@@ -310,14 +316,14 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         for literal in ([hypotheses] if isinstance(hypotheses, str) else hypotheses):
             local.update(_hypothetical(literal))
     table = _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                           premise, local)
+                           premise, local, omissions)
     if hypotheses is not None and local:
         table["hypotheses"] = sorted(local)
     return table
 
 
 def _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                   premise=None, local=None):
+                   premise=None, local=None, omissions=()):
     if local is not None:
         if premise is not None:
             raise ValueError("Give either premise or local.")
@@ -339,19 +345,34 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
         if code not in dialogue.DOCS:
             raise ValueError(f"Unknown document {code!r}. See python3 -m casaubon list.")
 
+    omissions = _omissions(omissions, keys)
+    edited = {}
+    for code, claim in omissions:
+        if code not in edited:
+            edited[code] = {p: code + " · " + anchor
+                            for p, anchor in dialogue.DOCS[code].claims.items()}
+        del edited[code][claim]
+
     passages = catalog.load() if with_passages or credits else None
     fields = _PASSAGE_FIELDS
     if credits:
         fields += ("work", "edition")
-    closures = {code: dialogue.close((code,), local=local) for code in keys}
+    closures = {}
+    for code in keys:
+        if code in edited:
+            # Retained documentary origins take precedence over repeated local claims.
+            closures[code] = dialogue.close(local={**(local or {}), **edited[code]})
+        else:
+            closures[code] = dialogue.close((code,), local=local)
     rows = []
     for sense, interpretation in senses.items():
         claim = str(interpretation)
         cells = []
         for code, known in closures.items():
-            cell = {"document": code, **_answer(known, claim, code, passages, fields)}
+            grants = edited.get(code, dialogue.DOCS[code].claims)
+            cell = {"document": code, **_answer(known, claim, code, grants, passages, fields)}
             if direct:
-                cell["direct_verdict"] = dialogue.status(dialogue.DOCS[code].claims, claim)
+                cell["direct_verdict"] = dialogue.status(grants, claim)
             cells.append(cell)
         rows.append({"sense": sense, "claim": claim, "cells": cells})
     table = {
@@ -361,6 +382,8 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     }
     if premise is not None:
         table["premise"] = premise
+    if omissions:
+        table["omissions"] = list(omissions)
     return table
 
 

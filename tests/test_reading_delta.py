@@ -75,6 +75,71 @@ class ReadingPassageTests(unittest.TestCase):
         self.assertIn("OPEN", report)
 
 
+class ReadingOmissionTests(unittest.TestCase):
+    def setUp(self):
+        parameters = inspect.signature(readings.reading_table).parameters
+        self.assertIn("omissions", parameters)
+        self.assertEqual(parameters["omissions"].kind, inspect.Parameter.KEYWORD_ONLY)
+        self.docs = ["Cyril12", "Gregory101"]
+        self.event = "suffered(word,human)"
+        self.edit = [(key, self.event) for key in self.docs]
+
+    def table(self, **options):
+        return readings.reading_table("God suffered", self.docs, direct=True,
+                                      with_passages=True, **options)
+
+    def test_retained_crucifixion_and_divine_denial(self):
+        table = self.table(omissions=iter(self.edit[::-1] + self.edit))
+        self.assertEqual(table["omissions"], self.edit)
+        flesh, divine = table["rows"]
+        cyril, gregory = flesh["cells"]
+        self.assertEqual((cyril["direct_verdict"], cyril["verdict"]), ("open", "supported"))
+        proof, = cyril["proofs"]
+        self.assertTrue(proof["origin"].startswith("cross ·"))
+        self.assertNotIn("passages", proof)
+        leaf, = proof["premises"]
+        self.assertEqual(leaf["claim"], "crucified(word,human)")
+        self.assertTrue(leaf["origin"].startswith("Cyril12 ·"))
+        self.assertEqual([p["id"] for p in leaf["passages"]], ["cyril-cross"])
+        self.assertEqual(gregory, {"document": "Gregory101", "direct_verdict": "open",
+                                   "verdict": "open", "proofs": []})
+        denial = divine["cells"][1]
+        self.assertEqual((denial["direct_verdict"], denial["verdict"]), ("opposed", "opposed"))
+        self.assertEqual(denial["proofs"][0]["passages"][0]["id"], "gregory-passion")
+        whole = self.table(omissions=self.edit + [("Cyril12", "crucified(word,human)"),
+                                                  ("Gregory101", "!suffered(word,divine)")])
+        for row in whole["rows"]:
+            for cell in row["cells"]:
+                self.assertEqual((cell["direct_verdict"], cell["verdict"], cell["proofs"]),
+                                 ("open", "open", []))
+
+    def test_local_restoration_cannot_borrow_a_passage(self):
+        grants = {k: dict(dialogue.DOCS[k].claims) for k in self.docs}
+        baseline = self.table()
+        cyril, gregory = baseline["rows"][0]["cells"]
+        documentary = gregory["proofs"][0]["origin"]
+        for options, origin in [({"premise": self.event}, "hypothetical local premise"),
+                                ({"local": {self.event: documentary}}, documentary)]:
+            trial = self.table(omissions=[self.edit[1]], **options)
+            retained, restored = trial["rows"][0]["cells"]
+            self.assertEqual(retained, cyril)
+            self.assertEqual((restored["direct_verdict"], restored["verdict"]),
+                             ("open", "supported"))
+            self.assertEqual(restored["proofs"], [
+                {"claim": self.event, "origin": origin, "premises": []}])
+        self.assertEqual(grants, {k: dialogue.DOCS[k].claims for k in self.docs})
+        self.assertEqual(self.table(), baseline)
+
+    def test_empty_and_invalid_omissions(self):
+        self.assertEqual(self.table(omissions=[]), self.table())
+        for invalid in ["Cyril12", [self.event], [("431", self.event)],
+                        [("Cyril12", "!" + self.event)], [("Gregory101", "fusion")]]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.table(omissions=invalid)
+        with self.assertRaises(ValueError):
+            readings.reading_table("God suffered", "Leo28", omissions=[("Leo28", self.event)])
+
+
 class ReadingDeltaTests(unittest.TestCase):
     def test_will_keeps_original_occurrences_and_skips_controls(self):
         self.assertTrue(hasattr(readings, "reading_delta"))
