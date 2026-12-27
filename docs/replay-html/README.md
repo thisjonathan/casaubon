@@ -22,8 +22,10 @@ scroll through the complete annotated transcript. Disclosures still work.
 Both the interactive viewer and the print sheet finish replay and rendering
 before creating the file. An existing destination stays untouched. If writing
 or closing the new file fails, the command reports the error, removes the
-failed export and exits with status 2. Once the cause is resolved, the same
-command can use the same path again.
+failed export and exits with status 2. If closing the stream also fails
+after a write error, the diagnostic gives the write error first and the
+close error second. Once the cause is resolved, the same command can use
+the same path again.
 
 Cleanup checks that the path still identifies the file the command created.
 If the filesystem refuses removal, the diagnostic includes the cleanup error.

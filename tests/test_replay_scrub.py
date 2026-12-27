@@ -17,6 +17,12 @@ class ReplayExportTests(unittest.TestCase):
             replay_html.main(args)
         self.assertEqual(stopped.exception.code, 2)
         self.assertIn(message, errors.getvalue())
+        return errors.getvalue()
+
+    def test_partial_write_and_close_errors(self):
+        for options in ([], ["--print-range", "1", "1"]):
+            with self.subTest(options=options), TemporaryDirectory() as folder:
+                self.check_retry(Path(folder), options, "write and close")
 
     def test_retry_after_output_error(self):
         for options in ([], ["--print-range", "1", "1"]):
@@ -51,25 +57,30 @@ class ReplayExportTests(unittest.TestCase):
                     control.replace(target)
                 raise OSError("injected close error")
 
-            if failure == "write":
+            if failure in ("write", "write and close"):
                 stream.write = partial_write
             elif failure == "short":
                 stream.write = lambda page: write(page[:128])
-            else:
+            if failure in ("close", "replaced", "write and close"):
                 stream.close = failed_close
             return stream
 
         messages = {"write": "injected write error", "short": "short write"}
         with patch.object(Path, "open", faulty_open):
             message = messages.get(failure, "injected close error")
-            self.assert_export_error([*args, str(target)], message)
+            diagnostic = self.assert_export_error([*args, str(target)], message)
         if failure == "replaced":
             self.assertEqual(target.read_bytes(), expected)
             return
         self.assertFalse(target.exists())
+        self.assertEqual(list(folder.iterdir()), [control])
         self.assertEqual(control.read_bytes(), expected)
         replay_html.main([*args, str(target)])
         self.assertEqual(target.read_bytes(), expected)
+        if failure == "write and close":
+            self.assertIn("injected write error", diagnostic)
+            self.assertLess(diagnostic.index("injected write error"),
+                            diagnostic.index("injected close error"))
 
     def test_validation_and_exclusive_creation(self):
         with TemporaryDirectory() as folder:

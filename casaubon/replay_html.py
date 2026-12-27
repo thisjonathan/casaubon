@@ -489,13 +489,22 @@ def _write_page(path, page):
     # A failed exclusive open gives us no file to clean up.
     stream = path.open("x", encoding="utf-8", newline="\n")
     created = None
+    write_error = None
     try:
         with stream as output:
             created = os.fstat(output.fileno())
-            written = output.write(page)
-            if written != len(page):
-                raise OSError(f"short write ({written} of {len(page)} characters)")
+            try:
+                written = output.write(page)
+                if written != len(page):
+                    raise OSError(f"short write ({written} of {len(page)} characters)")
+            except (OSError, ValueError) as error:
+                # Closing a buffered stream can fail again while flushing.
+                write_error = error
+                raise
     except (OSError, ValueError) as error:
+        detail = str(error)
+        if write_error is not None and error is not write_error:
+            detail = f"{write_error} (close failed: {error})"
         try:
             # A replacement at this name belongs to someone else.
             if created is not None and os.path.samestat(created, path.lstat()):
@@ -503,8 +512,8 @@ def _write_page(path, page):
         except FileNotFoundError:
             pass
         except OSError as cleanup:
-            raise OSError(f"{path}: {error} (cleanup failed: {cleanup})") from error
-        raise OSError(f"{path}: {error}") from error
+            raise OSError(f"{path}: {detail} (cleanup failed: {cleanup})") from error
+        raise OSError(f"{path}: {detail}") from error
 
 
 def main(argv=None):
