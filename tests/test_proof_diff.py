@@ -104,20 +104,29 @@ class ProofDiffTests(unittest.TestCase):
 
         for factory in (iter, CursorTuple, SharedCursor):
             for query in (None, "god(icon)"):
-                with self.subTest(factory=factory, query=query):
-                    books = factory(["John1526"])
-                    speaker = dialogue.Speaker(books=books)
-                    with self.assertRaisesRegex(ValueError, r"left.*Speaker\.books.*tuple"):
-                        self.diff(speaker, "Augustine5", query)
-                    self.assertEqual(next(iter(books), None), "John1526")
+                for side in ("left", "right"):
+                    with self.subTest(factory=factory, query=query, side=side):
+                        books = factory(["John1526"])
+                        speaker = dialogue.Speaker(books=books)
+                        args = (speaker, "Augustine5") if side == "left" else ("Augustine5", speaker)
+                        with self.assertRaisesRegex(ValueError, rf"{side}.*Speaker\.books.*tuple"):
+                            self.diff(*args, query)
+                        self.assertEqual(next(iter(books), None), "John1526")
 
         left = dialogue.Speaker(books=("John1526",))
         recovered = self.diff(left, "Augustine5")
+        self.assertEqual(recovered["documents"]["left"], ["John1526"])
         self.assertEqual(recovered, self.diff("John1526", "Augustine5"))
         self.assertEqual([r["claim"] for r in recovered["rows"]], ["proceeds(spirit,father)"])
         row = recovered["rows"][0]
         self.assertEqual((row["left"]["kind"], row["right"]["kind"]), ("direct", "derived"))
         self.assertTrue(row["right"]["steps"][0]["origin"].startswith("jointfather · "))
+
+        reverse = self.diff("Augustine5", left)
+        self.assertEqual(reverse["documents"]["right"], ["John1526"])
+        self.assertEqual(reverse["rows"], [
+            {"claim": row["claim"], "left": row["right"], "right": row["left"]}
+        ])
 
     def test_invalid_comparison_sides(self):
         for side in (["John1526"], None):
