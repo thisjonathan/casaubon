@@ -519,16 +519,24 @@ def _publish(path, page):
     # Keep the parent spelling intact so the filesystem handles link/..
     # identically for creation and replacement.
     stage = path.parent / f".atlas-{token_hex(16)}.tmp"
-    stream = io.open(stage, "x", encoding="utf-8",
-                     opener=lambda name, flags: os.open(name, flags, 0o600))
+    created = False
+
+    def create_stage(name, flags):
+        # Stream setup can still fail after exclusive creation succeeds.
+        nonlocal created
+        fd = os.open(name, flags, 0o600)
+        created = True
+        return fd
+
     try:
-        with stream:
+        with io.open(stage, "x", encoding="utf-8", opener=create_stage) as stream:
             written = stream.write(page)
             if written != len(page):
                 raise OSError(f"short write ({written} of {len(page)} characters)")
         stage.replace(path)
     except BaseException:
-        stage.unlink(missing_ok=True)
+        if created:
+            stage.unlink(missing_ok=True)
         raise
 
 
