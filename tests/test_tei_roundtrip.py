@@ -12,6 +12,7 @@ import unittest
 from xml.etree import ElementTree as ET
 
 from casaubon import catalog, tei
+from casaubon.corpus import SEVEN
 from casaubon.registry import ROOT
 
 
@@ -125,6 +126,38 @@ class RoundTripTests(unittest.TestCase):
     def inspect_file(self, path, *args, env=None):
         return subprocess.run([sys.executable, "-B", "-m", "casaubon.tei",
                                "--inspect", path, *args], cwd=ROOT, capture_output=True, env=env)
+
+    def test_document_rejects_catalog_collections(self):
+        self.assertEqual(tuple(catalog.search(self.rows, document="seven")),
+                         tuple(p for p in self.rows if p.document in SEVEN))
+        self.assertEqual(tuple(catalog.search(self.rows, document="none")), ())
+        with TemporaryDirectory() as folder:
+            for key in ("seven", "none"):
+                path = Path(folder) / f"{key}.xml"
+                for output in ((), ("--output", path)):
+                    with self.subTest(key=key, output=output):
+                        result = subprocess.run(
+                            [sys.executable, "-B", "-m", "casaubon.tei", "--document", key, *output],
+                            cwd=ROOT, capture_output=True)
+                        self.assertEqual(result.returncode, 2, result.stderr)
+                        self.assertIn(f"unknown document {key!r}".encode(), result.stderr)
+                        self.assertEqual(result.stdout, b"")
+                        self.assertFalse(path.exists())
+
+    def test_document_325_catalog_comparison(self):
+        expected = tuple(p for p in self.rows if p.document == "325")
+        self.assertEqual([p.id for p in expected], ["nicaea-son", "nicaea-latin", "nicaea-before"])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "325.xml"
+            export = subprocess.run([sys.executable, "-B", "-m", "casaubon.tei",
+                                     "--document", "325", "--output", path],
+                                    cwd=ROOT, capture_output=True)
+            self.assertEqual(export.returncode, 0, export.stderr)
+            self.assertEqual(tei.parse(path.read_bytes()), expected)
+            result = self.inspect_file(path, "--compare-catalog")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.decode(), "".join(
+                catalog.format_passage(p) + "\n\n" for p in expected))
 
     def test_inspect_utf8_stdout(self):
         passage = self.by_id["constantinople-spirit"]

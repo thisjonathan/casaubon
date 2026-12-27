@@ -245,7 +245,7 @@ def main(argv=None):
                         help="with --inspect, require each passage to match the local catalog by ID")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--document", action=_StoreOnce, metavar="KEY",
-                           help="export passages mapped to KEY")
+                           help="export passages mapped to one registered document key")
     selection.add_argument("--unlinked", action="store_true",
                            help="export only passages without a document mapping")
     parser.add_argument("--language", action=_StoreOnce, choices=("grc", "la"),
@@ -260,6 +260,7 @@ def main(argv=None):
     try:
         # Registry discovery also reads source files and may report input errors.
         from . import catalog
+        from .registry import DOCS
 
         if args.inspect is not None:
             try:
@@ -271,6 +272,8 @@ def main(argv=None):
             for row in rows:
                 sys.stdout.buffer.write((catalog.format_passage(row) + "\n\n").encode("utf-8"))
             return
+        if args.document is not None and args.document not in DOCS:
+            raise ValueError(f"unknown document {args.document!r}")
         rows = tuple(catalog.search(catalog.load(), document=args.document,
                                     language=args.language, linked=False if args.unlinked else None))
         if not rows:
