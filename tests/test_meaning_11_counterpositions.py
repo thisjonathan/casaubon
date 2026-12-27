@@ -132,6 +132,51 @@ class CounterpositionTests(unittest.TestCase):
                                  "premises": []})
         self.assertEqual(readings.reading_table(*args, **options), before)
 
+    def test_two_hypotheses_complete_one_passion_derivation(self):
+        self.assertIn("hypotheses", inspect.signature(readings.reading_table).parameters)
+        identity = "sameperson(child,word)"
+        suffering = "suffered(child,human)"
+        documents = ["Nestorius", "451", "431"]
+        options = dict(direct=True, with_passages=True)
+        before = readings.reading_table("God suffered", documents, **options)
+        flesh, divine = before["rows"]
+        self.assertEqual((flesh["sense"], divine["sense"]), ("flesh", "divinity"))
+        self.assertEqual([c["verdict"] for c in flesh["cells"]], ["open", "open", "supported"])
+        self.assertEqual([c["verdict"] for c in divine["cells"]], ["opposed"] * 3)
+        self.assertEqual([c["direct_verdict"] for c in flesh["cells"]], ["open"] * 3)
+        self.assertEqual([c["direct_verdict"] for c in divine["cells"]], ["opposed"] * 3)
+
+        def trial(grants):
+            table = readings.reading_table("God suffered", documents, hypotheses=grants, **options)
+            human, divine_trial = table["rows"]
+            self.assertEqual(divine_trial, divine)
+            self.assertEqual([c["direct_verdict"] for c in human["cells"]], ["open"] * 3)
+            return human["cells"]
+
+        self.assertEqual(trial([identity]), flesh["cells"])
+        self.assertEqual([c["verdict"] for c in trial([suffering])], ["open", "supported", "supported"])
+        joint = trial([identity, suffering])
+        self.assertEqual([c["document"] for c in joint], documents)
+        self.assertEqual([c["verdict"] for c in joint], ["supported"] * 3)
+
+        local = "hypothetical local premise"
+        origins = {
+            "Nestorius": (local, local),
+            "451": ("451 · Definition, final confession", local),
+            "431": ("431 · Cyril II, union and birth", "431 · Cyril II, suffering"),
+        }
+        for cell in joint:
+            with self.subTest(document=cell["document"]):
+                proof, = cell["proofs"]
+                self.assertEqual(proof["claim"], "suffered(word,human)")
+                self.assertTrue(proof["origin"].startswith("passion · "))
+                leaves = proof["premises"]
+                self.assertEqual([p["claim"] for p in leaves], [identity, suffering])
+                self.assertEqual(tuple(p["origin"] for p in leaves), origins[cell["document"]])
+                for leaf in leaves:
+                    self.assertEqual(leaf["premises"], [])
+                    self.assertEqual("passages" in leaf, leaf["origin"] != local)
+
     def test_hypotheses_validate_even_unused_grants_and_retain_duplicates_of_document_grants(self):
         self.assertIn("hypotheses", inspect.signature(readings.reading_table).parameters)
         args = ("one nature", "553")
