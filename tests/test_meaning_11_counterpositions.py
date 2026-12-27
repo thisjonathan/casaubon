@@ -1,8 +1,131 @@
 """A local objection can conflict with a grant or complete an argument."""
 import inspect
+from itertools import combinations, product
 import unittest
 
 from casaubon import dialogue, readings
+from casaubon.theory import closure
+
+
+class PassionRequirementTests(unittest.TestCase):
+    identity = "sameperson(child,word)"
+    child = "suffered(child,human)"
+    event = "suffered(word,human)"
+    hypotheses = (identity, child)
+    documents = ("Nestorius", "451", "431")
+
+    def setUp(self):
+        parameters = inspect.signature(readings.reading_table).parameters
+        self.assertIn("withdrawable_hypotheses", parameters)
+        self.assertIs(parameters["withdrawable_hypotheses"].kind, inspect.Parameter.KEYWORD_ONLY)
+
+    def table(self, **changes):
+        options = dict(hypotheses=self.hypotheses, requirements=["passion"],
+                       withdrawable_hypotheses=self.hypotheses, direct=True, credits=True)
+        return readings.reading_table("God suffered", self.documents, **{**options, **changes})
+
+    def test_selection_and_fixed_inputs(self):
+        fixed = readings.reading_table("God suffered", self.documents, hypotheses=self.hypotheses,
+                                       requirements=["passion"], direct=True, credits=True)
+        self.assertEqual(self.table(withdrawable_hypotheses=[]), fixed)
+        self.assertEqual(fixed["requirements"], dict(rules=["passion"], max_checks=4096,
+                                                     fixed_premises=list(self.hypotheses)))
+        for cell in fixed["rows"][0]["cells"]:
+            self.assertEqual(cell["requirements"]["families"][self.event]["grant"],
+                             (((), ("passion",)),))
+        partial = self.table(withdrawable_hypotheses=iter([self.child, self.child]))
+        self.assertEqual(partial["requirements"]["fixed_premises"], [self.identity])
+        self.assertEqual(partial["requirements"]["withdrawable_hypotheses"], [self.child])
+        reply = partial["rows"][0]["cells"][0]
+        self.assertEqual(reply["requirements"]["families"][self.event]["grant"],
+                         (((), ("passion",), (self.child,)),))
+        for bad in ([self.event], ["!" + self.child], [self.child, "unknown"], self.child):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.table(withdrawable_hypotheses=bad)
+        with self.assertRaises(ValueError):
+            self.table(requirements=None)
+
+    def test_signed_leaf_shares_the_budget_with_its_opposite(self):
+        denial = "!" + self.event
+        for source in (dict(premise=denial), dict(local={denial: "trial"})):
+            for limit in (5, 6):
+                table = self.table(hypotheses=None, withdrawable_hypotheses=[denial],
+                                   max_checks=limit, **source)
+                cyril = table["rows"][0]["cells"][2]
+                self.assertEqual(cyril["verdict"], "both")
+                report = cyril["requirements"]
+                if limit == 5:
+                    self.assertTrue(report["truncated"])
+                    self.assertIsNone(report["families"])
+                else:
+                    self.assertEqual(report["checked"], 6)
+                    self.assertEqual(report["families"][denial]["passage"], (((), (), (denial,)),))
+
+    def test_every_selection_against_signed_closure(self):
+        def subsets(items):
+            return [set(s) for n in range(len(items) + 1) for s in combinations(items, n)]
+
+        rows = self.table()["rows"]
+        self.assertEqual([len(c["requirements"]["families"][self.event]["grant"])
+                          for c in rows[0]["cells"]], [1, 2, 4])
+        relevant = {*self.hypotheses, "!suffered(word,divine)"}
+        for index, doc in enumerate(self.documents):
+            grants = dialogue.DOCS[doc].claims
+            for scale in ("grant", "passage"):
+                keys = {p: (doc, p if scale == "grant" else grants[p]) for p in grants}
+                units = {keys[p] for p in relevant.intersection(grants)}
+                families = {}
+                for row in rows:
+                    report = row["cells"][index]["requirements"]
+                    claim = row["claim"]
+                    for sign in (claim, dialogue.flip(claim)):
+                        families[sign] = report["families"][sign][scale]
+                # Subsets precede their supersets in each coordinate of the product.
+                minima = {sign: [] for sign in families}
+                for evidence, labels, local in product(subsets(units), subsets(["passion"]),
+                                                       subsets(self.hypotheses)):
+                    retained = {p for p, key in keys.items() if key not in units or key in evidence}
+                    rules = {k: r for k, r in dialogue.RULES.items() if k != "passion" or k in labels}
+                    known = closure(retained | local, rules)
+
+                    def fits(route):
+                        e, r, h = route
+                        return set(e) <= evidence and set(r) <= labels and set(h) <= local
+
+                    for sign, routes in families.items():
+                        with self.subTest(doc=doc, scale=scale, sign=sign, evidence=evidence,
+                                          labels=labels, local=local):
+                            self.assertEqual(any(map(fits, routes)), sign in known)
+                        if sign in known and not any(map(fits, minima[sign])):
+                            choice = (evidence, labels, local)
+                            minima[sign].append(tuple(tuple(sorted(s)) for s in choice))
+                for sign, routes in families.items():
+                    self.assertCountEqual(routes, minima[sign])
+
+    def test_omission_and_cell_budget(self):
+        cut = self.table(omissions=[("431", self.identity)])["rows"][0]["cells"][2]
+        leaf = cut["proofs"][0]["premises"][0]
+        self.assertEqual(leaf, dict(claim=self.identity, origin="hypothetical local premise",
+                                    premises=[]))
+        for scale, key in (("grant", self.child), ("passage", "Cyril II, suffering")):
+            self.assertCountEqual(cut["requirements"]["families"][self.event][scale], [
+                ((), ("passion",), self.hypotheses),
+                ((("431", key),), ("passion",), (self.identity,)),
+            ])
+        ordinary = readings.reading_table("God suffered", self.documents,
+                                          hypotheses=self.hypotheses, direct=True, credits=True)
+        for limit in (0, 5, 10, 11):
+            trial = self.table(max_checks=limit)
+            trial.pop("requirements")
+            for row, costs in zip(trial["rows"], ((5, 8, 11), (1, 1, 1)), strict=True):
+                for cell, cost in zip(row["cells"], costs, strict=True):
+                    report = cell.pop("requirements")
+                    self.assertLessEqual(report["checked"], limit)
+                    self.assertEqual(report["truncated"], limit < cost)
+                    self.assertEqual(report["families"] is None, limit < cost)
+                    if limit >= cost:
+                        self.assertEqual(report["checked"], cost)
+            self.assertEqual(trial, ordinary)
 
 
 class CounterpositionTests(unittest.TestCase):

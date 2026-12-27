@@ -255,6 +255,7 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
                   omissions: Iterable[tuple[str, str]] = (),
                   without_rules: Iterable[str] = (),
                   requirements: Iterable[str] | None = None,
+                  withdrawable_hypotheses: Iterable[str] = (),
                   max_checks: int = 4096) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
@@ -321,6 +322,20 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     pairs for both signs at grant and passage scale, holding local inputs
     fixed. max_checks bounds provenance seeds and unions per cell across
     both signs. Truncation leaves families=None and verdicts intact.
+
+    With requirements enabled, withdrawable_hypotheses selects a collection
+    of signed literals supplied by hypotheses, premise or local. A nonempty
+    selection gives (evidence, rules, hypotheses) triples at both scales.
+    Unselected local premises stay fixed. A documentary omission leaves
+    the corresponding hypothesis available. The same cell budget applies.
+
+    >>> trial = ["sameperson(child,word)", "suffered(child,human)"]
+    >>> table = reading_table("God suffered", ["Nestorius", "451", "431"],
+    ...                       hypotheses=trial, requirements=["passion"],
+    ...                       withdrawable_hypotheses=trial)
+    >>> flesh = table["rows"][0]
+    >>> [len(c["requirements"]["families"][flesh["claim"]]["grant"]) for c in flesh["cells"]]
+    [1, 2, 4]
     """
     _validate_budget(max_checks)
     selections = () if reading is None else (reading,)
@@ -331,7 +346,8 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         for literal in ([hypotheses] if isinstance(hypotheses, str) else hypotheses):
             local.update(_hypothetical(literal))
     table = _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                           premise, local, omissions, without_rules, requirements, max_checks)
+                           premise, local, omissions, without_rules, requirements, max_checks,
+                           withdrawable_hypotheses)
     if hypotheses is not None and local:
         table["hypotheses"] = sorted(local)
     return table
@@ -365,23 +381,42 @@ def _passage_family(routes):
     return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
 
 
-def _requirements(graph, claim, optional, withheld, omitted, max_checks):
+def _requirement_graph(code, local, tokens):
+    graph = build_graph((code,), local)
+    # Give selected leaves private permission labels in this graph only.
+    # Each still costs one seed, even alongside an identical document grant.
+    for literal, token in tokens.items():
+        for step in graph[literal]:
+            if "local" in step:
+                step["rule"] = token
+    return graph
+
+
+def _requirements(graph, claim, optional, withheld, omitted, max_checks, tokens):
     signs = (claim, dialogue.flip(claim))
     report = {"graph": _subgraph(graph, signs), "signs": signs}
     # Track even undisputed cuts so a forbidden route cannot absorb a legal one.
-    result = minimal_requirements(report, unit="grant", rules=optional | withheld,
-                                  max_checks=max_checks)
+    tracked = optional.union(withheld, tokens.values())
+    result = minimal_requirements(report, unit="grant", rules=tracked, max_checks=max_checks)
     if not result["truncated"]:
         for sign, family in result["families"].items():
             routes = tuple((evidence, rules) for evidence, rules in family
                            if omitted.isdisjoint(evidence) and withheld.isdisjoint(rules))
-            result["families"][sign] = {"grant": routes, "passage": _passage_family(routes)}
+            scales = {"grant": routes, "passage": _passage_family(routes)}
+            if tokens:
+                # Keep the labels through passage minimization, then separate them.
+                for unit, pairs in scales.items():
+                    scales[unit] = tuple(
+                        (evidence, tuple(r for r in labels if r in optional),
+                         tuple(p for p, token in tokens.items() if token in labels))
+                        for evidence, labels in pairs)
+            result["families"][sign] = scales
     return result
 
 
 def _reading_table(phrase, documents, selections, with_passages, credits, direct,
                    premise=None, local=None, omissions=(), without_rules=(),
-                   requirements=None, max_checks=4096):
+                   requirements=None, max_checks=4096, withdrawable_hypotheses=()):
     if local is not None:
         if premise is not None:
             raise ValueError("Give either premise or local.")
@@ -406,10 +441,14 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     omissions = _omissions(omissions, keys)
     labels = _selection(without_rules, dialogue.RULES, "rule")
     withheld = set(labels)
+    selected = _selection(withdrawable_hypotheses, local or {}, "hypothesis")
+    if selected and requirements is None:
+        raise ValueError("Supply requirements to vary hypotheses.")
     if requirements is not None:
         optional = set(_selection(requirements, dialogue.RULES, "rule"))
         omitted = set(omissions)
-        graphs = {code: build_graph((code,), local) for code in keys}
+        tokens = {p: "hypothesis:" + p for p in selected}
+        graphs = {code: _requirement_graph(code, local, tokens) for code in keys}
     affected = keys if withheld else {code for code, _ in omissions}
     edited = {code: {p: code + " · " + anchor
                      for p, anchor in dialogue.DOCS[code].claims.items()}
@@ -441,7 +480,7 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
                 cell["direct_verdict"] = dialogue.status(grants, claim)
             if requirements is not None:
                 cell["requirements"] = _requirements(
-                    graphs[code], claim, optional, withheld, omitted, max_checks)
+                    graphs[code], claim, optional, withheld, omitted, max_checks, tokens)
             cells.append(cell)
         rows.append({"sense": sense, "claim": claim, "cells": cells})
     table = {
@@ -456,8 +495,11 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     if labels:
         table["without_rules"] = labels
     if requirements is not None:
-        table["requirements"] = {"rules": sorted(optional), "fixed_premises": sorted(local or {}),
+        table["requirements"] = {"rules": sorted(optional),
+                                 "fixed_premises": sorted(set(local or {}).difference(selected)),
                                  "max_checks": max_checks}
+        if selected:
+            table["requirements"]["withdrawable_hypotheses"] = selected
     return table
 
 
