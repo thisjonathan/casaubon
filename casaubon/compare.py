@@ -240,9 +240,11 @@ def matrix(documents: Sequence[str], claims: Sequence[str], *, projection: str =
             queries.append(dialogue.typed(claim))
         except SortError as error:
             message = f"Matrix claim {number} requires an explicit signed formula."
-            if error.code == "unknown_predicate":
+            if error.code == "syntax":
+                message += " Use a predicate with typed arguments and an optional leading '!' for denial."
+            elif error.code == "unknown_predicate":
                 message += f" Unknown predicate {error.head}."
-            elif error.code != "syntax":
+            else:
                 message += f" {error}"
             # Keep the parser's fields, including the argument position within this row.
             error.args = (message,)

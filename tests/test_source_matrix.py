@@ -77,6 +77,8 @@ class SourceMatrixTests(unittest.TestCase):
                           error.actual, error.value),
                          ("unknown_term", "god", 1, "Person", None, "a\nb"))
         self.assertIn("a\nb", str(error))
+        self.assertEqual(error.diagnostic().splitlines(), [error.diagnostic()])
+        self.assertIn(r"god argument 1 needs Person, got a\nb", error.diagnostic())
         for flags in ((), ("--json",)):
             with self.subTest(flags=flags):
                 report = self.cli("--matrix", "681", "--claim", claim, *flags)
@@ -87,6 +89,40 @@ class SourceMatrixTests(unittest.TestCase):
                 self.assertEqual(detail, [error.diagnostic()])
                 self.assertIn("matrix claim 1", detail[0].lower())
                 self.assertIn(r"god argument 1 needs Person, got a\nb", detail[0])
+
+    def test_single_claim_recovery_keeps_the_council_fixed(self):
+        with self.assertRaisesRegex(ValueError, "Unknown document 'missing'"):
+            compare.matrix(["681", "missing"], ["one will"])
+        with self.assertRaises(ValueError) as failure:
+            compare.matrix(["681"], ["one will"])
+        message = str(failure.exception)
+        personal = "count(personalwills,one)"
+        expected = {"documents": ["681"], "rows": [
+            {"claim": personal, "statuses": ["open"], "pooled": "open"},
+        ]}
+        self.assertEqual(compare.matrix(["681"], [personal]), expected)
+        for flags in ((), ("--json",)):
+            with self.subTest(flags=flags):
+                bad = self.cli("--matrix", "681", "missing", "--claim", "one will", *flags)
+                self.assertEqual((bad.returncode, bad.stdout), (2, ""))
+                self.assertIn("Unknown document 'missing'", bad.stderr)
+                self.assertNotIn("Matrix claim", bad.stderr)
+
+                phrase = self.cli("--matrix", "681", "--claim", "one will", *flags)
+                self.assertEqual((phrase.returncode, phrase.stdout), (2, ""))
+                self.assertEqual(phrase.stderr.split("error: ", 1)[-1].splitlines(), [message])
+                self.assertIn("Matrix claim 1 requires an explicit signed formula", message)
+                self.assertNotIn("registered phrase", message.lower())
+
+                recovered = self.cli("--matrix", "681", "--claim", personal, *flags)
+                self.assertEqual((recovered.returncode, recovered.stderr), (0, ""))
+                if flags:
+                    self.assertEqual(json.loads(recovered.stdout), expected)
+                else:
+                    self.assertEqual([line.split() for line in recovered.stdout.splitlines()],
+                                     [["Claim", "681", "POOLED"], [personal, "OPEN", "OPEN"]])
+                self.assertIn("typed arguments", message)
+                self.assertIn("optional leading '!'", message)
 
     def test_matrix_document_error_precedes_claim_and_recovery(self):
         with self.assertRaisesRegex(ValueError, "Unknown document 'missing'"):

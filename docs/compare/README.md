@@ -381,7 +381,16 @@ the error identifies **matrix claim 2** as the row that needs an explicit
 signed formula. An unprefixed formula asks about an affirmation and a
 leading `!` asks about its denial.
 
-Putting the two readings on separate rows shows why the choice matters.
+To ask B’s question while keeping the council as the only witness,
+the typed formula names what B counts and gives the proposed number.
+
+```sh
+python3.12 -B -m casaubon.compare --matrix 681 --claim 'count(personalwills,one)'
+```
+
+Both `681` and `POOLED` answer OPEN because the pool still contains
+only the council. Adding Cairo and putting the two readings on separate
+rows shows which answer depends on the new evidence.
 
 ```sh
 python3.12 -B -m casaubon.compare --matrix 681 2014 \
@@ -395,9 +404,11 @@ comes from [Cairo §8](../../sources/07-wills/README.md).
 
 Document keys are checked before claims, which are numbered from one in
 input order. An invalid key or formula leaves standard output empty even
-with `--json`. The CLI escapes embedded line breaks in the error detail.
-In Python, `SortError` retains the offending value and, for an invalid
-argument, its position within the formula.
+with `--json`. The CLI uses `SortError.diagnostic()` to escape embedded
+line breaks in the error detail. In Python the same method gives a
+single line, while `str(error)` can contain a literal line break.
+The exception retains the offending value and, for an invalid argument,
+its position within the formula.
 
 ### Scope of the results
 
