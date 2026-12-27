@@ -12,6 +12,80 @@ from casaubon.terms import SortError
 
 
 class SourceMatrixTests(unittest.TestCase):
+    def test_fixed_names_under_grant_and_rule_withdrawal(self):
+        fixed = compare.fixed_representatives
+        self.assertIn("withdrawable_grants", inspect.signature(fixed).parameters)
+        blocks = [("Cyril12", "Gregory101"), ("Leo28",)]
+        grants = {k: set(DOCS[k].claims) for block in blocks for k in block}
+        claim = "suffered(word,human)"
+        shorter = dict(grants, Cyril12=grants["Cyril12"] - {claim})
+        without_cross = RULES.keys() - {"cross"}
+        readings = {"full": (grants, RULES), "short": (shorter, RULES),
+                    "direct": (grants, without_cross), "joint": (shorter, without_cross)}
+        cyril, gregory = ["Cyril12", "Leo28"], ["Gregory101", "Leo28"]
+        for label, expected in (("full", [cyril]), ("short", [cyril]),
+                                ("direct", [cyril, gregory]), ("joint", [gregory])):
+            single = fixed(blocks, {label: readings[label]}, claim)
+            self.assertEqual(single["selections"], expected)
+
+        optional = {("Cyril12", claim)}
+        for drop, rules, labels, expected in (
+                (optional, (), ("full", "short"), [cyril]),
+                ((), {"cross"}, ("full", "direct"), [cyril]),
+                (optional, {"cross"}, tuple(readings), [])):
+            for limit in (1, 2):
+                explicit = fixed(blocks, {k: readings[k] for k in labels}, claim, max_checks=limit)
+                result = fixed(blocks, {"full": readings["full"]}, claim, max_checks=limit,
+                               withdrawable=rules, withdrawable_grants=drop)
+                self.assertEqual(result, dict(explicit, maximal_groups={"full": [[0, 1]]}))
+                self.assertEqual(result["selections"], expected)
+                self.assertEqual(result["checked"], limit)
+                self.assertIs(result["possible"], True if expected else None if limit == 1 else False)
+
+        # No restoration of either absent input in the joint reading.
+        joint = fixed(blocks, {"joint": readings["joint"]}, claim, withdrawable={"cross"},
+                      withdrawable_grants=optional)
+        self.assertEqual(joint["maximal_groups"], {"joint": [[0]]})
+        self.assertEqual(joint["selections"], [gregory])
+        capacity = dict(grants, Gregory101=grants["Gregory101"] - {claim})
+        result = fixed(blocks, {"capacity": (capacity, RULES)}, claim,
+                       withdrawable={"cross"}, withdrawable_grants=optional)
+        self.assertEqual(result["selections"], [cyril])
+
+    def test_equal_groups_can_force_different_grants(self):
+        fixed = compare.fixed_representatives
+        self.assertIn("withdrawable_grants", inspect.signature(fixed).parameters)
+        blocks = [("a", "b"), ("c",)]
+        claim, cross = "suffered(word,human)", "crucified(word,human)"
+        grants = {"a": {claim}, "b": {cross}, "c": {claim, cross}}
+        trial = {"both": (grants, ["cross"])}
+        for pairs, expected in (((), [["a", "c"], ["b", "c"]]),
+                                ([("a", claim)], [["b", "c"]]),
+                                ([("b", cross)], [["a", "c"]]),
+                                ([("a", claim), ("b", cross)], [])):
+            result = fixed(blocks, trial, claim, withdrawable_grants=pairs)
+            self.assertEqual(result["maximal_groups"], {"both": [[0, 1]]})
+            self.assertEqual(result["selections"], expected)
+
+    def test_withdrawable_denial_tracks_suppliers_in_each_block(self):
+        fixed = compare.fixed_representatives
+        self.assertIn("withdrawable_grants", inspect.signature(fixed).parameters)
+        blocks = [("a", "b"), ("c",)]
+        denial = "!soleorigin(spirit,father)"
+        grants = {name: {denial} for name in "abc"}
+        readings = {"trial": (grants, [])}
+        # c must keep its grant for the pair to succeed. Either a or b can
+        # supply the first block even when the other withdraws the denial.
+        for names, expected in (("c", [["a", "c"], ["b", "c"]]),
+                                ("ac", [["b", "c"]]), ("abc", [])):
+            result = fixed(blocks, readings, denial,
+                           withdrawable_grants={(k, denial) for k in names})
+            self.assertEqual(result["selections"], expected)
+            self.assertEqual(result["maximal_groups"], {"trial": [[0, 1]]})
+        for invalid in (None, "ab", ["ab"], [("a",)], [("unknown", denial)], [("a", None)]):
+            with self.assertRaises(ValueError):
+                fixed(blocks, readings, denial, withdrawable_grants=invalid)
+
     def test_fixed_representatives_under_independent_withdrawal(self):
         self.assertIn("withdrawable", inspect.signature(compare.fixed_representatives).parameters)
         blocks = [("Leo28", "431"), ("Cyril12",)]

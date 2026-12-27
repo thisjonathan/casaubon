@@ -413,14 +413,78 @@ both rules together or neither, the admissible readings can be listed
 explicitly with the option omitted. In either mode `maximal_groups`
 describes each supplied reading before any withdrawals.
 
-The fixed-selection criterion applies to each assignment. To avoid listing
-them all, the helper computes minimal joint requirements for grants and
-permissions. Each such proof needs checking on the largest group supplying
-its grants at the least permissions it requires. Any proof the chosen names
-share there survives both dropping blocks and restoring permissions.
-Every successful comparison contains such a minimal support, so these
-checks suffice. Computing the supports can still take exponential time
-and lies outside `max_checks`.
+### When can the editor shorten Cyril?
+
+[Anathema XII](../../sources/catalog.json#L125-L140) gives the editor two
+grounds for saying that the Word suffered in the flesh. Even if the editor
+omits the direct affirmation, Cyril still shares crucifixion with Leo.
+But suppose Cyril now represents an entry that also includes
+[Gregory’s Letter 101](../../sources/catalog.json#L175-L190). Can the
+editor still cite Cyril if a reader questions the inference from
+crucifixion to suffering?
+
+```python
+from casaubon.compare import fixed_representatives
+from casaubon.corpus import DOCS, RULES
+
+blocks = [("Cyril12", "Gregory101"), ("Leo28",)]
+grants = {k: DOCS[k].claims for block in blocks for k in block}
+readings = {"registered": (grants, RULES)}
+claim = "suffered(word,human)"
+cut = {("Cyril12", claim)}
+citation = [["Cyril12", "Leo28"]]
+assert fixed_representatives(blocks, readings, claim,
+                             withdrawable_grants=cut)["selections"] == citation
+assert fixed_representatives(blocks, readings, claim,
+                             withdrawable={"cross"})["selections"] == citation
+report = fixed_representatives(blocks, readings, claim, withdrawable={"cross"},
+                               withdrawable_grants=cut, max_checks=2)
+assert report["maximal_groups"] == {"registered": [[0, 1]]}
+assert report["checked"] == 2 and report["possible"] is False
+```
+
+Either liberty by itself leaves Cyril available. With `cross` in force,
+only Cyril shares Leo’s premise. Without the rule, the comparison with
+Leo falls away, but the first entry can still succeed alone. If the
+editor has also shortened Cyril, **only Gregory can account for that
+success**. No single citation covers both situations.
+
+This last obligation depends on the [case reading](../../sources/12-gregory/case.json#L12-L16)
+of Gregory as affirming an event. His contrast between flesh and divinity
+speaks of capacity. If the editor withholds the event grant from Gregory
+at the outset, the shortened entry loses its last proof when the reader
+withholds `cross`. Cyril then works throughout because there is no longer
+a success to preserve in that situation.
+
+Each pair in `withdrawable_grants` makes a direct signed grant optional
+for that name alone. Every subset can be withdrawn independently of the
+rules in `withdrawable`. An absent grant or rule stays absent in its
+reading. Omitting a grant leaves other suppliers and possible inferences
+intact. It supplies no denial.
+
+#### Why one check per support suffices
+
+The fixed-selection criterion applies to every edited reading. To avoid
+listing them all, the helper finds minimal supports consisting of direct
+grants and required rule permissions. For each support it takes the
+largest nonempty group of blocks whose pools supply all its grants and
+allows just the required permissions alongside the fixed rules.
+
+For a particular selection, leave every unchosen witness intact. A chosen
+name must retain its fixed grants and each optional premise of this
+support that nobody else in its block supplies. All its other optional
+grants can go at once. The pools still supply the support, so this is an
+admissible test that any working selection must pass. Two supports covering
+the same blocks can force different premises to remain.
+
+Conversely, every successful edited comparison contains a minimal support.
+Its group lies inside the group tested for that support, and its selected
+names retain at least the grants forced there. Whatever proof those names
+shared in the test survives dropping blocks and allowing the additional
+grants and permissions. The proof may differ from the one in the pools.
+Finding minimal supports can take exponential time. That search, indexing
+suppliers, computing retained grants and finding maximal groups all lie
+outside the `max_checks` bound on complete selections.
 
 ### Use the API with distributed premises
 
