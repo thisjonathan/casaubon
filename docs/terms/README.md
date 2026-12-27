@@ -210,10 +210,16 @@ Each runtime selection in `SORTS` must be finite and reusable. Both
 arguments of `proceeds` draw independently from `Person`, so consuming
 an iterator for the first would leave no choices for the second.
 Even for a unary predicate like `god`, a caller who corrects an invalid
-binding needs the original selection to try again. `GroundAtoms` raises
-`ValueError` for an iterator before consuming it or checking bindings
-and signs, even at `limit=0`. The caller can therefore use
-`tuple(selection)` on that same iterator before trying again.
+binding needs the original selection to try again.
+
+`GroundAtoms` rejects both an iterator and a wrapper that returns the
+same iterator object on two successive calls to `iter(selection)`.
+It raises `ValueError` before consuming any names from that selection
+or checking bindings and signs, even at `limit=0`. The caller can therefore
+use `tuple(selection)` to save the names for reuse. A wrapper that returns
+a fresh `iter(("word",))` each time works directly. Distinct iterators can
+still share underlying state, so callers remain responsible for ensuring
+that each traversal yields the same finite sequence.
 
 ```python
 from unittest.mock import patch

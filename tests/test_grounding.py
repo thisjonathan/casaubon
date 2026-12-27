@@ -70,6 +70,32 @@ class GroundingTests(unittest.TestCase):
             page = terms.GroundAtoms("proceeds", limit=1)
             self.assertEqual((page.total, page.truncated, list(page)), (0, False, []))
 
+    def test_wrapped_iterator_must_be_fresh_for_each_traversal(self):
+        self.assertTrue(hasattr(terms, "GroundAtoms"))
+
+        class SharedIterator:
+            def __init__(self):
+                self.stored = iter(("word",))
+
+            def __iter__(self):
+                return self.stored
+
+        class FreshIterator:
+            def __iter__(self):
+                return iter(("word",))
+
+        for limit in (1, 0):
+            selection = SharedIterator()
+            with self.subTest(limit=limit), patch.dict(SORTS, Person=selection):
+                with self.assertRaisesRegex(ValueError, "Person.*reusable"):
+                    terms.GroundAtoms("proceeds", limit=limit)
+                self.assertEqual(next(selection.stored, None), "word")
+
+        with patch.dict(SORTS, Person=FreshIterator()):
+            page = terms.GroundAtoms("proceeds", limit=1)
+            self.assertEqual((page.total, page.truncated, list(map(str, page))),
+                             (1, False, ["proceeds(word,word)"]))
+
     def test_iterator_error_explains_how_to_reuse_the_selection(self):
         self.assertTrue(hasattr(terms, "GroundAtoms"))
         for head, options, expected in (
