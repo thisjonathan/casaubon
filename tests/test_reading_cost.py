@@ -25,6 +25,8 @@ class ReadingCostCliTests(unittest.TestCase):
         self.cli(*args, "--paired", "--json", status=2, diagnostic="--paired requires --cost")
         self.cli(*args, "--cost", "--direct", status=2,
                  diagnostic="--cost cannot be combined with --direct")
+        self.cli(*args, "--cost", "--paired", "--direct", "--json", status=2,
+                 diagnostic="--cost cannot be combined with --direct")
         self.cli("--batch", "553", "--paired", status=2, diagnostic="without a phrase or table")
         result = json.loads(self.cli(*args, "--cost", "--paired", "--json"))
         self.assertEqual(result["minimum"], ["553"])
@@ -36,6 +38,25 @@ class ReadingCostCliTests(unittest.TestCase):
         self.assertIn("553 direct OPPOSED  closure OPPOSED", report)
         self.assertIn("553 direct OPEN  closure OPPOSED", report)
         self.assertIn("Minimum  553", report)
+
+    def test_paired_cli_matches_api_across_enumeration_cutoffs(self):
+        self.assertIn("paired", inspect.signature(readings.reading_cost).parameters)
+        keys = ["553", "681", "2014"]
+        # The third check tries 681, leaving the second winner just outside the budget.
+        for budget, minima, bounds, truncated in [
+            (0, [], (0, 3), True),
+            (3, [["553"]], (1, 1), True),
+            (4, [["553"], ["2014"]], (1, 1), False),
+        ]:
+            with self.subTest(budget=budget):
+                report = json.loads(self.cli("one nature", *keys, "--cost", "--paired",
+                                             "--all-minima", "--max-checks", str(budget), "--json"))
+                self.assertEqual(report, readings.reading_cost(
+                    "one nature", keys, paired=True, all_minima=True, max_checks=budget))
+                self.assertEqual(report["checked"], budget)
+                self.assertEqual(report["minima"], minima)
+                self.assertEqual((report["lower_bound"], report["upper_bound"]), bounds)
+                self.assertEqual(report["truncated"], truncated)
 
     def test_cost_json_and_cutoff(self):
         args = ("one nature", "553", "681", "--cost", "--json")
@@ -112,6 +133,7 @@ class ReadingCostTests(unittest.TestCase):
         self.assertEqual(default["indistinguishable"], [["fusion", "number"]])
         single = readings.reading_cost("one nature", "553", paired=True)
         self.assertEqual(single["indistinguishable"], [])
+        self.assertEqual([r["sense"] for r in single["rows"]], ["union", "fusion", "number"])
         self.assertEqual({r["sense"]: r["vector"] for r in single["rows"]}, {
             "union": [{"direct_verdict": "open", "verdict": "supported"}],
             "fusion": [{"direct_verdict": "opposed", "verdict": "opposed"}],
