@@ -66,6 +66,25 @@ class GroundingTests(unittest.TestCase):
             page = terms.GroundAtoms("proceeds", limit=1)
             self.assertEqual((page.total, page.truncated, list(map(str, page))),
                              (1, False, ["proceeds(word,word)"]))
+        with patch.dict(SORTS, Person=()):
+            page = terms.GroundAtoms("proceeds", limit=1)
+            self.assertEqual((page.total, page.truncated, list(page)), (0, False, []))
+
+    def test_iterator_error_explains_how_to_reuse_the_selection(self):
+        self.assertTrue(hasattr(terms, "GroundAtoms"))
+        for head, options, expected in (
+            ("proceeds", {}, "proceeds(word,word)"),
+            ("god", {"bindings": {1: "one"}, "signs": (0,)}, "god(word)"),
+        ):
+            selection = iter(("word",))
+            with self.subTest(head=head), patch.dict(SORTS, Person=selection):
+                with self.assertRaisesRegex(ValueError, r"Person.*reusable.*tuple\(selection\)"):
+                    terms.GroundAtoms(head, limit=1, **options)
+                SORTS["Person"] = tuple(selection)
+                self.assertEqual(SORTS["Person"], ("word",))
+                page = terms.GroundAtoms(head, limit=1)
+                self.assertEqual((page.total, page.truncated, list(map(str, page))),
+                                 (1, False, [expected]))
 
     def test_repeated_domain_names_count_once(self):
         self.assertTrue(hasattr(terms, "GroundAtoms"))

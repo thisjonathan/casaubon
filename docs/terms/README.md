@@ -204,19 +204,22 @@ is `OPEN` in that fragment. The mapping for `2014` §8 grants it directly.
 Enumeration chooses no reading, supplies no grants and checks no proofs.
 The `!` asks about a signed denial, distinct from proving impossibility.
 
-Both arguments of `proceeds` draw independently from `Person`. A one-shot
-iterator would leave the second argument with no choices. Each runtime
-selection in `SORTS` must be finite and reusable. `GroundAtoms` raises
-`ValueError` before consuming an iterator, even at `limit=0`. A filtered
-selection can be saved as a tuple before constructing the page.
+Each runtime selection in `SORTS` must be finite and reusable. Both
+arguments of `proceeds` draw independently from `Person`, so consuming
+an iterator for the first would leave no choices for the second.
+Even for a unary predicate like `god`, a caller who corrects an invalid
+binding needs the original selection to try again. `GroundAtoms` raises
+`ValueError` for an iterator before consuming it or checking bindings
+and signs, even at `limit=0`. The caller can therefore use
+`tuple(selection)` on that same iterator before trying again.
 
 ```python
 from unittest.mock import patch
 from casaubon.corpus import SORTS
 from casaubon.terms import GroundAtoms
 
-people = tuple(name for name in SORTS["Person"] if name == "word")
-with patch.dict(SORTS, Person=people):
+selection = (name for name in SORTS["Person"] if name == "word")
+with patch.dict(SORTS, Person=tuple(selection)):
     page = GroundAtoms("proceeds", limit=1)
     print(page.total, page.truncated, list(map(str, page)))
     # 1 False ['proceeds(word,word)']
