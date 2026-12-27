@@ -1,15 +1,66 @@
 """Check the signed claim entries against the local mappings and rules."""
 from dataclasses import replace
+from pathlib import Path
 import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from casaubon import catalog, dialogue, index
-from casaubon.registry import DOCS
+from casaubon.registry import CASES, DOCS, ROOT
 from tests.test_source_index import sections
 
 
 class ReaderIndexTests(unittest.TestCase):
+    def test_transcript_decode_error_identifies_case(self):
+        with TemporaryDirectory() as folder:
+            case = replace(CASES["07"], folder=Path(folder) / "07-wills")
+            case.folder.mkdir()
+            case.path.write_bytes(b"\x96")
+            with patch.dict(CASES, {"07": case}), self.assertRaises(ValueError) as caught:
+                index.render()
+        message = str(caught.exception)
+        self.assertIn("sources/07-wills/dialogue.txt", message)
+        self.assertIn("utf-8", message.lower())
+        self.assertIn("byte 0x96 in position 0", message)
+
+    def test_cli_reports_first_bad_transcript_then_recovers(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copytree(ROOT / "casaubon", root / "casaubon")
+            sources = root / "sources"
+            sources.mkdir()
+            shutil.copyfile(ROOT / "sources/catalog.json", sources / "catalog.json")
+            for case in CASES.values():
+                target = sources / case.name
+                target.mkdir()
+                for name in ("case.json", "dialogue.txt"):
+                    shutil.copyfile(case.folder / name, target / name)
+
+            def export():
+                return subprocess.run([sys.executable, "-B", "-m", "casaubon.index"],
+                                      cwd=root, capture_output=True)
+
+            paths = [Path("sources/07-wills/dialogue.txt"), Path("sources/09-florence/dialogue.txt")]
+            for path in paths:
+                (root / path).write_bytes(b"\x96")
+            for path in paths:
+                with self.subTest(path=path):
+                    result = export()
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, b"")
+                    self.assertNotIn(b"Traceback", result.stderr)
+                    self.assertIn(path.as_posix().encode(), result.stderr)
+                    self.assertEqual(result.stderr.count(b"dialogue.txt"), 1)
+                shutil.copyfile(ROOT / path, root / path)
+            result = export()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr, b"")
+            self.assertEqual(result.stdout, index.render().encode("utf-8"))
+
     def test_excerpt_notes_and_direct_grants(self):
         blocks = sections(index.render())
         self.assertIn("Editorial reading · The mapping treats making as creation",

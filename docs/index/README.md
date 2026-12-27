@@ -147,18 +147,31 @@ premises outside that set, remain plain code.
 
 ### Export and replay
 
-From the repository root, Python 3.10 or newer writes UTF-8 Markdown to
-standard output. The second form redirects it to `reference.md`, replacing
-any existing file of that name.
-The exporter reads the [local mappings and transcripts](../../sources/README.md)
-and [catalog](../../sources/catalog.json) offline. It creates no file itself.
-Edition links are external. A viewer that strips inline HTML anchors
-(`<a id="…"></a>`) can display the text but may lose same-page navigation.
+From the repository root, the exporter reads the [local mappings and transcripts](../../sources/README.md)
+and [catalog](../../sources/catalog.json) offline. With Python 3.10 or newer,
+it writes UTF-8 Markdown to standard output. The second command redirects
+that output to a file.
 
 ```sh
 python3 -B -m casaubon.index
 python3 -B -m casaubon.index > reference.md
 ```
+
+The exporter checks transcripts in case order and stops at the first error.
+If both cases 07 and 09 contain invalid UTF-8, the diagnostic on standard
+error names `sources/07-wills/dialogue.txt` and gives the decoder’s byte
+position. The command exits with status 2 and writes no Markdown. After
+you restore case 07 and rerun the command, the diagnostic names
+`sources/09-florence/dialogue.txt`. Restoring both originals recovers the
+same index on the next run.
+
+The shell opens `reference.md` before the exporter starts, so `>` can
+create an empty file or truncate an existing one even if the export fails.
+To keep a previous index, redirect to a fresh filename and replace the old
+copy only after a successful run.
+
+Edition links are external. A viewer that strips inline HTML anchors
+(`<a id="…"></a>`) can display the text but may lose same-page navigation.
 
 The replays show intervening moves and proof dependencies. The catalog
 queries return the two readings of the Nicene clause. The source queries
