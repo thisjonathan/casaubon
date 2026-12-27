@@ -12,6 +12,7 @@ from unittest.mock import patch
 from casaubon import catalog, dialogue
 from casaubon.commands import command_inventory
 from casaubon.registry import ROOT
+from casaubon.terms import SortError
 
 
 class CitationExportTests(unittest.TestCase):
@@ -116,6 +117,48 @@ class CitationExportTests(unittest.TestCase):
         self.assertIn(digest, guide)
         self.assertIn("159.0.8154.108", guide)
         self.assertIn("325 'created(word)' --html", guide)
+
+    def test_cli_claim_diagnostics_and_recovery(self):
+        cases = (
+            ("Leo28", "suffered(,human)", "suffered argument 1 needs Person, got  "
+             "(unknown term). [empty argument: '']"),
+            ("Leo28", "suffered(wo\u200brd,human)",
+             r"suffered argument 1 needs Person, got wo\u200brd (unknown term)."),
+            ("Leo28", "suffered(wo\nrd,human)",
+             r"suffered argument 1 needs Person, got wo\nrd (unknown term)."),
+            ("Leo82", "suffered(human,word)",
+             "Unknown document 'Leo82'. Run python3 -m casaubon list."),
+            ("Leo28", "suffered(human,word)",
+             "suffered argument 1 needs Person, got human (Nature)."),
+        )
+        command = [sys.executable, "-B", "-m", "casaubon.citation_export"]
+        for flags, digest in (
+            ([], "cc7a2e91a7ac3e355300fe10ff829a3fcb8930c6327527cc67e50d73cd243f45"),
+            (["--html"], "79c90af3bd185c5eea463254b906a42e7116f8d1733a2ecbb847bb60c9297804"),
+        ):
+            for document, claim, message in cases:
+                with self.subTest(flags=flags, document=document, claim=claim):
+                    result = subprocess.run([*command, document, claim, *flags],
+                                            cwd=ROOT, capture_output=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, b"")
+                    self.assertEqual(result.stderr.partition(b": error: ")[2],
+                                     (message + "\n").encode("utf-8"))
+            with self.subTest(flags=flags, recovery=True):
+                result = subprocess.run([*command, "Leo28", "suffered(word,human)", *flags],
+                                        cwd=ROOT, capture_output=True)
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(result.stderr, b"")
+                self.assertEqual(sha256(result.stdout).hexdigest(), digest)
+
+    def test_renderers_preserve_claim_exceptions(self):
+        for render in (self.render, self.paired_renderer()):
+            with self.assertRaises(SortError) as error:
+                render("Leo28", "suffered(wo\nrd,human)")
+            self.assertEqual(error.exception.value, "wo\nrd")
+            self.assertIn("wo\nrd", str(error.exception))
+            with self.assertRaisesRegex(ValueError, "Unknown document 'Leo82'"):
+                render("Leo82", "suffered(human,word)")
 
     def test_two_editions_one_signed_step(self):
         text = self.render("325", "!created(word)")

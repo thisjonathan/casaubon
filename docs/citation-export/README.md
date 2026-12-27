@@ -61,6 +61,25 @@ uses the same premise as Leo under the registered reading. Its card can
 share Leo’s inference while remaining **UNCOVERED**. Quoting Leo’s Latin
 there would give the council another witness’s words.
 
+## When a copied claim fails
+
+In the first command below, the comma leaves the person who suffered
+unspecified. The second restores the subject of Leo’s claim.
+
+```sh
+python3.12 -B -m casaubon.citation_export Leo28 'suffered(,human)'
+python3.12 -B -m casaubon.citation_export Leo28 'suffered(word,human)'
+```
+
+The first diagnostic ends with `[empty argument: '']`. If a zero-width
+space or a line feed splits `word`, the message shows `wo\u200brd` or
+`wo\nrd` on one line. In both text and HTML mode the command checks the
+document key first. An unknown key or an invalid claim sends the error
+to standard error and exits with status 2, leaving standard output empty.
+Shell redirection can still truncate an existing file before the check.
+The Python functions `render` and `render_pair` raise the original
+`SortError` for an invalid formula and `ValueError` for an unknown key.
+
 ## Read the proof
 
 The exporter accepts one exact document key and one [typed formula](../terms/README.md),
