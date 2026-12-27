@@ -1,5 +1,6 @@
 """Whole-document repairs, checked against independently rebuilt survivor graphs."""
-from contextlib import redirect_stdout
+from collections import UserDict
+from contextlib import redirect_stderr, redirect_stdout
 from inspect import signature
 from io import StringIO
 from itertools import combinations
@@ -29,6 +30,25 @@ class RepairTests(unittest.TestCase):
             with self.subTest(row=row, query="fusion"):
                 with self.assertRaisesRegex(ValueError, diagnostic):
                     conflicts.analyze("fusion", **options)
+
+    def test_mapping_rejection_is_silent_and_preserves_input(self):
+        items = [("union", "union"), ("fusion", "!fusion")]
+        class NoUnpacking(UserDict):
+            def __iter__(self):
+                raise AssertionError("unpacked mapping before checking its type")
+
+        for mapping in (dict, NoUnpacking):
+            for order in (items, items[::-1]):
+                for operation, args, limit in ((conflicts.repairs, (), 1),
+                                               (conflicts.analyze, ("fusion",), 4)):
+                    with self.subTest(mapping=mapping, order=order, operation=operation):
+                        row = mapping(order)
+                        stdout, stderr = StringIO(), StringIO()
+                        with redirect_stdout(stdout), redirect_stderr(stderr):
+                            with self.assertRaisesRegex(ValueError, r"\(name, formula\) pair"):
+                                operation(*args, docs=["2014"], assumptions=[row], max_checks=limit)
+                        self.assertEqual((stdout.getvalue(), stderr.getvalue()), ("", ""))
+                        self.assertEqual(list((row if mapping is dict else row.data).items()), order)
 
     def test_cairo_assumption_pairs_preserve_signs(self):
         trials = {"union": "union", "fusion": "!fusion"}

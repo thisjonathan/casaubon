@@ -86,11 +86,18 @@ def _align(left, right, *, multiplicity):
 
 
 def _select(ids):
+    if isinstance(ids, (str, bytes, bytearray, memoryview)):
+        raise ValueError("expected an iterable of passage IDs")
+    try:
+        items = enumerate(ids, 1)
+    except TypeError:
+        raise ValueError("expected an iterable of passage IDs") from None
+
     passages = {p.id: p for p in catalog.load()}
     selected = {}
-    for key in ids:
+    for position, key in items:
         if not isinstance(key, str):
-            raise ValueError("passage ID must be a string")
+            raise ValueError(f"item {position}: passage ID must be a string")
         if key not in passages:
             raise ValueError(f"unknown passage {key!r}")
         if key in selected:

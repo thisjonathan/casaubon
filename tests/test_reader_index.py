@@ -61,6 +61,23 @@ class ReaderIndexTests(unittest.TestCase):
             self.assertEqual(result.stderr, b"")
             self.assertEqual(result.stdout, index.render().encode("utf-8"))
 
+    def test_transcript_byte_offset_and_syntax_line(self):
+        with TemporaryDirectory() as folder:
+            case = replace(CASES["09"], folder=Path(folder) / "09-florence")
+            case.folder.mkdir()
+            prefix = "# α\r\n".encode("utf-8")
+            with patch.dict(CASES, {"09": case}):
+                case.path.write_bytes(prefix + b"\x96")
+                with self.assertRaises(ValueError) as caught:
+                    index.render()
+                self.assertIn("sources/09-florence/dialogue.txt", str(caught.exception))
+                self.assertIn(f"byte 0x96 in position {len(prefix)}: invalid start byte",
+                              str(caught.exception))
+
+                case.path.write_bytes(prefix + b"pop\r\n")
+                with self.assertRaisesRegex(ValueError, r"^09-florence:2 No open supposition\.$"):
+                    index.render()
+
     def test_excerpt_notes_and_direct_grants(self):
         blocks = sections(index.render())
         self.assertIn("Editorial reading · The mapping treats making as creation",

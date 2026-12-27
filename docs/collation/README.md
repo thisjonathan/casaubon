@@ -155,12 +155,14 @@ python3.12 -B -m casaubon.collation john-spirit quicumque-spirit augustine-princ
 PYTHONIOENCODING=ascii python3.12 -B -m casaubon.collation arius-before nicaea-before --json
 ```
 
-The Python function `collate` accepts an iterable of passage ID strings
-and returns the same structure as `--json`. It checks IDs in order and
-raises `ValueError` at the first non-string, unknown or repeated ID.
-For example, a catalog record such as `{"id": "nicaea-son"}` supplied
-as an element gives the error `passage ID must be a string`. The
-selection needs only the record’s `id` value.
+The Python function `collate` accepts an iterable of passage ID strings,
+including a generator, and returns the same structure as `--json`.
+A bare string, a byte sequence or a noniterable such as `None` raises
+`ValueError`. Within a selection, checking stops at the first non-string,
+unknown or repeated ID. Positions start at one. For example,
+`collate(["nicaea-son", {"id": "nicaea-latin"}, "missing"])` reports
+`item 2: passage ID must be a string`. Passing the record’s `id` value
+instead exposes the unknown third ID.
 
 ```python
 from casaubon.collation import collate

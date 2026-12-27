@@ -6,11 +6,12 @@ From the repository root, choose a new output file in an existing directory.
 python3.12 -B -m casaubon.pattern_atlas --output patterns.html
 ```
 
-The command refuses to replace an existing file. If writing or closing the
-new file fails, the command reports the path and reason, removes the incomplete
-file and exits with status 2. After correcting the problem, run the same
-command again. If cleanup also fails, the diagnostic says so. Check the
-remaining file before retrying or choose a new name.
+The command writes a temporary file in the destination directory and
+publishes it with a hard link once the file closes. The filesystem must
+support hard links. If writing or closing fails, the command reports
+the path and reason and exits with status 2. The destination stays
+available for a retry. If another writer takes the name first, its file
+remains intact.
 
 Open the UTF-8 file in a browser with JavaScript enabled. It contains the diagrams,
 tables and all twelve comparisons. It needs no network or server.
