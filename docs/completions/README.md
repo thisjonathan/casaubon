@@ -99,7 +99,8 @@ escapes for any other non-ASCII characters in the proof.
 PYTHONIOENCODING=ascii python3.12 -B -m casaubon.completions 'god(word)' --doc Nestorius
 ```
 
-The same fallback applies whenever stdout cannot encode a proof line.
+Baseline and solution proofs use this fallback, as do document citations
+in explanations of opposed leaves.
 For example, Latin-1 can represent the middle dot but lacks the arrow,
 so the whole line uses the ASCII spelling. The priced trial below ends
 with one checked subset. Removing the hypothetical birth leaves the
@@ -114,6 +115,23 @@ With `--json`, if stdout cannot encode the report, the command escapes
 all non-ASCII characters using JSON escapes such as `\u2190` for the arrow.
 Decoding restores the original Unicode proof strings returned by
 `analyze()`, whether or not the trial includes prices.
+
+When a fixed local grant directly opposes a missing premise,
+`--explain-leaves` keeps its proof line verbatim. In this example the
+hypothetical denial opposes the identity needed for `birth`. The title
+itself remains OPEN in this fragment.
+
+```sh
+PYTHONIOENCODING=ascii python3.12 -B -m casaubon.completions 'theotokos(mary)' \
+  --local '!sameperson(child,word)' --explain-leaves
+```
+
+The command checks the complete text before writing it. ASCII cannot
+represent the arrow in `!sameperson(child,word)  ←  initial local grant`,
+so this example exits with status 2, reports the encoding problem on
+stderr and leaves stdout empty. Adding `--json` preserves the arrow
+through an escape. With `PYTHONIOENCODING=utf-8` the text shows it directly.
+Removing the local grant leaves the identity OPEN and the text fits ASCII.
 
 ## Why can’t these grants complete the proof?
 

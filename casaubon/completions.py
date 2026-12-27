@@ -1,6 +1,8 @@
 """Find minimal hypothetical local grants for a signed ground query."""
 import argparse
 from collections.abc import Mapping
+from functools import partial
+from io import StringIO
 from itertools import combinations
 import json
 import sys
@@ -154,7 +156,7 @@ def _search(report, initial):
 
 def _needs_ascii(text):
     encoding = getattr(sys.stdout, "encoding", None)
-    if not encoding or encoding == "utf-8" or text.isascii():
+    if not encoding or encoding == "utf-8":
         return False
     try:
         text.encode(encoding)
@@ -170,58 +172,62 @@ def _proof_text(line):
     return line
 
 
-def _show(label, result):
-    print(label, result["status"].upper())
+def _show(emit, label, result):
+    emit(label, result["status"].upper())
     for lines in result["proof"].values():
         for line in lines:
-            print("  " + _proof_text(line))
+            emit("  " + _proof_text(line))
     if result["clashes"]:
-        print("  Clashes:", ", ".join(result["clashes"]))
+        emit("  Clashes:", ", ".join(result["clashes"]))
 
 
-def _display(report):
-    print("Target:", report["target"])
-    print("Documents:", ", ".join(report["documents"]) or "none")
-    print("Initial local grants:", ", ".join(report["local"]) or "none")
-    print("Eligible candidates:", ", ".join(report["eligible"]) or "none")
-    _show("Baseline", report["baseline"])
+def _display(report, emit):
+    emit("Target:", report["target"])
+    emit("Documents:", ", ".join(report["documents"]) or "none")
+    emit("Initial local grants:", ", ".join(report["local"]) or "none")
+    emit("Eligible candidates:", ", ".join(report["eligible"]) or "none")
+    _show(emit, "Baseline", report["baseline"])
     if "costs" in report:
         if report["optimality_proven"]:
-            print("Minimum cost:", report["best_cost"])
+            emit("Minimum cost:", report["best_cost"])
         elif report["truncated"]:
-            print("Optimality unproven.")
+            emit("Optimality unproven.")
             if report["best_cost"] is not None:
-                print("Best cost so far:", report["best_cost"])
+                emit("Best cost so far:", report["best_cost"])
     for solution in report["solutions"]:
         if "cost" in solution:
-            print("Cost:", solution["cost"])
+            emit("Cost:", solution["cost"])
         if not solution["add"]:
-            print("No additional grants needed.")
+            emit("No additional grants needed.")
             continue
-        print("Hypothetical additions:", ", ".join(solution["add"]))
-        _show("Result", solution)
+        emit("Hypothetical additions:", ", ".join(solution["add"]))
+        _show(emit, "Result", solution)
         for p, verdict in solution["without"].items():
-            print(f"  Without {p}: {verdict.upper()}")
-    print(f"Checked {report['checked']} nonempty subsets (limit {report['max_checks']}).")
+            emit(f"  Without {p}: {verdict.upper()}")
+    emit(f"Checked {report['checked']} nonempty subsets (limit {report['max_checks']}).")
     if report["truncated"]:
         if "blocks" in report and not report["blocks"][report["target"]]["reachable"]:
-            print("TRUNCATED. The full pool cannot reach the target.")
+            emit("TRUNCATED. The full pool cannot reach the target.")
         else:
-            print("TRUNCATED. Further solutions may exist.")
+            emit("TRUNCATED. Further solutions may exist.")
     elif not report["solutions"]:
-        print("No solution with the supplied candidates.")
+        emit("No solution with the supplied candidates.")
+    # Direct document grants take precedence over duplicate locals in close().
+    local_proofs = set(report["local"])
+    for code in report["documents"]:
+        local_proofs.difference_update(DOCS[code].claims)
     for sign, detail in report.get("blocks", {}).items():
-        print(f"Hypothetical pool for {sign}:", ", ".join(detail["eligible"]) or "none")
+        emit(f"Hypothetical pool for {sign}:", ", ".join(detail["eligible"]) or "none")
         if detail["reachable"]:
-            print("  Reachable.")
+            emit("  Reachable.")
             continue
-        print("  Unreachable leaves:", ", ".join(detail["leaves"]))
+        emit("  Unreachable leaves:", ", ".join(detail["leaves"]))
         for leaf, evidence in detail.get("leaf_evidence", {}).items():
-            print(f"    {leaf}: {evidence['status'].upper()}")
+            emit(f"    {leaf}: {evidence['status'].upper()}")
             for line in evidence["opposite_proof"]:
-                print("      " + _proof_text(line))
+                emit("      " + (line if flip(leaf) in local_proofs else _proof_text(line)))
         for rule in detail["rules"]:
-            print(f"  {rule['conclusion']} via {rule['rule']} needs {', '.join(rule['missing'])}")
+            emit(f"  {rule['conclusion']} via {rule['rule']} needs {', '.join(rule['missing'])}")
 
 
 def _parse_costs(items):
@@ -278,7 +284,13 @@ def main(argv=None):
             output = json.dumps(report, ensure_ascii=True, indent=2)
         print(output)
     else:
-        _display(report)
+        buffer = StringIO()
+        _display(report, partial(print, file=buffer))
+        output = buffer.getvalue()
+        if _needs_ascii(output):
+            parser.error(f"stdout encoding {sys.stdout.encoding} cannot represent the report. "
+                         "Use UTF-8 or --json.")
+        sys.stdout.write(output)
 
 
 if __name__ == "__main__":
