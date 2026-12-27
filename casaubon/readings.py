@@ -1,12 +1,13 @@
 """Compare every reading of a signed phrase in separate document fragments."""
 import argparse
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from itertools import combinations
 import json
 import sys
 
 from . import catalog, dialogue
 from .language import parse_phrase, reading_delta as reading_delta
+from .language.comparison import _environment
 from .terms import require_canonical
 
 _DEFAULT_CHECKS = 10_000
@@ -35,6 +36,55 @@ def _answer(known, claim, document, passages, fields):
 def _hypothetical(premise):
     require_canonical(premise)
     return {premise: "hypothetical local premise"}
+
+
+def _local_grants(local):
+    if not isinstance(local, Mapping):
+        raise ValueError("Give a mapping of signed literals to local origins.")
+    grants = dict(local)
+    if any(not isinstance(origin, str) for origin in grants.values()):
+        raise ValueError("Local origins must be strings.")
+    # dialogue.close validates the canonical signed keys.
+    return grants
+
+
+def local_reading_comparison(questions: Sequence[str], local: Mapping[str, str],
+                             left: Mapping[str, str], right: Mapping[str, str]) -> list[dict]:
+    """Compare every question occurrence over one closure without documents.
+
+    >>> from casaubon.readings import local_reading_comparison
+    >>> grants = {"sameperson(child,word)": "B", "suffered(child,human)": "trial"}
+    >>> rows = local_reading_comparison(["God suffered", "theotokos(mary)"], grants,
+    ...                                 {"suffering": "flesh"}, {"suffering": "divinity"})
+    >>> [(r["left"]["verdict"], r["right"]["verdict"]) for r in rows]
+    [('supported', 'open'), ('open', 'open')]
+
+    Local grants map canonical signed formulas to origin labels. Both reading
+    environments apply only to questions. Rows follow reading_delta's format
+    and retain unchanged questions and repetitions at their original positions.
+    An unset axis leaves a phrase ambiguous. Open concerns only these grants
+    and the registered rules. This comparison returns no proof certificates.
+    """
+    if not isinstance(questions, Sequence) or isinstance(questions, (str, bytes)):
+        raise ValueError("Give an ordered sequence of questions.")
+    left = _environment("left", left)
+    right = _environment("right", right)
+    known = dialogue.close(local=_local_grants(local))
+
+    def answer(question, readings):
+        try:
+            claim = dialogue.elaborate(question, readings)
+        except dialogue.Ambiguous:
+            return {"claim": None, "verdict": None, "ambiguous": True}
+        return {"claim": claim, "verdict": dialogue.status(known, claim), "ambiguous": False}
+
+    rows = []
+    for position, question in enumerate(questions, 1):
+        if not isinstance(question, str):
+            raise ValueError(f"Question {position} must be text.")
+        rows.append({"position": position, "question": question,
+                     "left": answer(question, left), "right": answer(question, right)})
+    return rows
 
 
 def reading_trial(phrase: str, document: str, premise: str) -> dict:
@@ -199,12 +249,7 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     if local is not None:
         if premise is not None:
             raise ValueError("Give either premise or local.")
-        if not isinstance(local, Mapping):
-            raise ValueError("Give a mapping of signed literals to local origins.")
-        local = dict(local)
-        if any(not isinstance(origin, str) for origin in local.values()):
-            raise ValueError("Local origins must be strings.")
-        # dialogue.close validates the canonical signed keys.
+        local = _local_grants(local)
     elif premise is not None:
         local = _hypothetical(premise)
     parsed = parse_phrase(phrase)
