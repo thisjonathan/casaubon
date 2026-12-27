@@ -61,10 +61,10 @@ def _url(value, error):
         host = url.hostname
         if url.scheme != "https" or not host:
             messages.append("expected an HTTPS edition URL with a host")
+        # Keep IPv6 brackets and the port spelling that url.port discards.
+        authority = url.netloc.rpartition("@")[2]
+        raw_host, raw_port = re.match(r"(\[[^]]*\]|[^:]*)(?::(.*))?", authority).groups()
         if host:
-            # Check the original host separately, preserving brackets around IPv6.
-            authority = url.netloc.rpartition("@")[2]
-            raw_host = re.match(r"\[[^]]*\]|[^:]*", authority)[0]
             if "_" in host:
                 messages.append("edition host contains forbidden character '_'")
             elif any(c in host for c in "<>^|"):
@@ -73,7 +73,9 @@ def _url(value, error):
                 messages.append("invalid edition hostname")
         if url.username is not None:
             messages.append("remove user information")
-        if url.port == 0:
+        if raw_port is not None and not re.fullmatch(r"[0-9]{1,5}", raw_port):
+            messages.append("port must contain 1 to 5 ASCII digits")
+        elif url.port == 0:
             messages.append("port must be positive")
     except ValueError as exc:
         messages.append(str(exc))

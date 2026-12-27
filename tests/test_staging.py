@@ -80,9 +80,20 @@ class StagingTests(unittest.TestCase):
 
         host = dict(field="url", message="edition host contains forbidden character '_'")
         port = dict(field="url", message="port must be positive")
+        spelling = dict(field="url", message="port must contain 1 to 5 ASCII digits")
         companion = dict(self.leo, id="trial-text", document=None, grants=[])
         sources = source_contents()
         for url, errors in (
+            ("https://a_b:", [host, spelling]),
+            ("https://a_b:000001", [host, spelling]),
+            ("https://a:", [spelling]),
+            ("https://a:000001", [spelling]),
+            ("https://a:123456", [spelling]),
+            ("https://a:00001", []),
+            ("https://a:1", []),
+            ("https://[::1]:443", []),
+            ("https://[::1]:", [spelling]),
+            ("https://user:pass@[::1]", [dict(field="url", message="remove user information")]),
             ("https://a_b:0", [host, port]),
             ("https://a_b", [host]),
             ("https://a:0", [port]),
@@ -104,6 +115,11 @@ class StagingTests(unittest.TestCase):
                 self.assertEqual(report["records"], [
                     dict(record=1, id="trial-leo", errors=errors),
                     dict(record=2, id="trial-text", errors=[])])
+                if errors:
+                    with self.assertRaisesRegex(ValueError, "entry 1 .*HTTPS edition URL"):
+                        catalog.load(self.path)
+                else:
+                    self.assertEqual([p.id for p in catalog.load(self.path)], report["additions"])
 
     def test_authority_keeps_independent_diagnostics(self):
         rows = [dict(self.leo, url="https://a_b", locator=" ", grants=["suffered(word,human)"]),
