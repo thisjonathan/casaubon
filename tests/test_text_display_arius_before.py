@@ -7,6 +7,23 @@ from tests.test_reader import snapshot
 
 
 class AriusSelectionTests(unittest.TestCase):
+    def test_rapid_selection_rechecks_focus_when_page_scroll_ends(self):
+        # Plain End is handled locally. Native page scrolling (e.g. PageDown)
+        # can still finish after type-ahead has updated the Nicene preview.
+        script = reader.render().partition("<script>")[2]
+        selection = script.partition("function preview()")[2].partition("function search()")[0]
+        handler = selection.partition('matches.addEventListener("input", () => {')[2].partition("\n});")[0]
+        reveal = handler.partition("function reveal() {")[2].partition("\n  }")[0]
+        self.assertTrue(reveal.strip().startswith("if (document.activeElement !== matches) return;"))
+        self.assertIn("matches.scrollIntoView", reveal)
+        self.assertIn("cancelReveal();", handler)
+        self.assertIn('reveal();', handler)
+        self.assertIn('document.addEventListener("scrollend", reveal)', handler)
+        self.assertIn('pendingReveal = reveal;', handler)
+        self.assertIn('document.removeEventListener("scrollend", pendingReveal)', selection)
+        self.assertIn('matches.addEventListener("blur", cancelReveal)', selection)
+        self.assertIn('matches.addEventListener("keydown", cancelReveal)', selection)
+
     def test_end_then_n_reveals_focused_result_without_opening_it(self):
         page = reader.render()
         fields = ("id", "work", "edition", "locator", "excerpt", "gloss", "reading")
@@ -14,9 +31,8 @@ class AriusSelectionTests(unittest.TestCase):
         hits = [p for p in passages if any("nicaea-before" in p[f] for f in fields)]
         self.assertEqual([p["id"] for p in hits], ["arius-before", "nicaea-before"])
 
-        # End can scroll the page while Arius remains selected. Native type-ahead
-        # then emits input for Nicaea. Filtering also calls preview(), without input
-        # on the results selector, and must leave the searcher's viewport alone.
+        # End and native type-ahead share the selection handler. Filtering
+        # also calls preview() and must leave the searcher's viewport alone.
         script = page.partition("<script>")[2]
         selection = script.partition("function preview()")[2].partition("function search()")[0]
         handler = selection.partition('matches.addEventListener("input", () => {')[2].partition("\n});")[0]

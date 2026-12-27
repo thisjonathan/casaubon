@@ -244,12 +244,28 @@ function preview() {
   const p = index.get(matches.value)?.passage;
   byId("preview").textContent = p ? [names[p.language], p.work, p.locator].join(" · ") : "";
 }
+let pendingReveal;
+function cancelReveal() {
+  if (pendingReveal) document.removeEventListener("scrollend", pendingReveal);
+  pendingReveal = null;
+}
+matches.addEventListener("blur", cancelReveal);
+matches.addEventListener("keydown", cancelReveal);
+document.addEventListener("wheel", cancelReveal, {passive:true});
+document.addEventListener("pointerdown", cancelReveal);
 matches.addEventListener("input", () => {
   preview();
-  if (document.activeElement !== matches) return;
-  // Native type-ahead can change a focused selector after scrolling away.
-  const {top, bottom} = matches.getBoundingClientRect();
-  if (top < 0 || bottom > window.innerHeight) matches.scrollIntoView({block:"center"});
+  cancelReveal();
+  function reveal() {
+    if (document.activeElement !== matches) return;
+    const {top, bottom} = matches.getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) matches.scrollIntoView({block:"center"});
+  }
+  reveal();
+  // Native scrolling can outlast type-ahead. Recheck until the next gesture
+  // because a preceding Tab can finish scrolling first.
+  pendingReveal = reveal;
+  document.addEventListener("scrollend", reveal);
 });
 matches.addEventListener("keydown", event => {
   if (event.key !== "Home" && event.key !== "End") return;
