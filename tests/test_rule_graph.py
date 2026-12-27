@@ -1,4 +1,5 @@
 """Query dependencies before any document or local grants are selected."""
+from collections import UserDict
 import unittest
 
 from casaubon import rulecheck
@@ -9,6 +10,37 @@ class RuleGraphTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(hasattr(rulecheck, "dependencies"))
         self.dependencies = rulecheck.dependencies
+
+    def test_rejects_nonmappings_before_iteration_or_query_validation(self):
+        query = "suffered(word,human)"
+        for check, args in ((rulecheck.validate_rules, ()), (rulecheck.diagnose_rules, ()),
+                            (self.dependencies, (query,)), (self.dependencies, (" ",))):
+            labels = iter(["cross"])
+            for rules in ([], labels, ["cross"], None):
+                with self.subTest(check=check.__name__, args=args, rules=rules):
+                    with self.assertRaises((ValueError, TypeError)) as error:
+                        check(rules, *args)
+                    self.assertIsInstance(error.exception, ValueError)
+                    self.assertEqual(str(error.exception), "rules must be a mapping")
+            with self.subTest(check=check.__name__, args=args):
+                self.assertEqual(list(labels), ["cross"])
+
+    def test_empty_and_single_rule_mappings(self):
+        query = "suffered(word,human)"
+        leaf = "crucified(word,human)"
+        empty = self.dependencies({}, query)
+        self.assertEqual(empty.routes, {})
+        self.assertEqual(empty.layers, ((query,),))
+        self.assertEqual(empty.leaves, (query,))
+
+        cross = {"cross": RULES["cross"]}
+        for rules in (cross, UserDict(cross)):
+            with self.subTest(mapping=type(rules)):
+                graph = self.dependencies(rules, query)
+                self.assertEqual(graph.routes, {query: {"cross": (leaf,)}})
+                self.assertEqual(graph.layers, ((leaf,), (query,)))
+                self.assertEqual(rulecheck.validate_rules(rules), (leaf, query))
+                self.assertEqual(rulecheck.diagnose_rules(rules).alternatives, {})
 
     def test_case_four_alternatives(self):
         original = list(RULES.items())

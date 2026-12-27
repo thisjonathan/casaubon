@@ -1,4 +1,5 @@
 """Check ground dependencies without importing the corpus or either engine."""
+from collections.abc import Mapping
 from dataclasses import dataclass
 from graphlib import CycleError, TopologicalSorter
 from itertools import pairwise
@@ -11,6 +12,9 @@ def validate_rules(rules) -> tuple[str, ...]:
     Accept a mapping of identifiers to Rule-like records. Literal strings are
     opaque here so temporary graphs need no entry in the corpus vocabulary.
     """
+    if not isinstance(rules, Mapping):
+        raise ValueError("rules must be a mapping")
+
     # Compare diagnostic text because invalid keys can have unrelated types.
     invalid = (repr(label) for label in rules
                if not isinstance(label, str) or not re.fullmatch(r"[A-Za-z0-9]+", label))
