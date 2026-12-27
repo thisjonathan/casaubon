@@ -244,7 +244,13 @@ function preview() {
   const p = index.get(matches.value)?.passage;
   byId("preview").textContent = p ? [names[p.language], p.work, p.locator].join(" · ") : "";
 }
-matches.addEventListener("input", preview);
+matches.addEventListener("input", () => {
+  preview();
+  if (document.activeElement !== matches) return;
+  // End can leave focus on the selector while scrolling the page away.
+  const {top, bottom} = matches.getBoundingClientRect();
+  if (top < 0 || bottom > window.innerHeight) matches.scrollIntoView({block:"center"});
+});
 function search() {
   const needle = searchKey(query.value.trim());
   matches.replaceChildren();
