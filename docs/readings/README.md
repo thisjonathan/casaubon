@@ -253,6 +253,56 @@ An omitted axis stays unresolved. Invalid axes or senses on either side
 raise `ValueError` even when unused, as do unknown document keys and invalid
 questions. An ill-typed question stops the comparison.
 
+### When does a new premise matter only on the other reading?
+
+The [Definition of Chalcedon](../../sources/05-chalcedon/case.json)
+poses a difficulty for a reader asking whether “God suffered”. Its
+exclusions deny suffering in the divine nature, while the final
+confession identifies Mary’s child with the Word. On this mapping,
+`sameperson(child,word)` tells us **who** suffered if the child suffered.
+It leaves the event itself open.
+
+Suppose for one trial that the child suffered in his humanity. For a
+second trial, suppose instead that the Word lacked a human mind. This
+second premise conflicts with the confession’s `mind(word)`, but supplies
+no evidence of suffering. The following Python example keeps the two
+suppositions separate.
+
+```python
+from casaubon.readings import reading_premise_comparison
+
+left, right = {"suffering": "divinity"}, {"suffering": "flesh"}
+columns = ("baseline", "reading_only", "premise_only", "reading_and_premise")
+for premise in ("suffered(child,human)", "!mind(word)"):
+    row, = reading_premise_comparison(
+        ["God suffered"], "451", left, right, premise, joint=True)
+    print(premise, *(row[key]["verdict"] for key in columns))
+```
+
+| Hypothetical premise | `baseline` | `reading_only` | `premise_only` | `reading_and_premise` |
+| --- | --- | --- | --- | --- |
+| `suffered(child,human)` | opposed | open | opposed | supported |
+| `!mind(word)` | opposed | open | opposed | open |
+
+The first two answers use the document alone, first on the divine
+reading and then on the flesh reading. The last two repeat that order
+after adding the trial premise and applying the rules. Both trials
+leave the divine denial intact. Only in the first does the
+[`passion` rule](../../casaubon/corpus.py#L70-L71) combine the confession’s
+identity grant with the hypothetical event to derive `suffered(word,human)`.
+The attribution depends on the supposition. Recording the event as a
+grant of `451` would already make `reading_only` supported in both rows.
+Here `open` means neither sign follows in the selected fragment under
+these rules. A denial would give evidence against the claim.
+
+The three default answers therefore cannot predict the fourth.
+The keyword-only option `joint=True` adds `reading_and_premise` for
+every question. Unlike `reading_delta`, this comparison retains even
+unchanged formulas and repeated questions in order. An unresolved right
+reading stays ambiguous in both right-hand answers, even with a premise.
+The call accepts one canonical signed premise and returns no proof
+certificates. The `--batch` command still compares readings alone.
+
 ### How many documents separate the readings?
 
 `reading_cost` finds a smallest set of columns that preserves every

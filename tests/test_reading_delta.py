@@ -128,6 +128,57 @@ class ReadingDeltaTests(unittest.TestCase):
                 readings.reading_delta(questions, document, {}, {})
 
 
+class JointComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(hasattr(readings, "reading_premise_comparison"))
+        self.compare = readings.reading_premise_comparison
+        parameters = inspect.signature(self.compare).parameters
+        self.assertIn("joint", parameters)
+        self.assertIs(parameters["joint"].kind, inspect.Parameter.KEYWORD_ONLY)
+        self.assertIs(parameters["joint"].default, False)
+        self.left = {"suffering": "divinity"}
+        self.right = {"suffering": "flesh"}
+
+    def test_same_three_verdicts_leave_the_joint_answer_undetermined(self):
+        question = "God suffered"
+        for premise, expected in [("suffered(child,human)", "supported"), ("!mind(word)", "open")]:
+            for document, verdict in [("451", expected), ("Nestorius", "open"), ("431", "supported")]:
+                with self.subTest(document=document, premise=premise):
+                    row, = self.compare([question], document, self.left, self.right, premise,
+                                        joint=True)
+                    if document == "451":
+                        columns = ("baseline", "reading_only", "premise_only")
+                        self.assertEqual([row[c]["verdict"] for c in columns],
+                                         ["opposed", "open", "opposed"])
+                    claim = dialogue.elaborate(question, self.right)
+                    known = dialogue.close([document], local={premise: "trial"})
+                    self.assertEqual(dialogue.status(known, claim), verdict)
+                    self.assertEqual(row["reading_and_premise"],
+                                     {"claim": claim, "verdict": verdict, "ambiguous": False})
+
+    def test_joint_preserves_occurrences_controls_and_default_schema(self):
+        questions = [" God suffered ", "god(word)", "!God suffered", " God suffered ", "one will"]
+        args = (questions, "451", dict(self.left, will="natural"), self.right, "suffered(child,human)")
+        default = self.compare(*args)
+        rows = self.compare(*args, joint=True)
+        self.assertEqual([(r["position"], r["question"]) for r in rows],
+                         list(enumerate(questions, 1)))
+        columns = ["baseline", "reading_only", "premise_only"]
+        for old, new in zip(default, rows, strict=True):
+            self.assertEqual(list(old), ["position", "question", *columns])
+            self.assertEqual(old, {k: new[k] for k in old})
+            self.assertEqual(list(new), [*old, "reading_and_premise"])
+        joint = [r["reading_and_premise"] for r in rows]
+        self.assertEqual(joint[0], joint[3])
+        self.assertEqual(joint[1], {"claim": "god(word)", "verdict": "supported", "ambiguous": False})
+        for column in columns:
+            self.assertEqual(rows[1][column], joint[1])
+        self.assertEqual(joint[2], {"claim": "!suffered(word,human)", "verdict": "opposed",
+                                   "ambiguous": False})
+        self.assertEqual(joint[4], {"claim": None, "verdict": None, "ambiguous": True})
+        self.assertEqual(rows[4]["reading_only"], joint[4])
+
+
 class ReadingBatchTests(unittest.TestCase):
     def setUp(self):
         self.request = {"questions": ["one will"], "left": {"will": "natural"},
@@ -165,6 +216,7 @@ class ReadingBatchTests(unittest.TestCase):
                 self.assertEqual(rows, [])
             else:
                 self.assertEqual(len(rows), 1)
+                self.assertEqual(set(rows[0]), {"position", "question", "left", "right"})
                 self.assertEqual([rows[0][s]["verdict"] for s in ("left", "right")],
                                  ["opposed", "open"])
 
@@ -219,6 +271,7 @@ class ReadingBatchTests(unittest.TestCase):
             ("{", "JSON"), ("{} {}", "JSON"), ("[]", "questions"), ("{}", "right"),
             ('{"questions": [], "left": {}, "right": {}, "right": {}}', "right"),
             (json.dumps(dict(self.request, extra=True)), "exactly"),
+            (json.dumps(dict(self.request, joint=True)), "exactly"),
             (json.dumps(dict(self.request, questions="one will")), "questions"),
             (json.dumps(dict(self.request, left=[])), "left"),
             (json.dumps(dict(self.request, left={"bad": 1}, right={"wills": 2})), "on left"),

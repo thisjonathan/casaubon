@@ -73,8 +73,8 @@ def local_reading_comparison(questions: Sequence[str], local: Mapping[str, str],
 
 def reading_premise_comparison(questions: Sequence[str], document: str,
                                left: Mapping[str, str], right: Mapping[str, str],
-                               premise: str) -> list[dict]:
-    """Vary a reading and a hypothetical premise separately on one document.
+                               premise: str, *, joint: bool = False) -> list[dict]:
+    """Vary a reading and a hypothetical premise separately or together on one document.
 
     >>> from casaubon.readings import reading_premise_comparison
     >>> rows = reading_premise_comparison(
@@ -87,9 +87,10 @@ def reading_premise_comparison(questions: Sequence[str], document: str,
     supported supported supported
     open open opposed
 
-    Baseline uses left. Only reading_only uses right, over the same closure.
-    Premise_only keeps left and adds one canonical signed literal to the
-    document before closure. Rows retain every occurrence in order, starting
+    Baseline uses left and reading_only uses right over the same document closure.
+    Adding one hypothetical canonical signed literal before closure gives
+    premise_only on the left and, with joint=True, reading_and_premise on
+    the right. Rows retain every occurrence in order, starting
     at 1. An unset reading gives no claim or verdict. Open means neither sign
     follows in that fragment. The answers do not include proof certificates.
     """
@@ -100,8 +101,11 @@ def reading_premise_comparison(questions: Sequence[str], document: str,
     local = _hypothetical(premise)
     known = dialogue.close((document,))
     amended = dialogue.close((document,), local=local)
-    return _comparison_rows(questions, baseline=(known, left), reading_only=(known, right),
-                            premise_only=(amended, left))
+    columns = {"baseline": (known, left), "reading_only": (known, right),
+               "premise_only": (amended, left)}
+    if joint:
+        columns["reading_and_premise"] = (amended, right)
+    return _comparison_rows(questions, **columns)
 
 
 def _comparison_rows(questions, **columns):
