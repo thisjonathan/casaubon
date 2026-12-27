@@ -208,6 +208,32 @@ class CollationTests(unittest.TestCase):
         for pair in report["alignments"][1:]:
             self.assertEqual("".join(right or "" for _, right in pair["rows"]), variant.excerpt)
 
+    def test_punctuation_distinguishes_cached_excerpts_in_each_report(self):
+        from casaubon import collation
+
+        latin = next(p for p in catalog.load() if p.language == "la")
+        first = replace(latin, id="first", document=None, grants=(), excerpt="Ūnus, duo.")
+        variant = replace(first, id="variant", excerpt="Ūnus: duo!")
+        copy = replace(first, id="copy", excerpt=" ".join(["Ūnus,", "duo."]))
+        passages = (first, variant, copy)
+        ids = [p.id for p in passages]
+        with patch.object(catalog, "load", return_value=passages), \
+                patch.object(collation, "_words", wraps=collation._words) as scans:
+            for multiplicity in (False, True):
+                for run in (1, 2):
+                    with self.subTest(multiplicity=multiplicity, run=run):
+                        scans.reset_mock()
+                        pairs = self.collate(ids, multiplicity=multiplicity)["alignments"]
+                        self.assertEqual(scans.call_count, 2)
+                        self.assertCountEqual([c.args[0] for c in scans.call_args_list],
+                                              [first.excerpt, variant.excerpt])
+                        self.assertEqual([(p["left"], p["right"]) for p in pairs],
+                                         list(combinations(ids, 2)))
+                        for pair, originals in zip(pairs, combinations(passages, 2)):
+                            for side, passage in enumerate(originals):
+                                text = "".join(row[side] or "" for row in pair["rows"])
+                                self.assertEqual(text, passage.excerpt)
+
     def test_optimal_occurrence_pairs(self):
         self.assertIn("multiplicity", inspect.signature(self.collate).parameters)
         for first, second, multiple in [
