@@ -126,6 +126,10 @@ class CitationExportTests(unittest.TestCase):
              r"suffered argument 1 needs Person, got wo\u200brd (unknown term)."),
             ("Leo28", "suffered(wo\nrd,human)",
              r"suffered argument 1 needs Person, got wo\nrd (unknown term)."),
+            ("Leo28", r"suffered(wo\u200brd,human)",
+             r"suffered argument 1 needs Person, got wo\\u200brd (unknown term)."),
+            ("Leo28", r"suffered(wo\nrd,human)",
+             r"suffered argument 1 needs Person, got wo\\nrd (unknown term)."),
             ("Leo82", "suffered(human,word)",
              "Unknown document 'Leo82'. Run python3 -m casaubon list."),
             ("Leo28", "suffered(human,word)",
@@ -144,6 +148,11 @@ class CitationExportTests(unittest.TestCase):
                     self.assertEqual(result.stdout, b"")
                     self.assertEqual(result.stderr.partition(b": error: ")[2],
                                      (message + "\n").encode("utf-8"))
+                    if document == "Leo28":
+                        with self.assertRaises(SortError) as error:
+                            self.render(document, claim, html=bool(flags))
+                        payload = result.stderr.partition(b": error: ")[2].decode("utf-8")
+                        self.assertEqual(payload.splitlines(), [error.exception.diagnostic()])
             with self.subTest(flags=flags, recovery=True):
                 result = subprocess.run([*command, "Leo28", "suffered(word,human)", *flags],
                                         cwd=ROOT, capture_output=True)
@@ -152,11 +161,22 @@ class CitationExportTests(unittest.TestCase):
                 self.assertEqual(sha256(result.stdout).hexdigest(), digest)
 
     def test_renderers_preserve_claim_exceptions(self):
-        for render in (self.render, self.paired_renderer()):
+        def render_html(document, claim):
+            return self.render(document, claim, html=True)
+
+        for render in (self.render, self.paired_renderer(), render_html):
             with self.assertRaises(SortError) as error:
                 render("Leo28", "suffered(wo\nrd,human)")
             self.assertEqual(error.exception.value, "wo\nrd")
             self.assertIn("wo\nrd", str(error.exception))
+            for value in ("", "wo\u200brd"):
+                with self.subTest(renderer=render.__name__, value=value):
+                    with self.assertRaises(SortError) as error:
+                        render("Leo28", f"suffered({value},human)")
+                    self.assertEqual(error.exception.value, value)
+                    self.assertEqual(error.exception.position, 1)
+                    self.assertEqual(str(error.exception),
+                                     f"suffered argument 1 needs Person, got {value} (unknown term).")
             with self.assertRaisesRegex(ValueError, "Unknown document 'Leo82'"):
                 render("Leo82", "suffered(human,word)")
 
