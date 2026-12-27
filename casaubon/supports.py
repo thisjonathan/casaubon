@@ -167,7 +167,7 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
             routes = losing[sign]
             if winning is None and not routes:
                 signed[sign] = None
-            elif unavailable or (winning is not None and routes == winning[sign]):
+            elif unavailable or (winning is not None and _implies(winning[sign], routes)):
                 signed[sign] = ()
             else:
                 survivors = () if winning is None else (winning[sign],) + protected
@@ -184,6 +184,20 @@ def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinat
             families[direction] = signed
     report.update(truncated=False, families=families)
     return report
+
+
+def _implies(winning, losing):
+    """Does every way of keeping the winning sign also keep the losing sign?"""
+    if winning == losing or not winning:
+        return True
+    # Evidence pairs and rule labels are disjoint. Any cut hitting a
+    # contained losing requirement also hits the winning requirement.
+    targets = [frozenset(e + r) for e, r in losing]
+    for evidence, permissions in winning:
+        kept = frozenset(evidence + permissions)
+        if not any(target <= kept for target in targets):
+            return False
+    return True
 
 
 def _cut_family(routes, survivors, report):

@@ -308,6 +308,79 @@ class SupportTests(unittest.TestCase):
                     self.assertEqual(retained[side][HUMAN], (
                         with_rule, (tuple(sorted((*evidence_only[0], leo))), ())))
 
+    def test_directional_inclusion_against_restricted_closure(self):
+        compare = self.api.compare_withdrawals
+        doc = "Cyril12"
+        direct = (doc, HUMAN)
+        crucified = (doc, "crucified(word,human)")
+        options = dict(docs=[doc], rules=["cross"], left_omit=[crucified], right_omit=[direct])
+        for unit, checks in (("grant", 3), ("passage", 2)):
+            def key(grant):
+                return grant if unit == "grant" else (doc, DOCS[doc].claims[grant[1]])
+
+            keys = sorted({key(direct), key(crucified)}) + ["cross"]
+            trials = {}
+            for mask in range(1 << len(keys)):
+                lost = frozenset(k for i, k in enumerate(keys) if mask & (1 << i))
+                rules = {k: r for k, r in RULES.items() if k not in lost}
+                trials[lost] = tuple(closure({g[1]} if key(g) not in lost else set(), rules)
+                                     for g in (direct, crucified))
+
+            report = compare(HUMAN, unit=unit, max_requirements=5, max_combinations=checks, **options)
+            self.assertFalse(report["truncated"])
+            self.assertEqual(report["requirement_checks"], 5)
+            self.assertEqual(report["combination_checks"], checks)
+            families = report["families"]
+            for side in ("left_only", "right_only"):
+                for sign in (HUMAN, flip(HUMAN)):
+                    valid = {lost for lost, (left, right) in trials.items()
+                             if sign in (left - right if side == "left_only" else right - left)}
+                    minima = {s for s in valid if not any(t < s for t in valid)}
+                    self.assertEqual({frozenset(e + r) for e, r in families[side][sign]}, minima)
+            left = (((), ("cross",)),)
+            if unit == "grant":
+                left += (((crucified,), ()),)
+            self.assertEqual(families["left_only"][HUMAN], left)
+            self.assertEqual(families["right_only"][HUMAN],
+                             (((direct,), ()),) if unit == "grant" else ())
+            swapped = compare(flip(HUMAN), unit=unit, max_combinations=checks,
+                              **dict(options, left_omit=[direct], right_omit=[crucified]))
+            self.assertEqual(swapped["families"], dict(left_only=families["right_only"],
+                                                       right_only=families["left_only"]))
+            for limits in (dict(max_requirements=4), dict(max_combinations=checks - 1)):
+                partial = compare(HUMAN, unit=unit, **options, **limits)
+                self.assertTrue(partial["truncated"])
+                self.assertIsNone(partial["families"])
+
+    def test_directional_inclusion_with_constraints(self):
+        compare = self.api.compare_withdrawals
+        denial = flip(PRIOR)
+        # Both accounts retain the local premise. Only the right can prove
+        # the denial, so no cut of its proof is needed for the left.
+        options = dict(docs=["325"], left_omit=[("325", denial)],
+                       local={HUMAN: "trial"}, preserve=[HUMAN], absent=[PRIOR])
+        report = compare(PRIOR, max_combinations=0, **options)
+        self.assertFalse(report["truncated"])
+        self.assertEqual(report["families"], {
+            "left_only": {PRIOR: (), denial: ()},
+            "right_only": {PRIOR: (), denial: (((), ()),)}})
+        blocked = compare(PRIOR, **dict(options, absent=[denial]))
+        self.assertEqual(blocked["families"]["right_only"][denial], ())
+
+        # Removing crucifixion while keeping a hypothetical local denial
+        # leaves direct suffering available only at grant scale.
+        crucified = ("Cyril12", "crucified(word,human)")
+        options = dict(docs=["Cyril12"], rules=["cross"], left_omit=[crucified],
+                       right_omit=[("Cyril12", HUMAN)], local={flip(HUMAN): "trial"},
+                       preserve=[flip(HUMAN)], absent=[crucified[1]])
+        empty = {HUMAN: (), flip(HUMAN): ()}
+        for unit, limit in (("passage", 4), ("grant", 6)):
+            report = compare(HUMAN, unit=unit, max_combinations=limit, **options)
+            self.assertEqual(report["requirement_checks"], 7)
+            losses = (((crucified,), ()),) if unit == "grant" else ()
+            self.assertEqual(report["families"], dict(
+                left_only={HUMAN: losses, flip(HUMAN): ()}, right_only=empty))
+
     def test_compare_withdrawals_signed_local_and_shared_limits(self):
         self.assertTrue(callable(getattr(self.api, "compare_withdrawals", None)))
         compare = self.api.compare_withdrawals

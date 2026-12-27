@@ -320,6 +320,34 @@ cut preserves every one of those proofs by monotonicity. Thus filtering
 the minimal cuts is complete. This is the downward closure under withdrawal
 corresponding to [upward closure under addition](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
 
+### Can the inference outlast the testimony?
+
+Suppose two editors divide [Anathema 12](../../sources/catalog.json#L125-L140)
+between them. The left records only suffering in the flesh, the right
+only crucifixion in the flesh. Both establish suffering while the reader
+accepts `cross`. At passage scale the right needs everything the left
+needs **and** permission to infer suffering. Withholding that permission
+leaves only the left with a proof. No withdrawal can leave only the right,
+since losing the passage would take the premise of the inference with it.
+
+The [two derivations in Agda](../../agda/GrantSupports.agda#L187-L203)
+share a document leaf. What happens if the editor can withdraw the grants
+separately? The reader can now retract the direct attribution of suffering
+without disturbing the argument from crucifixion. In the other direction,
+withdrawing the crucifixion grant works just as well as withholding
+`cross`. The [registered reading](../../sources/04-ephesus/case.json#L51-L60)
+still grants both clauses. The difference lies in what can be lost together.
+
+This is the directional form of the [minimal support criterion](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
+For a given sign, **the right can never succeed alone exactly when each
+minimal right requirement contains some minimal left requirement**, counting
+both evidence and permissions. Keeping any right proof then keeps a left
+proof. Conversely, if a right requirement contains no left one, retaining
+just those optional inputs alongside the fixed premises witnesses a
+right-only proof. This converse assumes independent withdrawals. Requiring
+other signs to survive or disappear can rule out that witness, but cannot
+make an impossible direction possible.
+
 ### When must the other account fall silent?
 
 The [opening clause of §4 in Arius’s letter](../../sources/catalog.json#L18-L31)
@@ -631,6 +659,37 @@ requirement calculation. Cut products run left-only first, query before
 opposite sign within each direction. As above, either cutoff suppresses
 all families. Graph construction, minimization comparisons and tests for
 surviving proofs fall outside the counters. Growth can be exponential.
+
+### Skip an impossible direction
+
+```python
+from casaubon.supports import compare_withdrawals
+
+q = "suffered(word,human)"
+direct = ("Cyril12", q)
+crucified = ("Cyril12", "crucified(word,human)")
+for unit, budget in (("passage", 2), ("grant", 3)):
+    report = compare_withdrawals(
+        q, docs=["Cyril12"], rules=["cross"], unit=unit,
+        left_omit=[crucified], right_omit=[direct],
+        max_requirements=5, max_combinations=budget)
+    assert not report["truncated"]
+    assert report["requirement_checks"] == 5
+    assert report["combination_checks"] == budget
+    print(unit, report["families"])
+```
+
+At passage scale the two checks try losing the passage and withholding
+`cross`. Only the latter leaves a left proof. Inclusion settles the reverse
+direction before any cut products are formed. At grant scale the third
+check finds the right-only withdrawal of `direct`. A budget of two there
+suppresses **all** families, including the two left-only minima.
+
+The inclusion test uses completed requirements for each sign. With
+*m* and *n* minimal requirements it can take up to *m* × *n* subset
+comparisons per direction, each examining up to the size of the smaller
+set. Neither budget charges for these comparisons or for building the
+sets. A saving in cut products therefore need not shorten the run.
 
 ### Keep a signed denial in both accounts
 
