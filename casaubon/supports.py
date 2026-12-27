@@ -8,9 +8,10 @@ import sys
 from . import catalog, coverage
 from .corpus import DOCS, RULES
 from .dialogue import flip, status, typed
-from .provenance import build_graph
+from .provenance import build_graph, minimal_requirements
 from .rulecheck import dependencies
 from .sensitivity import _required_rules, _selection
+from .theory import minimal
 
 
 def _excerpt_index(pool):
@@ -19,14 +20,18 @@ def _excerpt_index(pool):
             for doc in inventory["documents"] for row in doc["grants"]}
 
 
-def _routes(graph, root, links=None):
-    """Keep every enabled alternative below this sign, sharing premise nodes."""
-    needed = {root}
+def _subgraph(graph, roots):
+    """Keep every enabled alternative below the roots, premises first."""
+    needed = set(roots)
     for claim in reversed(graph):
         if claim in needed:
             for step in graph[claim]:
                 needed.update(step.get("premises", ()))
-    routes = {claim: graph[claim] for claim in graph if claim in needed}
+    return {claim: graph[claim] for claim in graph if claim in needed}
+
+
+def _routes(graph, root, links=None):
+    routes = _subgraph(graph, (root,))
     if links is not None:
         for claim, steps in routes.items():
             routes[claim] = [
@@ -75,9 +80,67 @@ def _passage_survivors(graph, withdrawals):
     return survivors
 
 
+def _trial_unions(routes, withdrawals, report):
+    """Intersect upward-closed trial families, or return None at the limit."""
+    passages = sorted({p for evidence, _ in routes for p in evidence})
+    current = {frozenset()}
+    for omitted in [None, *withdrawals]:
+        for lost in [None, *passages]:
+            # Project only after filtering. A larger document set may
+            # supply a premise lost by a smaller one in this trial.
+            choices = minimal(frozenset(doc for doc, _ in evidence)
+                              for evidence, rules in routes
+                              if lost not in evidence and omitted not in rules)
+            if not choices:
+                return frozenset()
+            cost = len(current) * len(choices)
+            if report["union_checks"] + cost > report["max_unions"]:
+                return None
+            report["union_checks"] += cost
+            current = minimal(a | b for a in current for b in choices)
+    return current
+
+
+def _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions):
+    """Build the full graph once and reuse it if the pool is itself minimal."""
+    supports = report["supports"]
+    pool = tuple(pool)
+    graph = build_graph(pool)
+    result = minimal_requirements(dict(graph=_subgraph(graph, supports), signs=supports),
+                                  rules=withdrawals, max_checks=max_requirements)
+    report.update(passage_requirements=True, checked=1, truncated=True,
+                  max_requirements=max_requirements, requirement_checks=result["checked"],
+                  max_unions=max_unions, union_checks=0)
+    if result["truncated"]:
+        return report
+
+    targets = {}
+    for sign, routes in result["families"].items():
+        minima = _trial_unions(routes, withdrawals, report)
+        if minima is None:
+            return report
+        for members in minima:
+            targets.setdefault(tuple(sorted(members)), []).append(sign)
+
+    for subset in sorted(targets, key=lambda keys: (len(keys), keys)):
+        if subset == pool:
+            evidence = graph
+        else:
+            if report["checked"] == report["max_checks"]:
+                return report
+            evidence = build_graph(subset)
+            report["checked"] += 1
+        for sign in targets[subset]:
+            supports[sign].append(dict(documents=list(subset), graph=_routes(evidence, sign, links)))
+    report["truncated"] = False
+    report["full_status"] = status({sign for sign, rows in supports.items() if rows}, report["query"])
+    return report
+
+
 def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
             supplier_inclusion=False, survive_rules=(), trial_inclusion=False,
-            survive_passage_loss=False):
+            survive_passage_loss=False, passage_requirements=False,
+            max_requirements=4096, max_unions=4096):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
     All switches require booleans. With relevant_only, search
@@ -90,7 +153,9 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     loss at baseline and in each omission trial, disabling both shortcuts. The certified
     field records completion by the selected audit. Graphs retain all
     baseline proofs. The full verdict uses only the surviving signs.
-    Each subset, including the empty one, costs one check.
+    With passage_requirements and survive_passage_loss, compute minima from
+    the full graph under separate seed/product and trial union limits.
+    Each graph build costs one check, including the full graph in this mode.
     """
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
@@ -104,6 +169,11 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         raise ValueError("trial_inclusion must be a boolean.")
     if type(survive_passage_loss) is not bool:
         raise ValueError("survive_passage_loss must be a boolean.")
+    if type(passage_requirements) is not bool:
+        raise ValueError("passage_requirements must be a boolean.")
+    for name, limit in (("max_requirements", max_requirements), ("max_unions", max_unions)):
+        if type(limit) is not int or limit < 0:
+            raise ValueError(f"{name} must be a nonnegative integer.")
     withdrawals = _selection(survive_rules, RULES, "rule")
     query = typed(query)
     if isinstance(docs, str):
@@ -142,6 +212,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         if (not survive_passage_loss and (not withdrawals or trial_inclusion)
                 and 2 <= len(pool) < max_checks):
             trials = {key: {} for key in withdrawals or [None]}
+    if survive_passage_loss and passage_requirements:
+        return _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions)
     for size in range(len(pool) + 1):
         # Test before charging for the first pair, even at the exact limit.
         if size == 2 and trials is not None:

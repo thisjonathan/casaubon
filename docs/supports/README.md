@@ -167,6 +167,41 @@ preserves each surviving proof. The earlier bound of two witnesses
 counted only the two rule trials, whereas each can now be combined
 with different losses of evidence.
 
+## Can Chalcedon supply what Cyril’s letter has lost?
+
+Suppose “Cyril II, union and birth” drops out of `431`. We still have
+the child’s suffering. The [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
+(`451`, “Definition, final confession”) supplies the identity of the
+child with the Word. As long as the reader accepts `passion`, the two
+fragments together recover the attribution that neither can now make
+alone. Before the loss, `431` sufficed by itself. Reducing the proofs
+to minimal sets of documents at that point would discard the very
+argument we need after the loss.
+
+Yet **Chalcedon appears in none of the five minimal sets** that survive
+every trial across the collection. It can replace the identification,
+but it cannot replace the suffering clause. If that clause is lost
+and the reader withholds `cross`, only a direct assertion will do.
+The twelfth anathema and Gregory’s letter together give us two such
+assertions, so one always remains. With just one of the two, we must
+allow for the loss of its passage. We then need `431` when the reader
+withholds `cross` and either `553` or `Leo28` when the reader withholds
+`passion`. These choices give the other four minima. Reading Leo’s
+*dicitur* as mere report would remove the two triples that rely on
+his letter while leaving the pair intact.
+
+The [minimal passage and rule requirements](../provenance/README.md#which-of-the-four-proofs-can-decide-the-verdict)
+let us apply the same minimal-union argument even when witnesses divide
+the premises. A proof survives a trial precisely when its requirements
+avoid the withdrawals. Whenever a proof survives, any alternative
+requiring a subset of its passages and permissions survives too.
+The minimal alternatives therefore suffice. **Only after filtering
+for the trial can we project the survivors to their document keys.**
+A pool succeeds exactly when it contains one of the resulting sets. Combining
+trials by union allows the proof to change while the pool stays fixed.
+After each combination we can discard supersets, since adjoining the
+same further witnesses preserves inclusion.
+
 ## Reproducing the comparison
 
 ### Test individual withdrawals in Python
@@ -233,10 +268,55 @@ to any premise is indispensable to that inference, but only a passage
 required by every alternative can defeat the conclusion on its own.
 The returned graphs still show all baseline routes. Neither supplier
 audit accounts for passage loss, so requesting either applicable audit
-leaves `certified` false. For *k* searched documents completion takes
+leaves `certified` false. By default, for *k* searched documents completion takes
 2^k checks including the empty set. Seven checks here find the three
 pairs in the first search and no support in the second. Both reports
 remain truncated with `full_status` null until the eighth check.
+
+### Combine passage requirements across all 22 documents
+
+```python
+from casaubon.corpus import DOCS
+from casaubon.supports import analyze
+
+q = "suffered(word,human)"
+r = analyze(q, docs=DOCS, survive_passage_loss=True, survive_rules=["cross", "passion"],
+            passage_requirements=True, max_checks=6, max_requirements=20, max_unions=442)
+assert not r["truncated"] and r["full_status"] == "supported"
+assert (r["checked"], r["requirement_checks"], r["union_checks"]) == (6, 20, 442)
+assert not r["supports"]["!" + q]
+assert [s["documents"] for s in r["supports"][q]] == [
+    ["Cyril12", "Gregory101"],
+    ["431", "553", "Cyril12"], ["431", "553", "Gregory101"],
+    ["431", "Cyril12", "Leo28"], ["431", "Gregory101", "Leo28"],
+]
+```
+
+The Python switch `passage_requirements` defaults to `False` and takes
+effect only with `survive_passage_loss=True`. Three limits cover both
+signs together.
+
+* `max_checks` pays for the full searched pool first, then one graph per
+  distinct minimum in size and key order. A minimum equal to the pool
+  reuses its graph, as do minima shared by the signs. The graphs retain
+  all baseline proofs, even those redundant for survival.
+* `max_requirements` pays for one seed per step and one union per pair
+  in each premise product of [`minimal_requirements`](../../casaubon/provenance.py)
+  on the graph below the two signs. Here seven positive alternatives
+  involve eight passages. Losing any other passage leaves them intact.
+* `max_unions` pays for every pair of sets combined across trials,
+  starting with the empty set. Here each of three rule settings has
+  nine passage settings including no loss. The 442 unions count
+  candidates before duplicates and supersets are removed.
+
+The last two bounds each default to 4096 and accept nonnegative integers.
+Neither counts the comparisons needed to minimize a family, which can
+grow exponentially. If a seed or a whole product exceeds the remaining
+budget, the search stops before charging it and returns no rows. If the
+graph limit interrupts the final listing, earlier rows remain available.
+Either cutoff gives `truncated=True` and `full_status=None`. For example,
+441 unions leave the answer unsettled, while five graph builds with
+both other limits as shown return the first four minima.
 
 ### Bound the search across all 22 documents
 
@@ -424,7 +504,7 @@ such as `0` raises `ValueError` before the search or catalog lookup begins.
 The API validates the switches in the order listed.
 On the command line, omitting a switch leaves that option off.
 
-Each subset costs one check, including the empty set. The search visits
+In ordinary enumeration each subset costs one check, including the empty set. The search visits
 subsets by size, then lexicographically, keeping a separate list for each
 sign. A successful set is discarded if it contains an earlier result
 for that sign. Since every successful proper subset contains a minimum

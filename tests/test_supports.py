@@ -380,6 +380,106 @@ class SupportTests(unittest.TestCase):
         self.assertEqual([r["documents"] for r in result["supports"][denial]], [["First", "Second"]])
         self.assertEqual([r["documents"] for r in result["supports"][HUMAN]], [["Split"]])
 
+    def test_passage_requirements_all_documents(self):
+        self.assertIn("passage_requirements", signature(self.api.analyze).parameters)
+        options = dict(survive_passage_loss=True, survive_rules=["cross", "passion"])
+        six = ["431", "451", "553", "Cyril12", "Gregory101", "Leo28"]
+        baseline = self.api.analyze(HUMAN, docs=six, max_checks=64, **options)
+        self.assertEqual(baseline["checked"], 64)
+        self.assertFalse(baseline["truncated"])
+        self.assertEqual(len(DOCS), 22)
+        expected = [
+            ["Cyril12", "Gregory101"],
+            ["431", "553", "Cyril12"], ["431", "553", "Gregory101"],
+            ["431", "Cyril12", "Leo28"], ["431", "Gregory101", "Leo28"],
+        ]
+        with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+            result = self.api.analyze(HUMAN, docs=DOCS, max_checks=6,
+                                      passage_requirements=True, **options)
+        self.assertEqual([list(c.args[0]) for c in build.call_args_list],
+                         [sorted(DOCS), *expected])
+        self.assertEqual(result["checked"], build.call_count)
+        self.assertFalse(result["truncated"])
+        self.assertEqual(result["full_status"], "supported")
+        self.assertEqual(list(result["supports"]), [HUMAN, flip(HUMAN)])
+        self.assertEqual([r["documents"] for r in result["supports"][HUMAN]], expected)
+        self.assertEqual(result["supports"][flip(HUMAN)], [])
+        self.assertEqual(result["supports"], baseline["supports"])
+
+    def test_passage_requirements_limits(self):
+        for name in ("passage_requirements", "max_requirements", "max_unions"):
+            self.assertIn(name, signature(self.api.analyze).parameters)
+        options = dict(docs=DOCS, survive_rules=["cross", "passion"],
+                       survive_passage_loss=True, passage_requirements=True)
+        full = self.api.analyze(flip(HUMAN), max_checks=6, **options)
+        self.assertEqual(full["full_status"], "opposed")
+        self.assertEqual(full["requirement_checks"], 20)
+        self.assertEqual(full["union_checks"], 442)
+        limits = dict(max_requirements=full["requirement_checks"],
+                      max_unions=full["union_checks"], max_checks=6)
+        exact = self.api.analyze(flip(HUMAN), **limits, **options)
+        self.assertFalse(exact["truncated"])
+        self.assertEqual(exact["supports"], full["supports"])
+        for name in limits:
+            bounds = dict(limits)
+            bounds[name] -= 1
+            with self.subTest(name=name), patch.object(
+                    self.api, "build_graph", wraps=self.api.build_graph) as build:
+                result = self.api.analyze(flip(HUMAN), **bounds, **options)
+                self.assertTrue(result["truncated"])
+                self.assertIsNone(result["full_status"])
+                self.assertEqual(result["checked"], build.call_count)
+                self.assertEqual(build.call_count, 5 if name == "max_checks" else 1)
+                self.assertLessEqual(result["requirement_checks"], bounds["max_requirements"])
+                self.assertLessEqual(result["union_checks"], bounds["max_unions"])
+                self.assertEqual(result["supports"][HUMAN],
+                                 full["supports"][HUMAN][:build.call_count - 1])
+        for name in ("max_requirements", "max_unions"):
+            for value in (-1, True, 1.5):
+                with self.assertRaisesRegex(ValueError, name):
+                    self.api.analyze(HUMAN, max_checks=1, **options, **{name: value})
+        with self.assertRaisesRegex(ValueError, "passage_requirements"):
+            self.api.analyze(HUMAN, docs=[], max_checks=1, passage_requirements=1)
+
+    def test_passage_requirements_split_identity(self):
+        self.assertIn("passage_requirements", signature(self.api.analyze).parameters)
+        identity = "sameperson(child,word)"
+        lost = "Cyril II, union and birth"
+        self.assertEqual(DOCS["431"].claims[identity], lost)
+        self.assertEqual(DOCS["451"].claims[identity], "Definition, final confession")
+        remaining = {p for p, loc in DOCS["431"].claims.items() if loc != lost}
+        self.assertNotIn(HUMAN, closure(remaining, RULES))
+        self.assertIn(HUMAN, closure(remaining | set(DOCS["451"].claims), RULES))
+        # Hypothetically add a second route at the identity locator. It
+        # covers loss of the suffering clause, but disappears with identity.
+        claims = dict(DOCS["431"].claims)
+        claims["crucified(word,human)"] = lost
+        options = dict(docs=["451", "431"], survive_passage_loss=True)
+        with patch.dict(DOCS, {"431": replace(DOCS["431"], claims=claims)}):
+            baseline = self.api.analyze(HUMAN, max_checks=4, **options)
+            result = self.api.analyze(HUMAN, max_checks=1, passage_requirements=True, **options)
+        self.assertFalse(result["truncated"])
+        self.assertEqual(result["checked"], 1)
+        self.assertEqual(result["supports"], baseline["supports"])
+        self.assertEqual([r["documents"] for r in result["supports"][HUMAN]], [["431", "451"]])
+
+    def test_passage_requirements_shared_signed_minimum(self):
+        self.assertIn("passage_requirements", signature(self.api.analyze).parameters)
+        denial = flip(HUMAN)
+        # Two hypothetical witnesses each supply both signs at one locator.
+        doc = replace(DOCS["431"], claims={HUMAN: "a", denial: "a"})
+        options = dict(docs=["First", "Second", "451"], survive_passage_loss=True)
+        with patch.dict(DOCS, {"First": doc, "Second": doc}):
+            baseline = self.api.analyze(denial, max_checks=8, **options)
+            with patch.object(self.api, "build_graph", wraps=self.api.build_graph) as build:
+                result = self.api.analyze(denial, max_checks=2, passage_requirements=True, **options)
+        self.assertEqual(build.call_count, 2)
+        self.assertEqual(result["full_status"], "both")
+        self.assertEqual(list(result["supports"]), [denial, HUMAN])
+        self.assertEqual(result["supports"], baseline["supports"])
+        for rows in result["supports"].values():
+            self.assertEqual([r["documents"] for r in rows], [["First", "Second"]])
+
     def test_trial_inclusion_all_documents(self):
         self.assertIn("trial_inclusion", signature(self.api.analyze).parameters)
         rules = ["cross", "passion"]
