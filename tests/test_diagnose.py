@@ -54,6 +54,18 @@ class BindingTests(unittest.TestCase):
                               *((str(good), n, "BINDING", "binding") for n in (1, 2, 4, 6, 10))])
             self.assertEqual(rows, [row for path in (bad, "bad\0path", good)
                                     for row in check_input(path, ranges=True, proof_links=True)])
+            self.assertEqual((rows[2]["severity"], rows[2]["range"]), ("error", None))
+            # Check the history independently of the check_input call shared by both paths.
+            history = rows[3:]
+            self.assertEqual([(r["line"], r["state"], r["end"], r["shadows"], r["queries"])
+                              for r in history],
+                             [(1, "superseded", 10, [[4, 8]], [9]),
+                              (2, "active", None, [[6, 8]], [9]),
+                              (4, "popped", 8, [], [5]),
+                              (6, "popped", 8, [], [7]),
+                              (10, "active", None, [], [])])
+            self.assertEqual({r["line"]: r["proof_links"] for r in history if r["kind"] == "reading"},
+                             {1: [{"commitment": 2, "query": 9}], 4: [], 10: []})
 
     def cli(self, *args, data="", status=0):
         result = subprocess.run([sys.executable, "-B", "-m", "casaubon.lint", *args],
