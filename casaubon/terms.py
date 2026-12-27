@@ -66,7 +66,7 @@ class SortError(ValueError):
         """List close predicate or sort-compatible argument spellings without retrying."""
         if type(limit) is not int or limit < 0:
             raise ValueError("limit must be a nonnegative integer.")
-        if not isinstance(self.value, str) or not self.value:
+        if not issubclass(type(self.value), str) or not self.value:
             return Suggestions((), False)
         if self.code == "unknown_predicate":
             candidates = PREDS
@@ -148,7 +148,7 @@ def _domain(head, args):
 
 
 def _check_argument(head, position, expected, value, *, parsed=False):
-    if parsed and not isinstance(value, str):
+    if parsed and not issubclass(type(value), str):
         raise SortError(f"{head} argument {position} needs a term name.",
                         code="unknown_term", head=head, position=position,
                         expected="str", actual=type(value).__name__, value=value)

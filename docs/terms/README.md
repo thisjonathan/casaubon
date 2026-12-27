@@ -253,6 +253,10 @@ with patch.dict(SORTS, Person=tuple(selection)):
   iteration starts over and constructs atoms on demand. Input domains
   are held in memory and the Cartesian product is never materialized.
 * Filters are validated at construction even for zero results.
+  A bound name must be a string or an instance of a subclass of `str`.
+  Even if another object hashes and compares like `"word"`, `GroundAtoms`
+  rejects it before looking up the name. The error reports `unknown_term`
+  with `expected="str"` and offers no spelling hints.
   `SortError` identifies unknown predicates, unknown terms, wrong sorts
   and invalid positions. For code `position`, `expected` gives the arity
   and `actual` the supplied index. Invalid limits, binding containers or
