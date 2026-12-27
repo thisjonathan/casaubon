@@ -10,7 +10,6 @@ from tempfile import TemporaryDirectory
 
 from . import catalog, dialogue, library
 from .registry import CASES, DOCS
-from .replay_html import trace
 
 
 _VIEWS = {"case": "Cases", "document": "Documents",
@@ -103,26 +102,39 @@ def _cards(passages, closures):
         lines = case.path.read_text(encoding="utf-8").splitlines()
         used = set()
         turns = []
-        for step in trace(lines, case.name):
-            used.update(step.shared)
-            for voice in step.voices.values():
-                used.update(voice.books)
-            if not step.text.strip():
+        session = dialogue.Session(label=case.name)
+        for text in lines:
+            try:
+                reply = session.turn(text)
+            except ValueError as error:
+                raise ValueError(f"{case.name}:{session.line} {error}") from error
+            if not text.strip():
                 continue
-            line_key = f"{n}-line-{step.line}"
-            turn = f"<b>{step.line}</b> <code>{escape(step.text)}</code>"
-            for i, answer in enumerate(step.answers):
-                _, _, claim, verdict, _ = answer.sample
+            # Only these accepted moves introduce documents. A pop can
+            # restore a selection, but it has already been counted.
+            command = text.partition("#")[0].strip()
+            words = command.split(None, 2)
+            if command.startswith("use "):
+                used.update(session.books)
+            elif words[1:2] == ["uses"]:
+                used.update(session.voices[words[0]].books)
+
+            line_key = f"{n}-line-{session.line}"
+            turn = f"<b>{session.line}</b> <code>{escape(text)}</code>"
+            for i, (_, _, claim, verdict, _) in enumerate(session.samples):
                 turn += " · " + _link("claim", claim)
                 phase = ""
-                if step.reply[0].startswith("BEFORE COMMITMENT "):
+                if reply[0].startswith("BEFORE COMMITMENT "):
                     phase = "New clash after commitment · " if i else "Before commitment · "
                 judgments[claim].append(
-                    _link("case", line_key, f"{case.name} · line {step.line}") +
-                    f" · {escape(step.text)} · {phase}{verdict.upper()}")
-            if step.reply:
-                turn += "<pre>" + escape("\n".join(step.reply)) + "</pre>"
+                    _link("case", line_key, f"{case.name} · line {session.line}") +
+                    f" · {escape(text)} · {phase}{verdict.upper()}")
+            session.samples.clear()
+            if reply:
+                turn += "<pre>" + escape("\n".join(reply)) + "</pre>"
             turns.append(f'<li id="case-{line_key}" tabindex="-1">{turn}</li>')
+        if session.stack:
+            raise ValueError(f"{case.name} has unclosed suppositions")
         for k in sorted(used):
             used_in[k].append(_link("case", n, case.name))
         role = "Constructed exercise" if not case.books and not used else "No new documents"

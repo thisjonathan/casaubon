@@ -1,5 +1,6 @@
 """Check collection coverage against the registry and interpreter."""
 from contextlib import contextmanager
+from copy import deepcopy
 from html import escape, unescape
 from io import StringIO
 import os
@@ -86,6 +87,61 @@ class CollectionTests(unittest.TestCase):
         guide = ROOT / "docs/collection/README.md"
         self.assertTrue(guide.is_file())
         self.assertIn("collection.html#case-07-line-11", guide.read_text(encoding="utf-8"))
+
+    def render_exercise(self, lines):
+        with TemporaryDirectory() as folder:
+            case = replace(CASES["10"], folder=Path(folder) / CASES["10"].name)
+            case.folder.mkdir()
+            case.path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            with patch.object(self.collection, "CASES", {"10": case}):
+                return self.collection.render()
+
+    def test_selections_do_not_copy_voice_maps(self):
+        from casaubon import replay_html
+
+        copies = []
+
+        def record_copy(voices):
+            copies.append(len(voices))
+            return deepcopy(voices)
+
+        with patch.object(replay_html, "deepcopy", record_copy), \
+                patch.object(dialogue, "deepcopy", record_copy):
+            page = self.render_exercise(["V000 uses 2014", "V001 uses 2014"])
+            self.assertIn("V001 uses supplementary documents = 2014", page)
+            self.assertEqual(copies, [])
+            for size in (32, 128, 512):
+                for fresh in (False, True):
+                    with self.subTest(size=size, fresh=fresh):
+                        lines = ["use 681"]
+                        lines.extend(f"V{i if fresh else 0:03} uses 2014" for i in range(size))
+                        lines.append("V000 ? count(personalwills,one)")
+                        page = self.render_exercise(lines)
+                        self.assertIn("SUPPORTED  count(personalwills,one)", page)
+                        self.assertEqual(copies, [])
+
+    def test_selection_history_and_commitment_phases(self):
+        page = self.render_exercise([
+            "use 681", "push", "use 381", "B uses 2014", "B uses 2014 # repeated",
+            "B uses none", "pop", "", "# use 325", "A + count(naturalwills,one)",
+        ])
+        cards = dict(re.findall(r'<article id="([^"]+)"[^>]*>(.*?)</article>', page, re.S))
+        selected = ["2014", "381", "681"]
+        case = cards["case-10"]
+        self.assertEqual(re.findall(r'href="#document-(\w+)"', case), selected)
+        for key in DOCS:
+            self.assertEqual(cards["document-" + key].count('href="#case-10"'),
+                             int(key in selected), key)
+        turns = dict(re.findall(r'<li id="case-10-line-(\d+)"[^>]*>(.*?)</li>', case, re.S))
+        self.assertEqual(list(turns), "1 2 3 4 5 6 7 9 10".split())
+        one, two = "count(naturalwills,one)", "count(naturalwills,two)"
+        self.assertEqual(re.findall(r'href="#claim-([^"]+)"', turns["10"]), [one, one, two])
+        for claim, phases in [(one, ["Before commitment · OPPOSED",
+                                     "New clash after commitment · BOTH"]),
+                              (two, ["New clash after commitment · BOTH"])]:
+            links = re.findall(r'href="#case-10-line-(\d+)">10-premises · line (\d+)</a>'
+                               r' · A \+ count\(naturalwills,one\) · ([^<]+)', cards["claim-" + claim])
+            self.assertEqual(links, [("10", "10", phase) for phase in phases])
 
     def test_transcription_search_boundaries(self):
         page = self.collection.render()
