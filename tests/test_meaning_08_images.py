@@ -1,4 +1,5 @@
 """A local premise can separate readings without changing the icon grants."""
+import inspect
 import json
 import unittest
 
@@ -6,6 +7,39 @@ from casaubon import dialogue, readings
 
 
 class ImagePremiseTests(unittest.TestCase):
+    def test_reading_table_keeps_the_cross_local_to_the_trial(self):
+        self.assertIn("premise", inspect.signature(readings.reading_table).parameters)
+        grants = dict(dialogue.DOCS["787"].claims)
+        cross = "crucified(word,human)"
+        options = dict(documents="787", direct=True, with_passages=True)
+        for phrase, expected in (("God suffered", "supported"), ("!God suffered", "opposed")):
+            with self.subTest(phrase=phrase):
+                baseline = readings.reading_table(phrase, **options)
+                self.assertNotIn("premise", baseline)
+                self.assertEqual([row["sense"] for row in baseline["rows"]], ["flesh", "divinity"])
+                for row in baseline["rows"]:
+                    self.assertEqual(row["cells"], [{"document": "787", "verdict": "open",
+                                                     "direct_verdict": "open", "proofs": []}])
+
+                trial = readings.reading_table(phrase, premise=cross, **options)
+                self.assertEqual(trial["premise"], cross)
+                flesh, divinity = trial["rows"]
+                self.assertEqual(divinity, baseline["rows"][1])
+                cell, = flesh["cells"]
+                self.assertEqual((cell["verdict"], cell["direct_verdict"]), (expected, "open"))
+                proof, = cell["proofs"]
+                self.assertEqual(proof["claim"], "suffered(word,human)")
+                self.assertTrue(proof["origin"].startswith("cross · "))
+                self.assertEqual(proof["premises"], [
+                    {"claim": cross, "origin": "hypothetical local premise", "premises": []}
+                ])
+                self.assertEqual(dialogue.DOCS["787"].claims, grants)
+                self.assertEqual(readings.reading_table(phrase, **options), baseline)
+
+                denied = readings.reading_table(phrase, premise="!" + cross, **options)
+                self.assertEqual(denied, {**baseline, "premise": "!" + cross})
+                self.assertEqual(dialogue.DOCS["787"].claims, grants)
+
     def test_cross_separates_suffering_readings_and_keeps_controls(self):
         self.assertTrue(hasattr(readings, "premise_comparison"))
         grants = dict(dialogue.DOCS["787"].claims)
