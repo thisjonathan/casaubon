@@ -309,6 +309,84 @@ class SupportTests(unittest.TestCase):
             self.assertEqual([r["documents"] for r in report["supports"][HUMAN]],
                              [["Cyril12"]] if limit == 4 else [["Cyril12"], ["431", "Leo28"]])
 
+    def test_grant_loss_against_restricted_closure(self):
+        self.assertIn("survive_grant_loss", signature(self.api.analyze).parameters)
+        docs = ["431", "Cyril12", "Leo28"]
+        for rules, minima in [
+            ([], [["Cyril12"], ["431", "Leo28"]]),
+            (["cross"], [["431", "Cyril12"]]),
+            (["passion"], [["Cyril12"]]),
+            (["cross", "passion"], [["431", "Cyril12"]]),
+        ]:
+            options = dict(max_checks=8, survive_grant_loss=True, survive_rules=rules)
+            report = self.api.analyze(HUMAN, docs=docs, **options)
+            self.assertTrue(report["survive_grant_loss"])
+            self.assertNotIn("passage_requirements", report)
+            self.assertEqual([r["documents"] for r in report["supports"][HUMAN]], minima)
+            self.assertEqual(report["supports"][flip(HUMAN)], [])
+            for row in report["supports"][HUMAN]:
+                self.replay(row["graph"], HUMAN, row["documents"])
+            for mask in range(8):
+                pool = {d for i, d in enumerate(docs) if mask & (1 << i)}
+                grants = {(d, p) for d in pool for p in DOCS[d].claims}
+                known = {HUMAN, flip(HUMAN)}
+                for omitted in [None, *rules]:
+                    enabled = {k: r for k, r in RULES.items() if k != omitted}
+                    for lost in [None, *grants]:
+                        remaining = {p for d, p in grants if (d, p) != lost}
+                        known.intersection_update(closure(remaining, enabled))
+                result = self.api.analyze(HUMAN, docs=pool, **options)
+                self.assertFalse(result["truncated"])
+                self.assertEqual(result["full_status"], status(known, HUMAN))
+                for sign in (HUMAN, flip(HUMAN)):
+                    expected = [r for r in report["supports"][sign] if set(r["documents"]) <= pool]
+                    self.assertEqual(bool(expected), sign in known, (pool, rules, sign))
+                    self.assertEqual(result["supports"][sign], expected)
+
+    def test_grant_loss_limits(self):
+        self.assertIn("survive_grant_loss", signature(self.api.analyze).parameters)
+        options = dict(docs=["431", "Cyril12", "Leo28"], survive_grant_loss=True,
+                       survive_rules=["cross", "passion"], trial_inclusion=True)
+        limits = dict(max_checks=2, max_requirements=11, max_unions=52)
+        with patch.object(self.api, "minimal_requirements",
+                          wraps=self.api.minimal_requirements) as requirements:
+            exact = self.api.analyze(flip(HUMAN), **options, **limits)
+        requirements.assert_called_once()
+        self.assertEqual(requirements.call_args.kwargs["unit"], "grant")
+        self.assertEqual((exact["checked"], exact["requirement_checks"], exact["union_checks"]),
+                         (2, 11, 52))
+        self.assertFalse(exact["certified"])
+        self.assertFalse(exact["truncated"])
+        self.assertEqual(exact["full_status"], "opposed")
+        self.assertEqual([r["documents"] for r in exact["supports"][HUMAN]], [["431", "Cyril12"]])
+        for name in limits:
+            with self.subTest(name=name):
+                bounds = dict(limits)
+                bounds[name] -= 1
+                result = self.api.analyze(flip(HUMAN), **options, **bounds)
+                self.assertTrue(result["truncated"])
+                self.assertIsNone(result["full_status"])
+                self.assertEqual(result["supports"], {flip(HUMAN): [], HUMAN: []})
+
+    def test_grant_loss_options_and_denial(self):
+        params = signature(self.api.analyze).parameters
+        self.assertIn("survive_grant_loss", params)
+        option = params["survive_grant_loss"]
+        self.assertIs(option.default, False)
+        self.assertEqual(option.kind, option.KEYWORD_ONLY)
+        options = dict(docs=["325", "381"], max_checks=4)
+        query = "!created(word)"
+        ordinary = self.api.analyze(query, **options)
+        self.assertNotIn("survive_grant_loss", ordinary)
+        self.assertEqual(self.api.analyze(query, survive_grant_loss=False, **options), ordinary)
+        with self.assertRaisesRegex(ValueError, "survive_grant_loss"):
+            self.api.analyze(query, survive_grant_loss=1, **options)
+        with self.assertRaises(ValueError):
+            self.api.analyze(query, survive_grant_loss=True, survive_passage_loss=True, **options)
+        result = self.api.analyze(query, survive_grant_loss=True, **options)
+        self.assertEqual([r["documents"] for r in result["supports"][query]], [["325", "381"]])
+        self.assertEqual(result["full_status"], "supported")
+
     def test_passage_loss_against_restricted_closure(self):
         self.assertIn("survive_passage_loss", signature(self.api.analyze).parameters)
         docs = ["431", "Cyril12", "Leo28"]

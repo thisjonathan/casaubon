@@ -167,10 +167,38 @@ preserves each surviving proof. The earlier bound of two witnesses
 counted only the two rule trials, whereas each can now be combined
 with different losses of evidence.
 
+## What if an editor keeps only one of Cyril’s two claims?
+
+An editor who records only crucifixion in the twelfth anathema can
+still infer suffering by `cross`. An editor who records only suffering
+needs no inference at all. So if the passage remains available and
+the editor may withdraw any one direct grant, **the anathema alone
+suffices**. The two letters together also suffice because a change to
+one leaves the other intact. These are the same two minimal supports
+we found when a reader could dispute either rule. Yet Leo’s letter
+can answer an objection to `passion` only while the reader accepts
+`cross` and the editor retains Leo’s attribution of crucifixion.
+
+That difference decides the result when we allow both kinds of
+objection in a single trial. If the editor withdraws the anathema’s
+direct grant of suffering and the reader rejects `cross`, only the
+second letter can supply the conclusion. Conversely, if the editor
+withdraws Leo’s attribution and the reader rejects `passion`, only
+the anathema suffices. Together **Cyril’s two texts form the unique
+minimal pair**. Whenever the anathema loses its direct assertion, it
+can still supply crucifixion. Either `cross` is available to complete
+that proof or the second letter can supply both premises of `passion`.
+
+Losing the whole anathema would make Leo indispensable again in
+the trial without `passion`. Reading
+*dicitur* as mere report would defeat that last argument while leaving
+Cyril’s pair sufficient under individual grant withdrawal.
+
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
-Suppose “Cyril II, union and birth” drops out of `431`. We still have
-the child’s suffering. The [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
+Returning to passage loss, suppose “Cyril II, union and birth” drops
+out of `431`. We still have the child’s suffering.
+The [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
 (`451`, “Definition, final confession”) supplies the identity of the
 child with the Word. As long as the reader accepts `passion`, the two
 fragments together recover the attribution that neither can now make
@@ -201,6 +229,12 @@ A pool succeeds exactly when it contains one of the resulting sets. Combining
 trials by union allows the proof to change while the pool stays fixed.
 After each combination we can discard supersets, since adjoining the
 same further witnesses preserves inclusion.
+
+The argument works for either way of grouping the direct evidence.
+At the level of grants, the two claims from Anathema 12 have distinct
+keys. At the level of passages they share one. In either case the
+withdrawal removes every use of the selected key. A proof whose
+requirements form a subset of another’s survives whenever the other does.
 
 ## Reproducing the comparison
 
@@ -272,6 +306,39 @@ leaves `certified` false. By default, for *k* searched documents completion take
 2^k checks including the empty set. Seven checks here find the three
 pairs in the first search and no support in the second. Both reports
 remain truncated with `full_status` null until the eighth check.
+
+### Withdraw one editorial grant
+
+```python
+from casaubon.supports import analyze
+
+q = "suffered(word,human)"
+options = dict(docs=["431", "Cyril12", "Leo28"], survive_grant_loss=True)
+alone = analyze(q, max_checks=3, **options)
+joint = analyze(q, survive_rules=["cross", "passion"], max_checks=2,
+                max_requirements=11, max_unions=52, **options)
+assert [r["documents"] for r in alone["supports"][q]] == [["Cyril12"], ["431", "Leo28"]]
+assert [r["documents"] for r in joint["supports"][q]] == [["431", "Cyril12"]]
+for result in (alone, joint):
+    assert not result["truncated"] and result["full_status"] == "supported"
+    assert result["supports"]["!" + q] == []
+```
+
+The keyword-only `survive_grant_loss=False` leaves ordinary reports
+unchanged. When enabled, the report records `survive_grant_loss=True`.
+Each trial keeps all grants or withdraws one `(document, signed claim)`
+with all rules available and again with each named rule omitted separately.
+The same claim in another document, other claims at the same locator
+and independent inferences remain available. This hypothetical editorial
+change leaves the source mapping intact. Selecting `survive_passage_loss`
+at the same time raises `ValueError`.
+
+Grant loss always uses `minimal_requirements` with `unit="grant"` and
+the three limits below. Neither supplier audit certifies this search.
+The joint example needs two graphs (the full pool and the pair), 11
+requirement checks and 52 candidate unions. Lowering any one limit
+by one gives `truncated=True` and `full_status=None`. The returned
+graphs show the original proofs before any withdrawal.
 
 ### Combine passage requirements across all 22 documents
 

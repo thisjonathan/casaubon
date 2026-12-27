@@ -82,10 +82,10 @@ def _passage_survivors(graph, withdrawals):
 
 def _trial_unions(routes, withdrawals, report):
     """Intersect upward-closed trial families, or return None at the limit."""
-    passages = sorted({p for evidence, _ in routes for p in evidence})
+    losses = sorted({key for evidence, _ in routes for key in evidence})
     current = {frozenset()}
     for omitted in [None, *withdrawals]:
-        for lost in [None, *passages]:
+        for lost in [None, *losses]:
             # Project only after filtering. A larger document set may
             # supply a premise lost by a smaller one in this trial.
             choices = minimal(frozenset(doc for doc, _ in evidence)
@@ -101,14 +101,16 @@ def _trial_unions(routes, withdrawals, report):
     return current
 
 
-def _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions):
+def _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions, *, unit):
     """Build the full graph once and reuse it if the pool is itself minimal."""
     supports = report["supports"]
     pool = tuple(pool)
     graph = build_graph(pool)
     result = minimal_requirements(dict(graph=_subgraph(graph, supports), signs=supports),
-                                  rules=withdrawals, max_checks=max_requirements)
-    report.update(passage_requirements=True, checked=1, truncated=True,
+                                  rules=withdrawals, unit=unit, max_checks=max_requirements)
+    if unit == "passage":
+        report["passage_requirements"] = True
+    report.update(checked=1, truncated=True,
                   max_requirements=max_requirements, requirement_checks=result["checked"],
                   max_unions=max_unions, union_checks=0)
     if result["truncated"]:
@@ -139,7 +141,7 @@ def _from_requirements(report, pool, withdrawals, links, max_requirements, max_u
 
 def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
             supplier_inclusion=False, survive_rules=(), trial_inclusion=False,
-            survive_passage_loss=False, passage_requirements=False,
+            survive_passage_loss=False, passage_requirements=False, survive_grant_loss=False,
             max_requirements=4096, max_unions=4096):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
@@ -150,11 +152,13 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     to survive every named rule's individual omission. With trial_inclusion,
     audit each such trial separately to bound larger minima. With
     survive_passage_loss, also require survival of any one (document, locator)
-    loss at baseline and in each omission trial, disabling both shortcuts. The certified
+    loss at baseline and in each omission trial. Alternatively, survive_grant_loss
+    tests one (document, signed claim) loss under the same rule settings.
+    Both loss modes disable the supplier shortcuts. The certified
     field records completion by the selected audit. Graphs retain all
     baseline proofs. The full verdict uses only the surviving signs.
-    With passage_requirements and survive_passage_loss, compute minima from
-    the full graph under separate seed/product and trial union limits.
+    Grant loss always uses the full graph under separate seed/product and
+    trial union limits. For passage loss, passage_requirements selects this method.
     Each graph build costs one check, including the full graph in this mode.
     """
     if type(max_checks) is not int or max_checks < 1:
@@ -169,6 +173,10 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         raise ValueError("trial_inclusion must be a boolean.")
     if type(survive_passage_loss) is not bool:
         raise ValueError("survive_passage_loss must be a boolean.")
+    if type(survive_grant_loss) is not bool:
+        raise ValueError("survive_grant_loss must be a boolean.")
+    if survive_grant_loss and survive_passage_loss:
+        raise ValueError("Choose only one of survive_grant_loss and survive_passage_loss.")
     if type(passage_requirements) is not bool:
         raise ValueError("passage_requirements must be a boolean.")
     for name, limit in (("max_requirements", max_requirements), ("max_unions", max_unions)):
@@ -192,6 +200,8 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
         report["survive_rules"] = withdrawals
     if survive_passage_loss:
         report["survive_passage_loss"] = True
+    if survive_grant_loss:
+        report["survive_grant_loss"] = True
     if relevant_only:
         # Include all alternatives, even when another premise is unavailable.
         needed = {claim for sign in supports for layer in dependencies(RULES, sign).layers
@@ -209,11 +219,12 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
     if supplier_inclusion or (trial_inclusion and withdrawals):
         report["certified"] = False
         # Index only if we can visit every singleton and have pairs to skip.
-        if (not survive_passage_loss and (not withdrawals or trial_inclusion)
+        if (not survive_passage_loss and not survive_grant_loss and (not withdrawals or trial_inclusion)
                 and 2 <= len(pool) < max_checks):
             trials = {key: {} for key in withdrawals or [None]}
-    if survive_passage_loss and passage_requirements:
-        return _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions)
+    if survive_grant_loss or (survive_passage_loss and passage_requirements):
+        return _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions,
+                                  unit="grant" if survive_grant_loss else "passage")
     for size in range(len(pool) + 1):
         # Test before charging for the first pair, even at the exact limit.
         if size == 2 and trials is not None:
