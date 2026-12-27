@@ -243,12 +243,16 @@ def check_input(path, *, bindings=False, ranges=False, proof_links=False):
     label = str(path) if path is not None else "<stdin>"
     try:
         data = sys.stdin.buffer.read() if path is None else Path(path).read_bytes()
-        text = data.decode("utf-8")
-    except OSError as error:
-        row = diagnostic(label, None, "INPUT", error.strerror or str(error))
+    except (OSError, ValueError) as error:
+        # Opening a filename containing NUL raises ValueError.
+        message = getattr(error, "strerror", None) or str(error)
+        row = diagnostic(label, None, "INPUT", message)
         if ranges:
             row.update(reason="unreadable", range=None)
         return [row]
+
+    try:
+        text = data.decode("utf-8")
     except UnicodeDecodeError as error:
         prefix = data[:error.start].decode("utf-8")
         line = prefix.count("\n") + 1 if path is None else len((prefix + "?").splitlines())

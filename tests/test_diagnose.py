@@ -1,8 +1,10 @@
 """Opt-in dialogue binding histories, from accepted turns only."""
 import json
 from inspect import signature
+from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from casaubon.lint import check_input, lint
@@ -10,6 +12,49 @@ from casaubon.registry import ROOT
 
 
 class BindingTests(unittest.TestCase):
+    def test_unreadable_nul_path(self):
+        path = chr(0)
+        try:
+            rows = check_input(path, bindings=True, ranges=True)
+        except ValueError as error:
+            self.fail(f"Expected an INPUT diagnostic, got {error!r}")
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual((row["file"], row["severity"], row["code"], row["reason"],
+                          row["line"], row["range"]),
+                         (path, "error", "INPUT", "unreadable", None, None))
+        self.assertTrue(row["message"])
+
+    def test_programmatic_batch_continues_after_nul_path(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            bad, good = root / "bad", root / "good"
+            bad.write_bytes(b"A read will natural\nA read will invalid\npop\nA ? one will\n")
+            good.write_bytes(b"A read will natural\nA + two wills\npush\nA read will personal\n"
+                             b"A ? one will\nA + count(naturalwills,two)\n"
+                             b"A ? count(naturalwills,one)\npop\nA ? one will\nA read will personal\n")
+            before = {p: p.read_bytes() for p in root.iterdir()}
+            # OS arguments cannot carry NUL. Construct the middle filename in Python.
+            program = (
+                "import sys\n"
+                "from casaubon.lint import main\n"
+                "sys.exit(main(['--ranges', '--proof-links', sys.argv[1], "
+                "'bad' + chr(0) + 'path', sys.argv[2]]))"
+            )
+            result = subprocess.run([sys.executable, "-B", "-c", program, bad, good],
+                                    cwd=ROOT, capture_output=True)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stderr, b"")
+            self.assertEqual({p: p.read_bytes() for p in root.iterdir()}, before)
+            rows = json.loads(result.stdout)
+            self.assertEqual([(r["file"], r["line"], r["code"], r["reason"]) for r in rows],
+                             [(str(bad), 2, "REJECTED", "unknown_reading"),
+                              (str(bad), 3, "REJECTED", "unmatched_pop"),
+                              ("bad\0path", None, "INPUT", "unreadable"),
+                              *((str(good), n, "BINDING", "binding") for n in (1, 2, 4, 6, 10))])
+            self.assertEqual(rows, [row for path in (bad, "bad\0path", good)
+                                    for row in check_input(path, ranges=True, proof_links=True)])
+
     def cli(self, *args, data="", status=0):
         result = subprocess.run([sys.executable, "-B", "-m", "casaubon.lint", *args],
                                 cwd=ROOT, input=data.encode(), capture_output=True)
