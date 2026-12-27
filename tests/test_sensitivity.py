@@ -119,6 +119,43 @@ class SensitivityTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.analyze(docs=docs, rules=rules, max_checks=0)
 
+    def test_noniterable_selections_and_recovery(self):
+        for api in (self.analyze, self.pair_api()):
+            for docs, rules, message in (
+                (431, [], "collection of document keys"),
+                ([], None, "collection of rule keys"),
+                (431, ["Cross"], "collection of document keys"),
+                (["431"], ["Cross"], "Unknown rule 'Cross'"),
+            ):
+                with self.subTest(api=api.__name__, docs=docs, rules=rules):
+                    try:
+                        with self.assertRaisesRegex(ValueError, message):
+                            api(docs=docs, rules=rules, max_checks=0)
+                    except TypeError as error:
+                        self.fail(f"Expected {message}, got TypeError: {error}")
+            report = api(docs=["431"], rules=["cross"], max_checks=0)
+            self.assertEqual(report["rules"], ["cross"])
+            self.assertEqual(set(report["baseline"]), set(dialogue.close(["431"])))
+
+    def test_selection_iterator_errors_propagate(self):
+        def broken(key):
+            yield key
+            raise TypeError("failed after first key")
+
+        for api in (self.analyze, self.pair_api()):
+            for field, key in (("docs", "431"), ("rules", "cross")):
+                options = dict(docs=[], rules=[], max_checks=0)
+                options[field] = broken(key)
+                with self.subTest(api=api.__name__, field=field), self.assertRaisesRegex(
+                        TypeError, "failed after first key"):
+                    api(**options)
+
+    def test_selection_recovery_guide(self):
+        text = (ROOT / "docs/sensitivity/README.md").read_text(encoding="utf-8")
+        for term in ("docs=431", 'rules=["Cross"]', 'rules=["cross"]', "TypeError",
+                     "collection of document keys", "collection of rule keys"):
+            self.assertIn(term, text)
+
     def test_catalog_example(self):
         guide = ROOT / "docs/sensitivity/README.md"
         self.assertTrue(guide.is_file())

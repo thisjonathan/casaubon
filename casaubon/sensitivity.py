@@ -12,10 +12,15 @@ from .theory import minimal
 
 
 def _selection(values, registry, kind):
+    message = f"Give a collection of {kind} keys."
     if isinstance(values, str):
-        raise ValueError(f"Give a collection of {kind} keys.")
+        raise ValueError(message)
+    try:
+        iterator = iter(values)
+    except TypeError as error:
+        raise ValueError(message) from error
     keys = set()
-    for key in values:
+    for key in iterator:
         if not isinstance(key, str) or key not in registry:
             raise ValueError(f"Unknown {kind} {key!r}.")
         keys.add(key)

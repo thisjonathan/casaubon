@@ -328,6 +328,39 @@ also grants that literal, both origins survive in the pool. Omitting
 `local` or passing `None` selects documents alone.
 The [study of retractions](../retractions/README.md) explores withdrawing grants.
 
+### Recovering from a selection error
+
+The key for Cyril’s second letter looks like a number. Both `analyze`
+and `analyze_pairs` expect a finite iterable of keys, so even a single
+letter needs a selection such as `["431"]`. After checking the budget,
+the functions validate documents before rules. Fixing the document
+selection below reveals a second error because rule labels are case
+sensitive.
+
+```sh
+python3.12 -B - <<'PY'
+from casaubon.sensitivity import analyze, analyze_pairs
+
+for api in (analyze, analyze_pairs):
+    for selection in (dict(docs=431, rules=["Cross"]),
+                      dict(docs=["431"], rules=["Cross"])):
+        try:
+            api(**selection, max_checks=0)
+        except ValueError as error:
+            print(error)
+    report = api(docs=["431"], rules=["cross"], max_checks=0)
+    print(report["documents"], report["rules"], report["checked"])
+PY
+```
+
+Each function reports `Give a collection of document keys.` and then
+`Unknown rule 'Cross'.` before returning a baseline with zero trials.
+Passing `rules=None` with valid documents gives `Give a collection of rule keys.`
+Both collection diagnostics are `ValueError` exceptions. They apply to
+bare strings and to selections for which `iter()` raises `TypeError`.
+Once iteration begins, exceptions raised while fetching keys propagate
+unchanged.
+
 ### Limits and proof steps
 
 * **Selection.** Both functions validate, deduplicate and sort finite
