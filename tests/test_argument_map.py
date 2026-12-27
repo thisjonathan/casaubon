@@ -3,6 +3,7 @@ from contextlib import redirect_stderr
 from dataclasses import replace
 from html import escape
 from importlib.util import find_spec
+from inspect import Parameter, signature
 import io
 from pathlib import Path
 import re
@@ -21,6 +22,89 @@ class ArgumentMapTests(unittest.TestCase):
         self.assertIsNotNone(find_spec("casaubon.argument_map"), "missing map generator")
         from casaubon import argument_map
         self.api = argument_map
+
+    def require_omissions(self):
+        parameters = signature(self.api.render).parameters
+        self.assertIn("omissions", parameters)
+        self.assertEqual(parameters["omissions"].kind, Parameter.KEYWORD_ONLY)
+
+    def test_omissions_validate_selected_direct_grants_before_writing(self):
+        self.require_omissions()
+        query = "suffered(word,human)"
+        baseline = self.api.render(query, ["Leo28"])
+        self.assertEqual(baseline, self.api.render(query, ["Leo28"], omissions=()))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "map.html"
+            path.write_bytes(b"saved")
+            # Cyril is unselected. Leo derives the event but never grants it.
+            for key in ("Cyril12", "Leo28"):
+                with self.assertRaisesRegex(ValueError, "direct grant"):
+                    self.api.render(query, ["Leo28"], omissions=[(key, query)])
+                errors = io.StringIO()
+                with redirect_stderr(errors), self.assertRaises(SystemExit) as caught:
+                    self.api.main(["Leo28", query, "--omit", key, query, "--output", str(path)])
+                self.assertEqual(caught.exception.code, 2)
+                self.assertIn("direct grant", errors.getvalue())
+                self.assertEqual(path.read_bytes(), b"saved")
+
+    def test_cyril_omission_keeps_cross_and_labels_withheld_mapping(self):
+        self.require_omissions()
+        query = "suffered(word,human)"
+        omit = ("Cyril12", query)
+        page = self.api.render(query, ["Cyril12"], omissions=iter([omit, omit]))
+        self.assertEqual(page, self.api.render(query, ["Cyril12"], omissions=[omit]))
+        self.assertIn(f"<h1>SUPPORTED · {query}</h1>", page)
+        self.assertIn("Hypothetical reading", page)
+        self.assertIn(f"Withheld direct grant · Cyril12 · {query}", page)
+        self.assertEqual(page.count("Direct grant · Cyril12"), 1)
+        self.assertIn("Rule · cross", page)
+        self.assertEqual(page.count("Transcription · cyril-cross"), 1)
+        self.assertIn("Current ground</b> · crucified(word,human)", page)
+        self.assertIn(f"<li>Withheld · {query}</li>", page)
+        self.assertNotIn(f"<li>{query}</li>", page)
+        pooled = self.api.render(query, ["Cyril12", "Gregory101", "Leo28"], omissions=[omit])
+        for key in ("Cyril12", "Gregory101", "Leo28"):
+            self.assertEqual(pooled.count(f"Direct grant · {key}"), 1)
+
+    def test_repeated_omit_blocks_cross_and_local_restores_only_event(self):
+        self.require_omissions()
+        query = "suffered(word,human)"
+        premise = "crucified(word,human)"
+        omitted = [("Cyril12", query), ("Cyril12", premise)]
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "map.html"
+            args = ["Cyril12", query, "--omit", *omitted[0], "--omit", *omitted[1],
+                    "--output", str(path)]
+            for local, verdict in (({}, "OPEN"), ({query: "command line"}, "SUPPORTED")):
+                self.api.main(args + (["--local", query] if local else []))
+                page = path.read_text("utf-8")
+                self.assertIn("Blocked rule · cross", page)
+                self.assertIn(f"Missing · {premise}", page)
+                self.assertNotIn("Direct grant · Cyril12", page)
+                self.assertNotIn("cyril-cross", page)
+                self.assertEqual(page.count("Hypothetical local grant</b>"), len(local))
+                for limit in (1, 64, 256):
+                    trial = self.api.render(query, ["Cyril12"], local, omissions=omitted, limit=limit)
+                    self.assertIn(f"<h1>{verdict} · {query}</h1>", trial)
+                    if limit == 64:
+                        self.assertEqual(trial, page)
+                    if limit == 1:
+                        self.assertIn("TRUNCATED", trial)
+
+    def test_gregory_withholds_one_mapping_at_shared_locator(self):
+        self.require_omissions()
+        event = "suffered(word,human)"
+        divine = "suffered(word,divine)"
+        for query, verdict in ((event, "OPEN"), (divine, "OPPOSED"), ("theotokos(mary)", "SUPPORTED")):
+            page = self.api.render(query, ["Gregory101"], omissions=[("Gregory101", event)])
+            self.assertIn(f"<h1>{verdict} · {query}</h1>", page)
+            if query == divine:
+                self.assertIn("Transcription · gregory-passion", page)
+                self.assertIn(f"<li>Withheld · {event}</li>", page)
+        page = self.api.render(divine, ["Gregory101"], omissions=[("Gregory101", "!" + divine)])
+        self.assertIn(f"<h1>OPEN · {divine}</h1>", page)
+        guide = (ROOT / "docs/argument-map/README.md").read_text("utf-8")
+        self.assertIn(f"--omit Gregory101 '{event}' --output gregory.html", guide)
 
     def test_alternatives_keep_each_leaf_and_its_own_transcription(self):
         query = "suffered(word,human)"
