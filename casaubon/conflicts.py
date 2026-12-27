@@ -1,7 +1,7 @@
 """Find inclusion-minimal pooled contexts proving both signs of a typed query."""
 import argparse
 from collections.abc import Mapping
-from itertools import combinations, product
+from itertools import combinations, islice, product
 import json
 import re
 import sys
@@ -22,20 +22,42 @@ def _trace(graph, claim):
                 premises=[_trace(graph, p) for p in step["premises"]])
 
 
+def _items(value, message):
+    if isinstance(value, (str, bytes, bytearray)):
+        raise ValueError(message)
+    try:
+        return iter(value)
+    except TypeError:
+        raise ValueError(message) from None
+
+
+def _document_keys(docs):
+    keys = set()
+    for key in _items(docs, "Pass document keys as collections, not single strings."):
+        if not isinstance(key, str):
+            raise ValueError(f"Each document key must be a string, got {key!r}.")
+        keys.add(key)
+    return sorted(keys)
+
+
 def _inputs(docs, assumptions, max_checks):
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
-    books = sorted(set(docs))
+    books = _document_keys(docs)
     for code in books:
         if code not in DOCS:
             raise ValueError(f"Unknown document {code!r}.")
     trials = {}
-    for row in assumptions:
+    pair_error = "Each assumption must be a (name, formula) pair."
+    for row in _items(assumptions, "Pass an iterable of (name, formula) pairs."):
         if isinstance(row, Mapping):
-            raise ValueError("Each assumption must be a (name, formula) pair. "
-                             "Pass assumptions=mapping.items() for a mapping.")
-        name, literal = row
-        if not re.fullmatch("[A-Za-z][A-Za-z0-9]*", name) or name in trials:
+            raise ValueError(f"{pair_error} Pass assumptions=mapping.items() for a mapping.")
+        fields = tuple(islice(_items(row, pair_error), 3))
+        if len(fields) != 2:
+            raise ValueError(pair_error)
+        name, literal = fields
+        if (not isinstance(name, str) or not re.fullmatch("[A-Za-z][A-Za-z0-9]*", name)
+                or name in trials):
             raise ValueError(f"Invalid or repeated assumption name {name!r}.")
         trials[name] = typed(literal)
     return books, dict(sorted(trials.items()))
@@ -175,10 +197,8 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
     """Count nonempty drops after two fixed closures. Explanations cost one
     extra closure per dropped key in each reported repair, outside max_checks.
     """
-    if isinstance(docs, str) or isinstance(protected, str):
-        raise ValueError("Pass document keys as collections, not single strings.")
     books, trials = _inputs(docs, assumptions, max_checks)
-    fixed = sorted(set(protected))
+    fixed = _document_keys(protected)
     if not set(fixed).issubset(books):
         raise ValueError("Every --protect key must also be selected with --doc.")
     local = {literal: name for name, literal in trials.items()}

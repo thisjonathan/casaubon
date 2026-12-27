@@ -16,6 +16,65 @@ class ConflictPathTests(unittest.TestCase):
     def setUp(self):
         self.assertIn("max_pairs", signature(conflicts.analyze).parameters)
 
+    def test_document_collection_and_trial_recovery(self):
+        query = "priorabsence(word)"
+        trial = [("Yes", query)]
+        limits = dict(max_checks=4, max_pairs=1)
+        with patch.object(conflicts, "build_graph", wraps=conflicts.build_graph) as graph:
+            for docs, assumptions in (("325", []), ("", trial), ("325", [None])):
+                with self.subTest(docs=docs, assumptions=assumptions):
+                    with self.assertRaisesRegex(ValueError, "document keys as collections") as error:
+                        conflicts.analyze(query, docs=docs, assumptions=assumptions, **limits)
+                    self.assertNotIn("'2'", str(error.exception))
+                    graph.assert_not_called()
+
+        for docs in ([], (), iter(())):
+            result = conflicts.analyze(query, docs=docs, assumptions=trial, **limits)
+            self.assertEqual((result["full_status"], result["checked"]), ("supported", 2))
+        for docs in (["325"], ("325",), {"325"}, iter(["325", "325"])):
+            result = conflicts.analyze(query, docs=docs, assumptions=iter(trial), **limits)
+            self.assertEqual((result["full_status"], result["checked"]), ("both", 4))
+            pair, = result["conflicts"][0]["pairs"]
+            self.assertEqual(pair["query"]["members"], ["trial:Yes"])
+            self.assertEqual(pair["opposite"]["members"], ["doc:325"])
+
+    def test_malformed_members_before_search(self):
+        query = "priorabsence(word)"
+        cases = [
+            (["325", None], [None], "document key.*string"),
+            (["325", []], [], "document key.*string"),
+            (["325"], [(None, query)], "assumption name"),
+            (["325"], [None], "name, formula"),
+            (["325"], [("Yes",)], "name, formula"),
+            (["325"], [("Yes", query, query)], "name, formula"),
+            (["325"], ["AB"], "name, formula"),
+            (["325"], [{"Yes": query}], "mapping.items"),
+        ]
+        with patch.object(conflicts, "build_graph", wraps=conflicts.build_graph) as graph:
+            for docs, assumptions, message in cases:
+                with self.subTest(docs=docs, assumptions=assumptions):
+                    with self.assertRaises((TypeError, ValueError)) as error:
+                        conflicts.analyze(query, docs=docs, assumptions=assumptions, max_checks=4)
+                    self.assertIsInstance(error.exception, ValueError)
+                    self.assertRegex(str(error.exception), message)
+            graph.assert_not_called()
+            result = conflicts.analyze(query, docs=["325"], assumptions=[iter(("Yes", query))],
+                                       max_checks=4, max_pairs=1)
+            self.assertEqual((result["full_status"], graph.call_count), ("both", 4))
+
+    def test_limit_and_document_errors_on_cli(self):
+        query = "priorabsence(word)"
+        for bad in (0, -1, True, 1.5):
+            with self.assertRaisesRegex(ValueError, "positive integer for --max-checks"):
+                conflicts.analyze(query, docs=["325"], max_checks=bad)
+        for cap, message in (("0", "positive integer for --max-pairs"), ("1", "Unknown document")):
+            output, errors = StringIO(), StringIO()
+            with redirect_stdout(output), redirect_stderr(errors), self.assertRaises(SystemExit) as exit:
+                conflicts.main([query, "--doc", "Bad", "--max-checks", "4", "--max-pairs", cap])
+            self.assertEqual(exit.exception.code, 2)
+            self.assertEqual(output.getvalue(), "")
+            self.assertIn(message, errors.getvalue())
+
     def test_paired_grounds_against_closure(self):
         trials = {"Deny": "!theotokos(mary)", "Birth": "born(word,mary,human)"}
         options = dict(docs=["431", "325", "681"], assumptions=trials.items(),

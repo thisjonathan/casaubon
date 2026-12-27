@@ -229,6 +229,31 @@ the full context remains unchecked. Run
 `python3.12 -B -m unittest tests.test_conflict_paths` for independent closure
 checks and synthetic overlap examples.
 
+### What if the reader supplies the affirmation?
+
+In Python, replacing Arius’s letter with a named trial gives the same
+pooled verdict. The affirmative proof now ends at the reader’s assumption.
+With no documents selected, that assumption stands alone.
+
+```python
+from casaubon.conflicts import analyze
+
+query = "priorabsence(word)"
+trial = [("Yes", query)]
+pooled = analyze(query, docs=["325"], assumptions=trial, max_checks=4, max_pairs=1)
+alone = analyze(query, docs=[], assumptions=trial, max_checks=4)
+assert (pooled["full_status"], pooled["checked"]) == ("both", 4)
+assert (alone["full_status"], alone["checked"]) == ("supported", 2)
+```
+
+Both `analyze` and `repairs` accept an iterable of document key strings
+for `docs`, including a list, tuple, set or generator. Repeated keys count
+once. A single key needs a collection such as `["325"]`. Both `"325"` and
+`""` raise `ValueError` before the search begins. An empty collection
+in `analyze` requires at least one trial. Each trial pairs a name with a
+signed formula string, as in the [dictionary example](#how-does-a-trial-preserve-a-denial)
+below.
+
 ### Searching for repairs
 
 Repair mode omits the positional query and tests **all** clashes.
