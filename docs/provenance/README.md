@@ -418,7 +418,11 @@ Agda certificates.
 
 With `Leo` and `--count-cap 0`, the explorer reports the unknown
 document first. The case list gives the key `Leo28`. Correcting the
-key reveals that the cap must be positive. For an unknown predicate
+key reveals that the cap must be positive. When expanding or comparing
+proofs, the explorer suggests both the case list and the dialogue
+inventory with its source anchors.
+
+For an unknown predicate
 in the query or a `--local` assumption, the language listing gives
 the spelling and argument sorts, here `suffered(Person,Nature)`.
 Each error exits with status 2 and leaves standard output empty.
@@ -449,9 +453,24 @@ assert result["status"] == "both"
 print(format_text(result))
 ```
 
-The inputs are an ordered sequence of document keys and a mapping from canonical
-signed literals to origin strings. As in `Session.context`, there is one
-local origin per literal. Queries use explicit formulas after readings have been resolved.
+The document keys form an ordered sequence, and queries use explicit
+formulas after readings have been resolved. As in `Session.context`,
+`local` maps canonical signed literals to origin strings, one per literal.
+Omitting `local`, passing `None` or supplying an empty mapping adds no
+assumptions. Any other non-mapping value, even an empty list, raises
+`ValueError`.
+
+For example, a reader can try a single affirmation without attributing
+it to any document.
+
+```python
+from casaubon.provenance import capped_proof_counts
+
+trial = capped_proof_counts("fusion", local={"fusion": "trial"}, cap=1)
+assert trial["fusion"] == {"count": 1, "truncated": False}
+assert trial["!fusion"] == {"count": 0, "truncated": False}
+```
+
 `build_graph` returns every reachable signed literal in dependency order.
 Each value lists alternative steps with `document`, `locator` and `url`,
 or `local`, or `rule`, `reason` and an ordered list of `premises` keys.

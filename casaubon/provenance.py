@@ -1,6 +1,7 @@
 """Explore alternative proofs of a signed formula and its opposite."""
 import argparse
 from collections import defaultdict, namedtuple
+from collections.abc import Mapping
 from graphlib import TopologicalSorter
 import json
 import sys
@@ -28,7 +29,11 @@ def build_graph(docs=(), local=None):
         doc = DOCS[code]
         for claim, locator in doc.claims.items():
             steps[claim].append(dict(document=code, locator=locator, url=doc.url))
-    for claim, origin in (local or {}).items():
+    if local is None:
+        local = {}
+    elif not isinstance(local, Mapping):
+        raise ValueError("Expected a mapping from local claims to origin strings.")
+    for claim, origin in local.items():
         require_canonical(claim)
         if not isinstance(origin, str):
             raise ValueError("Local origins must be strings.")
@@ -340,9 +345,9 @@ def main(argv=None):
         message = str(error)
         # Shared parsers give option names relative to the dialogue CLI.
         if message.endswith("See --sources."):
-            inventory = ("-m casaubon list" if args.count_cap is not None
-                         else "dialogue.py --sources")
-            message = message.removesuffix("See --sources.") + f"Run python3.12 -B {inventory}"
+            message = message.removesuffix("See --sources.") + "Run python3.12 -B -m casaubon list"
+            if args.count_cap is None:
+                message += " or python3.12 -B dialogue.py --sources"
         elif message.endswith("See --language."):
             message = message.removesuffix("See --language.") + "Run python3.12 -B dialogue.py --language"
         parser.error(message)

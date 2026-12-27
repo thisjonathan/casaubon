@@ -1,3 +1,4 @@
+from collections import UserDict
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
@@ -52,6 +53,22 @@ class CappedProofTests(unittest.TestCase):
             with self.subTest(cap=cap), self.assertRaises(ValueError):
                 self.count("fusion", cap=cap)
 
+    def test_local_requires_mapping_or_none(self):
+        for local in ([], ["fusion"]):
+            with self.subTest(local=local):
+                with self.assertRaises((ValueError, AttributeError)) as caught:
+                    self.count("fusion", local=local, cap=1)
+                self.assertIsInstance(caught.exception, ValueError)
+                self.assertIn("mapping", str(caught.exception))
+
+        zero = {"count": 0, "truncated": False}
+        for local in (None, {}):
+            self.assertEqual(self.count("fusion", local=local, cap=1),
+                             {"fusion": zero, "!fusion": zero})
+        for local in ({"fusion": "trial"}, UserDict({"fusion": "trial"})):
+            self.assertEqual(self.count("fusion", local=local, cap=1),
+                             {"fusion": {"count": 1, "truncated": False}, "!fusion": zero})
+
 
 class CountCliTests(unittest.TestCase):
     def setUp(self):
@@ -100,6 +117,12 @@ class CountCliTests(unittest.TestCase):
         self.assertEqual(result.exception.code, 2)
         self.assertEqual(output.getvalue(), "")
         return error.getvalue()
+
+    def test_document_recovery_without_count_options(self):
+        error = self.rejected("Leo", "suffered(word,human)")
+        self.assertIn("Unknown source Leo", error)
+        self.assertIn("python3.12 -B -m casaubon list", error)
+        self.assertNotIn("See --sources", error)
 
     def test_document_before_cap_and_recovery(self):
         query = "suffered(word,human)"
