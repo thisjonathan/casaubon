@@ -31,6 +31,20 @@ class SessionSnapshotTests(unittest.TestCase):
             ((), (), claim, "open", "session line 2, AB"),
             (("2014",), (), claim, "supported", "session line 2, A & B"),
         ])
+        self.assertEqual(session.context(iter(("AB",))), session.context(("AB",)))
+        self.assertEqual(session.judge(iter(("AB",)), claim), [f"OPEN  {claim}"])
+        self.assertEqual(session.samples[-1], session.samples[0])
+
+    def test_live_speaker_selection_rejects_strings_before_iteration(self):
+        class Name(str):
+            def __iter__(self):
+                raise AssertionError("A bare speaker name was iterated")
+
+        session = Session()
+        with self.assertRaises(TypeError):
+            session.context(Name("AB"))
+        with self.assertRaises(TypeError):
+            session.judge(Name("AB"), "count(personalwills,one)")
 
     def test_live_speaker_selection_preserves_names_and_iterator_order(self):
         session = Session()
@@ -42,6 +56,9 @@ class SessionSnapshotTests(unittest.TestCase):
             with self.assertRaises(TypeError):
                 session.judge("AB", claim)
             self.assertEqual(session, before)
+        self.assertEqual(session.context(("A", "B")), ((), {}))
+        self.assertEqual(session.judge(("A", "B"), claim), [f"OPEN  {claim}"])
+        self.assertEqual(session.samples[-1], ((), (), claim, "open", "session line 1, A & B"))
         session.turn("A uses 681")
         saved = session.snapshot()
         self.assertEqual(session.context(iter(("A", "AB"))), (("681", "2014"), {}))
