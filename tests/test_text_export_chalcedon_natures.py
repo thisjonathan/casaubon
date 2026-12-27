@@ -38,6 +38,15 @@ class ChalcedonExportTests(unittest.TestCase):
                 self.assertFalse(path.exists())
                 self.assertIn(b"unknown document 'seven'", result.stderr)
 
+    def test_invalid_document_writes_no_xml_to_stdout(self):
+        for key, options in (("seven", ()), ("seven", ("--language", "grc")),
+                             ("missing", ())):
+            with self.subTest(key=key, options=options):
+                result = self.export(key, *options)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(result.stdout, b"")
+                self.assertIn(f"unknown document {key!r}".encode(), result.stderr)
+
     def test_451_exports_the_four_adverbs_in_order(self):
         result = self.export("451")
         self.assertEqual(result.returncode, 0, result.stderr)
