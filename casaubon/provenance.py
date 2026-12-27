@@ -338,9 +338,13 @@ def main(argv=None):
             report["comparison"] = compare_proofs(report, report["query"], *args.compare)
     except ValueError as error:
         message = str(error)
-        # The shared document parser assumes the dialogue CLI owns this option.
+        # Shared parsers give option names relative to the dialogue CLI.
         if message.endswith("See --sources."):
-            message = message.removesuffix("See --sources.") + "Run python3.12 -B dialogue.py --sources"
+            inventory = ("-m casaubon list" if args.count_cap is not None
+                         else "dialogue.py --sources")
+            message = message.removesuffix("See --sources.") + f"Run python3.12 -B {inventory}"
+        elif message.endswith("See --language."):
+            message = message.removesuffix("See --language.") + "Run python3.12 -B dialogue.py --language"
         parser.error(message)
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_text(report))
 

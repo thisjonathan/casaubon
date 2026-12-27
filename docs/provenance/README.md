@@ -414,6 +414,24 @@ while the graph can still grow with the evidence. Invalid caps raise
 large regardless of the report's display limit. Neither counter emits
 Agda certificates.
 
+#### Recover a count
+
+With `Leo` and `--count-cap 0`, the explorer reports the unknown
+document first. The case list gives the key `Leo28`. Correcting the
+key reveals that the cap must be positive. For an unknown predicate
+in the query or a `--local` assumption, the language listing gives
+the spelling and argument sorts, here `suffered(Person,Nature)`.
+Each error exits with status 2 and leaves standard output empty.
+
+```sh
+python3.12 -B -m casaubon list
+python3.12 -B dialogue.py --language
+python3.12 -B -m casaubon.provenance Leo28 'suffered(word,human)' --count-cap 1 --json
+```
+
+At cap 1 Leo’s single proof by `cross` fits exactly. The opposite
+has count zero, and both `truncated` flags are false.
+
 ### Python API
 
 ```python
