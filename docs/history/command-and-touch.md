@@ -23,8 +23,11 @@ The evidence for this comparison comes from the [local dossier](../../sources/_r
 It preserves an English excerpt of Cyril, editorial accounts of Maximus’s
 arguments with short Greek search cues, and a summary of van Loon’s
 published interpretation. The links identify the dossier’s references.
-The editions, translation and article have not been consulted independently
-here. The cues supply neither continuous syntax nor a critical text.
+For the comparison of touch and voice below I checked the surrounding
+Greek of *Opuscula* 7 and 8 in the [electronic text of PG 91](https://migne.app/pg/91/opuscula/).
+This is a reading of that transcription. A collation of editions and
+an independent check of Cyril’s translation and van Loon’s article
+remain outside the comparison.
 
 ## From the table to the miracle
 
@@ -116,25 +119,41 @@ displays it. Yet the relative clause adjoining the reference to essential
 activity brings in touch and voice, and the subsequent distribution of
 the two signs makes that identification a real decision.
 
-The cue is *οὐσιώδους αὐτοῦ ἐνεργείας*, tentatively “of his essential
-activity.” Even if “his” identifies Christ, it need not decide which
-activity is his here. On the strongest rival reading I can reconstruct,
-the point is precisely that the flesh contributes an activity proper
-to it. The ensuing assignment of touch to humanity then illustrates
-the contribution just described. Union explains how that flesh can
-give life. There is no need to ascribe an independent power of raising
-the dead to human nature, or to deny divine action through the hand.
+The [longer clause in the dossier](../../sources/_reception/command-and-touch.json)
+now lets us press the objection further. Immediately after
+*οὐσιώδους αὐτοῦ ἐνεργείας*, “his essential activity,” comes
+*ἧς ἐστι κυρίως ἡ ἁφὴ, ἡ φωνὴ*, “to which touch and voice properly
+belong,” followed by a reference to other acts of that kind.
+The feminine relative *ἧς* picks up *ἐνεργείας*, activity. Even if
+*αὐτοῦ* identifies Christ, “his” alone cannot decide which of his
+activities is meant. The question is what sort of activity has touch
+and voice as its proper acts.
 
-What would tell against this reading is a relative clause at 85C–D
-that unambiguously carries the divine activity of the command through
-both means. We would need the antecedent of *αὐτοῦ*, the attachment of
-the relative clause and the scope of its references to touch and voice.
-If the clause instead describes how the flesh acts, the distribution
-that follows at 85D–88A gains force as a guide to “essential.” The
-dossier reports that distribution but lacks the continuous Greek needed
-to judge the construction. This objection concerns the same words under
-two construals. It is my challenge to the comparison, independent of
-van Loon’s reported thesis about the singular.
+Maximus supplies a close parallel in [*Opusculum* 8, PG 91, 109](https://migne.app/pg/91/opuscula/),
+near the end of the argument about the flesh as Cyril’s co-worker.
+There too he asks how the flesh can give life. He lists touching,
+speaking and walking among its natural movements, then assigns the
+movement of hands and feet and the production of sound to its
+essential activity. Here the feminine *αὐτῆς* points back to the
+flesh. The parallel is particularly close because both passages
+explain the same use of Cyril and both move from the life-giving
+flesh to the acts proper to it.
+
+I therefore favor a human activity in 7. There is a genuine difficulty
+for this reading. Maximus has just credited the command with divine
+power, and the voice utters the command. But in 8 he singles out
+the voice **as uttered**. The bodily act of speaking can belong to
+the flesh even when the efficacy of the command is divine. Likewise
+the hand can move humanly while giving life through union with the
+Word. The difference in pronouns matters. In 8 Maximus
+can name the flesh as the possessor. In 7 the activity is Christ’s,
+and identifying it as human still requires an argument.
+
+The trial below calls this reading `essential-is-human`. It leaves
+the identity of the power at work through both means open in 7.
+It gives no ground for denying that identity. Nor does the parallel
+by itself tell us what Cyril’s singular designates. That last question
+is the subject of van Loon’s developmental account.
 
 ### The later distinction, 645 and 646–648
 

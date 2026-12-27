@@ -336,18 +336,20 @@ function passage(){
  <details><summary>Why the reading of Gregory matters</summary>${evidence("Gregory101",[passion])}</details>`;
  const readers=Object.entries({editor:"Editor",left:"Reader A",right:"Reader B",shared:"Common rules"}).map(([k,name])=>
   `<tr><th>${name}</th><td id="reader-${k}">${esc(row.editorial[k])}</td></tr>`).join("");
- const units={clauses:"Separate clauses",xii:"XII intact",separate:"I and XII apart",together:"I with XII",letter:"Letter with XII"};
+ const units={clauses:"Separate clauses",xii:"XII intact",separate:"I and XII apart",together:"I with XII",letter:"Letter with XII",
+  john4:"Add John IV.7",chapters:"Add IV.7 and III.6 separately",john:"Add both as one witness"};
  const scale=Object.entries(units).map(([k,name])=>`<tr><th>${name}</th>${model.scale[k].ranks.map(n=>`<td>${n}</td>`).join("")}</tr>`).join("");
  const info=`<span class="eyebrow">A second experiment</span><h2>Who accepts the inference?</h2>
  <p>Two hypothetical readers take the same record of XII. Reader A accepts the editor’s rule from crucifixion to suffering. Reader B withholds that rule. Which of them can still affirm suffering?</p>
  <table class="readings"><tbody>${readers}</tbody></table>
  <p>${shortRecord?"Their difference concerns a rule. Neither reader denies the Passion.":"The direct assertion hides their disagreement. Abbreviating the record reveals it."}</p>
  <hr><h2>How large is a witness?</h2>
- <p>Starting afresh with both clauses, each row changes the unit of comparison. The numbers count independent loops in the whole collection.</p>
+ <p>These comparisons start from the registered collection, independently of the choice of clauses on this page. The numbers count independent loops in the whole collection.</p>
  <table class="readings"><thead><tr><th>Unit</th><th>P+T</th><th>P+M</th><th>All</th></tr></thead><tbody>${scale}</tbody></table>
  <small>P · Passion &nbsp; T · Theotokos &nbsp; M · Human mind</small>
  <p>I contributes just the Marian title. Keeping it separate or attaching it to XII leaves the pooled premises identical. Only the joint record fills the title triangle.</p>
- <p>“Letter” combines the registered grants of Cyril’s second letter (431) and XII into one witness. These are editorial experiments.</p>`;
+ <p>“Letter” combines the registered grants of Cyril’s second letter (431) and XII into one witness. These are editorial experiments.</p>
+ <p>Each of the last three rows starts from XII intact. John of Damascus names Mary as Mother of God and affirms crucifixion and suffering in <i>Exposition</i> IV.7. In III.6 he discusses Christ’s human mind and suffering. Which loop disappears only when we read the chapters as one witness?</p>`;
  return intro("What does an editor lose by shortening Cyril’s confession?",
  "Cyril says both that the Word suffered and that he was crucified. If crucifixion already implies suffering, why keep the first clause?")+block(fig,info);
 }
@@ -414,7 +416,11 @@ function topology(){
  ${btn("mode-proof","Common proofs",!verdictMode&&!supportMode)}${btn("mode-verdict","Shared verdicts",verdictMode)}${btn("mode-support","Support families",supportMode)}</div>`;
  const controls=`<div class="checks"><b>Withhold</b>${toggles.map((name,i)=>`<label><input type="checkbox" id="drop-${i}" ${trial&(1<<i)?"checked":""}> ${name}</label>`).join("")}
  <button id="restore">Reset</button></div>
- <div class="checks"><b>Extend Cyril’s passage</b><label><input type="checkbox" id="add-title" ${trial&(1<<toggles.length)?"checked":""}> Include <i>Theotokos</i> from Anathema I</label></div>`;
+ <div class="checks"><b>Record directly</b>
+ <label><input type="checkbox" id="add-title" ${trial&(1<<toggles.length)?"checked":""}> Cyril · <i>Theotokos</i> from Anathema I</label>
+ <label><input type="checkbox" id="add-passion" ${trial&(1<<(toggles.length+1))?"checked":""}> 553 · Anathema 3 · suffering in the flesh</label></div>
+ <details><summary>What does Anathema 3 add at 553?</summary>
+ <p>Anathema 10 supplies crucifixion. Anathema 3 attributes the miracles and the sufferings willingly endured in the flesh to the same person. Taking this as a direct affirmation gives the council another proof of suffering. Its conclusions stay the same.</p></details>`;
  const count=Object.keys(record.changes).length;
  const change=count?[record.changes.Gregory101?"Gregory loses the attribution of suffering.":"",
  record.changes.Cyril12?"Cyril gains the Marian title.":""].join(" "):"Every document retains its original deductive closure.";
@@ -440,14 +446,16 @@ function topology(){
  <p>The component map sends each intersection component to both containing components. Its kernel has dimension ${diagram.kernel}.</p></details>`;
  const excluded=topo.withdrawals.filter(([k,q],i)=>k===key&&(trial&(1<<i))).map(([k,q])=>q);
  const direct=new Set(Object.keys(docs[key].direct).filter(p=>!excluded.includes(p)));
- if(key===topo.addition[0]&&(trial&(1<<toggles.length)))direct.add(topo.addition[1]);
+ const additions=[topo.addition,topo.council].filter(([k],i)=>key===k&&(trial&(1<<(toggles.length+i))));
+ for(const [,claim] of additions)direct.add(claim);
  const ground=claims.map((q,i)=>{
   const available=data.agreement[q].routes.filter(r=>r.leaves.every(p=>direct.has(p)));
   return `<p><b>${i?"B":"A"} · ${esc(shortName[q])}</b></p>${available.length?available.map(r=>list(r.leaves)).join(""):"<p class=muted>No proof here.</p>"}`;
  }).join("");
  const info=`<span class="eyebrow">${esc(key)} · Available supports</span><h2>${esc(docs[key].title)}</h2>${ground}
  ${excluded.length?`<p>Withheld here · ${excluded.map(label).join(", ")}</p>`:""}
- <hr><p>${key==="Gregory101"?"The catalog distinguishes capacity for suffering from an attribution of the event. Withholding this grant changes the verdict.":key==="Cyril12"?"In XII Cyril affirms suffering and crucifixion. Gregory shares the former and Constantinople II the latter. The title in I can be included separately.":""}</p>
+ ${additions.length?`<p>Added here · ${additions.map(([,q])=>label(q)).join(", ")}</p>`:""}
+ <hr><p>${key==="Gregory101"?"The catalog distinguishes capacity for suffering from an attribution of the event. Withholding this grant changes the verdict.":key==="Cyril12"?"In the registered reading, Gregory shares Cyril’s affirmation of suffering and Constantinople II shares his affirmation of crucifixion.":""}</p>
  <details><summary>Registered mapping and source notes</summary>${evidence(key,claims)}</details>`;
  return intro("When does a triangle of agreements enclose a hole?",example<2?
  "In the registered reading Gregory and Cyril share an affirmation of suffering, Cyril and Constantinople II (553) a confession of crucifixion. Gregory and the council agree on both the Marian title and Christ’s human mind. Which of these agreements extends to all three?":
@@ -591,6 +599,7 @@ document.addEventListener("change",e=>{
  else if(id==="cycle"){example=Number(value);corner=0;chosen=0;allThree=false;reduced=false}
  else if(id==="fourth"){fourth=e.target.checked;if(!fourth&&corner===3)corner=0}
  else if(id==="add-title")trial^=1<<topo.withdrawals.length;
+ else if(id==="add-passion")trial^=1<<(topo.withdrawals.length+1);
  else if(id.startsWith("drop-")){
   trial^=1<<Number(id.slice(5));
   if(id==="drop-0"&&e.target.checked)fourth=true;

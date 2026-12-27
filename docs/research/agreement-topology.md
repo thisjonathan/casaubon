@@ -15,6 +15,16 @@ loops turn out to trace the same path. The path brings three questions
 about the Incarnation into contact. Who was born of Mary? What did the
 Word assume? Who suffered?
 
+The council itself gives us reason to reverse the experiment.
+[Anathema 3](#what-did-the-council-itself-say) offers another direct
+affirmation of suffering. Restoring it fills the triangle that
+abbreviating Cyril breaks. A [later reader](#a-fourth-witness) can
+also fill it without changing a word of the three original excerpts.
+The question throughout is which argument survives an editorial
+decision. In one [merger](#when-the-rank-hides-a-change-of-argument)
+the number of loops stays the same even though the original loop
+disappears.
+
 ## Three witnesses, three grounds
 
 The [Greek catalog](../../sources/catalog.json) records the object of
@@ -132,6 +142,97 @@ The calculation locates a question for a reader of
 [Letter 101](https://www.newadvent.org/fathers/3103a.htm). Which part of
 the argument warrants moving from capacity to event? The topology
 cannot settle that question or establish literary dependence.
+
+## What did the council itself say?
+
+The [record for 553](../../sources/06-one-nature/case.json) draws
+the crucifixion from Anathema 10. It already uses Anathemas 2–3 for
+the birth and identity of the child, yet it passes over a clause
+in [Anathema 3](https://www.papalencyclicals.net/councils/ecum05.htm)
+itself. The council condemns the separation of the miracle worker
+from the sufferer. It assigns the miracles and the sufferings to the
+same subject, the incarnate Word. The [Greek wording, session 8, canon 3, quoted in note 97](https://malankaralibrary.com/ImageUpload/edb185d65b3a26d221b958413e5ead5e.pdf#page=92),
+*τὰ πάθη, ἅπερ ἑκουσίως ὑπέμεινε σαρκί*, means “the sufferings
+which he willingly endured in the flesh.”
+
+There is a stronger textual case here for recording an event than
+in Gregory’s adjective. The verb describes what the subject endured.
+The interpretive step is to take the council’s repudiation of a
+division of subjects as warrant for the attribution it presupposes.
+For a study of the council’s teaching I would include it. The narrower
+record answers the more limited question of what Anathema 10
+contributes to the proof of suffering on its own.
+
+The [atlas](../visualize.md) applies each edit separately to the
+registered reading. The entries count independent loops over the
+field of two elements.
+
+| Direct record | Passion and title | Passion and mind | What happens to the three witnesses? |
+| --- | ---: | ---: | --- |
+| Registered | 1 | 1 | All sides present, interior empty |
+| Withhold suffering from Cyril XII | 0 | 0 | The Gregory–Cyril side disappears |
+| Add suffering from Anathema 3 at 553 | 0 | 0 | The three share the affirmation itself |
+
+Every individual conclusion survives both edits. In particular, the
+third row still requires common premises and uses the original rules.
+Its filled face looks just like the one we obtained by comparing
+verdicts, but here we can point to a specific clause that supplies
+the missing premise. The original loop depends as much on what we
+omitted at Constantinople as on what we retained in Cyril.
+
+## A fourth witness
+
+John of Damascus asks whether the Mother of God bore two natures and
+whether two natures hung on the cross. In [*Exposition of the Orthodox
+Faith* IV.7](https://www.newadvent.org/fathers/33044.htm) his answer
+turns on whom we name as the subject of birth and suffering. He
+applies the title to Mary and says of the incarnate Word that he
+“was crucified in the flesh, suffered in the flesh.” These three
+claims suffice for an experiment in which the old records stay intact.
+
+Each side of the original triangle now belongs to a smaller triangle
+with John as its third vertex. John shares the assertion of suffering
+with Gregory and Cyril, crucifixion with Cyril and the council, and
+the title with the council and Gregory. Adding the boundaries of
+these three faces cancels each new edge twice. What remains is the
+old perimeter. The three original witnesses still lack a common
+argument for either claim.
+
+The question of Christ’s human mind tests the limits of this result.
+[III.6](https://www.newadvent.org/fathers/33043.htm) discusses the
+mind of Christ in the course of arguing that the Word took on the
+whole of humanity. The chapter also closes by attributing suffering
+to Christ in his human nature. Our trial records **both** claims
+there. We keep just these five chapter-level attributions across
+the two passages. Other claims in the chapters
+lie outside this trial.
+
+| Addition to the 22 fragments | Passion and title | Passion and mind |
+| --- | ---: | ---: |
+| None | 1 | 1 |
+| IV.7 | 0 | 1 |
+| IV.7 and III.6 separately | 0 | 1 |
+| The two chapters as one witness | 0 | 0 |
+
+The last two rows have exactly the same premises available in total.
+Only the last puts the mind and the crucifixion together with the
+affirmation of suffering in a single witness. It answers a question
+about what John can supply across the two chapters. It cannot tell
+us what he argued in IV.7 alone.
+
+How could a reader have known to look for such a passage? In the
+registered collection, **one additional witness fills the original
+cycle precisely when it supplies suffering, crucifixion and the
+chosen third claim directly**. In either case the three smaller
+triangles explain sufficiency. For necessity the
+[finite check](../../tests/test_agreement_topology.py)
+takes the nine distinct premises occurring in minimal proofs of
+the three conclusions. It tests all 512 subsets by intersecting
+direct grants and checking whether the original perimeter is a sum
+of triangle boundaries. Exactly 64 subsets work for each pair.
+These figures hold for the fixed rules and original witnesses.
+The council experiment shows how little it takes to change the
+starting conditions.
 
 ## A census with every individual verdict held fixed
 
@@ -454,8 +555,10 @@ Adjoining the three-edge cycle to the triangle boundaries raises
 their rank precisely when the cycle survives. An
 [independent test](../../tests/test_agreement_topology.py) reconstructs
 the faces by closing intersections of actual grants, then repeats
-the calculation for every pair under all 32 combinations of the
-five editorial choices.
+the calculation for every pair under all 64 combinations of the
+four withdrawals and two additions. The John experiments in the
+[documentary scale check](../../tests/test_presentations.py) each
+start with the unmodified collection.
 
 ```sh
 python3.12 -B -m casaubon visualize topology -o cycles.html

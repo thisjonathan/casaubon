@@ -9,6 +9,14 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* The [agreement triangle](docs/research/agreement-topology.md#what-did-the-council-itself-say)
+  now tests the council’s own affirmation of suffering in Anathema 3.
+  The [atlas](docs/atlas.html) compares that reading with shortening
+  Cyril and shows how grouping two chapters of John of Damascus
+  affects the result. The registered readings remain available.
+* The [parallel in Maximus](docs/history/command-and-touch.md#the-hardest-passage-642)
+  gives textual grounds for preferring one reading of “his essential
+  activity” while leaving the source of the miracle’s power open.
 * [Command and touch](docs/history/command-and-touch.md) compares four
   readings of Cyril by Maximus the Confessor. The [reception records](sources/_reception/command-and-touch.json)
   and their local rules let readers vary the inferences without changing

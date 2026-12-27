@@ -11,9 +11,10 @@ the first may be indispensable. On the reading we explore here,
 **the shorter version preserves every conclusion but loses a shared
 argument**.
 
-Casaubon is a research tool for comparing theological arguments.
-It lets us test competing readings of a passage and ask how far
-agreement on a doctrine extends to the grounds for believing it.
+Casaubon is a research tool for studying the history of theological
+arguments. It takes no position on the truth of the doctrines it
+examines. A proof here shows what follows from a particular reading
+of a text under stated assumptions.
 
 [Explore the offline atlas](docs/atlas.html) · [A reader’s glossary](docs/glossary/theology.md) · [Studies by question](docs/studies/README.md)
 
@@ -29,9 +30,11 @@ Cyril’s second clause.
 That second clause connects Cyril’s [Twelfth Anathema](docs/research/agreement-topology.md#three-witnesses-three-grounds)
 to a third witness. Both Cyril and the Second Council of
 Constantinople affirm the crucifixion, so the same inference is
-available to both. Gregory and the council have no common proof
-of Christ’s suffering. They do, however, agree about the identity
-of the child Mary bore. Both call her [*Theotokos*](docs/glossary/theology.md#theotokos),
+available to both. In our initial reading of the council we record
+the crucifixion but leave suffering to be inferred. Gregory and the
+council then have no common proof of Christ’s suffering. They do,
+however, agree about the identity of the child Mary bore. Both
+call her [*Theotokos*](docs/glossary/theology.md#theotokos),
 Mother of God.
 
 ```mermaid
@@ -56,15 +59,28 @@ on the clause our editor was tempted to cut. Without it, Cyril and
 Gregory still agree that Christ suffered, but the side joining them
 disappears.
 
+Now the council itself gives us reason to question the picture.
+[Anathema 3](docs/research/agreement-topology.md#what-did-the-council-itself-say)
+speaks of the sufferings Christ willingly endured in the flesh.
+If we record that affirmation directly, all three witnesses share
+it. **Shortening Cyril erases a side, while reading the council more
+fully fills the triangle.** Neither edit changes a single conclusion
+we draw from any one text.
+
 The [interactive atlas](docs/atlas.html) opens with Cyril’s Greek.
 Choosing **Record only crucifixion** and then **Follow this reading
-into the triangle** shows the effect of the edit. On GitHub,
-**Download raw file** saves the whole experiment for a browser.
+into the triangle** shows the effect of the edit. **Reset** restores
+the missing side, and **553 · Anathema 3** fills the triangle.
+On GitHub, **Download raw file** saves the whole experiment for a browser.
 The [guide](docs/visualize.md) explains how to reproduce the edition.
 
 [The geometry of agreement](docs/research/agreement-topology.md)
 asks how the picture changes if we read Gregory more cautiously or
 include Cyril’s own affirmation of Mary’s title in his First Anathema.
+In a [merger experiment](docs/research/agreement-topology.md#when-the-rank-hides-a-change-of-argument),
+one loop disappears and a different one forms. Counting loops alone
+would miss the change.
+
 The [mathematical argument](docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
 explains why a complete list of conclusions suffices when we pool
 what two texts teach, yet can fail us when we ask what grounds
