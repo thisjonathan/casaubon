@@ -229,6 +229,44 @@ at each step because further unions preserve inclusion. The argument
 depends on having all the alternatives, including any proof that draws
 its premises from different documents.
 
+## When would a reader notice the shorter confession?
+
+The six ways of losing every proof answer only half the editorial
+question. Suppose one account of Anathema 12 records both clauses
+and another keeps only crucifixion. What could a reader withdraw
+from **both** accounts and still establish suffering from the fuller
+account alone?
+
+With the rules fixed, no loss of whole passages can do this. As long
+as the anathema survives, its crucifixion clause suffices by `cross`.
+Once it goes, the two accounts have exactly the same evidence left.
+An editor who can withdraw individual grants has more freedom. Both
+Cyril’s and Leo’s crucifixion grants must go, leaving Cyril’s direct
+affirmation of suffering intact. To block the remaining argument in
+`431`, the editor can withhold either the identity of the child with
+the Word or the child’s suffering. These are the **two minimal ways**
+to distinguish the accounts with the rules fixed.
+
+If the reader can also withhold inferences, even whole passages suffice
+as units of evidence. Withholding `cross` leaves the anathema in place
+while disabling both arguments from crucifixion. The reader can then
+withhold `passion` or withdraw either “Cyril II, union and birth” or
+“Cyril II, suffering”. Each pair leaves the fuller account `SUPPORTED`
+and the shorter one `OPEN`. Withdrawing the anathema as well makes
+both answers `OPEN`. A further loss can erase the very difference
+that the first two exposed.
+
+This is a consequence of the [rule cut criterion](../sensitivity/README.md)
+with evidence and permissions treated alike. For either sign, an
+omission can only remove proofs. Every distinguishing withdrawal
+therefore contains a minimal cut of the shorter account, taking the
+empty cut if the sign was already absent there. Restoring everything
+outside that cut preserves the fuller account’s surviving proof.
+Conversely, any minimal cut that leaves such a proof distinguishes
+the accounts, and every proper subset restores the shorter proof.
+This explains why we can filter the cuts of the shorter account even
+though the distinctions themselves need not persist under further loss.
+
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
 Returning to passage loss, suppose “Cyril II, union and birth” drops
@@ -414,6 +452,45 @@ that would exceed its limit is skipped in full. Lowering either limit
 in the example by one gives `truncated=True` and `families=None` for the
 whole report. The limits exclude graph construction and comparisons
 during minimization. Time and space can grow exponentially.
+
+### Compare two accounts under the same withdrawals
+
+`distinguishing_withdrawals` takes one hypothetical omission as a
+`(document, signed claim)` tuple naming a direct grant in the pool.
+The omission applies only to the shorter account, before grouping
+grants by passage. Every subsequent loss applies to both accounts.
+Leo’s reading stays fixed.
+
+```python
+from casaubon.supports import distinguishing_withdrawals
+
+q = "suffered(word,human)"
+for unit in ("passage", "grant"):
+    for labels in ((), ("cross", "passion")):
+        report = distinguishing_withdrawals(
+            q, docs=["431", "Cyril12", "Leo28"], omit=("Cyril12", q),
+            unit=unit, rules=labels, max_requirements=21, max_combinations=12)
+        assert not report["truncated"]
+        assert report["families"]["!" + q] == ()
+        print(unit, labels, len(report["families"][q]))
+        for evidence, rules in report["families"][q]:
+            print(evidence, rules)
+```
+
+The counts are 0 and 3 for passages, then 2 and 6 for grants. At grant
+scale each of the three ways of blocking the second letter combines
+with either withholding `cross` or losing both crucifixion grants.
+At passage scale the latter choice would lose the direct testimony too.
+
+Each sign has its own sorted family in the same order as above.
+`()` means agreement throughout the selected trials, even if neither
+account ever establishes that sign. `(((), ()),)` means the accounts
+already differ without a withdrawal. Local premises and unlisted rules
+stay fixed. Both limits default to 4096. The requirement budget covers
+both signs and both accounts together. Equal requirement families need
+no cut calculation. The combination budget counts cut products as above,
+excluding comparisons against surviving proofs. Either cutoff gives
+`truncated=True` and `families=None`, leaving agreement undecided.
 
 ### Combine passage requirements across all 22 documents
 

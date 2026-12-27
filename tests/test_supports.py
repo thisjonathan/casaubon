@@ -160,6 +160,93 @@ class SupportTests(unittest.TestCase):
                 self.assertEqual(partial["requirement_checks"], requirements)
                 self.assertEqual(partial["combination_checks"], combinations)
 
+    def test_distinguishing_withdrawals_against_signed_closure(self):
+        self.assertTrue(callable(getattr(self.api, "distinguishing_withdrawals", None)))
+        search = self.api.distinguishing_withdrawals
+        docs = ("Cyril12", "Leo28", "431")
+        omitted = ("Cyril12", HUMAN)
+        cross = "crucified(word,human)"
+        crucifixions = (("Cyril12", cross), ("Leo28", cross))
+        premises = (("431", "sameperson(child,word)"), ("431", "suffered(child,human)"))
+        optional = ("cross", "passion")
+        original = {d: dict(DOCS[d].claims) for d in docs}
+        for unit, total in (("passage", 64), ("grant", 128)):
+            def key(d, p):
+                return d, p if unit == "grant" else original[d][p]
+
+            coordinates = sorted({key(*g) for g in (omitted, *crucifixions, *premises)})
+            coordinates.extend(optional)
+            self.assertEqual(1 << len(coordinates), total)
+            differences = {HUMAN: set(), flip(HUMAN): set()}
+            for mask in range(total):
+                lost = frozenset(x for i, x in enumerate(coordinates) if mask & (1 << i))
+                rules = {k: r for k, r in RULES.items() if k not in lost}
+                grants = {(d, p) for d in docs for p in original[d] if key(d, p) not in lost}
+                full = closure({p for d, p in grants}, rules)
+                short = closure({p for d, p in grants - {omitted}}, rules)
+                for sign in differences:
+                    if (sign in full) != (sign in short):
+                        differences[sign].add(lost)
+
+            for labels in ((), optional):
+                report = search(HUMAN, docs=docs, omit=omitted, unit=unit, rules=labels)
+                self.assertFalse(report["truncated"])
+                self.assertEqual(report, search(HUMAN, docs=reversed(docs), omit=omitted,
+                                                unit=unit, rules=reversed(labels)))
+                for sign, losses in differences.items():
+                    trials = [s for s in losses if labels or s.isdisjoint(optional)]
+                    minima = [s for s in trials if not any(t < s for t in trials)]
+                    pairs = [(tuple(sorted(s.difference(optional))),
+                              tuple(sorted(s.intersection(optional)))) for s in minima]
+                    self.assertEqual(report["families"][sign], tuple(sorted(
+                        pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair))))
+                self.assertEqual(report["families"][flip(HUMAN)], ())
+                rows = report["families"][HUMAN]
+                if unit == "passage":
+                    self.assertEqual(rows, (
+                        ((), ("cross", "passion")),
+                        ((("431", "Cyril II, suffering"),), ("cross",)),
+                        ((("431", "Cyril II, union and birth"),), ("cross",)),
+                    ) if labels else ())
+                elif not labels:
+                    self.assertEqual(rows, tuple((tuple(sorted((*crucifixions, p))), ())
+                                                 for p in premises))
+                else:
+                    self.assertEqual(len(rows), 6)
+        self.assertEqual(original, {d: DOCS[d].claims for d in docs})
+
+    def test_distinguishing_withdrawals_baseline_local_and_limits(self):
+        self.assertTrue(callable(getattr(self.api, "distinguishing_withdrawals", None)))
+        search = self.api.distinguishing_withdrawals
+        denial = flip(PRIOR)
+        options = dict(docs=["325", "Arius"], omit=("325", denial))
+        baseline = search(PRIOR, **options)
+        self.assertEqual(baseline["families"], {PRIOR: (), denial: (((), ()),)})
+        fixed = search(denial, local={denial: "trial"}, **options)
+        self.assertEqual(fixed["families"], {denial: (), PRIOR: ()})
+        # Omitting a premise can break a two-rule proof. A local copy
+        # restores agreement under every passage loss.
+        title = "theotokos(mary)"
+        identity = "sameperson(child,word)"
+        letter = dict(docs=["431"], omit=("431", identity))
+        self.assertEqual(search(title, **letter)["families"][title], (((), ()),))
+        self.assertEqual(search(title, **letter, local={identity: "trial"})["families"][title], ())
+        options = dict(docs=["Leo28", "Cyril12"], omit=("Cyril12", HUMAN), rules=["cross"])
+        full = search(flip(HUMAN), **options)
+        self.assertEqual(full["families"], {flip(HUMAN): (), HUMAN: (((), ("cross",)),)})
+        for budget, count in (("max_requirements", "requirement_checks"),
+                              ("max_combinations", "combination_checks")):
+            limit = full[count]
+            self.assertGreater(limit, 0)
+            partial = search(flip(HUMAN), **options, **{budget: limit - 1})
+            self.assertTrue(partial["truncated"])
+            self.assertIsNone(partial["families"])
+            self.assertLess(partial[count], limit)
+            self.assertFalse(search(flip(HUMAN), **options, **{budget: limit})["truncated"])
+        for invalid in (None, "Leo28", ("Leo28", HUMAN), ("325", denial)):
+            with self.assertRaises(ValueError):
+                search(HUMAN, docs=["Leo28"], omit=invalid)
+
     def test_supplier_inclusion_two_letters(self):
         self.assertIn("supplier_inclusion", signature(self.api.analyze).parameters)
         query = "theotokos(mary)"

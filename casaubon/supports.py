@@ -39,6 +39,24 @@ def minimal_withdrawals(query, *, docs, rules=(), unit="passage", local=None,
     was absent, () means it cannot be lost. On either budget cutoff the
     entire families field is None. Both limits are shared across signs.
     """
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations)
+
+
+def distinguishing_withdrawals(query, *, docs, omit, rules=(), unit="passage", local=None,
+                               max_requirements=4096, max_combinations=4096):
+    """Find minimal shared losses exposing one omitted (document, signed claim).
+
+    Compare each sign separately, holding local grants and unlisted rules fixed.
+    A completed family is empty for agreement throughout, or contains just
+    ((), ()) for a baseline difference. Both presentations share the requirement
+    budget. As in minimal_withdrawals, either cutoff leaves families=None.
+    """
+    if not isinstance(omit, tuple) or len(omit) != 2 or not all(isinstance(x, str) for x in omit):
+        raise ValueError("Expected omit=(document, signed claim).")
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations, omit)
+
+
+def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations, omit=None):
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
         if type(limit) is not int or limit < 0:
@@ -47,6 +65,8 @@ def minimal_withdrawals(query, *, docs, rules=(), unit="passage", local=None,
     signs = (query, flip(query))
     pool = _selection(docs, DOCS, "document")
     labels = _selection(rules, RULES, "rule")
+    if omit is not None and (omit[0] not in pool or omit[1] not in DOCS[omit[0]].claims):
+        raise ValueError("Omit a direct grant of a selected document.")
     graph = _subgraph(build_graph(pool, local=local), signs)
     result = minimal_requirements(dict(graph=graph, signs=signs), unit=unit,
                                   rules=labels, max_checks=max_requirements)
@@ -54,13 +74,32 @@ def minimal_withdrawals(query, *, docs, rules=(), unit="passage", local=None,
                   max_requirements=max_requirements, requirement_checks=result["checked"],
                   max_combinations=max_combinations, combination_checks=0,
                   truncated=True, families=None)
+    if omit is not None:
+        report["omit"] = omit
     if result["truncated"]:
         return report
 
+    original = result["families"]
+    if omit is not None:
+        # Remove the direct step before minimizing. At passage scale a
+        # different proof from the same locator may have been absorbed.
+        doc, claim = omit
+        if claim in graph:
+            graph[claim] = [step for step in graph[claim] if step.get("document") != doc]
+            # Empty alternatives propagate through premise products.
+            result = minimal_requirements(dict(graph=graph, signs=signs), unit=unit,
+                                          rules=labels, max_checks=max_requirements - result["checked"])
+            report["requirement_checks"] += result["checked"]
+            if result["truncated"]:
+                return report
+
     families = {}
     for sign, routes in result["families"].items():
-        if not routes:
+        if omit is None and not routes:
             families[sign] = None
+            continue
+        if omit is not None and routes == original[sign]:
+            families[sign] = ()
             continue
         cuts = {frozenset()}
         for evidence, permissions in routes:
@@ -72,6 +111,10 @@ def minimal_withdrawals(query, *, docs, rules=(), unit="passage", local=None,
                 return report
             report["combination_checks"] += cost
             cuts = minimal(cut | {key} for cut in cuts for key in choices)
+        if omit is not None:
+            # A smaller cut of the shortened record can only restore proofs
+            # in the original. Thus filtering minimal cuts is sufficient.
+            cuts = [cut for cut in cuts if any(cut.isdisjoint(e + r) for e, r in original[sign])]
         pairs = ((tuple(sorted(x for x in cut if isinstance(x, tuple))),
                   tuple(sorted(x for x in cut if isinstance(x, str)))) for cut in cuts)
         families[sign] = tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
