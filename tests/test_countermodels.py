@@ -90,9 +90,13 @@ class CountermodelTests(unittest.TestCase):
             for left, right in ((model, unary), (unary, model)):
                 for limit in (0, 2):
                     with self.subTest(late=model is late, reverse=left is unary, limit=limit):
+                        before = deepcopy((left, right, bounds))
                         with self.assertRaisesRegex(ValueError, "^different arities for R$"):
                             self.search(left, right, limit=limit, **bounds)
+                        self.assertEqual((left, right, bounds), before)
+        before = deepcopy((late, empty, bounds))
         result = self.search(late, empty, limit=2, **bounds)
+        self.assertEqual((late, empty, bounds), before)
         self.assertEqual((result.status, result.steps, result.side), ("found", 2, "left"))
         self.assertEqual((result.atoms, result.witness, result.failed_maps), ((("R", ()),), (), 1))
         self.assertEqual((late.arities, empty.arities), ({}, {}))
@@ -103,6 +107,15 @@ class CountermodelTests(unittest.TestCase):
                        for _ in range(2))
         sorts = tuple(dict.fromkeys(vertices, "Person") for _ in range(2))
         bounds = dict(sorts=sorts, max_atoms=1, max_variables=1)
+        incomplete = ({"father": "Person"}, sorts[1])
+        before = deepcopy((left, right, incomplete))
+        with self.assertRaisesRegex(ValueError, "^expected nonnegative integer bounds$"):
+            self.search(left, right, sorts=incomplete, limit=-1)
+        self.assertEqual((left, right, incomplete), before)
+        with self.assertRaisesRegex(ValueError, "^expected one nonblank sort per vertex$"):
+            self.search(left, right, sorts=incomplete, limit=0)
+        self.assertEqual((left, right, incomplete), before)
+
         rows = left.relations["E"]
         rows.add(("father",))
         before = deepcopy((left, right, bounds))
@@ -119,6 +132,7 @@ class CountermodelTests(unittest.TestCase):
         before = deepcopy((left, right, bounds))
         cut = self.search(left, right, limit=2, **bounds)
         self.assertEqual((cut.status, cut.steps), ("truncated", 2))
+        self.assertEqual((left, right, bounds), before)
         result = self.search(left, right, limit=3, **bounds)
         self.assertEqual((result.status, result.steps, result.side), ("found", 3, "left"))
         self.assertEqual(result.atoms, (("E", ("source", 0)),))
@@ -127,6 +141,15 @@ class CountermodelTests(unittest.TestCase):
         same = self.search(left, left, limit=6, **bounds)
         self.assertEqual((same.status, same.steps), ("exhausted", 6))
         self.assertEqual((left, right, bounds), before)
+
+    def test_replacing_all_rows_preserves_inferred_arity(self):
+        model = explore.Model((0, 1), {"E": {(0, 1)}})
+        peer = explore.Model((0, 1), {"E": set()})
+        model.relations["E"] = {(0,)}
+        before = deepcopy((model, peer))
+        with self.assertRaisesRegex(ValueError, "^mixed arities in E$"):
+            self.search(peer, model, limit=0)
+        self.assertEqual((model, peer), before)
 
     def test_named_sorted_three_atom_separator(self):
         self.assertTrue(hasattr(explore, "distinguish"))
