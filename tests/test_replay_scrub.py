@@ -1,8 +1,92 @@
 """Inspect consecutive snapshots, including the transition out of a scope."""
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from casaubon import replay_html
 from casaubon.registry import CASES
+
+
+class ReplayExportTests(unittest.TestCase):
+    def assert_export_error(self, args, message):
+        errors = StringIO()
+        with redirect_stderr(errors), self.assertRaises(SystemExit) as stopped:
+            replay_html.main(args)
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn(message, errors.getvalue())
+
+    def test_retry_after_output_error(self):
+        for options in ([], ["--print-range", "1", "1"]):
+            for failure in ("write", "short", "close", "replaced"):
+                with self.subTest(options=options, failure=failure), TemporaryDirectory() as folder:
+                    self.check_retry(Path(folder), options, failure)
+
+    def check_retry(self, folder, options, failure):
+        control = folder / "control.html"
+        target = folder / "export.html"
+        args = ["07", *options, "--output"]
+        replay_html.main([*args, str(control)])
+        expected = control.read_bytes()
+        self.assertTrue(expected.endswith(b"</html>\n"))
+        original_open = Path.open
+
+        def faulty_open(path, mode="r", *args, **kwargs):
+            stream = original_open(path, mode, *args, **kwargs)
+            if path != target or mode != "x":
+                return stream
+            write, close = stream.write, stream.close
+
+            def partial_write(page):
+                stream.buffer.write(page.encode("utf-8")[:128])
+                stream.flush()
+                self.assertEqual(target.read_bytes(), expected[:128])
+                raise OSError("injected write error")
+
+            def failed_close():
+                close()
+                if failure == "replaced":
+                    control.replace(target)
+                raise OSError("injected close error")
+
+            if failure == "write":
+                stream.write = partial_write
+            elif failure == "short":
+                stream.write = lambda page: write(page[:128])
+            else:
+                stream.close = failed_close
+            return stream
+
+        messages = {"write": "injected write error", "short": "short write"}
+        with patch.object(Path, "open", faulty_open):
+            message = messages.get(failure, "injected close error")
+            self.assert_export_error([*args, str(target)], message)
+        if failure == "replaced":
+            self.assertEqual(target.read_bytes(), expected)
+            return
+        self.assertFalse(target.exists())
+        self.assertEqual(control.read_bytes(), expected)
+        replay_html.main([*args, str(target)])
+        self.assertEqual(target.read_bytes(), expected)
+
+    def test_validation_and_exclusive_creation(self):
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "export.html"
+            output = ["--output", str(target)]
+            reversed_range = ["--print-range", "2", "1"]
+            self.assert_export_error(["missing", *reversed_range, *output], "No such case")
+            self.assertFalse(target.exists())
+            self.assert_export_error(["07", *reversed_range, *output], "FIRST <= LAST")
+            self.assertFalse(target.exists())
+            with patch.object(Path, "read_text", return_value="pop\n"):
+                self.assert_export_error(["07", *output], "dialogue.txt:1")
+            self.assertFalse(target.exists())
+            target.write_bytes(b"keep\x00")
+            for options in ([], ["--print-range", "1", "1"]):
+                self.assert_export_error(["07", *options, *output], str(target))
+                self.assertEqual(target.read_bytes(), b"keep\x00")
 
 
 class ReplayScrubTests(unittest.TestCase):

@@ -8,8 +8,7 @@ python3 -m casaubon.replay_html procession --output procession.html
 ```
 
 Open the UTF-8 HTML file directly in a browser. All data, styles and controls
-are in the file. The command refuses to overwrite an existing file. It
-finishes replay before opening the destination.
+are in the file.
 
 Tab to **Previous** or **Next** and press Space or Enter. At the ends these
 buttons keep focus and do nothing. Tab to **Line** to choose any physical
@@ -17,6 +16,20 @@ line, including comments and blank lines. Use Up and Down to step, or Home
 and End for the first and last lines. Tab to a document and press Enter to
 inspect its direct signed grants and passage labels. With scripts disabled,
 scroll through the complete annotated transcript. Disclosures still work.
+
+## Retrying an export
+
+Both the interactive viewer and the print sheet finish replay and rendering
+before creating the file. An existing destination stays untouched. If writing
+or closing the new file fails, the command reports the error, removes the
+failed export and exits with status 2. Once the cause is resolved, the same
+command can use the same path again.
+
+Cleanup checks that the path still identifies the file the command created.
+If the filesystem refuses removal, the diagnostic includes the cleanup error.
+The file is visible while it is being written, so wait for a successful exit
+before opening it. An abrupt stop or concurrent changes to the path can
+prevent recovery.
 
 ## Print a range of turns
 
