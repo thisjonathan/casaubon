@@ -22,7 +22,8 @@ class PathwayTests(unittest.TestCase):
         report = provenance.explore(HUMAN, ("Cyril12",), limit=2)
         self.assertEqual(len(report["signs"][HUMAN]["proofs"]), 2)
         before = json.dumps(report)
-        for sign, right in [([], 1), ([], 0), ({}, 1)]:
+        for sign, right in [([], 1), ([], 0), ([HUMAN], 1), ([HUMAN], 0),
+                            ({}, 1), ({}, 0)]:
             with self.subTest(sign=sign, right=right):
                 with self.assertRaises((ValueError, TypeError)) as caught:
                     provenance.compare_proofs(report, sign, 0, right)
@@ -30,7 +31,9 @@ class PathwayTests(unittest.TestCase):
                 self.assertEqual(str(caught.exception), "Select the query or its signed opposite.")
                 self.assertEqual(json.dumps(report), before)
                 pair = provenance.compare_proofs(report, HUMAN, 0, 1)
+                self.assertEqual((pair["sign"], pair["left"], pair["right"]), (HUMAN, 0, 1))
                 self.assertEqual(pair["rows"][0]["relation"], "first difference")
+                self.assertEqual(json.dumps(report), before)
 
     def test_unknown_source_recovery_before_duplicate_indices(self):
         def rejected(*args):
