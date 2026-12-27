@@ -196,6 +196,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         docs = documents(" ".join(args.docs))
+    except ValueError as error:
+        # The shared parser suggests a flag specific to the dialogue CLI.
+        message = str(error).removesuffix(" See --sources.")
+        parser.error(f"{message} Run python3.12 -B -m casaubon list")
+    try:
         local = {typed(p): "command line" for p in args.local}
         page = render(args.query, docs, local, limit=args.limit)
         _write_page(args.output, page)

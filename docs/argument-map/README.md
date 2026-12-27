@@ -14,6 +14,18 @@ python3.12 -B -m casaubon.argument_map 325 Arius '!priorabsence(word)' --output 
 python3.12 -B -m casaubon.argument_map none '!fusion' --local fusion --limit 1 --output trial.html
 ```
 
+The CLI checks document keys before the formula. For example, with
+`Leo29` and `suffered(divine,human)`, it reports the unknown key first.
+The list below shows `Leo28` under `04-ephesus`. Correcting the key alone
+reveals that `divine` names a nature where the formula requires a person.
+With `word` as the subject, the map shows how Leo’s grant of crucifixion
+supports suffering through the rule `cross`.
+
+```sh
+python3.12 -B -m casaubon list
+python3.12 -B -m casaubon.argument_map Leo28 'suffered(word,human)' --output leo.html
+```
+
 The CLI validates the inputs before writing. It needs write access to the
 output directory, where it writes the complete UTF-8 page to a temporary
 file and closes it before replacing the named file. If validation, writing,

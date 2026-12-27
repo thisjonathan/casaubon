@@ -6,6 +6,8 @@ from importlib.util import find_spec
 import io
 from pathlib import Path
 import re
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -262,6 +264,42 @@ class ArgumentMapTests(unittest.TestCase):
                 self.assertEqual(list(path.parent.iterdir()), [] if saved is None else [path])
                 if saved is not None:
                     self.assertEqual(path.read_bytes(), saved)
+
+    def test_cli_correct_document_then_formula_before_replacing_map(self):
+        hint = "python3.12 -B -m casaubon list"
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "leo.html"
+            saved = b"previous map"
+            path.write_bytes(saved)
+
+            def rejected(document):
+                errors = io.StringIO()
+                with redirect_stderr(errors), self.assertRaises(SystemExit) as caught:
+                    self.api.main([document, "suffered(divine,human)", "--output", str(path)])
+                self.assertEqual(caught.exception.code, 2)
+                self.assertEqual(path.read_bytes(), saved)
+                return errors.getvalue()
+
+            error = rejected("Leo29")
+            self.assertIn("Unknown source Leo29", error)
+            self.assertNotIn("needs Person", error)
+            self.assertIn(hint, error)
+            self.assertNotIn("--sources", error)
+            listing = subprocess.run([sys.executable, "-B", "-m", "casaubon", "list"],
+                                     cwd=ROOT, capture_output=True, text=True, check=True)
+            self.assertRegex(listing.stdout, r"\bLeo28\b")
+            self.assertIn("suffered argument 1 needs Person, got divine (Nature)", rejected("Leo28"))
+
+            query = "suffered(word,human)"
+            self.api.main(["Leo28", query, "--output", str(path)])
+            page = path.read_bytes()
+            self.assertEqual(page, self.api.render(query, ["Leo28"]).encode("utf-8"))
+            self.assertIn(f"<h1>SUPPORTED · {query}</h1>", page.decode("utf-8"))
+            self.assertIn(b"leo-cross", page)
+
+        guide = (ROOT / "docs/argument-map/README.md").read_text("utf-8")
+        self.assertIn(hint, guide)
+        self.assertIn(f"Leo28 '{query}' --output leo.html", guide)
 
     def test_cli_and_cut_inside_a_rule(self):
         with TemporaryDirectory() as folder:
