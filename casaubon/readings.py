@@ -65,13 +65,50 @@ def local_reading_comparison(questions: Sequence[str], local: Mapping[str, str],
     An unset axis leaves a phrase ambiguous. Open concerns only these grants
     and the registered rules. This comparison returns no proof certificates.
     """
-    if not isinstance(questions, Sequence) or isinstance(questions, (str, bytes)):
-        raise ValueError("Give an ordered sequence of questions.")
     left = _environment("left", left)
     right = _environment("right", right)
     known = dialogue.close(local=_local_grants(local))
+    return _comparison_rows(questions, left=(known, left), right=(known, right))
 
-    def answer(question, readings):
+
+def reading_premise_comparison(questions: Sequence[str], document: str,
+                               left: Mapping[str, str], right: Mapping[str, str],
+                               premise: str) -> list[dict]:
+    """Vary a reading and a hypothetical premise separately on one document.
+
+    >>> from casaubon.readings import reading_premise_comparison
+    >>> rows = reading_premise_comparison(
+    ...     ["God suffered", "suffered(word,human)", "healed(intellect)"],
+    ...     "Gregory101", {"suffering": "flesh"}, {"suffering": "divinity"}, "!mind(word)")
+    >>> columns = ("baseline", "reading_only", "premise_only")
+    >>> for row in rows:
+    ...     print(*(row[c]["verdict"] for c in columns))
+    supported opposed supported
+    supported supported supported
+    open open opposed
+
+    Baseline uses left. Only reading_only uses right, over the same closure.
+    Premise_only keeps left and adds one canonical signed literal to the
+    document before closure. Rows retain every occurrence in order, starting
+    at 1. An unset reading gives no claim or verdict. Open means neither sign
+    follows in that fragment. The answers do not include proof certificates.
+    """
+    if not isinstance(document, str) or document not in dialogue.DOCS:
+        raise ValueError(f"Unknown document {document!r}. See python3 -m casaubon list.")
+    left = _environment("left", left)
+    right = _environment("right", right)
+    local = _hypothetical(premise)
+    known = dialogue.close((document,))
+    amended = dialogue.close((document,), local=local)
+    return _comparison_rows(questions, baseline=(known, left), reading_only=(known, right),
+                            premise_only=(amended, left))
+
+
+def _comparison_rows(questions, **columns):
+    if not isinstance(questions, Sequence) or isinstance(questions, (str, bytes)):
+        raise ValueError("Give an ordered sequence of questions.")
+
+    def answer(question, known, readings):
         try:
             claim = dialogue.elaborate(question, readings)
         except dialogue.Ambiguous:
@@ -82,8 +119,10 @@ def local_reading_comparison(questions: Sequence[str], local: Mapping[str, str],
     for position, question in enumerate(questions, 1):
         if not isinstance(question, str):
             raise ValueError(f"Question {position} must be text.")
-        rows.append({"position": position, "question": question,
-                     "left": answer(question, left), "right": answer(question, right)})
+        row = {"position": position, "question": question}
+        for name, (known, readings) in columns.items():
+            row[name] = answer(question, known, readings)
+        rows.append(row)
     return rows
 
 
@@ -427,14 +466,41 @@ def _cost_report(result):
         yield "Minimum  " + (", ".join(subset) or "(empty set)")
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key {key!r}.")
+        result[key] = value
+    return result
+
+
+def _invalid_constant(value):
+    raise ValueError(f"Invalid JSON number {value}.")
+
+
+def _batch(document):
+    try:
+        request = json.load(sys.stdin, object_pairs_hook=_unique_object,
+                            parse_constant=_invalid_constant)
+    except (ValueError, RecursionError) as error:
+        raise ValueError(f"Invalid --batch JSON on stdin: {error}") from error
+    if not isinstance(request, dict) or request.keys() != {"questions", "left", "right"}:
+        raise ValueError("Give one JSON object with exactly questions, left and right.")
+    return reading_delta(document=document, **request)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python3 -m casaubon.readings", description=__doc__,
         epilog="Examples: %(prog)s 'one hypostasis' Tert25 --credits and "
                "%(prog)s 'one will' 681 2014 --direct")
-    parser.add_argument("phrase", help="quoted phrase, e.g. 'one will' or '!God suffered'")
+    parser.add_argument("phrase", nargs="?", help="quoted phrase, e.g. 'one will' or '!God suffered'")
     parser.add_argument("documents", metavar="DOCUMENT", nargs="*",
                         help="case-sensitive keys (omit with --cost for all documents)")
+    parser.add_argument("--batch", metavar="DOCUMENT", action="append",
+                        help="compare questions, left and right from one JSON object on stdin "
+                             "and print changed answers as JSON")
     parser.add_argument("--reading", metavar="SENSE", action="append",
                         help="mark a sense without hiding the others. If repeated, all senses "
                              "must be valid and the last is selected")
@@ -455,6 +521,19 @@ def main(argv=None):
                              "Each N must be nonnegative. The last value applies")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
     args = parser.parse_intermixed_args(argv)
+    if args.batch:
+        if (len(args.batch) != 1 or args.phrase is not None or args.documents or args.reading
+                or args.direct or args.with_passages or args.credits or args.json
+                or args.cost or args.all_minima or args.max_checks):
+            parser.error("Use --batch DOCUMENT once, without a phrase or table or cost options.")
+        try:
+            rows = _batch(args.batch[0])
+        except ValueError as error:
+            parser.error(str(error))
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return
+    if args.phrase is None:
+        parser.error("Give a phrase or use --batch DOCUMENT.")
     if args.cost and args.direct:
         parser.error("--cost cannot be combined with --direct")
     if args.cost and (args.reading is not None or args.with_passages or args.credits):

@@ -1,8 +1,10 @@
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 import inspect
 import io
 import json
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -123,3 +125,96 @@ class ReadingDeltaTests(unittest.TestCase):
                                     ("one will", "681"), ([None], "681")]:
             with self.subTest(questions=questions, document=document), self.assertRaises(ValueError):
                 readings.reading_delta(questions, document, {}, {})
+
+
+class ReadingBatchTests(unittest.TestCase):
+    def setUp(self):
+        self.request = {"questions": ["one will"], "left": {"will": "natural"},
+                        "right": {"will": "personal"}}
+
+    def invoke(self, body, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with patch("sys.stdin", io.StringIO(body)), redirect_stdout(out), redirect_stderr(err):
+            try:
+                readings.main(args)
+            except SystemExit as error:
+                status = error.code
+            else:
+                status = 0
+        return status, out.getvalue(), err.getvalue()
+
+    def compare(self, document, request):
+        status, out, err = self.invoke(json.dumps(request), "--batch", document)
+        self.assertEqual((status, err), (0, ""))
+        rows = json.loads(out)
+        self.assertEqual(rows, readings.reading_delta(document=document, **request))
+        return rows
+
+    def test_batch_module_and_identical_readings(self):
+        for left in (self.request["left"], self.request["right"]):
+            request = dict(self.request, left=left)
+            result = subprocess.run(
+                [sys.executable, "-B", "-m", "casaubon.readings", "--batch", "681"],
+                input=json.dumps(request), capture_output=True, text=True)
+            self.assertEqual((result.returncode, result.stderr), (0, ""))
+            rows = json.loads(result.stdout)
+            self.assertEqual(rows, readings.reading_delta(document="681", **request))
+            if left == request["right"]:
+                self.assertEqual(rows, [])
+            else:
+                self.assertEqual([rows[0][s]["verdict"] for s in ("left", "right")],
+                                 ["opposed", "open"])
+
+    def test_changed_occurrences_and_equal_verdicts(self):
+        questions = [" One   WILL ", "count(naturalwills,two)", " One   WILL "]
+        rows = self.compare("681", dict(self.request, questions=questions, left={}))
+        self.assertEqual([(r["position"], r["question"]) for r in rows],
+                         [(1, questions[0]), (3, questions[2])])
+        self.assertEqual(rows[0]["left"], {"ambiguous": True, "claim": None, "verdict": None})
+        self.assertEqual(rows[0]["right"]["verdict"], "open")
+        row, = self.compare("553", {"questions": ["one nature"], "left": {"nature": "fusion"},
+                                    "right": {"nature": "number"}})
+        self.assertEqual([(row[s]["claim"], row[s]["verdict"]) for s in ("left", "right")],
+                         [("fusion", "opposed"), ("count(natures,one)", "opposed")])
+
+    def reject(self, body, message, *args):
+        status, out, err = self.invoke(body, "--batch", *args)
+        self.assertEqual((status, out), (2, ""))
+        self.assertNotIn("Traceback", err)
+        self.assertIn(message, err.splitlines()[-1])
+
+    def test_invalid_requests_emit_no_partial_list_and_recover(self):
+        for body, message in [
+            ("{", "JSON"), ("{} {}", "JSON"), ("[]", "questions"), ("{}", "right"),
+            ('{"questions": [], "left": {}, "right": {}, "right": {}}', "right"),
+            (json.dumps(dict(self.request, extra=True)), "exactly"),
+            (json.dumps(dict(self.request, questions="one will")), "questions"),
+            (json.dumps(dict(self.request, left=[])), "left"),
+            (json.dumps(dict(self.request, left={"bad": 1}, right={"wills": 2})), "on left"),
+            (json.dumps(dict(self.request, right={"nature": "natural"})), "on right"),
+            (json.dumps(dict(self.request, questions=["one will", None])), "Question 2"),
+            (json.dumps(dict(self.request, questions=["one will", "mind(icon)"])), "mind argument"),
+        ]:
+            with self.subTest(body=body):
+                self.reject(body, message, "681")
+        self.reject(json.dumps(self.request), "Unknown document", "missing")
+        self.assertEqual(len(self.compare("681", self.request)), 1)
+
+    def test_batch_rejects_table_and_cost_arguments_before_reading_stdin(self):
+        for options in [("one will",), ("--batch", "553"), ("--reading", "natural"),
+                        ("--d",), ("--with-passages",), ("--credits",), ("--json",),
+                        ("--cost",), ("--max-checks", "0"), ("--all-minima",)]:
+            with self.subTest(options=options):
+                self.reject("", "--batch", "681", *options)
+
+    def test_table_still_validates_every_selection_and_marks_the_last(self):
+        args = ("one will", "681", "--json")
+        for flags, kwargs in [((), {}), (("--d",), {"direct": True}),
+                              (("--reading", "natural", "--reading", "personal"),
+                               {"reading": "personal"})]:
+            status, out, err = self.invoke("", *args, *flags)
+            self.assertEqual((status, err), (0, ""))
+            self.assertEqual(json.loads(out), readings.reading_table("one will", "681", **kwargs))
+        status, out, err = self.invoke("", *args, "--reading", "bad", "--reading", "personal")
+        self.assertEqual((status, out), (2, ""))
+        self.assertIn("Unknown reading 'bad'", err)

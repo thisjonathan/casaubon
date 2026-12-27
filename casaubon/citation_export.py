@@ -5,6 +5,7 @@ import sys
 
 from . import catalog, dialogue
 from .registry import DOCS
+from .terms import SortError
 
 
 _STYLE = """
@@ -143,6 +144,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         result = render(args.document, args.claim, html=args.html)
+    except SortError as error:
+        parser.error(error.diagnostic())
     except ValueError as error:
         parser.error(str(error))
     sys.stdout.buffer.write((result + "\n").encode("utf-8"))

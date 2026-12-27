@@ -1,10 +1,13 @@
 """Compare the bundled question index with the original replay and Agda."""
 import json
 from collections import Counter
+from contextlib import redirect_stderr
 from importlib.util import find_spec
+from io import StringIO
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from casaubon import dialogue
 from casaubon.registry import AGDA, CASES, DOCS, ROOT
@@ -136,6 +139,9 @@ class CrosswalkTests(unittest.TestCase):
         repeated = "--case may be specified only once"
         for args, diagnostic in (
                 (("--case", "99", "--case", "07"), repeated),
+                (("--case", "07", "--case", "99"), repeated),
+                (("--case", "07", "--case", "07"), repeated),
+                (("--case", "99", "--case", "07", "--json"), repeated),
                 (("--case", "04", "--case", "07", "--json"), repeated),
                 (("--case", "99"), "No such case '99'. Run python3 -m casaubon list.")):
             with self.subTest(args=args):
@@ -148,6 +154,17 @@ class CrosswalkTests(unittest.TestCase):
 
         report = json.loads(invoke(*command, "--case", "wills", "--json"))
         self.assertEqual(report, crosswalk.build("07"))
+        for selector in ("7", "07", "07-wills"):
+            with self.subTest(selector=selector):
+                self.assertEqual(json.loads(invoke(*command, "--case", selector, "--json")), report)
+
+    def test_repeated_case_rejected_before_build(self):
+        from casaubon import crosswalk
+        with patch.object(crosswalk, "build") as build, redirect_stderr(StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                crosswalk.main(["--case", "04", "--case", "07"])
+            self.assertEqual(error.exception.code, 2)
+            build.assert_not_called()
 
     def test_readings_and_omissions(self):
         args = ("-B", "-m", "casaubon.crosswalk", "--case", "07")

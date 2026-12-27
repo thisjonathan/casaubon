@@ -10,6 +10,12 @@ python3.12 -B -m casaubon.catalog_sqlite catalog.sqlite
 
 The Python equivalent is `from casaubon.catalog_sqlite import export` followed
 by `export("catalog.sqlite")`. Run only one of these exports per filename.
+
+The command, `export` and `readonly` all require a filename as the last
+path component. For example, `catalog.sqlite/` and `catalog.sqlite/.`
+are rejected before a file is created or opened. A Python `Path` already
+discards these endings, so pass the original string to check its spelling.
+
 The exporter validates the [catalog](../../sources/catalog.json) and typed
 [registry](../../casaubon/registry.py), enables foreign keys, checks the
 references and closes the database before creating the final name. This

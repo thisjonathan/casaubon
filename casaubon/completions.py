@@ -1,6 +1,5 @@
 """Find minimal hypothetical local grants for a signed ground query."""
 import argparse
-import codecs
 from collections.abc import Mapping
 from itertools import combinations
 import json
@@ -153,13 +152,19 @@ def _search(report, initial):
                                                     add=list(additions), without=without))
 
 
-def _ascii_stdout():
+def _needs_ascii(text):
     encoding = getattr(sys.stdout, "encoding", None)
-    return bool(encoding) and codecs.lookup(encoding).name == "ascii"
+    if not encoding or encoding == "utf-8" or text.isascii():
+        return False
+    try:
+        text.encode(encoding)
+    except UnicodeEncodeError:
+        return True
+    return False
 
 
 def _proof_text(line):
-    if _ascii_stdout():
+    if _needs_ascii(line):
         line = line.replace("←", "<-").replace("·", "*")
         return line.encode("ascii", "backslashreplace").decode("ascii")
     return line
@@ -268,7 +273,10 @@ def main(argv=None):
         except ValueError:
             parser.error("A total cost exceeds Python's decimal digit limit.")
     if args.json:
-        print(json.dumps(report, ensure_ascii=_ascii_stdout(), indent=2))
+        output = json.dumps(report, ensure_ascii=False, indent=2)
+        if _needs_ascii(output):
+            output = json.dumps(report, ensure_ascii=True, indent=2)
+        print(output)
     else:
         _display(report)
 

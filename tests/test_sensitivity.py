@@ -119,6 +119,72 @@ class SensitivityTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.analyze(docs=docs, rules=rules, max_checks=0)
 
+    def test_noniterable_selections_and_recovery(self):
+        for api in (self.analyze, self.pair_api()):
+            for docs, rules, message in (
+                (431, [], "collection of document keys"),
+                ([], None, "collection of rule keys"),
+                (431, ["Cross"], "collection of document keys"),
+                (["431"], ["Cross"], "Unknown rule 'Cross'"),
+            ):
+                with self.subTest(api=api.__name__, docs=docs, rules=rules):
+                    try:
+                        with self.assertRaisesRegex(ValueError, message):
+                            api(docs=docs, rules=rules, max_checks=0)
+                    except TypeError as error:
+                        self.fail(f"Expected {message}, got TypeError: {error}")
+            report = api(docs=["431"], rules=["cross"], max_checks=0)
+            self.assertEqual(report["rules"], ["cross"])
+            self.assertEqual(set(report["baseline"]), set(dialogue.close(["431"])))
+
+    def test_selection_diagnostics_and_empty_rule_recovery(self):
+        documents = "Give a collection of document keys."
+        rules = "Give a collection of rule keys."
+        for api in (self.analyze, self.pair_api()):
+            with self.subTest(api=api.__name__, limit=-1):
+                with self.assertRaises(ValueError) as caught:
+                    api(docs=431, rules=None, max_checks=-1)
+                self.assertEqual(str(caught.exception), "max_checks must be a nonnegative integer.")
+
+            for limit in (1, 0):
+                for docs, labels, expected in (
+                    (431, [], documents),
+                    (None, [], documents),
+                    (["431"], None, rules),
+                    ([431], [], "Unknown document 431."),
+                    (["431"], [None], "Unknown rule None."),
+                    (431, ["Cross"], documents),
+                ):
+                    with self.subTest(api=api.__name__, limit=limit, docs=docs, rules=labels):
+                        with self.assertRaises(ValueError) as caught:
+                            api(docs=docs, rules=labels, max_checks=limit)
+                        self.assertEqual(str(caught.exception), expected)
+
+            report = api(docs=["431"], rules=[], max_checks=0)
+            self.assertEqual(len(report["baseline"]), 14)
+            self.assertEqual(set(report["baseline"]), set(dialogue.close(["431"])))
+            self.assertEqual(report["checked"], 0)
+            self.assertFalse(report["truncated"])
+
+    def test_selection_iterator_errors_propagate(self):
+        def broken(key):
+            yield key
+            raise TypeError("failed after first key")
+
+        for api in (self.analyze, self.pair_api()):
+            for field, key in (("docs", "431"), ("rules", "cross")):
+                options = dict(docs=[], rules=[], max_checks=0)
+                options[field] = broken(key)
+                with self.subTest(api=api.__name__, field=field), self.assertRaisesRegex(
+                        TypeError, "failed after first key"):
+                    api(**options)
+
+    def test_selection_recovery_guide(self):
+        text = (ROOT / "docs/sensitivity/README.md").read_text(encoding="utf-8")
+        for term in ("docs=431", 'rules=["Cross"]', 'rules=["cross"]', "TypeError",
+                     "collection of document keys", "collection of rule keys"):
+            self.assertIn(term, text)
+
     def test_catalog_example(self):
         guide = ROOT / "docs/sensitivity/README.md"
         self.assertTrue(guide.is_file())
