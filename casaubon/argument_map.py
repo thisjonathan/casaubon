@@ -2,7 +2,9 @@
 import argparse
 from collections import defaultdict
 from html import escape
+import os
 from pathlib import Path
+from secrets import token_hex
 
 from . import catalog
 from .corpus import DOCS, RULES
@@ -170,6 +172,19 @@ OPEN means neither sign follows in this fragment. ! marks signed denial.</p>
 </body></html>"""
 
 
+def _write_page(destination, page):
+    # Keep the parent path intact so the OS follows symlinks before "..".
+    sibling = destination.parent / f".map-{token_hex(8)}.tmp"
+    fd = os.open(sibling, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as temporary:
+            temporary.write(page.encode("utf-8"))
+        sibling.replace(destination)
+    except BaseException:
+        sibling.unlink(missing_ok=True)
+        raise
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("docs", nargs="+", metavar="DOC", help="document keys, seven or none")
@@ -183,8 +198,10 @@ def main(argv=None):
         docs = documents(" ".join(args.docs))
         local = {typed(p): "command line" for p in args.local}
         page = render(args.query, docs, local, limit=args.limit)
-        args.output.write_text(page, encoding="utf-8")
-    except (ValueError, OSError) as error:
+        _write_page(args.output, page)
+    except OSError as error:
+        parser.error(f"{args.output}: {error}")
+    except ValueError as error:
         parser.error(str(error))
 
 

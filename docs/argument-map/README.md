@@ -1,7 +1,7 @@
 # Trace a signed question offline
 
 From the repository root, find a phrase and follow the mapped grant through a rule.
-The generator replaces the named HTML file. Open it directly in a browser.
+Open the resulting HTML file directly in a browser.
 It needs no server, scripts or network. Edition addresses are plain text.
 
 ```sh
@@ -13,6 +13,19 @@ python3.12 -B -m casaubon.argument_map Quicumque 'proceeds(spirit,word)' --limit
 python3.12 -B -m casaubon.argument_map 325 Arius '!priorabsence(word)' --output conflict.html
 python3.12 -B -m casaubon.argument_map none '!fusion' --local fusion --limit 1 --output trial.html
 ```
+
+The CLI validates the inputs before writing. It needs write access to the
+output directory, where it writes the complete UTF-8 page to a temporary
+file and closes it before replacing the named file. If validation, writing,
+closing or replacement fails, the command reports the error on stderr and
+exits with status 2. A saved map stays intact and a new destination stays
+absent. The CLI removes failed temporary output.
+
+Use an ordinary file for `--output`. The CLI follows symbolic links in the
+directory path, including before `..`. A link at the final filename is
+itself replaced, leaving its target untouched. The new map inherits the
+temporary file’s permissions. This safeguard covers ordinary file errors
+and cannot guarantee recovery after power loss or forced termination.
 
 Tab to Query or Opposite and press Enter to jump to that panel. Tab and
 Shift+Tab move between controls. Enter or Space toggles a rule or source.
@@ -149,6 +162,9 @@ from casaubon.argument_map import render
 page = render("theotokos(mary)", ["431", "1994"], {"god(word)": "trial"}, limit=32)
 Path("map.html").write_text(page, encoding="utf-8")
 ```
+
+Here `render` returns a string. The caller’s direct `write_text` can
+truncate an existing file on failure. Use the CLI for safe replacement.
 
 Pass an explicit typed formula, ordered document keys and optionally one
 hypothetical origin string per canonical signed local grant, as in
