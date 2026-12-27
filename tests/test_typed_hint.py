@@ -98,6 +98,39 @@ class TypedHintTests(unittest.TestCase):
                     value.__hash__.assert_not_called()
                     value.__eq__.assert_not_called()
 
+    def test_unhashable_string_proxy_as_binding_and_hint_candidate(self):
+        class Proxy:
+            __class__ = str
+            __hash__ = None
+
+        value = Proxy()
+        self.assertIsInstance(value, str)
+        with self.assertRaises(terms.SortError) as caught:
+            terms.GroundAtoms("god", bindings={1: value}, limit=1)
+        error = caught.exception
+        self.assertEqual((error.code, error.position, error.expected, error.actual),
+                         ("unknown_term", 1, "str", "Proxy"))
+        self.assertIs(error.value, value)
+        self.assertEqual(error.suggestions(), ((), False))
+
+        typo = self.error("god(wrod)")
+        with patch.dict(terms.SORTS, Person=(value, "word")):
+            try:
+                hints = typo.suggestions()
+            except TypeError as exc:
+                self.fail(f"hint search tried to hash a proxy: {exc}")
+            self.assertEqual(hints, (("word",), False))
+
+    def test_string_mock_cannot_hide_a_genuine_hint_candidate(self):
+        value = MagicMock(spec=str)
+        value.__hash__.return_value = hash("word")
+        value.__eq__.return_value = True
+        typo = self.error("god(wrod)")
+        with patch.dict(terms.SORTS, Person=(value, "word")):
+            self.assertEqual(typo.suggestions(), (("word",), False))
+            value.__hash__.assert_not_called()
+            value.__eq__.assert_not_called()
+
     def test_string_subclass_bindings_and_hints(self):
         class Name(str):
             pass

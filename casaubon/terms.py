@@ -72,7 +72,7 @@ class SortError(ValueError):
             candidates = PREDS
         elif self.code == "unknown_term" and self.position is not None:
             candidates = {name for name in SORTS.get(self.expected, ())
-                          if TERM_SORT.get(name) == self.expected}
+                          if issubclass(type(name), str) and TERM_SORT.get(name) == self.expected}
         else:
             return Suggestions((), False)
 

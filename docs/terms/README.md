@@ -129,9 +129,11 @@ The original input still fails with the same diagnostic. A hint neither
 chooses a reading nor adds a grant. Predicate hints search all `PREDS`
 before any arity or argument check. For an unknown argument, only registered
 names in the required sort's `SORTS` selection at the time of the hint
-request qualify. An isolated `Term("onee")` lacks a
-required sort. It gets no hints, as do empty names, non-string inputs,
-known names of the wrong sort and other error codes.
+request qualify. The search accepts strings and instances of `str`
+subclasses. It skips other objects before lookup, even if they advertise
+`__class__ = str` or compare equal to a registered name. An isolated
+`Term("onee")` lacks a required sort. It gets no hints, as do empty names,
+non-string inputs, known names of the wrong sort and other error codes.
 
 The search compares the offending spelling case-sensitively with each
 eligible name. It skips length differences above two and ranks matches
