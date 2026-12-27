@@ -389,9 +389,13 @@ function readAddress(hashChange) {
   focusAfterChange = null;
 }
 function navigate(fragment, target) {
+  // Record the address without queuing a hashchange that could steal focus
+  // after the next keystroke. Links and history traversal still use hashchange.
+  if (location.hash.slice(1) !== fragment) {
+    history.pushState(null, "", "#" + fragment);
+  }
   focusAfterChange = target;
-  if (location.hash.slice(1) === fragment) readAddress();
-  else location.hash = fragment;
+  readAddress();
 }
 function openPassage(side) {
   const id = matches.value;
