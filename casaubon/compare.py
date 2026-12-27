@@ -6,7 +6,7 @@ import json
 from math import prod
 import sys
 
-from . import agreement, dialogue, theory
+from . import agreement, dialogue, standpoints, theory
 from .observations import realizations
 from .registry import DOCS
 from .terms import SortError
@@ -370,8 +370,27 @@ def _representative_inputs(blocks, readings, query, max_checks):
     return claim, inputs
 
 
+def _withdrawal_requirements(stock, rules, pools, claim, withdrawable):
+    # grounds treats unmarked rules as fixed. Mark absent rules too, then
+    # exclude every proof that needs one, even if it is absent in just this reading.
+    absent = dialogue.RULES.keys() - rules.keys()
+    routes = standpoints.grounds(stock, absent | withdrawable, claim)
+    routes = [route for route in routes if route.accepts.isdisjoint(absent)]
+    for permissions in agreement.ordered({route.accepts for route in routes}):
+        # At each route's least permissions, test its largest supplying group.
+        # The selected names may use any proof available at those permissions.
+        groups = agreement.maximal(
+            {i for i, pool in enumerate(pools) if route.grants <= pool}
+            for route in routes if route.accepts == permissions
+        )
+        available = tuple(route.grants for route in routes if route.accepts <= permissions)
+        for group in groups:
+            yield group, available
+
+
 def fixed_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
-                          query: str, *, max_checks: int = 10000) -> dict:
+                          query: str, *, max_checks: int = 10000,
+                          withdrawable: Collection[str] = ()) -> dict:
     """Keep one name per block across every successful nonempty group.
 
     Inputs follow common_representatives. For each reading, maximal_groups
@@ -379,15 +398,31 @@ def fixed_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
     grants, so a proof on each maximal group covers all its subgroups.
     The chosen names may use different supports across groups and readings.
 
+    Every subset of the withdrawable rules accepted in each reading may
+    be removed independently. maximal_groups describes the supplied readings
+    before withdrawal. selections and possible account for all withdrawals.
+
     max_checks bounds complete choices in product order, excluding support
     and group computation. selections contains all witnesses in that prefix.
     With no witness, possible is None on truncation and False on exhaustion.
     """
     claim, inputs = _representative_inputs(blocks, readings, query, max_checks)
+    if not isinstance(withdrawable, Collection) or isinstance(withdrawable, str):
+        raise ValueError("Supply a collection of withdrawable rule names.")
+    for name in withdrawable:
+        if not isinstance(name, str) or name not in dialogue.RULES:
+            raise ValueError(f"Unknown rule {name!r}.")
+    withdrawable = frozenset(withdrawable)
     maximal_groups = {}
     requirements = []
     for label, (grants, rules, pools) in inputs.items():
-        basis = theory.supports(set.union(*pools), rules)
+        stock = set.union(*pools)
+        if withdrawable.intersection(rules):
+            checks = list(_withdrawal_requirements(stock, rules, pools, claim, withdrawable))
+            maximal_groups[label] = [list(g) for g in agreement.maximal(g for g, _ in checks)]
+            requirements.extend((group, grants, supports) for group, supports in checks)
+            continue
+        basis = theory.supports(stock, rules)
         supports = basis.requirements.get(claim, ())
         groups = agreement.maximal(
             {i for i, pool in enumerate(pools) if support <= pool} for support in supports

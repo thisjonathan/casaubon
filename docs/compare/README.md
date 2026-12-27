@@ -368,6 +368,60 @@ supports and maximal groups. Support enumeration can be exponential.
 `possible=True`, while an unsuccessful prefix gives `None`. Only an
 exhaustive failure gives `False`.
 
+### Can the reader withhold either inference?
+
+[Leo’s Letter 28 V](../../sources/catalog.json#L141-L155) gives the editor
+a crucifixion to set beside [Cyril’s Anathema XII](../../sources/catalog.json#L125-L140).
+The anathema also affirms suffering directly. On the registered reading,
+Leo needs `cross` to get there. [Cyril’s second letter](../../sources/04-ephesus/case.json#L4-L23)
+(`431`) takes another route. The child suffered, and the child is the
+Word, so `passion` attributes that suffering to the Word in his humanity.
+Can Leo represent an entry combining the two letters whenever the
+reader can establish that the Word suffered in the flesh?
+
+```python
+from casaubon.compare import fixed_representatives
+from casaubon.corpus import DOCS, RULES
+
+blocks = [("Leo28", "431"), ("Cyril12",)]
+grants = {k: DOCS[k].claims for block in blocks for k in block}
+claim = "suffered(word,human)"
+permissions = {"cross", "passion"}
+both = {"both": (grants, RULES)}
+endpoints = {**both, "neither": (grants, RULES.keys() - permissions)}
+restricted = fixed_representatives(blocks, endpoints, claim)
+assert restricted["selections"] == [["Leo28", "Cyril12"]]
+independent = fixed_representatives(blocks, both, claim,
+                                    withdrawable=permissions, max_checks=2)
+assert independent["checked"] == 2 and independent["possible"] is False
+```
+
+When the two rules stand or fall together, Leo works. With both rules
+the letters’ entry shares crucifixion with the anathema, and with neither
+only the anathema succeeds on its own. Allowing `cross` alone still
+requires Leo for the pair. Allowing `passion` alone breaks the pair,
+yet the letters’ entry still succeeds **on its own**. Only `431` can
+preserve that success. If the editor instead [records suffering directly
+in Leo](../../sources/04-ephesus/README.md#god-suffered), Leo works under
+all four assignments. The choice turns on how the editor uses Leo’s
+contrast between the two natures.
+
+With `withdrawable`, one selection must work across every supplied reading
+and every subset of its designated accepted rules. Other accepted rules
+stay fixed and absent rules stay absent. For restrictions such as accepting
+both rules together or neither, the admissible readings can be listed
+explicitly with the option omitted. In either mode `maximal_groups`
+describes each supplied reading before any withdrawals.
+
+The fixed-selection criterion applies to each assignment. To avoid listing
+them all, the helper computes minimal joint requirements for grants and
+permissions. Each such proof needs checking on the largest group supplying
+its grants at the least permissions it requires. Any proof the chosen names
+share there survives both dropping blocks and restoring permissions.
+Every successful comparison contains such a minimal support, so these
+checks suffice. Computing the supports can still take exponential time
+and lies outside `max_checks`.
+
 ### Use the API with distributed premises
 
 ```python

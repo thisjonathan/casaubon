@@ -1,3 +1,4 @@
+import inspect
 import json
 import subprocess
 import sys
@@ -11,6 +12,66 @@ from casaubon.terms import SortError
 
 
 class SourceMatrixTests(unittest.TestCase):
+    def test_fixed_representatives_under_independent_withdrawal(self):
+        self.assertIn("withdrawable", inspect.signature(compare.fixed_representatives).parameters)
+        blocks = [("Leo28", "431"), ("Cyril12",)]
+        grants = {k: DOCS[k].claims for block in blocks for k in block}
+        query = "suffered(word,human)"
+        disputed = {"cross", "passion"}
+        fixed = RULES.keys() - disputed
+        assignments = {"both": RULES, "neither": fixed,
+                       "cross": fixed | {"cross"}, "passion": fixed | {"passion"}}
+        readings = {k: (grants, rules) for k, rules in assignments.items()}
+        leo, cyril = ["Leo28", "Cyril12"], ["431", "Cyril12"]
+        endpoints = {k: readings[k] for k in ("both", "neither")}
+        baseline = compare.fixed_representatives(blocks, endpoints, query)
+        self.assertEqual(baseline, {
+            "claim": query, "maximal_groups": {"both": [[0, 1]], "neither": [[1]]},
+            "selections": [leo], "possible": True, "max_checks": 10000,
+            "checked": 2, "total": 2, "truncated": False,
+        })
+        for name, expected in (("cross", leo), ("passion", cyril)):
+            only = compare.fixed_representatives(blocks, {name: readings[name]}, query)
+            self.assertEqual(only["selections"], [expected])
+
+        # A hypothetical direct grant to Leo survives all four assignments.
+        direct = dict(grants, Leo28=set(grants["Leo28"]) | {query})
+        for records, limit, expected, possible in (
+                (grants, 2, [], False), (grants, 1, [], None),
+                (direct, 2, [leo], True), (direct, 1, [leo], True)):
+            explicit = {k: (records, rules) for k, rules in assignments.items()}
+            reference = compare.fixed_representatives(blocks, explicit, query, max_checks=limit)
+            result = compare.fixed_representatives(
+                blocks, {"both": explicit["both"]}, query,
+                withdrawable=disputed, max_checks=limit)
+            self.assertEqual(result["maximal_groups"], {"both": [[0, 1]]})
+            self.assertEqual(result["selections"], expected)
+            self.assertIs(result["possible"], possible)
+            for field in ("selections", "possible", "checked", "total", "truncated", "max_checks"):
+                self.assertEqual(result[field], reference[field])
+
+    def test_withdrawal_respects_each_readings_accepted_rules(self):
+        self.assertIn("withdrawable", inspect.signature(compare.fixed_representatives).parameters)
+        blocks = [("Leo28", "431"), ("Cyril12",)]
+        grants = {k: DOCS[k].claims for block in blocks for k in block}
+        query = "suffered(word,human)"
+        disputed = {"cross", "passion"}
+        readings = {"one": (grants, ["cross"]), "other": (grants, ["passion"])}
+        for label, expected in (("one", "Leo28"), ("other", "431")):
+            result = compare.fixed_representatives(
+                blocks, {label: readings[label]}, query, withdrawable=disputed)
+            self.assertEqual(result["selections"], [[expected, "Cyril12"]])
+        result = compare.fixed_representatives(blocks, readings, query, withdrawable=disputed)
+        self.assertIs(result["possible"], False)
+        for invalid in ("cross", ["missing"], None):
+            with self.assertRaises(ValueError):
+                compare.fixed_representatives(blocks, readings, query, withdrawable=invalid)
+
+        # A fixed cross permits Leo even when passion can be withdrawn.
+        both = {"both": (grants, disputed)}
+        result = compare.fixed_representatives(blocks, both, query, withdrawable={"passion"})
+        self.assertEqual(result["selections"], [["Leo28", "Cyril12"]])
+
     def test_fixed_representatives_across_maximal_groups(self):
         self.assertTrue(callable(getattr(compare, "fixed_representatives", None)))
         blocks = [("John1526", "Augustine5"), ("381",), ("1439",)]
