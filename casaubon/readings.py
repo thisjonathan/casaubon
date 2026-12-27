@@ -74,6 +74,45 @@ def reading_trial(phrase: str, document: str, premise: str) -> dict:
             "premise": premise, "rows": rows}
 
 
+def premise_comparison(document: str, premise: str, controls: Iterable[str] = ()) -> dict:
+    """Compare both signs of every registered sense under one local addition.
+
+    >>> from casaubon.readings import premise_comparison
+    >>> report = premise_comparison("787", "crucified(word,human)", ["permitted(veneration,icon)"])
+    >>> [(r["phrase"], r["trial"]) for r in report["rows"] if r["baseline"] != r["trial"]]
+    [('god suffered', 'supported'), ('!god suffered', 'opposed')]
+    >>> report["controls"][0]["trial"]
+    'supported'
+
+    The premise and each control must be canonical signed formulas. Only
+    trial adds the premise to the document. Baseline uses document closure
+    and direct_verdict checks the grants alone. Open is fragment-relative.
+    Rows retain shared interpretations in phrase order. Controls retain
+    input order and repetitions. For proofs of one phrase see reading_trial.
+    """
+    local = _hypothetical(premise)
+    if not isinstance(document, str) or document not in dialogue.DOCS:
+        raise ValueError(f"Unknown document {document!r}. See python3 -m casaubon list.")
+    grants = dialogue.DOCS[document].claims
+    baseline = dialogue.close((document,))
+    trial = dialogue.close((document,), local=local)
+
+    def compare(claim):
+        return {"claim": claim, "direct_verdict": dialogue.status(grants, claim),
+                "baseline": dialogue.status(baseline, claim), "trial": dialogue.status(trial, claim)}
+
+    rows = []
+    for phrase in dialogue.PHRASES:
+        for sign in ("", "!"):
+            parsed = parse_phrase(sign + phrase)
+            for sense, interpretation in parsed.readings.items():
+                rows.append({"phrase": parsed.text, "key": parsed.key, "sense": sense,
+                             **compare(str(interpretation))})
+    questions = [controls] if isinstance(controls, str) else controls
+    return {"document": document, "hypothetical_premise": premise, "rows": rows,
+            "controls": [compare(q) for q in questions]}
+
+
 def commitment_table(phrase: str, document: str, controls: Iterable[str]) -> dict:
     """Compare typed questions after committing to each reading of a signed phrase.
 
