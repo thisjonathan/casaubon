@@ -1,7 +1,10 @@
 """Check the reading paths against the catalog and single-document answers."""
 from dataclasses import replace
 from html import escape
+from io import StringIO
+from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -10,6 +13,39 @@ from casaubon.registry import ROOT
 
 
 class TourTests(unittest.TestCase):
+    def test_write_error_identifies_output_and_allows_retry(self):
+        expected = collection.render().encode("utf-8")
+        original_open = Path.open
+
+        def failing_open(path, mode="r", **kwargs):
+            stream = original_open(path, mode, **kwargs)
+            if "x" in mode:
+                def fail(text):
+                    stream.buffer.write(text.encode("utf-8")[:limit])
+                    stream.flush()
+                    self.assertEqual(path.stat().st_size, limit)
+                    raise OSError("output limit reached")
+
+                stream.write = fail
+            return stream
+
+        for limit in (0, 17):
+            with self.subTest(limit=limit), TemporaryDirectory() as folder:
+                output = Path(folder) / "reading tours.html"
+                args = ["--output", str(output)]
+                err = StringIO()
+                with patch.object(Path, "open", failing_open), patch("sys.stderr", err):
+                    with self.assertRaises(SystemExit) as failure:
+                        collection.main(args)
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("output limit reached", err.getvalue())
+                self.assertFalse(output.exists())
+                self.assertEqual(list(output.parent.iterdir()), [])
+                collection.main(args)
+                self.assertEqual(output.read_bytes(), expected)
+                self.assertEqual(list(output.parent.iterdir()), [output])
+                self.assertIn(str(output), err.getvalue())
+
     def test_tours_entry_scrolls_the_focused_heading_into_view(self):
         page = collection.render()
         self.assertIn('<h2 id="tour-title" tabindex="-1">Reading tours</h2>', page)

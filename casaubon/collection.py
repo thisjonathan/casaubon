@@ -382,11 +382,14 @@ def main(argv=None):
             raise ValueError(f"Cannot resolve output directory {args.output.parent}")
         with TemporaryDirectory(dir=parent) as folder:
             staged = Path(folder) / "collection.html"
-            with staged.open("x", encoding="utf-8", newline="") as stream:
-                written = stream.write(page)
-                if written != len(page):
-                    raise OSError(f"incomplete collection for {args.output} "
-                                  f"({written} of {len(page)} characters written)")
+            try:
+                with staged.open("x", encoding="utf-8", newline="") as stream:
+                    written = stream.write(page)
+            except OSError as error:
+                parser.error(f"cannot write {args.output}: {error}")
+            if written != len(page):
+                raise OSError(f"incomplete collection for {args.output} "
+                              f"({written} of {len(page)} characters written)")
             # Publish only after close. An existing destination wins the race.
             os.link(staged, args.output)
     except (OSError, ValueError) as error:
