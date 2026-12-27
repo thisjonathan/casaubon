@@ -170,6 +170,7 @@ class BibliographyTests(unittest.TestCase):
         path = root / "sources" / "catalog.json"
         row = next(r for r in json.loads((registry.SOURCES / path.name).read_bytes())
                    if r["id"] == "arius-ages")
+        self.assertEqual(row["grants"], ["beforeages(word)"])
         valid = json.dumps([row])
 
         def export(*args):
@@ -177,10 +178,12 @@ class BibliographyTests(unittest.TestCase):
                                   cwd=root, capture_output=True)
 
         def failure(*args):
+            before = set(root.rglob("*"))
             result = export(*args)
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, b"")
             self.assertNotIn(b"Traceback", result.stderr)
+            self.assertEqual(set(root.rglob("*")), before)
             return result.stderr.decode("utf-8").removesuffix("\r\n").removesuffix("\n")
 
         for args in ((), ("--json",)):
@@ -212,11 +215,19 @@ class BibliographyTests(unittest.TestCase):
                     self.assertIn("entry 1", detail)
                     self.assertIn(f"got {visible} (unknown term)", detail)
             self.assertEqual(len(set(details)), 3)
+
+            # A carriage return and a terminal escape can alter a single displayed line.
+            bad = dict(row, grants=["god(a\r\x1b[31mb)"])
+            path.write_text(json.dumps([bad]), encoding="utf-8")
+            error = failure(*args)
+            self.assertIn(r"got a\r\x1b[31mb (unknown term)", error)
+
             path.write_text(valid, encoding="utf-8")
             recovered = export(*args)
             self.assertEqual(recovered.returncode, 0, recovered.stderr)
             self.assertEqual(recovered.stderr, b"")
             self.assertEqual(recovered.stdout, baseline.stdout)
+            self.assertIn(b"beforeages(word)", recovered.stdout)
 
     def test_mismatched_inputs(self):
         p = catalog.load()[0]
