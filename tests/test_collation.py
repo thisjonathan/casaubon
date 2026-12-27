@@ -101,8 +101,12 @@ class CollationTests(unittest.TestCase):
         })
 
     def test_bilingual_clause_is_one_mapping_without_word_pairs(self):
+        from casaubon import collation
+
         ids = ["nicaea-son", "nicaea-latin"]
-        report = self.collate(ids)
+        with patch.object(collation, "_words", wraps=collation._words) as scans:
+            report = self.collate(ids)
+            scans.assert_not_called()
         self.assertEqual(report["alignments"], [])
         self.assertEqual(report["shared"], {
             grant: {"325": {"locator": "Profession §1", "ids": ids}}
@@ -167,6 +171,42 @@ class CollationTests(unittest.TestCase):
                     lines = list(collation._report(collation._select(mixed), multiplicity=multiplicity))
                     self.assertEqual(sum(" · Left " in line for line in lines), 3)
                     self.assertCountEqual([c.args[0] for c in scans.call_args_list], excerpts)
+
+    def test_reuse_preserves_ordered_report_in_both_directions(self):
+        from casaubon import collation
+
+        pair = ["cyril-cross", "gregory-passion"]
+        for order in (pair, pair[::-1]):
+            ids = [*order, "nicaea-before"]
+            with self.subTest(ids=ids), patch.object(collation, "_words", wraps=collation._words) as scans:
+                with patch.object(collation, "cache", lambda tokenize: tokenize):
+                    baseline = self.collate(ids, multiplicity=True)
+                self.assertEqual(scans.call_count, 6)
+                scans.reset_mock()
+                report = self.collate(ids, multiplicity=True)
+                self.assertEqual(scans.call_count, 3)
+                self.assertEqual([p["multiple_optima"] for p in report["alignments"]],
+                                 [True, False, False])
+                # Serialization also checks document order within shared links and locators.
+                self.assertEqual(json.dumps(report), json.dumps(baseline))
+
+    def test_reuse_keys_on_exact_excerpt_without_merging_ids(self):
+        from casaubon import collation
+
+        original = next(p for p in catalog.load() if p.id == "john-spirit")
+        copy = replace(original, id="copy")
+        variant = replace(original, id="variant", excerpt=original.excerpt.upper())
+        ids = [original.id, copy.id, variant.id]
+        with patch.object(catalog, "load", return_value=(original, copy, variant)), \
+                patch.object(collation, "_words", wraps=collation._words) as scans:
+            report = self.collate(ids)
+        self.assertCountEqual([c.args[0] for c in scans.call_args_list],
+                              [original.excerpt, variant.excerpt])
+        self.assertEqual(report["shared"]["proceeds(spirit,father)"]["John1526"]["ids"], ids)
+        self.assertEqual([(p["left"], p["right"]) for p in report["alignments"]],
+                         list(combinations(ids, 2)))
+        for pair in report["alignments"][1:]:
+            self.assertEqual("".join(right or "" for _, right in pair["rows"]), variant.excerpt)
 
     def test_optimal_occurrence_pairs(self):
         self.assertIn("multiplicity", inspect.signature(self.collate).parameters)
