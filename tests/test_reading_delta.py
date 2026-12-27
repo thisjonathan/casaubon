@@ -186,7 +186,7 @@ class ReadingBatchTests(unittest.TestCase):
 
     def invoke(self, body, *args):
         out, err = io.StringIO(), io.StringIO()
-        stream = None if body is None else io.StringIO(body)
+        stream = io.StringIO(body) if isinstance(body, str) else body
         with patch("sys.stdin", stream), redirect_stdout(out), redirect_stderr(err):
             try:
                 readings.main(args)
@@ -256,6 +256,14 @@ class ReadingBatchTests(unittest.TestCase):
         except AttributeError as error:
             self.fail(f"Missing stdin escaped batch validation: {error}")
         self.reject("", "Invalid --batch JSON", "681")
+
+    def test_batch_stdin_read_error_reports_cause_and_recovers(self):
+        stream = io.StringIO()
+        with patch.object(stream, "read", side_effect=OSError("input failure")):
+            try:
+                self.reject(stream, "Cannot read --batch request from stdin: input failure", "681")
+            except OSError as error:
+                self.fail(f"Stdin read error escaped batch validation: {error}")
 
     def test_table_and_cost_do_not_require_stdin(self):
         for options in ((), ("--cost",)):

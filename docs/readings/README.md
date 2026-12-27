@@ -207,10 +207,12 @@ returned question. The input object has exactly three fields.
 must be unique within each object. The command returns the same list
 as `reading_delta` in Python.
 
-If standard input is unavailable or the request is invalid, batch mode
-exits with status 2 and writes a diagnostic to stderr. Stdout stays empty
-even if an earlier question changed. Tables and `--cost` work without
-standard input.
+If standard input is missing, a read raises `OSError`, or the request
+is invalid, batch mode exits with status 2 and writes a diagnostic to
+stderr. For a read failure, the diagnostic identifies stdin and includes
+the operating system’s error message. An empty stream counts as invalid
+JSON. Stdout stays empty even if an earlier question changed. Tables and
+`--cost` work without standard input.
 
 ```python
 from casaubon.readings import reading_delta

@@ -521,6 +521,8 @@ def _batch(document):
     try:
         request = json.load(sys.stdin, object_pairs_hook=_unique_object,
                             parse_constant=_invalid_constant)
+    except OSError as error:
+        raise ValueError(f"Cannot read --batch request from stdin: {error}") from error
     except (ValueError, RecursionError) as error:
         raise ValueError(f"Invalid --batch JSON on stdin: {error}") from error
     if not isinstance(request, dict) or request.keys() != {"questions", "left", "right"}:
