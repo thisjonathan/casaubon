@@ -147,6 +147,82 @@ class RetractionTests(unittest.TestCase):
                 self.assertEqual(status(close(local=survivors), HUMAN),
                                  "open" if drop == removed else "supported")
 
+    def test_cyril_passage_withdraws_both_routes_at_once(self):
+        self.assertIn("passages", inspect.signature(self.analyze).parameters)
+        default = self.analyze(HUMAN, docs=["Cyril12"])
+        self.assertEqual([g["claim"] for g in default["eligible"]], [CROSS, HUMAN])
+        self.assertEqual(default["solutions"], [dict(remove=default["eligible"], status="open")])
+        self.assertEqual((default["checked"], default["truncated"]), (3, False))
+        grouped = self.analyze(HUMAN, docs=["Cyril12"], passages=True, max_checks=1)
+        self.assertEqual((grouped["baseline"], grouped["checked"], grouped["truncated"]),
+                         ("supported", 1, False))
+        passage = dict(document="Cyril12", locator="Twelve Anathemas, 12",
+                       grants=default["eligible"])
+        self.assertEqual(grouped["eligible"], [passage])
+        self.assertEqual(grouped["solutions"], [dict(remove=[passage], status="open")])
+
+    def test_pooled_passages_and_surviving_denial(self):
+        self.assertIn("passages", inspect.signature(self.analyze).parameters)
+        docs = ["431", "Cyril12", "Leo28"]
+        case = json.loads((ROOT / "sources/04-ephesus/case.json").read_text(encoding="utf-8"))
+        groups = {(d, loc): claims for d in docs
+                  for loc, claims in case["documents"][d]["passages"].items()}
+        suffering = ("431", "Cyril II, suffering")
+        union = ("431", "Cyril II, union and birth")
+        common = [("Cyril12", "Twelve Anathemas, 12"),
+                  ("Leo28", "Letter 28 to Flavian, V, opening paragraph")]
+        report = self.analyze(HUMAN, docs=[*reversed(docs), "431"], passages=True,
+                              max_checks=15, excerpts=True)
+        self.assertEqual((report["baseline"], report["checked"], report["truncated"]),
+                         ("supported", 15, False))
+        rows = report["eligible"]
+        self.assertEqual([(r["document"], r["locator"]) for r in rows],
+                         [suffering, union, *common])
+        refs = {"431": [], "Cyril12": ["cyril-cross"], "Leo28": ["leo-cross"]}
+        for row in rows:
+            d, loc = row["document"], row["locator"]
+            self.assertEqual([g["claim"] for g in row["grants"]], sorted(groups[d, loc]))
+            for grant in row["grants"]:
+                self.assertEqual((grant["document"], grant["locator"], grant["url"]),
+                                 (d, loc, case["documents"][d]["url"]))
+                expected = ["cyril-birth"] if grant["claim"] == "!originates(mary,divine)" else refs[d]
+                self.assertEqual([e["id"] for e in grant["excerpts"]], expected)
+        self.assertEqual(report["solutions"], [
+            dict(remove=[row, *rows[2:]], status="open") for row in rows[:2]])
+        self.assertEqual(status(close(docs), DIVINE), "opposed")
+        for solution in report["solutions"]:
+            removed = {(r["document"], r["locator"]) for r in solution["remove"]}
+            surviving = {p: d for (d, loc), claims in groups.items()
+                         if (d, loc) not in removed for p in claims}
+            known = close(local=surviving)
+            self.assertEqual(status(known, HUMAN), solution["status"])
+            self.assertEqual(status(known, DIVINE), "open" if suffering in removed else "opposed")
+
+        args = ("-B", "-m", "casaubon.retractions", HUMAN, "--doc", "431", "--doc",
+                "Cyril12", "--doc", "Leo28", "--passages", "--excerpts", "--max-checks")
+        prefix = self.analyze(HUMAN, docs=docs, passages=True, excerpts=True, max_checks=10)
+        self.assertEqual(prefix, dict(report, max_checks=10, checked=10, truncated=True, solutions=[]))
+        for result in (prefix, report):
+            self.assertEqual(json.loads(invoke(*args, str(result["max_checks"]), "--json")), result)
+        text = invoke(*args, "15")
+        for fragment in ("Eligible passages", "!" + DIVINE, "leo-cross (la)",
+                         "Hypothetically withdraw [1, 3, 4] → OPEN"):
+            self.assertIn(fragment, text)
+
+    def test_signed_passage_trials(self):
+        self.assertIn("passages", inspect.signature(self.analyze).parameters)
+        report = self.analyze(PRIOR, docs=["325", "Arius"], passages=True)
+        self.assertEqual((report["baseline"], report["checked"]), ("both", 3))
+        self.assertEqual([(s["remove"][0]["document"], s["status"]) for s in report["solutions"]],
+                         [("325", "opposed"), ("Arius", "supported")])
+        with self.assertRaises(ValueError):
+            self.analyze(PRIOR, docs=[], passages="false")
+
+    def test_passage_guide_example(self):
+        guide = (ROOT / "docs/retractions/README.md").read_text(encoding="utf-8")
+        self.assertIn("--doc 431 --doc Cyril12 --doc Leo28 --passages --max-checks 15", guide)
+        self.assertIn("passages=True", guide)
+
     def test_different_minimal_sizes_through_birth_and_title(self):
         report = self.analyze("theotokos(mary)", docs=["431", "Nestorius"], max_checks=15)
         self.assertEqual([[(g["document"], g["claim"]) for g in row["remove"]]
