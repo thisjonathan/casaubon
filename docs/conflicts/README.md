@@ -300,10 +300,14 @@ Both `analyze` and `repairs` take `assumptions` as an iterable of ordered
 second supplies its hypothetical grant.
 For example, `("union", "fusion")` affirms fusion under the name
 `union`, so the only repair drops Cairo. Reversing the pair affirms
-union and leaves Cairo’s denial of fusion unchallenged. A tuple, list
-or one-shot iterator can supply the two fields in order. A `set` or
-`frozenset` row raises `ValueError` because its iteration order could
-reverse the trial between runs.
+union and leaves Cairo’s denial of fusion unchallenged.
+
+A tuple, list or one-shot iterator can supply the two fields in order.
+Both searches reject a row implementing `collections.abc.Set`, including
+`set` and `frozenset`, with `ValueError` before the search begins. Set
+membership alone cannot say which field supplies the grant. A set of
+document keys such as `docs={"2014"}` remains valid because every key
+plays the same role.
 
 For a dictionary, `mapping.items()` keeps each name with its signed
 formula. Passing `[mapping]` raises

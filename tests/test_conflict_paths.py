@@ -1,4 +1,5 @@
 """Compare paired explanations with independently closed subcontexts."""
+from collections.abc import Set
 from contextlib import redirect_stderr, redirect_stdout
 from inspect import signature
 from io import StringIO
@@ -15,6 +16,44 @@ from casaubon.dialogue import close, flip
 class ConflictPathTests(unittest.TestCase):
     def setUp(self):
         self.assertIn("max_pairs", signature(conflicts.analyze).parameters)
+
+    def test_set_rows_rejected_before_graph_or_closure(self):
+        class TrialSet(Set):
+            def __init__(self, fields):
+                self.fields = frozenset(fields)
+
+            def __contains__(self, field):
+                return field in self.fields
+
+            def __len__(self):
+                return len(self.fields)
+
+            def __iter__(self):
+                return iter(self.fields)
+
+        fields = {"union", "fusion"}
+        with (patch.object(conflicts, "build_graph", wraps=conflicts.build_graph) as graph,
+              patch.object(conflicts, "close", wraps=close) as closure):
+            for row in (fields, frozenset(fields), TrialSet(fields)):
+                for api, args in ((conflicts.analyze, ("fusion",)), (conflicts.repairs, ())):
+                    with self.subTest(row=type(row), api=api.__name__):
+                        with self.assertRaisesRegex(ValueError, r"ordered \(name, formula\).*tuple or list"):
+                            api(*args, docs=["2014"], assumptions=[row], max_checks=4)
+                        graph.assert_not_called()
+                        closure.assert_not_called()
+
+    def test_cairo_trial_order_determines_repair_baseline(self):
+        def inputs(pair):
+            return [pair], [list(pair)], [iter(pair)], dict([pair]).items()
+
+        for pair, verdict, baseline in ((("union", "fusion"), "both", ["fusion"]),
+                                        (("fusion", "union"), "opposed", [])):
+            for rows, fresh in zip(inputs(pair), inputs(pair)):
+                with self.subTest(pair=pair, rows=rows):
+                    query = conflicts.analyze("fusion", docs={"2014"}, assumptions=rows, max_checks=4)
+                    repair = conflicts.repairs(docs={"2014"}, assumptions=fresh, max_checks=1)
+                    self.assertEqual(query["full_status"], verdict)
+                    self.assertEqual(repair["baseline"], baseline)
 
     def test_document_collection_and_trial_recovery(self):
         query = "priorabsence(word)"

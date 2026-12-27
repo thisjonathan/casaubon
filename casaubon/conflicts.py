@@ -1,6 +1,6 @@
 """Find inclusion-minimal pooled contexts proving both signs of a typed query."""
 import argparse
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from itertools import combinations, islice, product
 import json
 import re
@@ -52,7 +52,7 @@ def _inputs(docs, assumptions, max_checks):
     for row in _items(assumptions, "Pass an iterable of (name, formula) pairs."):
         if isinstance(row, Mapping):
             raise ValueError(f"{pair_error} Pass assumptions=mapping.items() for a mapping.")
-        if isinstance(row, (set, frozenset)):
+        if isinstance(row, Set):
             raise ValueError("Each assumption must be an ordered (name, formula) pair. "
                              "Use a tuple or list instead of a set or frozenset.")
         fields = tuple(islice(_items(row, pair_error), 3))
