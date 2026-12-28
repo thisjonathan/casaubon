@@ -419,6 +419,48 @@ their image. A passage giving the powers that standing and that task
 would bring Philo’s example within the narrower objection. Until then
 I.32 still matters even to a reader convinced of divine sufficiency.
 
+### Does the invitation name everyone who acts?
+
+At [Babel](babel.md#who-takes-responsibility) Cyril returns to the
+creation plural. His reading of the Trinity as addressing itself
+travels readily to “let us descend”. The question whose image the
+human bears has no counterpart in the division of speech. What, then,
+does identifying the addressees settle in [*Against Julian* IV.15](https://sophiascriptura.com/fathers/cyril-alexandria-contra-iulianum/4-13/)?
+
+Suppose we drop the contention that the invitation implies other gods
+of equal honour. That leaves Cyril’s answer about rank without its
+target, while Julian’s move from differences of language to differences
+of character still calls for an answer. Builders who cease to understand
+one another can fail to finish the tower even if their intentions
+remain unchanged. This explanation of the interruption undercuts the inference
+to moral corruption. It leaves the builders’ actual character undecided.
+
+Even a reader who takes Cyril to have identified **every addressee**
+faces a further choice. Grant for the sake of argument that the Trinity
+could divide speech unaided, extending the appeal to sufficiency in
+I.33 to this new occasion. In one account the Trinity alone acts.
+In a second, an outsider who was neither addressed nor needed helps
+divide speech. The [same test for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions)
+that exposed the ambiguity about the first vehicle applies here.
+Both accounts give the same answers about address and need, so a reader
+given those answers alone cannot tell who carried out the work.
+
+Requiring everyone addressed to act still fits both accounts. To
+exclude the outsider by appeal to the invitation we need the implication
+in the other direction. **Everyone who acts must have been addressed.**
+The [trial](../../tests/test_warrant_plural_2.py) also shows how to
+reach that exclusion by way of sufficiency if every outside agent must
+be indispensable. Philo’s powers give us reason to question precisely
+that assumption.
+
+Perhaps Cyril means the Trinity alone to have divided speech, just as
+he rejects other gods as helpers in making humanity. Wording in IV.15
+that reserves the act itself to the Trinity would decide in favour of
+that reading even without a general rule about invitations. The local
+paraphrase identifies whom the plural concerns. It supplies no such
+reservation. The linked English version is described as machine-assisted.
+Neither it nor the Greek was consulted here.
+
 ### What does the assignment tell us on its own?
 
 In the [local model](../../casaubon/plurals.py) each reading has its own
@@ -462,5 +504,5 @@ Julian's text [survives through the rebuttal](https://www.tertullian.org/fathers
 Counting quotation and response as independent attestations would
 obscure that dependence.
 
-The [Babel comparison](babel.md) tests which explanations travel when
-the plural concerns a change of language instead of the making of a human.
+The [Babel comparison](babel.md) follows the change of occasion back
+to the rabbis’ choice of a singular verb to answer the plural.

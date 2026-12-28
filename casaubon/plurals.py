@@ -3,8 +3,9 @@
 from dataclasses import dataclass
 from typing import NamedTuple
 
+from .corpus import Rule
 from .explore import Model
-from .theory import compatible
+from .theory import Basis, compatible, supports
 
 
 @dataclass
@@ -142,3 +143,24 @@ def assess_need(scene: Model) -> dict[tuple, str]:
         task: outcomes[task in facts["needs"], task in facts["denies_need"]]
         for task in facts["delegates"]
     }
+
+
+def babel_supports() -> Basis:
+    """Editorial trials for Against Julian IV.15, with sufficiency borrowed from I.33."""
+    inputs = {"trinitarian", "hinders_building", "equal_honour", "exhaustive_address",
+              "sufficient", "executors_addressed", "executors_needed", "addressees_execute"}
+    # The converse (addressees execute) supplies no exclusion of other actors.
+    return supports(inputs, {
+        "address": Rule(("trinitarian",), "internal_address",
+                        "The Trinity addresses itself."),
+        "rank": Rule(("internal_address", "equal_honour"), "rank_rebuttal",
+                     "Internal address answers the proposed inference to peers."),
+        "effect": Rule(("hinders_building",), "moral_gap",
+                       "The work can stop without a change of character."),
+        "scope": Rule(("internal_address", "exhaustive_address"), "no_outside_address",
+                      "The internal reading accounts for every addressee."),
+        "address_limit": Rule(("no_outside_address", "executors_addressed"),
+                              "no_outside_execution", "Only addressees can act."),
+        "need_limit": Rule(("sufficient", "executors_needed"), "no_outside_execution",
+                           "An outsider could act only if indispensable."),
+    })
