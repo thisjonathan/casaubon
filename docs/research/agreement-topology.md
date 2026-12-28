@@ -666,16 +666,45 @@ readings or rules.
 
 ### What survives every exact presentation?
 
-For each witness the [least presentation](alternative-grants.md)
-consists of the indispensable premises $R_d$. Every set of direct
-grants recovering the same full closure $C_d$ lies between those
-two sets, and every intermediate set works. Across the 22 witnesses
-there are 66 independent choices about recording a consequence
-directly. We can test all $2^{66}$ presentations at once. Enlarging
-the grants preserves every face, so the inclusion from the least
-presentation to the full one factors through each intermediate
-complex. At the full end, shared verdicts are themselves common
-premises. A class with nonzero image there survives every step.
+The loop through Chalcedon survives on verdicts, yet one of its sides
+is missing on common grounds. To follow a loop through every possible
+record of the same conclusions, we must first find it on the sparsest
+record. The [least presentation theorem](alternative-grants.md#when-is-a-shortest-record-unavoidable)
+gives each witness indispensable premises $R_d$. Every set of direct
+grants recovering the full signed closure $C_d$ lies between $R_d$ and
+$C_d$, and every intermediate set works. Across the 22 witnesses this
+leaves 66 independent choices about recording a consequence directly.
+
+Fix the questions and the witness labels. Enlarging the grants retains
+each common proof, so every old triangle remains available to fill a
+cycle. At the full end, shared verdicts are themselves common premises.
+This is where the [monotone observation argument](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title)
+applies. Once the cycle is present, **having a filling** is monotone.
+The number of independent loops can rise or fall.
+
+More generally, let $h:X\to Z$ carry cycles to cycles and boundaries
+to boundaries. A cycle $z$ in $X$ has nonboundary image in $Z$ **if
+and only if** its image in $Y$ is a nonboundary for every factorization
+$X\xrightarrow{f}Y\xrightarrow{g}Z$ of $h$ by such maps. Indeed, a
+filling of $f(z)$ would make $g(f(z))=h(z)$ a boundary. A filling
+of $z$ is ruled out for the same reason. For the converse take $Y=Z$,
+$f=h$ and $g$ the identity. In our case the inclusion from the least
+record to the full one factors through each intermediate complex by
+keeping every edge of $z$ fixed. Since the full record itself is
+admissible, this single inclusion tests all $2^{66}$ presentations.
+
+The [Agda proof](../../agda/Agreement.agda) takes a boundary to be a
+predicate on cycles. `Persistence.through` needs the two routes to agree
+only on $z$, while `Persistence.criterion` quantifies over factorizations
+and includes the endpoint. The proof assumes the maps preserve boundaries.
+For our inclusions the same sum of triangles still supplies the filling.
+Agda does not compute the historical complexes.
+
+Omitting the endpoint would weaken the test. In a [control](../../tests/test_warrant_through.py)
+two disjoint triangular rims both survive when we join them by a single
+edge. Filling the first triangle at the last step kills its class, even
+though the map from the start still has rank one. A positive rank tells
+us that *some* old class survives. To name one we need its image.
 
 **213 triples have a nonzero image from the least to the full
 presentation.** For each triple we record the three sets of witnesses
@@ -686,13 +715,36 @@ The [creed of 381 and the synodal letter of 382](../../sources/03-constantinople
 agree that the Word is consubstantial with the Father. The letter
 and the *Quicumque* agree that the Spirit is uncreated. The
 *Quicumque* and 381 agree that the Spirit proceeds from the Father.
+All three edges occur already on the least record. Even at the full
+end only 382 and the *Quicumque* deny that the Spirit was created,
+and they share neither of the other two claims. Their edge occurs
+once in the loop and in no triangle boundary. This parity check
+identifies the class that survives.
 
-The [selected clauses](../../sources/13-procession/README.md) leave
+What warrants the third edge on the least record? In the [Spirit clause of the
+*Quicumque*](../../sources/catalog.json#L222-L237) we read *a Patre
+et Filio* distributively, giving the creed a direct premise in common
+with the [Exposition of the 150, Spirit clause](../../sources/03-constantinople/case.json).
+Suppose instead that the phrase asserts a joint origin alone, retaining
+*nec creatus*. Our [rule `jointfather`](../../casaubon/corpus.py) still
+yields procession from the Father. All three selected verdicts stay
+fixed across the collection, but 381 supplies no joint origin, so the
+side joining it to the creed disappears on common grounds. The far end
+still contains a nonboundary, but there is no longer a cycle on those
+three witnesses to send there. Joint origin and the denial of an
+exclusive paternal origin have entered the creed’s closure, taking us
+outside the original family of presentations. A separate attribution
+of procession to each source in the creed itself would support the
+distributive reading more directly than our inference from joint origin.
+
+The [selected clauses](../../sources/13-procession/README.md) also leave
 out the [creed’s account of the Son](https://www.ccel.org/creeds/athanasian.creed.html)
 as begotten of the Father’s substance. If an editor reads that clause
 as warrant for `sameessence(word,father)`, all three witnesses share
 one premise and the triangle fills. Widening the passage has changed
 the very set of conclusions we required every presentation to preserve.
+We used the local excerpt and mappings throughout this comparison.
+The linked external editions were not consulted.
 
 ## How the calculation works
 
@@ -712,7 +764,7 @@ their union gives $K_q$. The two-question experiment uses
 $K_p\cup K_q$, where each face must have a common proof of at least
 one question. The intersection $K_p\cap K_q$ requires both.
 
-For the three questions at issue the maximal faces already give a
+For the opening questions about suffering, title and mind the maximal faces give a
 short description of the entire calculation. Braces enclose a filled
 simplex together with all its faces.
 
