@@ -3,6 +3,8 @@
 Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
 only to this experiment and never enter the registered dialogue language.
+Use trial=COOPERATION_TRIAL to offer the extra hypothetical permission
+in any trial query. A reading still has to select it in bridges.
 """
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -65,8 +67,23 @@ _TRIAL_RULES = {
 }
 _RIVALS = frozenset({"essential-is-divine", "essential-is-human"})
 
+# The united flesh is already in "coworker". The separate "union" clause
+# concerns the lesson of the singular, not the source of the hand's power.
+COOPERATION_TRIAL = "cooperation"
+COOPERATION_BRIDGES = {
+    **TRIAL_BRIDGES,
+    "union-conveys-command-power": "The united flesh conveys the divine power of the command.",
+}
+_COOPERATION_RULES = {
+    **_TRIAL_RULES,
+    "cooperation": Rule(("coworker", "division", "union-conveys-command-power"), "divine-both",
+                        COOPERATION_BRIDGES["union-conveys-command-power"]),
+}
+
 
 def _program(trial):
+    if trial == COOPERATION_TRIAL:
+        return QUESTIONS + ("flesh-essential",), COOPERATION_BRIDGES, _COOPERATION_RULES
     if trial:
         return QUESTIONS + ("flesh-essential",), TRIAL_BRIDGES, _TRIAL_RULES
     return QUESTIONS, BRIDGES, RULES

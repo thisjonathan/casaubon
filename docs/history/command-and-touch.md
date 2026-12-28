@@ -227,8 +227,9 @@ In the last two rows the question of divine efficacy is equally open,
 yet only the reader who suspended judgment can complete the argument
 by adding permissions. The reader who assigned the expression in
 *Opusculum* 7 to the activity of the flesh would have to **revise**
-that judgment, since for this trial I allow at most one assignment of
-that expression at a time.
+that judgment. In this trial the only argument for common power in 7
+requires the divine reading, and I allow at most one assignment of
+the expression at a time.
 That convention concerns the interpretation of one phrase, while both
 natural activities can still be affirmed. None of the four selections
 supplies a denial of common divine efficacy under any of these choices.
@@ -305,6 +306,37 @@ distinguishes the readings. We can therefore minimize across works
 and signs after testing each request against both readings. The same
 permission travels to every work, while each proof uses only local
 clauses.
+
+### Can cooperation establish identity of power?
+
+Consider again the reader who takes touch and voice to be bodily acts.
+At 85C–88A the flesh can give life because it is united to the Word
+(`coworker`), while the command displays divinity and the touch humanity
+(`division`). Suppose the reader takes the power conveyed by the united
+flesh to be **the very divine power displayed in the command**. There
+is now a reason to identify the power without changing the reading of
+“his essential activity.” The comparison with the hands and voice in
+8 still bears only on what the body does.
+
+This is a hypothetical inference by the editor. A reader can grant
+that the flesh cooperates in restoring life and still take the two
+signs to exhibit distinct activities acting together. To decide between
+these accounts we would need to see whether the argument at 85C–88A
+attributes the command’s own efficacy to the touch or only credits the
+united flesh with giving life. The relative clause lists acts proper
+to the activity. It does not settle that question. Nor does the separate
+claim that the singular teaches union (`union`) supply the missing link.
+
+With the bodily reading fixed, the [shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash)
+now gives a different answer to the last row of the table. The new
+inference supplies the missing proof in 7, while 8 still needs the
+identification drawn from the iron. Together these two additions suffice
+for common efficacy in all four works. **Both readings of the singular
+remain open in 7.** Even a reader who grants the hand the power of
+the command could take Cyril to name the activities in union. To obtain
+unopposed divine reference throughout, the reader must also take that
+power to exhaust the meaning of the singular and withhold the broad
+exclusion in the early works.
 
 ## Can the same gloss stand in all four works?
 
@@ -507,6 +539,22 @@ q = "divine-referent"
 assert distinguishing_bridges(q, divine, human, trial=True) == {frozenset({"power-as-referent"})}
 assert distinguishing_bridges(q, set(), human, trial=True) == set()
 assert distinguishing_bridges("flesh-essential", set(), human, trial=True) == {frozenset()}
+```
+
+To offer cooperation as a further possibility, pass
+`trial=COOPERATION_TRIAL` to the same functions. This doubles the trial’s
+48 compatible assignments to 96. Only a reader who selects
+`union-conveys-command-power` uses the new inference. The [regression
+tests](../../tests/test_warrant_receiver_1.py) drop each premise in turn
+and check the four separate readings at each minimum.
+
+```python
+from casaubon.reception import COOPERATION_TRIAL, read, unopposed_bridges
+
+bodily = {"essential-is-human"}
+print(read("op7", trial=COOPERATION_TRIAL, bridges=bodily | {"union-conveys-command-power"}))
+for claim in ("divine-both", "divine-referent"):
+    print(unopposed_bridges(claim, trial=COOPERATION_TRIAL, given=bodily))
 ```
 
 For unopposed agreement, `unopposed_bridges` accepts a question or its
