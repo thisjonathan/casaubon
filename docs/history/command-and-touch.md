@@ -403,6 +403,53 @@ unopposed divine reference throughout, the reader must also take that
 power to exhaust the meaning of the singular and withhold the broad
 exclusion in the early works.
 
+### Would the disagreement survive the loss of either early work?
+
+The disputed possessive in 7 matters even to readers who disagree
+about what follows from identity of power.
+One takes the power that gives life to exhaust what Cyril calls one
+(`power-as-referent`). The other withholds that inference and starts
+with no permissions. While both suspend the iron inference and the
+divine reading of the possessive, their answers coincide. Divine
+reference remains open in the early works, and the two later glosses
+establish it for both readers.
+
+Grant the inference from the burning iron at 101A–D to both readers
+and only the first can now affirm divine reference in 8. Reading
+“his essential activity” at 85C–88A as divine instead separates their
+answers in 7 alone. Either concession suffices to reveal a disagreement,
+but losing the work that supplied it would hide the disagreement again.
+By the [one-loss argument](../research/witnesses.md), the same concessions
+must yield different answers in at least two distinct works. With both
+concessions the first reader can affirm divine reference in each early
+work where the second still has no answer. No third work can distinguish
+them, since the later glosses already settle the question.
+
+Allow the inference from cooperation and the iron is still indispensable,
+but it can now be paired either with the divine reading of the possessive
+or with the claim that the united flesh conveys the power of the command.
+These are the only two minimal solutions. Granting both arguments in 7
+alone would leave the comparison wholly dependent on 7. Thus the bodily
+parallel at 109B–112A can retain its force even when the disagreement
+survives either loss.
+That conclusion depends on allowing the hand to convey the command’s
+own power. If cooperation means only that distinct activities concur,
+the second route disappears.
+
+The [outstanding premises argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+extends to any required number of works. Suppose an offer distinguishes
+the readings in at least that many works. Select the required number
+and in each choose an affirmation or denial that only one reader can
+prove. Keep just the permissions needed for those proofs. Their union
+still supplies every chosen proof, and removing other permissions
+cannot give the missing sign to the other reader. When we build a
+candidate from separate proofs, however, we have to check both readers
+again. An editor who offers either successful pair only with
+`power-as-referent` gives the second reader the very inference that
+separated them. The readers now agree everywhere. We therefore
+count works with different verdicts under each complete offer before
+discarding larger successful offers.
+
 ## Can the same gloss stand in all four works?
 
 Suppose the burning iron does identify the power at work in both
@@ -610,7 +657,10 @@ To compare the two readers, keep the trial clauses fixed and supply
 their initial permissions separately. The [independent check](../../tests/test_warrant_receivers.py)
 evaluates the signs directly for every compatible addition to each
 tested pair. An empty addition witnesses a difference already visible,
-whereas an empty family means no common addition distinguishes them.
+whereas an empty result means no common addition meets the requested
+threshold. The default `min_works=1` asks for any difference.
+With `min_works=2` the difference must survive any single work’s removal
+without changing the offer.
 
 ```python
 from casaubon.reception import distinguishing_bridges

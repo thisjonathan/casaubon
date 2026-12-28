@@ -8,6 +8,7 @@ in any trial query. A reading still has to select it in bridges.
 """
 from collections.abc import Mapping
 from dataclasses import dataclass
+from itertools import combinations, product
 import json
 
 from . import theory
@@ -163,41 +164,53 @@ def op8_reference(*, bridges=(), omit=(), grant_joint=False):
     return _evaluate("op8", questions, BRIDGES, RULES, bridges, omit, grants)
 
 
-def distinguishing_bridges(question, left, right, *, trial=False, admissible=None):
-    """Minimal common additions changing the verdict between two readings.
+def distinguishing_bridges(question, left, right, *, trial=False, admissible=None, min_works=1):
+    """Minimal common additions distinguishing the readings in at least min_works texts.
 
     Observe each work separately with all clauses retained. Supply a finite
     iterable of additions, or None for all compatible additions. Each set is
     added intact to both starts and must be compatible with each separately.
-    An empty result means no permitted addition distinguishes the readings.
+    Count each work once, even if both signs differ. An empty result means
+    no permitted addition meets the positive integer threshold.
     {frozenset()} means the empty addition is permitted and suffices.
     """
     questions, available, _ = _program(trial)
     if question not in questions:
         raise ValueError(f"Unknown question {question!r}")
+    if type(min_works) is not int or min_works < 1:
+        raise ValueError("min_works must be a positive integer")
     starts = (_choices(left, available), _choices(right, available))
 
     def compatible(addition):
         return all(not _RIVALS <= start | addition for start in starts)
 
-    allowed = None
-    if admissible is not None:
-        choices = (_choices(s, available) for s in admissible)
-        allowed = {s for s in choices if compatible(s)}
-
-    witnesses = set()
+    works = []
     for act in acts():
+        signs = []
         for sign in (question, "!" + question):
             routes = [g.bridges for g in grounds(act, sign, trial=trial)]
-            a, b = (theory.residual(routes, start) for start in starts)
-            # Compatibility survives shrinking to a proof on either side.
-            # A supplied family may exclude that proof or require extra
-            # permissions that complete the other reader's proof too.
-            candidates = filter(compatible, a | b) if allowed is None else allowed
-            for addition in candidates:
-                if any(r <= addition for r in a) != any(r <= addition for r in b):
-                    witnesses.add(addition)
-    return theory.minimal(witnesses)
+            signs.append(tuple(theory.residual(routes, start) for start in starts))
+        works.append(signs)
+
+    def differs(signs, addition):
+        return any(any(r <= addition for r in a) != any(r <= addition for r in b)
+                   for a, b in signs)
+
+    if admissible is None:
+        if min_works > len(works):
+            return frozenset()
+        # Every success contains one proof of a differing sign per chosen
+        # work. Shrinking to their union cannot give the other side that sign.
+        requests = [{r for a, b in signs for r in a | b} for signs in works]
+        candidates = {frozenset().union(*proofs)
+                      for group in combinations(requests, min_works)
+                      for proofs in product(*group)}
+    else:
+        candidates = {_choices(s, available) for s in admissible}
+
+    # A union or a complete offer can supply the other reader's proof too.
+    return theory.minimal(s for s in candidates if compatible(s)
+                          and sum(differs(signs, s) for signs in works) >= min_works)
 
 
 def common_bridges(claim, *, trial=False, given=()):
