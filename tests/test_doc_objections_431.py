@@ -154,3 +154,113 @@ class NamedObjectionTests(unittest.TestCase):
                 short = conflicts.preserving_repairs(**options, **{budget: limit - 1})
                 self.assertTrue(short["truncated"])
                 self.assertIsNone(short["repairs"])
+
+
+class DocumentaryRepairTests(unittest.TestCase):
+    docs = ("431", "Gregory101")
+    title = "theotokos(mary)"
+    human = "suffered(word,human)"
+    identity = ("431", "sameperson(child,word)")
+    gregory = ("Gregory101", human)
+    omissions = (gregory, ("Gregory101", "!suffered(word,divine)"))
+
+    def setUp(self):
+        self.assertIn("preserve_by_document", signature(conflicts.preserving_repairs).parameters)
+        self.goals = {doc: (self.title,) for doc in self.docs}
+        self.pool = dict(docs=self.docs, assumptions=[("H", "!" + self.human)],
+                         withdrawable_assumptions=["H"], rules=["passion"])
+
+    def exhaustive(self, unit, omissions):
+        grants = {d: [(p, (d, p if unit == "grant" else locator))
+                      for p, locator in DOCS[d].claims.items() if (d, p) not in omissions]
+                  for d in self.docs}
+        keys = sorted({k for rows in grants.values() for _, k in rows}) + ["H", "passion"]
+
+        def closure(seeds, drop):
+            known = set(seeds)
+            before = -1
+            while len(known) != before:
+                before = len(known)
+                for name, rule in RULES.items():
+                    if name not in drop and known.issuperset(rule.premises):
+                        known.add(rule.conclusion)
+            return known
+
+        pooled, separate = set(), set()
+        checked = 0
+        for size in range(len(keys) + 1):
+            for row in combinations(keys, size):
+                checked += 1
+                drop = frozenset(row)
+                contexts = [{p for p, k in rows if k not in drop} for rows in grants.values()]
+                trials = set() if "H" in drop else {"!" + self.human}
+                known = closure(trials.union(*contexts), drop)
+                if clashes(known) or self.title not in known:
+                    continue
+                # Smaller sets have already been checked for both requirements.
+                if not any(cut < drop for cut in pooled):
+                    pooled.add(drop)
+                if all(self.title in closure(context, drop) for context in contexts):
+                    if not any(cut < drop for cut in separate):
+                        separate.add(drop)
+        self.assertEqual(checked, 128 if unit == "passage" else 65536)
+        return pooled, separate
+
+    def test_title_survives_in_each_document(self):
+        objection = ((), (), ("H",))
+        suffering = ("431", "Cyril II, suffering")
+        cases = [
+            ("passage", (), [objection]),
+            ("grant", (), [objection, ((self.gregory,), ("passion",), ()),
+                           ((("431", "suffered(child,human)"), self.gregory), (), ())]),
+            ("passage", self.omissions, [objection, ((), ("passion",), ()),
+                                         ((suffering,), (), ())]),
+        ]
+        for unit, omitted, expected in cases:
+            with self.subTest(unit=unit, omissions=omitted):
+                options = dict(self.pool, omissions=omitted, unit=unit)
+                pooled = conflicts.preserving_repairs(**options, preserve=[self.title])
+                self.assertEqual(pooled, conflicts.preserving_repairs(
+                    **options, preserve=[self.title], preserve_by_document={}))
+                options["preserve_by_document"] = self.goals
+                report = conflicts.preserving_repairs(**options)
+                self.assertEqual(report["preserve_by_document"], self.goals)
+                self.assertCountEqual(report["repairs"], expected)
+                if unit == "passage":
+                    self.assertEqual(len(pooled["repairs"]), 4 if omitted else 3)
+                else:
+                    lost_identity = ((self.identity, self.gregory), (), ())
+                    self.assertIn(lost_identity, pooled["repairs"])
+                    self.assertNotIn(lost_identity, report["repairs"])
+                for result, oracle in zip((pooled, report), self.exhaustive(unit, omitted)):
+                    self.assertFalse(result["truncated"])
+                    self.assertEqual(result["baseline"], [self.human])
+                    self.assertCountEqual([frozenset(e + r + a) for e, r, a in result["repairs"]],
+                                          oracle)
+                for budget, counter in (("max_requirements", "requirement_checks"),
+                                        ("max_combinations", "combination_checks")):
+                    limit = report[counter]
+                    exact = conflicts.preserving_repairs(**options, **{budget: limit})
+                    self.assertEqual(exact["repairs"], report["repairs"])
+                    for n in range(limit):
+                        short = conflicts.preserving_repairs(**options, **{budget: n})
+                        self.assertTrue(short["truncated"])
+                        self.assertIsNone(short["repairs"])
+                        self.assertLessEqual(short[counter], n)
+
+    def test_documentary_goals_exclude_trials_and_other_documents(self):
+        for invalid in ([], {"681": []}, {"431": self.title}, {"431": ["bad"]}):
+            with self.assertRaises(ValueError):
+                conflicts.preserving_repairs(docs=self.docs, preserve_by_document=invalid)
+        options = dict(docs=self.docs, omissions=[self.identity], preserve=[self.title],
+                       assumptions=[("T", self.identity[1])])
+        for names in ([], ["T"]):
+            pooled = conflicts.preserving_repairs(**options, withdrawable_assumptions=names)
+            self.assertTrue(pooled["repairs"])
+            separate = conflicts.preserving_repairs(
+                **options, withdrawable_assumptions=names, preserve_by_document=self.goals)
+            self.assertEqual(separate["repairs"], ())
+        denial = {"431": [self.title, "!suffered(word,divine)"]}
+        self.assertEqual(conflicts.preserving_repairs(
+            **self.pool, preserve_by_document=denial, preserve=["!" + self.human],
+            omissions=self.omissions, unit="passage")["repairs"], (((), ("passion",), ()),))

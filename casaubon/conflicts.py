@@ -370,7 +370,23 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
     return report
 
 
-def preserving_repairs(*, docs, preserve=(), assumptions=(), withdrawable_assumptions=(),
+def _after_omissions(graph, withheld):
+    if not withheld:
+        return graph
+    # Premises precede conclusions. Remove disabled steps before passage
+    # minimization can merge grants at one locator.
+    edited = {}
+    for claim, steps in graph.items():
+        enabled = [step for step in steps
+                   if (step.get("document"), claim) not in withheld
+                   and all(p in edited for p in step.get("premises", ()))]
+        if enabled:
+            edited[claim] = enabled
+    return edited
+
+
+def preserving_repairs(*, docs, preserve=(), preserve_by_document=None,
+                       assumptions=(), withdrawable_assumptions=(),
                        rules=(), omissions=(), unit="grant",
                        max_requirements=4096, max_combinations=4096):
     """Minimal pooled withdrawals clearing all clashes and retaining each signed goal.
@@ -383,12 +399,25 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), withdrawable_assump
     opposing support pairs to max_requirements, then cut extensions to
     max_combinations. Either cutoff gives repairs=None instead of a partial family.
 
+    preserve requires proofs in the pool. Additionally, preserve_by_document
+    maps selected document keys to collections of signed goals that each
+    document must prove alone, after omissions and without any trials.
+    All contexts share the same evidence and rule withdrawals and one
+    requirement budget. Both limits default to 4096. A complete search
+    with an unprovable goal returns repairs=().
+
     >>> from casaubon.conflicts import preserving_repairs
     >>> objections = [("A", "!theotokos(mary)"), ("B", "!theotokos(mary)")]
     >>> report = preserving_repairs(docs=["431"], preserve=["theotokos(mary)"],
     ...     assumptions=objections, withdrawable_assumptions=["A", "B"], rules=["title"])
     >>> report["repairs"]
     (((), (), ('A', 'B')),)
+
+    >>> docs = ["431", "Gregory101"]
+    >>> preserving_repairs(docs=docs, unit="passage", rules=["passion"],
+    ...     assumptions=[("H", "!suffered(word,human)")], withdrawable_assumptions=["H"],
+    ...     preserve_by_document={d: ["theotokos(mary)"] for d in docs})["repairs"]
+    (((), (), ('H',)),)
     """
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
@@ -396,22 +425,18 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), withdrawable_assump
             raise ValueError(f"{name} must be a nonnegative integer.")
     books, trials = _pool(docs, assumptions)
     goals = _signed_claims(preserve)
+    separate = {}
+    if preserve_by_document is not None:
+        if not isinstance(preserve_by_document, Mapping):
+            raise ValueError("Expected a mapping from selected documents to signed goals.")
+        for doc in _selection(preserve_by_document, books, "document"):
+            separate[doc] = _signed_claims(preserve_by_document[doc])
     labels = _selection(rules, RULES, "rule")
     selected = _selection(withdrawable_assumptions, trials, "assumption")
     omissions = _omissions(omissions, books)
+    withheld = set(omissions)
     graph, tokens = _trial_graph(books, trials, selected)
-    if omissions:
-        # Premises precede conclusions. Keep all surviving alternatives
-        # before passage minimization can merge grants at one locator.
-        withheld = set(omissions)
-        edited = {}
-        for claim, steps in graph.items():
-            enabled = [step for step in steps
-                       if (step.get("document"), claim) not in withheld
-                       and all(p in edited for p in step.get("premises", ()))]
-            if enabled:
-                edited[claim] = enabled
-        graph = edited
+    graph = _after_omissions(graph, withheld)
     # Withdrawals can only lose proofs, so these are all possible clashes.
     baseline = sorted(clashes(graph))
     roots = set(goals).union(baseline, map(flip, baseline))
@@ -424,12 +449,25 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), withdrawable_assump
                   combination_checks=0, truncated=True, repairs=None)
     if selected:
         report["withdrawable_assumptions"] = selected
+    if separate:
+        report["preserve_by_document"] = separate
     if omissions:
         report["omissions"] = list(omissions)
     if result["truncated"]:
         return report
     families = result["families"]
     survivors = [families[p] for p in goals]
+    # A fixed trial can subsume every documentary proof in the pooled
+    # antichain. Compute each witness's alternatives independently.
+    for doc, signs in separate.items():
+        local = _after_omissions(build_graph([doc]), withheld)
+        result = minimal_requirements(
+            dict(graph=_subgraph(local, signs), signs=signs), unit=unit, rules=labels,
+            max_checks=max_requirements - report["requirement_checks"])
+        report["requirement_checks"] += result["checked"]
+        if result["truncated"]:
+            return report
+        survivors.extend(result["families"].values())
     if not all(survivors):
         report.update(truncated=False, repairs=())
         return report
