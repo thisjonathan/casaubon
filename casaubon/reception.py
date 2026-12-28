@@ -137,15 +137,30 @@ def grounds(act, claim, *, omit=(), trial=False):
                      for m in basis.requirements.get(claim, ()) if not _RIVALS <= m)
 
 
-def read(act, *, bridges=(), omit=(), trial=False):
-    """Evaluate one act. The trial makes the iron inference optional."""
-    questions, available, rules = _program(trial)
+def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
     choices = _choices(bridges, available)
     clauses = _select(acts()[act], omit, available, rules)
-    known = theory.closure(clauses | choices, rules)
+    known = theory.closure(clauses.union(choices, grants), rules)
     verdicts = {(True, False): "supported", (False, True): "opposed",
                 (True, True): "both", (False, False): "open"}
     return {q: verdicts[q in known, "!" + q in known] for q in questions}
+
+
+def read(act, *, bridges=(), omit=(), trial=False):
+    """Evaluate one act. The trial makes the iron inference optional."""
+    return _evaluate(act, *_program(trial), bridges, omit)
+
+
+def op8_reference(*, bridges=(), omit=(), grant_joint=False):
+    """Compare manifestation, two activities in union, literal identity and divine reference.
+
+    grant_joint supplies the second reading directly for this comparison alone.
+    No rule runs from reference back to manifestation, and neither sign of
+    literal identity has a warrant in the selected clauses.
+    """
+    questions = ("shows-union", "union-referent", "union-itself", "divine-referent")
+    grants = ("union-referent",) if grant_joint else ()
+    return _evaluate("op8", questions, BRIDGES, RULES, bridges, omit, grants)
 
 
 def distinguishing_bridges(question, left, right, *, trial=False, admissible=None):

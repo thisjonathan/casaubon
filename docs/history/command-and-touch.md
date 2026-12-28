@@ -107,6 +107,50 @@ whole? The wider reading puts pressure on the proposed continuity of
 reference. The narrower reading leaves it possible, without establishing
 it. Neither reading revokes the earlier account of the iron.
 
+### What would the singular name?
+
+At 101D a reader who takes the singular to name the two activities
+in their union still speaks of what Christ does. To identify the activity
+with the union itself would make the relation between the activities
+the very thing Cyril calls an operation. The first is the early gloss
+in the dossier’s account of van Loon. The second would need an argument
+that the language of disclosure functions here as a definition.
+
+Consider what happens if we accept only that the activity makes the
+union manifest. Neither identification follows. A reader who takes
+the lesson of the singular to settle its reference can now reach the
+first gloss, but the second remains open. Looking back from that
+result, it might seem that anyone who accepts the first gloss must
+also accept the claim about disclosure. The appearance comes from
+how we let the reader begin.
+
+The [argument from minimal supports](../research/theory.md#which-premises-may-a-reader-enter-directly)
+explains why. From any finite set of premises that proves a claim we
+can remove premises until no further deletion leaves the claim
+provable. Here the only minimal set for the joint reading in
+*Opusculum* 8 consists of the clause at 101A–D about disclosure
+and permission to infer reference from the lesson.
+The clause alone already proves manifestation. Now let a reader grant
+the joint reading independently and withhold that clause. The grant
+alone suffices for the gloss, while the question of manifestation
+stays open. We have changed what the reader may supply without adding
+any inference from naming to disclosing.
+
+The objection at 108C–109A might seem to settle the issue by elimination.
+Suppose an editor rules out both a single natural activity of the
+incarnate whole and an activity peculiar to the Son, then requires a
+choice between divine activity alone and the two activities together.
+On the narrow reading either remains available. Extending the objection
+to divine activity alone leaves the joint reading as the sole permitted
+choice, even if we omit the disclosure clause. That necessity disappears
+as soon as the editor allows suspension or includes identity with the
+union itself among the alternatives. Neither scope supplies evidence
+for that identity. To decide whether Maximus meant to exhaust the
+possibilities we would need to follow the objection beyond the
+two terms preserved in the dossier. His treatment of the flesh as
+a co-worker in *Opusculum* 7 raises a related difficulty about whose
+activity the hand conveys.
+
 ### The hardest passage, 642
 
 In [*Opusculum* 7, PG 91, 85C–88A](https://migne.app/pg/91/opuscula/),
@@ -430,8 +474,9 @@ we can still identify the referent as divine if we give up both the wide
 exclusion and the inference from lesson to referent in each early work.
 The later works need no change. In particular, *Opusculum* 7 at 85D–88A
 can still teach union through the concurrence of command and touch even
-when we suspend the inference that Cyril’s singular names that union.
-Neither editorial condition is attributed to Maximus or to van Loon.
+when we suspend the inference that Cyril’s singular names the two
+activities together. Neither editorial condition is attributed to
+Maximus or to van Loon.
 
 Without either condition the unique minimal repair withdraws only the
 two broad exclusions. Filtering that result for compliance with the
@@ -454,8 +499,9 @@ therefore costs us the inference from lesson to referent in at least
 **one** early work.
 There are two minimal ways to proceed. We may take the concurrence of
 command and touch at 85D–88A in *Opusculum* 7 to show union while
-leaving open whether the singular names it. Or we may reserve that
-judgment about the language of manifestation at 101A–D in *Opusculum* 8.
+leaving open whether the singular names both activities. Or we may
+reserve that judgment about the language of manifestation at 101A–D
+in *Opusculum* 8.
 In either case both passages still teach union, since each supplies its
 own evidence for that lesson before we ask what the singular denotes.
 The other passage still supports the union gloss alongside the divine
@@ -522,6 +568,21 @@ assert read("op8", bridges=bridge)["divine-referent"] == "both"
 assert read("op8", bridges=bridge, omit={"restriction"})["divine-referent"] == "supported"
 assert read("op8", omit={"same"})["divine-both"] == "open"
 assert read("op8", omit={"same"})["life-by-touch"] == "supported"
+```
+
+For *Opusculum* 8 alone, `op8_reference` keeps the ordinary rules and
+observes literal identity (`union-itself`) separately from the joint
+reading (`union-referent`). The private grant lasts for one call.
+The compulsory choice discussed above is an editorial condition
+outside this calculation.
+
+```python
+from casaubon.reception import op8_reference
+
+for scope in (set(), {"broad-exclusion"}):
+    print(op8_reference(bridges=scope))
+    print(op8_reference(bridges=scope | {"lesson-as-referent"}))
+    print(op8_reference(bridges=scope, omit={"union"}, grant_joint=True))
 ```
 
 The second comparison uses `trial=True`. The permission
