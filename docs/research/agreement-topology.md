@@ -597,24 +597,50 @@ original face alone would miss a loss even in a four-vertex example.
 
 ### What would we have to read differently?
 
-Further on in [Letter 101](https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc)
+In [Letter 101](https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc)
 Gregory anathematizes anyone who fails to worship *τὸν ἐσταυρωμένον*,
-“the Crucified”. The title presupposes a crucifixion. Admitting
-`crucified(word,human)` also requires us to identify the subject
-and supply the human respect. In the [catalog](../../sources/catalog.json)
-the entry `leo-cross` makes a comparable move when Leo calls the Son
-of God crucified, drawing the qualification from the ensuing contrast.
-Would Gregory’s context warrant the same decision?
+“the Crucified”. The title presupposes a crucifixion. Does it give
+Gregory the premise he would need to argue alongside 553? To grant
+K, `crucified(word,human)`, we would have to identify the object of
+worship with the Word and carry over the distinction in
+[`gregory-passion`](../../sources/catalog.json#L176-L190),
+*παθητὸν σαρκί, ἀπαθῆ θεότητι*. The contrast locates the capacity
+to suffer in the flesh. Whether it also governs the event evoked by
+the title depends on how the letter connects the two passages.
+The [registered reading of Gregory101](../studies/12-gregory.md#who-suffered)
+already grants P, `suffered(word,human)`, directly. It leaves K open.
+
+Leo names the subject, but the force of the verb is in dispute.
+In [Letter 28 to Flavian, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+[`leo-cross`](../../sources/catalog.json#L142-L155) reads
+*Et rursum Filius Dei crucifixus dicitur ac sepultus*. The Son of God
+“is said” to have been crucified and buried. The mapping for `Leo28`
+identifies the Son with the Word and takes *dicitur* to authorize
+the attribution. For the human respect it relies on “in His weak
+human nature” in the [case notes on the ensuing contrast](../../sources/04-ephesus/README.md#L16-L21).
+Even if we accept that qualification, we can still hear *dicitur*
+as a report alone. Withholding Leo’s sole premise then leaves both
+K and P `OPEN` in this fragment. The [independent Leo exercise](../studies/04-ephesus.md#leo28--leo-i-letter-28-to-flavian)
+turns on whether Leo adopts the language he reports. We have only
+the local excerpts and notes here. The linked letters were not consulted.
+
+Keeping K for Leo lets us [isolate a different choice](../../tests/test_warrant_control_gregory.py). Our rule
+`cross` already yields P from K, so counting the following language
+of suffering as a direct assertion of P preserves every conclusion,
+even [after pooling with any other text](theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+Yet Leo and Gregory would now share P as a premise where previously
+they reached it by different routes. Giving Gregory K instead would
+change his own answer about crucifixion from `OPEN` to `SUPPORTED`.
+On that hypothesis he could join Cyril XII and 553 in deriving P
+from K, filling the first triangle on common grounds.
 
 In the [Second Letter](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
 Cyril describes the flesh as *ἐμψυχωμένην ψυχῇ λογικῇ*, animated by
 a rational soul. At [Chalcedon](../../sources/05-chalcedon/README.md)
 we take a rational human soul to warrant `mind(word)`. Applying that
-reading here gives a second experiment. With Gregory’s additional
-premise all three witnesses in the first triangle can argue from
-crucifixion. With Cyril’s, all three in the second can affirm the mind
-directly. Each change adds a conclusion to one witness and fills a
-different triangle.
+reading here would let all three witnesses in the second triangle
+affirm the mind directly. The [comparison](../../tests/test_agreement_topology.py#L118-L135)
+keeps Leo’s reading fixed while we vary Gregory and Cyril.
 
 | Additional direct grants | Loops on grounds | Loops on verdicts |
 | --- | ---: | ---: |
@@ -622,6 +648,12 @@ different triangle.
 | Crucifixion for Gregory | 0 | 1 |
 | Human mind for Cyril’s Second Letter | 1 | 0 |
 | Both | 0 | 0 |
+
+The two single additions each leave one loop, but on opposite sides
+of the comparison. Gregory already agrees with Cyril XII and 553 on
+suffering, so his new premise closes the gap in their grounds alone.
+Cyril’s new affirmation of the mind fills the loop through Chalcedon
+that appeared only when we compared conclusions.
 
 We can also change the rule of inference while keeping the excerpts
 fixed. The [birth rule](../../casaubon/corpus.py) transfers the birth
