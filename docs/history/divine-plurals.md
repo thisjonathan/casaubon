@@ -99,10 +99,23 @@ goes forth and becomes *τοῦ κόσμου ποιητής*, “maker of the wo
 The participle *ἑτοιμάζων*, “preparing”, refers back to that same
 Word, who was already preparing the world *ἔνδον νοητῶς*, “inwardly
 in thought”. Both accounts [distinguish preparation from outward work](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise).
-Yet if we follow the planner and maker from the workshop
-to the creation of the world, the sculptor corresponds to the Word,
-whereas in the exchange about the human figure he corresponds to
-the God who addresses the Word.
+If we follow the grammatical subject who both prepares and makes,
+the sculptor corresponds to the Word in §40. If we follow the speaker
+in the exchange about the human figure, he corresponds to God.
+
+Does the first correspondence leave God out of the planning?
+[Nr. 53](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L767-L770)
+(`marcellus 2.2.31–32`) puts a limit on the analogy with the workshop.
+Where the sculptor must prepare bronze, God needs only the
+preparation *ἐν τῇ αὐτοῦ διανοίᾳ*, “in his own thought”. The next
+sentence explains why the Word is present even then. God could
+no more conceive the construction of heaven *χωρὶς λόγου καὶ τῆς
+προσούσης τῷ λόγῳ σοφίας*, “apart from the Word and the wisdom
+that belongs to the Word”, than the sculptor could reckon the
+statue’s proportions without his reason. On this reading the Word’s
+preparation of the world in Nr. 54 can describe how God plans.
+The grammar of §40 still tells us who prepares the world, but it
+gives us no reason to reserve planning to the Word alone.
 
 For the making of the human figure we can stay within Nr. 52.
 Even if we set aside the closing claim of §38 that all creation came
