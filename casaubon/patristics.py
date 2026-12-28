@@ -472,6 +472,35 @@ def _quotation_spans(parts, include_rend, include_labels):
     return result
 
 
+def marcellus_quotation_chains(reference):
+    """Return one chain per visible quotation in this exact section, in order.
+
+    Each chain ends at the requested quotation. Its (reference, start, end,
+    label_spans) rows use quotation_spans(include_labels=True) offsets in
+    their own sections. Only an unlabelled opening block marked for merge
+    can continue a quotation ending the immediately preceding section.
+    Both rend spellings occur in the pinned edition. These links identify
+    neither a speaker nor endorsement. Missing sections raise ValueError.
+    """
+    _, body = _load_edition("marcellus")
+    previous = ()
+    for ref, paragraphs in _divisions(body):
+        parts = list(_visible_parts(paragraphs))
+        chains = []
+        for start, end, rend, labels in _quotation_spans(parts, True, True):
+            chain = ((ref, start, end, labels),)
+            if (start == 0 and not labels
+                    and rend in ("blockquote, merge", "blockquote; merge")):
+                chain = previous + chain
+            chains.append(chain)
+        if ref == reference:
+            return chains
+        # A second quotation can replace the opening continuation. Prose
+        # after the last quotation breaks the link to the next section.
+        previous = chains[-1] if parts and parts[-1][0] is not None else ()
+    raise ValueError(f"No section {reference} in marcellus.")
+
+
 def _enclosing_quote(quotes, start, end):
     return next((row for row in quotes if row[0] <= start and end <= row[1]), None)
 

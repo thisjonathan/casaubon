@@ -59,14 +59,25 @@ The punctuation helps locate the biblical wording in this edition.
 It cannot tell us who devised the comparison or whether the writer
 who transmits it endorses it.
 
-For attribution we need the [surrounding text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L781-L800).
-Eusebius introduces a human analogy at 2.2.36. The quotation labelled
-Nr. 52 there continues in two separately marked blocks at 37 and 38,
-both marked `blockquote, merge`. At 39 Eusebius introduces a further
-extract (Nr. 108). After two more extracts he names Marcellus in his
-accusation at 41 and argues against him at 42. That frame gives us
-reason to read the sculptor as Marcellus’s example as quoted by his
-critic.
+The [surrounding text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L781-L800)
+lets us trace the extract before asking whose voice we hear.
+The reader’s `marcellus_quotation_chains("2.2.38")`
+follows the edition’s `blockquote, merge` markings back through §37
+to Nr. 52, where Eusebius introduces a human analogy. Each portion
+keeps its place in its own section, §36 `[73:205]`, §37 `[0:369]` and
+§38 `[0:922]`. The distinction matters in [§31](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L766-L770),
+where the claim that human reason is one with the human being closes
+Nr. 55. After a few words of comment Eusebius opens Nr. 53. It is
+this discussion of God’s preparation for creation that continues into
+§32. A single label for §31 would blur the change of subject.
+
+To identify whose analogy we are reading requires a different clue.
+At §39 Eusebius signals intervening material (*μεθ’ ἕτερα*) before
+quoting Nr. 108. Only after two further extracts does he name Marcellus
+in the accusation at §41. His objection in §42 gives us reason to read
+the sculptor as Marcellus’s example transmitted by a critic. The links
+between blocks alone could tell us neither whose argument it was nor
+whether Eusebius accepted it.
 
 The analogy looks different when we ask who conceives the work.
 In §38 the sculptor plans the bronze statue through his reason
@@ -82,13 +93,27 @@ to the creation of the world, the sculptor corresponds to the Word,
 whereas in the exchange about the human figure he corresponds to
 the God who addresses the Word.
 
-The closing words of §38 invite a reader to connect the two works,
-since all creation came to be through the Word. Read alongside Nr. 54,
-the description of the Word in §37 as *συμπαρών τε καὶ συμπλάττων*,
-present and fashioning alongside the Father, makes a strong case for
-genuine collaboration even as §37 excludes a second god. Yet knowing
-who prepared the world still leaves us unable to divide the work of
-shaping the human figure between Father and Word.
+For the making of the human figure we can stay within Nr. 52.
+Even if we set aside the closing claim of §38 that all creation came
+to be through the Word, §37 names the Word as *συμπαρών τε καὶ συμπλάττων*,
+present and fashioning alongside the Father. The relative clause
+*πρὸς ὃν ὁ πατὴρ* identifies the one to whom the Father speaks.
+Even without the participle, the invitation to God’s own Word in §38
+would settle whom he addresses. What we would lose is the explicit
+credit given to the Word for helping shape the human being.
+
+Does that share require a second acting subject? The end of Nr. 55
+gives the strongest reason to doubt it. There the human being and
+his reason are expressly “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
+yet in §38 the sculptor’s reason works with him (*συνεργεῖν*).
+Carry that identity across and both roles belong to one subject.
+In §42 Eusebius draws out the difficulty. If God and the Word in
+him are *ἓν καὶ ταὐτὸν*, how could anyone be his own father or son?
+The change from an assertion about human reason to a conditional
+about God matters. A reader who carries across only address and
+cooperation can distinguish Father and Word while accepting §37’s
+exclusion of another god. Neither reading divides up the work.
+
 **The editorial assumption would be to count every addressee who
 contributes as an external helper.** To warrant that step here we
 would need grounds for treating the Word as another maker in the
