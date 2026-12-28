@@ -1,6 +1,47 @@
-"""Local readings in docs/history/divine-plurals.md, one model per occasion."""
+"""Local readings in docs/history/divine-plurals.md and babel.md."""
+
+from dataclasses import dataclass
 
 from .explore import Model
+
+
+@dataclass
+class VerseChoice:
+    """Verse numbers are local to one chapter. Verbs are editorial glosses."""
+    chapter: int
+    plural: int
+    verb: str | None
+    singulars: dict[int, str | None]
+    cited: int | None
+
+
+@dataclass(frozen=True)
+class VerseAssessment:
+    later: bool
+    nearby: bool
+    same_verb: bool | None
+
+
+def verse_choices() -> dict[tuple[str, int], VerseChoice]:
+    """Selected replies to the multiple gods objection, keyed by reader and chapter."""
+    return {
+        ("Sanhedrin 38b", 1): VerseChoice(1, 26, "make", {27: "create"}, 27),
+        ("Sanhedrin 38b", 11): VerseChoice(
+            11, 7, "descend", {5: "descend", 8: "scatter"}, 5),
+        ("Genesis Rabbah 8.9", 1): VerseChoice(1, 26, "make", {27: "create"}, 27),
+    }
+
+
+def assess_verse(choice: VerseChoice) -> VerseAssessment | None:
+    """Score only the cited reply. Availability cannot fill a missing citation."""
+    if choice.cited is None:
+        return None
+    if choice.cited not in choice.singulars:
+        raise ValueError("Cited verse is outside the supplied singulars")
+    distance = choice.cited - choice.plural
+    reply = choice.singulars[choice.cited]
+    same = None if choice.verb is None or reply is None else choice.verb == reply
+    return VerseAssessment(distance > 0, abs(distance) <= 2, same)
 
 
 # Binary rows relate speaker to addressee, principal to adviser, or
