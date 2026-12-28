@@ -9,12 +9,71 @@ speech has sometimes carried just this weight in readings of Genesis.
 In [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm), the
 proposal נַעֲשֶׂה אָדָם (“let us make a human being”) gives way to the
 narrator’s וַיִּבְרָא (“and he created”). The speaker uses a plural.
-The narrator uses a singular. What would count as explaining both?
+The narrator uses a singular. One ancient attempt to explain how a
+single maker could issue a plural invitation takes us into a sculptor’s
+workshop.
 
-The following passage notes supply the evidence for an offline
-investigation. They paraphrase the linked editions and distinguish
-quotations from our proposed comparisons. None of these readings has
-been added to the registered dialogues.
+## The sculptor’s self-address
+
+In [Eusebius of Caesarea, *Against Marcellus* 2.2.38](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788),
+a sculptor has pictured the statue, worked out the proportions of
+its parts and prepared the bronze. Only as he turns to the physical
+work does he say
+*ἄγε ποιήσωμεν, ἄγε πλάσωμεν ἀνδριάντα* (“come, let us make, come,
+let us fashion a statue”). The sculptor knows that his own reason
+works with him. He addresses it *πρὸς αὐτὸν ὡς πρὸς ἕτερον*,
+“as if addressing someone else”. The force of “as if” would disappear
+if we supplied a second craftsman to account for the plural.
+
+The comparison turns on a second invitation. As God fashions a living
+figure from earth, he says *ποιήσωμεν ἄνθρωπον* (“let us make a human
+being”). This time the author spells out the contrast,
+*οὐκ ἄλλῳ τινὶ ἀλλὰ τῷ ἑαυτοῦ λόγῳ*, “to no one else but his own
+Word”. The Greek *λόγος* does double duty. As the sculptor addresses
+his reason, so God addresses his Word. The analogy carries across the
+relation of address at the onset of making. It supplies neither an
+outside assistant nor an assignment of different parts to different
+makers.
+
+Whose comparison is this? In the [surrounding text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L781-L800)
+Eusebius introduces a human analogy at 2.2.36. The quotation labelled
+Nr. 52 there continues in two separately marked blocks at 37 and 38,
+both marked `blockquote, merge`. At 39 Eusebius introduces a further
+extract (Nr. 108). After two more extracts he names Marcellus in his
+accusation at 41 and argues against him at 42. That frame gives us
+reason to read the sculptor as Marcellus’s example as quoted by his
+critic. Neither the catalogue key nor the quotation marks alone could
+establish that attribution.
+
+The strongest objection to self-address comes just before the sculptor
+appears. At 37 the Word is *συμπαρών τε καὶ συμπλάττων*, present and fashioning
+alongside the Father. A reader who hears a genuine collaborator here
+can also point to the sculptor’s acknowledgment that reason works
+with him. But 37 expressly excludes another god capable of that work.
+**The editorial assumption would be to count every addressee who
+contributes as an external helper.** To warrant that step here we
+would need grounds for treating the Word as another maker in the
+very respect in which the sculptor only speaks *as if* to another.
+An instruction assigning the Word a separate task would give us
+evidence the plural alone cannot supply.
+Conversely, turning the analogy into a denial of the Word’s activity
+would cost us the participle “fashioning alongside”.
+
+The [offline reader](../../casaubon/patristics.py) finds *ποιήσωμεν*
+twice in `marcellus 2.2.38`, at `[679:688]` and `[836:845]` (counting
+characters from zero and stopping before the end index). Both lie in
+the same quotation. Keeping just the verb and its quotation frame
+would therefore lose the distinction between example and citation.
+This is the simplest case of the [test for what a summary preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
+Requiring the next word *ἄνθρωπον* selects only the second occurrence.
+That check distinguishes the products here. It cannot decide what
+sort of collaborator the Word is.
+
+The [Greek edition](../../sources/_texts/first1k/README.md#editions-and-reuse)
+is Klostermann’s (1906), digitized by Open Greek and Latin, First1KGreek
+(CC BY-SA 4.0). The other passage notes use the local paraphrases.
+Their external links give locators for editions not consulted here.
+None of these readings enters the registered dialogues.
 
 ## Why would a creator employ help?
 
