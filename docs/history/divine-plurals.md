@@ -221,27 +221,45 @@ gives us no component of a composite to record.
 
 The [test for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions)
 applies whenever two assignments yield the same report. Any answer
-read off that report must agree across them. Here we can say exactly
-when recombining the lists restores all the original entries. For
+read off that report must agree across them. We can also tell when
+recombining the lists introduces an extra attribution. For
 each occasion and whole the [join](../research/observations.md#a-criterion-for-every-row)
-pairs every listed party with every listed component, so it succeeds
-exactly when the passage record already contains every such pairing.
-In *Flight* this would give God the mortal part and the powers the
-rational part as well. Separate the occasions or the human beings
-in the [two-entry trial](../../tests/test_warrant_plural_1.py) and
-neither extra attribution arises.
+pairs every listed party with every listed component. Every original
+entry survives, since it supplied both halves of a match. Recovery
+is therefore exact if and only if the record contains every such pairing.
+In *Flight* the two entries yield four matches. The two additions
+give God the mortal part and the powers the rational part as well.
+One entry alone could only reproduce itself. Separate the occasions
+or the human beings in the [two-entry trial](../../tests/test_warrant_plural_1.py)
+and neither extra attribution arises.
 
-Giving the young gods a share in the vehicle **alongside** the
-Demiurge raises a different difficulty. This time the reported credit
-survives, but two parties now contribute to the very same component.
-That would still leave open whether they perform the same operation.
-The paraphrase here warrants credit to the Demiurge. To exclude a
-second contributor we would need wording reserving the vehicle to
-him alone, or an exhaustive division of the work. Neither the linked
-study nor Proclus’s text was consulted for this comparison. The same
-limit applies to the linked edition of *Flight*. Where a passage
-names only advisers, even the first step of assigning them work
-needs a separate warrant.
+Could we repair the abridgement by saying how much work the parties
+share? Give the young gods a share in the vehicle **alongside** the
+Demiurge. Now return to the original account and give them a share
+in the rational soul instead. Both trial readings preserve every
+reported attribution. In each, the Demiurge supplies two components,
+the young gods supply two, and exactly one component is common to
+both. Even a reader given all three counts could still be wrong
+about the vehicle.
+
+To distinguish these two alternatives it suffices to say whether
+the record credits the young gods with the vehicle. The
+[comparison](../../casaubon/plurals.py) singles out the pairings
+that recombination adds. In the original record and the trial in
+which the gods share the rational soul, only recombination links
+them to the vehicle. In the other trial the link is already there.
+
+Both trials are editorial suppositions. A reader might take the
+division of work in the paraphrase of Domaradzki’s account to be
+exhaustive. To establish that the Demiurge alone supplied the
+vehicle we would need wording that reserves it to him or otherwise
+rules out overlap. Even crediting both parties with one component
+would leave open whether they performed the same operation.
+
+Neither the linked study nor Proclus’s text was consulted for this
+comparison. The same limit applies to the linked edition of *Flight*.
+Where a passage names only advisers, even the first step of assigning
+them work needs a separate warrant.
 
 ## What does consultation settle?
 

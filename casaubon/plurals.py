@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from .explore import Model
+from .theory import compatible
 
 
 @dataclass
@@ -112,6 +113,20 @@ def contribution_projections(rows: set[Contribution]) -> tuple[
     """List actors and components separately by occasion and whole in one reading."""
     return ({(r.actor, r.occasion, r.whole) for r in rows},
             {(r.component, r.occasion, r.whole) for r in rows})
+
+
+def contribution_additions(rows: set[Contribution]) -> set[Contribution]:
+    """Return pairings allowed by one reading's lists but absent from its record.
+
+    These are candidates for comparison only. The join supplies no evidence
+    that anyone made an additional contribution.
+    """
+    actors, components = contribution_projections(rows)
+    joined = compatible([
+        (dict(actor=a, occasion=o, whole=w) for a, o, w in actors),
+        (dict(component=p, occasion=o, whole=w) for p, o, w in components),
+    ])
+    return {Contribution(**dict(entry)) for entry in joined} - rows
 
 
 def assess_need(scene: Model) -> dict[tuple, str]:
