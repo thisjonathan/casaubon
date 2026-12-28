@@ -373,3 +373,126 @@ class SharedRepairTests(unittest.TestCase):
             docs=["431", "Gregory101"], preserve_shared=[denial],
             preserve=["god(word)"], preserve_by_document={"431": [denial]})["repairs"],
             (((), ()),))
+
+
+class GroupRepairTests(unittest.TestCase):
+    human = "suffered(word,human)"
+    title = "theotokos(mary)"
+    docs = ("Cyril12", "Gregory101", "553")
+    objection = ((), (), ("H",))
+
+    def setUp(self):
+        self.assertIn("preserve_by_group", signature(conflicts.preserving_repairs).parameters)
+        self.groups = {("Cyril12", "Gregory101"): [self.human],
+                       ("Cyril12", "553"): [self.human],
+                       ("Gregory101", "553"): [self.title]}
+        self.pool = dict(docs=self.docs, assumptions=[("H", "!god(word)")],
+                         withdrawable_assumptions=["H"], rules=["cross"])
+
+    def exhaustive(self, unit, omissions):
+        # Only these grants supply the clash or a common proof. A passage
+        # withdrawal also removes every other grant at that locator.
+        relevant = {self.human, self.title, "god(word)", "crucified(word,human)"}
+        grants = {d: {p: (d, p if unit == "grant" else loc)
+                      for p, loc in DOCS[d].claims.items() if (d, p) not in omissions}
+                  for d in self.docs}
+        keys = sorted({key for rows in grants.values() for p, key in rows.items()
+                       if p in relevant}) + ["cross", "H"]
+
+        def closure(seeds, drop):
+            known = set(seeds)
+            while True:
+                before = len(known)
+                for name, rule in RULES.items():
+                    if name not in drop and known.issuperset(rule.premises):
+                        known.add(rule.conclusion)
+                if len(known) == before:
+                    return known
+
+        valid = set()
+        for size in range(len(keys) + 1):
+            for row in combinations(keys, size):
+                drop = frozenset(row)
+                direct = {d: {p for p, key in rows.items() if key not in drop}
+                          for d, rows in grants.items()}
+                trial = set() if "H" in drop else {"!god(word)"}
+                pooled = closure(trial.union(*direct.values()), drop)
+                if any(flip(p) in pooled for p in pooled):
+                    continue
+                if all(closure(direct[a] & direct[b], drop).issuperset(goals)
+                       for (a, b), goals in self.groups.items()):
+                    valid.add(drop)
+        return {s for s in valid if not any(t < s for t in valid)}
+
+    def test_triangle(self):
+        grant = ((("553", "god(word)"),), (), ())
+        for unit in ("grant", "passage"):
+            expected = (self.objection, grant) if unit == "grant" else (self.objection,)
+            for omissions in ((), (("Cyril12", self.human),)):
+                options = dict(self.pool, unit=unit, omissions=omissions)
+                individual = conflicts.preserving_repairs(
+                    **options, preserve_by_document={d: [self.human] for d in self.docs})
+                self.assertEqual(individual["repairs"], expected)
+                self.assertEqual(conflicts.preserving_repairs(
+                    **options, preserve_shared=[self.human])["repairs"], ())
+                report = conflicts.preserving_repairs(**options, preserve_by_group=self.groups)
+                self.assertEqual(report["baseline"], ["god(word)"])
+                self.assertFalse(report["truncated"])
+                self.assertEqual(report["repairs"], () if omissions else expected)
+                self.assertEqual({frozenset(e + r + a) for e, r, a in report["repairs"]},
+                                 self.exhaustive(unit, omissions))
+
+        # Anathema 6 can be omitted without losing the title in 553 alone.
+        # Gregory does not supply the premises for the council's inference.
+        options = dict(self.pool, omissions=[("553", self.title)])
+        self.assertEqual(conflicts.preserving_repairs(
+            **options, preserve_by_document={"553": [self.title]})["repairs"], (self.objection,))
+        self.assertEqual(conflicts.preserving_repairs(
+            **options, preserve_by_group=self.groups)["repairs"], ())
+
+    def test_group_inputs_and_budgets(self):
+        plain = conflicts.preserving_repairs(**self.pool)
+        self.assertNotIn("preserve_by_group", plain)
+        self.assertEqual(plain, conflicts.preserving_repairs(**self.pool, preserve_by_group={}))
+        for invalid in ([], {(): []}, {"553": [self.title]}, {("553", "431"): []},
+                        {("553",): self.title}, {("553",): ["bad"]}):
+            with self.assertRaises(ValueError):
+                conflicts.preserving_repairs(**self.pool, preserve_by_group=invalid)
+        options = dict(self.pool, preserve_by_group=self.groups)
+        full = conflicts.preserving_repairs(**options)
+        self.assertEqual(full["preserve_by_group"],
+                         {tuple(sorted(k)): tuple(v) for k, v in self.groups.items()})
+        equivalent = {frozenset(k): v for k, v in self.groups.items()}
+        equivalent[("553", "Gregory101")] = [self.title]
+        self.assertEqual(full, conflicts.preserving_repairs(**self.pool, preserve_by_group=equivalent))
+        equivalent[("553", "Gregory101")] = [self.human]
+        self.assertEqual(conflicts.preserving_repairs(
+            **self.pool, preserve_by_group=equivalent)["repairs"], ())
+        self.assertGreater(full["requirement_checks"], plain["requirement_checks"])
+        for budget, counter in (("max_requirements", "requirement_checks"),
+                                ("max_combinations", "combination_checks")):
+            limit = full[counter]
+            for n in range(limit):
+                short = conflicts.preserving_repairs(**options, **{budget: n})
+                self.assertTrue(short["truncated"])
+                self.assertIsNone(short["repairs"])
+                self.assertLessEqual(short[counter], n)
+            exact = conflicts.preserving_repairs(**options, **{budget: limit})
+            self.assertEqual(exact["repairs"], full["repairs"])
+
+    def test_groups_exclude_trials_and_share_rule_withdrawals(self):
+        for names in ([], ["H"]):
+            report = conflicts.preserving_repairs(
+                docs=self.docs, assumptions=[("H", self.human)], withdrawable_assumptions=names,
+                omissions=[("Cyril12", self.human)], preserve_by_group=self.groups)
+            self.assertEqual(report["repairs"], ())
+        pair = ("Leo28", "553")
+        options = dict(self.pool, docs=pair, assumptions=[("H", "!" + self.human)])
+        self.assertIn(((), ("cross",), ()), conflicts.preserving_repairs(**options)["repairs"])
+        self.assertEqual(conflicts.preserving_repairs(
+            **options, preserve_by_group={pair: [self.human]})["repairs"], (self.objection,))
+        denial = "!suffered(word,divine)"
+        self.assertEqual(conflicts.preserving_repairs(
+            docs=["431", "Gregory101"], preserve_by_group={("431", "Gregory101"): [denial]},
+            preserve_shared=[denial], preserve_by_document={"431": [denial]},
+            preserve=["god(word)"])["repairs"], (((), ()),))

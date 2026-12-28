@@ -409,7 +409,22 @@ def _shared_graph(books, withheld, unit):
     return graph
 
 
+def _group_goals(groups, books):
+    if groups is None:
+        return {}
+    if not isinstance(groups, Mapping):
+        raise ValueError("Expected a mapping from document groups to signed goals.")
+    combined = {}
+    for members, goals in groups.items():
+        group = tuple(_selection(members, books, "document"))
+        if not group:
+            raise ValueError("Each group must contain at least one selected document.")
+        combined.setdefault(group, set()).update(_signed_claims(goals))
+    return {group: tuple(sorted(combined[group])) for group in sorted(combined)}
+
+
 def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve_shared=(),
+                       preserve_by_group=None,
                        assumptions=(), withdrawable_assumptions=(),
                        rules=(), omissions=(), unit="grant",
                        max_requirements=4096, max_combinations=4096):
@@ -430,6 +445,9 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     documents' surviving direct grants, excluding trials. With no documents
     there are no shared grants. Each common grant costs one step per supplier
     plus a conjunction step and its premise unions.
+    preserve_by_group maps nonempty groups of selected documents (tuples
+    or frozensets) to signed goals. Each group uses its own intersection
+    after omissions, without trials. Reordered groups combine their goals.
     All contexts share the same evidence and rule withdrawals and one
     requirement budget. Both limits default to 4096. A complete search
     with an unprovable goal returns repairs=().
@@ -451,6 +469,16 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     ...     assumptions=[("H", "!crucified(word,human)")], withdrawable_assumptions=["H"],
     ...     rules=["cross"], preserve_shared=["suffered(word,human)"])["repairs"]
     (((), (), ('H',)),)
+
+    >>> c, g, k = "Cyril12", "Gregory101", "553"
+    >>> suffering = ["suffered(word,human)"]
+    >>> groups = {(c, g): suffering, (c, k): suffering, (g, k): ["theotokos(mary)"]}
+    >>> options = dict(docs=[c, g, k], preserve_by_group=groups, rules=["cross"],
+    ...                assumptions=[("H", "!god(word)")], withdrawable_assumptions=["H"])
+    >>> preserving_repairs(**options)["repairs"]
+    (((), (), ('H',)), ((('553', 'god(word)'),), (), ()))
+    >>> preserving_repairs(**options, unit="passage")["repairs"]
+    (((), (), ('H',)),)
     """
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
@@ -459,6 +487,7 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     books, trials = _pool(docs, assumptions)
     goals = _signed_claims(preserve)
     shared = _signed_claims(preserve_shared)
+    groups = _group_goals(preserve_by_group, books)
     separate = {}
     if preserve_by_document is not None:
         if not isinstance(preserve_by_document, Mapping):
@@ -487,6 +516,8 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
         report["preserve_by_document"] = separate
     if shared:
         report["preserve_shared"] = shared
+    if groups:
+        report["preserve_by_group"] = groups
     if omissions:
         report["omissions"] = list(omissions)
     if result["truncated"]:
@@ -502,6 +533,9 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
             # Shared leaves already carry the requested evidence key in
             # their locator field, independent of the private graph key.
             yield _shared_graph(books, withheld, unit), shared, "passage"
+        for members, signs in groups.items():
+            if signs:
+                yield _shared_graph(members, withheld, unit), signs, "passage"
 
     for local, signs, scale in documentary_contexts():
         result = minimal_requirements(
