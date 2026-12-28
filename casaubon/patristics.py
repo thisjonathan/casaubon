@@ -398,23 +398,27 @@ def note_tail_spans(key):
     return result
 
 
-def punctuation_spans(key, reference):
-    """Return ordered (start, end) pairs inside ‘…’ in one reading section.
+def punctuation_spans(key, reference, *, guillemets=False):
+    """Return ordered (start, end) pairs inside ‘…’ or, with guillemets=True, »…«.
 
     >>> from casaubon.patristics import punctuation_spans
     >>> punctuation_spans("arians-3", "62")
     [(116, 140), (275, 294), (395, 464), (1833, 1873)]
+    >>> punctuation_spans("marcellus", "2.2.38", guillemets=True)
+    [(836, 854)]
 
     Zero-based, half-open Unicode offsets slice read_edition(key)[2][reference].
-    Each U+2018 replaces any pending opener. The next U+2019 closes it,
-    even if it marks elision. The scan skips empty pairs and unmatched
+    Each selected opener replaces any pending opener. The next matching
+    closer ends the span, even if ’ marks elision in the default mode.
+    The scan skips empty pairs and unmatched
     marks and stops at the section boundary. A missing section raises
     ValueError. These punctuation candidates identify neither a speaker
     nor endorsement. The separate quotation_spans API reads TEI quotation
     markup independently of punctuation.
     """
     text = _section_text(_section_paragraphs(key, reference))
-    return [match.span(1) for match in re.finditer("‘([^‘’]+)’", text)]
+    pattern = "»([^»«]+)«" if guillemets else "‘([^‘’]+)’"
+    return [match.span(1) for match in re.finditer(pattern, text)]
 
 
 def quotation_spans(key, reference, *, include_rend=False, include_labels=False):

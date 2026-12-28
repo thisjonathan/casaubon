@@ -3,8 +3,10 @@
 Greek excerpts from Eusebius, Against Marcellus 2.2.36–41, ed. Klostermann,
 Open Greek and Latin, First1KGreek, CC BY-SA 4.0. See sources/_texts/first1k/README.md.
 """
+import inspect
 import re
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from casaubon import patristics
@@ -12,6 +14,38 @@ from casaubon.registry import ROOT
 
 
 class SculptorTests(unittest.TestCase):
+    def test_guillemets_inside_the_report(self):
+        spans = getattr(patristics, "punctuation_spans", None)
+        self.assertTrue(callable(spans))
+        self.assertIn("guillemets", inspect.signature(spans).parameters)
+        for ref in ("2.2.37", "2.2.38"):
+            self.assertEqual(spans("marcellus", ref), [])
+        marked = spans("marcellus", "2.2.38", guillemets=True)
+        self.assertEqual(marked, [(836, 854)])
+        result = patristics.concordance(
+            "ποιήσωμεν", edition="marcellus", reference="2.2.38",
+            whole_words=True, include_quote=True, limit=2)
+        self.assertFalse(result["truncated"])
+        hits = result["hits"]
+        self.assertEqual([h["enclosing_quote"] for h in hits], [(0, 922, ())] * 2)
+        self.assertEqual([any(a <= h["start"] and h["end"] <= b for a, b in marked)
+                          for h in hits], [False, True])
+
+        split = spans("marcellus", "2.2.37", guillemets=True)
+        self.assertEqual(split[:2], [(67, 85), (92, 125)])
+        text = patristics.read_edition("marcellus")[2]["2.2.37"]
+        self.assertEqual(text[split[0][1]:split[1][0]], "« ἔφη »")
+
+        body = ET.fromstring(f'<div xmlns="{patristics.TEI[1:-1]}">'
+                             '<div n="1"><p>‘a’»b«»c</p></div>'
+                             '<div n="2"><p>d«</p></div></div>')
+        with patch.object(patristics, "_load_edition", return_value=("", body)):
+            self.assertEqual(spans("marcellus", "1"), [(1, 2)])
+            self.assertEqual(spans("marcellus", "1", guillemets=True), [(4, 5)])
+            self.assertEqual(spans("marcellus", "2", guillemets=True), [])
+            with self.assertRaises(ValueError):
+                spans("marcellus", "3", guillemets=True)
+
     def test_two_exhortations_one_quotation(self):
         def search(term):
             result = patristics.concordance(

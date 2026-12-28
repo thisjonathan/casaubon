@@ -35,15 +35,38 @@ relation of address at the onset of making. It supplies neither an
 outside assistant nor an assignment of different parts to different
 makers.
 
-Whose comparison is this? In the [surrounding text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L781-L800)
+What tells us where the example gives way to Scripture? The
+[offline reader](../../casaubon/patristics.py) finds *ποιήσωμεν* twice
+in `marcellus 2.2.38`, at `[679:688]` and `[836:845]` (counting characters
+from zero and stopping before the end index). The edition’s XML encloses
+both in a single quotation `[0:922]`. A reader given only the verb and
+that enclosing span would see the same evidence twice. Here a
+[single further distinction](../research/theory.md#how-much-must-accompany-the-conclusions)
+suffices. The printed guillemets enclose only the second occurrence,
+*»ποιήσωμεν ἄνθρωπον«* (`[836:854]`), precisely where the word following
+the verb names the human being.
+
+Counting speeches by pairs of marks would nevertheless mislead us.
+In [§37](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L785)
+the report of the Father’s words reads
+*»ποιήσωμεν ἄνθρωπον« ἔφη »κατ’ εἰκόνα ἡμετέραν καὶ ὁμοίωσιν«*.
+The intervening *ἔφη* (“he said”) belongs to the report. “In our image
+and likeness” continues the proposal by specifying how to make the
+human being. Two pairs thus divide one invitation, while in §38 the
+sculptor’s invitation goes unmarked even though the same words
+*παρακελεύεται λέγων* (“he exhorts, saying”) introduce both speeches.
+The punctuation helps locate the biblical wording in this edition.
+It cannot tell us who devised the comparison or whether the writer
+who transmits it endorses it.
+
+For attribution we need the [surrounding text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L781-L800).
 Eusebius introduces a human analogy at 2.2.36. The quotation labelled
 Nr. 52 there continues in two separately marked blocks at 37 and 38,
 both marked `blockquote, merge`. At 39 Eusebius introduces a further
 extract (Nr. 108). After two more extracts he names Marcellus in his
 accusation at 41 and argues against him at 42. That frame gives us
 reason to read the sculptor as Marcellus’s example as quoted by his
-critic. Neither the catalogue key nor the quotation marks alone could
-establish that attribution.
+critic.
 
 The analogy looks different when we ask who conceives the work.
 In §38 the sculptor plans the bronze statue through his reason
@@ -74,16 +97,6 @@ An instruction assigning the Word a separate task would give us
 evidence the plural alone cannot supply.
 Conversely, turning the analogy into a denial of the Word’s activity
 would cost us the participle “fashioning alongside”.
-
-The [offline reader](../../casaubon/patristics.py) finds *ποιήσωμεν*
-twice in `marcellus 2.2.38`, at `[679:688]` and `[836:845]` (counting
-characters from zero and stopping before the end index). Both lie in
-the same quotation. Keeping just the verb and its quotation frame
-would therefore lose the distinction between example and citation.
-This is the simplest case of the [test for what a summary preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
-Requiring the next word *ἄνθρωπον* selects only the second occurrence.
-That check distinguishes the products here. It cannot decide what
-sort of collaborator the Word is.
 
 The [Greek edition](../../sources/_texts/first1k/README.md#editions-and-reuse)
 is Klostermann’s (1906), digitized by Open Greek and Latin, First1KGreek
