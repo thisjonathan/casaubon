@@ -20,20 +20,26 @@ a sculptor has pictured the statue, worked out the proportions of
 its parts and prepared the bronze. Only as he turns to the physical
 work does he say
 *ἄγε ποιήσωμεν, ἄγε πλάσωμεν ἀνδριάντα* (“come, let us make, come,
-let us fashion a statue”). The sculptor knows that his own reason
-works with him. He addresses it *πρὸς αὐτὸν ὡς πρὸς ἕτερον*,
-“as if addressing someone else”. The force of “as if” would disappear
-if we supplied a second craftsman to account for the plural.
+let us fashion a statue”). Whom could he be summoning at this late
+stage? He speaks to his own reason *πρὸς αὐτὸν ὡς πρὸς ἕτερον*,
+“as if addressing someone else”.
 
 The comparison turns on a second invitation. As God fashions a living
 figure from earth, he says *ποιήσωμεν ἄνθρωπον* (“let us make a human
 being”). This time the author spells out the contrast,
 *οὐκ ἄλλῳ τινὶ ἀλλὰ τῷ ἑαυτοῦ λόγῳ*, “to no one else but his own
 Word”. The Greek *λόγος* does double duty. As the sculptor addresses
-his reason, so God addresses his Word. The analogy carries across the
-relation of address at the onset of making. It supplies neither an
-outside assistant nor an assignment of different parts to different
-makers.
+his reason, so God addresses his Word.
+
+In both halves of §38 *παρακελεύεται λέγων* (“he exhorts, saying”)
+might suggest that the speaker is calling in help. The order of the
+artist’s actions tests that inference. Before he speaks we read
+*συνειδώς τε ἑαυτῷ συνεργεῖν τὸν λόγον*, “aware that his reason works
+with him”. This is the reason by which he reckons and habitually acts.
+It has already served him in working out the proportions. What begins
+with “come” is the work on the bronze. If the exhortation itself
+proved that the speaker had recruited a separate helper, we would
+have to put a second craftsman in the workshop.
 
 What tells us where the example gives way to Scripture? The
 [offline reader](../../casaubon/patristics.py) finds *ποιήσωμεν* twice
@@ -53,8 +59,7 @@ the report of the Father’s words reads
 The intervening *ἔφη* (“he said”) belongs to the report. “In our image
 and likeness” continues the proposal by specifying how to make the
 human being. Two pairs thus divide one invitation, while in §38 the
-sculptor’s invitation goes unmarked even though the same words
-*παρακελεύεται λέγων* (“he exhorts, saying”) introduce both speeches.
+sculptor’s invitation goes unmarked despite the matching introductions.
 The punctuation helps locate the biblical wording in this edition.
 It cannot tell us who devised the comparison or whether the writer
 who transmits it endorses it.
@@ -73,11 +78,17 @@ this discussion of God’s preparation for creation that continues into
 
 To identify whose analogy we are reading requires a different clue.
 At §39 Eusebius signals intervening material (*μεθ’ ἕτερα*) before
-quoting Nr. 108. Only after two further extracts does he name Marcellus
-in the accusation at §41. His objection in §42 gives us reason to read
-the sculptor as Marcellus’s example transmitted by a critic. The links
-between blocks alone could tell us neither whose argument it was nor
-whether Eusebius accepted it.
+quoting Nr. 108. Two further extracts follow. Only after the quotation
+in [§41](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L797)
+closes does Eusebius name *Μάρκελλος* and charge that he
+*τὸν υἱὸν τοῦ θεοῦ ἐξωμόσατο*, “disowned the Son of God”. His opening
+words *διὰ τοσούτων* (“by all this”) point back over the evidence he
+has assembled. That backward reference and the objection to the
+analogy in §42 give us grounds to attribute the example to Marcellus
+through Eusebius. The charge is the critic’s verdict on the extracts.
+In the extract itself (§37) Marcellus excludes another god capable
+of fashioning alongside the Father while affirming the Word’s part
+in that very work.
 
 The analogy looks different when we ask who conceives the work.
 In §38 the sculptor plans the bronze statue through his reason
@@ -118,10 +129,11 @@ exclusion of another god. Neither reading divides up the work.
 contributes as an external helper.** To warrant that step here we
 would need grounds for treating the Word as another maker in the
 very respect in which the sculptor only speaks *as if* to another.
-An instruction assigning the Word a separate task would give us
-evidence the plural alone cannot supply.
-Conversely, turning the analogy into a denial of the Word’s activity
-would cost us the participle “fashioning alongside”.
+Even an instruction to begin work would fit the sculptor’s example.
+To establish a division of labour we would want to know which task
+the speaker entrusts to another, as we do when Philo distinguishes
+the parts of the soul or [assigns the execution of punishment at
+Babel](babel.md#who-takes-responsibility).
 
 The [Greek edition](../../sources/_texts/first1k/README.md#editions-and-reuse)
 is Klostermann’s (1906), digitized by Open Greek and Latin, First1KGreek
