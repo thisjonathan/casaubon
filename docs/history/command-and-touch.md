@@ -107,6 +107,50 @@ whole? The wider reading puts pressure on the proposed continuity of
 reference. The narrower reading leaves it possible, without establishing
 it. Neither reading revokes the earlier account of the iron.
 
+### What would the singular name?
+
+At 101D a reader who takes the singular to name the two activities
+in their union still speaks of what Christ does. To identify the activity
+with the union itself would make the relation between the activities
+the very thing Cyril calls an operation. The first is the early gloss
+in the dossier’s account of van Loon. The second would need an argument
+that the language of disclosure functions here as a definition.
+
+Consider what happens if we accept only that the activity makes the
+union manifest. Neither identification follows. A reader who takes
+the lesson of the singular to settle its reference can now reach the
+first gloss, but the second remains open. Looking back from that
+result, it might seem that anyone who accepts the first gloss must
+also accept the claim about disclosure. The appearance comes from
+how we let the reader begin.
+
+The [argument from minimal supports](../research/theory.md#which-premises-may-a-reader-enter-directly)
+explains why. From any finite set of premises that proves a claim we
+can remove premises until no further deletion leaves the claim
+provable. Here the only minimal set for the joint reading in
+*Opusculum* 8 consists of the clause at 101A–D about disclosure
+and permission to infer reference from the lesson.
+The clause alone already proves manifestation. Now let a reader grant
+the joint reading independently and withhold that clause. The grant
+alone suffices for the gloss, while the question of manifestation
+stays open. We have changed what the reader may supply without adding
+any inference from naming to disclosing.
+
+The objection at 108C–109A might seem to settle the issue by elimination.
+Suppose an editor rules out both a single natural activity of the
+incarnate whole and an activity peculiar to the Son, then requires a
+choice between divine activity alone and the two activities together.
+On the narrow reading either remains available. Extending the objection
+to divine activity alone leaves the joint reading as the sole permitted
+choice, even if we omit the disclosure clause. That necessity disappears
+as soon as the editor allows suspension or includes identity with the
+union itself among the alternatives. Neither scope supplies evidence
+for that identity. To decide whether Maximus meant to exhaust the
+possibilities we would need to follow the objection beyond the
+two terms preserved in the dossier. His treatment of the flesh as
+a co-worker in *Opusculum* 7 raises a related difficulty about whose
+activity the hand conveys.
+
 ### The hardest passage, 642
 
 In [*Opusculum* 7, PG 91, 85C–88A](https://migne.app/pg/91/opuscula/),
@@ -359,6 +403,101 @@ unopposed divine reference throughout, the reader must also take that
 power to exhaust the meaning of the singular and withhold the broad
 exclusion in the early works.
 
+### Would the disagreement survive the loss of either early work?
+
+The disputed possessive in 7 matters even to readers who disagree
+about what follows from identity of power.
+One takes the power that gives life to exhaust what Cyril calls one
+(`power-as-referent`). The other withholds that inference and starts
+with no permissions. While both suspend the iron inference and the
+divine reading of the possessive, their answers coincide. Divine
+reference remains open in the early works, and the two later glosses
+establish it for both readers.
+
+Grant the inference from the burning iron at 101A–D to both readers
+and only the first can now affirm divine reference in 8. Reading
+“his essential activity” at 85C–88A as divine instead separates their
+answers in 7 alone. Either concession suffices to reveal a disagreement,
+but losing the work that supplied it would hide the disagreement again.
+By the [one-loss argument](../research/witnesses.md), the same concessions
+must yield different answers in at least two distinct works. With both
+concessions the first reader can affirm divine reference in each early
+work where the second still has no answer. No third work can distinguish
+them, since the later glosses already settle the question.
+
+Allow the inference from cooperation and the iron is still indispensable,
+but it can now be paired either with the divine reading of the possessive
+or with the claim that the united flesh conveys the power of the command.
+These are the only two minimal solutions. Granting both arguments in 7
+alone would leave the comparison wholly dependent on 7. Thus the bodily
+parallel at 109B–112A can retain its force even when the disagreement
+survives either loss.
+That conclusion depends on allowing the hand to convey the command’s
+own power. If cooperation means only that distinct activities concur,
+the second route disappears.
+
+The [outstanding premises argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+extends to any required number of works. Suppose an offer distinguishes
+the readings in at least that many works. Select the required number
+and in each choose an affirmation or denial that only one reader can
+prove. Keep just the permissions needed for those proofs. Their union
+still supplies every chosen proof, and removing other permissions
+cannot give the missing sign to the other reader. When we build a
+candidate from separate proofs, however, we have to check both readers
+again. An editor who offers either successful pair only with
+`power-as-referent` gives the second reader the very inference that
+separated them. The readers now agree everywhere. We therefore
+count works with different verdicts under each complete offer before
+discarding larger successful offers.
+
+### Can a third reader vouch for agreement?
+
+The bodily reading of “his essential activity” at 85C–88A has a
+curious consequence for the comparison just made. Suppose A reserves
+judgment on every disputed step, B accepts only that touch and voice
+belong to the essential activity of the flesh, and C accepts only that
+the power giving life through both means determines what Cyril calls
+one. All three leave divine reference open in the two early works and
+affirm it in the later replies. How much does B’s agreement with each
+of the others tell us about their reasons?
+
+Keep those initial answers as one test and offer a second. Let anyone
+who can do so without retracting a commitment read the essential
+activity in 7 as divine. A and C can now identify one power behind
+command and touch, but only C takes that identification to settle
+Cyril’s meaning. In 7 alone A still answers OPEN where C answers
+SUPPORTED. B cannot take this test at all. To record another OPEN
+for B would invent an answer under an assignment we have excluded.
+On every test available to both parties, B agrees with A and B
+agrees with C, although A and C disagree.
+
+The difficulty lies in the change of tests between pairs. On a fixed
+list we could group readers by equality of their
+[responses](../research/theory.md#how-much-must-accompany-the-conclusions).
+Here each reader has answers only on part of the list. Unlike the
+[ties at 553](../research/observations.md#a-limit-on-the-equivalence-relation),
+which ask whether some mapping gives the same answer, we require
+agreement on **every** shared test, work by work.
+
+For any such family of partial answers, join two readers when they
+agree wherever both can answer. A partition represents exactly these
+agreements if and only if every connected component is a clique,
+meaning that every pair in it is joined. Indeed, each link forces its
+ends into the same block, so a whole path must lie in one block.
+Conversely, if each component is a clique, the components themselves
+give the required blocks. Whenever this fails, take a shortest path
+between two unjoined readers in one component. Its first three
+readers already exhibit the obstruction, since a link from the first
+to the third would shorten the path.
+
+Now offer the inference from the burning iron at 101A–D as a third
+test, starting afresh. B can accept it without revising the bodily
+reading in 7. In 8 it gives C alone grounds to affirm divine reference,
+so B and C cease to agree. A and B form one block and C stands alone.
+The iron has made an exact grouping possible without settling the
+possessive in 7. It gives B access to a different passage where C’s
+inference about the meaning of the singular matters.
+
 ## Can the same gloss stand in all four works?
 
 Suppose the burning iron does identify the power at work in both
@@ -430,8 +569,9 @@ we can still identify the referent as divine if we give up both the wide
 exclusion and the inference from lesson to referent in each early work.
 The later works need no change. In particular, *Opusculum* 7 at 85D–88A
 can still teach union through the concurrence of command and touch even
-when we suspend the inference that Cyril’s singular names that union.
-Neither editorial condition is attributed to Maximus or to van Loon.
+when we suspend the inference that Cyril’s singular names the two
+activities together. Neither editorial condition is attributed to
+Maximus or to van Loon.
 
 Without either condition the unique minimal repair withdraws only the
 two broad exclusions. Filtering that result for compliance with the
@@ -454,8 +594,9 @@ therefore costs us the inference from lesson to referent in at least
 **one** early work.
 There are two minimal ways to proceed. We may take the concurrence of
 command and touch at 85D–88A in *Opusculum* 7 to show union while
-leaving open whether the singular names it. Or we may reserve that
-judgment about the language of manifestation at 101A–D in *Opusculum* 8.
+leaving open whether the singular names both activities. Or we may
+reserve that judgment about the language of manifestation at 101A–D
+in *Opusculum* 8.
 In either case both passages still teach union, since each supplies its
 own evidence for that lesson before we ask what the singular denotes.
 The other passage still supports the union gloss alongside the divine
@@ -524,6 +665,21 @@ assert read("op8", omit={"same"})["divine-both"] == "open"
 assert read("op8", omit={"same"})["life-by-touch"] == "supported"
 ```
 
+For *Opusculum* 8 alone, `op8_reference` keeps the ordinary rules and
+observes literal identity (`union-itself`) separately from the joint
+reading (`union-referent`). The private grant lasts for one call.
+The compulsory choice discussed above is an editorial condition
+outside this calculation.
+
+```python
+from casaubon.reception import op8_reference
+
+for scope in (set(), {"broad-exclusion"}):
+    print(op8_reference(bridges=scope))
+    print(op8_reference(bridges=scope | {"lesson-as-referent"}))
+    print(op8_reference(bridges=scope, omit={"union"}, grant_joint=True))
+```
+
 The second comparison uses `trial=True`. The permission
 `iron-identifies-power` restores the original inference in *Opusculum* 8.
 In *Opusculum* 7, `essential-is-human` licenses the positive reading
@@ -549,7 +705,10 @@ To compare the two readers, keep the trial clauses fixed and supply
 their initial permissions separately. The [independent check](../../tests/test_warrant_receivers.py)
 evaluates the signs directly for every compatible addition to each
 tested pair. An empty addition witnesses a difference already visible,
-whereas an empty family means no common addition distinguishes them.
+whereas an empty result means no common addition meets the requested
+threshold. The default `min_works=1` asks for any difference.
+With `min_works=2` the difference must survive any single work’s removal
+without changing the offer.
 
 ```python
 from casaubon.reception import distinguishing_bridges
@@ -572,6 +731,25 @@ agree = {power, "essential-is-divine"}
 clash = {power, "broad-exclusion"}
 assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[agree]) == set()
 assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[clash]) == {frozenset(clash)}
+```
+
+For several readers, `reader_partition` takes a mapping from names to
+initial permissions and a finite family of offers. The obstruction
+lists the two readers who differ on either side of the one who agrees
+with both, together with one separating offer and every work it separates.
+
+```python
+from casaubon.reception import reader_partition
+
+readers = {"A": set(), "B": {"essential-is-human"}, "C": {"power-as-referent"}}
+offers = [set(), {"essential-is-divine"}]
+result = reader_partition("divine-referent", readers, trial=True, admissible=offers)
+assert result.readers == ("A", "B", "C")
+assert result.offer == offers[1] and result.works == {"op7"}
+offers.append({"iron-identifies-power"})
+assert reader_partition("divine-referent", readers, trial=True, admissible=offers) == {
+    frozenset({"A", "B"}), frozenset({"C"})
+}
 ```
 
 To offer cooperation as a further possibility, pass

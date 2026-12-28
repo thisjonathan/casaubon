@@ -1,6 +1,6 @@
 """Check the article against the reader and independently against the TEI.
 
-Greek excerpts from Eusebius, Against Marcellus 2.2.36–41, ed. Klostermann,
+Greek excerpts from Eusebius, Against Marcellus 2.2.31–32, 36–41, ed. Klostermann,
 Open Greek and Latin, First1KGreek, CC BY-SA 4.0. See sources/_texts/first1k/README.md.
 """
 import inspect
@@ -105,6 +105,39 @@ class SculptorTests(unittest.TestCase):
         self.assertEqual(raw, patristics.read_edition("marcellus")[2]["2.2.38"])
         self.assertEqual([m.span() for m in re.finditer(r"\bποιήσωμεν\b", raw)],
                          [(679, 688), (836, 845)])
+
+    def test_gods_thought_and_the_words_preparation(self):
+        chapter, _, ns = self.chapter_quotes()
+        previous, opening = chapter.findall("div[@n='31']/p/quote", ns)
+        continuation, following = chapter.findall("div[@n='32']/p/quote", ns)
+        self.assertEqual(opening.findtext("label", namespaces=ns), "(Nr. 53)")
+        self.assertEqual(continuation.get("rend"), "blockquote, merge")
+        self.assertIsNone(continuation.find("label", ns))
+        self.assertEqual(following.findtext("label", namespaces=ns), "(Nr. 56)")
+
+        chain, other = patristics.marcellus_quotation_chains("2.2.32")
+        self.assertEqual(chain, (("2.2.31", 263, 415, ((263, 271),)),
+                                 ("2.2.32", 0, 179, ())))
+        self.assertEqual(other, (("2.2.32", 292, 387, ((292, 300),)),))
+        texts = patristics.read_edition("marcellus")[2]
+        thought = "ἐν τῇ αὐτοῦ διανοίᾳ"
+        wisdom = "χωρὶς λόγου καὶ τῆς προσούσης τῷ λόγῳ σοφίας"
+        for (ref, start, end, _), quote, phrase in zip(
+                chain, (opening, continuation), (thought, wisdom)):
+            raw = " ".join("".join(quote.itertext()).split())
+            self.assertEqual(texts[ref][start:end], raw)
+            self.assertIn(phrase, raw)
+        self.assertEqual(texts["2.2.31"][180:263].strip(), previous.tail.strip())
+        self.assertEqual(texts["2.2.32"][179:292].strip(), continuation.tail.strip())
+
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        paragraphs = article.read_text(encoding="utf-8").split("\n\n")
+        comparison = next((" ".join(p.split()) for p in paragraphs
+                           if "marcellus 2.2.31–32" in p), "")
+        for anchor in ("Nr. 53", thought, wisdom, "heaven", "§40", "Nr. 54",
+                       "the Word’s preparation", "how God plans"):
+            self.assertIn(anchor, comparison)
 
     def test_word_prepares_and_makes_the_world(self):
         _, quotes, ns = self.chapter_quotes()

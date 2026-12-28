@@ -587,6 +587,17 @@ independent losses modulo $B_G$. Subtracting their number from the
 old Betti number yields `rank`. Each entry in `kernel` pairs a `cycle`
 with its `filling`, the triangles used in those cancellations.
 
+To recover the surviving arguments, `inclusion_basis(G, V)` keeps
+both fields and adds `image`, a list of cycles given by their sorted
+source edges. Clear the old pivot edges from any source cycle by adding
+the corresponding boundary columns, largest pivot first. This preserves
+its class in the target. The remainder is unique because every nonzero
+sum of those columns contains its largest pivot. Thus the cycles on
+the remaining edges represent the image exactly once. Reducing their
+edge boundaries on vertices gives a basis of cycles. Each dependency
+introduces a distinct last edge, and eliminating such edges from any
+cycle leaves only independent columns, hence the zero chain.
+
 For the historical loss the filling is just the face
 {553, Cyril12, Gregory101}. The [independent check](../../tests/test_warrant_triangle_map.py)
 also takes a bare three-sided loop and joins each side to a fourth
@@ -796,7 +807,75 @@ Omitting the endpoint would weaken the test. In a [control](../../tests/test_war
 two disjoint triangular rims both survive when we join them by a single
 edge. Filling the first triangle at the last step kills its class, even
 though the map from the start still has rank one. A positive rank tells
-us that *some* old class survives. To name one we need its image.
+us that *some* old class survives. Which agreement does it preserve?
+
+Consider what happens when we read [Cairo §§4–5 and §8](../../sources/07-wills/case.json)
+alongside Constantinople II and III, Gregory and Cyril XII. Keep the questions
+about the Word’s suffering and human mind, and ask also about two
+natural wills and the denial of division (`!divided`). Cairo agrees
+with [681](../../sources/07-wills/README.md) on the count of wills and
+with [553, Anathemas 4–5](../../sources/06-one-nature/case.json) in
+rejecting division. The councils agree on a human mind. Even on the
+full record no third member of these five shares the count with Cairo
+and 681, their only common answer among the four. No filling can
+therefore cover that edge.
+
+The [five-witness calculation](../../tests/test_warrant_grounds_2.py)
+recovers this same circuit from both the least and the registered
+grounds. The first Betti number rises from one to two and falls back
+to one because the registered record also admits the Gregory–Cyril–553
+loop. Abbreviating XII removes its side with Gregory, while recording
+suffering directly at 553 fills it. The circuit through Cairo depends
+on neither decision. Reading Gregory’s adjective as capacity alone
+would change his conclusions and take us outside this interval, though
+it would leave the three grounds for the Cairo circuit untouched.
+
+In general, the endpoint image consists precisely of the full classes
+that admit a single representative throughout. Such a cycle must occur
+at the least end, and the factorization argument keeps every nonzero
+image nonbounding along the way. This says nothing about uniqueness
+of the circuit. Nor does equality of endpoint counts guarantee survival.
+In the birth comparison above, recording suffering directly at 553
+alone already fills the old loop, while 431 still lacks a common proof
+of suffering with 553. Between two counts of one the count falls to
+zero. The image list for the registered inclusion into the full record
+is empty.
+
+### When does a constant count suffice?
+
+Suppose instead that the first Betti number is constant at **every**
+exact presentation. Then every inclusion between comparable records
+induces an isomorphism on first homology. The extra force of this
+hypothesis comes from our freedom to add individual grants in reverse
+prerequisite order. Starting at the least record, enter each consequence
+at all witnesses that derive it before entering any of its prerequisites
+as optional grants. Acyclicity permits this order.
+
+When a witness gains a direct grant of $p$, any newly shared proof
+using it to conclude a different sign must end downstream of $p$.
+All its participants already grant that conclusion directly, since
+each could derive it individually. Hence only a selected $p$ can
+enlarge the complex, by extending the simplex of its direct suppliers
+to include the new witness.
+
+The intersection of this enlarged simplex with the old complex contains
+the entire old supplier simplex. The only other possible vertex is the
+new supplier. If the intersection is disconnected, that vertex is
+isolated and the intersection has zero first homology. Mayer–Vietoris
+then makes the inclusion injective on first homology. If the intersection
+is connected or empty, its reduced zeroth homology vanishes, so the
+inclusion is surjective. Constant dimension makes either map an
+isomorphism. Composing along this order gives an endpoint isomorphism.
+It factors through any comparable pair of intermediate records, all
+of the same dimension, so their map too must be an isomorphism.
+Restricting the admissible records could exclude the order used here.
+
+### Which triples preserve a particular argument?
+
+For a particular argument we can dispense with the constant count
+and look directly for a surviving cycle. Returning to all 22 witnesses
+lets us compare the case of birth, mind and suffering with every other
+selection of three claims.
 
 **213 triples have a nonzero image from the least to the full
 presentation.** For each triple we record the three sets of witnesses
@@ -911,6 +990,26 @@ reversing every facet therefore leaves the Gregory–Cyril–553 loop
 nonzero. Supplying the two collections as iterators still gives three
 isolated witnesses in the intersection and one relation between their
 columns.
+
+What remains of that relation if we read only Gregory, Cyril XII,
+553 and Leo? A shared proof still belongs to every smaller group of
+its suppliers. Thus for a selection $W$, a nonempty family survives
+exactly when it lies in $F \cap W$ for some original facet $F$.
+We must intersect **every** facet on both sides with the same $W$.
+For instance, the title facet also contains 681 and 1994. Dropping
+the whole facet would erase the agreement between Gregory and 553
+that closes the loop. The function `comparison` collects the witness
+keys once, even from an iterator, and keeps the maximal nonempty
+intersections for each question.
+
+The four witnesses retain the loop, giving a first Betti number of
+one both locally and in the collection. Leave Gregory out of the
+selection and the title contributes only 553, already a vertex of
+the filled Passion triangle on Cyril, 553 and Leo. The local count
+falls to zero while the full count stays at one. Abbreviating Cyril’s
+Twelfth Anathema would instead remove the shared premise with Gregory
+even in the full collection. Restricting our attention leaves the
+reading of each passage intact.
 
 ```sh
 python3.12 -B -m casaubon visualize topology -o cycles.html

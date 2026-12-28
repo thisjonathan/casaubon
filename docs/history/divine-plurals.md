@@ -99,10 +99,23 @@ goes forth and becomes *τοῦ κόσμου ποιητής*, “maker of the wo
 The participle *ἑτοιμάζων*, “preparing”, refers back to that same
 Word, who was already preparing the world *ἔνδον νοητῶς*, “inwardly
 in thought”. Both accounts [distinguish preparation from outward work](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise).
-Yet if we follow the planner and maker from the workshop
-to the creation of the world, the sculptor corresponds to the Word,
-whereas in the exchange about the human figure he corresponds to
-the God who addresses the Word.
+If we follow the grammatical subject who both prepares and makes,
+the sculptor corresponds to the Word in §40. If we follow the speaker
+in the exchange about the human figure, he corresponds to God.
+
+Does the first correspondence leave God out of the planning?
+[Nr. 53](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L767-L770)
+(`marcellus 2.2.31–32`) puts a limit on the analogy with the workshop.
+Where the sculptor must prepare bronze, God needs only the
+preparation *ἐν τῇ αὐτοῦ διανοίᾳ*, “in his own thought”. The next
+sentence explains why the Word is present even then. God could
+no more conceive the construction of heaven *χωρὶς λόγου καὶ τῆς
+προσούσης τῷ λόγῳ σοφίας*, “apart from the Word and the wisdom
+that belongs to the Word”, than the sculptor could reckon the
+statue’s proportions without his reason. On this reading the Word’s
+preparation of the world in Nr. 54 can describe how God plans.
+The grammar of §40 still tells us who prepares the world, but it
+gives us no reason to reserve planning to the Word alone.
 
 For the making of the human figure we can stay within Nr. 52.
 Even if we set aside the closing claim of §38 that all creation came
@@ -301,6 +314,70 @@ against 1:26. The subsequent question asks why Scripture uses plurals
 at all. The answer invokes consultation with the heavenly household,
 appealing to Daniel's watchers. Assigning a role in deliberation still
 leaves the division of productive work to be shown.
+
+### Which invitation belongs to the reply?
+
+If we preserved just the two verses in Samlai’s answer, could we
+recover the visitors’ objection? In [Eusebius, *Against Marcellus*
+1.4.53–54](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L567-L571)
+the same turn from plural speech to singular narration answers a
+question about the power of the Word. There is a difficulty even
+in locating the turn. The extract gives the invitation twice, down
+to the last word of *ποιήσωμεν ἄνθρωπον κατ’ εἰκόνα ἡμετέραν καὶ
+καθ’ ὁμοίωσιν* (“let us make a human being in our image and likeness”).
+
+The first occurrence comes in a parenthesis about the one who speaks.
+Then comes the statement that he and his Father “are two” (*δύο εἰσίν*).
+The challenge begins with *εἰ τοίνυν Νάρκισσος* (“if, then, Narcissus”).
+If Narcissus wishes on this ground to separate the Word from the Father
+in power (*διαιρεῖν δυνάμει*), let him attend to the prophet who recorded
+God’s invitation. That very writer, *αὐτὸς γέγραφεν*, also wrote
+*καὶ ἐποίησεν ὁ θεὸς τὸν ἄνθρωπον* (“and God made the human being”).
+The insistence on one writer gives the singular its force. Anyone
+appealing to his report of the proposal must reckon with his account
+of the act.
+
+In the offline text of `marcellus 1.4.54` the invitations occupy
+`[28:85]` and `[331:388]` within a single quotation `[0:441]`.
+Both precede the singular `[407:439]`, but only the second follows
+the conditional opening at character 204. In the sculptor’s workshop
+the human product distinguished Scripture from the artist’s speech.
+Here even the complete biblical wording leaves the two uses
+indistinguishable. The same [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions)
+explains both results. A report that describes two occurrences alike
+cannot tell us which belongs to the reply. For this pair it suffices
+to keep track of where the challenge begins.
+
+There is a good reason to hear the visitors’ question here too.
+In [§§39–40](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L525-L529)
+Marcellus charges an opponent with calling the Word *ἕτερον θεὸν*,
+“another god”, standing apart from the Father *οὐσίᾳ τε καὶ δυνάμει*,
+“in substance and power”. If separation in power marks the Word out
+as another god, the singular could answer both objections at once.
+But just before quoting that charge the narrator tells us that
+Marcellus has turned from Narcissus to Eusebius. When he returns to
+Narcissus in §53, the argument for a first god and a second gives us
+grounds to read the whole exchange as a polemic against multiple
+deities. It leaves open whether Narcissus himself drew the connection
+that Marcellus imputes to Eusebius.
+
+The edition leaves room for dispute about where Narcissus’s reported
+words end. An explicit end before *δύο εἰσίν* would strengthen the case
+that Marcellus himself concedes “two”. Even on that reading the
+conditional challenges the inference from distinction to division
+in power. In the local
+paraphrase of *Genesis Rabbah* 8.9 the visitors ask whether the plural
+commits them to several gods. Their question requires no prior claim
+about the relation of the Word to the Father.
+
+Samlai also draws their attention to the singular possessive. The Greek
+citation stops at “the human being”, before the phrase about the image that
+supplies this further evidence. Both replies set the proposal beside
+the subsequent account of the making of the same human being. Neither
+the identity of the addressee nor the allocation of work follows from
+that parallel. Samlai’s explanation of later generation belongs to
+his answer to the students. What difference would it make to follow
+the narrator as far as the image?
 
 ## What can a comparison carry across?
 

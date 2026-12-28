@@ -6,8 +6,9 @@ only to this experiment and never enter the registered dialogue language.
 Use trial=COOPERATION_TRIAL to offer the extra hypothetical permission
 in any trial query. A reading still has to select it in bridges.
 """
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from itertools import combinations, product
 import json
 
 from . import theory
@@ -137,52 +138,126 @@ def grounds(act, claim, *, omit=(), trial=False):
                      for m in basis.requirements.get(claim, ()) if not _RIVALS <= m)
 
 
-def read(act, *, bridges=(), omit=(), trial=False):
-    """Evaluate one act. The trial makes the iron inference optional."""
-    questions, available, rules = _program(trial)
+def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
     choices = _choices(bridges, available)
     clauses = _select(acts()[act], omit, available, rules)
-    known = theory.closure(clauses | choices, rules)
+    known = theory.closure(clauses.union(choices, grants), rules)
     verdicts = {(True, False): "supported", (False, True): "opposed",
                 (True, True): "both", (False, False): "open"}
     return {q: verdicts[q in known, "!" + q in known] for q in questions}
 
 
-def distinguishing_bridges(question, left, right, *, trial=False, admissible=None):
-    """Minimal common additions changing the verdict between two readings.
+def read(act, *, bridges=(), omit=(), trial=False):
+    """Evaluate one act. The trial makes the iron inference optional."""
+    return _evaluate(act, *_program(trial), bridges, omit)
+
+
+def op8_reference(*, bridges=(), omit=(), grant_joint=False):
+    """Compare manifestation, two activities in union, literal identity and divine reference.
+
+    grant_joint supplies the second reading directly for this comparison alone.
+    No rule runs from reference back to manifestation, and neither sign of
+    literal identity has a warrant in the selected clauses.
+    """
+    questions = ("shows-union", "union-referent", "union-itself", "divine-referent")
+    grants = ("union-referent",) if grant_joint else ()
+    return _evaluate("op8", questions, BRIDGES, RULES, bridges, omit, grants)
+
+
+def distinguishing_bridges(question, left, right, *, trial=False, admissible=None, min_works=1):
+    """Minimal common additions distinguishing the readings in at least min_works texts.
 
     Observe each work separately with all clauses retained. Supply a finite
     iterable of additions, or None for all compatible additions. Each set is
     added intact to both starts and must be compatible with each separately.
-    An empty result means no permitted addition distinguishes the readings.
+    Count each work once, even if both signs differ. An empty result means
+    no permitted addition meets the positive integer threshold.
     {frozenset()} means the empty addition is permitted and suffices.
     """
     questions, available, _ = _program(trial)
     if question not in questions:
         raise ValueError(f"Unknown question {question!r}")
+    if type(min_works) is not int or min_works < 1:
+        raise ValueError("min_works must be a positive integer")
     starts = (_choices(left, available), _choices(right, available))
 
     def compatible(addition):
         return all(not _RIVALS <= start | addition for start in starts)
 
-    allowed = None
-    if admissible is not None:
-        choices = (_choices(s, available) for s in admissible)
-        allowed = {s for s in choices if compatible(s)}
-
-    witnesses = set()
+    works = []
     for act in acts():
+        signs = []
         for sign in (question, "!" + question):
             routes = [g.bridges for g in grounds(act, sign, trial=trial)]
-            a, b = (theory.residual(routes, start) for start in starts)
-            # Compatibility survives shrinking to a proof on either side.
-            # A supplied family may exclude that proof or require extra
-            # permissions that complete the other reader's proof too.
-            candidates = filter(compatible, a | b) if allowed is None else allowed
-            for addition in candidates:
-                if any(r <= addition for r in a) != any(r <= addition for r in b):
-                    witnesses.add(addition)
-    return theory.minimal(witnesses)
+            signs.append(tuple(theory.residual(routes, start) for start in starts))
+        works.append(signs)
+
+    def differs(signs, addition):
+        return any(any(r <= addition for r in a) != any(r <= addition for r in b)
+                   for a, b in signs)
+
+    if admissible is None:
+        if min_works > len(works):
+            return frozenset()
+        # Every success contains one proof of a differing sign per chosen
+        # work. Shrinking to their union cannot give the other side that sign.
+        requests = [{r for a, b in signs for r in a | b} for signs in works]
+        candidates = {frozenset().union(*proofs)
+                      for group in combinations(requests, min_works)
+                      for proofs in product(*group)}
+    else:
+        candidates = {_choices(s, available) for s in admissible}
+
+    # A union or a complete offer can supply the other reader's proof too.
+    return theory.minimal(s for s in candidates if compatible(s)
+                          and sum(differs(signs, s) for signs in works) >= min_works)
+
+
+@dataclass(frozen=True)
+class AgreementObstruction:
+    """The middle reader agrees with both endpoints, which differ on offer."""
+    readers: tuple[str, str, str]
+    offer: frozenset[str]
+    works: frozenset[str]
+
+
+def reader_partition(question: str, readers: Mapping[str, Iterable[str]], *,
+                     admissible: Iterable[Iterable[str]], trial=False
+                     ) -> frozenset[frozenset[str]] | AgreementObstruction:
+    """Return a frozenset of reader blocks or an AgreementObstruction.
+
+    Map names to starting permissions. Compare each pair on every supplied
+    addition compatible with both starts, observing each work separately.
+    No shared offer means vacuous agreement. Include the empty addition
+    to compare the initial readings too.
+    """
+    questions, available, _ = _program(trial)
+    if question not in questions:
+        raise ValueError(f"Unknown question {question!r}")
+    starts = {name: _choices(start, available) for name, start in readers.items()}
+    offers = tuple(_choices(s, available) for s in admissible)
+    neighbors = {name: {name} for name in starts}
+    separators = {}
+    for a, c in combinations(starts, 2):
+        differences = distinguishing_bridges(question, starts[a], starts[c],
+                                             trial=trial, admissible=offers)
+        if differences:
+            separators[a, c] = min(differences, key=lambda s: (len(s), sorted(s)))
+        else:
+            neighbors[a].add(c)
+            neighbors[c].add(a)
+
+    # A nonedge with a common neighbor witnesses failure of transitivity.
+    for (a, c), offer in separators.items():
+        shared = neighbors[a] & neighbors[c]
+        if shared:
+            b = next(name for name in starts if name in shared)
+            works = frozenset(work for work in acts()
+                              if read(work, bridges=starts[a] | offer, trial=trial)[question]
+                              != read(work, bridges=starts[c] | offer, trial=trial)[question])
+            return AgreementObstruction((a, b, c), offer, works)
+    # In a union of cliques each closed neighborhood is its entire block.
+    return frozenset(frozenset(group) for group in neighbors.values())
 
 
 def common_bridges(claim, *, trial=False, given=()):
