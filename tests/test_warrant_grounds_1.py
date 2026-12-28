@@ -2,13 +2,23 @@
 import unittest
 
 from casaubon import agreement, theory
-from tests.test_agreement_topology import GRANTS, M, P, close
+from tests.test_agreement_topology import GRANTS, M, P, close, image_rank, measure, skeleton
+
+QUESTIONS = (P, M, "born(child,mary,human)")
 
 
 class ComponentMap(unittest.TestCase):
     def setUp(self):
         self.component_map = getattr(agreement, "component_map", None)
         self.assertTrue(callable(self.component_map), "agreement.component_map is required")
+
+    def check_boundaries(self, grants, questions, expected):
+        # Close intersections independently of the minimal support families.
+        grounds, verdicts = (frozenset().union(*(layer[q] for q in questions))
+                             for layer in (skeleton(grants), skeleton(grants, True)))
+        self.assertEqual((measure(grounds)[0], measure(verdicts)[0],
+                          image_rank(grounds, verdicts)), expected)
+        return grounds, verdicts
 
     def check_map(self, grants, questions, expected):
         supports = theory.supports(frozenset.union(*grants.values())).requirements
@@ -27,8 +37,9 @@ class ComponentMap(unittest.TestCase):
         return result
 
     def test_replacement_and_direct_suffering(self):
-        questions = (P, M, "born(child,mary,human)")
+        questions = QUESTIONS
         result = self.check_map(GRANTS, questions, (1, 1, 0))
+        self.check_boundaries(GRANTS, questions, (1, 1, 0))
         self.assertEqual(result["components"], [["431"], ["553", "Cyril12", "Gregory101", "Leo28"]])
         self.assertEqual(result["contacts"], [
             dict(vertices=["431"], component=0, side="Z"),
@@ -38,7 +49,48 @@ class ComponentMap(unittest.TestCase):
         self.assertNotIn(P, GRANTS["431"])
         self.assertEqual(close(trial["431"]), close(GRANTS["431"]))
         changed = self.check_map(trial, questions, (2, 1, 1))
+        self.check_boundaries(trial, questions, (2, 1, 1))
         self.assertEqual([c["component"] for c in changed["contacts"]], [0, 0, 0])
+        self.assertIn("by_component", result)
+        self.assertEqual(result["by_component"], [
+            dict(Y=[], Z=[["431"]]), dict(Y=[["553"], ["Gregory101"]], Z=[])])
+        self.assertIn("by_component", changed)
+        self.assertEqual(changed["by_component"], [
+            dict(Y=[["553"], ["Gregory101"]], Z=[["431"]])])
+
+    def test_five_witnesses_and_deletions(self):
+        five = {k: GRANTS[k] for k in ("431", "451", "553", "Cyril12", "Gregory101")}
+        full = self.check_map(five, QUESTIONS, (1, 1, 0))
+        self.assertEqual(full["components"], [["431"], ["553", "Cyril12", "Gregory101"]])
+        _, verdicts = self.check_boundaries(five, QUESTIONS, (1, 1, 0))
+        # The boundaries of these faces sum to the difference of the two rims.
+        for key in ("431", "451"):
+            self.assertIn((key, "553", "Gregory101"), verdicts)
+        for key in ("553", "Gregory101"):
+            self.assertEqual(agreement.triangle_class(verdicts, ("431", "451", key)), "nonzero")
+        for key in five:
+            with self.subTest(removed=key):
+                four = {k: g for k, g in five.items() if k != key}
+                hollow = key not in ("431", "451")
+                expected = (0, 1, 0) if hollow else (1, 0, 0)
+                g, v = self.check_boundaries(four, QUESTIONS, expected)
+                if hollow:
+                    self.check_map(four, QUESTIONS, expected)
+                if key == "553":
+                    loop = ("431", "451", "Gregory101")
+                    self.assertEqual([agreement.triangle_class(k, loop) for k in (g, v)],
+                                     ["absent", "nonzero"])
+                    self.assertNotIn(("431", "Gregory101"), g)
+                    self.assertIn(("431", "Gregory101"), v)
+
+    def test_two_mixed_components_share_one_image(self):
+        result = self.component_map(["ab", "cd", "e"], ["acf"], ["bdf"])
+        self.assertIn("by_component", result)
+        self.assertEqual(result["by_component"], [
+            dict(Y=[["a"]], Z=[["b"]]), dict(Y=[["c"]], Z=[["d"]]), dict(Y=[], Z=[])])
+        self.assertEqual((result["kernel"], result["rank"], result["cokernel"]), (1, 1, 0))
+        self.assertEqual(agreement.inclusion(["ab", "cd", "e", "acf", "bdf"],
+                                             ["abcde", "acf", "bdf"])["rank"], 1)
 
     def test_survival(self):
         self.check_map(GRANTS, ("proceeds(spirit,father)", "sameessence(word,father)",
@@ -49,6 +101,8 @@ class ComponentMap(unittest.TestCase):
         self.assertEqual(result["contacts"], [dict(vertices=["a", "b"], component=0, side="Y"),
                                               dict(vertices=["c"], component=0, side="Z")])
         self.assertEqual(result["source"], 1)
+        self.assertIn("by_component", result)
+        self.assertEqual(result["by_component"], [dict(Y=[["a", "b"]], Z=[["c"]])])
 
     def test_hypotheses(self):
         for families in ((["ab"], ["bc"], ["ca", "b"]),  # Z is not a simplex

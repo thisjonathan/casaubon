@@ -630,8 +630,18 @@ has rank one exactly when some component of $X$ meets both sides.
 The [function](../../casaubon/agreement.py) `component_map(X, Y, Z)`
 checks these hypotheses on three facet families and records each
 contact’s vertices, zero-based component index in $X$ and side.
-Subtracting the rank from the source and target dimensions gives
-the kernel and cokernel dimensions respectively.
+Its `by_component` rows collect the contacts on each side for each
+component of $X$, keeping a contact with several vertices together.
+
+The rows also show why counting repeated contacts on the same side
+can underestimate the kernel. In each nonempty row pair the first contact on
+each occupied side with the others on that side. If both sides occur,
+join their first contacts as well. These pairs form a tree on the
+contacts of the row, hence a basis for its even selections. All the
+crossings between sides map to **the same** verdict class. If there
+are $r>0$ rows with crossings, adding the first crossing to each of
+the other $r-1$ gives the remaining independent kernel generators.
+If no row meets both sides, the verdict class has no preimage.
 
 In the [registered comparison](../../tests/test_warrant_grounds_1.py),
 431 stands alone in $X$ and meets birth. The component containing
@@ -640,8 +650,29 @@ Cyril XII and Leo has two separate contacts with mind, Gregory and
 This accounts for both the one-dimensional kernel and the
 one-dimensional cokernel.
 
-Consider instead recording the Word’s suffering in the flesh directly
-at 431. The [local mapping of Cyril’s Second Letter, §2](../../sources/04-ephesus/case.json#L8-L19)
+How much of this argument depends on the council of 553? Keep just
+the five witnesses of the two triangles. Removing 431 or 451 breaks
+the verdict loop at the birth edge, while removing any of the other
+three breaks the loop on common grounds. Yet without 553 we can
+still go from 431 through 451 to Gregory and back to 431. Gregory’s
+Letter 101 supplies both [the mind and, on the registered reading,
+the Passion](../../sources/12-gregory/case.json). His agreement with
+431 on suffering closes the loop only when conclusions suffice.
+
+Even before the deletion, this route represents the same verdict
+class as the route through 553. Chalcedon and Constantinople II
+share the mind with Gregory, while 431 and 553 share suffering
+with him. The boundaries of those two filled triangles add up to
+the difference of the routes because the Gregory–553 edge cancels.
+Thus 553 is indispensable to the lost argument in this
+five-document comparison, though another witness can take its
+place in the conclusion. If we grant only the capacity to suffer
+on the strength of [Gregory’s adjective](../../sources/catalog.json#L176-L190)
+and withhold the event, the substitute disappears.
+
+Could the route through Gregory already exist on common grounds?
+Return to the full collection and try recording the Word’s suffering
+in the flesh directly at 431. The [local mapping of Cyril’s Second Letter, §2](../../sources/04-ephesus/case.json#L8-L19)
 attributes suffering to the child and draws on the union passage to
 identify him with the Word. To justify the extra grant we would need
 to show that the suffering passage itself attributes the event to

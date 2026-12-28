@@ -195,7 +195,9 @@ def component_map(x, y, z):
     vanishing H₁, Y and Z must be simplices, and the three vertex sets
     must meet pairwise with empty triple intersection. Each contact
     indexes an X component and names its target intersection component.
-    Source, target, kernel and cokernel are dimensions.
+    by_component[i]["Y"] and ["Z"] list the vertex lists of contacts
+    on each side, including empty lists for sides the component misses.
+    Source, target, rank (image), kernel and cokernel are dimensions.
     """
     x, y, z = map(maximal, (x, y, z))
     if len(y) != 1 or len(z) != 1:
@@ -210,17 +212,18 @@ def component_map(x, y, z):
     groups = info["components"][0]
     location = {v: i for i, group in enumerate(groups) for v in group}
     contacts = []
-    sides = [set() for group in groups]
+    by_component = [dict(Y=[], Z=[]) for _ in groups]
     for vertices in info["intersection"]:
         i = location[vertices[0]]
         side = "Y" if vertices[0] in b else "Z"
         contacts.append(dict(vertices=vertices, component=i, side=side))
-        sides[i].add(side)
+        by_component[i][side].append(vertices)
     # A pair in one X component maps to the target generator iff
     # its contacts land on opposite sides of the hollow triangle.
-    image = int(any(len(labels) == 2 for labels in sides))
+    image = int(any(row["Y"] and row["Z"] for row in by_component))
     source = info["kernel"]
-    return dict(components=groups, contacts=contacts, source=source, target=1,
+    return dict(components=groups, contacts=contacts, by_component=by_component,
+                source=source, target=1,
                 rank=image, kernel=source - image, cokernel=1 - image)
 
 
