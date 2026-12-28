@@ -419,6 +419,9 @@ class GroupRepairTests(unittest.TestCase):
                 pooled = closure(trial.union(*direct.values()), drop)
                 if any(flip(p) in pooled for p in pooled):
                     continue
+                if self.human not in pooled or any(
+                        self.human not in closure(seeds, drop) for seeds in direct.values()):
+                    continue
                 if all(closure(direct[a] & direct[b], drop).issuperset(goals)
                        for (a, b), goals in self.groups.items()):
                     valid.add(drop)
@@ -435,12 +438,30 @@ class GroupRepairTests(unittest.TestCase):
                 self.assertEqual(individual["repairs"], expected)
                 self.assertEqual(conflicts.preserving_repairs(
                     **options, preserve_shared=[self.human])["repairs"], ())
-                report = conflicts.preserving_repairs(**options, preserve_by_group=self.groups)
+                report = conflicts.preserving_repairs(
+                    **options, preserve_by_group=self.groups, max_requirements=20)
                 self.assertEqual(report["baseline"], ["god(word)"])
                 self.assertFalse(report["truncated"])
                 self.assertEqual(report["repairs"], () if omissions else expected)
                 self.assertEqual({frozenset(e + r + a) for e, r, a in report["repairs"]},
                                  self.exhaustive(unit, omissions))
+                expanded = dict(options, preserve_by_group=self.groups, preserve=[self.human],
+                                preserve_by_document={d: [self.human] for d in self.docs})
+                combined = conflicts.preserving_repairs(**expanded, max_requirements=20)
+                self.assertFalse(combined["truncated"])
+                self.assertEqual(combined["repairs"], report["repairs"])
+                self.assertEqual(combined["requirement_checks"], report["requirement_checks"])
+                self.assertEqual(combined["preserve"], (self.human,))
+                self.assertEqual(combined["preserve_by_document"],
+                                 {d: (self.human,) for d in self.docs})
+                self.assertEqual(combined["preserve_by_group"], report["preserve_by_group"])
+                if not omissions:
+                    self.assertEqual(combined["requirement_checks"], 20)
+                for limit in range(combined["requirement_checks"]):
+                    short = conflicts.preserving_repairs(**expanded, max_requirements=limit)
+                    self.assertTrue(short["truncated"])
+                    self.assertIsNone(short["repairs"])
+                    self.assertLessEqual(short["requirement_checks"], limit)
 
         # Anathema 6 can be omitted without losing the title in 553 alone.
         # Gregory does not supply the premises for the council's inference.
@@ -449,6 +470,46 @@ class GroupRepairTests(unittest.TestCase):
             **options, preserve_by_document={"553": [self.title]})["repairs"], (self.objection,))
         self.assertEqual(conflicts.preserving_repairs(
             **options, preserve_by_group=self.groups)["repairs"], ())
+
+    def test_maximal_groups_per_signed_goal(self):
+        docs = ("Cyril12", "Leo28", "553")
+        pair = docs[:2]
+        for unit in ("grant", "passage"):
+            shared = conflicts.preserving_repairs(docs=docs, unit=unit, preserve_shared=[self.human])
+            self.assertEqual(shared["repairs"], (((), ()),))
+            groups = {docs: [self.human], pair: [self.human]}
+            both = conflicts.preserving_repairs(
+                docs=docs, unit=unit, preserve_shared=[self.human], preserve_by_group=groups,
+                max_requirements=shared["requirement_checks"])
+            self.assertFalse(both["truncated"])
+            self.assertEqual(both["requirement_checks"], shared["requirement_checks"])
+            self.assertEqual(both["repairs"], shared["repairs"])
+            self.assertEqual(both["preserve_shared"], (self.human,))
+            self.assertEqual(both["preserve_by_group"],
+                             {tuple(sorted(k)): (self.human,) for k in groups})
+            for other in ("!" + self.human, self.title):
+                self.assertEqual(conflicts.preserving_repairs(
+                    docs=docs, unit=unit, preserve_shared=[self.human],
+                    preserve_by_group={pair: [self.human, other]})["repairs"], ())
+
+        single = conflicts.preserving_repairs(
+            docs=self.docs, preserve_by_document={"Cyril12": [self.human]})
+        repeated = conflicts.preserving_repairs(
+            docs=self.docs, preserve_by_document={"Cyril12": [self.human]},
+            preserve_by_group={("Cyril12",): [self.human]}, preserve=[self.human])
+        self.assertEqual(repeated["requirement_checks"], single["requirement_checks"])
+        self.assertEqual(repeated["repairs"], single["repairs"])
+
+    def test_incomparable_pairs_need_both_proofs(self):
+        c, g, k = self.docs
+        pairs = {(c, g): [self.human], (c, k): [self.human]}
+        for omission, surviving in (((c, self.human), (c, k)),
+                                    ((k, "crucified(word,human)"), (c, g))):
+            options = dict(docs=self.docs, omissions=[omission], preserve=[self.human])
+            self.assertEqual(conflicts.preserving_repairs(
+                **options, preserve_by_group={surviving: [self.human]})["repairs"], (((), ()),))
+            self.assertEqual(conflicts.preserving_repairs(
+                **options, preserve_by_group=pairs)["repairs"], ())
 
     def test_group_inputs_and_budgets(self):
         plain = conflicts.preserving_repairs(**self.pool)

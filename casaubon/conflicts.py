@@ -423,6 +423,24 @@ def _group_goals(groups, books):
     return {group: tuple(sorted(combined[group])) for group in sorted(combined)}
 
 
+def _preservation_goals(books, goals, separate, shared, groups):
+    """Reduce the search without changing the normalized requests in the report."""
+    requests = list(groups.items())
+    requests.extend(((doc,), signs) for doc, signs in separate.items())
+    requests.append((tuple(books), shared))
+    # Largest first, so every possible superset has already been considered.
+    suppliers = {}
+    contexts = {}
+    for members, signs in sorted(requests, key=lambda item: -len(item[0])):
+        group = frozenset(members)
+        for sign in signs:
+            larger = suppliers.setdefault(sign, [])
+            if not any(group <= other for other in larger):
+                larger.append(group)
+                contexts.setdefault(members, []).append(sign)
+    return tuple(p for p in goals if p not in suppliers), contexts
+
+
 def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve_shared=(),
                        preserve_by_group=None,
                        assumptions=(), withdrawable_assumptions=(),
@@ -443,14 +461,20 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     document must prove alone, after omissions and without any trials.
     preserve_shared requires proofs from the intersection of all selected
     documents' surviving direct grants, excluding trials. With no documents
-    there are no shared grants. Each common grant costs one step per supplier
-    plus a conjunction step and its premise unions.
+    there are no shared grants. In a multi-document group each common
+    grant costs one step per supplier plus a conjunction step and its
+    premise unions. Singletons use the individual document's graph.
     preserve_by_group maps nonempty groups of selected documents (tuples
     or frozensets) to signed goals. Each group uses its own intersection
     after omissions, without trials. Reordered groups combine their goals.
-    All contexts share the same evidence and rule withdrawals and one
-    requirement budget. Both limits default to 4096. A complete search
-    with an unprovable goal returns repairs=().
+    All contexts share the same evidence and rule withdrawals. A proof
+    from a group's surviving intersection also works in every nonempty
+    subgroup and in the pool. Before charging the requirement budget, keep
+    only inclusion-maximal groups for each signed goal, counting individual
+    documents as singletons and preserve_shared as the full group. Search
+    pooled goals separately only when no documentary request implies them.
+    The report retains all normalized requests. Both limits default to
+    4096. A complete search with an unprovable goal returns repairs=().
 
     >>> from casaubon.conflicts import preserving_repairs
     >>> objections = [("A", "!theotokos(mary)"), ("B", "!theotokos(mary)")]
@@ -479,6 +503,9 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     (((), (), ('H',)), ((('553', 'god(word)'),), (), ()))
     >>> preserving_repairs(**options, unit="passage")["repairs"]
     (((), (), ('H',)),)
+    >>> preserving_repairs(**options, preserve=suffering, max_requirements=20,
+    ...     preserve_by_document={d: suffering for d in options["docs"]})["requirement_checks"]
+    20
     """
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
@@ -502,7 +529,8 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     graph = _after_omissions(graph, withheld)
     # Withdrawals can only lose proofs, so these are all possible clashes.
     baseline = sorted(clashes(graph))
-    roots = set(goals).union(baseline, map(flip, baseline))
+    pooled, contexts = _preservation_goals(books, goals, separate, shared, groups)
+    roots = set(pooled).union(baseline, map(flip, baseline))
     result = minimal_requirements(dict(graph=_subgraph(graph, roots), signs=sorted(roots)),
                                   unit=unit, rules=set(labels).union(tokens),
                                   max_checks=max_requirements)
@@ -523,21 +551,18 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     if result["truncated"]:
         return report
     families = result["families"]
-    survivors = [families[p] for p in goals]
+    survivors = [families[p] for p in pooled]
     # A fixed trial can subsume every documentary proof in the pooled
     # antichain. Compute each witness's alternatives independently.
-    def documentary_contexts():
-        for doc, signs in separate.items():
-            yield _after_omissions(build_graph([doc]), withheld), signs, unit
-        if shared:
+    for members, signs in contexts.items():
+        if len(members) == 1:
+            local = _after_omissions(build_graph(members), withheld)
+            scale = unit
+        else:
             # Shared leaves already carry the requested evidence key in
             # their locator field, independent of the private graph key.
-            yield _shared_graph(books, withheld, unit), shared, "passage"
-        for members, signs in groups.items():
-            if signs:
-                yield _shared_graph(members, withheld, unit), signs, "passage"
-
-    for local, signs, scale in documentary_contexts():
+            local = _shared_graph(members, withheld, unit)
+            scale = "passage"
         result = minimal_requirements(
             dict(graph=_subgraph(local, signs), signs=signs), unit=scale, rules=labels,
             max_checks=max_requirements - report["requirement_checks"])
