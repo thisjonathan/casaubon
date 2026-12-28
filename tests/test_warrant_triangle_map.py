@@ -33,6 +33,20 @@ class FacetPresentation(unittest.TestCase):
         self.assertEqual(agreement.incidence(map(reversed, self.passion),
                                             map(reversed, self.title)), expected)
 
+    def test_one_shot_comparison_keys(self):
+        families = {P: self.passion, T: self.title}
+        keys = ("Gregory101", "Cyril12", "553", "Leo28")
+        cross = ("553", "Cyril12", "Leo28")
+        full = agreement.incidence(self.passion, self.title)
+        for witnesses, local, facets in (
+            (keys, 1, [(("Cyril12", "Gregory101"), cross), (("553", "Gregory101"),)]),
+            (keys[1:], 0, [(cross,), (("553",),)]),
+        ):
+            with self.subTest(witnesses=witnesses):
+                expected = dict(full, betti1=1, local=local, facets=facets)
+                self.assertEqual(agreement.comparison(families, (P, T), witnesses), expected)
+                self.assertEqual(agreement.comparison(families, (P, T), iter(witnesses)), expected)
+
 
 class Inclusion(unittest.TestCase):
     def setUp(self):

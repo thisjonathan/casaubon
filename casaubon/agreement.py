@@ -281,7 +281,8 @@ def comparison(families, pair, keys):
     n = betti1(left + right)
     if n != info["kernel"]:
         raise ValueError("Component calculation disagrees with simplicial boundaries")
-    restricted = [maximal(set(f).intersection(keys) for f in side) for side in (left, right)]
+    witnesses = frozenset(keys)
+    restricted = [maximal(witnesses.intersection(f) for f in side) for side in (left, right)]
     return dict(**info, betti1=n, local=betti1(restricted[0] + restricted[1]),
                 facets=restricted)
 

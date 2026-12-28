@@ -991,6 +991,26 @@ nonzero. Supplying the two collections as iterators still gives three
 isolated witnesses in the intersection and one relation between their
 columns.
 
+What remains of that relation if we read only Gregory, Cyril XII,
+553 and Leo? A shared proof still belongs to every smaller group of
+its suppliers. Thus for a selection $W$, a nonempty family survives
+exactly when it lies in $F \cap W$ for some original facet $F$.
+We must intersect **every** facet on both sides with the same $W$.
+For instance, the title facet also contains 681 and 1994. Dropping
+the whole facet would erase the agreement between Gregory and 553
+that closes the loop. The function `comparison` collects the witness
+keys once, even from an iterator, and keeps the maximal nonempty
+intersections for each question.
+
+The four witnesses retain the loop, giving a first Betti number of
+one both locally and in the collection. Leave Gregory out of the
+selection and the title contributes only 553, already a vertex of
+the filled Passion triangle on Cyril, 553 and Leo. The local count
+falls to zero while the full count stays at one. Abbreviating Cyril’s
+Twelfth Anathema would instead remove the shared premise with Gregory
+even in the full collection. Restricting our attention leaves the
+reading of each passage intact.
+
 ```sh
 python3.12 -B -m casaubon visualize topology -o cycles.html
 python3.12 -B -m unittest tests.test_agreement_topology
