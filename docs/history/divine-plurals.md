@@ -183,13 +183,64 @@ humanity. He appeals to divine sufficiency. Philo's appeal to the same
 consideration makes it worth asking how much of Cyril's conclusion
 depends on his account of the image and the identity of the speaker.
 
-The smallest useful comparison records **who addresses whom, who
-consults whom, who assigns a task, who contributes to the result and
-who needs another's help**. A proposed correspondence can preserve one
-of these relations while leaving others undefined. Two makers of
-different parts may both contribute to a whole without performing the
-same operation together. A formulation that calls both of these
-arrangements “joint action” needs to say which one it means.
+Suppose we grant Cyril that the maker could have made humanity unaided.
+Why should that exclude a division of labour? **The editor would have
+to assume that whoever assigns work to another could not have done
+that work without the recipient.** On that assumption the maker’s
+sufficiency rules out delegation. We have no warrant here for attributing
+so general a maxim to Cyril.
+
+Philo’s *Confusion* §175 lets us test the maxim within a single passage.
+Take the Father, the powers and the work entrusted to them. The assignment
+holds, yet the Father’s ability to make anything unaided extends to that
+very work. These three terms give a counterexample. The inference would
+look quite different if “need” meant that, once a ruler has decided to
+reserve certain acts to others, carrying out **that policy** requires
+their participation. At [Babel](babel.md#who-takes-responsibility),
+for example, Philo assigns the execution of punishment to others
+to keep God the source of good (*Confusion* §§180–182). That motive
+explains why the ruler chooses other agents while telling us little
+about the limits of his power.
+
+The sharper objection from Cyril concerns *other gods*. A reader could
+restrict the maxim to recruiting independent divine makers whose image
+the human would then bear. Mapping Philo’s Father to Cyril’s maker
+preserves the denial of incapacity at the level of the principal. The
+comparison stops there. We lack grounds to identify the powers with
+other gods or their unspecified work in §175 with making a human in
+their image. A passage giving the powers that standing and that task
+would bring Philo’s example within the narrower objection. Until then
+I.32 still matters even to a reader convinced of divine sufficiency.
+
+### What does the assignment tell us on its own?
+
+In the [local model](../../casaubon/plurals.py) each reading has its own
+occasion. An address pairs a speaker with the one addressed, leaving
+any wider audience unrecorded. Consultation pairs a principal with an
+adviser, and making pairs an executor with a product. Delegation and
+need each specify a principal, a second party and a task. We keep the
+denial of need separate from the rejection of helpers. Joint work
+requires two parties engaged in the same operation, as in the quoted
+description of the Word fashioning alongside the Father at 2.2.37.
+Making different parts of a composite falls short of that test.
+
+The [experiment](../../tests/test_warrant_agency.py) asks about need
+only for triples recorded as delegations. In *Flight* §§68–72 the
+powers receive the mortal part. Taking this passage on its own leaves
+need unsettled. Removing just the denial from the record of *Confusion*
+gives the same result. By contrast, the angels’ deliberation in
+*Genesis Rabbah*, the Word’s collaboration and Cyril’s rejection of
+outside helpers supply no assignment to test. In particular, Cyril’s
+objection cannot count as a second example of delegation without need.
+
+This is an instance of the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
+Keep every detail of the assignment fixed and allow the record to
+include or omit the denial. A reader given the assignment alone receives
+the same report in both cases and must return the same answer, although
+only one record refutes the maxim. For these two alternatives it suffices
+to record whether the denial covers this very task. The calculation
+checks the pairing. The judgment that “anything”
+in §175 covers the work of the powers belongs to the reading.
 
 The chronology limits what these parallels can show.
 [Philo](https://plato.stanford.edu/entries/philo/) writes in the Second
