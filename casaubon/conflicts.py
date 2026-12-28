@@ -11,7 +11,7 @@ from .dialogue import clashes, close, flip, status, typed
 from .provenance import build_graph, minimal_requirements
 from .registry import DOCS
 from .sensitivity import _selection
-from .supports import _subgraph
+from .supports import _omissions, _subgraph
 from .theory import minimal
 
 
@@ -200,10 +200,12 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
     return report
 
 
-def clash_requirements(query, *, docs=(), assumptions=(), rules=(), max_checks=4096):
+def clash_requirements(query, *, docs=(), assumptions=(), rules=(), omissions=(), max_checks=4096):
     """Minimal pooled BOTH requirements at grant and passage scale.
 
     Each route is (evidence pairs, optional rule labels, trial names).
+    Discard routes using omitted (document, signed grant) pairs before
+    projecting to passages. The budget is unchanged.
     Count provenance steps, premise unions and opposing support pairs.
     Return families=None if the positive budget cannot cover both signs
     and their complete product. Unlisted rules remain available.
@@ -214,6 +216,7 @@ def clash_requirements(query, *, docs=(), assumptions=(), rules=(), max_checks=4
     if not books and not trials:
         raise ValueError("Select at least one --doc or --assume.")
     optional = _selection(rules, RULES, "rule")
+    omissions = _omissions(omissions, books)
     # build_graph needs one origin per literal for reachability. Replace
     # that leaf with one private permission per name, even for equal grants.
     local = {literal: name for name, literal in trials.items()}
@@ -229,6 +232,8 @@ def clash_requirements(query, *, docs=(), assumptions=(), rules=(), max_checks=4
                                   rules=set(optional).union(tokens), max_checks=max_checks)
     report = dict(query=query, documents=books, assumptions=trials, rules=optional,
                   max_checks=max_checks, checked=result["checked"], truncated=True, families=None)
+    if omissions:
+        report["omissions"] = list(omissions)
     if result["truncated"]:
         return report
     left, right = (result["families"][sign] for sign in signs)
@@ -241,6 +246,10 @@ def clash_requirements(query, *, docs=(), assumptions=(), rules=(), max_checks=4
         return [frozenset(evidence + labels) for evidence, labels in family]
 
     grants = minimal(a | b for a, b in product(routes(left), routes(right)))
+    if omissions:
+        # Every superset of a discarded route also uses the omitted grant.
+        withheld = set(omissions)
+        grants = [route for route in grants if withheld.isdisjoint(route)]
     # Project only documentary coordinates. A surviving permission can
     # make one route strictly larger once two grants share a locator.
     def passage(item):

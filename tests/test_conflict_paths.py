@@ -38,6 +38,73 @@ class ClashRequirementTests(unittest.TestCase):
             "passage": (((("Cyril12", "Twelve Anathemas, 12"),), (), ("T",)),),
         })
 
+    def test_omission_inputs_and_budget(self):
+        self.assertIn("omissions", signature(conflicts.clash_requirements).parameters)
+        pool = dict(docs=["Cyril12"], assumptions=self.trial, rules=["cross"])
+        direct = ("Cyril12", self.query)
+        for bad in (None, "Cyril12", direct, [(self.query,)], [("431", self.child)],
+                    [("Cyril12", flip(self.query))], [("T", flip(self.query))]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                conflicts.clash_requirements(self.query, **pool, omissions=bad)
+        with self.assertRaises(ValueError):
+            conflicts.clash_requirements(self.query, docs=["Leo28"], omissions=[("Leo28", self.query)])
+        for limit in range(1, 8):
+            args = dict(pool, max_checks=limit)
+            baseline = conflicts.clash_requirements(self.query, **args)
+            self.assertNotIn("omissions", baseline)
+            self.assertEqual(conflicts.clash_requirements(self.query, **args, omissions=[]), baseline)
+            edited = conflicts.clash_requirements(self.query, **args, omissions=iter([direct, direct]))
+            self.assertEqual(edited["omissions"], [direct])
+            self.assertEqual(edited["checked"], baseline["checked"])
+            self.assertEqual(edited["truncated"], limit < 7)
+            if limit < 7:
+                self.assertIsNone(edited["families"])
+        self.assertEqual(edited["families"], {
+            "grant": (((("Cyril12", self.cross),), ("cross",), ("T",)),),
+            "passage": (((("Cyril12", "Twelve Anathemas, 12"),), ("cross",), ("T",)),),
+        })
+        empty = conflicts.clash_requirements(self.query, **pool,
+                                             omissions=[direct, ("Cyril12", self.cross)])
+        self.assertEqual(empty["families"], dict(grant=(), passage=()))
+
+    def test_cyril_omissions_against_signed_closure(self):
+        self.assertIn("omissions", signature(conflicts.clash_requirements).parameters)
+        doc = "Cyril12"
+        grants = [(doc, self.query), (doc, self.cross)]
+        passage = (doc, "Twelve Anathemas, 12")
+        for size in range(3):
+            for omitted in combinations(grants, size):
+                report = conflicts.clash_requirements(self.query, docs=[doc], assumptions=self.trial,
+                                                     rules=["cross"], omissions=omitted)
+                for unit, evidence in (("grant", grants), ("passage", [passage])):
+                    domain = evidence + ["cross", "T"]
+                    for bits in product((False, True), repeat=len(domain)):
+                        kept = {k for k, bit in zip(domain, bits) if bit}
+                        facts = {g[1] for g in grants if g not in omitted
+                                 and (g if unit == "grant" else passage) in kept}
+                        if "T" in kept:
+                            facts.add(flip(self.query))
+                        known = closure(facts, {k: r for k, r in RULES.items()
+                                                if k != "cross" or k in kept})
+                        predicted = any(kept.issuperset(e + r + t)
+                                        for e, r, t in report["families"][unit])
+                        self.assertEqual(predicted, {self.query, flip(self.query)} <= known,
+                                         (unit, omitted, kept))
+
+    def test_gregory_omissions_preserve_direct_title(self):
+        self.assertIn("omissions", signature(conflicts.clash_requirements).parameters)
+        doc, title = "Gregory101", "theotokos(mary)"
+        locator = "Ep. CI, attribution of the passion and the Marian title"
+        omitted = [(doc, self.query), (doc, "!suffered(word,divine)")]
+        for _, claim in omitted:
+            self.assertEqual(DOCS[doc].claims[claim], locator)
+        result = conflicts.clash_requirements(title, docs=[doc], assumptions=[("T", flip(title))],
+                                              omissions=omitted)
+        self.assertEqual(result["families"], {
+            "grant": ((((doc, title),), (), ("T",)),),
+            "passage": ((((doc, locator),), (), ("T",)),),
+        })
+
     def test_shared_grant_absorbs_larger_joint_requirement(self):
         # Test only. Both signs can follow from crucifixion alone, so
         # pairing the direct suffering grant with this denial is redundant.

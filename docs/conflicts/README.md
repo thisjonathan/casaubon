@@ -244,7 +244,7 @@ would happen if an editor retained only the crucifixion clause.
 The answer then depends on permission to infer suffering from
 crucifixion (`cross`). With permission the pool still yields `BOTH`.
 Without it only the reader's denial remains. If the editor instead
-retains or drops the **whole passage**, keeping the crucifixion always
+retains or drops the **unedited passage**, keeping the crucifixion always
 keeps the explicit assertion too. The inference remains valid when
 permitted, but it disappears from the minimal requirements for a clash.
 
@@ -267,6 +267,23 @@ each by its document and locator preserves containment in every allowed
 selection of passages. Minimizing again removes the redundant route
 through `cross` while preserving the independent one through `passion`.
 
+An editor who withholds a grant changes what keeping the passage means.
+Every proof that avoids the omission contains a minimal support that
+also avoids it. Conversely, every surviving support still suffices when
+its grants and permissions are retained. We can therefore discard the
+grant routes that use the omission, then replace the remaining grants
+by their locators and minimize again. Starting with the unedited passage
+requirements would lose the very route through `cross` that the shorter
+reading needs.
+
+The same distinction matters for [Gregory’s Letter 101](../../sources/catalog.json#L176-L189).
+The catalog reads the contrast between flesh and divinity as a statement
+about capacity. The [mapping for `Gregory101`](../../sources/12-gregory/case.json)
+goes further by affirming human suffering and denying divine suffering
+as events. Withholding both judgments leaves the direct title
+*Theotokos* intact. Dropping their shared locator would also remove
+the title, although the dispute over capacity gives no reason to do so.
+
 The Python function `clash_requirements` returns both scales for one
 pool. Each triple lists evidence pairs, required rule permissions and
 required trial names. All named trials can be withdrawn independently,
@@ -287,10 +304,37 @@ assert ((("Cyril12", "Twelve Anathemas, 12"),), (), ("T",)) in passage
 assert clash_requirements(q, **pool, max_checks=12)["families"] is None
 ```
 
+Isolating Cyril’s anathema from the letter makes the cost of the edit
+visible. Of the eight ways to keep or drop the passage, `cross` and
+`T`, two yield a clash before the edit. Only the choice retaining all
+three does so afterwards.
+
+```python
+from casaubon.conflicts import clash_requirements
+
+q = "suffered(word,human)"
+pool = dict(docs=["Cyril12"], assumptions=[("T", "!" + q)], rules=["cross"])
+direct = ("Cyril12", q)
+edited = clash_requirements(q, **pool, omissions=[direct])
+assert edited["families"]["passage"] == (
+    ((("Cyril12", "Twelve Anathemas, 12"),), ("cross",), ("T",)),
+)
+both = [direct, ("Cyril12", "crucified(word,human)")]
+assert clash_requirements(q, **pool, omissions=both)["families"] == dict(grant=(), passage=())
+```
+
+Each tuple in `omissions` must name a selected document and one of its
+direct signed grants. Invalid entries raise `ValueError`. Another document
+or trial can still supply the same claim. A nonempty selection appears
+as a sorted list of distinct pairs under `omissions`, even on truncation.
+The search charges for the full pool before filtering, so all three
+versions of this example require seven checks.
+
 The positive `max_checks` budget defaults to 4096. After building the
 graph, the search charges one check per reachable proof step below
 either sign, one per union in each premise product and one per pair
-of opposite supports. Here ten checks precede the final three pairs.
+of opposite supports. When the second letter joins the anathema,
+ten checks precede the final three pairs.
 An unaffordable product stops the search before that product starts,
 so `checked` can fall short of the limit. Truncation gives
 `truncated=True` and `families=None`. Two empty families mean a completed
