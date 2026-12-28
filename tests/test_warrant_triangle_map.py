@@ -3,11 +3,35 @@ from itertools import combinations
 import unittest
 
 from casaubon import agreement, theory
-from tests.test_agreement_topology import GRANTS, M, P, image_rank, measure, skeleton
+from tests.test_agreement_topology import GRANTS, M, P, T, image_rank, measure, skeleton
 
 
 def faces(facets, size):
     return {f for facet in facets for f in combinations(sorted(facet), size)}
+
+
+class FacetPresentation(unittest.TestCase):
+    def setUp(self):
+        supports = theory.supports(frozenset.union(*GRANTS.values())).requirements
+        self.passion, self.title = (
+            tuple(map(tuple, agreement.complex_data(GRANTS, supports[q])["facets"]))
+            for q in (P, T))
+
+    def test_reversed_facets(self):
+        loop = ("Gregory101", "Cyril12", "553")
+        facets = self.passion + self.title
+        self.assertEqual(agreement.triangle_class(facets, loop), "nonzero")
+        reversed_facets = tuple(f[::-1] for f in facets)
+        self.assertEqual(agreement.triangle_class(reversed_facets, loop), "nonzero")
+        self.assertEqual(agreement.triangle_class(map(iter, reversed_facets), loop), "nonzero")
+
+    def test_one_shot_incidence(self):
+        expected = agreement.incidence(self.passion, self.title)
+        self.assertEqual(expected["intersection"], [["431"], ["553"], ["Gregory101"]])
+        self.assertEqual(expected["kernel"], 1)
+        self.assertEqual(agreement.incidence(iter(self.passion), iter(self.title)), expected)
+        self.assertEqual(agreement.incidence(map(reversed, self.passion),
+                                            map(reversed, self.title)), expected)
 
 
 class Inclusion(unittest.TestCase):
@@ -71,6 +95,9 @@ class Inclusion(unittest.TestCase):
     def test_survival_and_fillings(self):
         rim = ("ab", "bc", "ca")
         cone = tuple(edge + "d" for edge in rim)
+        self.assertEqual(agreement.triangle_class(rim[:2], "abc"), "absent")
+        self.assertEqual(agreement.triangle_class(rim, "abc"), "nonzero")
+        self.assertEqual(agreement.triangle_class(cone, "abc"), "boundary")
         self.check_map(rim, rim + ("ad",), (1, 1, 1))
         lost, = self.check_map(rim, cone, (1, 0, 0))
         self.assertEqual(len(lost["filling"]), 3)

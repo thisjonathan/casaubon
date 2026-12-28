@@ -898,6 +898,20 @@ four withdrawals and two additions. The John experiments in the
 [documentary scale check](../../tests/test_presentations.py) each
 start with the unmodified collection.
 
+The order in which we list Gregory and Cyril cannot affect whether
+they share a premise. Both `triangle_class` and `incidence` accept
+finite iterables of facets, each itself a finite iterable of hashable,
+mutually sortable document labels. Either level may be read just once.
+Both functions retain the maximal nonempty sets of labels in sorted
+form before computing with them. Every face of a discarded subset
+already belongs to a retained facet, so this preserves both the
+triangle boundaries and the components of every intersection.
+In the [Passion and title example](../../tests/test_warrant_triangle_map.py),
+reversing every facet therefore leaves the Gregory–Cyril–553 loop
+nonzero. Supplying the two collections as iterators still gives three
+isolated witnesses in the intersection and one relation between their
+columns.
+
 ```sh
 python3.12 -B -m casaubon visualize topology -o cycles.html
 python3.12 -B -m unittest tests.test_agreement_topology

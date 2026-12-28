@@ -92,7 +92,7 @@ def triangle_class(facets, vertices):
     if len(vertices) != 3:
         raise ValueError("Expected three distinct vertices")
     cycle = set(combinations(sorted(vertices), 2))
-    facets = tuple(tuple(f) for f in facets)
+    facets = maximal(facets)
     if not cycle <= edges(facets):
         return "absent"
     columns = boundaries(facets)
@@ -181,6 +181,7 @@ def components(facets):
 
 def incidence(left, right):
     """The component map in Mayer–Vietoris. Parallel edges must stay distinct."""
+    left, right = maximal(left), maximal(right)
     sides = [components(faces) for faces in (left, right)]
     places = [{x: i for i, xs in enumerate(side) for x in xs} for side in sides]
     shared = components(set(a).intersection(b) for a in left for b in right)
