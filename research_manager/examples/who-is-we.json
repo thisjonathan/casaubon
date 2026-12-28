@@ -1,0 +1,58 @@
+{
+  "id": "who-is-we",
+  "base": "HEAD",
+  "autonomy": "investigate",
+  "objective": "Who is the ‘we’ in Genesis 1:26, and what work does the plural do? Test whether local accounts of speech, agency and responsibility admit a useful partial comparison. Work offline from the checked-in passage notes. Cite each work and section, distinguish paraphrase from inference, and name the evidence needed to challenge your strongest claim. Preserve the local terms for powers, angels, younger gods and the Trinity. Specify exactly which relations a proposed translation preserves and where it remains undefined. Resemblance alone cannot establish transmission. Keep the registered corpus and rules unchanged.",
+  "limits": {
+    "jobs": 2, "calls": 14, "wall_minutes": 480,
+    "attempt_minutes": 45, "max_tasks": 5, "state_mib": 32768,
+    "max_depth": 1, "max_children": 1, "retries": 1
+  },
+  "seeds": [
+    {
+      "key": "philo", "role": "research", "priority": 100,
+      "question": "Do Philo’s two explanations of the making of a human compete? Reconstruct On the Creation 72–75 and On Flight 68–72 separately before aligning their accounts of agency.",
+      "inputs": ["docs/history/divine-plurals.md"],
+      "accept": [
+        "Give the subject, part or whole, maker and reason for each attribution. Explain how each account handles the shift from plural to singular and where the notes leave a gap.",
+        "Identify the smallest change of referent or added premise that makes the two readings conflict. Explain what would need checking in the Greek."
+      ]
+    },
+    {
+      "key": "help", "role": "experiment", "priority": 95,
+      "question": "Does choosing to employ help imply needing it? Compare Philo’s Confusion 175 with Cyril’s Against Julian I.32–33. Which inference, if any, would put the two accounts in conflict?",
+      "inputs": ["docs/history/divine-plurals.md"],
+      "accept": [
+        "Give a small reproducible comparison separating address, consultation, delegation, joint action and dependence. Keep distinct agents and identify any assumption about performing the same task.",
+        "Exhibit a counterexample or a derivation with and without the disputed implication. Locate Cyril’s argument from the image and distinguish an open question from a denial."
+      ]
+    },
+    {
+      "key": "animals", "role": "experiment", "priority": 90,
+      "question": "Which creatures can tell moral responsibility and mortality apart as explanations for employing other makers? Compare Philo with Julian’s exposition of Plato and test the unit of comparison against the secondary account of Proclus.",
+      "inputs": ["docs/history/divine-plurals.md", "docs/research/witnesses.md"],
+      "accept": [
+        "Compute predictions for humans, irrational animals and plants under each sufficient condition. Separate no prediction from an explicit exclusion. Check the predictions against the passages and identify a smallest distinguishing observation.",
+        "Repeat the comparison for a contribution to a part of the creature. State what the account of Proclus licenses and what would require the primary text. Separate Julian’s report of Plato from his claims about Moses."
+      ]
+    },
+    {
+      "key": "audiences", "role": "research", "priority": 85,
+      "question": "Does an answer that defeats the objection about several gods explain the plural? Compare the two audiences in Genesis Rabbah 8.9, the rival consultations in 8.3–8 and the argument on Genesis 1 in Sanhedrin 38b.",
+      "inputs": ["docs/history/divine-plurals.md"],
+      "accept": [
+        "Give separate verdicts on rebuttal and explanation for each reply, with passage and audience. Distinguish Adam’s formation from later generation and identify an alternative reading of the students’ objection.",
+        "Find a conclusion about consultation or productive work that would be misleading if the speakers were pooled. Explain what the chronology permits us to infer."
+      ]
+    },
+    {
+      "key": "babel", "role": "research", "priority": 80,
+      "question": "How much of the account of Genesis 1 survives at Babel? Apply the three predictions fixed at the start of the Babel notes to Philo, Sanhedrin 38b, Julian and Cyril. Which prediction distinguishes an actual interpretive choice?",
+      "inputs": ["docs/history/divine-plurals.md", "docs/history/babel.md"],
+      "accept": [
+        "For each reader distinguish support, contrary evidence, silence and inapplicability. Record the verse actually invoked, the speaker and the work assigned. Separate a concession in debate from an endorsement.",
+        "Give one surviving comparison, one failure or unresolved case and a possible revision scored separately. State the limits imposed by quotation, the translation of Cyril and the readers’ own cross-references."
+      ]
+    }
+  ]
+}
