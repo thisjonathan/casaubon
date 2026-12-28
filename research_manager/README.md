@@ -105,6 +105,61 @@ After checking the plan, `./rmgr run who-is-we --worker codex --jobs 2`
 starts the investigation. Substituting `same-warrant` in these commands
 selects the separate editorial investigation.
 
+### From the Genesis pilot to a longer campaign
+
+The [warrants programme](warrants.py) follows one question from the two
+pilots. What licenses the move from the words of a passage to the argument
+attributed to a speaker? The opening investigations include a sculptor
+addressing his own reason in [a quotation preserved in *Against Marcellus*](../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L784-L791).
+Both the analogy and the biblical quotation use *ποιήσωμεν*. The identity
+of the speaker and the work attributed to the addressee need separate evidence.
+The two occurrences can be inspected offline.
+
+```sh
+python3.12 -B -m casaubon.patristics marcellus 2.2.38
+python3.12 -B -m casaubon.patristics --concordance ποιήσωμεν --width 60
+```
+
+At the current checkout the programme offers 108 independent investigations,
+including the five editorial controls. The optional `--patch` adds 22 initial
+implementation assignments, including five Agda problems. Both modes allow
+up to two follow-ups per accepted task through four generations. The first
+pass with a critic per task would use 216 or 260 calls respectively. The
+2,000-call ceiling leaves room for follow-ups, retries and reviews. A campaign
+can finish early when no more work is warranted.
+
+This example **plans a new campaign** with a separate state directory. A fresh
+directory keeps earlier evidence available and outside the new storage scans.
+Task numbers, inboxes and scheduler locks are local to that directory. Run only
+one manager on a checkout at a time. In any new terminal, repeat the export
+before using the monitor, review or resume commands for this campaign. Unset
+`RMGR_STATE_ROOT` to return to the default manager.
+
+```sh
+export RMGR_STATE_ROOT="$HOME/.local/state/casaubon-readers"
+./rmgr init
+plan=$(mktemp)
+python3.12 -B -m research_manager.warrants --id readers-and-warrants \
+  --hours 48 --jobs 4 --calls 2000 --patch > "$plan"
+./rmgr campaign add "$plan"
+./rmgr plan readers-and-warrants --dry-run
+```
+
+Omit `--patch` at generation time for investigation only. The corresponding
+run command is `./rmgr run readers-and-warrants --worker codex --auto-revise`.
+For the patch version, the following command **starts paid workers and authorizes
+local execution and integration** under [unattended integration](#unattended-integration).
+The new definition pins the current commit. The earlier pilot keeps its own
+limits and review decisions.
+
+```sh
+./rmgr run readers-and-warrants --worker codex --rolling-head \
+  --implementation-followups --auto-verify --auto-revise --avoid-overlap \
+  --replan-minutes 60 --synthesis-every 20 --historian-every 10
+```
+
+### Campaign definitions
+
 Definitions are strict JSON. See [wills](examples/wills.json) for an example with
 explicit limits, including a fixed budget of 12 calls.
 Only id and objective are mandatory. Base defaults to HEAD, autonomy to investigate,

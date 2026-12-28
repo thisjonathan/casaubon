@@ -1,9 +1,11 @@
 # Which explanations travel to Babel?
 
-[Who is the “we” in Genesis?](divine-plurals.md) begins with a plural
-proposal followed by a singular report. The following comparison tests
-three predictions a reader might take from that case. These are
-editorial hypotheses. Their wording stays fixed when the passage changes.
+Why answer “let us descend” with a descent the narrator has already
+reported? At the [making of humanity](divine-plurals.md), a reader
+can move straight from the proposal to the account of its fulfilment.
+At Babel a reader who takes the same route will pass over the very
+verse that *Sanhedrin* cites. To see what survives the change of scene,
+we can hold three editorial predictions fixed.
 
 | Proposed reading of Genesis 1 | Prediction for a second divine plural |
 | --- | --- |
@@ -19,14 +21,57 @@ then proposes נֵרְדָה (“let us descend”, v. 7). Singular actions foll
 including the scattering in v. 8. Simply finding a singular somewhere
 in the passage would hardly be a test.
 
-The crucial observation comes from [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b).
-In its series of replies to arguments for several deities, the discussion
-pairs 1:26 with 1:27 and 11:7 with **11:5**. In the second pair the
-reader goes backwards and keeps the verb of descent. A rule requiring
-the cited answer to come later misses this choice. A rule requiring the
-same verb in both verses would miss the change from making to creating
-in the first pair. Neither observation by itself tells us why the plural
-was used. The appeal to heavenly counsel comes later in the discussion.
+The series of replies to arguments for several deities in
+[*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b) pairs 1:26 with
+1:27 and 11:7 with **11:5**. Compare the two replies with the one we
+could construct by choosing the scattering instead. The
+[local record](../../casaubon/plurals.py) takes just the singular
+actions identified here and in the [creation note](divine-plurals.md).
+We use the notes’ glosses to identify verbs and count a verse within
+two places in either direction as nearby. This distance includes both
+reported replies by design. The links locate passages whose editions
+we have not consulted for this test.
+
+| Reply to the plural | Singular selected | Later | Nearby | Same verb |
+| --- | --- | --- | --- | --- |
+| *Sanhedrin* 38b on 1:26, make | 1:27, create | Yes | Yes | No |
+| *Sanhedrin* 38b on 11:7, descend | 11:5, descend | No | Yes | Yes |
+| Editorial alternative on 11:7, descend | 11:8, scatter | Yes | Yes | No |
+
+The first and last rows look equally good if we ask whether the
+narrator goes on to describe a singular action. **The editorial step
+is to require the interpreter to cite that later action as the reply.**
+Only on that stronger reading does the choice of 11:5 defeat the
+prediction. It preserves the verb of descent, but making that continuity
+a requirement would cost us the move from making to creating in
+[Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm).
+Rabbi Samlai’s reply to the visitors in
+[*Genesis Rabbah* 8.9](https://sugya.org/book/bereshit-rabbah/8)
+provides a separate check. He too uses 1:27, appealing also to the
+possessive. The comparison covers the verb in that reply alone.
+The note supplies no choice for him at Babel.
+
+This is an instance of the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
+Keep the proposal and both available singulars. A report saying only
+that the reply is nearby would read identically for either Babel
+choice, although switching the citation reverses both the order and
+the verb comparison. With these two candidates, knowing which side
+of the proposal to look on recovers the citation. If two candidates
+lay on the same side, that shortcut would fail. The
+[offline comparison](../../tests/test_warrant_verse_order.py) also
+withdraws the citation altogether. Both singulars remain available,
+but neither can then be credited to the reader. Withholding only the
+gloss of 11:5 has a narrower effect. We can still tell that the reply
+looks backwards, even though we can no longer compare the verbs.
+
+Perhaps the point of the reply is simply to exhibit a singular divine
+act in the same episode. On that reading both Babel candidates qualify.
+To prefer descent *because* the verb recurs, we would want a gloss
+explaining why scattering would fail as an answer. Even that would
+leave the purpose of the plural to be explained. The subsequent appeal
+to heavenly counsel gives the household a place in deliberation.
+To see what it would take to assign the execution of a task as well,
+consider Philo’s account of the punishment.
 
 ## Who takes responsibility?
 

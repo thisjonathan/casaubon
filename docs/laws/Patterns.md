@@ -1057,6 +1057,88 @@ Existence of shared patterns neither pools grants nor recovers the
 product’s universal mapping property. The inequality example rules out
 an unrestricted extension. Some individual inequalities may still survive.
 
+### Does a maker need the powers he employs?
+
+In explaining the plural of Genesis 1:26, Philo gives the powers the
+mortal part of the soul to make and reserves the rational part for God.
+Suppose a reader of *On Flight and Finding* §§68–72 describes the
+powers as indispensable. What in the division of work would warrant
+that word? The [passage notes](../history/divine-plurals.md#why-would-a-creator-employ-help)
+make the difficulty acute. In *On the Confusion of Tongues* §175
+Philo denies that the Father needs help even as he describes work
+entrusted to the powers. We read the denial about making anything
+unaided as covering this very work.
+Both readings here use the local paraphrases. The linked editions
+were not consulted.
+
+The preceding transport theorem would apply if we had a total map
+preserving the whole signature. Here we have no counterpart in §175
+for the rational part as such. Even the work entrusted to the powers
+there is unspecified. We can compare the **positions in an assignment**
+without identifying the tasks. In [the local records](../../casaubon/plurals.py)
+each passage supplies its own occasion. From *Flight* take God, the
+powers and the mortal part, in that order. Send them to principal,
+recipient and task, leaving the rational part unmapped. Read these
+positions in §175 as Father, powers and entrusted work. No name is
+fixed across accounts. We keep one sort and three ternary predicates
+on these ordered positions, delegation, need and recorded denial of
+need. Only delegation is required to travel. The comparison leaves
+out address, audience, execution, product and responsibility. In
+particular, it cannot turn the [execution of punishment at Babel](../history/babel.md#who-takes-responsibility)
+into the making of a component.
+
+What ensures that the second step respects the first? In
+[`Partial.Map`](../../agda/Patterns.agda) a graph assigns at most one
+image to each value of each sort. A composite links x to z exactly
+when some y links them through both graphs. For a tuple to cross,
+every port must have such a path. Take the middle value at each port
+to form a single intermediate tuple. If both maps preserve a predicate,
+the first supplies its fact on this tuple and the second carries that
+fact to the destination (`Partial.preserve`). Thus any predicates
+selected on both legs survive. A missing path leaves the translation
+undefined. If both legs reflect a predicate, the same intermediate
+tuple carries its fact back in reverse order (`Partial.reflect`).
+
+In `Delegation` only one triple in each scene can bear a fact. Its
+three images are distinct and exhaust the target, so even the inverse
+on these positions preserves delegation. More generally, reflection
+of a predicate here is equivalent to having its source entry whenever
+the target entry occurs. Apply reflection to the displayed triple
+for necessity (`back`). For sufficiency, any target fact fixes all
+three positions, each with just one preimage, so the source entry
+supplies precisely the fact required (`lift-back`).
+
+Now keep the roles of *Flight* and add need at the target alone.
+**The editor supplies the inference that assigning this work means
+God could not do it unaided.** The trial still preserves every recorded
+fact in the three predicates going forward, yet reflection of need
+would put an entry in an empty source table (`no-reflection`).
+Neither historical record supplies that positive premise. Using §175
+as the destination instead defeats reflection of the *denial*
+(`no-denial-reflection`). The two failures have different force.
+The trial exposes what a reader would have to add, while §175 tests
+that addition against Philo’s own account. An empty table rules out
+membership in this record. It supplies no assertion by Philo of the
+opposite sign. This loss is an instance of the
+[criterion for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions).
+Once we keep only the assignment of roles, all three records give
+the same observation. No answer based on that observation alone can
+distinguish silence, affirmation and denial.
+
+A reader might mean that the powers are necessary **given a policy**
+of reserving certain acts to them. Philo’s explanation of punishment
+in *Confusion* §§180–182 gives that reading a motive. To establish
+incapacity we would need evidence that the Father could not perform
+the assigned work even if he chose to. Nor does §175 settle Cyril’s
+narrower objection to [other gods as helpers](../history/divine-plurals.md#what-can-a-comparison-carry-across)
+in *Against Julian* I.32–33. That comparison would need evidence
+identifying the powers as such gods and the task as making humanity
+in their image. Cyril’s record offers no delegation triple to test.
+
+Here every mapped position could be recovered, yet the reasons for
+employing a helper could differ. Even the positions can be lost when
+we compose two reductions of the fork.
+
 ### Where does a pair of choices disappear?
 
 Suppose two readers both choose c as the recipient in the source-only
@@ -1183,6 +1265,14 @@ budget accounting. Nor does minimality restore the assignments lost
 on the way to the edge, or give it the product’s universal property.
 
 ### Reproducing the query check
+
+Run `python3.12 -B -m unittest tests.test_warrant_partial` for the
+[delegation check](../../tests/test_warrant_partial.py). It compares the
+Agda entries with the two local records and a fresh copy of *Flight*
+with need added. On the three mapped values each search tries all
+27 functions, allowing collisions. The unique delegation map agrees
+with the composite. In each comparison adding both signs to the
+vocabulary leaves one forward map and eliminates the reverse map.
 
 The [independent check](../../tests/test_theorem_separating_questions.py)
 covers all eight selections of the three questions and all 24 candidate

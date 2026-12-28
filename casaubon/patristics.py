@@ -398,23 +398,27 @@ def note_tail_spans(key):
     return result
 
 
-def punctuation_spans(key, reference):
-    """Return ordered (start, end) pairs inside ‘…’ in one reading section.
+def punctuation_spans(key, reference, *, guillemets=False):
+    """Return ordered (start, end) pairs inside ‘…’ or, with guillemets=True, »…«.
 
     >>> from casaubon.patristics import punctuation_spans
     >>> punctuation_spans("arians-3", "62")
     [(116, 140), (275, 294), (395, 464), (1833, 1873)]
+    >>> punctuation_spans("marcellus", "2.2.38", guillemets=True)
+    [(836, 854)]
 
     Zero-based, half-open Unicode offsets slice read_edition(key)[2][reference].
-    Each U+2018 replaces any pending opener. The next U+2019 closes it,
-    even if it marks elision. The scan skips empty pairs and unmatched
+    Each selected opener replaces any pending opener. The next matching
+    closer ends the span, even if ’ marks elision in the default mode.
+    The scan skips empty pairs and unmatched
     marks and stops at the section boundary. A missing section raises
     ValueError. These punctuation candidates identify neither a speaker
     nor endorsement. The separate quotation_spans API reads TEI quotation
     markup independently of punctuation.
     """
     text = _section_text(_section_paragraphs(key, reference))
-    return [match.span(1) for match in re.finditer("‘([^‘’]+)’", text)]
+    pattern = "»([^»«]+)«" if guillemets else "‘([^‘’]+)’"
+    return [match.span(1) for match in re.finditer(pattern, text)]
 
 
 def quotation_spans(key, reference, *, include_rend=False, include_labels=False):
@@ -466,6 +470,35 @@ def _quotation_spans(parts, include_rend, include_labels):
             row += (tuple((a, b) for a, b in ranges),)
         result.append(row)
     return result
+
+
+def marcellus_quotation_chains(reference):
+    """Return one chain per visible quotation in this exact section, in order.
+
+    Each chain ends at the requested quotation. Its (reference, start, end,
+    label_spans) rows use quotation_spans(include_labels=True) offsets in
+    their own sections. Only an unlabelled opening block marked for merge
+    can continue a quotation ending the immediately preceding section.
+    Both rend spellings occur in the pinned edition. These links identify
+    neither a speaker nor endorsement. Missing sections raise ValueError.
+    """
+    _, body = _load_edition("marcellus")
+    previous = ()
+    for ref, paragraphs in _divisions(body):
+        parts = list(_visible_parts(paragraphs))
+        chains = []
+        for start, end, rend, labels in _quotation_spans(parts, True, True):
+            chain = ((ref, start, end, labels),)
+            if (start == 0 and not labels
+                    and rend in ("blockquote, merge", "blockquote; merge")):
+                chain = previous + chain
+            chains.append(chain)
+        if ref == reference:
+            return chains
+        # A second quotation can replace the opening continuation. Prose
+        # after the last quotation breaks the link to the next section.
+        previous = chains[-1] if parts and parts[-1][0] is not None else ()
+    raise ValueError(f"No section {reference} in marcellus.")
 
 
 def _enclosing_quote(quotes, start, end):

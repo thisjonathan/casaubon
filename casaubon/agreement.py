@@ -33,9 +33,12 @@ def edges(facets):
     return {e for f in facets for e in combinations(f, 2)}
 
 
+def _triangles(facets):
+    return {t for f in facets for t in combinations(f, 3)}
+
+
 def boundaries(facets):
-    triangles = {t for f in facets for t in combinations(f, 3)}
-    return [set(combinations(t, 2)) for t in triangles]
+    return [set(combinations(t, 2)) for t in _triangles(facets)]
 
 
 @lru_cache(maxsize=4096)
@@ -45,13 +48,51 @@ def betti1(facets):
     return len(pairs) - rank(map(set, pairs)) - rank(boundaries(facets))
 
 
+def inclusion(source, target):
+    """Image rank and a kernel basis for H₁(source) → H₁(target) over F₂.
+
+    Each input generates a complex by taking all subsets of its facets.
+    Vertex labels must be sortable and agree across the two complexes.
+    Each kernel entry gives source edges and target triangles bounding them.
+    """
+    source, target = maximal(source), maximal(target)
+    for face in source:
+        if not any(set(face).issubset(f) for f in target):
+            raise ValueError(f"Target lacks source face {face!r}")
+
+    old_edges = edges(source)
+    old = _triangles(source)
+    basis = {}
+    kernel = []
+
+    # Seed with source boundaries. Try direct fillings before patches.
+    def order(t):
+        return (t not in old, len(set(combinations(t, 2)) - old_edges), t)
+
+    for triangle in sorted(_triangles(target), key=order):
+        column = set(combinations(triangle, 2))
+        filling = {triangle}
+        while column:
+            # Eliminate every outside edge before pivoting on a source edge.
+            pivot = max(column - old_edges or column)
+            if pivot not in basis:
+                basis[pivot] = column, filling
+                if triangle not in old and pivot in old_edges:
+                    kernel.append(dict(cycle=sorted(column), filling=sorted(filling)))
+                break
+            boundary, chain = basis[pivot]
+            column ^= boundary
+            filling ^= chain
+    return dict(rank=betti1(source) - len(kernel), kernel=kernel)
+
+
 def triangle_class(facets, vertices):
     """Test the named cycle against *all* triangle boundaries in the complex."""
     vertices = set(vertices)
     if len(vertices) != 3:
         raise ValueError("Expected three distinct vertices")
     cycle = set(combinations(sorted(vertices), 2))
-    facets = tuple(tuple(f) for f in facets)
+    facets = maximal(facets)
     if not cycle <= edges(facets):
         return "absent"
     columns = boundaries(facets)
@@ -140,11 +181,51 @@ def components(facets):
 
 def incidence(left, right):
     """The component map in Mayer–Vietoris. Parallel edges must stay distinct."""
+    left, right = maximal(left), maximal(right)
     sides = [components(faces) for faces in (left, right)]
     places = [{x: i for i, xs in enumerate(side) for x in xs} for side in sides]
     shared = components(set(a).intersection(b) for a in left for b in right)
     columns = [{(i, lookup[group[0]]) for i, lookup in enumerate(places)} for group in shared]
     return dict(components=sides, intersection=shared, kernel=len(shared) - rank(columns))
+
+
+def component_map(x, y, z):
+    """Certify H₁(X ∪ Y ∪ Z) → H₁(Δ(vertices X) ∪ Y ∪ Z) over F₂.
+
+    Supply three facet families on shared sortable labels. X must have
+    vanishing H₁, Y and Z must be simplices, and the three vertex sets
+    must meet pairwise with empty triple intersection. Each contact
+    indexes an X component and names its target intersection component.
+    by_component[i]["Y"] and ["Z"] list the vertex lists of contacts
+    on each side, including empty lists for sides the component misses.
+    Source, target, rank (image), kernel and cokernel are dimensions.
+    """
+    x, y, z = map(maximal, (x, y, z))
+    if len(y) != 1 or len(z) != 1:
+        raise ValueError("Y and Z must each be a nonempty simplex")
+    a, b, c = set().union(*x), set(y[0]), set(z[0])
+    if not (a & b and a & c and b & c) or a & b & c:
+        raise ValueError("Expected pairwise contacts and no triple contact")
+    if betti1(x):
+        raise ValueError("X must have vanishing first homology")
+
+    info = incidence(x, y + z)
+    groups = info["components"][0]
+    location = {v: i for i, group in enumerate(groups) for v in group}
+    contacts = []
+    by_component = [dict(Y=[], Z=[]) for _ in groups]
+    for vertices in info["intersection"]:
+        i = location[vertices[0]]
+        side = "Y" if vertices[0] in b else "Z"
+        contacts.append(dict(vertices=vertices, component=i, side=side))
+        by_component[i][side].append(vertices)
+    # A pair in one X component maps to the target generator iff
+    # its contacts land on opposite sides of the hollow triangle.
+    image = int(any(row["Y"] and row["Z"] for row in by_component))
+    source = info["kernel"]
+    return dict(components=groups, contacts=contacts, by_component=by_component,
+                source=source, target=1,
+                rank=image, kernel=source - image, cokernel=1 - image)
 
 
 def census(families):

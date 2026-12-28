@@ -9,12 +9,137 @@ speech has sometimes carried just this weight in readings of Genesis.
 In [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm), the
 proposal נַעֲשֶׂה אָדָם (“let us make a human being”) gives way to the
 narrator’s וַיִּבְרָא (“and he created”). The speaker uses a plural.
-The narrator uses a singular. What would count as explaining both?
+The narrator uses a singular. One ancient attempt to explain how a
+single maker could issue a plural invitation takes us into a sculptor’s
+workshop.
 
-The following passage notes supply the evidence for an offline
-investigation. They paraphrase the linked editions and distinguish
-quotations from our proposed comparisons. None of these readings has
-been added to the registered dialogues.
+## The sculptor’s self-address
+
+In [Eusebius of Caesarea, *Against Marcellus* 2.2.38](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788),
+a sculptor has pictured the statue, worked out the proportions of
+its parts and prepared the bronze. Only as he turns to the physical
+work does he say
+*ἄγε ποιήσωμεν, ἄγε πλάσωμεν ἀνδριάντα* (“come, let us make, come,
+let us fashion a statue”). Whom could he be summoning at this late
+stage? He speaks to his own reason *πρὸς αὐτὸν ὡς πρὸς ἕτερον*,
+“as if addressing someone else”.
+
+The comparison turns on a second invitation. As God fashions a living
+figure from earth, he says *ποιήσωμεν ἄνθρωπον* (“let us make a human
+being”). This time the author spells out the contrast,
+*οὐκ ἄλλῳ τινὶ ἀλλὰ τῷ ἑαυτοῦ λόγῳ*, “to no one else but his own
+Word”. The Greek *λόγος* does double duty. As the sculptor addresses
+his reason, so God addresses his Word.
+
+In both halves of §38 *παρακελεύεται λέγων* (“he exhorts, saying”)
+might suggest that the speaker is calling in help. The order of the
+artist’s actions tests that inference. Before he speaks we read
+*συνειδώς τε ἑαυτῷ συνεργεῖν τὸν λόγον*, “aware that his reason works
+with him”. This is the reason by which he reckons and habitually acts.
+It has already served him in working out the proportions. What begins
+with “come” is the work on the bronze. If the exhortation itself
+proved that the speaker had recruited a separate helper, we would
+have to put a second craftsman in the workshop.
+
+What tells us where the example gives way to Scripture? The
+[offline reader](../../casaubon/patristics.py) finds *ποιήσωμεν* twice
+in `marcellus 2.2.38`, at `[679:688]` and `[836:845]` (counting characters
+from zero and stopping before the end index). The edition’s XML encloses
+both in a single quotation `[0:922]`. A reader given only the verb and
+that enclosing span would see the same evidence twice. Here a
+[single further distinction](../research/theory.md#how-much-must-accompany-the-conclusions)
+suffices. The printed guillemets enclose only the second occurrence,
+*»ποιήσωμεν ἄνθρωπον«* (`[836:854]`), precisely where the word following
+the verb names the human being.
+
+Counting speeches by pairs of marks would nevertheless mislead us.
+In [§37](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L785)
+the report of the Father’s words reads
+*»ποιήσωμεν ἄνθρωπον« ἔφη »κατ’ εἰκόνα ἡμετέραν καὶ ὁμοίωσιν«*.
+The intervening *ἔφη* (“he said”) belongs to the report. “In our image
+and likeness” continues the proposal by specifying how to make the
+human being. Two pairs thus divide one invitation, while in §38 the
+sculptor’s invitation goes unmarked despite the matching introductions.
+The punctuation helps locate the biblical wording in this edition.
+It cannot tell us who devised the comparison or whether the writer
+who transmits it endorses it.
+
+The [surrounding text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L781-L800)
+lets us trace the extract before asking whose voice we hear.
+The reader’s `marcellus_quotation_chains("2.2.38")`
+follows the edition’s `blockquote, merge` markings back through §37
+to Nr. 52, where Eusebius introduces a human analogy. Each portion
+keeps its place in its own section, §36 `[73:205]`, §37 `[0:369]` and
+§38 `[0:922]`. The distinction matters in [§31](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L766-L770),
+where the claim that human reason is one with the human being closes
+Nr. 55. After a few words of comment Eusebius opens Nr. 53. It is
+this discussion of God’s preparation for creation that continues into
+§32. A single label for §31 would blur the change of subject.
+
+To identify whose analogy we are reading requires a different clue.
+At §39 Eusebius signals intervening material (*μεθ’ ἕτερα*) before
+quoting Nr. 108. Two further extracts follow. Only after the quotation
+in [§41](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L797)
+closes does Eusebius name *Μάρκελλος* and charge that he
+*τὸν υἱὸν τοῦ θεοῦ ἐξωμόσατο*, “disowned the Son of God”. His opening
+words *διὰ τοσούτων* (“by all this”) point back over the evidence he
+has assembled. That backward reference and the objection to the
+analogy in §42 give us grounds to attribute the example to Marcellus
+through Eusebius. The charge is the critic’s verdict on the extracts.
+In the extract itself (§37) Marcellus excludes another god capable
+of fashioning alongside the Father while affirming the Word’s part
+in that very work.
+
+The analogy looks different when we ask who conceives the work.
+In §38 the sculptor plans the bronze statue through his reason
+before he begins to fashion it. In a separate
+quotation, [Nr. 54](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L794)
+(`marcellus 2.2.40`), God resolves to create, but it is the Word who
+goes forth and becomes *τοῦ κόσμου ποιητής*, “maker of the world”.
+The participle *ἑτοιμάζων*, “preparing”, refers back to that same
+Word, who was already preparing the world *ἔνδον νοητῶς*, “inwardly
+in thought”. Both accounts [distinguish preparation from outward work](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise).
+Yet if we follow the planner and maker from the workshop
+to the creation of the world, the sculptor corresponds to the Word,
+whereas in the exchange about the human figure he corresponds to
+the God who addresses the Word.
+
+For the making of the human figure we can stay within Nr. 52.
+Even if we set aside the closing claim of §38 that all creation came
+to be through the Word, §37 names the Word as *συμπαρών τε καὶ συμπλάττων*,
+present and fashioning alongside the Father. The relative clause
+*πρὸς ὃν ὁ πατὴρ* identifies the one to whom the Father speaks.
+Even without the participle, the invitation to God’s own Word in §38
+would settle whom he addresses. What we would lose is the explicit
+credit given to the Word for helping shape the human being.
+
+Does that share require a second acting subject? The end of Nr. 55
+gives the strongest reason to doubt it. There the human being and
+his reason are expressly “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
+yet in §38 the sculptor’s reason works with him (*συνεργεῖν*).
+Carry that identity across and both roles belong to one subject.
+In §42 Eusebius draws out the difficulty. If God and the Word in
+him are *ἓν καὶ ταὐτὸν*, how could anyone be his own father or son?
+The change from an assertion about human reason to a conditional
+about God matters. A reader who carries across only address and
+cooperation can distinguish Father and Word while accepting §37’s
+exclusion of another god. Neither reading divides up the work.
+
+**The editorial assumption would be to count every addressee who
+contributes as an external helper.** To warrant that step here we
+would need grounds for treating the Word as another maker in the
+very respect in which the sculptor only speaks *as if* to another.
+Even an instruction to begin work would fit the sculptor’s example.
+To establish a division of labour we would want to know which task
+the speaker entrusts to another, as we do when Philo distinguishes
+the parts of the soul or [assigns the execution of punishment at
+Babel](babel.md#who-takes-responsibility).
+
+The [Greek edition](../../sources/_texts/first1k/README.md#editions-and-reuse)
+is Klostermann’s (1906), digitized by Open Greek and Latin, First1KGreek
+(CC BY-SA 4.0). The other passage notes use the local paraphrases.
+Their external links give locators for editions not consulted here.
+None of these readings enters the registered dialogues.
 
 ## Why would a creator employ help?
 
@@ -84,6 +209,70 @@ being. This note relies on Domaradzki's discussion. Proclus supplies
 a philosophical comparison here, with no attribution to him of an
 interpretation of Genesis.
 
+### Who supplied the first vehicle?
+
+Suppose an abridgement named both parties and listed all three
+contributions to the living being. A reader could still give the
+first vehicle to the young gods. The Demiurge would retain the
+rational soul and the young gods their perishable constituents, so
+neither list would change. Even a reader who knew that two parties
+contributed to one being and found no component credited to both
+could make this mistake.
+
+The [local record](../../casaubon/plurals.py) therefore keeps the
+contributor, occasion, component and whole together. In *Flight*
+the two entries concern the formation of the composite human. One
+credits God with the rational part, the other the powers with the
+mortal part. These entries and the three in the report about Proclus
+answer the same question about divided work. We can pick out two
+parties contributing to one whole on one occasion in each account
+without identifying the powers with the young gods. The comparison
+leaves address, delegation and responsibility unspecified. At
+[Babel](babel.md#who-takes-responsibility), executing a punishment
+gives us no component of a composite to record.
+
+The [test for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions)
+applies whenever two assignments yield the same report. Any answer
+read off that report must agree across them. We can also tell when
+recombining the lists introduces an extra attribution. For
+each occasion and whole the [join](../research/observations.md#a-criterion-for-every-row)
+pairs every listed party with every listed component. Every original
+entry survives, since it supplied both halves of a match. Recovery
+is therefore exact if and only if the record contains every such pairing.
+In *Flight* the two entries yield four matches. The two additions
+give God the mortal part and the powers the rational part as well.
+One entry alone could only reproduce itself. Separate the occasions
+or the human beings in the [two-entry trial](../../tests/test_warrant_plural_1.py)
+and neither extra attribution arises.
+
+Could we repair the abridgement by saying how much work the parties
+share? Give the young gods a share in the vehicle **alongside** the
+Demiurge. Now return to the original account and give them a share
+in the rational soul instead. Both trial readings preserve every
+reported attribution. In each, the Demiurge supplies two components,
+the young gods supply two, and exactly one component is common to
+both. Even a reader given all three counts could still be wrong
+about the vehicle.
+
+To distinguish these two alternatives it suffices to say whether
+the record credits the young gods with the vehicle. The
+[comparison](../../casaubon/plurals.py) singles out the pairings
+that recombination adds. In the original record and the trial in
+which the gods share the rational soul, only recombination links
+them to the vehicle. In the other trial the link is already there.
+
+Both trials are editorial suppositions. A reader might take the
+division of work in the paraphrase of Domaradzki’s account to be
+exhaustive. To establish that the Demiurge alone supplied the
+vehicle we would need wording that reserves it to him or otherwise
+rules out overlap. Even crediting both parties with one component
+would leave open whether they performed the same operation.
+
+Neither the linked study nor Proclus’s text was consulted for this
+comparison. The same limit applies to the linked edition of *Flight*.
+Where a passage names only advisers, even the first step of assigning
+them work needs a separate warrant.
+
 ## What does consultation settle?
 
 [Genesis Rabbah 8](https://sugya.org/book/bereshit-rabbah/8) preserves a
@@ -124,13 +313,64 @@ humanity. He appeals to divine sufficiency. Philo's appeal to the same
 consideration makes it worth asking how much of Cyril's conclusion
 depends on his account of the image and the identity of the speaker.
 
-The smallest useful comparison records **who addresses whom, who
-consults whom, who assigns a task, who contributes to the result and
-who needs another's help**. A proposed correspondence can preserve one
-of these relations while leaving others undefined. Two makers of
-different parts may both contribute to a whole without performing the
-same operation together. A formulation that calls both of these
-arrangements “joint action” needs to say which one it means.
+Suppose we grant Cyril that the maker could have made humanity unaided.
+Why should that exclude a division of labour? **The editor would have
+to assume that whoever assigns work to another could not have done
+that work without the recipient.** On that assumption the maker’s
+sufficiency rules out delegation. We have no warrant here for attributing
+so general a maxim to Cyril.
+
+Philo’s *Confusion* §175 lets us test the maxim within a single passage.
+Take the Father, the powers and the work entrusted to them. The assignment
+holds, yet the Father’s ability to make anything unaided extends to that
+very work. These three terms give a counterexample. The inference would
+look quite different if “need” meant that, once a ruler has decided to
+reserve certain acts to others, carrying out **that policy** requires
+their participation. At [Babel](babel.md#who-takes-responsibility),
+for example, Philo assigns the execution of punishment to others
+to keep God the source of good (*Confusion* §§180–182). That motive
+explains why the ruler chooses other agents while telling us little
+about the limits of his power.
+
+The sharper objection from Cyril concerns *other gods*. A reader could
+restrict the maxim to recruiting independent divine makers whose image
+the human would then bear. Mapping Philo’s Father to Cyril’s maker
+preserves the denial of incapacity at the level of the principal. The
+comparison stops there. We lack grounds to identify the powers with
+other gods or their unspecified work in §175 with making a human in
+their image. A passage giving the powers that standing and that task
+would bring Philo’s example within the narrower objection. Until then
+I.32 still matters even to a reader convinced of divine sufficiency.
+
+### What does the assignment tell us on its own?
+
+In the [local model](../../casaubon/plurals.py) each reading has its own
+occasion. An address pairs a speaker with the one addressed, leaving
+any wider audience unrecorded. Consultation pairs a principal with an
+adviser, and making pairs an executor with a product. Delegation and
+need each specify a principal, a second party and a task. We keep the
+denial of need separate from the rejection of helpers. Joint work
+requires two parties engaged in the same operation, as in the quoted
+description of the Word fashioning alongside the Father at 2.2.37.
+Making different parts of a composite falls short of that test.
+
+The [experiment](../../tests/test_warrant_agency.py) asks about need
+only for triples recorded as delegations. In *Flight* §§68–72 the
+powers receive the mortal part. Taking this passage on its own leaves
+need unsettled. Removing just the denial from the record of *Confusion*
+gives the same result. By contrast, the angels’ deliberation in
+*Genesis Rabbah*, the Word’s collaboration and Cyril’s rejection of
+outside helpers supply no assignment to test. In particular, Cyril’s
+objection cannot count as a second example of delegation without need.
+
+This is an instance of the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
+Keep every detail of the assignment fixed and allow the record to
+include or omit the denial. A reader given the assignment alone receives
+the same report in both cases and must return the same answer, although
+only one record refutes the maxim. For these two alternatives it suffices
+to record whether the denial covers this very task. The calculation
+checks the pairing. The judgment that “anything”
+in §175 covers the work of the powers belongs to the reading.
 
 The chronology limits what these parallels can show.
 [Philo](https://plato.stanford.edu/entries/philo/) writes in the Second

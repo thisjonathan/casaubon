@@ -4,5 +4,6 @@ __pycache__/
 _build/
 dist/
 /cycles.html
+/patterns.html
 .venv/
 .DS_Store

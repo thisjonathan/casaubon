@@ -23,11 +23,11 @@ The evidence for this comparison comes from the [local dossier](../../sources/_r
 It preserves an English excerpt of Cyril, editorial accounts of Maximus’s
 arguments with short Greek search cues, and a summary of van Loon’s
 published interpretation. The links identify the dossier’s references.
-For the comparison of touch and voice below I checked the surrounding
+The earlier comparison of touch and voice reports a check of the surrounding
 Greek of *Opuscula* 7 and 8 in the [electronic text of PG 91](https://migne.app/pg/91/opuscula/).
-This is a reading of that transcription. A collation of editions and
-an independent check of Cyril’s translation and van Loon’s article
-remain outside the comparison.
+The test of rival readings below uses only the local records and that
+account. I have not independently consulted the linked texts, Cyril’s
+translation beyond the excerpt or van Loon’s article for this test.
 
 ## From the table to the miracle
 
@@ -227,8 +227,9 @@ In the last two rows the question of divine efficacy is equally open,
 yet only the reader who suspended judgment can complete the argument
 by adding permissions. The reader who assigned the expression in
 *Opusculum* 7 to the activity of the flesh would have to **revise**
-that judgment, since for this trial I allow at most one assignment of
-that expression at a time.
+that judgment. In this trial the only argument for common power in 7
+requires the divine reading, and I allow at most one assignment of
+the expression at a time.
 That convention concerns the interpretation of one phrase, while both
 natural activities can still be affirmed. None of the four selections
 supplies a denial of common divine efficacy under any of these choices.
@@ -249,6 +250,114 @@ but withholds the link to the iron still lacks an identification of
 that cause in *Opusculum* 8. On the broader reading of the exclusion
 this leaves only the objection to divine reference, where the original
 comparison yielded a conflict.
+
+### Can the possessive make a difference to the gloss?
+
+Imagine two readers who agree that Christ’s hand moved humanly.
+At 85C–88A in *Opusculum* 7 one understands “his essential activity”
+as the divine working that gives life. The other takes touch and voice
+as clues to the activity proper to the flesh. Both can take “his” to
+refer to Christ. What divides them is which activity the relative
+clause describes. In the trial the first reader can identify the power
+at work in both signs, while the second has grounds for attributing
+the bodily acts to the flesh. Neither has yet said what Cyril counts.
+
+Let both suspend the inference from the iron in *Opusculum* 8 and
+grant no further permissions. Asked whether the singular names the
+divine activity alone, they give identical answers in all four works.
+Both early selections leave it open, while the two later replies
+already identify the referent. Now suppose both editors agree that
+**the power that gives life through both means exhausts the reference
+of the singular**. Only the first reader can use this assumption in
+7. The second still lacks the identification of that power there.
+In 8 both lack it, and in the later works neither needs the step.
+Asking only whether the gloss succeeds everywhere would conceal the
+entire change. Both readers would still fall short.
+
+The step is necessary here because the only other positive route to
+divine reference starts from an express gloss in a later reply.
+The early prohibitions can raise an objection for both readers, but
+cannot distinguish them. Taking the lesson about union to fix the
+referent likewise gives both readers the same result on that separate
+question. If the concurrence of the signs at 85D–88A is precisely what
+Cyril calls one, the singular could name the activities in union
+even if the power restoring life is divine. An explicit identification
+of what Cyril calls one with the divine activity shared with the
+Father, like the reply at 344A–D, would answer that objection in 7.
+The dossier supplies no such identification there.
+
+There is a limit to this test. Replace the first reader with one who
+reserves judgment on the essential activity. That reader alone could
+still adopt the divine reading. Offering it to both would ask the
+second reader to retract the human reading. **No common addition**
+that respects both commitments can now distinguish their answers
+about divine reference. Yet they already differ over whether the
+essential activity in 7 belongs to the flesh. The choice of question
+determines which disagreement comes into view.
+
+This is an instance of the [argument from outstanding premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+with a restriction on possible partners. For any difference in verdict,
+choose a work and a sign that one reader alone can prove. Keep just
+the additions needed for a minimal proof on that side. Removing the
+rest cannot supply the missing sign to the other reader or violate
+either reader’s constraint against rival assignments. Conversely any
+such compatible request that leaves the other side without that sign
+distinguishes the readings. We can therefore minimize across works
+and signs after testing each request against both readings. The same
+permission travels to every work, while each proof uses only local
+clauses.
+
+That argument assumes that the editor may offer the smaller proof
+on its own. To see why this matters, keep the reader who takes “his
+essential activity” as divine and compare that reader with one who
+reserves judgment. As before, letting the power determine the referent
+suffices by itself to separate their answers in 7. But suppose the
+editor offers that step only together with the divine reading of
+“his essential activity.” The second reader can now make the very
+inference that distinguished the first. Their answers coincide in
+all four works because the convention has settled the disputed reading
+for them.
+
+Suppose instead that the only offer couples the same step with the
+broad reading of the prohibition at 85D–88A. Both readers now have
+grounds to oppose divine reference in 7, yet the first alone also has
+grounds to affirm it. The whole pair is the smallest permitted addition
+that distinguishes them. Counting only unopposed affirmations would
+miss the difference. As in the [argument about admissible assignments](../research/theory.md#when-do-shared-permissions-force-a-clash),
+we must ask which proofs each complete offer supplies before discarding
+larger offers. Neither editorial convention settles how Maximus himself
+understood the prohibition.
+
+### Can cooperation establish identity of power?
+
+Consider again the reader who takes touch and voice to be bodily acts.
+At 85C–88A the flesh can give life because it is united to the Word
+(`coworker`), while the command displays divinity and the touch humanity
+(`division`). Suppose the reader takes the power conveyed by the united
+flesh to be **the very divine power displayed in the command**. There
+is now a reason to identify the power without changing the reading of
+“his essential activity.” The comparison with the hands and voice in
+8 still bears only on what the body does.
+
+This is a hypothetical inference by the editor. A reader can grant
+that the flesh cooperates in restoring life and still take the two
+signs to exhibit distinct activities acting together. To decide between
+these accounts we would need to see whether the argument at 85C–88A
+attributes the command’s own efficacy to the touch or only credits the
+united flesh with giving life. The relative clause lists acts proper
+to the activity. It does not settle that question. Nor does the separate
+claim that the singular teaches union (`union`) supply the missing link.
+
+With the bodily reading fixed, the [shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash)
+now gives a different answer to the last row of the table. The new
+inference supplies the missing proof in 7, while 8 still needs the
+identification drawn from the iron. Together these two additions suffice
+for common efficacy in all four works. **Both readings of the singular
+remain open in 7.** Even a reader who grants the hand the power of
+the command could take Cyril to name the activities in union. To obtain
+unopposed divine reference throughout, the reader must also take that
+power to exhaust the meaning of the singular and withhold the broad
+exclusion in the early works.
 
 ## Can the same gloss stand in all four works?
 
@@ -433,7 +542,52 @@ for given in (set(), {"essential-is-human"}, {"iron-identifies-power"}):
         groups = common_bridges(sign, trial=True, given=given)
         print(sign, sorted(sorted(g) for g in groups))
 PY
-python3.12 -B -m unittest tests.test_reception
+python3.12 -B -m unittest tests.test_reception tests.test_warrant_receivers
+```
+
+To compare the two readers, keep the trial clauses fixed and supply
+their initial permissions separately. The [independent check](../../tests/test_warrant_receivers.py)
+evaluates the signs directly for every compatible addition to each
+tested pair. An empty addition witnesses a difference already visible,
+whereas an empty family means no common addition distinguishes them.
+
+```python
+from casaubon.reception import distinguishing_bridges
+
+human = {"essential-is-human"}
+divine = {"essential-is-divine"}
+q = "divine-referent"
+assert distinguishing_bridges(q, divine, human, trial=True) == {frozenset({"power-as-referent"})}
+assert distinguishing_bridges(q, set(), human, trial=True) == set()
+assert distinguishing_bridges("flesh-essential", set(), human, trial=True) == {frozenset()}
+```
+
+Here `admissible` lists additions to both starting readings. Omitting
+it allows every compatible addition. An empty list permits no offer,
+while `[set()]` tests the starting readings alone.
+
+```python
+power = "power-as-referent"
+agree = {power, "essential-is-divine"}
+clash = {power, "broad-exclusion"}
+assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[agree]) == set()
+assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[clash]) == {frozenset(clash)}
+```
+
+To offer cooperation as a further possibility, pass
+`trial=COOPERATION_TRIAL` to the same functions. This doubles the trial’s
+48 compatible assignments to 96. Only a reader who selects
+`union-conveys-command-power` uses the new inference. The [regression
+tests](../../tests/test_warrant_receiver_1.py) drop each premise in turn
+and check the four separate readings at each minimum.
+
+```python
+from casaubon.reception import COOPERATION_TRIAL, read, unopposed_bridges
+
+bodily = {"essential-is-human"}
+print(read("op7", trial=COOPERATION_TRIAL, bridges=bodily | {"union-conveys-command-power"}))
+for claim in ("divine-both", "divine-referent"):
+    print(unopposed_bridges(claim, trial=COOPERATION_TRIAL, given=bodily))
 ```
 
 For unopposed agreement, `unopposed_bridges` accepts a question or its

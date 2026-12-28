@@ -81,8 +81,66 @@ require only two premises, counting each premise once per side.
 Eight require three and eight require four. If we keep each fragment’s
 mapping intact, however, the minimum rises to three grants. Only John
 paired with Augustine or with [`1439`, Florence](../../sources/09-florence/case.json)
-attains that minimum. How do the losses of individual conclusions
-fall among the pairs of witnesses?
+attains that minimum. Could the two readers recover a common argument
+simply by agreeing to draw another inference?
+
+### What would John’s reader have to concede?
+
+On the registered readings even an editor free to use every rule
+has nowhere to begin. The two lists of premises have nothing in
+common. Suppose instead that J concedes for argument’s sake that
+Father and Son together are the origin of the Spirit. Though John’s
+relative clause supplies no such premise, the concession gives the
+readers a common starting point. They can still disagree over the
+very next step.
+
+Let J retain John’s direct statement and allow no inference, while
+A takes joint origin alone and allows only `jointfather`. Each can
+still affirm procession from the Father. Yet J might take the joint
+attribution to concern Father and Son only as a pair and ask what
+warrants naming either contributor separately. **The editor reads
+“from” inclusively** at precisely this step. A accepts that reading
+for the inference to the Father. J can withhold it without withdrawing
+the affirmation learned from John. These permissions belong to the
+constructed readers. The Latin excerpts give us no exchange of
+concessions between their authors.
+
+Only J’s acceptance of `jointfather` is needed. The other
+[rule](../../casaubon/corpus.py) concluding procession from the Father,
+`solefather`, requires an exclusive origin which neither grants and
+no rule derives. Thus even agreement on every other rule would leave
+the common question OPEN in this fragment. Accepting `jointfather`
+leaves each reader’s conclusions about procession intact, but now both
+can cite the same argument.
+
+This example is minimal if we count each grant and permission once
+per reader and require a repair by rules alone. A repair needs at
+least one premise held by both, since every rule requires evidence.
+That premise cannot be the answer itself, or the readers would already
+share a proof. Each therefore needs at least one further input to
+succeed privately. J’s direct affirmation and A’s permission bring
+the total to four. Dropping J’s concession preserves both answers
+while putting repair beyond the reach of any rule change. Reading
+Augustine’s excerpt as a count alone goes further and costs A the
+answer itself. To defend the premise one would need the identification
+of the contributors in the preceding argument. To defend the inference
+one would also need grounds for naming the Father separately.
+
+The [least support argument](#why-do-all-the-denials-survive) explains
+both this result and the [two routes to suffering](../studies/04-ephesus.md#can-two-readers-agree-on-every-premise-and-still-lack-a-common-proof).
+Fix the common grants and allow any additional registered permissions.
+For each proof on those grants, retain just the rules still missing
+from the common stock. Discard proper supersets, since a smaller request
+already suffices. Every successful extension contains a remaining
+request, as we can take its proof and remove redundant requirements.
+Conversely, once each reader accepts the rules still missing on their
+side, both can replay the proof. In the suffering example either reader can
+yield, one by accepting `cross`, the other by accepting `passion`.
+Here there is just one request. The two private answers alone tell us
+neither who must yield nor whether a rule could help at all.
+
+Returning to the documents, we can now hold all the editor’s rules
+fixed and ask how often the premises themselves prevent agreement.
 
 ## Which pairs lose a sign?
 
@@ -581,11 +639,20 @@ each old success to the blocks it meets. Those images are exactly
 the groups admitting representatives, since we can drop all but one
 name per block without losing the common proof.
 
+The [permission test](../../tests/test_warrant_public_proof.py) uses
+`rule_repairs(left, right, claim)` in [standpoints](../../casaubon/standpoints.py).
+Each pair lists extra rules for the left and right readers respectively.
+An empty family means no repair is possible. A pair of empty sets
+means the proof is already shared. The test independently tries each
+single acceptance by forward inference after every deletion of the
+four inputs, including deletion of none. Rule restrictions apply only
+in this experiment. The dialogues above use the full calculus.
+
 From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
 offline.
 
 ```sh
 python3.12 -B dialogue.py --common John1526 Augustine5
-python3.12 -B -m unittest tests.test_inquiry_common_ground tests.test_document_partition
+python3.12 -B -m unittest tests.test_inquiry_common_ground tests.test_document_partition tests.test_warrant_public_proof
 ```

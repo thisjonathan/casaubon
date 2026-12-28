@@ -549,3 +549,46 @@ module Permissions where
     no-reconciliation : Pair.Reconcile → ⊥
     no-reconciliation join =
       no-transfer (snd (Pair.transfer (fst individual) (snd individual)) join)
+
+-- Only cycles and evidence of fillings are needed. No quotient or
+-- decision procedure for the boundary predicate is assumed.
+module Persistence where
+  record Stage : Set₁ where
+    field
+      Cycle : Set
+      Boundary : Cycle → Set
+  open Stage
+
+  record Map (X Y : Stage) : Set where
+    constructor map
+    field
+      send : Cycle X → Cycle Y
+      preserve : ∀ {z} → Boundary X z → Boundary Y (send z)
+  open Map
+
+  Survives : (X : Stage) → Cycle X → Set
+  Survives X z = Boundary X z → ⊥
+
+  pullback : ∀ {X Y} (f : Map X Y) {z} →
+             Survives Y (send f z) → Survives X z
+  pullback f survives filling = survives (preserve f filling)
+
+  -- Commutation at this cycle suffices, even without equality of maps.
+  through : ∀ {X Y Z} (h : Map X Z) (f : Map X Y) (g : Map Y Z) (z : Cycle X) →
+            send g (send f z) ≡ send h z →
+            Survives Z (send h z) → Survives X z × Survives Y (send f z)
+  through {Z = Z} h f g z eq survives = pullback h survives , pullback g (at-image eq)
+    where
+    at-image : ∀ {w} → w ≡ send h z → Survives Z w
+    at-image refl = survives
+
+  Everywhere : ∀ {X Z} → Map X Z → Cycle X → Set₁
+  Everywhere {X} {Z} h z =
+    (Y : Stage) (f : Map X Y) (g : Map Y Z) →
+    ((x : Cycle X) → send g (send f x) ≡ send h x) → Survives Y (send f z)
+
+  criterion : ∀ {X Z} (h : Map X Z) (z : Cycle X) →
+              Permissions.Exact (Everywhere h z) (Survives Z (send h z))
+  criterion {Z = Z} h z = Permissions.exact
+    (λ all → all Z h (map (λ x → x) (λ b → b)) (λ _ → refl))
+    (λ far Y f g commute → snd (through h f g z (commute z) far))

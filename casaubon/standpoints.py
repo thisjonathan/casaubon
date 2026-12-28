@@ -81,6 +81,22 @@ def ground_gaps(left: Reader, right: Reader, claim: str) -> dict[Reader, tuple[R
             for route in sorted(routes, key=lambda r: (sorted(r.grants), sorted(r.accepts)))}
 
 
+def rule_repairs(left: Reader, right: Reader, claim: str) -> frozenset[
+        tuple[frozenset[str], frozenset[str]]]:
+    """Minimal extra rule names (left, right) for a shared proof of one sign.
+
+    Grants stay fixed. No pairs means impossible, a pair of empty sets
+    means already shared. The opposite sign is independent.
+    """
+    shared = left.common(right)
+    routes = grounds(shared.grants, RULES.keys() - shared.accepts, claim)
+    # Once grants are fixed, different routes can require nested permissions.
+    # Each disputed name is missing on at least one side, so splitting these
+    # sets by reader preserves and reflects inclusion.
+    needs = theory.minimal(route.accepts for route in routes)
+    return frozenset((names - left.accepts, names - right.accepts) for names in needs)
+
+
 @dataclass(frozen=True)
 class JointGaps:
     additions: frozenset[tuple[Reader, Reader]]
