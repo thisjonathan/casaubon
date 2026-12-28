@@ -276,13 +276,9 @@ by their locators and minimize again. Starting with the unedited passage
 requirements would lose the very route through `cross` that the shorter
 reading needs.
 
-The same distinction matters for [Gregory’s Letter 101](../../sources/catalog.json#L176-L189).
-The catalog reads the contrast between flesh and divinity as a statement
-about capacity. The [mapping for `Gregory101`](../../sources/12-gregory/case.json)
-goes further by affirming human suffering and denying divine suffering
-as events. Withholding both judgments leaves the direct title
-*Theotokos* intact. Dropping their shared locator would also remove
-the title, although the dispute over capacity gives no reason to do so.
+The scale of withdrawal can even decide whether an unrelated conclusion
+survives, as the [trial with Gregory’s Letter 101](#can-a-reader-withhold-the-passion-claims-and-keep-marys-title)
+illustrates.
 
 The Python function `clash_requirements` returns both scales for one
 pool. Each triple lists evidence pairs, required rule permissions and
@@ -402,21 +398,96 @@ assert r["baseline"] == ["priorabsence(word)"] and r["truncated"]
 assert r["repairs"] == [{"drop": ["Arius"], "keep": ["325", "381"]}]
 ```
 
+### Can a reader withhold the passion claims and keep Mary’s title?
+
+In [Gregory’s Letter 101, contrast of flesh and divinity](../../sources/catalog.json#L175-L190),
+the catalog glosses the adjectives in terms of capacity. The
+[mapping for `Gregory101`](../../sources/12-gregory/case.json) goes further.
+It affirms that the Word suffered in the human respect and denies that
+he suffered in the divine respect. A reader who takes the adjectives
+alone as evidence might suspend both judgments. Why should that cost
+the reader Gregory’s affirmation of *Theotokos*? The three grants
+share a single locator in the mapping.
+
+To make the cost visible, suppose a reader **denies** that the Word
+suffered in the flesh and **affirms** that he suffered in his divinity.
+These hypothetical commitments go beyond suspending judgment. Neither
+is attributed here to Gregory or Cyril. With
+[`Cyril12`, Anathema 12](../../sources/catalog.json#L125-L139)
+in the pool, dropping whole documents to clear both clashes removes
+both witnesses. Even dropping just the relevant passages loses the
+only grant of the title, since it goes with Gregory’s passion claims.
+
+At the level of individual grants the title survives. Both repairs
+withdraw Gregory’s two event claims and Cyril’s direct affirmation of
+suffering. They differ over Cyril’s second clause. As long as the
+reader accepts [`cross`](../../casaubon/corpus.py#L72-L73), crucifixion
+in the flesh still entails suffering in the flesh, so the crucifixion
+grant must go too. Withholding that inference lets the reader keep
+the grant. Neither choice alters the registered reading or establishes
+which inferences the authors accepted. The external editions were
+not consulted.
+
+The Python function `preserving_repairs` tests whether the **pool**
+can still prove each signed formula in `preserve`. Cyril’s selected
+anathema alone supplies no proof of the title. Establishing
+[agreement between speakers](../research/sign-repair.md#which-agreements-survive)
+would require a surviving proof in each speaker’s separate account.
+
+```python
+from casaubon.conflicts import preserving_repairs
+
+trial = dict(docs=["Cyril12", "Gregory101"], preserve=["theotokos(mary)"],
+             assumptions=[("H", "!suffered(word,human)"), ("D", "suffered(word,divine)")],
+             max_requirements=13, max_combinations=5)
+grants = preserving_repairs(**trial, unit="grant", rules=["cross"])
+passages = preserving_repairs(**trial, unit="passage", rules=["cross"])
+fixed = preserving_repairs(**trial, unit="grant")
+assert not any(r["truncated"] for r in (grants, passages, fixed))
+assert len(grants["repairs"]) == 2 and passages["repairs"] == ()
+assert fixed["repairs"] == tuple(pair for pair in grants["repairs"] if not pair[1])
+for evidence, rules in grants["repairs"]:
+    print(evidence, rules)
+```
+
+Each pair lists withdrawn evidence and withdrawn rule labels. Evidence
+keys pair a document with a signed grant (the default) or a passage
+locator. Trials and unlisted rules stay fixed. An empty family `()`
+means no repair exists, while `(((), ()),)` means the unchanged pool
+already meets every condition.
+
+The [support argument](../research/sign-repair.md#why-can-an-apparently-redundant-grant-matter)
+applies at either scale. Withdrawals cannot introduce a new proof, so
+only clashes in `baseline` need attention. For each clash, every union
+of an affirmative support and a negative support must lose at least
+one member. Among the inclusion-minimal sets meeting all these unions,
+the search keeps those that leave one support intact for each protected
+sign. A larger withdrawal cannot restore a lost proof.
+
+Both limits are nonnegative integers and default to 4096 each. After
+graph construction, `requirement_checks` counts relevant proof steps,
+premise unions and opposing support pairs. `combination_checks` counts
+extensions of candidate withdrawals by one member of the next distinct
+union. The grant example uses 13 and 5 respectively. Products that
+would exceed a limit stop the search before that product, returning
+`truncated=True` and `repairs=None`. Subset and survival tests are
+outside these counts. Time and space can grow exponentially.
+
 ### How does a trial preserve a denial?
 
 The [Cairo mapping for §§4–5](../../sources/07-wills/case.json) affirms
 union and denies fusion. A reader who accepts both grants can keep
 Cairo. A trial affirming `fusion` instead would clash with the text.
 
-Both `analyze` and `repairs` take `assumptions` as an iterable of ordered
-`(name, formula)` pairs. The first field labels the trial and the
+`analyze`, `repairs` and `preserving_repairs` take `assumptions` as an
+iterable of ordered `(name, formula)` pairs. The first field labels the trial and the
 second supplies its hypothetical grant.
 For example, `("union", "fusion")` affirms fusion under the name
-`union`, so the only repair drops Cairo. Reversing the pair affirms
+`union`, so the only whole-document repair drops Cairo. Reversing the pair affirms
 union and leaves Cairo’s denial of fusion unchallenged.
 
 A tuple, list or one-shot iterator can supply the two fields in order.
-Both searches reject a row implementing `collections.abc.Set`, including
+All three reject a row implementing `collections.abc.Set`, including
 `set` and `frozenset`, with `ValueError` before the search begins. Set
 membership alone cannot say which field supplies the grant. A set of
 document keys such as `docs={"2014"}` remains valid because every key

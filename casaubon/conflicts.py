@@ -11,7 +11,7 @@ from .dialogue import clashes, close, flip, status, typed
 from .provenance import build_graph, minimal_requirements
 from .registry import DOCS
 from .sensitivity import _selection
-from .supports import _omissions, _subgraph
+from .supports import _cut_family, _omissions, _signed_claims, _subgraph
 from .theory import minimal
 
 
@@ -47,6 +47,10 @@ def _document_keys(docs):
 def _inputs(docs, assumptions, max_checks):
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
+    return _pool(docs, assumptions)
+
+
+def _pool(docs, assumptions):
     books = _document_keys(docs)
     for code in books:
         if code not in DOCS:
@@ -357,6 +361,57 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
             keep = [key for key in books if key not in removed]
             if not clashes(close(keep, local)):
                 record(drop, keep)
+    return report
+
+
+def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), unit="grant",
+                       max_requirements=4096, max_combinations=4096):
+    """Minimal pooled withdrawals clearing all clashes and retaining each signed goal.
+
+    A repair pairs withdrawn (document, grant or locator) keys with rule labels.
+    Trials and unlisted rules are fixed. Charge steps, premise unions and
+    opposing support pairs to max_requirements, then cut extensions to
+    max_combinations. Either cutoff gives repairs=None instead of a partial family.
+    """
+    for name, limit in (("max_requirements", max_requirements),
+                        ("max_combinations", max_combinations)):
+        if type(limit) is not int or limit < 0:
+            raise ValueError(f"{name} must be a nonnegative integer.")
+    books, trials = _pool(docs, assumptions)
+    goals = _signed_claims(preserve)
+    labels = _selection(rules, RULES, "rule")
+    graph = build_graph(books, {literal: name for name, literal in trials.items()})
+    # Withdrawals can only lose proofs, so these are all possible clashes.
+    baseline = sorted(clashes(graph))
+    roots = set(goals).union(baseline, map(flip, baseline))
+    result = minimal_requirements(dict(graph=_subgraph(graph, roots), signs=sorted(roots)),
+                                  unit=unit, rules=labels, max_checks=max_requirements)
+    report = dict(documents=books, assumptions=trials, preserve=goals, rules=labels,
+                  unit=unit, baseline=baseline, max_requirements=max_requirements,
+                  requirement_checks=result["checked"], max_combinations=max_combinations,
+                  combination_checks=0, truncated=True, repairs=None)
+    if result["truncated"]:
+        return report
+    families = result["families"]
+    survivors = [families[p] for p in goals]
+    if not all(survivors):
+        report.update(truncated=False, repairs=())
+        return report
+
+    # Each union is one way to prove both signs. Hit all unions together,
+    # since cutting one clash can also destroy a required proof elsewhere.
+    routes = set()
+    for claim in baseline:
+        left, right = families[claim], families[flip(claim)]
+        cost = len(left) * len(right)
+        if report["requirement_checks"] + cost > max_requirements:
+            return report
+        report["requirement_checks"] += cost
+        for (a, r), (b, s) in product(left, right):
+            routes.add((tuple(sorted(set(a).union(b))), tuple(sorted(set(r).union(s)))))
+    ordered = sorted(routes, key=lambda pair: (len(pair[0]) + len(pair[1]), pair))
+    cuts = _cut_family(ordered, survivors, report)
+    report.update(truncated=cuts is None, repairs=cuts)
     return report
 
 
