@@ -338,6 +338,121 @@ module Conjunctive (S : Signature) (V : Sort S → Set) where
                   ≡ assign w s x
   returns k w s x = round-trip k s (assign w s x)
 
+-- Work over the common relational vocabulary. Each leg chooses which
+-- predicates to preserve. A graph need not give every element an image.
+module Partial where
+  open import Agda.Builtin.Sigma using () renaming (Σ to Exists; _,_ to ⟨_,_⟩; fst to mid; snd to legs)
+
+  record Map {Σ : Signature} (A B : Model Σ) : Set₁ where
+    constructor graph
+    field
+      link : (s : Sort Σ) → D A s → D B s → Set
+      functional : ∀ s x {y z} → link s x y → link s x z → y ≡ z
+
+    Across : (r : Rel Σ) → ((i : Port Σ r) → D A (sortAt Σ r i)) →
+             ((i : Port Σ r) → D B (sortAt Σ r i)) → Set
+    Across r xs ys = ∀ i → link (sortAt Σ r i) (xs i) (ys i)
+
+    Preserves Reflects : Rel Σ → Set
+    Preserves r = ∀ xs ys → Across r xs ys → Fact A r xs → Fact B r ys
+    Reflects r = ∀ xs ys → Across r xs ys → Fact B r ys → Fact A r xs
+  open Map public
+
+  compose : Map B C → Map A B → Map A C
+  link (compose {B = B} g f) s x z =
+    Exists (D B s) λ y → link f s x y × link g s y z
+  functional (compose g f) s x ⟨ y , (p , q) ⟩ ⟨ y′ , (p′ , q′) ⟩
+    with functional f s x p p′
+  ... | refl = functional g s y q q′
+
+  -- Recover one middle tuple from the witnesses at the ports.
+  preserve : {Σ : Signature} {A B C : Model Σ} → (g : Map B C) (f : Map A B) (r : Rel Σ) →
+             Preserves g r → Preserves f r → Preserves (compose g f) r
+  preserve g f r outer inner xs zs path h =
+    outer (λ i → mid (path i)) zs (λ i → snd (legs (path i)))
+      (inner xs (λ i → mid (path i)) (λ i → fst (legs (path i))) h)
+
+  reflect : {Σ : Signature} {A B C : Model Σ} → (g : Map B C) (f : Map A B) (r : Rel Σ) →
+            Reflects g r → Reflects f r → Reflects (compose g f) r
+  reflect g f r outer inner xs zs path h =
+    inner xs (λ i → mid (path i)) (λ i → fst (legs (path i)))
+      (outer (λ i → mid (path i)) zs (λ i → snd (legs (path i))) h)
+
+module Delegation where
+  open Partial
+  open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+  open import Agda.Builtin.Sigma using () renaming (_,_ to ⟨_,_⟩)
+
+  data Role : Set where principal recipient task : Role
+  data Relation : Set where delegates needs denies : Relation
+
+  S : Signature
+  S = record { Sort = ⊤ ; Name = ⊥ ; kind = λ ()
+             ; Rel = Relation ; Port = λ _ → Role ; sortAt = λ _ _ → tt }
+
+  -- Each predicate can occur only on the displayed triple.
+  scene : {X : Set} → (Role → X) → (Relation → Set) → Model S
+  scene {X} row table = model (λ _ → X) (λ ()) λ r xs →
+    table r × (∀ i → xs i ≡ row i)
+
+  flight confusion trial : Relation → Set
+  flight delegates = ⊤
+  flight needs = ⊥
+  flight denies = ⊥
+  confusion delegates = ⊤
+  confusion needs = ⊥
+  confusion denies = ⊤
+  trial delegates = ⊤
+  trial needs = ⊤
+  trial denies = ⊥
+
+  -- nothing represents the rational part, outside the assigned work.
+  source = scene just flight
+  roles = scene (λ i → i) flight
+
+  forget : Map source roles
+  link forget _ x y = x ≡ just y
+  functional forget _ _ refl refl = refl
+
+  module Target (table : Relation → Set) (given : table delegates) where
+    target = scene (λ i → i) table
+    read : Map roles target
+    read = graph (λ _ x y → x ≡ y) (λ _ _ p q → trans (sym p) q)
+
+    via = compose read forget
+
+    delegated : Preserves via delegates
+    delegated = preserve read forget delegates
+      (λ _ _ path h → given , λ i → trans (sym (path i)) (snd h i))
+      (λ _ _ path h → tt , λ i → functional forget tt _ (path i) (snd h i))
+
+    outside : ∀ y → link via tt nothing y → ⊥
+    outside y ⟨ _ , (() , _) ⟩
+
+    back : (r : Relation) → Reflects via r → table r → flight r
+    back r pull h = fst (pull just (λ i → i) (λ i → ⟨ i , (refl , refl) ⟩)
+                              (h , λ _ → refl))
+
+    -- On these scenes the only possible extra fact is on the image.
+    lift-back : (r : Relation) → (table r → flight r) → Reflects via r
+    lift-back r pull xs ys path (h , row) = pull h , match
+      where
+        match : ∀ i → xs i ≡ just i
+        match i with path i
+        ... | ⟨ y , (p , q) ⟩ = trans p (cong just (trans q (row i)))
+
+    same-delegation : Reflects via delegates
+    same-delegation = lift-back delegates (λ _ → tt)
+
+  module Trial = Target trial tt
+  module Control = Target confusion tt
+
+  no-reflection : Reflects Trial.via needs → ⊥
+  no-reflection pull = Trial.back needs pull tt
+
+  no-denial-reflection : Reflects Control.via denies → ⊥
+  no-denial-reflection pull = Control.back denies pull tt
+
 -- Both arrows have the same predicate. Only the source has a name.
 module SourceFork where
   data Side : Set where src dst : Side
