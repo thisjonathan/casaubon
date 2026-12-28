@@ -55,6 +55,37 @@ def inclusion(source, target):
     Vertex labels must be sortable and agree across the two complexes.
     Each kernel entry gives source edges and target triangles bounding them.
     """
+    result, _ = _inclusion(source, target)
+    return result
+
+
+def inclusion_basis(source, target):
+    """Return inclusion's rank and kernel plus an image basis over F₂.
+
+    Each entry in image is a sorted list of source edges representing
+    one class in the target. The basis need not minimize cycle lengths.
+    """
+    result, free_edges = _inclusion(source, target)
+    # Reduce vertex boundaries, tracking the chain behind each column.
+    # Each dependency has a distinct last edge and gives one basis cycle.
+    basis = {}
+    image = []
+    for edge in sorted(free_edges):
+        column, chain = set(edge), {edge}
+        while column:
+            pivot = max(column)
+            if pivot not in basis:
+                basis[pivot] = column, chain
+                break
+            boundary, path = basis[pivot]
+            column ^= boundary
+            chain ^= path
+        else:
+            image.append(sorted(chain))
+    return dict(**result, image=image)
+
+
+def _inclusion(source, target):
     source, target = maximal(source), maximal(target)
     for face in source:
         if not any(set(face).issubset(f) for f in target):
@@ -83,7 +114,9 @@ def inclusion(source, target):
             boundary, chain = basis[pivot]
             column ^= boundary
             filling ^= chain
-    return dict(rank=betti1(source) - len(kernel), kernel=kernel)
+    # Columns with source pivots span the target boundaries on source edges.
+    # Clearing them preserves cycles and leaves a unique representative.
+    return dict(rank=betti1(source) - len(kernel), kernel=kernel), old_edges - basis.keys()
 
 
 def triangle_class(facets, vertices):
