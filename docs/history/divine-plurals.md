@@ -349,20 +349,29 @@ cannot tell us which belongs to the reply. For this pair it suffices
 to keep track of where the challenge begins.
 
 There is a good reason to hear the visitors’ question here too.
-In §53 Eusebius presents Marcellus turning to Narcissus. The extract
-opens with an argument for a first god and a second and promises
-Narcissus’s own words. The whole
-exchange could thus be read as a polemic against multiple deities.
-The quotation marks in the edition leave room for dispute about where
-Narcissus’s words end and whether Marcellus himself concedes “two”.
-An explicit end to the reported speech before *δύο εἰσίν* would
-strengthen the case for a concession. Even on that reading, the
-conditional singles out the inference from distinction to division in
-power.
+In [§§39–40](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L525-L529)
+Marcellus charges an opponent with calling the Word *ἕτερον θεὸν*,
+“another god”, standing apart from the Father *οὐσίᾳ τε καὶ δυνάμει*,
+“in substance and power”. If separation in power marks the Word out
+as another god, the singular could answer both objections at once.
+But just before quoting that charge the narrator tells us that
+Marcellus has turned from Narcissus to Eusebius. When he returns to
+Narcissus in §53, the argument for a first god and a second gives us
+grounds to read the whole exchange as a polemic against multiple
+deities. It leaves open whether Narcissus himself drew the connection
+that Marcellus imputes to Eusebius.
 
-In the local paraphrase of *Genesis Rabbah* 8.9, Samlai draws the
-visitors’ attention also to the singular possessive. The Greek citation
-stops at “the human being”, before the phrase about the image that
+The edition leaves room for dispute about where Narcissus’s reported
+words end. An explicit end before *δύο εἰσίν* would strengthen the case
+that Marcellus himself concedes “two”. Even on that reading the
+conditional challenges the inference from distinction to division
+in power. In the local
+paraphrase of *Genesis Rabbah* 8.9 the visitors ask whether the plural
+commits them to several gods. Their question requires no prior claim
+about the relation of the Word to the Father.
+
+Samlai also draws their attention to the singular possessive. The Greek
+citation stops at “the human being”, before the phrase about the image that
 supplies this further evidence. Both replies set the proposal beside
 the subsequent account of the making of the same human being. Neither
 the identity of the addressee nor the allocation of work follows from
