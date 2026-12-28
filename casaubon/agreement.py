@@ -33,9 +33,12 @@ def edges(facets):
     return {e for f in facets for e in combinations(f, 2)}
 
 
+def _triangles(facets):
+    return {t for f in facets for t in combinations(f, 3)}
+
+
 def boundaries(facets):
-    triangles = {t for f in facets for t in combinations(f, 3)}
-    return [set(combinations(t, 2)) for t in triangles]
+    return [set(combinations(t, 2)) for t in _triangles(facets)]
 
 
 @lru_cache(maxsize=4096)
@@ -43,6 +46,44 @@ def betti1(facets):
     """Use sorted vertex tuples. The two-skeleton suffices, even for larger facets."""
     pairs = edges(facets)
     return len(pairs) - rank(map(set, pairs)) - rank(boundaries(facets))
+
+
+def inclusion(source, target):
+    """Image rank and a kernel basis for H₁(source) → H₁(target) over F₂.
+
+    Each input generates a complex by taking all subsets of its facets.
+    Vertex labels must be sortable and agree across the two complexes.
+    Each kernel entry gives source edges and target triangles bounding them.
+    """
+    source, target = maximal(source), maximal(target)
+    for face in source:
+        if not any(set(face).issubset(f) for f in target):
+            raise ValueError(f"Target lacks source face {face!r}")
+
+    old_edges = edges(source)
+    old = _triangles(source)
+    basis = {}
+    kernel = []
+
+    # Seed with source boundaries. Try direct fillings before patches.
+    def order(t):
+        return (t not in old, len(set(combinations(t, 2)) - old_edges), t)
+
+    for triangle in sorted(_triangles(target), key=order):
+        column = set(combinations(triangle, 2))
+        filling = {triangle}
+        while column:
+            # Eliminate every outside edge before pivoting on a source edge.
+            pivot = max(column - old_edges or column)
+            if pivot not in basis:
+                basis[pivot] = column, filling
+                if triangle not in old and pivot in old_edges:
+                    kernel.append(dict(cycle=sorted(column), filling=sorted(filling)))
+                break
+            boundary, chain = basis[pivot]
+            column ^= boundary
+            filling ^= chain
+    return dict(rank=betti1(source) - len(kernel), kernel=kernel)
 
 
 def triangle_class(facets, vertices):

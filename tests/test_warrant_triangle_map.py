@@ -1,0 +1,87 @@
+"""Follow the same document edges from common grounds to common verdicts."""
+from itertools import combinations
+import unittest
+
+from casaubon import agreement, theory
+from tests.test_agreement_topology import GRANTS, M, P, image_rank, measure, skeleton
+
+
+def faces(facets, size):
+    return {f for facet in facets for f in combinations(sorted(facet), size)}
+
+
+class Inclusion(unittest.TestCase):
+    def setUp(self):
+        self.inclusion = getattr(agreement, "inclusion", None)
+        self.assertTrue(callable(self.inclusion), "agreement.inclusion is required")
+
+    def check_map(self, source, target, expected):
+        result = self.inclusion(iter(source), iter(target))
+        small, large = (frozenset().union(*(faces(fs, n) for n in (1, 2, 3)))
+                        for fs in (source, target))
+        self.assertEqual((measure(small)[0], measure(large)[0], image_rank(small, large)),
+                         expected)
+        self.assertEqual(result["rank"], expected[2])
+        self.assertEqual(len(result["kernel"]), expected[0] - expected[2])
+        # Check fillings by parity and independence by adjoining successive
+        # cycles to the old boundaries, without using the map's pivots.
+        columns = [set(combinations(t, 2)) for t in faces(source, 3)]
+        for witness in result["kernel"]:
+            cycle = set(witness["cycle"])
+            self.assertLessEqual(cycle, faces(source, 2))
+            boundary = set()
+            for triangle in witness["filling"]:
+                self.assertIn(triangle, large)
+                self.assertEqual(len(triangle), 3)
+                boundary.symmetric_difference_update(combinations(triangle, 2))
+            self.assertEqual(boundary, cycle)
+            self.assertEqual(agreement.rank(columns + [cycle]), agreement.rank(columns) + 1)
+            columns.append(cycle)
+        return result["kernel"]
+
+    def test_historical_replacement(self):
+        questions = ("born(child,mary,human)", M, P)
+        supports = theory.supports(frozenset.union(*GRANTS.values())).requirements
+        grounds = agreement.maximal(
+            [d for d, grants in GRANTS.items() if support <= grants]
+            for q in questions for support in supports[q])
+        verdicts = agreement.maximal(
+            [d for d, grants in GRANTS.items() if any(s <= grants for s in supports[q])]
+            for q in questions)
+        # Independently close intersections and intersect individual closures.
+        self.assertEqual(len(GRANTS), 22)
+        for facets, full in ((grounds, False), (verdicts, True)):
+            layer = skeleton(GRANTS, full)
+            self.assertEqual(set().union(*(faces(facets, n) for n in (1, 2, 3))),
+                             set().union(*(layer[q] for q in questions)))
+        old = ("553", "Cyril12", "Gregory101")
+        new = ("431", "451", "553")
+        lost, = self.check_map(grounds, verdicts, (1, 1, 0))
+        self.assertEqual(set(lost["cycle"]), set(combinations(old, 2)))
+        self.assertEqual(lost["filling"], [old])
+        for facets, edge in ((grounds, {"Cyril12", "Gregory101"}),
+                             (verdicts, {"431", "451"})):
+            self.assertFalse(any(edge <= set(t) for t in faces(facets, 3)))
+        self.assertEqual(faces([new], 2) - faces(grounds, 2), {("431", "553")})
+        self.assertEqual([agreement.triangle_class(k, old) for k in (grounds, verdicts)],
+                         ["nonzero", "boundary"])
+        self.assertEqual([agreement.triangle_class(k, new) for k in (grounds, verdicts)],
+                         ["absent", "nonzero"])
+
+    def test_survival_and_fillings(self):
+        rim = ("ab", "bc", "ca")
+        cone = tuple(edge + "d" for edge in rim)
+        self.check_map(rim, rim + ("ad",), (1, 1, 1))
+        lost, = self.check_map(rim, cone, (1, 0, 0))
+        self.assertEqual(len(lost["filling"]), 3)
+        self.check_map(cone, cone + ("abc",), (0, 0, 0))
+        other = ("ef", "fg", "eg")
+        self.check_map(rim + other, cone + other, (2, 1, 1))
+        self.check_map(rim + other, cone + ("efg",), (2, 0, 0))
+        self.check_map((), rim, (0, 1, 0))
+
+    def test_missing_face(self):
+        for face in ("a", "ab", "abc", "abcd"):
+            boundary = tuple(combinations(face, len(face) - 1))
+            with self.subTest(face=face), self.assertRaises(ValueError):
+                self.inclusion([face], boundary)

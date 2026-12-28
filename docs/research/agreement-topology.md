@@ -517,12 +517,30 @@ of independent loops is still one. Where did the other loop come from?
 | Chalcedon and Constantinople II (553) | The Word has a human mind. |
 | Constantinople II and the Second Letter | The Word suffered in his humanity. |
 
-The last side closes the new loop. Cyril’s letter attributes the
-child’s suffering to the Word through their identity. The council
-reaches the same conclusion through crucifixion. The two accounts
-have no common proof of it. In moving from grounds to conclusions
-we lose one triangle and acquire another, with a different passage
-from Cyril at one of its corners.
+The last side closes the new loop. In the [mapping of the Second
+Letter](../../sources/04-ephesus/case.json), the child’s suffering
+and his identity with the Word together warrant the attribution to
+the Word by the rule `passion`. [Anathema 10](../../sources/06-one-nature/case.json)
+supplies crucifixion instead, so the council reaches the same conclusion
+by `cross`. Our decision to accept a common conclusion reached by
+different arguments admits the edge 431–553. Neither witness thereby
+endorses the other’s argument.
+
+We can check both loops by looking for a side no triangle can cover.
+On the registered reading only Gregory and Cyril XII grant suffering
+directly, and XII grants neither a human mind nor the child’s birth.
+Their edge therefore belongs to no triangle on common grounds.
+Once we compare conclusions, their agreement with 553 on suffering
+supplies the very face that fills the loop.
+
+The new loop survives for a different textual reason. Of the three
+claims, the only one shared by 431 and [Chalcedon’s final
+confession](../../sources/05-chalcedon/case.json) is the **child’s**
+human birth. No third record affirms it, so no triangle contains
+that edge. Here the direction of the editorial birth rule matters.
+Anathemas 2–3 at 553 give us the birth of the Word and his identity
+with the child. To infer the child’s birth from those premises we
+would have to run the rule backwards.
 
 For each triple of the 65 reachable signed claims we take the union
 of its three complexes, first for common grounds $G$ and then for
@@ -540,11 +558,42 @@ distribution across 43,680 triples.
 | 0 | 1 | 0 | 23 |
 | 1 | 1 | 0 | 1 |
 
-Only the triple above occupies the last row. We can check the rank by
-projecting the triangle boundaries of $V$ onto the edges outside $G$.
-The kernel on the boundary space consists precisely of boundaries
-supported in $G$. Subtracting its dimension from the dimension of the
-cycle space of $G$ gives the rank in the third column.
+The second and last rows agree in both counts. In 246 cases the old
+loop still generates the new group. Only for birth, mind and suffering
+does its image vanish while a different loop takes its place. The
+[comparison argument](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+explains how a common conclusion can outlive its grounds. To follow a
+whole loop we also need to know which boundaries the comparison adds.
+
+Write $Z_G$ for the cycles on the old edges and $B_G,B_V$ for the
+spans of the triangle boundaries. A cycle dies precisely when it
+belongs to $B_V$, so the kernel is $(Z_G\cap B_V)/B_G$. The census
+projects $B_V$ onto the edges outside $G$. Its projection kernel is
+$Z_G\cap B_V$, since any boundary confined to old edges is already
+an old cycle. Subtracting that dimension from $\dim Z_G$ gives the
+image rank. This argument applies to any inclusion, including the
+merger above when we keep the support labels fixed.
+
+The [inclusion calculation](../../casaubon/agreement.py) also recovers
+representatives. Given the two lists of facets, `inclusion(G, V)`
+first checks that every old facet lies in a new one. Even a triangle
+with all three sides present can fail this test if its interior is
+missing. Starting with a basis of old boundaries, we reduce the
+remaining triangle boundaries by cancelling outside edges first.
+In the resulting basis any sum using an outside pivot retains the
+largest such pivot. The columns confined to old edges therefore span
+the projection kernel, and those added after the old basis represent
+independent losses modulo $B_G$. Subtracting their number from the
+old Betti number yields `rank`. Each entry in `kernel` pairs a `cycle`
+with its `filling`, the triangles used in those cancellations.
+
+For the historical loss the filling is just the face
+{553, Cyril12, Gregory101}. The [independent check](../../tests/test_warrant_triangle_map.py)
+also takes a bare three-sided loop and joins each side to a fourth
+vertex. The three new triangles fill the loop because each spoke
+occurs twice and cancels. Joining only one vertex of the loop to
+the fourth vertex leaves the class intact. Thus looking for the
+original face alone would miss a loss even in a four-vertex example.
 
 ### What would we have to read differently?
 
@@ -676,6 +725,7 @@ start with the unmodified collection.
 ```sh
 python3.12 -B -m casaubon visualize topology -o cycles.html
 python3.12 -B -m unittest tests.test_agreement_topology
+python3.12 -B -m unittest tests.test_warrant_triangle_map
 python3.12 -B -m unittest tests.test_grounds_coalescence
 ```
 
