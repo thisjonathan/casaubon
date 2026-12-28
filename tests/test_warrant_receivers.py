@@ -87,6 +87,55 @@ class ReceiverTests(unittest.TestCase):
                 expected = {frozenset(s) for s in differences if not any(t < s for t in differences)}
                 self.assertEqual(compare(left, right, family), expected, (left, right, family))
 
+    def test_reader_partition_or_obstruction(self):
+        self.assertTrue(hasattr(reception, "reader_partition"))
+        self.assertTrue(hasattr(reception, "AgreementObstruction"))
+        starts = {"A": set(), "B": {HUMAN}, "C": {POWER}}
+        empty, divine, iron = frozenset(), frozenset({DIVINE}), frozenset({IRON})
+
+        def compare(offers):
+            readers = {name: iter(start) for name, start in starts.items()}
+            return reception.reader_partition(REFERENCE, readers, trial=True,
+                                              admissible=map(iter, offers))
+
+        # Absent entries are unavailable. OPEN is an observed answer.
+        rows = {name: {} for name in starts}
+        for name, start in starts.items():
+            for offer in (empty, divine, iron):
+                if not {HUMAN, DIVINE} <= start | offer:
+                    rows[name][offer] = {
+                        work: reception.read(work, bridges=start | offer, trial=True)[REFERENCE]
+                        for work in WORKS
+                    }
+        self.assertNotIn(divine, rows["B"])
+        self.assertEqual(rows["A"][divine]["op7"], "open")
+        self.assertEqual(rows["C"][divine]["op7"], "supported")
+
+        def differences(offers):
+            return {(a, b): {(s, w) for s in offers if s in rows[a] and s in rows[b]
+                             for w in WORKS if rows[a][s][w] != rows[b][s][w]}
+                    for a, b in combinations(starts, 2)}
+
+        offers = [empty, divine]
+        self.assertEqual(differences(offers), {("A", "B"): set(), ("B", "C"): set(),
+                                               ("A", "C"): {(divine, "op7")}})
+        witness = compare(offers)
+        self.assertIsInstance(witness, reception.AgreementObstruction)
+        self.assertEqual(witness.readers, ("A", "B", "C"))
+        self.assertEqual(witness.offer, divine)
+        self.assertEqual(witness.works, {"op7"})
+
+        offers.append(iron)
+        blocks = compare(offers)
+        self.assertEqual(blocks, {frozenset({"A", "B"}), frozenset({"C"})})
+        observed = differences(offers)
+        self.assertEqual(observed["B", "C"], {(iron, "op8")})
+        for pair, changes in observed.items():
+            self.assertEqual(any(set(pair) <= block for block in blocks), not changes)
+        self.assertEqual(compare([]), {frozenset(starts)})
+        with self.assertRaises(ValueError):
+            compare([empty, {"unknown"}])
+
     def test_distinction_after_losing_one_work(self):
         self.assertTrue(hasattr(reception, "distinguishing_bridges"))
         distinguish = reception.distinguishing_bridges

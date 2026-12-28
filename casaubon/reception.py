@@ -6,7 +6,7 @@ only to this experiment and never enter the registered dialogue language.
 Use trial=COOPERATION_TRIAL to offer the extra hypothetical permission
 in any trial query. A reading still has to select it in bridges.
 """
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from itertools import combinations, product
 import json
@@ -211,6 +211,53 @@ def distinguishing_bridges(question, left, right, *, trial=False, admissible=Non
     # A union or a complete offer can supply the other reader's proof too.
     return theory.minimal(s for s in candidates if compatible(s)
                           and sum(differs(signs, s) for signs in works) >= min_works)
+
+
+@dataclass(frozen=True)
+class AgreementObstruction:
+    """The middle reader agrees with both endpoints, which differ on offer."""
+    readers: tuple[str, str, str]
+    offer: frozenset[str]
+    works: frozenset[str]
+
+
+def reader_partition(question: str, readers: Mapping[str, Iterable[str]], *,
+                     admissible: Iterable[Iterable[str]], trial=False
+                     ) -> frozenset[frozenset[str]] | AgreementObstruction:
+    """Return a frozenset of reader blocks or an AgreementObstruction.
+
+    Map names to starting permissions. Compare each pair on every supplied
+    addition compatible with both starts, observing each work separately.
+    No shared offer means vacuous agreement. Include the empty addition
+    to compare the initial readings too.
+    """
+    questions, available, _ = _program(trial)
+    if question not in questions:
+        raise ValueError(f"Unknown question {question!r}")
+    starts = {name: _choices(start, available) for name, start in readers.items()}
+    offers = tuple(_choices(s, available) for s in admissible)
+    neighbors = {name: {name} for name in starts}
+    separators = {}
+    for a, c in combinations(starts, 2):
+        differences = distinguishing_bridges(question, starts[a], starts[c],
+                                             trial=trial, admissible=offers)
+        if differences:
+            separators[a, c] = min(differences, key=lambda s: (len(s), sorted(s)))
+        else:
+            neighbors[a].add(c)
+            neighbors[c].add(a)
+
+    # A nonedge with a common neighbor witnesses failure of transitivity.
+    for (a, c), offer in separators.items():
+        shared = neighbors[a] & neighbors[c]
+        if shared:
+            b = next(name for name in starts if name in shared)
+            works = frozenset(work for work in acts()
+                              if read(work, bridges=starts[a] | offer, trial=trial)[question]
+                              != read(work, bridges=starts[c] | offer, trial=trial)[question])
+            return AgreementObstruction((a, b, c), offer, works)
+    # In a union of cliques each closed neighborhood is its entire block.
+    return frozenset(frozenset(group) for group in neighbors.values())
 
 
 def common_bridges(claim, *, trial=False, given=()):

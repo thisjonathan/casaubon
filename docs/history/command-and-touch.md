@@ -450,6 +450,54 @@ separated them. The readers now agree everywhere. We therefore
 count works with different verdicts under each complete offer before
 discarding larger successful offers.
 
+### Can a third reader vouch for agreement?
+
+The bodily reading of “his essential activity” at 85C–88A has a
+curious consequence for the comparison just made. Suppose A reserves
+judgment on every disputed step, B accepts only that touch and voice
+belong to the essential activity of the flesh, and C accepts only that
+the power giving life through both means determines what Cyril calls
+one. All three leave divine reference open in the two early works and
+affirm it in the later replies. How much does B’s agreement with each
+of the others tell us about their reasons?
+
+Keep those initial answers as one test and offer a second. Let anyone
+who can do so without retracting a commitment read the essential
+activity in 7 as divine. A and C can now identify one power behind
+command and touch, but only C takes that identification to settle
+Cyril’s meaning. In 7 alone A still answers OPEN where C answers
+SUPPORTED. B cannot take this test at all. To record another OPEN
+for B would invent an answer under an assignment we have excluded.
+On every test available to both parties, B agrees with A and B
+agrees with C, although A and C disagree.
+
+The difficulty lies in the change of tests between pairs. On a fixed
+list we could group readers by equality of their
+[responses](../research/theory.md#how-much-must-accompany-the-conclusions).
+Here each reader has answers only on part of the list. Unlike the
+[ties at 553](../research/observations.md#a-limit-on-the-equivalence-relation),
+which ask whether some mapping gives the same answer, we require
+agreement on **every** shared test, work by work.
+
+For any such family of partial answers, join two readers when they
+agree wherever both can answer. A partition represents exactly these
+agreements if and only if every connected component is a clique,
+meaning that every pair in it is joined. Indeed, each link forces its
+ends into the same block, so a whole path must lie in one block.
+Conversely, if each component is a clique, the components themselves
+give the required blocks. Whenever this fails, take a shortest path
+between two unjoined readers in one component. Its first three
+readers already exhibit the obstruction, since a link from the first
+to the third would shorten the path.
+
+Now offer the inference from the burning iron at 101A–D as a third
+test, starting afresh. B can accept it without revising the bodily
+reading in 7. In 8 it gives C alone grounds to affirm divine reference,
+so B and C cease to agree. A and B form one block and C stands alone.
+The iron has made an exact grouping possible without settling the
+possessive in 7. It gives B access to a different passage where C’s
+inference about the meaning of the singular matters.
+
 ## Can the same gloss stand in all four works?
 
 Suppose the burning iron does identify the power at work in both
@@ -683,6 +731,25 @@ agree = {power, "essential-is-divine"}
 clash = {power, "broad-exclusion"}
 assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[agree]) == set()
 assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[clash]) == {frozenset(clash)}
+```
+
+For several readers, `reader_partition` takes a mapping from names to
+initial permissions and a finite family of offers. The obstruction
+lists the two readers who differ on either side of the one who agrees
+with both, together with one separating offer and every work it separates.
+
+```python
+from casaubon.reception import reader_partition
+
+readers = {"A": set(), "B": {"essential-is-human"}, "C": {"power-as-referent"}}
+offers = [set(), {"essential-is-divine"}]
+result = reader_partition("divine-referent", readers, trial=True, admissible=offers)
+assert result.readers == ("A", "B", "C")
+assert result.offer == offers[1] and result.works == {"op7"}
+offers.append({"iron-identifies-power"})
+assert reader_partition("divine-referent", readers, trial=True, admissible=offers) == {
+    frozenset({"A", "B"}), frozenset({"C"})
+}
 ```
 
 To offer cooperation as a further possibility, pass
