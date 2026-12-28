@@ -204,6 +204,21 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
     return report
 
 
+def _trial_graph(books, trials, selected):
+    # Reachability needs one origin per literal. For withdrawals, each
+    # selected name supplies a separate alternative to any fixed origin.
+    tokens = {"trial:" + name: trials[name] for name in selected}
+    fixed_names = trials.keys() - selected
+    fixed = {p: name for name, p in trials.items() if name in fixed_names}
+    local = {p: token for token, p in tokens.items()}
+    graph = build_graph(books, local | fixed)
+    for literal in local.keys() - fixed.keys():
+        graph[literal] = [s for s in graph[literal] if "local" not in s]
+    for token, literal in tokens.items():
+        graph[literal].append(dict(rule=token))
+    return graph, tokens
+
+
 def clash_requirements(query, *, docs=(), assumptions=(), rules=(), omissions=(), max_checks=4096):
     """Minimal pooled BOTH requirements at grant and passage scale.
 
@@ -221,17 +236,8 @@ def clash_requirements(query, *, docs=(), assumptions=(), rules=(), omissions=()
         raise ValueError("Select at least one --doc or --assume.")
     optional = _selection(rules, RULES, "rule")
     omissions = _omissions(omissions, books)
-    # build_graph needs one origin per literal for reachability. Replace
-    # that leaf with one private permission per name, even for equal grants.
-    local = {literal: name for name, literal in trials.items()}
-    graph = _subgraph(build_graph(books, local), signs)
-    tokens = {"trial:" + name: literal for name, literal in trials.items()}
-    for literal in local.keys() & graph.keys():
-        graph[literal] = [s for s in graph[literal] if "local" not in s]
-    for token, literal in tokens.items():
-        if literal in graph:
-            graph[literal].append(dict(rule=token))
-
+    graph, tokens = _trial_graph(books, trials, trials)
+    graph = _subgraph(graph, signs)
     result = minimal_requirements(dict(graph=graph, signs=signs), unit="grant",
                                   rules=set(optional).union(tokens), max_checks=max_checks)
     report = dict(query=query, documents=books, assumptions=trials, rules=optional,
@@ -364,15 +370,25 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
     return report
 
 
-def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), omissions=(), unit="grant",
+def preserving_repairs(*, docs, preserve=(), assumptions=(), withdrawable_assumptions=(),
+                       rules=(), omissions=(), unit="grant",
                        max_requirements=4096, max_combinations=4096):
     """Minimal pooled withdrawals clearing all clashes and retaining each signed goal.
 
     A repair pairs withdrawn (document, grant or locator) keys with rule labels.
     Omit (document, signed grant) pairs before finding clashes and goal proofs.
-    Trials and unlisted rules are fixed. Charge steps, premise unions and
+    With a nonempty withdrawable_assumptions collection, each repair adds
+    a third tuple of withdrawn trial names. Equal formulas can have distinct
+    suppliers. Unlisted trials and rules are fixed. Charge steps, premise unions and
     opposing support pairs to max_requirements, then cut extensions to
     max_combinations. Either cutoff gives repairs=None instead of a partial family.
+
+    >>> from casaubon.conflicts import preserving_repairs
+    >>> objections = [("A", "!theotokos(mary)"), ("B", "!theotokos(mary)")]
+    >>> report = preserving_repairs(docs=["431"], preserve=["theotokos(mary)"],
+    ...     assumptions=objections, withdrawable_assumptions=["A", "B"], rules=["title"])
+    >>> report["repairs"]
+    (((), (), ('A', 'B')),)
     """
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
@@ -381,8 +397,9 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), omissions
     books, trials = _pool(docs, assumptions)
     goals = _signed_claims(preserve)
     labels = _selection(rules, RULES, "rule")
+    selected = _selection(withdrawable_assumptions, trials, "assumption")
     omissions = _omissions(omissions, books)
-    graph = build_graph(books, {literal: name for name, literal in trials.items()})
+    graph, tokens = _trial_graph(books, trials, selected)
     if omissions:
         # Premises precede conclusions. Keep all surviving alternatives
         # before passage minimization can merge grants at one locator.
@@ -399,11 +416,14 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), omissions
     baseline = sorted(clashes(graph))
     roots = set(goals).union(baseline, map(flip, baseline))
     result = minimal_requirements(dict(graph=_subgraph(graph, roots), signs=sorted(roots)),
-                                  unit=unit, rules=labels, max_checks=max_requirements)
+                                  unit=unit, rules=set(labels).union(tokens),
+                                  max_checks=max_requirements)
     report = dict(documents=books, assumptions=trials, preserve=goals, rules=labels,
                   unit=unit, baseline=baseline, max_requirements=max_requirements,
                   requirement_checks=result["checked"], max_combinations=max_combinations,
                   combination_checks=0, truncated=True, repairs=None)
+    if selected:
+        report["withdrawable_assumptions"] = selected
     if omissions:
         report["omissions"] = list(omissions)
     if result["truncated"]:
@@ -427,6 +447,11 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), omissions
             routes.add((tuple(sorted(set(a).union(b))), tuple(sorted(set(r).union(s)))))
     ordered = sorted(routes, key=lambda pair: (len(pair[0]) + len(pair[1]), pair))
     cuts = _cut_family(ordered, survivors, report)
+    if selected and cuts is not None:
+        triples = ((evidence, tuple(p for p in permissions if p not in tokens),
+                    tuple(p.removeprefix("trial:") for p in permissions if p in tokens))
+                   for evidence, permissions in cuts)
+        cuts = tuple(sorted(triples, key=lambda row: (sum(map(len, row)), row)))
     report.update(truncated=cuts is None, repairs=cuts)
     return report
 

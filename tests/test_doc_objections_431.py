@@ -1,5 +1,7 @@
-"""Single hypothetical grants against the selected Ephesus fragment."""
+"""Hypothetical objections against the selected Ephesus fragment."""
 from collections import Counter
+from inspect import signature
+from itertools import combinations
 import unittest
 
 from casaubon import conflicts
@@ -66,3 +68,89 @@ class DocumentObjectionsTests(unittest.TestCase):
                 self.audit("431", max_trials=limit)
         with self.assertRaises(ValueError):
             self.audit("unknown", max_trials=1)
+
+
+class NamedObjectionTests(unittest.TestCase):
+    title = "theotokos(mary)"
+    birth = "born(word,mary,human)"
+    trials = (("A", "!" + title), ("B", "!" + title))
+
+    def setUp(self):
+        self.assertIn("withdrawable_assumptions", signature(conflicts.preserving_repairs).parameters)
+        self.pool = dict(docs=["431"], assumptions=self.trials, rules=["title"])
+
+    def exhaustive(self, unit):
+        # Recompute every closure, including strict supersets of successful cuts.
+        grants = {p: ("431", p if unit == "grant" else locator)
+                  for p, locator in DOCS["431"].claims.items()}
+        keys = sorted(set(grants.values())) + ["title", "A", "B"]
+        valid = {self.title: set(), self.birth: set()}
+        checked = 0
+        for size in range(len(keys) + 1):
+            for row in combinations(keys, size):
+                checked += 1
+                drop = frozenset(row)
+                known = {p for p, key in grants.items() if key not in drop}
+                known.update(p for name, p in self.trials if name not in drop)
+                while True:
+                    more = {rule.conclusion for name, rule in RULES.items()
+                            if name not in drop and set(rule.premises) <= known}
+                    if more <= known:
+                        break
+                    known.update(more)
+                if not any("!" + p in known for p in known):
+                    for goal in valid.keys() & known:
+                        valid[goal].add(drop)
+        self.assertEqual(checked, 4096 if unit == "grant" else 64)
+        return {goal: {s for s in cuts if not any(t < s for t in cuts)}
+                for goal, cuts in valid.items()}
+
+    def test_independent_denials(self):
+        both = ((), (), ("A", "B"))
+        rule = ((), ("title",), ())
+        divinity = ((("431", "god(word)"),), (), ())
+        for unit in ("passage", "grant"):
+            oracle = self.exhaustive(unit)
+            birth = (rule, divinity, both) if unit == "grant" else (rule, both)
+            for goal, expected in ((self.title, (both,)), (self.birth, birth)):
+                options = dict(self.pool, unit=unit, preserve=[goal])
+                report = conflicts.preserving_repairs(**options, withdrawable_assumptions=["B", "A"])
+                self.assertFalse(report["truncated"])
+                self.assertEqual(report["baseline"], [self.title])
+                self.assertEqual(report["withdrawable_assumptions"], ["A", "B"])
+                self.assertEqual(report["repairs"], expected)
+                self.assertEqual({frozenset(e + r + a) for e, r, a in report["repairs"]},
+                                 oracle[goal])
+                fixed = conflicts.preserving_repairs(**options)
+                self.assertEqual(fixed, conflicts.preserving_repairs(
+                    **options, withdrawable_assumptions=[]))
+                self.assertNotIn("withdrawable_assumptions", fixed)
+                self.assertEqual(fixed["repairs"], tuple((e, r) for e, r, a in expected if not a))
+                only_a = conflicts.preserving_repairs(**options, withdrawable_assumptions=["A"])
+                self.assertEqual(only_a["repairs"], tuple(row for row in expected if not row[2]))
+
+    def test_omissions_and_limits(self):
+        with self.assertRaises(ValueError):
+            conflicts.preserving_repairs(**self.pool, withdrawable_assumptions=["C"])
+        for unit in ("passage", "grant"):
+            options = dict(self.pool, preserve=[self.birth], unit=unit,
+                           withdrawable_assumptions=["A", "B"])
+            edited = conflicts.preserving_repairs(**options, omissions=[("431", "god(word)")])
+            self.assertEqual(edited["baseline"], [])
+            self.assertEqual(edited["repairs"], (((), (), ()),))
+            # A trial can restore an omitted grant and share a rule's name.
+            restored = conflicts.preserving_repairs(
+                **dict(options, assumptions=self.trials + (("title", "god(word)"),),
+                       withdrawable_assumptions=["title"]),
+                omissions=[("431", "god(word)")])
+            self.assertEqual(restored["baseline"], [self.title])
+            self.assertEqual(restored["repairs"], (((), (), ("title",)), ((), ("title",), ())))
+            full = conflicts.preserving_repairs(**options)
+            for budget, count in (("max_requirements", "requirement_checks"),
+                                  ("max_combinations", "combination_checks")):
+                limit = full[count]
+                exact = conflicts.preserving_repairs(**options, **{budget: limit})
+                self.assertEqual(exact["repairs"], full["repairs"])
+                short = conflicts.preserving_repairs(**options, **{budget: limit - 1})
+                self.assertTrue(short["truncated"])
+                self.assertIsNone(short["repairs"])
