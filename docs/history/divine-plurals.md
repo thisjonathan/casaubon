@@ -315,6 +315,61 @@ at all. The answer invokes consultation with the heavenly household,
 appealing to Daniel's watchers. Assigning a role in deliberation still
 leaves the division of productive work to be shown.
 
+### Which invitation belongs to the reply?
+
+If we preserved just the two verses in Samlai’s answer, could we
+recover the visitors’ objection? In [Eusebius, *Against Marcellus*
+1.4.53–54](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L567-L571)
+the same turn from plural speech to singular narration answers a
+question about the power of the Word. There is a difficulty even
+in locating the turn. The extract gives the invitation twice, down
+to the last word of *ποιήσωμεν ἄνθρωπον κατ’ εἰκόνα ἡμετέραν καὶ
+καθ’ ὁμοίωσιν* (“let us make a human being in our image and likeness”).
+
+The first occurrence comes in a parenthesis about the one who speaks.
+Then comes the statement that he and his Father “are two” (*δύο εἰσίν*).
+The challenge begins with *εἰ τοίνυν Νάρκισσος* (“if, then, Narcissus”).
+If Narcissus wishes on this ground to separate the Word from the Father
+in power (*διαιρεῖν δυνάμει*), let him attend to the prophet who recorded
+God’s invitation. That very writer, *αὐτὸς γέγραφεν*, also wrote
+*καὶ ἐποίησεν ὁ θεὸς τὸν ἄνθρωπον* (“and God made the human being”).
+The insistence on one writer gives the singular its force. Anyone
+appealing to his report of the proposal must reckon with his account
+of the act.
+
+In the offline text of `marcellus 1.4.54` the invitations occupy
+`[28:85]` and `[331:388]` within a single quotation `[0:441]`.
+Both precede the singular `[407:439]`, but only the second follows
+the conditional opening at character 204. In the sculptor’s workshop
+the human product distinguished Scripture from the artist’s speech.
+Here even the complete biblical wording leaves the two uses
+indistinguishable. The same [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions)
+explains both results. A report that describes two occurrences alike
+cannot tell us which belongs to the reply. For this pair it suffices
+to keep track of where the challenge begins.
+
+There is a good reason to hear the visitors’ question here too.
+In §53 Eusebius presents Marcellus turning to Narcissus. The extract
+opens with an argument for a first god and a second and promises
+Narcissus’s own words. The whole
+exchange could thus be read as a polemic against multiple deities.
+The quotation marks in the edition leave room for dispute about where
+Narcissus’s words end and whether Marcellus himself concedes “two”.
+An explicit end to the reported speech before *δύο εἰσίν* would
+strengthen the case for a concession. Even on that reading, the
+conditional singles out the inference from distinction to division in
+power.
+
+In the local paraphrase of *Genesis Rabbah* 8.9, Samlai draws the
+visitors’ attention also to the singular possessive. The Greek citation
+stops at “the human being”, before the phrase about the image that
+supplies this further evidence. Both replies set the proposal beside
+the subsequent account of the making of the same human being. Neither
+the identity of the addressee nor the allocation of work follows from
+that parallel. Samlai’s explanation of later generation belongs to
+his answer to the students. What difference would it make to follow
+the narrator as far as the image?
+
 ## What can a comparison carry across?
 
 [Cyril of Alexandria, *Against Julian* I.32–33](https://catholiclibrary.org/library/view?chunk.id=00000029&docId=Fathers-Synchronized-EN/Cyril_of_Alexandria__Contra_Julianum.en.html)
