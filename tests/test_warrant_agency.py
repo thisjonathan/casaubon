@@ -33,6 +33,7 @@ class AgencyTests(unittest.TestCase):
 
     def test_divided_work_and_same_operation(self):
         flight = self.cases["Flight 68–72"]
+        self.assertEqual(flight.relations["addresses"], {("God", "powers")})
         self.assertEqual(self.model.assess_need(flight),
                          {("God", "powers", "mortal part"): "unsettled"})
         self.assertEqual(flight.relations["makes"],
@@ -43,6 +44,7 @@ class AgencyTests(unittest.TestCase):
         self.assertEqual(self.model.assess_need(flight),
                          {("God", "powers", "mortal part"): "unsettled"})
         quoted = self.cases["marcellus 2.2.37"]
+        self.assertEqual(quoted.relations["addresses"], {("Father", "Word")})
         self.assertEqual(quoted.relations["joint"], {("Father", "Word", "human")})
         self.assertEqual(self.model.assess_need(quoted), {})
 
