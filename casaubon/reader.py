@@ -244,7 +244,54 @@ function preview() {
   const p = index.get(matches.value)?.passage;
   byId("preview").textContent = p ? [names[p.language], p.work, p.locator].join(" · ") : "";
 }
-matches.addEventListener("input", preview);
+let pendingReveal;
+function cancelReveal() {
+  if (pendingReveal) document.removeEventListener("scrollend", pendingReveal);
+  pendingReveal = null;
+}
+matches.addEventListener("blur", cancelReveal);
+matches.addEventListener("keydown", cancelReveal);
+document.addEventListener("wheel", cancelReveal, {passive:true});
+document.addEventListener("pointerdown", cancelReveal);
+matches.addEventListener("input", () => {
+  preview();
+  cancelReveal();
+  function reveal() {
+    if (document.activeElement !== matches) return;
+    const {top, bottom} = matches.getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) matches.scrollIntoView({block:"center"});
+  }
+  reveal();
+  // Native scrolling can outlast type-ahead. Recheck until the next gesture
+  // because a preceding Tab can finish scrolling first.
+  pendingReveal = reveal;
+  document.addEventListener("scrollend", reveal);
+});
+matches.addEventListener("keydown", event => {
+  if (event.key !== "Home" && event.key !== "End") return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (matches.disabled || event.isComposing) return;
+  // A collapsed select can scroll the page instead of moving the selection.
+  event.preventDefault();
+  matches.selectedIndex = event.key === "Home" ? 0 : matches.length - 1;
+  matches.dispatchEvent(new Event("input"));
+});
+// PageDown can still be scrolling when Tab leaves the selector, even
+// without a selection change. Only the focused button may correct it.
+for (const button of [byId("openA"), byId("openB")]) {
+  button.addEventListener("blur", cancelReveal);
+  button.addEventListener("keydown", cancelReveal);
+  button.addEventListener("focus", () => {
+    if (!button.matches(":focus-visible")) return;
+    function reveal() {
+      if (document.activeElement !== button) return;
+      const {top, bottom} = button.getBoundingClientRect();
+      if (top < 0 || bottom > window.innerHeight) button.scrollIntoView({block:"center"});
+    }
+    pendingReveal = reveal;
+    document.addEventListener("scrollend", reveal);
+  });
+}
 function search() {
   const needle = searchKey(query.value.trim());
   matches.replaceChildren();
@@ -389,9 +436,13 @@ function readAddress(hashChange) {
   focusAfterChange = null;
 }
 function navigate(fragment, target) {
+  // Record the address without queuing a hashchange that could steal focus
+  // after the next keystroke. Links and history traversal still use hashchange.
+  if (location.hash.slice(1) !== fragment) {
+    history.pushState(null, "", "#" + fragment);
+  }
   focusAfterChange = target;
-  if (location.hash.slice(1) === fragment) readAddress();
-  else location.hash = fragment;
+  readAddress();
 }
 function openPassage(side) {
   const id = matches.value;

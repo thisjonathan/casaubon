@@ -420,7 +420,7 @@ must differ at two distinct selected keys. Losing one leaves the other,
 whereas losing a sole witness erases the distinction. Repeating a key
 adds no witness, and both coordinates of a paired answer disappear
 together. Losing a document removes its column. Withdrawing an individual
-grant would instead require recomputing what follows in that fragment.
+grant requires recomputing what follows in that fragment.
 
 With just `553` and `681`, only `553` distinguishes union from fusion
 in either mode. Even the full selection fails. The report shows
@@ -431,6 +431,284 @@ limit of 10,000 subset checks by default still applies, with at most
 2ⁿ subsets for *n* distinct keys. A truncated search may leave the
 minimum unknown or the list of minima incomplete.
 
+#### Can two witnesses depend on the same inference?
+
+In [Leo’s Letter 28, V](../../sources/catalog.json#L141), the force of
+*dicitur* matters. Our [reading of the passage](../../sources/04-ephesus/README.md#god-suffered)
+allows Leo to attribute crucifixion to the Son in the human respect.
+Taking the words as a report alone would leave even that attribution
+open. On the adopted reading, Leo and [Constantinople II, anathema 10](../../sources/06-one-nature/case.json#L31)
+each distinguish the two senses of “God suffered”. Both support suffering
+in the flesh and leave suffering in divinity open. We can lose either
+document because the other still supplies crucifixion. Yet if we withhold
+the inference from crucifixion to suffering (`cross`), both answers become
+**OPEN** in each fragment. The scope of the council excerpt matters here.
+If we also [read anathema 3 as affirming suffering directly](../research/agreement-topology.md#what-did-the-council-itself-say),
+`553` would retain the distinction without `cross`.
+
+[Cyril’s Twelfth Anathema](../../sources/catalog.json#L126) names suffering
+in the flesh alongside crucifixion, so its direct grant alone preserves
+the distinction. A second witness comes from a different argument in
+[Cyril’s second letter](../../sources/04-ephesus/case.json#L8), under the
+key `431`. Identifying the child with the Word lets `passion` attribute
+the child’s suffering to the Word, while the letter directly denies
+suffering in divinity. Even if we withhold `passion` instead, **OPEN** and
+**OPPOSED** still differ. What survives is the distinction between the
+readings, even when the answer to one of them changes.
+
+```python
+from casaubon.readings import reading_cost
+
+docs = ["Leo28", "553"]
+print(reading_cost("God suffered", docs, survive_loss=True)["minimum"])  # ['Leo28', '553']
+trial = dict(survive_rules=["cross"], all_minima=True)
+print(reading_cost("God suffered", docs, **trial)["feasible"])  # False
+docs.append("Cyril12")
+print(reading_cost("God suffered", docs, **trial)["minima"])  # [['Cyril12']]
+docs.append("431")
+print(reading_cost("God suffered", docs, survive_loss=True, **trial)["minima"])  # [['Cyril12', '431']]
+```
+
+The Python option `survive_rules` fixes every pair of readings that differs
+in the full baseline table. One selection must distinguish each such pair
+at baseline and with each listed rule withheld **one at a time**. Each
+document keeps its own grants. With `paired=True` the direct verdict stays
+fixed while closure is recomputed. Applying the one-deletion criterion
+to each required pair in each setting gives the combined test for
+`survive_loss=True`. Two distinct keys must witness that difference in
+each setting, though the keys can vary between settings.
+
+For *n* distinct documents and *r* distinct rule labels, the trials add
+*nr* separate closures before the subset search. Each subset check covers
+up to *r* + 1 settings and counts once against `max_checks`. Even at zero
+budget, failure on the full set gives `feasible=False` without truncation.
+The report lists the distinct labels in sorted order under `survive_rules`.
+An empty collection preserves the ordinary report. A bare string or an
+unknown label raises `ValueError`.
+
+#### Can an editor shorten Cyril’s confession?
+
+Where Cyril’s [Anathema 12](../../sources/catalog.json#L126) asks the
+reader to confess that the Word suffered in the flesh, the contrast in
+[Gregory’s Letter 101](../../sources/catalog.json#L176) describes a
+capacity to suffer. Our reading of the wider letter goes further in
+attributing an event. Both documents therefore start with direct support
+for “God suffered” on the flesh reading. How much depends on recording
+that event separately in each case?
+
+```python
+from casaubon.readings import reading_table
+
+docs = ["Cyril12", "Gregory101"]
+event = "suffered(word,human)"
+edit = [(key, event) for key in docs]
+trial = reading_table("God suffered", docs, omissions=edit,
+                      direct=True, with_passages=True)
+flesh, divine = trial["rows"]
+cyril, gregory = flesh["cells"]
+for cell in (cyril, gregory, divine["cells"][1]):
+    print(cell["document"], cell["direct_verdict"], cell["verdict"])
+# Cyril12 open supported
+# Gregory101 open open
+# Gregory101 opposed opposed
+print(cyril["proofs"][0]["premises"][0]["passages"][0]["id"])  # cyril-cross
+
+whole = reading_table("God suffered", "Cyril12",
+                      omissions=[("Cyril12", event), ("Cyril12", "crucified(word,human)")])
+print(whole["rows"][0]["cells"][0]["verdict"])  # open
+```
+
+The two **OPEN** direct answers conceal a difference in what remains.
+Cyril’s crucifixion clause still yields suffering by `cross`, so the
+passage link belongs to the crucifixion premise. Withdrawing the whole
+passage removes both grants and closes off that route. This illustrates
+the [closure replacement theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+Keeping crucifixion alone preserves every consequence even after further
+premises are added, although the displayed proof changes.
+
+Gregory’s fragment supplies no such route. Neither sign follows for
+suffering in the flesh, while the retained denial of suffering in
+divinity still distinguishes the readings. Withholding both grants of
+the catalog excerpt would leave both readings open. Adding
+`premise=event` to the first call instead restores support in Gregory’s
+column only as a hypothesis. Its proof has no passage link and the
+direct answer remains open. The premise applies independently to both
+columns, so Cyril too would now display the hypothetical leaf.
+
+The Python keyword `omissions` takes a finite iterable of (document,
+signed claim) tuples for one hypothetical edit. The table lists distinct
+pairs in sorted order under `omissions`. An empty edit leaves the output
+unchanged. Invalid pairs, unselected keys and claims absent from that
+document’s direct grants raise `ValueError`. The registry stays fixed.
+
+#### What if the reader declines the inference?
+
+Cyril’s shorter confession preserves the conclusion only while the
+reader accepts `cross`. A reader who declines it can still point to the
+words about suffering in the full confession. In the shortened version
+the same reader has no grounds left for either sign.
+
+```python
+from casaubon.readings import reading_table
+
+event = "suffered(word,human)"
+for edit in ([], [("Cyril12", event)]):
+    table = reading_table("God suffered", "Cyril12", omissions=edit,
+                          without_rules=["cross"], direct=True, with_passages=True)
+    cell = table["rows"][0]["cells"][0]
+    print(cell["direct_verdict"], cell["verdict"],
+          [proof["passages"][0]["id"] for proof in cell["proofs"]])
+# supported supported ['cyril-cross']
+# open open []
+```
+
+The absence of one inference can be harder to detect when two arguments
+reach the same conclusion. [Constantinople II](../../sources/06-one-nature/case.json)
+supplies crucifixion in Anathema 10 and identifies the child with the Word
+in Anathemas 2–3. Suppose we add, **as a hypothesis**, that the child
+suffered in his humanity. The identity now lets `passion` attribute that
+suffering to the Word even if the reader declines `cross`.
+
+```python
+from casaubon.readings import reading_table
+
+for cut in ([], ["cross"], ["passion"], ["cross", "passion"]):
+    table = reading_table("God suffered", "553", premise="suffered(child,human)",
+                          direct=True, without_rules=cut)
+    cell = table["rows"][0]["cells"][0]
+    print(cell["direct_verdict"], cell["verdict"],
+          [proof["origin"].split(" · ")[0] for proof in cell["proofs"]])
+# open supported ['passion']
+# open supported ['passion']
+# open supported ['cross']
+# open open []
+```
+
+The first two answers look identical because the table displays one
+proof per sign. Withholding `passion` reveals the other proof. Only
+withholding both rules leaves the question **OPEN** in this fragment.
+Recording suffering directly from Anathema 3 would change even that
+answer, just as retaining Cyril’s first clause does.
+
+The Python keyword `without_rules` takes a finite collection of registered
+rule names and withdraws them **together** from every column after grant
+omissions and local additions. The table reports distinct names in sorted
+order under `without_rules`. An empty collection preserves the usual output.
+A bare string or unknown name raises `ValueError`. The trial leaves the
+registry and batch format unchanged.
+
+#### Does one citation suffice for both arguments?
+
+An editor who cites [Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
+can point to the same passage before and after shortening the confession.
+Yet a reader who declines `cross` can verify the conclusion from that
+citation only in the full version. To see why, we can ask which grants
+and permissions together suffice for a proof.
+
+```python
+from casaubon.readings import reading_table
+
+event = "suffered(word,human)"
+for edit in ([], [("Cyril12", event)]):
+    table = reading_table("God suffered", ["Cyril12", "Gregory101"],
+                          requirements=["cross"], omissions=edit, max_checks=4096)
+    report = table["rows"][0]["cells"][0]["requirements"]
+    if report["truncated"]:
+        print("Incomplete search")
+        continue
+    routes = report["families"][event]
+    for evidence, permissions in routes["passage"]:
+        print(len(routes["grant"]), evidence[0], permissions)
+# 2 ('Cyril12', 'Twelve Anathemas, 12') ()
+# 1 ('Cyril12', 'Twelve Anathemas, 12') ('cross',)
+```
+
+Each pair gives the evidence first and the required permissions second.
+At **grant** scale the direct event and the crucifixion with `cross`
+are incomparable because they use different signed claims. At **passage**
+scale both cite the same (document, case locator). The direct route
+requires less, so it alone survives minimization. Dropping the event
+from that shorter list would lose the second argument. The table instead
+discards routes using omitted grants or withheld rules **before** replacing
+claims by locators and minimizing again.
+
+This is an application of [grant replay](../../agda/GrantSupports.agda)
+with [disputed permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute).
+Any selection that contains a route also contains every smaller route
+included in it. Consequently, if a withdrawal blocks a minimal route,
+it blocks all its supersets too. Mapping each remaining grant to its
+locator preserves inclusion. The resulting pairs tell us whether a proof
+exists under further selections of whole passages and permissions.
+The passage pairs alone cannot recover proof counts, the argument a
+writer intended or the effect of cutting another clause. In the
+[mapping of Gregory’s Letter 101](../../sources/12-gregory/case.json#L12),
+withdrawing the locator would also remove the Marian title, which a
+more cautious reading of the passion alone need never touch.
+
+The Python keyword `requirements` lists disputed rule names. An empty
+list fixes all available rules, while omitting the keyword leaves the
+ordinary table unchanged. `without_rules` always takes precedence.
+The table records the disputed names and `fixed_premises` separately.
+Even when a hypothetical premise repeats a grant, it remains available
+without documentary evidence. Each column treats both signs independently.
+An empty family means that sign lacks a proof in this fragment, whereas
+`(((), ()),)` means the fixed inputs suffice.
+
+Each cell shares `max_checks` (a nonnegative integer, default 4096) between
+its two signs. The [provenance calculation](../../casaubon/provenance.py)
+counts one seed per relevant step and one union per pair in a premise
+product before withdrawals. Graph construction and passage minimization
+fall outside this count. If the next seed or product would exceed the
+limit, the cell reports `checked`, `truncated=True` and `families=None`.
+The ordinary verdict and displayed proofs remain available.
+
+#### Which distinctions survive an edit and a rule withdrawal?
+
+Where `without_rules` withdraws rules together, `reading_cost` tests
+each name in `survive_rules` independently.
+After the cut to Cyril alone, losing Gregory would erase the distinction
+for a reader who declines `cross`. The selection test below asks which
+distinctions survive such losses.
+
+```python
+from casaubon.readings import reading_cost
+
+docs = ["Cyril12", "Gregory101"]
+cyril = ("Cyril12", "suffered(word,human)")
+event = ("Gregory101", "suffered(word,human)")
+denial = ("Gregory101", "!suffered(word,divine)")
+
+def survives(edit=(), rules=()):
+    return reading_cost("God suffered", docs, survive_loss=True,
+                        survive_omissions=edit, survive_rules=rules)["feasible"]
+
+print(survives(rules=["cross"]), survives([cyril]), survives([cyril], ["cross"]))
+# True True False
+print(survives([event]), survives([event, denial]))
+# True False
+```
+
+The Python option `survive_omissions` treats the tuples as **one
+simultaneous hypothetical edit**. Withholding a grant leaves the other
+grants from its passage available. Losing the entire passage would also
+remove Cyril’s crucifixion premise, while losing a document removes its
+whole column. The registered texts and grants stay fixed.
+
+One selection must separate every originally distinct pair before and
+after the edit, both with all rules and with each named rule withdrawn
+individually. The same one-deletion theorem applies in each setting when
+`survive_loss=True`. Each document is evaluated separately, and paired
+mode recomputes both direct and closure verdicts from the remaining grants.
+The reported vectors and ties always describe the original table.
+
+A nonempty edit adds at most *n*(*r* + 1) closures, for at most
+2*n*(*r* + 1) in total. Each subset still costs one check across all
+settings. The report lists distinct tuples in sorted order under
+`survive_omissions`. An empty collection leaves the report unchanged.
+Malformed entries and claims absent from the named document’s direct
+grants, including inferred claims, raise `ValueError`, as do keys outside
+the selected documents.
+
 #### How are ties and bounds reported?
 
 The Python function accepts the same signed phrase and nonempty key
@@ -438,9 +716,11 @@ input as `reading_table`. Omitting `documents` includes all keys in
 registry order. The JSON-ready
 result gives the normalized `phrase`, axis `key` and each typed row's
 `vector` in `documents` order. Groups in `indistinguishable` have identical
-full vectors. No subset can separate their members. Any successful selection
-separates the groups, and the minimum is `[]` if all readings tie. For a nonempty
-minimum, use `reading_table` as above to inspect the proofs.
+full baseline vectors. No subset can separate their members at baseline.
+A trial may split a tie without creating a new requirement. Any successful
+selection separates the original groups, and the minimum is `[]` if all
+readings tie. For a nonempty minimum, `reading_table` as above shows the
+baseline proofs.
 
 For a feasible table the search tries the empty set first, then larger subsets
 in input order within each size. By default it stops at the first success. With *n* distinct keys

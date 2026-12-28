@@ -208,6 +208,17 @@ taking at most one extra pass over the table without listing solutions.
 
 ### Report structure and limits
 
+The three Latin passages above yield three alignments. Adding a fourth
+Latin passage brings the total to six, but requires only one more word
+scan if its text is new. Within each text or JSON report, collation
+scans each distinct excerpt with a same-language partner once and reuses
+its words and separators. A lone Greek passage adds no scan. The next
+report starts fresh, even when it requests the same IDs.
+
+For *k* passages in one language, the report still builds
+*k* × (*k* − 1) / 2 alignment tables, one at a time. The cell limit
+applies separately to each pair, including with `--multiplicity`.
+
 * `passages` retains the selected entries, case folders and direct grant
   locators. `shared` groups exact signed formulas linked by at least two
   selected IDs, ordered by formula, then by document in selection order.

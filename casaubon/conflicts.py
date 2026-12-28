@@ -6,9 +6,13 @@ import json
 import re
 import sys
 
+from .corpus import RULES
 from .dialogue import clashes, close, flip, status, typed
-from .provenance import build_graph
+from .provenance import build_graph, minimal_requirements
 from .registry import DOCS
+from .sensitivity import _selection
+from .supports import _cut_family, _omissions, _signed_claims, _subgraph
+from .theory import minimal
 
 
 def _trace(graph, claim):
@@ -43,6 +47,10 @@ def _document_keys(docs):
 def _inputs(docs, assumptions, max_checks):
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
+    return _pool(docs, assumptions)
+
+
+def _pool(docs, assumptions):
     books = _document_keys(docs)
     for code in books:
         if code not in DOCS:
@@ -196,6 +204,125 @@ def analyze(query, *, docs=(), assumptions=(), max_checks, explain_pooling=False
     return report
 
 
+def _trial_graph(books, trials, selected):
+    # Reachability needs one origin per literal. For withdrawals, each
+    # selected name supplies a separate alternative to any fixed origin.
+    tokens = {"trial:" + name: trials[name] for name in selected}
+    fixed_names = trials.keys() - selected
+    fixed = {p: name for name, p in trials.items() if name in fixed_names}
+    local = {p: token for token, p in tokens.items()}
+    graph = build_graph(books, local | fixed)
+    for literal in local.keys() - fixed.keys():
+        graph[literal] = [s for s in graph[literal] if "local" not in s]
+    for token, literal in tokens.items():
+        graph[literal].append(dict(rule=token))
+    return graph, tokens
+
+
+def clash_requirements(query, *, docs=(), assumptions=(), rules=(), omissions=(), max_checks=4096):
+    """Minimal pooled BOTH requirements at grant and passage scale.
+
+    Each route is (evidence pairs, optional rule labels, trial names).
+    Discard routes using omitted (document, signed grant) pairs before
+    projecting to passages. The budget is unchanged.
+    Count provenance steps, premise unions and opposing support pairs.
+    Return families=None if the positive budget cannot cover both signs
+    and their complete product. Unlisted rules remain available.
+    """
+    query = typed(query)
+    signs = (query, flip(query))
+    books, trials = _inputs(docs, assumptions, max_checks)
+    if not books and not trials:
+        raise ValueError("Select at least one --doc or --assume.")
+    optional = _selection(rules, RULES, "rule")
+    omissions = _omissions(omissions, books)
+    graph, tokens = _trial_graph(books, trials, trials)
+    graph = _subgraph(graph, signs)
+    result = minimal_requirements(dict(graph=graph, signs=signs), unit="grant",
+                                  rules=set(optional).union(tokens), max_checks=max_checks)
+    report = dict(query=query, documents=books, assumptions=trials, rules=optional,
+                  max_checks=max_checks, checked=result["checked"], truncated=True, families=None)
+    if omissions:
+        report["omissions"] = list(omissions)
+    if result["truncated"]:
+        return report
+    left, right = (result["families"][sign] for sign in signs)
+    cost = len(left) * len(right)
+    if report["checked"] + cost > max_checks:
+        return report
+    report["checked"] += cost
+
+    def routes(family):
+        return [frozenset(evidence + labels) for evidence, labels in family]
+
+    grants = minimal(a | b for a, b in product(routes(left), routes(right)))
+    if omissions:
+        # Every superset of a discarded route also uses the omitted grant.
+        withheld = set(omissions)
+        grants = [route for route in grants if withheld.isdisjoint(route)]
+    # Project only documentary coordinates. A surviving permission can
+    # make one route strictly larger once two grants share a locator.
+    def passage(item):
+        if isinstance(item, str):
+            return item
+        doc, claim = item
+        return doc, DOCS[doc].claims[claim]
+
+    passages = minimal(map(passage, route) for route in grants)
+
+    def separate(route):
+        return (tuple(sorted(x for x in route if isinstance(x, tuple))),
+                tuple(sorted(route.intersection(optional))),
+                tuple(sorted(t.removeprefix("trial:") for t in route.intersection(tokens))))
+
+    report.update(truncated=False, families={
+        unit: tuple(sorted(map(separate, family), key=lambda row: (sum(map(len, row)), row)))
+        for unit, family in (("grant", grants), ("passage", passages))})
+    return report
+
+
+def audit_objections(document, *, max_trials):
+    """Try one hypothetical grant at a time against a single document.
+
+    >>> from casaubon.conflicts import audit_objections
+    >>> report = audit_objections("431", max_trials=98)
+    >>> [r["query"] for r in report["trials"]["count(subjects,two)"]]
+    ['count(subjects,one)', 'count(subjects,two)']
+
+    Test both signs of each atom in the document, rule premises and rule
+    conclusions, in lexical order of signed literals. A positive max_trials
+    bounds this prefix. Missing trials remain unresolved when truncated.
+    Each checked literal maps to sorted analyze reports for all clashes
+    after adding it, including any already listed in baseline. An empty
+    list means no clash. Grounds count the whole document as one member
+    and the hypothetical grant T as the other, with one proof per ground.
+    """
+    if type(max_trials) is not int or max_trials < 1:
+        raise ValueError("Give a positive integer for max_trials.")
+    if not isinstance(document, str) or document not in DOCS:
+        raise ValueError(f"Unknown document {document!r}.")
+
+    vocabulary = set(DOCS[document].claims)
+    for rule in RULES.values():
+        vocabulary.update((*rule.premises, rule.conclusion))
+    candidates = sorted(vocabulary | {flip(p) for p in vocabulary})
+    books = [document]
+    baseline = sorted(clashes(close(books)))
+    trials = {}
+    for literal in candidates[:max_trials]:
+        queries = clashes(close(books, {literal: "T"}))
+        # Two members have four subsets and at most two incomparable
+        # minimal grounds per sign, hence at most four pairs.
+        trials[literal] = [
+            analyze(query, docs=books, assumptions=[("T", literal)],
+                    max_checks=4, max_pairs=4, explain_pooling=True, full_without=True)
+            for query in sorted(queries)
+        ]
+    return dict(document=document, baseline=baseline, candidates=len(candidates),
+                max_trials=max_trials, checked=len(trials),
+                truncated=len(trials) < len(candidates), trials=trials)
+
+
 def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
     """Count nonempty drops after two fixed closures. Explanations cost one
     extra closure per dropped key in each reported repair, outside max_checks.
@@ -240,6 +367,232 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
             keep = [key for key in books if key not in removed]
             if not clashes(close(keep, local)):
                 record(drop, keep)
+    return report
+
+
+def _after_omissions(graph, withheld):
+    if not withheld:
+        return graph
+    # Premises precede conclusions. Remove disabled steps before passage
+    # minimization can merge grants at one locator.
+    edited = {}
+    for claim, steps in graph.items():
+        enabled = [step for step in steps
+                   if (step.get("document"), claim) not in withheld
+                   and all(p in edited for p in step.get("premises", ()))]
+        if enabled:
+            edited[claim] = enabled
+    return edited
+
+
+def _shared_graph(books, withheld, unit):
+    """Conjoin suppliers of each common grant before applying ordinary rules."""
+    graph = {}
+    for claim, steps in _after_omissions(build_graph(books), withheld).items():
+        suppliers = [s for s in steps if "document" in s]
+        alternatives = []
+        if suppliers and len(suppliers) == len(books):
+            # Each document grants a sign at most once. Private leaf keys
+            # distinguish its suppliers from the sign used by rule steps.
+            leaves = []
+            for step in suppliers:
+                doc = step["document"]
+                leaf = (doc, claim)
+                key = claim if unit == "grant" else step["locator"]
+                graph[leaf] = [dict(document=doc, locator=key)]
+                leaves.append(leaf)
+            alternatives.append(dict(premises=leaves))
+        alternatives.extend(s for s in steps if "rule" in s
+                            and all(p in graph for p in s["premises"]))
+        if alternatives:
+            graph[claim] = alternatives
+    return graph
+
+
+def _group_goals(groups, books):
+    if groups is None:
+        return {}
+    if not isinstance(groups, Mapping):
+        raise ValueError("Expected a mapping from document groups to signed goals.")
+    combined = {}
+    for members, goals in groups.items():
+        group = tuple(_selection(members, books, "document"))
+        if not group:
+            raise ValueError("Each group must contain at least one selected document.")
+        combined.setdefault(group, set()).update(_signed_claims(goals))
+    return {group: tuple(sorted(combined[group])) for group in sorted(combined)}
+
+
+def _preservation_goals(books, goals, separate, shared, groups):
+    """Reduce the search without changing the normalized requests in the report."""
+    requests = list(groups.items())
+    requests.extend(((doc,), signs) for doc, signs in separate.items())
+    requests.append((tuple(books), shared))
+    # Largest first, so every possible superset has already been considered.
+    suppliers = {}
+    contexts = {}
+    for members, signs in sorted(requests, key=lambda item: -len(item[0])):
+        group = frozenset(members)
+        for sign in signs:
+            larger = suppliers.setdefault(sign, [])
+            if not any(group <= other for other in larger):
+                larger.append(group)
+                contexts.setdefault(members, []).append(sign)
+    return tuple(p for p in goals if p not in suppliers), contexts
+
+
+def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve_shared=(),
+                       preserve_by_group=None,
+                       assumptions=(), withdrawable_assumptions=(),
+                       rules=(), omissions=(), unit="grant",
+                       max_requirements=4096, max_combinations=4096):
+    """Minimal pooled withdrawals clearing all clashes and retaining each signed goal.
+
+    A repair pairs withdrawn (document, grant or locator) keys with rule labels.
+    Omit (document, signed grant) pairs before finding clashes and goal proofs.
+    With a nonempty withdrawable_assumptions collection, each repair adds
+    a third tuple of withdrawn trial names. Equal formulas can have distinct
+    suppliers. Unlisted trials and rules are fixed. Charge steps, premise unions and
+    opposing support pairs to max_requirements, then cut extensions to
+    max_combinations. Either cutoff gives repairs=None instead of a partial family.
+
+    preserve requires proofs in the pool. Additionally, preserve_by_document
+    maps selected document keys to collections of signed goals that each
+    document must prove alone, after omissions and without any trials.
+    preserve_shared requires proofs from the intersection of all selected
+    documents' surviving direct grants, excluding trials. With no documents
+    there are no shared grants. In a multi-document group each common
+    grant costs one step per supplier plus a conjunction step and its
+    premise unions. Singletons use the individual document's graph.
+    preserve_by_group maps nonempty groups of selected documents (tuples
+    or frozensets) to signed goals. Each group uses its own intersection
+    after omissions, without trials. Reordered groups combine their goals.
+    All contexts share the same evidence and rule withdrawals. A proof
+    from a group's surviving intersection also works in every nonempty
+    subgroup and in the pool. Before charging the requirement budget, keep
+    only inclusion-maximal groups for each signed goal, counting individual
+    documents as singletons and preserve_shared as the full group. Search
+    pooled goals separately only when no documentary request implies them.
+    The report retains all normalized requests. Both limits default to
+    4096. A complete search with an unprovable goal returns repairs=().
+
+    >>> from casaubon.conflicts import preserving_repairs
+    >>> objections = [("A", "!theotokos(mary)"), ("B", "!theotokos(mary)")]
+    >>> report = preserving_repairs(docs=["431"], preserve=["theotokos(mary)"],
+    ...     assumptions=objections, withdrawable_assumptions=["A", "B"], rules=["title"])
+    >>> report["repairs"]
+    (((), (), ('A', 'B')),)
+
+    >>> docs = ["431", "Gregory101"]
+    >>> preserving_repairs(docs=docs, unit="passage", rules=["passion"],
+    ...     assumptions=[("H", "!suffered(word,human)")], withdrawable_assumptions=["H"],
+    ...     preserve_by_document={d: ["theotokos(mary)"] for d in docs})["repairs"]
+    (((), (), ('H',)),)
+
+    >>> preserving_repairs(docs=["Cyril12", "Gregory101"], unit="passage",
+    ...     assumptions=[("H", "!crucified(word,human)")], withdrawable_assumptions=["H"],
+    ...     rules=["cross"], preserve_shared=["suffered(word,human)"])["repairs"]
+    (((), (), ('H',)),)
+
+    >>> c, g, k = "Cyril12", "Gregory101", "553"
+    >>> suffering = ["suffered(word,human)"]
+    >>> groups = {(c, g): suffering, (c, k): suffering, (g, k): ["theotokos(mary)"]}
+    >>> options = dict(docs=[c, g, k], preserve_by_group=groups, rules=["cross"],
+    ...                assumptions=[("H", "!god(word)")], withdrawable_assumptions=["H"])
+    >>> preserving_repairs(**options)["repairs"]
+    (((), (), ('H',)), ((('553', 'god(word)'),), (), ()))
+    >>> preserving_repairs(**options, unit="passage")["repairs"]
+    (((), (), ('H',)),)
+    >>> preserving_repairs(**options, preserve=suffering, max_requirements=20,
+    ...     preserve_by_document={d: suffering for d in options["docs"]})["requirement_checks"]
+    20
+    """
+    for name, limit in (("max_requirements", max_requirements),
+                        ("max_combinations", max_combinations)):
+        if type(limit) is not int or limit < 0:
+            raise ValueError(f"{name} must be a nonnegative integer.")
+    books, trials = _pool(docs, assumptions)
+    goals = _signed_claims(preserve)
+    shared = _signed_claims(preserve_shared)
+    groups = _group_goals(preserve_by_group, books)
+    separate = {}
+    if preserve_by_document is not None:
+        if not isinstance(preserve_by_document, Mapping):
+            raise ValueError("Expected a mapping from selected documents to signed goals.")
+        for doc in _selection(preserve_by_document, books, "document"):
+            separate[doc] = _signed_claims(preserve_by_document[doc])
+    labels = _selection(rules, RULES, "rule")
+    selected = _selection(withdrawable_assumptions, trials, "assumption")
+    omissions = _omissions(omissions, books)
+    withheld = set(omissions)
+    graph, tokens = _trial_graph(books, trials, selected)
+    graph = _after_omissions(graph, withheld)
+    # Withdrawals can only lose proofs, so these are all possible clashes.
+    baseline = sorted(clashes(graph))
+    pooled, contexts = _preservation_goals(books, goals, separate, shared, groups)
+    roots = set(pooled).union(baseline, map(flip, baseline))
+    result = minimal_requirements(dict(graph=_subgraph(graph, roots), signs=sorted(roots)),
+                                  unit=unit, rules=set(labels).union(tokens),
+                                  max_checks=max_requirements)
+    report = dict(documents=books, assumptions=trials, preserve=goals, rules=labels,
+                  unit=unit, baseline=baseline, max_requirements=max_requirements,
+                  requirement_checks=result["checked"], max_combinations=max_combinations,
+                  combination_checks=0, truncated=True, repairs=None)
+    if selected:
+        report["withdrawable_assumptions"] = selected
+    if separate:
+        report["preserve_by_document"] = separate
+    if shared:
+        report["preserve_shared"] = shared
+    if groups:
+        report["preserve_by_group"] = groups
+    if omissions:
+        report["omissions"] = list(omissions)
+    if result["truncated"]:
+        return report
+    families = result["families"]
+    survivors = [families[p] for p in pooled]
+    # A fixed trial can subsume every documentary proof in the pooled
+    # antichain. Compute each witness's alternatives independently.
+    for members, signs in contexts.items():
+        if len(members) == 1:
+            local = _after_omissions(build_graph(members), withheld)
+            scale = unit
+        else:
+            # Shared leaves already carry the requested evidence key in
+            # their locator field, independent of the private graph key.
+            local = _shared_graph(members, withheld, unit)
+            scale = "passage"
+        result = minimal_requirements(
+            dict(graph=_subgraph(local, signs), signs=signs), unit=scale, rules=labels,
+            max_checks=max_requirements - report["requirement_checks"])
+        report["requirement_checks"] += result["checked"]
+        if result["truncated"]:
+            return report
+        survivors.extend(result["families"].values())
+    if not all(survivors):
+        report.update(truncated=False, repairs=())
+        return report
+
+    # Each union is one way to prove both signs. Hit all unions together,
+    # since cutting one clash can also destroy a required proof elsewhere.
+    routes = set()
+    for claim in baseline:
+        left, right = families[claim], families[flip(claim)]
+        cost = len(left) * len(right)
+        if report["requirement_checks"] + cost > max_requirements:
+            return report
+        report["requirement_checks"] += cost
+        for (a, r), (b, s) in product(left, right):
+            routes.add((tuple(sorted(set(a).union(b))), tuple(sorted(set(r).union(s)))))
+    ordered = sorted(routes, key=lambda pair: (len(pair[0]) + len(pair[1]), pair))
+    cuts = _cut_family(ordered, survivors, report)
+    if selected and cuts is not None:
+        triples = ((evidence, tuple(p for p in permissions if p not in tokens),
+                    tuple(p.removeprefix("trial:") for p in permissions if p in tokens))
+                   for evidence, permissions in cuts)
+        cuts = tuple(sorted(triples, key=lambda row: (sum(map(len, row)), row)))
+    report.update(truncated=cuts is None, repairs=cuts)
     return report
 
 

@@ -1,14 +1,17 @@
 """Find inclusion-minimal document sets for each sign of a typed query."""
 import argparse
-from itertools import combinations
+from heapq import merge
+from itertools import combinations, groupby
 import json
 import sys
 
 from . import catalog, coverage
 from .corpus import DOCS, RULES
 from .dialogue import flip, status, typed
-from .provenance import build_graph
+from .provenance import build_graph, minimal_requirements
 from .rulecheck import dependencies
+from .sensitivity import _required_rules, _selection
+from .theory import minimal
 
 
 def _excerpt_index(pool):
@@ -17,14 +20,225 @@ def _excerpt_index(pool):
             for doc in inventory["documents"] for row in doc["grants"]}
 
 
-def _routes(graph, root, links=None):
-    """Keep every enabled alternative below this sign, sharing premise nodes."""
-    needed = {root}
+def _subgraph(graph, roots):
+    """Keep every enabled alternative below the roots, premises first."""
+    needed = set(roots)
     for claim in reversed(graph):
         if claim in needed:
             for step in graph[claim]:
                 needed.update(step.get("premises", ()))
-    routes = {claim: graph[claim] for claim in graph if claim in needed}
+    return {claim: graph[claim] for claim in graph if claim in needed}
+
+
+def minimal_withdrawals(query, *, docs, rules=(), unit="passage", local=None,
+                        max_requirements=4096, max_combinations=4096):
+    """Find minimal joint evidence and rule withdrawals for each baseline sign.
+
+    Local grants and unlisted rules stay fixed. Each family contains sorted
+    (evidence, rules) pairs as in minimal_requirements. None means the sign
+    was absent, () means it cannot be lost. On either budget cutoff the
+    entire families field is None. Both limits are shared across signs.
+    """
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations)
+
+
+def distinguishing_withdrawals(query, *, docs, omit, rules=(), unit="passage", local=None,
+                               max_requirements=4096, max_combinations=4096):
+    """Find minimal shared losses exposing one omitted (document, signed claim).
+
+    Compare each sign separately, holding local grants and unlisted rules fixed.
+    A completed family is empty for agreement throughout, or contains just
+    ((), ()) for a baseline difference. Both presentations share the requirement
+    budget. As in minimal_withdrawals, either cutoff leaves families=None.
+    """
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
+                        accounts=((), (omit,)), single=True)
+
+
+def compare_withdrawals(query, *, docs, left_omit=(), right_omit=(), rules=(), unit="passage",
+                        local=None, preserve=(), absent=(), max_requirements=4096, max_combinations=4096):
+    """Compare two collections of omitted (document, signed claim) grants.
+
+    families maps left_only and right_only to signed families of minimal
+    shared withdrawals. The named side alone retains a proof of that sign.
+    Each signed claim in preserve must still have a proof on both sides.
+    Each signed claim in absent must lack a proof on both sides.
+    These constraints leave the opposite sign free unless separately listed.
+    Both budgets span both accounts, signs and directions. Either cutoff
+    suppresses all families. Local grants and unlisted rules stay fixed.
+    """
+    return _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
+                        accounts=(left_omit, right_omit), preserve=_signed_claims(preserve),
+                        absent=_signed_claims(absent))
+
+
+def _signed_claims(values):
+    if isinstance(values, str):
+        raise ValueError("Expected a collection of signed claims.")
+    try:
+        claims = iter(values)
+    except TypeError as error:
+        raise ValueError("Expected a collection of signed claims.") from error
+    return tuple(sorted({typed(p) for p in claims}))
+
+
+def _omissions(values, pool):
+    if isinstance(values, str):
+        raise ValueError("Expected a collection of direct grants.")
+    try:
+        grants = iter(values)
+    except TypeError as error:
+        raise ValueError("Expected a collection of direct grants.") from error
+    result = set()
+    for grant in grants:
+        if not isinstance(grant, tuple) or len(grant) != 2 or not all(isinstance(x, str) for x in grant):
+            raise ValueError("Expected omit=(document, signed claim).")
+        doc, claim = grant
+        if doc not in pool or claim not in DOCS[doc].claims:
+            raise ValueError("Omit a direct grant of a selected document.")
+        result.add(grant)
+    return tuple(sorted(result))
+
+
+def _withdrawals(query, docs, rules, unit, local, max_requirements, max_combinations,
+                 *, accounts=None, single=False, preserve=(), absent=()):
+    for name, limit in (("max_requirements", max_requirements),
+                        ("max_combinations", max_combinations)):
+        if type(limit) is not int or limit < 0:
+            raise ValueError(f"{name} must be a nonnegative integer.")
+    query = typed(query)
+    signs = (query, flip(query))
+    pool = _selection(docs, DOCS, "document")
+    labels = _selection(rules, RULES, "rule")
+    report = dict(query=query, documents=pool, rules=labels, unit=unit,
+                  max_requirements=max_requirements, requirement_checks=0,
+                  max_combinations=max_combinations, combination_checks=0,
+                  truncated=True, families=None)
+    records = ((),)
+    if accounts is not None:
+        left, right = (_omissions(values, pool) for values in accounts)
+        records = (left, right)
+        if single:
+            report["omit"] = right[0]
+        else:
+            report.update(left_omit=left, right_omit=right)
+
+    if preserve:
+        report["preserve"] = preserve
+    if absent:
+        report["absent"] = absent
+    roots = tuple(dict.fromkeys(signs + preserve + absent))
+    graph = _subgraph(build_graph(pool, local=local), roots)
+    # Filter direct steps before minimization. A different proof from the
+    # same passage may otherwise have been absorbed. Empty alternatives
+    # propagate through premise products, leaving local steps intact.
+    exclusions = [frozenset((d, p) for d, p in record if p in graph) for record in records]
+    results = {}
+    for excluded in exclusions:
+        if excluded in results:
+            continue
+        filtered = graph
+        if excluded:
+            filtered = {p: [step for step in steps if (step.get("document"), p) not in excluded]
+                        for p, steps in graph.items()}
+        remaining = max_requirements - report["requirement_checks"]
+        result = minimal_requirements(dict(graph=filtered, signs=roots), unit=unit,
+                                      rules=labels, max_checks=remaining)
+        report["requirement_checks"] += result["checked"]
+        if result["truncated"]:
+            return report
+        results[excluded] = result["families"]
+
+    if accounts is None:
+        directions = [(None, results[exclusions[0]], None)]
+    else:
+        first, second = (results[key] for key in exclusions)
+        directions = [("left_only", second, first)]
+        if not single:
+            directions.append(("right_only", first, second))
+
+    protected = tuple(account[p] for account in results.values() for p in preserve)
+    forbidden = tuple(route for account in results.values() for p in absent for route in account[p])
+    unavailable = any(not proofs for proofs in protected)
+    families = {}
+    for direction, losing, winning in directions:
+        signed = {}
+        for sign in signs:
+            routes = losing[sign]
+            if winning is None and not routes:
+                signed[sign] = None
+            elif unavailable or (winning is not None and _implies(winning[sign], routes)):
+                signed[sign] = ()
+            else:
+                survivors = () if winning is None else (winning[sign],) + protected
+                # Restoring inputs can revive a forbidden proof. Hit all such
+                # routes together with the losing side's before testing survivors.
+                if forbidden:
+                    routes = dict.fromkeys(routes + forbidden)
+                if (protected or forbidden) and _forces_route(survivors, routes):
+                    signed[sign] = ()
+                else:
+                    signed[sign] = _cut_family(routes, survivors, report)
+                if signed[sign] is None:
+                    return report
+        if direction is None or single:
+            families = signed
+        else:
+            families[direction] = signed
+    report.update(truncated=False, families=families)
+    return report
+
+
+def _implies(winning, losing):
+    """Does every way of keeping the winning sign also keep the losing sign?"""
+    if winning == losing or not winning:
+        return True
+    # Evidence pairs and rule labels are disjoint. Any cut hitting a
+    # contained losing requirement also hits the winning requirement.
+    targets = [frozenset(e + r) for e, r in losing]
+    for evidence, permissions in winning:
+        kept = frozenset(evidence + permissions)
+        if not any(target <= kept for target in targets):
+            return False
+    return True
+
+
+def _forces_route(survivors, routes):
+    """Do the nonempty survivor families jointly force a route we must cut?"""
+    mandatory = set()
+    for proofs in survivors:
+        alternatives = iter(proofs)
+        evidence, permissions = next(alternatives)
+        common = set(evidence + permissions)
+        for evidence, permissions in alternatives:
+            common.intersection_update(evidence + permissions)
+            if not common:
+                break
+        mandatory.update(common)
+    return any(mandatory.issuperset(e + r) for e, r in routes)
+
+
+def _cut_family(routes, survivors, report):
+    cuts = {frozenset()}
+    for evidence, permissions in routes:
+        # Hit every route. Evidence pairs and rule strings are disjoint.
+        # An empty requirement defeats every candidate withdrawal.
+        choices = evidence + permissions
+        cost = len(cuts) * len(choices)
+        if report["combination_checks"] + cost > report["max_combinations"]:
+            return None
+        report["combination_checks"] += cost
+        cuts = minimal(cut | {key} for cut in cuts for key in choices)
+    # Restoring inputs outside a minimal cut preserves every required proof.
+    for proofs in survivors:
+        cuts = [cut for cut in cuts if any(cut.isdisjoint(e + r) for e, r in proofs)]
+    pairs = ((tuple(sorted(x for x in cut if isinstance(x, tuple))),
+              tuple(sorted(x for x in cut if isinstance(x, str)))) for cut in cuts)
+    return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+
+
+def _routes(graph, root, links=None):
+    routes = _subgraph(graph, (root,))
     if links is not None:
         for claim, steps in routes.items():
             routes[claim] = [
@@ -34,12 +248,125 @@ def _routes(graph, root, links=None):
     return routes
 
 
-def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
+def _covers_heads(suppliers, omitted=None):
+    """Each rule needs one premise whose every supplier also proves its head."""
+    for name, rule in RULES.items():
+        if name == omitted:
+            continue
+        heads = suppliers.get(rule.conclusion, set())
+        if not any(suppliers.get(p, set()) <= heads for p in rule.premises):
+            return False
+    return True
+
+
+def _remaining_suppliers(trials, sign):
+    """A larger minimum can use only partial suppliers of this sign."""
+    groups = [index.get(sign, set()) for index in trials.values()]
+    if not all(groups):
+        return []
+    return sorted(set.union(*groups) - set.intersection(*groups))
+
+
+def _passage_survivors(graph, withdrawals):
+    """Keep claims proved without any indispensable passage in every trial."""
+    survivors = set(graph)
+    for omitted in [None, *withdrawals]:
+        required = {}
+        for claim, steps in graph.items():
+            routes = []
+            for step in steps:
+                if "document" in step:
+                    routes.append({(step["document"], step["locator"])})
+                elif step["rule"] != omitted and all(p in required for p in step["premises"]):
+                    # A loss defeating any premise defeats this last step.
+                    routes.append(set().union(*(required[p] for p in step["premises"])))
+            if routes:
+                # Only a loss defeating every alternative defeats the claim.
+                required[claim] = set.intersection(*routes)
+        survivors.intersection_update(p for p, passages in required.items() if not passages)
+    return survivors
+
+
+def _trial_unions(routes, withdrawals, report):
+    """Intersect upward-closed trial families, or return None at the limit."""
+    losses = sorted({key for evidence, _ in routes for key in evidence})
+    current = {frozenset()}
+    for omitted in [None, *withdrawals]:
+        for lost in [None, *losses]:
+            # Project only after filtering. A larger document set may
+            # supply a premise lost by a smaller one in this trial.
+            choices = minimal(frozenset(doc for doc, _ in evidence)
+                              for evidence, rules in routes
+                              if lost not in evidence and omitted not in rules)
+            if not choices:
+                return frozenset()
+            cost = len(current) * len(choices)
+            if report["union_checks"] + cost > report["max_unions"]:
+                return None
+            report["union_checks"] += cost
+            current = minimal(a | b for a in current for b in choices)
+    return current
+
+
+def _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions, *, unit):
+    """Build the full graph once and reuse it if the pool is itself minimal."""
+    supports = report["supports"]
+    pool = tuple(pool)
+    graph = build_graph(pool)
+    result = minimal_requirements(dict(graph=_subgraph(graph, supports), signs=supports),
+                                  rules=withdrawals, unit=unit, max_checks=max_requirements)
+    if unit == "passage":
+        report["passage_requirements"] = True
+    report.update(checked=1, truncated=True,
+                  max_requirements=max_requirements, requirement_checks=result["checked"],
+                  max_unions=max_unions, union_checks=0)
+    if result["truncated"]:
+        return report
+
+    targets = {}
+    for sign, routes in result["families"].items():
+        minima = _trial_unions(routes, withdrawals, report)
+        if minima is None:
+            return report
+        for members in minima:
+            targets.setdefault(tuple(sorted(members)), []).append(sign)
+
+    for subset in sorted(targets, key=lambda keys: (len(keys), keys)):
+        if subset == pool:
+            evidence = graph
+        else:
+            if report["checked"] == report["max_checks"]:
+                return report
+            evidence = build_graph(subset)
+            report["checked"] += 1
+        for sign in targets[subset]:
+            supports[sign].append(dict(documents=list(subset), graph=_routes(evidence, sign, links)))
+    report["truncated"] = False
+    report["full_status"] = status({sign for sign, rows in supports.items() if rows}, report["query"])
+    return report
+
+
+def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False,
+            supplier_inclusion=False, survive_rules=(), trial_inclusion=False,
+            survive_passage_loss=False, passage_requirements=False, survive_grant_loss=False,
+            max_requirements=4096, max_unions=4096):
     """Return JSON-ready supports, optionally linking direct grants to catalog excerpts.
 
-    excerpts and relevant_only require booleans. With relevant_only, search
+    All switches require booleans. With relevant_only, search
     documents granting either sign or any of their recursive premises.
-    Each subset, including the empty one, costs one check.
+    With supplier_inclusion, try to certify completeness before checking pairs.
+    Nonempty survive_rules disables that shortcut and requires each sign
+    to survive every named rule's individual omission. With trial_inclusion,
+    audit each such trial separately to bound larger minima. With
+    survive_passage_loss, also require survival of any one (document, locator)
+    loss at baseline and in each omission trial. Alternatively, survive_grant_loss
+    tests one (document, signed claim) loss under the same rule settings.
+    Both loss modes disable the supplier shortcuts. The certified
+    field records completion by the selected audit. Graphs retain all
+    baseline proofs. The full verdict uses only the surviving signs.
+    Grant loss always uses the full graph under separate seed/product and
+    trial union limits. For passage loss, passage_requirements selects this method.
+    Each graph build costs one check, including the full graph in this mode.
     """
     if type(max_checks) is not int or max_checks < 1:
         raise ValueError("Give a positive integer for --max-checks.")
@@ -47,6 +374,22 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
         raise ValueError("relevant_only must be a boolean.")
     if type(excerpts) is not bool:
         raise ValueError("excerpts must be a boolean.")
+    if type(supplier_inclusion) is not bool:
+        raise ValueError("supplier_inclusion must be a boolean.")
+    if type(trial_inclusion) is not bool:
+        raise ValueError("trial_inclusion must be a boolean.")
+    if type(survive_passage_loss) is not bool:
+        raise ValueError("survive_passage_loss must be a boolean.")
+    if type(survive_grant_loss) is not bool:
+        raise ValueError("survive_grant_loss must be a boolean.")
+    if survive_grant_loss and survive_passage_loss:
+        raise ValueError("Choose only one of survive_grant_loss and survive_passage_loss.")
+    if type(passage_requirements) is not bool:
+        raise ValueError("passage_requirements must be a boolean.")
+    for name, limit in (("max_requirements", max_requirements), ("max_unions", max_unions)):
+        if type(limit) is not int or limit < 0:
+            raise ValueError(f"{name} must be a nonnegative integer.")
+    withdrawals = _selection(survive_rules, RULES, "rule")
     query = typed(query)
     if isinstance(docs, str):
         raise ValueError("Pass an iterable of document keys, not a single string.")
@@ -60,6 +403,12 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
     minima = {sign: [] for sign in supports}
     report = dict(query=query, documents=pool, max_checks=max_checks, checked=0,
                   truncated=False, full_status=None, supports=supports)
+    if withdrawals:
+        report["survive_rules"] = withdrawals
+    if survive_passage_loss:
+        report["survive_passage_loss"] = True
+    if survive_grant_loss:
+        report["survive_grant_loss"] = True
     if relevant_only:
         # Include all alternatives, even when another premise is unavailable.
         needed = {claim for sign in supports for layer in dependencies(RULES, sign).layers
@@ -73,21 +422,71 @@ def analyze(query, *, docs, max_checks, excerpts=False, relevant_only=False):
         report.update(searched_documents=searched, excluded_documents=excluded)
         pool = searched
     links = _excerpt_index(pool) if excerpts else None
+    trials = candidates = None
+    if supplier_inclusion or (trial_inclusion and withdrawals):
+        report["certified"] = False
+        # Index only if we can visit every singleton and have pairs to skip.
+        if (not survive_passage_loss and not survive_grant_loss and (not withdrawals or trial_inclusion)
+                and 2 <= len(pool) < max_checks):
+            trials = {key: {} for key in withdrawals or [None]}
+    if survive_grant_loss or (survive_passage_loss and passage_requirements):
+        return _from_requirements(report, pool, withdrawals, links, max_requirements, max_unions,
+                                  unit="grant" if survive_grant_loss else "passage")
     for size in range(len(pool) + 1):
-        for subset in combinations(pool, size):
+        # Test before charging for the first pair, even at the exact limit.
+        if size == 2 and trials is not None:
+            if all(_covers_heads(index, key) for key, index in trials.items()):
+                candidates = [_remaining_suppliers(trials, sign) for sign in supports]
+            trials = None
+        if candidates is None:
+            subsets = combinations(pool, size)
+        else:
+            # Every member needs a distinct trial where it alone supplies
+            # the sign. Merge the two sorted streams to build shared sets once.
+            if size > len(withdrawals):
+                break
+            streams = (combinations(keys, size) for keys in candidates)
+            subsets = (subset for subset, _ in groupby(merge(*streams)))
+        for subset in subsets:
             if report["checked"] == max_checks:
                 report["truncated"] = True
                 return report
             graph = build_graph(subset)
             report["checked"] += 1
+            required = None
+            if size == 0 and graph:
+                trials = None
+            if size == 1 and trials is not None:
+                if withdrawals:
+                    required = _required_rules(graph)
+                for key, index in trials.items():
+                    for claim in graph:
+                        if required is None or key not in required[claim]:
+                            index.setdefault(claim, set()).add(subset[0])
             members = frozenset(subset)
+            survivors = None
             for sign, rows in supports.items():
-                # Every proper subset has already been visited. Any successful
-                # one contains a minimum recorded for this same sign.
-                if sign in graph and not any(s <= members for s in minima[sign]):
-                    minima[sign].append(members)
-                    rows.append(dict(documents=list(subset), graph=_routes(graph, sign, links)))
-    report["full_status"] = status(graph, query)
+                # Every successful proper subset contains a minimum
+                # already visited for this same sign.
+                if sign not in graph or any(s <= members for s in minima[sign]):
+                    continue
+                if survive_passage_loss:
+                    if survivors is None:
+                        survivors = _passage_survivors(graph, withdrawals)
+                    if sign not in survivors:
+                        continue
+                elif withdrawals:
+                    if required is None:
+                        required = _required_rules(graph)
+                    if not required[sign].isdisjoint(withdrawals):
+                        continue
+                minima[sign].append(members)
+                rows.append(dict(documents=list(subset), graph=_routes(graph, sign, links)))
+    if candidates is not None:
+        report["certified"] = True
+    # Each individual trial is monotone in the documents, hence so is
+    # their conjunction. A surviving minimum suffices for the full pool.
+    report["full_status"] = status({sign for sign, rows in supports.items() if rows}, query)
     return report
 
 
@@ -98,6 +497,8 @@ def _display(report):
         print("Searched:", ", ".join(report["searched_documents"]) or "(empty)")
         print("Excluded:", ", ".join(report["excluded_documents"]) or "(none)")
     print(f"Checked {report['checked']} subsets (limit {report['max_checks']}).")
+    if report.get("certified"):
+        print("Completeness certified by supplier inclusion.")
     if report["truncated"]:
         print("TRUNCATED. Further supports may exist. Full pool verdict unknown.")
     else:
@@ -129,11 +530,14 @@ def main(argv=None):
                         help="show catalog references for each direct document grant")
     parser.add_argument("--relevant-only", action="store_true",
                         help="search only documents granting either sign or a recursive premise")
+    parser.add_argument("--supplier-inclusion", action="store_true",
+                        help="try to certify completeness from the empty set and singletons")
     parser.add_argument("--json", action="store_true", help="print structured proof graphs")
     args = parser.parse_args(argv)
     try:
         report = analyze(args.query, docs=args.doc, max_checks=args.max_checks,
-                         excerpts=args.excerpts, relevant_only=args.relevant_only)
+                         excerpts=args.excerpts, relevant_only=args.relevant_only,
+                         supplier_inclusion=args.supplier_inclusion)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.json:

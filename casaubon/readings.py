@@ -8,16 +8,20 @@ import sys
 from . import catalog, dialogue
 from .language import parse_phrase, reading_delta as reading_delta
 from .language.comparison import _environment
+from .provenance import build_graph, minimal_requirements
+from .sensitivity import _selection
+from .supports import _omissions, _subgraph
 from .terms import require_canonical
+from .theory import closure, minimal
 
 _DEFAULT_CHECKS = 10_000
 _PASSAGE_FIELDS = ("id", "language", "locator", "url", "excerpt", "gloss", "reading")
 
 
-def _proof(tree, document, passages, fields):
+def _proof(tree, document, grants, passages, fields):
     node = {"claim": tree.claim, "origin": tree.origin,
-            "premises": [_proof(child, document, passages, fields) for child in tree.premises]}
-    if passages is not None and not tree.premises and tree.claim in dialogue.DOCS[document].claims:
+            "premises": [_proof(child, document, grants, passages, fields) for child in tree.premises]}
+    if passages is not None and not tree.premises and tree.claim in grants:
         node["passages"] = [
             {field: getattr(p, field) for field in fields}
             for p in catalog.search(passages, document=document, grant=tree.claim)
@@ -25,10 +29,10 @@ def _proof(tree, document, passages, fields):
     return node
 
 
-def _answer(known, claim, document, passages, fields):
+def _answer(known, claim, document, grants, passages, fields):
     return {
         "verdict": dialogue.status(known, claim),
-        "proofs": [_proof(known[p], document, passages, fields)
+        "proofs": [_proof(known[p], document, grants, passages, fields)
                    for p in (claim, dialogue.flip(claim)) if p in known],
     }
 
@@ -44,7 +48,7 @@ def _local_grants(local):
     grants = dict(local)
     if any(not isinstance(origin, str) for origin in grants.values()):
         raise ValueError("Local origins must be strings.")
-    # dialogue.close validates the canonical signed keys.
+    # Both dialogue.close and build_graph validate the canonical signed keys.
     return grants
 
 
@@ -160,8 +164,8 @@ def reading_trial(phrase: str, document: str, premise: str) -> dict:
         rows.append({
             "sense": sense, "claim": claim,
             "direct_verdict": dialogue.status(grants, claim),
-            "baseline": _answer(baseline, claim, document, passages, _PASSAGE_FIELDS),
-            "amended": _answer(amended, claim, document, passages, _PASSAGE_FIELDS),
+            "baseline": _answer(baseline, claim, document, grants, passages, _PASSAGE_FIELDS),
+            "amended": _answer(amended, claim, document, grants, passages, _PASSAGE_FIELDS),
         })
     return {"phrase": parsed.text, "key": parsed.key, "document": document,
             "premise": premise, "rows": rows}
@@ -247,7 +251,12 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
                   with_passages: bool = False, credits: bool = False,
                   direct: bool = False, premise: str | None = None,
                   local: Mapping[str, str] | None = None,
-                  hypotheses: Iterable[str] | None = None) -> dict:
+                  hypotheses: Iterable[str] | None = None,
+                  omissions: Iterable[tuple[str, str]] = (),
+                  without_rules: Iterable[str] = (),
+                  requirements: Iterable[str] | None = None,
+                  withdrawable_hypotheses: Iterable[str] = (),
+                  max_checks: int = 4096) -> dict:
     """Return JSON-ready rows in registry order, with one cell per distinct key.
 
     A reading marks a choice without filtering the alternatives. Each document
@@ -298,7 +307,37 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
     inputs in sorted order even if unused. An empty iterable leaves the table
     unchanged. Local leaves say "hypothetical local premise" and carry no
     passages. A matching document grant still takes priority in that column.
+
+    Each (document, signed claim) in omissions withholds a selected direct
+    grant before local additions and inference. Only retained grants count
+    toward direct verdicts and passage links. Nonempty omissions are reported
+    as sorted, distinct pairs.
+
+    without_rules withholds all listed rule names together in every column.
+    A nonempty selection is reported in sorted order without duplicates.
+    Direct verdicts still depend only on the retained documentary grants.
+
+    Supply requirements=["cross"] to vary permission for cross, or [] to
+    fix all remaining rules. Each cell reports minimal (evidence, rules)
+    pairs for both signs at grant and passage scale, holding local inputs
+    fixed. max_checks bounds provenance seeds and unions per cell across
+    both signs. Truncation leaves families=None and verdicts intact.
+
+    With requirements enabled, withdrawable_hypotheses selects a collection
+    of signed literals supplied by hypotheses, premise or local. A nonempty
+    selection gives (evidence, rules, hypotheses) triples at both scales.
+    Unselected local premises stay fixed. A documentary omission leaves
+    the corresponding hypothesis available. The same cell budget applies.
+
+    >>> trial = ["sameperson(child,word)", "suffered(child,human)"]
+    >>> table = reading_table("God suffered", ["Nestorius", "451", "431"],
+    ...                       hypotheses=trial, requirements=["passion"],
+    ...                       withdrawable_hypotheses=trial)
+    >>> flesh = table["rows"][0]
+    >>> [len(c["requirements"]["families"][flesh["claim"]]["grant"]) for c in flesh["cells"]]
+    [1, 2, 4]
     """
+    _validate_budget(max_checks)
     selections = () if reading is None else (reading,)
     if hypotheses is not None:
         if premise is not None or local is not None:
@@ -307,14 +346,77 @@ def reading_table(phrase: str, documents: Iterable[str], *, reading: str | None 
         for literal in ([hypotheses] if isinstance(hypotheses, str) else hypotheses):
             local.update(_hypothetical(literal))
     table = _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                           premise, local)
+                           premise, local, omissions, without_rules, requirements, max_checks,
+                           withdrawable_hypotheses)
     if hypotheses is not None and local:
         table["hypotheses"] = sorted(local)
     return table
 
 
+def _restricted_proofs(origins, withheld):
+    # Withdrawal can only remove steps. Visit every alternative in premise-first
+    # order so a surviving proof can replace a blocked one at any depth.
+    known = {}
+    for claim, steps in build_graph(local=origins).items():
+        for step in steps:
+            if "local" in step:
+                known[claim] = dialogue.Proof(claim, step["local"])
+            elif step["rule"] not in withheld and all(p in known for p in step["premises"]):
+                known[claim] = dialogue.Proof(
+                    claim, step["rule"] + " · " + step["reason"],
+                    tuple(known[p] for p in step["premises"]))
+            else:
+                continue
+            break
+    return known
+
+
+def _passage_family(routes):
+    # Keep permissions in the inclusion test even when locators coincide.
+    projected = minimal(
+        {(doc, dialogue.DOCS[doc].claims[claim]) for doc, claim in evidence} | set(rules)
+        for evidence, rules in routes)
+    pairs = ((tuple(sorted(x for x in route if isinstance(x, tuple))),
+              tuple(sorted(x for x in route if isinstance(x, str)))) for route in projected)
+    return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+
+
+def _requirement_graph(code, local, tokens):
+    graph = build_graph((code,), local)
+    # Give selected leaves private permission labels in this graph only.
+    # Each still costs one seed, even alongside an identical document grant.
+    for literal, token in tokens.items():
+        for step in graph[literal]:
+            if "local" in step:
+                step["rule"] = token
+    return graph
+
+
+def _requirements(graph, claim, optional, withheld, omitted, max_checks, tokens):
+    signs = (claim, dialogue.flip(claim))
+    report = {"graph": _subgraph(graph, signs), "signs": signs}
+    # Track even undisputed cuts so a forbidden route cannot absorb a legal one.
+    tracked = optional.union(withheld, tokens.values())
+    result = minimal_requirements(report, unit="grant", rules=tracked, max_checks=max_checks)
+    if not result["truncated"]:
+        for sign, family in result["families"].items():
+            routes = tuple((evidence, rules) for evidence, rules in family
+                           if omitted.isdisjoint(evidence) and withheld.isdisjoint(rules))
+            scales = {"grant": routes, "passage": _passage_family(routes)}
+            if tokens:
+                # Keep the labels through passage minimization, then separate them.
+                for unit, pairs in scales.items():
+                    scales[unit] = tuple(
+                        (evidence, tuple(r for r in labels if r in optional),
+                         tuple(p for p, token in tokens.items() if token in labels))
+                        for evidence, labels in pairs)
+            result["families"][sign] = scales
+    return result
+
+
 def _reading_table(phrase, documents, selections, with_passages, credits, direct,
-                   premise=None, local=None):
+                   premise=None, local=None, omissions=(), without_rules=(),
+                   requirements=None, max_checks=4096, withdrawable_hypotheses=()):
     if local is not None:
         if premise is not None:
             raise ValueError("Give either premise or local.")
@@ -336,19 +438,49 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
         if code not in dialogue.DOCS:
             raise ValueError(f"Unknown document {code!r}. See python3 -m casaubon list.")
 
+    omissions = _omissions(omissions, keys)
+    labels = _selection(without_rules, dialogue.RULES, "rule")
+    withheld = set(labels)
+    selected = _selection(withdrawable_hypotheses, local or {}, "hypothesis")
+    if selected and requirements is None:
+        raise ValueError("Supply requirements to vary hypotheses.")
+    if requirements is not None:
+        optional = set(_selection(requirements, dialogue.RULES, "rule"))
+        omitted = set(omissions)
+        tokens = {p: "hypothesis:" + p for p in selected}
+        graphs = {code: _requirement_graph(code, local, tokens) for code in keys}
+    affected = keys if withheld else {code for code, _ in omissions}
+    edited = {code: {p: code + " · " + anchor
+                     for p, anchor in dialogue.DOCS[code].claims.items()}
+              for code in affected}
+    for code, claim in omissions:
+        del edited[code][claim]
+
     passages = catalog.load() if with_passages or credits else None
     fields = _PASSAGE_FIELDS
     if credits:
         fields += ("work", "edition")
-    closures = {code: dialogue.close((code,), local=local) for code in keys}
+    closures = {}
+    for code in keys:
+        if code in edited:
+            # Retained documentary origins take precedence over repeated local claims.
+            origins = {**(local or {}), **edited[code]}
+            closures[code] = (_restricted_proofs(origins, withheld) if withheld
+                              else dialogue.close(local=origins))
+        else:
+            closures[code] = dialogue.close((code,), local=local)
     rows = []
     for sense, interpretation in senses.items():
         claim = str(interpretation)
         cells = []
         for code, known in closures.items():
-            cell = {"document": code, **_answer(known, claim, code, passages, fields)}
+            grants = edited.get(code, dialogue.DOCS[code].claims)
+            cell = {"document": code, **_answer(known, claim, code, grants, passages, fields)}
             if direct:
-                cell["direct_verdict"] = dialogue.status(dialogue.DOCS[code].claims, claim)
+                cell["direct_verdict"] = dialogue.status(grants, claim)
+            if requirements is not None:
+                cell["requirements"] = _requirements(
+                    graphs[code], claim, optional, withheld, omitted, max_checks, tokens)
             cells.append(cell)
         rows.append({"sense": sense, "claim": claim, "cells": cells})
     table = {
@@ -358,6 +490,16 @@ def _reading_table(phrase, documents, selections, with_passages, credits, direct
     }
     if premise is not None:
         table["premise"] = premise
+    if omissions:
+        table["omissions"] = list(omissions)
+    if labels:
+        table["without_rules"] = labels
+    if requirements is not None:
+        table["requirements"] = {"rules": sorted(optional),
+                                 "fixed_premises": sorted(set(local or {}).difference(selected)),
+                                 "max_checks": max_checks}
+        if selected:
+            table["requirements"]["withdrawable_hypotheses"] = selected
     return table
 
 
@@ -366,15 +508,35 @@ def _validate_budget(max_checks):
         raise ValueError("max_checks must be a nonnegative integer.")
 
 
+def _omission_differences(columns, pairs, omitted, paired):
+    """Re-evaluate the original pairs with at most one rule withheld."""
+    rules = {name: rule for name, rule in dialogue.RULES.items() if name != omitted}
+    differences = [set() for _ in pairs]
+    for i, grants in enumerate(columns):
+        known = closure(grants, rules)
+        for diff, (left, right) in zip(differences, pairs):
+            if (dialogue.status(known, left) != dialogue.status(known, right)
+                    or paired and dialogue.status(grants, left) != dialogue.status(grants, right)):
+                diff.add(i)
+    return differences
+
+
 def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
                  max_checks: int = _DEFAULT_CHECKS, all_minima: bool = False,
-                 paired: bool = False, survive_loss: bool = False) -> dict:
+                 paired: bool = False, survive_loss: bool = False,
+                 survive_rules: Iterable[str] = (),
+                 survive_omissions: Iterable[tuple[str, str]] = ()) -> dict:
     """Find a smallest subset preserving every available verdict distinction.
 
     reading_cost("one nature", ["553", "681"]) needs both documents.
     With paired=True, each vector entry records direct_verdict and verdict
     together, so 553 alone suffices. Each pair occupies one document column.
     With survive_loss=True, every distinction needs two different keys.
+    With survive_rules=["cross"], require the same baseline distinctions
+    also without cross. Each distinct label adds one independent trial per
+    document outside the subset budget. With survive_omissions, repeat all
+    settings after withholding the listed (document, signed claim) grants
+    together. Rows and ties describe the unedited baseline.
     If even the full table fails, feasible is False and both bounds are None.
     Omit documents for the full registry. The budget counts subsets, including
     the empty set. On truncation the full vectors and their ties remain exact.
@@ -382,9 +544,11 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
     minima. If truncated, this list can be incomplete even with a known minimum.
     """
     _validate_budget(max_checks)
+    labels = _selection(survive_rules, dialogue.RULES, "rule")
     table = reading_table(phrase, dialogue.DOCS if documents is None else documents,
                           direct=paired)
     keys = table["documents"]
+    omissions = _omissions(survive_omissions, keys)
     rows = []
     groups = {}
     for row in table["rows"]:
@@ -407,12 +571,31 @@ def reading_cost(phrase: str, documents: Iterable[str] | None = None, *,
     }
     if all_minima:
         report["minima"] = []
-    # Compare distinct full vectors. Losing a key removes its entire observation.
-    differences = [{i for i, (a, b) in enumerate(zip(left, right)) if a != b}
-                   for left, right in combinations(groups, 2)]
+    # A baseline tie may split in a trial, so keep every originally unequal
+    # pair of readings, even when two pairs have the same baseline witnesses.
+    pairs = []
+    differences = []
+    for left, right in combinations(rows, 2):
+        diff = {i for i, (a, b) in enumerate(zip(left["vector"], right["vector"])) if a != b}
+        if diff:
+            pairs.append((left["claim"], right["claim"]))
+            differences.append(diff)
+    if labels:
+        report["survive_rules"] = labels
+        columns = [dialogue.DOCS[key].claims for key in keys]
+        for label in labels:
+            differences.extend(_omission_differences(columns, pairs, label, paired))
+    if omissions:
+        report["survive_omissions"] = list(omissions)
+        edited = {key: set(dialogue.DOCS[key].claims) for key in keys}
+        for key, claim in omissions:
+            edited[key].remove(claim)
+        for label in [None, *labels]:
+            differences.extend(_omission_differences(edited.values(), pairs, label, paired))
     required = 2 if survive_loss else 1
     if survive_loss:
         report["survive_loss"] = True
+    if survive_loss or labels or omissions:
         report["feasible"] = all(len(diff) >= required for diff in differences)
         if not report["feasible"]:
             report.update(lower_bound=None, upper_bound=None)

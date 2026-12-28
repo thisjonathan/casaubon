@@ -69,6 +69,82 @@ of other editorial mappings. The query uses all five nodes and warns that furthe
 are truncated. At `--limit 4`, only the first source control remains.
 Its list still mentions crucifixion because the excerpt costs no nodes.
 
+## What survives if we withhold the event?
+
+Cyril’s confession names both suffering and crucifixion. If an editor records only the
+crucifixion, the rule `cross` still establishes that the Word suffered
+in the flesh. In this hypothetical map, the single remaining Cyril source
+opens onto the same [`cyril-cross` transcription](../../sources/catalog.json#L126-L139).
+The header identifies the withheld grant, and **Withheld** beside the
+other mapping explains why the words about suffering supply no direct ground.
+
+```sh
+python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --output shorter.html
+python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --omit Cyril12 'crucified(word,human)' --output neither.html
+```
+
+Withholding both grants leaves the question OPEN because `cross` now
+lacks its premise. Adding `--local 'suffered(word,human)'` to the second
+command restores SUPPORTED on the reader’s authority alone. Even at
+`--limit 1`, where the map cannot show the leaf, the verdict takes that
+assumption into account.
+
+Why does withholding the direct grant of suffering matter more in Gregory’s Letter 101?
+The [catalog’s contrast of flesh and divinity](../../sources/catalog.json#L176-L189)
+describes a capacity to suffer. The [registered reading](../../sources/12-gregory/case.json)
+of the letter goes further and attributes the event. A reader who suspends
+that attribution finds no crucifixion grant in this fragment to recover it.
+
+```sh
+python3.12 -B -m casaubon.argument_map Gregory101 'suffered(word,human)' --omit Gregory101 'suffered(word,human)' --output gregory.html
+```
+
+Human suffering is now OPEN. Changing only the query to
+`suffered(word,divine)` gives OPPOSED, while `theotokos(mary)` remains
+SUPPORTED. Removing the whole passage at “Ep. CI, attribution of the
+passion and the Marian title” would also remove the signed denial and
+the title. Withholding a grant changes one editorial decision and leaves
+the passage available to support the others.
+
+With the rules fixed, the [pooling theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+explains why the shorter Cyril record preserves every conclusion even
+when further grants enter the pool. What disappears is the direct ground
+that the fuller record shares with the registered Gregory reading.
+Pooling the two documents would obscure that loss if we looked only
+at the verdict.
+
+## Does the shorter confession still suffice without `cross`?
+
+A reader can accept the crucifixion in Anathema 12 while declining to
+infer suffering from it. In that case the words about suffering do work
+that the second clause alone cannot do. The first map below keeps the
+shorter record. The second asks what it still says about crucifixion.
+
+```sh
+python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output restricted.html
+python3.12 -B -m casaubon.argument_map Cyril12 'crucified(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output premise.html
+```
+
+Both `restricted.html` and `neither.html` leave suffering OPEN, for
+different reasons. In `neither.html` the dashed `cross` branch identifies
+the missing premise. In `restricted.html` the header records the withheld
+rule and its branch disappears. The premise remains SUPPORTED in
+`premise.html`. Restoring the direct suffering grant by removing `--omit`
+and its two arguments from the first command restores SUPPORTED even
+without `cross`. This [trial of rule permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
+changes what a reader accepts, leaving Cyril’s wording fixed.
+
+Pooling can conceal that dependence. Although Leo’s crucifixion grant
+also loses its route to suffering, Cyril’s second letter (`431`) identifies
+the child who suffered with the Word. Its two premises support the sole
+remaining inference, `passion`. With both rules withheld the edited pool
+leaves suffering OPEN.
+
+```sh
+python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output letter.html
+python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --without-rule passion --output both-withheld.html
+```
+
 ## Inspect one passage with several grants
 
 Open `spirit.html` and press Tab three times, then Enter. Scroll down to
@@ -173,6 +249,8 @@ from casaubon.argument_map import render
 
 page = render("theotokos(mary)", ["431", "1994"], {"god(word)": "trial"}, limit=32)
 Path("map.html").write_text(page, encoding="utf-8")
+event = "suffered(word,human)"
+shorter = render(event, ["Cyril12"], omissions=[("Cyril12", event)])
 ```
 
 Here `render` returns a string. The caller’s direct `write_text` can
@@ -183,6 +261,19 @@ hypothetical origin string per canonical signed local grant, as in
 `Session.context`. The CLI also accepts `seven` or `none` and repeatable
 `--local`. Repeated keys count once. Documents are pooled before inference.
 For independent comparison generate one file per document.
+
+The keyword-only `omissions` accepts an iterable of
+`(document, signed_grant)` tuples. Repeat `--omit DOCUMENT SIGNED_GRANT`
+for multiple withdrawals. Each pair must name a selected document and
+one of its exact direct grants, including any leading `!`. Repeated pairs
+count once. A withdrawal leaves other documents and local grants intact.
+
+The keyword-only `without_rules` takes an iterable of registered names,
+for example `render("suffered(word,human)", ["Leo28"], without_rules=["cross"])`.
+Repeat `--without-rule NAME` for several rules. Unknown names fail validation
+and repeated names count once. Both panels apply all grant and rule
+withdrawals together across the pool before imposing the display limit.
+Only rules still available to the reader can appear as blocked.
 
 The default limit is 64 nodes **per sign**, adjustable from 1 to 256.
 Count each occurrence of a claim, document grant, local grant or rule,

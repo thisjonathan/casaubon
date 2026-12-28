@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from dataclasses import asdict
+from functools import cache
 from itertools import combinations
 
 from . import catalog
@@ -46,8 +47,8 @@ def _multiple_optima(a, b, lengths):
 
 
 def _align(left, right, *, multiplicity):
-    a, tail_a = _words(left)
-    b, tail_b = _words(right)
+    a, tail_a = left
+    b, tail_b = right
     m, n = len(a), len(b)
     if (m + 1) * (n + 1) > 100_000:
         raise ValueError("alignment exceeds 100000 table cells")
@@ -121,9 +122,10 @@ def _compare(passages, *, multiplicity):
                 key: dict(locator=DOCS[key].claims[grant], ids=refs)
                 for key, refs in origins.items()
             }
+    words = cache(_words)
     alignments = [
         dict(left=a.id, right=b.id, language=a.language,
-             **_align(a.excerpt, b.excerpt, multiplicity=multiplicity))
+             **_align(words(a.excerpt), words(b.excerpt), multiplicity=multiplicity))
         for a, b in combinations(passages, 2) if a.language == b.language
     ]
     return dict(shared=shared, alignments=alignments)

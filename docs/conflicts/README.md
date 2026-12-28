@@ -229,6 +229,115 @@ the full context remains unchecked. Run
 `python3.12 -B -m unittest tests.test_conflict_paths` for independent closure
 checks and synthetic overlap examples.
 
+### Would crucifixion alone sustain the clash?
+
+In [Anathema 12](../../sources/catalog.json#L126-L139) Cyril asks for
+confession of both suffering and crucifixion in the flesh. The
+[local reading](../../sources/04-ephesus/README.md) takes each clause
+to concern the Word in his human nature. Suppose a reader, labelled
+`T`, denies precisely that the Word suffered in this respect. With
+`Cyril12` and `T`, even a request for four proof pairs returns just one.
+The direct assertion answers the reader, and both clauses belong to
+the same document. The displayed proof leaves us unable to tell what
+would happen if an editor retained only the crucifixion clause.
+
+The answer then depends on permission to infer suffering from
+crucifixion (`cross`). With permission the pool still yields `BOTH`.
+Without it only the reader's denial remains. If the editor instead
+retains or drops the **unedited passage**, keeping the crucifixion always
+keeps the explicit assertion too. The inference remains valid when
+permitted, but it disappears from the minimal requirements for a clash.
+
+The distinction survives a second source of evidence. In the
+[mapping of Cyril's second letter](../../sources/04-ephesus/case.json#L4-L20)
+under `431`, identifying Mary's child with the Word and affirming the
+child's human suffering require two different passages. Even at passage
+scale, those premises need `passion` to carry the attribution to the
+Word. The letter's denial concerns **divine** suffering. Only the trial
+denies human suffering here. Pooling the grants asks what one can
+derive from them together, while comparing the witnesses would require
+checking each separately.
+
+This is an instance of the [minimal support argument](../research/theory.md#when-do-shared-permissions-force-a-clash).
+In a finite pool, any selection proving both signs contains a minimal
+support for each, hence their union. Conversely, retaining that union
+preserves both proofs by monotonicity. Removing supersets therefore
+gives exactly the minimal clashes. When grants travel together, replacing
+each by its document and locator preserves containment in every allowed
+selection of passages. Minimizing again removes the redundant route
+through `cross` while preserving the independent one through `passion`.
+
+An editor who withholds a grant changes what keeping the passage means.
+Every proof that avoids the omission contains a minimal support that
+also avoids it. Conversely, every surviving support still suffices when
+its grants and permissions are retained. We can therefore discard the
+grant routes that use the omission, then replace the remaining grants
+by their locators and minimize again. Starting with the unedited passage
+requirements would lose the very route through `cross` that the shorter
+reading needs.
+
+The scale of withdrawal can even decide whether an unrelated conclusion
+survives, as the [trial with Gregory’s Letter 101](#can-a-reader-withhold-the-passion-claims-and-keep-marys-title)
+illustrates.
+
+The Python function `clash_requirements` returns both scales for one
+pool. Each triple lists evidence pairs, required rule permissions and
+required trial names. All named trials can be withdrawn independently,
+even when their formulas agree. Only the rules listed in `rules` vary.
+
+```python
+from casaubon.conflicts import clash_requirements
+
+q = "suffered(word,human)"
+pool = dict(docs=["Cyril12", "431"], assumptions=[("T", "!" + q)],
+            rules=["cross", "passion"])
+result = clash_requirements(q, **pool, max_checks=13)
+assert not result["truncated"] and result["checked"] == 13
+grant = result["families"]["grant"]
+passage = result["families"]["passage"]
+assert len(grant) == 3 and len(passage) == 2
+assert ((("Cyril12", "Twelve Anathemas, 12"),), (), ("T",)) in passage
+assert clash_requirements(q, **pool, max_checks=12)["families"] is None
+```
+
+Isolating Cyril’s anathema from the letter makes the cost of the edit
+visible. Of the eight ways to keep or drop the passage, `cross` and
+`T`, two yield a clash before the edit. Only the choice retaining all
+three does so afterwards.
+
+```python
+from casaubon.conflicts import clash_requirements
+
+q = "suffered(word,human)"
+pool = dict(docs=["Cyril12"], assumptions=[("T", "!" + q)], rules=["cross"])
+direct = ("Cyril12", q)
+edited = clash_requirements(q, **pool, omissions=[direct])
+assert edited["families"]["passage"] == (
+    ((("Cyril12", "Twelve Anathemas, 12"),), ("cross",), ("T",)),
+)
+both = [direct, ("Cyril12", "crucified(word,human)")]
+assert clash_requirements(q, **pool, omissions=both)["families"] == dict(grant=(), passage=())
+```
+
+Each tuple in `omissions` must name a selected document and one of its
+direct signed grants. Invalid entries raise `ValueError`. Another document
+or trial can still supply the same claim. A nonempty selection appears
+as a sorted list of distinct pairs under `omissions`, even on truncation.
+The search charges for the full pool before filtering, so all three
+versions of this example require seven checks.
+
+The positive `max_checks` budget defaults to 4096. After building the
+graph, the search charges one check per reachable proof step below
+either sign, one per union in each premise product and one per pair
+of opposite supports. When the second letter joins the anathema,
+ten checks precede the final three pairs.
+An unaffordable product stops the search before that product starts,
+so `checked` can fall short of the limit. Truncation gives
+`truncated=True` and `families=None`. Two empty families mean a completed
+search found no clash. Projection and subset comparisons cost no extra
+checks. The budget counts candidates, and time and space can still grow
+exponentially. The options and output of `analyze` are unchanged.
+
 ### What if the reader supplies the affirmation?
 
 In Python, replacing Arius’s letter with a named trial gives the same
@@ -289,21 +398,130 @@ assert r["baseline"] == ["priorabsence(word)"] and r["truncated"]
 assert r["repairs"] == [{"drop": ["Arius"], "keep": ["325", "381"]}]
 ```
 
+### Can a reader withhold the passion claims and keep Mary’s title?
+
+In [Gregory’s Letter 101, contrast of flesh and divinity](../../sources/catalog.json#L175-L190),
+the catalog glosses the adjectives in terms of capacity. The
+[mapping for `Gregory101`](../../sources/12-gregory/case.json) goes further.
+It affirms that the Word suffered in the human respect and denies that
+he suffered in the divine respect. A reader who takes the adjectives
+alone as evidence might suspend both judgments. Why should that cost
+the reader Gregory’s affirmation of *Theotokos*? The three grants
+share a single locator in the mapping.
+
+To make the cost visible, suppose a reader **denies** that the Word
+suffered in the flesh and **affirms** that he suffered in his divinity.
+These hypothetical commitments go beyond suspending judgment. Neither
+is attributed here to Gregory or Cyril. With
+[`Cyril12`, Anathema 12](../../sources/catalog.json#L125-L139)
+in the pool, dropping whole documents to clear both clashes removes
+both witnesses. Even dropping just the relevant passages loses the
+only grant of the title, since it goes with Gregory’s passion claims.
+
+At the level of individual grants the title survives. Both repairs
+withdraw Gregory’s two event claims and Cyril’s direct affirmation of
+suffering. They differ over Cyril’s second clause. As long as the
+reader accepts [`cross`](../../casaubon/corpus.py#L72-L73), crucifixion
+in the flesh still entails suffering in the flesh, so the crucifixion
+grant must go too. Withholding that inference lets the reader keep
+the grant. Neither choice alters the registered reading or establishes
+which inferences the authors accepted. The external editions were
+not consulted.
+
+The Python function `preserving_repairs` tests whether the **pool**
+can still prove each signed formula in `preserve`. Cyril’s selected
+anathema alone supplies no proof of the title. Establishing
+[agreement between speakers](../research/sign-repair.md#which-agreements-survive)
+would require a surviving proof in each speaker’s separate account.
+
+```python
+from casaubon.conflicts import preserving_repairs
+
+trial = dict(docs=["Cyril12", "Gregory101"], preserve=["theotokos(mary)"],
+             assumptions=[("H", "!suffered(word,human)"), ("D", "suffered(word,divine)")],
+             max_requirements=13, max_combinations=5)
+grants = preserving_repairs(**trial, unit="grant", rules=["cross"])
+passages = preserving_repairs(**trial, unit="passage", rules=["cross"])
+fixed = preserving_repairs(**trial, unit="grant")
+assert not any(r["truncated"] for r in (grants, passages, fixed))
+assert len(grants["repairs"]) == 2 and passages["repairs"] == ()
+assert fixed["repairs"] == tuple(pair for pair in grants["repairs"] if not pair[1])
+for evidence, rules in grants["repairs"]:
+    print(evidence, rules)
+```
+
+Each pair lists withdrawn evidence and withdrawn rule labels. Evidence
+keys pair a document with a signed grant (the default) or a passage
+locator. Trials and unlisted rules stay fixed. An empty family `()`
+means no repair exists, while `(((), ()),)` means the unchanged pool
+already meets every condition.
+
+What if the editor records only what Gregory’s adjectives establish
+about capacity? Omitting the two event grants leaves Mary’s title at
+the same locator. Now the reader can clear the sole remaining clash
+over human suffering by withdrawing Cyril’s passage alone. Withholding
+`cross` would accomplish nothing while Cyril still affirms suffering
+directly. If the editor also shortens Cyril’s record to crucifixion,
+the clash looks exactly the same, yet **withholding the inference now
+suffices**. The reader can keep both passages.
+
+```python
+from casaubon.conflicts import preserving_repairs
+
+pool = dict(docs=["Cyril12", "Gregory101"], preserve=["theotokos(mary)"],
+            assumptions=[("H", "!suffered(word,human)"), ("D", "suffered(word,divine)")],
+            unit="passage", rules=["cross"])
+gregory = [("Gregory101", "suffered(word,human)"), ("Gregory101", "!suffered(word,divine)")]
+shorter = gregory + [("Cyril12", "suffered(word,human)")]
+first = preserving_repairs(**pool, omissions=gregory)
+second = preserving_repairs(**pool, omissions=shorter)
+assert first["baseline"] == second["baseline"] == ["suffered(word,human)"]
+passage = ((("Cyril12", "Twelve Anathemas, 12"),), ())
+assert first["repairs"] == (passage,)
+assert second["repairs"] == (((), ("cross",)), passage)
+```
+
+At either scale, `omissions` sets the editorial reading **before** the
+search computes `baseline` and the proofs of protected signs. Each tuple
+must pair a selected document with one of its direct signed grants.
+Invalid entries raise `ValueError`. A nonempty list of distinct omissions
+appears in sorted order in the report, separate from withdrawals.
+Keeping a passage retains only its remaining grants. A matching trial
+or another witness can still supply the omitted sign.
+
+The [support argument](../research/sign-repair.md#why-can-an-apparently-redundant-grant-matter)
+applies at either scale. Withdrawals cannot introduce a new proof, so
+only clashes in `baseline` need attention. For each clash, every union
+of an affirmative support and a negative support must lose at least
+one member. Among the inclusion-minimal sets meeting all these unions,
+the search keeps those that leave one support intact for each protected
+sign. A larger withdrawal cannot restore a lost proof.
+
+Both limits are nonnegative integers and default to 4096 each. After
+editing the graph, `requirement_checks` counts relevant proof steps,
+premise unions and opposing support pairs against `max_requirements`.
+Under `max_combinations`, `combination_checks` counts
+extensions of candidate withdrawals by one member of the next distinct
+union. The grant example uses 13 and 5 respectively. Products that
+would exceed a limit stop the search before that product, returning
+`truncated=True` and `repairs=None`. Subset and survival tests are
+outside these counts. Time and space can grow exponentially.
+
 ### How does a trial preserve a denial?
 
 The [Cairo mapping for §§4–5](../../sources/07-wills/case.json) affirms
 union and denies fusion. A reader who accepts both grants can keep
 Cairo. A trial affirming `fusion` instead would clash with the text.
 
-Both `analyze` and `repairs` take `assumptions` as an iterable of ordered
-`(name, formula)` pairs. The first field labels the trial and the
+`analyze`, `repairs` and `preserving_repairs` take `assumptions` as an
+iterable of ordered `(name, formula)` pairs. The first field labels the trial and the
 second supplies its hypothetical grant.
 For example, `("union", "fusion")` affirms fusion under the name
-`union`, so the only repair drops Cairo. Reversing the pair affirms
+`union`, so the only whole-document repair drops Cairo. Reversing the pair affirms
 union and leaves Cairo’s denial of fusion unchallenged.
 
 A tuple, list or one-shot iterator can supply the two fields in order.
-Both searches reject a row implementing `collections.abc.Set`, including
+All three reject a row implementing `collections.abc.Set`, including
 `set` and `frozenset`, with `ValueError` before the search begins. Set
 membership alone cannot say which field supplies the grant. A set of
 document keys such as `docs={"2014"}` remains valid because every key

@@ -10,6 +10,8 @@ from . import catalog
 from .corpus import DOCS, RULES
 from .dialogue import documents, flip, status, typed
 from .provenance import build_graph
+from .sensitivity import _selection
+from .supports import _omissions
 
 
 _DEFAULT = 64
@@ -48,7 +50,21 @@ q {font:1.15rem/1.5 Georgia,serif}
 """
 
 
-def _source(literal, step, passages):
+def _surviving_graph(graph, withheld, without_rules):
+    # Withdrawal cannot enable a new step. build_graph visits premises first,
+    # so a permitted rule survives exactly when every premise has a ground.
+    surviving = {}
+    for claim, steps in graph.items():
+        remaining = [step for step in steps
+                     if (step.get("document"), claim) not in withheld
+                     and step.get("rule") not in without_rules
+                     and all(p in surviving for p in step.get("premises", ()))]
+        if remaining:
+            surviving[claim] = remaining
+    return surviving
+
+
+def _source(literal, step, passages, withheld):
     code = step["document"]
     doc = DOCS[code]
     parts = [f'<details><summary>Direct grant · {escape(code)} · {escape(step["locator"])}'
@@ -64,7 +80,9 @@ def _source(literal, step, passages):
         others = [grant for grant in p.grants if grant != literal]
         if others:
             parts.append('<b>Other editorial mappings from this excerpt</b><ul>')
-            parts.extend(f'<li>{escape(grant)}</li>' for grant in others)
+            for grant in others:
+                label = "Withheld · " if (code, grant) in withheld else ""
+                parts.append(f'<li>{label}{escape(grant)}</li>')
             parts.append('</ul>')
         parts.append(f'<small>{escape(p.work)} · {escape(p.locator)} · {escape(p.edition)}'
                      f'<br>{escape(p.url)}</small></aside>')
@@ -73,7 +91,7 @@ def _source(literal, step, passages):
     return "".join(parts) + "</details>"
 
 
-def _panel(side, title, root, graph, passages, limit):
+def _panel(side, title, root, graph, passages, limit, withheld, without_rules):
     # Charge each occurrence before descending. Never enumerate combinations
     # of premise proofs. A failed reservation distinguishes cutoff from exact fit.
     used = 0
@@ -98,7 +116,8 @@ def _panel(side, title, root, graph, passages, limit):
                 break
             parts.append(f'<div class="branch"><small>Ground {index} of {len(choices)}</small>')
             if "document" in step:
-                parts.append(_source(literal, step, passages.get((step["document"], literal), ())))
+                excerpts = passages.get((step["document"], literal), ())
+                parts.append(_source(literal, step, excerpts, withheld))
             elif "local" in step:
                 parts.append(f'<p><b>Hypothetical local grant</b> · {escape(literal)}'
                              f'<br>Origin · {escape(step["local"])}</p>')
@@ -110,7 +129,9 @@ def _panel(side, title, root, graph, passages, limit):
         # A blocked rule is diagnostic even when another route succeeds.
         if not truncated:
             for name, rule in RULES.items():
-                if rule.conclusion != literal or all(p in graph for p in rule.premises):
+                if name in without_rules or rule.conclusion != literal:
+                    continue
+                if all(p in graph for p in rule.premises):
                     continue
                 if not reserve():
                     break
@@ -140,13 +161,23 @@ def _panel(side, title, root, graph, passages, limit):
             f'{warning}<div class="tree">{tree}</div></section>')
 
 
-def render(query, docs=(), local=None, *, limit=_DEFAULT):
-    """Render a typed query in a pooled Session.context, with 1–256 nodes per sign."""
+def render(query, docs=(), local=None, *, limit=_DEFAULT, omissions=(), without_rules=()):
+    """Render a pooled query with 1–256 nodes per sign.
+
+    Each (document, signed grant) tuple in omissions withholds that direct
+    grant alone. Pass registered names in without_rules to withhold those
+    inferences throughout the pool. Local grants and other sources remain available.
+    """
     if type(limit) is not int or not 1 <= limit <= _MAX:
         raise ValueError(f"Use an integer limit from 1 to {_MAX}.")
     query = typed(query)
     docs = tuple(dict.fromkeys(docs))
     graph = build_graph(docs, local)
+    omissions = _omissions(omissions, docs)
+    withheld = set(omissions)
+    without_rules = set(_selection(without_rules, RULES, "rule"))
+    if withheld or without_rules:
+        graph = _surviving_graph(graph, withheld, without_rules)
     passages = defaultdict(list)
     for passage in catalog.load():
         if passage.document in docs:
@@ -155,20 +186,25 @@ def render(query, docs=(), local=None, *, limit=_DEFAULT):
     heading = f"{status(graph, query).upper()} · {escape(query)}"
     pool = escape(", ".join(docs) or "none")
     assumptions = escape(", ".join(local or {}) or "none")
+    trial = "".join(f"<br>Withheld direct grant · {escape(code)} · {escape(grant)}"
+                    for code, grant in omissions)
+    trial += "".join(f"<br>Withheld rule · {escape(name)}" for name in sorted(without_rules))
+    if trial:
+        trial = "<br><b>Hypothetical reading</b>" + trial
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Argument map · {heading}</title><style>{_STYLE}</style></head>
 <body><header><b>CASAUBON / ARGUMENT MAP</b>
 <h1>{heading}</h1>
-<p>Pooled documents · {pool}<br>Hypothetical local grants · {assumptions}</p>
+<p>Pooled documents · {pool}<br>Hypothetical local grants · {assumptions}{trial}</p>
 <p>Choose any ground. Each rule needs every premise. Dashed branches show blocked rules.
 OPEN means neither sign follows in this fragment. ! marks signed denial.</p>
 <small>Tab to a source or rule. Enter or Space toggles details.</small></header>
 <nav aria-label="Jump to grounds"><a class="query" href="#query">Query</a>
 <a class="opposite" href="#opposite">Opposite</a></nav>
-<main>{_panel("query", "Query", query, graph, passages, limit)}
-{_panel("opposite", "Opposite", flip(query), graph, passages, limit)}</main>
+<main>{_panel("query", "Query", query, graph, passages, limit, withheld, without_rules)}
+{_panel("opposite", "Opposite", flip(query), graph, passages, limit, withheld, without_rules)}</main>
 </body></html>"""
 
 
@@ -190,9 +226,15 @@ def main(argv=None):
     parser.add_argument("docs", nargs="+", metavar="DOC", help="document keys, seven or none")
     parser.add_argument("query", help="signed formula")
     parser.add_argument("--local", action="append", default=[], help="hypothetical signed grant")
+    parser.add_argument("--omit", action="append", nargs=2, default=[],
+                        metavar=("DOCUMENT", "SIGNED_GRANT"),
+                        help="withhold a selected document's direct grant (repeatable)")
+    parser.add_argument("--without-rule", action="append", default=[], metavar="NAME",
+                        help="withhold a registered inference throughout the pool (repeatable)")
     parser.add_argument("--limit", type=int, default=_DEFAULT,
                         help=f"nodes per sign, 1–{_MAX} (default {_DEFAULT})")
-    parser.add_argument("--output", type=Path, required=True, help="HTML file to replace")
+    # Keep the old --o abbreviation unambiguous alongside --omit.
+    parser.add_argument("--output", "--o", type=Path, required=True, help="HTML file to replace")
     args = parser.parse_args(argv)
     try:
         docs = documents(" ".join(args.docs))
@@ -202,7 +244,8 @@ def main(argv=None):
         parser.error(f"{message} Run python3.12 -B -m casaubon list")
     try:
         local = {typed(p): "command line" for p in args.local}
-        page = render(args.query, docs, local, limit=args.limit)
+        page = render(args.query, docs, local, limit=args.limit, omissions=map(tuple, args.omit),
+                      without_rules=args.without_rule)
         _write_page(args.output, page)
     except OSError as error:
         parser.error(f"{args.output}: {error}")

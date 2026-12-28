@@ -6,7 +6,7 @@ import json
 from math import prod
 import sys
 
-from . import agreement, dialogue, theory
+from . import agreement, dialogue, standpoints, theory
 from .observations import realizations
 from .registry import DOCS
 from .terms import SortError
@@ -370,8 +370,75 @@ def _representative_inputs(blocks, readings, query, max_checks):
     return claim, inputs
 
 
+def _optional_grants(blocks, pairs):
+    if not isinstance(pairs, Collection) or isinstance(pairs, str):
+        raise ValueError("Supply a collection of witness and grant pairs.")
+    if not pairs:
+        return {}
+    optional = {key: set() for block in blocks for key in block}
+    for pair in pairs:
+        if (not isinstance(pair, Sequence) or isinstance(pair, str) or len(pair) != 2
+                or not all(isinstance(item, str) for item in pair)):
+            raise ValueError("Each withdrawal needs a witness name and a signed grant.")
+        key, grant = pair
+        if key not in optional:
+            raise ValueError(f"Unknown witness {key!r}.")
+        optional[key].add(dialogue.typed(grant))
+    return optional
+
+
+def _sole_optional_grants(blocks, grants, optional):
+    # For a given choice we can keep every unchosen supplier. Only a
+    # unique supplier can be forced to retain an optional premise.
+    unique = {}
+    for block in blocks:
+        seen, repeated = set(), set()
+        for key in block:
+            repeated.update(seen & grants[key])
+            seen.update(grants[key])
+        for key in block:
+            present = optional[key] & grants[key]
+            if present:
+                # Keep even an empty set here. All duplicates may be dropped.
+                unique[key] = present - repeated
+    return unique
+
+
+def _withdrawal_requirements(blocks, grants, rules, pools, claim, withdrawable, optional):
+    stock = set.union(*pools)
+    unique = _sole_optional_grants(blocks, grants, optional) if optional else {}
+    # grounds treats unmarked rules as fixed. Mark absent rules too, then
+    # exclude every proof that needs one, even if it is absent in just this reading.
+    absent = dialogue.RULES.keys() - rules.keys()
+    routes = standpoints.grounds(stock, absent | withdrawable, claim)
+    routes = [route for route in routes if route.accepts.isdisjoint(absent)]
+    for permissions in agreement.ordered({route.accepts for route in routes}):
+        available = tuple(route.grants for route in routes if route.accepts <= permissions)
+        if unique:
+            # Even equal groups may force different grants for different supports.
+            for route in routes:
+                if route.accepts != permissions:
+                    continue
+                group = tuple(i for i, pool in enumerate(pools) if route.grants <= pool)
+                if group:
+                    retained = grants.copy()
+                    for key, sole in unique.items():
+                        retained[key] = (grants[key] - optional[key]) | (sole & route.grants)
+                    yield group, retained, available
+            continue
+        # With fixed grants, smaller groups at these permissions are redundant.
+        groups = agreement.maximal(
+            {i for i, pool in enumerate(pools) if route.grants <= pool}
+            for route in routes if route.accepts == permissions
+        )
+        for group in groups:
+            yield group, grants, available
+
+
 def fixed_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
-                          query: str, *, max_checks: int = 10000) -> dict:
+                          query: str, *, max_checks: int = 10000,
+                          withdrawable: Collection[str] = (),
+                          withdrawable_grants: Collection[tuple[str, str]] = ()) -> dict:
     """Keep one name per block across every successful nonempty group.
 
     Inputs follow common_representatives. For each reading, maximal_groups
@@ -379,15 +446,34 @@ def fixed_representatives(blocks: Sequence[Sequence[str]], readings: Mapping,
     grants, so a proof on each maximal group covers all its subgroups.
     The chosen names may use different supports across groups and readings.
 
+    Each accepted rule in withdrawable and each (name, signed grant) in
+    withdrawable_grants may be removed independently where present. A grant
+    withdrawal affects only that name. maximal_groups describes the supplied
+    readings before withdrawal. selections and possible account for all withdrawals.
+
     max_checks bounds complete choices in product order, excluding support
     and group computation. selections contains all witnesses in that prefix.
     With no witness, possible is None on truncation and False on exhaustion.
     """
     claim, inputs = _representative_inputs(blocks, readings, query, max_checks)
+    if not isinstance(withdrawable, Collection) or isinstance(withdrawable, str):
+        raise ValueError("Supply a collection of withdrawable rule names.")
+    for name in withdrawable:
+        if not isinstance(name, str) or name not in dialogue.RULES:
+            raise ValueError(f"Unknown rule {name!r}.")
+    withdrawable = frozenset(withdrawable)
+    optional = _optional_grants(blocks, withdrawable_grants)
     maximal_groups = {}
     requirements = []
     for label, (grants, rules, pools) in inputs.items():
-        basis = theory.supports(set.union(*pools), rules)
+        if withdrawable.intersection(rules) or optional:
+            checks = list(_withdrawal_requirements(
+                blocks, grants, rules, pools, claim, withdrawable, optional))
+            maximal_groups[label] = [list(g) for g in agreement.maximal(g for g, _, _ in checks)]
+            requirements.extend(checks)
+            continue
+        stock = set.union(*pools)
+        basis = theory.supports(stock, rules)
         supports = basis.requirements.get(claim, ())
         groups = agreement.maximal(
             {i for i, pool in enumerate(pools) if support <= pool} for support in supports

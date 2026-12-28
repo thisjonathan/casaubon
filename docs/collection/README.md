@@ -38,6 +38,20 @@ show where the evidence changes. The collection has no transcription
 for `681`, so the [source notes](../../sources/07-wills/README.md) and
 mapping matter here.
 
+The case lists both documents under **Selected during replay**. Reading
+that list as the evidence for every turn would give Cairo a say in B’s
+earlier question. The builder records each document once, when a shared
+`use` or a speaker’s `uses` first selects it. A later replacement or
+`pop` can take the document out of the argument without erasing its
+place in the history of the exchange.
+
+Each transcript line keeps its own reply and links to the judgments
+made on that turn. A commitment can therefore show both the prior
+verdict and a clash that arose only after the speaker committed. The
+builder reads those judgments as the interpreter produces them, without
+saving a copy of every speaker after each line. The interpreter still
+saves the current scope at `push` so that `pop` can restore it.
+
 ## What does agreement establish?
 
 In the [procession study](../studies/13-procession.md), the Latin
