@@ -385,7 +385,31 @@ def _after_omissions(graph, withheld):
     return edited
 
 
-def preserving_repairs(*, docs, preserve=(), preserve_by_document=None,
+def _shared_graph(books, withheld, unit):
+    """Conjoin suppliers of each common grant before applying ordinary rules."""
+    graph = {}
+    for claim, steps in _after_omissions(build_graph(books), withheld).items():
+        suppliers = [s for s in steps if "document" in s]
+        alternatives = []
+        if suppliers and len(suppliers) == len(books):
+            # Each document grants a sign at most once. Private leaf keys
+            # distinguish its suppliers from the sign used by rule steps.
+            leaves = []
+            for step in suppliers:
+                doc = step["document"]
+                leaf = (doc, claim)
+                key = claim if unit == "grant" else step["locator"]
+                graph[leaf] = [dict(document=doc, locator=key)]
+                leaves.append(leaf)
+            alternatives.append(dict(premises=leaves))
+        alternatives.extend(s for s in steps if "rule" in s
+                            and all(p in graph for p in s["premises"]))
+        if alternatives:
+            graph[claim] = alternatives
+    return graph
+
+
+def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve_shared=(),
                        assumptions=(), withdrawable_assumptions=(),
                        rules=(), omissions=(), unit="grant",
                        max_requirements=4096, max_combinations=4096):
@@ -402,6 +426,10 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None,
     preserve requires proofs in the pool. Additionally, preserve_by_document
     maps selected document keys to collections of signed goals that each
     document must prove alone, after omissions and without any trials.
+    preserve_shared requires proofs from the intersection of all selected
+    documents' surviving direct grants, excluding trials. With no documents
+    there are no shared grants. Each common grant costs one step per supplier
+    plus a conjunction step and its premise unions.
     All contexts share the same evidence and rule withdrawals and one
     requirement budget. Both limits default to 4096. A complete search
     with an unprovable goal returns repairs=().
@@ -418,6 +446,11 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None,
     ...     assumptions=[("H", "!suffered(word,human)")], withdrawable_assumptions=["H"],
     ...     preserve_by_document={d: ["theotokos(mary)"] for d in docs})["repairs"]
     (((), (), ('H',)),)
+
+    >>> preserving_repairs(docs=["Cyril12", "Gregory101"], unit="passage",
+    ...     assumptions=[("H", "!crucified(word,human)")], withdrawable_assumptions=["H"],
+    ...     rules=["cross"], preserve_shared=["suffered(word,human)"])["repairs"]
+    (((), (), ('H',)),)
     """
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
@@ -425,6 +458,7 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None,
             raise ValueError(f"{name} must be a nonnegative integer.")
     books, trials = _pool(docs, assumptions)
     goals = _signed_claims(preserve)
+    shared = _signed_claims(preserve_shared)
     separate = {}
     if preserve_by_document is not None:
         if not isinstance(preserve_by_document, Mapping):
@@ -451,6 +485,8 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None,
         report["withdrawable_assumptions"] = selected
     if separate:
         report["preserve_by_document"] = separate
+    if shared:
+        report["preserve_shared"] = shared
     if omissions:
         report["omissions"] = list(omissions)
     if result["truncated"]:
@@ -459,10 +495,17 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None,
     survivors = [families[p] for p in goals]
     # A fixed trial can subsume every documentary proof in the pooled
     # antichain. Compute each witness's alternatives independently.
-    for doc, signs in separate.items():
-        local = _after_omissions(build_graph([doc]), withheld)
+    def documentary_contexts():
+        for doc, signs in separate.items():
+            yield _after_omissions(build_graph([doc]), withheld), signs, unit
+        if shared:
+            # Shared leaves already carry the requested evidence key in
+            # their locator field, independent of the private graph key.
+            yield _shared_graph(books, withheld, unit), shared, "passage"
+
+    for local, signs, scale in documentary_contexts():
         result = minimal_requirements(
-            dict(graph=_subgraph(local, signs), signs=signs), unit=unit, rules=labels,
+            dict(graph=_subgraph(local, signs), signs=signs), unit=scale, rules=labels,
             max_checks=max_requirements - report["requirement_checks"])
         report["requirement_checks"] += result["checked"]
         if result["truncated"]:
