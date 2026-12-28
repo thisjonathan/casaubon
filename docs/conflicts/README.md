@@ -229,6 +229,75 @@ the full context remains unchecked. Run
 `python3.12 -B -m unittest tests.test_conflict_paths` for independent closure
 checks and synthetic overlap examples.
 
+### Would crucifixion alone sustain the clash?
+
+In [Anathema 12](../../sources/catalog.json#L126-L139) Cyril asks for
+confession of both suffering and crucifixion in the flesh. The
+[local reading](../../sources/04-ephesus/README.md) takes each clause
+to concern the Word in his human nature. Suppose a reader, labelled
+`T`, denies precisely that the Word suffered in this respect. With
+`Cyril12` and `T`, even a request for four proof pairs returns just one.
+The direct assertion answers the reader, and both clauses belong to
+the same document. The displayed proof leaves us unable to tell what
+would happen if an editor retained only the crucifixion clause.
+
+The answer then depends on permission to infer suffering from
+crucifixion (`cross`). With permission the pool still yields `BOTH`.
+Without it only the reader's denial remains. If the editor instead
+retains or drops the **whole passage**, keeping the crucifixion always
+keeps the explicit assertion too. The inference remains valid when
+permitted, but it disappears from the minimal requirements for a clash.
+
+The distinction survives a second source of evidence. In the
+[mapping of Cyril's second letter](../../sources/04-ephesus/case.json#L4-L20)
+under `431`, identifying Mary's child with the Word and affirming the
+child's human suffering require two different passages. Even at passage
+scale, those premises need `passion` to carry the attribution to the
+Word. The letter's denial concerns **divine** suffering. Only the trial
+denies human suffering here. Pooling the grants asks what one can
+derive from them together, while comparing the witnesses would require
+checking each separately.
+
+This is an instance of the [minimal support argument](../research/theory.md#when-do-shared-permissions-force-a-clash).
+In a finite pool, any selection proving both signs contains a minimal
+support for each, hence their union. Conversely, retaining that union
+preserves both proofs by monotonicity. Removing supersets therefore
+gives exactly the minimal clashes. When grants travel together, replacing
+each by its document and locator preserves containment in every allowed
+selection of passages. Minimizing again removes the redundant route
+through `cross` while preserving the independent one through `passion`.
+
+The Python function `clash_requirements` returns both scales for one
+pool. Each triple lists evidence pairs, required rule permissions and
+required trial names. All named trials can be withdrawn independently,
+even when their formulas agree. Only the rules listed in `rules` vary.
+
+```python
+from casaubon.conflicts import clash_requirements
+
+q = "suffered(word,human)"
+pool = dict(docs=["Cyril12", "431"], assumptions=[("T", "!" + q)],
+            rules=["cross", "passion"])
+result = clash_requirements(q, **pool, max_checks=13)
+assert not result["truncated"] and result["checked"] == 13
+grant = result["families"]["grant"]
+passage = result["families"]["passage"]
+assert len(grant) == 3 and len(passage) == 2
+assert ((("Cyril12", "Twelve Anathemas, 12"),), (), ("T",)) in passage
+assert clash_requirements(q, **pool, max_checks=12)["families"] is None
+```
+
+The positive `max_checks` budget defaults to 4096. After building the
+graph, the search charges one check per reachable proof step below
+either sign, one per union in each premise product and one per pair
+of opposite supports. Here ten checks precede the final three pairs.
+An unaffordable product stops the search before that product starts,
+so `checked` can fall short of the limit. Truncation gives
+`truncated=True` and `families=None`. Two empty families mean a completed
+search found no clash. Projection and subset comparisons cost no extra
+checks. The budget counts candidates, and time and space can still grow
+exponentially. The options and output of `analyze` are unchanged.
+
 ### What if the reader supplies the affirmation?
 
 In Python, replacing Arius’s letter with a named trial gives the same

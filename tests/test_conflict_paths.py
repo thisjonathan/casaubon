@@ -11,6 +11,88 @@ from unittest.mock import patch
 from casaubon import conflicts
 from casaubon.corpus import DOCS, RULES, Rule
 from casaubon.dialogue import close, flip
+from casaubon.theory import closure
+
+
+class ClashRequirementTests(unittest.TestCase):
+    query = "suffered(word,human)"
+    cross = "crucified(word,human)"
+    identity = "sameperson(child,word)"
+    child = "suffered(child,human)"
+
+    def setUp(self):
+        self.assertTrue(hasattr(conflicts, "clash_requirements"))
+        self.trial = [("T", flip(self.query))]
+
+    def test_cyril_pair_and_two_grant_routes(self):
+        pool = dict(docs=["Cyril12"], assumptions=self.trial)
+        baseline = conflicts.analyze(self.query, **pool, max_checks=4, max_pairs=4)
+        row, = baseline["conflicts"]
+        pair, = row["pairs"]
+        self.assertEqual(pair["query"]["proof"]["document"], "Cyril12")
+        self.assertNotIn("families", baseline)
+        result = conflicts.clash_requirements(self.query, **pool, rules=["cross"])
+        self.assertEqual(result["families"], {
+            "grant": (((("Cyril12", self.query),), (), ("T",)),
+                      ((("Cyril12", self.cross),), ("cross",), ("T",))),
+            "passage": (((("Cyril12", "Twelve Anathemas, 12"),), (), ("T",)),),
+        })
+
+    def test_shared_grant_absorbs_larger_joint_requirement(self):
+        # Test only. Both signs can follow from crucifixion alone, so
+        # pairing the direct suffering grant with this denial is redundant.
+        denial = Rule((self.cross,), flip(self.query), "test only")
+        with patch.dict(RULES, {"testDenial": denial}):
+            result = conflicts.clash_requirements(self.query, docs=["Cyril12"])
+        self.assertEqual(result["families"]["grant"], (((("Cyril12", self.cross),), (), ()),))
+
+    def test_pool_against_every_retained_assignment(self):
+        rules = {"cross", "passion"}
+        docs = ["431", "Cyril12"]
+        report = conflicts.clash_requirements(self.query, docs=docs, assumptions=self.trial,
+                                             rules=rules)
+        grants = [("431", self.identity), ("431", self.child),
+                  ("Cyril12", self.query), ("Cyril12", self.cross)]
+        for unit, count in (("grant", 3), ("passage", 2)):
+            family = report["families"][unit]
+            self.assertEqual(len(family), count)
+
+            def key(doc, claim):
+                return (doc, claim if unit == "grant" else DOCS[doc].claims[claim])
+
+            self.assertIn((tuple(sorted(key(*g) for g in grants[:2])), ("passion",), ("T",)),
+                          family)
+            domain = sorted({key(*g) for g in grants}) + ["cross", "passion", "T"]
+            for bits in product((False, True), repeat=len(domain)):
+                kept = {k for k, bit in zip(domain, bits) if bit}
+                facts = {p for d in docs for p in DOCS[d].claims if key(d, p) in kept}
+                if "T" in kept:
+                    facts.add(flip(self.query))
+                known = closure(facts, {r: rule for r, rule in RULES.items()
+                                        if r not in rules or r in kept})
+                predicted = any(kept.issuperset(e + r + t) for e, r, t in family)
+                self.assertEqual(predicted, {self.query, flip(self.query)} <= known, (unit, kept))
+
+    def test_named_alternatives_and_joint_budget(self):
+        trials = [("cross", self.cross), ("T", flip(self.query)), ("U", flip(self.query))]
+        pool = dict(assumptions=trials, rules=["cross"])
+        full = conflicts.clash_requirements(self.query, **pool)
+        expected = (((), ("cross",), ("T", "cross")), ((), ("cross",), ("U", "cross")))
+        self.assertEqual(full["families"], dict(grant=expected, passage=expected))
+        # Four steps, one premise union, then two opposing pairs.
+        self.assertEqual(full["checked"], 7)
+        for limit in (1, 5, 6, 7):
+            result = conflicts.clash_requirements(flip(self.query), **pool, max_checks=limit)
+            self.assertLessEqual(result["checked"], limit)
+            self.assertEqual(result["truncated"], limit < 7)
+            self.assertEqual(result["families"], None if limit < 7 else full["families"])
+        alone = conflicts.clash_requirements(self.query, assumptions=self.trial)
+        self.assertEqual(alone["families"], dict(grant=(), passage=()))
+        for bad in (0, True, -1, 1.5):
+            with self.assertRaises(ValueError):
+                conflicts.clash_requirements(self.query, **pool, max_checks=bad)
+        with self.assertRaises(ValueError):
+            conflicts.clash_requirements(self.query, assumptions=self.trial, rules=["unknown"])
 
 
 class ConflictPathTests(unittest.TestCase):
