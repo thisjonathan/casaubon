@@ -25,10 +25,11 @@ class PreservingRepairTests(unittest.TestCase):
                        unit="grant", rules=["cross"])
         return conflicts.preserving_repairs(**(options | changes))
 
-    def exhaustive(self, unit, rules):
+    def exhaustive(self, unit, rules, omissions=()):
         # Compute closure afresh for every assignment, even supersets of repairs.
         grants = [(p, (d, p if unit == "grant" else locator))
-                  for d in self.docs for p, locator in DOCS[d].claims.items()]
+                  for d in self.docs for p, locator in DOCS[d].claims.items()
+                  if (d, p) not in omissions]
         domain = sorted({key for _, key in grants}) + list(rules)
         valid = set()
         checked = 0
@@ -46,6 +47,62 @@ class PreservingRepairTests(unittest.TestCase):
                 if self.title in known and not any("!" + p in known for p in known):
                     valid.add(drop)
         return checked, {s for s in valid if not any(t < s for t in valid)}
+
+    def test_edited_passages_and_grants(self):
+        self.assertIn("omissions", signature(conflicts.preserving_repairs).parameters)
+        human = "suffered(word,human)"
+        divine = "suffered(word,divine)"
+        gregory = (("Gregory101", human), ("Gregory101", "!" + divine))
+        shorter = gregory + (("Cyril12", human),)
+        passage = ((("Cyril12", "Twelve Anathemas, 12"),), ())
+        readings = (
+            ((), 256, ()),
+            (gregory, 64, (passage,)),
+            (shorter, 32, (passage, ((), ("cross",)))),
+        )
+        for unit, budget in (("grant", (13, 5)), ("passage", (12, 2))):
+            original = self.search(unit=unit)
+            self.assertEqual(self.search(unit=unit, omissions=[]), original)
+            self.assertEqual((original["requirement_checks"], original["combination_checks"]), budget)
+            for omitted, grant_count, expected_passages in readings:
+                with self.subTest(unit=unit, omitted=omitted):
+                    report = self.search(unit=unit, omissions=omitted)
+                    self.assertFalse(report["truncated"])
+                    self.assertEqual(report["baseline"], [human] if omitted else [divine, human])
+                    if unit == "passage":
+                        self.assertCountEqual(report["repairs"], expected_passages)
+                    actual = [frozenset(e + r) for e, r in report["repairs"]]
+                    checked, minimal = self.exhaustive(unit, ("cross",), omitted)
+                    self.assertEqual(checked, grant_count if unit == "grant" else 16)
+                    self.assertCountEqual(actual, minimal)
+                    for limit, counter in (("max_requirements", "requirement_checks"),
+                                           ("max_combinations", "combination_checks")):
+                        short = self.search(unit=unit, omissions=omitted,
+                                            **{limit: report[counter] - 1})
+                        self.assertTrue(short["truncated"])
+                        self.assertIsNone(short["repairs"])
+                        self.assertEqual(short["baseline"], report["baseline"])
+
+    def test_omissions_only_remove_selected_documentary_proofs(self):
+        self.assertIn("omissions", signature(conflicts.preserving_repairs).parameters)
+        for invalid in (("681", self.title), ("Gregory101", "suffered(word,divine)"),
+                        ("Cyril12", "Twelve Anathemas, 12"), ("Cyril12",)):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.search(omissions=[invalid])
+        title = ("Gregory101", self.title)
+        for unit in ("grant", "passage"):
+            with self.subTest(unit=unit):
+                absent = self.search(unit=unit, omissions=[title], assumptions=[])
+                self.assertEqual(absent["repairs"], ())
+                fixed = self.search(unit=unit, omissions=iter([title, title]),
+                                    assumptions=[("T", self.title)])
+                self.assertEqual(fixed["omissions"], [title])
+                self.assertEqual(fixed["repairs"], (((), ()),))
+                # Losing the last premise also removes the derived clash.
+                empty = self.search(unit=unit, docs=["Cyril12"], preserve=[],
+                                    omissions=[("Cyril12", p) for p in DOCS["Cyril12"].claims])
+                self.assertEqual(empty["baseline"], [])
+                self.assertEqual(empty["repairs"], (((), ()),))
 
     def test_passion_and_marian_title(self):
         self.assertTrue(hasattr(conflicts, "preserving_repairs"))

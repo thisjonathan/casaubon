@@ -456,6 +456,39 @@ locator. Trials and unlisted rules stay fixed. An empty family `()`
 means no repair exists, while `(((), ()),)` means the unchanged pool
 already meets every condition.
 
+What if the editor records only what Gregory’s adjectives establish
+about capacity? Omitting the two event grants leaves Mary’s title at
+the same locator. Now the reader can clear the sole remaining clash
+over human suffering by withdrawing Cyril’s passage alone. Withholding
+`cross` would accomplish nothing while Cyril still affirms suffering
+directly. If the editor also shortens Cyril’s record to crucifixion,
+the clash looks exactly the same, yet **withholding the inference now
+suffices**. The reader can keep both passages.
+
+```python
+from casaubon.conflicts import preserving_repairs
+
+pool = dict(docs=["Cyril12", "Gregory101"], preserve=["theotokos(mary)"],
+            assumptions=[("H", "!suffered(word,human)"), ("D", "suffered(word,divine)")],
+            unit="passage", rules=["cross"])
+gregory = [("Gregory101", "suffered(word,human)"), ("Gregory101", "!suffered(word,divine)")]
+shorter = gregory + [("Cyril12", "suffered(word,human)")]
+first = preserving_repairs(**pool, omissions=gregory)
+second = preserving_repairs(**pool, omissions=shorter)
+assert first["baseline"] == second["baseline"] == ["suffered(word,human)"]
+passage = ((("Cyril12", "Twelve Anathemas, 12"),), ())
+assert first["repairs"] == (passage,)
+assert second["repairs"] == (((), ("cross",)), passage)
+```
+
+At either scale, `omissions` sets the editorial reading **before** the
+search computes `baseline` and the proofs of protected signs. Each tuple
+must pair a selected document with one of its direct signed grants.
+Invalid entries raise `ValueError`. A nonempty list of distinct omissions
+appears in sorted order in the report, separate from withdrawals.
+Keeping a passage retains only its remaining grants. A matching trial
+or another witness can still supply the omitted sign.
+
 The [support argument](../research/sign-repair.md#why-can-an-apparently-redundant-grant-matter)
 applies at either scale. Withdrawals cannot introduce a new proof, so
 only clashes in `baseline` need attention. For each clash, every union
@@ -465,8 +498,9 @@ the search keeps those that leave one support intact for each protected
 sign. A larger withdrawal cannot restore a lost proof.
 
 Both limits are nonnegative integers and default to 4096 each. After
-graph construction, `requirement_checks` counts relevant proof steps,
-premise unions and opposing support pairs. `combination_checks` counts
+editing the graph, `requirement_checks` counts relevant proof steps,
+premise unions and opposing support pairs against `max_requirements`.
+Under `max_combinations`, `combination_checks` counts
 extensions of candidate withdrawals by one member of the next distinct
 union. The grant example uses 13 and 5 respectively. Products that
 would exceed a limit stop the search before that product, returning

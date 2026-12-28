@@ -364,11 +364,12 @@ def repairs(*, docs, protected=(), assumptions=(), max_checks, explain=False):
     return report
 
 
-def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), unit="grant",
+def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), omissions=(), unit="grant",
                        max_requirements=4096, max_combinations=4096):
     """Minimal pooled withdrawals clearing all clashes and retaining each signed goal.
 
     A repair pairs withdrawn (document, grant or locator) keys with rule labels.
+    Omit (document, signed grant) pairs before finding clashes and goal proofs.
     Trials and unlisted rules are fixed. Charge steps, premise unions and
     opposing support pairs to max_requirements, then cut extensions to
     max_combinations. Either cutoff gives repairs=None instead of a partial family.
@@ -380,7 +381,20 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), unit="gra
     books, trials = _pool(docs, assumptions)
     goals = _signed_claims(preserve)
     labels = _selection(rules, RULES, "rule")
+    omissions = _omissions(omissions, books)
     graph = build_graph(books, {literal: name for name, literal in trials.items()})
+    if omissions:
+        # Premises precede conclusions. Keep all surviving alternatives
+        # before passage minimization can merge grants at one locator.
+        withheld = set(omissions)
+        edited = {}
+        for claim, steps in graph.items():
+            enabled = [step for step in steps
+                       if (step.get("document"), claim) not in withheld
+                       and all(p in edited for p in step.get("premises", ()))]
+            if enabled:
+                edited[claim] = enabled
+        graph = edited
     # Withdrawals can only lose proofs, so these are all possible clashes.
     baseline = sorted(clashes(graph))
     roots = set(goals).union(baseline, map(flip, baseline))
@@ -390,6 +404,8 @@ def preserving_repairs(*, docs, preserve=(), assumptions=(), rules=(), unit="gra
                   unit=unit, baseline=baseline, max_requirements=max_requirements,
                   requirement_checks=result["checked"], max_combinations=max_combinations,
                   combination_checks=0, truncated=True, repairs=None)
+    if omissions:
+        report["omissions"] = list(omissions)
     if result["truncated"]:
         return report
     families = result["families"]
