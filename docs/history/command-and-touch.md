@@ -307,6 +307,27 @@ and signs after testing each request against both readings. The same
 permission travels to every work, while each proof uses only local
 clauses.
 
+That argument assumes that the editor may offer the smaller proof
+on its own. To see why this matters, keep the reader who takes “his
+essential activity” as divine and compare that reader with one who
+reserves judgment. As before, letting the power determine the referent
+suffices by itself to separate their answers in 7. But suppose the
+editor offers that step only together with the divine reading of
+“his essential activity.” The second reader can now make the very
+inference that distinguished the first. Their answers coincide in
+all four works because the convention has settled the disputed reading
+for them.
+
+Suppose instead that the only offer couples the same step with the
+broad reading of the prohibition at 85D–88A. Both readers now have
+grounds to oppose divine reference in 7, yet the first alone also has
+grounds to affirm it. The whole pair is the smallest permitted addition
+that distinguishes them. Counting only unopposed affirmations would
+miss the difference. As in the [argument about admissible assignments](../research/theory.md#when-do-shared-permissions-force-a-clash),
+we must ask which proofs each complete offer supplies before discarding
+larger offers. Neither editorial convention settles how Maximus himself
+understood the prohibition.
+
 ### Can cooperation establish identity of power?
 
 Consider again the reader who takes touch and voice to be bodily acts.
@@ -539,6 +560,18 @@ q = "divine-referent"
 assert distinguishing_bridges(q, divine, human, trial=True) == {frozenset({"power-as-referent"})}
 assert distinguishing_bridges(q, set(), human, trial=True) == set()
 assert distinguishing_bridges("flesh-essential", set(), human, trial=True) == {frozenset()}
+```
+
+Here `admissible` lists additions to both starting readings. Omitting
+it allows every compatible addition. An empty list permits no offer,
+while `[set()]` tests the starting readings alone.
+
+```python
+power = "power-as-referent"
+agree = {power, "essential-is-divine"}
+clash = {power, "broad-exclusion"}
+assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[agree]) == set()
+assert distinguishing_bridges(q, divine, set(), trial=True, admissible=[clash]) == {frozenset(clash)}
 ```
 
 To offer cooperation as a further possibility, pass
