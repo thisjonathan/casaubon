@@ -44,7 +44,7 @@ class SculptorTests(unittest.TestCase):
         self.assertIn("συμπαρών τε καὶ συμπλάττων", study)
         self.assertIn("count every addressee who contributes as an external helper", study)
 
-    def test_frame_in_the_edition(self):
+    def chapter_quotes(self):
         path = ROOT / "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"
         ns = {"": "http://www.tei-c.org/ns/1.0"}
         chapter = ET.parse(path).find(
@@ -53,6 +53,10 @@ class SculptorTests(unittest.TestCase):
         for n in range(36, 42):
             quote, = chapter.findall(f"div[@n='{n}']/p/quote", ns)
             quotes[n] = quote
+        return chapter, quotes, ns
+
+    def test_frame_in_the_edition(self):
+        chapter, quotes, ns = self.chapter_quotes()
         self.assertEqual([q.findtext("label", namespaces=ns) for q in quotes.values()],
                          ["(Nr. 52)", None, None, "(Nr. 108)", "(Nr. 54)", "(Nr. 34)"])
         for n in (37, 38):
@@ -67,3 +71,35 @@ class SculptorTests(unittest.TestCase):
         self.assertEqual(raw, patristics.read_edition("marcellus")[2]["2.2.38"])
         self.assertEqual([m.span() for m in re.finditer(r"\bποιήσωμεν\b", raw)],
                          [(679, 688), (836, 845)])
+
+    def test_word_prepares_and_makes_the_world(self):
+        _, quotes, ns = self.chapter_quotes()
+        quote = quotes[40]
+        self.assertEqual(quote.findtext("label", namespaces=ns), "(Nr. 54)")
+        self.assertEqual(quote.get("rend"), "blockquote")
+        raw = " ".join("".join(quote.itertext()).split())
+        text = patristics.read_edition("marcellus")[2]["2.2.40"]
+        spans = patristics.quotation_spans("marcellus", "2.2.40", include_labels=True)
+        self.assertEqual(spans, [(53, 432, ((53, 61),))])
+        self.assertEqual(text[53:432], raw)
+        self.assertEqual(text[53:61], "(Nr. 54)")
+        phrases = ("τοῦ κόσμου ποιητής", "ἔνδον νοητῶς")
+        for phrase in phrases:
+            result = patristics.concordance(
+                phrase, edition="marcellus", reference="2.2.40", whole_words=True,
+                include_quote=True, limit=1)
+            self.assertFalse(result["truncated"])
+            self.assertEqual(len(result["hits"]), 1)
+            hit = result["hits"][0]
+            self.assertEqual(hit["enclosing_quote"], spans[0])
+            self.assertEqual(raw[hit["start"] - 53:hit["end"] - 53], phrase)
+
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        paragraphs = article.read_text(encoding="utf-8").split("\n\n")
+        comparison = next((" ".join(p.split()) for p in paragraphs
+                           if "marcellus 2.2.40" in p), "")
+        for anchor in ("marcellus 2.2.40", "Nr. 54", "§38", "sculptor", "Word",
+                       "world", "ἑτοιμάζων", *phrases,
+                       "../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise"):
+            self.assertIn(anchor, comparison)

@@ -45,11 +45,27 @@ reason to read the sculptor as Marcellus’s example as quoted by his
 critic. Neither the catalogue key nor the quotation marks alone could
 establish that attribution.
 
-The strongest objection to self-address comes just before the sculptor
-appears. At 37 the Word is *συμπαρών τε καὶ συμπλάττων*, present and fashioning
-alongside the Father. A reader who hears a genuine collaborator here
-can also point to the sculptor’s acknowledgment that reason works
-with him. But 37 expressly excludes another god capable of that work.
+The analogy looks different when we ask who conceives the work.
+In §38 the sculptor plans the bronze statue through his reason
+before he begins to fashion it. In a separate
+quotation, [Nr. 54](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L794)
+(`marcellus 2.2.40`), God resolves to create, but it is the Word who
+goes forth and becomes *τοῦ κόσμου ποιητής*, “maker of the world”.
+The participle *ἑτοιμάζων*, “preparing”, refers back to that same
+Word, who was already preparing the world *ἔνδον νοητῶς*, “inwardly
+in thought”. Both accounts [distinguish preparation from outward work](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise).
+Yet if we follow the planner and maker from the workshop
+to the creation of the world, the sculptor corresponds to the Word,
+whereas in the exchange about the human figure he corresponds to
+the God who addresses the Word.
+
+The closing words of §38 invite a reader to connect the two works,
+since all creation came to be through the Word. Read alongside Nr. 54,
+the description of the Word in §37 as *συμπαρών τε καὶ συμπλάττων*,
+present and fashioning alongside the Father, makes a strong case for
+genuine collaboration even as §37 excludes a second god. Yet knowing
+who prepared the world still leaves us unable to divide the work of
+shaping the human figure between Father and Word.
 **The editorial assumption would be to count every addressee who
 contributes as an external helper.** To warrant that step here we
 would need grounds for treating the Word as another maker in the
