@@ -3,11 +3,11 @@
 import argparse
 import hashlib
 import json
-import os
 from dataclasses import asdict
 from html import escape
 from pathlib import Path
-from tempfile import TemporaryDirectory
+
+from ._html_export import publish_new
 
 
 def _comparisons(passages):
@@ -258,7 +258,8 @@ matches.addEventListener("input", () => {
   cancelReveal();
   function reveal() {
     if (document.activeElement !== matches) return;
-    const {top, bottom} = matches.getBoundingClientRect();
+    const {top} = matches.getBoundingClientRect();
+    const {bottom} = byId("preview").getBoundingClientRect();
     if (top < 0 || bottom > window.innerHeight) matches.scrollIntoView({block:"center"});
   }
   reveal();
@@ -591,14 +592,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         page = render()
-        with TemporaryDirectory(dir=args.output.parent) as folder:
-            staged = Path(folder) / "desk.html"
-            with staged.open("x", encoding="utf-8", newline="") as stream:
-                written = stream.write(page)
-                if written != len(page):
-                    raise OSError(f"short write ({written} of {len(page)} characters)")
-            # Publish only after close, without replacing a concurrent writer's file.
-            os.link(staged, args.output)
+        publish_new(args.output, page)
     except FileExistsError:
         parser.error(f"refusing to overwrite {args.output}")
     except OSError as error:

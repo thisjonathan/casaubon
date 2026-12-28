@@ -1,4 +1,5 @@
 """Check collection coverage against the registry and interpreter."""
+from collections import UserDict
 from contextlib import contextmanager
 from copy import deepcopy
 from html import escape, unescape
@@ -97,28 +98,74 @@ class CollectionTests(unittest.TestCase):
                 return self.collection.render()
 
     def test_selections_do_not_copy_voice_maps(self):
-        from casaubon import replay_html
+        # Instrument the live map and its descendants, including a replay
+        # recorder if the builder starts requesting historical steps again.
+        class Voices(UserDict):
+            def __getitem__(self, key):
+                nonlocal reads
+                reads += 1
+                return super().__getitem__(key)
 
-        copies = []
+            def __iter__(self):
+                nonlocal scanned
+                scanned += len(self)
+                return super().__iter__()
 
-        def record_copy(voices):
-            copies.append(len(voices))
-            return deepcopy(voices)
+            def copy(self):
+                nonlocal copied
+                copied += len(self)
+                return super().copy()
 
-        with patch.object(replay_html, "deepcopy", record_copy), \
-                patch.object(dialogue, "deepcopy", record_copy):
-            page = self.render_exercise(["V000 uses 2014", "V001 uses 2014"])
-            self.assertIn("V001 uses supplementary documents = 2014", page)
-            self.assertEqual(copies, [])
-            for size in (32, 128, 512):
-                for fresh in (False, True):
-                    with self.subTest(size=size, fresh=fresh):
-                        lines = ["use 681"]
-                        lines.extend(f"V{i if fresh else 0:03} uses 2014" for i in range(size))
-                        lines.append("V000 ? count(personalwills,one)")
-                        page = self.render_exercise(lines)
+            def __deepcopy__(self, memo):
+                nonlocal copied
+                copied += len(self)
+                return Voices(deepcopy(self.data, memo))
+
+        turn = dialogue.Session.turn
+
+        def measured_turn(session, text):
+            if session.line == 0:
+                session.voices = Voices()
+            return turn(session, text)
+
+        for size in (2, 32, 128, 512):
+            pages = []
+            for fresh in (False, True):
+                lines = [f"V{i if fresh else 0:03} uses 2014" for i in range(size)]
+                if size > 2:
+                    lines = ["use 681", *lines, "V000 ? count(personalwills,one)"]
+                reads = scanned = copied = 0
+                with patch.object(dialogue.Session, "turn", measured_turn):
+                    page = self.render_exercise(lines)
+                pages.append(re.sub(r"V[0-9]{3}", "V000", page))
+                with self.subTest(size=size, fresh=fresh):
+                    self.assertIn("V000 uses supplementary documents = 2014", page)
+                    if size > 2:
                         self.assertIn("SUPPORTED  count(personalwills,one)", page)
-                        self.assertEqual(copies, [])
+                    self.assertEqual((copied, scanned), (0, 0))
+                    # setdefault and selection lookup, plus the final
+                    # question's setdefault and context lookup.
+                    self.assertLessEqual(reads, 2 * size + 2)
+            self.assertEqual(pages[0], pages[1])
+
+    def test_pool_loses_supplement_on_pop(self):
+        claim = "count(personalwills,one)"
+        question = f"A&B ? {claim}"
+        lines = ["use 681", "A uses none", "B uses none", "push", "B uses 2014",
+                 question, "pop", "# restored", "", question]
+        page = self.render_exercise(lines)
+        lines[7:9] = ["# restored\u2028"]
+        self.assertEqual(page, self.render_exercise(lines))
+        cards = dict(re.findall(r'<article id="([^"]+)"[^>]*>(.*?)</article>', page, re.S))
+        case = cards["case-10"]
+        self.assertEqual(case.count('href="#document-2014"'), 1)
+        self.assertEqual(cards["document-2014"].count('href="#case-10"'), 1)
+        for line, verdict in [(6, "SUPPORTED"), (10, "OPEN")]:
+            target = f"case-10-line-{line}"
+            self.assertIn(f'id="{target}" tabindex="-1"><b>{line}</b> <code>{escape(question)}</code>'
+                          f' · <a href="#claim-{claim}">{claim}</a>\n<pre>{verdict}  {claim}', case)
+            self.assertIn(f'href="#{target}">10-premises · line {line}</a> · {escape(question)}'
+                          f' · {verdict}', cards["claim-" + claim])
 
     def test_selection_history_and_commitment_phases(self):
         page = self.render_exercise([

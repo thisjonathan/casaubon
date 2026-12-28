@@ -113,7 +113,11 @@ def _edition(url):
     if (not url.lower().startswith("https://") or not parts.hostname
             or parts.username is not None or "\\" in url or not url.isprintable()):
         raise ValueError("expected an HTTPS edition URL")
-    target = quote(url, safe=":/?#@!$&'+,;=%-._~")
+    # Only the authority can use literal IPv6 brackets. Slice the original
+    # spelling so scheme case and trailing empty query/fragment survive.
+    end = len("https://") + len(parts.netloc)
+    safe = ":/?#@!$&'+,;=%-._~"
+    target = quote(url[:end], safe=safe + "[]") + quote(url[end:], safe=safe)
     return f"[Edition]({escape(target, quote=False)})"
 
 

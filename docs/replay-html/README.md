@@ -19,19 +19,18 @@ scroll through the complete annotated transcript. Disclosures still work.
 
 ## Retrying an export
 
-Both the interactive viewer and the print sheet finish replay and rendering
-before creating the file. An existing destination stays untouched. If writing
-or closing the new file fails, the command reports the error, removes the
-failed export and exits with status 2. If closing the stream also fails
-after a write error, the diagnostic gives the write error first and the
-close error second. Once the cause is resolved, the same command can use
-the same path again.
+The interactive viewer and the print sheet write a temporary file beside
+the requested destination. Once the file has closed successfully, a hard
+link publishes the complete page under the requested name. The filesystem
+must support hard links. If another writer has taken the name, its file
+stays intact.
 
-Cleanup checks that the path still identifies the file the command created.
-If the filesystem refuses removal, the diagnostic includes the cleanup error.
-The file is visible while it is being written, so wait for a successful exit
-before opening it. An abrupt stop or concurrent changes to the path can
-prevent recovery.
+A write or close failure leaves the destination free for another attempt.
+The command exits with status 2 and reports the requested path and the
+cause, including any further errors during close or cleanup. Cleanup
+only concerns the temporary file. An interruption or a cleanup failure
+can leave that file behind. A cleanup error after publication can also
+leave a complete page at the requested destination.
 
 ## Print a range of turns
 

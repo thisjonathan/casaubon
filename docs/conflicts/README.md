@@ -493,16 +493,24 @@ The [support argument](../research/sign-repair.md#why-can-an-apparently-redundan
 applies at either scale. Withdrawals cannot introduce a new proof, so
 only clashes in `baseline` need attention. For each clash, every union
 of an affirmative support and a negative support must lose at least
-one member. Among the inclusion-minimal sets meeting all these unions,
-the search keeps those that leave one support intact for each protected
-sign. A larger withdrawal cannot restore a lost proof.
+one member. If a passage, grant, rule or trial occurs in every proof
+of a protected sign, withdrawing it would defeat that goal. The search
+therefore removes such choices from each union before counting combinations.
+An empty union now proves that no repair exists. For example, Gregory’s
+passage supplies the only proof of the title in the unedited pair above.
+The passage must stay even though its claims clash with the trials.
+
+When several proofs remain, individual withdrawals can be harmless yet
+jointly destroy them all. The search therefore checks that each minimal
+withdrawal leaves at least one proof of every protected sign intact.
+A larger withdrawal cannot restore a lost proof.
 
 Both limits are nonnegative integers and default to 4096 each. After
 editing the graph, `requirement_checks` counts relevant proof steps,
 premise unions and opposing support pairs against `max_requirements`.
 Under `max_combinations`, `combination_checks` counts
 extensions of candidate withdrawals by one member of the next distinct
-union. The grant example uses 13 and 5 respectively. Products that
+reduced union. The grant example uses 13 and 5 respectively. Products that
 would exceed a limit stop the search before that product, returning
 `truncated=True` and `repairs=None`. Subset and survival tests are
 outside these counts. Time and space can grow exponentially.

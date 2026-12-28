@@ -123,6 +123,22 @@ class SourceIndexTests(unittest.TestCase):
         self.assertIn("Catalog only", body)
         self.assertNotIn("#ref-doc-", body)
 
+    def test_ipv6_edition_authority_and_path(self):
+        passage = next(row for row in catalog.load() if row.id == "leo-cross")
+        for host in ("[::]", "[2001:db8::1]"):
+            for port in ("", ":1", ":443"):
+                authority = f"https://{host}{port}"
+                for suffix in ("", "/[x]"):
+                    url = authority + suffix
+                    expected = authority + ("/%5Bx%5D" if suffix else "")
+                    book = replace(DOCS["681"], url=url)
+                    row = replace(passage, url=url)
+                    with self.subTest(url=url), patch.dict(DOCS, {"681": book}), \
+                            patch.object(catalog, "load", return_value=[row]):
+                        blocks = sections(self.index.render())
+                        for anchor in ("ref-doc-681", "ref-excerpt-leo-cross"):
+                            self.assertIn(f"[Edition]({expected})", blocks[anchor])
+
     def test_escape_and_collisions(self):
         attack = '<img> [bad](#fake)\n# fake `code` &'
         doc = replace(DOCS["381"], title=attack, url="https://example.org/a) `[x]",

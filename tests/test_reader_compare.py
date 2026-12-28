@@ -60,6 +60,81 @@ class ReaderComparisonTests(unittest.TestCase):
             self.assertEqual(destination.read_bytes(), reader.render().encode("utf-8"))
             self.assertEqual(list(Path(folder).iterdir()), [destination])
 
+    def test_incomplete_desk_publication(self):
+        page = reader.render()
+        original_open = Path.open
+        other = b"another writer's desk\x00\xff"
+        for fault in ("disk full", "short write", "close", "short and close",
+                      "peer during failure", "peer before publication", "existing"):
+            with self.subTest(fault=fault), TemporaryDirectory() as folder:
+                destination = Path(folder) / "comparison desk.html"
+                args = ["--output", str(destination)]
+                if fault == "existing":
+                    destination.write_bytes(other)
+                prefixes = []
+                size = 4 if fault == "short and close" else 1024
+
+                def inject(path, mode="r", *args, **kwargs):
+                    stream = original_open(path, mode, *args, **kwargs)
+                    if mode != "x":
+                        return stream
+                    write, close = stream.write, stream.close
+
+                    def partial(text):
+                        count = write(text[:size])
+                        stream.flush()
+                        prefixes.append(path.read_bytes())
+                        if fault.startswith("peer"):
+                            peer = Path(folder) / "peer"
+                            peer.write_bytes(other)
+                            peer.replace(destination)
+                        if fault in ("disk full", "peer during failure"):
+                            raise OSError("disk full")
+                        if fault in ("short write", "short and close"):
+                            return count
+                        return count + write(text[size:])
+
+                    def fail_close():
+                        close()
+                        raise OSError("close failure")
+
+                    stream.write = partial
+                    if fault in ("close", "short and close"):
+                        stream.close = fail_close
+                    return stream
+
+                errors = StringIO()
+                with patch.object(Path, "open", inject), redirect_stderr(errors):
+                    try:
+                        reader.main(args)
+                    except SystemExit as exc:
+                        status = exc.code
+                    else:
+                        status = 0
+                if fault != "existing":
+                    self.assertEqual(prefixes, [page[:size].encode("utf-8")])
+                occupied = fault == "existing" or fault.startswith("peer")
+                if occupied:
+                    self.assertEqual(destination.read_bytes(), other)
+                else:
+                    self.assertFalse(destination.exists())
+                self.assertEqual(list(Path(folder).iterdir()), [destination] if occupied else [])
+                self.assertEqual(status, 2)
+                diagnostic = errors.getvalue()
+                self.assertIn(str(destination), diagnostic)
+                self.assertNotIn("Traceback", diagnostic)
+                if fault in ("disk full", "peer during failure"):
+                    self.assertIn("disk full", diagnostic)
+                if fault in ("short write", "short and close"):
+                    self.assertIn(f"short write ({size} of {len(page)} characters)", diagnostic)
+                if fault in ("close", "short and close"):
+                    self.assertIn("close failure", diagnostic)
+                if fault in ("existing", "peer before publication"):
+                    self.assertIn("refusing to overwrite", diagnostic)
+                if not occupied:
+                    self.assertIsNone(reader.main(args))
+                    self.assertEqual(destination.read_bytes(), page.encode("utf-8"))
+
     def test_signed_grant_filter(self):
         page = reader.render()
         control = re.search(r'<select id="grant">(.*?)</select>', page, re.DOTALL)

@@ -60,7 +60,7 @@ class PreservingRepairTests(unittest.TestCase):
             (gregory, 64, (passage,)),
             (shorter, 32, (passage, ((), ("cross",)))),
         )
-        for unit, budget in (("grant", (13, 5)), ("passage", (12, 2))):
+        for unit, budget in (("grant", (13, 5)), ("passage", (12, 0))):
             original = self.search(unit=unit)
             self.assertEqual(self.search(unit=unit, omissions=[]), original)
             self.assertEqual((original["requirement_checks"], original["combination_checks"]), budget)
@@ -77,6 +77,14 @@ class PreservingRepairTests(unittest.TestCase):
                     self.assertCountEqual(actual, minimal)
                     for limit, counter in (("max_requirements", "requirement_checks"),
                                            ("max_combinations", "combination_checks")):
+                        if report[counter] == 0:
+                            # Title fixes Gregory's passage. No possible withdrawal
+                            # can clear the clash, even at a zero search budget.
+                            self.assertEqual((unit, omitted, counter),
+                                             ("passage", (), "combination_checks"))
+                            self.assertEqual(self.search(unit=unit, max_combinations=0),
+                                             dict(report, max_combinations=0))
+                            continue
                         short = self.search(unit=unit, omissions=omitted,
                                             **{limit: report[counter] - 1})
                         self.assertTrue(short["truncated"])
