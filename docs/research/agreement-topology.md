@@ -830,7 +830,55 @@ on neither decision. Reading Gregory’s adjective as capacity alone
 would change his conclusions and take us outside this interval, though
 it would leave the three grounds for the Cairo circuit untouched.
 
-In general, the endpoint image consists precisely of the full classes
+Could a fuller reading of Cairo change the grounds of agreement even
+when two editors give the same answers to our questions? According to
+the [local account of §8, p. 5](../../sources/07-wills/README.md),
+each nature has its own will and energy. A reader who takes the natural
+wills to correspond one for one with the natures could count back from
+two wills to two natures. The [mapping of §8](../../sources/07-wills/case.json#L34-L39)
+counts two natural wills and one personal will. It leaves the proposed
+correspondence and the count of natures unstated.
+
+Keep Cairo and Constantinople III, but take Chalcedon as the third
+witness. Cairo and 681 share the count of two natural wills, while
+Cairo §§4–5 and [Chalcedon’s final confession](../../sources/05-chalcedon/README.md)
+reject division. For the third side ask whether the councils rule out
+*exactly one nature*. Both Chalcedon and [681, following the five
+synods](../../sources/07-wills/case.json#L8-L15) grant two natures,
+so the [exact count rule](../../casaubon/corpus.py#L94-L101) gives
+them a common argument for the denial. None of these three answers
+extends to all three witnesses. The rim survives on both common
+grounds and verdicts.
+
+The [calculation](../../tests/test_warrant_grounds_3.py) follows those
+same three edges, starting afresh from the registered grants in each
+row. A boundary means that a single triangle now fills the rim.
+
+| Grant added at Cairo | Common grounds | Verdicts |
+| --- | --- | --- |
+| `!count(natures,one)` | nonzero | boundary |
+| `count(natures,two)` | boundary | boundary |
+| `count(personalwills,one)` | nonzero | nonzero |
+
+The first two readings agree on every selected verdict. If Cairo
+merely denies one nature, however, the councils reach that denial
+from a premise Cairo lacks. Neither council grants the denial directly,
+so intersecting the three records before drawing inferences loses
+both routes. Granting two natures instead lets all three use the
+councils’ argument. Repeating the personal count changes nothing
+because §8 already supplies it.
+
+Both additions about natures are hypothetical. An explicit count of
+two natures in Cairo or evidence that the authors intended the one-to-one
+correspondence would strengthen the second reading. We used the local
+summaries and mappings without consulting the linked editions. Either
+addition changes Cairo’s closure, and the two new closures differ even
+though our three questions cannot tell them apart. Ask whether Cairo
+rules out *three* natures and only the exact count yields that denial.
+Persistence within the original family of exact presentations cannot
+decide between these readings.
+
+Within a fixed family, the endpoint image consists precisely of the full classes
 that admit a single representative throughout. Such a cycle must occur
 at the least end, and the factorization argument keeps every nonzero
 image nonbounding along the way. This says nothing about uniqueness
