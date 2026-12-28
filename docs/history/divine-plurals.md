@@ -197,6 +197,52 @@ being. This note relies on Domaradzki's discussion. Proclus supplies
 a philosophical comparison here, with no attribution to him of an
 interpretation of Genesis.
 
+### Who supplied the first vehicle?
+
+Suppose an abridgement named both parties and listed all three
+contributions to the living being. A reader could still give the
+first vehicle to the young gods. The Demiurge would retain the
+rational soul and the young gods their perishable constituents, so
+neither list would change. Even a reader who knew that two parties
+contributed to one being and found no component credited to both
+could make this mistake.
+
+The [local record](../../casaubon/plurals.py) therefore keeps the
+contributor, occasion, component and whole together. In *Flight*
+the two entries concern the formation of the composite human. One
+credits God with the rational part, the other the powers with the
+mortal part. These entries and the three in the report about Proclus
+answer the same question about divided work. We can pick out two
+parties contributing to one whole on one occasion in each account
+without identifying the powers with the young gods. The comparison
+leaves address, delegation and responsibility unspecified. At
+[Babel](babel.md#who-takes-responsibility), executing a punishment
+gives us no component of a composite to record.
+
+The [test for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions)
+applies whenever two assignments yield the same report. Any answer
+read off that report must agree across them. Here we can say exactly
+when recombining the lists restores all the original entries. For
+each occasion and whole the [join](../research/observations.md#a-criterion-for-every-row)
+pairs every listed party with every listed component, so it succeeds
+exactly when the passage record already contains every such pairing.
+In *Flight* this would give God the mortal part and the powers the
+rational part as well. Separate the occasions or the human beings
+in the [two-entry trial](../../tests/test_warrant_plural_1.py) and
+neither extra attribution arises.
+
+Giving the young gods a share in the vehicle **alongside** the
+Demiurge raises a different difficulty. This time the reported credit
+survives, but two parties now contribute to the very same component.
+That would still leave open whether they perform the same operation.
+The paraphrase here warrants credit to the Demiurge. To exclude a
+second contributor we would need wording reserving the vehicle to
+him alone, or an exhaustive division of the work. Neither the linked
+study nor Proclus’s text was consulted for this comparison. The same
+limit applies to the linked edition of *Flight*. Where a passage
+names only advisers, even the first step of assigning them work
+needs a separate warrant.
+
 ## What does consultation settle?
 
 [Genesis Rabbah 8](https://sugya.org/book/bereshit-rabbah/8) preserves a

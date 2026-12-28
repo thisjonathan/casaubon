@@ -1,6 +1,7 @@
 """Local readings in docs/history/divine-plurals.md and babel.md."""
 
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from .explore import Model
 
@@ -79,6 +80,38 @@ def readings() -> dict[str, Model]:
             rejects_help={("maker", "other gods", "human")},
             denies_need={("maker", "other gods", "human")}),
     }
+
+
+class Contribution(NamedTuple):
+    """One positive attribution within a passage. The actor may be a group."""
+    actor: str
+    occasion: str
+    component: str
+    whole: str
+
+
+def contributions() -> dict[str, set[Contribution]]:
+    """Separate local assignments. No exclusivity or other roles are implied."""
+    flight = readings()["Flight 68–72"].relations["makes"]
+    return {
+        "Flight 68–72": {
+            Contribution(actor, "formation", part, "composite human")
+            for actor, part in flight
+        },
+        "Proclus via Domaradzki": {
+            Contribution("Demiurge", "reported formation", "rational soul", "living being"),
+            Contribution("Demiurge", "reported formation", "first vehicle", "living being"),
+            Contribution("young gods", "reported formation", "perishable constituents",
+                         "living being"),
+        },
+    }
+
+
+def contribution_projections(rows: set[Contribution]) -> tuple[
+        set[tuple[str, str, str]], set[tuple[str, str, str]]]:
+    """List actors and components separately by occasion and whole in one reading."""
+    return ({(r.actor, r.occasion, r.whole) for r in rows},
+            {(r.component, r.occasion, r.whole) for r in rows})
 
 
 def assess_need(scene: Model) -> dict[tuple, str]:
