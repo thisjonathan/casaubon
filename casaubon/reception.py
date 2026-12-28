@@ -131,6 +131,32 @@ def read(act, *, bridges=(), omit=(), trial=False):
     return {q: verdicts[q in known, "!" + q in known] for q in questions}
 
 
+def distinguishing_bridges(question, left, right, *, trial=False):
+    """Minimal common additions changing the verdict between two readings.
+
+    Observe each work separately with all clauses retained. An addition must
+    be compatible with each starting choice separately. An empty family means
+    no distinction is possible, {frozenset()} means one is already visible.
+    """
+    questions, available, _ = _program(trial)
+    if question not in questions:
+        raise ValueError(f"Unknown question {question!r}")
+    starts = (_choices(left, available), _choices(right, available))
+    witnesses = set()
+    for act in acts():
+        for sign in (question, "!" + question):
+            routes = [g.bridges for g in grounds(act, sign, trial=trial)]
+            a, b = (theory.residual(routes, start) for start in starts)
+            # Shrink to a proof on the successful side. The missing sign
+            # on the other side stays missing, and compatibility survives.
+            for proofs, other in ((a, b), (b, a)):
+                for need in proofs:
+                    if (all(not _RIVALS <= start | need for start in starts)
+                            and not any(route <= need for route in other)):
+                        witnesses.add(need)
+    return theory.minimal(witnesses)
+
+
 def common_bridges(claim, *, trial=False, given=()):
     """Minimal additions to given permissions proving a sign in every text.
 

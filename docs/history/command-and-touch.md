@@ -23,11 +23,11 @@ The evidence for this comparison comes from the [local dossier](../../sources/_r
 It preserves an English excerpt of Cyril, editorial accounts of Maximus’s
 arguments with short Greek search cues, and a summary of van Loon’s
 published interpretation. The links identify the dossier’s references.
-For the comparison of touch and voice below I checked the surrounding
+The earlier comparison of touch and voice reports a check of the surrounding
 Greek of *Opuscula* 7 and 8 in the [electronic text of PG 91](https://migne.app/pg/91/opuscula/).
-This is a reading of that transcription. A collation of editions and
-an independent check of Cyril’s translation and van Loon’s article
-remain outside the comparison.
+The test of rival readings below uses only the local records and that
+account. I have not independently consulted the linked texts, Cyril’s
+translation beyond the excerpt or van Loon’s article for this test.
 
 ## From the table to the miracle
 
@@ -250,6 +250,62 @@ that cause in *Opusculum* 8. On the broader reading of the exclusion
 this leaves only the objection to divine reference, where the original
 comparison yielded a conflict.
 
+### Can the possessive make a difference to the gloss?
+
+Imagine two readers who agree that Christ’s hand moved humanly.
+At 85C–88A in *Opusculum* 7 one understands “his essential activity”
+as the divine working that gives life. The other takes touch and voice
+as clues to the activity proper to the flesh. Both can take “his” to
+refer to Christ. What divides them is which activity the relative
+clause describes. In the trial the first reader can identify the power
+at work in both signs, while the second has grounds for attributing
+the bodily acts to the flesh. Neither has yet said what Cyril counts.
+
+Let both suspend the inference from the iron in *Opusculum* 8 and
+grant no further permissions. Asked whether the singular names the
+divine activity alone, they give identical answers in all four works.
+Both early selections leave it open, while the two later replies
+already identify the referent. Now suppose both editors agree that
+**the power that gives life through both means exhausts the reference
+of the singular**. Only the first reader can use this assumption in
+7. The second still lacks the identification of that power there.
+In 8 both lack it, and in the later works neither needs the step.
+Asking only whether the gloss succeeds everywhere would conceal the
+entire change. Both readers would still fall short.
+
+The step is necessary here because the only other positive route to
+divine reference starts from an express gloss in a later reply.
+The early prohibitions can raise an objection for both readers, but
+cannot distinguish them. Taking the lesson about union to fix the
+referent likewise gives both readers the same result on that separate
+question. If the concurrence of the signs at 85D–88A is precisely what
+Cyril calls one, the singular could name the activities in union
+even if the power restoring life is divine. An explicit identification
+of what Cyril calls one with the divine activity shared with the
+Father, like the reply at 344A–D, would answer that objection in 7.
+The dossier supplies no such identification there.
+
+There is a limit to this test. Replace the first reader with one who
+reserves judgment on the essential activity. That reader alone could
+still adopt the divine reading. Offering it to both would ask the
+second reader to retract the human reading. **No common addition**
+that respects both commitments can now distinguish their answers
+about divine reference. Yet they already differ over whether the
+essential activity in 7 belongs to the flesh. The choice of question
+determines which disagreement comes into view.
+
+This is an instance of the [argument from outstanding premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+with a restriction on possible partners. For any difference in verdict,
+choose a work and a sign that one reader alone can prove. Keep just
+the additions needed for a minimal proof on that side. Removing the
+rest cannot supply the missing sign to the other reader or violate
+either reader’s constraint against rival assignments. Conversely any
+such compatible request that leaves the other side without that sign
+distinguishes the readings. We can therefore minimize across works
+and signs after testing each request against both readings. The same
+permission travels to every work, while each proof uses only local
+clauses.
+
 ## Can the same gloss stand in all four works?
 
 Suppose the burning iron does identify the power at work in both
@@ -433,7 +489,24 @@ for given in (set(), {"essential-is-human"}, {"iron-identifies-power"}):
         groups = common_bridges(sign, trial=True, given=given)
         print(sign, sorted(sorted(g) for g in groups))
 PY
-python3.12 -B -m unittest tests.test_reception
+python3.12 -B -m unittest tests.test_reception tests.test_warrant_receivers
+```
+
+To compare the two readers, keep the trial clauses fixed and supply
+their initial permissions separately. The [independent check](../../tests/test_warrant_receivers.py)
+evaluates the signs directly for every compatible addition to each
+tested pair. An empty addition witnesses a difference already visible,
+whereas an empty family means no common addition distinguishes them.
+
+```python
+from casaubon.reception import distinguishing_bridges
+
+human = {"essential-is-human"}
+divine = {"essential-is-divine"}
+q = "divine-referent"
+assert distinguishing_bridges(q, divine, human, trial=True) == {frozenset({"power-as-referent"})}
+assert distinguishing_bridges(q, set(), human, trial=True) == set()
+assert distinguishing_bridges("flesh-essential", set(), human, trial=True) == {frozenset()}
 ```
 
 For unopposed agreement, `unopposed_bridges` accepts a question or its
