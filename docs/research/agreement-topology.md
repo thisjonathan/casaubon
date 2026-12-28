@@ -595,6 +595,67 @@ occurs twice and cancels. Joining only one vertex of the loop to
 the fourth vertex leaves the class intact. Thus looking for the
 original face alone would miss a loss even in a four-vertex example.
 
+### Which agreements connect birth to mind?
+
+Gregory and 553 can travel by way of Cyril XII from one argument
+for suffering to another. Yet at both ends of that path the claim
+that takes us back is the same, the affirmation of a human mind.
+To carry a loop over to the verdicts we need a path of agreements
+about suffering that connects an affirmation of the mind at one end
+to an affirmation of the child’s birth at the other.
+
+The [component calculation](#how-the-calculation-works) explains this
+test. Write $X$ for the complex of common grounds for suffering and
+$Y,Z$ for those of mind and birth. Suppose $H_1(X)=0$ over $\mathbf F_2$
+and $Y,Z$ are simplices. Require the three vertex sets to meet in
+pairs with no vertex common to all three. Passing to verdicts then
+replaces $X$ by the full simplex on its vertices and leaves $Y,Z$
+alone. The union $Y\cup Z$ is contractible since any vertex they
+share is a cone point.
+
+Call each component of $X\cap(Y\cup Z)$ a contact. It lies wholly
+on one side, $Y$ or $Z$, since no vertex of $X$ belongs to both.
+By Mayer–Vietoris a class on grounds amounts to a selection of
+contacts with even parity in each component of $X$. This already
+ensures even parity in the connected union $Y\cup Z$. Thus a
+component with $m>0$ contacts contributes $m-1$ independent pairs,
+obtained by pairing one fixed contact with each of the others.
+
+On verdicts there are exactly two contacts, one simplex on each
+side, and their pair generates the sole class. By naturality of
+the same sequence, inclusion sends each old contact to its side.
+Pairs on the same side cancel. **A class survives precisely when
+its selection has odd parity on each side.** In particular the map
+has rank one exactly when some component of $X$ meets both sides.
+The [function](../../casaubon/agreement.py) `component_map(X, Y, Z)`
+checks these hypotheses on three facet families and records each
+contact’s vertices, zero-based component index in $X$ and side.
+Subtracting the rank from the source and target dimensions gives
+the kernel and cokernel dimensions respectively.
+
+In the [registered comparison](../../tests/test_warrant_grounds_1.py),
+431 stands alone in $X$ and meets birth. The component containing
+Cyril XII and Leo has two separate contacts with mind, Gregory and
+553. Their pair dies, and the isolated birth contact has no partner.
+This accounts for both the one-dimensional kernel and the
+one-dimensional cokernel.
+
+Consider instead recording the Word’s suffering in the flesh directly
+at 431. The [local mapping of Cyril’s Second Letter, §2](../../sources/04-ephesus/case.json#L8-L19)
+attributes suffering to the child and draws on the union passage to
+identify him with the Word. To justify the extra grant we would need
+to show that the suffering passage itself attributes the event to
+the Word in that respect. The [catalogued Greek excerpt](../../sources/catalog.json#L96-L109)
+concerns the origin of divinity in the closing discussion of Mary’s
+title. It cannot settle how §2 names the sufferer.
+
+In the trial, 431 now shares a premise with Gregory and Cyril XII.
+All three contacts lie in one component of $X$, so pairing 431 with
+Gregory adds a surviving class while the Gregory–553 pair still dies.
+The dimensions of source, target and image become $(2,1,1)$ although
+every individual conclusion stays fixed. Extending Gregory’s evidence
+to include crucifixion would change a conclusion as well.
+
 ### What would we have to read differently?
 
 In [Letter 101](https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc)

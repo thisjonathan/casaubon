@@ -188,6 +188,42 @@ def incidence(left, right):
     return dict(components=sides, intersection=shared, kernel=len(shared) - rank(columns))
 
 
+def component_map(x, y, z):
+    """Certify H₁(X ∪ Y ∪ Z) → H₁(Δ(vertices X) ∪ Y ∪ Z) over F₂.
+
+    Supply three facet families on shared sortable labels. X must have
+    vanishing H₁, Y and Z must be simplices, and the three vertex sets
+    must meet pairwise with empty triple intersection. Each contact
+    indexes an X component and names its target intersection component.
+    Source, target, kernel and cokernel are dimensions.
+    """
+    x, y, z = map(maximal, (x, y, z))
+    if len(y) != 1 or len(z) != 1:
+        raise ValueError("Y and Z must each be a nonempty simplex")
+    a, b, c = set().union(*x), set(y[0]), set(z[0])
+    if not (a & b and a & c and b & c) or a & b & c:
+        raise ValueError("Expected pairwise contacts and no triple contact")
+    if betti1(x):
+        raise ValueError("X must have vanishing first homology")
+
+    info = incidence(x, y + z)
+    groups = info["components"][0]
+    location = {v: i for i, group in enumerate(groups) for v in group}
+    contacts = []
+    sides = [set() for group in groups]
+    for vertices in info["intersection"]:
+        i = location[vertices[0]]
+        side = "Y" if vertices[0] in b else "Z"
+        contacts.append(dict(vertices=vertices, component=i, side=side))
+        sides[i].add(side)
+    # A pair in one X component maps to the target generator iff
+    # its contacts land on opposite sides of the hollow triangle.
+    image = int(any(len(labels) == 2 for labels in sides))
+    source = info["kernel"]
+    return dict(components=groups, contacts=contacts, source=source, target=1,
+                rank=image, kernel=source - image, cokernel=1 - image)
+
+
 def census(families):
     """Sparse list of the nonzero ranks, with a check on the single-complex hypothesis."""
     if any(betti1(faces) for faces in families.values()):
