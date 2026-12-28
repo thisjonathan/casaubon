@@ -34,6 +34,27 @@ class SourceAuthorityTests(unittest.TestCase):
                 self.assertEqual((book.title, book.url), ("θε\u0301λημα", url))
                 self.assertEqual(book.claims, registry.DOCS["681"].claims)
 
+    def test_ipv6_source_spelling_and_documented_edition_links(self):
+        from casaubon import catalog
+
+        rows = json.loads((registry.SOURCES / "catalog.json").read_text(encoding="utf-8"))
+        passage = next(row for row in rows if row["id"] == "leo-cross")
+        path = self.root / "catalog.json"
+        guide = (registry.ROOT / "docs/registry/README.md").read_text(encoding="utf-8")
+        for host in ("[::]", "[2001:db8::1]"):
+            for port in ("", ":1", ":443"):
+                for suffix in ("", "/[x]"):
+                    url = f"https://{host}{port}{suffix}"
+                    with self.subTest(url=url):
+                        book = self.discover_url(url)
+                        path.write_text(json.dumps([{**passage, "url": url}]), encoding="utf-8")
+                        entry, = catalog.load(path)
+                        self.assertEqual((book.url, entry.url), (url, url))
+                        self.assertEqual(book.claims, registry.DOCS["681"].claims)
+                        self.assertEqual(entry.grants, tuple(passage["grants"]))
+        self.assertIn("`[Edition](https://[::])`", guide)
+        self.assertIn("`[Edition](https://[2001:db8::1]:1/%5Bx%5D)`", guide)
+
     def test_documented_whole_url_printability(self):
         title = "A\u200bB"
         for url in ("https://a/\u200b", "https://a/?q=\u200b", "https://a/#\u200b"):

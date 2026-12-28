@@ -157,7 +157,7 @@ class PrintRangeTests(unittest.TestCase):
 
         def limited_open(path, mode="r", *args, **kwargs):
             stream = original_open(path, mode, *args, **kwargs)
-            if path == self.path and mode == "x":
+            if mode == "x":
                 # Let the buffer retry a real short byte write, then fail
                 # every remaining flush, including any retry during close.
                 raw = stream.buffer.raw
@@ -167,6 +167,7 @@ class PrintRangeTests(unittest.TestCase):
                     remaining = 1024 - raw.tell()
                     if remaining > 0:
                         return write(data[:remaining])
+                    self.assertFalse(self.path.exists())
                     prefixes.append(path.read_bytes())
                     raise OSError("injected file size limit")
 
@@ -194,6 +195,45 @@ class PrintRangeTests(unittest.TestCase):
         failed_export()
         self.assertEqual(self.path.read_bytes(), b"keep\x00original")
         self.assertCountEqual(self.path.parent.iterdir(), [control, self.path])
+
+    def test_interactive_export_never_removes_a_competing_file(self):
+        original_open = Path.open
+        args = ["07", "--output", str(self.path)]
+        for replace_stage in (False, True):
+            with self.subTest(replace_stage=replace_stage):
+                def competing_open(path, mode="r", *args, **kwargs):
+                    stream = original_open(path, mode, *args, **kwargs)
+                    if mode == "x":
+                        write = stream.write
+
+                        def inject(page):
+                            write(page)
+                            stream.flush()
+                            self.assertFalse(self.path.exists())
+                            other = path if replace_stage else self.path
+                            rival = self.path.with_name("rival")
+                            rival.write_bytes(b"other writer")
+                            rival.replace(other)
+                            if replace_stage:
+                                raise OSError("write failed")
+                            return len(page)
+
+                        stream.write = inject
+                    return stream
+
+                errors = StringIO()
+                with patch.object(Path, "open", competing_open), redirect_stderr(errors), \
+                        self.assertRaises(SystemExit) as error:
+                    replay_html.main(args)
+                self.assertEqual(error.exception.code, 2)
+                self.assertIn(str(self.path), errors.getvalue())
+                existing, = self.path.parent.iterdir()
+                self.assertEqual(existing.read_bytes(), b"other writer")
+                self.assertEqual(existing == self.path, not replace_stage)
+                existing.unlink()
+
+        replay_html.main(args)
+        self.assertTrue(self.path.read_text(encoding="utf-8").startswith("<!doctype html>"))
 
     def test_invalid_bounds_leave_no_file(self):
         for first, last in [(0, 1), (3, 2), (1, 18)]:

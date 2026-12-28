@@ -54,7 +54,10 @@ class AriusSelectionTests(unittest.TestCase):
         self.assertIn("preview();", handler)
         guard = handler.partition("if (document.activeElement !== matches) return;")
         self.assertNotIn("scrollIntoView", guard[0])
-        self.assertIn("const {top, bottom} = matches.getBoundingClientRect();", guard[2])
+        self.assertIn("const {top} = matches.getBoundingClientRect();", guard[2])
+        self.assertIn('const {bottom} = byId("preview").getBoundingClientRect();', guard[2])
+        self.assertLess(handler.index("preview();"), handler.index("const {bottom}"))
+        self.assertNotRegex(handler, r"openPassage\(|\.click\(|\.focus\(")
         self.assertIn(
             'if (top < 0 || bottom > window.innerHeight) matches.scrollIntoView({block:"center"});',
             guard[2],

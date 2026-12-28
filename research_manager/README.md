@@ -83,9 +83,27 @@ and `git commit -m 'Inspected baseline'`. Setup requires an existing commit.
 Check the pinned OID and missing inputs. Dirty and untracked files stay out of the snapshot.
 This checkout originally lacked the core casaubon/ Python package. Restore it from a trusted
 matching source before relying on dialogue replay, generation or relational exploration.
-The other pilots are [certificate coverage](examples/certificates.json) and
-[the fourth witness](examples/witness.json). All three are questions. Guidance for workers
+Other pilots include [certificate coverage](examples/certificates.json) and
+[the fourth witness](examples/witness.json). Guidance for workers
 is in [guidance.md](guidance.md). The plan and desk never dispatch work.
+
+Two historical investigations can run independently. Each has five questions,
+two worker slots and a ceiling of fourteen calls including critiques and retries.
+Neither permits patches. [Who is the “we” in Genesis?](examples/who-is-we.json)
+compares accounts of speech and agency using [offline passage notes](../docs/history/divine-plurals.md)
+and [a test at Babel](../docs/history/babel.md). [Same warrant](examples/same-warrant.json)
+challenges the editorial decisions behind the [two triangles](../docs/research/agreement-topology.md#when-one-triangle-replaces-another).
+The assignments share a fixed set of readings so that a pending review of one
+answer leaves the others free to proceed.
+
+```sh
+./rmgr campaign add research_manager/examples/who-is-we.json
+./rmgr plan who-is-we --dry-run
+```
+
+After checking the plan, `./rmgr run who-is-we --worker codex --jobs 2`
+starts the investigation. Substituting `same-warrant` in these commands
+selects the separate editorial investigation.
 
 Definitions are strict JSON. See [wills](examples/wills.json) for an example with
 explicit limits, including a fixed budget of 12 calls.

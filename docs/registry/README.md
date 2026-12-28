@@ -279,6 +279,15 @@ with TemporaryDirectory() as directory:
 Only the first URL raises `ValueError`. This offline check does not verify
 DNS, site ownership, reachability or the meaning of a path, query or fragment.
 
+### IPv6 links in the source index
+
+The [source index](../index/README.md) preserves the brackets around
+an IPv6 address in both document and catalog links. The shortest example
+is `[Edition](https://[::])`. In `https://[2001:db8::1]:1/[x]` the second
+pair belongs to the path. The index writes
+`[Edition](https://[2001:db8::1]:1/%5Bx%5D)` while both source records
+keep the original spelling.
+
 ### Find where a document is selected
 
 From the repository root, compare the defining case with each explicit

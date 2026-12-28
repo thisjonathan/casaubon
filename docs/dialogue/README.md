@@ -134,9 +134,10 @@ so A supplies the entire basis for the pooled answer. A transcript question
 with `A&B` requires both speakers to have been declared.
 
 Both `Session.context` and `Session.judge` accept an iterable of names
-and reject a bare string such as `"AB"` with `TypeError` before examining
-the claim. Neither call advances the line. Only a successful `judge` call
-records a sample.
+and check the entire selection before looking up a speaker. A bare
+string such as `"AB"`, a byte sequence or a group containing a non-string
+raises `TypeError` before claim evaluation. Neither call advances the line.
+Only a successful `judge` call records a sample.
 
 ## Follow questions through a transcript
 
@@ -184,12 +185,35 @@ assert deny.post_status("!fusion") == "both"
 assert deny.samples[1][2:4] == ("fusion", "both")  # new clash
 ```
 
-`post_status` recomputes closure for a canonical signed formula without
-recording a judgment. Its default group is empty on `use`, `push` and
-`pop`, so only shared documents count. Pass a tuple of names to watch
-another group. Undeclared names contribute no personal grants. This
-observation cannot declare a speaker or authorize a pooled command.
-Only the original samples supply transcript judgments for certificates.
+`post_context` returns the ordered documents and read-only local origins
+that `post_status` uses to recompute closure for a canonical signed formula.
+Both default to the move’s actors. On `use`, `push` and `pop` that group
+is empty, so only shared documents count. An explicit empty group has
+the same effect on any move.
+
+With Cairo as B’s only document, the difference between an undeclared
+name and a malformed selector matters. An undeclared speaker contributes
+no grants, so the personal count stays open for that speaker alone.
+
+```python
+from casaubon.dialogue import iter_history
+
+move, = iter_history(["B uses 2014"])
+claim = "count(personalwills,one)"
+assert move.post_context(("B",)) == (("2014",), {})
+assert move.post_status(claim, iter(["B"])) == "supported"
+assert move.post_status(claim, ("Unknown",)) == "open"
+```
+
+Both methods accept an iterable of string names, including a one-pass
+iterator. A bare string, a bytes object or any non-string member such
+as the `None` in `("B", None)` raises `TypeError` before speaker lookup.
+This takes precedence over a claim error in `post_status`. With `("B",)`,
+the ill-typed claim `mind(icon)` still raises `SortError`.
+
+These observations cannot declare a speaker, authorize a pooled command
+or record a judgment. Only the original samples supply transcript judgments
+for certificates.
 
 Each iteration starts with an empty session. Consume the stream fully to
 validate the transcript. As in `run`, a rejected move raises a labeled

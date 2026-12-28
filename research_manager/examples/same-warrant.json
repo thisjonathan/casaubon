@@ -1,0 +1,58 @@
+{
+  "id": "same-warrant",
+  "base": "HEAD",
+  "autonomy": "investigate",
+  "objective": "How much of the geometry of agreement belongs to the editor? Try to undermine the two circles in the historical triple by applying one evidential standard across witnesses. Work offline from the cited passages and local mappings. Separate direct grants, contextual identifications, rule consequences and scope changes. Retain the registered baseline. Make the strongest objection to your own reconstruction explicit and identify evidence that could resolve it.",
+  "limits": {
+    "jobs": 2, "calls": 14, "wall_minutes": 480,
+    "attempt_minutes": 45, "max_tasks": 5, "state_mib": 32768,
+    "max_depth": 1, "max_children": 1, "retries": 1
+  },
+  "seeds": [
+    {
+      "key": "gregory", "role": "research", "priority": 100,
+      "question": "Does a reference to the Crucified license a direct attribution of crucifixion to the Word in his humanity? Apply the same test to Gregory’s Letter 101 and the Leo passage indexed as leo-cross.",
+      "inputs": ["docs/studies/12-gregory.md", "sources/catalog.json", "docs/research/agreement-topology.md"],
+      "accept": [
+        "Locate the title, subject, respect and predicate separately. Distinguish capacity for suffering from a past event and the indexed excerpt from the wider letter.",
+        "Give the strongest reason to withhold the proposed grant and specify what the comparison with Leo actually settles."
+      ]
+    },
+    {
+      "key": "cyril", "role": "research", "priority": 95,
+      "question": "If a rational soul licenses a human mind at Chalcedon, what warrants withholding it from Cyril’s Second Letter? Compare the scope of the excerpts and the subject of each attribution.",
+      "inputs": ["sources/04-ephesus", "sources/05-chalcedon", "docs/research/agreement-topology.md"],
+      "accept": [
+        "State a uniform criterion and apply it to both passages. Give a competing policy and the smallest textual difference that could justify treating the two differently.",
+        "Separate a scope extension from a change of inference. Identify the affected side or face of the triangle and the limit of the evidence."
+      ]
+    },
+    {
+      "key": "persistence", "role": "experiment", "priority": 90,
+      "question": "Which loops survive every exact presentation? Attempt to falsify the triple census by an independent computation of the image from the least presentation to the full closure.",
+      "inputs": ["docs/research/alternative-grants.md", "docs/research/agreement-topology.md", "tests/test_agreement_topology.py", "casaubon/corpus.py"],
+      "accept": [
+        "Give runnable evidence and the coefficient field. Check the factorization argument and the count of witness patterns without calling the test’s image_rank helper.",
+        "Trace both named cycles in the replacement case. Isolate what changes if the birth transfer is reversed as an additional rule. Report any disagreement with the baseline."
+      ]
+    },
+    {
+      "key": "scope", "role": "research", "priority": 85,
+      "question": "Can the Spirit triangle survive a consistent widening of the Quicumque? Reconstruct how the three witnesses supply the sides and challenge the proposed addition from the wider creed.",
+      "inputs": ["sources/03-constantinople", "sources/13-procession", "docs/research/agreement-topology.md"],
+      "accept": [
+        "Distinguish generation from the Father’s substance from a direct grant of consubstantiality. State any bridge and a defensible objection.",
+        "Identify the affected face and explain why a finding about all exact presentations does or does not apply after widening the excerpt."
+      ]
+    },
+    {
+      "key": "policy", "role": "research", "priority": 80,
+      "question": "Can one editorial policy account for the contrasting results for Gregory, Leo, Cyril, Chalcedon and the Quicumque? Assess the documented experiments independently of the other assignments.",
+      "inputs": ["docs/research/agreement-topology.md", "sources/catalog.json", "sources/04-ephesus", "sources/05-chalcedon", "sources/13-procession"],
+      "accept": [
+        "Specify the rule for admitting contextual predicates before applying it to each passage. Name a case where it costs us a preferred result or leaves a decision open.",
+        "Give a rival policy and a textual check that would discriminate them. Separate effects on grants, individual conclusions and common arguments."
+      ]
+    }
+  ]
+}

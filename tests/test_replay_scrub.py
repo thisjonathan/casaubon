@@ -41,18 +41,22 @@ class ReplayExportTests(unittest.TestCase):
 
         def faulty_open(path, mode="r", *args, **kwargs):
             stream = original_open(path, mode, *args, **kwargs)
-            if path != target or mode != "x":
+            if mode != "x":
                 return stream
+            self.assertNotEqual(path, target)
+            self.assertFalse(target.exists())
             write, close = stream.write, stream.close
 
             def partial_write(page):
                 stream.buffer.write(page.encode("utf-8")[:128])
                 stream.flush()
-                self.assertEqual(target.read_bytes(), expected[:128])
+                self.assertEqual(path.read_bytes(), expected[:128])
+                self.assertFalse(target.exists())
                 raise OSError("injected write error")
 
             def failed_close():
                 close()
+                self.assertFalse(target.exists())
                 if failure == "replaced":
                     control.replace(target)
                 raise OSError("injected close error")
@@ -71,6 +75,7 @@ class ReplayExportTests(unittest.TestCase):
             diagnostic = self.assert_export_error([*args, str(target)], message)
         if failure == "replaced":
             self.assertEqual(target.read_bytes(), expected)
+            self.assertEqual(list(folder.iterdir()), [target])
             return
         self.assertFalse(target.exists())
         self.assertEqual(list(folder.iterdir()), [control])

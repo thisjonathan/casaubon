@@ -476,6 +476,14 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     The report retains all normalized requests. Both limits default to
     4096. A complete search with an unprovable goal returns repairs=().
 
+    Before charging combinations, intersect the alternatives for each
+    protected goal and take the union of those intersections. Every repair
+    must keep these evidence keys, rule permissions and trial names. Remove
+    them from each clash's withdrawal choices and count identical choices
+    only once. An empty choice set makes repair impossible. Even when every
+    clash offers a choice, several withdrawals together can destroy all
+    alternative proofs of a goal, so each candidate still needs checking.
+
     >>> from casaubon.conflicts import preserving_repairs
     >>> objections = [("A", "!theotokos(mary)"), ("B", "!theotokos(mary)")]
     >>> report = preserving_repairs(docs=["431"], preserve=["theotokos(mary)"],
@@ -506,6 +514,18 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
     >>> preserving_repairs(**options, preserve=suffering, max_requirements=20,
     ...     preserve_by_document={d: suffering for d in options["docs"]})["requirement_checks"]
     20
+
+    In 553, Anathema 10 supplies both divinity and the crucifixion needed
+    for the shared inference to suffering. Withdrawing divinity alone is
+    possible at grant scale. At passage scale only the objection can go.
+
+    >>> pair = dict(docs=["Cyril12", "553"], preserve_shared=["suffered(word,human)"],
+    ...             assumptions=[("H", "!god(word)")], rules=["cross"], unit="passage")
+    >>> fixed = preserving_repairs(**pair, max_combinations=0)
+    >>> fixed["truncated"], fixed["repairs"], fixed["combination_checks"]
+    (False, (), 0)
+    >>> preserving_repairs(**pair, withdrawable_assumptions=["H"], max_combinations=1)["repairs"]
+    (((), (), ('H',)),)
     """
     for name, limit in (("max_requirements", max_requirements),
                         ("max_combinations", max_combinations)):
@@ -574,6 +594,19 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
         report.update(truncated=False, repairs=())
         return report
 
+    # Evidence pairs and permission strings are disjoint. Each protected
+    # family needs at least one untouched alternative.
+    indispensable = set()
+    for proofs in survivors:
+        alternatives = iter(proofs)
+        evidence, permissions = next(alternatives)
+        common = set(evidence + permissions)
+        for evidence, permissions in alternatives:
+            common.intersection_update(evidence + permissions)
+            if not common:
+                break
+        indispensable.update(common)
+
     # Each union is one way to prove both signs. Hit all unions together,
     # since cutting one clash can also destroy a required proof elsewhere.
     routes = set()
@@ -584,7 +617,9 @@ def preserving_repairs(*, docs, preserve=(), preserve_by_document=None, preserve
             return report
         report["requirement_checks"] += cost
         for (a, r), (b, s) in product(left, right):
-            routes.add((tuple(sorted(set(a).union(b))), tuple(sorted(set(r).union(s)))))
+            evidence = set(a).union(b) - indispensable
+            permissions = set(r).union(s) - indispensable
+            routes.add((tuple(sorted(evidence)), tuple(sorted(permissions))))
     ordered = sorted(routes, key=lambda pair: (len(pair[0]) + len(pair[1]), pair))
     cuts = _cut_family(ordered, survivors, report)
     if selected and cuts is not None:

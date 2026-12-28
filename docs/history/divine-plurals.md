@@ -1,0 +1,149 @@
+# Who is the “we” in Genesis?
+
+When a king asks his advisers whether he should build a palace, who
+builds it? A listener might name the king, the architect or the people
+who laid the stones. A list of everyone present at the consultation
+would hardly settle the question. Yet identifying the audience of a
+speech has sometimes carried just this weight in readings of Genesis.
+
+In [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm), the
+proposal נַעֲשֶׂה אָדָם (“let us make a human being”) gives way to the
+narrator’s וַיִּבְרָא (“and he created”). The speaker uses a plural.
+The narrator uses a singular. What would count as explaining both?
+
+The following passage notes supply the evidence for an offline
+investigation. They paraphrase the linked editions and distinguish
+quotations from our proposed comparisons. None of these readings has
+been added to the registered dialogues.
+
+## Why would a creator employ help?
+
+In [Philo, *On the Creation* §§72–75](https://www.earlychristianwritings.com/yonge/book1.html)
+the difficulty is almost comic. A creator who managed heaven, earth
+and sea unaided finds he needs help with one short-lived creature?
+Philo offers a conjecture. A human being can choose well or badly.
+Dividing the work allows him to credit God with what goes right and to
+assign responsibility for the contrary acts elsewhere. The contrast
+with plants and irrational animals in §73 matters because neither can
+make a culpable choice. Section 72 already contrasts the making of
+human beings with that of the other animals.
+
+[*On Flight and Finding* §§68–72](https://www.earlychristianwritings.com/yonge/book19.html)
+identifies the interlocutors as God's powers and gives them the mortal
+part of the soul to make. The ruling, rational part belongs to God.
+Philo can now distinguish two referents of “man”. The composite being
+has several makers, while pure intellect has one. In §§71–72 he appeals
+also to the presence or absence of the article in the wording he cites.
+That grammatical argument belongs to his reading of the text. The
+English gloss above cannot establish it.
+
+An important control comes from [*On the Confusion of Tongues* §175](https://www.earlychristianwritings.com/yonge/book15.html).
+Philo expressly denies that the Father needs help to make anything,
+even as he assigns work to subordinate powers. If a reader infers need
+from delegation, this passage exposes the cost of the inference.
+Whether a particular task is fitting for a ruler differs from whether
+he could accomplish it.
+
+## Who made the animals?
+
+[Julian, *Against the Galilaeans* I](https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm)
+places Genesis beside the maker's speech in Plato's *Timaeus* 41a–d.
+In Wright’s translation, the passage around pp. 339–341 moves from
+quotation to exposition. Julian identifies the three mortal kinds as
+humans, animals and plants. He reasons that if the first maker alone
+made them, they would be immortal. The subordinate makers receive
+their productive power from him. Julian's exposition of Plato and his
+criticism of what Moses leaves unsaid are distinct pieces of evidence.
+
+Here is a way of testing the two explanations. Suppose an editor uses
+each consideration in turn as a **sufficient reason to predict a role
+for subordinate makers**. A dash means that this reason supplies no
+prediction. It leaves other reasons open.
+
+| Subject | Culpable choice | Mortality |
+| --- | --- | --- |
+| Human being | Predicts a role | Predicts a role |
+| Irrational animal | — | Predicts a role |
+| Plant | — | Predicts a role |
+
+The human case conceals the difference. An animal separates the
+predictions, but a disagreement about who actually made it requires
+further evidence. Philo's comparison in §72 supplies a reason to look
+for a single maker of animals. His §73 alone would leave that matter
+open. The plant tests whether a reader has silently extended the
+animal comparison. This is the historical analogue of choosing a
+[distinguishing witness](../research/witnesses.md).
+
+Proclus offers a check on what counts as a contribution. In the account
+of *In Timaeum* III.233.13–234.5 and 236.31–237.14 given by
+[Mikolaj Domaradzki](https://doi.org/10.1017/S0009838822000167),
+the Demiurge contributes the rational soul and its first vehicle. The
+young gods supply perishable constituents. A claim about who makes a
+body cannot simply be substituted for a claim about who makes a living
+being. This note relies on Domaradzki's discussion. Proclus supplies
+a philosophical comparison here, with no attribution to him of an
+interpretation of Genesis.
+
+## What does consultation settle?
+
+[Genesis Rabbah 8](https://sugya.org/book/bereshit-rabbah/8) preserves a
+dispute even about the identity of the advisers. Combining its speakers
+into a single witness would give a very peculiar account of the meeting.
+
+| Passage | What the speaker contributes |
+| --- | --- |
+| 8.3 | The suggestions include the works of heaven and earth, the works of each day and God's own heart. The last puts pressure on the assumption that consultation always involves someone else. |
+| 8.4–5 | One account has God consult ministering angels. In Rav Huna's telling, the angels are still debating when God announces that the human has already been made. Their deliberation supplies no completed vote on which the act had to wait. |
+| [8.7](https://www.sefaria.org/Bereshit_Rabbah.8.7) | The souls of the righteous are consulted. The appeal to 1 Chronicles 4:23 reaches beyond the making of Adam to the works of creation. |
+| 8.8 | Moses worries about the inference a reader might draw from the plural. The answer makes consultation by a superior with an inferior an example for human conduct. |
+| 8.9 | Rabbi Samlai (also transliterated Simlai) answers the question about multiple deities by pointing to the singular verb and possessive in 1:27. His students, dissatisfied after the visitors leave, ask what he would tell them. He distinguishes the formation of Adam and Eve from later generation, which involves a man, a woman and the divine presence. |
+
+The last exchange supplies two standards of success for a proposed
+reading. Does it answer the objection that the text commits its reader
+to several gods? Does it explain why the author chose a plural at all?
+The students' intervention gives a historical reason to score these
+separately. Their teacher's second answer changes the occasion under
+discussion. Applying it to the first formation of Adam would undo the
+distinction he has just drawn.
+
+In the [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b),
+the discussion associated with Rabbi Yoḥanan likewise sets 1:27
+against 1:26. The subsequent question asks why Scripture uses plurals
+at all. The answer invokes consultation with the heavenly household,
+appealing to Daniel's watchers. Assigning a role in deliberation still
+leaves the division of productive work to be shown.
+
+## What can a comparison carry across?
+
+[Cyril of Alexandria, *Against Julian* I.32–33](https://catholiclibrary.org/library/view?chunk.id=00000029&docId=Fathers-Synchronized-EN/Cyril_of_Alexandria__Contra_Julianum.en.html)
+asks whose image the human bears. In I.32 the Trinity addresses itself,
+so a reader cannot reserve the image for the Father to the exclusion
+of the Son, or conversely. In I.33 Cyril objects to the suggestion that
+the maker of the heavens acquired other gods as helpers in making
+humanity. He appeals to divine sufficiency. Philo's appeal to the same
+consideration makes it worth asking how much of Cyril's conclusion
+depends on his account of the image and the identity of the speaker.
+
+The smallest useful comparison records **who addresses whom, who
+consults whom, who assigns a task, who contributes to the result and
+who needs another's help**. A proposed correspondence can preserve one
+of these relations while leaving others undefined. Two makers of
+different parts may both contribute to a whole without performing the
+same operation together. A formulation that calls both of these
+arrangements “joint action” needs to say which one it means.
+
+The chronology limits what these parallels can show.
+[Philo](https://plato.stanford.edu/entries/philo/) writes in the Second
+Temple period. The compilation of *Genesis Rabbah* is generally placed
+in the [early fifth century](https://www.cambridge.org/core/books/abs/new-cambridge-history-of-the-bible/from-innerbiblical-interpretation-to-rabbinic-exegesis/14639FDE1250E44DA2FA5A91C5A4B93E).
+The date of a compilation cannot date each exchange it preserves.
+[Maren Niehoff](https://doi.org/10.1163/157006308X297741) compares
+Philo and the midrash on this very question. Resemblance alone leaves
+transmission open. The fourth-century Julian and his fifth-century
+respondent Cyril present a different evidential problem. Much of
+Julian's text [survives through the rebuttal](https://www.tertullian.org/fathers/julian_apostate_galileans_0_intro.htm).
+Counting quotation and response as independent attestations would
+obscure that dependence.
+
+The [Babel comparison](babel.md) tests which explanations travel when
+the plural concerns a change of language instead of the making of a human.

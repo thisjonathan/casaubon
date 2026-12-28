@@ -192,13 +192,22 @@ class SessionSnapshot:
     voices: Mapping[str, SpeakerSnapshot]
 
 
-def _check_people(people):
-    if isinstance(people, str):
+def _speaker_names(people):
+    if isinstance(people, (str, bytes, bytearray, memoryview)):
         raise TypeError("Pass a sequence of speaker names, e.g. ('Alice',).")
+    def checked(name):
+        if not issubclass(type(name), str):
+            raise TypeError("All speaker names must be strings.")
+        return str.__str__(name)
+
+    try:
+        names = map(checked, people)
+    except TypeError as error:
+        raise TypeError("Pass an iterable of speaker names.") from error
+    return tuple(names)
 
 
 def _context(books, voices, people):
-    _check_people(people)
     docs, local = dict.fromkeys(books), {}
     for name in people:
         speaker = voices.get(name)
@@ -230,12 +239,11 @@ class Session:
                                tuple(self.books), MappingProxyType(voices))
 
     def context(self, people):
-        return _context(self.books, self.voices, people)
+        return _context(self.books, self.voices, _speaker_names(people))
 
     def judge(self, people, p, *, detail=True):
-        _check_people(people)
-        people = tuple(people)
-        docs, local = self.context(people)
+        people = _speaker_names(people)
+        docs, local = _context(self.books, self.voices, people)
         known = close(docs, local)
         verdict = status(known, p)
         self.samples.append((docs, tuple(local), p, verdict,
@@ -382,7 +390,8 @@ class HistoryMove:
         """Return ordered documents and read-only local origins after this move.
 
         Defaults to the move's actors (shared documents only on use, push
-        and pop). Undeclared names contribute nothing. The first speaker
+        and pop). A bare string, bytes or a non-string member raises
+        TypeError. Undeclared names contribute nothing. The first speaker
         granting each signed literal supplies its latest local origin, even
         when a document supplies the displayed proof. This inspects only
         the active scope and records no judgment.
@@ -395,7 +404,7 @@ class HistoryMove:
         """
         if people is None:
             people = self.actors
-        docs, local = _context(self.after.books, self.after.voices, people)
+        docs, local = _context(self.after.books, self.after.voices, _speaker_names(people))
         return docs, MappingProxyType(local)
 
     def post_status(self, claim: str, people: Iterable[str] | None = None) -> str:

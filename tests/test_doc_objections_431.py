@@ -329,6 +329,46 @@ class SharedRepairTests(unittest.TestCase):
                 self.assertEqual({frozenset(e + r + a) for e, r, a in report["repairs"]},
                                  self.exhaustive(docs, unit, omitted))
 
+    def test_indispensable_passage_before_combination_budget(self):
+        options = dict(self.pool, docs=["Cyril12", "553"], preserve_shared=[self.human],
+                       assumptions=[("H", "!god(word)")], unit="passage")
+        fixed = conflicts.preserving_repairs(
+            **dict(options, withdrawable_assumptions=[]), max_combinations=0)
+        self.assertFalse(fixed["truncated"])
+        self.assertEqual(fixed["repairs"], ())
+        self.assertEqual(fixed["combination_checks"], 0)
+        self.assertEqual(fixed["requirement_checks"], 10)
+
+        short = conflicts.preserving_repairs(**options, max_combinations=0)
+        self.assertTrue(short["truncated"])
+        self.assertIsNone(short["repairs"])
+        exact = conflicts.preserving_repairs(**options, max_combinations=1)
+        self.assertFalse(exact["truncated"])
+        self.assertEqual(exact["repairs"], (self.objection,))
+        self.assertEqual(exact["combination_checks"], 1)
+        self.assertEqual(exact["requirement_checks"], 10)
+        self.assertEqual(exact["preserve_shared"], (self.human,))
+
+        grants = conflicts.preserving_repairs(**dict(options, unit="grant"), max_combinations=2)
+        self.assertFalse(grants["truncated"])
+        self.assertEqual(grants["repairs"], (self.objection, ((("553", "god(word)"),), (), ())))
+
+    def test_indispensable_rule_and_alternative_proofs(self):
+        # Both pooled proofs use cross. The shared proof needs both suppliers,
+        # leaving the same single withdrawal on each clash route.
+        report = conflicts.preserving_repairs(
+            **dict(self.pool, docs=["Leo28", "553"], assumptions=[("H", "!" + self.human)]),
+            preserve_shared=[self.human], max_combinations=1)
+        self.assertEqual(report["combination_checks"], 1)
+        self.assertEqual(report["repairs"], (self.objection,))
+
+        # Cyril can lose either proof separately. Clearing a fixed denial
+        # would require destroying both, so the final survival check matters.
+        options = dict(docs=["Cyril12"], preserve=[self.human], rules=["cross"],
+                       assumptions=[("H", "!" + self.human)])
+        self.assertTrue(conflicts.preserving_repairs(**options, max_combinations=0)["truncated"])
+        self.assertEqual(conflicts.preserving_repairs(**options)["repairs"], ())
+
     def test_shared_suppliers_rules_and_limits(self):
         docs = ["Cyril12", "553"]
         options = dict(self.pool, docs=docs, unit="passage", preserve_shared=[self.human])
@@ -457,6 +497,7 @@ class GroupRepairTests(unittest.TestCase):
                 self.assertEqual(combined["preserve_by_group"], report["preserve_by_group"])
                 if not omissions:
                     self.assertEqual(combined["requirement_checks"], 20)
+                    self.assertEqual(combined["combination_checks"], 2 if unit == "grant" else 1)
                 for limit in range(combined["requirement_checks"]):
                     short = conflicts.preserving_repairs(**expanded, max_requirements=limit)
                     self.assertTrue(short["truncated"])

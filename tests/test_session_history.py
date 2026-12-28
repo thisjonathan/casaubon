@@ -1,5 +1,6 @@
 """Stream accepted dialogue moves without changing the recorded judgments."""
 import unittest
+from unittest.mock import MagicMock
 
 from casaubon import dialogue
 
@@ -27,6 +28,53 @@ class SessionHistoryTests(unittest.TestCase):
         self.assertEqual(pool.post_status(claim), "supported")
         self.assertEqual(pool.post_status(claim, ("A",)), "open")
         self.assertEqual(questions[11].post_status(claim), "open")
+
+    def test_post_speaker_selectors(self):
+        move, = dialogue.iter_history(["B uses 2014"])
+        claim = "count(personalwills,one)"
+        for people in ("B", b"B", b"", (b"B",), (None,), ("B", None), 42,
+                       ([],), (MagicMock(spec=str),)):
+            with self.subTest(people=people, method="post_context"):
+                with self.assertRaisesRegex(TypeError, "speaker names"):
+                    move.post_context(people)
+            with self.subTest(people=people, method="post_status"):
+                with self.assertRaisesRegex(TypeError, "speaker names"):
+                    move.post_status(claim, people)
+
+        self.assertEqual(move.post_context(), (("2014",), {}))
+        self.assertEqual(move.post_status(claim), "supported")
+        names = MagicMock()
+        names.__iter__.side_effect = lambda: names
+        names.__next__.side_effect = ["B"]
+        self.assertEqual(move.post_context(names), (("2014",), {}))
+        names.__iter__.assert_called_once_with()
+        self.assertEqual(move.post_status(claim, iter(["B"])), "supported")
+        for people in ((), ("Unknown",)):
+            self.assertEqual(move.post_context(people), ((), {}))
+            self.assertEqual(move.post_status(claim, people), "open")
+
+    def test_live_selector_validation_precedes_judgment(self):
+        session = dialogue.Session()
+        session.turn("B uses 2014")
+        for bad in (b"B", ("B", None), (b"B",), (None,)):
+            with self.subTest(bad=bad):
+                with self.assertRaisesRegex(TypeError, "speaker names"):
+                    session.context(bad)
+                with self.assertRaisesRegex(TypeError, "speaker names"):
+                    session.judge(bad, "mind(icon)")
+                self.assertEqual(session.samples, [])
+        self.assertEqual(session.context(iter(["B"])), (("2014",), {}))
+        session.judge(iter(["B"]), "count(personalwills,one)")
+        self.assertEqual(session.samples[0][3], "supported")
+
+    def test_post_selector_precedes_claim_validation(self):
+        move, = dialogue.iter_history(["B uses 2014"])
+        with self.assertRaises(TypeError):
+            move.post_status("mind(icon)", ("B", None))
+        with self.assertRaises(dialogue.SortError):
+            move.post_status("mind(icon)", ("B",))
+        self.assertEqual(move.post_status("count(personalwills,one)", ("B",)), "supported")
+        self.assertEqual(move.samples, ())
 
     def test_post_commitment_clash_and_restoration(self):
         self.assertTrue(callable(getattr(dialogue, "iter_history", None)))

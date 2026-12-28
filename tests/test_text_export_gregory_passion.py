@@ -3,6 +3,7 @@
 from dataclasses import replace
 from hashlib import sha256
 import unittest
+from xml.etree import ElementTree as ET
 
 from casaubon import catalog, tei
 
@@ -44,6 +45,27 @@ class GregoryPassionExportTests(unittest.TestCase):
                 data = tei.render((row,))
                 self.assertEqual(sha256(data).hexdigest(), digest)
                 self.assertEqual(tei.parse(data), (row,))
+
+    def test_shared_bibliography_with_and_without_passion_grants(self):
+        healing = next(row for row in catalog.load() if row.id == "gregory-healing")
+        for passion, digest in (
+            (self.row, "423c2f7792309f22efd12dbf1342b357d86d6e40b9c27464f6b01170349eff6d"),
+            (replace(self.row, grants=()),
+             "4f13bb73e9dce58e50dc1b910f8ed5ad1cd4f1a7abb0ee3e96009cafd46c6c6c"),
+        ):
+            with self.subTest(grants=passion.grants):
+                rows = (passion, healing)
+                data = tei.render(iter(rows))
+                self.assertEqual(sha256(data).hexdigest(), digest)
+                self.assertEqual(tei.parse(data), rows)
+                root = ET.fromstring(data)
+                ns = {"": "http://www.tei-c.org/ns/1.0"}
+                entries = root.findall("text/body/div", ns)
+                records = root.findall("text/back/div/listBibl/bibl", ns)
+                self.assertEqual([entry.get("corresp") for entry in entries],
+                                 ["#doc.Gregory101", "#doc.Gregory101"])
+                self.assertEqual([record.get("{http://www.w3.org/XML/1998/namespace}id")
+                                  for record in records], ["doc.Gregory101"])
 
     def test_repeated_denial(self):
         row = replace(self.row, grants=self.row.grants[1:] * 2)

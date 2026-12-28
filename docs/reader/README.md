@@ -75,9 +75,10 @@ Edition addresses are copyable text. No external editions were consulted.
 The generator writes a temporary copy in the output directory. It creates
 `desk.html` with a hard link only after the stream reports writing every
 character and closes successfully. A `short write` diagnostic gives the
-number of characters written and the number expected. As with other write
-or close failures, the command names the requested path, exits with status
-2 and removes the temporary copy without publishing a partial desk.
+number of characters written and the number expected, even if closing
+subsequently fails. On a write or close error, the command names the
+requested path, exits with status 2 and removes its temporary copy
+without publishing a partial desk.
 After fixing the cause, run the same command again with the same name.
 For example, if the disk filled up, free some space first.
 
