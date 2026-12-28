@@ -23,7 +23,9 @@ also fill it without changing a word of the three original excerpts.
 The question throughout is which argument survives an editorial
 decision. In one [merger](#when-the-rank-hides-a-change-of-argument)
 the number of loops stays the same even though the original loop
-disappears.
+disappears. The [same surprise](#when-one-triangle-replaces-another)
+awaits us among the 22 historical records simply by changing what we
+count as agreement.
 
 ## Three witnesses, three grounds
 
@@ -499,6 +501,117 @@ again closes across CA. The rank stays at one, yet the map on first
 homology is zero. Simply uniting the two lists of proofs would have
 predicted the loss alone. The attachment formula still works because
 it uses the proofs of the pooled grants.
+
+## When one triangle replaces another
+
+What if we ask about the human birth of the child in place of the
+Marian title? We keep the other two questions about the Word’s human
+mind and suffering. On common grounds we still find the loop through
+Gregory, Cyril XII and 553. If agreement on a conclusion suffices,
+all three affirm the Passion and fill that triangle. Yet the number
+of independent loops is still one. Where did the other loop come from?
+
+| Witnesses | Shared conclusion |
+| --- | --- |
+| Cyril’s Second Letter (431) and Chalcedon (451) | The child was born of Mary in his humanity. |
+| Chalcedon and Constantinople II (553) | The Word has a human mind. |
+| Constantinople II and the Second Letter | The Word suffered in his humanity. |
+
+The last side closes the new loop. Cyril’s letter attributes the
+child’s suffering to the Word through their identity. The council
+reaches the same conclusion through crucifixion. The two accounts
+have no common proof of it. In moving from grounds to conclusions
+we lose one triangle and acquire another, with a different passage
+from Cyril at one of its corners.
+
+For each triple of the 65 reachable signed claims we take the union
+of its three complexes, first for common grounds $G$ and then for
+common verdicts $V$. Every common proof gives a shared verdict. The
+rank of the map on first homology induced by this inclusion counts
+the independent classes that survive. Over the field of two elements
+the [census](../../tests/test_agreement_topology.py) gives the following
+distribution across 43,680 triples.
+
+| First Betti number of G | First Betti number of V | Rank of the map | Triples |
+| ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 43,266 |
+| 1 | 1 | 1 | 246 |
+| 1 | 0 | 0 | 144 |
+| 0 | 1 | 0 | 23 |
+| 1 | 1 | 0 | 1 |
+
+Only the triple above occupies the last row. We can check the rank by
+projecting the triangle boundaries of $V$ onto the edges outside $G$.
+The kernel on the boundary space consists precisely of boundaries
+supported in $G$. Subtracting its dimension from the dimension of the
+cycle space of $G$ gives the rank in the third column.
+
+### What would we have to read differently?
+
+Further on in [Letter 101](https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc)
+Gregory anathematizes anyone who fails to worship *τὸν ἐσταυρωμένον*,
+“the Crucified”. The title presupposes a crucifixion. Admitting
+`crucified(word,human)` also requires us to identify the subject
+and supply the human respect. In the [catalog](../../sources/catalog.json)
+the entry `leo-cross` makes a comparable move when Leo calls the Son
+of God crucified, drawing the qualification from the ensuing contrast.
+Would Gregory’s context warrant the same decision?
+
+In the [Second Letter](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+Cyril describes the flesh as *ἐμψυχωμένην ψυχῇ λογικῇ*, animated by
+a rational soul. At [Chalcedon](../../sources/05-chalcedon/README.md)
+we take a rational human soul to warrant `mind(word)`. Applying that
+reading here gives a second experiment. With Gregory’s additional
+premise all three witnesses in the first triangle can argue from
+crucifixion. With Cyril’s, all three in the second can affirm the mind
+directly. Each change adds a conclusion to one witness and fills a
+different triangle.
+
+| Additional direct grants | Loops on grounds | Loops on verdicts |
+| --- | ---: | ---: |
+| Neither | 1 | 1 |
+| Crucifixion for Gregory | 0 | 1 |
+| Human mind for Cyril’s Second Letter | 1 | 0 |
+| Both | 0 | 0 |
+
+We can also change the rule of inference while keeping the excerpts
+fixed. The [birth rule](../../casaubon/corpus.py) transfers the birth
+of the child to the Word under `sameperson(child,word)`. Adding its
+converse for this predicate alone gives exactly one new verdict across
+the collection. At 553 we can now attribute the birth to the child.
+All three witnesses in the second triangle therefore agree on the
+birth and fill its face. None of these trials alters the registered
+readings or rules.
+
+### What survives every exact presentation?
+
+For each witness the [least presentation](alternative-grants.md)
+consists of the indispensable premises $R_d$. Every set of direct
+grants recovering the same full closure $C_d$ lies between those
+two sets, and every intermediate set works. Across the 22 witnesses
+there are 66 independent choices about recording a consequence
+directly. We can test all $2^{66}$ presentations at once. Enlarging
+the grants preserves every face, so the inclusion from the least
+presentation to the full one factors through each intermediate
+complex. At the full end, shared verdicts are themselves common
+premises. A class with nonzero image there survives every step.
+
+**213 triples have a nonzero image from the least to the full
+presentation.** For each triple we record the three sets of witnesses
+affirming each pair of claims, ignoring the order of the pairs. Just
+six patterns occur, with frequencies 120, 78, 6, 4, 4 and 1.
+The last consists of three witnesses each alone at one corner.
+The [creed of 381 and the synodal letter of 382](../../sources/03-constantinople/README.md)
+agree that the Word is consubstantial with the Father. The letter
+and the *Quicumque* agree that the Spirit is uncreated. The
+*Quicumque* and 381 agree that the Spirit proceeds from the Father.
+
+The [selected clauses](../../sources/13-procession/README.md) leave
+out the [creed’s account of the Son](https://www.ccel.org/creeds/athanasian.creed.html)
+as begotten of the Father’s substance. If an editor reads that clause
+as warrant for `sameessence(word,father)`, all three witnesses share
+one premise and the triangle fills. Widening the passage has changed
+the very set of conclusions we required every presentation to preserve.
 
 ## How the calculation works
 

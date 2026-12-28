@@ -1,5 +1,5 @@
 """Rebuild the two-skeleton from common grants, without the atlas support index."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import cache
 from itertools import combinations
 import unittest
@@ -55,6 +55,107 @@ def measure(faces):
     if CYCLE <= faces:
         cycle = ("boundary" if dimension([*d2, vector(CYCLE, edges)]) == rank else "nonzero")
     return len(edges) - dimension(d1) - rank, cycle
+
+
+def image_rank(small, large):
+    """Rank on H₁ for an inclusion of two-skeleta, over the two-element field."""
+    if not small <= large:
+        raise ValueError("The map must include every face")
+    edges = {f for f in small if len(f) == 2}
+    cycles = len(edges) - agreement.rank(map(set, edges))
+    # Project large boundaries to the edges missing from small. The kernel
+    # consists exactly of large boundaries that are cycles in small.
+    boundaries = agreement.boundaries(large)
+    return cycles - agreement.rank(boundaries) + agreement.rank(b - edges for b in boundaries)
+
+
+class PresentationTriples(unittest.TestCase):
+    birth = "born(child,mary,human)"
+    spirit = ("sameessence(word,father)", "!created(spirit)", "proceeds(spirit,father)")
+
+    def test_triples_and_least_presentations(self):
+        least = {}
+        for k, grants in GRANTS.items():
+            closed = close(grants)
+            least[k] = closed - {rule.conclusion for rule in dialogue.RULES.values()
+                                 if closed.issuperset(rule.premises)}
+            self.assertLessEqual(least[k], grants)
+            self.assertEqual(close(least[k]), closed)
+        self.assertEqual(sum(len(close(GRANTS[k]) - least[k]) for k in least), 66)
+        roots, direct, full = skeleton(least), skeleton(GRANTS), skeleton(GRANTS, True)
+        self.assertEqual(len(full), 65)
+        for q in full:
+            self.assertLessEqual(roots[q], direct[q])
+            self.assertLessEqual(direct[q], full[q])
+        spirit_roots, spirit_full = (frozenset().union(*(s[q] for q in self.spirit))
+                                     for s in (roots, full))
+        self.assertEqual(image_rank(spirit_roots, spirit_full), 1)
+        self.assertEqual(agreement.triangle_class(spirit_roots, ("381", "382", "Quicumque")),
+                         "nonzero")
+
+        counts, patterns = Counter(), Counter()
+        replaced = []
+        for a, b, c in combinations(sorted(full), 3):
+            g = direct[a] | direct[b] | direct[c]
+            v = full[a] | full[b] | full[c]
+            source, target = measure(g)[0], measure(v)[0]
+            rank = image_rank(g, v) if source and target else 0
+            counts[source, target, rank] += 1
+            if source and target and not rank:
+                replaced.append((a, b, c))
+            # The inclusion from the least presentation factors through g.
+            if rank and image_rank(roots[a] | roots[b] | roots[c], v):
+                pairs = [tuple(sorted(d for d in GRANTS if (d,) in full[x] & full[y]))
+                         for x, y in combinations((a, b, c), 2)]
+                patterns[tuple(sorted(pairs))] += 1
+        self.assertEqual(counts, {(0, 0, 0): 43266, (1, 1, 1): 246, (1, 0, 0): 144,
+                                  (0, 1, 0): 23, (1, 1, 0): 1})
+        self.assertEqual(replaced, [(self.birth, M, P)])
+        self.assertEqual(sum(patterns.values()), 213)
+        self.assertEqual(sorted(patterns.values()), [1, 4, 4, 6, 78, 120])
+        self.assertEqual(patterns[(("381",), ("382",), ("Quicumque",))], 1)
+
+    def test_the_two_triangles(self):
+        for gregory, cyril in ((False, False), (True, False), (False, True), (True, True)):
+            trial = GRANTS.copy()
+            if gregory:
+                trial["Gregory101"] |= {"crucified(word,human)"}
+            if cyril:
+                trial["431"] |= {M}
+            g, v = (s[self.birth] | s[M] | s[P] for s in
+                    (skeleton(trial), skeleton(trial, True)))
+            self.assertEqual((measure(g)[0], measure(v)[0]), (1 - gregory, 1 - cyril))
+            if not (gregory or cyril):
+                old = ("Gregory101", "Cyril12", "553")
+                new = ("431", "451", "553")
+                self.assertEqual([agreement.triangle_class(s, old) for s in (g, v)],
+                                 ["nonzero", "boundary"])
+                self.assertEqual([agreement.triangle_class(s, new) for s in (g, v)],
+                                 ["absent", "nonzero"])
+
+    def test_reverse_birth_as_an_additional_rule(self):
+        # One new head suffices. Reclose under the old rules after adding it.
+        extended = {k: close(grants) for k, grants in GRANTS.items()}
+        for k, facts in extended.items():
+            if {"sameperson(child,word)", "born(word,mary,human)"} <= facts:
+                extended[k] = close(facts | {self.birth})
+        changes = {k: facts - close(GRANTS[k]) for k, facts in extended.items()
+                   if facts != close(GRANTS[k])}
+        self.assertEqual(changes, {"553": {self.birth}})
+        v = skeleton(extended, True)
+        union = v[self.birth] | v[M] | v[P]
+        self.assertIn(("431", "451", "553"), v[self.birth])
+        self.assertEqual(measure(union)[0], 0)
+
+    def test_widening_the_quicumque(self):
+        trial = GRANTS.copy()
+        for expected in ("nonzero", "boundary"):
+            for faces in (skeleton(trial), skeleton(trial, True)):
+                union = frozenset().union(*(faces[q] for q in self.spirit))
+                self.assertEqual(agreement.triangle_class(union, ["381", "382", "Quicumque"]),
+                                 expected)
+                self.assertEqual(measure(union)[0], int(expected == "nonzero"))
+            trial["Quicumque"] |= {self.spirit[0]}
 
 
 class SimultaneousAgreement(unittest.TestCase):
