@@ -243,6 +243,111 @@ the pair. Agda checks this counterexample in `Correlated`. Allowing
 the convention to vary silently between passages would cost us a
 guaranteed distinction.
 
+### Does a rational soul warrant a human mind?
+
+In his Second Letter to Nestorius, Cyril describes the flesh as
+*ἐμψυχωμένην ψυχῇ λογικῇ*, animated by a rational soul. Why, then,
+does a reader looking for an affirmation of Christ’s human mind find
+one at Chalcedon but none under Cyril’s letter at Ephesus? The
+[local quotation](agreement-topology.md#what-would-we-have-to-read-differently) supplies the wording
+for the [Second Letter, on the union](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml).
+The [mapping of that passage, `431`](../../sources/04-ephesus/case.json#L8-L15)
+records the union and the child’s identity with the Word but leaves
+the mind unrecorded. For [Chalcedon’s final confession, `451`](https://www.papalencyclicals.net/councils/ecum04.htm),
+the [source note](../../sources/05-chalcedon/README.md#L10) expressly
+takes a rational human soul to warrant the narrower claim `mind(word)`.
+We consulted the local quotation, gloss and mappings only. Neither
+linked edition was checked.
+
+The difference matters for the [triangle of shared conclusions](agreement-topology.md#when-one-triangle-replaces-another).
+Keep the child’s human birth, the Word’s human suffering and his
+human mind as the three questions. Cyril and Chalcedon agree on
+the birth. Cyril and [Constantinople II, `553`](../../sources/06-one-nature/case.json)
+agree on suffering, although Cyril’s argument turns on the identity
+of the child and the council’s on crucifixion in Anathema 10.
+Chalcedon and `553` (Anathemas 4–5) complete the circuit by affirming
+the mind. We compare what follows
+at each witness separately. Pooling the premises would obscure which
+pair supplies each side.
+
+Suppose both descriptions of the soul are in scope. Write 1 for
+granting the mind on that evidence and 0 for withholding it, keeping
+every other grant fixed. No rule concludes either sign of `mind(word)`,
+so 0 leaves the question OPEN in these fragments and 1 gives SUPPORTED.
+In the order `431`, `451`, the independent choice **01** alone preserves
+both registered answers. Reversing them to 10 preserves the number
+of affirmations but loses Chalcedon’s agreement with `553`.
+
+Requiring the same decision at both passages is the editor’s step.
+It gives an instance of `Correlated` above and of the
+[three-constraint test](theory.md#an-obstruction-that-every-pair-misses).
+Preserve Cyril’s answer, preserve Chalcedon’s answer, and equate the
+two choices. All three requirements together are impossible. Dropping
+each in turn admits 11, 00 and 01 respectively, proving minimality.
+If equality is fixed in advance, the two labelled demands alone
+are minimally incompatible.
+
+Both uniform readings destroy the loop, for opposite reasons. Under
+00 Chalcedon and `553` have no side left. Under 11 all three share
+the mind, so the triangle fills. More generally, with the other
+answers fixed here, the circuit needs Chalcedon’s affirmation to
+close and the silence of the selected Cyril fragment to remain
+unfilled. Only `431` and `451` among the 22 affirm the child’s birth,
+their sole shared affirmation under 01. No triangle can cover
+that side, even by way of another witness. This explains why the
+named loop detects precisely 01.
+
+But a common standard for interpreting a clause need not imply a
+common decision to excerpt it. Consider the [four adverbs of the
+final confession](../../sources/catalog.json#L156-L174). As the
+[counterpositions study](../studies/11-counterpositions.md#L122-L136)
+observes, that shorter excerpt of `451` still excludes fusion but
+leaves the mind OPEN. The same reader could answer differently on
+the wider confession without changing how she understands a rational
+soul.
+
+If Cyril’s selected evidence likewise stops
+short of the description of the soul, either standard leaves his
+answer OPEN. A uniform willingness to grant the mind wherever that
+description is selected now recovers the original loop. The standard
+has no occasion to apply at `431`. To infer a difference between
+readers we would need evidence that both included the description
+and that one declined its force. The omission alone cannot tell us
+that Cyril rejected the inference.
+
+In this trial R starts with no documents, grants or readings. The
+supposition supplies the disputed grant for Cyril alone. Discharging
+it before changing documents keeps the two answers independent.
+
+```dialogue
+R uses 431
+R ? mind(word)
+push
+R + mind(word)
+R ? mind(word)
+pop
+R uses 451
+R ? mind(word)
+```
+
+The commitment repeats OPEN before adding the premise that yields
+SUPPORTED. Removing the supposition leaves just the two observations
+to be preserved, OPEN at `431` and SUPPORTED at `451`.
+
+```dialogue
+R uses 431
+R ? mind(word)
+R uses 451
+R ? mind(word)
+```
+
+The [regression test](../../tests/test_warrant_reader_scope.py)
+uses [`preserving_rows`](../../casaubon/observations.py) to keep
+each document’s choices separate until the equality is imposed.
+It also tests the circuit under each choice against all triangle
+boundaries in the collection. The trial changes no registered grant
+or certificate.
+
 ## Which local choices extend?
 
 What replaces [`Independent.combine`](../../agda/Observations.agda)

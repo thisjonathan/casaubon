@@ -65,6 +65,25 @@ def assess(literal, mappings):
     return Assessment(MappingProxyType(verdicts))
 
 
+def preserving_rows(literal, alternatives):
+    """Local choices preserving each registered source's full verdict.
+
+    Supply a family of complete named mappings per document, as for assess.
+    Each document has its own column, even when choice names coincide.
+    Pass the returned families to theory.compatible or theory.obstruction
+    alongside any editorial constraints on those columns.
+    """
+    require_canonical(literal)
+    if not isinstance(alternatives, Mapping) or not alternatives.keys() <= dialogue.DOCS.keys():
+        raise ValueError("Expected alternatives keyed by registered document.")
+    rows = {}
+    for key, mappings in alternatives.items():
+        target = dialogue.status(dialogue.close((key,)), literal)
+        verdicts = assess(literal, mappings).verdicts
+        rows[key] = tuple({key: name} for name, verdict in verdicts.items() if verdict == target)
+    return rows
+
+
 def distinctions(*, replacements=None, coordinate="full"):
     """Pairs separated within each phrase, one set per document.
 
