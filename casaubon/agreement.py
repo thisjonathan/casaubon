@@ -47,9 +47,11 @@ def betti1(facets):
 
 def triangle_class(facets, vertices):
     """Test the named cycle against *all* triangle boundaries in the complex."""
-    if len(set(vertices)) != 3:
+    vertices = set(vertices)
+    if len(vertices) != 3:
         raise ValueError("Expected three distinct vertices")
-    cycle = set(combinations(sorted(set(vertices)), 2))
+    cycle = set(combinations(sorted(vertices), 2))
+    facets = tuple(tuple(f) for f in facets)
     if not cycle <= edges(facets):
         return "absent"
     columns = boundaries(facets)

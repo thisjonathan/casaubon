@@ -165,6 +165,11 @@ class SimultaneousAgreement(unittest.TestCase):
         cone = tuple((*e, "d") for e in rim)
         self.assertEqual(agreement.triangle_class(rim, "abc"), "nonzero")
         self.assertEqual(agreement.triangle_class(cone, "abc"), "boundary")
+        self.assertEqual(agreement.triangle_class(rim, iter("cba")), "nonzero")
+        self.assertEqual(agreement.triangle_class(iter(cone), iter("abc")), "boundary")
+        self.assertEqual(agreement.triangle_class(iter(rim), iter("abd")), "absent")
+        with self.assertRaises(ValueError):
+            agreement.triangle_class(rim, iter("aba"))
         with self.assertRaises(ValueError):
             agreement.census({"p": rim, "q": cone})
         # Four intersection components with no parallel columns still give a cycle.
