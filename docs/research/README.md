@@ -2,107 +2,224 @@
 
 ## Which distinctions matter when we compare arguments?
 
-Why does [Cyril of Alexandria](../../sources/catalog.json#L126-L139)
-ask Christians to affirm both that Christ suffered in the flesh and
-that he was crucified in the flesh? If we take crucifixion to imply
-suffering, an editor can cut the first clause without losing a single
-conclusion. Gregory of Nazianzus calls Christ *capable of suffering*.
-If his letter also affirms that Christ did suffer, **the cut costs
-the two texts a shared starting point.**
+Does “let us make” in [Genesis 1:26](../history/divine-plurals.md)
+imply several gods? [*Sanhedrin* 38b](../history/babel.md#which-verb-does-the-reader-choose)
+answers with “he created” in the next verse. Yet at Babel the same
+discussion goes **back** from “let us descend” in 11:7 to “he descended”
+in 11:5. Substituting the scattering in 11:8 would give the editor a
+following singular in both stories at the cost of losing the two
+forms of *descend* side by side. A report that both replies cite
+a nearby singular conceals that substitution.
 
-[One triangle of agreement replaces another.](agreement-topology.md#when-one-triangle-replaces-another)
-Keep both clauses and take the stronger reading of Gregory. We can
-then start from suffering in Cyril and Gregory, from crucifixion in
-Cyril and the council of 553, and from Christ’s human mind in Gregory
-and the council. No one argument serves all three.
-If agreement on the conclusion suffices, all three agree that Christ
-suffered. That same change brings Cyril’s Second Letter into agreement
-with 553 on suffering. The letter agrees with the council of 451 on
-the child’s human birth, while the two councils agree on Christ’s
-human mind. We still have one loop of agreements, but it connects
-different texts.
+Even a correct citation can leave the work of the reply unclear.
+In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
+Samlai answers his visitors with the singular. His students hear about
+the parents and divine presence at later births. Only if the invitation
+can anticipate later generations does the second reply explain the
+plural on that reading. Pooling the replies then covers both tasks,
+although neither audience receives both arguments in its own reply.
 
-[Two passages suffice to tell the readings apart.](witnesses.md#why-two-become-five)
-For each of seven phrases such as “one will”, we asked which passages
-give different answers under competing readings. No single witness
-among the 22 passages reveals every distinction. Pair the council of
-553 with either the council of 681 or the Cairo agreement of 2014
-and every distinction appears. Keeping them all after the loss of
-any one passage takes five.
+Identifying Samlai’s audience leaves us to ask whom God addresses
+and who does the work. In [Philo, *Flight* §§68–72](../history/divine-plurals.md#why-would-a-creator-employ-help),
+the powers addressed make the mortal part of the soul. At [Babel,
+*Confusion* §§180–182](../history/babel.md#who-takes-responsibility),
+others execute punishment to keep God the source of good. That concern
+with responsibility differs from a need for help, which §175 denies.
+[Cyril, *Against Julian* IV.15](../history/babel.md#who-takes-responsibility)
+takes both invitations as the Trinity addressing itself. Even if we
+grant Julian his companions at Babel, Cyril observes, a breakdown in
+communication can stop the work without corrupting the builders.
 
-[What happens when we pool the evidence?](hidden-bridges.md#what-the-singletons-establish)
-Combine the starting claims of any group of these passages before drawing
-conclusions. Every claim the group can establish already follows from
-one member alone. The same holds for each denial, though one passage
-may affirm what another denies. [Splitting the premises among speakers](hidden-bridges.md#split-the-argument-instead)
-shows why this depends on how much each passage supplies.
+What can we carry from one account of making to another? In
+[Julian’s exposition of Plato, Wright pp. 339–341](../history/divine-plurals.md#who-made-the-animals),
+mortality warrants subordinate makers even for animals, where Philo’s
+appeal to culpable choice in *Creation* §73 gives no such prediction.
+Between *Flight* and the [secondary account of Proclus](../history/divine-plurals.md#who-made-the-animals)
+(*In Timaeum* III.233.13–234.5 and 236.31–237.14), we can match God
+and the Demiurge as contributors of the rational part, the powers and
+the young gods as contributors of what perishes. This preserves who supplies
+which kind of part on the occasion of formation, without identifying
+the powers with the young gods. The first vehicle credited to the
+Demiurge in Domaradzki’s report has no counterpart in the selected
+Philo passage. The match leaves address, delegation and responsibility
+undefined. It gives us no reading of Genesis by Proclus. We rely here
+on local paraphrases of these arguments. The linked editions and
+Domaradzki’s study remain unconsulted.
+
+The [test for an adequate report](theory.md#how-much-must-accompany-the-conclusions)
+applies throughout. If two accounts produce the same report and give
+different answers to a further question, the report cannot settle it.
+In [Cyril’s confession](#what-does-agreement-on-a-doctrine-tell-us-about-its-grounds)
+even a list of **every** conclusion can hide a shared argument.
+Following that argument through two editorial changes shows how
+[a diagram of agreements](agreement-topology.md#when-one-triangle-replaces-another)
+can conceal a new reason for agreeing.
+
+Two related comparisons use the same 22 fragments. When we ask
+[which passages distinguish competing readings](witnesses.md#why-two-become-five)
+of seven phrases, 553 paired with either 681 or 2014 reveals every
+distinction. Preserving them after one loss takes five witnesses.
+When we [pool whole fragments](hidden-bridges.md#what-the-singletons-establish),
+every affirmation or denial we derive already follows from one member.
+Samlai’s replies show why we must check that result afresh when we
+change what counts as a witness or what counts as a rule.
 
 [All investigations](#investigations) · [The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
 
 ## What does agreement on a doctrine tell us about its grounds?
 
-The link between Cyril and Gregory depends on how we read an adjective.
-In his Twelfth Anathema, Cyril asks readers to confess that the Word
-of God, as he calls Christ, suffered in the flesh. Gregory’s
-[Letter 101](../../sources/catalog.json#L176-L189)
-describes him as *capable of suffering* in the flesh. Taken alone,
-the adjective leaves the event undecided. Our [reading of the wider
-letter](../../sources/12-gregory/case.json) takes Gregory to affirm
-that Christ actually suffered. Only on that stronger reading do the two
-passages give us the same starting point.
+[Cyril’s Twelfth Anathema](../../sources/catalog.json#L126-L139)
+asks readers to confess that the Word of God *suffered* in the flesh
+and was *crucified* in the flesh. Why retain the first clause if the
+second entails it? In [Gregory’s Letter 101](../../sources/catalog.json#L176-L189)
+the corresponding adjective means *capable of suffering*. The
+[registered reading](../../sources/12-gregory/case.json) takes the wider
+letter to affirm the event. On that reading the first clause gives
+Cyril and Gregory a common starting point. A reader who requires an
+explicit attribution of the event to the Word in Gregory can withhold
+it pending such a passage. The adjective alone cannot decide the issue.
 
-In the [offline atlas](../atlas.html), choose **Record only crucifixion**
-for Cyril. The [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
-still yields suffering by the editor’s rule `cross`. Under fixed rules
-the two records of Cyril remain equivalent whatever further evidence
-we pool with each. Yet if we start with only what both texts affirm
-directly, we have lost suffering and cannot recover it. Gregory’s
-selected passage supplies no crucifixion premise.
+In the [offline atlas](../atlas.html), choosing **Record only crucifixion**
+in the [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
+leaves the editor’s answer about suffering intact. The rule `cross`
+takes crucifixion in the flesh to imply suffering in the flesh, reading
+both qualifications as referring to Christ’s humanity. Give
+[two readers](theory.md#what-if-the-inference-itself-is-in-dispute)
+the same premises and let only A accept `cross`. Both can affirm
+suffering from the full confession. With the shorter record only A
+can. On the premises and rules they share the question is OPEN because
+neither sign follows in that fragment. Calling the first clause
+redundant already assumes permission to use `cross`.
 
-The [test for safe comparison](theory.md#when-is-a-particular-comparison-safe)
-examines each rule whose conclusion a witness grants directly.
-Can we recover that conclusion using only those premises of the rule
-that the witness also grants? When any affirmation or denial may be
-entered directly, passing every such test is necessary and sufficient
-for equivalent records to stay equivalent on common ground.
-The registered reading of Gregory fails at `cross` because it grants
-suffering without crucifixion. [Constantinople II, anathema 10](../../sources/06-one-nature/case.json)
-supplies crucifixion, so this particular proof survives abbreviation.
+Now hold the editor’s rules fixed. The *closure* of a record consists
+of its direct grants and everything those rules derive from them.
+[Equal closures](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+stay equal when we pool either record with further premises and close
+again. For a **common argument** we instead begin with the intersection
+of the direct grants. The [test for safe comparison](theory.md#when-is-a-particular-comparison-safe)
+explains the difference here. Gregory grants the conclusion of `cross`
+but lacks its premise, so shortening XII costs the pair their proof.
+[Constantinople II, Anathema 10](../../sources/06-one-nature/case.json)
+supplies crucifixion. The council’s proof with Cyril survives the cut.
+With both clauses intact, Cyril thus connects two
+[families of witnesses](agreement-topology.md#which-proofs-travel-together).
 
-In [the geometry of agreement](agreement-topology.md), the intact
-confession thus links two [families of witnesses](agreement-topology.md#which-proofs-travel-together)
-through different proofs. Even if we set aside Christ’s human mind,
-Gregory and the council can still complete the
-[triangle](../visualize.md#what-fills-the-triangle) by calling Mary
-*Theotokos*, Mother of God. Counting [each clause of XII separately](agreement-topology.md#what-counts-as-one-witness)
-keeps both proofs available but leaves no single witness to connect them.
+### Can a new shared argument leave the diagram unchanged?
 
-Could every side of that triangle support **the same claim** without
-the three witnesses sharing a proof? For any one affirmation or denial,
-[pairwise proofs suffice](common-ground.md#when-do-pairwise-proofs-suffice) throughout
-the 22 individual fragments. But when three readers take different
-pairs of letters from Cyril’s Second Letter, Gregory’s Letter 101
-and Leo’s Tome, every pair of readers can prove the Word’s human
-suffering on common ground. All three together retain only the
-denial that he suffered in his divinity.
+Keep all 22 witnesses separate. Join two whenever their common grounds
+prove at least one of three claims, the Word’s human suffering, his
+human mind or the child’s human birth from Mary. Fill a triangle when
+one proof of one claim serves all three witnesses. On the registered
+reading, Gregory and 553 agree on the mind, completing the circuit
+through `Cyril12`, `Gregory101` and `553`. No triangle anywhere includes
+the Cyril–Gregory side. Even summing boundaries of other triangles,
+cancelling repeated sides in pairs, cannot produce that side.
 
-What if the inference from crucifixion is itself disputed?
-In the [two-reader comparison](theory.md#what-if-the-inference-itself-is-in-dispute),
-A and B take identical premises from XII, but only A accepts `cross`.
-Both can affirm suffering from the full confession. With crucifixion
-alone, A still can. For B, and hence on the premises and rules they
-share, neither affirmation nor denial follows (OPEN).
+The council itself gives us reason to redraw the diagram.
+[Anathema 3, session 8](agreement-topology.md#what-did-the-council-itself-say)
+speaks of the sufferings the Word willingly endured in the flesh.
+I would count the event presupposed by this repudiation of separate
+subjects when asking what the council teaches. To isolate the force of
+Anathema 10, keep the registered inference instead. Try recording the
+event directly at 553 both before and after shortening XII.
 
-These hypothetical choices cannot tell us which inferences a historical
-author endorsed. The [independent reading exercise](reading-test.md) invites readers to
-identify and justify their own inferences in Leo’s Letter 28, §IV,
-before comparing accounts. The registered `Leo28` excerpt comes from §V.
+The table follows that **same circuit** while counting independent
+loops across the whole collection over the field of two elements.
+An absent circuit lacks a side. A boundary has a filling, while a
+nonzero circuit has none. The last two columns allow witnesses to
+reach the same conclusion by different proofs.
 
-How could we test such a distinction against the arguments of an
-actual reader? [Maximus on Cyril](../history/command-and-touch.md)
-separates what a singular expression denotes from what the miracle
-shows and what restores life. The [reception studies](../history/reception.md)
-take the individual act of interpretation as the unit of comparison.
+| Record | Loops on grounds | Circuit on grounds | Loops on conclusions | Circuit on conclusions |
+| --- | ---: | --- | ---: | --- |
+| Registered | 1 | nonzero | 1 | boundary |
+| Short XII | 0 | absent | 1 | boundary |
+| Add Anathema 3 at 553 | 0 | boundary | 1 | boundary |
+| Both edits | 0 | absent | 1 | boundary |
+| Capacity only | 0 | absent | 1 | absent |
+
+The edits in rows two and three both yield zero loops while preserving
+every individual closure. Shortening XII breaks the circuit. Adding the
+event at 553 fills it by giving all three a common premise. Yet after
+the cut the **entire diagram** on common grounds stays the same when
+we add the event at 553. Gregory and the council now share a proof of
+suffering, but the mind already joins them and the shortened XII cannot
+join them on that premise. Ask about suffering alone and the new side
+appears. In general, when we only add proofs, the combined diagram
+stays unchanged exactly when each new group lies inside an old one.
+Every subgroup inherits a common proof, so checking the largest new
+groups suffices.
+
+The final row restores XII and withholds only Gregory’s event grant.
+Its diagram on grounds coincides with the shortened reading, yet even
+agreement on conclusions now fails to restore the Cyril–Gregory side.
+Gregory has lost the conclusion itself. This is why the textual question
+about the adjective matters even when the diagram seems to settle it.
+
+Which loop do the last columns count? [Cyril’s Second Letter](../../sources/04-ephesus/case.json)
+(`431`) attributes suffering to the child and identifies him with the
+Word. The editor’s rule `passion` thus reaches what 553 derives by
+`cross`. Accepting different proofs adds the missing 431–553 side.
+[Chalcedon](../../sources/05-chalcedon/case.json) (`451`) shares the
+child’s birth with 431 and the mind with 553. No third witness affirms
+the child’s birth, so this new circuit cannot be filled. The two ones
+in the first row count [different loops](agreement-topology.md#when-one-triangle-replaces-another).
+The map carrying each old side to itself has rank zero on first
+homology. The old circuit now bounds the triangle of witnesses who
+affirm suffering. By the [boundary criterion](agreement-topology.md#what-survives-every-exact-presentation),
+any further inclusion retains that filling.
+
+The result depends on how we group our evidence. [Mary’s title](../visualize.md#what-fills-the-triangle)
+can replace the mind as the link between Gregory and 553, but
+[counting the clauses of XII separately](agreement-topology.md#what-counts-as-one-witness)
+loses the witness connecting Cyril’s two proofs. Conversely,
+[combining letters into three libraries](common-ground.md#when-do-pairwise-proofs-suffice)
+can give every pair a proof of suffering with no proof common to all
+three. The [independent Leo exercise](reading-test.md)
+asks for a reading of Letter 28 §IV before comparison, whereas
+`Leo28` records §V.
+
+### Who accepts the inference?
+
+In [Cyril’s commentary on John 6:53, IV, pp. 418–419](../../sources/_reception/command-and-touch.json),
+command and touch exhibit “one kindred operation”. On the local reading
+of [Maximus, *Opusculum* 8, PG 91, 101A–D](../history/command-and-touch.md),
+the iron analogy helps identify one divine power at work in both.
+To conclude that Cyril’s singular **denotes that power alone** requires
+a further editorial permission, `power-as-referent`. The rival reading
+attributed to Maximus by van Loon takes the early singular to cover
+both activities in union. The [scope of the exclusion at 108C–109A](theory.md#when-a-convention-must-travel-between-texts)
+matters more here than another example of efficacy. Does Maximus exclude
+even the divine activity alone? The dossier leaves room to dispute this.
+And in the trial on *Opusculum* 7, assigning two rival senses to the
+same possessive at once is inadmissible. We cannot even ask for a
+verdict under that combination.
+
+In the [wills dialogue](../../sources/07-wills/dialogue.txt) we can
+separate choosing a sense from adding evidence for it.
+A and B deliberately begin with the same clauses of Constantinople III
+(`681`) and no private grants or readings.
+“One will” is AMBIGUOUS until A chooses natural faculties. The council’s
+count of two excludes one on that axis, giving OPPOSED. B’s personal
+reading gives OPEN until B alone adds [Cairo §8](../../sources/07-wills/README.md),
+which gives SUPPORTED. The [eight moves](error-correction.md#two-ways-to-get-the-same-record)
+retain all four replies. A copy that lost the readings would leave a
+different problem for the historian.
+
+<details>
+<summary>Reproduce the comparisons</summary>
+
+From the repository root run `python3.12 -B -m unittest tests.test_warrant_study_guide`.
+The [test](../../tests/test_warrant_study_guide.py) calls
+[`agreement_layers`](../../casaubon/observations.py) with
+`suffered(word,human)`, `mind(word)` and `born(child,mary,human)`.
+For each claim the function groups documents by each sufficient set of
+premises from which none can be dropped. Uniting those groups for that
+claim allows different proofs. The test independently rebuilds
+vertices, edges and triangles by closing intersections of grants and
+intersecting individual closures. Each replacement supplies one
+fragment’s complete grants. No trial enters the dialogue rules.
+
+</details>
 
 ## What can a reader recover from a damaged record?
 
