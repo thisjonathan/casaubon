@@ -9,6 +9,10 @@ from itertools import combinations
 
 def rank(columns):
     """Column rank over F₂. A set records the nonzero rows of a boundary."""
+    return len(_basis(columns))
+
+
+def _basis(columns):
     basis = {}
     for column in columns:
         while column:
@@ -17,7 +21,7 @@ def rank(columns):
                 basis[pivot] = column
                 break
             column = column ^ basis[pivot]
-    return len(basis)
+    return basis
 
 
 def ordered(sets):
@@ -129,6 +133,53 @@ def _reduce_triangles(old_edges, old, triangles):
     return kernel, old_edges - basis.keys()
 
 
+def _rim(vertices):
+    walk = tuple(vertices)
+    if len(walk) < 3 or len(set(walk)) != len(walk):
+        raise ValueError("Expected at least three distinct vertices without repeats")
+    return {tuple(sorted((walk[i - 1], v))) for i, v in enumerate(walk)}
+
+
+def cycle_cocycle(facets, vertices):
+    """Return sorted edges detecting a simple cyclic walk over F₂, or None
+    for a missing or bounding rim. The support need not be minimal.
+    """
+    rim = _rim(vertices)
+    facets = maximal(facets)
+    if not rim <= edges(facets):
+        return None
+    basis = _basis(boundaries(facets))
+    # Clear leading pivots until the largest remaining edge is free.
+    while rim and max(rim) in basis:
+        rim ^= basis[max(rim)]
+    if not rim:
+        return None
+    # Mark that free edge alone among free edges. Each pivot is larger
+    # than its other terms, so force even parity in increasing order.
+    marks = {max(rim)}
+    for pivot in sorted(basis):
+        if len(marks & basis[pivot]) % 2:
+            marks.add(pivot)
+    return sorted(marks)
+
+
+def verify_cocycle(facets, vertices, marks):
+    """Check distinct unordered edge marks against a simple rim and all faces."""
+    rim = _rim(vertices)
+    facets = maximal(facets)
+    pairs = edges(facets)
+    if not rim <= pairs:
+        return False
+    marked = set()
+    for pair in marks:
+        edge = tuple(sorted(pair))
+        if edge not in pairs or edge in marked:
+            return False
+        marked.add(edge)
+    return len(marked & rim) % 2 == 1 and all(
+        len(marked & boundary) % 2 == 0 for boundary in boundaries(facets))
+
+
 def cycle_filling(facets, vertices, *, exclude=()):
     """Check a simple rim over F₂. List sortable vertices once in cyclic order.
 
@@ -137,16 +188,13 @@ def cycle_filling(facets, vertices, *, exclude=()):
     'nonzero' for a surviving class, or 'boundary' with a sorted filling
     (not necessarily shortest). Otherwise the filling list is empty.
     """
-    walk = tuple(vertices)
-    if len(walk) < 3 or len(set(walk)) != len(walk):
-        raise ValueError("Expected at least three distinct vertices without repeats")
+    rim = _rim(vertices)
     omitted = set()
     for triple in exclude:
         triangle = tuple(sorted(triple))
         if len(triangle) != 3 or len(set(triangle)) != 3:
             raise ValueError("Expected three distinct vertices per excluded triangle")
         omitted.add(triangle)
-    rim = {tuple(sorted((walk[i - 1], v))) for i, v in enumerate(walk)}
     facets = maximal(facets)
     if not rim <= edges(facets):
         return dict(status="absent", filling=[])
