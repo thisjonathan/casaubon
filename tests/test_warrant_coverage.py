@@ -130,3 +130,63 @@ class JointPassageRestoration(unittest.TestCase):
         self.assertEqual(self.restore(signs, docs=["553"], max_checks=5), ((UNION,),))
         self.assertEqual(self.restore(["union", "union"], docs=["553"], max_checks=1),
                          ((UNION,),))
+
+
+class SharedPassageRestoration(unittest.TestCase):
+    def setUp(self):
+        self.restore = getattr(crosswalk, "minimum_shared_passage_additions", None)
+        self.assertTrue(callable(self.restore), "missing minimum_shared_passage_additions")
+
+    def test_title_and_suffering_on_common_grants(self):
+        docs = ("553", "Gregory101")
+        title, suffering = "theotokos(mary)", "suffered(word,human)"
+        six = ("553", "Anathema 6")
+        letter = ("Gregory101", "Ep. CI, attribution of the passion and the Marian title")
+        entries = catalog.load()
+        fixed = {key: {p for e in entries if e.document == key for p in e.grants}
+                 for key in docs}
+        self.assertFalse(fixed["553"])
+        self.assertIn(suffering, fixed["Gregory101"])
+        missing = sorted({(key, loc) for key in docs for p, loc in DOCS[key].claims.items()
+                          if p not in fixed[key]})
+        self.assertEqual(len(missing), 8)
+        shared, pooled = [], []
+        trials = 0
+        for size in range(len(missing) + 1):
+            for choice in combinations(missing, size):
+                grants = [fixed[key] | {p for p, loc in DOCS[key].claims.items()
+                                        if (key, loc) in choice} for key in docs]
+                common = dialogue.close(local=dict.fromkeys(set.intersection(*grants), "common"))
+                pool = dialogue.close(local=dict.fromkeys(set.union(*grants), "pool"))
+                self.assertEqual(dialogue.status(common, suffering), "open")
+                self.assertEqual(title in common, six in choice and letter in choice)
+                if title in common:
+                    shared.append(choice)
+                if title in pool:
+                    pooled.append(choice)
+                trials += 1
+        self.assertEqual(trials, 256)
+        self.assertEqual(len(shared), 64)
+        self.assertEqual(len(pooled), 208)
+        self.assertEqual([c for c in shared if len(c) == len(shared[0])], [(six, letter)])
+        self.assertEqual([c for c in pooled if len(c) == len(pooled[0])], [(six,), (letter,)])
+        self.assertEqual(self.restore(title, docs=reversed(docs)), ((six, letter),))
+        self.assertEqual(crosswalk.minimum_passage_additions(title, docs=docs),
+                         ((six,), (letter,)))
+        for key in docs:
+            self.assertEqual(dialogue.status(dialogue.close([key]), suffering), "supported")
+        self.assertEqual(self.restore(suffering, docs=docs), ())
+
+    def test_shared_inference_and_partial_links(self):
+        docs = ("Cyril12", "Leo28")
+        linked = [{p for e in catalog.load() if e.document == key for p in e.grants}
+                  for key in docs]
+        self.assertEqual(set.intersection(*linked), {"crucified(word,human)"})
+        self.assertEqual(self.restore("suffered(word,human)", docs=docs), ((),))
+        self.assertEqual(self.restore("!fusion", docs=["451", "553"]), ((EXCLUSIONS,),))
+        self.assertEqual(self.restore("united", docs=["451", "553"]),
+                         ((CONFESSION, UNION, EXCLUSIONS),))
+        with self.assertRaises(ValueError):
+            self.restore("union", docs=[])
+        with self.assertRaisesRegex(ValueError, "Incomplete passage search"):
+            self.restore("union", docs=["451", "553"], max_checks=0)

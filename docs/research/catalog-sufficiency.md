@@ -129,13 +129,63 @@ attribution recorded at Anathema 6. The rule alone cannot establish
 that the council argued from these two passages. An explicit appeal
 in Anathema 6 to the birth and divinity of the one born would be
 evidence for attributing that reasoning to the council. The local
-mapping records only the title there. The difference matters
-even for [comparison with Gregory of Nazianzus](agreement-topology.md#a-census-with-every-individual-verdict-held-fixed).
-His [Letter 101](../../sources/12-gregory/case.json) shares the direct
-title with Anathema 6 but supplies neither premise of the inferred
-title in this mapping. An editor who drops the direct attribution
-preserves the council’s answer while losing the grounds it shares
-with Gregory.
+mapping records only the title there.
+
+## What can Gregory and the council prove on the same grounds?
+
+Omitting Anathema 6 changes what we can say about the council’s
+agreement with Gregory of Nazianzus. In the [mapping of Letter 101](../../sources/12-gregory/case.json)
+the passage headed “Ep. CI, attribution of the passion and the Marian
+title” gives Mary the title directly. Neither premise of the council’s
+indirect argument occurs among Gregory’s grants. Even if we restore
+every other passage, the inference that saved us a citation at `553`
+cannot supply an argument available to both witnesses.
+
+The catalog already links Gregory’s passage to claims about suffering,
+but leaves the title unlinked. A reader pooling the excerpts can
+therefore recover *Theotokos* with **one addition**, either by completing
+that passage at `Gregory101` or by admitting Anathema 6 at `553`.
+A reader seeking a shared proof needs **both**. Of the 256 selections
+of the two incomplete passages in the letter and the six missing
+passages at the council, [forward inference](../../tests/test_warrant_coverage.py)
+gave the title in 208 pooled selections. On the premises common to
+both witnesses it succeeded in exactly the 64 selections containing
+those two attributions. The other six choices were immaterial.
+
+This calculation applies the [common support criterion](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title)
+to passage costs. A proof survives comparison exactly when every
+witness supplies each of its direct premises. For each minimal set of
+premises sufficient for the conclusion, collect the passages needed
+wherever a link is missing. If even one witness lacks a premise in
+its full mapping, discard that route. Otherwise the collected passages
+suffice, and any selection realizing that route must include them,
+since each grant has one locator per witness. Every successful selection
+contains such a route. Taking the shortest unions therefore gives all
+the [minimum additions](../../casaubon/crosswalk.py), counting a passage
+only once even when it supplies several premises.
+
+For suffering in the flesh, **no selection succeeds on common grounds**.
+Gregory’s full record affirms the event, whereas the editor infers it
+at `553` from crucifixion in Anathema 10. The only premises the full
+records share are the title and the affirmation of a human mind.
+Even together they leave suffering OPEN. Compare [Cyril’s Twelfth
+Anathema and Leo’s Letter 28, V](../../sources/catalog.json#L125-L155).
+Although Cyril also affirms suffering directly, both excerpts already
+supply crucifixion in the flesh on the catalog reading. The editor
+can therefore use the same inference for both at no additional cost.
+
+Two textual decisions could move Gregory and the council in opposite
+directions. In [Gregory’s contrast of flesh and divinity](../../sources/catalog.json#L175-L190),
+*παθητὸν σαρκί* describes capacity. Unless the wider letter warrants
+an event, Gregory loses even his independent affirmation. In the
+other direction, [Anathema 3](agreement-topology.md#what-did-the-council-itself-say)
+speaks of the sufferings the Word willingly endured in the flesh.
+If the council’s refusal to separate the sufferer from the worker of
+miracles warrants recording that event directly, the council and
+Gregory on the stronger reading would share the affirmation itself.
+Restoring Anathemas 2–3 under the present mapping brings back birth
+and identity alone. No choice of passages can make that editorial
+change for us.
 
 ## Which differences survive elsewhere?
 

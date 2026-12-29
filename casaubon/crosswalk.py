@@ -45,6 +45,39 @@ def minimum_joint_passage_additions(queries, *, docs, max_checks=4096):
         # A tuple key cannot collide with a literal. This local last step
         # combines every incomparable route before we minimize by size.
         graph[root] = [dict(premises=signs)]
+    return _minimum_passages(graph, root, max_checks)
+
+
+def minimum_shared_passage_additions(query, *, docs, max_checks=4096):
+    """All smallest additions proving query from the common direct grants.
+
+    Intersect grants before inference across a nonempty selection of keys.
+    Each exact catalog link is free only at its own key. Return ((),) for
+    existing support or () for impossibility. Raise ValueError on cutoff.
+    """
+    sign = dialogue.typed(query)
+    keys = _selection(docs, DOCS, "document")
+    if not keys:
+        raise ValueError("Supply at least one document.")
+    linked = {(entry.document, p) for entry in catalog.load() if entry.document in keys
+              for p in entry.grants}
+    common = set.intersection(*(set(DOCS[key].claims) for key in keys))
+    graph = _subgraph(build_graph(local=dict.fromkeys(sorted(common), "common")), (sign,))
+    # Replace each direct alternative by a conjunction of its missing
+    # passages. Tuple nodes precede all literals and are reused across leaves.
+    passages = {}
+    for claim, steps in graph.items():
+        for step in steps:
+            if "local" in step:
+                units = [(key, DOCS[key].claims[claim]) for key in keys
+                         if (key, claim) not in linked]
+                for key, locator in units:
+                    passages[key, locator] = [dict(document=key, locator=locator)]
+                step["premises"] = units
+    return _minimum_passages(passages | graph, sign, max_checks)
+
+
+def _minimum_passages(graph, root, max_checks):
     result = minimal_requirements(dict(graph=graph, signs=(root,)),
                                   unit="passage", max_checks=max_checks)
     if result["truncated"]:
