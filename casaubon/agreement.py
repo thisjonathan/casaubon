@@ -178,6 +178,15 @@ def map_rank(source, target, vertex_map):
     Supply a mapping on all source vertices. Labels must be sortable
     within each complex. Raise ValueError for missing vertices or faces.
     """
+    source, target, push = _simplicial_map(source, target, vertex_map)
+    # Source boundaries already map into the target boundary space.
+    columns = boundaries(target)
+    before = rank(columns)
+    columns.extend(push(cycle) for cycle in _cycles(edges(source)))
+    return rank(columns) - before
+
+
+def _simplicial_map(source, target, vertex_map):
     source, target = maximal(source), maximal(target)
     images = {}
     for face in source:
@@ -197,11 +206,36 @@ def map_rank(source, target, vertex_map):
                 chain ^= {tuple(sorted((a, b)))}
         return chain
 
-    # Source boundaries already map into the target boundary space.
-    columns = boundaries(target)
-    before = rank(columns)
-    columns.extend(push(cycle) for cycle in _cycles(edges(source)))
-    return rank(columns) - before
+    return source, target, push
+
+
+def map_cycle(source, target, vertex_map, vertices):
+    """Push a simple source rim (vertices once in cyclic order) as in map_rank.
+
+    Return sorted image edges over F₂. Status 'boundary' gives a triangle
+    filling (empty for complete cancellation), 'nonzero' gives edge marks
+    odd on the image and even on each target triangle. A missing source
+    edge gives 'absent'. Unused lists are empty.
+    """
+    source, target, push = _simplicial_map(source, target, vertex_map)
+    rim = _rim(vertices)
+    if not rim <= edges(source):
+        return dict(status="absent", edges=[], filling=[], marks=[])
+    chain = push(rim)
+    image = sorted(chain)
+    filling = set()
+    if chain:
+        # With no preferred edges every pivot is the largest edge of its column.
+        _, basis = _reduce_triangles(set(), set(), _triangles(target))
+        while chain:
+            pivot = max(chain)
+            if pivot not in basis:
+                marks = _marks(pivot, {p: col for p, (col, _) in basis.items()})
+                return dict(status="nonzero", edges=image, filling=[], marks=marks)
+            column, patch = basis[pivot]
+            chain ^= column
+            filling ^= patch
+    return dict(status="boundary", edges=image, filling=sorted(filling), marks=[])
 
 
 def _inclusion(source, target):
@@ -211,12 +245,13 @@ def _inclusion(source, target):
             raise ValueError(f"Target lacks source face {face!r}")
 
     old_edges = edges(source)
-    kernel, free = _reduce_triangles(old_edges, _triangles(source), _triangles(target))
-    return dict(rank=betti1(source) - len(kernel), kernel=kernel), free
+    kernel, basis = _reduce_triangles(old_edges, _triangles(source), _triangles(target))
+    # Clearing source pivots leaves a unique representative on free edges.
+    return dict(rank=betti1(source) - len(kernel), kernel=kernel), old_edges - basis.keys()
 
 
 def _reduce_triangles(old_edges, old, triangles):
-    """Find new boundaries supported on old_edges and track their fillings."""
+    """Return new boundaries on old_edges and the full basis with fillings."""
     basis = {}
     kernel = []
 
@@ -238,9 +273,7 @@ def _reduce_triangles(old_edges, old, triangles):
             boundary, chain = basis[pivot]
             column ^= boundary
             filling ^= chain
-    # Columns with source pivots span the target boundaries on source edges.
-    # Clearing them preserves cycles and leaves a unique representative.
-    return kernel, old_edges - basis.keys()
+    return kernel, basis
 
 
 def _rim(vertices):
@@ -281,9 +314,13 @@ def cycle_cocycle(facets, vertices, *, exclude=()):
         rim ^= basis[max(rim)]
     if not rim:
         return None
+    return _marks(max(rim), basis)
+
+
+def _marks(free_edge, basis):
     # Mark that free edge alone among free edges. Each pivot is larger
     # than its other terms, so force even parity in increasing order.
-    marks = {max(rim)}
+    marks = {free_edge}
     for pivot in sorted(basis):
         if len(marks & basis[pivot]) % 2:
             marks.add(pivot)

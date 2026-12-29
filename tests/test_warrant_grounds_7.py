@@ -1,5 +1,6 @@
 """Follow the same mergers on documents and on fixed proof labels."""
 import unittest
+from itertools import combinations
 
 from casaubon import agreement
 from casaubon.corpus import DOCS
@@ -11,6 +12,46 @@ class MergerRank(unittest.TestCase):
         self.map_rank = getattr(agreement, "map_rank", None)
         self.assertTrue(callable(self.map_rank), "agreement.map_rank is required")
 
+    def check_image(self, source, target, mapping, rim, expected, status):
+        image = getattr(agreement, "map_cycle", None)
+        self.assertTrue(callable(image), "agreement.map_cycle is required")
+        result = image(source, target, mapping, rim)
+        self.assertEqual(result["status"], status)
+        self.assertEqual(result["edges"], sorted(expected))
+        pairs = {e for f in target for e in combinations(sorted(f), 2)}
+        triangles = {t for f in target for t in combinations(sorted(f), 3)}
+        self.assertLessEqual(expected, pairs)
+        if status == "nonzero":
+            self.assertEqual(result["filling"], [])
+            marks = set(result["marks"])
+            self.assertEqual(result["marks"], sorted(marks))
+            self.assertLessEqual(marks, pairs)
+            self.assertEqual(len(marks & expected) % 2, 1)
+            for t in triangles:
+                self.assertEqual(len(marks.intersection(combinations(t, 2))) % 2, 0)
+        else:
+            self.assertEqual(result["marks"], [])
+            boundary = set()
+            for t in result["filling"]:
+                self.assertIn(t, triangles)
+                boundary ^= set(combinations(t, 2))
+            self.assertEqual(boundary, expected)
+            if not expected:
+                self.assertEqual(result["filling"], [])
+
+    def test_two_loops_in_one_image(self):
+        source = ["ab", "bc", "cd", "de", "ef", "fa"]
+        mapping = dict(zip("abcdef", "xyzxuv"))
+        expected = {tuple(sorted(e)) for e in ("xy", "yz", "zx", "xu", "uv", "vx")}
+        self.check_image(source, ["xyz", "xu", "uv", "vx"], mapping,
+                         "abcdef", expected, "nonzero")
+        self.check_image(source, ["xyz", "xuv"], mapping, "abcdef", expected, "boundary")
+        with self.assertRaises(ValueError):
+            agreement.map_cycle(source + ["abc"], ["xy", "yz", "zx", "xuv"],
+                                mapping, "abcdef")
+        with self.assertRaises(ValueError):
+            agreement.map_cycle(source, ["xyz", "xuv"], {"a": "x"}, "abcdef")
+
     def test_identifications(self):
         square = ["ab", "bc", "cd", "da"]
         rim = ["xy", "yz", "zx"]
@@ -20,6 +61,9 @@ class MergerRank(unittest.TestCase):
         self.assertEqual(self.map_rank(square, ["xyz"], contract), 0)
         # Contracting one side of a triangle leaves two copies of xy.
         self.assertEqual(self.map_rank(rim, rim, dict(x="x", y="y", z="x")), 0)
+        fold = dict(x="x", y="y", z="x")
+        self.check_image(rim, rim, fold, "xyz", set(), "boundary")
+        self.check_image(rim[:2], rim, fold, "xyz", set(), "absent")
         identity = {v: v for v in "xyz"}
         # Two disjoint rims have the same nonzero image.
         self.assertEqual(self.map_rank(square + rim, rim, contract | identity), 1)
@@ -74,4 +118,10 @@ class MergerRank(unittest.TestCase):
                             previous, layers, (old_dimension * dimension, 1)):
                         self.assertEqual(self.map_rank(src, dst, merger), expected)
                         self.assertEqual(agreement.inclusion(old, new)["rank"], expected)
+                    if "bcdef" in blocks:
+                        rim = ("Gregory101", "Cyril12", "cdef")
+                        triangle = tuple(sorted(("Gregory101", "Cyril12", "bcdef")))
+                        self.check_image(previous[0][0], layers[0][0], merger, rim,
+                                         set(combinations(triangle, 2)),
+                                         "boundary" if trial else "nonzero")
                 previous, old_blocks, old_dimension = layers, blocks, dimension

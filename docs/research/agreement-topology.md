@@ -699,17 +699,26 @@ council’s teaching as a whole has good reason to include the
 sufferings the council attributes to the same subject as the
 miracles. That choice removes the loop even with XII intact.
 
-Throughout these mergers the verdict loop survives. Gregory can
-take the council’s place in the triangle with 431 and 451, and
-the birth edge 431–451 still has no third supplier. The three proofs F,
-B and C now count as one verdict, leaving just the three sides
-between suffering, birth and mind. The [calculation](../../tests/test_warrant_grounds_7.py)
-finds rank one on verdicts at both steps. On grounds, pooling
-4–5 through 10 creates a class. Adding 2–3 carries it forward
-with rank one on the registered reading and kills it on the trial
-reading. Even when it survives the merger, its image under comparison
-with verdicts is zero because Gregory, XII and the combined council
-passages all agree on suffering.
+We can see exactly what the last merger does by following the
+[circuit of witnesses](../../tests/test_warrant_grounds_7.py) from
+Gregory to XII, on to the block from 4–5 through 10, and back to
+Gregory. Adding 2–3 to the block preserves all three sides on either
+reading. In the registered record, mark just the side joining XII
+to the enlarged block. Only those two witnesses supply crucifixion,
+their sole common ground for the three questions. No triangle of
+common grounds can therefore touch that side. The circuit crosses
+the mark once, whereas any sum of triangle boundaries crosses it
+an even number of times. On the fuller reading Gregory, XII and
+the enlarged block all supply suffering directly. Their single
+triangle now fills the very circuit we traced.
+
+Even on the narrower reading all three reach the verdict that the
+Word suffered, so passing to verdicts fills this circuit too. The
+rank of one on verdicts at both mergers comes from a different
+circuit. Gregory can take the council’s place in the triangle with
+431 and 451, and the birth edge 431–451 still has no third supplier.
+On the side of proofs, counting F, B and C as one verdict leaves
+just the three sides between suffering, birth and mind.
 
 Why should following documents give the same ranks as following
 proofs? Whenever each old row is contained in its image row, keep
@@ -731,6 +740,22 @@ repeated image edges cancel. A triangle boundary therefore maps to
 a triangle boundary or zero. Adding the images of a source cycle
 basis to the target boundary columns increases their rank by exactly
 the dimension of the image on first homology.
+
+To follow one argument, `map_cycle(source, target, vertex_map, vertices)`
+takes the vertices of a simple source circuit once in cyclic order.
+Its image can be more complicated. Map six successive vertices to
+$x,y,z,x,u,v$. Filling $xyz$ accounts for a cycle on the image edges,
+but leaves the loop through $u,v$ unexplained. The same boundary
+criterion used for inclusions applies to the **whole** pushed chain.
+Reduce it against the target triangle boundaries, keeping track of
+the triangles added. A zero remainder gives a filling, here the two
+faces together once $xuv$ is available. Otherwise mark the leading
+free edge of the remainder and no other free edge. Assign marks to
+pivot edges in increasing order so each reduced boundary has even
+parity. Its other edges are smaller, so each choice is forced. The
+marks then pair evenly with every boundary and oddly with the
+original image. A circuit that cancels completely already has the
+empty filling. A missing source side instead gives `absent`.
 
 ### Which agreements connect birth to mind?
 
