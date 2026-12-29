@@ -3,8 +3,9 @@
 Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
 only to this experiment and never enter the registered dialogue language.
-Use trial=COOPERATION_TRIAL to offer the extra hypothetical permission
-in any trial query. A reading still has to select it in bridges.
+Use trial=COOPERATION_TRIAL to offer cooperation in Op. 7 or
+trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life.
+A reading selects the available permissions in bridges.
 """
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -82,7 +83,29 @@ _COOPERATION_RULES = {
 }
 
 
-def _program(trial):
+# Keep the dossier key for omission and grounds. Pyrrhus uses the same
+# key for an independent, explicit identification and keeps the old rules.
+MEDIUM_TRIAL = "medium"
+MEDIUM_BRIDGES = {
+    **TRIAL_BRIDGES,
+    "medium-identifies-power": "Infer one divine power across the change of medium.",
+    "retain-op9-gloss": "Retain the full identification in Op. 9.",
+}
+_OP9_RULES = {
+    **_TRIAL_RULES,
+    "mediated": Rule(("divine",), "life-by-touch", "The Word gives life through touch."),
+    "medium": Rule(("divine", "medium-identifies-power"), "divine-both",
+                   MEDIUM_BRIDGES["medium-identifies-power"]),
+    "later": Rule(("divine", "retain-op9-gloss"), "divine-both", RULES["later"].reason),
+    "later-gloss": Rule(("divine", "retain-op9-gloss"), "divine-referent",
+                        RULES["later-gloss"].reason),
+}
+
+
+def _program(trial, act=None):
+    if trial == MEDIUM_TRIAL:
+        rules = _OP9_RULES if act == "op9" else _TRIAL_RULES
+        return QUESTIONS + ("flesh-essential",), MEDIUM_BRIDGES, rules
     if trial == COOPERATION_TRIAL:
         return QUESTIONS + ("flesh-essential",), COOPERATION_BRIDGES, _COOPERATION_RULES
     if trial:
@@ -129,7 +152,7 @@ class Grounds:
 
 def grounds(act, claim, *, omit=(), trial=False):
     """Minimal clause and permission sets for a sign, including any opposition."""
-    questions, available, rules = _program(trial)
+    questions, available, rules = _program(trial, act)
     if claim not in questions and claim not in {"!" + q for q in questions}:
         raise ValueError(f"Unknown claim {claim!r}")
     clauses = _select(acts()[act], omit, available, rules)
@@ -149,7 +172,7 @@ def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
 
 def read(act, *, bridges=(), omit=(), trial=False):
     """Evaluate one act. The trial makes the iron inference optional."""
-    return _evaluate(act, *_program(trial), bridges, omit)
+    return _evaluate(act, *_program(trial, act), bridges, omit)
 
 
 def op8_reference(*, bridges=(), omit=(), grant_joint=False):

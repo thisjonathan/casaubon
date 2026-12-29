@@ -295,6 +295,45 @@ that cause in *Opusculum* 8. On the broader reading of the exclusion
 this leaves only the objection to divine reference, where the original
 comparison yielded a conflict.
 
+### Does fire acting through matter explain the singular?
+
+The force of the iron example depends in part on what we bring back
+to it from [*Opusculum* 9, PG 91, 124C–125C](https://migne.app/pg/91/opuscula/).
+Fire burns in both comparisons. In 8 the iron too can be said to
+burn, but *δι᾿ ὕλης*, “through matter,” gives us no reason on its own
+to predicate burning of the medium in 9. What carries over to the
+miracle in both accounts is that the hand conveys life. How much
+of Cyril’s “one kindred operation” does that explain?
+
+The [dossier](../../sources/_reception/command-and-touch.json) gives
+a strong answer. Its single entry for the analogy in 9 identifies
+the same divine power in command and touch and takes that power to be
+what Cyril calls one. Deleting the entry would lose even the evidence
+that life comes through touch. To test the argument, suppose we keep
+just that much of the entry. A reader who now reasons from the constancy
+of fire’s power across the change of medium can identify one divine
+power in the miracle while still wondering whether Cyril meant to
+name the two activities together. A reader who accepts the whole entry
+has already settled the question of reference.
+
+**Agreement with 8 cannot tell these readers apart.** By the
+[shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash),
+a difference in one work can change the common conclusions only where
+the other work supplies the disputed sign. Even if the iron establishes
+identity of power, 8 needs the further inference from power to reference.
+Withhold it and only the second reader finds divine reference in 9,
+while neither finds it in 8. Allow it and the first reader too reaches
+the full gloss in 9. The very inference that makes 8 a possible witness
+to continuity removes the difference it would have to detect.
+
+This separation is an editor’s experiment. If Maximus introduces the
+fire precisely to specify what Cyril calls one, the full entry may be
+the only adequate reading. Deciding that would require the wording
+that connects the comparison to Cyril’s singular at 124C–125C. The
+isolated cue locates the medium but leaves that connection unexamined.
+Keeping the full entry, we can ask where a change of reading in an
+earlier work would still be visible.
+
 ### Can the possessive make a difference to the gloss?
 
 Imagine two readers who agree that Christ’s hand moved humanly.
@@ -701,7 +740,15 @@ PY
 python3.12 -B -m unittest tests.test_reception tests.test_warrant_receivers
 ```
 
-To compare the two readers, keep the trial clauses fixed and supply
+For the [comparison of the two fires](../../tests/test_warrant_receiver_3.py),
+pass `trial=MEDIUM_TRIAL` to `read` or `grounds`. This variant of
+`trial=True` reduces only `op9`. Select `medium-identifies-power` for
+the inference from the analogy or `retain-op9-gloss` for the complete
+entry. Either can be selected independently of `power-as-referent`.
+Omitting `divine` removes the underlying evidence for both routes.
+The separate `divine` entry in `pyrrhus` keeps its original force.
+
+To compare the two readers of the possessive, keep the trial clauses fixed and supply
 their initial permissions separately. The [independent check](../../tests/test_warrant_receivers.py)
 evaluates the signs directly for every compatible addition to each
 tested pair. An empty addition witnesses a difference already visible,
