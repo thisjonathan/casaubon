@@ -136,6 +136,67 @@ matters. This is why the second numeral in the Exposition carries
 evidence of its own. Even the weaker numerical bridge would need a
 warrant beyond the unity of the subject and the agreement of the wills.
 
+## Can we take the participants as our slots?
+
+In the [extract preserved by Eusebius, *Against Marcellus* 2.2.37](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L785),
+the Father says “let us make a human being” to the Word. The phrase
+*ὁ συμπαρών τε καὶ συμπλάττων* goes further than the address. It
+describes the Word as present and fashioning alongside. The extract
+even excludes another god capable of fashioning with the Father.
+Counting two participants in the description therefore commits us
+neither to two gods nor to two distinct acts of fashioning. The
+[surrounding quotations](../history/divine-plurals.md#the-sculptors-self-address)
+matter here because Eusebius is transmitting an argument he contests.
+
+The [local reading](../../casaubon/plurals.py) records the Father as
+speaker, the Word as addressee and both as engaged in the same work
+on the human figure. Take the Father as the reference person and
+restrict attention to this occasion of fashioning. We can now ask
+what the editor has assumed in recording joint work. Give each
+participant one label for the operation performed. **Giving both
+the same label** interprets fashioning alongside as participation
+in a single act. A reader who takes the verb to describe coordinated
+contributions to one product could give them different labels.
+That reading revises the joint attribution while keeping the address,
+the two participants and the human figure fixed. An explicit distinction
+between what each fashions, or an affirmation of the numerical identity
+of their action, would help decide between them.
+
+Under the first reading the Word alone represents the operation,
+since the Father's label is already covered. Under the second he
+leaves the Father's contribution unrepresented. Naming both passes
+the test for participants in either reading, but fails as a list of
+distinct operations in the first. This is an instance of
+[refinement on a fixed domain](theory.md#what-does-the-numeral-count).
+Equality of participants implies equality of their assigned labels.
+Each label in use thus groups one or more participants. There are
+fewer operations than participants exactly when two share a label.
+
+Why require **one operation per participant**? Suppose the Word
+also prepares the figure and we count preparation separately.
+The suggestion comes from the distinction between
+preparing and making in [§40](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L794),
+where the object is the world. We have no warrant to transfer that
+preparation to the human figure in §37. In the trial there are two
+participants and two operations, yet assigning the Word either label
+alone drops an attribution. If both prepare and both fashion, the two
+operations even have identical lists of participants. A set of those
+lists would count just one.
+
+The [assignment check](../../casaubon/counting.py) therefore rejects
+conflicting labels before grouping and requires exactly the eligible
+participants to occur. To retain several operations per participant
+one can instead take each recorded pair of participant and operation
+as a slot. Grouping pairs by participant refines grouping by operation
+precisely when pairs agreeing on the participant always agree on the
+operation. The two pairs for the Word alone disprove that implication
+in the trial.
+
+This also explains why the council's one subject poses no obstacle
+to its two natural operations. The earlier argument gives
+each **nature** a slot. Substituting the acting subject would assume
+away the distinction the Exposition records.
+
 ## Offline check
 
 The [companion](../../tests/test_inquiry_count_bridges.py) exhausts all
@@ -146,6 +207,11 @@ requirements respectively, 80 and 618 force the other count. The search
 ends after three slots. These are hypothetical assignments outside
 the registered rules.
 
+The [participant check](../../tests/test_warrant_subjects.py) compares
+class membership with equality of the supplied labels and checks
+representatives directly against the labels in use. It also checks
+the separate counts in `681`.
+
 ```sh
-python3.12 -B -m unittest -v tests.test_inquiry_count_bridges
+python3.12 -B -m unittest -v tests.test_inquiry_count_bridges tests.test_warrant_subjects
 ```

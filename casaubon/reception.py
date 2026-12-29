@@ -3,8 +3,9 @@
 Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
 only to this experiment and never enter the registered dialogue language.
-Use trial=COOPERATION_TRIAL to offer the extra hypothetical permission
-in any trial query. A reading still has to select it in bridges.
+Use trial=COOPERATION_TRIAL to offer cooperation in Op. 7 or
+trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life.
+A reading selects the available permissions in bridges.
 """
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -82,7 +83,29 @@ _COOPERATION_RULES = {
 }
 
 
-def _program(trial):
+# Keep the dossier key for omission and grounds. Pyrrhus uses the same
+# key for an independent, explicit identification and keeps the old rules.
+MEDIUM_TRIAL = "medium"
+MEDIUM_BRIDGES = {
+    **TRIAL_BRIDGES,
+    "medium-identifies-power": "Infer one divine power across the change of medium.",
+    "retain-op9-gloss": "Retain the full identification in Op. 9.",
+}
+_OP9_RULES = {
+    **_TRIAL_RULES,
+    "mediated": Rule(("divine",), "life-by-touch", "The Word gives life through touch."),
+    "medium": Rule(("divine", "medium-identifies-power"), "divine-both",
+                   MEDIUM_BRIDGES["medium-identifies-power"]),
+    "later": Rule(("divine", "retain-op9-gloss"), "divine-both", RULES["later"].reason),
+    "later-gloss": Rule(("divine", "retain-op9-gloss"), "divine-referent",
+                        RULES["later-gloss"].reason),
+}
+
+
+def _program(trial, act=None):
+    if trial == MEDIUM_TRIAL:
+        rules = _OP9_RULES if act == "op9" else _TRIAL_RULES
+        return QUESTIONS + ("flesh-essential",), MEDIUM_BRIDGES, rules
     if trial == COOPERATION_TRIAL:
         return QUESTIONS + ("flesh-essential",), COOPERATION_BRIDGES, _COOPERATION_RULES
     if trial:
@@ -129,7 +152,7 @@ class Grounds:
 
 def grounds(act, claim, *, omit=(), trial=False):
     """Minimal clause and permission sets for a sign, including any opposition."""
-    questions, available, rules = _program(trial)
+    questions, available, rules = _program(trial, act)
     if claim not in questions and claim not in {"!" + q for q in questions}:
         raise ValueError(f"Unknown claim {claim!r}")
     clauses = _select(acts()[act], omit, available, rules)
@@ -149,7 +172,7 @@ def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
 
 def read(act, *, bridges=(), omit=(), trial=False):
     """Evaluate one act. The trial makes the iron inference optional."""
-    return _evaluate(act, *_program(trial), bridges, omit)
+    return _evaluate(act, *_program(trial, act), bridges, omit)
 
 
 def op8_reference(*, bridges=(), omit=(), grant_joint=False):
@@ -174,6 +197,11 @@ def distinguishing_bridges(question, left, right, *, trial=False, admissible=Non
     no permitted addition meets the positive integer threshold.
     {frozenset()} means the empty addition is permitted and suffices.
     """
+    return theory.minimal(_separating_offers(question, left, right, trial, admissible, min_works))
+
+
+def _separating_offers(question, left, right, trial, admissible, min_works=1):
+    """Keep every successful supplied offer, including strict supersets."""
     questions, available, _ = _program(trial)
     if question not in questions:
         raise ValueError(f"Unknown question {question!r}")
@@ -209,8 +237,8 @@ def distinguishing_bridges(question, left, right, *, trial=False, admissible=Non
         candidates = {_choices(s, available) for s in admissible}
 
     # A union or a complete offer can supply the other reader's proof too.
-    return theory.minimal(s for s in candidates if compatible(s)
-                          and sum(differs(signs, s) for signs in works) >= min_works)
+    return frozenset(s for s in candidates if compatible(s)
+                     and sum(differs(signs, s) for signs in works) >= min_works)
 
 
 @dataclass(frozen=True)
@@ -219,6 +247,13 @@ class AgreementObstruction:
     readers: tuple[str, str, str]
     offer: frozenset[str]
     works: frozenset[str]
+
+
+def _obstruction(question, starts, a, b, c, offer, trial):
+    works = frozenset(work for work in acts()
+                      if read(work, bridges=starts[a] | offer, trial=trial)[question]
+                      != read(work, bridges=starts[c] | offer, trial=trial)[question])
+    return AgreementObstruction((a, b, c), offer, works)
 
 
 def reader_partition(question: str, readers: Mapping[str, Iterable[str]], *,
@@ -252,12 +287,127 @@ def reader_partition(question: str, readers: Mapping[str, Iterable[str]], *,
         shared = neighbors[a] & neighbors[c]
         if shared:
             b = next(name for name in starts if name in shared)
-            works = frozenset(work for work in acts()
-                              if read(work, bridges=starts[a] | offer, trial=trial)[question]
-                              != read(work, bridges=starts[c] | offer, trial=trial)[question])
-            return AgreementObstruction((a, b, c), offer, works)
+            return _obstruction(question, starts, a, b, c, offer, trial)
     # In a union of cliques each closed neighborhood is its entire block.
     return frozenset(frozenset(group) for group in neighbors.values())
+
+
+@dataclass(frozen=True)
+class WithdrawalFailure:
+    """A retained family, including the baseline, and its failed comparison."""
+    offers: frozenset[frozenset[str]]
+    obstruction: AgreementObstruction
+
+
+def withdrawal_failure(question: str, readers: Mapping[str, Iterable[str]], *,
+                       baseline: Iterable[Iterable[str]], optional: Iterable[Iterable[str]],
+                       trial=False) -> WithdrawalFailure | None:
+    """Return None if every retention of optional offers admits an exact partition.
+
+    Each offer is a separate test from the same starts. Include the empty
+    addition in baseline to make the starting answers mandatory. Validate
+    all offers before returning even if the baseline already fails.
+    """
+    _, available, _ = _program(trial)
+    starts = {name: _choices(start, available) for name, start in readers.items()}
+    fixed = frozenset(_choices(s, available) for s in baseline)
+    extras = dict.fromkeys(_choices(s, available) for s in optional)
+
+    # Agreement on a union is the intersection of the component relations.
+    # Intersections preserve equivalence, so a failure needs at most one extra.
+    def families():
+        yield fixed
+        for offer in extras:
+            if offer not in fixed:
+                yield fixed | {offer}
+
+    for family in families():
+        result = reader_partition(question, starts, admissible=family, trial=trial)
+        if isinstance(result, AgreementObstruction):
+            return WithdrawalFailure(family, result)
+    return None
+
+
+@dataclass(frozen=True)
+class MinimumWithdrawal:
+    """Fewest whole offers removed from the full family and a surviving witness."""
+    removed: frozenset[frozenset[str]]
+    obstruction: AgreementObstruction
+
+
+def minimum_withdrawal(question: str, readers: Mapping[str, Iterable[str]], *,
+                       baseline: Iterable[Iterable[str]], optional: Iterable[Iterable[str]],
+                       trial=False) -> MinimumWithdrawal | None:
+    """Minimize distinct optional offers withdrawn while keeping the baseline.
+
+    Return None if every retention admits a partition. An empty removal set
+    witnesses failure on the full family. Offers in both inputs are fixed.
+    """
+    questions, available, _ = _program(trial)
+    if question not in questions:
+        raise ValueError(f"Unknown question {question!r}")
+    starts = {name: _choices(start, available) for name, start in readers.items()}
+    fixed = frozenset(_choices(s, available) for s in baseline)
+    full = fixed.union(_choices(s, available) for s in optional)
+    separators = {}
+    for a, c in combinations(starts, 2):
+        separators[a, c] = separators[c, a] = _separating_offers(
+            question, starts[a], starts[c], trial, full)
+
+    best = None
+    for a, c in combinations(starts, 2):
+        for b in starts:
+            if b == a or b == c:
+                continue
+            # Every failure through b must remove at least this union.
+            removed = separators[a, b] | separators[b, c]
+            if not removed.isdisjoint(fixed):
+                continue
+            if best is not None and len(removed) >= len(best.removed):
+                continue
+            surviving = separators[a, c] - removed
+            if surviving:
+                offer = min(surviving, key=lambda s: (len(s), sorted(s)))
+                witness = _obstruction(question, starts, a, b, c, offer, trial)
+                best = MinimumWithdrawal(removed, witness)
+                if not removed:
+                    return best
+    return best
+
+
+def profile_bridges(required: Iterable[tuple[str, str]], *,
+                    forbidden: Iterable[tuple[str, str]] = (),
+                    trial=False, given=(), admissible=None):
+    """Minimal shared additions proving every required and no forbidden sign.
+
+    Each pair is (work, sign), with ! marking a denial. Unlisted signs
+    are unconstrained. Keep all local clauses. If supplied, admissible
+    lists complete assignments, of which only extensions of given qualify.
+    An empty family means impossible, {frozenset()} needs no addition.
+    """
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    works = acts()
+
+    def routes(work, sign):
+        if work not in works:
+            raise ValueError(f"Unknown work {work!r}")
+        return {g.bridges for g in grounds(work, sign, trial=trial)}
+
+    proofs = {given}
+    for work, sign in required:
+        local = routes(work, sign)
+        unions = (prior | route for prior in proofs for route in local)
+        proofs = theory.minimal(s for s in unions if not _RIVALS <= s)
+    blocks = {route for work, sign in forbidden for route in routes(work, sign)}
+
+    # Shrinking to a proof cannot introduce a forbidden sign, but the
+    # smaller assignment may itself be absent from a supplied family.
+    candidates = proofs
+    if admissible is not None:
+        choices = (_choices(s, available) for s in admissible)
+        candidates = (s for s in choices if any(p <= s for p in proofs))
+    return theory.residual((s for s in candidates if not any(b <= s for b in blocks)), given)
 
 
 def common_bridges(claim, *, trial=False, given=()):
@@ -267,14 +417,7 @@ def common_bridges(claim, *, trial=False, given=()):
     requires no further permission. Combine permissions only after finding
     the separate proofs, so no document can borrow another's clauses.
     """
-    _, available, _ = _program(trial)
-    given = _choices(given, available)
-    family = {given}
-    for act in acts():
-        routes = grounds(act, claim, trial=trial)
-        unions = (prior | route.bridges for prior in family for route in routes)
-        family = theory.minimal(s for s in unions if not _RIVALS <= s)
-    return theory.residual(family, given)
+    return profile_bridges(((act, claim) for act in acts()), trial=trial, given=given)
 
 
 def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
@@ -284,22 +427,11 @@ def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
     compatible choices. Only sets extending given qualify. An empty family
     means impossible, while {frozenset()} means given already works.
     """
-    _, available, _ = _program(trial)
-    given = _choices(given, available)
-    routes = common_bridges(claim, trial=trial, given=given)
+    works = acts()
     opposite = claim[1:] if claim.startswith("!") else "!" + claim
-    forbidden = {g.bridges for act in acts() for g in grounds(act, opposite, trial=trial)}
-
-    # Without further restrictions, shrinking to a proof cannot add opposition.
-    # A supplied family, however, need not contain that smaller assignment.
-    if admissible is None:
-        candidates = (given | route for route in routes)
-    else:
-        candidates = (_choices(s, available) for s in admissible)
-    solutions = (s for s in candidates
-                 if given <= s and any(route <= s for route in routes)
-                 and not any(block <= s for block in forbidden))
-    return theory.residual(solutions, given)
+    return profile_bridges(((act, claim) for act in works),
+                           forbidden=((act, opposite) for act in works),
+                           trial=trial, given=given, admissible=admissible)
 
 
 def _joint_withdrawals(joint, given, allowed_cuts, claim, opposite, trial):

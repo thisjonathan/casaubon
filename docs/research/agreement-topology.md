@@ -654,10 +654,46 @@ are $r>0$ rows with crossings, adding the first crossing to each of
 the other $r-1$ gives the remaining independent kernel generators.
 If no row meets both sides, the verdict class has no preimage.
 
-In the [registered comparison](../../tests/test_warrant_grounds_1.py),
-431 stands alone in $X$ and meets birth. The component containing
-Cyril XII and Leo has two separate contacts with mind, Gregory and
-553. Their pair dies, and the isolated birth contact has no partner.
+What if the arguments for suffering already form a loop before we
+ask about mind or birth? The contacts still decide whether a class
+crosses from mind to birth, but they can miss a loss within suffering
+itself. The [merger argument](#which-loops-survive-a-merger) applies
+again because $W=Y\cup Z$ is contractible. Put $L=X\cap W$ and let
+$E$ be the space of contact selections even in each component of $X$.
+The same exact sequence now gives
+
+$$
+0\longrightarrow H_1(X)/\operatorname{im}(H_1(L)\to H_1(X))
+\longrightarrow H_1(X\cup W)\longrightarrow E\longrightarrow 0.
+$$
+
+Every even selection therefore lifts to a class on grounds. Two
+lifts differ by a class from $X$, which bounds in the full simplex
+on the vertices of $X$. Hence the crossing test gives the image
+rank for **any** $X$ under the same intersection hypotheses. The
+dimension of the left term adds equally to the source and the kernel.
+The optional call `component_map(X, Y, Z, allow_internal=True)` reports
+this contribution as `internal`. We subtract the rank of the map from
+$H_1(L)$ because a loop in $L$ that already bounds in $X$ costs
+nothing when we adjoin $W$.
+
+To see the two stages of loss, let $Y$ be the simplex on $abce$
+and $Z$ the edge $de$. Compare the graphs with edges $ab,bc,ac,cd$
+and $ab,bc,cd,ad$. Each has a single component with one contact
+on $a,b,c$ and another at $d$. In the first graph $Y$ fills the
+triangle $abc$ as soon as we form the grounds complex. In the second,
+the contact on $a,b,c$ is only a path. The circuit $abcda$ survives
+on grounds and dies when verdicts fill $abcd$. Thus both graphs
+supply one crossing, yet the second has two independent classes on
+grounds where the first has one. Only the second loses a class in
+the passage to verdicts.
+
+In the [registered comparison](../../tests/test_warrant_grounds_1.py)
+the suffering complex has no internal loop. Its filled simplex on
+553, Cyril XII and Leo meets the edge from Cyril XII to Gregory
+only at Cyril XII, while 431 stands alone and meets birth. Gregory
+and 553 give the larger component two separate contacts with mind.
+Their pair dies, and the isolated birth contact has no partner.
 This accounts for both the one-dimensional kernel and the
 one-dimensional cokernel.
 
@@ -741,36 +777,136 @@ In the [Second Letter](https://earlychurchtexts.com/main/cyrilofalex/second_lett
 Cyril describes the flesh as *ἐμψυχωμένην ψυχῇ λογικῇ*, animated by
 a rational soul. At [Chalcedon](../../sources/05-chalcedon/README.md)
 we take a rational human soul to warrant `mind(word)`. Applying that
-reading here would let all three witnesses in the second triangle
-affirm the mind directly. The [comparison](../../tests/test_agreement_topology.py#L118-L135)
-keeps Leo’s reading fixed while we vary Gregory and Cyril.
+reading to the flesh the Word united to himself would give 431 the
+same premise. A reader who takes the phrase to describe how the flesh
+is animated could reasonably ask where Cyril attributes the powers of
+that soul to the Word. The [record for 431](../../sources/04-ephesus/case.json#L4-L23)
+leaves the question open. Here we rely on the wording quoted above.
+The linked edition was not consulted.
 
-| Additional direct grants | Loops on grounds | Loops on verdicts |
-| --- | ---: | ---: |
-| Neither | 1 | 1 |
-| Crucifixion for Gregory | 0 | 1 |
-| Human mind for Cyril’s Second Letter | 1 | 0 |
-| Both | 0 | 0 |
+### What does Gregory’s title add if the council already affirms suffering?
 
-The two single additions each leave one loop, but on opposite sides
-of the comparison. Gregory already agrees with Cyril XII and 553 on
-suffering, so his new premise closes the gap in their grounds alone.
-Cyril’s new affirmation of the mind fills the loop through Chalcedon
-that appeared only when we compared conclusions.
+If we take [Anathema 3](#what-did-the-council-itself-say) to warrant P
+directly, Gregory, Cyril XII and 553 already share a premise. Counting
+independent loops would obscure what “the Crucified” can still contribute.
+Suppose we set aside the triangle itself, retaining all three agreements
+in pairs. Could another witness join each pair in a common argument?
 
-We can also change the rule of inference while keeping the excerpts
-fixed. The [birth rule](../../casaubon/corpus.py) transfers the birth
+The [eight comparisons](../../tests/test_warrant_grounds_4.py) vary P
+at 553, K at Gregory and the mind at 431 independently, keeping Leo’s
+sole premise K fixed. Across the 22 records, the Gregory–XII–553 rim
+generates the only independent loop on grounds of birth, mind and
+suffering precisely when both P at 553 and K at Gregory are withheld.
+Either addition fills the triangle. Only K at Gregory lets Leo join
+each pair in inferring suffering from crucifixion. The three triangles
+through Leo then fill the rim even with its own face removed. Without
+K at Gregory no remaining triangle covers the Gregory–XII edge. And
+if *dicitur* merely reports someone else’s words, Leo loses the one
+premise that lets him supply this alternative.
+
+With Anathema 3 entered, the first Betti number is zero on both
+readings of Gregory. To see what the count misses, take any two
+fillings of the same rim and keep the triangles used in exactly one
+of them. The result is a binary 2-cycle. Every edge occurs
+an even number of times, since the two copies of the rim cancel.
+Conversely, adding any such collection to a filling toggles its
+triangles without changing the rim. We can therefore dispense with
+a triangle used in a filling exactly when some 2-cycle contains
+it. Here the four faces of the tetrahedron with Leo do
+exactly that. Without Gregory’s K, the uncovered Gregory–XII edge
+rules out **every** such collection. The question about Letter 101
+is thus whether its title warrants a second route to an agreement
+already secured by the council’s language of suffering.
+
+On verdicts the Passion triangle always bounds. The two routes from
+431 through Chalcedon and back by 553 or Gregory represent the same
+nonzero class until we grant the mind at 431. Each then gains its
+missing return edge on grounds and becomes a filled mind triangle
+on both comparisons. Each would still bound without its own face,
+since [681, Exposition following the five synods](../../sources/07-wills/case.json#L8-L15)
+shares the mind premise with all three vertices. The verdict count
+therefore falls from one to zero with this reading of Cyril alone.
+Since the only possible generator on grounds always bounds on verdicts,
+the inclusion has rank zero in every trial. Of the three
+edits only the one at 553 leaves the edited witness’s full closure
+unchanged.
+
+Although the verdict count responds only to Cyril, **one circuit
+on common grounds needs both readings**. The only new edge K gives Gregory is the one
+to Leo, since he already shares P with XII and the mind with 553.
+Every new edge supplied by Cyril’s reading touches 431. A triangle
+requiring both additions would therefore need an edge between 431
+and Leo, who have no common proof on these questions.
+
+Four vertices suffice. Follow 431–Gregory–Leo–553–431. On grounds the
+mind at 431 supplies both edges incident to 431, while K at Gregory
+supplies his edge with Leo. On verdicts all four already agree on
+suffering, so the circuit bounds from the start. On grounds it bounds
+as soon as it exists. The Gregory–553 diagonal divides it into a mind
+triangle and a crucifixion triangle. Traversing their perimeters in
+opposite directions along the diagonal still counts the same edge
+twice over $\mathbf F_2$, so it cancels. Even if we withhold both
+triangles, we can join the three sides of the first to 681 and those
+of the second to Cyril XII. The six triangles again leave just the
+outer rim, since each spoke also occurs twice. Those four edges alone
+carry a nonzero class. Even the six triangles admit a substitution.
+The [letter of 382 on full humanity](../../sources/03-constantinople/case.json#L32-L34)
+supplies the same mind premise as 681, so either witness can fill
+the first half while XII fills the second.
+
+The [named circuit check](../../casaubon/agreement.py) applies the
+same argument to both examples. In `cycle_filling(facets, vertices,
+exclude=...)` the vertices trace the rim once in order, with the last
+joined back to the first. A missing edge makes the rim `absent`.
+Otherwise the calculation keeps every edge and lists all triangle
+faces of the facets before striking out the specified triples. This
+matters for Leo, since discarding the whole tetrahedron would also
+discard the three faces we need. The inclusion calculation now starts
+from the bare rim. Its only nonempty cycle is the entire rim, since
+at each vertex taking one edge forces the other. Hence any nonzero
+kernel generator gives a `boundary` with an explicit list of triangles.
+If the kernel is zero the rim is `nonzero` under those exclusions.
+The [tests](../../tests/test_warrant_grounds_4.py) check the list by
+cancelling pairs of edges. Which of 382 and 681 appears in a filling
+carries no implication about the historical priority of either proof.
+
+### Why deleting witnesses cannot reopen the loop once 553 grants P
+
+The [contact test](#which-agreements-connect-birth-to-mind) requires
+that no witness belong to all three questions. Granting the mind at
+431 breaks that hypothesis. The [simplex attachment argument](#which-loops-survive-a-merger)
+still applies, now to simplices of witnesses. Whenever the next simplex
+meets the preceding union in a simplex or the empty set, the intersection
+has zero reduced zeroth homology, so no new first homology arises.
+Restricting to any selection of witnesses simply restricts each such
+intersection to a smaller simplex or the empty set.
+
+With Anathema 3 entered, begin with the mind simplex and attach the
+birth edge 431–451. They meet at 451 or along the whole edge. The
+direct suffering triangle Gregory–XII–553 meets this union along
+Gregory–553. Finally attach the simplex of witnesses who grant K.
+Without Gregory it meets the preceding union along XII–553, and with
+him it meets it in the entire direct suffering triangle. The remaining
+proof of suffering at 431 contributes only a vertex already present.
+This accounts for vanishing first homology on grounds under every
+witness restriction. Withholding a face while keeping its witnesses,
+as we did to isolate Leo’s contribution, need not preserve those
+intersections.
+
+The verdict loop through Chalcedon also depends on the direction of
+the inference about birth. The [birth rule](../../casaubon/corpus.py) transfers the birth
 of the child to the Word under `sameperson(child,word)`. Adding its
 converse for this predicate alone gives exactly one new verdict across
 the collection. At 553 we can now attribute the birth to the child.
-All three witnesses in the second triangle therefore agree on the
-birth and fill its face. None of these trials alters the registered
+The witnesses at 431, 451 and 553 therefore agree on the birth and
+fill that face. None of these trials alters the registered
 readings or rules.
 
 ### What survives every exact presentation?
 
-The loop through Chalcedon survives on verdicts, yet one of its sides
-is missing on common grounds. To follow a loop through every possible
+Under the registered readings and rules the loop through Chalcedon
+survives on verdicts, yet one of its sides is missing on common
+grounds. To follow a loop through every possible
 record of the same conclusions, we must first find it on the sparsest
 record. The [least presentation theorem](alternative-grants.md#when-is-a-shortest-record-unavoidable)
 gives each witness indispensable premises $R_d$. Every set of direct
@@ -830,7 +966,71 @@ on neither decision. Reading Gregory’s adjective as capacity alone
 would change his conclusions and take us outside this interval, though
 it would leave the three grounds for the Cairo circuit untouched.
 
-In general, the endpoint image consists precisely of the full classes
+Could a fuller reading of Cairo change the grounds of agreement even
+when two editors give the same answers to our questions? According to
+the [local account of §8, p. 5](../../sources/07-wills/README.md),
+each nature has its own will and energy. A reader who takes the natural
+wills to correspond one for one with the natures could count back from
+two wills to two natures. The [mapping of §8](../../sources/07-wills/case.json#L34-L39)
+counts two natural wills and one personal will. It leaves the proposed
+correspondence and the count of natures unstated.
+
+Keep Cairo (2014) and Constantinople III (681), but take Chalcedon
+(451) as the third witness. Cairo and 681 share the count of two
+natural wills, while Cairo §§4–5 and
+[Chalcedon’s final confession](../../sources/05-chalcedon/README.md)
+reject division. For the third side ask whether the councils rule out
+*exactly one nature*. Both Chalcedon and [681, following the five
+synods](../../sources/07-wills/case.json#L8-L15) grant two natures,
+so the [exact count rule](../../casaubon/corpus.py#L94-L101) gives
+them a common argument for the denial. Each pair shares just one of
+the three answers. Drop any question and the corresponding side
+disappears, even if we admit all 22 witnesses. A path through another
+document cannot restore a missing agreement between the pair itself.
+
+The [calculation](../../tests/test_warrant_grounds_3.py) follows those
+same three edges first among the three witnesses alone and then in the
+whole collection. Both give the results below. Each row starts afresh
+from the registered grants. Where the rim bounds, a single triangle
+suffices. Where it remains nonzero, even a patch of triangles fails.
+
+| Grant added at Cairo | Common grounds | Verdicts |
+| --- | --- | --- |
+| None | nonzero | nonzero |
+| `!count(natures,one)` | nonzero | boundary |
+| `count(natures,two)` | boundary | boundary |
+| `count(personalwills,one)` | nonzero | nonzero |
+
+The two additions about natures agree on every selected verdict. If Cairo
+merely denies one nature, however, the councils reach that denial
+from a premise Cairo lacks. Neither council grants the denial directly,
+so intersecting the three records before drawing inferences loses
+both routes. Granting two natures instead lets all three use the
+councils’ argument. Repeating the personal count changes nothing
+because §8 already supplies it.
+
+Of the other nineteen witnesses, [Constantinople II (553)](../../sources/06-one-nature/case.json)
+looks especially promising as a way to fill the gap. Anathemas 4–5
+reject division and 7–8 supply the count of two natures, so 553 can
+take Chalcedon’s place on the rim.
+Yet only Cairo and 681 supply two natural wills. At baseline this is
+their sole agreement among the three questions, and it remains their
+only shared argument when Cairo grants the denial alone. In each
+surviving rim the edge from Cairo to 681 thus occurs once, while it
+occurs in no available triangle boundary. Even a sum of boundaries
+cannot supply it.
+
+Both additions about natures are hypothetical. An explicit count of
+two natures in Cairo or evidence that the authors intended the one-to-one
+correspondence would strengthen the second reading. We used the local
+summaries and mappings without consulting the linked editions. Either
+addition changes Cairo’s closure, and the two new closures differ even
+though our three questions cannot tell them apart. Ask whether Cairo
+rules out *three* natures and only the exact count yields that denial.
+Persistence within the original family of exact presentations cannot
+decide between these readings.
+
+Within a fixed family, the endpoint image consists precisely of the full classes
 that admit a single representative throughout. Such a cycle must occur
 at the least end, and the factorization argument keeps every nonzero
 image nonbounding along the way. This says nothing about uniqueness
@@ -977,24 +1177,51 @@ four withdrawals and two additions. The John experiments in the
 [documentary scale check](../../tests/test_presentations.py) each
 start with the unmodified collection.
 
-The order in which we list Gregory and Cyril cannot affect whether
-they share a premise. Both `triangle_class` and `incidence` accept
-finite iterables of facets, each itself a finite iterable of hashable,
-mutually sortable document labels. Either level may be read just once.
-Both functions retain the maximal nonempty sets of labels in sorted
-form before computing with them. Every face of a discarded subset
-already belongs to a retained facet, so this preserves both the
-triangle boundaries and the components of every intersection.
-In the [Passion and title example](../../tests/test_warrant_triangle_map.py),
-reversing every facet therefore leaves the Gregory–Cyril–553 loop
-nonzero. Supplying the two collections as iterators still gives three
-isolated witnesses in the intersection and one relation between their
-columns.
+Why does pairing the title with the human mind give no loop?
+Our [reading of Letter 101](../../sources/12-gregory/case.json) takes
+the human mind from Gregory’s answer to his opponent and the Marian
+title from an earlier passage. Reading only the maxim about healing
+would lose Gregory’s explicit affirmation of the mind. The [record for
+553](../../sources/06-one-nature/case.json) likewise draws on different
+passages, Anathemas 4–5 for the mind and 6 for the title. Keeping
+both passages in each document gives us the same edge between Gregory
+and 553 on both questions. Even if we list the
+suppliers of the mind claim in reverse order, that edge occurs only
+once in the union. It survives on its own when we select just these
+two witnesses. In the full intersection, 681 joins them in a filled
+triangle, while 451 stands alone. These two components meet different
+title components, so their columns are independent. The first Betti
+number is zero both locally and globally.
+
+The functions `comparison`, `triangle_class` and `incidence` accept
+finite iterables of facets, each a finite iterable of hashable,
+mutually sortable document labels. Either level
+may be read just once. Before comparing components or computing
+boundaries, `comparison` retains the maximal nonempty sets on each
+side and sorts their labels. Sorting gives each edge a single ordered
+pair of endpoints in the boundary calculation.
+
+Keeping only maximal sets has a different purpose. Under the
+[title rule](../../casaubon/corpus.py), 553 and [1994](../../sources/04-ephesus/case.json)
+can derive the title because both identify the Word as divine and
+affirm that Mary bore him in his humanity. Their edge already
+belongs to the larger group that
+grants the title directly. Omitting the smaller set from the table
+preserves the edge, though the table alone can no longer tell us
+about that second proof.
+
+Every discarded nonempty set lies in a retained facet, so the two
+complexes and hence their union and intersection keep exactly the
+same nonempty faces. In the [Passion and title example](../../tests/test_warrant_triangle_map.py),
+the three isolated witnesses in the intersection still give one
+relation, even when both collections arrive as iterators.
 
 What remains of that relation if we read only Gregory, Cyril XII,
 553 and Leo? A shared proof still belongs to every smaller group of
 its suppliers. Thus for a selection $W$, a nonempty family survives
 exactly when it lies in $F \cap W$ for some original facet $F$.
+If $F \subseteq G$, then $F \cap W \subseteq G \cap W$, so removing
+contained sets before selection preserves every such restriction.
 We must intersect **every** facet on both sides with the same $W$.
 For instance, the title facet also contains 681 and 1994. Dropping
 the whole facet would erase the agreement between Gregory and 553

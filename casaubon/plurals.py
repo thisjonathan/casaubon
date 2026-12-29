@@ -3,8 +3,9 @@
 from dataclasses import dataclass
 from typing import NamedTuple
 
+from .corpus import Rule
 from .explore import Model
-from .theory import compatible
+from .theory import Basis, compatible, supports
 
 
 @dataclass
@@ -44,6 +45,45 @@ def assess_verse(choice: VerseChoice) -> VerseAssessment | None:
     reply = choice.singulars[choice.cited]
     same = None if choice.verb is None or reply is None else choice.verb == reply
     return VerseAssessment(distance > 0, abs(distance) <= 2, same)
+
+
+def creation_replies() -> dict[str, dict[str, set[str]]]:
+    """Keep turns within one discussion. Only the midrash names two audiences."""
+    choices = verse_choices()
+
+    def citation(reader):
+        row = choices[reader, 1]
+        return {"cites_1_27"} if (row.plural, row.cited) == (26, 27) else set()
+
+    return {
+        "Genesis Rabbah 8.9": {
+            "visitors": citation("Genesis Rabbah 8.9") | {"singular_possessive"},
+            "students": {"first_pair_distinguished", "later_man_woman_presence"},
+        },
+        "Sanhedrin 38b": {
+            "objection": citation("Sanhedrin 38b"),
+            "why_plural": {"household_consultation"},
+        },
+    }
+
+
+def adequacy_rules(*, allow_later_generation: bool) -> dict[str, Rule]:
+    """Score the supplied material. Only a single turn can witness both tasks
+    in one reply. A pool can cover both tasks across different replies.
+    """
+    rules = {
+        "singular": Rule(("cites_1_27",), "rebuttal",
+                         "The cited singular challenges the inference to several gods."),
+        "consultation": Rule(("household_consultation",), "explanation",
+                             "Consulting the household gives a reason for plural speech."),
+        "together": Rule(("rebuttal", "explanation"), "both_tasks",
+                         "The material under review meets both tests."),
+    }
+    if allow_later_generation:
+        rules["generation"] = Rule(
+            ("first_pair_distinguished", "later_man_woman_presence"), "explanation",
+            "The wording can anticipate how subsequent humans come to be.")
+    return rules
 
 
 # Binary rows relate speaker to addressee, principal to adviser, or
@@ -142,3 +182,74 @@ def assess_need(scene: Model) -> dict[tuple, str]:
         task: outcomes[task in facts["needs"], task in facts["denies_need"]]
         for task in facts["delegates"]
     }
+
+
+# Confusion §171 speaks generally. Only §§180–182 supply the occasion
+# for the execution and its purpose.
+CORRECTION_BASELINE = frozenset({
+    "correction_can_help", "others_execute", "preserve_divine_goodness",
+})
+
+
+def correction_supports() -> Basis:
+    """Editorial trials for the benefit of the Babel penalty to the builders.
+
+    The purpose explains the choice of executors. It supplies no permission
+    to credit God with a particular good outcome.
+    """
+    inputs = CORRECTION_BASELINE | {
+        "apply_to_babel", "actual_benefit", "credit_good_to_god",
+        "executor_only_credit", "delegation_excludes_benefit",
+    }
+    return supports(inputs, {
+        "scope": Rule(("correction_can_help", "apply_to_babel"), "possible_benefit",
+                      "The possibility of correction extends to this penalty."),
+        "actuality": Rule(("actual_benefit",), "possible_benefit",
+                          "What benefited the builders could benefit them."),
+        "credit": Rule(("actual_benefit", "credit_good_to_god"), "divine_credit",
+                       "Credit God with the good achieved through correction."),
+        "exclusive": Rule(("others_execute", "executor_only_credit"), "!divine_credit",
+                          "Only those who inflict the penalty can receive credit."),
+        "exclude": Rule(("others_execute", "delegation_excludes_benefit"), "!actual_benefit",
+                        "A penalty inflicted by others does no good to the builders."),
+    })
+
+
+def correction_responses(additions: set[str] | frozenset[str]) -> tuple[
+        frozenset[str], frozenset[str]]:
+    """Signed answers before and after withholding the builders' improvement."""
+    basis = correction_supports()
+    questions = ("possible_benefit", "actual_benefit", "divine_credit")
+
+    def answers(given):
+        report = basis.report(given, questions)
+        return frozenset(
+            sign for question, pair in zip(questions, report)
+            for sign, requests in zip((question, "!" + question), pair)
+            if frozenset() in requests
+        )
+
+    # Start again from inputs so consequences lose only the withdrawn support.
+    initial = CORRECTION_BASELINE | additions
+    return answers(initial), answers(initial - {"actual_benefit"})
+
+
+def babel_supports() -> Basis:
+    """Editorial trials for Against Julian IV.15, with sufficiency borrowed from I.33."""
+    inputs = {"trinitarian", "hinders_building", "equal_honour", "exhaustive_address",
+              "sufficient", "executors_addressed", "executors_needed", "addressees_execute"}
+    # The converse (addressees execute) supplies no exclusion of other actors.
+    return supports(inputs, {
+        "address": Rule(("trinitarian",), "internal_address",
+                        "The Trinity addresses itself."),
+        "rank": Rule(("internal_address", "equal_honour"), "rank_rebuttal",
+                     "Internal address answers the proposed inference to peers."),
+        "effect": Rule(("hinders_building",), "moral_gap",
+                       "The work can stop without a change of character."),
+        "scope": Rule(("internal_address", "exhaustive_address"), "no_outside_address",
+                      "The internal reading accounts for every addressee."),
+        "address_limit": Rule(("no_outside_address", "executors_addressed"),
+                              "no_outside_execution", "Only addressees can act."),
+        "need_limit": Rule(("sufficient", "executors_needed"), "no_outside_execution",
+                           "An outsider could act only if indispensable."),
+    })

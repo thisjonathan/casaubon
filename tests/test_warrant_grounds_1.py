@@ -1,4 +1,5 @@
 """Compare the component certificate with the inclusion on document faces."""
+import inspect
 import unittest
 
 from casaubon import agreement, theory
@@ -20,12 +21,17 @@ class ComponentMap(unittest.TestCase):
                           image_rank(grounds, verdicts)), expected)
         return grounds, verdicts
 
+    def extended_map(self, *families):
+        self.assertIn("allow_internal", inspect.signature(self.component_map).parameters)
+        return self.component_map(*map(iter, families), allow_internal=True)
+
     def check_map(self, grants, questions, expected):
         supports = theory.supports(frozenset.union(*grants.values())).requirements
         families = [agreement.maximal(
             [key for key, facts in grants.items() if support <= facts]
             for support in supports[q]) for q in questions]
         result = self.component_map(*map(iter, families))
+        self.assertEqual(self.extended_map(*families), dict(result, internal=0))
         self.assertEqual((result["source"], result["target"], result["rank"]), expected)
         source, target, rank = expected
         self.assertEqual((result["kernel"], result["cokernel"]), (source - rank, target - rank))
@@ -82,6 +88,37 @@ class ComponentMap(unittest.TestCase):
                                      ["absent", "nonzero"])
                     self.assertNotIn(("431", "Gregory101"), g)
                     self.assertIn(("431", "Gregory101"), v)
+
+    def test_internal_cycles_with_identical_contacts(self):
+        y, z = ["abce"], ["de"]
+        results = []
+        for x, internal in [(["ab", "bc", "ac", "cd"], 0),
+                            (["ab", "bc", "cd", "ad"], 1)]:
+            with self.assertRaisesRegex(ValueError, "vanishing first homology"):
+                self.component_map(x, y, z)
+            self.assertEqual(agreement.betti1(agreement.maximal(x)), 1)
+            result = self.extended_map(x, y, z)
+            results.append(result)
+            self.assertEqual(result["internal"], internal)
+            self.assertEqual(result["by_component"], [dict(Y=[list("abc")], Z=[["d"]])])
+            dimensions = tuple(result[k] for k in ("source", "target", "rank", "kernel", "cokernel"))
+            self.assertEqual(dimensions, (1 + internal, 1, 1, internal, 0))
+            grounds, verdicts = map(agreement.maximal, (x + y + z, ["abcd"] + y + z))
+            full = agreement.inclusion(grounds, verdicts)
+            target = agreement.betti1(verdicts)
+            self.assertEqual(dimensions, (agreement.betti1(grounds), target, full["rank"],
+                                          len(full["kernel"]), target - full["rank"]))
+        self.assertEqual(results[0]["contacts"], results[1]["contacts"])
+
+    def test_intersection_cycle_already_bounds_in_x(self):
+        # The cone from d fills abc in X. The separate loop dfg survives adjoining Y and Z.
+        x = ["abd", "bcd", "acd", "df", "fg", "gd"]
+        y, z = ["abce"], ["de"]
+        result = self.extended_map(x, y, z)
+        self.assertEqual((result["internal"], result["source"], result["rank"],
+                          result["kernel"]), (1, 2, 1, 1))
+        full = agreement.inclusion(x + y + z, ["abcdfg"] + y + z)
+        self.assertEqual((full["rank"], len(full["kernel"])), (1, 1))
 
     def test_two_mixed_components_share_one_image(self):
         result = self.component_map(["ab", "cd", "e"], ["acf"], ["bdf"])

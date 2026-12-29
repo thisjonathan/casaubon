@@ -29,12 +29,17 @@ def maximal(families):
     return tuple(tuple(sorted(f)) for f in ordered(sets) if f and not any(f < g for g in sets))
 
 
+def _faces(facets, size):
+    # Over F₂ the same face must cancel even when traversed in reverse.
+    return {face for f in facets for face in combinations(sorted(set(f)), size)}
+
+
 def edges(facets):
-    return {e for f in facets for e in combinations(f, 2)}
+    return _faces(facets, 2)
 
 
 def _triangles(facets):
-    return {t for f in facets for t in combinations(f, 3)}
+    return _faces(facets, 3)
 
 
 def boundaries(facets):
@@ -92,7 +97,12 @@ def _inclusion(source, target):
             raise ValueError(f"Target lacks source face {face!r}")
 
     old_edges = edges(source)
-    old = _triangles(source)
+    kernel, free = _reduce_triangles(old_edges, _triangles(source), _triangles(target))
+    return dict(rank=betti1(source) - len(kernel), kernel=kernel), free
+
+
+def _reduce_triangles(old_edges, old, triangles):
+    """Find new boundaries supported on old_edges and track their fillings."""
     basis = {}
     kernel = []
 
@@ -100,7 +110,7 @@ def _inclusion(source, target):
     def order(t):
         return (t not in old, len(set(combinations(t, 2)) - old_edges), t)
 
-    for triangle in sorted(_triangles(target), key=order):
+    for triangle in sorted(triangles, key=order):
         column = set(combinations(triangle, 2))
         filling = {triangle}
         while column:
@@ -116,7 +126,36 @@ def _inclusion(source, target):
             filling ^= chain
     # Columns with source pivots span the target boundaries on source edges.
     # Clearing them preserves cycles and leaves a unique representative.
-    return dict(rank=betti1(source) - len(kernel), kernel=kernel), old_edges - basis.keys()
+    return kernel, old_edges - basis.keys()
+
+
+def cycle_filling(facets, vertices, *, exclude=()):
+    """Check a simple rim over F₂. List sortable vertices once in cyclic order.
+
+    Omit unordered triangle triples from the boundary matrix only. Missing
+    triples have no effect. Return status 'absent' for a missing rim edge,
+    'nonzero' for a surviving class, or 'boundary' with a sorted filling
+    (not necessarily shortest). Otherwise the filling list is empty.
+    """
+    walk = tuple(vertices)
+    if len(walk) < 3 or len(set(walk)) != len(walk):
+        raise ValueError("Expected at least three distinct vertices without repeats")
+    omitted = set()
+    for triple in exclude:
+        triangle = tuple(sorted(triple))
+        if len(triangle) != 3 or len(set(triangle)) != 3:
+            raise ValueError("Expected three distinct vertices per excluded triangle")
+        omitted.add(triangle)
+    rim = {tuple(sorted((walk[i - 1], v))) for i, v in enumerate(walk)}
+    facets = maximal(facets)
+    if not rim <= edges(facets):
+        return dict(status="absent", filling=[])
+    # A simple rim has just one nonempty binary cycle, so any kernel
+    # generator of its inclusion into the retained two-skeleton fills it.
+    kernel, _ = _reduce_triangles(rim, set(), _triangles(facets) - omitted)
+    if kernel:
+        return dict(status="boundary", filling=kernel[0]["filling"])
+    return dict(status="nonzero", filling=[])
 
 
 def triangle_class(facets, vertices):
@@ -212,17 +251,21 @@ def components(facets):
     return sorted(sorted(group) for group in groups)
 
 
+def _intersections(left, right):
+    return (set(a).intersection(b) for a in left for b in right)
+
+
 def incidence(left, right):
     """The component map in Mayer–Vietoris. Parallel edges must stay distinct."""
     left, right = maximal(left), maximal(right)
     sides = [components(faces) for faces in (left, right)]
     places = [{x: i for i, xs in enumerate(side) for x in xs} for side in sides]
-    shared = components(set(a).intersection(b) for a in left for b in right)
+    shared = components(_intersections(left, right))
     columns = [{(i, lookup[group[0]]) for i, lookup in enumerate(places)} for group in shared]
     return dict(components=sides, intersection=shared, kernel=len(shared) - rank(columns))
 
 
-def component_map(x, y, z):
+def component_map(x, y, z, *, allow_internal=False):
     """Certify H₁(X ∪ Y ∪ Z) → H₁(Δ(vertices X) ∪ Y ∪ Z) over F₂.
 
     Supply three facet families on shared sortable labels. X must have
@@ -232,6 +275,10 @@ def component_map(x, y, z):
     by_component[i]["Y"] and ["Z"] list the vertex lists of contacts
     on each side, including empty lists for sides the component misses.
     Source, target, rank (image), kernel and cokernel are dimensions.
+
+    With allow_internal=True, drop only the vanishing H₁ requirement.
+    The extra field internal counts independent classes from X still
+    present after adjoining Y and Z. All lie in the reported kernel.
     """
     x, y, z = map(maximal, (x, y, z))
     if len(y) != 1 or len(z) != 1:
@@ -239,8 +286,12 @@ def component_map(x, y, z):
     a, b, c = set().union(*x), set(y[0]), set(z[0])
     if not (a & b and a & c and b & c) or a & b & c:
         raise ValueError("Expected pairwise contacts and no triple contact")
-    if betti1(x):
+    internal = betti1(x)
+    if internal and not allow_internal:
         raise ValueError("X must have vanishing first homology")
+    if internal:
+        # Exactness kills only the image of intersection cycles in X.
+        internal -= inclusion(_intersections(x, y + z), x)["rank"]
 
     info = incidence(x, y + z)
     groups = info["components"][0]
@@ -255,10 +306,13 @@ def component_map(x, y, z):
     # A pair in one X component maps to the target generator iff
     # its contacts land on opposite sides of the hollow triangle.
     image = int(any(row["Y"] and row["Z"] for row in by_component))
-    source = info["kernel"]
-    return dict(components=groups, contacts=contacts, by_component=by_component,
-                source=source, target=1,
-                rank=image, kernel=source - image, cokernel=1 - image)
+    source = info["kernel"] + internal
+    result = dict(components=groups, contacts=contacts, by_component=by_component,
+                  source=source, target=1,
+                  rank=image, kernel=source - image, cokernel=1 - image)
+    if allow_internal:
+        result["internal"] = internal
+    return result
 
 
 def census(families):
@@ -275,8 +329,12 @@ def census(families):
 
 
 def comparison(families, pair, keys):
-    """Keep the four-witness illustration separate from the full computation."""
-    left, right = (families[q] for q in pair)
+    """Compare the full union and its restriction to keys.
+
+    Each family and each facet may be a finite one-shot iterable.
+    Normalize both sides before reusing them for incidence and boundaries.
+    """
+    left, right = (maximal(families[q]) for q in pair)
     info = incidence(left, right)
     n = betti1(left + right)
     if n != info["kernel"]:

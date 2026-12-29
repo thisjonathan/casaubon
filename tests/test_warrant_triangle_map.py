@@ -13,9 +13,9 @@ def faces(facets, size):
 class FacetPresentation(unittest.TestCase):
     def setUp(self):
         supports = theory.supports(frozenset.union(*GRANTS.values())).requirements
-        self.passion, self.title = (
+        self.passion, self.title, self.mind = (
             tuple(map(tuple, agreement.complex_data(GRANTS, supports[q])["facets"]))
-            for q in (P, T))
+            for q in (P, T, M))
 
     def test_reversed_facets(self):
         loop = ("Gregory101", "Cyril12", "553")
@@ -32,6 +32,30 @@ class FacetPresentation(unittest.TestCase):
         self.assertEqual(agreement.incidence(iter(self.passion), iter(self.title)), expected)
         self.assertEqual(agreement.incidence(map(reversed, self.passion),
                                             map(reversed, self.title)), expected)
+
+    def test_title_mind_comparison(self):
+        keys = ("553", "Gregory101")
+        pair = (T, M)
+        expected = agreement.comparison({T: self.title, M: self.mind}, pair, keys)
+        self.assertEqual((expected["betti1"], expected["local"]), (0, 0))
+        self.assertEqual(expected["facets"], [(keys,), (keys,)])
+        self.assertEqual(expected["intersection"], [["451"], ["553", "681", "Gregory101"]])
+        reversed_mind = tuple(f[::-1] for f in self.mind)
+        for label, families in (
+            ("reversed mind", {T: self.title, M: reversed_mind}),
+            ("one-shot", {T: map(iter, self.title), M: map(iter, reversed_mind)}),
+        ):
+            with self.subTest(label=label):
+                try:
+                    actual = agreement.comparison(families, pair, keys)
+                except (ValueError, TypeError) as error:
+                    self.fail(f"Equivalent facets rejected: {error}")
+                self.assertEqual(actual, expected)
+
+    def test_comparison_detects_internal_cycle(self):
+        families = {"rim": ("ab", "bc", "ac"), "point": ("a",)}
+        with self.assertRaisesRegex(ValueError, "Component calculation disagrees"):
+            agreement.comparison(families, ("rim", "point"), "abc")
 
     def test_one_shot_comparison_keys(self):
         families = {P: self.passion, T: self.title}

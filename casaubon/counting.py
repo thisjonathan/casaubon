@@ -38,6 +38,25 @@ class Count:
     frame: CountFrame
     classes: frozenset[frozenset[Term]]
 
+    @classmethod
+    def from_assignments(cls, frame, rows):
+        """Partition by equal nonblank labels, one per eligible bearer.
+
+        Repeated observations of the same pair are harmless. Check functionality
+        before forming a set of blocks, since distinct labels could otherwise
+        have identical extensions. The Count constructor checks exact coverage.
+        """
+        assignments = {}
+        for bearer, label in rows:
+            if not isinstance(label, str) or not label.strip():
+                raise ValueError("State an identity label for each bearer")
+            if assignments.setdefault(bearer, label) != label:
+                raise ValueError("A bearer has more than one identity label")
+        groups = {}
+        for bearer, label in assignments.items():
+            groups.setdefault(label, set()).add(bearer)
+        return cls(frame, groups.values())
+
     def __post_init__(self):
         if not isinstance(self.frame, CountFrame):
             raise ValueError("Expected a CountFrame")

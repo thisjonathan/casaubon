@@ -295,6 +295,45 @@ that cause in *Opusculum* 8. On the broader reading of the exclusion
 this leaves only the objection to divine reference, where the original
 comparison yielded a conflict.
 
+### Does fire acting through matter explain the singular?
+
+The force of the iron example depends in part on what we bring back
+to it from [*Opusculum* 9, PG 91, 124C–125C](https://migne.app/pg/91/opuscula/).
+Fire burns in both comparisons. In 8 the iron too can be said to
+burn, but *δι᾿ ὕλης*, “through matter,” gives us no reason on its own
+to predicate burning of the medium in 9. What carries over to the
+miracle in both accounts is that the hand conveys life. How much
+of Cyril’s “one kindred operation” does that explain?
+
+The [dossier](../../sources/_reception/command-and-touch.json) gives
+a strong answer. Its single entry for the analogy in 9 identifies
+the same divine power in command and touch and takes that power to be
+what Cyril calls one. Deleting the entry would lose even the evidence
+that life comes through touch. To test the argument, suppose we keep
+just that much of the entry. A reader who now reasons from the constancy
+of fire’s power across the change of medium can identify one divine
+power in the miracle while still wondering whether Cyril meant to
+name the two activities together. A reader who accepts the whole entry
+has already settled the question of reference.
+
+**Agreement with 8 cannot tell these readers apart.** By the
+[shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash),
+a difference in one work can change the common conclusions only where
+the other work supplies the disputed sign. Even if the iron establishes
+identity of power, 8 needs the further inference from power to reference.
+Withhold it and only the second reader finds divine reference in 9,
+while neither finds it in 8. Allow it and the first reader too reaches
+the full gloss in 9. The very inference that makes 8 a possible witness
+to continuity removes the difference it would have to detect.
+
+This separation is an editor’s experiment. If Maximus introduces the
+fire precisely to specify what Cyril calls one, the full entry may be
+the only adequate reading. Deciding that would require the wording
+that connects the comparison to Cyril’s singular at 124C–125C. The
+isolated cue locates the medium but leaves that connection unexamined.
+Keeping the full entry, we can ask where a change of reading in an
+earlier work would still be visible.
+
 ### Can the possessive make a difference to the gloss?
 
 Imagine two readers who agree that Christ’s hand moved humanly.
@@ -403,6 +442,44 @@ unopposed divine reference throughout, the reader must also take that
 power to exhaust the meaning of the singular and withhold the broad
 exclusion in the early works.
 
+### What would count as a change of gloss?
+
+If the hand conveys the power of the command, why should Maximus ever
+have taken Cyril to name both activities together? Consider the difference
+between explaining how the girl rose and explaining why Cyril said
+“one.” At 101A–D in *Opusculum* 8 the iron can answer the first question
+while the disclosure of union answers the second. To follow van Loon’s
+account of the early gloss we must still take what the singular teaches
+about the two activities to tell us which activities it names.
+
+Keep the bodily reading in 7 and ask for one divine efficacy and
+continuing human activity throughout. Require the joint gloss in 8 and
+7 and the divine gloss in the *Disputation* and 9, with no positive
+grounds for the rival in each place. There is just one minimal way
+to do this. Alongside the inferences from iron and cooperation we need
+the step from lesson to reference. It serves both early works because
+each independently says that the singular teaches union. The later
+identifications already supply their own warrant.
+
+Why insist on the absence of rival support? A reader who also lets
+efficacy determine reference can now defend **both glosses in each
+early work**. Every passage still supports the gloss assigned to it
+in the proposed chronology, yet the same evidence would sustain divine
+reference throughout. Conversely, demanding that Maximus explicitly
+reject the rival everywhere asks too much of these excerpts. Even if
+we extend both early prohibitions to divine reference alone, neither
+later record denies the joint gloss. The objection to one operation
+natural to both natures in the *Disputation* at 344A–345C would have
+to reach even a reading that preserves two distinct activities in
+union. The dossier gives us no such extension.
+
+The [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
+applies here by pairing each requested sign with its work. Combine
+the permissions needed for one local proof of each request, then
+discard any choice that also supplies a local proof of a forbidden
+sign. Leaving a rival open in a fragment suffices for this comparison.
+It gives us no warrant for attributing a repudiation to Maximus.
+
 ### Would the disagreement survive the loss of either early work?
 
 The disputed possessive in 7 matters even to readers who disagree
@@ -497,6 +574,89 @@ so B and C cease to agree. A and B form one block and C stands alone.
 The iron has made an exact grouping possible without settling the
 possessive in 7. It gives B access to a different passage where C’s
 inference about the meaning of the singular matters.
+
+### Which tests can the editor withdraw?
+
+An editor might hesitate to let the iron analogy decide which power
+Cyril names. Withdrawing that test alone leaves B in agreement with
+both readers who disagree in 7. Yet if the editor withdraws the divine
+reading of the possessive as well, all three agree again on their
+initial answers. Checking the full comparison and the initial answers
+would therefore miss the one selection that defeats a partition.
+
+Keep a family of tests fixed as a baseline and let the editor retain
+any selection of the others. **Every selection admits a partition
+exactly when the baseline does and each optional test added separately
+to the baseline does.** The blocks may change. To see why these checks
+suffice, write $R(F)$ for the pairs who agree on every test in $F$
+available to both. Then
+
+$$R(F \cup G) = R(F) \cap R(G).$$
+
+Indeed, a disagreement in the combined list occurs on some shared
+test in one list or the other. Each test starts from the same readings,
+so its availability and its answers survive the change of list. Any
+nonempty selection with the baseline is the union of the corresponding
+single additions to that baseline. If each gives an equivalence relation,
+their intersection does too, since each enforces reflexivity, symmetry
+and transitivity. The baseline covers the empty selection. Conversely,
+all the checks are themselves permitted selections.
+
+The [comparison](../../casaubon/reception.py) (`withdrawal_failure`)
+thus needs at most one more partition check than there are optional
+tests. It returns the failing family and its three readers, or `None`
+if every selection succeeds. With the initial answers and the iron
+test fixed, A and B remain together and C stands apart whether or
+not the editor offers the divine reading in 7. What keeps C apart
+is the further inference from one power to the meaning of the singular.
+A reader who grants that power could still take Cyril to name both
+activities together.
+
+### How much depends on the iron?
+
+At 108C–109A in *Opusculum* 8, does the objection to a natural or
+hypostatic activity reach even the claim that Cyril names the divine
+activity alone? An editor who takes that possibility seriously might
+ask readers to try the inference from the iron at 101A–D twice, once
+on its own and once along with this broad exclusion. Keep the initial
+answers fixed and offer two further tests, the broad exclusion on its
+own and the divine reading of the possessive in 7. Each of these four
+offers starts from the reader’s original commitments.
+
+With the iron alone, C affirms divine reference in 8 where B leaves
+it open. With the iron and the exclusion together, both readers have
+grounds to deny divine reference, but C still has grounds to affirm
+it as well. The difference between BOTH and OPPOSED separates them
+just as effectively as the difference between SUPPORTED and OPEN.
+Withdrawing the first offer leaves the second intact.
+
+Exactly **two offers must go** to break the grouping with the least
+loss. Once both tests involving the iron are gone, the exclusion on
+its own gives all three readers the same objection. It can stay.
+The divine reading in 7 must stay, since it alone still distinguishes
+A from C on a test unavailable to B. Keeping just that reading alongside
+the initial answers, as `withdrawal_failure` does here, would needlessly
+discard the separate test of the exclusion.
+
+The three-reader argument above gives a general way to find this
+minimum. For each possible middle reader B and endpoints A and C,
+collect every offer that separates A from B or B from C. Each must
+go, counting an offer shared by the two lists only once. If any is
+fixed, this triple cannot witness failure. Nor can it do so if the
+withdrawals exhaust the offers separating A from C. Otherwise the
+collection itself suffices, since both adjacent pairs now agree and
+the endpoints still differ. Every failure has such a triple, so the
+smallest feasible collection over all triples is a global minimum.
+`minimum_withdrawal` returns it with a surviving witness. An empty
+collection means the full comparison already fails, while `None`
+means every selection admits a partition.
+
+The count measures the editor’s freedom to withdraw whole tests.
+If rejecting the inference from the iron ruled it out in every
+combination at once, a single decision would remove both tests.
+Neither way of counting settles whose activity Maximus means at
+85C–88A. What the combined test brings out is that an objection to
+the divine gloss can coexist with the very argument for it.
 
 ## Can the same gloss stand in all four works?
 
@@ -701,7 +861,15 @@ PY
 python3.12 -B -m unittest tests.test_reception tests.test_warrant_receivers
 ```
 
-To compare the two readers, keep the trial clauses fixed and supply
+For the [comparison of the two fires](../../tests/test_warrant_receiver_3.py),
+pass `trial=MEDIUM_TRIAL` to `read` or `grounds`. This variant of
+`trial=True` reduces only `op9`. Select `medium-identifies-power` for
+the inference from the analogy or `retain-op9-gloss` for the complete
+entry. Either can be selected independently of `power-as-referent`.
+Omitting `divine` removes the underlying evidence for both routes.
+The separate `divine` entry in `pyrrhus` keeps its original force.
+
+To compare the two readers of the possessive, keep the trial clauses fixed and supply
 their initial permissions separately. The [independent check](../../tests/test_warrant_receivers.py)
 evaluates the signs directly for every compatible addition to each
 tested pair. An empty addition witnesses a difference already visible,
@@ -767,6 +935,15 @@ print(read("op7", trial=COOPERATION_TRIAL, bridges=bodily | {"union-conveys-comm
 for claim in ("divine-both", "divine-referent"):
     print(unopposed_bridges(claim, trial=COOPERATION_TRIAL, given=bodily))
 ```
+
+For the [change of gloss](#what-would-count-as-a-change-of-gloss),
+`profile_bridges` takes pairs of work and signed claim in `required`
+and `forbidden`. To exclude positive support for a rival put its
+affirmation in `forbidden`. To demand a denial put the sign prefixed
+with `!` in `required`. The [chronology tests](../../tests/test_warrant_receiver_4.py)
+also restrict `admissible` to complete assignments that omit the
+unrestricted minimum. Only after testing those assignments do we
+minimize what the reader adds to `given`.
 
 For unopposed agreement, `unopposed_bridges` accepts a question or its
 denial prefixed with `!`. With all clauses fixed, the original comparison

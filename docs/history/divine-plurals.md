@@ -71,10 +71,11 @@ follows the edition’s `blockquote, merge` markings back through §37
 to Nr. 52, where Eusebius introduces a human analogy. Each portion
 keeps its place in its own section, §36 `[73:205]`, §37 `[0:369]` and
 §38 `[0:922]`. The distinction matters in [§31](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L766-L770),
-where the claim that human reason is one with the human being closes
-Nr. 55. After a few words of comment Eusebius opens Nr. 53. It is
-this discussion of God’s preparation for creation that continues into
-§32. A single label for §31 would blur the change of subject.
+where Nr. 55 closes by specifying the one respect in which reason
+can be distinguished from the human being. After a few words of
+comment Eusebius opens Nr. 53. It is this discussion of God’s
+preparation for creation that continues into §32. A single label
+for §31 would blur the change of subject.
 
 To identify whose analogy we are reading requires a different clue.
 At §39 Eusebius signals intervening material (*μεθ’ ἕτερα*) before
@@ -126,17 +127,32 @@ Even without the participle, the invitation to God’s own Word in §38
 would settle whom he addresses. What we would lose is the explicit
 credit given to the Word for helping shape the human being.
 
-Does that share require a second acting subject? The end of Nr. 55
-gives the strongest reason to doubt it. There the human being and
-his reason are expressly “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
-yet in §38 the sculptor’s reason works with him (*συνεργεῖν*).
-Carry that identity across and both roles belong to one subject.
-In §42 Eusebius draws out the difficulty. If God and the Word in
-him are *ἓν καὶ ταὐτὸν*, how could anyone be his own father or son?
-The change from an assertion about human reason to a conditional
-about God matters. A reader who carries across only address and
-cooperation can distinguish Father and Word while accepting §37’s
-exclusion of another god. Neither reading divides up the work.
+Does that share require a second acting subject? In Nr. 55 (§31)
+Marcellus denies that anyone can separate human reason from the
+human being in power or subsistence (*δυνάμει καὶ ὑποστάσει*).
+When he calls the two “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
+he adds a qualification,
+*καὶ οὐδενὶ χωριζόμενος ἑτέρῳ ἢ μόνῃ τῇ τῆς πράξεως ἐνεργεία*,
+“and distinguished from him only in the performance of the act”.
+In calculating the proportions of the statue, the sculptor is the
+one who reckons and his reason is that by which he reckons. In this
+sense reason works with him (*συνεργεῖν*, §38) even though both roles
+belong to one subject. If the analogy carries that identity across,
+the Word can help fashion the human being without a second maker.
+
+The disputed step is the transfer of identity. In [§32](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L770-L773)
+Eusebius’s gloss between Nr. 53 and Nr. 56 attributes a purpose to
+the comparison with human reason. Marcellus, he says, means to show
+that the Word is *ἀνυπόστατον*, “without subsistence of its own”.
+In §42 Eusebius presses the objection. If God and the Word in him
+are *ἓν καὶ ταὐτὸν*, how could anyone be his own father or son?
+Yet the comparison in Nr. 56 (§33) concerns how the Father speaks
+through the Word. Marcellus appeals to our own speech only “so far
+as one may liken small things to great and divine ones” (*ὅσα μικρὰ
+τοῖς μεγάλοις καὶ θείοις ἀπεικάσαι*). A reader who carries across
+only address and cooperation can distinguish Father and Word while
+accepting §37’s exclusion of another god. On neither reading does
+the invitation assign the Word a separate task in shaping the figure.
 
 **The editorial assumption would be to count every addressee who
 contributes as an external helper.** To warrant that step here we
@@ -148,11 +164,94 @@ the speaker entrusts to another, as we do when Philo distinguishes
 the parts of the soul or [assigns the execution of punishment at
 Babel](babel.md#who-takes-responsibility).
 
-The [Greek edition](../../sources/_texts/first1k/README.md#editions-and-reuse)
-is Klostermann’s (1906), digitized by Open Greek and Latin, First1KGreek
-(CC BY-SA 4.0). The other passage notes use the local paraphrases.
-Their external links give locators for editions not consulted here.
-None of these readings enters the registered dialogues.
+### Does a hearer have to answer?
+
+The sculptor already knows what he intends to make. What would change
+if someone had to learn the design from his words? In
+[Athanasius, *Against the Arians* II §31](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1399-L1411)
+(`arians-2 31`), “let us make a human being” follows three commands
+in Genesis 1, for light to come into being, the water to gather and
+the earth to bring forth (vv. 3, 9, 11, 26). The plural might seem
+to introduce a new worker at the last moment. Yet Athanasius sums
+up the whole series in the psalmist’s words, “he commanded, and they
+were created”. The difficulty now extends even to the making of light.
+Does a command imply that someone had to learn what God wanted done?
+
+Athanasius devotes two sentences to rejecting that account. He denies
+that God spoke so that an assistant (*ὑπουργός*) might hear, learn the
+speaker’s intention and go off to do the work. Such a sequence belongs
+to creatures, he says, and “to think or say this of the Word is
+unfitting” (*ἐπὶ δὲ τοῦ Λόγου τοῦτο νοεῖν ἢ λέγειν ἀπρεπές*).
+His reason is that the Word who creates is himself *ἡ τοῦ Πατρὸς βουλή*,
+“the Father’s counsel”. How could he first acquire the very counsel
+that he is?
+
+The order of the argument matters. “For this reason” (*Διὰ τοῦτο*)
+introduces a remark about what Scripture did not say (*οὐκ εἶπεν ἡ
+θεία γραφὴ*). It records no hearer answering God about how or what
+he wants made. Instead, “let there be” passes straight to “and it was
+so”. Here we meet the [same difficulty](../research/theory.md#how-much-must-accompany-the-conclusions)
+as with the sculptor’s two invitations. A record of what the narrator
+reports would look the same whether he passed over a reply or there
+was none to record. Even if we knew there had been no reply, an
+assistant might have understood the order and carried it out in silence.
+
+There is a reason to resist that last possibility. When God commands
+angels, speaks to Moses or makes a promise to Abraham, Athanasius says,
+“then the hearer answers” (*τότε ὁ ἀκούων ἀποκρίνεται*). Consider
+[the angel’s two speeches](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1412-L1423).
+“Thus says the Lord” is the angel’s proclamation to Zechariah. Stop
+there and we have heard nothing addressed back to God. It is the Lord
+whom the angel asks how long he will withhold mercy from Jerusalem.
+The question runs across the break between pages 100 and 101, with
+“Jerusalem” on the new page. There the angel waits (*ἐκδέχεται*) to
+hear good and comforting words. What counts as the angel’s response
+to God is itself a request for a response.
+
+Suppose “the hearer answers” means that everyone who learns a command
+must respond. On that reading the next contrast would by itself rule
+out the Word’s learning a command. “When he himself works and the Word
+creates” (*Ὅταν δὲ ἐργάζηται αὐτὸς, καὶ κτίζῃ ὁ Λόγος*), Athanasius
+says, “there is no question and answer there” (*οὐκ ἔστιν ἐκεῖ
+ἐρώτησις καὶ ἀπόκρισις*). Yet how far can we press the generalization? Abraham
+hears a promise, and the angel asks for mercy. Neither example shows
+that a hearer who understands an order at once must reply. What the
+examples share, Athanasius explains, is dependence on the mediating
+Word to disclose the Father’s will. He gives a
+[different reason](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1424-L1431)
+for the absence of exchange. The Father is in the Word and the Word
+in the Father, so willing suffices for the work.
+
+We can see what turns on the two sentences about the assistant by
+reading straight from the psalm to the description of the Word as
+creator and counsel. Even in this shortened passage, Scripture reports
+no answer and Athanasius denies an exchange precisely where he credits
+the Word with creating. His account of the Word as the Father’s counsel
+still gives us grounds to argue that the Word had no plan to learn.
+What we lose is Athanasius’s own explicit rejection of the assistant’s
+role. To reach the same conclusion from the absence of exchange alone
+we would have to supply the disputed premise that a learner always
+answers.
+
+Who, then, learns anything from the command? In the concluding gloss
+“he said” makes the divine intention known *to us* (*διʼ ἡμᾶς*),
+while “and it was so” signifies the work through the Word and Wisdom.
+We are the audience for that explanation. It would take a
+further step to make us the addressee of “let us make”. Marcellus
+names the Word as addressee in §37. Athanasius here explains how the
+Word creates without first learning a plan. We can compare the Word’s
+part in making across the two accounts while leaving the addressee
+of the plural unspecified in the second. Neither account yet gives
+us a task reserved for an outside helper.
+
+The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-reuse)
+are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
+digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
+The references to Zechariah 1:17 and 1:12 follow Bright’s marginal
+notes. Neither the [scan](https://archive.org/details/orationsofstatha00atha)
+nor a separate text of Zechariah was consulted. Elsewhere the links
+accompanying local paraphrases serve as locators. None of these
+readings enters the registered dialogues.
 
 ## Why would a creator employ help?
 
@@ -181,6 +280,67 @@ even as he assigns work to subordinate powers. If a reader infers need
 from delegation, this passage exposes the cost of the inference.
 Whether a particular task is fitting for a ruler differs from whether
 he could accomplish it.
+
+### Who gets credit if the builders improve?
+
+At Babel the very reason for entrusting work to others raises a
+difficulty. In the [local account of *Confusion* §§180–182](babel.md#who-takes-responsibility)
+others inflict the punishment so that God remains the source of good.
+Yet §171 allows that correcting wrongdoing can itself do good. If the
+builders mend their ways, has God entrusted a good work to others?
+The reason for choosing the executors tells us what the arrangement
+is meant to safeguard. It tells us nothing about how the builders
+responded.
+
+Suppose two readers credit God with whatever good the punishment
+achieves. Grant them for the moment that the builders improved. Both can
+now say that this penalty *could* help, since on their supposition it
+did. Only the second reader takes §171 itself to include Babel among
+the occasions on which correction can help. Withdraw the supposition
+of improvement and ask again. The first reader has lost the only
+reason given for thinking the penalty could help these builders.
+The second still has §171. Neither can point to a benefit achieved
+for which to credit God.
+
+This [comparison](../../tests/test_warrant_plural_3.py) illustrates
+the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
+A record of the three original answers would look the same for both
+readers, so it cannot tell us how they will answer after the withdrawal.
+For this pair it suffices to record whether the reader independently
+applies §171 to Babel. Neither reader has denied that the builders
+improved.
+
+Why should the readers agree about credit in the first place? A
+third reader might follow the second in applying §171 to Babel yet
+give credit for a cure only to the person who administers the remedy.
+On that reading, assigning the penalty to others would exclude God
+from credit even if the builders improved. The first two readers
+could take the purpose of the arrangement as a reason to credit God
+with whatever good the penalty achieves. All three can
+accept the same account of who punished the builders and what happened
+to them. **Even evidence that the correction succeeded would leave
+the dispute about credit intact.**
+
+The same test now points to a different omission. A record of who
+inflicted the penalty and how the builders fared leaves out the rule
+each reader uses to assign credit. On the exclusive reading even
+withdrawing the report of improvement leaves God excluded from credit,
+since the executors stay the same. To deny the benefit as well would
+take a further premise, for example that a punishment inflicted by
+others never helps its recipients.
+
+The [local record](../../casaubon/plurals.py) takes the stated purpose
+to explain the choice of executors. It leaves both the builders’
+improvement and God’s credit for it unsettled. Our evidence is the
+English paraphrase alone. Neither the
+[linked translation](https://www.earlychristianwritings.com/yonge/book15.html)
+nor the Greek was consulted. An explicit reference in §171 to the
+builders’ punishment would favour the second reader on scope. We
+would still want a report of their reform and wording that assigns
+its good to God or reserves it to the executors.
+The distinction matters already in Genesis 1, where Philo’s reason
+for dividing the work turns on what the creature can choose. Would
+another reader divide the work even for creatures incapable of blame?
 
 ## Who made the animals?
 
@@ -300,20 +460,69 @@ into a single witness would give a very peculiar account of the meeting.
 | 8.8 | Moses worries about the inference a reader might draw from the plural. The answer makes consultation by a superior with an inferior an example for human conduct. |
 | 8.9 | Rabbi Samlai (also transliterated Simlai) answers the question about multiple deities by pointing to the singular verb and possessive in 1:27. His students, dissatisfied after the visitors leave, ask what he would tell them. He distinguishes the formation of Adam and Eve from later generation, which involves a man, a woman and the divine presence. |
 
-The last exchange supplies two standards of success for a proposed
-reading. Does it answer the objection that the text commits its reader
-to several gods? Does it explain why the author chose a plural at all?
-The students' intervention gives a historical reason to score these
-separately. Their teacher's second answer changes the occasion under
-discussion. Applying it to the first formation of Adam would undo the
-distinction he has just drawn.
+### What did the visitors hear?
 
-In the [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b),
-the discussion associated with Rabbi Yoḥanan likewise sets 1:27
+Had Genesis said “I will make”, the singular verb and possessive in
+1:27 would still be quite at home. That is the difficulty with taking
+Samlai’s first reply as a complete explanation of “let us make”.
+The narrator’s singular gives the visitors reason to resist the
+inference to several gods, yet it fits the wording we might have
+expected just as well as the plural we have to explain. We can credit
+the reply with meeting the objection without claiming that it convinced
+the visitors. The dissatisfaction we hear about belongs to the students.
+
+By the time they ask for an answer of their own, the visitors have
+left. Samlai now distinguishes Adam and Eve from their descendants.
+**To count this as an explanation of the plural, we assume that the
+proposal to make a human can anticipate how later humans come to be.**
+On that reading a man, a woman and the divine presence give the reader
+a reason to expect plurality. It would defeat Samlai’s distinction to
+put those three to work forming Adam. Nor does the list tell us whom
+God addressed.
+
+A reader who wants a reason for speaking in the plural on the first
+occasion alone may hear an account of generation that leaves the
+wording unexplained. The students’ persistence makes a further
+explanation plausible, but the local paraphrase does not give their
+question in those terms. An explicit gloss applying “let us make”
+to the descendants would favour the anticipatory reading. A restriction
+of the proposal to the first pair would count against it.
+
+The [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
+offers a check on what turns on that choice. The discussion
+associated with Rabbi Yoḥanan likewise sets 1:27
 against 1:26. The subsequent question asks why Scripture uses plurals
 at all. The answer invokes consultation with the heavenly household,
-appealing to Daniel's watchers. Assigning a role in deliberation still
-leaves the division of productive work to be shown.
+appealing to Daniel’s watchers. Consultation gives the speaker a reason
+to use a plural on the occasion itself, even if the advisers do none
+of the making. We can match the two appeals to the singular verb and,
+on the anticipatory reading, the explanatory role of the two sequels.
+The comparison supplies no counterpart for Samlai’s possessive in this
+account of the Talmudic reply, or for his change of audience. We have
+used the local paraphrases for both discussions. The linked editions
+were not consulted.
+
+The [comparison](../../tests/test_warrant_adequacy.py) counts the appeal
+to the singular verb as sufficient for rebuttal in both discussions.
+It leaves aside whether the possessive alone would do. With anticipation allowed,
+each discussion covers both tasks, though **no individual reply does**.
+Merging Samlai’s answers adds exactly the conjunction. The first answer
+already supplies the rebuttal and the second already supplies the
+explanation. To see what the merger conceals, imagine that Samlai gave
+the visitors the account of generation too. The combined evidence would
+be identical, yet now we could point to one audience that received both
+answers. Withhold the assumption about anticipation and even the combined
+midrash leaves the choice of wording unexplained by our test. The
+Talmudic discussion still covers both tasks.
+
+This is an instance of the [theorem on pooling](../research/theory.md#one-theorem-about-all-selections).
+Where each answer already comes from an individual reply, a merger
+can create a new conjunction precisely when some reply passes only the
+first test and another passes only the second. Those two suffice. Conversely,
+any collection that gains the conjunction must contain a supplier of
+each answer, and neither supplier can already give both. The distinction
+matters even when we keep the verses and the name of the interpreter.
+Dropping the interpreter’s name raises a further difficulty.
 
 ### Which invitation belongs to the reply?
 
@@ -419,6 +628,48 @@ their image. A passage giving the powers that standing and that task
 would bring Philo’s example within the narrower objection. Until then
 I.32 still matters even to a reader convinced of divine sufficiency.
 
+### Does the invitation name everyone who acts?
+
+At [Babel](babel.md#who-takes-responsibility) Cyril returns to the
+creation plural. His reading of the Trinity as addressing itself
+travels readily to “let us descend”. The question whose image the
+human bears has no counterpart in the division of speech. What, then,
+does identifying the addressees settle in [*Against Julian* IV.15](https://sophiascriptura.com/fathers/cyril-alexandria-contra-iulianum/4-13/)?
+
+Suppose we drop the contention that the invitation implies other gods
+of equal honour. That leaves Cyril’s answer about rank without its
+target, while Julian’s move from differences of language to differences
+of character still calls for an answer. Builders who cease to understand
+one another can fail to finish the tower even if their intentions
+remain unchanged. This explanation of the interruption undercuts the inference
+to moral corruption. It leaves the builders’ actual character undecided.
+
+Even a reader who takes Cyril to have identified **every addressee**
+faces a further choice. Grant for the sake of argument that the Trinity
+could divide speech unaided, extending the appeal to sufficiency in
+I.33 to this new occasion. In one account the Trinity alone acts.
+In a second, an outsider who was neither addressed nor needed helps
+divide speech. The [same test for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions)
+that exposed the ambiguity about the first vehicle applies here.
+Both accounts give the same answers about address and need, so a reader
+given those answers alone cannot tell who carried out the work.
+
+Requiring everyone addressed to act still fits both accounts. To
+exclude the outsider by appeal to the invitation we need the implication
+in the other direction. **Everyone who acts must have been addressed.**
+The [trial](../../tests/test_warrant_plural_2.py) also shows how to
+reach that exclusion by way of sufficiency if every outside agent must
+be indispensable. Philo’s powers give us reason to question precisely
+that assumption.
+
+Perhaps Cyril means the Trinity alone to have divided speech, just as
+he rejects other gods as helpers in making humanity. Wording in IV.15
+that reserves the act itself to the Trinity would decide in favour of
+that reading even without a general rule about invitations. The local
+paraphrase identifies whom the plural concerns. It supplies no such
+reservation. The linked English version is described as machine-assisted.
+Neither it nor the Greek was consulted here.
+
 ### What does the assignment tell us on its own?
 
 In the [local model](../../casaubon/plurals.py) each reading has its own
@@ -462,5 +713,5 @@ Julian's text [survives through the rebuttal](https://www.tertullian.org/fathers
 Counting quotation and response as independent attestations would
 obscure that dependence.
 
-The [Babel comparison](babel.md) tests which explanations travel when
-the plural concerns a change of language instead of the making of a human.
+The [Babel comparison](babel.md) follows the change of occasion back
+to the rabbis’ choice of a singular verb to answer the plural.
