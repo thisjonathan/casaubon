@@ -839,34 +839,50 @@ two wills to two natures. The [mapping of §8](../../sources/07-wills/case.json#
 counts two natural wills and one personal will. It leaves the proposed
 correspondence and the count of natures unstated.
 
-Keep Cairo and Constantinople III, but take Chalcedon as the third
-witness. Cairo and 681 share the count of two natural wills, while
-Cairo §§4–5 and [Chalcedon’s final confession](../../sources/05-chalcedon/README.md)
+Keep Cairo (2014) and Constantinople III (681), but take Chalcedon
+(451) as the third witness. Cairo and 681 share the count of two
+natural wills, while Cairo §§4–5 and
+[Chalcedon’s final confession](../../sources/05-chalcedon/README.md)
 reject division. For the third side ask whether the councils rule out
 *exactly one nature*. Both Chalcedon and [681, following the five
 synods](../../sources/07-wills/case.json#L8-L15) grant two natures,
 so the [exact count rule](../../casaubon/corpus.py#L94-L101) gives
-them a common argument for the denial. None of these three answers
-extends to all three witnesses. The rim survives on both common
-grounds and verdicts.
+them a common argument for the denial. Each pair shares just one of
+the three answers. Drop any question and the corresponding side
+disappears, even if we admit all 22 witnesses. A path through another
+document cannot restore a missing agreement between the pair itself.
 
 The [calculation](../../tests/test_warrant_grounds_3.py) follows those
-same three edges, starting afresh from the registered grants in each
-row. A boundary means that a single triangle now fills the rim.
+same three edges first among the three witnesses alone and then in the
+whole collection. Both give the results below. Each row starts afresh
+from the registered grants. Where the rim bounds, a single triangle
+suffices. Where it remains nonzero, even a patch of triangles fails.
 
 | Grant added at Cairo | Common grounds | Verdicts |
 | --- | --- | --- |
+| None | nonzero | nonzero |
 | `!count(natures,one)` | nonzero | boundary |
 | `count(natures,two)` | boundary | boundary |
 | `count(personalwills,one)` | nonzero | nonzero |
 
-The first two readings agree on every selected verdict. If Cairo
+The two additions about natures agree on every selected verdict. If Cairo
 merely denies one nature, however, the councils reach that denial
 from a premise Cairo lacks. Neither council grants the denial directly,
 so intersecting the three records before drawing inferences loses
 both routes. Granting two natures instead lets all three use the
 councils’ argument. Repeating the personal count changes nothing
 because §8 already supplies it.
+
+Of the other nineteen witnesses, [Constantinople II (553)](../../sources/06-one-nature/case.json)
+looks especially promising as a way to fill the gap. Anathemas 4–5
+reject division and 7–8 supply the count of two natures, so 553 can
+take Chalcedon’s place on the rim.
+Yet only Cairo and 681 supply two natural wills. At baseline this is
+their sole agreement among the three questions, and it remains their
+only shared argument when Cairo grants the denial alone. In each
+surviving rim the edge from Cairo to 681 thus occurs once, while it
+occurs in no available triangle boundary. Even a sum of boundaries
+cannot supply it.
 
 Both additions about natures are hypothetical. An explicit count of
 two natures in Cairo or evidence that the authors intended the one-to-one

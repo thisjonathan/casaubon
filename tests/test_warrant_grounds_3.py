@@ -14,19 +14,44 @@ PERSONAL = "count(personalwills,one)"
 QUESTIONS = (WILLS, "!divided", DENIAL)
 
 
-def layers(cairo):
-    grants = {"2014": cairo, "451": GRANTS["451"], "681": GRANTS["681"]}
+def layers(cairo, witnesses=RIM):
+    grants = {key: GRANTS[key] for key in witnesses}
+    grants["2014"] = cairo
     # skeleton closes intersections of grants or intersects individual closures.
     return tuple({q: faces[q] for q in QUESTIONS}
                  for faces in (skeleton(grants), skeleton(grants, verdicts=True)))
 
 
-def classify(pair):
-    return tuple(triangle_class(frozenset().union(*layer.values()), RIM)
+def classify(pair, questions=QUESTIONS):
+    return tuple(triangle_class(frozenset().union(*(layer[q] for q in questions)), RIM)
                  for layer in pair)
 
 
 class CairoRim(unittest.TestCase):
+    def test_named_rim_locally_and_across_the_collection(self):
+        cairo = GRANTS["2014"]
+        for witnesses in (RIM, GRANTS):
+            with self.subTest(witnesses=len(witnesses)):
+                baseline = layers(cairo, witnesses)
+                self.assertEqual(classify(baseline), ("nonzero", "nonzero"))
+                for layer in baseline:
+                    # 553 can replace 451, but cannot share the Cairo–681 count.
+                    self.assertEqual(layer[WILLS], {("2014",), ("681",), ("2014", "681")})
+                    if "553" in witnesses:
+                        self.assertIn(("2014", "553"), layer["!divided"])
+                        self.assertIn(("553", "681"), layer[DENIAL])
+                self.assertEqual(layers(cairo | {PERSONAL}, witnesses), baseline)
+                for omitted in QUESTIONS:
+                    with self.subTest(omitted=omitted):
+                        remaining = set(QUESTIONS) - {omitted}
+                        self.assertEqual(classify(baseline, remaining), ("absent", "absent"))
+
+                denial = layers(cairo | {DENIAL}, witnesses)
+                count = layers(cairo | {COUNT}, witnesses)
+                self.assertEqual(classify(denial), ("nonzero", "boundary"))
+                self.assertEqual(classify(count), ("boundary", "boundary"))
+                self.assertEqual(denial[1], count[1])
+
     def test_original_edges_and_personal_control(self):
         cairo = GRANTS["2014"]
         self.assertIn(PERSONAL, cairo)
@@ -59,6 +84,7 @@ class CairoRim(unittest.TestCase):
             "### What survives every exact presentation?")[2].partition("\n### ")[0]
         rows = [tuple(cell.strip(" `") for cell in line.split("|")[1:-1])
                 for line in section.splitlines() if line.startswith("|")]
+        self.assertIn(("None", *classify(layers(GRANTS["2014"], GRANTS))), rows)
         for extra in (DENIAL, COUNT, PERSONAL):
             with self.subTest(grant=extra):
                 self.assertIn((extra, *classify(layers(GRANTS["2014"] | {extra}))), rows)
