@@ -468,6 +468,38 @@ def profile_bridges(required: Iterable[tuple[str, str]], *,
     return theory.residual((s for s in candidates if not any(b <= s for b in blocks)), given)
 
 
+def ordered_profile_bridges(orders: Iterable[Iterable[str]],
+                            required: Iterable[tuple[int, str]], *,
+                            forbidden: Iterable[tuple[int, str]] = (),
+                            trial=False, given=(), admissible=None):
+    """Minimal shared additions satisfying a positional profile in every order.
+
+    Supply at least one permutation of all work IDs. Each (zero-based
+    position, sign) constrains every work occupying that position in any
+    supplied order. Other arguments have the meanings in profile_bridges.
+    """
+    works = acts()
+    occupants = [set() for _ in works]
+    for order in orders:
+        row = tuple(order)
+        if len(row) != len(works) or set(row) != works.keys():
+            raise ValueError("Expected each receiving work exactly once per order")
+        for column, work in zip(occupants, row):
+            column.add(work)
+    if not occupants[0]:
+        raise ValueError("Expected at least one work order")
+
+    def translate(pairs):
+        for position, sign in pairs:
+            if type(position) is not int or not 0 <= position < len(works):
+                raise ValueError(f"Invalid work position {position!r}")
+            for work in occupants[position]:
+                yield work, sign
+
+    return profile_bridges(translate(required), forbidden=translate(forbidden),
+                           trial=trial, given=given, admissible=admissible)
+
+
 def common_bridges(claim, *, trial=False, given=()):
     """Minimal additions to given permissions proving a sign in every text.
 

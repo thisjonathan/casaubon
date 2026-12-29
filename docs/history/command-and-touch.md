@@ -602,6 +602,40 @@ discard any choice that also supplies a local proof of a forbidden
 sign. Leaving a rival open in a fragment suffices for this comparison.
 It gives us no warrant for attributing a repudiation to Maximus.
 
+Could we go further and place the **first support for divine reference**
+in the second of the two early works? Keep the bodily reading in 7
+and the full later glosses, but set aside for a moment the demand
+for common efficacy throughout. If 8 comes first, a reader can take
+the iron to explain how the flesh gives life without identifying
+the power of touch with that of the command. Suppose the reader
+accepts that identification on the strength of cooperation in 7
+and takes the power to be what Cyril names. Divine reference then
+stays open in 8 and receives unopposed support in 7. Reverse the
+order and the reader can obtain
+the same sequence by accepting the inference from iron and withholding
+the one from cooperation. Both readings construe the early prohibitions
+narrowly enough to allow divine reference.
+
+No single reading gives that sequence in both orders. It would have
+to leave divine reference open in 8 when 8 comes first and support
+it there when 8 comes second. A reader who asks only for **one
+divine power in the first work** can accept both inferences. Neither
+work alone needs both, so looking for an identical minimum in the two
+orders would miss the one way of meeting both demands with the fewest
+concessions.
+
+Once we grant both inferences, the step from power to reference
+would give us the divine gloss in both works at once. Even a secure
+date for each would then fail to place its onset in the second.
+Van Loon’s contrast between the early and later glosses survives
+because it asks the same of both early works in either order,
+so the three steps from iron, cooperation and the lesson of union
+still suffice and all three remain necessary. The rival who finds
+divine reference throughout can equally well accept either order.
+What divides these readers at 101A–D is whether disclosing the union
+tells us what Cyril names or whether the power that gives life does.
+Dating the iron analogy more precisely would leave that question intact.
+
 The two later passages bear unequal burdens once we reconsider
 [the fire acting through matter](#does-fire-acting-through-matter-explain-the-singular).
 The reply to Pyrrhus at 344A–D expressly names the activity shared
@@ -1141,6 +1175,13 @@ with `!` in `required`. The [chronology tests](../../tests/test_warrant_receiver
 also restrict `admissible` to complete assignments that omit the
 unrestricted minimum. Only after testing those assignments do we
 minimize what the reader adds to `given`.
+
+The [early-order tests](../../tests/test_warrant_receiver_6.py) use
+`ordered_profile_bridges` with the same two orders as `early_orders()`.
+Each order must list every work once. Positions start at zero, so
+requiring `(1, "divine-referent")` while forbidding its denial there
+and both signs at position zero tests the proposed onset. The function
+combines the demands on each work before seeking a shared assignment.
 
 Use `trial=COOPERATION_MEDIUM_TRIAL` with `read`, `grounds` or
 `profile_bridges` to vary the reading of 9 while keeping cooperation
