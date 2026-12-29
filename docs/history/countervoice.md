@@ -37,6 +37,55 @@ report. The reader omits that editorial reference. Neither the plural
 verb nor the note identifies the addressees’ words as a verbatim extract
 from the letter below.
 
+## Who refuses the consequence?
+
+Suppose an editor indexed every occurrence of “truth was not always
+in God” under the name of the person speaking. On my reading the index
+would quite properly send us to Athanasius. Yet if we treated that
+entry as assent, we would have him affirming what he denies in the
+next breath. Keeping the speaker’s name solves only half the problem.
+
+The [parallel readings](../../tests/test_warrant_quotations.py) distinguish
+two propositions, **P** about the Son’s prior absence and **Q** about
+the interval without truth. In the reading text of `arians-1`, I credit
+the addressees with affirming P on the strength of the written report
+in §11 [734:782]. That attribution goes only as far as Athanasius’s
+testimony. In §20 [1105:1140] he quotes P under a condition and at
+[1143:1173] presses Q upon them. Neither move supplies anyone with
+a fresh commitment. Even if we assign the quoted words to the
+opponents, dropping §11 leaves us without their affirmation of P
+in these windows.
+
+The decisive editorial step is to take *τοῦτο* (“this”) in §20
+[1175:1249] to pick up Q and to hear Athanasius himself refusing it.
+The prohibition alone might concern what it is proper to **say**.
+What warrants recording a denial is the reason he gives immediately
+afterwards, *ἦν ἀεὶ ἐν αὐτῷ ἡ ἀλήθεια* (“truth was always in him”).
+Remove the reply and the conditional by itself supplies no such denial.
+Nor do I infer a separate denial of P by reversing the argument.
+
+Two changes bring out what this reading costs. If the opponents
+concede Q as well as P, we gain an affirmation of Q alongside
+Athanasius’s denial. A report that they **wrote** the second clause,
+comparable to the one in §11, would favour that reading. An editor
+who instead gave just the reply to the opponents would make them
+deny Q while leaving Athanasius without a recorded answer to it.
+This last switch is a control. There is no corresponding change of
+speaker marked before the reply.
+
+Why can a citation fail even when it preserves the whole rebuttal?
+As in the [attribution problem at Nicaea](../research/attribution.md),
+the answer depends on [what the reader may ask](../research/theory.md#how-much-must-accompany-the-conclusions).
+Erase the names on the two versions of the reply and each gives
+one denial at precisely the same location. No function of that record
+can recover two different answers to “Did the opponents deny Q?”
+For these two assignments alone one bit suffices to identify who
+replies. But even with that question settled we still need to
+distinguish pressing a consequence from accepting it. The
+[trace](../../casaubon/provenance.py) keeps each act with its speaker
+and locator. It takes those judgments from the editor. Only P has
+a counterpart in the following comparison.
+
 ## Where does the catalog cut?
 
 * [arius-before](../../sources/catalog.json#L18-L31), Arius to Eusebius
@@ -55,12 +104,18 @@ Asked whether the Son was absent before generation, the
 [case 01 fragments](../../sources/01-nicaea/case.json) answer
 `SUPPORTED` for `Arius` and `OPPOSED` for `325`. Neither excerpt
 matches the whole search string. The [Nicaea study](../studies/01-nicaea.md)
-asks what “before” means. Here the limit comes earlier. The
-[dialogue’s report](../../agda/Conversation.agda#L32) leaves commitments
-unchanged. It cannot distinguish a written statement from a consequence
-pressed on its supposed author. Even reading both negatives as concessions
-would leave these answers fixed. The reader key `arians-1` supplies no
-case document, and the question says nothing about truth in God.
+asks what “before” means. Here the limit comes earlier. Even reading
+both negatives as concessions would leave these answers fixed. The
+reader key `arians-1` supplies no case document, and the question says
+nothing about truth in God.
+
+We can check the distinction on a claim the dialogue does recognise.
+Give an invented reader no documents and let her report P. Asked
+whether she accepts P, the dialogue still answers `OPEN` because
+[reporting leaves her commitments unchanged](../../agda/Conversation.agda#L32).
+If she now denies P, the answer becomes `OPPOSED`, just as it would
+if she had skipped the report. This checks how we count a report.
+It cannot tell us whether Athanasius reports a concession in §20.
 
 ## The two windows
 
@@ -76,6 +131,7 @@ python3.12 -B -m casaubon.patristics --concordance 'οὐκ ἦν ὁ Υἱὸς
 python3.12 -B -m casaubon.patristics arians-1 11
 python3.12 -B -m casaubon.patristics arians-1 20
 python3.12 -B -m casaubon run 01
+python3.12 -B -m unittest tests.test_warrant_quotations
 ```
 
 The oration excerpts follow William Bright (1884), I §§11 and 20,

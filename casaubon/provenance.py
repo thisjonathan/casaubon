@@ -16,6 +16,24 @@ DEFAULT_LIMIT = 10
 _Branch = namedtuple("_Branch", "claim choice children")
 
 
+def voice_trace(reading, claim, *, speaker=None):
+    """Collect located speech acts for one proposition in an editorial reading.
+
+    Each row is (speaker, act, proposition, locator). Only 'affirm' and
+    'deny' record commitments. A speaker may 'quote' a premise or 'press'
+    a consequence without adopting it. Keep all occurrences in input order
+    within each act, including the voice when no speaker filter is given.
+    Propositions and locators are local to the reading. No rules are run.
+    """
+    evidence = {act: [] for act in ("affirm", "deny", "quote", "press")}
+    for voice, act, proposition, locator in reading:
+        if act not in evidence:
+            raise ValueError(f"Unknown speech act {act!r}.")
+        if proposition == claim and (speaker is None or speaker == voice):
+            evidence[act].append((voice, locator))
+    return evidence
+
+
 def build_graph(docs=(), local=None):
     """Map each reachable literal to all its last steps, premises first.
 
