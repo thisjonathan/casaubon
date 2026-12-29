@@ -296,10 +296,87 @@ in IV.7 would warrant reconsidering that choice. The trial uses
 the [local chapter mappings](../../tests/test_presentations.py)
 and the excerpts above. The linked editions were not consulted.
 
+### Must a fourth witness say that the Word suffered?
+
+Cyril’s Second Letter, accepted at Ephesus in 431, gives us a reason
+to hesitate. In [our reading](../../sources/04-ephesus/case.json),
+Mary’s child suffered in his humanity, and that child is the Word.
+The editor can therefore attribute suffering to the Word without
+finding the two clauses of Anathema XII in the letter. How far could
+a fourth witness take us by this route?
+
+Keep all 22 records and ask about the child’s human birth from Mary
+(B), the Word’s human mind (M) and his suffering in the flesh (P).
+On **grounds**, Gregory and XII share P directly, XII and 553 share
+the Word’s crucifixion in the flesh (K), and 553 and Gregory share M.
+Adding birth to the comparison changes nothing at either end of the
+marked Gregory–XII edge, since neither excerpt supplies B. The proof
+above therefore still requires all three direct grants MPK.
+
+On **verdicts**, where each witness may reach the conclusion by its
+own argument, the [other perimeter](#when-one-triangle-replaces-another)
+runs from 431 to Chalcedon (451) by birth, from 451 to 553 by mind
+and back to 431 by suffering. The same proof works with a different
+mark. Only 431 and 451 supply B, so without B in the new record
+their edge lies in no triangle. With B but without M, mark also
+the new witness’s edge to 451. Birth is all they share among these
+questions. The two marks occur together in the birth triangle and
+in no other triangle. If P is missing from the conclusions, use the
+edge to 431 instead. Conversely, a witness reaching all three
+conclusions supplies a triangle on each side, and the three new
+edges cancel in pairs.
+
+Neither B nor M follows from other premises here. For P the
+[editor’s rules](../../casaubon/corpus.py#L70-L73) allow either K
+by `cross` or the identity of child and Word (I) together with the
+child’s human suffering (S) by `passion`. Alongside direct P these
+exhaust the possibilities. Thus **BMP, BMK and BMIS** are exactly
+the minimal additions that fill the verdict loop. Deleting either
+I or S defeats the longer argument, even though a different witness
+can do the work with only three grants.
+
+The [calculation](../../tests/test_warrant_grounds_9.py) follows
+each named perimeter through the whole collection. Each row after
+the first adds one hypothetical record.
+
+| Direct grants | Verdicts on 431–451–553 | Grounds on Gregory–XII–553 |
+| --- | --- | --- |
+| None | Survives | Survives |
+| BM | Survives | Survives |
+| BMP | Fills | Survives |
+| BMK | Fills | Survives |
+| BMIS | Fills | Survives |
+| MPK | Survives | Fills |
+| BMPK | Fills | Fills |
+
+BM reaches every corner of the verdict triangle. Its agreement with
+431 on birth and with 553 on mind still gives it no part in their
+agreement on suffering. BMK supplies that missing conclusion. Compare
+it with BMPK, which has exactly the same consequences on **every**
+question. Of these two, only BMPK can join Gregory and XII on the
+strength of P itself. This is the
+[failure of safe comparison](theory.md#when-is-a-particular-comparison-safe)
+for `cross` at Gregory. The marked edge tells us why the loss of that
+one common proof matters even when we allow fillings through every
+other witness.
+
+The [rational soul in Cyril’s Second Letter](#what-would-we-have-to-read-differently)
+puts the starting point in doubt. The participle in *ἐμψυχωμένην ψυχῇ
+λογικῇ* describes the flesh. If the union warrants attributing its
+intellect to the Word, as a reader might infer by analogy with the
+[gloss on Chalcedon’s final confession](../../sources/05-chalcedon/README.md#L10),
+431 itself supplies M alongside B, I and S. Then all three witnesses
+already agree on the mind and the verdict triangle fills without any
+addition. Withholding that step leaves the letter’s argument for
+suffering intact. Deciding between the readings requires comparing
+how each passage connects the rational soul to the Son. The local
+phrase and gloss leave that judgment open.
+
 ## A census with every individual verdict held fixed
 
-Exactly three direct grants can each be removed while preserving the
-closure of their document. Besides Cyril’s attribution of suffering,
+Can we reproduce the difference between BMK and BMPK by shortening
+the existing records? Exactly three direct grants can each be removed
+while preserving the closure of their document. Besides Cyril’s attribution of suffering,
 the two others are the Marian title in 553 and in the Catholic–Assyrian
 declaration of 1994. Each of these last two witnesses can recover the
 title from the Word’s human birth and divinity. Since the grants belong
