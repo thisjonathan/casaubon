@@ -56,6 +56,31 @@ def edge_changes(before, after):
                 verdict_only=sorted(new_v - new_g))
 
 
+def support_changes(before, after):
+    """Compare complex_data routes for one question on shared witness labels.
+
+    Return only pairs whose set of shared supports changed. Each entry lists
+    gained, lost and retained supports as sorted tuples of direct premises.
+    Different derivations from the same premises count once.
+    """
+    def by_pair(routes):
+        result = {}
+        for route in routes:
+            support = tuple(route["leaves"])  # complex_data sorts the premises
+            for pair in edges([route["witnesses"]]):
+                result.setdefault(pair, set()).add(support)
+        return result
+
+    old, new = by_pair(before), by_pair(after)
+    changes = {}
+    for pair in sorted(old.keys() | new.keys()):
+        left, right = old.get(pair, set()), new.get(pair, set())
+        if left != right:
+            changes[pair] = dict(gained=sorted(right - left), lost=sorted(left - right),
+                                 retained=sorted(left & right))
+    return changes
+
+
 def _triangles(facets):
     return _faces(facets, 3)
 

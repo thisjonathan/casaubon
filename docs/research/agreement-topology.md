@@ -915,6 +915,28 @@ and grant Gregory K, all ten pairs still agree on P. Two **gain** a
 common proof, Gregory with Leo and Gregory with 553. Gregory already
 shared P itself with Cyril XII, so a second route adds no new pair.
 
+That second route changes what an editor can see when shortening
+Cyril. Keep Gregory’s hypothetical K and omit *παθόντα σαρκὶ*,
+“having suffered in flesh”, from the summary of
+[Anathema XII](../../sources/catalog.json#L126-L140). Gregory and
+Cyril can still appeal to the crucifixion, as can Leo and 553.
+Yet only Gregory now supplies P directly. **The pair loses the
+one argument for suffering that required no appeal to the cross.**
+Restoring the clause gives that argument back to precisely this pair.
+
+Even a drawing that included every group would miss the loss.
+By the [maximal group criterion](theory.md#a-criterion-for-a-fixed-selection),
+each minimal set of premises gives a face consisting of all the
+witnesses who supply it, together with every subgroup. The two
+witnesses who supplied P already belonged to the four who supply K.
+So when the group for P shrinks to Gregory alone, every one of its
+former faces still occurs under K. In both summaries 431 stands
+apart on its own grounds, all ten pairs agree on the conclusion,
+and the first Betti number on grounds is zero. To recover which
+premises the pair shared, we must [compare the supports](../../tests/test_warrant_grounds_6.py)
+before forgetting their labels. On the registered reading Gregory
+lacks K, so the same cut costs him his whole side with Cyril.
+
 Would insisting that the passage name its subject cost us both
 letters? Leo’s *Filius Dei* meets that demand if we keep the
 identification of the Son with the Word. We still have to accept

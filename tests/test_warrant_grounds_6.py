@@ -93,6 +93,30 @@ class PassionEdges(unittest.TestCase):
         self.assertEqual(len(restored["verdicts_gained"]), 7)
         self.assertEqual(registered, {k: frozenset(d.claims) for k, d in DOCS.items()})
 
+    def test_shorter_cyril_loses_one_support_on_a_retained_edge(self):
+        self.assertTrue(hasattr(agreement, "support_changes"))
+        registered = {k: frozenset(d.claims) for k, d in DOCS.items()}
+        supports = theory.supports(frozenset.union(*registered.values())).requirements[P]
+        full = dict(registered, Gregory101=registered["Gregory101"] | {K})
+        short = dict(full, Cyril12=full["Cyril12"] - {P})
+        before, after = (agreement.complex_data(g, supports) for g in (full, short))
+        self.assertEqual(before["facets"], [["431"], ["553", "Cyril12", "Gregory101", "Leo28"]])
+        self.assertEqual(after["facets"], before["facets"])
+        self.assertEqual((before["betti1"], after["betti1"]), (0, 0))
+        grounds, verdicts = direct_edges(full)
+        self.assertEqual(direct_edges(short), (grounds, verdicts))
+        self.assertEqual((len(grounds), len(verdicts)), (6, 10))
+        self.assertEqual(agreement.edge_changes(facets(full, supports), facets(short, supports)),
+                         dict(grounds_gained=[], grounds_lost=[], verdicts_gained=[],
+                              verdicts_lost=[], verdict_only=sorted(verdicts - grounds)))
+
+        pair = ("Cyril12", "Gregory101")
+        self.assertEqual(agreement.support_changes(before["routes"], after["routes"]),
+                         {pair: dict(gained=[], lost=[(P,)], retained=[(K,)])})
+        self.assertEqual(agreement.support_changes(after["routes"], before["routes"]),
+                         {pair: dict(gained=[(P,)], lost=[], retained=[(K,)])})
+        self.assertEqual(registered, {k: frozenset(d.claims) for k, d in DOCS.items()})
+
     def test_one_shot_facets(self):
         self.assertTrue(hasattr(agreement, "edge_changes"))
         before = (iter(()), iter([iter("b")]))
