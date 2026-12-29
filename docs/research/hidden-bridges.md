@@ -228,10 +228,12 @@ that there is only one divine essence. The mapping of the letter
 of 382 supplies that count, so pairing it with the creed of 381
 would give the same answer under either rule. Only when we put
 the *Quicumque* in the letter’s place can we tell the readings
-apart. Its [Latin clause on procession](../../sources/13-procession/case.json#L13-L22)
-supplies no such count in the mapping, and the stricter
-rule leaves that pair’s question OPEN. The inference in each
-trial is the editor’s proposal. The wording and the premises
+apart. In the [Spirit clause following *Filius a Patre solo*](../../sources/catalog.json#L222-L237),
+*nec creatus* denies creation of the Spirit. The [mapping of that
+clause](../../sources/13-procession/case.json#L13-L22) supplies no
+count of essences, so the stricter rule leaves that pair’s question
+OPEN. The inference in each trial is the editor’s proposal.
+The wording and the premises
 assigned to the fragments stay fixed.
 
 The order in which we consult the witnesses can make the stricter
@@ -251,8 +253,9 @@ and we can again dispense with `362`, this time because the shorter
 rule proves the same conclusion. Reporting the stricter rule beside
 that reduced pair would attribute to the Latin fragment a premise
 its mapping lacks. An explicit count in the selected passage would
-remove this distinction. We used local mappings and the catalog
-excerpt. The [council collection](https://www.papalencyclicals.net/councils/ecum02.htm),
+remove this distinction. We used local mappings and catalog
+excerpts. The [parallel creeds](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
+[council collection](https://www.papalencyclicals.net/councils/ecum02.htm),
 [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp)
 and [*Tomus*](https://www.newadvent.org/fathers/2818.htm) were not
 consulted separately.
@@ -271,10 +274,51 @@ while checking all unguarded routes to that conclusion against the
 remaining rows. A deletion that loses the conclusion can never succeed
 after further losses, by monotonicity. One pass leaves an
 inclusion-minimal pool. We name a rule that still fires and assign a
-surviving witness to each premise. Another starting pool might give a
-smaller proof. Under the same strict rule the triple containing the
-Latin creed remains minimal even though the pair containing the
-letter suffices elsewhere.
+surviving witness to each premise.
+
+Now keep all four documents on the desk. Consult them in the order
+`381`, `Quicumque`, `362`, `382` and the first three supply the
+strict rule’s premises in turn. Deletion leaves all three in place
+because it cannot bring the letter into an argument that began
+without it. In the order `381`, `382`, `362`, `Quicumque`, we have
+everything we need by the second document. If we want to know how
+few witnesses the stricter reading requires, we must allow a change
+of witnesses as well as a withdrawal.
+
+The same argument about earlier premises gives an exact test.
+At the first failing head $q$ we restrict the whole pool to
+documents outside $W(q)$, since a member that already proves $q$
+would defeat the example. A pool covers a particular rule’s premises
+if it meets every set $W(p_i)\setminus W(q)$ for that rule. Within
+the restricted collection, a
+pool proves $q$ **if and only if it covers the premises of at
+least one such rule**. A cover suffices by applying the rule.
+Conversely, a direct grant of $q$ is excluded, and the earlier
+premises of any last step must have individual suppliers in the
+pool. A guarded route has an empty supplier set for at least one
+position after the restriction. Comparing the remaining routes at
+each size, we can stop once we have collected every cover at the
+first successful size. The smallest audit pool for this head
+already gives an upper bound.
+
+Under the strict rule alone, **the unique minimum is `381` with
+`382`** in either order. Only the letter can supply both the denial
+and the count alongside the creed of 381. Allow both trial rules
+and the minimum stays at two, yet the Latin creed can now take the
+letter’s place. The pair with the letter licenses either last step,
+whereas the pair with the Latin creed licenses only the shorter one.
+Recording just the number would conceal precisely what the reader
+who insists on a count has asked us to establish.
+
+Even the letter’s count raises a [question about whom it
+includes](../studies/03-constantinople.md#does-shared-worship-establish-unity-of-essence). If the confession
+already attributes one and the same essence to Father, Son and
+Spirit, a reader might take the letter alone as sufficient.
+Conversely, counting one divine essence without settling whether
+the Spirit belongs within that count leaves the inference in need
+of a warrant. Deciding between these readings would require checking
+the scope of the confession in the letter itself. Neither experimental
+rule changes the registered reading.
 
 ## Can a guarded addition break the result?
 
@@ -533,6 +577,10 @@ The [labelled examples](../../tests/test_warrant_support_sets.py)
 call `first_supplier_failure` with the whole trial program. They check
 the strict trial against backward search from the grants of each of
 the 22 documents and test every subset of the two example pools.
+They also compare `minimum_supplier_failures` with independent
+individual and pooled proofs for all 16 selections of the four
+documents in each order, first with the strict rule alone and then
+with both rules.
 
 The [independent census](../../tests/test_research_hidden_bridges.py)
 exhausts the bounds above without early stopping. To keep the pooled

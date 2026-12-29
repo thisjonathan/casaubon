@@ -26,6 +26,64 @@ def independent_row(keys, rules):
 
 
 class WarrantSupportTests(unittest.TestCase):
+    def minima(self, docs, rules):
+        self.assertTrue(hasattr(supports, "minimum_supplier_failures"))
+        return supports.minimum_supplier_failures(docs, rules)
+
+    def test_minimum_across_document_orders_and_final_rules(self):
+        latin = ("381", "Quicumque", "362", "382")
+        letter = ("381", "382", "362", "Quicumque")
+        strict = dict(RULES, strict=Rule(BODY, SPIRIT, "trial"))
+        both = dict(strict, short=Rule(BODY[:2], SPIRIT, "trial"))
+        pair = letter[:2]
+        smallest = ("strict", pair, ("381", "382", "382"))
+        for order, greedy in ((latin, ("strict", latin[:3], latin[:3])),
+                              (letter, smallest)):
+            docs = {k: GRANTS[k] for k in order}
+            self.assertEqual(self.diagnose(docs, strict), greedy)
+            self.assertEqual(self.minima(docs, RULES), ())
+            for rules in (strict, both):
+                rows = {k: independent_row([k], rules) for k in docs}
+                latin_route = set(latin[:2] if rules is both else latin[:3])
+                failures = []
+                for size in range(5):
+                    for keys in combinations(order, size):
+                        pooled = independent_row(keys, rules)
+                        individual = frozenset().union(*(rows[k] for k in keys))
+                        self.assertEqual(individual, set(dialogue.close(keys)))
+                        self.assertNotIn(SPIRIT, individual)
+                        self.assertEqual(SPIRIT in pooled,
+                                         set(pair) <= set(keys) or latin_route <= set(keys))
+                        if pooled != individual:
+                            self.assertEqual(pooled, individual | {SPIRIT})
+                            failures.append(keys)
+
+                results = self.minima(docs, rules)
+                expected = [smallest]
+                if rules is both:
+                    expected.extend([("short", pair, pair),
+                                     ("short", latin[:2], latin[:2])])
+                self.assertCountEqual(results, expected)
+                least = min(map(len, failures))
+                self.assertEqual({pool for _, pool, _ in results},
+                                 {keys for keys in failures if len(keys) == least})
+                for label, pool, witnesses in results:
+                    self.assertEqual(set(pool), set(witnesses))
+                    for p, key in zip(rules[label].premises, witnesses, strict=True):
+                        self.assertIn(p, rows[key])
+
+    def test_minimum_compares_routes_only_at_first_failure(self):
+        rules = {"a": Rule(("a", "b", "c"), "q", "three suppliers"),
+                 "b": Rule(("a", "x"), "q", "two suppliers"),
+                 "c": Rule(("q", "c"), "r", "later")}
+        docs = {"A": {"a"}, "B": {"b"}, "C": {"c"}, "X": {"x"},
+                "Y": {"a", "b", "q"}}
+        pair = ("A", "X")
+        self.assertEqual(self.minima(docs, rules), (("b", pair, pair),))
+        rules["cycle"] = Rule(("r",), "a", "invalid")
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            self.minima(docs, rules)
+
     def diagnose(self, docs, rules):
         self.assertTrue(hasattr(supports, "first_supplier_failure"))
         return supports.first_supplier_failure(docs, rules)

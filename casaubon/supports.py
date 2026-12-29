@@ -14,6 +14,24 @@ from .sensitivity import _required_rules, _selection
 from .theory import audit, closure, minimal
 
 
+def _first_unguarded_routes(documents, rules):
+    """Snapshot grants once and group audit witnesses at the first failing head."""
+    order = validate_rules(rules)
+    grants = {key: frozenset(row) for key, row in documents.items()}
+    failures = {}
+    for name, test in audit(grants, rules).items():
+        if not test.guards:
+            failures.setdefault(rules[name].conclusion, {})[name] = test.counterexample
+    head = next((p for p in order if p in failures), None)
+    return grants, head, failures.get(head, {})
+
+
+def _supplier_witness(label, pool, rows, rules):
+    witnesses = tuple(next(d for d in pool if p in rows[d])
+                      for p in rules[label].premises)
+    return label, pool, witnesses
+
+
 def first_supplier_failure(documents, rules=RULES):
     """Return (rule label, inclusion-minimal pool, key per premise) or None.
 
@@ -22,18 +40,11 @@ def first_supplier_failure(documents, rules=RULES):
     lexically, suppliers in document order and deletions in witness order.
     A shorter proof can change the final label. Signs are opaque as in audit.
     """
-    order = validate_rules(rules)
-    grants = {key: frozenset(row) for key, row in documents.items()}
-    failures = {}
-    for name, test in audit(grants, rules).items():
-        if not test.guards:
-            failures.setdefault(rules[name].conclusion, {})[name] = test.counterexample
-    if not failures:
+    grants, _, routes = _first_unguarded_routes(documents, rules)
+    if not routes:
         return None
-
-    head = next(p for p in order if p in failures)
-    labels = sorted(failures[head])
-    pool = failures[head][labels[0]]
+    labels = sorted(routes)
+    pool = routes[labels[0]]
     rows = {key: closure(grants[key], rules) for key in pool}
 
     def last_step(keys):
@@ -47,10 +58,39 @@ def first_supplier_failure(documents, rules=RULES):
         smaller = tuple(d for d in pool if d != key)
         if last_step(smaller) is not None:
             pool = smaller
-    label = last_step(pool)
-    witnesses = tuple(next(d for d in pool if p in rows[d])
-                      for p in rules[label].premises)
-    return label, pool, witnesses
+    return _supplier_witness(last_step(pool), pool, rows, rules)
+
+
+def minimum_supplier_failures(documents, rules=RULES):
+    """Return all smallest pools at first_supplier_failure's head, or ().
+
+    Emit one (label, pool, key per premise) per enabled final rule per pool.
+    Pools follow document order, labels lexical order. The first supplier
+    in the pool witnesses each premise. Searching covers can be exponential.
+    """
+    grants, head, routes = _first_unguarded_routes(documents, rules)
+    if not routes:
+        return ()
+    labels = sorted(routes)
+    needed = {p for name in labels for p in rules[name].premises}
+    rows = {}
+    for key, facts in grants.items():
+        row = closure(facts, rules)
+        if head not in row and not needed.isdisjoint(row):
+            rows[key] = row
+
+    # Each audit pool is already a cover. Finish the whole first successful
+    # size so that neither the document order nor the first route hides ties.
+    for size in range(1, min(map(len, routes.values())) + 1):
+        results = []
+        for pool in combinations(rows, size):
+            known = frozenset().union(*(rows[key] for key in pool))
+            for label in labels:
+                if known.issuperset(rules[label].premises):
+                    results.append(_supplier_witness(label, pool, rows, rules))
+        if results:
+            return tuple(results)
+    raise AssertionError("audit witness did not cover its rule")
 
 
 def _excerpt_index(pool):
