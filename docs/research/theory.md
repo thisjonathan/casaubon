@@ -2,57 +2,64 @@
 
 [Research](README.md) · [Finite calculations](../../casaubon/theory.py) · [Independent checks](../../tests/test_structures.py)
 
-Whom did Mary bear? In one argument for calling her *Theotokos*,
-the decisive step is to identify her child with the Word. Suppose
-one speaker grants only the child’s human birth and another only
-the Word’s divinity. Both leave the title open, since neither set of
-grants establishes it or its denial. Yet to an interlocutor who
-identifies the child with the Word and grants the Word’s divinity,
-the difference matters. The first speaker supplies the missing
-premise. The second can only repeat what the interlocutor already
-grants.
+In his [Twelfth Anathema](../../sources/catalog.json#L126-L139),
+Cyril of Alexandria spells out what Christians must affirm about
+Christ, whom he calls the Word of God. The local translation reads
+“The Word of God having suffered in flesh and been crucified in flesh.”
+If crucifixion entails suffering, why would a historian need to keep
+the first clause?
 
-Why, then, do the separate answers suffice when the speakers bring
-**whole documents** to the discussion? In this collection, every
-affirmation or denial that follows from the pooled premises already
-follows from a single document in the pool. The explanation lies in
-how proofs are distributed among the witnesses. That same distribution
-helps explain how witnesses who agree on a conclusion can lose it
-when they keep only the premises they share.
+One reason to keep it emerges when we compare [Gregory of Nazianzus’s
+Letter 101](../../sources/catalog.json#L176-L189). Gregory calls Christ
+“capable of suffering in flesh.” Our [reading of the wider letter](../../sources/12-gregory/case.json)
+goes further and takes Gregory to affirm that Christ actually suffered.
+On that reading, the two texts share a starting point. Shorten Cyril
+to crucifixion and they still agree that Christ suffered, but now we
+have to infer it in Cyril from a premise absent from Gregory’s selected
+passage. If we confine ourselves to what the adjective *capable*
+warrants, there was no shared assertion of the event to lose.
 
-By a document we mean a fragment as read here. The premises an editor
-grants on the strength of the selected passages, together with all
-their signed consequences, form its **closure**. The studies of
-[minimal supports](hidden-bridges.md) and [pooling](minimal-pool.md)
-ask which inputs suffice to bring a conclusion into that closure.
+**A complete list of conclusions can replace an argument when we
+add evidence under fixed rules.** Call each affirmation or denial
+an editor takes directly from a passage a *grant*. The grants and
+everything that follows from them form the **closure**.
+When we [pool evidence](#which-distinctions-between-presentations-matter-under-which-operations)
+we combine the grants and draw conclusions again. We can use an
+earlier conclusion wherever we could have repeated its proof.
+When we [restrict the evidence](#when-is-a-particular-comparison-safe)
+to grants common to two texts, we may remove the very premise that
+made a clause seem dispensable. The two records of Cyril yield
+identical lists, so neither list tells us whether the editor
+recorded suffering directly.
 
-How much of the closure we see depends on what we ask. An
-**observation** confined to the title leaves our two speakers
-[indistinguishable](silent-pairs.md), whereas a question about the
-child’s birth tells them apart. Which observations coincide matters
-both to the choice of [witnesses](witnesses.md) and to the choice of
-[questions](minimal-questions.md). For [error correction](error-correction.md)
-we need the distances between vectors of observations.
+The inference from crucifixion to suffering belongs to the editor.
+Cyril’s wording gives us both claims without telling us whether he
+would let one stand for the other. For a [reader who withholds the
+inference](#what-if-the-inference-itself-is-in-dispute), the shorter
+record leaves Christ’s suffering open even before comparison.
+Neither the affirmation nor its denial follows from that record
+under those rules.
 
-Even with the questions fixed, an editor can change the answers by
-changing the **assignment** of a reading to a passage. How
-[robust](observations.md) a distinction proves to be depends on which
-assignments we admit together. In Augustine and the Quicumque, for
-instance, requiring one convention across texts changes what a reader
-can distinguish while leaving the local options intact.
+Why draw conclusions again after pooling? One letter might supply
+the premise missing from another. The [theorem on whole documents](#one-theorem-about-all-selections)
+explains why we can omit this last step for the 22 fragments as
+read here under the editor’s rules. Every affirmation or denial a
+pool yields already follows from one member. That stronger result
+depends on how the premises are distributed.
 
 ## Which distinctions between presentations matter under which operations?
 
-Cyril’s [Twelfth Anathema](agreement-topology.md#three-witnesses-three-grounds)
-offers a small test. Let $K$ mean that the Word was crucified in the
-flesh and $P$ that he suffered in the flesh. The editor accepts
-$K\Rightarrow P$. A record $A=\{K\}$ and the fuller record
-$B=\{K,P\}$ therefore yield exactly the same consequences. Could an
-archive store just those consequences and retain everything a later
-reader needs?
+A *presentation* records which claims we grant directly. In the
+[two presentations of Cyril’s confession](agreement-topology.md#three-witnesses-three-grounds),
+let $K$ mean that the Word was crucified in the flesh and $P$ that
+he suffered in the flesh. In both clauses we take “in the flesh” to
+mean in his humanity. The editor accepts $K\Rightarrow P$, so the
+shorter record $A=\{K\}$ and the fuller $B=\{K,P\}$ have the same
+closure. Can we recover the effect of adding further evidence from
+that closure alone?
 
-For pooling, **yes**. For any closure operator $C$ and any further
-premises $X$,
+For pooling, **yes**. Write $C$ for the operation of taking closure
+and $X$ for the further premises. For any closure operator,
 
 $$
 C(A\cup X)=C(C(A)\cup X).
@@ -66,7 +73,8 @@ This says that we can close the pooled summaries. Whether we can
 dispense with that last closure is the separate
 [supplier question](#one-theorem-about-all-selections).
 
-For comparison on common premises the answer depends on $X$. Let
+For comparison on common premises we intersect the direct grants
+before drawing conclusions. The answer now depends on $X$. Let
 $X$ be the direct grants of Gregory’s Letter 101 under the registered
 reading. They include $P$ but omit $K$. Consequently
 $P\in C(B\cap X)$ while $P\notin C(A\cap X)$. The shorter record
@@ -74,11 +82,12 @@ preserves the conclusion at the cost of a particular way of sharing it.
 
 ### When is a particular comparison safe?
 
-Fix $X$ and allow **every sign** as a possible direct premise.
-Call the comparison safe if equal closures always give equal
-closures after intersection with $X$. For the positive Horn rules
-used here there is a local test. For each rule with premises $U$
-and conclusion $q$, check
+Fix $X$ and allow **every sign** (affirmation or denial) as a
+possible direct premise. Call the comparison safe if equal closures
+always give equal closures after intersection with $X$. The positive
+Horn rules used here require proof of each premise to infer a single
+conclusion. This gives us a local test. For each rule with premises
+$U$ and conclusion $q$, check
 
 $$
 q\in X \quad\Longrightarrow\quad q\in C(U\cap X).
@@ -238,7 +247,7 @@ records witnessing failure may no longer both be admissible.
 
 ### Can we still tell whether the witnesses share a proof of the title?
 
-In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109),
+In the [closing explanation of *Theotokos* (Mother of God)](../../sources/catalog.json#L95-L109),
 Cyril denies that the Word’s divinity took its beginning from Mary.
 That denial alone supplies no positive argument for the title. The
 [wider reading of the second letter](../studies/04-ephesus.md#431--cyrils-second-letter-to-nestorius)
@@ -582,9 +591,12 @@ They never enter the historical grants or the dialogue certificates.
 
 ## One theorem about all selections
 
-Suppose every document that establishes the Word’s human birth also
-proves the Marian title. Once a pool includes such a document, a second
-witness to the Word’s divinity adds nothing to the case for the title.
+A *document* here is a fragment as read by the editor. The study of
+[minimal supports](hidden-bridges.md) asks how many such fragments
+a proof needs. Suppose every document that establishes the Word’s
+human birth also proves the Marian title. Once a pool includes such
+a document, a second witness to the Word’s divinity adds nothing to
+the case for the title.
 But what if the pool itself first enables us to attribute the birth
 to the Word? To trace the argument back to the direct grants we need
 a test that applies at every step.
@@ -789,13 +801,28 @@ exactly when the selection meets its supplier set. The minimal
 coalitions are therefore the inclusion-minimal sets meeting every
 premise’s supplier set.
 
-The experiment leaves the registered calculus intact. Under its
-existing rules the speakers at the outset can already divide the
-premises of a proof between them, since each is free to grant just
-part of what a document supplies. How much must they disclose for a
-listener to recover the pooled answer?
+The experiment leaves the registered calculus intact. Even under
+its existing rules, speakers free to offer just part of a document
+can divide a proof between them. How much must they disclose for
+a listener to recover the pooled answer?
 
 ## The smallest report for arbitrary pooling
+
+Suppose one speaker grants only the human birth of Mary’s child and
+another only that the Word is divine. An **observation** reports
+what the closure tells us about particular questions. Asking only
+whether Mary is *Theotokos*, Mother of God, leaves the speakers
+[indistinguishable](silent-pairs.md). Neither can establish or deny
+the title. Yet a partner who identifies the child with the Word
+and grants the Word’s divinity needs the first speaker’s premise
+to [complete the proof](minimal-pool.md). The second can only
+repeat what the partner already grants.
+
+Asking about the child’s birth would distinguish the speakers.
+Which observations coincide matters both to the choice of
+[witnesses](witnesses.md) and to the choice of [questions](minimal-questions.md).
+For [error correction](error-correction.md) we need the distances
+between vectors of observations.
 
 A full account of each speaker’s private grants would suffice, but
 some differences between accounts can never affect the answer,
@@ -948,10 +975,10 @@ child with the Word. D and W stand for the Word’s divinity and human
 birth respectively, and N for a denial of the title. The minimal
 positive supports are CID and WD, the negative support N.
 
-Our opening speakers hold C and D respectively. A partner offering
-ID completes CID for the first but leaves the second without either
-route to the title. How many such distinctions must a report preserve
-if the examiner can also ask about the premises?
+The two speakers who left the title open hold C and D respectively.
+A partner offering ID completes CID for the first but leaves the
+second without either route to the title. How many such distinctions
+must a report preserve if the examiner can also ask about the premises?
 
 | Observable questions on the 32 private states | Smallest message alphabet |
 | --- | ---: |
@@ -974,7 +1001,10 @@ Here we have changed what the examiner asks while keeping the
 interpretation of each grant fixed. With Augustine and Florence the
 difficulty lay further back. To separate the two predictors of the
 denial of two principles we had to reconsider what the passage
-supplied in the first place.
+supplied in the first place. Even with the questions fixed, an editor
+can change the answers by changing the **assignment** of a reading
+to a passage. How [robust](observations.md) a distinction proves to
+be depends on which assignments we admit together.
 
 ## When a convention must travel between texts
 
@@ -1123,9 +1153,10 @@ keep these permissions local to the experiment.
 
 ### Can two readings coincide in each text but differ under every common policy?
 
-The same demand for a common convention matters even when neither
-text supplies a denial. This time the observation is whether two
-questions receive the same answer.
+In Augustine and the Quicumque, requiring one convention across texts
+changes what a reader can distinguish while leaving the local options
+intact. Neither text needs to supply a denial. This time the observation
+is whether two questions receive the same answer.
 
 The [procession study](../studies/13-procession.md) distinguishes
 **two propositions** easily run together in reading Augustine. One
