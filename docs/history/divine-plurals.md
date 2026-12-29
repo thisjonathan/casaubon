@@ -549,6 +549,47 @@ into a single witness would give a very peculiar account of the meeting.
 | 8.8 | Moses worries about the inference a reader might draw from the plural. The answer makes consultation by a superior with an inferior an example for human conduct. |
 | 8.9 | Rabbi Samlai (also transliterated Simlai) answers the question about multiple deities by pointing to the singular verb and possessive in 1:27. His students, dissatisfied after the visitors leave, ask what he would tell them. He distinguishes the formation of Adam and Eve from later generation, which involves a man, a woman and the divine presence. |
 
+### Does God consult someone else?
+
+If God consults his own heart in 8.3, who gives the advice? A reader
+might take the heart as a figure for God’s own deliberation. On that
+reading God fills both roles. But the heart appears among proposed
+advisers, and a reader who takes it as a distinct voice can give it
+the same place in the exchange as the angels in 8.4–5. A reply
+attributed to the heart independently of God’s deliberation would
+favour that reading. Our paraphrase records no such exchange, and
+we have not consulted the linked edition.
+
+The [two trials](../../casaubon/plurals.py) keep the consultation fixed
+and vary who fills the second role. With a separate bearer we record
+God consulting the heart. With a shared bearer we record God consulting
+God. Only the second gives a counterexample to the claim that **every**
+adviser must differ from the one seeking advice. It would be a further
+step to conclude that God consulted **no one else**. Imagine that God
+both deliberated inwardly and sought counsel from a distinct adviser.
+This [test case](../../tests/test_warrant_plural_5.py) gives us both a
+self-consultation and another adviser, without crediting any teacher
+with a combination of the accounts.
+
+Why can the second adviser disappear from view? Keep just one kind of
+participant, one fixed name for God and the relation “consults”. In
+any scene where God consults himself, sending every participant to
+God preserves every consultation, since each becomes that one
+self-consultation. Conversely, the scene consisting of God consulting
+himself occurs within each such scene. By the
+[pattern theorem](../laws/Patterns.md#which-sentences-does-the-proof-cover),
+both scenes therefore answer alike whenever we ask only whether a
+conjunction of consultations and equalities has witnesses. To detect
+the additional adviser we must be able to require two different
+participants. Merely giving the roles different labels will not do.
+
+The comparison stops at counsel. Cyril’s [Trinity addressing
+itself](#what-can-a-comparison-carry-across) gives us no consultation
+to count, and neither reading of the heart assigns anyone work or
+identifies a maker. As at [Babel](babel.md), deliberation alone leaves
+execution undecided. Even where the advisers clearly differ from God,
+as the angels do in 8.4–5, much depends on when they spoke.
+
 ### Could an angel have assented in time?
 
 If the angels are still debating, how much of their advice can God

@@ -124,6 +124,28 @@ def readings() -> dict[str, Model]:
     }
 
 
+def heart_trials() -> dict[str, Model]:
+    """Alternative bearers for the adviser in Genesis Rabbah 8.3."""
+    return {
+        "separate": _scene(consults={("God", "heart")}),
+        "shared": _scene(consults={("God", "God")}),
+    }
+
+
+class Consultation(NamedTuple):
+    """Independent witnesses for one principal. Absence supplies no denial."""
+    reflexive: bool
+    distinct_adviser: bool
+
+
+def assess_consultation(scene: Model, principal: str) -> Consultation:
+    rows = scene.relations["consults"]
+    return Consultation(
+        (principal, principal) in rows,
+        any(p == principal and adviser != p for p, adviser in rows),
+    )
+
+
 class ConsultationOrder(NamedTuple):
     """Event ranks for Genesis Rabbah 8.4–5. Equal ranks indicate a tie."""
     onset: int
