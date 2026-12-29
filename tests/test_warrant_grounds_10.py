@@ -44,6 +44,14 @@ class EndpointRelations(unittest.TestCase):
         # The lower graph is exactly a square. Its only cycles are 0 and the rim.
         rim = frozenset(tuple(sorted((keys[i - 1], v))) for i, v in enumerate(keys))
         self.assertEqual({f for f in lower if len(f) == 2}, rim)
+        arrows = ((lower, a), (lower, b), (a, upper), (b, upper))
+        self.assertEqual([agreement.inclusion(x, y)["rank"] for x, y in arrows],
+                         [1, 1, 0, 0])
+        # Title and Passion meet on the diagonal from Gregory to the council.
+        title = ("1994", "553", "Gregory101")
+        passion = ("553", "Cyril12", "Gregory101")
+        self.assertEqual(set(combinations(title, 2)) ^ set(combinations(passion, 2)), rim)
+        self.assertCountEqual(agreement.cycle_filling(upper, keys)["filling"], [title, passion])
         left, right, top = map(fillings, (a, b, upper))
         self.assertNotIn(rim, left | right)
         cycles = (frozenset(), rim)

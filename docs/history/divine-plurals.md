@@ -919,10 +919,13 @@ which occasion Samlai has in view simply by asking who heard him?
 If we want the **focus** of each reply, we can take the appeal to
 1:27 to direct the visitors to the first creation and the account
 of the three participants to direct the students to later births.
-But try to recover each occasion mentioned in the exchange and the
-students alone pose a difficulty. They hear about the first pair too,
-for it is by recalling how Adam and Eve came to be that Samlai marks
-what changes when their descendants are born.
+An index by topic works here because it leaves out what the students
+hear about the first pair. In the same reply, Samlai recalls how Adam
+and Eve came to be precisely to show what changes when their descendants
+are born. [Omit either reference](../../tests/test_warrant_greek_7.py)
+and knowing the audience suffices to recover the occasion. With both
+in view, even knowing which reply we are reading leaves us to ask
+which side of the contrast Samlai means.
 
 The [two uses of Genesis in Athanasius](#when-do-we-become-sons)
 help us see how little the sequence alone explains. In the objection

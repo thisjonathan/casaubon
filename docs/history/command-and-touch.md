@@ -9,14 +9,11 @@ the difficulty lies in the word **one**. How can a single activity
 account for both the divine power to raise the dead and the very human
 act of taking someone’s hand?
 
-Consider first **what gives the girl life**. If the same divine power
-works through the hand as through the command, the touch really does
-give life. Now consider **what the touch shows**. In reaching for the
-girl, Christ acts as a human being. The very gesture through which we
-recognize a human action can convey divine power. Which of these things
-does Cyril **call one**? He might be naming the divine activity that
-restores life in both ways, or he might be speaking of the divine and
-human activities together because they work in union.
+For Cyril the touch gives life. For Maximus the movement of Christ’s
+hand also shows him acting as a human being. Even if the same divine
+power restores life through hand and voice, which activity does
+Cyril **call one**? He might name that power alone, or speak of the
+divine and human activities together because they work in union.
 
 On [Hans van Loon’s reading](https://doi.org/10.31802/BCA.2021.10.2.004),
 Maximus comes to read “one” more narrowly, moving from the two activities
@@ -24,9 +21,10 @@ together to the divine activity alone. All four works in the
 [local dossier](../../sources/_reception/command-and-touch.json) still
 credit the touch with giving life and preserve the human action of the
 hand. A rival reading takes Maximus to have understood “one” as divine
-activity alone from the start. Even if we could show that he always
-attributed the miracle to the same power, we would still have to show
-that he took Cyril’s words to name only that power.
+activity alone from the start. What would distinguish these accounts
+is an explanation by Maximus of why Cyril used the singular. Even a
+demonstration that Maximus always attributed the miracle to the same
+power would leave room for both histories of his reading.
 
 For the early evidence, compare [iron burning in a fire](#iron-and-fire-about-640)
 with [the acts that belong to the body](#the-hardest-passage-642).
@@ -128,16 +126,12 @@ in miracles can belong to the flesh by union. Read alongside the claim
 that the same activity appears in command and touch, the analogy already
 supplies a reason to see one divine power at work in both.
 
-The difficulty is the scope of that comparison. Iron and fire answer
-a question about **what can be said to burn**. The flesh too can be
-called life-giving without possessing that power by nature. But when
-Maximus speaks of the same activity in command and touch, what makes
-it one? The dossier associates *τῇ ἑνώσει* with the explanation of
-unity by union. On a reading sympathetic to van Loon, what the two
-signs exhibit together could be the united exercise of distinct
-activities. One could accept both the sameness and the attribution of
-miraculous power to the flesh while suspending judgment on whether
-the former picks out the latter.
+Yet the analogy could do its work simply by explaining why we can
+call the flesh life-giving. A reader sympathetic to van Loon could
+accept that explanation and still ask in what respect the activity
+shown in command and touch is the same. The dossier associates
+*τῇ ἑνώσει* with unity by union. What the two signs exhibit in common
+could therefore be the united exercise of distinct activities.
 
 The decisive evidence would be the transition between the two arguments
 at 101A–D. Does the expression for the activity shown in both means
@@ -175,25 +169,21 @@ the very thing Cyril calls an operation. The first is the early gloss
 in the dossier’s account of van Loon. The second would need an argument
 that the language of disclosure functions here as a definition.
 
-Consider what happens if we accept only that the activity makes the
-union manifest. Neither identification follows. A reader who takes
-the lesson of the singular to settle its reference can now reach the
-first gloss, but the second remains open. Looking back from that
-result, it might seem that anyone who accepts the first gloss must
-also accept the claim about disclosure. The appearance comes from
-how we let the reader begin.
-
+Why, then, does every argument for the joint reading in this
+comparison also establish that the activity discloses the union?
 The [argument from minimal supports](../research/theory.md#which-premises-may-a-reader-enter-directly)
-explains why. From any finite set of premises that proves a claim we
-can remove premises until no further deletion leaves the claim
-provable. Here the only minimal set for the joint reading in
-*Opusculum* 8 consists of the clause at 101A–D about disclosure
-and permission to infer reference from the lesson.
-The clause alone already proves manifestation. Now let a reader grant
-the joint reading independently and withhold that clause. The grant
-alone suffices for the gloss, while the question of manifestation
-stays open. We have changed what the reader may supply without adding
-any inference from naming to disclosing.
+lets us strip away premises until any further deletion would cost
+us the conclusion. In *Opusculum* 8 just one such set yields the
+joint reading. It pairs the disclosure clause at 101A–D with the
+editor’s decision to take what the singular teaches as what it names.
+The clause alone establishes disclosure and leaves both identifications
+open. Even with the editor’s addition, identity with the union itself
+remains open.
+
+The apparent connection depends on where we let the reader begin.
+Grant the joint gloss independently and omit the clause. The gloss
+now stands while disclosure remains open. Nothing in the argument
+licenses a move back from naming to disclosing.
 
 The objection at 108C–109A might seem to settle the issue by elimination.
 Suppose an editor rules out both a single natural activity of the
@@ -214,16 +204,14 @@ activity the hand conveys.
 
 In [*Opusculum* 7, PG 91, 85C–88A](https://migne.app/pg/91/opuscula/),
 Maximus explains how the united flesh can give life through Christ’s
-essential activity. He then assigns the command to the manifestation
-of divinity and the touch to that of humanity. A reader convinced that
-the first description identifies the source of life as divine can
-distinguish the power that restores life from the human action that
-displays it. Yet the relative clause adjoining the reference to essential
-activity brings in touch and voice, and the subsequent distribution of
-the two signs makes that identification a real decision.
+essential activity. Since he assigns the manifestation of divinity
+to the command and that of humanity to the touch, we might hear
+two claims about the hand. The power by which it restores life is
+divine, though the action we see is human. On this reading the
+essential activity is the divine working of the miracle.
 
-The [longer clause in the dossier](../../sources/_reception/command-and-touch.json)
-now lets us press the objection further. Immediately after
+The difficulty for that reading lies in the [longer clause in the dossier](../../sources/_reception/command-and-touch.json).
+Immediately after
 *οὐσιώδους αὐτοῦ ἐνεργείας*, “his essential activity,” comes
 *ἧς ἐστι κυρίως ἡ ἁφὴ, ἡ φωνὴ*, “to which touch and voice properly
 belong,” followed by a reference to other acts of that kind.
@@ -242,15 +230,17 @@ flesh. The parallel is particularly close because both passages
 explain the same use of Cyril and both move from the life-giving
 flesh to the acts proper to it.
 
-I therefore favor a human activity in 7. There is a genuine difficulty
-for this reading. Maximus has just credited the command with divine
-power, and the voice utters the command. But in 8 he singles out
-the voice **as uttered**. The bodily act of speaking can belong to
-the flesh even when the efficacy of the command is divine. Likewise
-the hand can move humanly while giving life through union with the
-Word. The difference in pronouns matters. In 8 Maximus
-can name the flesh as the possessor. In 7 the activity is Christ’s,
-and identifying it as human still requires an argument.
+The strongest objection to reading 7 in the light of 8 is the voice
+itself. It utters the very command that Maximus credits with divine
+power. If touch and voice belong together here as the two means by
+which Christ raises the dead, their pairing would favor the divine
+reading. But in 8 Maximus singles out the voice **as uttered**.
+Speaking belongs with walking and moving a hand. In just such a list
+one would expect the reference in 7 to other acts of the same kind.
+
+I therefore favor the human reading of the essential activity in 7.
+In 8 the possessive points directly to the flesh. In 7 the activity
+is Christ’s, and identifying it as human still requires an argument.
 
 How much of that argument does the relative clause supply? A reader
 who takes “his” in the discussion of the life-giving flesh as sufficient
@@ -311,9 +301,11 @@ participation.
 The later comparison of two ways of burning makes it tempting to hear
 an argument for identity of power in the earlier comparison of two
 things that burn. The original [experiment](../../casaubon/reception.py)
-reads the iron example together with the statement of sameness in
-precisely this sense. Here are its answers with the full selections
-and no further permissions.
+makes that inference from the iron and the assertion of sameness.
+Each column below gives the consequences of one complete selection
+on the dossier’s reading. I call an additional step a *permission*
+when the editor lets a reader make it wherever the local evidence
+allows. The table starts with none.
 
 | What the selected clauses support before further inferences | Op. 8 | Op. 7 | Pyrrhus | Op. 9 |
 | --- | --- | --- | --- | --- |
@@ -324,21 +316,28 @@ and no further permissions.
 | The singular denotes the activities in union | Open | Open | Open | Open |
 | The singular denotes the divine activity alone | Open | Open | Yes | Yes |
 
-**Open** means the chosen clauses and rules settle neither sign.
-The two questions about reference have independent answers. To infer a
-denial from the choice of a rival gloss would impose yet another rule.
+Read down the column for *Opusculum* 7. The touch gives life and
+manifests human action, yet the identity of the power at work in
+touch and command remains **open**. Within these clauses and rules
+there are grounds neither to affirm it nor to deny it. In 8 the iron
+supplies the missing argument, but the two columns end alike. Even
+where we can identify the power, we have yet to identify the referent.
 
-The developmental reading can be reconstructed by allowing
-`lesson-as-referent` in the first two texts. This yields the early gloss
-in the fifth row. The later gloss already follows in the sixth. For the
-alternative account, `essential-is-divine` supplies exactly what is
-missing from the second row in *Opusculum* 7. Even then the first two
-cells of the sixth row stay open. One must also take the power that
-produces the effect to determine the referent of the phrase
-(`power-as-referent`). If `broad-exclusion` is admitted as well, the
-early records now yield grounds **both for and against** that last
-identification. The clash diagnoses the interpreter’s combined
-assumptions. It cannot be attributed to Maximus.
+The two accounts of Maximus part company over how to fill those
+last two rows. Taking the lesson about union to fix the referent
+(`lesson-as-referent`) gives van Loon’s early gloss in both texts,
+and the later gloss already stands. For continuity, reading the
+essential activity as divine (`essential-is-divine`) completes the
+second row alone. To complete the sixth we must also let the cause
+of the miracle determine what Cyril names (`power-as-referent`).
+
+Support for either gloss leaves the other a separate question.
+A denial of divine reference requires its own grounds. Extend the
+early prohibitions to divine activity alone (`broad-exclusion`)
+and the case for continuity now faces arguments **both for and
+against** that identification in each early text. The clash arises
+from the editor’s combined assumptions. We cannot attribute it to
+Maximus.
 
 ### Did Maximus return to an earlier position?
 
@@ -498,19 +497,16 @@ us whether Maximus himself made that identification in the reply.
 
 Removing either passage erases the difference between the comparisons
 because the readings diverge in the reply while 9 supplies the
-identification independently. If we
-treat the formulation in the reply as quotation alone, even the
-agreement about power disappears. Restoring the separate statement
-about the life-giving flesh at 344C still gives us life through touch.
+identification independently. If we treat the formulation in the
+reply as quotation alone, even the agreement about power disappears.
+Restoring the separate statement about the life-giving flesh at 344C
+still gives us life through touch.
 
-The same [criterion for shared permissions](../research/theory.md#when-do-shared-permissions-force-a-clash)
-explains why neither early work can take the place of 9. Wherever
-an early work supports divine reference, the reader has already
-allowed the step from efficacy to reference. That step completes
-the argument in the reply for the cautious reader too. Withhold it
-and the difference returns in the reply, but neither early work
-can attest the disputed gloss. Agreement with the early works thus
-leaves the extent of Maximus’s assent undecided.
+When both readings grant the same efficacy, the [criterion for shared permissions](../research/theory.md#when-do-shared-permissions-force-a-clash)
+explains why 9 is indispensable for testing the gloss. Either early
+work could attest the disputed gloss only by a step that would supply
+it in the reply as well. The independent gloss in 9 lets us see
+exactly how much turns on Maximus’s assent.
 
 The Greek cue alone cannot tell us whose formulation is being resumed.
 To decide between these readings we would need the boundaries of the
@@ -523,38 +519,29 @@ the earlier possessive can establish.
 
 ### Can the possessive make a difference to the gloss?
 
-Imagine two readers who agree that Christ’s hand moved humanly.
-At 85C–88A in *Opusculum* 7 one understands “his essential activity”
-as the divine working that gives life. The other takes touch and voice
-as clues to the activity proper to the flesh. Both can take “his” to
-refer to Christ. What divides them is which activity the relative
-clause describes. In the trial the first reader can identify the power
-at work in both signs, while the second has grounds for attributing
-the bodily acts to the flesh. Neither has yet said what Cyril counts.
+At 85C–88A in *Opusculum* 7 one reader hears in “his essential activity” the divine
+working that gives life through both signs. The other hears the
+activity of the flesh to which touch and voice belong. Both can take
+“his” to refer to Christ and agree that his hand moved humanly.
+Let both suspend the inference from the iron and make no further
+concessions. For all their difference over the Greek, they give
+identical answers about divine reference. Both early passages leave
+it open and both later passages affirm it.
 
-Let both suspend the inference from the iron in *Opusculum* 8 and
-grant no further permissions. Asked whether the singular names the
-divine activity alone, they give identical answers in all four works.
-Both early selections leave it open, while the two later replies
-already identify the referent. Now suppose both editors agree that
-**the power that gives life through both means exhausts the reference
-of the singular**. Only the first reader can use this assumption in
-7. The second still lacks the identification of that power there.
-In 8 both lack it, and in the later works neither needs the step.
-Asking only whether the gloss succeeds everywhere would conceal the
-entire change. Both readers would still fall short.
+Now let both readers take **the power that gives life through both
+means to exhaust the reference of the singular**. Only in 7 do their
+answers diverge. There the first reader has identified the power
+and the second has yet to do so. In 8 both still lack that premise,
+so a comparison asking only whether the gloss holds throughout would
+miss the difference in 7.
 
-The step is necessary here because the only other positive route to
-divine reference starts from an express gloss in a later reply.
-The early prohibitions can raise an objection for both readers, but
-cannot distinguish them. Taking the lesson about union to fix the
-referent likewise gives both readers the same result on that separate
-question. If the concurrence of the signs at 85D–88A is precisely what
-Cyril calls one, the singular could name the activities in union
-even if the power restoring life is divine. An explicit identification
-of what Cyril calls one with the divine activity shared with the
-Father, like the reply at 344A–D, would answer that objection in 7.
-The dossier supplies no such identification there.
+Neither the early prohibitions nor the inference from the lesson
+of union distinguishes these readers. Indeed, even the first reader
+must reckon with the possibility that Cyril names the concurrence
+of the activities at 85D–88A. An explicit identification with the
+divine activity shared with the Father, such as the dossier finds
+at 344A–D, would answer that objection. The selection from 7 offers
+no such gloss.
 
 There is a limit to this test. Replace the first reader with one who
 reserves judgment on the essential activity. That reader alone could
@@ -565,17 +552,15 @@ about divine reference. Yet they already differ over whether the
 essential activity in 7 belongs to the flesh. The choice of question
 determines which disagreement comes into view.
 
-This is an instance of the [argument from outstanding premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
-with a restriction on possible partners. For any difference in verdict,
-choose a work and a sign that one reader alone can prove. Keep just
-the additions needed for a minimal proof on that side. Removing the
-rest cannot supply the missing sign to the other reader or violate
-either reader’s constraint against rival assignments. Conversely any
-such compatible request that leaves the other side without that sign
-distinguishes the readings. We can therefore minimize across works
-and signs after testing each request against both readings. The same
-permission travels to every work, while each proof uses only local
-clauses.
+The [argument from outstanding premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+applies with one restriction. An addition must be compatible with
+both readers’ commitments. Wherever their answers differ, keep only
+what completes a minimal proof of the affirmation or denial available
+to one reader alone. Removing the rest can neither give that proof’s
+conclusion to the other reader nor introduce rival assignments.
+Conversely, any such addition that leaves the other reader without
+that conclusion distinguishes them. We can thus test each request
+against both readings before minimizing across works and signs.
 
 That argument assumes that the editor may offer the smaller proof
 on its own. To see why this matters, keep the reader who takes “his
@@ -618,36 +603,30 @@ united flesh with giving life. The relative clause lists acts proper
 to the activity. It does not settle that question. Nor does the separate
 claim that the singular teaches union (`union`) supply the missing link.
 
-With the bodily reading fixed, the [shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash)
-now gives a different answer to the last row of the table. The new
-inference supplies the missing proof in 7, while 8 still needs the
-identification drawn from the iron. Together these two additions suffice
-for common efficacy in all four works. **Both readings of the singular
-remain open in 7.** Even a reader who grants the hand the power of
-the command could take Cyril to name the activities in union. To obtain
-unopposed divine reference throughout, the reader must also take that
-power to exhaust the meaning of the singular and withhold the broad
-exclusion in the early works.
+The last row of the table changes because the reader now has a
+second way to establish common power in 7. By the [shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash),
+cooperation there and the inference from the iron in 8 together
+suffice for common efficacy throughout, even on the bodily reading.
+**Both glosses remain open in 7.** Unopposed divine reference would
+also require the inference from power to meaning and a narrower
+reading of both early prohibitions.
 
 ### What would count as a change of gloss?
 
-If the hand conveys the power of the command, why should Maximus ever
-have taken Cyril to name both activities together? Consider the difference
-between explaining how the girl rose and explaining why Cyril said
-“one.” At 101A–D in *Opusculum* 8 the iron can answer the first question
-while the disclosure of union answers the second. To follow van Loon’s
-account of the early gloss we must still take what the singular teaches
-about the two activities to tell us which activities it names.
+Suppose Maximus never changed his mind about how the girl rose,
+yet came to give a different explanation of why Cyril said “one.”
+At 101A–D in *Opusculum* 8
+the burning iron could explain how the hand gives life while the
+disclosure of union explains Cyril’s choice of words. To test that
+possibility, keep the bodily reading in 7 and look for one divine
+efficacy and continuing human action in all four works. What would
+support the joint gloss alone in 8 and 7 and the divine gloss alone
+in the *Disputation* and 9?
 
-Keep the bodily reading in 7 and ask for one divine efficacy and
-continuing human activity throughout. Require the joint gloss in 8 and
-7 and the divine gloss in the *Disputation* and 9, with no positive
-grounds for the rival in each place. If we accept both later identifications
-as given, there is just one minimal way to do this. Alongside the
-inferences from iron and cooperation we need
-the step from lesson to reference. It serves both early works because
-each independently says that the singular teaches union. The later
-passages then require no further inference.
+With both later identifications accepted, there is just one minimal
+answer. To the arguments from iron and cooperation add the inference
+from lesson to reference. It works in both early passages because
+each gives its own reason for saying that the singular teaches union.
 
 Why insist on the absence of rival support? A reader who also lets
 efficacy determine reference can now defend **both glosses in each
@@ -661,12 +640,12 @@ natural to both natures in the *Disputation* at 344A–345C would have
 to reach even a reading that preserves two distinct activities in
 union. The dossier gives us no such extension.
 
-The [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
-applies here by pairing each requested sign with its work. Combine
-the permissions needed for one local proof of each request, then
-discard any choice that also supplies a local proof of a forbidden
-sign. Leaving a rival open in a fragment suffices for this comparison.
-It gives us no warrant for attributing a repudiation to Maximus.
+In the [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
+we can specify the work in which each conclusion must hold. We
+combine the steps needed for one proof of each required conclusion,
+then discard any choice that also proves a forbidden one. Here it
+suffices for the rival to remain open. A historian would need further
+evidence to speak of a repudiation.
 
 Could we go further and place the **first support for divine reference**
 in the second of the two early works? Keep the bodily reading in 7
@@ -700,7 +679,13 @@ still suffice and all three remain necessary. The rival who finds
 divine reference throughout can equally well accept either order.
 What divides these readers at 101A–D is whether disclosing the union
 tells us what Cyril names or whether the power that gives life does.
-Dating the iron analogy more precisely would leave that question intact.
+
+How could we tell whether Maximus changed his reading? Someone who
+accepts both glosses can agree with van Loon that the early singular
+names the union. Someone who suspends judgment on both can agree
+that the evidence leaves the divine gloss open. Only by asking about
+**both** glosses in either early work can we distinguish the proposed
+change from both rivals, whichever work came first.
 
 The two later passages pose different problems for this chronology.
 Suppose we accept the dossier’s reading of the reply to Pyrrhus at
@@ -748,14 +733,11 @@ attribute a denial of the gloss to Maximus.
 
 ### Would the disagreement survive the loss of either early work?
 
-The disputed possessive in 7 matters even to readers who disagree
-about what follows from identity of power.
-One takes the power that gives life to exhaust what Cyril calls one
-(`power-as-referent`). The other withholds that inference and starts
-with no permissions. While both suspend the iron inference and the
-divine reading of the possessive, their answers coincide. Divine
-reference remains open in the early works, and the two later glosses
-establish it for both readers.
+Consider two readers who differ only over the step from power to
+reference. One accepts it (`power-as-referent`) and the other starts
+with no permissions. Until they identify the power in an early work,
+their disagreement is invisible. Both leave divine reference open
+there and accept it in the later works.
 
 Grant the inference from the burning iron at 101A–D to both readers
 and only the first can now affirm divine reference in 8. Reading
@@ -768,30 +750,23 @@ concessions the first reader can affirm divine reference in each early
 work where the second still has no answer. No third work can distinguish
 them, since the later glosses already settle the question.
 
-Allow the inference from cooperation and the iron is still indispensable,
-but it can now be paired either with the divine reading of the possessive
-or with the claim that the united flesh conveys the power of the command.
-These are the only two minimal solutions. Granting both arguments in 7
-alone would leave the comparison wholly dependent on 7. Thus the bodily
-parallel at 109B–112A can retain its force even when the disagreement
-survives either loss.
-That conclusion depends on allowing the hand to convey the command’s
-own power. If cooperation means only that distinct activities concur,
-the second route disappears.
+There are just two minimal solutions once we allow the argument
+from cooperation. Both need the iron. In 7 we can either read the
+possessive as divine or grant that the united flesh conveys the
+command’s own power. The latter preserves the force of the bodily
+parallel at 109B–112A, though it fails if cooperation means only
+that distinct activities concur. Even two arguments in 7 would
+leave us dependent on a single witness.
 
 The [outstanding premises argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
-extends to any required number of works. Suppose an offer distinguishes
-the readings in at least that many works. Select the required number
-and in each choose an affirmation or denial that only one reader can
-prove. Keep just the permissions needed for those proofs. Their union
-still supplies every chosen proof, and removing other permissions
-cannot give the missing sign to the other reader. When we build a
-candidate from separate proofs, however, we have to check both readers
-again. An editor who offers either successful pair only with
-`power-as-referent` gives the second reader the very inference that
-separated them. The readers now agree everywhere. We therefore
-count works with different verdicts under each complete offer before
-discarding larger successful offers.
+extends to any required number of works. In each of that many works
+keep what proves a sign for one reader alone. Their combined premises
+still give all those proofs, and deleting the rest cannot supply a
+missing sign. We must check the combined offer against both readers,
+however. Couple either successful pair with `power-as-referent` and
+the second reader gains the very inference that separated them.
+They now agree everywhere. We therefore count differences by work
+under each complete offer before discarding larger successful offers.
 
 ### Can a third reader vouch for agreement?
 
@@ -926,34 +901,25 @@ the divine gloss can coexist with the very argument for it.
 
 ## Can the same gloss stand in all four works?
 
-Suppose the burning iron does identify the power at work in both
-means, and that this power determines what Cyril calls one. A reader
-who also takes the exclusion at 108C–109A in its wider sense now has
-two arguments in *Opusculum* 8 pointing in opposite directions. The
-same difficulty arises in *Opusculum* 7 if the essential activity is
-divine and the qualification at 85D–88A has equally wide scope.
-Although the later works supply the proposed gloss without objection,
-neither can answer an objection in an earlier work.
+Return to the case for continuity. Reading the iron in 8 and the
+essential activity in 7 as evidence of one divine power gives us
+a way to defend the divine gloss throughout, provided that power
+determines what Cyril names. How far can a defender of this reading
+concede the objections at 108C–109A and 85D–88A?
 
-The [criterion for shared permissions](../research/theory.md#when-do-shared-permissions-force-a-clash)
-explains the asymmetry. A defence of uniform reference needs a proof
-in each work, whereas a single local argument against that reference
-defeats the claim that it stands unopposed throughout. The distinction
-matters even for a reader who has yet to decide the scope of either
-objection. Suppose an editor insists that whoever takes the divine
-power to determine the meaning of the singular must also reckon with
-the prohibition of a natural reading in its widest sense. Under that
-hypothetical convention every defence of uniform divine reference
-brings the early objections with it. Agreement about divine efficacy
-survives because identifying the power that restores life commits us
-to neither decision about the singular.
+By the [criterion for shared permissions](../research/theory.md#when-do-shared-permissions-force-a-clash),
+a defence needs a proof in each work, whereas a single local objection
+defeats the claim that the gloss stands unopposed throughout. Suppose
+an editor requires anyone who infers reference from power to take
+both prohibitions of a natural activity in their widest sense. Every
+defence now brings the early objections with it. Agreement about
+divine efficacy survives because it requires neither judgment about
+the singular.
 
-One could resist the convention on historical grounds. If Maximus
-objects only to positing an operation natural to the incarnate whole,
-the objection leaves room for reference to the divine activity alone.
-The iron analogy would still have to establish identity of power, and
-the reader would still have to explain why that power exhausts the
-meaning of Cyril’s expression.
+There is a historical reason to resist that convention. If Maximus
+objects only to an operation natural to the incarnate whole, the
+objection leaves room for reference to the divine activity alone.
+The reader still owes an argument for that reference.
 
 How much turns on reading the two prohibitions alike? Suppose we
 begin with the three permissions that produce the clash and allow
@@ -1052,9 +1018,24 @@ When choices are independent, any local enlargement improves the whole
 row, so we can maximize each column separately. Under the joint condition
 that shortcut retains the inference from lesson to referent twice and
 loses both solutions. Restoring the withheld inference in either solution
-would oblige us to restore an objection somewhere. The calculation tells
-us what a defence of continuity costs under this convention while leaving
-van Loon’s developmental reading available.
+would oblige us to restore an objection somewhere. The calculation
+shows what a defence of continuity costs under this convention while
+leaving van Loon’s developmental reading available.
+
+Return to the girl’s bedside. I take the voice in 7 to belong with
+the movements of the hand in 8 because Maximus is describing what
+the body does. I would reconsider if the surrounding Greek showed
+that he groups touch and voice specifically as the means by which
+Christ raises the dead. Simply crediting the hand with the power of
+the command would leave the bodily reading intact.
+
+Even that stronger account of what restores life would leave us
+with two possible histories of the singular. An early explanation
+that Cyril names this power alone would favor continuity. Van Loon’s
+case would grow stronger if the early discussion identified the two
+activities together as the referent and the later comparison with
+fire explicitly confined it to divine activity. On either reading,
+the hand that gives life also manifests a human action.
 
 ## Reproducing the comparison
 

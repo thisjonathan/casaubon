@@ -50,6 +50,7 @@ class TripleParity(unittest.TestCase):
                 families = (*fixed, layer[q])
                 a, b, c = (set().union(*f) for f in families)
                 self.assertEqual((a & b, a & c, b & c), ({"Nestorius"}, {"431"}, {"1994"}))
+                self.assertEqual(agreement.betti1(agreement.maximal([a, b, c])), 1)
                 self.check_image(families, rank)
             self.assertEqual(agreement.edges(layer["born(word,mary,human)"]),
                              {("1994", "553"), ("431", "451")})
