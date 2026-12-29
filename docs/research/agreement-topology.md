@@ -745,6 +745,47 @@ the same cancellation of spokes. Joining it to only one vertex leaves
 the class intact. Looking for the original face alone would miss
 the difference.
 
+### Does the triangle fill if we keep the proofs distinct?
+
+Cyril XII supplies both the direct attribution of suffering (B) and
+the premise for our inference from crucifixion (C). If we replace both by a single
+point for the Passion, the edge between them disappears. The other
+two sides of BCE then trace the same edge twice and cancel over
+$\mathbf F_2$. Can we exhibit a filling that still has all three sides?
+
+Keep one vertex for each pair of conclusion and minimal premises
+realised by a witness. Alongside B and C we have F, the Second
+Letter’s argument from the child’s suffering and identity with the
+Word, E for a human mind and H for the child’s human birth. For
+each conclusion take the union of its supplier sets and assign that
+union to each of its vertices. A witness that reaches the Passion now appears at
+all three copies B, C and F, whichever argument it used. This
+enlarges the incidence relation while leaving the individual
+readings intact. On documents the new faces express agreement on
+a verdict, so the [nested Dowker theorem](#which-proofs-travel-together)
+gives the same inclusion ranks on the two sides.
+
+On grounds the maximal faces are BC, BE, CE, EH and FH. The last
+edge would be lost from the reduced drawing because the sole
+supplier of F also supplies H. On verdicts the maximal faces become
+BCEF, BCFH and EH. Gregory, for instance, reaches the Passion
+directly and supplies a human mind, so BCE now bounds a single
+triangle inside BCEF. Yet EH still lies in no triangle. The Second
+Letter now joins H to B, completing the new rim HEB, and its edge
+EH rules out any filling. This accounts for both dimensions being
+one while the image has dimension zero.
+
+The [labelled comparison](../../casaubon/agreement.py) `dowker_comparison`
+keeps those pairs even in its cycles and fillings. To see why the
+conclusion belongs in the pair, [ask also about crucifixion](../../tests/test_warrant_grounds_11.py).
+Its direct proof uses exactly the premise of C. On verdicts H joins
+C because the Second Letter reaches the Passion by F. H never joins
+the direct proof of crucifixion, since neither 431 nor 451 supplies
+that event in the selected passages. Erasing the conclusion would
+make the edge HC look like evidence that a single passage supplies
+both birth and crucifixion. A reading that found crucifixion explicitly in
+either passage would change this test.
+
 ### How much of 553 belongs in one witness?
 
 Anathema 10 gives Cyril XII a partner on crucifixion. Yet the
@@ -756,8 +797,8 @@ as separate witnesses. They cover Anathemas 1, 2–3, 4–5, 6, 7–8
 and 10 respectively.
 
 The [merger argument](#which-loops-survive-a-merger) gives an answer
-for any grouping of these passages. Call the child’s birth H. On
-the side of labelled proofs the four fixed witnesses give a path
+for any grouping of these passages. On the side of labelled proofs
+the four fixed witnesses give a path
 F–H–E–B–C. The Second Letter joins its argument for suffering to
 birth, Chalcedon joins birth to mind, Gregory joins mind to direct
 suffering, and XII joins direct suffering to crucifixion. The
@@ -794,8 +835,10 @@ Word suffered, so passing to verdicts fills this circuit too. The
 rank of one on verdicts at both mergers comes from a different
 circuit. Gregory can take the council’s place in the triangle with
 431 and 451, and the birth edge 431–451 still has no third supplier.
-On the side of proofs, counting F, B and C as one verdict leaves
-just the three sides between suffering, birth and mind.
+For this smaller drawing we identify F, B and C as one verdict,
+leaving just the three sides between suffering, birth and mind.
+The [full comparison](#does-the-triangle-fill-if-we-keep-the-proofs-distinct)
+keeps all three copies when tracing the filling.
 
 Why should following documents give the same ranks as following
 proofs? Whenever each old row is contained in its image row, keep

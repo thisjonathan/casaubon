@@ -476,6 +476,26 @@ def dowker(grants, requirements, questions):
                 betti1=betti1(nerve), **collapse(nerve))
 
 
+def dowker_comparison(grants, requirements, questions):
+    """Compare the full Dowker dual with agreement on verdicts over F₂.
+
+    Use dowker's inputs with sortable claims. Both facet families and the
+    inclusion_basis certificates use (claim, sorted tuple of leaves) vertices.
+    On verdicts a witness carries every realised label for each conclusion
+    it reaches through the supplied requirements.
+    """
+    data = dowker(grants, requirements, questions)
+    labels = [(c["claim"], tuple(c["leaves"])) for c in data["columns"]]
+    grounds = maximal(tuple(labels[i] for i in face) for face in data["dual"])
+    by_claim = {}
+    for label in labels:
+        by_claim.setdefault(label[0], set()).add(label)
+    # Expanding a contained row still gives a contained row, so the full
+    # dual's maximal faces suffice even when several columns share suppliers.
+    verdicts = maximal(set().union(*(by_claim[q] for q, _ in face)) for face in grounds)
+    return dict(grounds=grounds, verdicts=verdicts, **inclusion_basis(grounds, verdicts))
+
+
 def components(facets):
     """Include isolated vertices, omitting the empty face."""
     groups = []
