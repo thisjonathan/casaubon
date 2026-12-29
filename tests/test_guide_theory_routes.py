@@ -10,6 +10,90 @@ from tests.test_guide_research_routes import headings
 
 
 class TheoryRoutes(unittest.TestCase):
+    def test_monotone_separation_of_divine_glosses(self):
+        early = ("op8", "op7")
+        late = ("pyrrhus", "op9")
+        target = "divine-referent"
+        fixed = {"essential-is-human", "iron-identifies-power",
+                 "union-conveys-command-power", "medium-identifies-power"}
+
+        def read(reply, fire, power):
+            common = {"lesson-as-referent"}
+            if power:
+                common.add("power-as-referent")
+            opuscula = common | fixed
+            if fire:
+                opuscula.add("retain-op9-gloss")
+            rows = {w: reception.read(w, trial=reception.COOPERATION_MEDIUM_TRIAL,
+                                      bridges=opuscula) for w in (*early, "op9")}
+            rows["pyrrhus"] = reception.read(
+                "pyrrhus", trial=reception.PYRRHUS_CONDITIONAL_TRIAL,
+                bridges=common | ({"endorse-pyrrhus-gloss"} if reply else set()))
+            return rows
+
+        baseline = read(False, False, False)
+        shared = set.intersection(*(set(row) for row in baseline.values())) - {target}
+        miracle = {"life-by-touch", "divine-both", "human-activity"}
+        self.assertEqual(shared, miracle | {"shows-union", "union-referent"})
+        self.assertEqual(baseline["op7"]["flesh-essential"], "supported")
+        positives = {w: {q for q in shared if row[q] == "supported"}
+                     for w, row in baseline.items()}
+        for w in late:
+            self.assertEqual(positives[w], miracle)
+            for q in shared - miracle:
+                self.assertEqual(baseline[w][q], "open")
+            for e in early:
+                self.assertEqual(positives[e], shared)
+                self.assertLess(positives[w], positives[e])
+
+        for reply, fire, power in product((False, True), repeat=3):
+            with self.subTest(reply=reply, fire=fire, power=power):
+                endorsed = {"pyrrhus": reply, "op9": fire}
+                for w, row in read(reply, fire, power).items():
+                    status = "supported" if power or endorsed.get(w) else "open"
+                    self.assertEqual(row, baseline[w] | {target: status}, w)
+
+        # Hypothetical evidence outside the trials. A cue in the reply
+        # alone still leaves the fire analogy below both early records.
+        enriched = positives.copy()
+        enriched["pyrrhus"] = positives["pyrrhus"] | {"father-in-own-explanation"}
+        for e in early:
+            self.assertFalse(enriched["pyrrhus"] <= enriched[e])
+            self.assertLess(enriched["op9"], enriched[e])
+        enriched["op9"] = positives["op9"] | {"medium-explains-singular"}
+        for w in early + late:
+            self.assertEqual(any(enriched[later] <= enriched[w] for later in late),
+                             w in late)
+
+    def test_separation_argument_reaches_four_passages(self):
+        paper = ROOT / "docs/research/theory.md"
+        self.assertTrue(paper.is_file())
+        text = paper.read_text(encoding="utf-8")
+        sections = dict(headings(text))
+        start = "can-efficacy-single-out-the-later-glosses"
+        self.assertIn(start, sections)
+        offset = sections[start]
+        end = min((i for i in sections.values() if i > offset), default=len(text))
+        argument = text[offset:end]
+        anchor = "when-do-shared-permissions-force-a-clash"
+        self.assertIn(anchor, sections)
+        self.assertIn(f"](#{anchor})", argument)
+        self.assertIn("](../../tests/test_guide_theory_routes.py)", argument)
+        path = "../../sources/_reception/command-and-touch.json"
+        self.assertTrue((paper.parent / path).is_file())
+        source = (paper.parent / path).read_text(encoding="utf-8")
+        lines = source.splitlines()
+        spans = re.findall(re.escape(f"]({path}#L") + r"(\d+)-L(\d+)\)", argument)
+        excerpts = ["\n".join(lines[int(a)-1:int(b)]) for a, b in spans]
+        acts = {act["id"]: act for act in json.loads(source)["acts"]}
+        for work, key in (("op8", "iron"), ("op7", "coworker"),
+                          ("pyrrhus", "divine"), ("op9", "divine")):
+            with self.subTest(work=work):
+                self.assertIn(work, acts)
+                clauses = {c["key"]: c for c in acts[work]["clauses"]}
+                self.assertIn(key, clauses)
+                self.assertTrue(any(clauses[key]["reading"] in p for p in excerpts))
+
     def test_partial_response_messages(self):
         works = ("op8", "op7", "pyrrhus", "op9")
         self.assertEqual(set(reception.acts()), set(works))

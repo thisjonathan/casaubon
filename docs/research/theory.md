@@ -1216,6 +1216,86 @@ that the early singular denotes the activities in union. That positive
 reading still needs its own argument. The [finite checks](../../tests/test_reception_supports.py)
 keep these permissions local to the experiment.
 
+### Can efficacy single out the later glosses?
+
+Fire burns through matter in [*Opusculum* 9, PG 91, 124C–125C](../../sources/_reception/command-and-touch.json#L136-L160).
+Yet the iron in [*Opusculum* 8, 101A–D](../../sources/_reception/command-and-touch.json#L23-L51)
+already burns by union with fire. If the constancy of the power tells
+us what Cyril calls “one” in 9, why should it leave us free in 8 to
+take him to mean the two activities together? The
+[historical comparison](../history/command-and-touch.md#what-would-count-as-a-change-of-gloss)
+shows where the inference from power goes wrong for this account of
+a change of gloss. Perhaps a more demanding inference could succeed
+by requiring several observations together.
+
+Give that proposal the benefit of agreement about the miracle. Keep
+all the clauses and grant that the iron and the change of medium each
+establish a single divine efficacy in command and touch. For
+[*Opusculum* 7, 85C–88A](../../sources/_reception/command-and-touch.json#L67-L95)
+we can now allow a further [inference from cooperation](../history/command-and-touch.md#can-cooperation-establish-identity-of-power).
+Even on the bodily reading of the possessive, the united flesh can
+convey the very power displayed in the command. In both early works
+take the lesson about union to identify what the singular names,
+without extending the objections to exclude divine reference. In the
+[reply to Pyrrhus, 344A–D](../../sources/_reception/command-and-touch.json#L105-L133)
+grant the same efficacy even if Maximus takes up his opponent’s gloss
+only for argument’s sake. We can now withhold either later identification
+independently without losing the explanation of how the girl rose.
+
+The [calculation](../../tests/test_guide_theory_routes.py) closes each
+work separately under these experimental permissions. To avoid assuming
+the answer, set aside divine reference and compare only questions asked
+in both trials. The particular attribution of essential activity to
+the flesh has no counterpart in the trial of the reply. With both
+endorsements withheld, the reply and 9 each support exactly the same
+three observations. Touch gives life (`life-by-touch`), the divine
+power works through both means (`divine-both`), and human activity
+persists (`human-activity`). Each early work supports all three and
+goes further. On our reading the singular both teaches union
+(`shows-union`) and names the activities together (`union-referent`).
+Divine reference remains open in all four works. Restoring either
+endorsement supplies it just there, so restoring both gives precisely
+the later pair. None of the five observations changes. Allowing power
+alone to determine reference gives all four works the divine gloss
+under every choice, leaving the early joint gloss in place.
+
+The [shared permissions criterion](#when-do-shared-permissions-force-a-clash)
+tests a given stock of inferences by looking for proofs of required
+signs that avoid forbidden ones. Here we can decide **whether any
+uniform monotone inference on the observations could work**. Let $R$
+collect the sets of positive observations where we require a new
+conclusion and $F$ those where we want to withhold it. There exists
+a separating predicate that stays true when observations are added
+exactly when no $r\in R$ is contained in any $f\in F$, equality included.
+Indeed, such an inclusion would carry the conclusion from $r$ to $f$.
+Conversely, accept a set $X$ if and only if it contains some $r\in R$.
+This predicate is monotone, accepts every required set and, by the
+condition, accepts no forbidden set. Every possible solution must
+accept at least these extensions.
+
+Here even **one** missing later gloss defeats recovery. Its three
+observations occur in each early work, so any such inference supplies
+both early rivals. A reader might instead appeal to the absence of
+the joint gloss in the later records. But adding evidence for union
+could then undo the inference. Counting an `OPEN` answer as a positive
+exclusion would manufacture a distinguishing premise from silence
+in this fragment. An actual denial would be additional evidence.
+
+What could supply a positive difference? Suppose the speech boundaries
+at 344A–D put the appeal to the Father in Maximus’s own explanation
+of Cyril’s wording. Recording that feature in the reply alone would
+break both inclusions for the reply, leaving both intact for 9.
+Suppose further that at 124C–125C Maximus explicitly introduces the
+change of medium to explain the singular. If neither early passage
+has either feature, the three common observations together with
+**either** feature now suffice to separate the later works. Merely
+mentioning the Father would be a poor test, since the objection in
+8 at 108C–109A already does so. The distinction turns on the use of
+the comparison or the appeal to the Father in the argument. These
+are hypothetical additions to the comparison. The isolated cues
+cannot establish them, and the formal possibility of separation
+cannot tell us that Maximus endorsed the inference.
+
 ### Can two readings coincide in each text but differ under every common policy?
 
 In Augustine and the Quicumque, requiring one convention across texts
