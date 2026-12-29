@@ -201,13 +201,14 @@ but fails the scan. Adding $\varnothing\to q$ lets B derive $r$
 alone, though now the unconditional rule witnesses failure at the
 empty pool.
 
-## Can a guarded addition break the result?
+## Does the stricter reading need a third witness?
 
-Consider first how a rule without a guard could escape notice.
-In the creed attributed to Constantinople in 381, the Holy Spirit
-receives worship together with the Father and the Son. Our reading
-of the synodal letter of 382 to the western bishops supplies a
-different premise, that the Spirit is uncreated. Would a reader
+In the [Spirit clause of the creed attributed to Constantinople
+in 381](../../sources/catalog.json#L80-L94), the Holy Spirit receives
+worship together with the Father and the Son. Our reading of the
+[synodal letter of 382 to the western bishops, confession of the
+Trinity](../../sources/03-constantinople/case.json#L21-L31) supplies
+a different premise, that the Spirit is uncreated. Would a reader
 who accepted both premises have grounds to say that the Spirit
 shares the Father’s divine nature?
 
@@ -227,10 +228,55 @@ that there is only one divine essence. The mapping of the letter
 of 382 supplies that count, so pairing it with the creed of 381
 would give the same answer under either rule. Only when we put
 the *Quicumque* in the letter’s place can we tell the readings
-apart. Its selected clauses supply no such count, and the stricter
+apart. Its [Latin clause on procession](../../sources/13-procession/case.json#L13-L22)
+supplies no such count in the mapping, and the stricter
 rule leaves that pair’s question OPEN. The inference in each
 trial is the editor’s proposal. The wording and the premises
 assigned to the fragments stay fixed.
+
+The order in which we consult the witnesses can make the stricter
+reading look more demanding than it is. For worship, denial of creation
+and the count of essences respectively, the [supplier audit](../../casaubon/theory.py)
+in document registration order gives `381`, `382` and `362`. The last
+is a genuine source for the count in the [*Tomus ad Antiochenos*
+§§5–6](../../sources/02-hypostasis/case.json#L4-L13). Yet removing it
+costs us nothing. The letter already does two jobs, so the witnesses
+in premise order are **`381`, `382`, `382`**. Neither document alone
+proves `sameessence(spirit,father)`. The failure lies at the proposed
+rule itself, where every premise has a supplier who lacks the conclusion.
+
+With `Quicumque` in place of `382`, all three documents become
+indispensable under the stricter rule. Allow both inferences together
+and we can again dispense with `362`, this time because the shorter
+rule proves the same conclusion. Reporting the stricter rule beside
+that reduced pair would attribute to the Latin fragment a premise
+its mapping lacks. An explicit count in the selected passage would
+remove this distinction. We used local mappings and the catalog
+excerpt. The [council collection](https://www.papalencyclicals.net/councils/ecum02.htm),
+[Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp)
+and [*Tomus*](https://www.newadvent.org/fathers/2818.htm) were not
+consulted separately.
+
+How can we check the last step without overlooking another route?
+In an acyclic program consider the first conclusion with an unguarded
+rule, taking prerequisites before their consequences. The union
+theorem applies to the earlier part of the program, since no later
+rule can establish an earlier sign. Thus for **every** rule giving
+this conclusion, each premise provable in a pool already occurs in
+some member’s closure. Within the audit’s witness pool no member
+proves the conclusion, so a guarded rule cannot fire there either.
+
+We can therefore [try deleting each witness](../../casaubon/supports.py)
+while checking all unguarded routes to that conclusion against the
+remaining rows. A deletion that loses the conclusion can never succeed
+after further losses, by monotonicity. One pass leaves an
+inclusion-minimal pool. We name a rule that still fires and assign a
+surviving witness to each premise. Another starting pool might give a
+smaller proof. Under the same strict rule the triple containing the
+Latin creed remains minimal even though the pair containing the
+letter suffices elsewhere.
+
+## Can a guarded addition break the result?
 
 In the two-premise trial every old guard survived because the
 individual closures stayed fixed. Only the added rule needed
@@ -474,7 +520,7 @@ unit of evidence.
 From the repository root run
 
 ```sh
-python3.12 -B -m unittest tests.test_structure_criterion tests.test_research_hidden_bridges
+python3.12 -B -m unittest tests.test_structure_criterion tests.test_research_hidden_bridges tests.test_warrant_support_sets
 ```
 
 The [certificate test](../../tests/test_structure_criterion.py) checks
@@ -482,6 +528,11 @@ The [certificate test](../../tests/test_structure_criterion.py) checks
 the printed JSON above and rejects copies that omit the certificate
 or its birth inference. It also rejects a missing guard, a circular
 derivation and an incomplete row.
+
+The [labelled examples](../../tests/test_warrant_support_sets.py)
+call `first_supplier_failure` with the whole trial program. They check
+the strict trial against backward search from the grants of each of
+the 22 documents and test every subset of the two example pools.
 
 The [independent census](../../tests/test_research_hidden_bridges.py)
 exhausts the bounds above without early stopping. To keep the pooled

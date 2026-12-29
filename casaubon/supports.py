@@ -9,9 +9,48 @@ from . import catalog, coverage
 from .corpus import DOCS, RULES
 from .dialogue import flip, status, typed
 from .provenance import build_graph, minimal_requirements
-from .rulecheck import dependencies
+from .rulecheck import dependencies, validate_rules
 from .sensitivity import _required_rules, _selection
-from .theory import minimal
+from .theory import audit, closure, minimal
+
+
+def first_supplier_failure(documents, rules=RULES):
+    """Return (rule label, inclusion-minimal pool, key per premise) or None.
+
+    Supply a mapping of keys to grants and the entire acyclic program.
+    Choose the first failing head in validate_rules order. Try rule labels
+    lexically, suppliers in document order and deletions in witness order.
+    A shorter proof can change the final label. Signs are opaque as in audit.
+    """
+    order = validate_rules(rules)
+    grants = {key: frozenset(row) for key, row in documents.items()}
+    failures = {}
+    for name, test in audit(grants, rules).items():
+        if not test.guards:
+            failures.setdefault(rules[name].conclusion, {})[name] = test.counterexample
+    if not failures:
+        return None
+
+    head = next(p for p in order if p in failures)
+    labels = sorted(failures[head])
+    pool = failures[head][labels[0]]
+    rows = {key: closure(grants[key], rules) for key in pool}
+
+    def last_step(keys):
+        # All earlier heads are guarded, so each provable premise has
+        # a singleton supplier. No key here can prove the head alone.
+        known = frozenset().union(*(rows[key] for key in keys))
+        return next((name for name in labels
+                     if known.issuperset(rules[name].premises)), None)
+
+    for key in pool:
+        smaller = tuple(d for d in pool if d != key)
+        if last_step(smaller) is not None:
+            pool = smaller
+    label = last_step(pool)
+    witnesses = tuple(next(d for d in pool if p in rows[d])
+                      for p in rules[label].premises)
+    return label, pool, witnesses
 
 
 def _excerpt_index(pool):
