@@ -1288,21 +1288,53 @@ their image. A passage giving the powers that standing and that task
 would bring Philo’s example within the narrower objection. Until then
 I.32 still matters even to a reader convinced of divine sufficiency.
 
-But why would the human bear a helper’s image at all? Suppose we
-grant that the human bears the image of both Father and Son and ask
-what would warrant adding an outsider. For the sake of the question
-we depart from Cyril’s self-address in I.32 and allow the very help
-he rejects in I.33. Suppose an editor counts an outsider among the
-models for the human if **the maker invites that outsider and the
+What would we lose by drawing three speakers where Cyril speaks of
+the Trinity addressing itself? Imagine each voice addressing the next
+and the third addressing the first. **All three addresses stay within
+the group, yet none returns to its speaker.** Draw the three voices
+addressing a single group of outside helpers instead and we lose
+self-address just as surely.
+To carry Cyril’s single arrow into either drawing we must send its
+two ends to the same participant, since they began at the same point.
+Give the first voice an arrow to itself and it can stand for that
+point in either drawing, even with the helpers still there.
+
+This [test of the two drawings](../../tests/test_warrant_plural_10.py)
+preserves only who addresses whom. It forgets the names and tells us
+nothing about divine identity or who does the work. In particular,
+the loss of self-address cannot tell us that other gods have entered
+the scene. Even if we introduce them ourselves, why would the human
+bear a helper’s image?
+
+Grant for the trial that the human bears the image of both Father
+and Son, leaving the Spirit’s relation to the image aside. We vary
+two reports about a single outside group. The maker invites it to
+take part, and it helps make the human. The invitation departs from
+Cyril’s self-address in I.32. To try the second report we set aside
+his rejection of such help in I.33. Suppose an editor counts an
+outsider among the models for the human if **the maker invites that outsider and the
 outsider helps make that human**. A stronger reading of the possessive
 would include everyone addressed in “let us make”. On that reading
 “our” already settles whose image the human will bear before anyone
 takes up the invitation.
 
-With only one outside group in view, hearing that the maker invited
-someone and that someone helped would satisfy either reader. Now
-[separate the two roles](../../tests/test_warrant_plural_10.py).
-The maker invites X to make Adam, but X stands by while Y helps
+With both reports in hand these readers agree. So would a reader who
+counts the work alone and another who accepts either ground. Only
+the editor who draws no inference from these reports lacks a reason
+to include the group. To distinguish the other four we can ask
+[what remains of each argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+when we withhold one report. Keep just the invitation and the reader
+who relies on “our” can still include the group, while the reader who
+requires both reports cannot. Keep just the work and we can likewise
+distinguish reliance on the work from insistence on both. **We need
+both trials.** Omit either and one of those two differences disappears.
+The reader who accepts either ground alone can make the case in
+both trials.
+
+Withholding a report leaves a gap in our evidence. We can also
+[separate the two roles](../../tests/test_warrant_plural_10.py)
+while retaining both reports if we know whom each concerns.
+Suppose the maker invites X to make Adam, but X stands by while Y helps
 without an invitation. A reader who takes the address alone to
 settle the question includes X, while one who looks to the work
 alone includes Y. Accept either ground and both qualify.

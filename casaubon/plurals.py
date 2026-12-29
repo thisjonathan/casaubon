@@ -219,6 +219,20 @@ def readings() -> dict[str, Model]:
     }
 
 
+def image_supports() -> Basis:
+    """Test whose image the human bears in a variant of I.32–33.
+
+    Keep F and S (Father and Son) fixed. H adds one outsider. A reports
+    address and E assistance by that same outsider on the same occasion
+    for the same human. The editor grants a, e, both, j or none.
+    """
+    return supports({"F", "S", "A", "E", "a", "e", "j"}, {
+        "address": Rule(("A", "a"), "H", "An invitation suffices."),
+        "help": Rule(("E", "e"), "H", "Helping make the human suffices."),
+        "joint": Rule(("A", "E", "j"), "H", "Invitation and help together suffice."),
+    })
+
+
 class ImageWitnesses(NamedTuple):
     """Outsiders whose image each editorial inference would attribute to the human."""
     no_bridge: frozenset[str]
