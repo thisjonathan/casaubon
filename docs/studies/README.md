@@ -2,17 +2,35 @@
 
 [Theological glossary](../glossary/theology.md) · [Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
 
-A search for *οὐκ ἦν* (“he was not”) brings together two witnesses
-who appear to agree on the Son’s prior absence. To see why they stand
-on opposite sides of the dispute, we have to recover what each speaker
-was doing with those words. In [the letter and the anathema](01-nicaea.md),
-Arius speaks in his own voice, while the council at Nicaea quotes the
-proposition it condemns.
+In [Genesis 1:26–27](../history/README.md#why-would-one-maker-say-let-us)
+God says “let us make a human being”, yet the narrator says “and he
+created”. At [Babel](../history/babel.md#which-verb-does-the-reader-choose)
+the narrator has already said “he descended” when God says “let us
+descend” (Genesis 11:5–7). In either order, the change of voice
+matters. God issues an invitation and the narrator reports an act.
+Can we count those who acted by counting those invited?
 
-The studies that follow ask where a reading of this kind enters an
-argument and how much depends on it. The three routes below trace
-individual passages from their Greek or Latin wording to the conclusions
-that follow in the model.
+**Whose claim is it?** In [the dispute at Nicaea](01-nicaea.md#the-voice-in-the-anathema),
+the words *οὐκ ἦν* (“he was not”) appear both in a letter from Arius
+and in a statement by the bishops assembled there. On the reading
+adopted here, Arius speaks for himself when he says that the Son of
+God did not exist before the Father begot him, while the bishops quote
+that claim. Recognizing a quotation removes the appearance of agreement,
+but only the council’s condemnation of the claim gives the editor
+grounds to record a denial. For a [worked proof](#route-1-from-greek-to-a-certificate),
+follow the council’s own words “not made” and see what depends on
+taking “made” to mean “created”.
+
+**What does the plural count?** If you hesitated over the move from
+those invited to those who acted, try [the exchange at Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod).
+Here two groups seem to be counting the same thing because both use
+the Greek word *hypostasis*. Yet when the bishops ask what each group
+means, Athanasius reports that those who say “one” mean the divine
+essence, what Father, Son and Spirit share, while those who say “three”
+mean the persons themselves. Had both groups counted essences, their
+answers would have conflicted. On this reading the counts can stand
+together, but the editor still needs the explanation of “three” to
+supply a count of persons. One essence alone leaves that question open.
 
 ## Studies by question
 
@@ -65,7 +83,7 @@ local records and give edition links for attribution.
 The examples run offline from the [repository root](../../README.md)
 with Python 3.10+ and the standard library. The commands use `python3.12`.
 The [source directory](../../sources/README.md) lists cases and document keys.
-The opening comparison can be reproduced with three queries.
+Three queries reproduce the comparison of Arius with the council.
 
 ```sh
 python3.12 -B -m casaubon catalog 'οὐκ ἦν'
