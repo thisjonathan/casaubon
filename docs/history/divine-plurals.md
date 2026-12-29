@@ -154,6 +154,21 @@ clause *πρὸς ὃν ὁ πατὴρ* identifies him as the addressee. Omit
 the participles and the invitation in §38 would still tell us
 whom the Father addressed.
 
+How much of that evidence travels with the invitation? In
+[Nr. 84](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L901)
+(`marcellus 2.3.29`) the report agrees with `marcellus 2.2.37` from
+“let us make” through “likeness”, down to the interruption *ἔφη*.
+Yet where §37 introduces the Word as the one to whom the Father
+speaks (*πρὸς ὃν ὁ πατὴρ*), Nr. 84 has *τῇ ἑαυτοῦ διαπλάττων σοφίᾳ*.
+Since “fashioning” falls between “his own” and “wisdom”, I take
+the dative to express the means by which God fashions human flesh.
+On this reading “by his own wisdom” leaves the addressee unnamed.
+Take the dative with *ἔφη* instead and God spoke “to his own wisdom”.
+The two reports could have the same interlocutor. But even on this
+second reading, Nr. 53 takes us only part of the way. To say that
+wisdom belongs to the Word leaves us to explain why addressing that
+wisdom would amount to addressing the Word.
+
 What difference does the Word’s share in the work make to the
 argument against a second god? In
 [§37](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L785),
