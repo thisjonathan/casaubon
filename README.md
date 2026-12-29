@@ -16,7 +16,7 @@ arguments. It takes no position on the truth of the doctrines it
 examines. A proof here shows what follows from a particular reading
 of a text under stated assumptions.
 
-[Explore the offline atlas](docs/atlas.html) · [A reader’s glossary](docs/glossary/theology.md) · [Studies by question](docs/studies/README.md)
+[Where to start](#where-to-start) · [Who is the “we” in Genesis?](#who-is-the-we-in-genesis) · [Historical readings](docs/history/README.md) · [Research findings](docs/research/README.md) · [Interactive atlas](docs/atlas.html) · [Glossary](docs/glossary/theology.md)
 
 ## A triangle of agreements
 
@@ -81,10 +81,45 @@ In a [merger experiment](docs/research/agreement-topology.md#when-the-rank-hides
 one loop disappears and a different one forms. Counting loops alone
 would miss the change.
 
-The [mathematical argument](docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-explains why a complete list of conclusions suffices when we pool
-what two texts teach, yet can fail us when we ask what grounds
-they share.
+## Who is the “we” in Genesis?
+
+“Let **us** make a human being,” God says in [Genesis 1:26](docs/history/divine-plurals.md).
+One verse later the narrator switches to the singular, “and **he**
+created.” How did these two forms come to stand side by side? Whatever
+the history of the wording, we can trace a second history in the
+arguments readers built around those two verbs.
+
+In [*Genesis Rabbah* 8.9](docs/history/divine-plurals.md#what-did-the-visitors-hear),
+visitors ask Rabbi Samlai whether the plural implies several gods.
+He points to the singular in the next verse. But even a reader
+satisfied that one God created humanity might still wonder why God
+said *us*. After the visitors leave, Samlai’s students press him for
+an answer of their own. This time he distinguishes the creation of
+Adam and Eve from the birth of their descendants, in which a man,
+a woman and the divine presence all take part.
+
+Does the second answer explain the plural? **Only if “let us make”
+can look ahead to later generations.** Casaubon lets us
+[try the reading both ways](tests/test_warrant_adequacy.py).
+If we allow it, a summary of Samlai’s two replies can both answer
+the objection and explain the wording. Yet **neither reply does both**.
+Where shortening Cyril hid an argument two witnesses shared,
+combining Samlai’s replies makes it easy to credit him with a single
+answer he never gives in this exchange.
+
+Would the plural at least imply a second worker? In [a passage preserved by
+Eusebius](docs/history/divine-plurals.md#the-sculptors-self-address),
+a sculptor has worked out the proportions of a statue and prepared
+the bronze when he says, “Come, let us make.” He is addressing his
+own reason. The analogy turns on the double sense of the Greek
+*logos*. As the sculptor addresses his reason, God addresses his Word.
+
+[Philo gives other makers a share of the work](docs/history/divine-plurals.md#why-would-a-creator-employ-help),
+yet [denies that God needs help](docs/laws/Patterns.md#does-a-maker-need-the-powers-he-employs).
+The distinction between addressing
+someone, assigning a task and needing assistance gives us a way to
+compare these readings. [At Babel](docs/history/babel.md), where God
+says “let us descend,” we can ask which explanations still work.
 
 ## When a theologian says “one,” what is being counted?
 
@@ -106,24 +141,21 @@ The [reader’s glossary](docs/glossary/theology.md) introduces the
 terms behind these debates, from *Theotokos* to the difference
 between union and [fusion](docs/glossary/theology.md#fusion).
 
-## Three lines of inquiry
+## Where to start
 
-The Alexandrian dispute and the triangle bring together three questions.
-A **typed language** makes the competing senses of “one” explicit.
-A **calculus of disagreement** then lets us ask
-[what two speakers share and what they can prove together](docs/studies/10-premises.md).
-Where the answers depend on a disputed interpretation, the **mathematics
-of historical evidence** helps identify [which witnesses would still
-distinguish the readings if an editor withheld a premise](docs/research/observations.md).
+The essays and worked examples can be read on GitHub. Each guide
+below follows a different question through the collection.
 
-| A way in | Where it leads |
-| --- | --- |
-| [The type system](docs/language.md) | Hypostasis, nature, will and suffering. Why does “one nature” have three readings? |
-| [A history of the questions](docs/history.md) | Thirteen studies from Nicaea to Cairo, with two constructed dialogues outside the chronology. |
-| [The research guides](docs/README.md) | A directory by question, from finding a Greek phrase to tracing its proof. |
-| [The Python package](casaubon/README.md) | The objects and modules behind the examples, starting with a typed claim. |
+| A question to start with | One investigation | Where to look next |
+| --- | --- | --- |
+| What counts as a witness? | [A paragraph that begins “That is the reason why”](docs/history/README.md#what-counts-as-a-witness) changes a triangle of agreement when we read it apart from the reasons just given. | [How arguments overlap](docs/research/agreement-topology.md#what-counts-as-one-witness) |
+| How does a text acquire a new meaning? | [Why did Christ take the girl’s hand?](docs/history/command-and-touch.md) A passage about the Eucharist becomes evidence in a dispute over how Christ acts. | [Historical readings](docs/history/README.md) · [From Nicaea to Cairo](docs/history.md) |
+| When do two speakers disagree? | [One nature or two?](docs/language.md#what-does-one-nature-mean) Three readings of the same phrase put three different questions to a council. | [Studies by question](docs/studies/README.md) · [Glossary](docs/glossary/theology.md) |
+| What survives a change of reading? | [When editors disagree](docs/research/observations.md), the two documents that once distinguished every reading may no longer suffice. | [Research findings](docs/research/README.md) · [The mathematics](docs/research/theory.md) |
+| What can a proof tell a historian? | [Gregory on healing](docs/laws/Healing.md) shows how the same apparent contradiction can arise from different assumptions. | [Proofs by question](docs/laws/README.md) · [Agda development](agda/README.md) |
+| How can I check a claim? | [Augustine’s Latin](docs/README.md#how-does-evidence-travel-from-a-passage-to-a-proof) leads from a phrase about one principle to a particular step in a proof. | [Source index](sources/README.md) · [Python package](casaubon/README.md) |
 
-[Studies by question](docs/studies/README.md) · [Source index](sources/README.md) · [Agda proofs](agda/README.md) · [Changelog](CHANGELOG.md)
+[All guides and tools](docs/README.md) · [Changelog](CHANGELOG.md)
 
 ## Selected studies
 
@@ -194,24 +226,12 @@ python3 -m casaubon.readings 'one will' 681 2014
 python3 -m casaubon run 07
 ```
 
-## Agreement and its grounds
-
-In the [Ephesus study](docs/studies/04-ephesus.md), the decisive issue
-is the identity of the child Mary bore. Identifying that child with the
-Word allows the reader of Cyril’s second letter to attribute human birth
-to the Word and hence to derive the title *Theotokos*. The reply attributed
-to Nestorius leaves the inference suspended because the selected premises
-do not establish `born(word,mary,human)`.
-
-Even where two witnesses agree, they may reach their conclusion by
-different routes. [Cyril’s twelfth anathema and Leo’s letter](sources/04-ephesus/README.md#god-suffered)
-both support the claim that the Word suffered in the flesh. The reading
-of Cyril supplies that claim directly, whereas the reading of Leo begins
-with crucifixion in the flesh and derives suffering by the rule named
-`cross`. Whether this counts as agreement on the grounds as well as
-the conclusion depends on what else the two witnesses share.
-
 ## Three ways to compare
+
+The [mathematical argument](docs/research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+explains why a complete list of conclusions suffices when we pool
+what two texts teach, yet can fail us when we ask what grounds
+they share.
 
 * **Common consequences.** A comparison of two documents retains the signed
   conclusions that each supports independently.
@@ -223,6 +243,9 @@ the conclusion depends on what else the two witnesses share.
   how far a product can be compressed while preserving the existence of
   solutions. In one alignment, three names require four vertices.
 
+<details>
+<summary>What makes the product universal?</summary>
+
 The last operation supplies one precise sense of “universal.” For fixed
 sorts, relations, names and allowed maps, maps into a product correspond
 to pairs of maps into its factors. Passing to the core preserves common
@@ -231,6 +254,8 @@ the diagonal can repeat the choice of one recipient, but it cannot pair
 two different recipients. With the inherited projections, a given pair
 [may have no mediator](docs/laws/Patterns.md#can-the-diagonal-still-pair-the-two-assignments).
 Whenever a mediator exists, its values are uniquely determined by the pair.
+
+</details>
 
 ## Evidence and reproducibility
 
@@ -245,6 +270,9 @@ catalog entries.
 The following commands run offline from the repository root with Python
 3.10 or newer and the standard library. The [tested inventory](tests/test_passion_sources.py)
 covers 13 cases and 22 document keys.
+
+<details>
+<summary>Commands for the dialogues, source texts and further investigations</summary>
 
 ### The wills dialogue and the two letters
 
@@ -280,6 +308,8 @@ python3 -m casaubon source Augustine5 'proceeds(spirit,word)'
 | How does an objection change the available premises? | [Dialogue language](docs/dialogues/README.md) · `python3 dialogue.py` |
 | Which patterns survive a change of witnesses? | [Casaubon’s fourth witness](docs/patterns/README.md) · `python3 -m casaubon explore` |
 | Where are sources and interpretations defined? | [Case format and workflow](sources/README.md#add-a-case) |
+
+</details>
 
 ### Verification
 

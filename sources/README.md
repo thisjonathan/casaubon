@@ -1,5 +1,11 @@
 # From a passage to a theological claim
 
+The [historical essays](../docs/history/README.md) follow changes in
+the use of a passage. In [the sculptor’s workshop](../docs/history/divine-plurals.md#the-sculptors-self-address),
+the same Greek verb occurs twice in one extract. Only the second
+occurrence quotes Genesis. The [Greek reader](_texts/first1k/README.md)
+lets us check both in context.
+
 **What does a citation establish?** In John 15:26, the phrase
 *qui a Patre procedit* names the Father. The [Latin excerpt](13-procession/README.md)
 does not say *alone*. Reading that restriction into the clause would

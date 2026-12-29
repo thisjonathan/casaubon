@@ -1,6 +1,7 @@
 """Local readings in docs/history/divine-plurals.md and babel.md."""
 
 from dataclasses import dataclass
+from itertools import product
 from typing import NamedTuple
 
 from .corpus import Rule
@@ -86,18 +87,98 @@ def adequacy_rules(*, allow_later_generation: bool) -> dict[str, Rule]:
     return rules
 
 
+@dataclass
+class CreationExplanations:
+    reasons: frozenset[frozenset[str]]
+    witnesses: dict[str, frozenset[frozenset[str]]]
+
+    def assignments(self, *, exclusive: bool = False) -> frozenset | None:
+        """Select at least one witnessed reason per discussion.
+
+        Return None for missing evidence. An empty join means every discussion
+        has evidence but no allowed selection covers them all.
+        """
+        if not all(self.witnesses.values()):
+            return None
+        families = [[{reason: True} for reason in options]
+                    for options in self.witnesses.values()]
+        # Complete the choices over the reasons available under this reading.
+        families.append([dict(zip(self.reasons, values))
+                         for values in product((False, True), repeat=len(self.reasons))
+                         if not exclusive or sum(values) <= 1])
+        return compatible(families)
+
+
+def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
+                          allow_later_generation: bool) -> CreationExplanations:
+    """Pool turns only within each discussion, keeping the input vocabulary fixed."""
+    inputs = set().union(*(turn for turns in creation_replies().values()
+                           for turn in turns.values()))
+    rules = adequacy_rules(allow_later_generation=allow_later_generation)
+    reasons = supports(inputs, rules).requirements["explanation"]
+    witnesses = {}
+    for name, turns in replies.items():
+        grants = set().union(*turns.values())
+        if not grants <= inputs:
+            raise ValueError("Use only direct creation reply grants")
+        witnesses[name] = frozenset(reason for reason in reasons if reason <= grants)
+    return CreationExplanations(reasons, witnesses)
+
+
+def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | frozenset[str],
+               withdraw: str) -> tuple[frozenset[str], frozenset[str]]:
+    """Recompute signed answers from the remaining inputs after withdrawal."""
+    def answers(given):
+        report = basis.report(given, questions)
+        return frozenset(
+            sign for question, pair in zip(questions, report)
+            for sign, requests in zip((question, "!" + question), pair)
+            if frozenset() in requests
+        )
+
+    return answers(initial), answers(initial - {withdraw})
+
+
+def samlai_supports() -> Basis:
+    """Use the two replies in Genesis Rabbah 8.9 with two editorial permissions.
+
+    Transposition deliberately tests what is lost by collapsing the occasions.
+    Neither permission belongs to the recorded replies.
+    """
+    turns = creation_replies()["Genesis Rabbah 8.9"]
+    inputs = turns["visitors"] | turns["students"] | {"anticipate_generation", "transpose_to_adam"}
+    return supports(inputs, {
+        "singular": adequacy_rules(allow_later_generation=False)["singular"],
+        "generation": Rule(("first_pair_distinguished", "later_man_woman_presence"),
+                           "later_generation", "The three participate in later generation."),
+        "prospective": Rule(("later_generation", "anticipate_generation"), "explanation",
+                            "The plural looks ahead to the birth of descendants."),
+        "transpose": Rule(("later_generation", "transpose_to_adam"), "adam_participation",
+                          "Give the same three a part in forming Adam."),
+        "formation": Rule(("adam_participation",), "explanation",
+                          "Several participants in Adam's formation explain the plural."),
+    })
+
+
+def samlai_responses(given: set[str] | frozenset[str]) -> tuple[
+        frozenset[str], frozenset[str]]:
+    """Compare the supplied readings before and after withholding transposition."""
+    questions = ("rebuttal", "later_generation", "adam_participation", "explanation")
+    return _responses(samlai_supports(), questions, given, "transpose_to_adam")
+
+
 # Binary rows relate speaker to addressee, principal to adviser, or
 # maker to product. Ternary rows keep both parties and the work in view.
 _ARITIES = {
-    "addresses": 2, "consults": 2, "makes": 2,
+    "addresses": 2, "consults": 2, "exemplary": 2, "makes": 2, "excludes_making": 2,
     "delegates": 3, "joint": 3, "needs": 3, "denies_need": 3, "rejects_help": 3,
 }
 
 
-def _scene(**facts) -> Model:
+def _scene(*, products=(), **facts) -> Model:
     tables = {name: set() for name in _ARITIES}
     tables.update(facts)
-    vertices = {v for rows in tables.values() for row in rows for v in row}
+    vertices = set(products) | {v for rows in tables.values() for row in rows for v in row}
     return Model(tuple(sorted(vertices)), tables, arities=_ARITIES)
 
 
@@ -113,6 +194,10 @@ def readings() -> dict[str, Model]:
             makes={("powers", "mortal part"), ("God", "rational part")}),
         "Genesis Rabbah 8.4–5": _scene(
             consults={("God", "angels")}),
+        # The possible work is a question. Even address is a separate concession.
+        "Genesis Rabbah 8.8": _scene(
+            products=("a part",), consults={("God", "inferior")},
+            exemplary={("God", "inferior")}),
         "marcellus 2.2.37": _scene(
             addresses={("Father", "Word")},
             joint={("Father", "Word", "human")}),
@@ -121,6 +206,129 @@ def readings() -> dict[str, Model]:
             rejects_help={("maker", "other gods", "human")},
             denies_need={("maker", "other gods", "human")}),
     }
+
+
+class ProductionAssessment(NamedTuple):
+    reason: bool
+    forecast: bool
+    execution: str | None
+
+
+def assess_production(scene: Model, task: tuple[str, str, str], *,
+                      bridge: bool = False) -> ProductionAssessment:
+    """Test one speaker, proposed addressee and product on one occasion.
+
+    The editorial bridge predicts this work for the addressed adviser.
+    Without that address the execution comparison is inapplicable.
+    """
+    speaker, adviser, product = task
+    pair = (speaker, adviser)
+    facts = scene.relations
+    reason = pair in facts["consults"] and pair in facts["exemplary"]
+    if pair not in facts["addresses"]:
+        return ProductionAssessment(reason, False, None)
+
+    work = (adviser, product)
+    execution = {
+        (False, False): "silent",
+        (True, False): "attributed",
+        (False, True): "excluded",
+        (True, True): "conflict",
+    }[work in facts["makes"], work in facts["excludes_making"]]
+    return ProductionAssessment(reason, reason and bridge, execution)
+
+
+def heart_trials() -> dict[str, Model]:
+    """Alternative bearers for the adviser in Genesis Rabbah 8.3."""
+    return {
+        "separate": _scene(consults={("God", "heart")}),
+        "shared": _scene(consults={("God", "God")}),
+    }
+
+
+class Consultation(NamedTuple):
+    """Independent witnesses for one principal. Absence supplies no denial."""
+    reflexive: bool
+    distinct_adviser: bool
+
+
+def assess_consultation(scene: Model, principal: str) -> Consultation:
+    rows = scene.relations["consults"]
+    return Consultation(
+        (principal, principal) in rows,
+        any(p == principal and adviser != p for p, adviser in rows),
+    )
+
+
+class ConsultationOrder(NamedTuple):
+    """Event ranks for Genesis Rabbah 8.4–5. Equal ranks indicate a tie."""
+    onset: int
+    completion: int
+    announcement: int
+    assent: int | None = None
+
+    @property
+    def prior_assent(self) -> bool | None:
+        """An unreported assent leaves priority undecided."""
+        return None if self.assent is None else self.assent < self.completion
+
+
+def consultation_orders(assent: str | None = None, *, prior_counsel: bool = False,
+                        completed_before_announcement: bool = True) -> set[ConsultationOrder]:
+    """Trial chronologies for one debate, independent of the consultation row.
+
+    Closing assent follows the announcement. Both an individual reply and
+    a binding decision that permits continued dissent need only follow the
+    onset of debate. By default no assent event is supplied.
+    """
+    if assent not in (None, "closing", "individual", "binding"):
+        raise ValueError("Expected 'closing', 'individual', 'binding' or None for assent")
+    size = 3 if assent is None else 4
+    orders = set()
+    for ranks in product(range(size), repeat=size):
+        # Keep one representative per weak order, with no gaps from zero.
+        if len(set(ranks)) != max(ranks) + 1:
+            continue
+        row = ConsultationOrder(*ranks)
+        if row.onset >= row.announcement:
+            continue
+        if completed_before_announcement and row.completion >= row.announcement:
+            continue
+        if prior_counsel and row.onset >= row.completion:
+            continue
+        if row.assent is not None:
+            after = row.announcement if assent == "closing" else row.onset
+            if row.assent <= after:
+                continue
+        orders.add(row)
+    return orders
+
+
+def maker_forecasts(reason: str, assignment: str | None = None, *,
+                    count_parts: bool = False) -> dict[str, frozenset[str]]:
+    """Positive predictions only, for one reason and one proposed scope of work.
+
+    A role can be predicted without specifying a product. Counting a part's
+    maker among makers of the whole never licenses the converse inference.
+    """
+    if reason not in ("choice", "mortality"):
+        raise ValueError("Expected 'choice' or 'mortality'")
+    if assignment not in (None, "part", "whole"):
+        raise ValueError("Expected 'part', 'whole' or None")
+
+    prediction = {"role"}
+    if assignment is not None:
+        prediction.add(assignment)
+    if assignment == "part" and count_parts:
+        prediction.add("whole")
+
+    grounds = {
+        "human": {"choice", "mortality"},
+        "irrational animal": {"mortality"},
+        "plant": {"mortality"},
+    }
+    return {kind: frozenset(prediction) if reason in reasons else frozenset()
+            for kind, reasons in grounds.items()}
 
 
 class Contribution(NamedTuple):
@@ -218,20 +426,9 @@ def correction_supports() -> Basis:
 def correction_responses(additions: set[str] | frozenset[str]) -> tuple[
         frozenset[str], frozenset[str]]:
     """Signed answers before and after withholding the builders' improvement."""
-    basis = correction_supports()
     questions = ("possible_benefit", "actual_benefit", "divine_credit")
-
-    def answers(given):
-        report = basis.report(given, questions)
-        return frozenset(
-            sign for question, pair in zip(questions, report)
-            for sign, requests in zip((question, "!" + question), pair)
-            if frozenset() in requests
-        )
-
-    # Start again from inputs so consequences lose only the withdrawn support.
-    initial = CORRECTION_BASELINE | additions
-    return answers(initial), answers(initial - {"actual_benefit"})
+    return _responses(correction_supports(), questions, CORRECTION_BASELINE | additions,
+                      "actual_benefit")
 
 
 def babel_supports() -> Basis:

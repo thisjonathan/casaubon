@@ -1,28 +1,35 @@
 # Case 13 · Does naming Father and Son give us two principles?
 
-When the *Quicumque* tells us whence the Holy Spirit proceeds, it
-names Father and Son. Augustine, in the short passage we have from
-*De Trinitate*, speaks of *unum principium*. How are we to reconcile
-Augustine’s “one” with the creed’s “Father and Son”? Only if we count
-a distinct principle for each person named as a source of procession
-do the two passages appear to contradict each other. The creed
-itself leaves the number of principles open.
+The Latin creed known as the *Quicumque* says that the Holy Spirit
+proceeds from Father and Son. Augustine, writing in *De Trinitate*,
+speaks of *unum principium*, one principle. Here *procession* names
+the Spirit’s eternal origin, and a *principle* is a source of that
+origin. How can Augustine’s “one” agree with the creed’s “Father and Son”?
 
-On the reading adopted here Augustine agrees with the creed that
-the Spirit proceeds from Father and Son. The evidence for that
-agreement is less direct than the evidence for the count. We can
-see what noun *unum* qualifies, and if we read the phrase as an
-exact count of principles of procession, we can already exclude two.
-The only person named in the excerpt, however, is the Spirit. For
-Father and Son we depend on an editor’s account of the preceding
-argument. We can keep the sense of the numeral fixed while asking
-what that account entitles us to say of each person.
+Even if we agree that both persons participate in the Spirit’s
+procession, we still need a **criterion of identity**, a way of
+deciding when two participants count as the same source. If each
+distinct person counts as a distinct principle, we get two, in
+apparent conflict with Augustine. If we suppose that Father and
+Son share a single act and count principles by distinct acts,
+we get one. The reader supplies the criterion in either case.
+The creed leaves the number of principles open.
+
+Augustine gives us a number, but the only person named in the
+excerpt is the Spirit. We depend on an editor’s account of the
+preceding argument to identify Father and Son as the pair of whom
+Augustine speaks. On the reading adopted here Augustine agrees
+with the creed that the Spirit proceeds from each. A reader who
+hesitates over that step can still take *unum principium* as an
+exact count of principles of procession and so exclude two.
 
 ## Three Latin excerpts
 
-Before we come to Augustine there is a difficulty in John. If the
-mention of the Father in the relative clause sufficed to exclude
-the Son, the creed would already be at odds with the Gospel.
+Even the list of participants can be disputed.
+Where the creed names two persons, the Gospel of John names only
+the Father in the clause about procession. If that mention excludes
+the Son, the creed already conflicts with the Gospel, whatever we
+make of Augustine’s numeral.
 
 The local catalog supplies the three Latin quotations and their
 English glosses. The [case notes](../../sources/13-procession/README.md#L12-L16)
@@ -39,20 +46,25 @@ indicate their provenance.
 
 Gloss · The Spirit of truth, who proceeds from the Father.
 
-In this Latin translation *a Patre* goes with *procedit*. Accordingly
-our reading of [John 15:26, relative clause on the Spirit of truth](../../sources/13-procession/case.json#L4-L12)
-supplies just one premise, `proceeds(spirit,father)`. A reader might
-take the relative clause to exhaust the question of origin. Another
-might look back to the promise of sending earlier in the verse and
-reckon the sender a second source of procession. We leave both the
-Father’s exclusive role and the Son’s participation open.
+In this Latin translation *a Patre* goes with *procedit*. We can
+trace the consequences of that wording by giving Casaubon, the
+program used here, just one premise for
+[John 15:26, relative clause on the Spirit of truth](../../sources/13-procession/case.json#L4-L12)
+in the form `proceeds(spirit,father)`. A reader who
+takes the clause as a complete list of sources would exclude the
+Son. Another might look back to the promise of sending earlier in
+the verse and reckon the sender a second source of procession.
+We leave both the Father’s exclusive role and the Son’s participation
+open. To see what a reader can do with the clause without settling
+either question, consider Gregory of Nazianzus.
 
 #### What does Gregory take from John 15:26?
 
 In [Oration 31 §8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L789)
-Gregory of Nazianzus draws on the verse to challenge an interlocutor
-who divides everything into the unbegotten and the begotten. Where
-in that division is there room for the Spirit who proceeds?
+Gregory of Nazianzus challenges a speaker who divides everything
+into the unbegotten and the begotten. Begetting describes the way
+a son has his origin in a father. Where in this division, Gregory
+asks, is there room for the Spirit who proceeds?
 Gregory attributes the saying to *τοῦ σωτῆρος ἡμῶν* (“of our
 Saviour”), and the edition’s footnote identifies “John xv 26”. The
 two local Gospel texts show which part of the verse Gregory takes
@@ -70,9 +82,9 @@ In both [Gospel volumes](../../sources/_texts/README.md) the words
 “I shall send” and then in the account of the Spirit’s procession.
 To infer that the sender also contributes to procession we would need
 an argument connecting the two verbs. Gregory cites only the second
-clause, calling its subject “the Holy Spirit” where both Gospel
+clause. He calls its subject “the Holy Spirit” where both Gospel
 texts have “the Spirit
-of truth”. We cannot identify his exemplar from this comparison.
+of truth”. We cannot tell which copy Gregory used from this comparison.
 Although the Clementine wording here agrees with the catalog
 quotation, our premise comes from the Nova Vulgata.
 
@@ -80,11 +92,11 @@ Gregory makes his inference immediately after the citation, repeating
 the verb of procession in
 *ὃ καθ’ ὅσον μὲν ἐκεῖθεν ἐκπορεύεται, οὐ κτίσμα*
 (“which, insofar as it proceeds from there, is no creature”). The
-[apparatus](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L741-L744)
-records the omission of this second *ἐκπορεύεται* in *f*. On the
-reading printed in the XML body, “from there” refers back to the
-Father. Gregory appeals to that origin to deny that the Spirit
-is a creature.
+[apparatus](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L741-L744),
+where the editor lists variant readings, notes that *f* omits
+this second *ἐκπορεύεται*. On the reading printed in the XML body,
+“from there” refers back to the Father. Gregory appeals to that
+origin to deny that the Spirit is a creature.
 
 In returning to a single source Gregory might seem to have given
 an exhaustive account of the Spirit’s origin. His immediate concern,
@@ -92,11 +104,13 @@ however, is where the Spirit belongs in his interlocutor’s division.
 Neither John’s relative clause nor Gregory’s “from there” says
 “alone”.
 
-The **hypothetical** dialogue below (`python3.12 -B dialogue.py`)
-separates Gregory’s conclusion from the further claim of exclusivity.
-The first addition records a signed denial of creaturehood, marked
-by `!`. The second makes the Father the sole origin. Neither belongs
-to `John1526`.
+In the **hypothetical** dialogue below (`python3.12 -B dialogue.py`),
+a reader called Trial begins with John’s clause. A plus sign adds
+a premise and a question mark asks what follows so far. The first
+addition records Gregory’s denial that the Spirit is a creature.
+The `!` marks an explicit denial. The second addition makes the
+Father the sole origin. Neither belongs to `John1526`. In these
+questions `word` stands for the Son.
 
 ```dialogue
 Trial uses John1526
@@ -156,11 +170,15 @@ We therefore accept both `proceeds(spirit,father)` and
 our reading of the phrase. In the [typed vocabulary](../../casaubon/corpus.py#L12-L33)
 `word` designates the Son.
 
-So far we have counted the contributors. To arrive at two principles
-we would have to explain what distinguishes one principle from
-another and why each contributor counts separately. The creed’s
-*nec creatus* answers the question Gregory pursued. Like his denial,
-this last grant, `!created(spirit)`, leaves the count undecided.
+We can now name two participants. To count two principles we
+would still have to explain why the distinction between Father
+and Son makes them distinct sources. Conversely, a reader who
+takes the two names together as a joint origin still needs a
+reason to count that origin as one principle.
+
+The creed does settle the question Gregory pursued. Its *nec creatus*
+gives us our last grant, `!created(spirit)`, which leaves the count
+undecided.
 
 ### Augustine5 · Augustine, De Trinitate
 
@@ -181,39 +199,40 @@ records `count(principles,one)`. To count principles of procession
 here is already an editorial judgment. The excerpt contains no verb
 of procession.
 
-Of whom, then, is *unum principium* predicated? The catalog draws
-on the preceding argument to identify Father and Son. Taking them
-together as the Spirit’s origin gives us a second premise,
-`jointorigin(spirit,father,word)`, from which the rules
+The catalog draws on the preceding argument to identify Father
+and Son as the subject of *unum principium*. We take the pair
+together as the Spirit’s origin and record that judgment as a
+second premise, `jointorigin(spirit,father,word)`. The rules
 [`jointfather` and `jointson`](../../casaubon/corpus.py#L78-L83)
-derive the two relations the creed grants directly. Since neither
-rule runs backwards, we may accept both relations in the creed and
-still reserve judgment on joint origin.
+allow us to say of each person that the Spirit proceeds from him.
+The creed gives us those two statements directly. Since neither
+rule runs backwards, a reader of the creed can accept both
+statements and still reserve judgment on joint origin.
 
 To exclude two principles we need only the first premise. From the
 count of one the [exact count rule](../../casaubon/corpus.py#L94-L101)
 `principlesOneExcludesTwo` yields `!count(principles,two)`. We need
 never name the Son to draw this inference.
 
-The [Florence study](09-florence.md) offers a useful comparison
-because the text supplies a distinct expression for each premise.
-In our reading of
+In the [Florence study](09-florence.md) we can see the difference
+within a single sentence. In our reading of
 [`1439`, *Laetentur caeli*, §1300](../../sources/catalog.json#L254-L269),
-*ex utroque* supplies joint origin and so warrants the Son’s
-participation while leaving both counts open. The count comes from
-*tamquam ab uno principio*. Florence and Augustine thus yield the
-same two premises on different textual grounds. That formal agreement
-tells us little about dependence or reception. In Augustine’s case,
-even the identification of the pair depends on the editor’s account.
+*ex utroque* (from both) supplies joint origin and so warrants the
+Son’s participation. If we stopped there, both counts would remain
+open. The count comes from *tamquam ab uno principio* (as from one
+principle). Florence and Augustine thus yield the same two premises
+on different textual grounds. That formal agreement tells us little
+about dependence or reception. In Augustine’s case, even the
+identification of the pair depends on the editor’s account.
 
 ## Can both persons participate without a grant of joint origin?
 
 The [two trials in the observations guide](../research/observations.md#a-family-of-mappings-for-augustine)
-compare the bare count with the full reading of Augustine. Taking
-Father and Son as a joint origin gives us grounds at once for
-affirming the Son’s participation and for denying that the Father
-is the sole origin. Must a reader who affirms the Son’s participation
-also accept the other two claims?
+compare the bare count with the full reading of Augustine. In the
+latter, taking Father and Son as a joint origin lets us affirm the
+Son’s participation and deny that the Father is the sole origin.
+How much of that argument must a reader accept to agree with the
+creed about the Son?
 
 Much turns on *sic*. The catalog gloss begins “So”, pointing back
 to an argument whose Latin is absent from the local record. Although
@@ -224,15 +243,18 @@ readings show how much latitude remains even if we accept the
 identification.
 
 All four readings take *unum principium* to mean **exactly one principle**
-relative to the Spirit. The form `count(Axis,Number)` has no place
-for a person or a respect, so it falls to the editor to specify both
-in choosing the `principles` axis. We would be asking a different
-question if we counted persons or spoke of a principle relative to
-creation.
+relative to the Spirit. In `count(Axis,Number)` the first entry says
+what we count and the second says how many. Neither entry specifies
+the person to whom the count is relative or the respect in which
+it holds. When we choose `principles` as the axis, we therefore
+stipulate that we mean principles of the Spirit’s procession.
+Counting persons or asking about a principle of creation would
+change the question. Even with the question fixed, recording
+Augustine’s answer leaves his reason for counting this way unstated.
 
 * **Count** records only the numerical commitment (**N**). We may
   accept the catalog’s identification of the subject yet hesitate
-  to translate a relative predication into separate “from” statements.
+  to turn a statement about the pair into separate “from” statements.
 * **Participants** takes that step, attributing procession from the
   Father (**F**) and from the Son (**S**) separately. The note warrants
   naming both, but to read their inclusion as a contribution by each
@@ -254,9 +276,12 @@ In the table N stands for `count(principles,one)`, F and S for
 `!soleorigin(spirit,father)` and J for `jointorigin(spirit,father,word)`.
 Each row lists **all** the direct grants for that reading.
 [assess](../../casaubon/observations.py) works out the consequences
-of each set of grants separately. Since all questions are affirmative,
-OPPOSED under Sole means that the reading denies that the Father is
-the sole origin. Created asks whether the Spirit is a creature.
+of each set of grants separately. Each column asks an affirmative
+question. SUPPORTED means that only the affirmation follows,
+OPPOSED that only its denial follows and OPEN that neither follows.
+Thus OPPOSED under Sole means that the reading denies that the
+Father is the sole origin. Created asks whether the Spirit is a
+creature.
 
 | Reading | Grants | One | Two | Three | Father | Son | Sole | Joint | Created |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -265,18 +290,19 @@ the sole origin. Created asks whether the Spirit is a creature.
 | Exclusion | N F S D | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED | SUPPORTED | OPPOSED | OPEN | OPEN |
 | Context | N J | SUPPORTED | OPPOSED | OPPOSED | SUPPORTED | SUPPORTED | OPPOSED | SUPPORTED | OPEN |
 
-The last three rows agree about the Son, but only Context derives
-his participation from joint origin. Participants and Exclusion
-grant his participation directly, leaving joint origin open. The
-Sole column shows how far apart even these two readings can be.
-Exclusion denies that the Father is the sole origin. Participants
-withholds judgment.
+If we read only the Son column, the last three readings seem
+interchangeable. Yet Context derives the Son’s participation from
+joint origin, while Participants and Exclusion grant it directly.
+The Sole column separates even those two. Exclusion adds a denial
+that Participants lacks.
 
-Why withhold judgment when admitting sole origin would give us,
-by `solenotson`, a denial of the Son’s participation? The rule works
-in just that direction. As the [creed trial below](#can-q-accept-an-open-claim-without-a-clash)
-shows, we can lack grounds for denying a premise even when accepting
-it would produce a clash elsewhere.
+It may seem odd that Participants leaves the Father’s exclusive
+role open. After all, granting it would lead by `solenotson` to a
+denial of the Son’s participation, which this reader affirms.
+But the rule runs in just that direction. As the
+[creed trial below](#can-q-accept-an-open-claim-without-a-clash)
+shows, accepting a premise can produce a clash elsewhere even
+when we have no grounds for denying the premise itself.
 
 **Exactly three signed conclusions survive all four readings.** N
 establishes one principle and excludes both two and three. These
@@ -361,22 +387,29 @@ proof of S, and withholding the inference to S supplies no denial
 of S either. John’s *a Patre* settles just the Father’s column.
 The creed’s *et Filio*, read distributively, settles the Son’s as
 well. Thus even complete agreement on the last row tells us nothing
-about whether either reader would distribute Augustine’s predication.
+about whether either reader would take what Augustine says of the
+pair to hold of each person.
 On the collective reading of the creed [examined below](#does-the-quicumque-rule-out-the-father-as-sole-origin),
 the creed repeats J in place of F and S. Pooling it with Augustine
 then leaves both attributions OPEN for the second reader.
 
-This is an instance of the [permission argument](../../agda/Agreement.agda#L143-L218).
-With permissions fixed as inputs, accepting a rule can equally be
-represented by requiring its permission at each use. A supported
-sign survives withdrawal of permissions exactly when some minimal
-proof requirement avoids them. Such a proof still works, and any
-surviving proof can be reduced to a minimal set of inputs because
-the inputs are finite. For S in the last row those sets are S alone
-and J with permission to use `jointson`. In the first two rows only
-the latter is available. The general Agda equivalence explains the
-method. The particular comparisons here are Python calculations
-outside the dialogue certificates.
+The last row illustrates the [permission argument](../../agda/Agreement.agda#L143-L218).
+We can limit a reader to the rules they accept or require them
+to supply permission each time they use a disputed rule. When
+permissions are fixed in advance, the same conclusions follow
+either way. A conclusion survives the withdrawal of permissions
+exactly when some minimal set of inputs sufficient to prove it
+requires none of the withdrawn permissions. A proof from those
+inputs still works. Conversely, given any surviving proof, we can
+reduce its inputs to a minimal sufficient set because there are
+only finitely many inputs.
+
+For S in the last row, the two minimal sets are S alone and J with
+permission to use `jointson`. The creed supplies the first route
+even to a reader who declines the second. In the first two rows
+only the second route is available. Agda, the proof checker, verifies
+the general equivalence. Python computes these particular comparisons
+separately from the proofs of the dialogue answers.
 
 ## Reproduction
 
@@ -520,18 +553,19 @@ Q&A ? count(principles,two)          # OPPOSED  count(principles,two)
 ```
 
 Q can cite the *Quicumque* directly for `proceeds(spirit,word)`,
-whereas A needs `jointson`. The comparison with `--common` retains
-just the two procession relations, which each voice can establish
-independently. The count of two principles remains **OPEN** for Q
-and is **OPPOSED** for A.
+whereas A needs `jointson`. When we ask what each voice can establish
+independently, the comparison with `--common` retains just the two
+procession relations. The count of two principles remains **OPEN**
+for Q and is **OPPOSED** for A.
 
-When we pool their premises with `Q&A`, the result depends on
-whether Q has ventured a count. The `+` move checks Q’s prior
-position before committing Q alone to two principles. During the
-supposition the pool therefore contains both signs of the **same
-count claim**. Once `pop` withdraws Q’s commitment, only A’s grounds
-for denying two remain. Which of A’s premises suffices for that
-denial?
+Pooling their premises with `Q&A` lets a single argument draw on
+both voices. The `+` move checks Q’s prior position before committing
+Q alone to two principles. For the duration of the supposition
+the pool therefore yields **BOTH**, an affirmation and a denial
+of the **same count claim**. The disagreement appears only when
+Q supplies the count that the creed left open. Once `pop` withdraws
+Q’s commitment, only A’s grounds for denying two remain. Which of
+A’s premises suffices for that denial?
 
 ## Withhold one premise at a time
 
@@ -597,9 +631,12 @@ that the Father is the sole origin. The premise from which C derives
 the two attributions by `jointfather` and `jointson` also yields
 `!soleorigin(spirit,father)` by [jointnotsole](../../casaubon/corpus.py#L82-L83).
 
-To reach the same denial from the Son’s participation alone, Q
-would have to use `solenotson` by contraposition. The rules allow
-no such inference. Q therefore answers **OPEN** where C answers
+Q might reason that if the Father alone were the source, the Son
+could have no part in procession. Since the creed gives the Son a
+part, the Father cannot be the sole source. This use of `solenotson`
+would require contraposition, reasoning back from the rejection
+of a rule’s conclusion to the rejection of its premise. The rules
+allow no such inference. Q therefore answers **OPEN** where C answers
 **OPPOSED**.
 
 ## Can Q accept an OPEN claim without a clash?
@@ -675,9 +712,12 @@ we must rule out every route to the affirmation in the context at
 hand.
 
 [Forward closure and backward search](../../agda/README.md#what-the-check-establishes)
-use the same premises and rules. Agda checks the emitted contexts,
-while Python checks the extra questions, the family of readings and
-the reduced trials. The [five-context experiment](#certificates-for-the-five-augustine-contexts)
+use the same premises and rules. The first applies rules until
+nothing more follows. The second starts from each claim and its
+denial and works back to the premises that could establish them.
+Agda checks the resulting proofs in the contexts supplied to it.
+Python checks the extra questions, the family of readings and the
+reduced trials. The [five-context experiment](#certificates-for-the-five-augustine-contexts)
 gives the Augustine questions a separate Agda check. Its numbering
 starts again at one. None of its 40 declarations is added to the
 checked-in `Sessions.agda`.
@@ -700,11 +740,19 @@ the absence of its own count with a proof that uses the absence of
 both other counts to block the denial. All three rely on withholding
 the numeral even as we retain the collective reading.
 
-Neither check can recover the argument to which *sic* refers. Once
-we read *unum principium* as an exact count of principles of
-procession, we can exclude two without consulting that argument.
-We feel the loss of the preceding Latin when we ask whether
-Augustine agrees with the creed that the Spirit proceeds from the
-Son. Even after we accept the editor’s identification of Father
-and Son, we must decide what we may say of each on the strength
-of what Augustine says of both.
+Neither check can recover the argument to which *sic* refers.
+That loss matters most when we ask whether Augustine agrees with
+the creed about the Son. Even if the editor has identified the
+pair correctly, we still need grounds for saying of each person
+what Augustine says of both.
+
+For the count, the difficulty lies elsewhere. Once we take
+*unum principium* as an exact count of principles of procession,
+we can exclude two without recovering the preceding argument.
+What we cannot recover from the numeral is Augustine’s reason for
+counting Father and Son as one principle. A shared act would explain
+how two persons could count as one source, but to attribute that
+criterion to Augustine we would need evidence from his argument.
+A reader who finds a contradiction between Augustine and the creed
+owes a comparable explanation of why the second name must add a
+second principle.

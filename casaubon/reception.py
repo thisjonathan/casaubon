@@ -1,4 +1,6 @@
-"""Readings of Cyril on John 6:53 in four texts of Maximus.
+"""Cyril on John 6:53 and his reception in four texts of Maximus.
+
+read_cyril and cyril_grounds compare readings of the source independently.
 
 Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
@@ -6,8 +8,10 @@ only to this experiment and never enter the registered dialogue language.
 Use trial=COOPERATION_TRIAL to offer cooperation in Op. 7,
 trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life, or
 trial=PYRRHUS_TRIAL to distinguish quotation from endorsement in the reply.
+COOPERATION_MEDIUM_TRIAL combines the first two changes.
 Use trial=PYRRHUS_CONDITIONAL_TRIAL to fix efficacy in the reply while
-leaving its gloss optional.
+leaving its gloss optional. CHRONOLOGY_TRIAL combines that reply with
+COOPERATION_MEDIUM_TRIAL.
 A reading selects the available permissions in bridges.
 """
 from collections.abc import Iterable, Mapping
@@ -105,6 +109,10 @@ _OP9_RULES = {
 }
 
 
+COOPERATION_MEDIUM_TRIAL = "cooperation-medium"
+COOPERATION_MEDIUM_BRIDGES = COOPERATION_BRIDGES | MEDIUM_BRIDGES
+
+
 # Keep the ordinary early readings fixed. The reply can endorse efficacy
 # alone or the full dossier reading. Mere mention licenses neither.
 PYRRHUS_TRIAL = "pyrrhus"
@@ -132,7 +140,17 @@ PYRRHUS_CONDITIONAL_BRIDGES = {
 _PYRRHUS_CONDITIONAL_RULES = {**RULES, "later-gloss": _PYRRHUS_RULES["later-gloss"]}
 
 
+CHRONOLOGY_TRIAL = "chronology"
+CHRONOLOGY_BRIDGES = COOPERATION_MEDIUM_BRIDGES | PYRRHUS_CONDITIONAL_BRIDGES
+
+
 def _program(trial, act=None):
+    if trial == CHRONOLOGY_TRIAL:
+        rules = {"op9": _OP9_RULES, "pyrrhus": _PYRRHUS_CONDITIONAL_RULES}
+        return QUESTIONS + ("flesh-essential",), CHRONOLOGY_BRIDGES, rules.get(act, _COOPERATION_RULES)
+    if trial == COOPERATION_MEDIUM_TRIAL:
+        rules = _OP9_RULES if act == "op9" else _COOPERATION_RULES
+        return QUESTIONS + ("flesh-essential",), COOPERATION_MEDIUM_BRIDGES, rules
     if trial == PYRRHUS_CONDITIONAL_TRIAL:
         rules = _PYRRHUS_CONDITIONAL_RULES if act == "pyrrhus" else RULES
         return QUESTIONS, PYRRHUS_CONDITIONAL_BRIDGES, rules
@@ -143,6 +161,8 @@ def _program(trial, act=None):
         return QUESTIONS + ("flesh-essential",), MEDIUM_BRIDGES, rules
     if trial == COOPERATION_TRIAL:
         return QUESTIONS + ("flesh-essential",), COOPERATION_BRIDGES, _COOPERATION_RULES
+    if isinstance(trial, str):
+        raise ValueError(f"Unknown reception trial {trial!r}")
     if trial:
         return QUESTIONS + ("flesh-essential",), TRIAL_BRIDGES, _TRIAL_RULES
     return QUESTIONS, BRIDGES, RULES
@@ -188,9 +208,17 @@ class Grounds:
 def grounds(act, claim, *, omit=(), trial=False):
     """Minimal clause and permission sets for a sign, including any opposition."""
     questions, available, rules = _program(trial, act)
+    _check_claim(claim, questions)
+    clauses = _select(acts()[act], omit, available, rules)
+    return _grounds(claim, clauses, available, rules)
+
+
+def _check_claim(claim, questions):
     if claim not in questions and claim not in {"!" + q for q in questions}:
         raise ValueError(f"Unknown claim {claim!r}")
-    clauses = _select(acts()[act], omit, available, rules)
+
+
+def _grounds(claim, clauses, available, rules):
     basis = theory.supports(clauses.union(available), rules)
     return frozenset(Grounds(m & clauses, m.difference(clauses))
                      for m in basis.requirements.get(claim, ()) if not _RIVALS <= m)
@@ -199,7 +227,11 @@ def grounds(act, claim, *, omit=(), trial=False):
 def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
     choices = _choices(bridges, available)
     clauses = _select(acts()[act], omit, available, rules)
-    known = theory.closure(clauses.union(choices, grants), rules)
+    return _answers(questions, clauses.union(choices, grants), rules)
+
+
+def _answers(questions, inputs, rules):
+    known = theory.closure(inputs, rules)
     verdicts = {(True, False): "supported", (False, True): "opposed",
                 (True, True): "both", (False, False): "open"}
     return {q: verdicts[q in known, "!" + q in known] for q in questions}
@@ -208,6 +240,90 @@ def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
 def read(act, *, bridges=(), omit=(), trial=False):
     """Evaluate one act. trial=True makes the iron inference optional."""
     return _evaluate(act, *_program(trial, act), bridges, omit)
+
+
+_COWORKER_CUES = frozenset({"possessive", "proper-acts"})
+_TRANSFER_RULES = {
+    "person": Rule(("possessive",), "permissive", "Accept personal attribution alone."),
+    "acts": Rule(("possessive", "proper-acts"), "relative",
+                 "Require touch and voice as proper acts."),
+    "context": Rule(("possessive", "proper-acts", "division"), "contextual",
+                    "Require the distribution of signs too."),
+}
+
+
+def flesh_attribution(act, *, omit=()):
+    """Does essential activity belong to the flesh, directly or by each transfer?
+
+    Only here may omit remove possessive or proper-acts separately in op7.
+    Removing coworker withholds both. All three readers accept direct evidence
+    in op8. The iron trial's flesh-essential concerns only the wording of op7.
+    """
+    questions = ("direct", "permissive", "relative", "contextual")
+    omitted = frozenset(omit)
+    cues = _COWORKER_CUES if act == "op7" else frozenset()
+    clauses = _select(acts()[act], omitted - cues, BRIDGES, RULES)
+    if act == "op8" and "human" in clauses:
+        return dict.fromkeys(questions, "supported")
+    if "coworker" in clauses:
+        clauses |= cues - omitted
+    return _answers(questions, clauses, _TRANSFER_RULES)
+
+
+# The dossier's source.context supplies the stories and union. The promise
+# is John 6:54 on the meal reading, separately removable from that summary.
+_CYRIL_CLAUSES = frozenset({"girl", "nain", "union", "promise"})
+_CYRIL_QUESTIONS = ("life-by-touch", "life-through-flesh", "receives-life")
+CYRIL_BRIDGES = {
+    "rank-contact": "Receiving the flesh is closer contact than touching it.",
+    "transfer-life": "The benefit at the lesser contact carries over to the meal.",
+    "apply-property": "Apply the life-giving property by union directly to the meal.",
+}
+_CYRIL_RULES = {
+    "girl": Rule(("girl", "union"), "life-by-touch", "The hand communicates life."),
+    "nain": Rule(("nain", "union"), "life-by-touch", "Even touch of the bier suffices."),
+    "comparison": Rule(("life-by-touch", "rank-contact", "transfer-life"),
+                       "life-through-flesh", "Argue from lesser to greater contact."),
+    "property": Rule(("union", "apply-property"), "life-through-flesh",
+                     CYRIL_BRIDGES["apply-property"]),
+    "consequence": Rule(("life-through-flesh",), "receives-life",
+                        "The explanation entails the benefit."),
+    "promise": Rule(("promise",), "receives-life", "John 6:54 promises life."),
+}
+
+
+def _cyril_clauses(omit):
+    omitted = frozenset(omit)
+    if not omitted <= _CYRIL_CLAUSES:
+        raise ValueError("Unknown clause for Cyril")
+    return _CYRIL_CLAUSES - omitted
+
+
+def read_cyril(*, bridges=(), omit=()):
+    """Assess touch, the explanation through the flesh and receipt of life."""
+    inputs = _cyril_clauses(omit) | _choices(bridges, CYRIL_BRIDGES)
+    return _answers(_CYRIL_QUESTIONS, inputs, _CYRIL_RULES)
+
+
+def cyril_grounds(claim, *, omit=()):
+    """Minimal grounds across all source permissions for the retained evidence."""
+    _check_claim(claim, _CYRIL_QUESTIONS)
+    return _grounds(claim, _cyril_clauses(omit), CYRIL_BRIDGES, _CYRIL_RULES)
+
+
+def early_orders(*, bridges=(), trial=False):
+    """Return question rows for each order of 8 and 7 before Pyrrhus and 9.
+
+    Read each full selection once under the same permissions. The swap tests
+    sensitivity to the proposed dates without changing any local evidence.
+    """
+    choices = frozenset(bridges)
+    works = ("op8", "op7", "pyrrhus", "op9")
+    readings = {work: read(work, bridges=choices, trial=trial) for work in works}
+    return {
+        order: {q: tuple(readings[work][q] for work in order) for q in readings["op8"]}
+        for order in (works, ("op7", "op8", "pyrrhus", "op9"))
+    }
 
 
 def op8_reference(*, bridges=(), omit=(), grant_joint=False):
@@ -443,6 +559,38 @@ def profile_bridges(required: Iterable[tuple[str, str]], *,
         choices = (_choices(s, available) for s in admissible)
         candidates = (s for s in choices if any(p <= s for p in proofs))
     return theory.residual((s for s in candidates if not any(b <= s for b in blocks)), given)
+
+
+def ordered_profile_bridges(orders: Iterable[Iterable[str]],
+                            required: Iterable[tuple[int, str]], *,
+                            forbidden: Iterable[tuple[int, str]] = (),
+                            trial=False, given=(), admissible=None):
+    """Minimal shared additions satisfying a positional profile in every order.
+
+    Supply at least one permutation of all work IDs. Each (zero-based
+    position, sign) constrains every work occupying that position in any
+    supplied order. Other arguments have the meanings in profile_bridges.
+    """
+    works = acts()
+    occupants = [set() for _ in works]
+    for order in orders:
+        row = tuple(order)
+        if len(row) != len(works) or set(row) != works.keys():
+            raise ValueError("Expected each receiving work exactly once per order")
+        for column, work in zip(occupants, row):
+            column.add(work)
+    if not occupants[0]:
+        raise ValueError("Expected at least one work order")
+
+    def translate(pairs):
+        for position, sign in pairs:
+            if type(position) is not int or not 0 <= position < len(works):
+                raise ValueError(f"Invalid work position {position!r}")
+            for work in occupants[position]:
+                yield work, sign
+
+    return profile_bridges(translate(required), forbidden=translate(forbidden),
+                           trial=trial, given=given, admissible=admissible)
 
 
 def common_bridges(claim, *, trial=False, given=()):

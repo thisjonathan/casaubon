@@ -9,9 +9,108 @@ from . import catalog, coverage
 from .corpus import DOCS, RULES
 from .dialogue import flip, status, typed
 from .provenance import build_graph, minimal_requirements
-from .rulecheck import dependencies
+from .rulecheck import dependencies, validate_rules
 from .sensitivity import _required_rules, _selection
-from .theory import minimal
+from .theory import audit, closure, minimal
+
+
+def _unguarded_routes(documents, rules):
+    """Snapshot grants once and group audit witnesses in prerequisite order."""
+    order = validate_rules(rules)
+    grants = {key: frozenset(row) for key, row in documents.items()}
+    failures = {}
+    for name, test in audit(grants, rules).items():
+        if not test.guards:
+            failures.setdefault(rules[name].conclusion, {})[name] = test.counterexample
+    return grants, {p: failures[p] for p in order if p in failures}
+
+
+def _supplier_witness(label, pool, rows, rules):
+    witnesses = tuple(next(d for d in pool if p in rows[d])
+                      for p in rules[label].premises)
+    return label, pool, witnesses
+
+
+def first_supplier_failure(documents, rules=RULES):
+    """Return (rule label, inclusion-minimal pool, key per premise) or None.
+
+    Supply a mapping of keys to grants and the entire acyclic program.
+    Choose the first failing head in validate_rules order. Try rule labels
+    lexically, suppliers in document order and deletions in witness order.
+    A shorter proof can change the final label. Signs are opaque as in audit.
+    """
+    grants, failures = _unguarded_routes(documents, rules)
+    if not failures:
+        return None
+    routes = next(iter(failures.values()))
+    labels = sorted(routes)
+    pool = routes[labels[0]]
+    rows = {key: closure(grants[key], rules) for key in pool}
+
+    def last_step(keys):
+        # All earlier heads are guarded, so each provable premise has
+        # a singleton supplier. No key here can prove the head alone.
+        known = frozenset().union(*(rows[key] for key in keys))
+        return next((name for name in labels
+                     if known.issuperset(rules[name].premises)), None)
+
+    for key in pool:
+        smaller = tuple(d for d in pool if d != key)
+        if last_step(smaller) is not None:
+            pool = smaller
+    return _supplier_witness(last_step(pool), pool, rows, rules)
+
+
+def minimum_supplier_failures(documents, rules=RULES):
+    """Return all smallest pools at first_supplier_failure's head, or ().
+
+    Emit one (label, pool, key per premise) per enabled final rule per pool.
+    Pools follow document order, labels lexical order. The first supplier
+    in the pool witnesses each premise. Searching covers can be exponential.
+    """
+    grants, failures = _unguarded_routes(documents, rules)
+    if not failures:
+        return ()
+    head = next(iter(failures))
+    return _minimum_covers(grants, rules, {head: failures[head]})
+
+
+def global_minimum_supplier_failures(documents, rules=RULES):
+    """Return all smallest failing pools across heads of an acyclic program.
+
+    Use minimum_supplier_failures' tuple format, grouped by prerequisite
+    order. Report every rule with individual suppliers for all premises
+    and none for its head. Later pooled consequences may lack such a rule,
+    but the earliest new sign in each failing pool always has one.
+    Return () for additive inputs. Cover search can be exponential.
+    """
+    grants, failures = _unguarded_routes(documents, rules)
+    return _minimum_covers(grants, rules, failures) if failures else ()
+
+
+def _minimum_covers(grants, rules, failures):
+    rows = {key: closure(facts, rules) for key, facts in grants.items()}
+    candidates = []
+    for head, routes in failures.items():
+        needed = {p for name in routes for p in rules[name].premises}
+        eligible = tuple(key for key, row in rows.items()
+                         if head not in row and not needed.isdisjoint(row))
+        candidates.append((eligible, sorted(routes)))
+
+    # Each audit pool is already a cover. Finish the whole first successful
+    # size so that neither the document order nor the first route hides ties.
+    bound = min(len(pool) for routes in failures.values() for pool in routes.values())
+    for size in range(1, bound + 1):
+        results = []
+        for eligible, labels in candidates:
+            for pool in combinations(eligible, size):
+                known = frozenset().union(*(rows[key] for key in pool))
+                for label in labels:
+                    if known.issuperset(rules[label].premises):
+                        results.append(_supplier_witness(label, pool, rows, rules))
+        if results:
+            return tuple(results)
+    raise AssertionError("audit witness did not cover its rule")
 
 
 def _excerpt_index(pool):

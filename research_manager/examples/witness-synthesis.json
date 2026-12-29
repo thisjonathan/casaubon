@@ -1,0 +1,81 @@
+{
+  "name": "witness-synthesis-v1",
+  "criteria": [
+    "Consolidate existing findings for a historian reading the paper without the software. Open no new investigation. Prefer removing a repeated argument or applying an earlier result by reference to extending the paper. Preserve the strongest historical objection to the interpretation.",
+    "Check cited wording against primary texts present locally, respecting the gap between an excerpt, an editor’s reading and the inferences that follow. Distinguish results of a general theorem from independent historical evidence. Report any source that cannot be checked offline to the critic. Do not propose routine follow-ups."
+  ],
+  "seeds": [
+    {
+      "key": "edit_prose_synthesis_genesis",
+      "role": "implement",
+      "priority": 98,
+      "question": "What counts as a witness when Samlai changes audiences or a critic preserves the words of an opponent? Consolidate repeated explanations of the difference between an address, a joint act and a need for help. Preserve the separate voices and the issue of why a particular passage was quoted.",
+      "inputs": [
+        "README.md",
+        "docs/history/README.md",
+        "docs/history/divine-plurals.md"
+      ],
+      "paths": [
+        "docs/history/divine-plurals.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_prose_synthesis_maximus",
+      "role": "implement",
+      "priority": 98,
+      "question": "What evidence could change a reader’s mind about Maximus? Draw together the lines of argument about what restores life, what the touch manifests and what the singular designates. Retain the best rival reading of the Greek and cut repeated restatements of the trial results.",
+      "inputs": [
+        "README.md",
+        "docs/history/README.md",
+        "docs/history/command-and-touch.md"
+      ],
+      "paths": [
+        "docs/history/command-and-touch.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_prose_synthesis_agreement",
+      "role": "implement",
+      "priority": 98,
+      "question": "How much depends on what the editor counts as one witness? Distinguish a changed passage boundary from a changed premise. Lead the reader from the two triangles to the example of unchanged dimension with a different class, condensing repeated applications of the same lemma.",
+      "inputs": [
+        "README.md",
+        "docs/history/README.md",
+        "docs/research/agreement-topology.md"
+      ],
+      "paths": [
+        "docs/research/agreement-topology.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_prose_synthesis_theory",
+      "role": "implement",
+      "priority": 98,
+      "question": "Which operations preserve the distinctions historians need? Consolidate repeated finite checks that follow from the same result. Explain where a counterexample changes what one must preserve about a passage. Keep the assumptions needed for each implication explicit.",
+      "inputs": [
+        "README.md",
+        "docs/history/README.md",
+        "docs/research/theory.md"
+      ],
+      "paths": [
+        "docs/research/theory.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    }
+  ]
+}

@@ -42,12 +42,88 @@ def edges(facets):
     return _faces(facets, 2)
 
 
+def minimal_edge_losses(baseline, readings, *, required, forbidden):
+    """Compare a baseline facet family with a mapping of labels to facet families.
+
+    Require every listed edge and reject any facet containing a forbidden face.
+    Map each inclusion-minimal set of missing baseline edges to all its labels
+    in input order. Gains do not offset losses. Return {} if infeasible,
+    or a single frozenset() key if a lossless reading exists.
+    """
+    from .theory import minimal
+
+    rim = set()
+    for edge in required:
+        pair = tuple(sorted(edge))
+        if len(pair) != 2 or pair[0] == pair[1]:
+            raise ValueError("Expected two distinct vertices per required edge")
+        rim.add(pair)
+    blocked = [frozenset(face) for face in forbidden]
+    if any(not face for face in blocked):
+        raise ValueError("Expected nonempty forbidden faces")
+
+    original = edges(baseline)
+    witnesses = {}
+    for label, reading in readings.items():
+        facets = [frozenset(f) for f in reading]
+        if any(face <= facet for face in blocked for facet in facets):
+            continue
+        pairs = edges(facets)
+        if rim <= pairs:
+            loss = frozenset(original - pairs)
+            witnesses.setdefault(loss, []).append(label)
+    return {loss: witnesses[loss] for loss in ordered(minimal(witnesses))}
+
+
+def edge_changes(before, after):
+    """Compare two (grounds, verdicts) pairs of facet families on shared labels.
+
+    Each family and facet may be a finite one-shot iterable. Return sorted
+    edge lists. verdict_only includes every pair lacking common grounds
+    in the new reading, even if it lacked them in the old reading too.
+    """
+    old_g, old_v = (edges(maximal(layer)) for layer in before)
+    new_g, new_v = (edges(maximal(layer)) for layer in after)
+    return dict(grounds_gained=sorted(new_g - old_g), grounds_lost=sorted(old_g - new_g),
+                verdicts_gained=sorted(new_v - old_v), verdicts_lost=sorted(old_v - new_v),
+                verdict_only=sorted(new_v - new_g))
+
+
+def support_changes(before, after):
+    """Compare complex_data routes for one question on shared witness labels.
+
+    Return only pairs whose set of shared supports changed. Each entry lists
+    gained, lost and retained supports as sorted tuples of direct premises.
+    Different derivations from the same premises count once.
+    """
+    def by_pair(routes):
+        result = {}
+        for route in routes:
+            support = tuple(route["leaves"])  # complex_data sorts the premises
+            for pair in edges([route["witnesses"]]):
+                result.setdefault(pair, set()).add(support)
+        return result
+
+    old, new = by_pair(before), by_pair(after)
+    changes = {}
+    for pair in sorted(old.keys() | new.keys()):
+        left, right = old.get(pair, set()), new.get(pair, set())
+        if left != right:
+            changes[pair] = dict(gained=sorted(right - left), lost=sorted(left - right),
+                                 retained=sorted(left & right))
+    return changes
+
+
 def _triangles(facets):
     return _faces(facets, 3)
 
 
+def _boundary_columns(triangles):
+    return (set(combinations(t, 2)) for t in triangles)
+
+
 def boundaries(facets):
-    return [set(combinations(t, 2)) for t in _triangles(facets)]
+    return list(_boundary_columns(_triangles(facets)))
 
 
 @lru_cache(maxsize=4096)
@@ -75,11 +151,14 @@ def inclusion_basis(source, target):
     one class in the target. The basis need not minimize cycle lengths.
     """
     result, free_edges = _inclusion(source, target)
+    return dict(**result, image=[sorted(chain) for chain in _cycles(free_edges)])
+
+
+def _cycles(pairs):
     # Reduce vertex boundaries, tracking the chain behind each column.
     # Each dependency has a distinct last edge and gives one basis cycle.
     basis = {}
-    image = []
-    for edge in sorted(free_edges):
+    for edge in sorted(pairs):
         column, chain = set(edge), {edge}
         while column:
             pivot = max(column)
@@ -90,23 +169,124 @@ def inclusion_basis(source, target):
             column ^= boundary
             chain ^= path
         else:
-            image.append(sorted(chain))
-    return dict(**result, image=image)
+            yield chain
 
 
-def _inclusion(source, target):
+def map_rank(source, target, vertex_map):
+    """Rank on H₁ over F₂ of a simplicial map between facet families.
+
+    Supply a mapping on all source vertices. Labels must be sortable
+    within each complex. Raise ValueError for missing vertices or faces.
+    """
+    source, target, push = _simplicial_map(source, target, vertex_map)
+    # Source boundaries already map into the target boundary space.
+    columns = boundaries(target)
+    before = rank(columns)
+    columns.extend(push(cycle) for cycle in _cycles(edges(source)))
+    return rank(columns) - before
+
+
+def _simplicial_map(source, target, vertex_map):
     source, target = maximal(source), maximal(target)
+    images = {}
+    for face in source:
+        for v in face:
+            if v not in vertex_map:
+                raise ValueError(f"Missing image of vertex {v!r}")
+            images[v] = vertex_map[v]
+        mapped = {images[v] for v in face}
+        if not any(mapped.issubset(f) for f in target):
+            raise ValueError(f"Target lacks image of source face {face!r}")
+
+    def push(cycle):
+        chain = set()
+        for u, v in cycle:
+            a, b = images[u], images[v]
+            if a != b:
+                chain ^= {tuple(sorted((a, b)))}
+        return chain
+
+    return source, target, push
+
+
+def map_cycle(source, target, vertex_map, vertices):
+    """Push a simple source rim (vertices once in cyclic order) as in map_rank.
+
+    Return sorted image edges over F₂. Status 'boundary' gives a triangle
+    filling (empty for complete cancellation), 'nonzero' gives edge marks
+    odd on the image and even on each target triangle. A missing source
+    edge gives 'absent'. Unused lists are empty.
+    """
+    source, target, push = _simplicial_map(source, target, vertex_map)
+    rim = _rim(vertices)
+    if not rim <= edges(source):
+        return dict(status="absent", edges=[], filling=[], marks=[])
+    chain = push(rim)
+    image = sorted(chain)
+    filling = set()
+    if chain:
+        # With no preferred edges every pivot is the largest edge of its column.
+        _, basis = _reduce_triangles(set(), set(), _triangles(target))
+        while chain:
+            pivot = max(chain)
+            if pivot not in basis:
+                marks = _marks(pivot, {p: col for p, (col, _) in basis.items()})
+                return dict(status="nonzero", edges=image, filling=[], marks=marks)
+            column, patch = basis[pivot]
+            chain ^= column
+            filling ^= patch
+    return dict(status="boundary", edges=image, filling=sorted(filling), marks=[])
+
+
+def _validate_inclusion(source, target):
     for face in source:
         if not any(set(face).issubset(f) for f in target):
             raise ValueError(f"Target lacks source face {face!r}")
 
+
+def endpoint_relations(a, lower, b, upper):
+    """Dimensions of relations on H₁(A) × H₁(B) over F₂, for facet families.
+
+    A ← lower → B gives pairs with a common preimage. A → upper ← B
+    gives pairs with equal images. Return both dimensions and the latter
+    minus the former. As for inclusion, use shared sortable vertex labels.
+    Raise ValueError if any of the four inclusions fails.
+    """
+    a, lower, b, upper = map(maximal, (a, lower, b, upper))
+    for endpoint in (a, b):
+        _validate_inclusion(lower, endpoint)
+        _validate_inclusion(endpoint, upper)
+
+    # Tag the two edge spaces separately. Each lower cycle contributes
+    # one column with both copies, modulo independent endpoint fillings.
+    columns = [{(side, e) for e in boundary}
+               for side, endpoint in enumerate((a, b)) for boundary in boundaries(endpoint)]
+    before = rank(columns)
+    columns.extend({(side, e) for side in (0, 1) for e in cycle}
+                   for cycle in _cycles(edges(lower)))
+    common = rank(columns) - before
+
+    # In upper the labels coincide. Equal images form the kernel of the
+    # sum map, whose image is spanned by cycles from either endpoint.
+    columns = boundaries(upper)
+    before = rank(columns)
+    for endpoint in (a, b):
+        columns.extend(_cycles(edges(endpoint)))
+    equal = betti1(a) + betti1(b) - (rank(columns) - before)
+    return dict(common_preimage=common, equal_image=equal, difference=equal - common)
+
+
+def _inclusion(source, target):
+    source, target = maximal(source), maximal(target)
+    _validate_inclusion(source, target)
     old_edges = edges(source)
-    kernel, free = _reduce_triangles(old_edges, _triangles(source), _triangles(target))
-    return dict(rank=betti1(source) - len(kernel), kernel=kernel), free
+    kernel, basis = _reduce_triangles(old_edges, _triangles(source), _triangles(target))
+    # Clearing source pivots leaves a unique representative on free edges.
+    return dict(rank=betti1(source) - len(kernel), kernel=kernel), old_edges - basis.keys()
 
 
 def _reduce_triangles(old_edges, old, triangles):
-    """Find new boundaries supported on old_edges and track their fillings."""
+    """Return new boundaries on old_edges and the full basis with fillings."""
     basis = {}
     kernel = []
 
@@ -128,9 +308,7 @@ def _reduce_triangles(old_edges, old, triangles):
             boundary, chain = basis[pivot]
             column ^= boundary
             filling ^= chain
-    # Columns with source pivots span the target boundaries on source edges.
-    # Clearing them preserves cycles and leaves a unique representative.
-    return kernel, old_edges - basis.keys()
+    return kernel, basis
 
 
 def _rim(vertices):
@@ -140,36 +318,58 @@ def _rim(vertices):
     return {tuple(sorted((walk[i - 1], v))) for i, v in enumerate(walk)}
 
 
-def cycle_cocycle(facets, vertices):
+def _cycle_faces(facets, vertices, exclude):
+    """Keep the full edge set and omit only specified triangle columns."""
+    rim = _rim(vertices)
+    omitted = set()
+    for triple in exclude:
+        triangle = tuple(sorted(triple))
+        if len(triangle) != 3 or len(set(triangle)) != 3:
+            raise ValueError("Expected three distinct vertices per excluded triangle")
+        omitted.add(triangle)
+    facets = maximal(facets)
+    pairs = edges(facets)
+    if not rim <= pairs:
+        return None
+    return rim, pairs, _triangles(facets) - omitted
+
+
+def cycle_cocycle(facets, vertices, *, exclude=()):
     """Return sorted edges detecting a simple cyclic walk over F₂, or None
     for a missing or bounding rim. The support need not be minimal.
+    Exclude unordered triangles as in cycle_filling.
     """
-    rim = _rim(vertices)
-    facets = maximal(facets)
-    if not rim <= edges(facets):
+    faces = _cycle_faces(facets, vertices, exclude)
+    if faces is None:
         return None
-    basis = _basis(boundaries(facets))
+    rim, _, triangles = faces
+    basis = _basis(_boundary_columns(triangles))
     # Clear leading pivots until the largest remaining edge is free.
     while rim and max(rim) in basis:
         rim ^= basis[max(rim)]
     if not rim:
         return None
+    return _marks(max(rim), basis)
+
+
+def _marks(free_edge, basis):
     # Mark that free edge alone among free edges. Each pivot is larger
     # than its other terms, so force even parity in increasing order.
-    marks = {max(rim)}
+    marks = {free_edge}
     for pivot in sorted(basis):
         if len(marks & basis[pivot]) % 2:
             marks.add(pivot)
     return sorted(marks)
 
 
-def verify_cocycle(facets, vertices, marks):
-    """Check distinct unordered edge marks against a simple rim and all faces."""
-    rim = _rim(vertices)
-    facets = maximal(facets)
-    pairs = edges(facets)
-    if not rim <= pairs:
+def verify_cocycle(facets, vertices, marks, *, exclude=()):
+    """Check distinct unordered marks against the rim and every triangle
+    retained under the exclusions of cycle_filling.
+    """
+    faces = _cycle_faces(facets, vertices, exclude)
+    if faces is None:
         return False
+    rim, pairs, triangles = faces
     marked = set()
     for pair in marks:
         edge = tuple(sorted(pair))
@@ -177,7 +377,7 @@ def verify_cocycle(facets, vertices, marks):
             return False
         marked.add(edge)
     return len(marked & rim) % 2 == 1 and all(
-        len(marked & boundary) % 2 == 0 for boundary in boundaries(facets))
+        len(marked & boundary) % 2 == 0 for boundary in _boundary_columns(triangles))
 
 
 def cycle_filling(facets, vertices, *, exclude=()):
@@ -188,19 +388,13 @@ def cycle_filling(facets, vertices, *, exclude=()):
     'nonzero' for a surviving class, or 'boundary' with a sorted filling
     (not necessarily shortest). Otherwise the filling list is empty.
     """
-    rim = _rim(vertices)
-    omitted = set()
-    for triple in exclude:
-        triangle = tuple(sorted(triple))
-        if len(triangle) != 3 or len(set(triangle)) != 3:
-            raise ValueError("Expected three distinct vertices per excluded triangle")
-        omitted.add(triangle)
-    facets = maximal(facets)
-    if not rim <= edges(facets):
+    faces = _cycle_faces(facets, vertices, exclude)
+    if faces is None:
         return dict(status="absent", filling=[])
+    rim, _, triangles = faces
     # A simple rim has just one nonempty binary cycle, so any kernel
     # generator of its inclusion into the retained two-skeleton fills it.
-    kernel, _ = _reduce_triangles(rim, set(), _triangles(facets) - omitted)
+    kernel, _ = _reduce_triangles(rim, set(), triangles)
     if kernel:
         return dict(status="boundary", filling=kernel[0]["filling"])
     return dict(status="nonzero", filling=[])
@@ -282,6 +476,26 @@ def dowker(grants, requirements, questions):
                 betti1=betti1(nerve), **collapse(nerve))
 
 
+def dowker_comparison(grants, requirements, questions):
+    """Compare the full Dowker dual with agreement on verdicts over F₂.
+
+    Use dowker's inputs with sortable claims. Both facet families and the
+    inclusion_basis certificates use (claim, sorted tuple of leaves) vertices.
+    On verdicts a witness carries every realised label for each conclusion
+    it reaches through the supplied requirements.
+    """
+    data = dowker(grants, requirements, questions)
+    labels = [(c["claim"], tuple(c["leaves"])) for c in data["columns"]]
+    grounds = maximal(tuple(labels[i] for i in face) for face in data["dual"])
+    by_claim = {}
+    for label in labels:
+        by_claim.setdefault(label[0], set()).add(label)
+    # Expanding a contained row still gives a contained row, so the full
+    # dual's maximal faces suffice even when several columns share suppliers.
+    verdicts = maximal(set().union(*(by_claim[q] for q, _ in face)) for face in grounds)
+    return dict(grounds=grounds, verdicts=verdicts, **inclusion_basis(grounds, verdicts))
+
+
 def components(facets):
     """Include isolated vertices, omitting the empty face."""
     groups = []
@@ -311,6 +525,28 @@ def incidence(left, right):
     shared = components(_intersections(left, right))
     columns = [{(i, lookup[group[0]]) for i, lookup in enumerate(places)} for group in shared]
     return dict(components=sides, intersection=shared, kernel=len(shared) - rank(columns))
+
+
+def triple_parity(x, y, z):
+    """Image on H₁ over F₂ when each grounds family becomes a simplex.
+
+    Supply three finite facet families on shared sortable labels, including
+    isolated suppliers as singletons. Each target simplex uses all vertices
+    of its own family. Rank one gives sorted source cycle edges and target
+    marks odd on that cycle and even on every target triangle. Rank zero
+    leaves both lists empty, even if the target has a class of its own.
+    """
+    families = [list(map(frozenset, family)) for family in (x, y, z)]
+    a, b, c = (set().union(*family) for family in families)
+    # The nerve of the three simplices has H₁ only for a hollow triangle.
+    if a & b and b & c and c & a and not a & b & c:
+        # Cut A at its contact with B. Neither B nor C contains a cut edge.
+        marks = {tuple(sorted((u, v))) for u in a & b for v in a - b}
+        pairs = edges(face for family in families for face in family)
+        for cycle in _cycles(pairs):
+            if len(cycle & marks) % 2:
+                return dict(rank=1, cycle=sorted(cycle), marks=sorted(marks))
+    return dict(rank=0, cycle=[], marks=[])
 
 
 def component_map(x, y, z, *, allow_internal=False):

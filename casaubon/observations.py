@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from types import MappingProxyType
 
-from . import dialogue
+from . import agreement, dialogue, theory
 from .language import parse_phrase
 from .terms import require_canonical
 
@@ -84,6 +84,56 @@ def preserving_rows(literal, alternatives):
     return rows
 
 
+def _records(replacements):
+    if replacements is None:
+        replacements = {}
+    if not isinstance(replacements, Mapping) or not replacements.keys() <= dialogue.DOCS.keys():
+        raise ValueError("Expected replacements keyed by registered document.")
+    for key, doc in dialogue.DOCS.items():
+        yield key, replacements.get(key, doc.claims)
+
+
+@dataclass(frozen=True)
+class AgreementLayers:
+    """Maximal groups of documents, suitable for agreement.triangle_class."""
+
+    grounds: tuple[tuple[str, ...], ...]
+    conclusions: tuple[tuple[str, ...], ...]
+
+
+def agreement_layers(literals, *, replacements=None):
+    """Compare common proofs with common conclusions under the registered rules.
+
+    Each group must share one of the requested signed literals. For grounds
+    it must also share a single support for that literal. Call with one sign
+    at a time to retain the labels. Replacements are complete direct records
+    as in distinctions, with unmentioned documents left intact.
+    """
+    if isinstance(literals, (str, bytes)):
+        raise TypeError("Expected a collection of signed literals.")
+    questions = tuple(literals)
+    for sign in questions:
+        require_canonical(sign)
+    records = {}
+    for key, grants in _records(replacements):
+        if isinstance(grants, (str, bytes)):
+            raise TypeError("Expected a collection of signed grants.")
+        records[key] = frozenset(grants)
+    vocabulary = frozenset().union(*records.values())
+    for sign in vocabulary:
+        require_canonical(sign)
+    requirements = theory.supports(vocabulary).requirements
+    grounds, conclusions = [], []
+    for sign in questions:
+        witnesses = set()
+        for support in requirements.get(sign, ()):
+            group = {key for key, grants in records.items() if support <= grants}
+            grounds.append(group)
+            witnesses.update(group)
+        conclusions.append(witnesses)
+    return AgreementLayers(agreement.maximal(grounds), agreement.maximal(conclusions))
+
+
 def distinctions(*, replacements=None, coordinate="full"):
     """Pairs separated within each phrase, one set per document.
 
@@ -98,14 +148,10 @@ def distinctions(*, replacements=None, coordinate="full"):
     if coordinate not in projections:
         raise ValueError("Use full, positive or negative.")
     project = projections[coordinate]
-    if replacements is None:
-        replacements = {}
-    if not isinstance(replacements, Mapping) or not replacements.keys() <= dialogue.DOCS.keys():
-        raise ValueError("Expected replacements keyed by registered document.")
     readings = {p: parse_phrase(p).readings for p in dialogue.PHRASES}
     result = {}
-    for key, doc in dialogue.DOCS.items():
-        known = _close(replacements.get(key, doc.claims), key)
+    for key, grants in _records(replacements):
+        known = _close(grants, key)
         separated = set()
         for phrase, senses in readings.items():
             values = {r: project(dialogue.status(known, str(s))) for r, s in senses.items()}

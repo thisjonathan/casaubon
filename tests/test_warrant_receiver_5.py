@@ -5,6 +5,24 @@ import unittest
 from casaubon import reception as r
 
 
+class TrialSelectionTests(unittest.TestCase):
+    def test_unknown_trial_rejected_before_evaluation(self):
+        for work, trial in (("pyrrhus", "pyrrhus-conditiona"), ("op9", "medum"),
+                            ("op9", "")):
+            with self.subTest(trial=trial, call="read"), self.assertRaises(ValueError):
+                r.read(work, trial=trial)
+            with self.subTest(trial=trial, call="grounds"), self.assertRaises(ValueError):
+                r.grounds(work, "divine-referent", trial=trial)
+            with self.subTest(trial=trial, call="profile"), self.assertRaises(ValueError):
+                r.profile_bridges((), trial=trial)
+
+    def test_reference_without_permissions(self):
+        for work, trial in (("pyrrhus", "pyrrhus-conditional"), ("op9", "medium")):
+            with self.subTest(work=work):
+                self.assertEqual(r.read(work, trial=trial)["divine-referent"], "open")
+                self.assertEqual(r.read(work, trial=False)["divine-referent"], "supported")
+
+
 class PyrrhusTests(unittest.TestCase):
     efficacy = "endorse-efficacy"
     gloss = "endorse-pyrrhus-gloss"

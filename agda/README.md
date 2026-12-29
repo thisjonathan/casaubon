@@ -1,5 +1,10 @@
 # What does a proof establish?
 
+The [guide to the proofs](../docs/laws/README.md) starts with an
+objection to Gregory and follows it through a conversation. For a
+proof about a single passage, [Augustine’s Latin](../docs/README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
+shows how to find the premise on which a conclusion depends.
+
 Two speakers can each lack a proof of *Theotokos* while their combined
 premises suffice. In [the distributed argument](../docs/studies/10-premises.md),
 A supplies the child's human birth. B identifies the child with the Word

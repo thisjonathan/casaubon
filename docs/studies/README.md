@@ -2,17 +2,58 @@
 
 [Theological glossary](../glossary/theology.md) · [Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
 
-A search for *οὐκ ἦν* (“he was not”) brings together two witnesses
-who appear to agree on the Son’s prior absence. To see why they stand
-on opposite sides of the dispute, we have to recover what each speaker
-was doing with those words. In [the letter and the anathema](01-nicaea.md),
-Arius speaks in his own voice, while the council at Nicaea quotes the
-proposition it condemns.
+In [Genesis 1:26–27](../history/README.md#why-would-one-maker-say-let-us)
+God says “let us make a human being”, yet the narrator says “and he
+created”. At [Babel](../history/babel.md#which-verb-does-the-reader-choose)
+the narrator has already said “he descended” when God says “let us
+descend” (Genesis 11:5–7). In either order, the change of voice
+matters. God issues an invitation and the narrator reports an act.
+Can we count those who acted by counting those invited?
 
-The studies that follow ask where a reading of this kind enters an
-argument and how much depends on it. The three routes below trace
-individual passages from their Greek or Latin wording to the conclusions
-that follow in the model.
+**Whose claim is it?** In [the dispute at Nicaea](01-nicaea.md#the-voice-in-the-anathema),
+the words *οὐκ ἦν* (“he was not”) appear both in a letter from Arius
+and in a statement by the bishops assembled there. On the reading
+adopted here, Arius speaks for himself when he says that the Son of
+God did not exist before the Father begot him, while the bishops quote
+that claim. Recognizing a quotation removes the appearance of agreement,
+but only the council’s condemnation of the claim gives the editor
+grounds to record a denial. For a [worked proof](#route-1-from-greek-to-a-certificate),
+follow the council’s own words “not made” and see what depends on
+taking “made” to mean “created”.
+
+**What does the plural count?** If you hesitated over the move from
+those invited to those who acted, try [the exchange at Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod).
+Here two groups seem to be counting the same thing because both use
+the Greek word *hypostasis*. Yet when the bishops ask what each group
+means, Athanasius reports that those who say “one” mean the divine
+essence, what Father, Son and Spirit share, while those who say “three”
+mean the persons themselves. Had both groups counted essences, their
+answers would have conflicted. On this reading the counts can stand
+together, but the editor still needs the explanation of “three” to
+supply a count of persons. One essence alone leaves that question open.
+
+**What did the visitors hear?** In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
+Rabbi Samlai answers the suggestion of several gods by pointing his
+visitors to the singular verb and possessive in Genesis 1:27. Why,
+then, “let us make”? Only after the visitors leave does Samlai
+explain to his students that a man, a woman and the divine presence
+take part in the generation of Adam and Eve’s descendants. He sets
+those births apart from the formation of the first pair. If the
+invitation looks ahead to those births, the two replies
+together answer both questions. To credit the first reply with both
+answers we would have to imagine the visitors hearing the account
+of later generations too.
+
+The midrash reports two replies by one teacher.
+[Case 10](10-premises.md#where-the-speakers-need-each-other) asks
+what happens when two speakers supply the grounds for one conclusion.
+The study invents a dialogue to reconstruct Cyril’s argument for
+calling Mary *Theotokos*, Mother of God. A says that Mary bore the
+child in his humanity. B calls the Word divine and provisionally
+identifies the child with the Word. Only by pooling their premises can they conclude
+that Mary bore the Word and so justify the title. Suppose B now
+grants the child’s human birth as well. B can make the whole argument
+alone, though nothing has changed in what the pair can prove together.
 
 ## Studies by question
 
@@ -65,7 +106,7 @@ local records and give edition links for attribution.
 The examples run offline from the [repository root](../../README.md)
 with Python 3.10+ and the standard library. The commands use `python3.12`.
 The [source directory](../../sources/README.md) lists cases and document keys.
-The opening comparison can be reproduced with three queries.
+Three queries reproduce the comparison of Arius with the council.
 
 ```sh
 python3.12 -B -m casaubon catalog 'οὐκ ἦν'
@@ -134,6 +175,13 @@ pooling their premises yields `SUPPORTED` at
 [line 11](../../sources/10-premises/dialogue.txt). Intersecting their
 separate conclusions would miss the result, which disappears again
 when `pop` withdraws the temporary premise.
+
+The [supplier criterion](../research/theory.md#one-theorem-about-all-selections)
+helps locate the first step that needs both contributions. On the
+anticipatory reading of Samlai, each answer already has a witness
+in one reply. Only the conjunction requires both replies. In case 10
+even a premise of the argument for the title requires both speakers.
+Neither can establish alone that Mary bore the Word.
 
 ### Route 3 What does the Latin count
 

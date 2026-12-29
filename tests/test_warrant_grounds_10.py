@@ -1,0 +1,101 @@
+"""Compare paths through withdrawal and enlargement at Constantinople II."""
+from itertools import combinations, product
+import unittest
+
+from casaubon import agreement
+from tests.test_agreement_topology import GRANTS, P, T, close, measure, skeleton
+
+
+def square(grants):
+    council = grants["553"]
+    for record in (council, council - {T}, council | {P}, (council - {T}) | {P}):
+        faces = skeleton(grants | {"553": record})
+        yield faces[P] | faces[T]
+
+
+def fillings(faces):
+    """Exhaust all subsets of the triangles in this four-vertex skeleton."""
+    chains = {frozenset()}
+    for face in faces:
+        if len(face) == 3:
+            boundary = frozenset(combinations(face, 2))
+            chains |= {chain ^ boundary for chain in chains}
+    return chains
+
+
+class EndpointRelations(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(callable(getattr(agreement, "endpoint_relations", None)),
+                        "Missing agreement.endpoint_relations")
+
+    def test_two_edits_at_553(self):
+        keys = ("Gregory101", "Cyril12", "553", "1994")
+        grants = {key: GRANTS[key] for key in keys}
+        council = grants["553"]
+        self.assertIn(T, council)
+        self.assertNotIn(P, council)
+        self.assertEqual((council - {T}) | {P}, (council | {P}) - {T})
+        for record in (council - {T}, council | {P}, (council - {T}) | {P}):
+            self.assertEqual(close(record), close(council))
+
+        a, lower, upper, b = square(grants)
+        self.assertEqual([measure(f) for f in (a, lower, upper, b)],
+                         [(1, "nonzero"), (1, "absent"), (0, "boundary"), (1, "boundary")])
+        # The lower graph is exactly a square. Its only cycles are 0 and the rim.
+        rim = frozenset(tuple(sorted((keys[i - 1], v))) for i, v in enumerate(keys))
+        self.assertEqual({f for f in lower if len(f) == 2}, rim)
+        left, right, top = map(fillings, (a, b, upper))
+        self.assertNotIn(rim, left | right)
+        cycles = (frozenset(), rim)
+        pairs = list(product(range(2), repeat=2))
+        common, equal = [], []
+        for i, j in pairs:
+            x, y = cycles[i], cycles[j]
+            if any(x ^ z in left and y ^ z in right for z in cycles):
+                common.append((i, j))
+            if x ^ y in top:
+                equal.append((i, j))
+        self.assertEqual(common, [(0, 0), (1, 1)])
+        self.assertEqual(equal, pairs)
+        self.assertEqual(agreement.endpoint_relations(a, lower, b, upper),
+                         dict(common_preimage=1, equal_image=2, difference=1))
+        self.assertEqual(upper, a | b)
+        self.assertEqual((a & b) - lower, {("553", "Gregory101")})
+        self.assertEqual(agreement.endpoint_relations(a, a & b, b, upper),
+                         dict(common_preimage=2, equal_image=2, difference=0))
+
+        self.assertIn("!suffered(word,divine)", grants["Gregory101"])
+        grants["Gregory101"] -= {P}
+        self.assertEqual(close(GRANTS["Gregory101"]) - close(grants["Gregory101"]), {P})
+        a, lower, upper, b = square(grants)
+        self.assertEqual([measure(f)[0] for f in (a, lower, upper, b)], [0] * 4)
+        self.assertEqual(agreement.endpoint_relations(a, lower, b, upper),
+                         dict(common_preimage=0, equal_image=0, difference=0))
+
+    def test_joint_maps(self):
+        first, second = ["ab", "bc", "ac"], ["de", "ef", "df"]
+        lower = first + second
+        self.assertEqual(agreement.endpoint_relations(lower, lower, lower, lower),
+                         dict(common_preimage=2, equal_image=2, difference=0))
+        # Both lower arrows have rank one. Do they kill the same class?
+        a, upper = ["abc"] + second, ["abc", "def"]
+        for b, dimension in ((a, 1), (first + ["def"], 2)):
+            arrows = ((lower, a), (lower, b), (a, upper), (b, upper))
+            self.assertEqual([agreement.inclusion(*arrow)["rank"] for arrow in arrows],
+                             [1, 1, 0, 0])
+            self.assertEqual(agreement.endpoint_relations(a, lower, b, upper),
+                             dict(common_preimage=dimension, equal_image=2,
+                                  difference=2 - dimension))
+        # Both upper arrows have rank one. Do their images coincide?
+        for b, dimension in ((first, 1), (second, 0)):
+            self.assertEqual(agreement.endpoint_relations(first, [], b, lower),
+                             dict(common_preimage=0, equal_image=dimension,
+                                  difference=dimension))
+
+    def test_validate_each_inclusion(self):
+        # Even a missing tetrahedron with its entire boundary present is invalid.
+        full, shell = ["abcd"], list(combinations("abcd", 3))
+        for args in ((shell, full, full, full), (full, full, shell, full),
+                     (full, shell, shell, shell), (shell, shell, full, shell)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                agreement.endpoint_relations(*args)

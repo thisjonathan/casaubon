@@ -1,11 +1,21 @@
 # A guide to Casaubon
 
+The [historical essays](history/README.md) begin with a passage and
+ask why readers took it in different ways. The [case studies](studies/README.md)
+let two speakers try out those readings. The [research papers](research/README.md)
+ask which differences a comparison can detect, and the [proof guides](laws/README.md)
+explain what the formal results cover.
+
+For a single worked example, [Augustine’s account of the Spirit](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
+below follows one Latin phrase all the way to a checked inference.
+
 | Question | First example | Further reading |
 | --- | --- | --- |
 | What do these words mean? | [A reader’s glossary of theology](glossary/theology.md) | [Theotokos](glossary/theology.md#theotokos) · [Hypostasis](glossary/theology.md#hypostasis) · [Fusion](glossary/theology.md#fusion) |
 | What could a disputed term mean? | [Three readings of “one nature”](language.md) | [Typed vocabulary](glossary/README.md) · [Comparing readings](readings/README.md) |
 | How did the question change over time? | [From Nicaea to Cairo](history.md) | [Thirteen studies by question](studies/README.md) · [Historical sources](../sources/README.md) |
-| How do different readers explain a divine plural? | [Who is the “we” in Genesis?](history/divine-plurals.md) | [A test at Babel](history/babel.md) |
+| How do different readers explain a divine plural? | [Who is the “we” in Genesis?](history/divine-plurals.md) | [Samlai’s two audiences](history/divine-plurals.md#what-did-the-visitors-hear) · [A test at Babel](history/babel.md) |
+| Can an author change his reading of a passage without changing his doctrine? | [Why did Christ take the girl’s hand?](history/command-and-touch.md) | [The reception of earlier texts](history/reception.md) |
 | What can we learn across the whole collection? | [Which witnesses distinguish the readings?](research/witnesses.md) | [When mappings change](research/observations.md) · [Research questions and results](research/README.md) |
 | What did a particular witness say? | [John in Greek and Latin](john/README.md) | [Reading desk](reader/README.md) · [Collection browser](collection/README.md) |
 | What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |

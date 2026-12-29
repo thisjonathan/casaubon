@@ -1,71 +1,129 @@
 # Why did Christ take the girl’s hand?
 
-[Reception of the Fathers](reception.md) · [Four records with Greek cues](../../sources/_reception/command-and-touch.json) · [Reproduce the comparison](#reproducing-the-comparison)
+Christ takes a dead girl by the hand and commands her to rise. If his
+command can restore her to life, why touch her at all? Cyril of
+Alexandria draws attention to what the command and touch have in common.
+“He shews that there was one kindred operation through both.” Here
+*operation* means an activity. For a later reader, Maximus the Confessor,
+the difficulty lies in the word **one**. How can a single activity
+account for both the divine power to raise the dead and the very human
+act of taking someone’s hand?
 
-If a command can raise the dead, what does the touch of a hand add?
-When Maximus the Confessor takes up Cyril of Alexandria’s account of the
-ruler’s daughter in *Opusculum* 7, he assigns the command to the display
-of divinity and the touch to the display of humanity. Yet Cyril had
-spoken of **one** operation through both. Does the hand show us a second
-activity even as it conveys the very power at work in the command?
+Consider first **what gives the girl life**. If the same divine power
+works through the hand as through the command, the touch really does
+give life. Now consider **what the touch shows**. In reaching for the
+girl, Christ acts as a human being. The very gesture through which we
+recognize a human action can convey divine power. Which of these things
+does Cyril **call one**? He might be naming the divine activity that
+restores life in both ways, or he might be speaking of the divine and
+human activities together because they work in union.
 
-[Hans van Loon](https://doi.org/10.31802/BCA.2021.10.2.004) sees a
-change in what Maximus takes Cyril’s singular to designate. We might
-accept that change and still find the same explanation of what restored
-the girl to life throughout Maximus’s writings. The four passages here
-agree that Christ gives life through touch while his humanity remains
-active. To find one divine power working through both means in all four,
-however, we must settle two questions independently. Even a decisive
-reading of the possessive in *Opusculum* 7 would leave us with the
-problem of what the burning iron illustrates in *Opusculum* 8.
+On [Hans van Loon’s reading](https://doi.org/10.31802/BCA.2021.10.2.004),
+Maximus comes to read “one” more narrowly, moving from the two activities
+together to the divine activity alone. All four works in the
+[local dossier](../../sources/_reception/command-and-touch.json) still
+credit the touch with giving life and preserve the human action of the
+hand. A rival reading takes Maximus to have understood “one” as divine
+activity alone from the start. Even if we could show that he always
+attributed the miracle to the same power, we would still have to show
+that he took Cyril’s words to name only that power.
 
-The evidence for this comparison comes from the [local dossier](../../sources/_reception/command-and-touch.json).
-It preserves an English excerpt of Cyril, editorial accounts of Maximus’s
-arguments with short Greek search cues, and a summary of van Loon’s
-published interpretation. The links identify the dossier’s references.
-The earlier comparison of touch and voice reports a check of the surrounding
-Greek of *Opuscula* 7 and 8 in the [electronic text of PG 91](https://migne.app/pg/91/opuscula/).
-The test of rival readings below uses only the local records and that
-account. I have not independently consulted the linked texts, Cyril’s
-translation beyond the excerpt or van Loon’s article for this test.
+For the early evidence, compare [iron burning in a fire](#iron-and-fire-about-640)
+with [the acts that belong to the body](#the-hardest-passage-642).
+For the clearest [later answer](#the-later-distinction-645-and-646648),
+read the debate with Pyrrhus, then consider [whether Maximus accepts
+his opponent’s wording only for argument’s sake](#how-much-does-the-reply-concede).
+The [comparison of all four works](#which-inference-changes-the-comparison)
+shows where an editor has to supply a further step.
+
+[Reception of the Fathers](reception.md) · [Reproduce the comparison](#reproducing-the-comparison)
 
 ## From the table to the miracle
 
-The setting is [Cyril’s commentary on John 6:53, book IV,
-pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm).
-John supplies the question about eating flesh and drinking blood. The
-story of the ruler’s daughter comes from elsewhere, compare Luke 8:54.
-Cyril has just argued that the flesh belongs to the Word, who is life
-by nature. Why should that union matter to anyone else’s body?
+Cyril introduces the girl while explaining why eating Christ’s flesh
+should give life to anyone else. In his [commentary on John 6:53,
+book IV, pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm),
+the verse about eating flesh and drinking blood raises the question
+of the Eucharist, the meal in which Christians receive Christ’s body
+and blood. The story of the ruler’s daughter comes from elsewhere
+(compare Luke 8:54). For Cyril, Christ’s flesh belongs to the Word,
+the divine Son who is himself life. The hand gives him a way to show
+what that union means for the person who comes into contact with it.
 
-Cyril answers by drawing attention to the hand. In the English
-translation the narrative culminates in “one kindred operation through
-both.” He goes on to the widow’s son at Nain, where Jesus touches the
-bier. The change of object matters. It would be a mistake to extract a
-general requirement for contact with the skin of the dead. The examples
-prepare an argument from the lesser to the greater. If even a touch
-communicates life, what may a communicant expect from receiving the
-flesh itself? An excerpt ending at the girl’s recovery preserves the
-singular but removes the comparison that gives it a point.
+Yet a reader of [John 6:53–54](../../sources/_texts/john-wh.txt#L266-L267)
+can already say what the communicant receives. Where verse 53 warns
+that without eating and drinking there is no life, verse 54 promises
+eternal life to the one who eats and drinks. On the Eucharistic reading
+we adopt here, the promise settles the question of **receipt**. It
+leaves room for the question Cyril asks about **how the flesh gives
+life**. We take the promise from the adjacent verse. The short excerpt
+under `source` in the [dossier](../../sources/_reception/command-and-touch.json)
+does not show whether Cyril quotes it here.
+
+### What does Nain add?
+
+At Nain Jesus touches the bier on which the widow’s son lies. If even
+that contact can communicate life, how much more may someone expect
+from receiving the flesh itself? The intervening bier makes the
+distance especially striking. Yet the girl’s hand alone would already
+allow a comparison between a touch and a meal. What either example
+needs is a reason to carry the benefit across occasions. A reader
+might readily grant that eating brings the recipient into closer
+contact and still hesitate to infer eternal life at the table from
+the restoration of a dead person to life.
+
+The dossier’s account of union suggests another reading. If the flesh
+gives life because it belongs to the Word, the communicant receives
+that very flesh. A reader who applies its property directly to the
+meal can treat both miracles as illustrations. **Omit both stories**
+and the difference emerges. The comparison loses every example,
+while the direct explanation survives. Both readers can still affirm
+the promise. Omitting Nain alone would conceal the difference because
+the girl could still serve as the lesser case.
+
+This is the [residual support argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
+for a single passage. Set aside what the readers already grant and
+look at the smallest remaining sets of assumptions that suffice.
+With union and both stories fixed, the two comparisons leave the same
+pair of assumptions, the ranking of contacts and the transfer of the
+benefit. Direct application leaves just one assumption of its own.
+Transfer is indispensable only if we rely on comparison. To decide
+which role Cyril gives the miracles we would need the wording that
+leads from Nain back to the table, especially whether he grounds his
+conclusion in the greater contact or in what the flesh already is.
+The local summary preserves the sequence but the quoted sentence
+concerns command and touch. It is that sentence which poses the
+difficulty for Maximus.
 
 ## What did Maximus take Cyril to mean?
 
-Van Loon reads the singular in Maximus’s earlier writings as encompassing
-divine and human activities in their union.
-Later it designates the divine activity alone, even though the act of
-touching still displays human activity. Both readings allow Maximus to
-affirm two natural activities. The disputed development concerns his
-explanation of Cyril. The chronological order below follows the
-[English text, discussion surrounding notes 50–70](https://www.academia.edu/107027335/One_Energeia_in_Cyril_of_Alexandria_Commentary_on_John_6_53_).
-The dates, including that of the disputation, are working dates. An
-exchange as represented in a text need not be a verbatim report.
+Maximus faces a different difficulty. If Christ acts both as God and
+as a human being, how can Cyril speak of one activity? In the language
+of the debate, the **two natural activities** are what Christ does by
+virtue of being divine and what he does by virtue of being human.
+A *gloss* here means an explanation of what Cyril’s singular expression
+names. To see why two readers who agree about the activities might
+still give different glosses, we can begin with a piece of hot iron.
+
+The [local dossier](../../sources/_reception/command-and-touch.json)
+supplies the English sentence quoted above, editorial summaries of
+Maximus’s arguments with short Greek search cues, and an account of
+van Loon’s interpretation. The order and approximate dates follow
+its reference to [van Loon’s discussion around notes 50–70](https://www.academia.edu/107027335/One_Energeia_in_Cyril_of_Alexandria_Commentary_on_John_6_53_).
+The debate with Pyrrhus is evidence for the exchange as written,
+which need not be a verbatim report. The earlier comparison of touch
+and voice reports checking the surrounding Greek of the short works
+(*Opuscula*) 7 and 8 in the [electronic text of PG 91](https://migne.app/pg/91/opuscula/),
+volume 91 of the *Patrologia Graeca*. I use that account and the local
+records here. I have not independently consulted the linked editions,
+the rest of the English translation or van Loon’s article.
 
 ### Iron and fire, about 640
 
 In [*Opusculum* 8, PG 91, 101A–104A](https://migne.app/pg/91/opuscula/),
-Maximus asks how burning can be predicated of iron. Fire burns by nature.
-Iron burns when united to fire. The predicate is true of both, though
-the reasons for applying it differ. So too the Word’s divine activity
+Maximus asks why we can say that iron burns. Fire burns by nature,
+iron because it is united to fire. We use the same verb for both,
+though for different reasons. So too the Word’s divine activity
 in miracles can belong to the flesh by union. Read alongside the claim
 that the same activity appears in command and touch, the analogy already
 supplies a reason to see one divine power at work in both.
@@ -84,7 +142,7 @@ the former picks out the latter.
 The decisive evidence would be the transition between the two arguments
 at 101A–D. Does the expression for the activity shown in both means
 resume specifically the divine working of miracles, or does the analogy
-explain only how the predicate passes to the flesh? The cue *σιδήρου*
+explain only why we can call the flesh life-giving? The cue *σιδήρου*
 locates the example but cannot supply that link. Even if the transition
 establishes identity of power, a further question remains about the
 purpose of Cyril’s wording.
@@ -98,10 +156,11 @@ continues by insisting on their difference. In that setting the very
 point of the singular could be to name the two activities together.
 
 A further difficulty for a uniform interpretation comes at **108C–109A**.
-Maximus objects to construing the singular as natural or hypostatic.
-The first risks collapsing the natures. The second risks making the
-Son’s operation peculiar to his person and estranging it from the
-Father’s. Does the first objection also exclude the activity of divinity
+Maximus objects to two ways of reading “one.” A single activity
+belonging to Christ by nature risks making his humanity and divinity
+one nature. A *hypostatic* activity, one peculiar to the person of
+the Son, risks separating his activity from the Father’s.
+Does the first objection also exclude the activity of divinity
 alone, or only a single natural operation assigned to the incarnate
 whole? The wider reading puts pressure on the proposed continuity of
 reference. The narrower reading leaves it possible, without establishing
@@ -193,7 +252,36 @@ Word. The difference in pronouns matters. In 8 Maximus
 can name the flesh as the possessor. In 7 the activity is Christ’s,
 and identifying it as human still requires an argument.
 
-The trial below calls this reading `essential-is-human`. It leaves
+How much of that argument does the relative clause supply? A reader
+who takes “his” in the discussion of the life-giving flesh as sufficient
+can already assign the activity to the flesh. A second reader waits
+for Maximus to say what properly belongs to the activity. We cannot
+tell these readers apart by dropping whole clauses from the dossier.
+The entry `coworker` gives them the possessive and the relative clause
+together. Even if we set aside the distribution of command and touch,
+both readers still have everything they require.
+
+Suppose we retain “his essential activity” but withhold the description
+of its proper acts. Only the first reader can now make the attribution.
+Restoring touch and voice brings the second reader back into agreement,
+yet a third can still object that the voice utters the divine command.
+This reader waits for the distribution at 85D–88A to identify touch
+as a manifestation of humanity. The decisive question for the second
+and third readers is whether *κυρίως* already distinguishes the bodily
+act from its efficacy. To choose between them we would need to trace
+how Maximus qualifies the voice in the continuous argument of 7.
+The parallel in 8 suggests a distinction that the excerpt from 7
+does not make equally explicit.
+
+These omissions test what an editor lets a reader use. They imply no
+variant in the transmitted wording. The [minimal support argument](../research/theory.md#which-premises-may-a-reader-enter-directly)
+explains both comparisons. When two pieces of evidence always occur
+together, requiring the second in addition to the first changes no
+answer. Once the editor allows them to vary independently, the first
+alone witnesses the difference. Throughout, the united flesh’s ability
+to give life by touch rests on the original co-worker clause.
+
+The trial below calls the contextual reading `essential-is-human`. It leaves
 the identity of the power at work through both means open in 7.
 It gives no ground for denying that identity. Nor does the parallel
 by itself tell us what Cyril’s singular designates. That last question
@@ -251,6 +339,58 @@ produces the effect to determine the referent of the phrase
 early records now yield grounds **both for and against** that last
 identification. The clash diagnoses the interpreter’s combined
 assumptions. It cannot be attributed to Maximus.
+
+### Did Maximus return to an earlier position?
+
+The open cell for *Opusculum* 7 in the second row invites a story
+of interruption. On the dossier’s dates we have grounds for one divine power in 8,
+lose them in 7 and recover them in the reply to Pyrrhus. If we put
+7 first, the grounds appear in 8 and persist through both replies.
+Either way, the work immediately following 7 supplies grounds that
+7 lacks. Only the dossier order makes that look like a return.
+
+Even without dates we can say where the arguments differ. In 8
+the editor takes the iron together with the assertion of sameness
+at 101A–D. In 7 the command displays divinity and the touch displays
+humanity, but that division at 85D–88A leaves the source of the
+hand’s efficacy unsettled. Neither sequence gives
+us a denial for Maximus to retract.
+
+For this test I suspend only the relative dating of 8 and 7. Both
+still precede the *Disputation*, which precedes 9. Reversing the
+pair tests what the dates contribute without proposing a new date
+for either work. The [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
+already explains why a demand made of **both** early works survives
+the exchange. Each proof stays with its passage, and the order in
+which we combine its requirements with the other’s makes no difference.
+For a sequence of answers the test is stricter. It stays the same
+under every permutation of a group precisely when all its members
+give the same answer. Exchanging any two unequal answers proves
+necessity, and exchanging equal answers leaves every position intact.
+
+That test preserves five of the six rows above. Life through touch
+and human activity have support throughout. Both early works teach
+union where the later selections are silent, while the dossier
+records an identification of the singular with divine activity
+only in the later works. The joint gloss remains open everywhere.
+
+Taking the lesson of union
+to fix the referent gives the early pair a common positive gloss
+in either order. This is the editorial step that turns a contrast
+in what the passages explain into a possible history of two glosses.
+To establish a change of mind we would still need evidence that
+Maximus abandoned the first explanation. An explicit reconsideration
+of the joint gloss in the reply at 344A–345C would carry that weight.
+Its objection to one activity natural to both natures leaves room
+for two distinct activities exercised together.
+
+The stability of the divine gloss itself depends on how we read
+the miracle. If we let the power that gives life determine what
+Cyril names, the gap in the second row carries over to the last
+unless we also read the essential activity in 7 as divine. Even a
+broad exclusion leaves that difference visible, since grounds on
+both sides in 8 differ from an objection alone in 7. How much of
+this apparent interruption comes from the use we made of the iron?
 
 ## What survives if the iron proves less?
 
@@ -502,11 +642,12 @@ about the two activities to tell us which activities it names.
 Keep the bodily reading in 7 and ask for one divine efficacy and
 continuing human activity throughout. Require the joint gloss in 8 and
 7 and the divine gloss in the *Disputation* and 9, with no positive
-grounds for the rival in each place. There is just one minimal way
-to do this. Alongside the inferences from iron and cooperation we need
+grounds for the rival in each place. If we accept both later identifications
+as given, there is just one minimal way to do this. Alongside the
+inferences from iron and cooperation we need
 the step from lesson to reference. It serves both early works because
 each independently says that the singular teaches union. The later
-identifications already supply their own warrant.
+passages then require no further inference.
 
 Why insist on the absence of rival support? A reader who also lets
 efficacy determine reference can now defend **both glosses in each
@@ -526,6 +667,84 @@ the permissions needed for one local proof of each request, then
 discard any choice that also supplies a local proof of a forbidden
 sign. Leaving a rival open in a fragment suffices for this comparison.
 It gives us no warrant for attributing a repudiation to Maximus.
+
+Could we go further and place the **first support for divine reference**
+in the second of the two early works? Keep the bodily reading in 7
+and the full later glosses, but set aside for a moment the demand
+for common efficacy throughout. If 8 comes first, a reader can take
+the iron to explain how the flesh gives life without identifying
+the power of touch with that of the command. Suppose the reader
+accepts that identification on the strength of cooperation in 7
+and takes the power to be what Cyril names. Divine reference then
+stays open in 8 and receives unopposed support in 7. Reverse the
+order and the reader can obtain
+the same sequence by accepting the inference from iron and withholding
+the one from cooperation. Both readings construe the early prohibitions
+narrowly enough to allow divine reference.
+
+No single reading gives that sequence in both orders. It would have
+to leave divine reference open in 8 when 8 comes first and support
+it there when 8 comes second. A reader who asks only for **one
+divine power in the first work** can accept both inferences. Neither
+work alone needs both, so looking for an identical minimum in the two
+orders would miss the one way of meeting both demands with the fewest
+concessions.
+
+Once we grant both inferences, the step from power to reference
+would give us the divine gloss in both works at once. Even a secure
+date for each would then fail to place its onset in the second.
+Van Loon’s contrast between the early and later glosses survives
+because it asks the same of both early works in either order,
+so the three steps from iron, cooperation and the lesson of union
+still suffice and all three remain necessary. The rival who finds
+divine reference throughout can equally well accept either order.
+What divides these readers at 101A–D is whether disclosing the union
+tells us what Cyril names or whether the power that gives life does.
+Dating the iron analogy more precisely would leave that question intact.
+
+The two later passages pose different problems for this chronology.
+Suppose we accept the dossier’s reading of the reply to Pyrrhus at
+344A–D but take [the fire acting through matter](#does-fire-acting-through-matter-explain-the-singular)
+in *Opusculum* 9 only to explain how the Word gives life through
+the hand. We still need a reason to identify the power of the touch
+with that of the command. Grant that fire burns with the same power
+in either medium and the account of the miracle is complete in all
+four works. What Cyril means by “one” in 9 remains open. With the
+reply taken at full strength, the smallest addition to the three
+early steps is the dossier’s full gloss in 9, which settles both
+the identity of the power and the meaning of the singular there.
+
+Now let the [reply itself](#how-much-does-the-reply-concede) come
+into question. Even if Maximus affirms the same divine efficacy in
+command and touch, he might take up the identification with the
+Father’s activity only for the sake of argument. A firm identification
+in 9 would then tell us how he reads Cyril there, but could hardly
+turn a concession to Pyrrhus into an assertion of his own. Conversely,
+even an unequivocal assertion in the reply would leave us to explain
+why the analogy in 9 should settle the meaning of “one.”
+
+The obstacle to filling either gap is the very agreement about
+efficacy that made the chronology attractive. If the power that
+restores life determines what Cyril names, that inference works
+wherever we have established the same power in command and touch.
+It recovers **both later glosses** even if we withhold both local
+identifications, but it also gives us divine reference alongside
+the joint gloss in **both early works**. By the shared permissions
+argument, once a general inference would establish a forbidden
+rival anywhere, every passage that needs its conclusion must have
+some other warrant. Here the only such warrants are the two local
+identifications. Together with the three early steps they form the
+unique minimal addition to the bodily reading in 7.
+
+The historical burden thus falls on two different connections.
+At [PG 91, 344A–D](https://migne.app/pg/91/disputatio/) the turn
+of speech must show whether Maximus adopts the gloss himself.
+At [124C–125C](https://migne.app/pg/91/opuscula/) the wording must
+connect the comparison to what Cyril calls one. The cue *δι᾿ ὕλης*
+alone fits an explanation confined to the transmission of power.
+If either connection fails, the selected passages cease to support
+the full contrast on these terms. That gap gives us no reason to
+attribute a denial of the gloss to Maximus.
 
 ### Would the disagreement survive the loss of either early work?
 
@@ -839,9 +1058,71 @@ van Loon’s developmental reading available.
 
 ## Reproducing the comparison
 
-From the repository root the following prints the six answers
-for each receiving text and the minimum additional permissions
-for a positive proof in all four.
+For [Cyril’s argument](#what-does-nain-add), `read_cyril` keeps
+`girl`, `nain`, `union` and `promise` unless omitted. We count a story
+as evidence that the flesh communicates life by touch when read with
+union. Either explanation entails receipt, so removing the promise
+tests whether the explanation itself suffices. An open answer means
+neither sign follows here. The [source tests](../../tests/test_warrant_receiver_7.py)
+check all subsets of the four inputs and three permissions.
+
+```python
+from casaubon.reception import cyril_grounds, read_cyril
+
+comparison = {"rank-contact", "transfer-life"}
+stories = {"girl", "nain"}
+assert read_cyril()["receives-life"] == "supported"
+assert read_cyril(bridges={"rank-contact"})["life-through-flesh"] == "open"
+assert read_cyril(bridges=comparison)["life-through-flesh"] == "supported"
+assert read_cyril(bridges=comparison, omit=stories)["life-through-flesh"] == "open"
+assert read_cyril(bridges={"apply-property"}, omit=stories)["life-through-flesh"] == "supported"
+print(cyril_grounds("life-through-flesh"))
+```
+
+Each result from `cyril_grounds` separates the evidence from the
+permissions required to use it. These choices belong to the editor.
+They supply no premises to the four readings of Maximus below.
+
+Does the passage itself tell us what Cyril calls one? With no further
+permissions, the ordinary reading answers yes in both the reply and
+*Opusculum* 9. The conditional reading of the reply leaves that question
+open even though it affirms the efficacy of command and touch. In 9
+the question also stays open if we take the analogy of fire acting
+through matter to establish only that touch conveys life. Neither
+narrower reading denies the identification.
+
+To reproduce these differences, first choose the local rules with
+`trial`. The default `False` keeps the ordinary reading and `True`
+makes the inference from the iron optional. The named variants of
+the iron trial are `"cooperation"` for 7, `"medium"` for 9 and
+`"cooperation-medium"` for both changes together. Starting instead
+from the ordinary rules, `"pyrrhus"` treats the disputed words as
+quotation and `"pyrrhus-conditional"` accepts their account of efficacy.
+Both change only the reply.
+
+Within that selection, `read` adds the permissions supplied in `bridges`,
+while `grounds` finds the minimal combinations of clauses and permissions
+that would establish a sign. An empty set of permissions therefore leaves
+the chosen rules in force. An unrecognized trial name raises `ValueError`
+even for a profile with no requirements. Otherwise a misspelling could
+silently restore the very identification under examination.
+
+The [order check](../../tests/test_warrant_consistency.py) compares
+both sequences with direct conditions for the six rows under all
+16 ordinary choices of permissions. To inspect the two sequences
+with no additions, run this from the repository root.
+
+```sh
+python3.12 -B -m unittest tests.test_warrant_consistency
+python3.12 -B -c 'from casaubon.reception import early_orders
+for order, rows in early_orders().items():
+    print(order)
+    for question, answers in rows.items():
+        print(question, *answers)'
+```
+
+To compare each receiving text with the minimum additional permissions
+for a positive proof in all four, use the same six questions.
 
 ```sh
 python3 -B - <<'PY'
@@ -887,7 +1168,28 @@ for scope in (set(), {"broad-exclusion"}):
     print(op8_reference(bridges=scope, omit={"union"}, grant_joint=True))
 ```
 
-The second comparison uses `trial=True`. The permission
+The [attribution comparison](../../tests/test_warrant_receiver_8.py)
+asks whether the work assigns essential activity to the flesh. In
+`op8` the `human` entry at 109B–112A supplies direct evidence, which
+all three readers accept. In `pyrrhus` and `op9`, evidence of human
+activity leaves this narrower attribution open. Neither passage
+supplies the personal expression to which the transfer applies.
+In `op7` alone, `omit` can withhold either part of `coworker` for
+this comparison. Omitting the whole entry removes both parts.
+
+```python
+from casaubon.reception import flesh_attribution
+
+assert flesh_attribution("op7", omit={"proper-acts", "division"}) == {
+    "direct": "open", "permissive": "supported", "relative": "open", "contextual": "open"
+}
+assert flesh_attribution("op7", omit={"division"})["relative"] == "supported"
+assert flesh_attribution("op8")["direct"] == "supported"
+```
+
+The iron trial uses `trial=True`. Its question `flesh-essential` concerns
+the interpretation of “his essential activity” in 7 alone, so even
+the direct attribution in 8 leaves that question open. The permission
 `iron-identifies-power` restores the original inference in *Opusculum* 8.
 In *Opusculum* 7, `essential-is-human` licenses the positive reading
 `flesh-essential` from the coworker and division clauses. With neither
@@ -1030,11 +1332,34 @@ also restrict `admissible` to complete assignments that omit the
 unrestricted minimum. Only after testing those assignments do we
 minimize what the reader adds to `given`.
 
+The [early-order tests](../../tests/test_warrant_receiver_6.py) use
+`ordered_profile_bridges` with the same two orders as `early_orders()`.
+Each order must list every work once. Positions start at zero, so
+requiring `(1, "divine-referent")` while forbidding its denial there
+and both signs at position zero tests the proposed onset. The function
+combines the demands on each work before seeking a shared assignment.
+
+Use `trial=COOPERATION_MEDIUM_TRIAL` with `read`, `grounds` or
+`profile_bridges` to vary the reading of 9 while keeping cooperation
+available in 7. With `essential-is-human` given, the chronology above
+requires `iron-identifies-power`, `union-conveys-command-power`,
+`lesson-as-referent` and `retain-op9-gloss`. The reply to Pyrrhus
+retains its own identification throughout.
+
+With `trial=CHRONOLOGY_TRIAL` the same comparison also requires
+`endorse-pyrrhus-gloss`. The [chronology test](../../tests/test_warrant_receiver_4.py)
+holds efficacy fixed by including `medium-identifies-power` in 9
+while varying both endorsements, first without and then with
+`power-as-referent`. The unrestricted minimum needs no separate
+permission for the medium because the full gloss in 9 supplies efficacy.
+These choices belong only to the reception experiment. They change
+no registered grant or rule.
+
 For unopposed agreement, `unopposed_bridges` accepts a question or its
 denial prefixed with `!`. With all clauses fixed, the original comparison
-allows 16 choices of four permissions. The trial allows 48, since the
-essential activity has three readings including suspension and the four
-other permissions vary independently. Omitting `admissible` allows all
+allows 16 choices of four permissions. With `trial=True` there are 48,
+since the essential activity has three readings including suspension
+and the four other permissions vary independently. Omitting `admissible` allows all
 compatible choices. A supplied finite family lists complete assignments,
 of which only those containing `given` qualify. Unknown permissions and
 joint selection of the rival readings raise `ValueError`.
