@@ -988,9 +988,52 @@ place in the conclusion. If we grant only the capacity to suffer
 on the strength of [Gregory’s adjective](../../sources/catalog.json#L176-L190)
 and withhold the event, the substitute disappears.
 
-Could the route through Gregory already exist on common grounds?
-Return to the full collection and try recording the Word’s suffering
-in the flesh directly at 431. The [local mapping of Cyril’s Second Letter, §2](../../sources/04-ephesus/case.json#L8-L19)
+Could Leo take Cyril XII’s place? The two affirm the crucifixion,
+but only Cyril supplies the link to Gregory’s direct attribution
+of suffering. To see why none of the other witnesses can supply
+that link either, return to the [drawing with one point per proof](#does-the-triangle-fill-if-we-keep-the-proofs-distinct).
+Deleting a witness removes just the faces for which it was the last
+supplier. On common grounds the only possible circuit is BCE.
+Gregory alone joins direct suffering to mind (BE), 553 alone joins
+crucifixion to mind (CE), and XII alone joins the two arguments for
+suffering (BC). The path from mind through birth to the Second
+Letter’s argument (E–H–F) ends there.
+
+On verdicts we can draw a single point for suffering because all
+its remaining labels now have the same suppliers. The only possible circuit
+joins suffering, mind and birth. It requires 431 for suffering with
+birth, 451 for birth with mind, and either Gregory or 553 for mind
+with suffering. No witness supplies all three. Whenever BCE exists
+on grounds, it bounds on verdicts. In the drawing that retains the
+separate labels, Gregory and 553 each supply the whole face BCE.
+Thus **a selection loses one loop and gains another exactly when
+it contains 431, 451, 553, Gregory and Cyril XII**.
+
+This accounts for [every restriction](../../tests/test_warrant_grounds_12.py)
+of the registered collection. Of the remaining witnesses, 382 and
+681 carry only E, `Leo28` carries only C, and fourteen carry none of
+these proofs. A single label adds no edge on grounds and represents
+only one conclusion on verdicts. Restoring any combination of the
+three therefore leaves both circuits and the fate of the first
+unchanged, even when some of the five are missing.
+
+Keep 431, 451, 553 and Gregory, but put Leo in place of XII.
+The dimensions of grounds, verdicts and image in first homology
+are then $(0,1,0)$. Suppose the [language of suffering in Letter 28,
+V](../../sources/04-ephesus/README.md#L16-L21) itself attributes the
+event to the Son, where our reading uses it only to identify the
+human respect of the crucifixion. Leo already reaches that conclusion
+by the editor’s rule `cross`, so his closure stays fixed. Giving him
+both premises supplies BC and changes the dimensions to $(1,1,0)$.
+On this reading either Leo or XII can supply BC, giving exactly two
+minimal selections. Keeping both would hide the difference between
+the readings, since XII already supplies the edge.
+
+Neither reading of Leo lets us follow the route from 431 through
+451 to Gregory and back on common grounds. What would close the
+last side? Return to the full registered collection and try recording
+the Word’s suffering in the flesh directly at 431. The
+[local mapping of Cyril’s Second Letter, §2](../../sources/04-ephesus/case.json#L8-L19)
 attributes suffering to the child and draws on the union passage to
 identify him with the Word. To justify the extra grant we would need
 to show that the suffering passage itself attributes the event to
