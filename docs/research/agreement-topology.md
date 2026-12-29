@@ -1238,14 +1238,90 @@ witness restriction. Withholding a face while keeping its witnesses,
 as we did to isolate Leo’s contribution, need not preserve those
 intersections.
 
-The verdict loop through Chalcedon also depends on the direction of
-the inference about birth. The [birth rule](../../casaubon/corpus.py) transfers the birth
-of the child to the Word under `sameperson(child,word)`. Adding its
-converse for this predicate alone gives exactly one new verdict across
-the collection. At 553 we can now attribute the birth to the child.
-The witnesses at 431, 451 and 553 therefore agree on the birth and
-fill that face. None of these trials alters the registered
-readings or rules.
+### Whose birth does the council affirm?
+
+If the child Mary bore is the Word, what could be lost by naming
+him as the child in a summary of [Anathemas 2–3 at 553](../../sources/06-one-nature/case.json)?
+The local record attributes human birth to the Word and identifies
+him with the child. A reader who takes the two names to be interchangeable
+in reporting this event could enter the child’s birth directly. A reader
+concerned with how the council identifies the subject might preserve
+the attribution to the Word and require a further inference to speak
+of the child. Wording that independently predicates birth of the child
+would favor the first account. The mapping alone cannot settle that
+question, and the linked [edition](https://www.papalencyclicals.net/councils/ecum05.htm)
+was unconsulted.
+
+Return to the registered readings, including the inference of suffering
+from crucifixion at 553. The [birth rule](../../casaubon/corpus.py)
+carries the child’s human birth to the Word given their identity.
+For the second reader we try the converse outside the rule set, only
+after drawing the usual conclusions from the premises available.
+Across 22 witnesses this transfer and the direct grant make exactly
+the same change to individual verdicts. Both establish the child’s
+human birth at 553 and so fill the [verdict triangle through Chalcedon](#when-one-triangle-replaces-another).
+
+The same [test for safe comparison](theory.md#when-is-a-particular-comparison-safe)
+explains this case and the earlier experiment with Cyril’s attribution
+of a mind. To hold the inference policy fixed, allow transfer even
+for the reader who grants the child’s birth at 553. It adds nothing
+there, and every other witness able to make the transfer already
+grants the conclusion. Both [Cyril’s Second Letter at 431](../../sources/04-ephesus/case.json)
+and [Chalcedon’s final confession at 451](../../sources/05-chalcedon/case.json)
+start with the child’s birth. Intersect either record with 553 before
+drawing inferences and the Word’s birth drops out. Transfer has lost
+its premise. A direct grant at 553 instead lets all three start with
+the child, use their shared identification to reach the Word’s birth,
+then appeal to his divinity to establish *Theotokos*. Exactly these
+three claims gain the pairs 431–553 and 451–553 and the triple.
+Only 431 and 451 already grant the child’s birth, so no larger group
+can gain that premise.
+
+For the child’s birth, mind and suffering the grant supplies the missing side
+431–553 and fills the triangle at once. The number of independent
+loops therefore tells us little here. Both readings leave one on
+grounds and none on verdicts. To see how a new side can close a loop
+that **survives**, follow the disagreement over Mary’s title.
+
+In the [mappings of the two letters and the 1994 declaration](../../sources/04-ephesus/case.json),
+431 and Nestorius both deny that the Word was born of Mary in his
+divinity. Nestorius and 1994 share *Christotokos*, although the
+declaration also grants *Theotokos*. From 1994 we can reach 553 by
+their common attribution of human birth to the Word. Can we get back
+to 431 on those same grounds? The direct grant lets 553 and 431 prove
+the Word’s human birth together. Transfer leaves the path open.
+
+The [calculation](../../tests/test_warrant_grounds_8.py) compares the
+two circuits over the field of two elements. For the triangle through
+Chalcedon, `absent` means a side is missing and `boundary` means the
+circuit has a filling. The last three columns count independent loops
+for the Word’s human birth, the denial of birth in divinity and
+*Christotokos*. The image counts those that survive the passage from
+common grounds to shared verdicts.
+
+| Reading at 553 | Triangle on grounds | Triangle on verdicts | Grounds | Image | Verdicts |
+| --- | --- | --- | --- | --- | --- |
+| Transfer | `absent` | `boundary` | 0 | 0 | 1 |
+| Direct grant | `boundary` | `boundary` | 1 | 1 | 1 |
+
+Although both readings give the same verdict loop, only the second
+lets us trace it all the way round on shared arguments. Even on
+verdicts no triangle contains the edge from Nestorius to 1994.
+Their only agreement among these questions is *Christotokos*, and
+no third witness supplies it. Hence no sum of triangle boundaries
+can include that edge.
+
+The most vulnerable step may be the first. The [catalog excerpt from
+Nestorius’s reply](../../sources/catalog.json#L112-L124) warns against
+thinking the Son’s divinity recent or susceptible to bodily suffering.
+A reader can accept its denial of divine suffering while questioning
+whether the warning about recency expressly denies birth **of Mary**
+in divinity. Withhold just that denial in the reply and even the
+verdict circuit breaks. Yet if we ask instead about the denial of
+divine suffering, which [both letters share](../../sources/04-ephesus/README.md),
+the distinction returns. The effect depends on a common ground for
+the first step, while the choice of that ground remains open to
+textual criticism.
 
 ### What survives every exact presentation?
 
