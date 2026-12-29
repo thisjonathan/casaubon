@@ -736,13 +736,58 @@ Only the first possibility survives if we require prior counsel.
 Silence about assent gives us no refusal. Whether any adviser
 also helped make the human remains a separate question.
 
+### What should a ruler imitate?
+
+In *Genesis Rabbah* 8.8 Moses worries about what a reader might
+infer from “let us make”. Why risk the misunderstanding? A ruler
+who reads “I will make” can learn very little from those words about
+seeking advice from an inferior. The plural gives the ruler an
+example to follow even if the ruler then does all the work.
+
+But the verb is **make**. A reader might hear in the invitation a
+promise of a share in making the human. Grant that the inferior
+whose advice God seeks is the one he addresses in Genesis 1:26.
+This identification takes a step beyond the lesson. Moses hears the
+explanation, and rulers stand to learn from it, but neither fact
+identifies the hearer of “let us make”. Even with the addressee
+agreed, only the reader who takes the invitation as a promise can
+predict a part for the adviser on these grounds.
+
+If we require an explanation of the plural to predict work for its
+addressee, the lesson alone therefore falls short. That requirement
+and the promise are both editorial proposals. Our paraphrase of
+8.8 records neither a task for the inferior nor a reservation of all
+the work to God. Wording that made sharing the work itself part of
+the example would favour the stronger reading. We have not consulted
+the linked edition.
+
+Suppose instead we learned that the adviser did make a part. That
+would establish participation without telling us whether the lesson for
+rulers gave us grounds to expect it. This is the same
+[difficulty of recovery](../research/theory.md#how-much-must-accompany-the-conclusions)
+we met over assent. A report of the lesson and the address leaves
+out both the rule for predicting work and the evidence of its
+execution. Supplying either alone still leaves the other undecided.
+
+In [*Flight* §§68–72](#why-would-a-creator-employ-help) we can
+[check the distinction](../../tests/test_warrant_plural_7.py) against
+a particular task. In our reading the powers whom God addresses
+make the mortal part of the soul entrusted to them. Keep that
+assignment but replace the report of their work with a report that
+God made the mortal part. We could still name the recipients of the
+task, yet we would have lost our evidence that they performed it.
+Even this substitution would leave room for their participation
+unless the account expressly excluded it. We can compare God
+addressing the powers with God addressing the inferior on our
+concession in 8.8. Neither Philo’s division of the soul nor the
+lesson for rulers carries across with that comparison.
+
 ### What did the visitors hear?
 
-If we took God’s own heart as the adviser throughout, what would
-become of the lesson Moses learns about consulting an inferior?
-The different accounts of consultation give us good reason to
-keep the teachers apart. With Samlai the temptation to combine
-answers is stronger, for the same teacher gives both.
+Taking God’s own heart as the adviser throughout would already
+make it difficult to explain the lesson about consulting an inferior.
+With Samlai in 8.9 the temptation to combine answers is stronger,
+for the same teacher gives both.
 
 Samlai directs his visitors to the singular verb and possessive in 1:27.
 That gives them reason to resist the inference to several gods. Had

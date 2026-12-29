@@ -132,15 +132,15 @@ def samlai_responses(given: set[str] | frozenset[str]) -> tuple[
 # Binary rows relate speaker to addressee, principal to adviser, or
 # maker to product. Ternary rows keep both parties and the work in view.
 _ARITIES = {
-    "addresses": 2, "consults": 2, "makes": 2,
+    "addresses": 2, "consults": 2, "exemplary": 2, "makes": 2, "excludes_making": 2,
     "delegates": 3, "joint": 3, "needs": 3, "denies_need": 3, "rejects_help": 3,
 }
 
 
-def _scene(**facts) -> Model:
+def _scene(*, products=(), **facts) -> Model:
     tables = {name: set() for name in _ARITIES}
     tables.update(facts)
-    vertices = {v for rows in tables.values() for row in rows for v in row}
+    vertices = set(products) | {v for rows in tables.values() for row in rows for v in row}
     return Model(tuple(sorted(vertices)), tables, arities=_ARITIES)
 
 
@@ -156,6 +156,10 @@ def readings() -> dict[str, Model]:
             makes={("powers", "mortal part"), ("God", "rational part")}),
         "Genesis Rabbah 8.4–5": _scene(
             consults={("God", "angels")}),
+        # The possible work is a question. Even address is a separate concession.
+        "Genesis Rabbah 8.8": _scene(
+            products=("a part",), consults={("God", "inferior")},
+            exemplary={("God", "inferior")}),
         "marcellus 2.2.37": _scene(
             addresses={("Father", "Word")},
             joint={("Father", "Word", "human")}),
@@ -164,6 +168,36 @@ def readings() -> dict[str, Model]:
             rejects_help={("maker", "other gods", "human")},
             denies_need={("maker", "other gods", "human")}),
     }
+
+
+class ProductionAssessment(NamedTuple):
+    reason: bool
+    forecast: bool
+    execution: str | None
+
+
+def assess_production(scene: Model, task: tuple[str, str, str], *,
+                      bridge: bool = False) -> ProductionAssessment:
+    """Test one speaker, proposed addressee and product on one occasion.
+
+    The editorial bridge predicts this work for the addressed adviser.
+    Without that address the execution comparison is inapplicable.
+    """
+    speaker, adviser, product = task
+    pair = (speaker, adviser)
+    facts = scene.relations
+    reason = pair in facts["consults"] and pair in facts["exemplary"]
+    if pair not in facts["addresses"]:
+        return ProductionAssessment(reason, False, None)
+
+    work = (adviser, product)
+    execution = {
+        (False, False): "silent",
+        (True, False): "attributed",
+        (False, True): "excluded",
+        (True, True): "conflict",
+    }[work in facts["makes"], work in facts["excludes_making"]]
+    return ProductionAssessment(reason, reason and bridge, execution)
 
 
 def heart_trials() -> dict[str, Model]:
