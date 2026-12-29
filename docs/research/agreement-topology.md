@@ -1151,6 +1151,70 @@ The [tests](../../tests/test_warrant_grounds_4.py) check the list by
 cancelling pairs of edges. Which of 382 and 681 appears in a filling
 carries no implication about the historical priority of either proof.
 
+### Can a change of reading remove just those two triangles?
+
+The difficulty lies in Cyril’s **and**. If we keep both clauses of
+[Anathema XII](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml),
+Gregory can agree with the first while the council agrees with the
+second. Could we keep all six agreements among Gregory, XII, 553
+and Leo and remove just the two triangles that contain Gregory and XII?
+Striking two columns from the filling calculation did exactly that.
+An editor who withdraws a premise loses every use of it at once.
+Require only the three sides of Gregory–XII–553 to survive and ask
+which other sides we have to sacrifice.
+
+Start with all four granting crucifixion (K), and all except Leo
+granting suffering (P) directly. Keep K at 553 on the strength of
+Anathema 10 and at Leo on the [attributive reading of Letter 28 V](#what-would-we-have-to-read-differently).
+Reading *dicitur* as report alone would remove Leo from this comparison
+at the outset. Let P and K vary independently at Gregory and XII, and
+P alone at 553. These five choices range over possible summaries.
+Withholding one of [Cyril’s two explicit clauses](../../sources/catalog.json#L126-L140)
+tests an abridgment, whereas withholding Gregory’s P may express a
+judgment that capacity alone fails to establish an event. Granting
+him K asks whether “the Crucified” in Letter 101 carries the human
+qualification of his contrast between flesh and divinity.
+
+For suffering alone the [minimal support argument](common-ground.md#when-do-pairwise-proofs-suffice)
+settles the question. None of the four supplies the suffering of
+Mary’s child needed for the argument from identity. That leaves P
+itself and K by the editor’s rule `cross`. If neither ground serves
+all three on the rim, choose one witness lacking P and one lacking K.
+They cannot share a proof. If they are the same witness, that witness
+cannot agree on suffering with either neighbour. **Keeping the three
+sides therefore forces the council triangle.**
+
+Allow the mind and the child’s human birth as well. Only the mind
+adds a way to sustain a side here, between Gregory and 553. Gregory
+and XII must still share P, since sharing K would bring Leo into
+their triangle. The council must then lack direct P, or it joins
+them instead. So XII needs K to agree with the council, which in
+turn rules out K at Gregory. The reasoning forces every choice.
+It leaves Gregory and Leo affirming suffering on different grounds.
+
+The [check of all 32 summaries](../../tests/test_warrant_unfilled.py)
+closes the intersection of direct premises for each group of up to
+three witnesses. It finds no solution for suffering alone and exactly
+one for the three questions together, the registered reading of all
+four. Of the six sides **only Gregory–Leo disappears**. Losing that
+side also costs the triangle through Gregory, Leo and 553. In general
+[the comparison](../../casaubon/agreement.py) (`minimal_edge_losses`)
+keeps every feasible reading whose lost edges contain no strictly
+smaller feasible loss. This lets us distinguish an impossible request
+from one that costs no edges, even when several readings tie.
+
+The price depends on the evidence allowed. On this last reading,
+counting Leo’s language of suffering as a direct affirmation would
+restore the side but bring back the triangle with XII through P.
+An independent attribution of a human mind to the Word in Leo would
+restore the side **and** the triangle with 553 through the mind,
+leaving both unwanted triangles absent. The [local notes on V](../../sources/04-ephesus/README.md#L16-L21)
+give a contrast of natures. To justify that second experiment as a
+reading we would need language connecting a human intellect to the
+Son. The linked editions were unconsulted. Likewise, if we accept
+[Anathema 3’s account of what the Word endured](#what-did-the-council-itself-say)
+as a direct grant, even the one surviving summary is unavailable.
+
 ### Why deleting witnesses cannot reopen the loop once 553 grants P
 
 The [contact test](#which-agreements-connect-birth-to-mind) requires

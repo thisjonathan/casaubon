@@ -42,6 +42,39 @@ def edges(facets):
     return _faces(facets, 2)
 
 
+def minimal_edge_losses(baseline, readings, *, required, forbidden):
+    """Compare a baseline facet family with a mapping of labels to facet families.
+
+    Require every listed edge and reject any facet containing a forbidden face.
+    Map each inclusion-minimal set of missing baseline edges to all its labels
+    in input order. Gains do not offset losses. Return {} if infeasible,
+    or a single frozenset() key if a lossless reading exists.
+    """
+    from .theory import minimal
+
+    rim = set()
+    for edge in required:
+        pair = tuple(sorted(edge))
+        if len(pair) != 2 or pair[0] == pair[1]:
+            raise ValueError("Expected two distinct vertices per required edge")
+        rim.add(pair)
+    blocked = [frozenset(face) for face in forbidden]
+    if any(not face for face in blocked):
+        raise ValueError("Expected nonempty forbidden faces")
+
+    original = edges(baseline)
+    witnesses = {}
+    for label, reading in readings.items():
+        facets = [frozenset(f) for f in reading]
+        if any(face <= facet for face in blocked for facet in facets):
+            continue
+        pairs = edges(facets)
+        if rim <= pairs:
+            loss = frozenset(original - pairs)
+            witnesses.setdefault(loss, []).append(label)
+    return {loss: witnesses[loss] for loss in ordered(minimal(witnesses))}
+
+
 def edge_changes(before, after):
     """Compare two (grounds, verdicts) pairs of facet families on shared labels.
 

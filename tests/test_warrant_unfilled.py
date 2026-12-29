@@ -1,6 +1,6 @@
 """Replay edge marks against triangles recovered from shared grants."""
 from inspect import signature
-from itertools import combinations
+from itertools import combinations, product
 import unittest
 
 from casaubon import agreement
@@ -19,6 +19,82 @@ class Unfilled(unittest.TestCase):
         self.check = getattr(agreement, "verify_cocycle", None)
         self.assertTrue(callable(self.find), "agreement.cycle_cocycle is required")
         self.assertTrue(callable(self.check), "agreement.verify_cocycle is required")
+
+    def test_minimal_edge_losses(self):
+        compare = getattr(agreement, "minimal_edge_losses", None)
+        self.assertTrue(callable(compare), "agreement.minimal_edge_losses is required")
+        baseline = ["abcd"]
+        rim = ["ba", "bc", "ca"]
+        forbidden = ["cba", "abd"]
+        readings = {
+            "larger loss": rim,
+            "one": rim + ["ad", "cd"],
+            "two": rim + ["bd"],
+            "tie": rim + ["da", "dc", "ae"],
+            "missing rim": ["acd", "bcd"],
+            "first face": ["abc", "acd", "bcd"],
+            "second face": ["abd", "acd", "bcd"],
+        }
+        self.assertEqual(compare(baseline, readings, required=rim, forbidden=forbidden),
+                         {frozenset({("b", "d")}): ["one", "tie"],
+                          frozenset({("a", "d"), ("c", "d")}): ["two"]})
+        self.assertEqual(compare(baseline, {"full": ["dcba"]},
+                                 required=rim, forbidden=forbidden), {})
+        readings["zero"] = map(reversed, ["acd", "bcd", "ab"])
+        self.assertEqual(compare(baseline, readings, required=iter(rim),
+                                 forbidden=iter(forbidden)), {frozenset(): ["zero"]})
+        for invalid in ("a", "aa", "abc"):
+            with self.assertRaises(ValueError):
+                compare(baseline, readings, required=[invalid], forbidden=forbidden)
+        with self.assertRaises(ValueError):
+            compare(baseline, readings, required=rim, forbidden=[()])
+
+    def test_withdrawals_at_the_two_faces(self):
+        compare = getattr(agreement, "minimal_edge_losses", None)
+        self.assertTrue(callable(compare), "agreement.minimal_edge_losses is required")
+        g, c, council = RIM
+        leo = "Leo28"
+        cross = "crucified(word,human)"
+        self.assertEqual(GRANTS[leo], {cross})
+        self.assertIn(cross, GRANTS[council])
+        switches = [(g, P), (g, cross), (c, P), (c, cross), (council, P)]
+        trials, passion, mixed = {}, {}, {}
+        for bits in product((False, True), repeat=len(switches)):
+            grants = {key: GRANTS[key] for key in (*RIM, leo)}
+            for (key, premise), keep in zip(switches, bits):
+                grants[key] = grants[key] | {premise} if keep else grants[key] - {premise}
+            trials[bits] = grants
+            # Close each intersection directly, independently of the facet routines.
+            faces = skeleton(grants)
+            passion[bits] = faces[P]
+            mixed[bits] = faces[P] | faces[M] | faces.get("born(child,mary,human)", set())
+
+        self.assertEqual(len(trials), 32)
+        baseline = (True,) * 5
+        registered = (True, False, True, True, False)
+        forbidden = {tuple(sorted(RIM)), (*MARK, leo)}
+        all_edges = set(combinations(sorted((*RIM, leo)), 2))
+        loss = frozenset({(g, leo)})
+        for readings, feasible, expected in ((passion, [], {}),
+                                             (mixed, [registered], {loss: [registered]})):
+            self.assertTrue(all_edges | forbidden <= readings[baseline])
+            self.assertEqual([bits for bits, faces in readings.items()
+                              if CYCLE <= faces and forbidden.isdisjoint(faces)], feasible)
+            self.assertEqual(compare(readings[baseline], readings, required=CYCLE,
+                                     forbidden=forbidden), expected)
+        self.assertEqual(all_edges - mixed[registered], loss)
+        self.assertEqual(trials[registered], {key: GRANTS[key] for key in (*RIM, leo)})
+        self.assertNotIn(P, trials[registered][council])
+
+        # Outside the 32 readings, two ways to restore the edge differ on faces.
+        for extra in (P, M):
+            faces = skeleton(trials[registered] | {leo: GRANTS[leo] | {extra}})
+            restored = faces[P] | faces[M]
+            self.assertTrue(all_edges <= restored)
+            if extra == P:
+                self.assertIn((*MARK, leo), restored)
+            else:
+                self.assertEqual(restored, mixed[baseline] - forbidden)
 
     def test_registered_and_council_readings(self):
         self.assertEqual(len(GRANTS), 22)
