@@ -1,71 +1,92 @@
 # Why did Christ take the girl’s hand?
 
-[Reception of the Fathers](reception.md) · [Four records with Greek cues](../../sources/_reception/command-and-touch.json) · [Reproduce the comparison](#reproducing-the-comparison)
+Christ takes a dead girl by the hand and commands her to rise. If his
+command can restore her to life, why touch her at all? Cyril of
+Alexandria draws attention to what the command and touch have in common.
+“He shews that there was one kindred operation through both.” Here
+*operation* means an activity. For a later reader, Maximus the Confessor,
+the difficulty lies in the word **one**. How can a single activity
+account for both the divine power to raise the dead and the very human
+act of taking someone’s hand?
 
-If a command can raise the dead, what does the touch of a hand add?
-When Maximus the Confessor takes up Cyril of Alexandria’s account of the
-ruler’s daughter in *Opusculum* 7, he assigns the command to the display
-of divinity and the touch to the display of humanity. Yet Cyril had
-spoken of **one** operation through both. Does the hand show us a second
-activity even as it conveys the very power at work in the command?
+Consider first **what gives the girl life**. If the same divine power
+works through the hand as through the command, the touch really does
+give life. Now consider **what the touch shows**. In reaching for the
+girl, Christ acts as a human being. The very gesture through which we
+recognize a human action can convey divine power. Which of these things
+does Cyril **call one**? He might be naming the divine activity that
+restores life in both ways, or he might be speaking of the divine and
+human activities together because they work in union.
 
-[Hans van Loon](https://doi.org/10.31802/BCA.2021.10.2.004) sees a
-change in what Maximus takes Cyril’s singular to designate. We might
-accept that change and still find the same explanation of what restored
-the girl to life throughout Maximus’s writings. The four passages here
-agree that Christ gives life through touch while his humanity remains
-active. To find one divine power working through both means in all four,
-however, we must settle two questions independently. Even a decisive
-reading of the possessive in *Opusculum* 7 would leave us with the
-problem of what the burning iron illustrates in *Opusculum* 8.
+On [Hans van Loon’s reading](https://doi.org/10.31802/BCA.2021.10.2.004),
+Maximus comes to read “one” more narrowly, moving from the two activities
+together to the divine activity alone. All four works in the
+[local dossier](../../sources/_reception/command-and-touch.json) still
+credit the touch with giving life and preserve the human action of the
+hand. A rival reading takes Maximus to have understood “one” as divine
+activity alone from the start. Even if we could show that he always
+attributed the miracle to the same power, we would still have to show
+that he took Cyril’s words to name only that power.
 
-The evidence for this comparison comes from the [local dossier](../../sources/_reception/command-and-touch.json).
-It preserves an English excerpt of Cyril, editorial accounts of Maximus’s
-arguments with short Greek search cues, and a summary of van Loon’s
-published interpretation. The links identify the dossier’s references.
-The earlier comparison of touch and voice reports a check of the surrounding
-Greek of *Opuscula* 7 and 8 in the [electronic text of PG 91](https://migne.app/pg/91/opuscula/).
-The test of rival readings below uses only the local records and that
-account. I have not independently consulted the linked texts, Cyril’s
-translation beyond the excerpt or van Loon’s article for this test.
+For the early evidence, compare [iron burning in a fire](#iron-and-fire-about-640)
+with [the acts that belong to the body](#the-hardest-passage-642).
+For the clearest [later answer](#the-later-distinction-645-and-646648),
+read the debate with Pyrrhus, then consider [whether Maximus accepts
+his opponent’s wording only for argument’s sake](#how-much-does-the-reply-concede).
+The [comparison of all four works](#which-inference-changes-the-comparison)
+shows where an editor has to supply a further step.
+
+[Reception of the Fathers](reception.md) · [Reproduce the comparison](#reproducing-the-comparison)
 
 ## From the table to the miracle
 
-The setting is [Cyril’s commentary on John 6:53, book IV,
-pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm).
-John supplies the question about eating flesh and drinking blood. The
-story of the ruler’s daughter comes from elsewhere, compare Luke 8:54.
-Cyril has just argued that the flesh belongs to the Word, who is life
-by nature. Why should that union matter to anyone else’s body?
+Cyril introduces the girl while explaining why eating Christ’s flesh
+should give life to anyone else. In his [commentary on John 6:53,
+book IV, pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm),
+the verse about eating flesh and drinking blood raises the question
+of the Eucharist, the meal in which Christians receive Christ’s body
+and blood. The story of the ruler’s daughter comes from elsewhere
+(compare Luke 8:54). For Cyril, Christ’s flesh belongs to the Word,
+the divine Son who is himself life. The hand gives him a way to show
+what that union means for the person who comes into contact with it.
 
-Cyril answers by drawing attention to the hand. In the English
-translation the narrative culminates in “one kindred operation through
-both.” He goes on to the widow’s son at Nain, where Jesus touches the
-bier. The change of object matters. It would be a mistake to extract a
-general requirement for contact with the skin of the dead. The examples
-prepare an argument from the lesser to the greater. If even a touch
-communicates life, what may a communicant expect from receiving the
-flesh itself? An excerpt ending at the girl’s recovery preserves the
-singular but removes the comparison that gives it a point.
+Cyril goes on to the widow’s son at Nain, where Jesus touches the
+bier, the frame on which the dead man lies. Even contact with the
+skin of the dead turns out to be unnecessary. The two stories invite
+an argument from the lesser to the greater. If even a touch communicates
+life, how much more may someone expect from receiving the flesh itself?
+Ending the excerpt at the girl’s recovery preserves the word “one”
+but removes the comparison that gives it a point.
 
 ## What did Maximus take Cyril to mean?
 
-Van Loon reads the singular in Maximus’s earlier writings as encompassing
-divine and human activities in their union.
-Later it designates the divine activity alone, even though the act of
-touching still displays human activity. Both readings allow Maximus to
-affirm two natural activities. The disputed development concerns his
-explanation of Cyril. The chronological order below follows the
-[English text, discussion surrounding notes 50–70](https://www.academia.edu/107027335/One_Energeia_in_Cyril_of_Alexandria_Commentary_on_John_6_53_).
-The dates, including that of the disputation, are working dates. An
-exchange as represented in a text need not be a verbatim report.
+Maximus faces a different difficulty. If Christ acts both as God and
+as a human being, how can Cyril speak of one activity? In the language
+of the debate, the **two natural activities** are what Christ does by
+virtue of being divine and what he does by virtue of being human.
+A *gloss* here means an explanation of what Cyril’s singular expression
+names. To see why two readers who agree about the activities might
+still give different glosses, we can begin with a piece of hot iron.
+
+The [local dossier](../../sources/_reception/command-and-touch.json)
+supplies the English sentence quoted above, editorial summaries of
+Maximus’s arguments with short Greek search cues, and an account of
+van Loon’s interpretation. The order and approximate dates follow
+its reference to [van Loon’s discussion around notes 50–70](https://www.academia.edu/107027335/One_Energeia_in_Cyril_of_Alexandria_Commentary_on_John_6_53_).
+The debate with Pyrrhus is evidence for the exchange as written,
+which need not be a verbatim report. The earlier comparison of touch
+and voice reports checking the surrounding Greek of the short works
+(*Opuscula*) 7 and 8 in the [electronic text of PG 91](https://migne.app/pg/91/opuscula/),
+volume 91 of the *Patrologia Graeca*. I use that account and the local
+records here. I have not independently consulted the linked editions,
+the rest of the English translation or van Loon’s article.
 
 ### Iron and fire, about 640
 
 In [*Opusculum* 8, PG 91, 101A–104A](https://migne.app/pg/91/opuscula/),
-Maximus asks how burning can be predicated of iron. Fire burns by nature.
-Iron burns when united to fire. The predicate is true of both, though
-the reasons for applying it differ. So too the Word’s divine activity
+Maximus asks why we can say that iron burns. Fire burns by nature,
+iron because it is united to fire. We use the same verb for both,
+though for different reasons. So too the Word’s divine activity
 in miracles can belong to the flesh by union. Read alongside the claim
 that the same activity appears in command and touch, the analogy already
 supplies a reason to see one divine power at work in both.
@@ -84,7 +105,7 @@ the former picks out the latter.
 The decisive evidence would be the transition between the two arguments
 at 101A–D. Does the expression for the activity shown in both means
 resume specifically the divine working of miracles, or does the analogy
-explain only how the predicate passes to the flesh? The cue *σιδήρου*
+explain only why we can call the flesh life-giving? The cue *σιδήρου*
 locates the example but cannot supply that link. Even if the transition
 establishes identity of power, a further question remains about the
 purpose of Cyril’s wording.
@@ -98,10 +119,11 @@ continues by insisting on their difference. In that setting the very
 point of the singular could be to name the two activities together.
 
 A further difficulty for a uniform interpretation comes at **108C–109A**.
-Maximus objects to construing the singular as natural or hypostatic.
-The first risks collapsing the natures. The second risks making the
-Son’s operation peculiar to his person and estranging it from the
-Father’s. Does the first objection also exclude the activity of divinity
+Maximus objects to two ways of reading “one.” A single activity
+belonging to Christ by nature risks making his humanity and divinity
+one nature. A *hypostatic* activity, one peculiar to the person of
+the Son, risks separating his activity from the Father’s.
+Does the first objection also exclude the activity of divinity
 alone, or only a single natural operation assigned to the incarnate
 whole? The wider reading puts pressure on the proposed continuity of
 reference. The narrower reading leaves it possible, without establishing
