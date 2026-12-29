@@ -6,6 +6,7 @@ only to this experiment and never enter the registered dialogue language.
 Use trial=COOPERATION_TRIAL to offer cooperation in Op. 7,
 trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life, or
 trial=PYRRHUS_TRIAL to distinguish quotation from endorsement in the reply.
+COOPERATION_MEDIUM_TRIAL combines the first two changes.
 Use trial=PYRRHUS_CONDITIONAL_TRIAL to fix efficacy in the reply while
 leaving its gloss optional.
 A reading selects the available permissions in bridges.
@@ -105,6 +106,10 @@ _OP9_RULES = {
 }
 
 
+COOPERATION_MEDIUM_TRIAL = "cooperation-medium"
+COOPERATION_MEDIUM_BRIDGES = COOPERATION_BRIDGES | MEDIUM_BRIDGES
+
+
 # Keep the ordinary early readings fixed. The reply can endorse efficacy
 # alone or the full dossier reading. Mere mention licenses neither.
 PYRRHUS_TRIAL = "pyrrhus"
@@ -133,6 +138,9 @@ _PYRRHUS_CONDITIONAL_RULES = {**RULES, "later-gloss": _PYRRHUS_RULES["later-glos
 
 
 def _program(trial, act=None):
+    if trial == COOPERATION_MEDIUM_TRIAL:
+        rules = _OP9_RULES if act == "op9" else _COOPERATION_RULES
+        return QUESTIONS + ("flesh-essential",), COOPERATION_MEDIUM_BRIDGES, rules
     if trial == PYRRHUS_CONDITIONAL_TRIAL:
         rules = _PYRRHUS_CONDITIONAL_RULES if act == "pyrrhus" else RULES
         return QUESTIONS, PYRRHUS_CONDITIONAL_BRIDGES, rules

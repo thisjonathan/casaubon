@@ -502,11 +502,12 @@ about the two activities to tell us which activities it names.
 Keep the bodily reading in 7 and ask for one divine efficacy and
 continuing human activity throughout. Require the joint gloss in 8 and
 7 and the divine gloss in the *Disputation* and 9, with no positive
-grounds for the rival in each place. There is just one minimal way
-to do this. Alongside the inferences from iron and cooperation we need
+grounds for the rival in each place. If we accept both later identifications
+as given, there is just one minimal way to do this. Alongside the
+inferences from iron and cooperation we need
 the step from lesson to reference. It serves both early works because
 each independently says that the singular teaches union. The later
-identifications already supply their own warrant.
+passages then require no further inference.
 
 Why insist on the absence of rival support? A reader who also lets
 efficacy determine reference can now defend **both glosses in each
@@ -526,6 +527,30 @@ the permissions needed for one local proof of each request, then
 discard any choice that also supplies a local proof of a forbidden
 sign. Leaving a rival open in a fragment suffices for this comparison.
 It gives us no warrant for attributing a repudiation to Maximus.
+
+The two later passages bear unequal burdens once we reconsider
+[the fire acting through matter](#does-fire-acting-through-matter-explain-the-singular).
+The reply to Pyrrhus at 344A–D expressly names the activity shared
+with the Father. How far can we follow the proposed chronology if
+the fire in 9 shows only how the Word gives life through the hand?
+On that reading we lack even the identification of the hand’s power
+with the command’s in 9. Grant that fire burns with the same power
+in either medium and the account of the miracle is complete in all
+four works. The meaning of “one” in 9 remains open.
+
+We can recover the missing gloss by taking the power that gives life
+to determine what Cyril names. But we have already identified that
+power in 8 and 7. The same inference therefore supplies divine reference
+in **both early works**, alongside the joint reading. This explains
+why every successful choice in the combined trial needs an independent
+identification in 9. The unique minimal choice adds the full gloss
+in 9 to the three earlier steps from iron, cooperation and the lesson
+of union. The calculation isolates a question for the reader of
+[*Opusculum* 9, PG 91, 124C–125C](https://migne.app/pg/91/opuscula/).
+Does Maximus connect the comparison directly to what Cyril calls one,
+or does he explain how a power persists across a change of medium?
+The cue *δι᾿ ὕλης* fits either account. Only the first gives the
+chronology the independent warrant it needs here.
 
 ### Would the disagreement survive the loss of either early work?
 
@@ -1029,6 +1054,13 @@ with `!` in `required`. The [chronology tests](../../tests/test_warrant_receiver
 also restrict `admissible` to complete assignments that omit the
 unrestricted minimum. Only after testing those assignments do we
 minimize what the reader adds to `given`.
+
+Use `trial=COOPERATION_MEDIUM_TRIAL` with `read`, `grounds` or
+`profile_bridges` to vary the reading of 9 while keeping cooperation
+available in 7. With `essential-is-human` given, the chronology above
+requires `iron-identifies-power`, `union-conveys-command-power`,
+`lesson-as-referent` and `retain-op9-gloss`. The reply to Pyrrhus
+retains its own identification throughout.
 
 For unopposed agreement, `unopposed_bridges` accepts a question or its
 denial prefixed with `!`. With all clauses fixed, the original comparison
