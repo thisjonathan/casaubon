@@ -1,30 +1,63 @@
 # Research questions across the collection
 
-[The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
-
 ## Which distinctions matter when we compare arguments?
 
-Cyril’s [Twelfth Anathema](../../sources/catalog.json#L126-L139)
-asks for a confession both that the Word suffered in the flesh and
-that he was crucified in the flesh. What would an editor lose by
-keeping only the second participle? In the [offline atlas](../atlas.html),
-choosing **Record only crucifixion** leaves every conclusion intact
-because the editor’s rule `cross` infers suffering from crucifixion.
-Under fixed rules the two records remain equivalent however much
-evidence we pool with each before drawing conclusions.
+Why does [Cyril of Alexandria](../../sources/catalog.json#L126-L139)
+ask Christians to affirm both that Christ suffered in the flesh and
+that he was crucified in the flesh? If we take crucifixion to imply
+suffering, an editor can cut the first clause without losing a single
+conclusion. Gregory of Nazianzus calls Christ *capable of suffering*.
+If his letter also affirms that Christ did suffer, **the cut costs
+the two texts a shared starting point.**
 
-The [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
-puts the shorter record beside Gregory of Nazianzus’s
-[Letter 101](../../sources/catalog.json#L176-L189). Where Cyril speaks
-of having suffered, Gregory describes the capacity to suffer. The
-[registered reading](../../sources/12-gregory/case.json) takes the letter
-to affirm the event as well. On that reading both witnesses still
-affirm suffering, yet they can no longer prove it from premises they
-share. On a reading confined to capacity, Gregory’s fragment leaves
-the event undecided. Then even the fuller record of Cyril yields
-no common proof to lose.
+[One triangle of agreement replaces another.](agreement-topology.md#when-one-triangle-replaces-another)
+Keep both clauses and take the stronger reading of Gregory. We can
+then start from suffering in Cyril and Gregory, from crucifixion in
+Cyril and the council of 553, and from Christ’s human mind in Gregory
+and the council. No one argument serves all three.
+If agreement on the conclusion suffices, all three agree that Christ
+suffered. That same change brings Cyril’s Second Letter into agreement
+with 553 on suffering. The letter agrees with the council of 451 on
+the child’s human birth, while the two councils agree on Christ’s
+human mind. We still have one loop of agreements, but it connects
+different texts.
+
+[Two passages suffice to tell the readings apart.](witnesses.md#why-two-become-five)
+For each of seven phrases such as “one will”, we asked which passages
+give different answers under competing readings. No single witness
+among the 22 passages reveals every distinction. Pair the council of
+553 with either the council of 681 or the Cairo agreement of 2014
+and every distinction appears. Keeping them all after the loss of
+any one passage takes five.
+
+[What happens when we pool the evidence?](hidden-bridges.md#what-the-singletons-establish)
+Combine the starting claims of any group of these passages before drawing
+conclusions. Every claim the group can establish already follows from
+one member alone. The same holds for each denial, though one passage
+may affirm what another denies. [Splitting the premises among speakers](hidden-bridges.md#split-the-argument-instead)
+shows why this depends on how much each passage supplies.
+
+[All investigations](#investigations) · [The type system](../language.md) · [Historical sequence](../history.md) · [Document keys](../../sources/README.md#reading-order)
 
 ## What does agreement on a doctrine tell us about its grounds?
+
+The link between Cyril and Gregory depends on how we read an adjective.
+In his Twelfth Anathema, Cyril asks readers to confess that the Word
+of God, as he calls Christ, suffered in the flesh. Gregory’s
+[Letter 101](../../sources/catalog.json#L176-L189)
+describes him as *capable of suffering* in the flesh. Taken alone,
+the adjective leaves the event undecided. Our [reading of the wider
+letter](../../sources/12-gregory/case.json) takes Gregory to affirm
+that Christ actually suffered. Only on that stronger reading do the two
+passages give us the same starting point.
+
+In the [offline atlas](../atlas.html), choose **Record only crucifixion**
+for Cyril. The [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
+still yields suffering by the editor’s rule `cross`. Under fixed rules
+the two records of Cyril remain equivalent whatever further evidence
+we pool with each. Yet if we start with only what both texts affirm
+directly, we have lost suffering and cannot recover it. Gregory’s
+selected passage supplies no crucifixion premise.
 
 The [test for safe comparison](theory.md#when-is-a-particular-comparison-safe)
 examines each rule whose conclusion a witness grants directly.
@@ -38,14 +71,15 @@ supplies crucifixion, so this particular proof survives abbreviation.
 
 In [the geometry of agreement](agreement-topology.md), the intact
 confession thus links two [families of witnesses](agreement-topology.md#which-proofs-travel-together)
-through different proofs. Gregory and the council complete the
+through different proofs. Even if we set aside Christ’s human mind,
+Gregory and the council can still complete the
 [triangle](../visualize.md#what-fills-the-triangle) by calling Mary
-*Theotokos*. Counting [each clause of XII separately](agreement-topology.md#what-counts-as-one-witness)
+*Theotokos*, Mother of God. Counting [each clause of XII separately](agreement-topology.md#what-counts-as-one-witness)
 keeps both proofs available but leaves no single witness to connect them.
 
 Could every side of that triangle support **the same claim** without
-the three witnesses sharing a proof? For any one sign, [pairwise proofs
-suffice](common-ground.md#when-do-pairwise-proofs-suffice) throughout
+the three witnesses sharing a proof? For any one affirmation or denial,
+[pairwise proofs suffice](common-ground.md#when-do-pairwise-proofs-suffice) throughout
 the 22 individual fragments. But when three readers take different
 pairs of letters from Cyril’s Second Letter, Gregory’s Letter 101
 and Leo’s Tome, every pair of readers can prove the Word’s human
