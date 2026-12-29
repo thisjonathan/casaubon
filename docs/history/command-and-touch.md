@@ -274,6 +274,58 @@ early records now yield grounds **both for and against** that last
 identification. The clash diagnoses the interpreter’s combined
 assumptions. It cannot be attributed to Maximus.
 
+### Did Maximus return to an earlier position?
+
+The open cell for *Opusculum* 7 in the second row invites a story
+of interruption. On the dossier’s dates we have grounds for one divine power in 8,
+lose them in 7 and recover them in the reply to Pyrrhus. If we put
+7 first, the grounds appear in 8 and persist through both replies.
+Either way, the work immediately following 7 supplies grounds that
+7 lacks. Only the dossier order makes that look like a return.
+
+Even without dates we can say where the arguments differ. In 8
+the editor takes the iron together with the assertion of sameness
+at 101A–D. In 7 the command displays divinity and the touch displays
+humanity, but that division at 85D–88A leaves the source of the
+hand’s efficacy unsettled. Neither sequence gives
+us a denial for Maximus to retract.
+
+For this test I suspend only the relative dating of 8 and 7. Both
+still precede the *Disputation*, which precedes 9. Reversing the
+pair tests what the dates contribute without proposing a new date
+for either work. The [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
+already explains why a demand made of **both** early works survives
+the exchange. Each proof stays with its passage, and the order in
+which we combine its requirements with the other’s makes no difference.
+For a sequence of answers the test is stricter. It stays the same
+under every permutation of a group precisely when all its members
+give the same answer. Exchanging any two unequal answers proves
+necessity, and exchanging equal answers leaves every position intact.
+
+That test preserves five of the six rows above. Life through touch
+and human activity have support throughout. Both early works teach
+union where the later selections are silent, while the dossier
+records an identification of the singular with divine activity
+only in the later works. The joint gloss remains open everywhere.
+
+Taking the lesson of union
+to fix the referent gives the early pair a common positive gloss
+in either order. This is the editorial step that turns a contrast
+in what the passages explain into a possible history of two glosses.
+To establish a change of mind we would still need evidence that
+Maximus abandoned the first explanation. An explicit reconsideration
+of the joint gloss in the reply at 344A–345C would carry that weight.
+Its objection to one activity natural to both natures leaves room
+for two distinct activities exercised together.
+
+The stability of the divine gloss itself depends on how we read
+the miracle. If we let the power that gives life determine what
+Cyril names, the gap in the second row carries over to the last
+unless we also read the essential activity in 7 as divine. Even a
+broad exclusion leaves that difference visible, since grounds on
+both sides in 8 differ from an objection alone in 7. How much of
+this apparent interruption comes from the use we made of the iron?
+
 ## What survives if the iron proves less?
 
 In a second comparison I keep every clause, including the assertion
@@ -886,9 +938,22 @@ van Loon’s developmental reading available.
 
 ## Reproducing the comparison
 
-From the repository root the following prints the six answers
-for each receiving text and the minimum additional permissions
-for a positive proof in all four.
+The [order check](../../tests/test_warrant_consistency.py) compares
+both sequences with direct conditions for the six rows under all
+16 ordinary choices of permissions. To inspect the two sequences
+with no additions, run this from the repository root.
+
+```sh
+python3.12 -B -m unittest tests.test_warrant_consistency
+python3.12 -B -c 'from casaubon.reception import early_orders
+for order, rows in early_orders().items():
+    print(order)
+    for question, answers in rows.items():
+        print(question, *answers)'
+```
+
+To compare each receiving text with the minimum additional permissions
+for a positive proof in all four, use the same six questions.
 
 ```sh
 python3 -B - <<'PY'

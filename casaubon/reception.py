@@ -218,6 +218,21 @@ def read(act, *, bridges=(), omit=(), trial=False):
     return _evaluate(act, *_program(trial, act), bridges, omit)
 
 
+def early_orders(*, bridges=(), trial=False):
+    """Return question rows for each order of 8 and 7 before Pyrrhus and 9.
+
+    Read each full selection once under the same permissions. The swap tests
+    sensitivity to the proposed dates without changing any local evidence.
+    """
+    choices = frozenset(bridges)
+    works = ("op8", "op7", "pyrrhus", "op9")
+    readings = {work: read(work, bridges=choices, trial=trial) for work in works}
+    return {
+        order: {q: tuple(readings[work][q] for work in order) for q in readings["op8"]}
+        for order in (works, ("op7", "op8", "pyrrhus", "op9"))
+    }
+
+
 def op8_reference(*, bridges=(), omit=(), grant_joint=False):
     """Compare manifestation, two activities in union, literal identity and divine reference.
 
