@@ -535,11 +535,85 @@ differences. Here five flags attain the coding bound.
 A complete profile tells us what remains when a reader removes
 premises. Whether it also predicts what a second speaker can
 [contribute](#when-can-a-partner-complete-a-proof) depends on who
-can supply the parts of an argument separately.
+can supply the parts of an argument separately. Even before we pool
+anything, the response bound assumes that everyone can take the
+same tests. A disputed reading can break that assumption.
+
+### What if a reader cannot accept a test?
+
+Cyril sees [“one kindred operation”](../../sources/_reception/command-and-touch.json#L2-L9)
+in the command and the touch by which Christ raises a girl to life.
+In [*Opusculum* 7, PG 91, 85C–88A](../../sources/_reception/command-and-touch.json#L67-L90),
+Maximus assigns touch and voice to “his essential activity”. The
+divine power of the command might suggest that the activity is
+divine. Yet in [*Opusculum* 8, PG 91, 109](../../sources/_reception/command-and-touch.json#L58-L63)
+Maximus assigns the utterance of sound and the movement of hands
+to the flesh. A reader who takes the parallel to settle the sense
+of the phrase in 7 cannot try the divine reading of that same
+phrase without taking something back.
+
+In the [comparison of three readers](../history/command-and-touch.md#can-a-third-reader-vouch-for-agreement),
+A reserves judgment, B adopts the bodily reading and C accepts only
+the inference that identifying one life-giving power in command and
+touch settles the reference of Cyril’s singular. Their baseline is
+the answer to one question in each of four works. Does the singular
+designate the divine activity alone? With no further permission all
+three leave this open in *Opuscula* 8 and 7 and affirm it in the
+reply to Pyrrhus and *Opusculum* 9. Agreement on these answers
+conceals a difference in what the readers can be asked next.
+
+Offer the divine reading of “his essential activity” as a second
+test. A and C can now identify the same divine power in both acts,
+but only C infers that Cyril names it. In 7 alone the answers
+diverge, OPEN for A and SUPPORTED for C. **Two messages suffice**
+if the recipient knows that the test is admissible. Give A and B
+one message and C the other. On the second test the first message
+can only come from A. B could equally well share C’s message.
+That freedom explains why a code can work even where the historical
+comparison rules out a partition representing every agreement.
+B agrees with each of the others wherever both can answer, yet putting
+all three together would lose the difference in 7.
+
+An editor who must also say which tests were available needs
+**three messages**. Recording OPEN for B in 7 would make B look like
+A. For A the divine reading was admitted and neither sign of the
+claim about Cyril follows in this fragment. For B the trial excludes
+the combination before any such question can be evaluated. Allowing
+B to retract the bodily reading would give the editor a different
+experiment.
+
+**Partial response bound.** Fix a finite family of readers and tests.
+Within one baseline class let reader $i$ have a response function
+$f_i$ on the admissible tests $D_i$. Each reader sends one deterministic
+message before the test is named. The recipient knows the baseline,
+the message and the test. Join $i$ and $j$ by an edge if some
+$t\in D_i\cap D_j$ has $f_i(t)\ne f_j(t)$.
+
+Given the promise of admissibility, the minimum alphabet size is
+the **chromatic number** of this graph. The separating test forces
+the ends of every edge to send different messages, so any code gives
+a proper coloring. Conversely, send the color. For the named test
+take the answer of any reader of that color who admits it. The
+promise supplies at least one such reader and the absence of edges
+within a color makes the choice immaterial.
+
+If the recipient must detect unavailable tests, fill every missing
+entry with the same marker outside the answer set. Two extended
+rows differ precisely when the original domains differ or the
+readers give different answers on a shared test. Either
+difference forces separate messages, and numbering the distinct
+$(D_i,f_i)$ suffices. When the domains coincide, every two unequal
+rows are adjacent in the original graph. Taking one reader per row
+forces as many colors as rows, and coloring by row attains that
+number. This recovers the [conditional response bound](#how-much-must-accompany-the-conclusions).
+For either task the baseline lets us reuse messages across classes,
+so the largest class minimum $m$ costs $\lceil\log_2 m\rceil$ bits
+at fixed width.
 
 ### What if the inference itself is in dispute?
 
-All these results fix the consequence relation. The
+The three readers differ over which permissions to supply to a
+fixed set of rules. The
 [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
 lets two constructed readers accept the very same grants while
 disagreeing over `cross`. A accepts the rule, B withholds it. The
