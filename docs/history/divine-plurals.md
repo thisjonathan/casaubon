@@ -71,10 +71,11 @@ follows the edition’s `blockquote, merge` markings back through §37
 to Nr. 52, where Eusebius introduces a human analogy. Each portion
 keeps its place in its own section, §36 `[73:205]`, §37 `[0:369]` and
 §38 `[0:922]`. The distinction matters in [§31](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L766-L770),
-where the claim that human reason is one with the human being closes
-Nr. 55. After a few words of comment Eusebius opens Nr. 53. It is
-this discussion of God’s preparation for creation that continues into
-§32. A single label for §31 would blur the change of subject.
+where Nr. 55 closes by specifying the one respect in which reason
+can be distinguished from the human being. After a few words of
+comment Eusebius opens Nr. 53. It is this discussion of God’s
+preparation for creation that continues into §32. A single label
+for §31 would blur the change of subject.
 
 To identify whose analogy we are reading requires a different clue.
 At §39 Eusebius signals intervening material (*μεθ’ ἕτερα*) before
@@ -126,17 +127,32 @@ Even without the participle, the invitation to God’s own Word in §38
 would settle whom he addresses. What we would lose is the explicit
 credit given to the Word for helping shape the human being.
 
-Does that share require a second acting subject? The end of Nr. 55
-gives the strongest reason to doubt it. There the human being and
-his reason are expressly “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
-yet in §38 the sculptor’s reason works with him (*συνεργεῖν*).
-Carry that identity across and both roles belong to one subject.
-In §42 Eusebius draws out the difficulty. If God and the Word in
-him are *ἓν καὶ ταὐτὸν*, how could anyone be his own father or son?
-The change from an assertion about human reason to a conditional
-about God matters. A reader who carries across only address and
-cooperation can distinguish Father and Word while accepting §37’s
-exclusion of another god. Neither reading divides up the work.
+Does that share require a second acting subject? In Nr. 55 (§31)
+Marcellus denies that anyone can separate human reason from the
+human being in power or subsistence (*δυνάμει καὶ ὑποστάσει*).
+When he calls the two “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
+he adds a qualification,
+*καὶ οὐδενὶ χωριζόμενος ἑτέρῳ ἢ μόνῃ τῇ τῆς πράξεως ἐνεργεία*,
+“and distinguished from him only in the performance of the act”.
+In calculating the proportions of the statue, the sculptor is the
+one who reckons and his reason is that by which he reckons. In this
+sense reason works with him (*συνεργεῖν*, §38) even though both roles
+belong to one subject. If the analogy carries that identity across,
+the Word can help fashion the human being without a second maker.
+
+The disputed step is the transfer of identity. In [§32](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L770-L773)
+Eusebius’s gloss between Nr. 53 and Nr. 56 attributes a purpose to
+the comparison with human reason. Marcellus, he says, means to show
+that the Word is *ἀνυπόστατον*, “without subsistence of its own”.
+In §42 Eusebius presses the objection. If God and the Word in him
+are *ἓν καὶ ταὐτὸν*, how could anyone be his own father or son?
+Yet the comparison in Nr. 56 (§33) concerns how the Father speaks
+through the Word. Marcellus appeals to our own speech only “so far
+as one may liken small things to great and divine ones” (*ὅσα μικρὰ
+τοῖς μεγάλοις καὶ θείοις ἀπεικάσαι*). A reader who carries across
+only address and cooperation can distinguish Father and Word while
+accepting §37’s exclusion of another god. On neither reading does
+the invitation assign the Word a separate task in shaping the figure.
 
 **The editorial assumption would be to count every addressee who
 contributes as an external helper.** To warrant that step here we

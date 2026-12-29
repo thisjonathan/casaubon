@@ -1,11 +1,62 @@
 """Section boundaries in the pinned Greek Against Marcellus."""
 import unittest
+from xml.etree import ElementTree as ET
 
 from casaubon import patristics
 from casaubon.registry import ROOT
 
 
 class QuotationChainTests(unittest.TestCase):
+    def test_activity_in_nr_55_and_eusebius_between_extracts(self):
+        xml = ROOT / "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(xml.is_file())
+        self.assertTrue(article.is_file())
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        chapter = ET.parse(xml).find(
+            ".//div[@subtype='book'][@n='2']/div[@subtype='chapter'][@n='2']", ns)
+        self.assertIsNotNone(chapter)
+
+        def quotes(n):
+            return chapter.findall(f"div[@n='{n}']/p/quote", ns)
+
+        start, = quotes(29)
+        middle, = quotes(30)
+        end, preparation = quotes(31)
+        continuation, following = quotes(32)
+        self.assertEqual([q.findtext("label", namespaces=ns)
+                          for q in (start, preparation, following)],
+                         ["(Nr. 55)", "(Nr. 53)", "(Nr. 56)"])
+        for q in (middle, end, continuation):
+            self.assertEqual(q.get("rend"), "blockquote, merge")
+            self.assertIsNone(q.find("label", ns))
+
+        qualification = "καὶ οὐδενὶ χωριζόμενος ἑτέρῳ ἢ μόνῃ τῇ τῆς πράξεως ἐνεργεία"
+        closing = "".join(end.itertext()).strip()
+        self.assertTrue(closing.endswith("ὁ λόγος, " + qualification + "."))
+        charge = "ἀνυπόστατον"
+        self.assertIn(charge, continuation.tail)
+        for q in (continuation, following):
+            self.assertNotIn(charge, "".join(q.itertext()))
+
+        text = patristics.read_edition("marcellus")[2]
+        (a, b), _ = patristics.quotation_spans("marcellus", "2.2.31")
+        self.assertEqual(text["2.2.31"][a:b], closing)
+        (_, left), (right, _) = patristics.quotation_spans("marcellus", "2.2.32")
+        self.assertEqual(text["2.2.32"][left:right], continuation.tail)
+
+        study = article.read_text(encoding="utf-8")
+        section = study.partition("## The sculptor’s self-address")[2].split("\n### ", 1)[0]
+        paragraphs = [" ".join(p.split()) for p in section.split("\n\n")]
+        for phrase, context in (
+                (qualification, ("Nr. 55", "§31", "one subject")),
+                (charge, ("Eusebius’s gloss", "§32", "between Nr. 53 and Nr. 56"))):
+            with self.subTest(phrase=phrase):
+                paragraph = next((p for p in paragraphs if phrase in p), "")
+                self.assertIn(phrase, paragraph)
+                for marker in context:
+                    self.assertIn(marker, paragraph)
+
     def test_cooperation_before_exhortation_and_the_critics_charge(self):
         article = ROOT / "docs/history/divine-plurals.md"
         self.assertTrue(article.is_file())
