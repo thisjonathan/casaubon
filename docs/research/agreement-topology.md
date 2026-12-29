@@ -804,6 +804,20 @@ K at Gregory no remaining triangle covers the Gregory–XII edge. And
 if *dicitur* merely reports someone else’s words, Leo loses the one
 premise that lets him supply this alternative.
 
+With Anathema 3 entered, the first Betti number is zero on both
+readings of Gregory. To see what the count misses, take any two
+fillings of the same rim and keep the triangles used in exactly one
+of them. The result is a binary 2-cycle. Every edge occurs
+an even number of times, since the two copies of the rim cancel.
+Conversely, adding any such collection to a filling toggles its
+triangles without changing the rim. We can therefore dispense with
+a triangle used in a filling exactly when some 2-cycle contains
+it. Here the four faces of the tetrahedron with Leo do
+exactly that. Without Gregory’s K, the uncovered Gregory–XII edge
+rules out **every** such collection. The question about Letter 101
+is thus whether its title warrants a second route to an agreement
+already secured by the council’s language of suffering.
+
 On verdicts the Passion triangle always bounds. The two routes from
 431 through Chalcedon and back by 553 or Gregory represent the same
 nonzero class until we grant the mind at 431. Each then gains its
@@ -817,8 +831,8 @@ the inclusion has rank zero in every trial. Of the three
 edits only the one at 553 leaves the edited witness’s full closure
 unchanged.
 
-Although Gregory and Cyril affect different counts, **one circuit
-needs both readings**. The only new edge K gives Gregory is the one
+Although the verdict count responds only to Cyril, **one circuit
+on common grounds needs both readings**. The only new edge K gives Gregory is the one
 to Leo, since he already shares P with XII and the mind with 553.
 Every new edge supplied by Cyril’s reading touches 431. A triangle
 requiring both additions would therefore need an edge between 431
@@ -835,7 +849,26 @@ twice over $\mathbf F_2$, so it cancels. Even if we withhold both
 triangles, we can join the three sides of the first to 681 and those
 of the second to Cyril XII. The six triangles again leave just the
 outer rim, since each spoke also occurs twice. Those four edges alone
-carry a nonzero class.
+carry a nonzero class. Even the six triangles admit a substitution.
+The [letter of 382 on full humanity](../../sources/03-constantinople/case.json#L32-L34)
+supplies the same mind premise as 681, so either witness can fill
+the first half while XII fills the second.
+
+The [named circuit check](../../casaubon/agreement.py) applies the
+same argument to both examples. In `cycle_filling(facets, vertices,
+exclude=...)` the vertices trace the rim once in order, with the last
+joined back to the first. A missing edge makes the rim `absent`.
+Otherwise the calculation keeps every edge and lists all triangle
+faces of the facets before striking out the specified triples. This
+matters for Leo, since discarding the whole tetrahedron would also
+discard the three faces we need. The inclusion calculation now starts
+from the bare rim. Its only nonempty cycle is the entire rim, since
+at each vertex taking one edge forces the other. Hence any nonzero
+kernel generator gives a `boundary` with an explicit list of triangles.
+If the kernel is zero the rim is `nonzero` under those exclusions.
+The [tests](../../tests/test_warrant_grounds_4.py) check the list by
+cancelling pairs of edges. Which of 382 and 681 appears in a filling
+carries no implication about the historical priority of either proof.
 
 ### Why deleting witnesses cannot reopen the loop once 553 grants P
 

@@ -104,3 +104,52 @@ class WarrantGrounds(unittest.TestCase):
                     self.assertEqual(circuit_class(reduced), "boundary")
                     self.assert_filling(reduced, cone(MIND_HALF, "681") |
                                         cone(CROSS_HALF, "Cyril12"), RIM)
+
+    def test_named_cycle_exclusions(self):
+        check = getattr(agreement, "cycle_filling", None)
+        self.assertTrue(callable(check), "agreement.cycle_filling is required")
+        walk = ("431", GREGORY, "Leo28", "553")
+        for gregory, cyril in product((False, True), repeat=2):
+            with self.subTest(gregory=gregory, cyril=cyril):
+                trial = GRANTS.copy()
+                trial["553"] |= {P}
+                if gregory:
+                    trial[GREGORY] |= {"crucified(word,human)"}
+                if cyril:
+                    trial["431"] |= {M}
+                s = skeleton(trial)
+                grounds = s[P] | s[M] | s["born(child,mary,human)"]
+                facets = agreement.maximal(grounds)
+                self.assertEqual(agreement.betti1(facets), 0)
+                self.assertEqual(check(facets, PASSION),
+                                 dict(status="boundary", filling=[PASSION]))
+                result = check(facets, PASSION, exclude=[PASSION[::-1]])
+                if gregory:
+                    self.assertEqual(result["status"], "boundary")
+                    self.assertEqual(result["filling"], sorted(cone(PASSION, "Leo28")))
+                    self.assert_filling(grounds - {PASSION}, set(result["filling"]),
+                                        set(combinations(PASSION, 2)))
+                else:
+                    self.assertEqual(result, dict(status="nonzero", filling=[]))
+
+                halves = {MIND_HALF, CROSS_HALF}
+                result = check(facets, walk, exclude=halves)
+                if gregory and cyril:
+                    self.assertEqual(result["status"], "boundary")
+                    self.assert_filling(grounds - halves, set(result["filling"]), RIM)
+                else:
+                    self.assertEqual(result, dict(status="absent", filling=[]))
+
+    def test_exclude_only_one_column_of_a_tetrahedron(self):
+        check = getattr(agreement, "cycle_filling", None)
+        self.assertTrue(callable(check), "agreement.cycle_filling is required")
+        for triangle in combinations("abcd", 3):
+            others = set(combinations("abcd", 3)) - {triangle}
+            result = check([iter("dcba")], triangle, exclude=[triangle])
+            self.assertEqual(result, dict(status="boundary", filling=sorted(others)))
+        self.assertEqual(check(["abc"], "abc", exclude=["abc"]),
+                         dict(status="nonzero", filling=[]))
+        with self.assertRaises(ValueError):
+            check(["abcd"], "abac")
+        with self.assertRaises(ValueError):
+            check(["abcd"], "abc", exclude=["abb"])

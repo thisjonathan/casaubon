@@ -97,7 +97,12 @@ def _inclusion(source, target):
             raise ValueError(f"Target lacks source face {face!r}")
 
     old_edges = edges(source)
-    old = _triangles(source)
+    kernel, free = _reduce_triangles(old_edges, _triangles(source), _triangles(target))
+    return dict(rank=betti1(source) - len(kernel), kernel=kernel), free
+
+
+def _reduce_triangles(old_edges, old, triangles):
+    """Find new boundaries supported on old_edges and track their fillings."""
     basis = {}
     kernel = []
 
@@ -105,7 +110,7 @@ def _inclusion(source, target):
     def order(t):
         return (t not in old, len(set(combinations(t, 2)) - old_edges), t)
 
-    for triangle in sorted(_triangles(target), key=order):
+    for triangle in sorted(triangles, key=order):
         column = set(combinations(triangle, 2))
         filling = {triangle}
         while column:
@@ -121,7 +126,36 @@ def _inclusion(source, target):
             filling ^= chain
     # Columns with source pivots span the target boundaries on source edges.
     # Clearing them preserves cycles and leaves a unique representative.
-    return dict(rank=betti1(source) - len(kernel), kernel=kernel), old_edges - basis.keys()
+    return kernel, old_edges - basis.keys()
+
+
+def cycle_filling(facets, vertices, *, exclude=()):
+    """Check a simple rim over F₂. List sortable vertices once in cyclic order.
+
+    Omit unordered triangle triples from the boundary matrix only. Missing
+    triples have no effect. Return status 'absent' for a missing rim edge,
+    'nonzero' for a surviving class, or 'boundary' with a sorted filling
+    (not necessarily shortest). Otherwise the filling list is empty.
+    """
+    walk = tuple(vertices)
+    if len(walk) < 3 or len(set(walk)) != len(walk):
+        raise ValueError("Expected at least three distinct vertices without repeats")
+    omitted = set()
+    for triple in exclude:
+        triangle = tuple(sorted(triple))
+        if len(triangle) != 3 or len(set(triangle)) != 3:
+            raise ValueError("Expected three distinct vertices per excluded triangle")
+        omitted.add(triangle)
+    rim = {tuple(sorted((walk[i - 1], v))) for i, v in enumerate(walk)}
+    facets = maximal(facets)
+    if not rim <= edges(facets):
+        return dict(status="absent", filling=[])
+    # A simple rim has just one nonempty binary cycle, so any kernel
+    # generator of its inclusion into the retained two-skeleton fills it.
+    kernel, _ = _reduce_triangles(rim, set(), _triangles(facets) - omitted)
+    if kernel:
+        return dict(status="boundary", filling=kernel[0]["filling"])
+    return dict(status="nonzero", filling=[])
 
 
 def triangle_class(facets, vertices):
