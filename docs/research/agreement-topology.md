@@ -1626,15 +1626,88 @@ Restricting the admissible records could exclude the order used here.
 
 ### Which triples preserve a particular argument?
 
-For a particular argument we can dispense with the constant count
-and look directly for a surviving cycle. Returning to all 22 witnesses
-lets us compare the case of birth, mind and suffering with every other
-selection of three claims.
+Does Cyril explicitly say that the Word was born of Mary in his
+humanity, or must we first identify Mary’s child with the Word?
+For the [1994 declaration](../../sources/04-ephesus/case.json#L37-L49)
+we record that attribution directly under “Union and Marian titles”.
+For [Cyril’s second letter (431), on union and birth](../../sources/04-ephesus/case.json#L4-L23),
+we infer it from the identity and the child’s human birth. The difference
+matters even when we can name exactly who agrees with whom.
 
-**213 triples have a nonzero image from the least to the full
-presentation.** For each triple we record the three sets of witnesses
-affirming each pair of claims, ignoring the order of the pairs. Just
-six patterns occur, with frequencies 120, 78, 6, 4, 4 and 1.
+In the [letters at Ephesus](../../sources/04-ephesus/README.md),
+Cyril and Nestorius deny that the Word was born of Mary in his divinity.
+In his reply Nestorius prefers *Christotokos*, a title the
+[1994 declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
+also accepts. To close the circuit, ask first whether
+Cyril and the declaration exclude three subjects. Each grants one
+subject, so the editor’s rule for exact counts gives them the same
+argument. This use of Cyril’s confession of one Son attributes no
+count to Nestorius.
+
+Now replace the denial of three subjects with the Word’s human birth.
+Among all 22 witnesses the pairwise intersections of the three supplier
+sets are still the same singletons. Nestorius supplies the first two
+answers, 431 the first and third, and 1994 the second and third.
+Yet on both the least and the registered grounds the only birth edges
+join 431 to [451, final confession](../../sources/05-chalcedon/case.json)
+and 1994 to [553, Anathemas 2–3](../../sources/06-one-nature/case.json).
+The first pair shares the premises of the birth inference and the
+second shares its conclusion directly. Since no path of birth agreements
+joins the two pairs, only the count gives a circuit that survives from
+the least record.
+
+An editor who reads Cyril as explicitly attributing human birth to
+the Word could enter that premise directly. In that
+[trial](../../tests/test_warrant_control_persistence.py) the edge from
+431 to 1994 appears and the circuit survives from the enlarged record,
+although Cyril’s conclusions stay fixed. To decide between the records
+we would need to check the subject and qualification of the birth
+clause in [the letter](https://www.papalencyclicals.net/councils/ecum03.htm).
+We used the local mappings and source notes. We did not consult the
+linked editions.
+
+How can we detect such a circuit when all three questions admit
+several routes to agreement? The [component test](#which-agreements-connect-birth-to-mind)
+assumed that two families already formed simplices. For the image
+alone we can drop that restriction. Write $A,B,C$ for the three sets
+of suppliers. On verdicts each spans a simplex, and every nonempty
+intersection is itself a simplex. By the nerve theorem the union has
+first homology of dimension one exactly when all three pairs meet
+but the triple intersection is empty. Otherwise the dimension is zero.
+
+In the one-dimensional case mark every edge in $A$ joining
+$A\cap B$ to $A\setminus B$. A triangle in $A$ crosses this cut
+twice or never. Neither $B$ nor $C$ contains a marked edge, since
+one endpoint lies outside $B$ and the other lies outside $C$.
+Thus parity vanishes on every verdict boundary. Choosing one vertex
+from each pairwise intersection gives a verdict rim with exactly
+one marked edge, so parity detects the sole nonzero class over
+$\mathbf F_2$. **A grounds cycle survives exactly when it uses an
+odd number of marked edges.**
+
+The [function `triple_parity`](../../casaubon/agreement.py) takes three
+families of grounds facets, including isolated suppliers, and tests
+a basis of cycles in their combined graph. By linearity, if all
+basis cycles have even parity, no combination can survive. Otherwise
+the returned cycle and marks witness rank one. In the two comparisons
+of Marian titles the sole mark falls on 431–Nestorius. The count gives
+a way back from Nestorius through 1994, while the two separate birth
+agreements leave that way blocked.
+
+The same test explains how one loop can replace another. With the
+child’s birth first, mind second and suffering third, the cut marks
+only 431–451. On grounds 431 has no other edge, so no cycle can use
+the mark, even though Gregory, Cyril XII and 553 form a loop. On
+verdicts the new edge 431–553 closes a circuit through the mark.
+
+### Which agreement about the Spirit survives?
+
+Of the [triples of signed claims](../../tests/test_agreement_topology.py)
+across all 22 witnesses, **213 have a nonzero image from the least to
+the full presentation.** For each surviving triple we record the three
+sets of witnesses supplying each pair of signs, ignoring the order of
+the pairs. Just six patterns occur, with frequencies 120, 78, 6, 4,
+4 and 1.
 The last consists of three witnesses each alone at one corner.
 The [creed of 381 and the synodal letter of 382](../../sources/03-constantinople/README.md)
 agree that the Word is consubstantial with the Father. The letter

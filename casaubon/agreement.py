@@ -472,6 +472,28 @@ def incidence(left, right):
     return dict(components=sides, intersection=shared, kernel=len(shared) - rank(columns))
 
 
+def triple_parity(x, y, z):
+    """Image on H₁ over F₂ when each grounds family becomes a simplex.
+
+    Supply three finite facet families on shared sortable labels, including
+    isolated suppliers as singletons. Each target simplex uses all vertices
+    of its own family. Rank one gives sorted source cycle edges and target
+    marks odd on that cycle and even on every target triangle. Rank zero
+    leaves both lists empty, even if the target has a class of its own.
+    """
+    families = [list(map(frozenset, family)) for family in (x, y, z)]
+    a, b, c = (set().union(*family) for family in families)
+    # The nerve of the three simplices has H₁ only for a hollow triangle.
+    if a & b and b & c and c & a and not a & b & c:
+        # Cut A at its contact with B. Neither B nor C contains a cut edge.
+        marks = {tuple(sorted((u, v))) for u in a & b for v in a - b}
+        pairs = edges(face for family in families for face in family)
+        for cycle in _cycles(pairs):
+            if len(cycle & marks) % 2:
+                return dict(rank=1, cycle=sorted(cycle), marks=sorted(marks))
+    return dict(rank=0, cycle=[], marks=[])
+
+
 def component_map(x, y, z, *, allow_internal=False):
     """Certify H₁(X ∪ Y ∪ Z) → H₁(Δ(vertices X) ∪ Y ∪ Z) over F₂.
 
