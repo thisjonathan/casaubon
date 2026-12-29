@@ -132,6 +132,110 @@ class JointPassageRestoration(unittest.TestCase):
                          ((UNION,),))
 
 
+class PassageReadings(unittest.TestCase):
+    def setUp(self):
+        self.search = getattr(crosswalk, "minimum_passages_across_readings", None)
+        self.assertTrue(callable(self.search), "missing minimum_passages_across_readings")
+        self.reading = getattr(crosswalk, "PassageReading", None)
+        self.assertTrue(callable(self.reading), "missing PassageReading")
+
+    def test_confession_under_three_excerpt_readings(self):
+        docs = ("451", "553")
+        entry, = (e for e in catalog.load() if e.document in docs)
+        self.assertEqual(entry.id, "chalcedon-natures")
+        count = "count(natures,two)"
+        self.assertEqual(set(entry.grants), {count, "!fusion", "!divided", "!changed", "!separated"})
+        baselines = (set(entry.grants), {count}, set())
+        passages = {}
+        for key in docs:
+            for sign, loc in DOCS[key].claims.items():
+                passages.setdefault((key, loc), set()).add(sign)
+        self.assertEqual(len(passages), 8)
+        for withheld, expected in [
+            (set(), ((CONFESSION,),)),
+            ({"!fusion"}, ((CONFESSION, EXCLUSIONS), (UNION, EXCLUSIONS))),
+            ({"union", "!fusion", "!divided"}, ((UNION, EXCLUSIONS),)),
+        ]:
+            with self.subTest(withheld=withheld):
+                winners = []
+                trials = 0
+                for size in range(9):
+                    for choice in combinations(sorted(passages), size):
+                        extra = set()
+                        for unit in choice:
+                            extra.update(passages[unit] - withheld if unit == CONFESSION
+                                         else passages[unit])
+                        closures = [dialogue.close(local=dict.fromkeys(base | extra, "trial"))
+                                    for base in baselines]
+                        if all("united" in known for known in closures):
+                            winners.append(choice)
+                        trials += 1
+                self.assertEqual(trials, 256)
+                minima = tuple(c for c in winners if len(c) == len(winners[0]))
+                self.assertEqual(minima, expected)
+                readings = [self.reading(
+                    without_links=frozenset((entry.id, p) for p in set(entry.grants) - base),
+                    without_grants=frozenset(("451", p) for p in withheld))
+                    for base in baselines]
+                result = self.search(["united"], docs=reversed(docs), readings=iter(readings))
+                self.assertEqual(tuple(result), minima)
+                for units, graphs in result.items():
+                    self.assertEqual(len(graphs), 3)
+                    for graph, base in zip(graphs, baselines):
+                        self.assertEqual(graph["united"][0]["premises"],
+                                         ["union", "!fusion", "!divided"])
+                        for p in graph["united"][0]["premises"]:
+                            self.assertEqual({s["local"] for s in graph[p] if "local" in s},
+                                             {entry.id} if p in base else set())
+                            self.assertEqual(
+                                {(s["document"], s["locator"]) for s in graph[p] if "document" in s},
+                                {u for u in units if p in passages[u]
+                                 and (u != CONFESSION or p not in withheld)})
+
+    def test_incomparable_proofs_and_late_minimization(self):
+        title = "theotokos(mary)"
+        indirect = (("553", "Anathema 10"), ("553", "Anathemas 2–3"))
+        direct = ("553", "Anathema 6")
+        infer = self.reading(without_grants={("553", title)})
+        cite = self.reading(without_grants={("553", "god(word)")})
+        # The unrestricted reader's longer route saves a passage jointly.
+        result = self.search([title], docs=["553"], readings=[self.reading(), infer])
+        self.assertEqual(tuple(result), (indirect,))
+        result = self.search([title], docs=["553"], readings=[cite, infer])
+        self.assertEqual(tuple(result), ((indirect[0], direct, indirect[1]),))
+        first, second = next(iter(result.values()))
+        self.assertEqual(first[title][0]["locator"], direct[1])
+        self.assertEqual(second[title][0]["rule"], "title")
+        self.assertNotIn("god(word)", first)
+        self.assertNotIn("document", second[title][0])
+
+    def test_vincent_and_boundaries(self):
+        docs = ["Vincent14"]
+        readings = [self.reading()]
+        result = self.search(["union", "!fusion"], docs=docs, readings=readings)
+        graph, = result[()]
+        for p in ("union", "!fusion"):
+            self.assertEqual(graph[p][0]["local"], "vincent-union")
+        self.assertEqual(dialogue.status(dialogue.close(docs), "divided"), "open")
+        for sign in ("divided", "!divided", "united"):
+            self.assertEqual(self.search([sign], docs=docs, readings=readings), {})
+        # Each reader has one of the two signs. Pooling across readers
+        # would manufacture joint support even with no passages selected.
+        split = [self.reading(without_links={("vincent-union", p)},
+                              without_grants={("Vincent14", p)})
+                 for p in ("union", "!fusion")]
+        self.assertEqual(self.search(["union", "!fusion"], docs=docs, readings=split), {})
+        with self.assertRaisesRegex(ValueError, "Incomplete passage search"):
+            self.search(["union"], docs=docs, readings=readings * 2, max_checks=6)
+        self.assertIn((), self.search(["union"], docs=docs, readings=readings * 2, max_checks=7))
+        for bad in ([], [None], [self.reading(without_links={("vincent-union", "fusion")})],
+                    [self.reading(without_grants={("451", "union")})]):
+            with self.assertRaises(ValueError):
+                self.search(["union"], docs=docs, readings=bad)
+        with self.assertRaises(ValueError):
+            self.search([], docs=docs, readings=readings)
+
+
 class SharedPassageRestoration(unittest.TestCase):
     def setUp(self):
         self.restore = getattr(crosswalk, "minimum_shared_passage_additions", None)

@@ -1,6 +1,7 @@
 """Link bundled dialogue turns to their emitted Agda answers and source passages."""
 import argparse
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 import json
 
 from . import catalog, certify, dialogue
@@ -30,11 +31,7 @@ def minimum_joint_passage_additions(queries, *, docs, max_checks=4096):
     budget covers the proof graph and the final combination of supports.
     An incomplete search raises ValueError.
     """
-    if isinstance(queries, str):
-        raise ValueError("Supply a collection of signed queries.")
-    signs = tuple(sorted({dialogue.typed(query) for query in queries}))
-    if not signs:
-        raise ValueError("Supply at least one signed query.")
+    signs = _signed_queries(queries)
     pool = _selection(docs, DOCS, "document")
     # Fixed leaves cost nothing, even when their locator has unlinked grants.
     fixed = {p: entry.id for entry in catalog.load() if entry.document in pool
@@ -46,6 +43,100 @@ def minimum_joint_passage_additions(queries, *, docs, max_checks=4096):
         # combines every incomparable route before we minimize by size.
         graph[root] = [dict(premises=signs)]
     return _minimum_passages(graph, root, max_checks)
+
+
+def _signed_queries(queries):
+    if isinstance(queries, str):
+        raise ValueError("Supply a collection of signed queries.")
+    signs = tuple(sorted({dialogue.typed(query) for query in queries}))
+    if not signs:
+        raise ValueError("Supply at least one signed query.")
+    return signs
+
+
+@dataclass(frozen=True)
+class PassageReading:
+    """Independently withhold (excerpt id, sign) and (document, sign) pairs.
+
+    The latter affect only wider grants bought at their registry locator.
+    To withhold a premise entirely, remove every source of it in the pool.
+    """
+    without_links: frozenset[tuple[str, str]] = frozenset()
+    without_grants: frozenset[tuple[str, str]] = frozenset()
+
+    def __post_init__(self):
+        object.__setattr__(self, "without_links", frozenset(self.without_links))
+        object.__setattr__(self, "without_grants", frozenset(self.without_grants))
+
+    def _admits(self, claim, step):
+        if "local" in step:
+            return (step["local"], claim) not in self.without_links
+        if "document" in step:
+            return (step["document"], claim) not in self.without_grants
+        return True
+
+
+def _available(graph, signs, allowed):
+    """Retain all proofs whose leaves are available, in dependency order."""
+    enabled = {}
+    for claim, steps in graph.items():
+        choices = [step for step in steps if allowed(claim, step)
+                   and all(p in enabled for p in step.get("premises", ()))]
+        if choices:
+            enabled[claim] = choices
+    return _subgraph(enabled, signs)
+
+
+def minimum_passages_across_readings(queries, *, docs, readings, max_checks=4096):
+    """Map each smallest passage tuple to its proof graphs in reading order.
+
+    Supply nonempty iterables of signed queries and PassageReading objects.
+    Selectors must belong to the chosen documents. Each graph maps signs to
+    alternative steps, with local excerpt ids, document/locator pairs or
+    rules and their premises. An empty mapping means impossible, a key of
+    () means already supported. One budget covers all readings and their
+    combination. An incomplete search raises ValueError.
+    """
+    signs = _signed_queries(queries)
+    keys = _selection(docs, DOCS, "document")
+    links = {(e.id, p): e for e in catalog.load() if e.document in keys for p in e.grants}
+    grants = {(key, p) for key in keys for p in DOCS[key].claims}
+    full = _subgraph(build_graph(keys), signs)
+    for (excerpt, claim), entry in links.items():
+        if claim in full:
+            full[claim].append(dict(local=excerpt, key=entry.document, locator=entry.locator))
+
+    graphs = []
+    combined = {}
+    goals = []
+    for i, reading in enumerate(readings):
+        if not isinstance(reading, PassageReading):
+            raise ValueError("Supply PassageReading objects.")
+        if not reading.without_links <= links.keys() or not reading.without_grants <= grants:
+            raise ValueError("Unknown catalog link or wider grant in selected documents.")
+        graph = _available(full, signs, reading._admits)
+        graphs.append(graph)
+        # Distinguish inference nodes, but charge for the same passage
+        # across readings. No premise may travel between proof graphs.
+        for claim, steps in graph.items():
+            combined[i, claim] = [
+                dict(step, premises=[(i, p) for p in step.get("premises", ())])
+                for step in steps]
+        goals.extend((i, sign) for sign in signs)
+    if not graphs:
+        raise ValueError("Supply at least one reading.")
+    root = tuple(goals)
+    if all(goal in combined for goal in goals):
+        combined[root] = [dict(premises=goals)]
+    choices = _minimum_passages(combined, root, max_checks)
+
+    def witnesses(units):
+        def selected(claim, step):
+            return "document" not in step or (step["document"], step["locator"]) in units
+
+        return tuple(_available(graph, signs, selected) for graph in graphs)
+
+    return {units: witnesses(units) for units in choices}
 
 
 def minimum_shared_passage_additions(query, *, docs, max_checks=4096):

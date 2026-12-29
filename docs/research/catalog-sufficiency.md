@@ -2,7 +2,8 @@
 
 Chalcedon’s final confession describes Christ *ἐν δύο φύσεσιν*,
 “in two natures” in the [catalog gloss](../../sources/catalog.json#L156-L174).
-The adverbs that follow exclude confusion and division. Does a reader
+On the catalog reading the adverbs that follow exclude confusion and
+division from the union itself. Does a reader
 who has those exclusions already have an affirmation of union? The
 answer matters even if the reader can still tell two senses of “one
 nature” apart.
@@ -33,16 +34,26 @@ editions remain unconsulted.
 
 ## Whose passage supplies the union?
 
-The difficulty lies in what the adverbs qualify. A reader might take
-the recognition of one Christ in two natures to presuppose their union.
-The [source note](../../sources/05-chalcedon/README.md) indeed reads
-the wider confession of one Son that way. The editorial decision is
-whether to credit the short extract itself with that positive premise.
-Its catalog gloss begins “Recognized in two natures” and leaves the
-subject implicit. To judge how much that omission costs, we would want
-the governing words identifying the subject and their relation to
-the participle *γνωριζόμενον*. If the shorter wording already warrants
-`union`, the gap disappears before we consult another witness.
+The last word of the extract, *γνωριζόμενον* (“recognized”), leaves
+room for a different account of the four adverbs. A reader might
+understand *ἀσυγχύτως* as an instruction to distinguish the natures
+in acknowledging Christ. Moving from a constraint on recognition to
+a denial of fusion in the union then needs an argument. On the
+catalog reading, by contrast, what makes such recognition correct
+is precisely that the natures retain their properties. The
+[source note](../../sources/05-chalcedon/README.md) reads the wider
+confession of one Son as supplying the union they enter into.
+
+To decide between these readings we would need the governing Greek
+that identifies the one recognized, the attachment of the adverbs
+to the participle and the connection of that construction to the
+clauses about preserving the properties of each nature. Even a clear
+instruction about recognition could express a commitment about its
+object. Evidence that the council itself invokes those properties
+to exclude confusion would support that further step. Conversely,
+if identifying the one recognized already commits the speaker to
+union in the short extract, the gap disappears there. The five
+catalog links leave that positive premise to the wider confession.
 
 Keep the five links as they stand and allow a reader to draw on
 [Constantinople II](../../sources/06-one-nature/case.json) as well.
@@ -91,6 +102,48 @@ An [independent forward check](../../tests/test_warrant_coverage.py)
 tried all 256 subsets of the eight locators at `451` and `553` and
 found the same two minima for both `union` and `united`.
 
+## Which citations survive disagreement about recognition?
+
+The tie depends on a denial that a reader of *γνωριζόμενον* might
+withhold. Suppose one reader accepts all five links, a second takes
+only the count of two natures from the excerpt and a third suspends
+endorsement of the excerpt altogether. All three can still consult
+the wider passages. We want **one selection of passages that lets
+each reader establish qualified union**. Each may use a different
+argument. Withholding a denial leaves a gap in that reader’s evidence
+and gives no support to the opposite claim.
+
+If all three accept the full [final confession at `451`](../../sources/05-chalcedon/case.json),
+it alone succeeds at a cost of one passage. Anathemas 4–5 lose their
+tie because two readers can no longer borrow the denial of fusion.
+Now suppose the wider wording warrants union and excludes division,
+but the objection about recognition still applies to fusion. For the
+reader starting with no links, **Anathemas 7–8 become indispensable**.
+Either the confession or Anathemas 4–5 supplies the two remaining
+premises. Both pairs work for everyone, yet only the latter permits
+us to locate all three premises at Constantinople II. If the wider
+confession loses all three relevant grants, only that latter pair
+survives. The [forward check](../../tests/test_warrant_coverage.py)
+tried all 256 selections under each of these three conditions. The
+restrictions are hypothetical throughout. Even locating all three
+premises at one council leaves open whether it endorsed the editor’s
+inference from them.
+
+Here the least generous excerpt reading settles sufficiency because
+the other two only add grants to it. The [crosswalk search](../../casaubon/crosswalk.py)
+also allows readers whose grants are incomparable. This is an instance
+of the [minimal support argument](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title).
+For each reader and each requested sign, every successful selection
+contains an inclusion-minimal set sufficient for that sign under that
+reading. Their union still lies inside the selection and suffices for
+everyone, since adding passages preserves derivability within each
+reading. Conversely every such union works. We can therefore keep
+just the shortest unions **after** combining the requirements, counting
+the same locator at the same key once. The search retains each reader’s
+suppliers separately. What goes wrong if we take the shortest routes
+first becomes clearer when a council both uses a title and supplies
+grounds from which a reader can infer it.
+
 ## When can a reader leave out the explicit title?
 
 At [Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm)
@@ -112,16 +165,16 @@ conclusions.** Choosing the shortest proof of each conclusion separately
 would send us to a third passage, Anathema 6, for a title we can now
 infer.
 
-The same reasoning applies to any finite list of signed conclusions.
-A selection succeeds exactly when it contains a sufficient set of
-passages for each sign. Taking the union of one such set per sign
-therefore gives a sufficient selection within it. As in the
-[argument about minimal supports](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title),
-we can discard strict supersets at each step. Neither route to the
-title includes the other, so both survive until we combine them with
-the requirements for birth. The [joint calculation](../../casaubon/crosswalk.py)
-takes the shortest unions only after combining the signs. Forward inference over all 64
-subsets of the six passages [confirmed both results](../../tests/test_warrant_coverage.py).
+Neither route to the title includes the other, so both survive until
+we combine them with the requirements for birth. Forward inference
+over all 64 subsets of the six passages [confirmed both results](../../tests/test_warrant_coverage.py).
+The same example separates agreement on a selection from agreement
+on a proof. Suppose one reader withholds the direct title at Anathema
+6 while another withholds divinity at Anathema 10. To give each a
+proof of the title we need all three passages, even though neither
+reader uses all three. If the second reader now accepts divinity, the
+indirect pair suffices for both. Keeping only that reader’s shortest
+route would still charge us for Anathema 6.
 
 What would a reader lose by citing only the winning pair? To show that
 the council **itself calls Mary** *Theotokos*, we need the explicit
