@@ -857,17 +857,36 @@ the triangle. If the selection at 431 omits the description, a single
 standard can recover both answers. Even with the wording in view,
 however, a reader might reach the same conclusion in two steps.
 
-To isolate the second step, suppose that Mary’s child has a human
-mind. The point of choosing `mind(child)` is to test how far the
-identity of the child with the Word takes us. Translating “flesh” as
-“child” would already assume a personal attribution. The registered
-rules use `sameperson(child,word)` from the [record for 431](../../sources/04-ephesus/case.json#L8-L19)
-to carry birth and suffering from one name to the other. Even with
-the child’s mind granted, `mind(word)` remains `OPEN` in this fragment.
-For the [experiment](../../tests/test_warrant_control_cyril.py)
-alone, let the identity and the child’s mind together imply the Word’s
-mind. Keep that inference and both premises fixed while adding a direct
-grant of the conclusion at 431.
+To grant `mind(child)` we must first take the presence of a rational
+soul to imply a human intellect. We must also attribute that faculty
+to Mary’s child. Since the participle qualifies the flesh, translating
+“flesh” as “child” would silently settle the second question.
+
+The [record for 431](../../sources/04-ephesus/case.json#L8-L19) supplies
+`sameperson(child,word)`. Our rules use it to carry birth and suffering
+from one name to the other, but each rule specifies the predicate it
+carries. For the [experiment](../../tests/test_warrant_control_cyril.py)
+alone we allow a third inference, from that identity and `mind(child)`
+to `mind(word)`. The last row retains this transfer and the child premise
+while also granting the Word’s mind directly at 431.
+
+| Reading | Word’s mind at 431 | 431–451–553 on grounds | 431–451–553 on conclusions |
+| --- | --- | --- | --- |
+| Registered | `OPEN` | `absent` | `nonzero` |
+| Child alone | `OPEN` | `absent` | `nonzero` |
+| Transfer alone | `OPEN` | `absent` | `nonzero` |
+| Child and transfer | `SUPPORTED` | `absent` | `boundary` |
+| Child, transfer and direct grant | `SUPPORTED` | `boundary` | `boundary` |
+
+The two changes taken singly leave the question open for different
+reasons. Granting the child a mind leaves us without a rule for
+attributing it to the Word, while adopting the rule alone leaves us
+without its second premise. Neither reading yields a denial.
+Together they fill the triangle on conclusions, where the three sides
+previously formed a nonzero loop. On grounds even the side 431–553
+is still absent. Cyril’s argument for the Word’s suffering starts from
+the child’s suffering, the council’s from crucifixion. Why does their new
+agreement about the mind fail to connect them?
 
 This is an instance of the [test for safe comparison](theory.md#when-is-a-particular-comparison-safe).
 Take as the fixed comparison the premises common to [451](../../sources/05-chalcedon/case.json#L11-L24)
@@ -875,18 +894,17 @@ and [553, Anathemas 2–5](../../sources/06-one-nature/case.json#L12-L20).
 Both grant the identity and the Word’s mind, but neither grants the
 child’s mind. Comparing premises first therefore removes a necessary
 step in Cyril’s trial argument. Only the direct grant survives as a
-shared proof of the mind. On conclusions the 431–451–553 triangle
-fills either way, since the three witnesses can reach the same answer
-by different routes.
+shared proof of the mind. It supplies the missing side and fills the
+triangle in the same stroke, making its circuit a boundary.
 
 Across all 22 witnesses the extra grant changes no individual conclusion.
 Even the first Betti numbers agree. For the three questions of birth,
-mind and suffering, both trials leave one independent loop on grounds, represented by
-Gregory, Cyril XII and 553, and none on conclusions. What distinguishes
-the readings is the **face on common grounds**. Neither the child’s
-birth, absent at 553, nor the Word’s suffering, absent at 451, can
-supply it. The direct attribution at 431 fills that face without
-settling the separate dispute over Gregory’s title.
+mind and suffering, the last two rows leave one independent loop on
+grounds, represented by Gregory, Cyril XII and 553, and none on
+conclusions. The **face on common grounds** distinguishes the readings.
+Neither the child’s birth, absent at 553, nor the Word’s suffering,
+absent at 451, can supply it. The direct attribution at 431 fills that
+face without settling the separate dispute over Gregory’s title.
 
 ### What does Gregory’s title add if the council already affirms suffering?
 

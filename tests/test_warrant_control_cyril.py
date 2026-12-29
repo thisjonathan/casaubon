@@ -23,6 +23,42 @@ class CyrilControl(unittest.TestCase):
         for literal in (CHILD, IDENTITY, WORD):
             self.assertIn(f"`{literal}`", section, f"Missing Cyril control for {literal}")
 
+    def test_documented_council_circuit(self):
+        path = ROOT / "docs/research/agreement-topology.md"
+        self.assertTrue(path.is_file())
+        section = path.read_text(encoding="utf-8").partition(
+            "### What would we have to read differently?")[2].partition("\n### ")[0]
+        grants = {k: frozenset(d.claims) for k, d in DOCS.items()}
+        self.assertEqual(len(grants), 22)
+        self.assertEqual(grants["Leo28"], {"crucified(word,human)"})
+        transfer = {**RULES, "transfer": Rule((IDENTITY, CHILD), WORD, "Trial only")}
+        validate_rules(transfer)
+        baseline = ("absent", "nonzero")
+        cases = (
+            ("Registered", RULES, set(), baseline),
+            ("Child alone", RULES, {CHILD}, baseline),
+            ("Transfer alone", transfer, set(), baseline),
+            ("Child and transfer", transfer, {CHILD}, ("absent", "boundary")),
+            ("Child, transfer and direct grant", transfer, {CHILD, WORD}, ("boundary", "boundary")),
+        )
+        for label, rules, additions, expected in cases:
+            with self.subTest(reading=label):
+                trial = grants.copy()
+                trial["431"] |= additions
+                closed = {k: theory.closure(raw, rules) for k, raw in trial.items()}
+                basis = theory.supports(frozenset.union(*trial.values()), rules)
+                routes = {support for q in QUESTIONS for support in basis.requirements[q]}
+                grounds = agreement.complex_data(trial, routes)
+                conclusions = agreement.complex_data(closed, [{q} for q in QUESTIONS])
+                classes = tuple(agreement.triangle_class(data["facets"], COUNCILS)
+                                for data in (grounds, conclusions))
+                self.assertEqual(classes, expected)
+                self.assertEqual(("431", "553") in grounds["edges"], WORD in additions)
+                verdict = dialogue.status(closed["431"], WORD)
+                self.assertEqual(verdict, "open" if expected == baseline else "supported")
+                row = f"| {label} | `{verdict.upper()}` | `{classes[0]}` | `{classes[1]}` |"
+                self.assertIn(row, section.splitlines())
+
     def test_subject_of_attribution(self):
         before = {k: dict(d.claims) for k, d in DOCS.items()}
         registered = RULES.copy()
