@@ -1319,9 +1319,41 @@ whether the warning about recency expressly denies birth **of Mary**
 in divinity. Withhold just that denial in the reply and even the
 verdict circuit breaks. Yet if we ask instead about the denial of
 divine suffering, which [both letters share](../../sources/04-ephesus/README.md),
-the distinction returns. The effect depends on a common ground for
-the first step, while the choice of that ground remains open to
-textual criticism.
+the image rank again rises from zero to one. We can leave the disputed
+birth denial out throughout this second comparison. Its force now
+depends on which of the declaration’s two titles we follow.
+
+### What changes if we compare both Marian titles?
+
+The [1994 declaration](../../sources/04-ephesus/README.md#try-an-extra-premise)
+gave us *Christotokos* to connect it with Nestorius. Why set aside
+*Theotokos* in the same passage? Keep the Word’s human birth, the
+denial of divine suffering and *Christotokos*, then admit *Theotokos*
+as a fourth question. We can now return from 1994 to Cyril without
+passing through 553. The declaration shares *Theotokos* with
+[Gregory’s Letter 101](../../sources/12-gregory/case.json), and Gregory
+shares the denial of divine suffering with Cyril. The uncovered edge
+from Nestorius to 1994 still detects the loop, whichever way we return.
+
+On common grounds the direct grant at 553 now raises the number of
+independent loops from one to two. **The image rank stays one.** To
+see why, trace both circuits and cancel the path they share through
+Nestorius. What remains is 431–Gregory–1994–553–431. All four witnesses
+affirm *Theotokos*, so on verdicts either diagonal divides this circuit
+into two filled triangles. On grounds Cyril has to argue for the title
+from the birth of the child, his identity with the Word and the Word’s
+divinity. Mark the two edges where the new grant lets 553 share that
+argument, 431–553 and 451–553. [Every grounds triangle](../../tests/test_warrant_grounds_8.py)
+contains both marks or neither, while the circuit left after cancellation
+contains just one. No sum of those triangles can fill it. The grant at
+553 gives a second argument for the same verdict class.
+
+The [excerpt on impassibility](../../sources/catalog.json#L176-L190)
+alone says nothing about Mary’s title. If we withhold just *Theotokos*
+from the editor’s record of Letter 101, we lose the return through
+Gregory and the image rank again rises from zero to one. The choice
+of how much of the letter to include thus matters even when we agree
+on how to read the council’s account of the birth.
 
 ### What survives every exact presentation?
 
