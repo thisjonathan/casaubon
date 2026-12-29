@@ -334,6 +334,42 @@ might be saved through him. We need the surrounding sentence to
 judge the extent of the saying, just as we need “the Father said
 to him” to identify the speaker and addressee of the invitation.
 
+In III §61 the same search can break up a single argument.
+The opening mark before “let the earth bring forth” has no closing
+partner before “let us make”. Read all three sayings together and
+we can see how little depends here on the plural. Light serves as
+well as humanity to show that the maker wills what he makes.
+Does the same consideration extend to his own Son? As Athanasius
+[quotes Asterius in III §60](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2518-L2529),
+if willing befits God, why withhold that excellence in the case of
+his first offspring?
+
+The answer turns on a change of object just after the sayings.
+The Creator deliberates about making things that once did not exist.
+Of his own Word, begotten from him by nature (*φύσει γεννώμενον*),
+Athanasius says that the Father “does not deliberate beforehand”
+(*οὐ προβουλεύεται*), for it is **in this Word** that the Father
+makes the other things he decides to make. To infer
+prior deliberation about the Word’s origin from “let us make”
+would put the one in whom the Father makes humanity among the
+things whose existence he first decides upon.
+
+That answer might seem to leave Asterius with a telling objection.
+Must the Son then be unwelcome to the Father? Athanasius
+[puts the question himself](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2755-L2759)
+and answers it in [III §66](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2787-L2790)
+(`arians-3 66`). To say “the Father wills the Son” (*ὁ Πατὴρ θέλει τὸν Υἱὸν*)
+expresses how truly the Son belongs to him by nature. Athanasius
+expressly denies that these words indicate an antecedent act of will.
+
+Could we have reached the same affirmation from Genesis? Suppose
+an editor lets us argue that if God wills the work, he also wills
+the Word in whom he makes it. [Withdraw the editor’s permission](../research/theory.md#how-much-must-accompany-the-conclusions)
+and the three sayings with their gloss in §61 no longer give us
+that conclusion. With §66 before us we can still quote Athanasius
+for it. His words settle what he affirms about the Son while
+leaving us to defend the inference from Genesis.
+
 ### When do we become sons?
 
 In II §31 we learn from “let us make” what God intends to do.
