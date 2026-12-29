@@ -1,13 +1,15 @@
 # What was divided in the letter to Nicomedia?
 
-The last letter of a Greek participle makes a difference to what
-Constantine denies. In [Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
+The last letter of a Greek participle may change what Constantine
+describes as divided. In [Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
 the fullness of things receives the command of the will. When the
 sentence turns to division, does the participle describe the will
 or could it describe the creation that received its command?
 The [Latin translation, 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139)
 seems to settle the question. The difficulty lies in deciding how
-much independent support the Greek gives that answer.
+much independent support the Greek gives that answer. Even if we
+accept the Latin construction, a further difficulty remains. Denying
+that someone separated a divided thing need not deny its division.
 
 The two files bear the title *De decretis Nicaenae synodi (Chapters
 41 and 42)* under Athanasius of Alexandria. It is the salutation
@@ -55,30 +57,61 @@ Without the nu, *μερισθεῖσα* could agree with the nominative
 “fullness of things”). On that reading the recipient itself could
 be described as divided. The Latin makes the first construction
 easier to follow, but agreement in case alone cannot settle the
-second construction or supply missing Greek words.
+second construction or supply missing Greek words. In particular,
+substituting the shorter form leaves the accusative article *τὴν*
+before *διέστησεν* to be explained. A Greek witness that supplied
+the object there would help distinguish the constructions. Until
+then the substitution tests a possible agreement without claiming
+to restore a complete sentence.
 
 ## Which denial would a reader be granting?
 
-Even on the accusative reading, the Latin denies an act of separation.
-It does not say that union preserves Christ’s two natures without
-division. Casaubon records [that latter exclusion](../../sources/05-chalcedon/README.md)
-as `!divided`. Since the sign itself has no place to name what would
-be divided, a reader who filed every denial of division under it
-could complete an argument by changing its subject.
+On the first reading I supply “will” with the accusative and follow
+the Latin in taking the denial to govern *separavit*. On the second
+I attach the nominative to the recipient of the command. In neither
+construction have I identified the thing divided with the two
+natures of Christ in union. That identification would be an
+editorial step. It would still take a second step to move the denial
+from the act of separating to the division expressed by the participle.
 
-The [comparison with Vincent of Lérins](../studies/05-chalcedon.md)
-shows exactly how. The [mapping of *Commonitorium* XIV](../../sources/05-chalcedon/case.json#L28-L39)
-gives `Vincent14` union and denials of change and fusion. Whether
+Chalcedon gives us a way to isolate the cost of that second step.
+Where a reader might hear one insistence on indivisibility in two
+near synonyms, the [final confession](../../sources/catalog.json#L156-L174)
+has two adverbs, *ἀδιαιρέτως* and *ἀχωρίστως*. The
+[mapping under `451`](../../sources/05-chalcedon/README.md) lets each
+do separate work. It records the first as `!divided` and the second as
+`!separated`, with a leading `!` for denial. Neither formula has a
+place to name its subject. I therefore leave the translation of the
+letter into these two formulas undefined. Both Greek readings contribute
+the same empty set of premises here, even though they give different
+answers about the participle.
+
+To see why the distinction matters, consider [Vincent of Lérins](../studies/05-chalcedon.md).
+His [*uniendo se homini* and *non confundendo*](../../sources/catalog.json#L285-L301)
+give us union without confusion. The [mapping of *Commonitorium* XIV](../../sources/05-chalcedon/case.json#L28-L39)
+thus gives `Vincent14` union and denial of fusion, alongside a denial
+of change drawn from *absque ulla sui conversione*. Whether
 the union excludes both fusion and division (`united`) remains
-`OPEN` in this fragment. If a reader adds `!divided` on the strength
-of the translation, the [rule for union](../../casaubon/corpus.py#L74-L75)
-now yields `SUPPORTED`. That hypothetical result measures the cost
-of the transfer. Neither grammatical reading warrants it.
+`OPEN` in this fragment, meaning that neither answer follows.
+Suppose for the sake of argument that we let the denial of separation
+travel across the change of subject. Adding `!separated` still leaves
+the question open. Substitute `!divided` for that concession and the
+answer becomes `SUPPORTED`. The [rule for union](../../casaubon/corpus.py#L74-L75)
+requires exactly union, denial of fusion and denial of division.
+Vincent supplies the first two. Chalcedon supplies all three on its
+own, which is why beginning with the council would hide the difference.
 
-The [result about pooling premises](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-concerns records with the same deductive consequences. Here the
-choice comes before deduction, when a reader decides whether a phrase
-supplies a premise at all. Neither edition enters the registered argument.
+The two Greek readings thus give a simple instance of the
+[result about pooling premises](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
+With identical grants they retain identical consequences whatever
+other premises we add. The concession about separation poses a harder
+test because it changes the consequences themselves. We can now prove
+`!separated` where Vincent alone left separation undecided. Yet no
+[registered rule](../../casaubon/corpus.py) takes that sign as a premise.
+Any proof using the new grant must therefore end at that grant. For
+**any** starting collection, adding it leaves every other signed
+conclusion unchanged. The failure to establish `united` survives
+even this generous reading of the Latin.
 
 ## Checking the two locations offline
 
@@ -99,6 +132,29 @@ the break in place. Dropping the nu finds 1.3 and 1.4, but the hit
 in 1.3 is just the beginning of the longer word. Only the note has
 the shorter word on its own. Searching for *divisam* leads directly
 to Footnote 2 in Greek 1.4 and to the translation in Latin 1.3.
+
+The [comparison](../../casaubon/collation.py) takes the proposed link
+between the two locations from the reader. It checks each spelling
+as a unique whole word in its own location. The left column recovers
+the reading text and the right changes only the selected word.
+
+```python
+from casaubon.collation import collate_footnote
+
+pair = collate_footnote("decrees-grc", "1.3", "μερισθεῖσαν", "1.4", 2, "μερισθεῖσα")
+assert pair["language"] == "grc"
+assert pair["reading"]["span"] == (160, 171)
+assert pair["footnote"]["span"] == (271, 281)
+print("".join(right or "" for left, right in pair["rows"]))
+```
+
+Offsets count Unicode characters from zero, excluding the end, in
+the section and the footnote separately after whitespace normalization.
+The [regression test](../../tests/test_warrant_collation.py) checks both
+columns against the XML and repeats the comparison within
+[Latin 1.4](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L141-L145)
+with *numen* and *nomen*. There the note and its proposed target
+belong to the same section. Neither trial changes the edition.
 
 Short excerpts from Loeschke and Heinemann, *Gelasius Kirchengeschichte*
 (1918), via Open Greek and Latin, First1KGreek

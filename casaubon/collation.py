@@ -7,7 +7,7 @@ from dataclasses import asdict
 from functools import cache
 from itertools import combinations
 
-from . import catalog
+from . import catalog, patristics
 from .registry import DOCS
 
 
@@ -140,6 +140,40 @@ def collate(ids, *, multiplicity=False):
         for p in passages
     ]
     return dict(passages=records, **_compare(passages, multiplicity=multiplicity))
+
+
+def _unique_span(text, form):
+    spans = [(a, b) for a, b in catalog._word_spans(text) if text[a:b] == form]
+    if len(spans) != 1:
+        raise ValueError(f"expected one exact whole word {form!r}, found {len(spans)}")
+    return spans[0]
+
+
+def collate_footnote(edition, reference, printed, note_reference, note, alternative):
+    """Align a pinned reading section with a proposed one-word substitution.
+
+    Both forms must be unique exact words in their respective locations.
+    Spans are zero-based, half-open offsets in the normalized reading and
+    footnote separately. Language describes the edition, even for mixed notes.
+    The caller proposes the link and the replacement. The right column is
+    hypothetical, not a second transcription or a source of grants.
+    """
+    _, body = patristics._load_edition(edition)
+    paragraphs = patristics._find_paragraphs(body, edition, reference)
+    text = patristics._section_text(paragraphs)
+    start, end = _unique_span(text, printed)
+    entry = next((element for ref, ordinal, element in patristics._notes(body)
+                  if ref == note_reference and ordinal == note
+                  and element.get("type") == "footnote"), None)
+    if type(note) is not int or entry is None:
+        raise ValueError(f"No footnote {note} in {edition} {note_reference}.")
+    span = _unique_span(patristics._section_text([entry]), alternative)
+    trial = text[:start] + alternative + text[end:]
+    return dict(edition=edition, urn=body.attrib["n"],
+                language=body.attrib["{http://www.w3.org/XML/1998/namespace}lang"],
+                reading=dict(reference=reference, span=(start, end), form=printed),
+                footnote=dict(reference=note_reference, note=note, span=span, form=alternative),
+                **_align(_words(text), _words(trial), multiplicity=True))
 
 
 def _report(passages, *, multiplicity):
