@@ -91,6 +91,52 @@ An [independent forward check](../../tests/test_warrant_coverage.py)
 tried all 256 subsets of the eight locators at `451` and `553` and
 found the same two minima for both `union` and `united`.
 
+## When can a reader leave out the explicit title?
+
+At [Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm)
+the shortest route to Mary’s title runs through Anathema 6. Yet to
+establish both the title and the Word’s human birth from Mary takes
+two passages whether we cite Anathema 6 or leave it out. The reason lies
+in the [mapping of the six passages at `553`](../../sources/06-one-nature/case.json).
+Anathemas 2–3 alone supply the Word’s human birth from Mary. Once we
+have admitted them, we can add either Anathema 6 for the explicit
+confession of *Theotokos* or Anathema 10 for the divinity of the Word.
+In the latter pair the editor’s [rule `title`](../../casaubon/corpus.py#L76-L77)
+names Mary Mother of God because the person she bore according to
+his humanity is divine.
+
+The tie disappears if the reader also asks for the Word’s divinity.
+Only Anathema 10 supplies it here, just as only Anathemas 2–3 supply
+the birth. **Those two passages together already yield all three
+conclusions.** Choosing the shortest proof of each conclusion separately
+would send us to a third passage, Anathema 6, for a title we can now
+infer.
+
+The same reasoning applies to any finite list of signed conclusions.
+A selection succeeds exactly when it contains a sufficient set of
+passages for each sign. Taking the union of one such set per sign
+therefore gives a sufficient selection within it. As in the
+[argument about minimal supports](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title),
+we can discard strict supersets at each step. Neither route to the
+title includes the other, so both survive until we combine them with
+the requirements for birth. The [joint calculation](../../casaubon/crosswalk.py)
+takes the shortest unions only after combining the signs. Forward inference over all 64
+subsets of the six passages [confirmed both results](../../tests/test_warrant_coverage.py).
+
+What would a reader lose by citing only the winning pair? To show that
+the council **itself calls Mary** *Theotokos*, we need the explicit
+attribution recorded at Anathema 6. The rule alone cannot establish
+that the council argued from these two passages. An explicit appeal
+in Anathema 6 to the birth and divinity of the one born would be
+evidence for attributing that reasoning to the council. The local
+mapping records only the title there. The difference matters
+even for [comparison with Gregory of Nazianzus](agreement-topology.md#a-census-with-every-individual-verdict-held-fixed).
+His [Letter 101](../../sources/12-gregory/case.json) shares the direct
+title with Anathema 6 but supplies neither premise of the inferred
+title in this mapping. An editor who drops the direct attribution
+preserves the council’s answer while losing the grounds it shares
+with Gregory.
+
 ## Which differences survive elsewhere?
 
 If we keep the witnesses separate, how often can an excerpt still

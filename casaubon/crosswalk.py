@@ -19,17 +19,37 @@ def minimum_passage_additions(query, *, docs, max_checks=4096):
     ((),) for existing support or () if even the full pool lacks the sign.
     Raise ValueError on an incomplete requirement search.
     """
-    sign = dialogue.typed(query)
+    return minimum_joint_passage_additions((query,), docs=docs, max_checks=max_checks)
+
+
+def minimum_joint_passage_additions(queries, *, docs, max_checks=4096):
+    """Return all smallest passage sets supporting every requested sign.
+
+    Supply a nonempty iterable of signed queries. Duplicates count once.
+    Units and return conventions match minimum_passage_additions. One
+    budget covers the proof graph and the final combination of supports.
+    An incomplete search raises ValueError.
+    """
+    if isinstance(queries, str):
+        raise ValueError("Supply a collection of signed queries.")
+    signs = tuple(sorted({dialogue.typed(query) for query in queries}))
+    if not signs:
+        raise ValueError("Supply at least one signed query.")
     pool = _selection(docs, DOCS, "document")
     # Fixed leaves cost nothing, even when their locator has unlinked grants.
     fixed = {p: entry.id for entry in catalog.load() if entry.document in pool
              for p in entry.grants}
-    graph = _subgraph(build_graph(pool, local=fixed), (sign,))
-    result = minimal_requirements(dict(graph=graph, signs=(sign,)),
+    graph = _subgraph(build_graph(pool, local=fixed), signs)
+    root = signs[0] if len(signs) == 1 else signs
+    if len(signs) > 1 and all(sign in graph for sign in signs):
+        # A tuple key cannot collide with a literal. This local last step
+        # combines every incomparable route before we minimize by size.
+        graph[root] = [dict(premises=signs)]
+    result = minimal_requirements(dict(graph=graph, signs=(root,)),
                                   unit="passage", max_checks=max_checks)
     if result["truncated"]:
         raise ValueError("Incomplete passage search. Increase max_checks.")
-    routes = result["families"][sign]
+    routes = result["families"][root]
     if not routes:
         return ()
     # With no optional rules, requirements are ordered by passage count.

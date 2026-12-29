@@ -85,3 +85,48 @@ class PassageRestoration(unittest.TestCase):
         self.assertEqual(self.restore(title, docs=["553"]), ((("553", "Anathema 6"),),))
         with self.assertRaises(ValueError):
             self.restore("union", docs=["451", "553"], max_checks=0)
+
+
+class JointPassageRestoration(unittest.TestCase):
+    def setUp(self):
+        self.restore = getattr(crosswalk, "minimum_joint_passage_additions", None)
+        self.assertTrue(callable(self.restore), "missing minimum_joint_passage_additions")
+
+    def test_title_with_birth_and_divinity(self):
+        docs = ("553",)
+        title, birth, divine = "theotokos(mary)", "born(word,mary,human)", "god(word)"
+        births = ("553", "Anathemas 2–3")
+        direct = ("553", "Anathema 6")
+        ten = ("553", "Anathema 10")
+        trials = dict(forward_trials(docs))
+        self.assertEqual(len(trials), 64)
+        self.assertFalse(trials[()])
+        self.assertEqual(set(trials[max(trials, key=len)]), set(dialogue.close(docs)))
+        for signs, expected in [
+            ((title,), ((direct,),)),
+            ((birth,), ((births,),)),
+            ((divine,), ((ten,),)),
+            ((title, birth), ((ten, births), (direct, births))),
+            ((title, birth, divine), ((ten, births),)),
+        ]:
+            with self.subTest(signs=signs):
+                winners = [units for units, known in trials.items() if set(signs) <= known.keys()]
+                best = min(map(len, winners))
+                minima = tuple(units for units in winners if len(units) == best)
+                self.assertEqual(minima, expected)
+                self.assertEqual(self.restore(reversed(signs), docs=docs), minima)
+
+    def test_joint_links_unreachable_and_budget(self):
+        for invalid in ([], "union"):
+            with self.assertRaises(ValueError):
+                self.restore(invalid, docs=["553"])
+        self.assertEqual(self.restore(["!fusion", "united"], docs=["451", "Vincent14"]), ((),))
+        self.assertEqual(self.restore(["!fusion", "union"], docs=["451"]), ((CONFESSION,),))
+        self.assertEqual(self.restore(["!fusion", "fusion"], docs=["451"]), ())
+        signs = ("union", "!divided")
+        # Two grants, one joint step and two unions, even at a shared locator.
+        with self.assertRaisesRegex(ValueError, "Incomplete passage search"):
+            self.restore(signs, docs=["553"], max_checks=4)
+        self.assertEqual(self.restore(signs, docs=["553"], max_checks=5), ((UNION,),))
+        self.assertEqual(self.restore(["union", "union"], docs=["553"], max_checks=1),
+                         ((UNION,),))
