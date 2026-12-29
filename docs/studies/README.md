@@ -32,6 +32,29 @@ answers would have conflicted. On this reading the counts can stand
 together, but the editor still needs the explanation of “three” to
 supply a count of persons. One essence alone leaves that question open.
 
+**What did the visitors hear?** In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
+Rabbi Samlai answers the suggestion of several gods by pointing his
+visitors to the singular verb and possessive in Genesis 1:27. Why,
+then, “let us make”? Only after the visitors leave does Samlai
+explain to his students that a man, a woman and the divine presence
+take part in the generation of Adam and Eve’s descendants. He sets
+those births apart from the formation of the first pair. If the
+invitation looks ahead to those births, the two replies
+together answer both questions. To credit the first reply with both
+answers we would have to imagine the visitors hearing the account
+of later generations too.
+
+The midrash reports two replies by one teacher.
+[Case 10](10-premises.md#where-the-speakers-need-each-other) asks
+what happens when two speakers supply the grounds for one conclusion.
+The study invents a dialogue to reconstruct Cyril’s argument for
+calling Mary *Theotokos*, Mother of God. A says that Mary bore the
+child in his humanity. B calls the Word divine and provisionally
+identifies the child with the Word. Only by pooling their premises can they conclude
+that Mary bore the Word and so justify the title. Suppose B now
+grants the child’s human birth as well. B can make the whole argument
+alone, though nothing has changed in what the pair can prove together.
+
 ## Studies by question
 
 Each study works with selected passages. Where a question remains
@@ -152,6 +175,13 @@ pooling their premises yields `SUPPORTED` at
 [line 11](../../sources/10-premises/dialogue.txt). Intersecting their
 separate conclusions would miss the result, which disappears again
 when `pop` withdraws the temporary premise.
+
+The [supplier criterion](../research/theory.md#one-theorem-about-all-selections)
+helps locate the first step that needs both contributions. On the
+anticipatory reading of Samlai, each answer already has a witness
+in one reply. Only the conjunction requires both replies. In case 10
+even a premise of the argument for the title requires both speakers.
+Neither can establish alone that Mary bore the Word.
 
 ### Route 3 What does the Latin count
 
