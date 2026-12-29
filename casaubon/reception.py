@@ -1,4 +1,6 @@
-"""Readings of Cyril on John 6:53 in four texts of Maximus.
+"""Cyril on John 6:53 and his reception in four texts of Maximus.
+
+read_cyril and cyril_grounds compare readings of the source independently.
 
 Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
@@ -206,9 +208,17 @@ class Grounds:
 def grounds(act, claim, *, omit=(), trial=False):
     """Minimal clause and permission sets for a sign, including any opposition."""
     questions, available, rules = _program(trial, act)
+    _check_claim(claim, questions)
+    clauses = _select(acts()[act], omit, available, rules)
+    return _grounds(claim, clauses, available, rules)
+
+
+def _check_claim(claim, questions):
     if claim not in questions and claim not in {"!" + q for q in questions}:
         raise ValueError(f"Unknown claim {claim!r}")
-    clauses = _select(acts()[act], omit, available, rules)
+
+
+def _grounds(claim, clauses, available, rules):
     basis = theory.supports(clauses.union(available), rules)
     return frozenset(Grounds(m & clauses, m.difference(clauses))
                      for m in basis.requirements.get(claim, ()) if not _RIVALS <= m)
@@ -217,7 +227,11 @@ def grounds(act, claim, *, omit=(), trial=False):
 def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
     choices = _choices(bridges, available)
     clauses = _select(acts()[act], omit, available, rules)
-    known = theory.closure(clauses.union(choices, grants), rules)
+    return _answers(questions, clauses.union(choices, grants), rules)
+
+
+def _answers(questions, inputs, rules):
+    known = theory.closure(inputs, rules)
     verdicts = {(True, False): "supported", (False, True): "opposed",
                 (True, True): "both", (False, False): "open"}
     return {q: verdicts[q in known, "!" + q in known] for q in questions}
@@ -226,6 +240,47 @@ def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
 def read(act, *, bridges=(), omit=(), trial=False):
     """Evaluate one act. trial=True makes the iron inference optional."""
     return _evaluate(act, *_program(trial, act), bridges, omit)
+
+
+# The dossier's source.context supplies the stories and union. The promise
+# is John 6:54 on the meal reading, separately removable from that summary.
+_CYRIL_CLAUSES = frozenset({"girl", "nain", "union", "promise"})
+_CYRIL_QUESTIONS = ("life-by-touch", "life-through-flesh", "receives-life")
+CYRIL_BRIDGES = {
+    "rank-contact": "Receiving the flesh is closer contact than touching it.",
+    "transfer-life": "The benefit at the lesser contact carries over to the meal.",
+    "apply-property": "Apply the life-giving property by union directly to the meal.",
+}
+_CYRIL_RULES = {
+    "girl": Rule(("girl", "union"), "life-by-touch", "The hand communicates life."),
+    "nain": Rule(("nain", "union"), "life-by-touch", "Even touch of the bier suffices."),
+    "comparison": Rule(("life-by-touch", "rank-contact", "transfer-life"),
+                       "life-through-flesh", "Argue from lesser to greater contact."),
+    "property": Rule(("union", "apply-property"), "life-through-flesh",
+                     CYRIL_BRIDGES["apply-property"]),
+    "consequence": Rule(("life-through-flesh",), "receives-life",
+                        "The explanation entails the benefit."),
+    "promise": Rule(("promise",), "receives-life", "John 6:54 promises life."),
+}
+
+
+def _cyril_clauses(omit):
+    omitted = frozenset(omit)
+    if not omitted <= _CYRIL_CLAUSES:
+        raise ValueError("Unknown clause for Cyril")
+    return _CYRIL_CLAUSES - omitted
+
+
+def read_cyril(*, bridges=(), omit=()):
+    """Assess touch, the explanation through the flesh and receipt of life."""
+    inputs = _cyril_clauses(omit) | _choices(bridges, CYRIL_BRIDGES)
+    return _answers(_CYRIL_QUESTIONS, inputs, _CYRIL_RULES)
+
+
+def cyril_grounds(claim, *, omit=()):
+    """Minimal grounds across all source permissions for the retained evidence."""
+    _check_claim(claim, _CYRIL_QUESTIONS)
+    return _grounds(claim, _cyril_clauses(omit), CYRIL_BRIDGES, _CYRIL_RULES)
 
 
 def early_orders(*, bridges=(), trial=False):

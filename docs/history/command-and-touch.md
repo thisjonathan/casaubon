@@ -50,13 +50,50 @@ and blood. The story of the ruler’s daughter comes from elsewhere
 the divine Son who is himself life. The hand gives him a way to show
 what that union means for the person who comes into contact with it.
 
-Cyril goes on to the widow’s son at Nain, where Jesus touches the
-bier, the frame on which the dead man lies. Even contact with the
-skin of the dead turns out to be unnecessary. The two stories invite
-an argument from the lesser to the greater. If even a touch communicates
-life, how much more may someone expect from receiving the flesh itself?
-Ending the excerpt at the girl’s recovery preserves the word “one”
-but removes the comparison that gives it a point.
+Yet a reader of [John 6:53–54](../../sources/_texts/john-wh.txt#L266-L267)
+can already say what the communicant receives. Where verse 53 warns
+that without eating and drinking there is no life, verse 54 promises
+eternal life to the one who eats and drinks. On the Eucharistic reading
+we adopt here, the promise settles the question of **receipt**. It
+leaves room for the question Cyril asks about **how the flesh gives
+life**. We take the promise from the adjacent verse. The short excerpt
+under `source` in the [dossier](../../sources/_reception/command-and-touch.json)
+does not show whether Cyril quotes it here.
+
+### What does Nain add?
+
+At Nain Jesus touches the bier on which the widow’s son lies. If even
+that contact can communicate life, how much more may someone expect
+from receiving the flesh itself? The intervening bier makes the
+distance especially striking. Yet the girl’s hand alone would already
+allow a comparison between a touch and a meal. What either example
+needs is a reason to carry the benefit across occasions. A reader
+might readily grant that eating brings the recipient into closer
+contact and still hesitate to infer eternal life at the table from
+the restoration of a dead person to life.
+
+The dossier’s account of union suggests another reading. If the flesh
+gives life because it belongs to the Word, the communicant receives
+that very flesh. A reader who applies its property directly to the
+meal can treat both miracles as illustrations. **Omit both stories**
+and the difference emerges. The comparison loses every example,
+while the direct explanation survives. Both readers can still affirm
+the promise. Omitting Nain alone would conceal the difference because
+the girl could still serve as the lesser case.
+
+This is the [residual support argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
+for a single passage. Set aside what the readers already grant and
+look at the smallest remaining sets of assumptions that suffice.
+With union and both stories fixed, the two comparisons leave the same
+pair of assumptions, the ranking of contacts and the transfer of the
+benefit. Direct application leaves just one assumption of its own.
+Transfer is indispensable only if we rely on comparison. To decide
+which role Cyril gives the miracles we would need the wording that
+leads from Nain back to the table, especially whether he grounds his
+conclusion in the greater contact or in what the flesh already is.
+The local summary preserves the sequence but the quoted sentence
+concerns command and touch. It is that sentence which poses the
+difficulty for Maximus.
 
 ## What did Maximus take Cyril to mean?
 
@@ -991,6 +1028,31 @@ us what a defence of continuity costs under this convention while leaving
 van Loon’s developmental reading available.
 
 ## Reproducing the comparison
+
+For [Cyril’s argument](#what-does-nain-add), `read_cyril` keeps
+`girl`, `nain`, `union` and `promise` unless omitted. We count a story
+as evidence that the flesh communicates life by touch when read with
+union. Either explanation entails receipt, so removing the promise
+tests whether the explanation itself suffices. An open answer means
+neither sign follows here. The [source tests](../../tests/test_warrant_receiver_7.py)
+check all subsets of the four inputs and three permissions.
+
+```python
+from casaubon.reception import cyril_grounds, read_cyril
+
+comparison = {"rank-contact", "transfer-life"}
+stories = {"girl", "nain"}
+assert read_cyril()["receives-life"] == "supported"
+assert read_cyril(bridges={"rank-contact"})["life-through-flesh"] == "open"
+assert read_cyril(bridges=comparison)["life-through-flesh"] == "supported"
+assert read_cyril(bridges=comparison, omit=stories)["life-through-flesh"] == "open"
+assert read_cyril(bridges={"apply-property"}, omit=stories)["life-through-flesh"] == "supported"
+print(cyril_grounds("life-through-flesh"))
+```
+
+Each result from `cyril_grounds` separates the evidence from the
+permissions required to use it. These choices belong to the editor.
+They supply no premises to the four readings of Maximus below.
 
 Does the passage itself tell us what Cyril calls one? With no further
 permissions, the ordinary reading answers yes in both the reply and
