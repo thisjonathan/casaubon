@@ -400,10 +400,33 @@ that God “later becomes Father by grace” (*πατὴρ κατὰ χάριν
 ὕστερον γίνεται*) when those he made receive the Spirit of his Son.
 He goes on to say that they could not become sons unless they
 received that Spirit (*ἄλλως γὰρ οὐκ ἂν γένοιντο υἱοὶ … εἰ μὴ*).
-At the close of §59 he insists that even then they remain works
-by nature.
 
-If we keep only the invitation and the order of the verbs, we lose
+Why, then, does Athanasius make so much of which word comes first?
+In [II §59, p. 129](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2590-L2597)
+he invites us to learn “this same thought” (*Ταύτην τὴν διάνοιαν*)
+from Malachi 2:10. “Did not one God create you? Is there not one
+Father of you all?” The prophet put “created” first (*πρῶτον*)
+and “Father” second (*δεύτερον*), Athanasius says, to show that
+we are creatures by nature from the beginning and “later we are
+adopted as sons” (*ὕστερον δὲ υἱοποιούμεθα*). The two questions
+could simply appeal twice to what the hearers have in common.
+For Athanasius the questions trace two stages in their lives because
+he has just explained how receiving the Spirit makes their creator
+their Father.
+
+Where Malachi asks in a separate question whether all have one
+Father, “your Father” in Deuteronomy 32:6 names the subject of the
+very deeds Moses is about to recount. If the position of the title
+dated the gift, we would have to put adoption before creation.
+When Athanasius returns to the song at the close of §59, he pairs
+“acquired” (*ἐκτήσατο*) with “begot”
+(*ἐγέννησεν*). He takes Moses to have put acquisition first so that
+people hearing of their begetting would remember that they remain
+works by nature. Take away Malachi and we lose a second witness
+to the sequence Athanasius finds in Moses. We can still say what
+makes human beings sons and what they remain when they become sons.
+
+If we keep only the invitation and the order of the words, we lose
 [the point at issue](../research/theory.md#what-if-the-inference-itself-is-in-dispute).
 Both readings allow us to call someone who has received the gift
 a work and a son today. What [distinguishes
@@ -430,7 +453,7 @@ The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-r
 are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
 digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
 The references to Zechariah 1:17 and 1:12, Genesis 1:26,
-Deuteronomy 32:6 and 18, and Proverbs 8:22 and 25 follow Bright’s
+Deuteronomy 32:6 and 18, Malachi 2:10 and Proverbs 8:22 and 25 follow Bright’s
 marginal notes. Neither the
 [scan](https://archive.org/details/orationsofstatha00atha) nor
 separate biblical editions were consulted. Elsewhere the links

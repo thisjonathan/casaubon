@@ -72,3 +72,26 @@ class HumanSonshipTests(unittest.TestCase):
                     "when the description applies", "πρόφασιν", "μετὰ ταῦτα ἔφησε",
                     "πατὴρ κατὰ χάριν ὕστερον γίνεται", "works by nature"):
             self.assertIn(cue, discussion)
+
+        # Withhold Malachi independently of the Genesis example on p. 130.
+        malachi = reply[1352:1742]
+        self.assertTrue(any(ref == "59" and lo <= 1352 < 1742 <= hi
+                            for ref, lo, hi in patristics.arians_2_page(129)))
+        self.assertTrue(malachi.startswith("Ταύτην τὴν διάνοιαν καὶ παρὰ Μαλαχίου"))
+        quotation = "‘Οὐχὶ Θεὸς εἷς ἔκτισεν ὑμᾶς; οὐχὶ πάντων ὑμῶν εἷς πατήρ;’"
+        gloss = "Καὶ ἐνταῦθα γὰρ πάλιν πρῶτον τὸ ‘ἔκτισε καὶ δεύτερον τὸ ‘πατὴρ’ ἔθηκεν"
+        self.assertIn(f"{quotation} {gloss}", malachi)
+        self.assertTrue(malachi.endswith(
+            "ὕστερον δὲ υἱοποιούμεθα, καὶ λοιπὸν ὁ κτίστης Θεὸς γίνεται καὶ πατὴρ ἡμῶν. "))
+        reduced = reply[:1352] + reply[1742:]
+        self.assertNotIn(quotation, reduced)
+        self.assertNotIn(gloss, reduced)
+        self.assertIn("πατὴρ κατὰ χάριν ὕστερον γίνεται· γίνεται δὲ, ὅταν οἱ κτισθέντες "
+                      "ἄνθρωποι, ὡς εἶπεν ὁ ἀπόστολος, λάβωσιν ‘εἰς τὰς καρδίας ἑαυτῶν "
+                      "τὸ Πνεῦμα τοῦ Υἱοῦ αὐτοῦ", reduced)
+        self.assertIn(example, reduced)
+        self.assertTrue(reduced.endswith(
+            "οὐδὲν ἧττόν εἰσι πάλιν οἱ ἄνθρωποι ποιήματα κατὰ φύσιν."))
+        self.assertIn(f"[II §59, p. 129]({xml}#L2590-L2597)", discussion)
+        for cue in ("Malachi 2:10", "πρῶτον", "δεύτερον", "ὕστερον δὲ υἱοποιούμεθα"):
+            self.assertIn(cue, discussion)
