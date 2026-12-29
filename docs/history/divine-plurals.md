@@ -334,12 +334,73 @@ might be saved through him. We need the surrounding sentence to
 judge the extent of the saying, just as we need “the Father said
 to him” to identify the speaker and addressee of the invitation.
 
+### When do we become sons?
+
+In II §31 we learn from “let us make” what God intends to do.
+Later in the same work Athanasius asks what we can learn about
+ourselves. If the God who made us also begot us, why distinguish
+a work from an offspring? The question bears on the Son himself.
+If the two words mean the same thing, calling him an offspring
+would give Athanasius no answer to someone who called him a creature.
+
+In [II §58](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
+(`arians-2 58`) Athanasius charges his opponents with just this
+equivalence. He addresses them directly (“you maintain”, *φάσκετε*).
+When he turns to Genesis, however, he explains how Moses forestalled
+an argument they might otherwise have had a pretext (*πρόφασιν*)
+to make. In that argument Moses first reported God saying
+*Ποιήσωμεν ἄνθρωπον*, “let us make a human being”, and afterwards
+said in his own voice (*μετὰ ταῦτα ἔφησε*), “You forsook the God
+who begot you.” On the proposed reading Moses can
+pass freely from making to begetting because the words are
+interchangeable. Take away this imagined argument and the charge
+remains. To credit the opponents themselves with this particular
+use of Genesis we would need independent testimony.
+
+Athanasius directs us to the order of the verbs within the song
+of Moses. Before “begot” in verse 18 comes “made” in Deuteronomy 32:6.
+Yet the very line he quotes there begins its list of deeds with
+the title **Father**. “Did not he himself, your Father, acquire you
+(*Πατὴρ ἐκτήσατό σε*), make you and create you?” A reader could
+take the title to belong to God already in the act of making us.
+We would then be sons from the outset, even if Moses waited twelve
+verses to speak of begetting. Equally, Moses could be reminding
+an ungrateful people of what the one they now call Father once
+did for them. The order of Moses’ sayings fits either account.
+What favours the second as a reading of Athanasius is his gloss on “begot”.
+He takes it to signify the kindness God showed human beings
+*μετὰ τὸ κτίσαι αὐτοὺς*, “after creating them”.
+
+When [II §59](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
+(`arians-2 59`) repeats *Ποιήσωμεν ἄνθρωπον*, the subject of the
+sentence framing the quotation has changed. **We** are made first,
+and later, on receiving the grace of the Spirit, **we** are said
+to be begotten. Where
+“afterwards” in the proposed argument dated a saying of Moses,
+“later” (*ὕστερον*) here tells us when the description applies.
+Even without the Genesis example we could recover Athanasius’s
+answer. He has [already explained](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2580-L2588)
+that God “later becomes Father by grace” (*πατὴρ κατὰ χάριν
+ὕστερον γίνεται*) when those he made receive the Spirit of his Son.
+At the close of §59 he insists that even then they remain works
+by nature.
+
+Consider someone who has received that gift. Both readings allow
+us to call this person a work and a son today. What [distinguishes
+them](../research/theory.md#how-much-must-accompany-the-conclusions)
+is whether we could have called the same person a son at creation.
+For Athanasius the gift makes the difference. That is why the two
+descriptions can hold together without either doing the work of
+the other, and why this account of human sonship gives us no date
+for the origin of the Word.
+
 The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-reuse)
 are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
 digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
-The references to Zechariah 1:17 and 1:12 follow Bright’s marginal
-notes. Neither the [scan](https://archive.org/details/orationsofstatha00atha)
-nor a separate text of Zechariah was consulted. Elsewhere the links
+The references to Zechariah 1:17 and 1:12, Genesis 1:26 and
+Deuteronomy 32:6 and 18 follow Bright’s marginal notes. Neither the
+[scan](https://archive.org/details/orationsofstatha00atha) nor
+separate biblical editions were consulted. Elsewhere the links
 accompanying local paraphrases serve as locators. None of these
 readings enters the registered dialogues.
 
