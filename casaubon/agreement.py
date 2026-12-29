@@ -290,8 +290,12 @@ def census(families):
 
 
 def comparison(families, pair, keys):
-    """Keep the four-witness illustration separate from the full computation."""
-    left, right = (families[q] for q in pair)
+    """Compare the full union and its restriction to keys.
+
+    Each family and each facet may be a finite one-shot iterable.
+    Normalize both sides before reusing them for incidence and boundaries.
+    """
+    left, right = (maximal(families[q]) for q in pair)
     info = incidence(left, right)
     n = betti1(left + right)
     if n != info["kernel"]:

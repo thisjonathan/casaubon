@@ -1077,24 +1077,51 @@ four withdrawals and two additions. The John experiments in the
 [documentary scale check](../../tests/test_presentations.py) each
 start with the unmodified collection.
 
-The order in which we list Gregory and Cyril cannot affect whether
-they share a premise. Both `triangle_class` and `incidence` accept
-finite iterables of facets, each itself a finite iterable of hashable,
-mutually sortable document labels. Either level may be read just once.
-Both functions retain the maximal nonempty sets of labels in sorted
-form before computing with them. Every face of a discarded subset
-already belongs to a retained facet, so this preserves both the
-triangle boundaries and the components of every intersection.
-In the [Passion and title example](../../tests/test_warrant_triangle_map.py),
-reversing every facet therefore leaves the Gregory–Cyril–553 loop
-nonzero. Supplying the two collections as iterators still gives three
-isolated witnesses in the intersection and one relation between their
-columns.
+Why does pairing the title with the human mind give no loop?
+Our [reading of Letter 101](../../sources/12-gregory/case.json) takes
+the human mind from Gregory’s answer to his opponent and the Marian
+title from an earlier passage. Reading only the maxim about healing
+would lose Gregory’s explicit affirmation of the mind. The [record for
+553](../../sources/06-one-nature/case.json) likewise draws on different
+passages, Anathemas 4–5 for the mind and 6 for the title. Keeping
+both passages in each document gives us the same edge between Gregory
+and 553 on both questions. Even if we list the
+suppliers of the mind claim in reverse order, that edge occurs only
+once in the union. It survives on its own when we select just these
+two witnesses. In the full intersection, 681 joins them in a filled
+triangle, while 451 stands alone. These two components meet different
+title components, so their columns are independent. The first Betti
+number is zero both locally and globally.
+
+The functions `comparison`, `triangle_class` and `incidence` accept
+finite iterables of facets, each a finite iterable of hashable,
+mutually sortable document labels. Either level
+may be read just once. Before comparing components or computing
+boundaries, `comparison` retains the maximal nonempty sets on each
+side and sorts their labels. Sorting gives each edge a single ordered
+pair of endpoints in the boundary calculation.
+
+Keeping only maximal sets has a different purpose. Under the
+[title rule](../../casaubon/corpus.py), 553 and [1994](../../sources/04-ephesus/case.json)
+can derive the title because both identify the Word as divine and
+affirm that Mary bore him in his humanity. Their edge already
+belongs to the larger group that
+grants the title directly. Omitting the smaller set from the table
+preserves the edge, though the table alone can no longer tell us
+about that second proof.
+
+Every discarded nonempty set lies in a retained facet, so the two
+complexes and hence their union and intersection keep exactly the
+same nonempty faces. In the [Passion and title example](../../tests/test_warrant_triangle_map.py),
+the three isolated witnesses in the intersection still give one
+relation, even when both collections arrive as iterators.
 
 What remains of that relation if we read only Gregory, Cyril XII,
 553 and Leo? A shared proof still belongs to every smaller group of
 its suppliers. Thus for a selection $W$, a nonempty family survives
 exactly when it lies in $F \cap W$ for some original facet $F$.
+If $F \subseteq G$, then $F \cap W \subseteq G \cap W$, so removing
+contained sets before selection preserves every such restriction.
 We must intersect **every** facet on both sides with the same $W$.
 For instance, the title facet also contains 681 and 1994. Dropping
 the whole facet would erase the agreement between Gregory and 553
