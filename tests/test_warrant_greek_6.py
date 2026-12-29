@@ -17,7 +17,7 @@ class HumanSonshipTests(unittest.TestCase):
             self.assertTrue(path.is_file(), path)
         from casaubon import patristics
 
-        for name in ("read_edition", "lookup_phrase"):
+        for name in ("read_edition", "lookup_phrase", "arians_2_page"):
             self.assertTrue(callable(getattr(patristics, name, None)), name)
         chapters = patristics.read_edition("arians-2")[2]
         phrase = "Ποιήσωμεν ἄνθρωπον"
@@ -50,11 +50,23 @@ class HumanSonshipTests(unittest.TestCase):
         reduced = reply[:2242] + reply[2420:]
         self.assertNotIn(phrase, reduced)
         self.assertIn("πατὴρ κατὰ χάριν ὕστερον γίνεται", reduced)
+        self.assertIn("ἄλλως γὰρ οὐκ ἂν γένοιντο υἱοὶ, ὄντες φύσει κτίσματα, εἰ μὴ", reduced)
         self.assertIn("οὐδὲν ἧττόν εἰσι πάλιν οἱ ἄνθρωποι ποιήματα κατὰ φύσιν", reduced)
 
         section = article.read_text(encoding="utf-8").partition(
             "### When do we become sons?")[2].split("\n#", 1)[0]
         discussion = " ".join(section.split())
+        xml = "../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml"
+        locations = {"58": (128, "L2536-L2556"), "59": (130, "L2607-L2617")}
+        for hit in result["hits"][1:]:
+            ref = hit["reference"]
+            page, lines = locations[ref]
+            with self.subTest(chapter=ref, page=page):
+                self.assertTrue(any(
+                    chapter == ref and start <= hit["start"] < hit["end"] <= end
+                    for chapter, start, end in patristics.arians_2_page(page)
+                ))
+                self.assertIn(f"[II §{ref}, p. {page}]({xml}#{lines})", discussion)
         for cue in ("arians-2 58", "arians-2 59", "Deuteronomy 32:6", "Πατὴρ ἐκτήσατό σε",
                     "order of Moses’ sayings", "sons from the outset", "independent testimony",
                     "when the description applies", "πρόφασιν", "μετὰ ταῦτα ἔφησε",

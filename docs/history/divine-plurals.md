@@ -343,9 +343,10 @@ a work from an offspring? The question bears on the Son himself.
 If the two words mean the same thing, calling him an offspring
 would give Athanasius no answer to someone who called him a creature.
 
-In [II §58](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
-(`arians-2 58`) Athanasius charges his opponents with just this
-equivalence. He addresses them directly (“you maintain”, *φάσκετε*).
+In [II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
+(`arians-2 58`) Athanasius addresses his opponents directly.
+“You maintain” (*φάσκετε*), he says, that *γέννημα* (“offspring”)
+and *ποίημα* (“work”) mean the same thing.
 When he turns to Genesis, however, he explains how Moses forestalled
 an argument they might otherwise have had a pretext (*πρόφασιν*)
 to make. In that argument Moses first reported God saying
@@ -371,17 +372,20 @@ What favours the second as a reading of Athanasius is his gloss on “begot”.
 He takes it to signify the kindness God showed human beings
 *μετὰ τὸ κτίσαι αὐτοὺς*, “after creating them”.
 
-When [II §59](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
+When [II §59, p. 130](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
 (`arians-2 59`) repeats *Ποιήσωμεν ἄνθρωπον*, the subject of the
 sentence framing the quotation has changed. **We** are made first,
 and later, on receiving the grace of the Spirit, **we** are said
-to be begotten. Where
-“afterwards” in the proposed argument dated a saying of Moses,
-“later” (*ὕστερον*) here tells us when the description applies.
-Even without the Genesis example we could recover Athanasius’s
-answer. He has [already explained](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2580-L2588)
+to be begotten. Where “afterwards” in the proposed argument dated
+a saying of Moses, “later” (*ὕστερον*) here tells us when the
+description applies.
+Neither use of the plural tells us whom God addresses.
+
+Earlier in §59 Athanasius [explains](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2580-L2589)
 that God “later becomes Father by grace” (*πατὴρ κατὰ χάριν
 ὕστερον γίνεται*) when those he made receive the Spirit of his Son.
+He goes on to say that they could not become sons unless they
+received that Spirit (*ἄλλως γὰρ οὐκ ἂν γένοιντο υἱοὶ … εἰ μὴ*).
 At the close of §59 he insists that even then they remain works
 by nature.
 
