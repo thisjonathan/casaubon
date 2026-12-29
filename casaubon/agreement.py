@@ -42,6 +42,20 @@ def edges(facets):
     return _faces(facets, 2)
 
 
+def edge_changes(before, after):
+    """Compare two (grounds, verdicts) pairs of facet families on shared labels.
+
+    Each family and facet may be a finite one-shot iterable. Return sorted
+    edge lists. verdict_only includes every pair lacking common grounds
+    in the new reading, even if it lacked them in the old reading too.
+    """
+    old_g, old_v = (edges(maximal(layer)) for layer in before)
+    new_g, new_v = (edges(maximal(layer)) for layer in after)
+    return dict(grounds_gained=sorted(new_g - old_g), grounds_lost=sorted(old_g - new_g),
+                verdicts_gained=sorted(new_v - old_v), verdicts_lost=sorted(old_v - new_v),
+                verdict_only=sorted(new_v - new_g))
+
+
 def _triangles(facets):
     return _faces(facets, 3)
 

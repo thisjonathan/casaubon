@@ -835,6 +835,34 @@ change his own answer about crucifixion from `OPEN` to `SUPPORTED`.
 On that hypothesis he could join Cyril XII and 553 in deriving P
 from K, filling the first triangle on common grounds.
 
+How much closer would that bring the witnesses to agreement? Count
+the pairs in which both witnesses affirm P but cannot prove it from
+premises they share. In the registered reading five witnesses affirm
+P, and six of their ten pairs fall into this category.
+[Comparing the pairs](../../tests/test_warrant_grounds_6.py)
+after either of two changes brings the count down to four.
+
+If *dicitur* merely reports the crucifixion, Leo ceases to agree
+on P with the other four witnesses. Two of those pairs had lacked a
+common proof, the ones linking Leo to 431 and to Gregory. The other
+two **lose** a common proof, since Leo can no longer appeal to K
+alongside Cyril XII or 553. If instead we keep Leo’s attribution
+and grant Gregory K, all ten pairs still agree on P. Two **gain** a
+common proof, Gregory with Leo and Gregory with 553. Gregory already
+shared P itself with Cyril XII, so a second route adds no new pair.
+
+We could bring the count down to two by withholding both Leo’s K
+and Gregory’s P, taking the adjective in Letter 101 to establish
+capacity alone. Only Cyril XII and 553 would still share a proof.
+Both agree with 431 on the event, but neither supplies 431’s argument
+from the suffering of Mary’s child and his identity with the Word.
+The apparent improvement comes entirely from losing witnesses. To
+ask whether the same readers can now argue together, we must track
+which pairs still affirm the conclusion as well as which share its
+grounds.
+
+Could the identity that carries suffering from the child to the Word
+at 431 also carry the attribution of a human mind?
 In the [Second Letter, on the union](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml),
 Cyril describes the flesh as *ἐμψυχωμένην ψυχῇ λογικῇ*, animated by
 a rational soul. The [local gloss](../../sources/05-chalcedon/README.md#L10)
