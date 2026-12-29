@@ -1,17 +1,35 @@
 # Who is the “we” in Genesis?
 
-When a king asks his advisers whether he should build a palace, who
-builds it? A listener might name the king, the architect or the people
-who laid the stones. A list of everyone present at the consultation
-would hardly settle the question. Yet identifying the audience of a
-speech has sometimes carried just this weight in readings of Genesis.
+In [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm) God says
+נַעֲשֶׂה אָדָם (“let **us** make a human being”), yet the narrator continues
+וַיִּבְרָא (“and **he** created”). If one God did the making, why say
+“us”? How the two forms came together as Genesis took shape remains
+open here. We can trace a different history by asking what readers
+thought each verb entitled them to conclude.
 
-In [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm), the
-proposal נַעֲשֶׂה אָדָם (“let us make a human being”) gives way to the
-narrator’s וַיִּבְרָא (“and he created”). The speaker uses a plural.
-The narrator uses a singular. One ancient attempt to explain how a
-single maker could issue a plural invitation takes us into a sculptor’s
-workshop.
+Suppose everyone God addresses has a share of the work. Must there
+be a second worker? [A sculptor](#the-sculptors-self-address) can say
+“let us make” to his own reason without calling in another craftsman.
+[Philo](#why-would-a-creator-employ-help) gives us stronger evidence
+for a division of labour. In *On Flight and Finding* the agents he
+calls God’s powers make the mortal part of the human soul. Yet in
+*On the Confusion of Tongues* he denies that God needs help to make
+anything.
+
+In [*Genesis Rabbah*](#what-does-consultation-settle), a collection of
+interpretations of Genesis by Jewish teachers, one account has the
+angels still debating when God announces that the human being is already
+made. Asking for advice could explain the plural even if the advisers
+did none of the work.
+
+When [Rabbi Samlai’s visitors](#what-did-the-visitors-hear) ask whether
+“us” implies several gods, he points to “he created”. That singular
+answers their objection, but it would fit “I will make” just as well.
+We might therefore expect readers facing the same objection at
+[Babel in Genesis 11](babel.md#which-verb-does-the-reader-choose) to
+point to the singular in the next verse, where God scatters the builders.
+The reply in the Babylonian Talmud looks back instead, from “let us
+descend” to “he descended”.
 
 ## The sculptor’s self-address
 
