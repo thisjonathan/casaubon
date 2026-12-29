@@ -283,6 +283,42 @@ def reader_partition(question: str, readers: Mapping[str, Iterable[str]], *,
     return frozenset(frozenset(group) for group in neighbors.values())
 
 
+@dataclass(frozen=True)
+class WithdrawalFailure:
+    """A retained family, including the baseline, and its failed comparison."""
+    offers: frozenset[frozenset[str]]
+    obstruction: AgreementObstruction
+
+
+def withdrawal_failure(question: str, readers: Mapping[str, Iterable[str]], *,
+                       baseline: Iterable[Iterable[str]], optional: Iterable[Iterable[str]],
+                       trial=False) -> WithdrawalFailure | None:
+    """Return None if every retention of optional offers admits an exact partition.
+
+    Each offer is a separate test from the same starts. Include the empty
+    addition in baseline to make the starting answers mandatory. Validate
+    all offers before returning even if the baseline already fails.
+    """
+    _, available, _ = _program(trial)
+    starts = {name: _choices(start, available) for name, start in readers.items()}
+    fixed = frozenset(_choices(s, available) for s in baseline)
+    extras = dict.fromkeys(_choices(s, available) for s in optional)
+
+    # Agreement on a union is the intersection of the component relations.
+    # Intersections preserve equivalence, so a failure needs at most one extra.
+    def families():
+        yield fixed
+        for offer in extras:
+            if offer not in fixed:
+                yield fixed | {offer}
+
+    for family in families():
+        result = reader_partition(question, starts, admissible=family, trial=trial)
+        if isinstance(result, AgreementObstruction):
+            return WithdrawalFailure(family, result)
+    return None
+
+
 def common_bridges(claim, *, trial=False, given=()):
     """Minimal additions to given permissions proving a sign in every text.
 

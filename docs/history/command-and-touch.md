@@ -537,6 +537,43 @@ The iron has made an exact grouping possible without settling the
 possessive in 7. It gives B access to a different passage where C’s
 inference about the meaning of the singular matters.
 
+### Which tests can the editor withdraw?
+
+An editor might hesitate to let the iron analogy decide which power
+Cyril names. Withdrawing that test alone leaves B in agreement with
+both readers who disagree in 7. Yet if the editor withdraws the divine
+reading of the possessive as well, all three agree again on their
+initial answers. Checking the full comparison and the initial answers
+would therefore miss the one selection that defeats a partition.
+
+Keep a family of tests fixed as a baseline and let the editor retain
+any selection of the others. **Every selection admits a partition
+exactly when the baseline does and each optional test added separately
+to the baseline does.** The blocks may change. To see why these checks
+suffice, write $R(F)$ for the pairs who agree on every test in $F$
+available to both. Then
+
+$$R(F \cup G) = R(F) \cap R(G).$$
+
+Indeed, a disagreement in the combined list occurs on some shared
+test in one list or the other. Each test starts from the same readings,
+so its availability and its answers survive the change of list. Any
+nonempty selection with the baseline is the union of the corresponding
+single additions to that baseline. If each gives an equivalence relation,
+their intersection does too, since each enforces reflexivity, symmetry
+and transitivity. The baseline covers the empty selection. Conversely,
+all the checks are themselves permitted selections.
+
+The [comparison](../../casaubon/reception.py) (`withdrawal_failure`)
+thus needs at most one more partition check than there are optional
+tests. It returns the failing family and its three readers, or `None`
+if every selection succeeds. With the initial answers and the iron
+test fixed, A and B remain together and C stands apart whether or
+not the editor offers the divine reading in 7. What keeps C apart
+is the further inference from one power to the meaning of the singular.
+A reader who grants that power could still take Cyril to name both
+activities together.
+
 ## Can the same gloss stand in all four works?
 
 Suppose the burning iron does identify the power at work in both

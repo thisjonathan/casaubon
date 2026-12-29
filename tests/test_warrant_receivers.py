@@ -136,6 +136,48 @@ class ReceiverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare([empty, {"unknown"}])
 
+    def test_partition_under_offer_withdrawal(self):
+        self.assertTrue(hasattr(reception, "withdrawal_failure"))
+        self.assertTrue(hasattr(reception, "WithdrawalFailure"))
+        starts = {"A": set(), "B": {HUMAN}, "C": {POWER}}
+        empty, divine, iron = frozenset(), frozenset({DIVINE}), frozenset({IRON})
+        broad = frozenset({BROAD})
+
+        def check(baseline, optional):
+            readers = {name: iter(start) for name, start in starts.items()}
+            failure = reception.withdrawal_failure(
+                REFERENCE, readers, baseline=map(iter, baseline),
+                optional=map(iter, optional), trial=True)
+            failures = {}
+            for size in range(len(optional) + 1):
+                for retained in combinations(optional, size):
+                    family = frozenset(baseline + retained)
+                    result = reception.reader_partition(REFERENCE, starts, trial=True,
+                                                       admissible=family)
+                    if isinstance(result, reception.AgreementObstruction):
+                        failures[family] = result
+            if failures:
+                self.assertIsInstance(failure, reception.WithdrawalFailure)
+                self.assertIn(failure.offers, failures)
+                self.assertEqual(failure.obstruction, failures[failure.offers])
+                self.assertEqual(len(failure.offers), min(map(len, failures)))
+            else:
+                self.assertIsNone(failure)
+            return failure
+
+        full = reception.reader_partition(REFERENCE, starts, trial=True,
+                                          admissible=(empty, divine, iron))
+        self.assertEqual(full, {frozenset({"A", "B"}), frozenset({"C"})})
+        failure = check((empty,), (iron, divine))
+        self.assertEqual(failure.offers, {empty, divine})
+        self.assertEqual(failure.obstruction, reception.AgreementObstruction(
+            ("A", "B", "C"), divine, frozenset({"op7"})))
+        self.assertEqual(check((empty, divine), (iron, broad)), failure)
+        self.assertIsNone(check((empty, iron), (divine, broad)))
+        with self.assertRaises(ValueError):
+            reception.withdrawal_failure(REFERENCE, starts, trial=True,
+                                         baseline=(empty, divine), optional=[{"unknown"}])
+
     def test_distinction_after_losing_one_work(self):
         self.assertTrue(hasattr(reception, "distinguishing_bridges"))
         distinguish = reception.distinguishing_bridges
