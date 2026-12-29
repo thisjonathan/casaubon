@@ -265,6 +265,50 @@ from delegation, this passage exposes the cost of the inference.
 Whether a particular task is fitting for a ruler differs from whether
 he could accomplish it.
 
+### Who gets credit if the builders improve?
+
+At Babel the very reason for entrusting work to others raises a
+difficulty. In the [local account of *Confusion* §§180–182](babel.md#who-takes-responsibility)
+others inflict the punishment so that God remains the source of good.
+Yet §171 allows that correcting wrongdoing can itself do good. If the
+builders mend their ways, has God entrusted a good work to others?
+
+Much depends on what we count as the work. A reader might give
+credit for a cure only to the person who administers the remedy. On that reading,
+assigning the penalty to others would exclude God from credit even
+if the builders improved. Another reader could take the purpose of
+the arrangement as a reason to credit God with whatever good the
+penalty achieves, while leaving its infliction to others. Both can
+accept the same account of who punished the builders and what happened
+to them. **Even evidence that the correction succeeded would leave
+the dispute about credit intact.**
+
+The [comparison](../../tests/test_warrant_plural_3.py) is an instance
+of the [test for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions).
+Any answer drawn solely from the executor and the outcome must agree
+in the two accounts. To distinguish them we have to retain how each
+reader assigns credit.
+
+What if we start instead from a denial of credit? Suppose we know
+only that others inflicted the penalty and that credit
+belongs exclusively to those who inflict it. We can then deny God
+credit without deciding whether anyone benefited. To deny the benefit
+as well would take a further premise, for example that a punishment
+inflicted by others never helps its recipients.
+
+The [local record](../../casaubon/plurals.py) takes the stated purpose
+to explain the choice of executors. It leaves both the builders’
+improvement and God’s credit for it unsettled. Our evidence is the
+English paraphrase alone. Neither the
+[linked translation](https://www.earlychristianwritings.com/yonge/book15.html)
+nor the Greek was consulted. A reader might hear §171 as anticipating
+this very punishment. That would give us grounds to say the builders
+*could* benefit. We would still want a report of their reform and
+wording that assigns its good to God or reserves it to the executors.
+The distinction matters already in Genesis 1, where Philo’s reason
+for dividing the work turns on what the creature can choose. Would
+another reader divide the work even for creatures incapable of blame?
+
 ## Who made the animals?
 
 [Julian, *Against the Galilaeans* I](https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm)

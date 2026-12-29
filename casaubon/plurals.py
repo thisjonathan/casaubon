@@ -145,6 +145,37 @@ def assess_need(scene: Model) -> dict[tuple, str]:
     }
 
 
+# Confusion §171 speaks generally. Only §§180–182 supply the occasion
+# for the execution and its purpose.
+CORRECTION_BASELINE = frozenset({
+    "correction_can_help", "others_execute", "preserve_divine_goodness",
+})
+
+
+def correction_supports() -> Basis:
+    """Editorial trials for the benefit of the Babel penalty to the builders.
+
+    The purpose explains the choice of executors. It supplies no permission
+    to credit God with a particular good outcome.
+    """
+    inputs = CORRECTION_BASELINE | {
+        "apply_to_babel", "actual_benefit", "credit_good_to_god",
+        "executor_only_credit", "delegation_excludes_benefit",
+    }
+    return supports(inputs, {
+        "scope": Rule(("correction_can_help", "apply_to_babel"), "possible_benefit",
+                      "The possibility of correction extends to this penalty."),
+        "actuality": Rule(("actual_benefit",), "possible_benefit",
+                          "What benefited the builders could benefit them."),
+        "credit": Rule(("actual_benefit", "credit_good_to_god"), "divine_credit",
+                       "Credit God with the good achieved through correction."),
+        "exclusive": Rule(("others_execute", "executor_only_credit"), "!divine_credit",
+                          "Only those who inflict the penalty can receive credit."),
+        "exclude": Rule(("others_execute", "delegation_excludes_benefit"), "!actual_benefit",
+                        "A penalty inflicted by others does no good to the builders."),
+    })
+
+
 def babel_supports() -> Basis:
     """Editorial trials for Against Julian IV.15, with sufficiency borrowed from I.33."""
     inputs = {"trinitarian", "hinders_building", "equal_honour", "exhaustive_address",
