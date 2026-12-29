@@ -319,6 +319,41 @@ def withdrawal_failure(question: str, readers: Mapping[str, Iterable[str]], *,
     return None
 
 
+def profile_bridges(required: Iterable[tuple[str, str]], *,
+                    forbidden: Iterable[tuple[str, str]] = (),
+                    trial=False, given=(), admissible=None):
+    """Minimal shared additions proving every required and no forbidden sign.
+
+    Each pair is (work, sign), with ! marking a denial. Unlisted signs
+    are unconstrained. Keep all local clauses. If supplied, admissible
+    lists complete assignments, of which only extensions of given qualify.
+    An empty family means impossible, {frozenset()} needs no addition.
+    """
+    _, available, _ = _program(trial)
+    given = _choices(given, available)
+    works = acts()
+
+    def routes(work, sign):
+        if work not in works:
+            raise ValueError(f"Unknown work {work!r}")
+        return {g.bridges for g in grounds(work, sign, trial=trial)}
+
+    proofs = {given}
+    for work, sign in required:
+        local = routes(work, sign)
+        unions = (prior | route for prior in proofs for route in local)
+        proofs = theory.minimal(s for s in unions if not _RIVALS <= s)
+    blocks = {route for work, sign in forbidden for route in routes(work, sign)}
+
+    # Shrinking to a proof cannot introduce a forbidden sign, but the
+    # smaller assignment may itself be absent from a supplied family.
+    candidates = proofs
+    if admissible is not None:
+        choices = (_choices(s, available) for s in admissible)
+        candidates = (s for s in choices if any(p <= s for p in proofs))
+    return theory.residual((s for s in candidates if not any(b <= s for b in blocks)), given)
+
+
 def common_bridges(claim, *, trial=False, given=()):
     """Minimal additions to given permissions proving a sign in every text.
 
@@ -326,14 +361,7 @@ def common_bridges(claim, *, trial=False, given=()):
     requires no further permission. Combine permissions only after finding
     the separate proofs, so no document can borrow another's clauses.
     """
-    _, available, _ = _program(trial)
-    given = _choices(given, available)
-    family = {given}
-    for act in acts():
-        routes = grounds(act, claim, trial=trial)
-        unions = (prior | route.bridges for prior in family for route in routes)
-        family = theory.minimal(s for s in unions if not _RIVALS <= s)
-    return theory.residual(family, given)
+    return profile_bridges(((act, claim) for act in acts()), trial=trial, given=given)
 
 
 def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
@@ -343,22 +371,11 @@ def unopposed_bridges(claim, *, trial=False, given=(), admissible=None):
     compatible choices. Only sets extending given qualify. An empty family
     means impossible, while {frozenset()} means given already works.
     """
-    _, available, _ = _program(trial)
-    given = _choices(given, available)
-    routes = common_bridges(claim, trial=trial, given=given)
+    works = acts()
     opposite = claim[1:] if claim.startswith("!") else "!" + claim
-    forbidden = {g.bridges for act in acts() for g in grounds(act, opposite, trial=trial)}
-
-    # Without further restrictions, shrinking to a proof cannot add opposition.
-    # A supplied family, however, need not contain that smaller assignment.
-    if admissible is None:
-        candidates = (given | route for route in routes)
-    else:
-        candidates = (_choices(s, available) for s in admissible)
-    solutions = (s for s in candidates
-                 if given <= s and any(route <= s for route in routes)
-                 and not any(block <= s for block in forbidden))
-    return theory.residual(solutions, given)
+    return profile_bridges(((act, claim) for act in works),
+                           forbidden=((act, opposite) for act in works),
+                           trial=trial, given=given, admissible=admissible)
 
 
 def _joint_withdrawals(joint, given, allowed_cuts, claim, opposite, trial):

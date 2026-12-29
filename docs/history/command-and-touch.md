@@ -442,6 +442,44 @@ unopposed divine reference throughout, the reader must also take that
 power to exhaust the meaning of the singular and withhold the broad
 exclusion in the early works.
 
+### What would count as a change of gloss?
+
+If the hand conveys the power of the command, why should Maximus ever
+have taken Cyril to name both activities together? Consider the difference
+between explaining how the girl rose and explaining why Cyril said
+“one.” At 101A–D in *Opusculum* 8 the iron can answer the first question
+while the disclosure of union answers the second. To follow van Loon’s
+account of the early gloss we must still take what the singular teaches
+about the two activities to tell us which activities it names.
+
+Keep the bodily reading in 7 and ask for one divine efficacy and
+continuing human activity throughout. Require the joint gloss in 8 and
+7 and the divine gloss in the *Disputation* and 9, with no positive
+grounds for the rival in each place. There is just one minimal way
+to do this. Alongside the inferences from iron and cooperation we need
+the step from lesson to reference. It serves both early works because
+each independently says that the singular teaches union. The later
+identifications already supply their own warrant.
+
+Why insist on the absence of rival support? A reader who also lets
+efficacy determine reference can now defend **both glosses in each
+early work**. Every passage still supports the gloss assigned to it
+in the proposed chronology, yet the same evidence would sustain divine
+reference throughout. Conversely, demanding that Maximus explicitly
+reject the rival everywhere asks too much of these excerpts. Even if
+we extend both early prohibitions to divine reference alone, neither
+later record denies the joint gloss. The objection to one operation
+natural to both natures in the *Disputation* at 344A–345C would have
+to reach even a reading that preserves two distinct activities in
+union. The dossier gives us no such extension.
+
+The [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
+applies here by pairing each requested sign with its work. Combine
+the permissions needed for one local proof of each request, then
+discard any choice that also supplies a local proof of a forbidden
+sign. Leaving a rival open in a fragment suffices for this comparison.
+It gives us no warrant for attributing a repudiation to Maximus.
+
 ### Would the disagreement survive the loss of either early work?
 
 The disputed possessive in 7 matters even to readers who disagree
@@ -851,6 +889,15 @@ print(read("op7", trial=COOPERATION_TRIAL, bridges=bodily | {"union-conveys-comm
 for claim in ("divine-both", "divine-referent"):
     print(unopposed_bridges(claim, trial=COOPERATION_TRIAL, given=bodily))
 ```
+
+For the [change of gloss](#what-would-count-as-a-change-of-gloss),
+`profile_bridges` takes pairs of work and signed claim in `required`
+and `forbidden`. To exclude positive support for a rival put its
+affirmation in `forbidden`. To demand a denial put the sign prefixed
+with `!` in `required`. The [chronology tests](../../tests/test_warrant_receiver_4.py)
+also restrict `admissible` to complete assignments that omit the
+unrestricted minimum. Only after testing those assignments do we
+minimize what the reader adds to `given`.
 
 For unopposed agreement, `unopposed_bridges` accepts a question or its
 denial prefixed with `!`. With all clauses fixed, the original comparison
