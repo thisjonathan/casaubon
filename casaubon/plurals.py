@@ -219,6 +219,33 @@ def readings() -> dict[str, Model]:
     }
 
 
+class ImageWitnesses(NamedTuple):
+    """Outsiders whose image each editorial inference would attribute to the human."""
+    no_bridge: frozenset[str]
+    address: frozenset[str]
+    help: frozenset[str]
+    either: frozenset[str]
+    both: frozenset[str]
+
+
+def image_witnesses(addresses: set[tuple[str, str, str]],
+                    helps: set[tuple[str, str, str]], *,
+                    occasion: str, product: str) -> ImageWitnesses:
+    """Test positive (outsider, occasion, product) reports for one speaker.
+
+    The caller supplies only outsiders in a hypothetical reading of I.32–33.
+    An empty result leaves the attribution undecided.
+    """
+    def participants(rows):
+        return frozenset(who for who, when, what in rows
+                         if when == occasion and what == product)
+
+    invited = participants(addresses)
+    contributors = participants(helps)
+    return ImageWitnesses(frozenset(), invited, contributors,
+                          invited | contributors, invited & contributors)
+
+
 class ProductionAssessment(NamedTuple):
     reason: bool
     forecast: bool

@@ -1288,6 +1288,38 @@ their image. A passage giving the powers that standing and that task
 would bring Philo’s example within the narrower objection. Until then
 I.32 still matters even to a reader convinced of divine sufficiency.
 
+But why would the human bear a helper’s image at all? Suppose we
+grant that the human bears the image of both Father and Son and ask
+what would warrant adding an outsider. For the sake of the question
+we depart from Cyril’s self-address in I.32 and allow the very help
+he rejects in I.33. Suppose an editor counts an outsider among the
+models for the human if **the maker invites that outsider and the
+outsider helps make that human**. A stronger reading of the possessive
+would include everyone addressed in “let us make”. On that reading
+“our” already settles whose image the human will bear before anyone
+takes up the invitation.
+
+With only one outside group in view, hearing that the maker invited
+someone and that someone helped would satisfy either reader. Now
+[separate the two roles](../../tests/test_warrant_plural_10.py).
+The maker invites X to make Adam, but X stands by while Y helps
+without an invitation. A reader who takes the address alone to
+settle the question includes X, while one who looks to the work
+alone includes Y. Accept either ground and both qualify.
+**Neither outsider meets the joint condition.** As in the
+[test for a fixed choice](../research/theory.md#a-criterion-for-a-fixed-selection),
+the same name must occur on both lists for the same work. If X joins
+Y in making Adam, X qualifies. A report that X helped make Eve
+would leave the gap intact, as would a report of work on Adam
+on a different occasion.
+
+Failure to find that name gives us no denial that the human bears
+an outsider’s image. Indeed, Cyril might take the unity of the speaker
+to explain why the image cannot be reserved to Father or Son alone.
+To extend his argument to an invited bystander we would need evidence
+that he includes someone in “our” on the strength of the address
+alone, even when that person takes no part in making the human.
+
 ### Does the invitation name everyone who acts?
 
 At [Babel](babel.md#who-takes-responsibility) Cyril returns to the
