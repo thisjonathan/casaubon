@@ -526,10 +526,46 @@ into a single witness would give a very peculiar account of the meeting.
 | Passage | What the speaker contributes |
 | --- | --- |
 | 8.3 | The suggestions include the works of heaven and earth, the works of each day and God's own heart. The last puts pressure on the assumption that consultation always involves someone else. |
-| 8.4–5 | One account has God consult ministering angels. In Rav Huna's telling, the angels are still debating when God announces that the human has already been made. Their deliberation supplies no completed vote on which the act had to wait. |
+| 8.4–5 | One account has God consult ministering angels. In Rav Huna's telling, the angels are still debating when God announces that the human has already been made. |
 | [8.7](https://www.sefaria.org/Bereshit_Rabbah.8.7) | The souls of the righteous are consulted. The appeal to 1 Chronicles 4:23 reaches beyond the making of Adam to the works of creation. |
 | 8.8 | Moses worries about the inference a reader might draw from the plural. The answer makes consultation by a superior with an inferior an example for human conduct. |
 | 8.9 | Rabbi Samlai (also transliterated Simlai) answers the question about multiple deities by pointing to the singular verb and possessive in 1:27. His students, dissatisfied after the visitors leave, ask what he would tell them. He distinguishes the formation of Adam and Eve from later generation, which involves a man, a woman and the divine presence. |
+
+### Could an angel have assented in time?
+
+If the angels are still debating, how much of their advice can God
+already have heard? In the local paraphrase of Rav Huna’s account,
+the announcement comes after the making is complete. Any assent
+that **closes the debate** would come later still. What rules out
+waiting for that assent is the force of “already”. Set aside for a
+moment what God announces and keep only the fact that he speaks
+during the debate. The angels could then reach agreement after he
+speaks and God could finish the work after they agree.
+
+But one angel might have spoken in favour while others continued
+to argue. Suppose the debate began, an angel agreed, God finished
+making the human and then announced it. Move that angel’s reply
+to just after completion, leaving the announcement last. Both
+histories fit the same [record of whom God consulted](../../casaubon/plurals.py),
+yet only in the first did the angel assent in time to be heard
+before completion. This is an instance of the
+[conditional response bound](../research/theory.md#how-much-must-accompany-the-conclusions).
+For an individual assent we can recover the answer with one extra
+bit of information, whether the reply preceded completion. The two
+histories show why we cannot do so from the consultation alone.
+Neither history tells us when the work began or whether the advice
+influenced it.
+
+The [chronology test](../../tests/test_warrant_plural_4.py) takes the
+start of the debate as the onset of consultation. Without supplying
+an assent at all, we can place that onset before, at or after
+completion, provided the debate is under way when God speaks.
+Only the first possibility survives if we require prior counsel.
+Silence about assent gives us no refusal, and the distinction
+between an individual reply and a closing vote is ours. To decide
+whether God could have obtained binding consent early, we would
+need wording that tells us whose agreement sufficed even as others
+continued to debate. The linked edition was not consulted.
 
 ### What did the visitors hear?
 

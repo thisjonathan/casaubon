@@ -1,6 +1,7 @@
 """Local readings in docs/history/divine-plurals.md and babel.md."""
 
 from dataclasses import dataclass
+from itertools import product
 from typing import NamedTuple
 
 from .corpus import Rule
@@ -121,6 +122,49 @@ def readings() -> dict[str, Model]:
             rejects_help={("maker", "other gods", "human")},
             denies_need={("maker", "other gods", "human")}),
     }
+
+
+class ConsultationOrder(NamedTuple):
+    """Event ranks for Genesis Rabbah 8.4–5. Equal ranks indicate a tie."""
+    onset: int
+    completion: int
+    announcement: int
+    assent: int | None = None
+
+    @property
+    def prior_assent(self) -> bool | None:
+        """An unreported assent leaves priority undecided."""
+        return None if self.assent is None else self.assent < self.completion
+
+
+def consultation_orders(assent: str | None = None, *, prior_counsel: bool = False,
+                        completed_before_announcement: bool = True) -> set[ConsultationOrder]:
+    """Trial chronologies for one debate, independent of the consultation row.
+
+    Closing assent follows the announcement. Individual assent need only
+    follow the onset of debate. By default no assent event is supplied.
+    """
+    if assent not in (None, "closing", "individual"):
+        raise ValueError("Expected 'closing', 'individual' or None for assent")
+    size = 3 if assent is None else 4
+    orders = set()
+    for ranks in product(range(size), repeat=size):
+        # Keep one representative per weak order, with no gaps from zero.
+        if len(set(ranks)) != max(ranks) + 1:
+            continue
+        row = ConsultationOrder(*ranks)
+        if row.onset >= row.announcement:
+            continue
+        if completed_before_announcement and row.completion >= row.announcement:
+            continue
+        if prior_counsel and row.onset >= row.completion:
+            continue
+        if row.assent is not None:
+            after = row.announcement if assent == "closing" else row.onset
+            if row.assent <= after:
+                continue
+        orders.add(row)
+    return orders
 
 
 class Contribution(NamedTuple):
