@@ -1,19 +1,44 @@
 # How readers made arguments out of texts
 
-When two writers quote the same words, do they mean to settle the
-same question? These essays follow a passage through the hands of
-its readers. For a chronological account of the disputes, see
-[From Nicaea to Cairo](../history.md).
+“Let us make a human being,” God says in [Genesis 1:26–27](divine-plurals.md).
+Yet when the narrator tells us who did the work, we read “and he
+created.” If an invitation gives everyone addressed a share in the
+work, where have the other makers gone?
 
 ## Why would one maker say “let us”?
 
-In [Genesis 1:26–27](divine-plurals.md) a plural invitation gives
-way to a singular account of creation. Three very different arguments
-turn on what we take an invitation to imply.
+“Come, let us make,” says a sculptor who has already worked out the
+proportions of his statue and prepared the bronze. In the
+[Greek of Eusebius’s *Against Marcellus* 2.2.38](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788),
+look for *ποιήσωμεν* (“let us make”) twice. The first time the
+sculptor goes on to speak of a statue. The second time God says
+*ποιήσωμεν ἄνθρωπον* (“let us make a human being”). The marks » «
+in this edition pick out the words from Genesis.
 
-* [A sculptor talks to his own reason](divine-plurals.md#the-sculptors-self-address).
-  The comparison survives in the work of a critic. How can we tell
-  whose argument it is?
+Why put the same verb in the sculptor’s mouth? If “come” called
+another craftsman into the workshop, the comparison would give us
+two makers after all. But [the sculptor addresses his own reason](divine-plurals.md#the-sculptors-self-address),
+already at work when he calculated the proportions. The Greek word
+*logos* can mean both “reason” and “word”. As the sculptor speaks
+to the reason by which he plans the statue, so God speaks to his
+own Word, through whom he creates. The plural alone cannot tell
+us how many workers there are.
+
+The quotation marks help us find Genesis, but whose explanation
+have we just read? After several extracts [Eusebius names Marcellus
+and objects to his teaching](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L797-L800).
+His charge that Marcellus has disowned the Son of God looks back
+over the passages he has assembled. It gives us reason to attribute
+the comparison to Marcellus without taking Eusebius’s decision to
+quote it as an endorsement. Elsewhere in the same work,
+[Marcellus asks his readers for more proofs](two-speakers.md#where-the-quotation-begins).
+Eusebius introduces the request by saying that Marcellus meant to
+overturn the claim that the Son came into being before the ages.
+The request itself leaves that claim unnamed.
+
+Two other readings of Genesis bring out the difference between
+explaining the plural and deciding who did the work.
+
 * [Philo divides the work](divine-plurals.md#why-would-a-creator-employ-help).
   The human capacity for wrongdoing gives him a reason to do so.
   [An irrational animal](divine-plurals.md#who-made-the-animals) tests
@@ -29,48 +54,41 @@ reader chose an answer.
 
 ## What counts as a witness?
 
-“That is the reason why” opens the paragraph on Mary’s titles in the
+Where we begin quoting can also change which arguments two texts
+share. “That is the reason why” opens the paragraph on Mary’s titles in the
 [Catholic–Assyrian declaration of 1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html).
-An anthology of titles might start its excerpt here. A reader asking
-why either church accepts the other’s language has good reason to
-start earlier.
+An excerpt beginning here loses the reason to which “that” points.
+The [local record](../../sources/04-ephesus/case.json#L37-L50) keeps
+the titles with the claim that the Word is God and that Mary bore
+him as a human being. Under the [editor’s rule](../../casaubon/corpus.py#L76-L77)
+those two premises suffice to infer *Theotokos* (“Mother of God”).
+If we take the titles separately, we have to keep *Theotokos*
+itself to reach the same conclusion.
 
-The difference shows up in a [triangle of agreements](../research/agreement-topology.md#what-counts-as-one-witness).
-When we keep the argument and titles together, the declaration shares
-*Christotokos* (“Mother of Christ”) with Nestorius and an affirmation
-of union with Cyril. Cyril and Nestorius agree that Mary did not give
-birth to the Word in his divinity. Does Nestorius also affirm union?
-In [their correspondence](https://ldysinger.com/@magist/0431_Ephes_ec3/02_ephes-txts.htm)
-he welcomes the *conjunction* of the natures in one person. Cyril’s
-third letter objects that “conjunction” falls short of “union”.
-Counting them as equivalent in this comparison fills the triangle.
+That choice changes a [triangle of agreements](../research/agreement-topology.md#what-counts-as-one-witness).
+With the passage intact, the declaration shares the title
+*Christotokos* (“Mother of Christ”) with Nestorius and the union
+of divinity and humanity in Christ with Cyril. Cyril and Nestorius
+agree that Mary did not give birth to the Word in his divinity.
+The triangle depends on how we read [their correspondence](https://ldysinger.com/@magist/0431_Ephes_ec3/02_ephes-txts.htm).
+In his third letter Cyril argues that the “conjunction” of divinity
+and humanity that Nestorius accepts falls short of union. If we count
+the two expressions as equivalent, all three witnesses affirm union.
 
-What singles out these three claims? Across 43,680 triples, this is
-the only loop that survives both starting from the indispensable
-premises of each passage and passing to the conclusions of whole
-documents. The [calculation](../../tests/test_passage_scale.py)
-uses 37 passage labels in 22 selected documents. Each entry counts
-triples for which a loop on common grounds survives the comparison
-with agreement on conclusions.
-
-| Unit of comparison | Indispensable premises | Recorded premises | All consequences as premises |
-| --- | ---: | ---: | ---: |
-| Documents throughout | 213 | 246 | 270 |
-| Passages throughout | 2 | 5 | 8 |
-| Passages grouped into documents | 1 | 2 | 4 |
-
-Separate the titles first and *Theotokos* (“Mother of God”) becomes
-indispensable in that paragraph. In the combined passage we could
-infer it from the account of who was born. One loop still survives,
-but Gregory of Nazianzus now takes Cyril’s place. Gregory shares
-*Theotokos* with the declaration and the denial of divine suffering
-with Nestorius. The phrase that opens the paragraph gives us a
-textual reason to question precisely the cut that produces this result.
+Keeping Cyril’s distinction, the [comparison](../../tests/test_passage_scale.py)
+begins with the premises each passage needs and checks which agreements
+survive when we consider the documents as a whole. Separating the titles
+puts Gregory of Nazianzus in Cyril’s place. Gregory shares *Theotokos*
+with the declaration and the denial of divine suffering with Nestorius.
+Counting triangles would hide the change in what the three writers share.
 
 ## How far does a quotation carry?
 
-A controversy can preserve words that would otherwise have disappeared.
-It can also be hard to hear the quoted speaker over the person quoting them.
+In the workshop example the change from a statue to a human being
+helps us hear where the sculptor’s words give way to Scripture.
+The first two essays below ask how we recognize a change of speaker
+when a critic quotes an opponent. The others follow what happens
+when the ending of a letter or the scope of a single word is in doubt.
 
 | A difficulty in the text | Where the argument turns |
 | --- | --- |
@@ -103,4 +121,4 @@ of what gave life stayed the same?
   about God](reasoning-about-god.md), [what escapes our grasp](negative-language.md)
   and what it means to ask [when the Son was begotten](generation.md).
 
-[Greek and Latin editions](../../sources/_texts/README.md) · [Worked disputes](../studies/README.md) · [Research findings](../research/README.md) · [All guides](../README.md)
+[From Nicaea to Cairo](../history.md) · [Greek and Latin editions](../../sources/_texts/README.md) · [Worked disputes](../studies/README.md) · [Research findings](../research/README.md) · [All guides](../README.md)
