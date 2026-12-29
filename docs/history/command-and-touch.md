@@ -972,6 +972,30 @@ van Loon’s developmental reading available.
 
 ## Reproducing the comparison
 
+Does the passage itself tell us what Cyril calls one? With no further
+permissions, the ordinary reading answers yes in both the reply and
+*Opusculum* 9. The conditional reading of the reply leaves that question
+open even though it affirms the efficacy of command and touch. In 9
+the question also stays open if we take the analogy of fire acting
+through matter to establish only that touch conveys life. Neither
+narrower reading denies the identification.
+
+To reproduce these differences, first choose the local rules with
+`trial`. The default `False` keeps the ordinary reading and `True`
+makes the inference from the iron optional. The named variants of
+the iron trial are `"cooperation"` for 7, `"medium"` for 9 and
+`"cooperation-medium"` for both changes together. Starting instead
+from the ordinary rules, `"pyrrhus"` treats the disputed words as
+quotation and `"pyrrhus-conditional"` accepts their account of efficacy.
+Both change only the reply.
+
+Within that selection, `read` adds the permissions supplied in `bridges`,
+while `grounds` finds the minimal combinations of clauses and permissions
+that would establish a sign. An empty set of permissions therefore leaves
+the chosen rules in force. An unrecognized trial name raises `ValueError`
+even for a profile with no requirements. Otherwise a misspelling could
+silently restore the very identification under examination.
+
 The [order check](../../tests/test_warrant_consistency.py) compares
 both sequences with direct conditions for the six rows under all
 16 ordinary choices of permissions. To inspect the two sequences

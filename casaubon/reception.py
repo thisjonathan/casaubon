@@ -151,6 +151,8 @@ def _program(trial, act=None):
         return QUESTIONS + ("flesh-essential",), MEDIUM_BRIDGES, rules
     if trial == COOPERATION_TRIAL:
         return QUESTIONS + ("flesh-essential",), COOPERATION_BRIDGES, _COOPERATION_RULES
+    if isinstance(trial, str):
+        raise ValueError(f"Unknown reception trial {trial!r}")
     if trial:
         return QUESTIONS + ("flesh-essential",), TRIAL_BRIDGES, _TRIAL_RULES
     return QUESTIONS, BRIDGES, RULES
