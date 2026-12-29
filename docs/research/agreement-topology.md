@@ -654,10 +654,46 @@ are $r>0$ rows with crossings, adding the first crossing to each of
 the other $r-1$ gives the remaining independent kernel generators.
 If no row meets both sides, the verdict class has no preimage.
 
-In the [registered comparison](../../tests/test_warrant_grounds_1.py),
-431 stands alone in $X$ and meets birth. The component containing
-Cyril XII and Leo has two separate contacts with mind, Gregory and
-553. Their pair dies, and the isolated birth contact has no partner.
+What if the arguments for suffering already form a loop before we
+ask about mind or birth? The contacts still decide whether a class
+crosses from mind to birth, but they can miss a loss within suffering
+itself. The [merger argument](#which-loops-survive-a-merger) applies
+again because $W=Y\cup Z$ is contractible. Put $L=X\cap W$ and let
+$E$ be the space of contact selections even in each component of $X$.
+The same exact sequence now gives
+
+$$
+0\longrightarrow H_1(X)/\operatorname{im}(H_1(L)\to H_1(X))
+\longrightarrow H_1(X\cup W)\longrightarrow E\longrightarrow 0.
+$$
+
+Every even selection therefore lifts to a class on grounds. Two
+lifts differ by a class from $X$, which bounds in the full simplex
+on the vertices of $X$. Hence the crossing test gives the image
+rank for **any** $X$ under the same intersection hypotheses. The
+dimension of the left term adds equally to the source and the kernel.
+The optional call `component_map(X, Y, Z, allow_internal=True)` reports
+this contribution as `internal`. We subtract the rank of the map from
+$H_1(L)$ because a loop in $L$ that already bounds in $X$ costs
+nothing when we adjoin $W$.
+
+To see the two stages of loss, let $Y$ be the simplex on $abce$
+and $Z$ the edge $de$. Compare the graphs with edges $ab,bc,ac,cd$
+and $ab,bc,cd,ad$. Each has a single component with one contact
+on $a,b,c$ and another at $d$. In the first graph $Y$ fills the
+triangle $abc$ as soon as we form the grounds complex. In the second,
+the contact on $a,b,c$ is only a path. The circuit $abcda$ survives
+on grounds and dies when verdicts fill $abcd$. Thus both graphs
+supply one crossing, yet the second has two independent classes on
+grounds where the first has one. Only the second loses a class in
+the passage to verdicts.
+
+In the [registered comparison](../../tests/test_warrant_grounds_1.py)
+the suffering complex has no internal loop. Its filled simplex on
+553, Cyril XII and Leo meets the edge from Cyril XII to Gregory
+only at Cyril XII, while 431 stands alone and meets birth. Gregory
+and 553 give the larger component two separate contacts with mind.
+Their pair dies, and the isolated birth contact has no partner.
 This accounts for both the one-dimensional kernel and the
 one-dimensional cokernel.
 
