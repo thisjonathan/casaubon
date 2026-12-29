@@ -178,6 +178,45 @@ class ReceiverTests(unittest.TestCase):
             reception.withdrawal_failure(REFERENCE, starts, trial=True,
                                          baseline=(empty, divine), optional=[{"unknown"}])
 
+    def test_minimum_withdrawal(self):
+        self.assertTrue(hasattr(reception, "minimum_withdrawal"))
+        self.assertTrue(hasattr(reception, "MinimumWithdrawal"))
+        starts = {"A": set(), "B": {HUMAN}, "C": {POWER}}
+        empty, divine = frozenset(), frozenset({DIVINE})
+        iron, broad = frozenset({IRON}), frozenset({BROAD})
+        combined = iron | broad
+        optional = (divine, iron, broad, combined)
+
+        def minimum(fixed, extras):
+            return reception.minimum_withdrawal(
+                REFERENCE, {name: iter(s) for name, s in starts.items()}, trial=True,
+                baseline=map(iter, fixed), optional=map(iter, extras))
+
+        failures = {}
+        for size in range(len(optional) + 1):
+            for retained in combinations(optional, size):
+                result = reception.reader_partition(
+                    REFERENCE, starts, trial=True, admissible=(empty, *retained))
+                if isinstance(result, reception.AgreementObstruction):
+                    failures[frozenset(optional).difference(retained)] = result
+        self.assertEqual(set(failures), {frozenset({iron, combined}),
+                                        frozenset({iron, combined, broad})})
+        best = minimum((empty,), optional)
+        self.assertIsInstance(best, reception.MinimumWithdrawal)
+        self.assertEqual(best.removed, {iron, combined})
+        self.assertEqual(len(best.removed), min(map(len, failures)))
+        self.assertEqual(best.obstruction, failures[best.removed])
+        self.assertEqual(best.obstruction, reception.AgreementObstruction(
+            ("A", "B", "C"), divine, frozenset({"op7"})))
+        self.assertEqual(minimum((empty,), optional + (iron, empty)), best)
+        self.assertEqual(minimum((empty, divine), (broad,)).removed, set())
+        self.assertIsNone(minimum((empty, combined), optional))
+        small = reception.withdrawal_failure(
+            REFERENCE, starts, trial=True, baseline=(empty,), optional=optional)
+        self.assertEqual(small.offers, {empty, divine})
+        with self.assertRaises(ValueError):
+            minimum((empty, divine), ({"unknown"},))
+
     def test_distinction_after_losing_one_work(self):
         self.assertTrue(hasattr(reception, "distinguishing_bridges"))
         distinguish = reception.distinguishing_bridges

@@ -612,6 +612,52 @@ is the further inference from one power to the meaning of the singular.
 A reader who grants that power could still take Cyril to name both
 activities together.
 
+### How much depends on the iron?
+
+At 108C–109A in *Opusculum* 8, does the objection to a natural or
+hypostatic activity reach even the claim that Cyril names the divine
+activity alone? An editor who takes that possibility seriously might
+ask readers to try the inference from the iron at 101A–D twice, once
+on its own and once along with this broad exclusion. Keep the initial
+answers fixed and offer two further tests, the broad exclusion on its
+own and the divine reading of the possessive in 7. Each of these four
+offers starts from the reader’s original commitments.
+
+With the iron alone, C affirms divine reference in 8 where B leaves
+it open. With the iron and the exclusion together, both readers have
+grounds to deny divine reference, but C still has grounds to affirm
+it as well. The difference between BOTH and OPPOSED separates them
+just as effectively as the difference between SUPPORTED and OPEN.
+Withdrawing the first offer leaves the second intact.
+
+Exactly **two offers must go** to break the grouping with the least
+loss. Once both tests involving the iron are gone, the exclusion on
+its own gives all three readers the same objection. It can stay.
+The divine reading in 7 must stay, since it alone still distinguishes
+A from C on a test unavailable to B. Keeping just that reading alongside
+the initial answers, as `withdrawal_failure` does here, would needlessly
+discard the separate test of the exclusion.
+
+The three-reader argument above gives a general way to find this
+minimum. For each possible middle reader B and endpoints A and C,
+collect every offer that separates A from B or B from C. Each must
+go, counting an offer shared by the two lists only once. If any is
+fixed, this triple cannot witness failure. Nor can it do so if the
+withdrawals exhaust the offers separating A from C. Otherwise the
+collection itself suffices, since both adjacent pairs now agree and
+the endpoints still differ. Every failure has such a triple, so the
+smallest feasible collection over all triples is a global minimum.
+`minimum_withdrawal` returns it with a surviving witness. An empty
+collection means the full comparison already fails, while `None`
+means every selection admits a partition.
+
+The count measures the editor’s freedom to withdraw whole tests.
+If rejecting the inference from the iron ruled it out in every
+combination at once, a single decision would remove both tests.
+Neither way of counting settles whose activity Maximus means at
+85C–88A. What the combined test brings out is that an objection to
+the divine gloss can coexist with the very argument for it.
+
 ## Can the same gloss stand in all four works?
 
 Suppose the burning iron does identify the power at work in both

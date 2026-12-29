@@ -197,6 +197,11 @@ def distinguishing_bridges(question, left, right, *, trial=False, admissible=Non
     no permitted addition meets the positive integer threshold.
     {frozenset()} means the empty addition is permitted and suffices.
     """
+    return theory.minimal(_separating_offers(question, left, right, trial, admissible, min_works))
+
+
+def _separating_offers(question, left, right, trial, admissible, min_works=1):
+    """Keep every successful supplied offer, including strict supersets."""
     questions, available, _ = _program(trial)
     if question not in questions:
         raise ValueError(f"Unknown question {question!r}")
@@ -232,8 +237,8 @@ def distinguishing_bridges(question, left, right, *, trial=False, admissible=Non
         candidates = {_choices(s, available) for s in admissible}
 
     # A union or a complete offer can supply the other reader's proof too.
-    return theory.minimal(s for s in candidates if compatible(s)
-                          and sum(differs(signs, s) for signs in works) >= min_works)
+    return frozenset(s for s in candidates if compatible(s)
+                     and sum(differs(signs, s) for signs in works) >= min_works)
 
 
 @dataclass(frozen=True)
@@ -242,6 +247,13 @@ class AgreementObstruction:
     readers: tuple[str, str, str]
     offer: frozenset[str]
     works: frozenset[str]
+
+
+def _obstruction(question, starts, a, b, c, offer, trial):
+    works = frozenset(work for work in acts()
+                      if read(work, bridges=starts[a] | offer, trial=trial)[question]
+                      != read(work, bridges=starts[c] | offer, trial=trial)[question])
+    return AgreementObstruction((a, b, c), offer, works)
 
 
 def reader_partition(question: str, readers: Mapping[str, Iterable[str]], *,
@@ -275,10 +287,7 @@ def reader_partition(question: str, readers: Mapping[str, Iterable[str]], *,
         shared = neighbors[a] & neighbors[c]
         if shared:
             b = next(name for name in starts if name in shared)
-            works = frozenset(work for work in acts()
-                              if read(work, bridges=starts[a] | offer, trial=trial)[question]
-                              != read(work, bridges=starts[c] | offer, trial=trial)[question])
-            return AgreementObstruction((a, b, c), offer, works)
+            return _obstruction(question, starts, a, b, c, offer, trial)
     # In a union of cliques each closed neighborhood is its entire block.
     return frozenset(frozenset(group) for group in neighbors.values())
 
@@ -317,6 +326,53 @@ def withdrawal_failure(question: str, readers: Mapping[str, Iterable[str]], *,
         if isinstance(result, AgreementObstruction):
             return WithdrawalFailure(family, result)
     return None
+
+
+@dataclass(frozen=True)
+class MinimumWithdrawal:
+    """Fewest whole offers removed from the full family and a surviving witness."""
+    removed: frozenset[frozenset[str]]
+    obstruction: AgreementObstruction
+
+
+def minimum_withdrawal(question: str, readers: Mapping[str, Iterable[str]], *,
+                       baseline: Iterable[Iterable[str]], optional: Iterable[Iterable[str]],
+                       trial=False) -> MinimumWithdrawal | None:
+    """Minimize distinct optional offers withdrawn while keeping the baseline.
+
+    Return None if every retention admits a partition. An empty removal set
+    witnesses failure on the full family. Offers in both inputs are fixed.
+    """
+    questions, available, _ = _program(trial)
+    if question not in questions:
+        raise ValueError(f"Unknown question {question!r}")
+    starts = {name: _choices(start, available) for name, start in readers.items()}
+    fixed = frozenset(_choices(s, available) for s in baseline)
+    full = fixed.union(_choices(s, available) for s in optional)
+    separators = {}
+    for a, c in combinations(starts, 2):
+        separators[a, c] = separators[c, a] = _separating_offers(
+            question, starts[a], starts[c], trial, full)
+
+    best = None
+    for a, c in combinations(starts, 2):
+        for b in starts:
+            if b == a or b == c:
+                continue
+            # Every failure through b must remove at least this union.
+            removed = separators[a, b] | separators[b, c]
+            if not removed.isdisjoint(fixed):
+                continue
+            if best is not None and len(removed) >= len(best.removed):
+                continue
+            surviving = separators[a, c] - removed
+            if surviving:
+                offer = min(surviving, key=lambda s: (len(s), sorted(s)))
+                witness = _obstruction(question, starts, a, b, c, offer, trial)
+                best = MinimumWithdrawal(removed, witness)
+                if not removed:
+                    return best
+    return best
 
 
 def profile_bridges(required: Iterable[tuple[str, str]], *,
