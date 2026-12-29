@@ -851,15 +851,35 @@ and grant Gregory K, all ten pairs still agree on P. Two **gain** a
 common proof, Gregory with Leo and Gregory with 553. Gregory already
 shared P itself with Cyril XII, so a second route adds no new pair.
 
-We could bring the count down to two by withholding both Leo’s K
-and Gregory’s P, taking the adjective in Letter 101 to establish
-capacity alone. Only Cyril XII and 553 would still share a proof.
-Both agree with 431 on the event, but neither supplies 431’s argument
-from the suffering of Mary’s child and his identity with the Word.
-The apparent improvement comes entirely from losing witnesses. To
-ask whether the same readers can now argue together, we must track
-which pairs still affirm the conclusion as well as which share its
-grounds.
+Would insisting that the passage name its subject cost us both
+letters? Leo’s *Filius Dei* meets that demand if we keep the
+identification of the Son with the Word. We still have to accept
+Leo’s attribution and take its human respect from the ensuing
+contrast. That gives us K in Leo, from which the editor’s rule
+`cross` derives P. In Letter 101, however,
+[Gregory’s two adjectives](../studies/12-gregory.md#who-suffered)
+name no subject. If we decline to supply the Word for either,
+both human and divine suffering remain `OPEN` in this fragment.
+Only Gregory’s common proof of P with Cyril XII disappears. Leo,
+Cyril XII and 553 still share K, and each agrees with 431 on P
+without sharing its proof.
+
+Withholding both event attributions requires a different judgment.
+Read *dicitur* as a report alone, but allow that Gregory describes
+the Word. Capacity in the flesh need never be exercised, whereas
+incapacity in divinity rules out the event. On this reading we
+withhold Gregory’s P but keep his denial `!suffered(word,divine)`,
+so divine suffering is `OPPOSED`. The denial makes no difference to
+the pairs who can prove P. What costs us two further pairs is the
+loss of Leo’s K, his common ground with Cyril XII and with 553.
+
+Of the four original pairs with a common proof, only Cyril XII
+and 553 now retain one. Their separate agreements with 431 are
+the only two left on conclusions alone, since neither shares
+431’s argument from the suffering of Mary’s child and his identity
+with the Word. The fall from three such agreements to two records
+the loss of Leo’s agreement with 431. No one has acquired a new
+reason to agree.
 
 Could the identity that carries suffering from the child to the Word
 at 431 also carry the attribution of a human mind?

@@ -4,9 +4,11 @@ import unittest
 
 from casaubon import agreement, dialogue, theory
 from casaubon.corpus import DOCS
+from casaubon.registry import ROOT
 
 
 K, P = "crucified(word,human)", "suffered(word,human)"
+D = "suffered(word,divine)"
 
 
 def facets(grants, supports):
@@ -26,12 +28,21 @@ def direct_edges(grants):
 
 
 class PassionEdges(unittest.TestCase):
+    def test_published_gregory_denial(self):
+        path = ROOT / "docs/research/agreement-topology.md"
+        self.assertTrue(path.is_file())
+        section = path.read_text(encoding="utf-8").partition(
+            "### What would we have to read differently?")[2].partition("\n### ")[0]
+        self.assertIn("!" + D, section)
+        self.assertIn("`OPPOSED`", section)
+
     def test_changes_of_reading(self):
         self.assertTrue(hasattr(agreement, "edge_changes"))
         registered = {k: frozenset(d.claims) for k, d in DOCS.items()}
         supports = theory.supports(frozenset.union(*registered.values())).requirements[P]
         leo = dict(registered, Leo28=registered["Leo28"] - {K})
         gregory = dict(registered, Gregory101=registered["Gregory101"] | {K})
+        named = dict(registered, Gregory101=registered["Gregory101"] - {P, "!" + D})
         joint = dict(leo, Gregory101=registered["Gregory101"] - {P})
         grounds, verdicts = direct_edges(registered)
         self.assertEqual((len(grounds), len(verdicts)), (4, 10))
@@ -56,7 +67,26 @@ class PassionEdges(unittest.TestCase):
         self.assertEqual(fuller["verdicts_lost"], [])
         self.assertEqual(fuller["verdicts_gained"], [])
 
+        def answers(trial, key, *queries):
+            known = dialogue.close([], dict.fromkeys(trial[key], "comparison"))
+            return tuple(dialogue.status(known, q) for q in queries)
+
+        self.assertEqual(answers(named, "Leo28", K, P), ("supported", "supported"))
+        self.assertEqual(answers(named, "Gregory101", P, D), ("open", "open"))
+        subject = compare(registered, named)
+        self.assertEqual(subject["grounds_lost"], [("Cyril12", "Gregory101")])
+        self.assertEqual(subject["grounds_gained"], [])
+        self.assertEqual(subject["verdict_only"],
+                         [("431", "553"), ("431", "Cyril12"), ("431", "Leo28")])
+
+        self.assertEqual(answers(joint, "Leo28", K, P), ("open", "open"))
+        self.assertIn("!" + D, joint["Gregory101"])
+        self.assertEqual(answers(joint, "Gregory101", P, D), ("open", "opposed"))
         narrow = compare(registered, joint)
+        self.assertEqual(narrow["grounds_lost"], [
+            ("553", "Leo28"), ("Cyril12", "Gregory101"), ("Cyril12", "Leo28")])
+        self.assertEqual(narrow["grounds_gained"], [])
+        self.assertEqual(direct_edges(joint)[0], {("553", "Cyril12")})
         self.assertEqual(narrow["verdict_only"], [("431", "553"), ("431", "Cyril12")])
         self.assertEqual(grounds - set(narrow["grounds_lost"]), {("553", "Cyril12")})
         restored = compare(joint, registered)
