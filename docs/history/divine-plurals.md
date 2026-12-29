@@ -273,10 +273,22 @@ The punctuation of the local edition can hide the very passage
 that checks this inference. A search for the words finds both
 *ποιήσωμεν ἄνθρωπον* in II §31 and *Ποιήσωμεν ἄνθρωπον* in III §29.
 After the raised dot, II has ʼ (U+02BC) where III has ’ (U+2019).
-The [reader’s default quotation pairs](../../casaubon/patristics.py#L401-L421)
+The [reader’s default punctuation pairs](../../casaubon/patristics.py#L401-L428)
 therefore pick out only the invitation in III. An inquiry confined
-to those pairs would retain the address and lose the objection to
-making the Word a subordinate who needs instruction.
+to those pairs would retain the Father’s address to the Son and lose
+the passage in which Athanasius denies that God spoke to teach a
+subordinate what to do.
+
+Allowing either mark to close the quotation
+(`punctuation_spans` with `modifier_apostrophe=True`) recovers both
+invitations. Yet [a few words later in III §29](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L1329-L1330)
+the same choice cuts the saying about the Son’s mission in two.
+The mark in *ἀλλʼ ἵνα* belongs to the elided *ἀλλά*, “but”. Stopping
+there leaves us with the denial that the Son was sent to judge the
+world and drops the purpose affirmed in its place, that the world
+might be saved through him. We need the surrounding sentence to
+judge the extent of the saying, just as we need “the Father said
+to him” to identify the speaker and addressee of the invitation.
 
 The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-reuse)
 are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),

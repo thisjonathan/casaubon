@@ -8,6 +8,36 @@ import unittest
 
 
 class CreationAddressTests(unittest.TestCase):
+    def test_modifier_apostrophe_candidates(self):
+        from inspect import signature
+        from unittest.mock import patch
+        from casaubon import patristics
+
+        scan = getattr(patristics, "punctuation_spans", None)
+        self.assertTrue(callable(scan))
+        self.assertIn("modifier_apostrophe", signature(scan).parameters)
+        for key, ref, start, end, form in (
+            ("arians-2", "31", 1057, 1075, "ποιήσωμεν ἄνθρωπον"),
+            ("arians-3", "29", 1302, 1320, "Ποιήσωμεν ἄνθρωπον"),
+        ):
+            with self.subTest(key=key, reference=ref):
+                spans = scan(key, ref, modifier_apostrophe=True)
+                self.assertEqual([(a, b) for a, b in spans if a <= start and end <= b],
+                                 [(start, end + 1)])
+                text = patristics.read_edition(key)[2][ref]
+                self.assertEqual(text[start:end], form)
+                self.assertEqual(text[end], "·")
+
+        # The same mark in ἀλλʼ ἵνα cuts the later saying short.
+        third = patristics.read_edition("arians-3")[2]["29"]
+        self.assertEqual(third[1411:1419], "ἀλλʼ ἵνα")
+        self.assertIn((1385, 1444), scan("arians-3", "29"))
+        self.assertIn((1385, 1414), scan("arians-3", "29", modifier_apostrophe=True))
+        with patch.object(patristics, "_section_text", return_value="ʼ‘a‘bʼ‘ʼ‘c"):
+            self.assertEqual(scan("arians-2", "31", modifier_apostrophe=True), [(4, 5)])
+        self.assertEqual(scan("marcellus", "2.2.38", guillemets=True,
+                              modifier_apostrophe=True), [(836, 854)])
+
     def test_invitation_before_punctuation_filtering(self):
         from casaubon.patristics import lookup_phrase, punctuation_spans, read_edition
 
