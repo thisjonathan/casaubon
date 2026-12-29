@@ -176,6 +176,25 @@ def correction_supports() -> Basis:
     })
 
 
+def correction_responses(additions: set[str] | frozenset[str]) -> tuple[
+        frozenset[str], frozenset[str]]:
+    """Signed answers before and after withholding the builders' improvement."""
+    basis = correction_supports()
+    questions = ("possible_benefit", "actual_benefit", "divine_credit")
+
+    def answers(given):
+        report = basis.report(given, questions)
+        return frozenset(
+            sign for question, pair in zip(questions, report)
+            for sign, requests in zip((question, "!" + question), pair)
+            if frozenset() in requests
+        )
+
+    # Start again from inputs so consequences lose only the withdrawn support.
+    initial = CORRECTION_BASELINE | additions
+    return answers(initial), answers(initial - {"actual_benefit"})
+
+
 def babel_supports() -> Basis:
     """Editorial trials for Against Julian IV.15, with sufficiency borrowed from I.33."""
     inputs = {"trinitarian", "hinders_building", "equal_honour", "exhaustive_address",

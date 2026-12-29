@@ -272,39 +272,56 @@ difficulty. In the [local account of *Confusion* §§180–182](babel.md#who-tak
 others inflict the punishment so that God remains the source of good.
 Yet §171 allows that correcting wrongdoing can itself do good. If the
 builders mend their ways, has God entrusted a good work to others?
+The reason for choosing the executors tells us what the arrangement
+is meant to safeguard. It tells us nothing about how the builders
+responded.
 
-Much depends on what we count as the work. A reader might give
-credit for a cure only to the person who administers the remedy. On that reading,
-assigning the penalty to others would exclude God from credit even
-if the builders improved. Another reader could take the purpose of
-the arrangement as a reason to credit God with whatever good the
-penalty achieves, while leaving its infliction to others. Both can
+Suppose two readers credit God with whatever good the punishment
+achieves. Grant them for the moment that the builders improved. Both can
+now say that this penalty *could* help, since on their supposition it
+did. Only the second reader takes §171 itself to include Babel among
+the occasions on which correction can help. Withdraw the supposition
+of improvement and ask again. The first reader has lost the only
+reason given for thinking the penalty could help these builders.
+The second still has §171. Neither can point to a benefit achieved
+for which to credit God.
+
+This [comparison](../../tests/test_warrant_plural_3.py) illustrates
+the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
+A record of the three original answers would look the same for both
+readers, so it cannot tell us how they will answer after the withdrawal.
+For this pair it suffices to record whether the reader independently
+applies §171 to Babel. Neither reader has denied that the builders
+improved.
+
+Why should the readers agree about credit in the first place? A
+third reader might follow the second in applying §171 to Babel yet
+give credit for a cure only to the person who administers the remedy.
+On that reading, assigning the penalty to others would exclude God
+from credit even if the builders improved. The first two readers
+could take the purpose of the arrangement as a reason to credit God
+with whatever good the penalty achieves. All three can
 accept the same account of who punished the builders and what happened
 to them. **Even evidence that the correction succeeded would leave
 the dispute about credit intact.**
 
-The [comparison](../../tests/test_warrant_plural_3.py) is an instance
-of the [test for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions).
-Any answer drawn solely from the executor and the outcome must agree
-in the two accounts. To distinguish them we have to retain how each
-reader assigns credit.
-
-What if we start instead from a denial of credit? Suppose we know
-only that others inflicted the penalty and that credit
-belongs exclusively to those who inflict it. We can then deny God
-credit without deciding whether anyone benefited. To deny the benefit
-as well would take a further premise, for example that a punishment
-inflicted by others never helps its recipients.
+The same test now points to a different omission. A record of who
+inflicted the penalty and how the builders fared leaves out the rule
+each reader uses to assign credit. On the exclusive reading even
+withdrawing the report of improvement leaves God excluded from credit,
+since the executors stay the same. To deny the benefit as well would
+take a further premise, for example that a punishment inflicted by
+others never helps its recipients.
 
 The [local record](../../casaubon/plurals.py) takes the stated purpose
 to explain the choice of executors. It leaves both the builders’
 improvement and God’s credit for it unsettled. Our evidence is the
 English paraphrase alone. Neither the
 [linked translation](https://www.earlychristianwritings.com/yonge/book15.html)
-nor the Greek was consulted. A reader might hear §171 as anticipating
-this very punishment. That would give us grounds to say the builders
-*could* benefit. We would still want a report of their reform and
-wording that assigns its good to God or reserves it to the executors.
+nor the Greek was consulted. An explicit reference in §171 to the
+builders’ punishment would favour the second reader on scope. We
+would still want a report of their reform and wording that assigns
+its good to God or reserves it to the executors.
 The distinction matters already in Genesis 1, where Philo’s reason
 for dividing the work turns on what the creature can choose. Would
 another reader divide the work even for creatures incapable of blame?

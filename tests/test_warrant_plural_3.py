@@ -41,3 +41,22 @@ class CorrectionTests(unittest.TestCase):
         self.assertEqual(answers(exclusive - {"others_execute"}), (open_, open_, open_))
         self.assertEqual(answers(baseline | {"delegation_excludes_benefit"}),
                          (open_, no, open_))
+
+    def test_withdraw_improvement_at_babel(self):
+        responses = getattr(plurals, "correction_responses", None)
+        self.assertTrue(callable(responses), "correction_responses")
+        ak = {"actual_benefit", "credit_good_to_god"}
+        lak = ak | {"apply_to_babel"}
+        lax = (lak - {"credit_good_to_god"}) | {"executor_only_credit"}
+
+        benefit = {"possible_benefit", "actual_benefit"}
+        credited = benefit | {"divine_credit"}
+        self.assertEqual(responses(ak), (credited, set()))
+        self.assertEqual(responses(lak), (credited, {"possible_benefit"}))
+        self.assertEqual(responses(lax), (benefit | {"!divine_credit"},
+                                          {"possible_benefit", "!divine_credit"}))
+
+        # The earlier denial concerns need for the very work entrusted.
+        scene = plurals.readings()["Confusion 175"]
+        self.assertEqual(plurals.assess_need(scene),
+                         {("Father", "powers", "entrusted work"): "counterexample"})
