@@ -92,7 +92,7 @@ class CreationAddressTests(unittest.TestCase):
             self.assertIn(cue, discussion)
 
     def test_invitation_in_objection_and_reply(self):
-        from casaubon.patristics import lookup_phrase, read_edition
+        from casaubon.patristics import lookup_phrase, punctuation_spans, read_edition
 
         chapters = read_edition("arians-2")[2]
         result = lookup_phrase("arians-2", "ποιήσωμεν ἄνθρωπον")
@@ -103,6 +103,11 @@ class CreationAddressTests(unittest.TestCase):
         self.assertEqual(hits, [("58", 1269, 1287, form), ("59", 2316, 2334, form)])
         for ref, start, end, _ in hits:
             self.assertEqual(chapters[ref][start:end], form)
+            self.assertEqual(
+                [(a, b) for a, b in punctuation_spans("arians-2", ref)
+                 if a <= start and end <= b],
+                [], ref,
+            )
 
         objection, reply = chapters["58"], chapters["59"]
         self.assertIn("πρόφασιν εὕρωσιν οὗτοι λέγειν", objection[:1269])
@@ -135,3 +140,10 @@ class CreationAddressTests(unittest.TestCase):
         self.assertIn("grace of the Spirit", reply)
         self.assertIn("order of mention", proverbs)
         self.assertIn("before all the hills", proverbs)
+
+        proposal, turn, answer = objection.partition("Ἀλλὰ μετὰ")
+        self.assertIn("πρόφασιν εὕρωσιν οὗτοι λέγειν", proposal)
+        self.assertIn("μετὰ ταῦτα ἔφησε", proposal)
+        self.assertTrue(turn)
+        self.assertIn("μετὰ τὸ κτίσαι αὐτοὺς", answer)
+        self.assertIn("ὕστερον δὲ, δεξάμενοι τὴν τοῦ Πνεύματος χάριν", reply)

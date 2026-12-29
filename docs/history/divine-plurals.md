@@ -347,9 +347,10 @@ In [II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#
 (`arians-2 58`) Athanasius addresses his opponents directly.
 “You maintain” (*φάσκετε*), he says, that *γέννημα* (“offspring”)
 and *ποίημα* (“work”) mean the same thing.
-When he turns to Genesis, however, he explains how Moses forestalled
-an argument they might otherwise have had a pretext (*πρόφασιν*)
-to make. In that argument Moses first reported God saying
+When he turns to Genesis, however, “you maintain” gives way to
+“lest these men find a pretext to say” (*ἵνα μὴ … πρόφασιν εὕρωσιν
+οὗτοι λέγειν*). Athanasius now supplies the speech he thinks Moses
+has forestalled. In that speech Moses first reported God saying
 *Ποιήσωμεν ἄνθρωπον*, “let us make a human being”, and afterwards
 said in his own voice (*μετὰ ταῦτα ἔφησε*), “You forsook the God
 who begot you.” On the proposed reading Moses can
@@ -381,15 +382,20 @@ He takes it to signify the kindness God showed human beings
 When [II §59, p. 130](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
 (`arians-2 59`) repeats *Ποιήσωμεν ἄνθρωπον*, “for it is written”
 (*γέγραπται γὰρ*) introduces evidence for Athanasius’s own argument.
-This time the claim he supports concerns what happens to us.
-**We** are made first,
-and later, on receiving the grace of the Spirit, **we** are said
-to be begotten. Where “afterwards” in the proposed argument dated
-a saying of Moses, “later” (*ὕστερον*) here tells us when the
-description applies.
-Neither use of the plural tells us whom God addresses.
+How far does the quotation extend? In the local transcription
+the invitation in §58 has double quotation marks inside the proposed
+speech. In §59 a single mark opens the invitation and no matching
+mark closes it at the raised dot. The verbs help us hear where
+Athanasius resumes speaking. On either side of God’s “let **us**
+make” stand “**we** are made” (*ποιούμεθα*) and “**we** are said”
+(*λεγόμεθα*) to be begotten. Athanasius speaks here for the human
+beings God proposes to make. Neither citation tells us whom God
+addresses.
 
-Earlier in §59 Athanasius [explains](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2580-L2589)
+Where “afterwards” in the proposed argument dated a saying of Moses,
+“later, having received the grace of the Spirit” (*ὕστερον δὲ,
+δεξάμενοι τὴν τοῦ Πνεύματος χάριν*) tells us when the description
+applies. Earlier in §59 Athanasius [explains](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2580-L2589)
 that God “later becomes Father by grace” (*πατὴρ κατὰ χάριν
 ὕστερον γίνεται*) when those he made receive the Spirit of his Son.
 He goes on to say that they could not become sons unless they
@@ -397,8 +403,10 @@ received that Spirit (*ἄλλως γὰρ οὐκ ἂν γένοιντο υἱ�
 At the close of §59 he insists that even then they remain works
 by nature.
 
-Consider someone who has received that gift. Both readings allow
-us to call this person a work and a son today. What [distinguishes
+If we keep only the invitation and the order of the verbs, we lose
+[the point at issue](../research/theory.md#what-if-the-inference-itself-is-in-dispute).
+Both readings allow us to call someone who has received the gift
+a work and a son today. What [distinguishes
 them](../research/theory.md#how-much-must-accompany-the-conclusions)
 is whether we could have called the same person a son at creation.
 For Athanasius the gift makes the difference. That is why the two
