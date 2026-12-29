@@ -753,8 +753,32 @@ cannot tell. The students are the ones who press Samlai.
 
 Only after the visitors leave does Samlai distinguish the formation
 of Adam and Eve from the birth of their descendants. A man, a woman
-and the divine presence all take part in the latter. How could their
-participation explain a plural spoken before there were human parents?
+and the divine presence all take part in the latter. Can we tell
+which occasion Samlai has in view simply by asking who heard him?
+If we want the **focus** of each reply, we can take the appeal to
+1:27 to direct the visitors to the first creation and the account
+of the three participants to direct the students to later births.
+But try to recover each occasion mentioned in the exchange and the
+students alone pose a difficulty. They hear about the first pair too,
+for it is by recalling how Adam and Eve came to be that Samlai marks
+what changes when their descendants are born.
+
+The [two uses of Genesis in Athanasius](#when-do-we-become-sons)
+help us see how little the sequence alone explains. In the objection
+he imagines in [II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
+(`arians-2 58`), what comes after “let us make” is another saying
+of Moses. In his own reply in [II §59, p. 130](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
+(`arians-2 59`), what comes later is our reception of the Spirit’s
+grace. We can match making with the formation of the first pair and
+sonship by grace with later generation if we ask only which comes
+first. But the very people God made are the ones who become his sons.
+To translate that begetting as human reproduction would introduce a
+new generation where Athanasius is explaining how the same people
+come to be called sons.
+
+For Samlai it matters precisely that the three take part in the birth
+of **other** human beings. How could their participation explain a
+plural spoken before there were human parents?
 **The proposal to make a human might look ahead to how later humans
 would come to be.** On this reading the very distinction Samlai draws
 allows the three to explain the wording without giving them a share
