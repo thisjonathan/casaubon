@@ -1041,6 +1041,36 @@ argument. To credit Samlai himself with that argument we would need
 evidence that he invoked consultation to explain the plural in 8.9.
 The lesson for rulers in 8.8 belongs to a different exchange.
 
+### Why answer with the descent?
+
+At creation *Sanhedrin* 38b answers “let us make” with “he created”.
+The change of verb costs the reply nothing if what matters is the
+singular. At [Babel](babel.md#which-verb-does-the-reader-choose)
+the narrator again supplies a singular in the next verse, when God
+scatters the builders in Genesis 11:8. Yet the discussion reaches
+back from 11:7 to 11:5 for “he descended”. Among those
+two candidates only the earlier verse repeats *descend*. Did the
+repetition give the reader a reason to look back?
+
+The [trial](../../tests/test_warrant_plural_9.py) separates two choices
+an editor makes in answering that question. Add “he confounded” in
+11:9 to the two singulars, and *descend* still picks out 11:5 alone.
+But the invitation continues, “let us confound”. Compare either verb
+of the invitation with the singular, using the English glosses in the
+Babel note, and 11:9 now matches as well. The scattering in 11:8
+still matches neither verb.
+
+Both matches lie exactly two verses from the invitation. By the
+[criterion for separating a pair](../research/observations.md#what-does-a-collection-let-us-observe),
+any account that distinguishes them using order, proximity and
+repetition must therefore retain order. A reader who gives priority to the
+first verb can still single out the descent, but the choice of 11:5
+alone cannot tell us whether position in the invitation mattered more
+than position in the narrative. We would need a reason in the discussion
+for preferring the first verb even if its singular came later. The
+local paraphrase supplies none. The trial leaves the reported citation
+and the question about consultation unchanged.
+
 ### Which invitation belongs to the reply?
 
 Even a record that keeps the two verses together in one reply can
