@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from itertools import product
 import json
 
 from . import catalog, certify, dialogue
@@ -138,11 +139,17 @@ def _reading_graphs(signs, docs, readings):
     return full, graphs
 
 
-def _selected_graph(graph, signs, units, support=None):
+def _supplier(step):
+    return step["local"] if "local" in step else (step["document"], step["locator"])
+
+
+def _selected_graph(graph, signs, units, support=None, suppliers=None):
     def selected(claim, step):
         if "rule" in step:
             return True
         if support is not None and claim not in support:
+            return False
+        if suppliers is not None and suppliers[claim] != _supplier(step):
             return False
         return "document" not in step or (step["document"], step["locator"]) in units
 
@@ -150,18 +157,23 @@ def _selected_graph(graph, signs, units, support=None):
 
 
 def minimum_passages_with_argument_bound(query, *, docs, readings, max_arguments,
-                                         max_checks=4096):
+                                         max_checks=4096, preserve_suppliers=False):
     """All smallest passage tuples proving one sign with at most k arguments.
 
     Return one witness per tuple, a sequence of (support, proof graph) pairs
     in PassageReading order. A support is a frozenset of direct signed
-    premises, minimal by inclusion. Suppliers may differ across readings.
+    premises, minimal by inclusion. By default suppliers may differ across
+    readings of one argument. With preserve_suppliers=True each argument
+    also fixes one supplier per premise, shown in the graph as a local
+    excerpt ID or a wider (document, locator) pair.
     As in minimum_passages_across_readings, {} means impossible and () as
     a key means no additions. One check budget covers both requirement
     searches. Raise ValueError on cutoff or an invalid nonnegative bound.
     """
     if type(max_arguments) is not int or max_arguments < 0:
         raise ValueError("max_arguments must be a nonnegative integer.")
+    if type(preserve_suppliers) is not bool:
+        raise ValueError("preserve_suppliers must be a boolean.")
     sign = dialogue.typed(query)
     full, graphs = _reading_graphs((sign,), docs, readings)
 
@@ -173,23 +185,42 @@ def minimum_passages_with_argument_bound(query, *, docs, readings, max_arguments
         if any("rule" not in s for s in steps):
             abstract[claim].append(dict(rule=claim))
     basis = _requirements(abstract, sign, max_checks, rules=abstract)
-    supports = {str(j): frozenset(premises)
-                for j, (_, premises) in enumerate(basis["families"][sign])}
+    supports = [premises for _, premises in basis["families"][sign]]
+    remaining = max_checks - basis["checked"]
 
     # Now use the two coordinates of minimal_requirements for paid
-    # passages and support IDs. Only direct suppliers may fill a leaf.
+    # passages and argument IDs. Group alternatives at a leaf only when
+    # they are interchangeable for argument identity.
     combined = {}
+    argument_ids = {}
+    seeds = 0
     for i, graph in enumerate(graphs):
+        leaves = defaultdict(list)
         for claim, steps in graph.items():
-            direct = [s for s in steps if "rule" not in s]
-            if direct:
-                combined[i, claim] = direct
-        combined[i] = [
-            dict(rule=label, premises=[(i, p) for p in sorted(support)])
-            for label, support in supports.items() if all((i, p) in combined for p in support)]
+            for step in steps:
+                if "rule" in step:
+                    continue
+                leaf = claim, _supplier(step) if preserve_suppliers else None
+                if (i, leaf) not in combined:
+                    leaves[claim].append(leaf)
+                    combined[i, leaf] = []
+                combined[i, leaf].append(step)
+        combined[i] = []
+        for index, support in enumerate(supports):
+            for assignment in product(*(leaves[p] for p in support)):
+                # Each assignment costs at least one seed in the search
+                # below. Bound the expansion before materializing it all.
+                seeds += 1
+                if seeds > remaining:
+                    raise ValueError("Incomplete passage search. Increase max_checks.")
+                # Preserve the original support ordering for default witnesses.
+                number = len(argument_ids) if preserve_suppliers else index
+                label = argument_ids.setdefault(assignment, str(number))
+                combined[i].append(dict(rule=label, premises=[(i, leaf) for leaf in assignment]))
+    arguments = {label: dict(assignment) for assignment, label in argument_ids.items()}
     root = "all"
     combined[root] = [dict(premises=range(len(graphs)))]
-    result = _requirements(combined, root, max_checks - basis["checked"], rules=supports)
+    result = _requirements(combined, root, remaining, rules=arguments)
     feasible = [(units, labels) for units, labels in result["families"][root]
                 if len(labels) <= max_arguments]
     if not feasible:
@@ -198,8 +229,10 @@ def minimum_passages_with_argument_bound(query, *, docs, readings, max_arguments
 
     def witness(graph, units, labels):
         for label in labels:
-            support = supports[label]
-            proof = _selected_graph(graph, (sign,), units, support)
+            assignment = arguments[label]
+            support = frozenset(assignment)
+            proof = _selected_graph(graph, (sign,), units, support,
+                                    assignment if preserve_suppliers else None)
             if sign in proof:
                 return support, proof
         raise AssertionError("Argument cover lacks a witness.")
