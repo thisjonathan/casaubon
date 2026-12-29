@@ -50,6 +50,31 @@ class ExplanationTests(unittest.TestCase):
             self.assertEqual(scores(control, choice),
                              {"objection": (True, False), "why_plural": (False, True)})
 
+    def test_agda_audience_profiles(self):
+        module = Path(__file__).resolve().parents[1] / "agda/Observations.agda"
+        self.assertTrue(module.is_file(), module)
+        body = module.read_text(encoding="utf-8").partition(
+            "module TwoAudiences where")[2].split("\nmodule ", 1)[0]
+        lines = [" ".join(line.split()) for line in body.splitlines()]
+        turns = creation_replies()["Genesis Rabbah 8.9"]
+        for choice, name in ((False, "first-pair"), (True, "descendants")):
+            with self.subTest(choice=choice):
+                rows = scores(turns, choice)
+                allow = str(choice).lower()
+                rebuttal, explanation = (
+                    " , ".join(str(bit).lower() for bit in pair)
+                    for pair in zip(rows["visitors"], rows["students"])
+                )
+                # Instantiate the two simple Agda equations, preserving audience order.
+                for task, expected in (("rebuttal", rebuttal), ("explanation", explanation)):
+                    prefix = f"{task} allow = "
+                    actual = [line.removeprefix(prefix).replace("allow", allow)
+                              for line in lines if line.startswith(prefix)]
+                    self.assertEqual(actual, [expected], task)
+                self.assertIn(f"{name} : (rebuttal {allow} , explanation {allow}) "
+                              f"≡ (({rebuttal}) , ({explanation}))", lines)
+                self.assertIn(f"{name} = refl", lines)
+
     def test_article_and_proof(self):
         root = Path(__file__).resolve().parents[1]
         article = root / "docs/research/observations.md"

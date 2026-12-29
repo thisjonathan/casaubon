@@ -312,11 +312,17 @@ overlap.
 [`OnImage.criterion`](../../agda/Observations.agda) specializes the
 [reception theorem](../../agda/Manifestation.agda) to one record per
 case with no editorial label disclosed. `TwoAudiences.obstruction`
-uses the two rows as cases. Agda checks the consequence of those scores.
-The [finite check](../../tests/test_warrant_explanation.py) derives
-them from the local mappings and also tests a change of reply. Imagine
-that the visitors heard the account of generation as well. On the
-anticipatory reading both versions rebut the objection, but only the
+uses the two rows as cases. If we credited the students alone with
+the rebuttal in both rows, the same proof would go through. Yet
+Samlai cites the singular while the visitors are still present.
+To check that attribution, the [finite check](../../tests/test_warrant_explanation.py)
+derives the scores for each reply separately and compares both columns
+in visitor–student order with the Agda definitions. Agda verifies the
+two resulting equalities, `first-pair` and `descendants`.
+
+Imagine instead that the visitors heard the account of generation
+as well. On the anticipatory reading both versions of the reply
+rebut the objection, but only the
 extended reply explains the wording. Combining the grounds in this
 trial would misrepresent the reported exchange if attributed to Samlai
 as a single answer.

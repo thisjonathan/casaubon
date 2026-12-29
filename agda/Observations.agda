@@ -136,6 +136,14 @@ module TwoAudiences where
   rebuttal allow = true , false
   explanation allow = false , allow
 
+  -- Reversing both rebuttal records would still prove obstruction.
+  -- Check which audience received each answer in both readings.
+  first-pair : (rebuttal false , explanation false) ≡ ((true , false) , (false , false))
+  first-pair = refl
+
+  descendants : (rebuttal true , explanation true) ≡ ((true , false) , (false , true))
+  descendants = refl
+
   module Replies = OnImage rebuttal explanation
 
   obstruction : Replies.Decoder → ⊥
