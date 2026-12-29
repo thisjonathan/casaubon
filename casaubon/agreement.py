@@ -93,11 +93,14 @@ def inclusion_basis(source, target):
     one class in the target. The basis need not minimize cycle lengths.
     """
     result, free_edges = _inclusion(source, target)
+    return dict(**result, image=[sorted(chain) for chain in _cycles(free_edges)])
+
+
+def _cycles(pairs):
     # Reduce vertex boundaries, tracking the chain behind each column.
     # Each dependency has a distinct last edge and gives one basis cycle.
     basis = {}
-    image = []
-    for edge in sorted(free_edges):
+    for edge in sorted(pairs):
         column, chain = set(edge), {edge}
         while column:
             pivot = max(column)
@@ -108,8 +111,39 @@ def inclusion_basis(source, target):
             column ^= boundary
             chain ^= path
         else:
-            image.append(sorted(chain))
-    return dict(**result, image=image)
+            yield chain
+
+
+def map_rank(source, target, vertex_map):
+    """Rank on H₁ over F₂ of a simplicial map between facet families.
+
+    Supply a mapping on all source vertices. Labels must be sortable
+    within each complex. Raise ValueError for missing vertices or faces.
+    """
+    source, target = maximal(source), maximal(target)
+    images = {}
+    for face in source:
+        for v in face:
+            if v not in vertex_map:
+                raise ValueError(f"Missing image of vertex {v!r}")
+            images[v] = vertex_map[v]
+        mapped = {images[v] for v in face}
+        if not any(mapped.issubset(f) for f in target):
+            raise ValueError(f"Target lacks image of source face {face!r}")
+
+    def push(cycle):
+        chain = set()
+        for u, v in cycle:
+            a, b = images[u], images[v]
+            if a != b:
+                chain ^= {tuple(sorted((a, b)))}
+        return chain
+
+    # Source boundaries already map into the target boundary space.
+    columns = boundaries(target)
+    before = rank(columns)
+    columns.extend(push(cycle) for cycle in _cycles(edges(source)))
+    return rank(columns) - before
 
 
 def _inclusion(source, target):

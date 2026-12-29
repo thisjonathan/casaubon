@@ -668,6 +668,70 @@ the same cancellation of spokes. Joining it to only one vertex leaves
 the class intact. Looking for the original face alone would miss
 the difference.
 
+### How much of 553 belongs in one witness?
+
+Anathema 10 gives Cyril XII a partner on crucifixion. Yet the
+agreement with Gregory about the human mind comes from Anathemas
+4–5. How much of the triangle could a reader recover by citing each
+passage separately? Keep the Second Letter, Chalcedon, Gregory and
+XII fixed, and treat the six groups in the [mapping of 553](../../sources/06-one-nature/case.json)
+as separate witnesses. They cover Anathemas 1, 2–3, 4–5, 6, 7–8
+and 10 respectively.
+
+The [merger argument](#which-loops-survive-a-merger) gives an answer
+for any grouping of these passages. Call the child’s birth H. On
+the side of labelled proofs the four fixed witnesses give a path
+F–H–E–B–C. The Second Letter joins its argument for suffering to
+birth, Chalcedon joins birth to mind, Gregory joins mind to direct
+suffering, and XII joins direct suffering to crucifixion. The
+separate council passages add no edge. Reading the groups from
+4–5 through 10 together supplies EC, closing the circuit E–B–C–E.
+Only 4–5 and 10 need to travel together for this to happen.
+
+Now grant the suffering described in [Anathema 3](#what-did-the-council-itself-say)
+directly in the group 2–3. While that group stands apart, it adds
+only another supplier of B. Joining it to either end of EC alone
+would repeat an edge already supplied by Gregory or XII. Joining
+it to both supplies the entire face EBC. Thus the grounds loop
+exists exactly when 4–5 and 10 belong together and, on this fuller
+reading, 2–3 remains outside their block. A reader seeking the
+council’s teaching as a whole has good reason to include the
+sufferings the council attributes to the same subject as the
+miracles. That choice removes the loop even with XII intact.
+
+Throughout these mergers the verdict loop survives. Gregory can
+take the council’s place in the triangle with 431 and 451, and
+the birth edge 431–451 still has no third supplier. The three proofs F,
+B and C now count as one verdict, leaving just the three sides
+between suffering, birth and mind. The [calculation](../../tests/test_warrant_grounds_7.py)
+finds rank one on verdicts at both steps. On grounds, pooling
+4–5 through 10 creates a class. Adding 2–3 carries it forward
+with rank one on the registered reading and kills it on the trial
+reading. Even when it survives the merger, its image under comparison
+with verdicts is zero because Gregory, XII and the combined council
+passages all agree on suffering.
+
+Why should following documents give the same ranks as following
+proofs? Whenever each old row is contained in its image row, keep
+both sets of witnesses temporarily, with distinct names. Adding
+the new rows gives an inclusion to which the [Dowker comparison](#which-proofs-travel-together)
+applies. On proofs this already gives the final complex, since the
+old rows add no faces beyond their images. On documents we can
+retract the enlarged complex onto the new witnesses by sending each
+old witness to its image. Each face and its image together still
+share a proof, so straight-line interpolation within that simplex
+gives a homotopy to the identity. The retraction therefore preserves
+image rank, and its restriction to the old witnesses is the merger.
+The same argument works with verdicts as labels.
+
+For a direct check, [`map_rank(source, target, vertex_map)`](../../casaubon/agreement.py)
+requires the image of every source facet to lie in a target facet.
+On binary chains an edge whose endpoints coincide goes to zero and
+repeated image edges cancel. A triangle boundary therefore maps to
+a triangle boundary or zero. Adding the images of a source cycle
+basis to the target boundary columns increases their rank by exactly
+the dimension of the image on first homology.
+
 ### Which agreements connect birth to mind?
 
 Gregory and 553 can travel by way of Cyril XII from one argument
