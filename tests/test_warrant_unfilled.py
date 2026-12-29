@@ -1,4 +1,5 @@
 """Replay edge marks against triangles recovered from shared grants."""
+from inspect import signature
 from itertools import combinations
 import unittest
 
@@ -42,6 +43,49 @@ class Unfilled(unittest.TestCase):
                 self.assertIsNone(self.find(filled, RIM))
                 self.assertFalse(self.check(faces - {MARK}, RIM, marks))
                 self.assertIsNone(self.find(faces - {MARK}, RIM))
+
+    def test_joint_exclusion_of_council_and_leo_faces(self):
+        for function in (self.find, self.check):
+            self.assertIn("exclude", signature(function).parameters, function.__name__)
+
+        trial = GRANTS | {"553": GRANTS["553"] | {P},
+                          "Gregory101": GRANTS["Gregory101"] | {"crucified(word,human)"}}
+        s = skeleton(trial)
+        faces = s[P] | s[M] | s["born(child,mary,human)"]
+        leo = (*MARK, "Leo28")
+        self.assertEqual({t for t in faces if len(t) == 3 and set(MARK) <= set(t)},
+                         {tuple(sorted(RIM)), leo})
+        for omitted in (RIM, leo):
+            with self.subTest(omitted=omitted):
+                exclude = [omitted[::-1]]
+                result = agreement.cycle_filling(faces, RIM, exclude=exclude)
+                self.assertEqual(result["status"], "boundary")
+                self.assertNotIn(tuple(sorted(omitted)), result["filling"])
+                self.assertIsNone(self.find(faces, RIM, exclude=exclude))
+                self.assertFalse(self.check(faces, RIM, [MARK], exclude=exclude))
+
+        both = [RIM, leo[::-1]]
+        self.assertEqual(agreement.cycle_filling(faces, RIM, exclude=both)["status"], "nonzero")
+        marks = self.find(faces, RIM, exclude=iter(both))
+        self.assertEqual(marks, [MARK])
+        self.assertTrue(self.check(faces, RIM, marks, exclude=iter(both)))
+
+    def test_exclusions_inside_a_tetrahedron(self):
+        for function, args in ((self.find, ()), (self.check, (["ab"],))):
+            self.assertIn("exclude", signature(function).parameters, function.__name__)
+            for invalid in ("ab", "aba", "abcd"):
+                with self.assertRaises(ValueError):
+                    function([], "abc", *args, exclude=[invalid])
+        facets = ["abcd"]
+        exclude = ["cba", "abc", "xyz"]
+        self.assertIsNone(self.find(facets, "abc", exclude=exclude))
+        self.assertFalse(self.check(facets, "abc", ["ab"], exclude=exclude))
+        exclude.append("dba")
+        marks = self.find(facets, "abc", exclude=exclude)
+        self.assertIsNotNone(marks)
+        self.assertTrue(self.check(facets, "abc", marks, exclude=exclude))
+        self.assertTrue(self.check(facets, "abc", ["ab"], exclude=exclude))
+        self.assertFalse(self.check(facets, "abc", ["ac"], exclude=exclude))
 
     def test_john_covers_the_edge_but_only_the_title_fills(self):
         trial = GRANTS | {JOHN: frozenset({P, "crucified(word,human)", T})}

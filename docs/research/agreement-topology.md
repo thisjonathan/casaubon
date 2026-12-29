@@ -988,6 +988,26 @@ rules out **every** such collection. The question about Letter 101
 is thus whether its title warrants a second route to an agreement
 already secured by the council’s language of suffering.
 
+Can we dispense with both the original triangle and the one joining
+Gregory and XII to Leo? Either can go on its own. Without the first
+we have the three faces through Leo, and without the second we still
+have the first. But the passage from one filling to the other exchanges
+the two faces. To avoid a whole family of faces we need a single
+2-cycle that agrees with our starting filling on every face in that
+family. Adding the cycle then cancels exactly the unwanted faces
+within the family. Conversely, the difference between our starting
+filling and any filling that avoids the family gives just such a cycle.
+
+Here the Gregory–XII edge shows why no such cycle exists. Across
+the [22 records](../../tests/test_warrant_unfilled.py) only those two
+triangles contain it. Mark that edge alone. Once we set both triangles
+aside, every remaining triangle contains zero marks, yet the rim
+contains one. No sum of their boundaries can give the rim. Restoring
+either triangle defeats the certificate and restores a filling.
+Throughout this test Gregory and Leo retain their crucifixion premises.
+Withdrawing Gregory’s premise instead would still leave the original
+triangle on the strength of the suffering affirmed by all three.
+
 On verdicts the Passion triangle always bounds. The two routes from
 431 through Chalcedon and back by 553 or Gregory represent the same
 nonzero class until we grant the mind at 431. Each then gains its
@@ -1017,22 +1037,27 @@ exists in the collection. The Gregory–553 diagonal divides it into
 a mind triangle and a crucifixion triangle and cancels when we add
 their boundaries over $\mathbf F_2$.
 
-Even if we withhold both faces, the fourth-witness construction
-fills each half. Join the three sides of the first to 681 and those
+Unlike the two faces meeting along Gregory–XII, these two can go
+together. The fourth-witness construction fills each half without
+using either face. Join the three sides of the first to 681 and those
 of the second to Cyril XII. The six triangles leave just the outer
 rim. The [letter of 382 on full humanity](../../sources/03-constantinople/case.json#L32-L34)
 supplies the same mind premise as 681, so either witness can fill
 the first half while XII fills the second.
 
-The [named circuit check](../../casaubon/agreement.py) applies the
-same argument to both examples. In `cycle_filling(facets, vertices,
-exclude=...)` the vertices trace the rim once in order, with the last
-joined back to the first. A missing edge makes the rim `absent`.
-Otherwise the calculation keeps every edge and lists all triangle
-faces of the facets before striking out the specified triples. This
+In the [named circuit checks](../../casaubon/agreement.py),
+`cycle_filling`, `cycle_cocycle` and `verify_cocycle` take the same
+unordered triples in `exclude`. The vertices trace the rim once in
+order, with the last joined back to the first. If an edge is missing,
+`cycle_filling` reports `absent`. Otherwise all three checks keep
+every edge and list the triangles in all facets before striking
+out the specified triples. This
 matters for Leo, since discarding the whole tetrahedron would also
-discard the three faces we need. The inclusion calculation now starts
-from the bare rim. Its only nonempty cycle is the entire rim, since
+discard the three faces we need. The certificate checks use the
+retained triangles to find or verify the edge marks.
+
+The filling calculation starts from the bare rim. Its only
+nonempty cycle is the entire rim, since
 at each vertex taking one edge forces the other. Hence any nonzero
 kernel generator gives a `boundary` with an explicit list of triangles.
 If the kernel is zero the rim is `nonzero` under those exclusions.

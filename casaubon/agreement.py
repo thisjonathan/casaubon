@@ -60,8 +60,12 @@ def _triangles(facets):
     return _faces(facets, 3)
 
 
+def _boundary_columns(triangles):
+    return (set(combinations(t, 2)) for t in triangles)
+
+
 def boundaries(facets):
-    return [set(combinations(t, 2)) for t in _triangles(facets)]
+    return list(_boundary_columns(_triangles(facets)))
 
 
 @lru_cache(maxsize=4096)
@@ -154,15 +158,32 @@ def _rim(vertices):
     return {tuple(sorted((walk[i - 1], v))) for i, v in enumerate(walk)}
 
 
-def cycle_cocycle(facets, vertices):
+def _cycle_faces(facets, vertices, exclude):
+    """Keep the full edge set and omit only specified triangle columns."""
+    rim = _rim(vertices)
+    omitted = set()
+    for triple in exclude:
+        triangle = tuple(sorted(triple))
+        if len(triangle) != 3 or len(set(triangle)) != 3:
+            raise ValueError("Expected three distinct vertices per excluded triangle")
+        omitted.add(triangle)
+    facets = maximal(facets)
+    pairs = edges(facets)
+    if not rim <= pairs:
+        return None
+    return rim, pairs, _triangles(facets) - omitted
+
+
+def cycle_cocycle(facets, vertices, *, exclude=()):
     """Return sorted edges detecting a simple cyclic walk over F₂, or None
     for a missing or bounding rim. The support need not be minimal.
+    Exclude unordered triangles as in cycle_filling.
     """
-    rim = _rim(vertices)
-    facets = maximal(facets)
-    if not rim <= edges(facets):
+    faces = _cycle_faces(facets, vertices, exclude)
+    if faces is None:
         return None
-    basis = _basis(boundaries(facets))
+    rim, _, triangles = faces
+    basis = _basis(_boundary_columns(triangles))
     # Clear leading pivots until the largest remaining edge is free.
     while rim and max(rim) in basis:
         rim ^= basis[max(rim)]
@@ -177,13 +198,14 @@ def cycle_cocycle(facets, vertices):
     return sorted(marks)
 
 
-def verify_cocycle(facets, vertices, marks):
-    """Check distinct unordered edge marks against a simple rim and all faces."""
-    rim = _rim(vertices)
-    facets = maximal(facets)
-    pairs = edges(facets)
-    if not rim <= pairs:
+def verify_cocycle(facets, vertices, marks, *, exclude=()):
+    """Check distinct unordered marks against the rim and every triangle
+    retained under the exclusions of cycle_filling.
+    """
+    faces = _cycle_faces(facets, vertices, exclude)
+    if faces is None:
         return False
+    rim, pairs, triangles = faces
     marked = set()
     for pair in marks:
         edge = tuple(sorted(pair))
@@ -191,7 +213,7 @@ def verify_cocycle(facets, vertices, marks):
             return False
         marked.add(edge)
     return len(marked & rim) % 2 == 1 and all(
-        len(marked & boundary) % 2 == 0 for boundary in boundaries(facets))
+        len(marked & boundary) % 2 == 0 for boundary in _boundary_columns(triangles))
 
 
 def cycle_filling(facets, vertices, *, exclude=()):
@@ -202,19 +224,13 @@ def cycle_filling(facets, vertices, *, exclude=()):
     'nonzero' for a surviving class, or 'boundary' with a sorted filling
     (not necessarily shortest). Otherwise the filling list is empty.
     """
-    rim = _rim(vertices)
-    omitted = set()
-    for triple in exclude:
-        triangle = tuple(sorted(triple))
-        if len(triangle) != 3 or len(set(triangle)) != 3:
-            raise ValueError("Expected three distinct vertices per excluded triangle")
-        omitted.add(triangle)
-    facets = maximal(facets)
-    if not rim <= edges(facets):
+    faces = _cycle_faces(facets, vertices, exclude)
+    if faces is None:
         return dict(status="absent", filling=[])
+    rim, _, triangles = faces
     # A simple rim has just one nonempty binary cycle, so any kernel
     # generator of its inclusion into the retained two-skeleton fills it.
-    kernel, _ = _reduce_triangles(rim, set(), _triangles(facets) - omitted)
+    kernel, _ = _reduce_triangles(rim, set(), triangles)
     if kernel:
         return dict(status="boundary", filling=kernel[0]["filling"])
     return dict(status="nonzero", filling=[])
