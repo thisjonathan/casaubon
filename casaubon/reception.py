@@ -242,6 +242,34 @@ def read(act, *, bridges=(), omit=(), trial=False):
     return _evaluate(act, *_program(trial, act), bridges, omit)
 
 
+_COWORKER_CUES = frozenset({"possessive", "proper-acts"})
+_TRANSFER_RULES = {
+    "person": Rule(("possessive",), "permissive", "Accept personal attribution alone."),
+    "acts": Rule(("possessive", "proper-acts"), "relative",
+                 "Require touch and voice as proper acts."),
+    "context": Rule(("possessive", "proper-acts", "division"), "contextual",
+                    "Require the distribution of signs too."),
+}
+
+
+def flesh_attribution(act, *, omit=()):
+    """Does essential activity belong to the flesh, directly or by each transfer?
+
+    Only here may omit remove possessive or proper-acts separately in op7.
+    Removing coworker withholds both. All three readers accept direct evidence
+    in op8. The iron trial's flesh-essential concerns only the wording of op7.
+    """
+    questions = ("direct", "permissive", "relative", "contextual")
+    omitted = frozenset(omit)
+    cues = _COWORKER_CUES if act == "op7" else frozenset()
+    clauses = _select(acts()[act], omitted - cues, BRIDGES, RULES)
+    if act == "op8" and "human" in clauses:
+        return dict.fromkeys(questions, "supported")
+    if "coworker" in clauses:
+        clauses |= cues - omitted
+    return _answers(questions, clauses, _TRANSFER_RULES)
+
+
 # The dossier's source.context supplies the stories and union. The promise
 # is John 6:54 on the meal reading, separately removable from that summary.
 _CYRIL_CLAUSES = frozenset({"girl", "nain", "union", "promise"})

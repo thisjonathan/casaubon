@@ -252,7 +252,36 @@ Word. The difference in pronouns matters. In 8 Maximus
 can name the flesh as the possessor. In 7 the activity is Christ’s,
 and identifying it as human still requires an argument.
 
-The trial below calls this reading `essential-is-human`. It leaves
+How much of that argument does the relative clause supply? A reader
+who takes “his” in the discussion of the life-giving flesh as sufficient
+can already assign the activity to the flesh. A second reader waits
+for Maximus to say what properly belongs to the activity. We cannot
+tell these readers apart by dropping whole clauses from the dossier.
+The entry `coworker` gives them the possessive and the relative clause
+together. Even if we set aside the distribution of command and touch,
+both readers still have everything they require.
+
+Suppose we retain “his essential activity” but withhold the description
+of its proper acts. Only the first reader can now make the attribution.
+Restoring touch and voice brings the second reader back into agreement,
+yet a third can still object that the voice utters the divine command.
+This reader waits for the distribution at 85D–88A to identify touch
+as a manifestation of humanity. The decisive question for the second
+and third readers is whether *κυρίως* already distinguishes the bodily
+act from its efficacy. To choose between them we would need to trace
+how Maximus qualifies the voice in the continuous argument of 7.
+The parallel in 8 suggests a distinction that the excerpt from 7
+does not make equally explicit.
+
+These omissions test what an editor lets a reader use. They imply no
+variant in the transmitted wording. The [minimal support argument](../research/theory.md#which-premises-may-a-reader-enter-directly)
+explains both comparisons. When two pieces of evidence always occur
+together, requiring the second in addition to the first changes no
+answer. Once the editor allows them to vary independently, the first
+alone witnesses the difference. Throughout, the united flesh’s ability
+to give life by touch rests on the original co-worker clause.
+
+The trial below calls the contextual reading `essential-is-human`. It leaves
 the identity of the power at work through both means open in 7.
 It gives no ground for denying that identity. Nor does the parallel
 by itself tell us what Cyril’s singular designates. That last question
@@ -1139,7 +1168,28 @@ for scope in (set(), {"broad-exclusion"}):
     print(op8_reference(bridges=scope, omit={"union"}, grant_joint=True))
 ```
 
-The second comparison uses `trial=True`. The permission
+The [attribution comparison](../../tests/test_warrant_receiver_8.py)
+asks whether the work assigns essential activity to the flesh. In
+`op8` the `human` entry at 109B–112A supplies direct evidence, which
+all three readers accept. In `pyrrhus` and `op9`, evidence of human
+activity leaves this narrower attribution open. Neither passage
+supplies the personal expression to which the transfer applies.
+In `op7` alone, `omit` can withhold either part of `coworker` for
+this comparison. Omitting the whole entry removes both parts.
+
+```python
+from casaubon.reception import flesh_attribution
+
+assert flesh_attribution("op7", omit={"proper-acts", "division"}) == {
+    "direct": "open", "permissive": "supported", "relative": "open", "contextual": "open"
+}
+assert flesh_attribution("op7", omit={"division"})["relative"] == "supported"
+assert flesh_attribution("op8")["direct"] == "supported"
+```
+
+The iron trial uses `trial=True`. Its question `flesh-essential` concerns
+the interpretation of “his essential activity” in 7 alone, so even
+the direct attribution in 8 leaves that question open. The permission
 `iron-identifies-power` restores the original inference in *Opusculum* 8.
 In *Opusculum* 7, `essential-is-human` licenses the positive reading
 `flesh-essential` from the coworker and division clauses. With neither
