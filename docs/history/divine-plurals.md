@@ -1008,8 +1008,35 @@ the conjunction. By the [theorem on pooling](../research/theory.md#one-theorem-a
 where each answer already has an individual witness, any collection
 that first supplies the conjunction must contain one reply giving
 the rebuttal alone and another giving the explanation alone. Those
-two suffice. Whether the students wanted an explanation of the
-wording still depends on how we read their question.
+two suffice.
+
+Comparing the discussions brings out a difference that combining the
+replies can obscure. Both appeal to “he created” against the inference
+to several gods. **Their common argument ends there.** To explain “us”
+on the anticipatory reading, Samlai must distinguish the first pair
+from their descendants and identify the three who take part in later
+births. In *Sanhedrin* consultation alone suffices. Withhold anticipation
+and Samlai loses his explanation of the wording. Nothing in that loss
+gives him an objection to consultation.
+
+A reader could take God to consult the heavenly household about the
+making of humanity and hear in the proposal an allusion to future
+births. To make the two explanations compete, suppose **an editor
+allows at most one reason for the plural**. Neither paraphrase imposes
+that condition. Under it, a reader who wants to retain an explanation
+from each discussion must find a reason each can supply independently.
+This is the [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+in a simple form. Any reason on both lists will do, but here, even
+allowing anticipation, the lists have no entry in common.
+
+To see what a tally of successful answers misses, [substitute the
+consultation for Samlai’s reply to the students](../../tests/test_warrant_plural_8.py)
+while still allowing anticipation. Each discussion answers the objection
+and explains the wording just as before, but now one reason serves
+both. The substitution shows what it would take to recover a shared
+argument. To credit Samlai himself with that argument we would need
+evidence that he invoked consultation to explain the plural in 8.9.
+The lesson for rulers in 8.8 belongs to a different exchange.
 
 ### Which invitation belongs to the reply?
 

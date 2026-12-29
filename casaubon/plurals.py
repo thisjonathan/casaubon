@@ -87,6 +87,44 @@ def adequacy_rules(*, allow_later_generation: bool) -> dict[str, Rule]:
     return rules
 
 
+@dataclass
+class CreationExplanations:
+    reasons: frozenset[frozenset[str]]
+    witnesses: dict[str, frozenset[frozenset[str]]]
+
+    def assignments(self, *, exclusive: bool = False) -> frozenset | None:
+        """Select at least one witnessed reason per discussion.
+
+        Return None for missing evidence. An empty join means every discussion
+        has evidence but no allowed selection covers them all.
+        """
+        if not all(self.witnesses.values()):
+            return None
+        families = [[{reason: True} for reason in options]
+                    for options in self.witnesses.values()]
+        # Complete the choices over the reasons available under this reading.
+        families.append([dict(zip(self.reasons, values))
+                         for values in product((False, True), repeat=len(self.reasons))
+                         if not exclusive or sum(values) <= 1])
+        return compatible(families)
+
+
+def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
+                          allow_later_generation: bool) -> CreationExplanations:
+    """Pool turns only within each discussion, keeping the input vocabulary fixed."""
+    inputs = set().union(*(turn for turns in creation_replies().values()
+                           for turn in turns.values()))
+    rules = adequacy_rules(allow_later_generation=allow_later_generation)
+    reasons = supports(inputs, rules).requirements["explanation"]
+    witnesses = {}
+    for name, turns in replies.items():
+        grants = set().union(*turns.values())
+        if not grants <= inputs:
+            raise ValueError("Use only direct creation reply grants")
+        witnesses[name] = frozenset(reason for reason in reasons if reason <= grants)
+    return CreationExplanations(reasons, witnesses)
+
+
 def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | frozenset[str],
                withdraw: str) -> tuple[frozenset[str], frozenset[str]]:
     """Recompute signed answers from the remaining inputs after withdrawal."""
