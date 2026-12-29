@@ -26,6 +26,63 @@ def independent_row(keys, rules):
 
 
 class WarrantSupportTests(unittest.TestCase):
+    def global_minima(self, docs, rules):
+        search = getattr(supports, "global_minimum_supplier_failures", None)
+        self.assertTrue(callable(search))
+        return search(docs, rules)
+
+    def test_global_minimum_across_spirit_and_title(self):
+        order = ("381", "Quicumque", "362", "Vincent14")
+        docs = {k: GRANTS[k] for k in order}
+        trial = dict(RULES, strict=Rule(BODY, SPIRIT, "trial"),
+                     incarnation=Rule(("union",), "born(word,mary,human)", "trial"))
+        triple = order[:3]
+        pair = ("381", "Vincent14")
+        self.assertEqual(self.minima(docs, trial), (("strict", triple, triple),))
+        for rules in (trial, RULES):
+            rows = {k: independent_row([k], rules) for k in docs}
+            failures = []
+            for size in range(len(order) + 1):
+                for keys in combinations(order, size):
+                    individual = frozenset().union(*(rows[k] for k in keys))
+                    gained = independent_row(keys, rules) - individual
+                    expected = set()
+                    if rules is trial:
+                        if set(pair) <= set(keys):
+                            expected.add("theotokos(mary)")
+                        if set(triple) <= set(keys):
+                            expected.add(SPIRIT)
+                    self.assertEqual(gained, expected, keys)
+                    if gained:
+                        failures.append(keys)
+
+            results = self.global_minima(docs, rules)
+            least = min(map(len, failures), default=None)
+            self.assertEqual({pool for _, pool, _ in results},
+                             {keys for keys in failures if len(keys) == least})
+            self.assertEqual(results, (("title", pair, pair[::-1]),) if rules is trial else ())
+
+        # Reading Verbum Deus as a direct grant lets Vincent prove the title alone.
+        docs["Vincent14"] |= {"god(word)"}
+        self.assertEqual(self.global_minima(docs, trial), (("strict", triple, triple),))
+
+    def test_global_ties_exclude_steps_requiring_a_pooled_premise(self):
+        docs = {"A": {"a"}, "B": {"b"}, "C": {"c"}, "D": {"q"}}
+        rules = {"first": Rule(("a", "b"), "q", "trial"),
+                 "later": Rule(("q", "a"), "r", "trial"),
+                 "other": Rule(("a", "c"), "s", "trial"),
+                 "also": Rule(("b", "a"), "s", "trial")}
+        # A+B also gains r, but only A+D can supply q and a individually.
+        self.assertCountEqual(self.global_minima(docs, rules), [
+            ("first", ("A", "B"), ("A", "B")),
+            ("later", ("A", "D"), ("D", "A")),
+            ("other", ("A", "C"), ("A", "C")),
+            ("also", ("A", "B"), ("B", "A")),
+        ])
+        rules["cycle"] = Rule(("r",), "a", "invalid")
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            self.global_minima(docs, rules)
+
     def minima(self, docs, rules):
         self.assertTrue(hasattr(supports, "minimum_supplier_failures"))
         return supports.minimum_supplier_failures(docs, rules)

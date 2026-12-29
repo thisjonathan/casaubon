@@ -393,13 +393,65 @@ still lack the birth. Cyril’s negative clause warrants neither
 editorial addition, and the earlier proof in `431` still gives
 SUPPORTED for the title.
 
+## Which argument needs the fewest witnesses?
+
+In the [Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+the mapping of `381` assigns shared worship to the Spirit clause
+and the Word’s divinity to the clause on the Son. The same creed can
+therefore take the place of Nicaea in the argument about Mary while
+retaining its role in the argument about the Spirit. Keep `381`,
+`Quicumque` and `362`, bring in `Vincent14` as the fourth witness,
+and allow both the strict Spirit inference and the inference from
+union to human birth. Both remain editorial experiments.
+
+If we take conclusions in the checker’s prerequisite order, the first
+failure concerns the Spirit. To establish that the Spirit shares the
+Father’s essence we need all three of the original witnesses. Yet **the only pair that
+establishes anything new is `381` with `Vincent14`**. Vincent supplies
+the birth by inference and the creed supplies divinity, in that order
+in the rule `title`. Of the sixteen selections, four contain the pair
+and two contain the Spirit triple. Only the full selection contains
+both, so five selections gain a conclusion through pooling. Under
+the registered rules none does.
+
+The difference turns on what we credit to Vincent. If *uniendo se
+homini* leaves the birth unstated and we withhold the inference,
+the triple remains the shortest failure. Granting divinity on the
+strength of *Verbum Deus* while allowing the inference also leaves
+the triple shortest, for the opposite reason. In the first reading
+even the pair lacks a proof of the title. In the second Vincent can
+prove it alone. To defend the pair we would need grounds for reading
+Mary’s maternity into the union while withholding a claim to divinity
+from the very phrase that identifies the Word as God.
+
+Why can we find the shortest failure by looking only at individual
+suppliers? A later conclusion may depend on a premise that the pool
+alone establishes. The [union theorem](theory.md#one-theorem-about-all-selections)
+gives a stronger test when applied to **each selection**. In any
+failing pool take the earliest sign in prerequisite order that no
+member proves alone but the pool proves. It cannot be a direct grant.
+Every premise of its last rule comes earlier, so each has an individual
+supplier in this pool. The pool thus covers that rule while avoiding
+all suppliers of its head. Conversely, any such cover gives a new
+sign by one application of the rule.
+
+We can therefore compare covers across all heads, finishing the first
+successful size to keep every tie. A smallest failing pool cannot have
+a member unused by its cover, since dropping that member would leave
+a smaller failure. Every smallest pool consequently appears with at
+least one rule and a supplier for each premise. A later step that
+requires a pooled premise may be absent from this list even when its
+conclusion follows. The list answers how little evidence can expose
+a failure. It cannot tell us how many witnesses a different proof
+might require.
+
 ## What the search covers
 
-Why count the trial pair when Cyril already gives us the title?
-If we could replace the pair with any document in the collection,
-we might miss the very dependence we set out to find. Remove
-Nicaea from the pair and Vincent cannot complete the argument.
-Cyril’s proof can help only if we bring in a different witness.
+Why count either of Vincent’s trial pairs when Cyril already gives
+us the title? Remove the creed from either pair and Vincent cannot
+complete the argument. Cyril’s proof can help only if we bring in
+a different witness. Allowing that substitution would hide the very
+dependence we set out to find.
 For the same reason a search for a triple must keep every minimal
 support, however many shorter proofs we have found elsewhere.
 
@@ -580,7 +632,11 @@ the 22 documents and test every subset of the two example pools.
 They also compare `minimum_supplier_failures` with independent
 individual and pooled proofs for all 16 selections of the four
 documents in each order, first with the strict rule alone and then
-with both rules.
+with both rules. For the selection that replaces `382` with `Vincent14`,
+they compare `global_minimum_supplier_failures` with backward proofs
+for all sixteen subsets under the registered rules and under the
+combined birth and strict Spirit trials. A separate example checks
+ties at different heads and a step requiring a pooled premise.
 
 The [independent census](../../tests/test_research_hidden_bridges.py)
 exhausts the bounds above without early stopping. To keep the pooled
