@@ -1187,15 +1187,30 @@ or conversely. We have not consulted the linked translation.
 
 For a reader seeking a common account of whose image the human
 bears, identifying the flesh with the human being God proposes to make
-still leaves the model undecided. Even if we set aside the interval,
-Nr. 84 names the Word as the model while Cyril places a limit on
-what we may claim for either Father or Son alone. A reader who
-reserved the image for the Son alone could still say that the
-flesh would be the image of the Word.
-To recover Cyril’s inference from Nr. 84 we would need
-a reason to read “our” as ruling out either exclusive attribution.
-The reason the speaker actually gives looks ahead to what the flesh
-will become.
+still leaves the model undecided. Nr. 84 names the Word as the model
+while Cyril places a limit on what we may claim for either Father or
+Son alone. Taken by itself, “of his own Word” would suit even a reader
+who reserved the image for the Son alone.
+
+Would that reader be able to follow the preceding argument? In
+[§28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L898)
+(`marcellus 2.3.28`) the Word speaks through the image and declares
+his unity with the Father. Without this image, the speaker insists,
+we could know neither the Word nor his Father. Read in that light,
+the appeal to the Word in Nr. 84 might seem to give Cyril all he
+needs. Yet the Word could disclose the Father through an image of
+himself. To reach Cyril’s conclusion by this route we would have to
+show that everyone whom the image makes known is also someone whose
+image it is.
+
+Even that concession would leave the occasion unsettled. Cyril’s
+argument turns on “our” at the moment of the proposal. In Nr. 84 God
+can already call the flesh an image because he foresees what it will
+become. We might take “a little later” to mean as soon as the proposed
+human is made. Yet [§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
+speaks of the Word now taking to himself the flesh that was made
+according to God’s image. The future *ἔσται* in Nr. 84 could look
+ahead to this second occasion.
 
 In [§25](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L889)
 (`marcellus 2.3.25`) Eusebius objects that if flesh is the image of

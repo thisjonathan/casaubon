@@ -5,6 +5,7 @@ See sources/_texts/first1k/README.md.
 """
 from pathlib import Path
 import unittest
+from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,33 @@ XML = "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"
 
 
 class ImageTests(unittest.TestCase):
+    def test_image_links_distinguish_the_preceding_quotation_from_nr_84(self):
+        from casaubon import patristics
+
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        section = article.read_text(encoding="utf-8").partition(
+            "## What can a comparison carry across?")[2].split("\n#", 1)[0]
+        self.assertIn("`marcellus 2.3.28`", section)
+        _, _, readings = patristics.read_edition("marcellus")
+        for label, ref, line in (("§27", "2.3.27", 895), ("§28", "2.3.28", 898),
+                                 ("Nr. 84", "2.3.29", 901)):
+            target = f"../../{XML}"
+            self.assertIn(f"[{label}]({target}#L{line})", section)
+            source = (article.parent / target).resolve()
+            self.assertTrue(source.is_file())
+            # These anchors point to single-line paragraphs in the pinned TEI.
+            row = source.read_text(encoding="utf-8").splitlines()[line - 1]
+            paragraph = ElementTree.fromstring(row.split("</p>", 1)[0] + "</p>")
+            self.assertEqual(" ".join("".join(paragraph.itertext()).split()), readings[ref])
+
+        self.assertEqual(patristics.quotation_spans(
+            "marcellus", "2.3.28", include_rend=True),
+            [(0, len(readings["2.3.28"]), "blockquote, merge")])
+        self.assertTrue(readings["2.3.28"].endswith(
+            "οὕτε γὰρ τὸν λόγον οὕτε τὸν πατέρα τοῦ λόγου "
+            "χωρὶς τῆς εἰκόνος ταύτης γνῶναί τινα δυνατόν."))
+
     def test_explanations_follow_genesis_within_nr_84(self):
         from casaubon import patristics
 
@@ -20,6 +48,8 @@ class ImageTests(unittest.TestCase):
         outer = patristics.quotation_spans(key, ref)
         self.assertEqual(outer, [(19, 413)])
         start, end = outer[0]
+        self.assertEqual(passage[:start], "καὶ πάλιν ἐπιφέρει ")
+        self.assertEqual(end, len(passage))
         self.assertTrue(passage[start:end].startswith("(Nr. 84)"))
         inner = patristics.punctuation_spans(key, ref, guillemets=True)
         self.assertEqual(inner, [(91, 126), (243, 261), (268, 301)])
