@@ -266,6 +266,33 @@ def consultation_orders(assent: str | None = None, *, prior_counsel: bool = Fals
     return orders
 
 
+def maker_forecasts(reason: str, assignment: str | None = None, *,
+                    count_parts: bool = False) -> dict[str, frozenset[str]]:
+    """Positive predictions only, for one reason and one proposed scope of work.
+
+    A role can be predicted without specifying a product. Counting a part's
+    maker among makers of the whole never licenses the converse inference.
+    """
+    if reason not in ("choice", "mortality"):
+        raise ValueError("Expected 'choice' or 'mortality'")
+    if assignment not in (None, "part", "whole"):
+        raise ValueError("Expected 'part', 'whole' or None")
+
+    prediction = {"role"}
+    if assignment is not None:
+        prediction.add(assignment)
+    if assignment == "part" and count_parts:
+        prediction.add("whole")
+
+    grounds = {
+        "human": {"choice", "mortality"},
+        "irrational animal": {"mortality"},
+        "plant": {"mortality"},
+    }
+    return {kind: frozenset(prediction) if reason in reasons else frozenset()
+            for kind, reasons in grounds.items()}
+
+
 class Contribution(NamedTuple):
     """One positive attribution within a passage. The actor may be a group."""
     actor: str

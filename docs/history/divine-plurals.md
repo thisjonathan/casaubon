@@ -570,13 +570,58 @@ prediction. It leaves other reasons open.
 | Irrational animal | — | Predicts a role |
 | Plant | — | Predicts a role |
 
-The human case conceals the difference. An animal separates the
-predictions, but a disagreement about who actually made it requires
-further evidence. Philo's comparison in §72 supplies a reason to look
-for a single maker of animals. His §73 alone would leave that matter
-open. The plant tests whether a reader has silently extended the
-animal comparison. This is the historical analogue of choosing a
-[distinguishing witness](../research/witnesses.md).
+The human case conceals the difference. Ask instead whether the
+reason given predicts **any subordinate work on an irrational animal**.
+Mortality warrants a prediction where culpable choice supplies none.
+That one question [separates the explanations](../research/observations.md#what-does-a-collection-let-us-observe)
+even before we specify the work. A plant gives the same answers, yet
+the two rows differ in what we can bring to bear on them. Philo’s
+comparison in *Creation* §72 gives us reason to consider a single
+maker of the other animals. Extending that comparison to plants would
+require a further argument. Section 73 alone leaves open who made
+either kind of creature.
+
+### Does making a part make one a maker of the animal?
+
+Suppose we read §72 as reserving the making of the animal as a
+whole to God.
+Would Julian’s explanation contradict it? If the younger makers
+receive the whole animal to make, the two answers clash. But suppose
+their task is to supply a perishable part. A reader could then reserve
+the formation of the whole to God while allowing others to supply
+that part. To recover the clash we must **count whoever makes a part
+as a maker of the whole on that occasion**. This is the editor’s step.
+Even a reader who accepts it has no warrant to infer a particular
+part from an assignment of the whole.
+
+Hold the assignment of a part fixed. The single question whether
+the younger makers count as makers of the animal now distinguishes
+the two ways of counting. Asking who supplied the part cannot do so,
+since both readers have already agreed on that point. Conversely,
+once we count the suppliers as makers of the animal, the answer about
+the whole alone conceals whether the suppliers received a part or
+were charged directly with the whole. Asking about the part recovers
+that difference.
+
+Even both questions together can miss a difference. A reader who
+predicts some subordinate work but leaves the product unspecified
+can affirm neither assignment. The same is true of a reader whose
+reason predicts nothing. By the [criterion for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions),
+we cannot recover the general prediction from those two answers.
+The [trial](../../tests/test_warrant_part_whole.py) keeps all five
+possibilities apart by recording the role, the part and the whole.
+Each omission loses one of the distinctions just made. An unanswered
+question supplies no denial.
+
+The [local comparison](../../casaubon/plurals.py) starts with the
+role alone. We have used the paraphrases above, without consulting
+the linked translations or originals. Wording in §72 that excluded
+help even with the animal’s parts would defeat the proposed division
+of labour. In Julian we would want to know whether the charge to the
+younger makers includes forming the animal itself or specifies only
+constituents. Philo’s own description of the composite human in
+*Flight* gives a reason to count contributors as makers there. It
+does not assign the powers a corresponding part in an animal.
 
 Proclus offers a check on what counts as a contribution. In the account
 of *In Timaeum* III.233.13–234.5 and 236.31–237.14 given by
