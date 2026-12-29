@@ -358,8 +358,14 @@ interchangeable. Take away this imagined argument and the charge
 remains. To credit the opponents themselves with this particular
 use of Genesis we would need independent testimony.
 
-Athanasius directs us to the order of the verbs within the song
-of Moses. Before “begot” in verse 18 comes “made” in Deuteronomy 32:6.
+When Athanasius replies “But after …” (*Ἀλλὰ μετὰ*), what can he
+gain by appealing to the order of the verbs? The projected objection
+already puts the saying about making first. If the verbs are
+interchangeable, Moses can describe the same act twice, once in
+Genesis and again in Deuteronomy. Athanasius points out that Moses
+uses both verbs within a single song. Before “begot” in verse 18
+comes “made” in Deuteronomy 32:6.
+
 Yet the very line he quotes there begins its list of deeds with
 the title **Father**. “Did not he himself, your Father, acquire you
 (*Πατὴρ ἐκτήσατό σε*), make you and create you?” A reader could
@@ -373,8 +379,10 @@ He takes it to signify the kindness God showed human beings
 *μετὰ τὸ κτίσαι αὐτοὺς*, “after creating them”.
 
 When [II §59, p. 130](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
-(`arians-2 59`) repeats *Ποιήσωμεν ἄνθρωπον*, the subject of the
-sentence framing the quotation has changed. **We** are made first,
+(`arians-2 59`) repeats *Ποιήσωμεν ἄνθρωπον*, “for it is written”
+(*γέγραπται γὰρ*) introduces evidence for Athanasius’s own argument.
+This time the claim he supports concerns what happens to us.
+**We** are made first,
 and later, on receiving the grace of the Spirit, **we** are said
 to be begotten. Where “afterwards” in the proposed argument dated
 a saying of Moses, “later” (*ὕστερον*) here tells us when the
@@ -398,11 +406,24 @@ descriptions can hold together without either doing the work of
 the other, and why this account of human sonship gives us no date
 for the origin of the Word.
 
+In [II §60](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2621-L2656)
+(`arians-2 60`) Athanasius himself shows how far the order of mention
+can mislead us. In Proverbs 8:22 the Word says “the Lord created me”,
+and only in verse 25 do we hear “but before all the hills he begets
+me” (*πρὸ δὲ πάντων βουνῶν γεννᾷ με*). Athanasius invites us to
+exchange the verbs. Had the second saying read “but before all the
+hills he created me”, creation would have come first. As it stands,
+the words “before all the hills” give priority to the begetting
+mentioned second. He applies “created” to the Word’s incarnation.
+To read the human story of adoption into these verses would thus
+reverse the very sequence he finds in them.
+
 The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-reuse)
 are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
 digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
-The references to Zechariah 1:17 and 1:12, Genesis 1:26 and
-Deuteronomy 32:6 and 18 follow Bright’s marginal notes. Neither the
+The references to Zechariah 1:17 and 1:12, Genesis 1:26,
+Deuteronomy 32:6 and 18, and Proverbs 8:22 and 25 follow Bright’s
+marginal notes. Neither the
 [scan](https://archive.org/details/orationsofstatha00atha) nor
 separate biblical editions were consulted. Elsewhere the links
 accompanying local paraphrases serve as locators. None of these
