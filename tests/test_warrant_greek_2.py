@@ -71,7 +71,8 @@ class NarcissusTests(unittest.TestCase):
         for a, b in [frame, *marked]:
             self.assertIn(f"[{a}:{b}]", discussion)
 
-    def test_charge_and_supplied_wording(self):
+    def _checked_extracts(self, sections):
+        """Build expected chains from the TEI before comparing the reader."""
         path = ROOT / "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"
         self.assertTrue(path.is_file())
         ns = {"": "http://www.tei-c.org/ns/1.0"}
@@ -85,7 +86,7 @@ class NarcissusTests(unittest.TestCase):
         reading = patristics.read_edition("marcellus")[2]
         extracts = {}
         openings = {}
-        for n in (39, 40, 41, 45, 46, 53, 54):
+        for n in sections:
             ref = f"1.4.{n}"
             paragraph, = chapter.findall(f"div[@n='{n}']/p", ns)
             raw = visible(paragraph)
@@ -113,7 +114,10 @@ class NarcissusTests(unittest.TestCase):
                         self.assertEqual(end, len(raw))
                         openings[n] = row
             self.assertEqual(patristics.marcellus_quotation_chains(ref), expected)
+        return reading, extracts
 
+    def test_charge_and_supplied_wording(self):
+        reading, extracts = self._checked_extracts((39, 40, 41, 45, 46, 53, 54))
         after = reading["1.4.39"].partition(extracts[39, 0])[2]
         self.assertIn("ἀπὸ τοῦ Ναρκίσσου ἐπὶ τὸν Εὐσέβιον μεταβαίνει", after)
         self.assertIn("ἕτερον θεὸν τὸν λόγον ὀνομάσαι, οὐσίᾳ τε καὶ δυνάμει",
@@ -139,6 +143,35 @@ class NarcissusTests(unittest.TestCase):
             "### Which invitation belongs to the reply?")[2].split("\n## ", 1)[0]
         paragraphs = [" ".join(p.split()) for p in section.split("\n\n")]
         for cues in (("§41", "image", "§46", "θεοὺς"),
+                     ("Narcissus’s words extend through", "δύο εἰσίν",
+                      "Marcellus concedes", "where the inner report ends")):
+            with self.subTest(cues=cues):
+                self.assertTrue(any(all(cue in p for cue in cues) for p in paragraphs),
+                                f"No paragraph connects {cues}")
+
+    def test_what_the_appellations_count(self):
+        reading, extracts = self._checked_extracts((39, 40, 41))
+        self.assertIn("ἀπὸ τοῦ Ναρκίσσου ἐπὶ τὸν Εὐσέβιον",
+                      reading["1.4.39"].partition(extracts[39, 0])[2])
+        self.assertTrue(extracts[40, 0].startswith("(Nr. 72)"))
+        self.assertTrue(extracts[41, 1].startswith("(Nr. 75)"))
+        intro, marker, image = extracts[41, 0].partition("οὕτως· ")
+        self.assertEqual(intro + marker, "γέγραφεν δ’ αὐταῖς λέξεσιν οὕτως· ")
+        self.assertEqual(re.findall(r"δύο (?:μὲν )?(\w+)", image),
+                         ["οὐσίαι", "πράγματα", "δυνάμεις"])
+        self.assertTrue(image.endswith("ὡς καὶ τοσαῦται προσηγορίαι."))
+        # The acute of isolated θεόν becomes grave before τὸν λόγον in §40.
+        charge = r"ἕτερον θε[όὸ]ν"
+        self.assertRegex(extracts[40, 0], charge)
+        self.assertNotRegex(image, charge)
+
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        section = article.read_text(encoding="utf-8").partition(
+            "### Which invitation belongs to the reply?")[2].split("\n## ", 1)[0]
+        paragraphs = [" ".join(p.split()) for p in section.split("\n\n")]
+        for cues in (("§41", "τοσαῦται προσηγορίαι", "appellations", "ἕτερον θεὸν"),
+                     ("§53", "a first god and a second", "§41", "οὕτως"),
                      ("Narcissus’s words extend through", "δύο εἰσίν",
                       "Marcellus concedes", "where the inner report ends")):
             with self.subTest(cues=cues):

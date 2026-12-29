@@ -689,9 +689,10 @@ Marcellus charges an opponent with calling the Word *ἕτερον θεὸν*,
 “another god”, standing apart from the Father *οὐσίᾳ τε καὶ δυνάμει*,
 “in substance and power”. If separation in power marks the Word out
 as another god, the singular could answer both objections at once.
-But just before quoting that charge the narrator tells us that
-Marcellus has turned from Narcissus to Eusebius. When he returns to
-Narcissus in §53, the argument for a first god and a second gives us
+But at the end of §39, after the extract about Narcissus’s letter,
+the narrator tells us that Marcellus has turned from Narcissus to
+Eusebius. When Marcellus returns to Narcissus in §53, the argument
+for a first god and a second gives us
 grounds to read the whole exchange as a polemic against multiple
 deities. It leaves open whether Narcissus himself drew the connection
 that Marcellus imputes to Eusebius.
@@ -702,8 +703,15 @@ the extract begun in §40 continues with “he has written in these
 very words as follows” (*γέγραφεν δ’ αὐταῖς λέξεσιν οὕτως*). The
 image and that of which it is the image count as two substances,
 two things and two powers (*δύο μὲν οὐσίαι καὶ δύο πράγματα καὶ δύο
-δυνάμεις*). To find “and gods” (*καὶ θεοὺς*) at the end of that list
-we have to turn to [§46](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L543-L547).
+δυνάμεις*). The last few words, “with as many appellations”
+(*ὡς καὶ τοσαῦται προσηγορίαι*), bring us closest to the charge
+in §40, which turns on what Eusebius dared to *call* the Word
+(*ὀνομάσαι*). Yet a reader could agree that the two have distinct
+appellations and still ask where Eusebius calls the Word “another
+god”. The phrase *ἕτερον θεὸν* occurs in Marcellus’s accusation
+and is absent from the image sentence. To find
+“and gods” (*καὶ θεοὺς*) added to the three pairs we have to turn
+to [§46](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L543-L547).
 There Marcellus is describing what the Galatians did **not** say.
 His contrast with Eusebius makes the charge intelligible, but to
 complete the image sentence with “gods” would put the accuser’s
