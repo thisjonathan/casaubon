@@ -117,9 +117,6 @@ words *διὰ τοσούτων* (“by all this”) point back over the evidenc
 has assembled. That backward reference and the objection to the
 analogy in §42 give us grounds to attribute the example to Marcellus
 through Eusebius. The charge is the critic’s verdict on the extracts.
-In the extract itself (§37) Marcellus excludes another god capable
-of fashioning alongside the Father while affirming the Word’s part
-in that very work.
 
 The analogy looks different when we ask who conceives the work.
 In §38 the sculptor plans the bronze statue through his reason
@@ -157,7 +154,28 @@ clause *πρὸς ὃν ὁ πατὴρ* identifies him as the addressee. Omit
 the participles and the invitation in §38 would still tell us
 whom the Father addressed.
 
-Does that share require a second acting subject? In [Nr. 55 (§31)](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L767)
+What difference does the Word’s share in the work make to the
+argument against a second god? In
+[§37](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L785),
+after the closing guillemet of the invitation, Marcellus adds
+*οὐκ ὄντος ἑτέρου θεοῦ τοῦ συμπλάττειν αὐτῷ δυναμένου*,
+“there being no other god capable of fashioning alongside him”.
+The divine speech he quotes in support of this claim goes further.
+Within the guillemets we read *πλὴν ἐμοῦ θεὸς ἕτερος οὐκ ἔστιν*,
+“besides me there is no other god”, without qualification. Suppose
+the Father addressed another god who could not help. The first
+clause alone would allow such a hearer. The second rules him out.
+
+For the Word the two clauses give the same answer. If actually
+sharing in the work implies the ability to share in it, *συμπλάττων*
+puts the Word among those capable of helping. Even the narrower
+exclusion then prevents us from counting him as another god. To
+infer from this alone that Father and Word must be a single acting
+subject, we would have to count any distinct subject who shares in
+this work as another god.
+
+The sculptor suggests a different route to a single subject.
+In [Nr. 55 (§31)](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L767)
 Marcellus denies that anyone can separate human reason from the
 human being in power or subsistence (*δυνάμει καὶ ὑποστάσει*).
 When he calls the two “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
