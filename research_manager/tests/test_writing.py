@@ -36,6 +36,14 @@ $$
 
 
 class Programme(unittest.TestCase):
+    def test_one_line_display_stops_before_the_next_paragraph(self):
+        equation = r"$$R(F \cup G) = R(F) \cap R(G).$$"
+        article = f"# Restrictions\n\n{equation}\n\nAn explanation.\n"
+        blocks, _ = prose.inventory(article)
+        self.assertEqual(blocks, ["# Restrictions", equation])
+        with self.assertRaises(ValueError):
+            prose.inventory(article.replace(".$$", "."))
+
     def test_scopes_and_order(self):
         seeds = writing.batch()["seeds"]
         policy.validate_seeds(seeds, {"max_tasks": len(seeds)}, ["docs"])

@@ -36,15 +36,26 @@ def verse_choices() -> dict[tuple[str, int], VerseChoice]:
     }
 
 
-def assess_verse(choice: VerseChoice) -> VerseAssessment | None:
-    """Score only the cited reply. Availability cannot fill a missing citation."""
+def assess_verse(choice: VerseChoice, *,
+                 extra_verbs: tuple[str | None, ...] = ()) -> VerseAssessment | None:
+    """Compare the cited reply with the first invitation verb and any trial glosses.
+
+    A known match suffices. A mismatch requires every gloss to be known.
+    Extra verbs never supply a citation or extend the inventory of singulars.
+    """
     if choice.cited is None:
         return None
     if choice.cited not in choice.singulars:
         raise ValueError("Cited verse is outside the supplied singulars")
     distance = choice.cited - choice.plural
     reply = choice.singulars[choice.cited]
-    same = None if choice.verb is None or reply is None else choice.verb == reply
+    verbs = (choice.verb, *extra_verbs)
+    same = None
+    if reply is not None:
+        if reply in verbs:
+            same = True
+        elif None not in verbs:
+            same = False
     return VerseAssessment(distance > 0, abs(distance) <= 2, same)
 
 
@@ -206,6 +217,33 @@ def readings() -> dict[str, Model]:
             rejects_help={("maker", "other gods", "human")},
             denies_need={("maker", "other gods", "human")}),
     }
+
+
+class ImageWitnesses(NamedTuple):
+    """Outsiders whose image each editorial inference would attribute to the human."""
+    no_bridge: frozenset[str]
+    address: frozenset[str]
+    help: frozenset[str]
+    either: frozenset[str]
+    both: frozenset[str]
+
+
+def image_witnesses(addresses: set[tuple[str, str, str]],
+                    helps: set[tuple[str, str, str]], *,
+                    occasion: str, product: str) -> ImageWitnesses:
+    """Test positive (outsider, occasion, product) reports for one speaker.
+
+    The caller supplies only outsiders in a hypothetical reading of I.32–33.
+    An empty result leaves the attribution undecided.
+    """
+    def participants(rows):
+        return frozenset(who for who, when, what in rows
+                         if when == occasion and what == product)
+
+    invited = participants(addresses)
+    contributors = participants(helps)
+    return ImageWitnesses(frozenset(), invited, contributors,
+                          invited | contributors, invited & contributors)
 
 
 class ProductionAssessment(NamedTuple):

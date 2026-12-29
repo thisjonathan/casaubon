@@ -30,6 +30,9 @@ def inventory(text):
             blocks.append(line)
             if line.strip() == fence:
                 fence = None
+        elif re.fullmatch(r" *\$\$.+\$\$\s*", line):
+            # A display can end on its opening line. Preserve the entire equation.
+            blocks.append(line)
         elif match := re.match(r"^ *(`{3,}|~{3,}|\$\$)", line):
             fence = match[1]
             blocks.append(line)

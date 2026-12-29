@@ -119,6 +119,55 @@ module Mixed {Atom Answer : Set} where
       unit S = respect ((λ { (first (s , _)) → s ; (other ()) }) ,
                         (λ s → first (s , tt)))
 
+    -- Index a legal sequence by its accumulated masks. Neither mask
+    -- need itself be a passage. Only individual moves require a witness.
+    module Permitted (allows : Pred → Set) where
+      data Reachable : Pred → Pred → Set₁ where
+        start : Reachable All None
+        retain : ∀ {X Y Z} → Reachable X Y → allows Z → Reachable (X ∩ Z) (Y ∩ Z)
+        supply : ∀ {X Y Z} → Reachable X Y → allows Z → Reachable X (Join Y Z)
+
+      moves : ∀ {X Y} → Reachable X Y → Context
+      moves start = hole
+      moves (retain {Z = Z} s _) = keep (moves s) Z
+      moves (supply {Z = Z} s _) = add (moves s) Z
+
+      normal : ∀ {X Y} (s : Reachable X Y) A → run (moves s) A ≈ Join (A ∩ X) Y
+      normal start A = (λ a → first (a , tt)) ,
+                         (λ { (first (a , _)) → a ; (other ()) })
+      normal (retain s _) A with normal s A
+      ... | f , g = (λ { (p , z) → split (f p) z }) ,
+                    (λ { (first (a , x , z)) → g (first (a , x)) , z
+                       ; (other (y , z)) → g (other y) , z })
+        where
+        split : ∀ {B X Y Z : Pred} {p} → Join (B ∩ X) Y p → Z p →
+                Join (B ∩ (X ∩ Z)) (Y ∩ Z) p
+        split (first (b , x)) z = first (b , x , z)
+        split (other y) z = other (y , z)
+      normal (supply s _) A with normal s A
+      ... | f , g = (λ { (first p) → inject (f p) ; (other z) → other (other z) }) ,
+                    (λ { (first ax) → first (g (first ax))
+                       ; (other (first y)) → first (g (other y))
+                       ; (other (other z)) → other z })
+        where
+        inject : ∀ {B Y Z : Pred} → Join B Y ⊆ Join B (Join Y Z)
+        inject (first b) = first b
+        inject (other y) = other (first y)
+
+      Recovery Criterion : (Pred → Pred → Set) → Set₁
+      Recovery same = ∀ {A B X Y} → same A B → (s : Reachable X Y) →
+                      v (run (moves s) A) ≡ v (run (moves s) B)
+      Criterion same = ∀ {A B X Y} → same A B → Reachable X Y →
+                       v (Join (A ∩ X) Y) ≡ v (Join (B ∩ X) Y)
+
+      to-criterion : ∀ {same} → Recovery same → Criterion same
+      to-criterion recover {A} {B} eq s =
+        trans (sym (respect (normal s A))) (trans (recover eq s) (respect (normal s B)))
+
+      to-recovery : ∀ {same} → Criterion same → Recovery same
+      to-recovery test {A} {B} eq s =
+        trans (respect (normal s A)) (trans (test eq s) (sym (respect (normal s B))))
+
     -- Finite presentations built by adjoining one direct sign at a time.
     data Finite : Pred → Set₁ where
       empty : Finite None

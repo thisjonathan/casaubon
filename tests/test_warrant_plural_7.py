@@ -40,6 +40,19 @@ class ExemplaryConsultationTests(unittest.TestCase):
         self.assertEqual(self.assess(angels, ("God", "angels", "a part"), bridge=True),
                          (False, False, "silent"))
 
+    def test_active_forecast_requires_the_same_maker_and_component(self):
+        scene = self.scenes["Genesis Rabbah 8.8"]
+        task = ("God", "inferior", "a part")
+        scene.relations["addresses"].add(task[:2])
+        work = scene.relations["makes"]
+        for other in (("God", "a part"), ("inferior", "another part")):
+            with self.subTest(other=other):
+                work.add(other)
+                self.assertEqual(self.assess(scene, task, bridge=True), (True, True, "silent"))
+                work.remove(other)
+        work.add(task[1:])
+        self.assertEqual(self.assess(scene, task, bridge=True), (True, True, "attributed"))
+
     def test_flight_wrong_maker(self):
         scene = self.scenes["Flight 68–72"]
         task = ("God", "powers", "mortal part")

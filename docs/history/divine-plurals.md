@@ -919,10 +919,13 @@ which occasion Samlai has in view simply by asking who heard him?
 If we want the **focus** of each reply, we can take the appeal to
 1:27 to direct the visitors to the first creation and the account
 of the three participants to direct the students to later births.
-But try to recover each occasion mentioned in the exchange and the
-students alone pose a difficulty. They hear about the first pair too,
-for it is by recalling how Adam and Eve came to be that Samlai marks
-what changes when their descendants are born.
+An index by topic works here because it leaves out what the students
+hear about the first pair. In the same reply, Samlai recalls how Adam
+and Eve came to be precisely to show what changes when their descendants
+are born. [Omit either reference](../../tests/test_warrant_greek_7.py)
+and knowing the audience suffices to recover the occasion. With both
+in view, even knowing which reply we are reading leaves us to ask
+which side of the contrast Samlai means.
 
 The [two uses of Genesis in Athanasius](#when-do-we-become-sons)
 help us see how little the sequence alone explains. In the objection
@@ -1037,6 +1040,36 @@ both. The substitution shows what it would take to recover a shared
 argument. To credit Samlai himself with that argument we would need
 evidence that he invoked consultation to explain the plural in 8.9.
 The lesson for rulers in 8.8 belongs to a different exchange.
+
+### Why answer with the descent?
+
+At creation *Sanhedrin* 38b answers “let us make” with “he created”.
+The change of verb costs the reply nothing if what matters is the
+singular. At [Babel](babel.md#which-verb-does-the-reader-choose)
+the narrator again supplies a singular in the next verse, when God
+scatters the builders in Genesis 11:8. Yet the discussion reaches
+back from 11:7 to 11:5 for “he descended”. Among those
+two candidates only the earlier verse repeats *descend*. Did the
+repetition give the reader a reason to look back?
+
+The [trial](../../tests/test_warrant_plural_9.py) separates two choices
+an editor makes in answering that question. Add “he confounded” in
+11:9 to the two singulars, and *descend* still picks out 11:5 alone.
+But the invitation continues, “let us confound”. Compare either verb
+of the invitation with the singular, using the English glosses in the
+Babel note, and 11:9 now matches as well. The scattering in 11:8
+still matches neither verb.
+
+Both matches lie exactly two verses from the invitation. By the
+[criterion for separating a pair](../research/observations.md#what-does-a-collection-let-us-observe),
+any account that distinguishes them using order, proximity and
+repetition must therefore retain order. A reader who gives priority to the
+first verb can still single out the descent, but the choice of 11:5
+alone cannot tell us whether position in the invitation mattered more
+than position in the narrative. We would need a reason in the discussion
+for preferring the first verb even if its singular came later. The
+local paraphrase supplies none. The trial leaves the reported citation
+and the question about consultation unchanged.
 
 ### Which invitation belongs to the reply?
 
@@ -1162,14 +1195,66 @@ citation stops at “the human being”, before the phrase about the image that
 supplies this further evidence. Both replies set the proposal beside
 the making of the same human being. That parallel tells us neither
 whom God addressed nor how the work was divided. What difference
-would it make to follow the narrator as far as the image?
+would it make to follow the image back to “our image” in 1:26?
 
 ## What can a comparison carry across?
 
-[Cyril of Alexandria, *Against Julian* I.32–33](https://catholiclibrary.org/library/view?chunk.id=00000029&docId=Fathers-Synchronized-EN/Cyril_of_Alexandria__Contra_Julianum.en.html)
-asks whose image the human bears. In I.32 the Trinity addresses itself,
-so a reader cannot reserve the image for the Father to the exclusion
-of the Son, or conversely. In I.33 Cyril objects to the suggestion that
+In the argument Eusebius attributes to Marcellus in
+[Nr. 84](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L901)
+(`marcellus 2.3.29`), the clue to “our image” comes from Paul’s
+“form of a servant”. The speaker takes the servant’s form to mean
+human flesh. When he turns to Genesis, he quotes “let us make a
+human being” and “according to our image and likeness”. The
+[Genesis citation](../../tests/test_warrant_greek_9.py) ends there,
+but Eusebius is still quoting his opponent. God was right to call
+human flesh an image, we are told, because he knew that “a little later”
+(*μικρὸν ὕστερον*) it would be the image of his own Word.
+
+What if “flesh” stands for embodied humanity? After all, the object
+of “let us make” is a human being. On that reading the speaker
+in Nr. 84 could agree on the bearer of the image with
+[Cyril of Alexandria, *Against Julian* I.32–33](https://catholiclibrary.org/library/view?chunk.id=00000029&docId=Fathers-Synchronized-EN/Cyril_of_Alexandria__Contra_Julianum.en.html).
+In our local paraphrase of I.32 the Trinity addresses itself, so a reader
+cannot reserve the image for the Father to the exclusion of the Son,
+or conversely. We have not consulted the linked translation.
+
+For a reader seeking a common account of whose image the human
+bears, identifying the flesh with the human being God proposes to make
+still leaves the model undecided. Nr. 84 names the Word as the model
+while Cyril places a limit on what we may claim for either Father or
+Son alone. Taken by itself, “of his own Word” would suit even a reader
+who reserved the image for the Son alone.
+
+Would that reader be able to follow the preceding argument? In
+[§28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L898)
+(`marcellus 2.3.28`) the Word speaks through the image and declares
+his unity with the Father. Without this image, the speaker insists,
+we could know neither the Word nor his Father. Read in that light,
+the appeal to the Word in Nr. 84 might seem to give Cyril all he
+needs. Yet the Word could disclose the Father through an image of
+himself. To reach Cyril’s conclusion by this route we would have to
+show that everyone whom the image makes known is also someone whose
+image it is.
+
+Even that concession would leave the occasion unsettled. Cyril’s
+argument turns on “our” at the moment of the proposal. In Nr. 84 God
+can already call the flesh an image because he foresees what it will
+become. We might take “a little later” to mean as soon as the proposed
+human is made. Yet [§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
+speaks of the Word now taking to himself the flesh that was made
+according to God’s image. The future *ἔσται* in Nr. 84 could look
+ahead to this second occasion.
+
+In [§25](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L889)
+(`marcellus 2.3.25`) Eusebius objects that if flesh is the image of
+God, every human face will qualify and the Saviour will have nothing
+distinctive left. It is Eusebius who extends the claim to everyone.
+To decide whether that consequence follows we would need to know
+whether flesh bears the image simply by being human or by virtue
+of what happens to it in relation to the Word.
+
+Cyril’s reading of “our” matters also for the question of who
+helped make the human being. In I.33 Cyril objects to the suggestion that
 the maker of the heavens acquired other gods as helpers in making
 humanity. He appeals to divine sufficiency. Philo's appeal to the same
 consideration makes it worth asking how much of Cyril's conclusion
@@ -1202,6 +1287,38 @@ other gods or their unspecified work in §175 with making a human in
 their image. A passage giving the powers that standing and that task
 would bring Philo’s example within the narrower objection. Until then
 I.32 still matters even to a reader convinced of divine sufficiency.
+
+But why would the human bear a helper’s image at all? Suppose we
+grant that the human bears the image of both Father and Son and ask
+what would warrant adding an outsider. For the sake of the question
+we depart from Cyril’s self-address in I.32 and allow the very help
+he rejects in I.33. Suppose an editor counts an outsider among the
+models for the human if **the maker invites that outsider and the
+outsider helps make that human**. A stronger reading of the possessive
+would include everyone addressed in “let us make”. On that reading
+“our” already settles whose image the human will bear before anyone
+takes up the invitation.
+
+With only one outside group in view, hearing that the maker invited
+someone and that someone helped would satisfy either reader. Now
+[separate the two roles](../../tests/test_warrant_plural_10.py).
+The maker invites X to make Adam, but X stands by while Y helps
+without an invitation. A reader who takes the address alone to
+settle the question includes X, while one who looks to the work
+alone includes Y. Accept either ground and both qualify.
+**Neither outsider meets the joint condition.** As in the
+[test for a fixed choice](../research/theory.md#a-criterion-for-a-fixed-selection),
+the same name must occur on both lists for the same work. If X joins
+Y in making Adam, X qualifies. A report that X helped make Eve
+would leave the gap intact, as would a report of work on Adam
+on a different occasion.
+
+Failure to find that name gives us no denial that the human bears
+an outsider’s image. Indeed, Cyril might take the unity of the speaker
+to explain why the image cannot be reserved to Father or Son alone.
+To extend his argument to an invited bystander we would need evidence
+that he includes someone in “our” on the strength of the address
+alone, even when that person takes no part in making the human.
 
 ### Does the invitation name everyone who acts?
 

@@ -126,9 +126,15 @@ def boundaries(facets):
     return list(_boundary_columns(_triangles(facets)))
 
 
-@lru_cache(maxsize=4096)
 def betti1(facets):
-    """Use sorted vertex tuples. The two-skeleton suffices, even for larger facets."""
+    """First Betti number over F₂. Both iterable levels may be one-shot."""
+    # Edges and triangle boundaries must see the same faces. Cache their
+    # contents so that iterators are neither retained nor used as keys.
+    return _betti1(tuple(map(tuple, facets)))
+
+
+@lru_cache(maxsize=4096)
+def _betti1(facets):
     pairs = edges(facets)
     return len(pairs) - rank(map(set, pairs)) - rank(boundaries(facets))
 
