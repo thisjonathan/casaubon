@@ -235,6 +235,125 @@ class PassageReadings(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.search([], docs=docs, readings=readings)
 
+    def test_marian_argument_cover(self):
+        search = getattr(crosswalk, "minimum_passages_with_argument_bound", None)
+        self.assertTrue(callable(search), "missing minimum_passages_with_argument_bound")
+        docs = ("451", "553")
+        title, word, child = "theotokos(mary)", "born(word,mary,human)", "born(child,mary,human)"
+        identity, divine = "sameperson(child,word)", "god(word)"
+        six, births = ("553", "Anathema 6"), ("553", "Anathemas 2–3")
+        omissions = (("553", title), ("553", word), ("451", child))
+        readings = [self.reading(without_grants={omit}) for omit in omissions]
+        pairs = list(combinations(range(3), 2))
+        shared = [{identity, child, divine}, {word, divine}, {title}]
+        fixed = {p for e in catalog.load() if e.document in docs for p in e.grants}
+        passages = sorted({(k, loc) for k in docs for loc in DOCS[k].claims.values()})
+        self.assertEqual(len(passages), 8)
+
+        def proves(grants):
+            return title in dialogue.close(local=dict.fromkeys(grants, "trial"))
+
+        # Two arguments suffice for three readers iff each succeeds and
+        # at least one pair succeeds on its intersection of direct grants.
+        common = {pair: [] for pair in pairs}
+        one, two, unrestricted = [], [], []
+        trials = 0
+        for size in range(9):
+            for choice in combinations(passages, size):
+                grants = [fixed | {p for k in docs for p, loc in DOCS[k].claims.items()
+                                   if (k, loc) in choice and (k, p) != omit}
+                          for omit in omissions]
+                shared_pair = False
+                for i, j in pairs:
+                    if proves(grants[i] & grants[j]):
+                        common[i, j].append(choice)
+                        shared_pair = True
+                if proves(set.intersection(*grants)):
+                    one.append(choice)
+                if all(map(proves, grants)):
+                    unrestricted.append(choice)
+                    if shared_pair:
+                        two.append(choice)
+                trials += 1
+        self.assertEqual(trials, 256)
+        self.assertEqual([len(common[pair]) for pair in pairs], [128, 96, 128])
+        self.assertEqual(one, [])
+        self.assertEqual(two, unrestricted)
+        self.assertEqual(len(two), 112)
+
+        def minima(winners):
+            return tuple(c for c in winners if len(c) == len(winners[0]))
+
+        self.assertEqual(minima(two), ((CONFESSION, six), (CONFESSION, births)))
+        for pair, support in zip(pairs, shared):
+            self.assertIn(tuple(passages), common[pair])
+            result = search(title, docs=docs, readings=[readings[i] for i in pair],
+                            max_arguments=1)
+            self.assertEqual(tuple(result), minima(common[pair]))
+            for witnesses in result.values():
+                self.assertEqual([s for s, graph in witnesses], [support, support])
+        self.assertEqual(search(title, docs=docs, readings=readings, max_arguments=1), {})
+        result = search(title, docs=reversed(docs), readings=iter(readings), max_arguments=2)
+        self.assertEqual(tuple(result), minima(two))
+        self.assertEqual(tuple(self.search([title], docs=docs, readings=readings)),
+                         minima(unrestricted))
+        for choice, witnesses in result.items():
+            self.assertEqual(len(witnesses), 3)
+            self.assertEqual(len({s for s, graph in witnesses}), 2)
+            for omit, (support, graph) in zip(omissions, witnesses):
+                self.assertTrue(proves(support))
+                self.assertFalse(any(proves(support - {p}) for p in support))
+                self.assertIn(title, graph)
+                leaves = set()
+                for claim, steps in graph.items():
+                    self.assertTrue(steps)
+                    for step in steps:
+                        if "rule" in step:
+                            rule = dialogue.RULES[step["rule"]]
+                            self.assertEqual((rule.conclusion, rule.premises),
+                                             (claim, tuple(step["premises"])))
+                            self.assertTrue(set(rule.premises) <= graph.keys())
+                        else:
+                            leaves.add(claim)
+                            key = step["document"]
+                            self.assertNotEqual((key, claim), omit)
+                            self.assertEqual(DOCS[key].claims[claim], step["locator"])
+                            self.assertIn((key, step["locator"]), choice)
+                self.assertEqual(leaves, support)
+
+        # Retain only one of the three routes per reader. Now the
+        # intermediate bound really excludes an unrestricted solution.
+        separate = [self.reading(without_grants=set(omissions) - {keep}) for keep in omissions]
+        self.assertEqual(search(title, docs=docs, readings=separate, max_arguments=2), {})
+        all_three = search(title, docs=docs, readings=separate, max_arguments=3)
+        self.assertEqual(tuple(all_three), ((CONFESSION, six, births),))
+        self.assertEqual(tuple(all_three), tuple(self.search([title], docs=docs, readings=separate)))
+
+    def test_argument_identity_and_limits(self):
+        search = getattr(crosswalk, "minimum_passages_with_argument_bound", None)
+        self.assertTrue(callable(search), "missing minimum_passages_with_argument_bound")
+        docs = ("451", "553")
+        divine = "god(word)"
+        readers = [self.reading(without_grants={(k, divine)}) for k in docs]
+        # The same premise has to come from different passages.
+        result = search(divine, docs=docs, readings=readers, max_arguments=1)
+        self.assertEqual(tuple(result), ((CONFESSION, ("553", "Anathema 10")),))
+        self.assertEqual([(s, g[divine][0]["document"]) for s, g in next(iter(result.values()))],
+                         [({divine}, "553"), ({divine}, "451")])
+        for checks in (0, 4):
+            with self.assertRaisesRegex(ValueError, "Incomplete passage search"):
+                search(divine, docs=docs, readings=readers, max_arguments=1, max_checks=checks)
+        for bound in (-1, True, 1.5):
+            with self.assertRaises(ValueError):
+                search(divine, docs=docs, readings=readers, max_arguments=bound)
+        self.assertEqual(search(divine, docs=docs, readings=readers, max_arguments=0), {})
+        free = search("!fusion", docs=docs, readings=readers, max_arguments=1)
+        self.assertEqual(tuple(free), ((),))
+        for support, graph in free[()]:
+            self.assertEqual(support, {"!fusion"})
+            self.assertEqual(graph["!fusion"][0]["local"], "chalcedon-natures")
+        self.assertEqual(search("fusion", docs=docs, readings=readers, max_arguments=1), {})
+
 
 class SharedPassageRestoration(unittest.TestCase):
     def setUp(self):

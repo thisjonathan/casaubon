@@ -184,6 +184,84 @@ in Anathema 6 to the birth and divinity of the one born would be
 evidence for attributing that reasoning to the council. The local
 mapping records only the title there.
 
+## Can every pair share an argument that the three lack together?
+
+The difference between naming Mary and explaining the name becomes
+sharper when we read Anathema 6 alongside [Chalcedon’s Definition](https://www.papalencyclicals.net/councils/ecum04.htm).
+The [final confession at `451`](../../sources/05-chalcedon/case.json)
+gives the editor a third way to reach the title. Mary bore the child
+according to his humanity. Since the child is the same person as
+the Word, the [rule `birth`](../../casaubon/corpus.py#L68-L69) attributes
+that human birth to the Word. The confession also supplies his
+divinity, so `title` applies. A reader who starts instead from
+Anathemas 2–3 at `553` can take the Word’s human birth directly.
+The two readers can agree on the last inference while disagreeing
+about what warrants its first premise.
+
+Count an argument by the **direct signed premises** sufficient to
+establish the title, dropping any premise whose removal would leave
+the rest sufficient. This gives exactly three arguments. A reader
+can cite the title itself, combine the Word’s human birth with his
+divinity, or combine the child’s human birth and identity with the
+Word’s divinity. These exhaust the alternatives because only `title`
+concludes the title and only `birth` can supply its first premise by
+inference. Divinity can come from the confession or Anathema 10
+without changing the argument.
+
+Consider three editors who have both councils before them. Each
+suspends just one attribution in the wider mappings, leaving the
+excerpt links intact. The first withholds the title at Anathema 6,
+the second the Word’s human birth at Anathemas 2–3 and the third the
+child’s human birth in the confession. The first two can still start
+with the child. The first and third can start with the Word, while
+the second and third can cite the title itself. **Every pair shares
+grounds, but each argument loses one reader.** Even the entire
+collection of eight passages cannot give the three a common argument.
+The omissions are trials of the mappings. None asserts a denial.
+
+Allow two arguments and **two passages suffice in exactly two ways**.
+In both, Chalcedon supplies the argument from the child for the first
+two readers. Adding Anathema 6 lets the third cite the title. Adding
+Anathemas 2–3 instead lets that reader combine the Word’s birth at
+Constantinople with his divinity at Chalcedon. The tie conceals a
+difference in attribution. Only the first selection preserves the
+later council’s explicit use of the title. Without Chalcedon, the
+first reader needs both Anathemas 2–3 and Anathema 10, and the second
+still needs Anathema 6. This explains why the confession occurs in
+every shortest selection even though the later council alone can
+satisfy everyone.
+
+The [common support criterion](theory.md#a-criterion-for-a-fixed-selection)
+explains the result for any finite family under fixed rules. For a
+given selection, associate each minimal argument with the readers
+who have **all** its premises directly. At most $k$ arguments suffice
+exactly when at most $k$ of these groups cover the readers. Indeed,
+each reader can use an argument from any group containing that reader.
+Conversely, each successful assignment puts every reader in the group
+for the assigned argument. One group gives the usual test on common
+grants. With as many arguments as readers we recover independent
+derivability.
+
+To minimize citations the [search](../../casaubon/crosswalk.py) keeps
+both the passages used and the arguments used. A choice can safely
+replace another when it requires a subset of each, since combining
+either with further readers preserves both inclusions. After imposing
+the argument limit we take the smallest passage sets. An [independent
+check](../../tests/test_warrant_coverage.py) tried all 256 selections.
+In all 112 where each reader could reach the title, some pair could
+also reach it from common direct premises. That pair and the remaining
+reader account for the tie with unrestricted choice.
+
+One might read the confession’s identification of the Son as itself
+attributing the birth to the Word. The wording that governs the birth
+clause, especially the subject to which it attaches the qualification
+about humanity, would bear on that reading. Recording the Word’s
+birth directly at `451` would let all three start with that premise
+and divinity there, even with the three omissions in force. The
+confession alone would then suffice. This change would still give us
+no testimony that Constantinople used the title. For that question
+the wording of Anathema 6 matters again when we turn to Gregory.
+
 ## What can Gregory and the council prove on the same grounds?
 
 Omitting Anathema 6 changes what we can say about the council’s

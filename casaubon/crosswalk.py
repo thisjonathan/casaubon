@@ -98,6 +98,26 @@ def minimum_passages_across_readings(queries, *, docs, readings, max_checks=4096
     combination. An incomplete search raises ValueError.
     """
     signs = _signed_queries(queries)
+    _, graphs = _reading_graphs(signs, docs, readings)
+    combined = {}
+    goals = []
+    for i, graph in enumerate(graphs):
+        # Distinguish inference nodes, but charge for the same passage
+        # across readings. No premise may travel between proof graphs.
+        for claim, steps in graph.items():
+            combined[i, claim] = [
+                dict(step, premises=[(i, p) for p in step.get("premises", ())])
+                for step in steps]
+        goals.extend((i, sign) for sign in signs)
+    root = tuple(goals)
+    if all(goal in combined for goal in goals):
+        combined[root] = [dict(premises=goals)]
+    choices = _minimum_passages(combined, root, max_checks)
+    return {units: tuple(_selected_graph(g, signs, units) for g in graphs)
+            for units in choices}
+
+
+def _reading_graphs(signs, docs, readings):
     keys = _selection(docs, DOCS, "document")
     links = {(e.id, p): e for e in catalog.load() if e.document in keys for p in e.grants}
     grants = {(key, p) for key in keys for p in DOCS[key].claims}
@@ -107,36 +127,88 @@ def minimum_passages_across_readings(queries, *, docs, readings, max_checks=4096
             full[claim].append(dict(local=excerpt, key=entry.document, locator=entry.locator))
 
     graphs = []
-    combined = {}
-    goals = []
-    for i, reading in enumerate(readings):
+    for reading in readings:
         if not isinstance(reading, PassageReading):
             raise ValueError("Supply PassageReading objects.")
         if not reading.without_links <= links.keys() or not reading.without_grants <= grants:
             raise ValueError("Unknown catalog link or wider grant in selected documents.")
-        graph = _available(full, signs, reading._admits)
-        graphs.append(graph)
-        # Distinguish inference nodes, but charge for the same passage
-        # across readings. No premise may travel between proof graphs.
-        for claim, steps in graph.items():
-            combined[i, claim] = [
-                dict(step, premises=[(i, p) for p in step.get("premises", ())])
-                for step in steps]
-        goals.extend((i, sign) for sign in signs)
+        graphs.append(_available(full, signs, reading._admits))
     if not graphs:
         raise ValueError("Supply at least one reading.")
-    root = tuple(goals)
-    if all(goal in combined for goal in goals):
-        combined[root] = [dict(premises=goals)]
-    choices = _minimum_passages(combined, root, max_checks)
+    return full, graphs
 
-    def witnesses(units):
-        def selected(claim, step):
-            return "document" not in step or (step["document"], step["locator"]) in units
 
-        return tuple(_available(graph, signs, selected) for graph in graphs)
+def _selected_graph(graph, signs, units, support=None):
+    def selected(claim, step):
+        if "rule" in step:
+            return True
+        if support is not None and claim not in support:
+            return False
+        return "document" not in step or (step["document"], step["locator"]) in units
 
-    return {units: witnesses(units) for units in choices}
+    return _available(graph, signs, selected)
+
+
+def minimum_passages_with_argument_bound(query, *, docs, readings, max_arguments,
+                                         max_checks=4096):
+    """All smallest passage tuples proving one sign with at most k arguments.
+
+    Return one witness per tuple, a sequence of (support, proof graph) pairs
+    in PassageReading order. A support is a frozenset of direct signed
+    premises, minimal by inclusion. Suppliers may differ across readings.
+    As in minimum_passages_across_readings, {} means impossible and () as
+    a key means no additions. One check budget covers both requirement
+    searches. Raise ValueError on cutoff or an invalid nonnegative bound.
+    """
+    if type(max_arguments) is not int or max_arguments < 0:
+        raise ValueError("max_arguments must be a nonnegative integer.")
+    sign = dialogue.typed(query)
+    full, graphs = _reading_graphs((sign,), docs, readings)
+
+    # First count direct signs, including free links, independently of
+    # where they occur. Each sign acts as its own optional requirement.
+    abstract = {}
+    for claim, steps in full.items():
+        abstract[claim] = [dict(premises=s["premises"]) for s in steps if "rule" in s]
+        if any("rule" not in s for s in steps):
+            abstract[claim].append(dict(rule=claim))
+    basis = _requirements(abstract, sign, max_checks, rules=abstract)
+    supports = {str(j): frozenset(premises)
+                for j, (_, premises) in enumerate(basis["families"][sign])}
+
+    # Now use the two coordinates of minimal_requirements for paid
+    # passages and support IDs. Only direct suppliers may fill a leaf.
+    combined = {}
+    for i, graph in enumerate(graphs):
+        for claim, steps in graph.items():
+            direct = [s for s in steps if "rule" not in s]
+            if direct:
+                combined[i, claim] = direct
+        combined[i] = [
+            dict(rule=label, premises=[(i, p) for p in sorted(support)])
+            for label, support in supports.items() if all((i, p) in combined for p in support)]
+    root = "all"
+    combined[root] = [dict(premises=range(len(graphs)))]
+    result = _requirements(combined, root, max_checks - basis["checked"], rules=supports)
+    feasible = [(units, labels) for units, labels in result["families"][root]
+                if len(labels) <= max_arguments]
+    if not feasible:
+        return {}
+    size = min(len(units) for units, _ in feasible)
+
+    def witness(graph, units, labels):
+        for label in labels:
+            support = supports[label]
+            proof = _selected_graph(graph, (sign,), units, support)
+            if sign in proof:
+                return support, proof
+        raise AssertionError("Argument cover lacks a witness.")
+
+    answers = {}
+    for units, labels in sorted(feasible):
+        if len(units) == size and units not in answers:
+            answers[units] = tuple(witness(g, units, labels) for g in graphs)
+    return answers
 
 
 def minimum_shared_passage_additions(query, *, docs, max_checks=4096):
@@ -168,11 +240,16 @@ def minimum_shared_passage_additions(query, *, docs, max_checks=4096):
     return _minimum_passages(passages | graph, sign, max_checks)
 
 
-def _minimum_passages(graph, root, max_checks):
+def _requirements(graph, root, max_checks, *, rules=()):
     result = minimal_requirements(dict(graph=graph, signs=(root,)),
-                                  unit="passage", max_checks=max_checks)
+                                  rules=rules, unit="passage", max_checks=max_checks)
     if result["truncated"]:
         raise ValueError("Incomplete passage search. Increase max_checks.")
+    return result
+
+
+def _minimum_passages(graph, root, max_checks):
+    result = _requirements(graph, root, max_checks)
     routes = result["families"][root]
     if not routes:
         return ()
