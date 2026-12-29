@@ -3,8 +3,9 @@
 Each premise is a local editorial reading of a clause in the dossier.
 Optional premises are decisions of the interpreter. These strings belong
 only to this experiment and never enter the registered dialogue language.
-Use trial=COOPERATION_TRIAL to offer cooperation in Op. 7 or
-trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life.
+Use trial=COOPERATION_TRIAL to offer cooperation in Op. 7,
+trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life, or
+trial=PYRRHUS_TRIAL to distinguish quotation from endorsement in the reply.
 A reading selects the available permissions in bridges.
 """
 from collections.abc import Iterable, Mapping
@@ -102,7 +103,27 @@ _OP9_RULES = {
 }
 
 
+# Keep the ordinary early readings fixed. The reply can endorse efficacy
+# alone or the full dossier reading. Mere mention licenses neither.
+PYRRHUS_TRIAL = "pyrrhus"
+PYRRHUS_BRIDGES = {
+    **BRIDGES,
+    "endorse-efficacy": "Accept one divine power in command and touch in the reply.",
+    "endorse-pyrrhus-gloss": "Accept the reply's full identification of Cyril's singular.",
+}
+_PYRRHUS_RULES = {
+    **RULES,
+    "efficacy": Rule(("divine", "endorse-efficacy"), "divine-both",
+                     PYRRHUS_BRIDGES["endorse-efficacy"]),
+    "later": Rule(("divine", "endorse-pyrrhus-gloss"), "divine-both", RULES["later"].reason),
+    "later-gloss": Rule(("divine", "endorse-pyrrhus-gloss"), "divine-referent",
+                        RULES["later-gloss"].reason),
+}
+
+
 def _program(trial, act=None):
+    if trial == PYRRHUS_TRIAL:
+        return QUESTIONS, PYRRHUS_BRIDGES, _PYRRHUS_RULES if act == "pyrrhus" else RULES
     if trial == MEDIUM_TRIAL:
         rules = _OP9_RULES if act == "op9" else _TRIAL_RULES
         return QUESTIONS + ("flesh-essential",), MEDIUM_BRIDGES, rules
@@ -171,7 +192,7 @@ def _evaluate(act, questions, available, rules, bridges, omit, grants=()):
 
 
 def read(act, *, bridges=(), omit=(), trial=False):
-    """Evaluate one act. The trial makes the iron inference optional."""
+    """Evaluate one act. trial=True makes the iron inference optional."""
     return _evaluate(act, *_program(trial, act), bridges, omit)
 
 

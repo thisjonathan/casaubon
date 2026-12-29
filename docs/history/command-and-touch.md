@@ -201,7 +201,7 @@ is the subject of van Loon’s developmental account.
 
 ### The later distinction, 645 and 646–648
 
-In the [*Disputation with Pyrrhus*, PG 91, 344A–345C](https://migne.app/pg/91/disputatio/),
+On the dossier’s reading of the [*Disputation with Pyrrhus*, PG 91, 344A–345C](https://migne.app/pg/91/disputatio/),
 Maximus identifies what Cyril calls one with the divine activity shared
 with the Father. He locates the kinship in the giving of life accomplished
 by the two means. The hand still moves humanly. The same touch can thus
@@ -331,8 +331,50 @@ fire precisely to specify what Cyril calls one, the full entry may be
 the only adequate reading. Deciding that would require the wording
 that connects the comparison to Cyril’s singular at 124C–125C. The
 isolated cue locates the medium but leaves that connection unexamined.
-Keeping the full entry, we can ask where a change of reading in an
-earlier work would still be visible.
+If we keep the full entry, however, it gives us an independent witness
+against which to test the reply in the *Disputation*.
+
+### How much does the reply concede?
+
+In a disputation a speaker can take up an opponent’s expression to
+explain how the miracle occurred without conceding that the expression
+names its cause. At [PG 91, 344A–D](https://migne.app/pg/91/disputatio/)
+the dossier takes *τὴν θείαν καὶ τὴν Πατρικὴν* to identify the very
+activity Cyril calls one. The appeal to what the Word shares with the
+Father gives this reading real force. Yet suppose Maximus is prepared
+to affirm that the same divine power restored life by command and touch
+while taking up the proposed gloss only for the sake of argument.
+Deleting the whole passage would cost us his answer about the miracle
+as well as the disputed identification.
+
+Keep just this passage and the comparison with fire in *Opusculum* 9.
+On either reading of the reply the two works agree that one divine
+power gives life through both means. Only on the fuller reading do
+they also agree that Cyril’s singular names that power alone. Remove
+either passage and the difference in agreement disappears. The two
+passages do different work here. The reply is where the readings
+diverge, while 9 supplies the identification independently. If we
+treat the formulation in the reply as quotation alone, even the
+agreement about power disappears. Restoring the separate statement
+about the life-giving flesh at 344C still gives us life through touch.
+
+The same [criterion for shared permissions](../research/theory.md#when-do-shared-permissions-force-a-clash)
+explains why neither early work can take the place of 9. Wherever
+an early work supports divine reference, the reader has already
+allowed the step from efficacy to reference. That step completes
+the argument in the reply for the cautious reader too. Withhold it
+and the difference returns in the reply, but neither early work
+can attest the disputed gloss. Agreement with the early works thus
+leaves the extent of Maximus’s assent undecided.
+
+The Greek cue alone cannot tell us whose formulation is being resumed.
+To decide between these readings we would need the boundaries of the
+speeches at 344A–D and the words with which Maximus returns to Cyril.
+An explicit identification in his own explanation would favor the
+full entry. A conditional restatement followed by an argument confined
+to the giving of life would favor the narrower reading. Keeping the
+dossier’s full account of both later works, we can now ask how much
+the earlier possessive can establish.
 
 ### Can the possessive make a difference to the gloss?
 
@@ -869,7 +911,26 @@ entry. Either can be selected independently of `power-as-referent`.
 Omitting `divine` removes the underlying evidence for both routes.
 The separate `divine` entry in `pyrrhus` keeps its original force.
 
-To compare the two readers of the possessive, keep the trial clauses fixed and supply
+For the [reply](#how-much-does-the-reply-concede), `trial=PYRRHUS_TRIAL`
+keeps the ordinary six questions and four permissions. Only `pyrrhus`
+uses the two additional permissions. With neither, its `divine` clause
+records mention alone. The [tests](../../tests/test_warrant_receiver_5.py)
+compare the two readings against each partner under all 16 ordinary
+choices and remove each of the two passages in turn.
+
+```python
+from casaubon.reception import PYRRHUS_TRIAL, read
+
+def reply(*permissions):
+    return read("pyrrhus", trial=PYRRHUS_TRIAL, bridges=permissions)
+
+assert reply()["divine-both"] == "open"
+assert reply("endorse-efficacy")["divine-referent"] == "open"
+assert reply("endorse-efficacy", "power-as-referent") == read("pyrrhus")
+assert reply("endorse-pyrrhus-gloss") == read("pyrrhus")
+```
+
+To compare the two readers of the possessive, return to `trial=True` and supply
 their initial permissions separately. The [independent check](../../tests/test_warrant_receivers.py)
 evaluates the signs directly for every compatible addition to each
 tested pair. An empty addition witnesses a difference already visible,
