@@ -526,14 +526,124 @@ on CD. Neither editorial trial alters the indexed denial about the
 origin of divinity. The editor chooses the grants before we take
 closure, and that choice stays fixed as we vary the questions.
 
+## Can the reader first ask what is shared?
+
+Imagine that two accounts of the birth agree about whom Mary
+bore, but only one gives the argument from the child’s identity.
+Before bringing in the Word’s divinity, a reader wants to know which
+premises the accounts share. Suppose a report predicts the title
+verdict for every partner and for every restriction considered
+separately. Can it also predict the verdict after both operations?
+
+Take CI and CIW as rival records of the first account. Their complete
+closures coincide, since the editor’s rule `birth` already yields W
+from CI. Consequently every partner gets the same title verdict
+after pooling. Even a reader free to retain **any** subset of the
+grants always gets OPEN on the title, since neither record contains
+D. Now let the second account supply just W. Keep the grants the two
+accounts share and let a third voice contribute D.
+
+| First record | Pool with D | Retain W alone | Retain W, then pool with D |
+| --- | --- | --- | --- |
+| CI | SUPPORTED | OPEN | OPEN |
+| CIW | SUPPORTED | OPEN | SUPPORTED |
+
+The two middle columns conceal different things. Adding D
+immediately lets CI do all the work of W. Retaining W alone exposes
+a difference about birth, but the reader asked about the title.
+Only the last column lets that difference decide the answer. If we
+intersected **conclusions**, both records would contribute W and
+the distinction would disappear.
+
+### A criterion for any sequence of comparisons
+
+The [pooling theorem](theory.md#the-smallest-report-for-arbitrary-pooling)
+varies the partner, while the [restriction test](theory.md#how-much-must-accompany-the-conclusions)
+varies what survives. We need both choices in the same test. Allow
+all subsets of a fixed inventory as direct grants. Let $v$ give the
+requested observations on a set of grants, taking closure only when
+we ask for the answer. A summary suffices for every finite sequence
+of unions and intersections with other sets **exactly when** records
+$A,B$ with the same summary satisfy
+
+$$
+v((A\cap X)\cup Y)=v((B\cap X)\cup Y)
+\quad\text{for every }X,Y.
+$$
+
+Necessity follows by making those two moves. For sufficiency, start
+with the whole inventory as $X$ and the empty set as $Y$. Pooling
+with $Z$ replaces $Y$ by $Y\cup Z$. Restricting to $Z$ replaces
+both $X$ and $Y$ by their intersections with $Z$, by distributivity.
+Thus every continuation has the displayed form. If several records
+are summarized, replace one occurrence at a time, holding all other
+branches fixed. This asks only for the final observations. There is
+no requirement that a summary itself combine by OR or AND. The
+criterion applies to any collection of starting records as long as
+the reader may still choose any two sets for the test.
+
+If the summary gives **full closure** and every finite record is
+allowed, it suffices to test $A,A\cup\{g\}$ where $g$ is an eligible
+grant already derivable from $A$. Each pair has equal closure.
+Conversely, if two records have equal closure,
+we can enlarge either to their union one grant at a time. Each new
+grant already follows from the starting record and continues to
+follow as the record grows. Agreement at every step therefore gives
+agreement between the two starting records in every context.
+[Contextual.Mixed.Observe](../../agda/Contextual.agda) proves the
+criterion and its `Redundant` module proves this reduction. To use
+the latter with CIDW, restrict closure to those four eligible inputs.
+This loses no distinction between closures, since closing the retained
+consequences again recovers the full closure. The observation can
+still ask about the title, which lies outside CIDW.
+
+There is a sharper way to see what the reader must remember. Call
+a grant essential if adding it to some set changes $v$. Retaining
+just that grant and pooling with the set that exposed it detects its
+presence in any record. Conversely, union and intersection preserve
+agreement on every essential grant. On a finite inventory we can
+remove any remaining differences one grant at a time without affecting
+the answer. Hence full closure fails precisely when an essential
+grant can be derived in its absence. This last
+argument needs the freedom to isolate a grant. A collection of whole
+passages need not offer such a witness.
+
+For the title, D exposes W, W exposes D, and ID and CD expose C and I
+respectively. All four grants therefore matter, requiring sixteen
+messages even though pooling alone took eight. Only W can already
+follow in its absence. The [finite check](../../tests/test_warrant_contexts.py)
+finds just CI and CID as the shorter records in such a pair. A reader
+asking only whether the Word is divine can ignore W throughout,
+since only D matters to that question. In Cyril’s argument for the
+title, however, D is available from the outset.
+
+### Does the distinction survive the whole passage?
+
+In the [comparison with the declaration of 1994](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title),
+the editor of `431` leaves W to inference. The [declaration’s mapping](../../sources/04-ephesus/case.json#L37-L48)
+grants W, D and the title itself. Of those three, only D is a direct
+grant in the registered letter. If we also enter W directly in the
+letter, the common premises establish the title where they previously
+left it OPEN. Both readings preserve Cyril’s denial about the origin
+of divinity. With [Chalcedon’s final confession](../../sources/05-chalcedon/case.json#L10-L24)
+(`451`) the answer stays SUPPORTED because the witnesses already
+share CID. This is an instance of the fixed comparison in the theory
+guide. The example without D explains why even checking every such
+comparison separately can miss a later use of the surviving evidence.
+
+The historical choice turns on whether Cyril independently attributes
+human birth from Mary to the Word. The indexed denial cannot settle
+that question. A positive clause naming the Word as the one born in
+the flesh would warrant reconsidering the shorter record. A reader
+who instead enters the title itself directly in both witnesses would
+already have a common affirmation with `1994`, whatever the grounds
+for W. These are editorial alternatives. The comparison uses the local
+mappings alone and changes neither letter nor declaration.
+
 ## What if one speaker withdraws permission?
 
-Suppose an editor keeps every grant in the reading of Cyril II and
-also records W directly. This change would be invisible even to a
-reader who knew **every consequence** of `431`. Under the
-[pooling law](theory.md#which-distinctions-between-presentations-matter-under-which-operations),
-adding further grants could never expose it while the rules stayed
-fixed. Yet a reader might accept the identity of the child and still
+So far the rule allowing CI to establish W has stayed in force.
+Yet a reader might accept the identity of the child and still
 ask what warrants attributing this particular birth to the Word.
 Could the report already sent answer that objection?
 
@@ -677,10 +787,13 @@ The [withdrawal test](../../tests/test_grounds_weakening.py) uses
 the last two inventories, exhausting 256 and 1,024 ordered pairs
 respectively for each rule. It checks the later and paired rows,
 the maximal failures of each sign and the counts printed above.
-All three test modules run offline from the repository root.
+The mixed comparison checks all sixteen CIDW records against every
+retained set and every further contribution. It independently refines
+the verdict classes by both operations until no further pair separates.
+All four test modules run offline from the repository root.
 
 ```sh
-python3.12 -B -m unittest tests.test_inquiry_minimal_pool tests.test_structure_join tests.test_grounds_weakening
+python3.12 -B -m unittest tests.test_inquiry_minimal_pool tests.test_structure_join tests.test_grounds_weakening tests.test_warrant_contexts
 ```
 
 [Pooling.agda](../../agda/Pooling.agda) rules out recovering the pooled
@@ -726,7 +839,9 @@ same information determines which route the dialogue displays,
 since it gives priority to a direct grant. Neither answer reveals
 whether the argument from the child’s identity is **also** available
 when W is granted. Recovering every available route takes sixteen
-messages.
+messages. The reader who may first restrict the evidence and then
+pool it needs the same sixteen even for the title alone, since each
+grant can become decisive once the others have been set aside.
 
 These hypothetical distributions of premises establish neither
 historical attribution nor a minimum for interactive questioning,

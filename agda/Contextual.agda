@@ -43,3 +43,126 @@ module Pool {State Answer : Set}
   lower send other decode correct {a} {b} eq x =
     trans (sym (correct a x))
       (trans (cong (λ msg → decode msg (other x)) eq) (correct b x))
+
+-- Contexts act on direct grants. The observation may close them at the end.
+open import Base using (⊤; tt; ⊥; _,_; fst; snd)
+import Presentations
+
+module Mixed {Atom Answer : Set} where
+  open Presentations.Sets Atom public
+
+  All None : Pred
+  All _ = ⊤
+  None _ = ⊥
+
+  data Context : Set₁ where
+    hole : Context
+    keep add : Context → Pred → Context
+
+  run : Context → Pred → Pred
+  run hole A = A
+  run (keep k X) A = run k A ∩ X
+  run (add k Y) A = Join (run k A) Y
+
+  module Observe (v : Pred → Answer)
+                 (respect : ∀ {A B} → A ≈ B → v A ≡ v B) where
+    Row : Pred → Pred → Set₁
+    Row A B = ∀ X Y → v (Join (A ∩ X) Y) ≡ v (Join (B ∩ X) Y)
+
+    identical : ∀ {A B} → A ≈ B → Row A B
+    identical (ab , ba) X Y = respect
+      ((λ { (first (a , x)) → first (ab a , x) ; (other y) → other y }) ,
+       (λ { (first (b , x)) → first (ba b , x) ; (other y) → other y }))
+
+    restrict : ∀ {A B} → Row A B → ∀ Z → Row (A ∩ Z) (B ∩ Z)
+    restrict {A} {B} eq Z X Y =
+      trans (regroup A) (trans (eq (Z ∩ X) Y) (sym (regroup B)))
+      where
+      regroup : ∀ S → v (Join ((S ∩ Z) ∩ X) Y) ≡ v (Join (S ∩ (Z ∩ X)) Y)
+      regroup S = respect
+        ((λ { (first ((s , z) , x)) → first (s , z , x) ; (other y) → other y }) ,
+         (λ { (first (s , z , x)) → first ((s , z) , x) ; (other y) → other y }))
+
+    pool : ∀ {A B} → Row A B → ∀ Z → Row (Join A Z) (Join B Z)
+    pool {A} {B} eq Z X Y =
+      trans (distribute A) (trans (eq X (Join (Z ∩ X) Y)) (sym (distribute B)))
+      where
+      distribute : ∀ S → v (Join (Join S Z ∩ X) Y) ≡ v (Join (S ∩ X) (Join (Z ∩ X) Y))
+      distribute S = respect
+        ((λ { (first (first s , x)) → first (s , x)
+            ; (first (other z , x)) → other (first (z , x))
+            ; (other y) → other (other y) }) ,
+         (λ { (first (s , x)) → first (first s , x)
+            ; (other (first (z , x))) → first (other z , x)
+            ; (other (other y)) → other y }))
+
+    continue : ∀ {A B} → Row A B → ∀ k → Row (run k A) (run k B)
+    continue eq hole = eq
+    continue eq (keep k X) = restrict (continue eq k) X
+    continue eq (add k Y) = pool (continue eq k) Y
+
+    Safe : (Pred → Pred → Set) → Set₁
+    Safe same = ∀ {A B} → same A B → ∀ k → v (run k A) ≡ v (run k B)
+
+    Test : (Pred → Pred → Set) → Set₁
+    Test same = ∀ {A B} → same A B → Row A B
+
+    necessary : ∀ {same} → Safe same → Test same
+    necessary safe eq X Y = safe eq (add (keep hole X) Y)
+
+    sufficient : ∀ {same} → Test same → Safe same
+    sufficient test {A} {B} eq k =
+      trans (sym (unit (run k A)))
+        (trans (continue (test eq) k All None) (unit (run k B)))
+      where
+      unit : ∀ S → v (Join (S ∩ All) None) ≡ v S
+      unit S = respect ((λ { (first (s , _)) → s ; (other ()) }) ,
+                        (λ s → first (s , tt)))
+
+    -- Finite presentations built by adjoining one direct sign at a time.
+    data Finite : Pred → Set₁ where
+      empty : Finite None
+      singleton : (g : Atom) → Finite (g ≡_)
+      union : ∀ {A B} → Finite A → Finite B → Finite (Join A B)
+
+    module Redundant (C : Pred → Pred)
+                     (unit : ∀ {A} → A ⊆ C A)
+                     (extend : ∀ {A B} → A ⊆ C B → C A ⊆ C B) where
+      Stable : Set₁
+      Stable = ∀ {A B} → Finite A → Finite B → C A ≈ C B → Row A B
+
+      Single : Set₁
+      Single = ∀ {A g} → Finite A → C A g → Row A (Join A (g ≡_))
+
+      necessary-step : Stable → Single
+      necessary-step stable {A} {g} a proof =
+        stable a (union a (singleton g))
+          (extend (λ p → unit (first p)) ,
+           extend (λ { (first p) → unit p ; (other refl) → proof }))
+
+      -- Accumulate a second presentation while retaining the first.
+      enlarge : Single → ∀ {A B} → Finite A → Finite B → B ⊆ C A → Row A (Join A B)
+      enlarge step a empty _ = identical (first , λ { (first p) → p ; (other ()) })
+      enlarge step a (singleton g) sub = step a (sub refl)
+      enlarge step {A} a (union {B} {D} b d) sub X Y =
+        trans (enlarge step a b (λ p → sub (first p)) X Y)
+          (trans (enlarge step (union a b) d
+                   (λ p → extend (λ q → unit (first q)) (sub (other p))) X Y)
+                 (identical reassoc X Y))
+        where
+        reassoc : Join (Join A B) D ≈ Join A (Join B D)
+        reassoc =
+          (λ { (first (first p)) → first p ; (first (other q)) → other (first q)
+             ; (other r) → other (other r) }) ,
+          (λ { (first p) → first (first p) ; (other (first q)) → first (other q)
+             ; (other (other r)) → other r })
+
+      sufficient-steps : Single → Stable
+      sufficient-steps step {A} {B} a b (ab , ba) X Y =
+        trans (enlarge step a b (λ p → ba (unit p)) X Y)
+          (trans (identical (swap , swap) X Y)
+                 (sym (enlarge step b a (λ p → ab (unit p)) X Y)))
+        where
+        swap : ∀ {S T} → Join S T ⊆ Join T S
+        swap (first p) = other p
+        swap (other p) = first p
