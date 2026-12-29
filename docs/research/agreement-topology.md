@@ -222,19 +222,53 @@ affirmation of suffering in a single witness. It answers a question
 about what John can supply across the two chapters. It cannot tell
 us what he argued in IV.7 alone.
 
-How could a reader have known to look for such a passage? In the
-registered collection, **one additional witness fills the original
-cycle precisely when it supplies suffering, crucifixion and the
-chosen third claim directly**. In either case the three smaller
-triangles explain sufficiency. For necessity the
-[finite check](../../tests/test_agreement_topology.py)
-takes the nine distinct premises occurring in minimal proofs of
-the three conclusions. It tests all 512 subsets by intersecting
-direct grants and checking whether the original perimeter is a sum
-of triangle boundaries. Exactly 64 subsets work for each pair.
-These figures hold for the fixed rules and original witnesses.
-The council experiment shows how little it takes to change the
-starting conditions.
+### When the marked edge belongs to a triangle
+
+Even on the question of the mind, IV.7 defeats our first proof.
+The triangle on Gregory, Cyril and John now contains the marked
+Gregory–Cyril edge. Yet the loop survives. Mark **Gregory–John**
+as well. On suffering and mind the only triangle containing either
+mark contains both, since the only argument Gregory shares with
+IV.7 on these questions is the direct attribution of suffering.
+Every triangle therefore has even parity, while the old perimeter
+still crosses just one mark. Cancelling edges in pairs preserves
+parity, so no collection of triangles can fill that perimeter.
+
+Changing the second question back to the title leaves exactly as
+many triangles, fifteen in each comparison. What changes is where
+they meet the marks. Gregory and John now share the title with
+each of 553, 681 and 1994. Each of those three triangles contains
+just the second mark. A failed certificate alone would leave us
+where we began with the mind. Here the three faces through John
+described above supply the positive proof of a filling.
+
+This gives a criterion for **any one additional witness** under the
+registered readings and rules. The three faces through that witness
+suffice if it grants suffering, crucifixion and the chosen third
+claim directly. To see why each grant is necessary, keep the mark
+on Gregory–Cyril. Without direct suffering it still lies in no
+triangle. If the witness grants suffering but lacks crucifixion,
+mark its edge to Cyril as well. Of Cyril’s two premises only
+suffering is then shared. If instead the witness lacks the chosen
+third grant, mark its edge to Gregory, as we did for IV.7. Even a
+proof of the title from birth and divinity would be of no help,
+since [Gregory’s record](../../sources/12-gregory/case.json) supplies
+neither premise. In either case the two marks occur together in
+one triangle and nowhere else among the triangles.
+
+The [replay](../../tests/test_warrant_unfilled.py) checks the marks
+against every triangle, including faces of larger groups. The
+[independent calculation](../../tests/test_agreement_topology.py)
+tests all 512 subsets of the nine premises in minimal proofs of
+the three conclusions. Requiring three grants leaves six free
+choices, accounting for the 64 subsets per pair that allow a filling.
+
+The step that lets us use the second mark for IV.7 is editorial. We count only
+what the selected passage supplies, without carrying the mind
+claim over from III.6. An explicit attribution of a human mind
+in IV.7 would warrant reconsidering that choice. The trial uses
+the [local chapter mappings](../../tests/test_presentations.py)
+and the excerpts above. The linked editions were not consulted.
 
 ## A census with every individual verdict held fixed
 
@@ -1176,6 +1210,24 @@ the calculation for every pair under all 64 combinations of the
 four withdrawals and two additions. The John experiments in the
 [documentary scale check](../../tests/test_presentations.py) each
 start with the unmodified collection.
+
+The same elimination yields a short certificate a reader can check
+without computing ranks. For a simple perimeter listed once in cyclic
+order, `cycle_cocycle(facets, vertices)` reduces its edge set by
+triangle boundaries, cancelling the largest edge whenever it leads
+a basis column. An absent perimeter or a zero remainder gives `None`.
+Otherwise mark the largest remaining edge. It leads no column.
+Visit the leading edges in increasing order, marking each if its
+column so far has odd parity. All other edges of that column are
+smaller, so its parity stays even thereafter. Only the initial mark
+meets the remainder, and adding back boundaries preserves that odd
+parity. The list need not be shortest.
+
+To replay a proposed list, `verify_cocycle(facets, vertices, marks)`
+checks that the perimeter exists and the marks are distinct edges.
+It requires an odd number on the perimeter and an even number on
+every triangle in every facet. In particular a reader can check the
+two marks for IV.7 without accepting the choice of basis.
 
 Why does pairing the title with the human mind give no loop?
 Our [reading of Letter 101](../../sources/12-gregory/case.json) takes

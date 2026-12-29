@@ -177,9 +177,10 @@ up the whole series in the psalmist’s words, “he commanded, and they
 were created”. The difficulty now extends even to the making of light.
 Does a command imply that someone had to learn what God wanted done?
 
-Athanasius devotes two sentences to rejecting that account. He denies
-that God spoke so that an assistant (*ὑπουργός*) might hear, learn the
-speaker’s intention and go off to do the work. Such a sequence belongs
+Athanasius devotes two sentences to rejecting that account. The
+denial falls on the purpose of the speech. God did not speak so that
+(*οὐχ ἵνα*) an assistant (*ὑπουργός*) might hear, learn the speaker’s
+intention and go off to do the work. Such a sequence belongs
 to creatures, he says, and “to think or say this of the Word is
 unfitting” (*ἐπὶ δὲ τοῦ Λόγου τοῦτο νοεῖν ἢ λέγειν ἀπρεπές*).
 His reason is that the Word who creates is himself *ἡ τοῦ Πατρὸς βουλή*,
@@ -237,12 +238,44 @@ Who, then, learns anything from the command? In the concluding gloss
 “he said” makes the divine intention known *to us* (*διʼ ἡμᾶς*),
 while “and it was so” signifies the work through the Word and Wisdom.
 We are the audience for that explanation. It would take a
-further step to make us the addressee of “let us make”. Marcellus
-names the Word as addressee in §37. Athanasius here explains how the
-Word creates without first learning a plan. We can compare the Word’s
-part in making across the two accounts while leaving the addressee
-of the plural unspecified in the second. Neither account yet gives
-us a task reserved for an outside helper.
+further step to make us the addressee of “let us make”. Where
+Marcellus names the Word as addressee in §37, Athanasius in II §31
+can explain how the Word creates without specifying to whom the
+Father speaks.
+
+Yet in [*Against the Arians* III §29](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L1305-L1330)
+(`arians-3 29`) Athanasius supplies just that detail. He asks the
+reader to follow the same Son through Scripture, from creation to
+his sending into the world. “The Father said to him” (*εἶπε τούτῳ ὁ Πατήρ*)
+introduces three sayings. The dative *τούτῳ* already gives “let there
+be light” (*Γενηθήτω φῶς*) an addressee, although the verb is singular.
+The command concerning the firmament intervenes before “let us make
+a human being”. By the time we reach the plural we know to whom the
+Father speaks even if we have yet to decide whom “we” includes.
+
+Could the Father be giving the Son his orders? Even if the Son hears
+every word, he might already know the Father’s will. To bring III §29
+into conflict with II §31 we must first decide [what to hold fixed](../research/theory.md#a-criterion-for-a-fixed-selection)
+across the accounts. Would a purpose attributed to the Father’s
+speech in III §29 also apply to his speech in II §31? In
+[III §61](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2543-L2550)
+(`arians-3 61`) Athanasius again takes the sayings about light, earth
+and humanity as a sign of the maker’s will. Bright’s margin points
+to II §31. That parallel gives us reason to read the two accounts
+together. Even then, to infer a purpose of instruction from the
+address would be the editor’s choice. We would need some indication
+that the Son acquires knowledge of the plan by hearing the command.
+The dative identifies the recipient without telling us what he
+already knows.
+
+The punctuation of the local edition can hide the very passage
+that checks this inference. A search for the words finds both
+*ποιήσωμεν ἄνθρωπον* in II §31 and *Ποιήσωμεν ἄνθρωπον* in III §29.
+After the raised dot, II has ʼ (U+02BC) where III has ’ (U+2019).
+The [reader’s default quotation pairs](../../casaubon/patristics.py#L401-L421)
+therefore pick out only the invitation in III. An inquiry confined
+to those pairs would retain the address and lose the objection to
+making the Word a subordinate who needs instruction.
 
 The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-reuse)
 are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
