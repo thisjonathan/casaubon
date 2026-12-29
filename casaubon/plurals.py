@@ -47,6 +47,45 @@ def assess_verse(choice: VerseChoice) -> VerseAssessment | None:
     return VerseAssessment(distance > 0, abs(distance) <= 2, same)
 
 
+def creation_replies() -> dict[str, dict[str, set[str]]]:
+    """Keep turns within one discussion. Only the midrash names two audiences."""
+    choices = verse_choices()
+
+    def citation(reader):
+        row = choices[reader, 1]
+        return {"cites_1_27"} if (row.plural, row.cited) == (26, 27) else set()
+
+    return {
+        "Genesis Rabbah 8.9": {
+            "visitors": citation("Genesis Rabbah 8.9") | {"singular_possessive"},
+            "students": {"first_pair_distinguished", "later_man_woman_presence"},
+        },
+        "Sanhedrin 38b": {
+            "objection": citation("Sanhedrin 38b"),
+            "why_plural": {"household_consultation"},
+        },
+    }
+
+
+def adequacy_rules(*, allow_later_generation: bool) -> dict[str, Rule]:
+    """Score the supplied material. Only a single turn can witness both tasks
+    in one reply. A pool can cover both tasks across different replies.
+    """
+    rules = {
+        "singular": Rule(("cites_1_27",), "rebuttal",
+                         "The cited singular challenges the inference to several gods."),
+        "consultation": Rule(("household_consultation",), "explanation",
+                             "Consulting the household gives a reason for plural speech."),
+        "together": Rule(("rebuttal", "explanation"), "both_tasks",
+                         "The material under review meets both tests."),
+    }
+    if allow_later_generation:
+        rules["generation"] = Rule(
+            ("first_pair_distinguished", "later_man_woman_presence"), "explanation",
+            "The wording can anticipate how subsequent humans come to be.")
+    return rules
+
+
 # Binary rows relate speaker to addressee, principal to adviser, or
 # maker to product. Ternary rows keep both parties and the work in view.
 _ARITIES = {

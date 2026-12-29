@@ -460,20 +460,69 @@ into a single witness would give a very peculiar account of the meeting.
 | 8.8 | Moses worries about the inference a reader might draw from the plural. The answer makes consultation by a superior with an inferior an example for human conduct. |
 | 8.9 | Rabbi Samlai (also transliterated Simlai) answers the question about multiple deities by pointing to the singular verb and possessive in 1:27. His students, dissatisfied after the visitors leave, ask what he would tell them. He distinguishes the formation of Adam and Eve from later generation, which involves a man, a woman and the divine presence. |
 
-The last exchange supplies two standards of success for a proposed
-reading. Does it answer the objection that the text commits its reader
-to several gods? Does it explain why the author chose a plural at all?
-The students' intervention gives a historical reason to score these
-separately. Their teacher's second answer changes the occasion under
-discussion. Applying it to the first formation of Adam would undo the
-distinction he has just drawn.
+### What did the visitors hear?
 
-In the [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b),
-the discussion associated with Rabbi Yoḥanan likewise sets 1:27
+Had Genesis said “I will make”, the singular verb and possessive in
+1:27 would still be quite at home. That is the difficulty with taking
+Samlai’s first reply as a complete explanation of “let us make”.
+The narrator’s singular gives the visitors reason to resist the
+inference to several gods, yet it fits the wording we might have
+expected just as well as the plural we have to explain. We can credit
+the reply with meeting the objection without claiming that it convinced
+the visitors. The dissatisfaction we hear about belongs to the students.
+
+By the time they ask for an answer of their own, the visitors have
+left. Samlai now distinguishes Adam and Eve from their descendants.
+**To count this as an explanation of the plural, we assume that the
+proposal to make a human can anticipate how later humans come to be.**
+On that reading a man, a woman and the divine presence give the reader
+a reason to expect plurality. It would defeat Samlai’s distinction to
+put those three to work forming Adam. Nor does the list tell us whom
+God addressed.
+
+A reader who wants a reason for speaking in the plural on the first
+occasion alone may hear an account of generation that leaves the
+wording unexplained. The students’ persistence makes a further
+explanation plausible, but the local paraphrase does not give their
+question in those terms. An explicit gloss applying “let us make”
+to the descendants would favour the anticipatory reading. A restriction
+of the proposal to the first pair would count against it.
+
+The [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
+offers a check on what turns on that choice. The discussion
+associated with Rabbi Yoḥanan likewise sets 1:27
 against 1:26. The subsequent question asks why Scripture uses plurals
 at all. The answer invokes consultation with the heavenly household,
-appealing to Daniel's watchers. Assigning a role in deliberation still
-leaves the division of productive work to be shown.
+appealing to Daniel’s watchers. Consultation gives the speaker a reason
+to use a plural on the occasion itself, even if the advisers do none
+of the making. We can match the two appeals to the singular verb and,
+on the anticipatory reading, the explanatory role of the two sequels.
+The comparison supplies no counterpart for Samlai’s possessive in this
+account of the Talmudic reply, or for his change of audience. We have
+used the local paraphrases for both discussions. The linked editions
+were not consulted.
+
+The [comparison](../../tests/test_warrant_adequacy.py) counts the appeal
+to the singular verb as sufficient for rebuttal in both discussions.
+It leaves aside whether the possessive alone would do. With anticipation allowed,
+each discussion covers both tasks, though **no individual reply does**.
+Merging Samlai’s answers adds exactly the conjunction. The first answer
+already supplies the rebuttal and the second already supplies the
+explanation. To see what the merger conceals, imagine that Samlai gave
+the visitors the account of generation too. The combined evidence would
+be identical, yet now we could point to one audience that received both
+answers. Withhold the assumption about anticipation and even the combined
+midrash leaves the choice of wording unexplained by our test. The
+Talmudic discussion still covers both tasks.
+
+This is an instance of the [theorem on pooling](../research/theory.md#one-theorem-about-all-selections).
+Where each answer already comes from an individual reply, a merger
+can create a new conjunction precisely when some reply passes only the
+first test and another passes only the second. Those two suffice. Conversely,
+any collection that gains the conjunction must contain a supplier of
+each answer, and neither supplier can already give both. The distinction
+matters even when we keep the verses and the name of the interpreter.
+Dropping the interpreter’s name raises a further difficulty.
 
 ### Which invitation belongs to the reply?
 
