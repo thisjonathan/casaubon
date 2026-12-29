@@ -238,12 +238,47 @@ def map_cycle(source, target, vertex_map, vertices):
     return dict(status="boundary", edges=image, filling=sorted(filling), marks=[])
 
 
-def _inclusion(source, target):
-    source, target = maximal(source), maximal(target)
+def _validate_inclusion(source, target):
     for face in source:
         if not any(set(face).issubset(f) for f in target):
             raise ValueError(f"Target lacks source face {face!r}")
 
+
+def endpoint_relations(a, lower, b, upper):
+    """Dimensions of relations on H₁(A) × H₁(B) over F₂, for facet families.
+
+    A ← lower → B gives pairs with a common preimage. A → upper ← B
+    gives pairs with equal images. Return both dimensions and the latter
+    minus the former. As for inclusion, use shared sortable vertex labels.
+    Raise ValueError if any of the four inclusions fails.
+    """
+    a, lower, b, upper = map(maximal, (a, lower, b, upper))
+    for endpoint in (a, b):
+        _validate_inclusion(lower, endpoint)
+        _validate_inclusion(endpoint, upper)
+
+    # Tag the two edge spaces separately. Each lower cycle contributes
+    # one column with both copies, modulo independent endpoint fillings.
+    columns = [{(side, e) for e in boundary}
+               for side, endpoint in enumerate((a, b)) for boundary in boundaries(endpoint)]
+    before = rank(columns)
+    columns.extend({(side, e) for side in (0, 1) for e in cycle}
+                   for cycle in _cycles(edges(lower)))
+    common = rank(columns) - before
+
+    # In upper the labels coincide. Equal images form the kernel of the
+    # sum map, whose image is spanned by cycles from either endpoint.
+    columns = boundaries(upper)
+    before = rank(columns)
+    for endpoint in (a, b):
+        columns.extend(_cycles(edges(endpoint)))
+    equal = betti1(a) + betti1(b) - (rank(columns) - before)
+    return dict(common_preimage=common, equal_image=equal, difference=equal - common)
+
+
+def _inclusion(source, target):
+    source, target = maximal(source), maximal(target)
+    _validate_inclusion(source, target)
     old_edges = edges(source)
     kernel, basis = _reduce_triangles(old_edges, _triangles(source), _triangles(target))
     # Clearing source pivots leaves a unique representative on free edges.

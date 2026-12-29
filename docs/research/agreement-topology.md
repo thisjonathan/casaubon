@@ -1593,6 +1593,85 @@ of suffering with 553. Between two counts of one the count falls to
 zero. The image list for the registered inclusion into the full record
 is empty.
 
+### Can two editors trace the same loop through opposite edits?
+
+Anathema 6 of [Constantinople II](../../sources/06-one-nature/case.json)
+gives Mary the title *Theotokos*. An editor who leaves that clause
+out of the record can still infer the title from the Word’s human
+birth and divinity. Conversely, entering the sufferings described in
+[Anathema 3](#what-did-the-council-itself-say) makes explicit what the
+editor already infers from crucifixion. Both edits preserve every
+individual conclusion. Does it matter which the editor makes first?
+
+Restrict the comparison to four witnesses and follow the circuit
+Gregory–Cyril XII–553–1994–Gregory, asking about suffering in the
+flesh or the Marian title. Gregory and Cyril share
+the attribution of suffering, while Cyril and the council share
+crucifixion. The [1994 declaration, “Union and Marian titles”](../../sources/04-ephesus/case.json)
+lets us return even when we omit Anathema 6. It shares the premises
+for inferring the title with the council and the title itself with
+Gregory. Those two grounds for the return become decisive because
+Gregory lacks the premises for the inference.
+
+Call the registered record $A$ and the result of both edits $B$.
+Withdrawing the title first leaves just the four sides at $L$.
+The inclusions $A\leftarrow L\rightarrow B$ restore the title on
+the left and add suffering on the right. At $A$ the three direct
+suppliers of the title fill the triangle through 1994. At $B$ the
+three direct suppliers of suffering fill the triangle through Cyril.
+Each filling lets us shorten the circuit across the Gregory–553
+diagonal, but neither fills the whole circuit. Thus the one nonzero
+class at $L$ gives the nonzero class at each end.
+
+Enter suffering first and the arrows point into the fuller record
+$A\rightarrow U\leftarrow B$. From $A$ we add suffering, from $B$
+we restore the title. Now both triangles are available together.
+Their common diagonal cancels, leaving exactly the four sides.
+Even the pair consisting of the circuit at $A$ and zero at $B$
+has equal images at $U$. No class at $L$ could give that pair.
+
+The containment holds for any such square of inclusions. Write
+$i,j$ for the maps out of $L$ on first homology and $p,q$ for
+the maps into $U$, in endpoint order. Over the field of two elements
+the relations satisfy
+
+$$
+\operatorname{im}\bigl(z\mapsto(i z,j z)\bigr)
+\ \subseteq\ \ker\bigl((x,y)\mapsto p x+q y\bigr).
+$$
+
+Indeed, both composites carry the same edges into $U$, where
+fillings persist. Equality asks more. Every pair whose images agree
+must then come from a single lower class. The [calculation](../../tests/test_warrant_grounds_10.py)
+finds only $(0,0)$ and $(1,1)$ on the left but all four pairs on
+the right, writing $1$ for the circuit at each end. The dimensions
+are **one and two**, a difference of **one**. Counting the lower
+images separately would miss whether the same classes vanish on
+both sides, just as counting the upper images separately would miss
+their overlap.
+
+Why does [Mayer–Vietoris](#which-loops-survive-a-merger) allow a gap
+here? Whenever $U=A\cup B$ and $L=A\cap B$, the two relations
+coincide. If cycles $x$ and $y$ have equal images, split a filling
+of $x+y$ into triangle chains $s$ in $A$ and $t$ in $B$. Then
+$x+\partial s=y+\partial t$ is a cycle in the intersection
+representing both classes. Here $U$ is indeed the union, but the
+intersection contains one edge missing from $L$. Gregory and 553
+share the title at $A$ and suffering at $B$. Keeping their diagonal
+merely because it occurs twice would let the grounds change halfway
+through the comparison. With that edge restored, the triangle
+through Cyril gives precisely the missing pair $(1,0)$.
+
+The discrepancy depends on [Gregory’s adjective](#what-the-editor-can-change).
+If we read it as capacity alone, keeping the denial of divine
+suffering and the Marian title, the side with Cyril disappears.
+All four loop counts fall to zero. To defend the event reading we
+would need a passage in Letter 101 attributing the suffering itself
+to Christ in the flesh. The agreement of the two paths on the
+cautious reading gives us no reason to prefer it. What matters
+mathematically is that on the stronger reading the count drops
+at $U$, even though it stays one at both ends and at $L$.
+
 ### When does a constant count suffice?
 
 Suppose instead that the first Betti number is constant at **every**
