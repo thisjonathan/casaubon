@@ -1,16 +1,51 @@
 # What can a proof tell us about a reading?
 
-Suppose a reader accepts Gregory’s claim that what Christ did not
-assume cannot be healed. If the reader also grants that the human
-intellect is healed, what happens when someone objects that Christ
-had no human mind?
+“For what is unassumed is unhealed.” In this
+[local translation of a clause from Gregory of Nazianzus’s Letter 101](../../sources/catalog.json#L191-L205),
+to *assume* something is to take it on in becoming human. Gregory
+is asking how Christ could restore our humanity if he left part of
+it out. Does the word *what* let us argue about the human mind
+in particular?
 
-[The historical study](../studies/12-gregory.md) asks what Gregory
-actually says. [The proof about healing](Healing.md) follows the
-objection through a hypothetical conversation. Two speakers can end
-up with evidence both for and against healing, yet only one may have
-used Gregory’s argument. To recover that distinction we have to
-inspect the proof.
+The [account of the surrounding argument](../studies/12-gregory.md#read-the-maxim)
+gives us a reason to try. Gregory distinguishes the intellect, our
+power of thought, from the soul. The editor therefore treats the
+intellect as something whose own healing requires Christ to have
+taken it on. Casaubon records that choice as `requires(intellect)`.
+The [mapping of the wider letter](../../sources/12-gregory/case.json#L8-L11)
+also affirms that Christ took a human mind. Can we reach that
+conclusion without borrowing it from the rest of the letter?
+
+In the [trial dialogue](../../sources/12-gregory/dialogue.txt#L2-L13),
+a fictional speaker called Reader accepts the editor’s premise and
+adds a second one, the hope that the intellect is healed. The question
+about Christ’s mind remains **OPEN** because these rules give Reader
+grounds for neither answer. The force of the
+clause appears when Reader temporarily accepts the objection
+`Reader - mind(word)`. Here `word` names Christ, the Word of God,
+and the minus sign records an explicit denial that he took a human
+mind. The [healing rule](../../agda/Councils.agda#L316-L319) combines
+that denial with the editor’s premise to conclude that the intellect
+is unhealed. Reader still has the original hope.
+
+Agda is a program that checks proofs. You can read the proof of
+[Reports.conflict](../../agda/Healing.agda#L9-L39) by following the
+comma in its last line. On the left, `given (keep hope)` says that
+the trial retains Reader’s affirmation of healing. On the right,
+`rule-healing` uses the retained premise (`keep premise`) and the
+objection (`denyMind`) to establish the denial. Together they explain
+**BOTH**, the answer to the question about healing. A denial here
+can stand alongside an affirmation. It does not prove that an
+affirmation is impossible.
+
+Agda checks that these two arguments work from the stated premises.
+Whether Gregory meant the clause to apply to each part of humanity
+remains a question for the reader. If it concerns humanity only as
+a whole, we can withhold `requires(intellect)`. Even with the objection
+in place, only Reader’s affirmation of healing survives. Yet Reader
+could also keep that affirmation and [deny healing directly](Healing.md)
+for the sake of argument. We would see **BOTH** again. Only by
+tracing the denial can we tell whether the clause did any work.
 
 ## Which assumptions matter?
 
