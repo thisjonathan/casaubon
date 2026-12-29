@@ -153,13 +153,22 @@ Babel](babel.md#who-takes-responsibility).
 The sculptor already knows what he intends to make. What would change
 if someone had to learn the design from his words? In
 [Athanasius, *Against the Arians* II §31](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1399-L1411)
-(`arians-2 31`), “let us make a human being” comes at the end of a
-series that begins with “let there be light”. Athanasius denies that
-God spoke so that an assistant (*ὑπουργός*) might hear, learn the
-speaker’s intention and go off to do the work. How could the Word
-first learn the Father’s plan when, as Athanasius goes on to say,
-the Word who creates is himself *ἡ τοῦ Πατρὸς βουλή*, “the Father’s
-counsel”?
+(`arians-2 31`), “let us make a human being” follows three commands
+in Genesis 1, for light to come into being, the water to gather and
+the earth to bring forth (vv. 3, 9, 11, 26). The plural might seem
+to introduce a new worker at the last moment. Yet Athanasius sums
+up the whole series in the psalmist’s words, “he commanded, and they
+were created”. The difficulty now extends even to the making of light.
+Does a command imply that someone had to learn what God wanted done?
+
+Athanasius devotes two sentences to rejecting that account. He denies
+that God spoke so that an assistant (*ὑπουργός*) might hear, learn the
+speaker’s intention and go off to do the work. Such a sequence belongs
+to creatures, he says, and “to think or say this of the Word is
+unfitting” (*ἐπὶ δὲ τοῦ Λόγου τοῦτο νοεῖν ἢ λέγειν ἀπρεπές*).
+His reason is that the Word who creates is himself *ἡ τοῦ Πατρὸς βουλή*,
+“the Father’s counsel”. How could he first acquire the very counsel
+that he is?
 
 The order of the argument matters. “For this reason” (*Διὰ τοῦτο*)
 introduces a remark about what Scripture did not say (*οὐκ εἶπεν ἡ
@@ -185,7 +194,8 @@ to God is itself a request for a response.
 
 Suppose “the hearer answers” means that everyone who learns a command
 must respond. On that reading the next contrast would by itself rule
-out the Word’s learning a command. When the Word creates, Athanasius
+out the Word’s learning a command. “When he himself works and the Word
+creates” (*Ὅταν δὲ ἐργάζηται αὐτὸς, καὶ κτίζῃ ὁ Λόγος*), Athanasius
 says, “there is no question and answer there” (*οὐκ ἔστιν ἐκεῖ
 ἐρώτησις καὶ ἀπόκρισις*). Yet how far can we press the generalization? Abraham
 hears a promise, and the angel asks for mercy. Neither example shows
@@ -196,9 +206,21 @@ Word to disclose the Father’s will. He gives a
 for the absence of exchange. The Father is in the Word and the Word
 in the Father, so willing suffices for the work.
 
-On this reading “he said” makes the divine intention known *to us*
-(*διʼ ἡμᾶς*), while “and it was so” signifies the work through the
-Word. We are the audience for that explanation. It would take a
+We can see what turns on the two sentences about the assistant by
+reading straight from the psalm to the description of the Word as
+creator and counsel. Even in this shortened passage, Scripture reports
+no answer and Athanasius denies an exchange precisely where he credits
+the Word with creating. His account of the Word as the Father’s counsel
+still gives us grounds to argue that the Word had no plan to learn.
+What we lose is Athanasius’s own explicit rejection of the assistant’s
+role. To reach the same conclusion from the absence of exchange alone
+we would have to supply the disputed premise that a learner always
+answers.
+
+Who, then, learns anything from the command? In the concluding gloss
+“he said” makes the divine intention known *to us* (*διʼ ἡμᾶς*),
+while “and it was so” signifies the work through the Word and Wisdom.
+We are the audience for that explanation. It would take a
 further step to make us the addressee of “let us make”. Marcellus
 names the Word as addressee in §37. Athanasius here explains how the
 Word creates without first learning a plan. We can compare the Word’s

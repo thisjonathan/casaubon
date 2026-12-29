@@ -8,6 +8,40 @@ import unittest
 
 
 class CreativeSpeechTests(unittest.TestCase):
+    def test_withholding_the_rejection_preserves_report_and_creation(self):
+        root = Path(__file__).resolve().parents[1]
+        article = root / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        from casaubon.patristics import read_edition
+
+        text = read_edition("arians-2")[2]["31"]
+        rejection = text[1171:1363]
+        self.assertTrue(rejection.startswith("Εἶπε δὲ οὐχ ἵνα"))
+        self.assertIn("μαθὼν τὸ βούλημα τοῦ λέγοντος", rejection)
+        verdict = "ἐπὶ δὲ τοῦ Λόγου τοῦτο νοεῖν ἢ λέγειν ἀπρεπές"
+        self.assertTrue(rejection.endswith(verdict + ". "))
+        reduced = text[:1171] + text[1363:]
+        self.assertNotIn("Εἶπε δὲ οὐχ ἵνα", reduced)
+        self.assertNotIn(verdict, reduced)
+        creation = "Ὅταν δὲ ἐργάζηται αὐτὸς, καὶ κτίζῃ ὁ Λόγος"
+        for clause in (
+            "Ἒστι γὰρ ὁ Λόγος τοῦ Θεοῦ δημιουργὸς",
+            "αὐτός ἐστιν ἡ τοῦ Πατρὸς βουλή",
+            "οὐκ εἶπεν ἡ θεία γραφὴ, ὅτι ἤκουσε καὶ ἀπεκρίνατο ὁ ἀκούων",
+            "εὐθὺς ἐγίνετο τῷ Λόγῳ καὶ ἀπηρτίζετο",
+            creation + ", οὐκ ἔστιν ἐκεῖ ἐρώτησις καὶ ἀπόκρισις",
+            "τό τε ἔργον σημαίνηται τὸ διὰ τοῦ Λόγου καὶ τῆς Σοφίας",
+        ):
+            with self.subTest(clause=clause):
+                self.assertEqual(text.count(clause), 1)
+                self.assertEqual(reduced.count(clause), 1)
+
+        section = article.read_text(encoding="utf-8").partition(
+            "### Does a hearer have to answer?")[2].split("\n## ", 1)[0]
+        discussion = " ".join(section.split())
+        for cue in (verdict, creation):
+            self.assertIn(cue, discussion)
+
     def test_angel_and_word_across_pages_100_and_101(self):
         root = Path(__file__).resolve().parents[1]
         article = root / "docs/history/divine-plurals.md"
