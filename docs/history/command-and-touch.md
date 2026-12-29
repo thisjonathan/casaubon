@@ -636,29 +636,49 @@ What divides these readers at 101A–D is whether disclosing the union
 tells us what Cyril names or whether the power that gives life does.
 Dating the iron analogy more precisely would leave that question intact.
 
-The two later passages bear unequal burdens once we reconsider
-[the fire acting through matter](#does-fire-acting-through-matter-explain-the-singular).
-The reply to Pyrrhus at 344A–D expressly names the activity shared
-with the Father. How far can we follow the proposed chronology if
-the fire in 9 shows only how the Word gives life through the hand?
-On that reading we lack even the identification of the hand’s power
-with the command’s in 9. Grant that fire burns with the same power
+The two later passages pose different problems for this chronology.
+Suppose we accept the dossier’s reading of the reply to Pyrrhus at
+344A–D but take [the fire acting through matter](#does-fire-acting-through-matter-explain-the-singular)
+in *Opusculum* 9 only to explain how the Word gives life through
+the hand. We still need a reason to identify the power of the touch
+with that of the command. Grant that fire burns with the same power
 in either medium and the account of the miracle is complete in all
-four works. The meaning of “one” in 9 remains open.
+four works. What Cyril means by “one” in 9 remains open. With the
+reply taken at full strength, the smallest addition to the three
+early steps is the dossier’s full gloss in 9, which settles both
+the identity of the power and the meaning of the singular there.
 
-We can recover the missing gloss by taking the power that gives life
-to determine what Cyril names. But we have already identified that
-power in 8 and 7. The same inference therefore supplies divine reference
-in **both early works**, alongside the joint reading. This explains
-why every successful choice in the combined trial needs an independent
-identification in 9. The unique minimal choice adds the full gloss
-in 9 to the three earlier steps from iron, cooperation and the lesson
-of union. The calculation isolates a question for the reader of
-[*Opusculum* 9, PG 91, 124C–125C](https://migne.app/pg/91/opuscula/).
-Does Maximus connect the comparison directly to what Cyril calls one,
-or does he explain how a power persists across a change of medium?
-The cue *δι᾿ ὕλης* fits either account. Only the first gives the
-chronology the independent warrant it needs here.
+Now let the [reply itself](#how-much-does-the-reply-concede) come
+into question. Even if Maximus affirms the same divine efficacy in
+command and touch, he might take up the identification with the
+Father’s activity only for the sake of argument. A firm identification
+in 9 would then tell us how he reads Cyril there, but could hardly
+turn a concession to Pyrrhus into an assertion of his own. Conversely,
+even an unequivocal assertion in the reply would leave us to explain
+why the analogy in 9 should settle the meaning of “one.”
+
+The obstacle to filling either gap is the very agreement about
+efficacy that made the chronology attractive. If the power that
+restores life determines what Cyril names, that inference works
+wherever we have established the same power in command and touch.
+It recovers **both later glosses** even if we withhold both local
+identifications, but it also gives us divine reference alongside
+the joint gloss in **both early works**. By the shared permissions
+argument, once a general inference would establish a forbidden
+rival anywhere, every passage that needs its conclusion must have
+some other warrant. Here the only such warrants are the two local
+identifications. Together with the three early steps they form the
+unique minimal addition to the bodily reading in 7.
+
+The historical burden thus falls on two different connections.
+At [PG 91, 344A–D](https://migne.app/pg/91/disputatio/) the turn
+of speech must show whether Maximus adopts the gloss himself.
+At [124C–125C](https://migne.app/pg/91/opuscula/) the wording must
+connect the comparison to what Cyril calls one. The cue *δι᾿ ὕλης*
+alone fits an explanation confined to the transmission of power.
+If either connection fails, the selected passages cease to support
+the full contrast on these terms. That gap gives us no reason to
+attribute a denial of the gloss to Maximus.
 
 ### Would the disagreement survive the loss of either early work?
 
@@ -1214,11 +1234,20 @@ requires `iron-identifies-power`, `union-conveys-command-power`,
 `lesson-as-referent` and `retain-op9-gloss`. The reply to Pyrrhus
 retains its own identification throughout.
 
+With `trial=CHRONOLOGY_TRIAL` the same comparison also requires
+`endorse-pyrrhus-gloss`. The [chronology test](../../tests/test_warrant_receiver_4.py)
+holds efficacy fixed by including `medium-identifies-power` in 9
+while varying both endorsements, first without and then with
+`power-as-referent`. The unrestricted minimum needs no separate
+permission for the medium because the full gloss in 9 supplies efficacy.
+These choices belong only to the reception experiment. They change
+no registered grant or rule.
+
 For unopposed agreement, `unopposed_bridges` accepts a question or its
 denial prefixed with `!`. With all clauses fixed, the original comparison
-allows 16 choices of four permissions. The trial allows 48, since the
-essential activity has three readings including suspension and the four
-other permissions vary independently. Omitting `admissible` allows all
+allows 16 choices of four permissions. With `trial=True` there are 48,
+since the essential activity has three readings including suspension
+and the four other permissions vary independently. Omitting `admissible` allows all
 compatible choices. A supplied finite family lists complete assignments,
 of which only those containing `given` qualify. Unknown permissions and
 joint selection of the rival readings raise `ValueError`.

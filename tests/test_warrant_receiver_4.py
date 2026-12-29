@@ -82,6 +82,44 @@ class ChronologyTests(unittest.TestCase):
         self.assertEqual(r.profile_bridges(self.required, forbidden=self.rivals,
                                            admissible=[overlap], **options), set())
 
+    def test_chronology_requires_both_later_glosses(self):
+        self.assertTrue(hasattr(r, "CHRONOLOGY_TRIAL"))
+        trial = r.CHRONOLOGY_TRIAL
+        options = dict(trial=trial, given=self.given)
+        glosses = {"op9": "retain-op9-gloss", "pyrrhus": "endorse-pyrrhus-gloss"}
+        both = set(glosses.values())
+        self.assertEqual(r.profile_bridges(self.required, forbidden=self.rivals, **options),
+                         {self.minimum | both})
+
+        power = "power-as-referent"
+        medium = "medium-identifies-power"
+        fixed = self.given | self.minimum | {medium}
+        for work, gloss in glosses.items():
+            alternative = {power, medium} if work == "op9" else {power}
+            self.assertEqual(r.grounds(work, "divine-referent", trial=trial),
+                             {r.Grounds(frozenset({"divine"}), frozenset(route))
+                              for route in ({gloss}, alternative)})
+
+        for retained in (set(), {glosses["op9"]}, {glosses["pyrrhus"]}, both):
+            for infer in (False, True):
+                with self.subTest(retained=retained, infer=infer):
+                    choices = fixed | retained | ({power} if infer else set())
+                    for work in ("op8", "op7", "pyrrhus", "op9"):
+                        row = r.read(work, trial=trial, bridges=choices)
+                        self.assertEqual(row["divine-both"], "supported")
+                        self.assertEqual(row["human-activity"], "supported")
+                        divine = infer or glosses.get(work) in retained
+                        self.assertEqual(row["divine-referent"], "supported" if divine else "open")
+                        self.assertEqual(row["union-referent"],
+                                         "open" if work in glosses else "supported")
+                    addition = {frozenset(choices - self.given)}
+                    self.assertEqual(r.profile_bridges(self.required, admissible=[choices],
+                                                       **options),
+                                     addition if infer or retained == both else set())
+                    self.assertEqual(r.profile_bridges(self.required, forbidden=self.rivals,
+                                                       admissible=[choices], **options),
+                                     addition if not infer and retained == both else set())
+
     def test_complete_assignments_before_minimization(self):
         larger = self.minimum | {"broad-exclusion"}
         rows = [self.minimum, self.given, self.given | larger]

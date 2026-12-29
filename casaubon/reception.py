@@ -8,7 +8,8 @@ trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life, or
 trial=PYRRHUS_TRIAL to distinguish quotation from endorsement in the reply.
 COOPERATION_MEDIUM_TRIAL combines the first two changes.
 Use trial=PYRRHUS_CONDITIONAL_TRIAL to fix efficacy in the reply while
-leaving its gloss optional.
+leaving its gloss optional. CHRONOLOGY_TRIAL combines that reply with
+COOPERATION_MEDIUM_TRIAL.
 A reading selects the available permissions in bridges.
 """
 from collections.abc import Iterable, Mapping
@@ -137,7 +138,14 @@ PYRRHUS_CONDITIONAL_BRIDGES = {
 _PYRRHUS_CONDITIONAL_RULES = {**RULES, "later-gloss": _PYRRHUS_RULES["later-gloss"]}
 
 
+CHRONOLOGY_TRIAL = "chronology"
+CHRONOLOGY_BRIDGES = COOPERATION_MEDIUM_BRIDGES | PYRRHUS_CONDITIONAL_BRIDGES
+
+
 def _program(trial, act=None):
+    if trial == CHRONOLOGY_TRIAL:
+        rules = {"op9": _OP9_RULES, "pyrrhus": _PYRRHUS_CONDITIONAL_RULES}
+        return QUESTIONS + ("flesh-essential",), CHRONOLOGY_BRIDGES, rules.get(act, _COOPERATION_RULES)
     if trial == COOPERATION_MEDIUM_TRIAL:
         rules = _OP9_RULES if act == "op9" else _COOPERATION_RULES
         return QUESTIONS + ("flesh-essential",), COOPERATION_MEDIUM_BRIDGES, rules
