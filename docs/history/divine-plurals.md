@@ -148,11 +148,72 @@ the speaker entrusts to another, as we do when Philo distinguishes
 the parts of the soul or [assigns the execution of punishment at
 Babel](babel.md#who-takes-responsibility).
 
-The [Greek edition](../../sources/_texts/first1k/README.md#editions-and-reuse)
-is Klostermann’s (1906), digitized by Open Greek and Latin, First1KGreek
-(CC BY-SA 4.0). The other passage notes use the local paraphrases.
-Their external links give locators for editions not consulted here.
-None of these readings enters the registered dialogues.
+### Does a hearer have to answer?
+
+The sculptor already knows what he intends to make. What would change
+if someone had to learn the design from his words? In
+[Athanasius, *Against the Arians* II §31](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1399-L1411)
+(`arians-2 31`), “let us make a human being” comes at the end of a
+series that begins with “let there be light”. Athanasius denies that
+God spoke so that an assistant (*ὑπουργός*) might hear, learn the
+speaker’s intention and go off to do the work. How could the Word
+first learn the Father’s plan when, as Athanasius goes on to say,
+the Word who creates is himself *ἡ τοῦ Πατρὸς βουλή*, “the Father’s
+counsel”?
+
+The order of the argument matters. “For this reason” (*Διὰ τοῦτο*)
+introduces a remark about what Scripture did not say (*οὐκ εἶπεν ἡ
+θεία γραφὴ*). It records no hearer answering God about how or what
+he wants made. Instead, “let there be” passes straight to “and it was
+so”. Here we meet the [same difficulty](../research/theory.md#how-much-must-accompany-the-conclusions)
+as with the sculptor’s two invitations. A record of what the narrator
+reports would look the same whether he passed over a reply or there
+was none to record. Even if we knew there had been no reply, an
+assistant might have understood the order and carried it out in silence.
+
+There is a reason to resist that last possibility. When God commands
+angels, speaks to Moses or makes a promise to Abraham, Athanasius says,
+“then the hearer answers” (*τότε ὁ ἀκούων ἀποκρίνεται*). Consider
+[the angel’s two speeches](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1412-L1423).
+“Thus says the Lord” is the angel’s proclamation to Zechariah. Stop
+there and we have heard nothing addressed back to God. It is the Lord
+whom the angel asks how long he will withhold mercy from Jerusalem.
+The question runs across the break between pages 100 and 101, with
+“Jerusalem” on the new page. There the angel waits (*ἐκδέχεται*) to
+hear good and comforting words. What counts as the angel’s response
+to God is itself a request for a response.
+
+Suppose “the hearer answers” means that everyone who learns a command
+must respond. On that reading the next contrast would by itself rule
+out the Word’s learning a command. When the Word creates, Athanasius
+says, “there is no question and answer there” (*οὐκ ἔστιν ἐκεῖ
+ἐρώτησις καὶ ἀπόκρισις*). Yet how far can we press the generalization? Abraham
+hears a promise, and the angel asks for mercy. Neither example shows
+that a hearer who understands an order at once must reply. What the
+examples share, Athanasius explains, is dependence on the mediating
+Word to disclose the Father’s will. He gives a
+[different reason](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1424-L1431)
+for the absence of exchange. The Father is in the Word and the Word
+in the Father, so willing suffices for the work.
+
+On this reading “he said” makes the divine intention known *to us*
+(*διʼ ἡμᾶς*), while “and it was so” signifies the work through the
+Word. We are the audience for that explanation. It would take a
+further step to make us the addressee of “let us make”. Marcellus
+names the Word as addressee in §37. Athanasius here explains how the
+Word creates without first learning a plan. We can compare the Word’s
+part in making across the two accounts while leaving the addressee
+of the plural unspecified in the second. Neither account yet gives
+us a task reserved for an outside helper.
+
+The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-reuse)
+are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
+digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
+The references to Zechariah 1:17 and 1:12 follow Bright’s marginal
+notes. Neither the [scan](https://archive.org/details/orationsofstatha00atha)
+nor a separate text of Zechariah was consulted. Elsewhere the links
+accompanying local paraphrases serve as locators. None of these
+readings enters the registered dialogues.
 
 ## Why would a creator employ help?
 
