@@ -722,22 +722,47 @@ as well. A reader satisfied with the rebuttal could still ask why
 God said “let us make”. Whether the visitors were satisfied we
 cannot tell. The students are the ones who press Samlai.
 
-Only after the visitors leave does Samlai distinguish Adam and Eve
-from their descendants in his reply to the students.
-**To count this as an explanation of the plural, we assume that the
-proposal to make a human can anticipate how later humans come to be.**
-On that reading a man, a woman and the divine presence give the reader
-a reason to expect plurality. It would defeat Samlai’s distinction to
-put those three to work forming Adam. Nor does the list tell us whom
-God addressed.
+Only after the visitors leave does Samlai distinguish the formation
+of Adam and Eve from the birth of their descendants. A man, a woman
+and the divine presence all take part in the latter. How could their
+participation explain a plural spoken before there were human parents?
+**The proposal to make a human might look ahead to how later humans
+would come to be.** On this reading the very distinction Samlai draws
+allows the three to explain the wording without giving them a share
+in forming Adam. It still leaves us wondering whom God addressed.
 
-A reader who wants a reason for speaking in the plural on the first
-occasion alone may hear an account of generation that leaves the
-wording unexplained. The students’ persistence makes a further
-explanation plausible, but the local paraphrase does not give their
-question in those terms. An explicit gloss applying “let us make”
-to the descendants would favour the anticipatory reading. A restriction
-of the proposal to the first pair would count against it.
+We can see what this reading contributes by deliberately undoing
+Samlai’s distinction. Imagine two editors who both transfer the three
+participants back to the making of Adam. Only one also allows the
+proposal to look ahead. Their summaries could agree on every point
+we have asked them to record. Both find a rebuttal in the singular,
+give the three a part in later births and in Adam’s formation, and
+count the plural as explained. Now ask each editor to withdraw the
+transfer. Both still have the account of later births, but only the
+editor who allows anticipation can still explain “us”.
+
+Even if we set the visitors’ exchange aside, the
+[same difference remains](../../tests/test_warrant_plural_6.py).
+Set aside Samlai’s reply to the students instead and the singular
+still answers the visitors, but neither editor can explain the plural
+by appeal to the three. Both explanations depend on that later reply.
+As in the debate of the angels, the
+[conditional response bound](../research/theory.md#how-much-must-accompany-the-conclusions)
+shows just how much the summary loses. To recover the distinction
+between the editors we need just one more bit of information about
+their reasoning. Does the explanation survive when we keep the
+occasions distinct?
+
+The transfer is our test, and it runs against the distinction in the
+paraphrase. The stronger objection to anticipation comes from a reader
+who respects that distinction but wants a reason for speaking in the
+plural on the first occasion alone. Such a reader can accept everything
+Samlai says about later births and still find the wording unexplained.
+The students’ persistence makes a further explanation plausible, but
+the local paraphrase does not give their question in those terms.
+An explicit gloss applying “let us make” to the descendants would
+favour the anticipatory reading. A restriction of the proposal to
+the first pair would count against it.
 
 The [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
 offers a check on what turns on that choice. The discussion

@@ -87,6 +87,48 @@ def adequacy_rules(*, allow_later_generation: bool) -> dict[str, Rule]:
     return rules
 
 
+def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | frozenset[str],
+               withdraw: str) -> tuple[frozenset[str], frozenset[str]]:
+    """Recompute signed answers from the remaining inputs after withdrawal."""
+    def answers(given):
+        report = basis.report(given, questions)
+        return frozenset(
+            sign for question, pair in zip(questions, report)
+            for sign, requests in zip((question, "!" + question), pair)
+            if frozenset() in requests
+        )
+
+    return answers(initial), answers(initial - {withdraw})
+
+
+def samlai_supports() -> Basis:
+    """Use the two replies in Genesis Rabbah 8.9 with two editorial permissions.
+
+    Transposition deliberately tests what is lost by collapsing the occasions.
+    Neither permission belongs to the recorded replies.
+    """
+    turns = creation_replies()["Genesis Rabbah 8.9"]
+    inputs = turns["visitors"] | turns["students"] | {"anticipate_generation", "transpose_to_adam"}
+    return supports(inputs, {
+        "singular": adequacy_rules(allow_later_generation=False)["singular"],
+        "generation": Rule(("first_pair_distinguished", "later_man_woman_presence"),
+                           "later_generation", "The three participate in later generation."),
+        "prospective": Rule(("later_generation", "anticipate_generation"), "explanation",
+                            "The plural looks ahead to the birth of descendants."),
+        "transpose": Rule(("later_generation", "transpose_to_adam"), "adam_participation",
+                          "Give the same three a part in forming Adam."),
+        "formation": Rule(("adam_participation",), "explanation",
+                          "Several participants in Adam's formation explain the plural."),
+    })
+
+
+def samlai_responses(given: set[str] | frozenset[str]) -> tuple[
+        frozenset[str], frozenset[str]]:
+    """Compare the supplied readings before and after withholding transposition."""
+    questions = ("rebuttal", "later_generation", "adam_participation", "explanation")
+    return _responses(samlai_supports(), questions, given, "transpose_to_adam")
+
+
 # Binary rows relate speaker to addressee, principal to adviser, or
 # maker to product. Ternary rows keep both parties and the work in view.
 _ARITIES = {
@@ -285,20 +327,9 @@ def correction_supports() -> Basis:
 def correction_responses(additions: set[str] | frozenset[str]) -> tuple[
         frozenset[str], frozenset[str]]:
     """Signed answers before and after withholding the builders' improvement."""
-    basis = correction_supports()
     questions = ("possible_benefit", "actual_benefit", "divine_credit")
-
-    def answers(given):
-        report = basis.report(given, questions)
-        return frozenset(
-            sign for question, pair in zip(questions, report)
-            for sign, requests in zip((question, "!" + question), pair)
-            if frozenset() in requests
-        )
-
-    # Start again from inputs so consequences lose only the withdrawn support.
-    initial = CORRECTION_BASELINE | additions
-    return answers(initial), answers(initial - {"actual_benefit"})
+    return _responses(correction_supports(), questions, CORRECTION_BASELINE | additions,
+                      "actual_benefit")
 
 
 def babel_supports() -> Basis:
