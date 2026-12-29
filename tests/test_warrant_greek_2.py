@@ -1,4 +1,4 @@
-"""Eusebius, Against Marcellus 1.4.53–54, ed. Klostermann.
+"""Eusebius, Against Marcellus 1.4.39–41, 45–46 and 53–54, ed. Klostermann.
 
 Greek from Open Greek and Latin, First1KGreek, CC BY-SA 4.0.
 See sources/_texts/first1k/README.md.
@@ -70,6 +70,80 @@ class NarcissusTests(unittest.TestCase):
             self.assertIn(cue, discussion)
         for a, b in [frame, *marked]:
             self.assertIn(f"[{a}:{b}]", discussion)
+
+    def test_charge_and_supplied_wording(self):
+        path = ROOT / "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"
+        self.assertTrue(path.is_file())
+        ns = {"": "http://www.tei-c.org/ns/1.0"}
+        chapter = ET.parse(path).find(
+            ".//div[@subtype='book'][@n='1']/div[@subtype='chapter'][@n='4']", ns)
+        self.assertIsNotNone(chapter)
+
+        def visible(node):
+            return " ".join("".join(node.itertext()).split())
+
+        reading = patristics.read_edition("marcellus")[2]
+        extracts = {}
+        openings = {}
+        for n in (39, 40, 41, 45, 46, 53, 54):
+            ref = f"1.4.{n}"
+            paragraph, = chapter.findall(f"div[@n='{n}']/p", ns)
+            raw = visible(paragraph)
+            self.assertEqual(reading[ref], raw)
+            quotes = paragraph.findall("quote", ns)
+            self.assertEqual(len(quotes), 2 if n == 41 else 1)
+            expected = []
+            for i, quote in enumerate(quotes):
+                words = visible(quote)
+                self.assertEqual(raw.count(words), 1)
+                start = raw.index(words)
+                end = start + len(words)
+                extracts[n, i] = words
+                if n in (41, 46, 54) and i == 0:
+                    self.assertEqual(quote.get("rend"), "blockquote; merge")
+                    self.assertIsNone(quote.find("label", ns))
+                    self.assertEqual(start, 0)
+                    expected.append((openings[n - 1], (ref, start, end, ())))
+                else:
+                    label, = quote.findall("label", ns)
+                    self.assertTrue(words.startswith(visible(label)))
+                    row = (ref, start, end, ((start, start + len(visible(label))),))
+                    expected.append((row,))
+                    if n in (40, 45, 53):
+                        self.assertEqual(end, len(raw))
+                        openings[n] = row
+            self.assertEqual(patristics.marcellus_quotation_chains(ref), expected)
+
+        after = reading["1.4.39"].partition(extracts[39, 0])[2]
+        self.assertIn("ἀπὸ τοῦ Ναρκίσσου ἐπὶ τὸν Εὐσέβιον μεταβαίνει", after)
+        self.assertIn("ἕτερον θεὸν τὸν λόγον ὀνομάσαι, οὐσίᾳ τε καὶ δυνάμει",
+                      extracts[40, 0])
+        intro = "γέγραφεν δ’ αὐταῖς λέξεσιν οὕτως· "
+        self.assertTrue(extracts[41, 0].startswith(intro))
+        image = extracts[41, 0][len(intro):]
+        self.assertIn("ἡ εἰκὼν καὶ τὸ οὗ ἐστιν ἡ εἰκὼν", image)
+        self.assertIn("δύο μὲν οὐσίαι καὶ δύο πράγματα καὶ δύο δυνάμεις", image)
+        self.assertEqual(image.count("δύο"), 3)
+        self.assertNotIn("θεο", image)
+        self.assertTrue(extracts[41, 1].startswith("(Nr. 75)"))
+        self.assertIn("μηδὲ δύο οὐσίας τε καὶ πράγματα καὶ δυνάμεις καὶ θεοὺς",
+                      extracts[46, 0])
+        self.assertIn("πρῶτον εἶναι θεὸν καὶ δεύτερον, ὡς Νάρκισσος αὐταῖς λέξεσιν",
+                      extracts[53, 0])
+        self.assertLess(extracts[54, 0].index("δύο εἰσίν"),
+                        extracts[54, 0].index("εἰ τοίνυν Νάρκισσος"))
+
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        section = article.read_text(encoding="utf-8").partition(
+            "### Which invitation belongs to the reply?")[2].split("\n## ", 1)[0]
+        paragraphs = [" ".join(p.split()) for p in section.split("\n\n")]
+        for cues in (("§41", "image", "§46", "θεοὺς"),
+                     ("Narcissus’s words extend through", "δύο εἰσίν",
+                      "Marcellus concedes", "where the inner report ends")):
+            with self.subTest(cues=cues):
+                self.assertTrue(any(all(cue in p for cue in cues) for p in paragraphs),
+                                f"No paragraph connects {cues}")
 
     def test_power_and_the_visitors_question(self):
         text = patristics.read_edition("marcellus")[2]

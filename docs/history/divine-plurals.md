@@ -696,13 +696,44 @@ grounds to read the whole exchange as a polemic against multiple
 deities. It leaves open whether Narcissus himself drew the connection
 that Marcellus imputes to Eusebius.
 
-The edition leaves room for dispute about where Narcissus’s reported
-words end. An explicit end before *δύο εἰσίν* would strengthen the case
-that Marcellus himself concedes “two”. Even on that reading the
-conditional challenges the inference from distinction to division
-in power. The visitors in the local paraphrase of *Genesis Rabbah*
-8.9 can ask about several gods without taking any position on the
-relation of the Word to the Father.
+How much of the charge can we recover from the words Marcellus
+supplies as evidence? In [§41](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L532)
+the extract begun in §40 continues with “he has written in these
+very words as follows” (*γέγραφεν δ’ αὐταῖς λέξεσιν οὕτως*). The
+image and that of which it is the image count as two substances,
+two things and two powers (*δύο μὲν οὐσίαι καὶ δύο πράγματα καὶ δύο
+δυνάμεις*). To find “and gods” (*καὶ θεοὺς*) at the end of that list
+we have to turn to [§46](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L543-L547).
+There Marcellus is describing what the Galatians did **not** say.
+His contrast with Eusebius makes the charge intelligible, but to
+complete the image sentence with “gods” would put the accuser’s
+inference into the evidence he offers for it.
+
+In §53 “a first god and a second” comes just before “as Narcissus
+has written in these very words” (*ὡς Νάρκισσος αὐταῖς λέξεσιν
+γέγραφεν*). Read backwards, the formula vouches for the description
+just given. Yet in §41 the same appeal to exact wording looks ahead
+to the evidence. On that analogy Marcellus could be telling us what
+he thinks the argument establishes before giving us the words on
+which he rests his case. Here we lack the *οὕτως* (“as follows”)
+that makes the direction so clear in §41.
+
+If Narcissus’s words extend through *δύο εἰσίν*, he supplies the
+distinction. The turn to Narcissus by name in the conditional would
+then mark the beginning of Marcellus’s reply. But the reply could
+begin as soon as the parenthesis closes. On that reading Marcellus
+concedes what “we have heard” (*ἠκούσαμεν*) from the Lord and the
+Scriptures about the two before contesting what follows from it.
+The [quotation](../../casaubon/patristics.py#L475-L501) that runs
+from §53 into §54 encloses both the report and the reply on either
+reading. To establish where the inner report ends we would need
+further evidence, such as an independent witness to Narcissus’s
+wording across the disputed clause.
+
+What stays fixed is the inference Marcellus challenges, from
+distinction to division in power. The visitors in the local paraphrase
+of *Genesis Rabbah* 8.9 can ask about several gods without taking
+any position on the relation of the Word to the Father.
 
 Samlai also draws their attention to the singular possessive. The Greek
 citation stops at “the human being”, before the phrase about the image that
