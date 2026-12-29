@@ -777,36 +777,103 @@ In the [Second Letter](https://earlychurchtexts.com/main/cyrilofalex/second_lett
 Cyril describes the flesh as *ἐμψυχωμένην ψυχῇ λογικῇ*, animated by
 a rational soul. At [Chalcedon](../../sources/05-chalcedon/README.md)
 we take a rational human soul to warrant `mind(word)`. Applying that
-reading here would let all three witnesses in the second triangle
-affirm the mind directly. The [comparison](../../tests/test_agreement_topology.py#L118-L135)
-keeps Leo’s reading fixed while we vary Gregory and Cyril.
+reading to the flesh the Word united to himself would give 431 the
+same premise. A reader who takes the phrase to describe how the flesh
+is animated could reasonably ask where Cyril attributes the powers of
+that soul to the Word. The [record for 431](../../sources/04-ephesus/case.json#L4-L23)
+leaves the question open. Here we rely on the wording quoted above.
+The linked edition was not consulted.
 
-| Additional direct grants | Loops on grounds | Loops on verdicts |
-| --- | ---: | ---: |
-| Neither | 1 | 1 |
-| Crucifixion for Gregory | 0 | 1 |
-| Human mind for Cyril’s Second Letter | 1 | 0 |
-| Both | 0 | 0 |
+### What does Gregory’s title add if the council already affirms suffering?
 
-The two single additions each leave one loop, but on opposite sides
-of the comparison. Gregory already agrees with Cyril XII and 553 on
-suffering, so his new premise closes the gap in their grounds alone.
-Cyril’s new affirmation of the mind fills the loop through Chalcedon
-that appeared only when we compared conclusions.
+If we take [Anathema 3](#what-did-the-council-itself-say) to warrant P
+directly, Gregory, Cyril XII and 553 already share a premise. Counting
+independent loops would obscure what “the Crucified” can still contribute.
+Suppose we set aside the triangle itself, retaining all three agreements
+in pairs. Could another witness join each pair in a common argument?
 
-We can also change the rule of inference while keeping the excerpts
-fixed. The [birth rule](../../casaubon/corpus.py) transfers the birth
+The [eight comparisons](../../tests/test_warrant_grounds_4.py) vary P
+at 553, K at Gregory and the mind at 431 independently, keeping Leo’s
+sole premise K fixed. Across the 22 records, the Gregory–XII–553 rim
+generates the only independent loop on grounds of birth, mind and
+suffering precisely when both P at 553 and K at Gregory are withheld.
+Either addition fills the triangle. Only K at Gregory lets Leo join
+each pair in inferring suffering from crucifixion. The three triangles
+through Leo then fill the rim even with its own face removed. Without
+K at Gregory no remaining triangle covers the Gregory–XII edge. And
+if *dicitur* merely reports someone else’s words, Leo loses the one
+premise that lets him supply this alternative.
+
+On verdicts the Passion triangle always bounds. The two routes from
+431 through Chalcedon and back by 553 or Gregory represent the same
+nonzero class until we grant the mind at 431. Each then gains its
+missing return edge on grounds and becomes a filled mind triangle
+on both comparisons. Each would still bound without its own face,
+since [681, Exposition following the five synods](../../sources/07-wills/case.json#L8-L15)
+shares the mind premise with all three vertices. The verdict count
+therefore falls from one to zero with this reading of Cyril alone.
+Since the only possible generator on grounds always bounds on verdicts,
+the inclusion has rank zero in every trial. Of the three
+edits only the one at 553 leaves the edited witness’s full closure
+unchanged.
+
+Although Gregory and Cyril affect different counts, **one circuit
+needs both readings**. The only new edge K gives Gregory is the one
+to Leo, since he already shares P with XII and the mind with 553.
+Every new edge supplied by Cyril’s reading touches 431. A triangle
+requiring both additions would therefore need an edge between 431
+and Leo, who have no common proof on these questions.
+
+Four vertices suffice. Follow 431–Gregory–Leo–553–431. On grounds the
+mind at 431 supplies both edges incident to 431, while K at Gregory
+supplies his edge with Leo. On verdicts all four already agree on
+suffering, so the circuit bounds from the start. On grounds it bounds
+as soon as it exists. The Gregory–553 diagonal divides it into a mind
+triangle and a crucifixion triangle. Traversing their perimeters in
+opposite directions along the diagonal still counts the same edge
+twice over $\mathbf F_2$, so it cancels. Even if we withhold both
+triangles, we can join the three sides of the first to 681 and those
+of the second to Cyril XII. The six triangles again leave just the
+outer rim, since each spoke also occurs twice. Those four edges alone
+carry a nonzero class.
+
+### Why deleting witnesses cannot reopen the loop once 553 grants P
+
+The [contact test](#which-agreements-connect-birth-to-mind) requires
+that no witness belong to all three questions. Granting the mind at
+431 breaks that hypothesis. The [simplex attachment argument](#which-loops-survive-a-merger)
+still applies, now to simplices of witnesses. Whenever the next simplex
+meets the preceding union in a simplex or the empty set, the intersection
+has zero reduced zeroth homology, so no new first homology arises.
+Restricting to any selection of witnesses simply restricts each such
+intersection to a smaller simplex or the empty set.
+
+With Anathema 3 entered, begin with the mind simplex and attach the
+birth edge 431–451. They meet at 451 or along the whole edge. The
+direct suffering triangle Gregory–XII–553 meets this union along
+Gregory–553. Finally attach the simplex of witnesses who grant K.
+Without Gregory it meets the preceding union along XII–553, and with
+him it meets it in the entire direct suffering triangle. The remaining
+proof of suffering at 431 contributes only a vertex already present.
+This accounts for vanishing first homology on grounds under every
+witness restriction. Withholding a face while keeping its witnesses,
+as we did to isolate Leo’s contribution, need not preserve those
+intersections.
+
+The verdict loop through Chalcedon also depends on the direction of
+the inference about birth. The [birth rule](../../casaubon/corpus.py) transfers the birth
 of the child to the Word under `sameperson(child,word)`. Adding its
 converse for this predicate alone gives exactly one new verdict across
 the collection. At 553 we can now attribute the birth to the child.
-All three witnesses in the second triangle therefore agree on the
-birth and fill its face. None of these trials alters the registered
+The witnesses at 431, 451 and 553 therefore agree on the birth and
+fill that face. None of these trials alters the registered
 readings or rules.
 
 ### What survives every exact presentation?
 
-The loop through Chalcedon survives on verdicts, yet one of its sides
-is missing on common grounds. To follow a loop through every possible
+Under the registered readings and rules the loop through Chalcedon
+survives on verdicts, yet one of its sides is missing on common
+grounds. To follow a loop through every possible
 record of the same conclusions, we must first find it on the sparsest
 record. The [least presentation theorem](alternative-grants.md#when-is-a-shortest-record-unavoidable)
 gives each witness indispensable premises $R_d$. Every set of direct

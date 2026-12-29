@@ -29,12 +29,17 @@ def maximal(families):
     return tuple(tuple(sorted(f)) for f in ordered(sets) if f and not any(f < g for g in sets))
 
 
+def _faces(facets, size):
+    # Over F₂ the same face must cancel even when traversed in reverse.
+    return {face for f in facets for face in combinations(sorted(set(f)), size)}
+
+
 def edges(facets):
-    return {e for f in facets for e in combinations(f, 2)}
+    return _faces(facets, 2)
 
 
 def _triangles(facets):
-    return {t for f in facets for t in combinations(f, 3)}
+    return _faces(facets, 3)
 
 
 def boundaries(facets):
