@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import asdict
 from functools import cache
@@ -158,6 +159,35 @@ def collate_footnote(edition, reference, printed, note_reference, note, alternat
     The caller proposes the link and the replacement. The right column is
     hypothetical, not a second transcription or a source of grants.
     """
+    result, _ = _footnote_comparison(edition, reference, printed, note_reference, note, alternative)
+    return result
+
+
+def collate_apparatus_entry(edition, reference, printed, note_reference, note, alternative):
+    """Check the two bracketed comparisons with Latin parallels at Nicomedia.
+
+    Return the ordinary comparison plus the lemma as it appears in the
+    whitespace-normalized note, with its own span before any join. Unsupported
+    locations and proposals without a matching entry raise ValueError.
+    """
+    if (edition, reference, note_reference, note) != ("decrees-grc", "1.3", "1.4", 2):
+        raise ValueError("No apparatus entry check for these locations.")
+    result, text = _footnote_comparison(
+        edition, reference, printed, note_reference, note, alternative)
+    # These intervening words identify the two local layouts. Never search
+    # across a bracket for a later variant or join breaks throughout the note.
+    layout = (r"(?<!\S)(?P<lemma>[^ -]+(?:- [^ -]+)?) "
+              r"(?:= divisam|Athan\. B sequax) L\] (?P<variant>\S+) HSS\b")
+    for match in re.finditer(layout, text):
+        lemma = match["lemma"]
+        if (match.span("variant") == result["footnote"]["span"]
+                and lemma.replace("- ", "") == printed):
+            result["lemma"] = dict(span=match.span("lemma"), form=lemma)
+            return result
+    raise ValueError("The proposed words do not belong to the same apparatus entry.")
+
+
+def _footnote_comparison(edition, reference, printed, note_reference, note, alternative):
     _, body = patristics._load_edition(edition)
     paragraphs = patristics._find_paragraphs(body, edition, reference)
     text = patristics._section_text(paragraphs)
@@ -167,13 +197,14 @@ def collate_footnote(edition, reference, printed, note_reference, note, alternat
                   and element.get("type") == "footnote"), None)
     if type(note) is not int or entry is None:
         raise ValueError(f"No footnote {note} in {edition} {note_reference}.")
-    span = _unique_span(patristics._section_text([entry]), alternative)
+    note_text = patristics._section_text([entry])
+    span = _unique_span(note_text, alternative)
     trial = text[:start] + alternative + text[end:]
     return dict(edition=edition, urn=body.attrib["n"],
                 language=body.attrib["{http://www.w3.org/XML/1998/namespace}lang"],
                 reading=dict(reference=reference, span=(start, end), form=printed),
                 footnote=dict(reference=note_reference, note=note, span=span, form=alternative),
-                **_align(_words(text), _words(trial), multiplicity=True))
+                **_align(_words(text), _words(trial), multiplicity=True)), note_text
 
 
 def _report(passages, *, multiplicity):

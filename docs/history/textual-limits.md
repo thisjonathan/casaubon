@@ -42,6 +42,25 @@ its comparison bears on 1.3. Filing the joined word as part of
 Constantine’s next sentence would turn evidence about a choice of
 reading into a second use by the speaker.
 
+The next entry shows why we need the bracket even after we have
+found the right note. It reads “17 ὀπαδὸς Athan. B sequax L] παιδὸς HSS”.
+In the question about fear at the end of 1.3, the printed
+*ὀπαδὸς* describes a follower of Christ, as does *sequax* in
+Latin 1.3. Here the editors record *παιδὸς*
+in place of *ὀπαδὸς*. A reader who took *παιδὸς* as an alternative
+to the participle would have found a genuine word in the right
+note and moved it into the wrong question.
+
+This is an instance of the [recovery criterion](../../agda/Manifestation.agda#L117-L130).
+Fix the printed participle and report only whether a proposed word
+occurs once in the note. Both *μερισθεῖσα* and *παιδὸς* give the
+same answer, although only the first belongs to the participle’s entry. No decision
+based on that answer alone can distinguish them. Retaining which
+lemma precedes each bracket gives us a reason to try the shorter
+ending. To decide whether Constantine wrote it we would also need
+to assess the witnesses behind the editors’ choice, including the
+weight they gave the Latin translation.
+
 In the translation, “non autem divisam ex patris substantia voluntatem separavit”
 means, in my tentative gloss, “but it did not separate off a will
 divided from the Father’s substance.” Both *divisam* and *voluntatem*
@@ -133,19 +152,24 @@ in 1.3 is just the beginning of the longer word. Only the note has
 the shorter word on its own. Searching for *divisam* leads directly
 to Footnote 2 in Greek 1.4 and to the translation in Latin 1.3.
 
-The [comparison](../../casaubon/collation.py) takes the proposed link
-between the two locations from the reader. It checks each spelling
-as a unique whole word in its own location. The left column recovers
-the reading text and the right changes only the selected word.
+The [comparison](../../casaubon/collation.py) checks each spelling
+as a unique whole word in its own location. For these two Greek
+entries `collate_apparatus_entry` also checks the intervening Latin
+parallel and bracket against the proposed pair. It joins the split
+lemma for comparison alone. The left column recovers the reading
+text and the right changes only the selected word.
 
 ```python
-from casaubon.collation import collate_footnote
+from casaubon.collation import collate_apparatus_entry, collate_footnote
 
-pair = collate_footnote("decrees-grc", "1.3", "μερισθεῖσαν", "1.4", 2, "μερισθεῖσα")
+pair = collate_apparatus_entry("decrees-grc", "1.3", "μερισθεῖσαν", "1.4", 2, "μερισθεῖσα")
 assert pair["language"] == "grc"
 assert pair["reading"]["span"] == (160, 171)
+assert pair["lemma"] == {"span": (244, 257), "form": "μερισθεῖ- σαν"}
 assert pair["footnote"]["span"] == (271, 281)
 print("".join(right or "" for left, right in pair["rows"]))
+
+latin = collate_footnote("decrees-lat", "1.4", "numen", "1.4", 2, "nomen")
 ```
 
 Offsets count Unicode characters from zero, excluding the end, in
@@ -153,8 +177,11 @@ the section and the footnote separately after whitespace normalization.
 The [regression test](../../tests/test_warrant_collation.py) checks both
 columns against the XML and repeats the comparison within
 [Latin 1.4](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L141-L145)
-with *numen* and *nomen*. There the note and its proposed target
-belong to the same section. Neither trial changes the edition.
+with *numen* and *nomen*. Although the note and its proposed target
+belong to the same section, “14 nomen HS corr. G. L.” never repeats
+*numen*. The reader supplies that link in `collate_footnote`.
+The stricter check is confined to the two Greek entries above.
+Neither trial changes the edition.
 
 Short excerpts from Loeschke and Heinemann, *Gelasius Kirchengeschichte*
 (1918), via Open Greek and Latin, First1KGreek

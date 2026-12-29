@@ -11,6 +11,47 @@ from casaubon.registry import DOCS
 
 
 class WarrantCollationTests(unittest.TestCase):
+    def test_two_entries_in_one_footnote(self):
+        compare = getattr(collation, "collate_apparatus_entry", None)
+        self.assertTrue(callable(compare), "missing apparatus entry comparison")
+        path = patristics.ROOT / "tlg2035.tlg003.1st1K-grc1.xml"
+        section = ET.parse(path).find(".//{*}body/{*}div/{*}div[@n='1']/{*}div[@n='4']")
+        raw = section.findall("{*}note")[1].text
+        self.assertIn("μερισθεῖ-\nσαν = divisam L] μερισθεῖσα", raw)
+        note = " ".join(raw.split())
+        for printed, rival, reading, lemma, variant in (
+            ("μερισθεῖσαν", "μερισθεῖσα", (160, 171), (244, 257), (271, 281)),
+            ("ὀπαδὸς", "παιδὸς", (279, 285), (298, 304), (324, 330)),
+        ):
+            with self.subTest(printed=printed):
+                args = ("decrees-grc", "1.3", printed, "1.4", 2, rival)
+                result = compare(*args)
+                fragment = note[slice(*lemma)]
+                self.assertEqual(result.pop("lemma"), dict(span=lemma, form=fragment))
+                self.assertEqual(fragment.replace("- ", ""), printed)
+                self.assertEqual(result, collation.collate_footnote(*args))
+                self.assertEqual(result["reading"]["span"], reading)
+                self.assertEqual(result["footnote"]["span"], variant)
+                self.assertEqual(note[slice(*variant)], rival)
+
+    def test_unique_words_need_not_share_an_entry(self):
+        compare = getattr(collation, "collate_apparatus_entry", None)
+        self.assertTrue(callable(compare), "missing apparatus entry comparison")
+        for key, ref, printed, rival in (
+            ("decrees-grc", "1.3", "μερισθεῖσαν", "παιδὸς"),
+            ("decrees-grc", "1.3", "ὀπαδὸς", "μερισθεῖσα"),
+            ("decrees-grc", "1.3", "μερισθεῖσαν", "ὀπαδὸς"),
+            ("decrees-grc", "1.3", "μερισθεῖσαν", "divisam"),
+            ("decrees-lat", "1.4", "numen", "nomen"),
+        ):
+            with self.subTest(printed=printed, rival=rival):
+                args = (key, ref, printed, "1.4", 2, rival)
+                pair = collation.collate_footnote(*args)
+                self.assertEqual(pair["footnote"]["form"], rival)
+                self.assertNotIn("lemma", pair)
+                with self.assertRaises(ValueError):
+                    compare(*args)
+
     def test_printed_and_trial_columns(self):
         compare = getattr(collation, "collate_footnote", None)
         self.assertTrue(callable(compare), "missing comparison with a located footnote")
