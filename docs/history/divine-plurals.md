@@ -776,9 +776,33 @@ His contrast with Eusebius makes the charge intelligible, but to
 complete the image sentence with “gods” would put the accuser’s
 inference into the evidence he offers for it.
 
-In §53 “a first god and a second” comes just before “as Narcissus
-has written in these very words” (*ὡς Νάρκισσος αὐταῖς λέξεσιν
-γέγραφεν*). Read backwards, the formula vouches for the description
+The narrator has his own reason to quote the accusation again.
+In [§61](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L592-L595)
+Marcellus asks how Eusebius can want the Saviour to be a mere man
+(Nr. 91). At the opening of §62 Marcellus continues to press the
+charge. Eusebius’s own words, he insists, betray an intention
+that Eusebius dare not avow.
+It is the narrator who now reminds us that the man who said this
+had reproached (*κατεμέμφετο*) the very same Eusebius for proclaiming
+the Son God. To bring out the tension between Marcellus’s charges
+he quotes the earlier reproach (Nr. 72).
+
+The two extracts differ even at the point of naming. Where §40
+reads *τολμήσας καὶ ἕτερον θεὸν τὸν λόγον ὀνομάσαι*, §62 has
+*τολμήσας, καὶ ἕτερον θεὸν τὸν λόχον ὀνομάσας*. Both retain
+“another god”, but the second breaks off at *ἐκπέπτωκεν*, just
+where the first goes on to invite scrutiny of Eusebius’s writings.
+Even if Marcellus caught the force of the image precisely, the
+repetition gives us no independent evidence of Eusebius’s wording.
+In §41 “as follows” introduces the words Marcellus attributes to
+Eusebius. In §62 the narrator’s *γράφων οὕτως* introduces what
+Marcellus wrote about him.
+
+With Narcissus the difficulty is deciding how far the assurance of
+exact wording reaches. In §53 “a first god and a second” comes
+just before “as Narcissus has written in these very words”
+(*ὡς Νάρκισσος αὐταῖς λέξεσιν γέγραφεν*). Read backwards, the
+formula vouches for the description
 just given. Yet in §41 the same appeal to exact wording looks ahead
 to the evidence. On that analogy Marcellus could be telling us what
 he thinks the argument establishes before giving us the words on

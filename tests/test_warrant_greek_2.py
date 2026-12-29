@@ -1,4 +1,4 @@
-"""Eusebius, Against Marcellus 1.4.39–41, 45–46 and 53–54, ed. Klostermann.
+"""Eusebius, Against Marcellus 1.4.39–41, 45–46, 53–54 and 59–62, ed. Klostermann.
 
 Greek from Open Greek and Latin, First1KGreek, CC BY-SA 4.0.
 See sources/_texts/first1k/README.md.
@@ -92,7 +92,7 @@ class NarcissusTests(unittest.TestCase):
             raw = visible(paragraph)
             self.assertEqual(reading[ref], raw)
             quotes = paragraph.findall("quote", ns)
-            self.assertEqual(len(quotes), 2 if n == 41 else 1)
+            self.assertEqual(len(quotes), 2 if n in (41, 61, 62) else 1)
             expected = []
             for i, quote in enumerate(quotes):
                 words = visible(quote)
@@ -100,19 +100,19 @@ class NarcissusTests(unittest.TestCase):
                 start = raw.index(words)
                 end = start + len(words)
                 extracts[n, i] = words
-                if n in (41, 46, 54) and i == 0:
+                if n in (41, 46, 54, 60, 61, 62) and i == 0:
                     self.assertEqual(quote.get("rend"), "blockquote; merge")
                     self.assertIsNone(quote.find("label", ns))
                     self.assertEqual(start, 0)
-                    expected.append((openings[n - 1], (ref, start, end, ())))
+                    expected.append(openings[n - 1] + ((ref, start, end, ()),))
                 else:
                     label, = quote.findall("label", ns)
                     self.assertTrue(words.startswith(visible(label)))
                     row = (ref, start, end, ((start, start + len(visible(label))),))
                     expected.append((row,))
-                    if n in (40, 45, 53):
-                        self.assertEqual(end, len(raw))
-                        openings[n] = row
+            if n in (40, 45, 53, 59, 60, 61):
+                self.assertEqual(end, len(raw))
+                openings[n] = expected[-1]
             self.assertEqual(patristics.marcellus_quotation_chains(ref), expected)
         return reading, extracts
 
@@ -174,6 +174,35 @@ class NarcissusTests(unittest.TestCase):
                      ("§53", "a first god and a second", "§41", "οὕτως"),
                      ("Narcissus’s words extend through", "δύο εἰσίν",
                       "Marcellus concedes", "where the inner report ends")):
+            with self.subTest(cues=cues):
+                self.assertTrue(any(all(cue in p for cue in cues) for p in paragraphs),
+                                f"No paragraph connects {cues}")
+
+    def test_return_to_the_charge(self):
+        reading, extracts = self._checked_extracts((40, 41, 59, 60, 61, 62))
+        self.assertTrue(extracts[61, 1].startswith("(Nr. 91)"))
+        self.assertIn("Εὐσέβιος μόνον ἄνθρωπον", extracts[61, 1])
+        self.assertTrue(extracts[62, 0].startswith("οὐ φανερῶς"))
+        first, later = extracts[40, 0], extracts[62, 1]
+        frame = reading["1.4.62"].removeprefix(extracts[62, 0]).removesuffix(later)
+        self.assertIn("τὸν αὐτὸν κατεμέμφετο ὡς θεὸν ἀναγορεύοντα τὸν υἱόν", frame)
+        self.assertTrue(frame.rstrip().endswith("γράφων οὕτως"))
+        for charge in (first, later):
+            self.assertTrue(charge.startswith("(Nr. 72) διελεῖν γὰρ τὸν λόγον"))
+        self.assertIn("τολμήσας καὶ ἕτερον θεὸν τὸν λόγον ὀνομάσαι", first)
+        self.assertIn("τολμήσας, καὶ ἕτερον θεὸν τὸν λόχον ὀνομάσας", later)
+        self.assertTrue(later.endswith("ἐκπέπτωκεν."))
+        self.assertIn("ἐκπέπτωκεν ἔνεστιν σαφῶς", first)
+        self.assertIn("ἡ εἰκὼν", extracts[41, 0])
+
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        section = article.read_text(encoding="utf-8").partition(
+            "### Which invitation belongs to the reply?")[2].split("\n## ", 1)[0]
+        paragraphs = [" ".join(p.split()) for p in section.split("\n\n")]
+        for cues in (("§62", "Nr. 91", "κατεμέμφετο", "Nr. 72"),
+                     ("§40", "τὸν λόγον ὀνομάσαι", "§62", "τὸν λόχον ὀνομάσας",
+                      "ἐκπέπτωκεν", "no independent evidence of Eusebius’s wording")):
             with self.subTest(cues=cues):
                 self.assertTrue(any(all(cue in p for cue in cues) for p in paragraphs),
                                 f"No paragraph connects {cues}")
