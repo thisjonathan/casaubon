@@ -617,6 +617,73 @@ asking only whether the Word is divine can ignore W throughout,
 since only D matters to that question. In Cyril’s argument for the
 title, however, D is available from the outset.
 
+### What can a whole passage test?
+
+In [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
+the editor records the child’s birth together with the identification
+of the child as the Word. A reader who can cite the passage only as
+a whole cannot use it to supply a missing birth while asking whether
+another witness supplies the identity. Does any other passage let
+the reader make that distinction?
+
+Keep all sixteen possible starting records. At each step the reader
+may pool with one registered passage or retain what the record shares
+with it. For this count we take all the passage’s direct grants in
+CIDW together, ignoring everything outside those four letters, even
+a direct affirmation of the title. The observation is whether the
+title follows from the resulting grounds. The unrestricted theorem
+still gives a sufficient test, but its necessity argument assumes
+that we can choose $X$ and $Y$ independently.
+
+Instead start with the pair consisting of the whole inventory and
+the empty set. Apply the updates for $X,Y$ above using only permitted
+passages. A summary suffices **if and only if records with the same
+message agree on every reachable pair**. Agreement suffices because
+each legal sequence acts as $(A\cap X)\cup Y$ for its accumulated
+pair. Conversely, each reachable pair
+comes with a sequence that realizes it, including the empty sequence
+for the initial pair. The two sets in a pair need never occur as
+passages themselves. The `Permitted` module of
+[Contextual.Mixed.Observe](../../agda/Contextual.agda) proves both
+directions for any fixed family. A report can simply name the class
+of records agreeing on all these observations.
+
+The [finite check](../../tests/test_warrant_contexts.py) finds a minimum
+of **12 messages** for the 16 records. It starts with equal title
+answers and removes a pair whenever one allowed move takes it to
+a pair already distinguished. Each removal therefore has a finite
+witness. Once no pair is removed, every sequence preserves agreement.
+The only mergers pair a record lacking both C and I with the same
+record plus I, one pair for each choice of D and W.
+
+To see why those four pairs survive, follow the difference in I
+until it disappears. While C is absent, I cannot affect the title.
+An intersection cannot introduce C, and the first passage that
+supplies C also supplies I, erasing the difference. Both Cyril and
+[Chalcedon’s final confession](../../sources/05-chalcedon/case.json#L10-L24)
+couple the two grants this way. They are the only registered sources
+of C.
+
+Three passages suffice to distinguish everything else. Chalcedon
+(`451`) gives CID, while [Constantinople II](../../sources/06-one-nature/case.json#L12-L35)
+(`553`) gives IW in Anathemas 2–3 and D in Anathema 10. Retaining
+D and then adding IW tests D. Retaining IW and then adding D
+tests W, since the restriction removes C. To test C, add IW, retain CID
+and add D. Chalcedon removes the W just supplied, so the title now
+depends on the original C. Finally, retaining CID and adding D tests
+whether C and I were both present. Thus whenever C is present the
+reader can also recover I.
+
+This gives an exact condition for restoring all sixteen distinctions
+while keeping those three passages available. Some passage must
+supply **C without I**. The argument about the first supply of C
+proves necessity. For sufficiency, add that passage, retain CID and
+add D. Even if the passage also supplied W, the restriction removes
+it. The title now turns on the original I alone. Treating the birth
+clause in Cyril as separately citable would provide just such a
+passage. That hypothetical division changes what one can ask of
+another witness while leaving the reading of the whole letter intact.
+
 ### Does the distinction survive the whole passage?
 
 In the [comparison with the declaration of 1994](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title),
@@ -627,9 +694,23 @@ letter, the common premises establish the title where they previously
 left it OPEN. Both readings preserve Cyril’s denial about the origin
 of divinity. With [Chalcedon’s final confession](../../sources/05-chalcedon/case.json#L10-L24)
 (`451`) the answer stays SUPPORTED because the witnesses already
-share CID. This is an instance of the fixed comparison in the theory
-guide. The example without D explains why even checking every such
-comparison separately can miss a later use of the surviving evidence.
+share CID. These comparisons use the full document mappings and
+instantiate the fixed comparison in the theory guide.
+
+Within CIDW the whole of `553` shares ID with Cyril on the shorter reading and
+IDW on the fuller one, so the verdict changes from OPEN to SUPPORTED
+as it did with `1994`. The council’s own affirmation in Anathema 6
+is absent from both records of Cyril. What matters here is that
+the council distributes the other premises across passages. Limit
+the reader to Anathemas 2–3 and 10. Pooling either passage with
+Cyril leaves both readings sufficient, while retaining only what
+either shares with Cyril leaves both OPEN. Yet comparison with
+Anathemas 2–3 preserves I in one case and IW in the other. Pooling
+those common grounds with Anathema 10 supplies D, so only the second
+argument succeeds. The two moves recover the contrast even though
+neither passage can reveal it alone. For [451](https://www.papalencyclicals.net/councils/ecum04.htm)
+and [553](https://www.papalencyclicals.net/councils/ecum05.htm) we
+consulted the local mappings alone.
 
 The historical choice turns on whether Cyril independently attributes
 human birth from Mary to the Word. The indexed denial cannot settle

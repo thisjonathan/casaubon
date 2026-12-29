@@ -13,12 +13,18 @@ D, W = "god(word)", "born(word,mary,human)"
 T = "theotokos(mary)"
 
 
-def indistinguishable(answers):
+def passage(key, locator):
+    return frozenset(g for g, source in DOCS[key].claims.items() if source == locator)
+
+
+def indistinguishable(answers, partners=None):
     """Refine equal answers by one operation until all remaining pairs persist."""
+    if partners is None:
+        partners = answers
     same = {(a, b) for a in answers for b in answers if answers[a] == answers[b]}
     while True:
         step = {(a, b) for a, b in same if all(
-            (a & x, b & x) in same and (a | x, b | x) in same for x in answers)}
+            (a & x, b & x) in same and (a | x, b | x) in same for x in partners)}
         if step == same:
             return same
         same = step
@@ -68,6 +74,55 @@ class ContextTests(unittest.TestCase):
         self.assertTrue(paper.is_file())
         self.assertIn("\n".join(table), paper.read_text(encoding="utf-8"))
 
+    def test_whole_passage_equivalence(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        partners = {passage(key, loc).intersection(inventory)
+                    for key, doc in DOCS.items() for loc in set(doc.claims.values())}
+        self.assertTrue(all(C not in p or I in p for p in partners))
+        self.assertEqual(passage("451", "Definition, final confession").intersection(inventory),
+                         {C, I, D})
+
+        def classes(masks):
+            same = indistinguishable(answers, masks)
+            return {frozenset(b for b in states if (a, b) in same) for a in states}
+
+        registered = classes(partners)
+        self.assertEqual(len(registered), 12)
+        self.assertEqual({group for group in registered if len(group) > 1},
+                         {frozenset((s, s | {I})) for s in states if not s & {C, I}})
+        discrete = {frozenset((s,)) for s in states}
+        trial = classes(partners | {frozenset({C})})
+        self.assertEqual(trial, discrete)
+        self.assertEqual(len(trial), 16)
+        for extra in states:
+            self.assertEqual(classes(partners | {extra}),
+                             discrete if C in extra and I not in extra else registered, extra)
+
+        paper = ROOT / "docs/research/minimal-pool.md"
+        self.assertTrue(paper.is_file())
+        self.assertIn(f"**{len(registered)} messages** for the {len(trial)} records",
+                      paper.read_text(encoding="utf-8"))
+
+    def test_two_passages_of_553(self):
+        cyril = frozenset(DOCS["431"].claims)
+        readings = (cyril, cyril | {W})
+        birth = passage("553", "Anathemas 2–3")
+        cross = passage("553", "Anathema 10")
+        self.assertEqual(birth, {I, W})
+        self.assertEqual(cross, {D, "crucified(word,human)"})
+
+        def observe(records):
+            return [status(Reader(s, RULES).closure(), T) for s in records]
+
+        self.assertEqual(observe(readings), ["supported"] * 2)
+        for p in (birth, cross):
+            self.assertEqual(observe(s & p for s in readings), ["open"] * 2)
+            self.assertEqual(observe(s | p for s in readings), ["supported"] * 2)
+        self.assertEqual(observe((s & birth) | cross for s in readings),
+                         ["open", "supported"])
+
     def test_full_mappings_and_an_independent_birth_route(self):
         cyril = frozenset(DOCS["431"].claims)
         self.assertTrue({C, I, D, "!originates(mary,divine)"} <= cyril)
@@ -75,15 +130,17 @@ class ContextTests(unittest.TestCase):
         trial = cyril | {W}
         self.assertEqual(set(close(["431"])), set(close(["431"], {W: "trial"})))
         for key, expected in (("1994", ["open", "supported"]),
-                              ("451", ["supported", "supported"])):
+                              ("451", ["supported", "supported"]),
+                              ("553", ["open", "supported"])):
             witness = Reader(DOCS[key].claims, RULES)
             common = [Reader(s, RULES).common(witness) for s in (cyril, trial)]
             self.assertEqual([status(r.closure(), T) for r in common], expected)
             for r in common:
                 self.assertNotIn(T, r.grants)
                 self.assertEqual(set(close(local=dict.fromkeys(r.grants, key))), r.closure())
-            self.assertEqual([r.grants & {C, I, D, W} for r in common],
-                             [{D}, {D, W}] if key == "1994" else [{C, I, D}] * 2)
+            expected_grants = {"1994": [{D}, {D, W}], "451": [{C, I, D}] * 2,
+                               "553": [{I, D}, {I, D, W}]}
+            self.assertEqual([r.grants & {C, I, D, W} for r in common], expected_grants[key])
 
         # Entering the title itself in Cyril bypasses the disputed birth step.
         declaration = Reader(DOCS["1994"].claims, RULES)
