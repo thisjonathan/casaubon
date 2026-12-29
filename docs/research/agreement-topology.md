@@ -1867,47 +1867,72 @@ verdicts the new edge 431–553 closes a circuit through the mark.
 
 ### Which agreement about the Spirit survives?
 
-Of the [triples of signed claims](../../tests/test_agreement_topology.py)
-across all 22 witnesses, **213 have a nonzero image from the least to
-the full presentation.** For each surviving triple we record the three
-sets of witnesses supplying each pair of signs, ignoring the order of
-the pairs. Just six patterns occur, with frequencies 120, 78, 6, 4,
-4 and 1.
-The last consists of three witnesses each alone at one corner.
-The [creed of 381 and the synodal letter of 382](../../sources/03-constantinople/README.md)
-agree that the Word is consubstantial with the Father. The letter
-and the *Quicumque* agree that the Spirit is uncreated. The
-*Quicumque* and 381 agree that the Spirit proceeds from the Father.
-All three edges occur already on the least record. Even at the full
-end only 382 and the *Quicumque* deny that the Spirit was created,
-and they share neither of the other two claims. Their edge occurs
-once in the loop and in no triangle boundary. This parity check
-identifies the class that survives.
+Does *a Patre et Filio* give the *Quicumque* a premise in common
+with the [creed of 381](../../sources/catalog.json#L79-L94)? The Greek
+clause names the Father as the source of the Spirit’s procession.
+Reading the [Latin complements](../../sources/catalog.json#L222-L237)
+distributively gives us two assertions, one of which the Greek creed
+also makes. That shared premise closes a circuit through the
+[synodal letter of 382](../../sources/03-constantinople/case.json).
+The letter agrees with 381 that the Word is consubstantial with the
+Father and with the *Quicumque* that the Spirit is uncreated.
 
-What warrants the third edge on the least record? In the [Spirit clause of the
-*Quicumque*](../../sources/catalog.json#L222-L237) we read *a Patre
-et Filio* distributively, giving the creed a direct premise in common
-with the [Exposition of the 150, Spirit clause](../../sources/03-constantinople/case.json).
-Suppose instead that the phrase asserts a joint origin alone, retaining
-*nec creatus*. Our [rule `jointfather`](../../casaubon/corpus.py) still
-yields procession from the Father. All three selected verdicts stay
-fixed across the collection, but 381 supplies no joint origin, so the
-side joining it to the creed disappears on common grounds. The far end
-still contains a nonboundary, but there is no longer a cycle on those
-three witnesses to send there. Joint origin and the denial of an
-exclusive paternal origin have entered the creed’s closure, taking us
-outside the original family of presentations. A separate attribution
-of procession to each source in the creed itself would support the
-distributive reading more directly than our inference from joint origin.
+All three edges occur on the least record. Even when we admit every
+conclusion as a premise, only 382 and the *Quicumque* deny that the
+Spirit was created, and they share neither of the other two claims.
+Their edge occurs once in the circuit and in no triangle boundary.
+No sum of boundaries can therefore fill the circuit. By the
+[persistence criterion](#what-survives-every-exact-presentation)
+it survives every exact presentation of these readings.
 
-The [selected clauses](../../sources/13-procession/README.md) also leave
-out the [creed’s account of the Son](https://www.ccel.org/creeds/athanasian.creed.html)
-as begotten of the Father’s substance. If an editor reads that clause
-as warrant for `sameessence(word,father)`, all three witnesses share
-one premise and the triangle fills. Widening the passage has changed
-the very set of conclusions we required every presentation to preserve.
-We used the local excerpt and mappings throughout this comparison.
-The linked external editions were not consulted.
+Across all 22 witnesses, [213 triples of signed claims](../../tests/test_agreement_topology.py)
+have a nonzero image from the least to the full presentation.
+Grouping them by the three sets of witnesses supplying each pair
+of signs, regardless of order, gives six patterns with frequencies
+120, 78, 6, 4, 4 and 1. Only here does a single witness occupy each
+corner. How much does that distinction owe to the limits of the
+[excerpt](../../sources/13-procession/README.md)?
+
+The excerpt concerns the Spirit alone. Our local account of the
+[wider creed](https://www.ccel.org/creeds/athanasian.creed.html)
+describes the Son as begotten **of the Father’s substance**.
+Recording only `begotten(word,father)` loses the qualification about
+substance, which this vocabulary cannot express separately. In the
+[comparison across all 22 records](../../tests/test_warrant_control_scope.py),
+generation adds exactly one conclusion to the creed’s closure.
+Yet every vertex, edge and triangle for each of our three questions
+stays fixed on the least, direct and full records. The same circuit
+still accounts for an image of rank one.
+
+An editor might take the qualification itself to warrant a direct
+grant of `sameessence(word,father)`. The [Nicene profession](../../sources/catalog.json#L34-L47)
+names shared essence explicitly alongside generation. Here no rule
+takes us from generation alone to that conclusion. With the editor’s
+additional grant, all three witnesses share a premise even on the
+least record. Their own triangle fills the circuit, and the filling
+persists through every larger record. The image has rank zero.
+To judge the proposed bridge we would need to check how the wider
+creed relates the substance from which the Son is begotten to the
+essence shared by Father and Son. The linked editions were unconsulted.
+
+The [collective reading](../studies/13-procession.md#does-the-quicumque-rule-out-the-father-as-sole-origin)
+also gives rank zero, but here the difficulty comes before any
+question of filling. Keep *nec creatus* and replace the two procession
+grants with joint origin. Our [rule `jointfather`](../../casaubon/corpus.py)
+recovers procession from the Father, yet 381 supplies no joint origin.
+Without shared essence, whether or not we include generation, the
+edge joining the creeds disappears on least and direct grounds.
+The full record still contains the original unfilled circuit, but
+the least record has no circuit to send there. Separate attributions
+of procession to each source in the creed itself would favor the
+distributive reading.
+
+Exactness requires recovering **all** the conclusions of the chosen
+reading. Even the collective reading, which preserves all three
+selected verdicts, adds joint origin and the denial of an exclusive
+paternal origin to the closure. Each trial thus has its own family
+of exact presentations. The persistence criterion applies within
+each family and leaves the choice of reading to the editor.
 
 ## How the calculation works
 
@@ -2003,10 +2028,16 @@ triangle, while 451 stands alone. These two components meet different
 title components, so their columns are independent. The first Betti
 number is zero both locally and globally.
 
-The functions `comparison`, `triangle_class` and `incidence` accept
+The functions `betti1`, `comparison`, `triangle_class` and `incidence` accept
 finite iterables of facets, each a finite iterable of hashable,
 mutually sortable document labels. Either level
-may be read just once. Before comparing components or computing
+may be read just once. To count edges and triangle boundaries from
+the same evidence, `betti1` saves both levels before either calculation.
+Otherwise reading the edges could exhaust the input and turn even the
+[single shared-essence triangle](../../tests/test_warrant_control_scope.py)
+into an apparently unfilled circuit.
+
+Before comparing components or computing
 boundaries, `comparison` retains the maximal nonempty sets on each
 side and sorts their labels. Sorting gives each edge a single ordered
 pair of endpoints in the boundary calculation.
