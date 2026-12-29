@@ -31,10 +31,71 @@ edition](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.sht
 I used the local mappings and source notes throughout. The external
 editions remain unconsulted.
 
+## Whose passage supplies the union?
+
+The difficulty lies in what the adverbs qualify. A reader might take
+the recognition of one Christ in two natures to presuppose their union.
+The [source note](../../sources/05-chalcedon/README.md) indeed reads
+the wider confession of one Son that way. The editorial decision is
+whether to credit the short extract itself with that positive premise.
+Its catalog gloss begins “Recognized in two natures” and leaves the
+subject implicit. To judge how much that omission costs, we would want
+the governing words identifying the subject and their relation to
+the participle *γνωριζόμενον*. If the shorter wording already warrants
+`union`, the gap disappears before we consult another witness.
+
+Keep the five links as they stand and allow a reader to draw on
+[Constantinople II](../../sources/06-one-nature/case.json) as well.
+No excerpt links to `553`, and no rule concludes `union`. The reader
+must therefore find a direct grant. How much must the reader add?
+Here one addition admits **all** the wider grants at one document key
+and mapping locator. Even the partly represented final confession
+costs one such addition to complete.
+
+There are exactly two ways to recover `union` at that price. Completing
+**451, Definition, final confession** lets Chalcedon supply the entire
+argument for `united`. Admitting **553, Anathemas 4–5** also gives
+`union` and a denial of division, but the reader still needs Chalcedon’s
+denial of fusion. The two additions tie even for the qualified conclusion
+because the reader kept that denial throughout.
+
+In the [dialogue about one incarnate nature](../../sources/06-one-nature/dialogue.txt#L5),
+A has only `553`. On the union reading, [A’s proof](../../agda/Sessions.agda#L691-L712)
+uses three premises from that council. Recovering the answer from
+its own catalog links costs **two** passages, since anathemas 4–5
+supply two premises and the denial of fusion comes from anathemas 7–8.
+The tie explains how to complete a pooled argument. It gives no reason
+to assign the later council’s premise to the earlier excerpt.
+
+[Vincent of Lérins](../../sources/catalog.json#L286-L301) makes the
+danger particularly clear. In *Commonitorium* XIV (`Vincent14`), the
+local mapping takes *uniendo se homini* to warrant union and *non
+confundendo* to exclude confusion. It leaves division open. Thus
+Vincent and Chalcedon each leave qualified union OPEN on their excerpt
+links, yet pooling just those links proves it at no cost. The
+[theorem on selections](theory.md#one-theorem-about-all-selections)
+explains the change. Among these two excerpts every premise of the
+rule has a supplier and neither excerpt supplies the head. The
+supplier condition that holds for whole registered documents fails
+after restriction.
+
+The [crosswalk calculation](../../casaubon/crosswalk.py) is an instance
+of [minimal passage requirements](../provenance/README.md#find-minimal-passage-and-rule-requirements).
+Give a linked premise the empty requirement and a wider grant its
+single locator within its document. At each inference take the union
+of the requirements of its premises, so a passage used twice costs
+only once. Keeping all alternative proofs allows us to discard strict
+supersets safely, since union with further requirements preserves
+inclusion. Only at the conclusion do we select the shortest sets.
+An [independent forward check](../../tests/test_warrant_coverage.py)
+tried all 256 subsets of the eight locators at `451` and `553` and
+found the same two minima for both `union` and `united`.
+
 ## Which differences survive elsewhere?
 
-If so little of Chalcedon suffices, perhaps the catalog retains every
-distinction somewhere. The [coverage audit](../coverage/README.md)
+If we keep the witnesses separate, how often can an excerpt still
+distinguish readings after losing a premise?
+The [coverage audit](../coverage/README.md)
 counts direct links, and [the closure comparison](../../casaubon/coverage.py)
 already identifies changed answers. The [witness theorem](observations.md)
 makes the collection test a union of the distinctions obtained separately
@@ -145,4 +206,5 @@ the four adverbs.
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_catalog_sufficiency
+python3.12 -B -m unittest tests.test_warrant_coverage
 ```

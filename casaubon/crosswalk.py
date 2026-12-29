@@ -4,8 +4,37 @@ from collections import Counter, defaultdict
 import json
 
 from . import catalog, certify, dialogue
+from .provenance import build_graph, minimal_requirements
 from .registry import AGDA, CASES, DOCS, get_case
 from .replay_html import trace
+from .sensitivity import _selection
+from .supports import _subgraph
+
+
+def minimum_passage_additions(query, *, docs, max_checks=4096):
+    """All least-cardinality passage additions proving one signed query.
+
+    Pool only the selected keys' exact catalog links. Each (key, registry
+    locator) adds all grants mapped there. Return sorted tuples of units,
+    ((),) for existing support or () if even the full pool lacks the sign.
+    Raise ValueError on an incomplete requirement search.
+    """
+    sign = dialogue.typed(query)
+    pool = _selection(docs, DOCS, "document")
+    # Fixed leaves cost nothing, even when their locator has unlinked grants.
+    fixed = {p: entry.id for entry in catalog.load() if entry.document in pool
+             for p in entry.grants}
+    graph = _subgraph(build_graph(pool, local=fixed), (sign,))
+    result = minimal_requirements(dict(graph=graph, signs=(sign,)),
+                                  unit="passage", max_checks=max_checks)
+    if result["truncated"]:
+        raise ValueError("Incomplete passage search. Increase max_checks.")
+    routes = result["families"][sign]
+    if not routes:
+        return ()
+    # With no optional rules, requirements are ordered by passage count.
+    size = len(routes[0][0])
+    return tuple(units for units, _ in routes if len(units) == size)
 
 
 def _passage(key, literal):
