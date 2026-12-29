@@ -334,15 +334,22 @@ might be saved through him. We need the surrounding sentence to
 judge the extent of the saying, just as we need “the Father said
 to him” to identify the speaker and addressee of the invitation.
 
-In III §61 the same search can break up a single argument.
-The opening mark before “let the earth bring forth” has no closing
-partner before “let us make”. Read all three sayings together and
-we can see how little depends here on the plural. Light serves as
-well as humanity to show that the maker wills what he makes.
+In III §61 the default search singles out “let us make” from the
+three sayings. Allowing the second closing mark recovers “let there
+be light”, but neither search finds a complete pair around “let the
+earth bring forth”. The next quotation opens before that one closes.
+Read continuously, the series gives us little reason to privilege
+the plural. Light serves as well as humanity to show that the maker
+wills what he makes.
+
 Does the same consideration extend to his own Son? As Athanasius
 [quotes Asterius in III §60](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2518-L2529),
-if willing befits God, why withhold that excellence in the case of
-his first offspring?
+either willing is beneath the Creator and we should give it up in
+every case, or it befits God and we should allow him that excellence
+even in the case of his first offspring. Athanasius takes this to
+equate an offspring with a work. A reader might grant Asterius the
+consistency he asks for and still question that equation. Must
+willing have the same bearing on the origin of both?
 
 The answer turns on a change of object just after the sayings.
 The Creator deliberates about making things that once did not exist.
@@ -357,10 +364,15 @@ things whose existence he first decides upon.
 That answer might seem to leave Asterius with a telling objection.
 Must the Son then be unwelcome to the Father? Athanasius
 [puts the question himself](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2755-L2759)
-and answers it in [III §66](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2787-L2790)
-(`arians-3 66`). To say “the Father wills the Son” (*ὁ Πατὴρ θέλει τὸν Υἱὸν*)
-expresses how truly the Son belongs to him by nature. Athanasius
-expressly denies that these words indicate an antecedent act of will.
+and immediately replies that the Son is indeed willed by the Father.
+Later in [III §66](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2787-L2790)
+(`arians-3 66`) he pairs “the Father wills the Son” (*ὁ Πατὴρ θέλει τὸν Υἱὸν*)
+with “the Word wills the Father” (*ὁ Λόγος θέλει τὸν Πατέρα*).
+If the verb itself implied a decision to bring its object into being,
+the second saying would make the Father’s existence depend on a
+decision of the Word. Athanasius gives both sayings the same gloss.
+They express how truly the Son belongs to the Father by nature and
+indicate no antecedent act of will.
 
 Could we have reached the same affirmation from Genesis? Suppose
 an editor lets us argue that if God wills the work, he also wills
