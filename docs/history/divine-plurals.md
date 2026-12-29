@@ -1162,14 +1162,51 @@ citation stops at “the human being”, before the phrase about the image that
 supplies this further evidence. Both replies set the proposal beside
 the making of the same human being. That parallel tells us neither
 whom God addressed nor how the work was divided. What difference
-would it make to follow the narrator as far as the image?
+would it make to follow the image back to “our image” in 1:26?
 
 ## What can a comparison carry across?
 
-[Cyril of Alexandria, *Against Julian* I.32–33](https://catholiclibrary.org/library/view?chunk.id=00000029&docId=Fathers-Synchronized-EN/Cyril_of_Alexandria__Contra_Julianum.en.html)
-asks whose image the human bears. In I.32 the Trinity addresses itself,
-so a reader cannot reserve the image for the Father to the exclusion
-of the Son, or conversely. In I.33 Cyril objects to the suggestion that
+In the argument Eusebius attributes to Marcellus in
+[Nr. 84](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L901)
+(`marcellus 2.3.29`), the clue to “our image” comes from Paul’s
+“form of a servant”. The speaker takes the servant’s form to mean
+human flesh. When he turns to Genesis, he quotes “let us make a
+human being” and “according to our image and likeness”. The
+[Genesis citation](../../tests/test_warrant_greek_9.py) ends there,
+but Eusebius is still quoting his opponent. God was right to call
+human flesh an image, we are told, because he knew that “a little later”
+(*μικρὸν ὕστερον*) it would be the image of his own Word.
+
+What if “flesh” stands for embodied humanity? After all, the object
+of “let us make” is a human being. On that reading the speaker
+in Nr. 84 could agree on the bearer of the image with
+[Cyril of Alexandria, *Against Julian* I.32–33](https://catholiclibrary.org/library/view?chunk.id=00000029&docId=Fathers-Synchronized-EN/Cyril_of_Alexandria__Contra_Julianum.en.html).
+In our local paraphrase of I.32 the Trinity addresses itself, so a reader
+cannot reserve the image for the Father to the exclusion of the Son,
+or conversely. We have not consulted the linked translation.
+
+For a reader seeking a common account of whose image the human
+bears, identifying the flesh with the human being God proposes to make
+still leaves the model undecided. Even if we set aside the interval,
+Nr. 84 names the Word as the model while Cyril places a limit on
+what we may claim for either Father or Son alone. A reader who
+reserved the image for the Son alone could still say that the
+flesh would be the image of the Word.
+To recover Cyril’s inference from Nr. 84 we would need
+a reason to read “our” as ruling out either exclusive attribution.
+The reason the speaker actually gives looks ahead to what the flesh
+will become.
+
+In [§25](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L889)
+(`marcellus 2.3.25`) Eusebius objects that if flesh is the image of
+God, every human face will qualify and the Saviour will have nothing
+distinctive left. It is Eusebius who extends the claim to everyone.
+To decide whether that consequence follows we would need to know
+whether flesh bears the image simply by being human or by virtue
+of what happens to it in relation to the Word.
+
+Cyril’s reading of “our” matters also for the question of who
+helped make the human being. In I.33 Cyril objects to the suggestion that
 the maker of the heavens acquired other gods as helpers in making
 humanity. He appeals to divine sufficiency. Philo's appeal to the same
 consideration makes it worth asking how much of Cyril's conclusion
