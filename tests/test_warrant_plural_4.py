@@ -5,6 +5,29 @@ from casaubon import plurals
 
 
 class ConsultationTests(unittest.TestCase):
+    def test_binding_decision_can_leave_debate_open(self):
+        orders = getattr(plurals, "consultation_orders", None)
+        self.assertTrue(callable(orders), "consultation_orders")
+        try:
+            binding = orders("binding")
+        except ValueError:
+            self.fail("consultation_orders must accept a binding decision with dissent")
+
+        individual = orders("individual")
+        self.assertEqual(binding, individual)
+        # Tuple positions are C, M, N, S.
+        early = (0, 2, 3, 1)  # C < S < M < N
+        self.assertIn(early, binding)
+        self.assertIn(early, individual)
+        self.assertNotIn(early, orders("closing"))
+        relaxed = orders("closing", completed_before_announcement=False)
+        self.assertEqual({row for row in relaxed if row.prior_assent},
+                         {(0, 3, 1, 2)})  # C < N < S < M
+
+        scene = plurals.readings()["Genesis Rabbah 8.4–5"]
+        self.assertEqual({k: v for k, v in scene.relations.items() if v},
+                         {"consults": {("God", "angels")}})
+
     def test_assent_and_completion(self):
         scene = plurals.readings()["Genesis Rabbah 8.4–5"]
         self.assertEqual(scene.vertices, ("God", "angels"))

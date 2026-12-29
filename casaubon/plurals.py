@@ -141,11 +141,12 @@ def consultation_orders(assent: str | None = None, *, prior_counsel: bool = Fals
                         completed_before_announcement: bool = True) -> set[ConsultationOrder]:
     """Trial chronologies for one debate, independent of the consultation row.
 
-    Closing assent follows the announcement. Individual assent need only
-    follow the onset of debate. By default no assent event is supplied.
+    Closing assent follows the announcement. Both an individual reply and
+    a binding decision that permits continued dissent need only follow the
+    onset of debate. By default no assent event is supplied.
     """
-    if assent not in (None, "closing", "individual"):
-        raise ValueError("Expected 'closing', 'individual' or None for assent")
+    if assent not in (None, "closing", "individual", "binding"):
+        raise ValueError("Expected 'closing', 'individual', 'binding' or None for assent")
     size = 3 if assent is None else 4
     orders = set()
     for ranks in product(range(size), repeat=size):

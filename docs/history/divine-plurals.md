@@ -556,16 +556,32 @@ histories show why we cannot do so from the consultation alone.
 Neither history tells us when the work began or whether the advice
 influenced it.
 
+Now keep the first sequence fixed and change only the force of
+the reply. Suppose the angel who spoke in favour had authority to
+bind the assembly even while others went on disputing the proposal.
+God could then have heard the assembly’s decision before he finished
+making the human. **Even a full chronology would leave us unable to
+tell whether the angel spoke for the assembly or only for himself.**
+Every order that allows one reading allows the other, since both
+require the reply to follow the opening of debate and neither
+requires debate to end when the angel speaks.
+
+To rule out an early binding decision on the strength of the
+continuing debate, we would need a statement that binding consent
+itself brought this debate to a close, or that no decision could
+take effect until the debate ended. A report
+that the angels eventually agreed would still leave room for a
+decision that bound them before the last dissenter came round.
+These are alternative ways of understanding assent that we bring
+to the paraphrase. The linked edition was not consulted.
+
 The [chronology test](../../tests/test_warrant_plural_4.py) takes the
 start of the debate as the onset of consultation. Without supplying
 an assent at all, we can place that onset before, at or after
 completion, provided the debate is under way when God speaks.
 Only the first possibility survives if we require prior counsel.
-Silence about assent gives us no refusal, and the distinction
-between an individual reply and a closing vote is ours. To decide
-whether God could have obtained binding consent early, we would
-need wording that tells us whose agreement sufficed even as others
-continued to debate. The linked edition was not consulted.
+Silence about assent gives us no refusal. Whether any adviser
+also helped make the human remains a separate question.
 
 ### What did the visitors hear?
 
