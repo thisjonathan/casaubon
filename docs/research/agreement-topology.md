@@ -807,16 +807,58 @@ change his own answer about crucifixion from `OPEN` to `SUPPORTED`.
 On that hypothesis he could join Cyril XII and 553 in deriving P
 from K, filling the first triangle on common grounds.
 
-In the [Second Letter](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+In the [Second Letter, on the union](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml),
 Cyril describes the flesh as *ἐμψυχωμένην ψυχῇ λογικῇ*, animated by
-a rational soul. At [Chalcedon](../../sources/05-chalcedon/README.md)
-we take a rational human soul to warrant `mind(word)`. Applying that
-reading to the flesh the Word united to himself would give 431 the
-same premise. A reader who takes the phrase to describe how the flesh
-is animated could reasonably ask where Cyril attributes the powers of
-that soul to the Word. The [record for 431](../../sources/04-ephesus/case.json#L4-L23)
-leaves the question open. Here we rely on the wording quoted above.
-The linked edition was not consulted.
+a rational soul. The [local gloss](../../sources/05-chalcedon/README.md#L10)
+on [Chalcedon’s final confession](https://www.papalencyclicals.net/councils/ecum04.htm) takes Christ’s
+rational human soul to warrant `mind(word)`. A reader who understands
+the union to make the powers of the assumed flesh the Word’s own
+could grant the same premise at 431. Yet the participle describes
+the flesh, and the quoted words alone leave that step to the reader.
+To decide between these readings we would need the full clauses in
+both passages, especially how each connects the soul to the Son.
+We have Cyril’s quoted phrase and an editorial gloss for 451 here.
+Neither linked edition was consulted.
+
+The [comparison of excerpt lengths](observations.md#does-a-rational-soul-warrant-a-human-mind)
+shows why it matters whether both descriptions were selected. If both
+are in scope, only withholding the premise at 431 and granting it at
+451 preserves both registered answers. A uniform decision to withhold
+it breaks the 451–553 side, while granting it in both places fills
+the triangle. If the selection at 431 omits the description, a single
+standard can recover both answers. Even with the wording in view,
+however, a reader might reach the same conclusion in two steps.
+
+To isolate the second step, suppose that Mary’s child has a human
+mind. The point of choosing `mind(child)` is to test how far the
+identity of the child with the Word takes us. Translating “flesh” as
+“child” would already assume a personal attribution. The registered
+rules use `sameperson(child,word)` from the [record for 431](../../sources/04-ephesus/case.json#L8-L19)
+to carry birth and suffering from one name to the other. Even with
+the child’s mind granted, `mind(word)` remains `OPEN` in this fragment.
+For the [experiment](../../tests/test_warrant_control_cyril.py)
+alone, let the identity and the child’s mind together imply the Word’s
+mind. Keep that inference and both premises fixed while adding a direct
+grant of the conclusion at 431.
+
+This is an instance of the [test for safe comparison](theory.md#when-is-a-particular-comparison-safe).
+Take as the fixed comparison the premises common to [451](../../sources/05-chalcedon/case.json#L11-L24)
+and [553, Anathemas 2–5](../../sources/06-one-nature/case.json#L12-L20).
+Both grant the identity and the Word’s mind, but neither grants the
+child’s mind. Comparing premises first therefore removes a necessary
+step in Cyril’s trial argument. Only the direct grant survives as a
+shared proof of the mind. On conclusions the 431–451–553 triangle
+fills either way, since the three witnesses can reach the same answer
+by different routes.
+
+Across all 22 witnesses the extra grant changes no individual conclusion.
+Even the first Betti numbers agree. For the three questions of birth,
+mind and suffering, both trials leave one independent loop on grounds, represented by
+Gregory, Cyril XII and 553, and none on conclusions. What distinguishes
+the readings is the **face on common grounds**. Neither the child’s
+birth, absent at 553, nor the Word’s suffering, absent at 451, can
+supply it. The direct attribution at 431 fills that face without
+settling the separate dispute over Gregory’s title.
 
 ### What does Gregory’s title add if the council already affirms suffering?
 
