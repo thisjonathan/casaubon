@@ -89,3 +89,55 @@ module Correlated where
   ... | ()
   impossible ⟨ second , ok ⟩ with ok first
   ... | ()
+
+-- Deterministic reception with no disclosure of the editorial choice.
+module OnImage {X R E : Set} (observe : X → R) (target : X → E) where
+  open import Base using (tt)
+  import Manifestation
+  module Reception = Manifestation.Reception (λ (_ : X) → tt) target
+                                            (λ x r → observe x ≡ r)
+  module D = Reception.Disclosure (λ _ → tt)
+  open D public using (Decoder)
+  open D.Decoder
+
+  Constant : Set
+  Constant = ∀ x y → observe x ≡ observe y → target x ≡ target y
+
+  criterion : (Decoder → Constant) × (Constant → Decoder)
+  criterion = (λ d x y eq → fst D.criterion d {x} {y} eq refl refl) ,
+              (λ same → snd D.criterion
+                (λ {x} {y} p q _ → same x y (trans p (sym q))))
+
+  -- Each input carries a realization. The decoder respects equality
+  -- of observed values even across different realizations.
+  Image : Set
+  Image = Σ R (λ r → Σ X (λ x → observe x ≡ r))
+
+  factor : Decoder → Image → E
+  factor d ⟨ r , ⟨ x , p ⟩ ⟩ = decode d {x} {r} p
+
+  independent : (d : Decoder) (i j : Image) → witness i ≡ witness j →
+                factor d i ≡ factor d j
+  independent d ⟨ r , ⟨ x , p ⟩ ⟩ ⟨ s , ⟨ y , q ⟩ ⟩ eq =
+    respects d {x} {y} p q eq refl
+
+  through : (d : Decoder) (x : X) → factor d ⟨ observe x , ⟨ x , refl ⟩ ⟩ ≡ target x
+  through d x = exact d {x} refl
+
+  unique : (d f : Decoder) (i : Image) → factor d i ≡ factor f i
+  unique d f ⟨ r , ⟨ x , p ⟩ ⟩ = trans (exact d {x} p) (sym (exact f {x} p))
+
+module TwoAudiences where
+  open import Agda.Builtin.Bool using (Bool; true; false)
+
+  -- In order, the reply to the visitors and the reply to the students.
+  -- The input says whether later generation may explain the proposal.
+  rebuttal explanation : Bool → Bool × Bool
+  rebuttal allow = true , false
+  explanation allow = false , allow
+
+  module Replies = OnImage rebuttal explanation
+
+  obstruction : Replies.Decoder → ⊥
+  obstruction d with fst Replies.criterion d false true refl
+  ... | ()

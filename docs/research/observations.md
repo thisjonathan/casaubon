@@ -252,11 +252,89 @@ Casaubon keeps each verdict along with the names of the mappings
 that supply each sign. Which mappings to admit remains a question
 for the reader of the passage.
 
+## Does a rebuttal explain the plural?
+
+In Augustine the count stays fixed while the answer about the Son
+changes. Much the same difficulty arises even when two readers agree
+on every detail of a reported exchange. In the [local paraphrase of
+*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
+Rabbi Samlai answers visitors who hear several gods in “let us make”
+(Genesis 1:26). He points to the singular verb and possessive in 1:27.
+The singular verb gives grounds to resist their inference. Yet “he
+created” would fit “I will make” equally well. What accounts for the
+plural that the visitors actually heard?
+
+After they leave, Samlai distinguishes for his students the first pair
+from later generations, in which a man, a woman and the divine presence
+take part. **The editorial step is to let the proposal in 1:26 anticipate
+the birth of descendants.** Only then does this contrast supply a reason
+for plural speech. A reader who confines the proposal to the formation
+of Adam and Eve can accept the entire reply and still find the wording
+unexplained. An explicit application of the verse to descendants would
+favour the first reading. The paraphrase leaves even the precise demand
+of the students uncertain.
+
+The [trial rules](../../casaubon/plurals.py) credit a citation of the
+singular verb with rebuttal and require both parts of the contrast for
+the explanation by generation. We apply them separately to each reply.
+A zero means that the material fails to supply that answer under the
+chosen test. It says nothing about denial or the audience’s satisfaction.
+
+| Scope of the proposal | Rebuttal (visitors, students) | Explanation (visitors, students) |
+| --- | --- | --- |
+| First pair alone | (1, 0) | (0, 0) |
+| Includes descendants | (1, 0) | (0, 1) |
+
+Within either row the rebuttal score identifies the reply, so it also
+determines the explanation score. In the first row always answer zero.
+In the second reverse the score. Neither procedure licenses inferring
+explanation from a successful rebuttal. Across rows even a record of
+**who received which rebuttal** cannot recover the students’ explanation
+score. The editor can change that answer without moving a word between
+audiences.
+
+More generally, let $R$ record what we observe and $E$ what we want to
+recover on a specified set of admissible cases. A function $h$ on the
+image of $R$ satisfies $E=h\circ R$ exactly when
+
+$$
+R(x)=R(y) \quad\Longrightarrow\quad E(x)=E(y).
+$$
+
+Any such function must give one answer to equal records. Conversely,
+given a realized record $r=R(x)$, return $E(x)$. The condition makes
+the choice of witness immaterial and forces this value everywhere on
+the image. No answer is required for an unrealized record. Thus two
+editors who can each recover the answers separately can use one
+procedure exactly when their answers agree wherever their records
+overlap.
+
+[`OnImage.criterion`](../../agda/Observations.agda) specializes the
+[reception theorem](../../agda/Manifestation.agda) to one record per
+case with no editorial label disclosed. `TwoAudiences.obstruction`
+uses the two rows as cases. Agda checks the consequence of those scores.
+The [finite check](../../tests/test_warrant_explanation.py) derives
+them from the local mappings and also tests a change of reply. Imagine
+that the visitors heard the account of generation as well. On the
+anticipatory reading both versions rebut the objection, but only the
+extended reply explains the wording. Combining the grounds in this
+trial would misrepresent the reported exchange if attributed to Samlai
+as a single answer.
+
+In the independent account in *Sanhedrin* 38b the appeal to 1:27 also
+meets the objection. Consultation with the heavenly household explains
+plural speech on the occasion itself, whether or not the proposal looks
+ahead. Both readings therefore give the second row’s scores for the
+objection and the subsequent question. These are two turns without
+an attested change of audience. Neither consultation nor the comparison
+assigns the advisers a share in making humanity. For both discussions
+we rely on the linked local paraphrases. The editions were not consulted.
+
 ## A limit on the equivalence relation
 
-In Augustine we followed a single claim across two ways of reading
-the passage. At Constantinople II we can see how an editorial decision
-changes which claims receive the same answer. This time the disputed
+In Samlai the two replies remain distinguishable by rebuttal under
+either reading. At Constantinople II an editorial decision changes
+which claims receive the same answer. This time the disputed
 premise comes from anathemas 7–8. The editor records a denial of
 fusion as `!fusion`, where the exclamation mark indicates denial.
 That premise also helps establish union without fusion or division.
