@@ -347,13 +347,18 @@ while taking up the proposed gloss only for the sake of argument.
 Deleting the whole passage would cost us his answer about the miracle
 as well as the disputed identification.
 
-Keep just this passage and the comparison with fire in *Opusculum* 9.
-On either reading of the reply the two works agree that one divine
-power gives life through both means. Only on the fuller reading do
-they also agree that Cyril’s singular names that power alone. Remove
-either passage and the difference in agreement disappears. The two
-passages do different work here. The reply is where the readings
-diverge, while 9 supplies the identification independently. If we
+Keep just this passage and the comparison with fire in *Opusculum* 9,
+giving the analogy its full force in the dossier. On either reading
+of the reply the two works agree that one divine power gives life
+through both means. Only the fuller reading gives us immediate
+agreement that Cyril’s singular names that power alone. A reader
+who infers what the singular names from what restored the girl to
+life reaches the same answer. The resulting agreement cannot tell
+us whether Maximus himself made that identification in the reply.
+
+Removing either passage erases the difference between the comparisons
+because the readings diverge in the reply while 9 supplies the
+identification independently. If we
 treat the formulation in the reply as quotation alone, even the
 agreement about power disappears. Restoring the separate statement
 about the life-giving flesh at 344C still gives us life through touch.
@@ -928,6 +933,25 @@ assert reply()["divine-both"] == "open"
 assert reply("endorse-efficacy")["divine-referent"] == "open"
 assert reply("endorse-efficacy", "power-as-referent") == read("pyrrhus")
 assert reply("endorse-pyrrhus-gloss") == read("pyrrhus")
+```
+
+If the reply itself establishes efficacy, use `PYRRHUS_CONDITIONAL_TRIAL`.
+It gives the same answers as fixing `endorse-efficacy` in the quotation
+trial, but `grounds` now records the passage alone as sufficient for
+efficacy. Only the direct identification needs `endorse-pyrrhus-gloss`.
+The ordinary inference from power remains available independently
+through `power-as-referent`.
+With no permissions the two passages can be compared as follows.
+
+```python
+from casaubon.reception import PYRRHUS_CONDITIONAL_TRIAL, read
+
+trial = PYRRHUS_CONDITIONAL_TRIAL
+reply_only = read("pyrrhus", trial=trial, omit={"human", "flesh"})
+fire_only = read("op9", trial=trial, omit={"human"})
+assert reply_only["divine-both"] == fire_only["divine-both"] == "supported"
+assert reply_only["divine-referent"] == "open"
+assert fire_only["divine-referent"] == "supported"
 ```
 
 To compare the two readers of the possessive, return to `trial=True` and supply

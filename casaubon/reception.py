@@ -6,6 +6,8 @@ only to this experiment and never enter the registered dialogue language.
 Use trial=COOPERATION_TRIAL to offer cooperation in Op. 7,
 trial=MEDIUM_TRIAL to reduce the gloss in Op. 9 to mediated life, or
 trial=PYRRHUS_TRIAL to distinguish quotation from endorsement in the reply.
+Use trial=PYRRHUS_CONDITIONAL_TRIAL to fix efficacy in the reply while
+leaving its gloss optional.
 A reading selects the available permissions in bridges.
 """
 from collections.abc import Iterable, Mapping
@@ -121,7 +123,19 @@ _PYRRHUS_RULES = {
 }
 
 
+# The ordinary "later" rule supplies efficacy whenever the clause survives.
+PYRRHUS_CONDITIONAL_TRIAL = "pyrrhus-conditional"
+PYRRHUS_CONDITIONAL_BRIDGES = {
+    **BRIDGES,
+    "endorse-pyrrhus-gloss": PYRRHUS_BRIDGES["endorse-pyrrhus-gloss"],
+}
+_PYRRHUS_CONDITIONAL_RULES = {**RULES, "later-gloss": _PYRRHUS_RULES["later-gloss"]}
+
+
 def _program(trial, act=None):
+    if trial == PYRRHUS_CONDITIONAL_TRIAL:
+        rules = _PYRRHUS_CONDITIONAL_RULES if act == "pyrrhus" else RULES
+        return QUESTIONS, PYRRHUS_CONDITIONAL_BRIDGES, rules
     if trial == PYRRHUS_TRIAL:
         return QUESTIONS, PYRRHUS_BRIDGES, _PYRRHUS_RULES if act == "pyrrhus" else RULES
     if trial == MEDIUM_TRIAL:

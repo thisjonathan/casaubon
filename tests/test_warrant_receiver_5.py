@@ -14,6 +14,34 @@ class PyrrhusTests(unittest.TestCase):
         self.assertTrue(hasattr(r, "PYRRHUS_TRIAL"))
         self.trial = r.PYRRHUS_TRIAL
 
+    def test_conditional_reply_at_empty_permissions(self):
+        self.assertTrue(hasattr(r, "PYRRHUS_CONDITIONAL_TRIAL"))
+        trial = r.PYRRHUS_CONDITIONAL_TRIAL
+        reply = r.read("pyrrhus", trial=trial)
+        self.assertEqual(reply["divine-both"], "supported")
+        self.assertEqual(reply["divine-referent"], "open")
+        self.assertEqual(reply, r.read("pyrrhus", trial=self.trial, bridges={self.efficacy}))
+        for work in ("op7", "op8", "op9"):
+            self.assertEqual(r.read(work, trial=trial), r.read(work))
+
+        # Retain only the independent divine clauses, with no permissions.
+        later = r.read("op9", trial=trial, omit={"human"})
+        reduced = r.read("pyrrhus", trial=trial, omit={"human", "flesh"})
+        self.assertEqual(later["divine-referent"], "supported")
+        self.assertEqual(later["divine-both"], "supported")
+        self.assertEqual(reduced, {**later, "divine-referent": "open"})
+        self.assertEqual(r.grounds("pyrrhus", "divine-both", trial=trial),
+                         {r.Grounds(frozenset({"divine"}), frozenset())})
+        self.assertEqual(r.grounds("pyrrhus", "divine-referent", trial=trial), {
+            r.Grounds(frozenset({"divine"}), frozenset({route}))
+            for route in (self.gloss, self.power)})
+        for route in (self.gloss, self.power):
+            self.assertEqual(r.read("pyrrhus", trial=trial, bridges={route}), r.read("pyrrhus"))
+        omitted = r.read("pyrrhus", trial=trial, bridges={self.gloss, self.power},
+                         omit={"divine", "human"})
+        self.assertEqual(omitted, {**dict.fromkeys(r.QUESTIONS, "open"),
+                                   "life-by-touch": "supported"})
+
     def test_reply_and_quotation(self):
         for choices, efficacy, reference in (
             (set(), "open", "open"),
