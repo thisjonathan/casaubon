@@ -2,6 +2,13 @@
 
 [The type system](../docs/language.md) · [History](../docs/history.md) · [Research guides](../docs/README.md) · [Command reference](../docs/cli/README.md)
 
+The [Genesis study](../docs/history/divine-plurals.md#what-did-the-visitors-hear)
+offers a short example of how a historical question becomes a test.
+[The two replies](plurals.py) distinguish Samlai’s visitors from
+his students. [The experiment](../tests/test_warrant_adequacy.py)
+first asks what each reply explains, then combines them and asks
+what a summary of the conversation would conceal.
+
 [Closure and observations](../docs/research/theory.md) connects the
 [rule audit, residual supports and editorial compatibility](theory.py)
 with [relative counts](counting.py). These experiments use the current

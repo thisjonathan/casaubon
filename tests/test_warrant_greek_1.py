@@ -49,8 +49,9 @@ class QuotationChainTests(unittest.TestCase):
         section = study.partition("## The sculptor’s self-address")[2].split("\n### ", 1)[0]
         paragraphs = [" ".join(p.split()) for p in section.split("\n\n")]
         for phrase, context in (
-                (qualification, ("Nr. 55", "§31", "one subject")),
-                (charge, ("Eusebius’s gloss", "§32", "between Nr. 53 and Nr. 56"))):
+                (qualification, ("Nr. 55", "§31", "one subject", "xml#L767")),
+                (charge, ("Eusebius’s gloss", "§32", "between Nr. 53 and Nr. 56", "xml#L770")),
+                ("ὅσα μικρὰ τοῖς μεγάλοις καὶ θείοις ἀπεικάσαι", ("Nr. 56", "§33", "xml#L773"))):
             with self.subTest(phrase=phrase):
                 paragraph = next((p for p in paragraphs if phrase in p), "")
                 self.assertIn(phrase, paragraph)
@@ -103,6 +104,37 @@ class QuotationChainTests(unittest.TestCase):
                 paragraph = next((p for p in paragraphs if phrase in p), "")
                 self.assertIn(phrase, paragraph)
                 self.assertIn(context, paragraph)
+
+    def test_activity_and_the_limits_of_the_analogy(self):
+        text = patristics.read_edition("marcellus")[2]
+        chains = patristics.marcellus_quotation_chains
+
+        def single_hit(ref, word):
+            result = patristics.concordance(
+                word, edition="marcellus", reference=ref,
+                whole_words=True, include_quote=True, limit=1)
+            self.assertFalse(result["truncated"])
+            self.assertEqual(len(result["hits"]), 1)
+            return result["hits"][0]
+
+        for ref, word, label, span in (
+            ("2.2.31", "χωριζόμενος", "(Nr. 55)", (0, 180, ())),
+            ("2.2.33", "μικρὰ", "(Nr. 56)", (0, 260, ())),
+        ):
+            with self.subTest(ref=ref):
+                chain = chains(ref)[0]
+                self.assertGreater(len(chain), 1)
+                origin, _, _, ((a, b),) = chain[0]
+                self.assertEqual(text[origin][a:b], label)
+                self.assertEqual(chain[-1], (ref, *span))
+                self.assertEqual(single_hit(ref, word)["enclosing_quote"], span)
+
+        first, second = chains("2.2.32")
+        self.assertEqual(chains("2.2.33")[0][:-1], second)
+        hit = single_hit("2.2.32", "ἀνυπόστατον")
+        self.assertIsNone(hit["enclosing_quote"])
+        self.assertLessEqual(first[-1][2], hit["start"])
+        self.assertLessEqual(hit["end"], second[-1][1])
 
     def test_labelled_continuations(self):
         chains = getattr(patristics, "marcellus_quotation_chains", None)

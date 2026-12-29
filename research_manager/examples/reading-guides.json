@@ -1,0 +1,433 @@
+{
+  "name": "outsider-reading-guides-v1",
+  "criteria": [
+    "Assume an interested reader arriving from GitHub who knows neither theology nor the code. Start from the difficulty in a passage, state what changes under a competing reading and explain unfamiliar words at first use. Write connected scholarly prose. Prefer replacing a detour to adding a second introduction.",
+    "Keep the result readable offline. Check links and claims against the pinned checkout. Separate the wording, the historical reader, the editor’s assumptions and formal consequences. Make no new historical attributions. No routine follow-ups or additional articles."
+  ],
+  "seeds": [
+    {
+      "key": "guide_research",
+      "role": "implement",
+      "priority": 100,
+      "question": "A newcomer reaches a long technical index from the root README. Can they find the main result on a first screen and choose where to read next?",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/research/README.md"
+      ],
+      "paths": [
+        "docs/research/README.md",
+        "tests/test_guide_research_routes.py"
+      ],
+      "accept": [
+        "Lead with a compact selection of three or four findings in everyday language, with direct links into the evidence. Include the replacement of the agreement triangle, the minimum set of witnesses and the pooling result. Connect one to a historical passage. Keep the complete investigations index and the tested argument below.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "guide_studies",
+      "role": "implement",
+      "priority": 100,
+      "question": "Help a reader arriving from Genesis choose a first case study by the kind of interpretive problem they have encountered.",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/studies/README.md"
+      ],
+      "paths": [
+        "docs/studies/README.md",
+        "tests/test_guide_studies_routes.py"
+      ],
+      "accept": [
+        "Give two or three short introductions to concrete cases, including one example where a single utterance changes force between speakers and one where a word changes sense. Connect to the historical essays and a worked proof. Preserve the numbered inventory and three existing route headings, anchors and commands.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "guide_history",
+      "role": "implement",
+      "priority": 100,
+      "question": "How can someone reading only this directory find their way from the sculptor’s words to the quoted Greek and back to the reason the quotation matters?",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/history/README.md"
+      ],
+      "paths": [
+        "docs/history/README.md",
+        "tests/test_guide_history_routes.py"
+      ],
+      "accept": [
+        "Work one example into the existing prose. Link the precise local extract and its historical interpretation, distinguish reporting from endorsement and connect the same difficulty to a second essay. Keep this a compact guide with a link to every essay.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "guide_proofs",
+      "role": "implement",
+      "priority": 100,
+      "question": "Give a newcomer to formal proof one worked example of how to trace an assumption from the text to an Agda result.",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/laws/README.md"
+      ],
+      "paths": [
+        "docs/laws/README.md",
+        "tests/test_guide_proofs_routes.py"
+      ],
+      "accept": [
+        "Use the existing Gregory example. Connect a clause, the trial denial, the inference and a named, locally linked theorem with a clear boundary on what Agda establishes. Make the explanation useful without Agda installed and retain all six guides.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "guide_genesis",
+      "role": "implement",
+      "priority": 99,
+      "question": "The root README now introduces Samlai and the sculptor. What should a reader who follows the Genesis link learn first about the scope of the historical inquiry?",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/history/divine-plurals.md"
+      ],
+      "paths": [
+        "docs/history/divine-plurals.md",
+        "tests/test_guide_genesis_routes.py"
+      ],
+      "accept": [
+        "Build a concise opening path through the existing sections on the sculptor, Philo and the rabbinic replies, with a route to Babel. Separate the history of interpretation from explanations for the composition of Genesis. Link directly to the sections that test the inferences. A reader should meet the evidence before the implementation details.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "guide_triangle",
+      "role": "implement",
+      "priority": 99,
+      "question": "How can an outsider follow the unfilled triangle through the changing evidence without first learning the notation of homology?",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/research/agreement-topology.md"
+      ],
+      "paths": [
+        "docs/research/agreement-topology.md",
+        "tests/test_guide_triangle_routes.py"
+      ],
+      "accept": [
+        "Near the start give a short path through the concrete witnesses, the two opposite editorial interventions and the historical replacement cycle. Link each stop to the appropriate section. Explain the difference between preserving a number and preserving an argument. Keep the longer proofs independently accessible and the findings conditional.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "guide_touch",
+      "role": "implement",
+      "priority": 99,
+      "question": "Someone following the gesture of the hand from the project README should be able to follow the dispute about Cyril before encountering technical vocabulary.",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/history/command-and-touch.md"
+      ],
+      "paths": [
+        "docs/history/command-and-touch.md",
+        "tests/test_guide_touch_routes.py"
+      ],
+      "accept": [
+        "Clarify the three questions of efficacy, manifestation and what the singular expression designates using the example of the hand. Link to the strongest early and late evidence and a serious objection, with the local dossier distinguished from direct consultation. Help readers skip to the relevant parts of the long paper.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "guide_theory",
+      "role": "implement",
+      "priority": 99,
+      "question": "Make the opening of the theory paper answer the question a reader of the historical cases will bring. When can an argument be safely replaced by its conclusions?",
+      "inputs": [
+        "README.md",
+        "docs/README.md",
+        "docs/research/theory.md"
+      ],
+      "paths": [
+        "docs/research/theory.md",
+        "tests/test_guide_theory_routes.py"
+      ],
+      "accept": [
+        "Use a short passage to motivate pooling and restriction. Give a small set of linked routes to theorems with distinct consequences for historians, including disagreement about rules. Preserve the mathematical statements, notation, qualifications and existing deep links.",
+        "Check a useful new reading route with a focused unittest that fails by assertion on the baseline. Verify local destinations and relevant sections or evidence, without pinning prose, word counts or formatting. Preserve all existing anchors and the routes other guides depend on."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_babel",
+      "role": "implement",
+      "priority": 98,
+      "question": "Why does the singular verb before the invitation matter? Follow the verses actually chosen, distinguish an observed citation from an editorial prediction and let the reader see how a plausible rule fails.",
+      "paths": [
+        "docs/history/babel.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/history/babel.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_witnesses",
+      "role": "implement",
+      "priority": 98,
+      "question": "Begin with a specific interpretive ambiguity. Give the reader an intuitive reason why two documents can suffice but five are needed after a loss. Explain how silence enters the comparison before the optimization terminology.",
+      "paths": [
+        "docs/research/witnesses.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/research/witnesses.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_02_hypostasis",
+      "role": "implement",
+      "priority": 98,
+      "question": "Walk a reader with no background in the dispute through what the two parties at Alexandria counted. Make it clear which disagreement about words can be resolved and which theological claims still require evidence.",
+      "paths": [
+        "docs/studies/02-hypostasis.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/02-hypostasis.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_12_gregory",
+      "role": "implement",
+      "priority": 98,
+      "question": "Follow one reader from the capacity for suffering to the question of an actual Passion. Keep the grammatical point, the wider letter and the hypothetical healing argument distinct.",
+      "paths": [
+        "docs/studies/12-gregory.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/12-gregory.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_two_speakers",
+      "role": "implement",
+      "priority": 98,
+      "question": "Make the exchange between Marcellus and Eusebius comprehensible to a reader who has first encountered them in the Genesis story. Establish whose voice is audible at each stage and why the omitted words matter.",
+      "paths": [
+        "docs/history/two-speakers.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/history/two-speakers.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_observations",
+      "role": "implement",
+      "priority": 98,
+      "question": "Help readers understand how revising one clause changes which documents they must consult. Explain each editorial choice before introducing the general distinction between correlated and independent choices.",
+      "paths": [
+        "docs/research/observations.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/research/observations.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_04_ephesus",
+      "role": "implement",
+      "priority": 98,
+      "question": "Bring out the difference between calling Mary Mother of God and saying that she is the origin of divinity. Show how identifying the child changes a particular inference before using the notation.",
+      "paths": [
+        "docs/studies/04-ephesus.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/04-ephesus.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_01_nicaea",
+      "role": "implement",
+      "priority": 98,
+      "question": "Why might a search for an exact phrase put Arius and Nicaea on the same side? Lead the reader from the quotation to the disagreement, explaining what constitutes an endorsement.",
+      "paths": [
+        "docs/studies/01-nicaea.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/01-nicaea.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_hidden_bridges",
+      "role": "implement",
+      "priority": 97,
+      "question": "Develop the surprise in finding no indispensable collaboration in the selected documents. Show how changing one rule can undo the result while each individual text gives the same answers.",
+      "paths": [
+        "docs/research/hidden-bridges.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/research/hidden-bridges.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_07_wills",
+      "role": "implement",
+      "priority": 97,
+      "question": "Use the difference between counting a faculty and naming the person who wills to make the four answers in the README intelligible. Separate what the council leaves open from what a later agreement supplies.",
+      "paths": [
+        "docs/studies/07-wills.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/07-wills.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_reception",
+      "role": "implement",
+      "priority": 97,
+      "question": "Write for a historian new to formal logic. Explain what would count as evidence that a reader changed an interpretation while keeping a doctrine. Give the reader a clear reason to follow the existing links.",
+      "paths": [
+        "docs/history/reception.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/history/reception.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_14_restoration",
+      "role": "implement",
+      "priority": 97,
+      "question": "Show why restoring a nature and healing every individual will require different arguments. Make the limits of the selected passages and the constructed position clear before the formal comparison.",
+      "paths": [
+        "docs/studies/14-restoration.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/14-restoration.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_minimal_pool",
+      "role": "implement",
+      "priority": 97,
+      "question": "Use an exchange about Mary to explain why a listener might need to know more than the speaker’s verdict. Introduce an example of a lost distinction before giving the information bound.",
+      "paths": [
+        "docs/research/minimal-pool.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/research/minimal-pool.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_13_procession",
+      "role": "implement",
+      "priority": 97,
+      "question": "Distinguish naming two participants from counting two principles in words a newcomer can understand. Make clear where the reader supplies a criterion of identity.",
+      "paths": [
+        "docs/studies/13-procession.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/studies/13-procession.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_speech_and_will",
+      "role": "implement",
+      "priority": 97,
+      "question": "Follow the change of grammatical subject in the prayer about the cup. Let a reader see why the number of speakers and the number of wills need separate arguments.",
+      "paths": [
+        "docs/history/speech-and-will.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/history/speech-and-will.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    },
+    {
+      "key": "edit_argument_outsiders_common_ground",
+      "role": "implement",
+      "priority": 97,
+      "question": "Let a reader of the opening triangle see why common premises, common conclusions and common rules give different answers. Explain one consequential disagreement about an inference in accessible terms.",
+      "paths": [
+        "docs/research/common-ground.md"
+      ],
+      "inputs": [
+        "README.md",
+        "docs/research/common-ground.md"
+      ],
+      "accept": [
+        "This is a single-article editorial pass under the manager’s prose check. Preserve headings, tables, block quotations, fenced blocks, display equations and link destinations exactly. Keep inline quotations, counts, technical claims, historical qualifications and attribution intact. Edit only the assigned article, with no new tests or changes to code.",
+        "Read the result as a continuous argument, clarifying what the example shows and where it stops. Run the relevant existing checks and identify the passage whose reasoning improved. The critic should compare the argument and evidence before and after."
+      ]
+    }
+  ]
+}

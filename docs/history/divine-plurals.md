@@ -127,7 +127,7 @@ Even without the participle, the invitation to God’s own Word in §38
 would settle whom he addresses. What we would lose is the explicit
 credit given to the Word for helping shape the human being.
 
-Does that share require a second acting subject? In Nr. 55 (§31)
+Does that share require a second acting subject? In [Nr. 55 (§31)](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L767)
 Marcellus denies that anyone can separate human reason from the
 human being in power or subsistence (*δυνάμει καὶ ὑποστάσει*).
 When he calls the two “one and the same” (*ἓν γάρ ἐστιν καὶ ταὐτὸν*),
@@ -146,7 +146,8 @@ the comparison with human reason. Marcellus, he says, means to show
 that the Word is *ἀνυπόστατον*, “without subsistence of its own”.
 In §42 Eusebius presses the objection. If God and the Word in him
 are *ἓν καὶ ταὐτὸν*, how could anyone be his own father or son?
-Yet the comparison in Nr. 56 (§33) concerns how the Father speaks
+
+Yet the comparison in [Nr. 56 (§33)](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L773) concerns how the Father speaks
 through the Word. Marcellus appeals to our own speech only “so far
 as one may liken small things to great and divine ones” (*ὅσα μικρὰ
 τοῖς μεγάλοις καὶ θείοις ἀπεικάσαι*). A reader who carries across

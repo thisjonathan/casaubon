@@ -1098,7 +1098,9 @@ new supplier. If the intersection is disconnected, that vertex is
 isolated and the intersection has zero first homology. Mayer–Vietoris
 then makes the inclusion injective on first homology. If the intersection
 is connected or empty, its reduced zeroth homology vanishes, so the
-inclusion is surjective. Constant dimension makes either map an
+inclusion is surjective. [Each step](../../tests/test_warrant_grounds_2.py)
+therefore has rank equal to the smaller of the two dimensions.
+Constant dimension makes either map an
 isomorphism. Composing along this order gives an endpoint isomorphism.
 It factors through any comparable pair of intermediate records, all
 of the same dimension, so their map too must be an isomorphism.

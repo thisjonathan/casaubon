@@ -29,8 +29,8 @@ could construct by choosing the scattering instead. The
 actions identified here and in the [creation note](divine-plurals.md).
 We use the notes’ glosses to identify verbs and count a verse within
 two places in either direction as nearby. This distance includes both
-reported replies by design. The links locate passages whose editions
-we have not consulted for this test.
+reported replies by design. The comparison below concerns the first
+verb of the invitation.
 
 | Reply to the plural | Singular selected | Later | Nearby | Same verb |
 | --- | --- | --- | --- | --- |
@@ -64,14 +64,23 @@ but neither can then be credited to the reader. Withholding only the
 gloss of 11:5 has a narrower effect. We can still tell that the reply
 looks backwards, even though we can no longer compare the verbs.
 
-Perhaps the point of the reply is simply to exhibit a singular divine
-act in the same episode. On that reading both Babel candidates qualify.
-To prefer descent *because* the verb recurs, we would want a gloss
-explaining why scattering would fail as an answer. Even that would
-leave the purpose of the plural to be explained. The subsequent appeal
-to heavenly counsel gives the household a place in deliberation.
-To see what it would take to assign the execution of a task as well,
-consider Philo’s account of the punishment.
+Why begin with descent? [Verse 7](https://mechon-mamre.org/p/pt/pt0111.htm)
+also says וְנָבְלָה (“let us confound”), and two verses **later**
+the narrator says בָּלַל (“he confounded”, v. 9). Either plural has
+a singular counterpart exactly two verses away. Matching the verb
+and the distance still leaves us to explain why [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
+quotes both verbs and answers with the earlier descent. The next
+example in the same discussion reaches back four verses from Genesis
+35:7 to 35:3, pairing revelation with an answer to distress. There
+the plural occurs in a report of what happened. A rule for divine
+invitations would have to justify its extension to that case.
+
+The distinction between the two actions matters in
+[*Jubilees* 10:22–25](https://summascriptura.thebookofenoch.info/html/Jubilees_RHC.html).
+Those addressed go down with the Lord. When the story turns to the
+confusion of languages, the subject is singular again. Accompanying
+someone to the scene leaves open who carries out the punishment.
+Philo addresses that question directly.
 
 ## Who takes responsibility?
 
