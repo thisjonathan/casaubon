@@ -361,6 +361,37 @@ Restoring Anathemas 2–3 under the present mapping brings back birth
 and identity alone. No choice of passages can make that editorial
 change for us.
 
+## Why does one reader still need the anathema?
+
+The [Nicene profession](../../sources/catalog.json#L33-L63) names the
+Father in the very clause that calls the Son begotten. In *γεννηθέντα
+οὐ ποιηθέντα, ὁμοούσιον τῷ πατρί*, however, the Father is named as the
+one whose substance the Son shares. A reader might take him also to be
+the agent of the passive. That would give the reader, in this short
+excerpt alone, the point on which [the council agrees with Arius](../studies/01-nicaea.md#which-part-of-the-creed-agrees-with-arius).
+The catalog leaves that attribution to the wider profession.
+
+To recover both the agreement about who begot the Son and the dispute
+about his prior existence, we need to know what Nicaea can establish
+on its own. Borrowing the Father's agency from Arius would make the
+pooled answer look the same even if the council were silent. Since
+neither claim follows by rule, the passage calculation reduces to
+finding a direct source for each. Starting with `nicaea-son` alone,
+we need **Profession §1** for the Father's agency and **Closing
+anathemas §2** for the denial of prior absence in the [mapping of
+`325`](../../sources/01-nicaea/case.json). Adding the Latin rendering
+changes neither requirement. Both excerpts warrant the same denial
+of creation and affirmation of shared essence.
+
+With all three entries, [only §1 remains to be added](../../tests/test_warrant_excerpt_nicaea_son.py).
+What saves a passage is the editor's account of who is speaking.
+“Before he was begotten he was not” in [`nicaea-before`](../../sources/catalog.json#L65-L78)
+expresses the proposition Arius affirms. The council quotes it to
+condemn it. A reader given the words without that framing would still
+need §2 to establish the council's stance. Even when both readers
+consult the same two passages, only the reader who accepts the framing
+can set §2 aside and still cite a warrant for the denial.
+
 ## Which differences survive elsewhere?
 
 If we keep the witnesses separate, how often can an excerpt still

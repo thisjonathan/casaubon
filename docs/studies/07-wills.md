@@ -342,6 +342,73 @@ numbers only for the same thing counted. No rule carries a count from
 subjects to wills. What distinguishes §8 is the direct attribution of
 one personal will.
 
+### What can the editor leave implicit?
+
+Perhaps the council leaves one personal will implicit in much the
+same way that a confession of the Word’s human birth might leave
+Mary’s title implicit. The [passage following the five synods](../../sources/07-wills/case.json#L8-L15)
+offers a way to test that analogy. Alongside the counts selected
+above, the editor credits the Word with a human mind and divinity
+and calls Mary *Theotokos*, Mother of God. Could a reader recover
+the title if the editor omitted it?
+
+The [least basis argument](../research/alternative-grants.md#when-is-a-shortest-record-unavoidable)
+asks which claims have no way of following from the full set of
+conclusions by a final rule. Each such claim must be granted directly.
+All ten grants of `681` meet that test. In particular, the editor’s
+[rule for the title](../../casaubon/corpus.py#L68-L78) requires both
+that the Word is God and that Mary bore him in his humanity. The
+second attribution is missing even after we draw every inference.
+Withholding the title therefore costs the council fragment a conclusion.
+
+How often does another witness lose a point of agreement with the
+council as a result? The [calculation](../../tests/test_warrant_warrant_681.py)
+withdraws one grant at a time and counts each of the other 21 witnesses
+once if the comparison changes. In the first count we let each witness
+draw its own conclusions, including denials, and keep those reached by
+both. In the second we draw conclusions only from grants they share.
+
+| Council record | Grant withheld | Witnesses losing a shared conclusion | Witnesses losing a conclusion from shared grants |
+| --- | --- | ---: | ---: |
+| Registered | `god(word)` | 7 | 7 |
+| Registered | `theotokos(mary)` | 5 | 3 |
+| Hypothetical human birth | `theotokos(mary)` | 0 | 1 |
+
+The Word’s divinity gives the unique maximum by either measure.
+All seven witnesses that affirm it grant it directly. Mary’s title
+shows why the counts can differ. Of the five witnesses that affirm
+it, only `1994`, `553` and `Gregory101` grant it directly. In the
+mappings of [Cyril’s second letter at Ephesus (`431`)](../../sources/04-ephesus/case.json#L8-L15)
+and [Chalcedon (`451`)](../../sources/05-chalcedon/case.json#L11-L25),
+the child Mary bore in his humanity is identified with the Word.
+Together with his divinity this yields the title. Neither witness
+shared that argument with `681` even before the omission. The
+[indexed excerpt from Cyril](../../sources/catalog.json#L96-L108)
+only denies that the Word’s divinity began from Mary. The positive
+argument depends on the wider mapping.
+
+Suppose the earlier confession itself attributes human birth from
+Mary to the Word. Add just this **hypothetical** premise,
+`born(word,mary,human)`, to both versions of `681`. Now omitting
+the title preserves every conclusion, yet the discrepancy reverses.
+The [declaration of 1994](../../sources/04-ephesus/case.json) and
+[Constantinople II](../../sources/06-one-nature/case.json) share both
+premises needed to recover it. [Gregory’s Letter 101](../../sources/12-gregory/case.json)
+shares the title but supplies neither premise in this selection.
+Gregory alone loses a common proof. As in the
+[comparison with Cyril’s account of suffering](../research/theory.md#when-is-a-particular-comparison-safe),
+an inference available to one witness can disappear when we restrict
+ourselves to what both grant.
+
+To adopt the wider reading we would need wording that identifies
+the Word as the one born of Mary according to his humanity. Even
+that reading would leave the personal count **OPEN**. For the title
+we could specify a missing premise for an existing rule. To infer
+one personal will from one subject we would need to justify the
+rule itself. Reading the council’s two passages together does,
+however, let us trace the agreement with Cairo further than either
+passage allows on its own.
+
 ### How much of the *Exposition* must we cite?
 
 Cairo §8 brings the acting subject and the two natural wills into

@@ -457,6 +457,27 @@ def maker_forecasts(reason: str, assignment: str | None = None, *,
             for kind, reasons in grounds.items()}
 
 
+def creation_supports(kind: str, *, exclude: bool = False) -> Basis:
+    """Trial grounds for any subordinate role in making one kind (Creation §§72–73).
+
+    Both readings accept choice as sufficient. Only explicit incapacity can
+    trigger the optional exclusion. The strong §72 grant can be held fixed
+    across kinds, but bears only on the animal. Mortality is inert here.
+    """
+    if kind not in ("human", "irrational animal", "plant"):
+        raise ValueError(f"Unknown creation kind: {kind!r}")
+    rules = {
+        "choice": Rule(("choice",), "role", "Culpable choice warrants dividing the work."),
+    }
+    if exclude:
+        rules["exclusion"] = Rule(("!choice",), "!role",
+                                  "Incapacity for culpable choice excludes delegation.")
+    if kind == "irrational animal":
+        rules["reservation"] = Rule(("animal_alone",), "!role",
+                                    "God alone makes the animal, including its parts.")
+    return supports({"choice", "!choice", "mortality", "animal_alone"}, rules)
+
+
 class Contribution(NamedTuple):
     """One positive attribution within a passage. The actor may be a group."""
     actor: str
@@ -533,6 +554,28 @@ def flight_report() -> FlightReport:
     """Keep the reported counts separate from the two component attributions."""
     return FlightReport(frozenset(contributions()["Flight 68–72"]),
                         article=True, composite_plural=True, intellect_singleton=True)
+
+
+def component_images(source: set[Contribution], target: set[Contribution],
+                     names: dict[str, str]) -> dict[str, set[str]]:
+    """Admissible images per component, including empty sets for failed matches.
+
+    Use distinct labels across sorts as in contributions(). Fix every source
+    actor, occasion and whole in names. Component names are optional. A total
+    map chooses one image per component, allowing different parts to coincide.
+    """
+    products: dict[tuple[str, str, str], set[str]] = {}
+    for actor, occasion, part, whole in target:
+        products.setdefault((actor, occasion, whole), set()).add(part)
+
+    images: dict[str, set[str]] = {}
+    for actor, occasion, part, whole in source:
+        key = names[actor], names[occasion], names[whole]
+        choices = products.get(key, set())
+        if part not in images:
+            images[part] = {names[part]} if part in names else choices.copy()
+        images[part].intersection_update(choices)
+    return images
 
 
 def contribution_projections(rows: set[Contribution]) -> tuple[

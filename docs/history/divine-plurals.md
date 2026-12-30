@@ -749,8 +749,43 @@ even before we specify the work. A plant gives the same answers, yet
 the two rows differ in what we can bring to bear on them. Philo’s
 comparison in *Creation* §72 gives us reason to consider a single
 maker of the other animals. Extending that comparison to plants would
-require a further argument. Section 73 alone leaves open who made
-either kind of creature.
+require a further argument.
+
+### What would rule out help with a plant?
+
+Suppose two readers agree that the human capacity for culpable
+choice ($C$) warrants predicting some delegated work ($D$). One
+allows that the creator might have other reasons to divide the work.
+The other takes the contrast in *Creation* §73 to exclude delegation
+wherever a creature lacks that capacity. Both still predict help
+with a human being. For the plant, the first reader has exhausted
+one explanation, while the second has ruled out every subordinate
+maker. These are the answers **OPEN** and **OPPOSED** in the
+[local trial](../../tests/test_warrant_plural_17.py). Withhold the
+evidence of incapacity and both leave the plant question open.
+Mortality does no work here because we are comparing two readings
+of Philo’s argument, keeping Julian’s explanation separate.
+
+Why give the second reader an explicit rule from incapacity to
+denial? If we require every admissible assignment of truth values
+to satisfy $D \to C$, none can combine delegation with incapacity.
+As a forward instruction, however, $D \to C$ tells us what to infer
+once we have evidence of delegation. It never issues a denial.
+The [trial](../../casaubon/plurals.py) therefore adds
+$\neg C \to \neg D$ to the shared $C \to D$. Each negative sign
+requires evidence of its own.
+
+The animal gives the same contrast until we let both readers take
+§72 to mean that God made even its parts unaided. Now both deny
+delegation. The second reader has [two independent grounds](../research/theory.md#how-much-must-accompany-the-conclusions)
+for that answer, either of which suffices on its own. Withdraw the
+claim about God’s unaided work and only the second reader can still
+deny delegation. The plant distinguishes the readers throughout,
+since the claim concerns animals alone. To credit Philo himself
+with the wider exclusion we would want wording that makes incapacity
+a bar to *any* subordinate work. An assignment of work on a plant
+for some other reason would defeat that reading. Even for the animal,
+much depends on how much work §72 reserves to God.
 
 ### Does making a part make one a maker of the animal?
 
@@ -856,9 +891,52 @@ that recombination adds. In the original record and the trial in
 which the gods share the rational soul, only recombination links
 them to the vehicle. In the other trial the link is already there.
 
-Both trials are editorial suppositions. A reader might take the
-division of work in the paraphrase of Domaradzki’s account to be
-exhaustive. To establish that the Demiurge alone supplied the
+Even with every attribution intact, how far can we use the maker
+to identify the product across the two accounts? Suppose we match
+God with the Demiurge and the powers with the young gods, comparing
+the formation of the composite human with that of the living being.
+In the original report the young gods supply only one recorded
+product, so the mortal part goes to the perishable constituents.
+Since the Demiurge supplies both the soul and its vehicle, however,
+either the rational soul or the first vehicle can stand for the
+rational part. The shared description “rational” gives us a reason
+to prefer the soul. Choosing it selects one of the
+[two matches](../../tests/test_warrant_plural_16.py) that the
+attributions alone allow.
+
+What becomes of the distinction between the soul and its vehicle
+when we read back from the report to *Flight*? As products of the
+Demiurge, both must go back to the rational part, the only
+contribution recorded for God. With the rational part matched to
+the soul, every term in *Flight* survives the journey out and back.
+Starting from the report, only the vehicle changes. It returns as
+the soul. This is an instance of the [retraction law](../laws/Patterns.md#which-assignments-survive-a-round-trip).
+We can carry witnesses for any conjunction of positive contribution
+claims in either direction so long as one part may answer for two.
+
+A reader who wants to count distinct products must therefore leave
+the vehicle untranslated if the soul is to keep its place. The only
+other part in *Flight* already answers for the perishable constituents,
+and the passage credits the powers with it. Without the preference
+for the soul we could just as well keep the vehicle and lose the soul.
+
+Now return to the trial in which we gave the young gods a share in
+the vehicle alongside the Demiurge. Here even a reader willing to merge
+products encounters a difficulty. For each supplier we can
+[list the possible counterparts](../../casaubon/plurals.py) among
+the parts that the corresponding maker contributes to this whole
+on this occasion. A single product must appear on every supplier’s
+list, and any part on all the lists preserves every attribution
+of that product. Yet no recorded component in *Flight* has both makers.
+The vehicle now has no counterpart at all, although the chosen
+translation from *Flight* still works because it never uses the
+vehicle. Nothing in this failure implies that Philo denied such
+collaboration.
+
+Sharing either the vehicle or the soul is an editorial supposition.
+A reader might take the division of work in the paraphrase of
+Domaradzki’s account to be exhaustive. To establish that the
+Demiurge alone supplied the
 vehicle we would need wording that reserves it to him or otherwise
 rules out overlap. Even crediting both parties with one component
 would leave open whether they performed the same operation.
