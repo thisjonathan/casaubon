@@ -1736,24 +1736,56 @@ images separately would miss whether the same classes vanish on
 both sides, just as counting the upper images separately would miss
 their overlap.
 
-Why does [Mayer–Vietoris](#which-loops-survive-a-merger) allow a gap
-here? Whenever $U=A\cup B$ and $L=A\cap B$, the two relations
-coincide. If cycles $x$ and $y$ have equal images, split a filling
-of $x+y$ into triangle chains $s$ in $A$ and $t$ in $B$. Then
-$x+\partial s=y+\partial t$ is a cycle in the intersection
-representing both classes. Here $U$ is indeed the union, but the
-intersection contains one edge missing from $L$. Gregory and 553
-share the title at $A$ and suffering at $B$. Keeping their diagonal
-merely because it occurs twice would let the grounds change halfway
-through the comparison. With that edge restored, the triangle
-through Cyril gives precisely the missing pair $(1,0)$.
+Does the gap arise because the editor withdrew too much or because
+the fuller record supplies a new filling? Suppose both endpoints
+are the same unfilled triangle. With nothing below them and the
+triangle still unfilled above, the pair of matching circuits has
+no common source. Keep the whole rim below instead and fill it
+above. Now the matching circuits have a common source, but the
+filling lets a circuit agree with zero. Both differences are one.
+Only the second depends on a filling unavailable in the union.
+
+The [Mayer–Vietoris argument](#which-loops-survive-a-merger) separates
+these effects in every inclusion square. Write $C(X)$ for the pairs
+coming from a common class in $X$ and $E(Y)$ for those whose images
+agree in $Y$. Then
+
+$$
+C(L)\subseteq C(A\cap B)=E(A\cup B)\subseteq E(U).
+$$
+
+Enlarging the lower complex carries each common cycle along with it,
+and enlarging the upper complex preserves each filling. For the
+middle equality, a common cycle already has equal images in the
+union. Conversely, if cycles $x$ and $y$ agree there, split a filling
+of $x+y$ into triangle chains $s$ in $A$ and $t$ in $B$, assigning
+each shared triangle just once. Then $x+\partial s=y+\partial t$
+is a cycle in the intersection representing both classes. Thus the
+two successive increases in dimension are nonnegative and add to the
+original difference. They count independent pairs gained at each
+step, however many faces it takes to supply them.
+
+At 553 the fuller record $U$ is exactly the union. Each endpoint
+supplies one of its two fillings. The Gregory–553 edge lies in both
+triangles and so belongs to the intersection, even though it is
+maximal at neither end. At $A$ Gregory and the council share the title from
+Anathema 6. At $B$ they share the attribution of suffering drawn
+from Anathema 3. With the title withdrawn and suffering still left
+to inference at $L$, neither ground connects them. Restoring their
+diagonal lets us trace the triangle through Cyril in the intersection.
+Its rim survives at $A$ and bounds at $B$, giving precisely the
+missing pair $(1,0)$. The dimensions rise from one to two and stay
+there, **one from below and zero from above**. Counting the repeated
+edge as a repeated argument would erase the very change of grounds
+we set out to follow.
 
 The discrepancy depends on [Gregory’s adjective](#what-the-editor-can-change).
 If we read it as capacity alone, keeping the denial of divine
 suffering and the Marian title, the side with Cyril disappears.
-All four loop counts fall to zero. To defend the event reading we
-would need a passage in Letter 101 attributing the suffering itself
-to Christ in the flesh. The agreement of the two paths on the
+All four loop counts fall to zero, so both contributions vanish.
+To defend the event reading we would need a passage in Letter 101
+attributing the suffering itself to Christ in the flesh.
+The agreement of the two paths on the
 cautious reading gives us no reason to prefer it. What matters
 mathematically is that on the stronger reading the count drops
 at $U$, even though it stays one at both ends and at $L$.

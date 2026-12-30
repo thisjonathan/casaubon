@@ -28,6 +28,27 @@ class EndpointRelations(unittest.TestCase):
         self.assertTrue(callable(getattr(agreement, "endpoint_relations", None)),
                         "Missing agreement.endpoint_relations")
 
+    def check_contributions(self, a, lower, b, upper, middle, below, above):
+        compare = getattr(agreement, "endpoint_contributions", None)
+        self.assertTrue(callable(compare), "Missing agreement.endpoint_contributions")
+        original = agreement.endpoint_relations(a, lower, b, upper)
+        result = compare(*(map(iter, family) for family in (a, lower, b, upper)))
+        self.assertEqual(result, dict(original, intermediate=middle, below=below, above=above))
+        self.assertGreaterEqual(result["below"], 0)
+        self.assertGreaterEqual(result["above"], 0)
+        self.assertEqual(result["below"] + result["above"], original["difference"])
+
+    def test_triangle_contributions(self):
+        rim = ["ab", "bc", "ac"]
+        self.check_contributions(rim, [], rim, rim, 1, 1, 0)
+        self.check_contributions(rim, rim, rim, ["abc"], 1, 0, 1)
+        self.check_contributions(rim, [], rim, ["abc"], 1, 1, 1)
+
+    def test_shared_edges_inside_distinct_facets(self):
+        # Each triangle adds a separate tip to one edge of the shared rim.
+        a, b = ["abd", "bce", "acf"], ["abg", "bch", "aci"]
+        self.check_contributions(a, [], b, a + b, 1, 1, 0)
+
     def test_two_edits_at_553(self):
         keys = ("Gregory101", "Cyril12", "553", "1994")
         grants = {key: GRANTS[key] for key in keys}
@@ -71,6 +92,7 @@ class EndpointRelations(unittest.TestCase):
         self.assertEqual((a & b) - lower, {("553", "Gregory101")})
         self.assertEqual(agreement.endpoint_relations(a, a & b, b, upper),
                          dict(common_preimage=2, equal_image=2, difference=0))
+        self.check_contributions(a, lower, b, upper, 2, 1, 0)
 
         self.assertIn("!suffered(word,divine)", grants["Gregory101"])
         grants["Gregory101"] -= {P}
@@ -79,6 +101,7 @@ class EndpointRelations(unittest.TestCase):
         self.assertEqual([measure(f)[0] for f in (a, lower, upper, b)], [0] * 4)
         self.assertEqual(agreement.endpoint_relations(a, lower, b, upper),
                          dict(common_preimage=0, equal_image=0, difference=0))
+        self.check_contributions(a, lower, b, upper, 0, 0, 0)
 
     def test_joint_maps(self):
         first, second = ["ab", "bc", "ac"], ["de", "ef", "df"]

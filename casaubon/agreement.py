@@ -282,6 +282,27 @@ def endpoint_relations(a, lower, b, upper):
     return dict(common_preimage=common, equal_image=equal, difference=equal - common)
 
 
+def endpoint_contributions(a, lower, b, upper):
+    """Extend endpoint_relations with the intermediate dimension and two gaps.
+
+    Below counts pairs gained by enlarging lower to A ∩ B. Above counts
+    pairs gained by enlarging A ∪ B to upper. Both gains are dimensions
+    over F₂ and sum to difference. Inputs may be one-shot facet families.
+    """
+    a, b = maximal(a), maximal(b)
+    result = endpoint_relations(a, lower, b, upper)
+    # Every common face lies in a facet from each side, possibly different.
+    intersection = (set(x).intersection(y) for x in a for y in b)
+    middle = endpoint_relations(a, intersection, b, a + b)
+    # Splitting a union filling gives a common cycle in the intersection.
+    assert middle["difference"] == 0
+    dimension = middle["common_preimage"]
+    below = dimension - result["common_preimage"]
+    above = result["equal_image"] - dimension
+    assert below >= 0 and above >= 0 and below + above == result["difference"]
+    return dict(result, intermediate=dimension, below=below, above=above)
+
+
 def _inclusion(source, target):
     source, target = maximal(source), maximal(target)
     _validate_inclusion(source, target)
