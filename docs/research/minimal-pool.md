@@ -868,8 +868,76 @@ for either reader. Thus ordinary verdicts and retention tests together
 still determine every guarded response. The two-grant trial shows
 why monotonicity alone cannot guarantee this inference.
 
-**Require C.** This policy passes the union test, since the child’s
-birth must occur in one of the parts. Return to CI and CIW, the two
+**Require both I and D.** Suppose the editor wants to know whether
+two accounts identify Mary’s child with the Word and affirm the
+Word’s divinity. These are two of the premises in the
+[reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15).
+Even two shared grants such as I and W would now fall short. The
+union of I and D passes where each alone fails. Does that failure
+of the union test matter if the editor can cite only certain passages?
+
+Begin with the [two passages of Chalcedon](../../sources/05-chalcedon/case.json#L8-L24)
+in the mapping of `451`. The exclusions contribute nothing within
+CIDW, while the final confession contributes CID. A comparison with
+the exclusions always fails. Repeated comparison with the confession
+succeeds exactly when the starting record contains ID.
+Supplying the exclusions leaves this distinction intact, and supplying
+the confession gives everyone both grants. Thus no supply can
+separate records that agreed on all comparisons by retention alone.
+
+For **any fixed family of passages** under a monotone policy,
+we can replace the union test with an exact criterion. Call two
+records equivalent if the editor admits their final intersections
+in exactly the same nonempty sequences of permitted retentions.
+This equivalence determines
+availability throughout every mixed sequence for every starting
+pair **if and only if supplying each permitted passage preserves
+the equivalence**.
+
+Indeed, retaining a passage already preserves equivalence. Any test
+on the resulting records is a test on the originals with that passage
+retained first. If supply also preserves equivalence, induction keeps
+the two records equivalent up to each proposed comparison, whose
+availability is itself a single retention test. Conversely, begin
+with a supply, which both readers can always make. Try any sequence
+of retentions from there. Since intersections only shrink the record,
+monotonicity makes admission of the final intersection equivalent to
+success throughout that sequence. Agreement on which sequences can
+be completed therefore gives equivalence after the supply.
+
+The [proof](../../agda/Contextual.agda) (`stable-sufficient` and
+`stable-necessary`) concerns availability alone. If the report also
+recovers ordinary verdicts after every permitted sequence, it gives
+the verdict wherever the editor can proceed (`stable-responses`).
+The converse about availability requires no access to verdicts after
+a refusal.
+
+Now allow [Anathema 10 of `553`](../../sources/06-one-nature/case.json#L31-L34)
+as well. Its D makes the difference between silence and I visible
+again. Supply D and retain CID. The empty record yields D and meets
+a refusal, while I yields ID and the editor can proceed. Neither
+record establishes a birth, so both ordinary answers are OPEN.
+Indeed their ordinary title answers agree after every sequence in
+either family, since the only supply of C brings I with it.
+
+The [finite check](../../tests/test_warrant_contexts.py) compares all
+256 ordered pairs of the sixteen records. Retentions alone give the
+same two classes in both families. Independently following permitted
+moves until no further pairs separate gives two availability classes
+with Chalcedon alone and three with Anathema 10. The extra passage
+divides the records lacking the conjunction according to whether
+they already contain I. An editor who extracts just the identification
+from Cyril can therefore show what it contributes by citing another
+council’s affirmation of divinity. If the editor insists on citing
+Cyril’s whole passage, it already supplies both I and D. The trial
+explains the cost of omitting I from a partial report without
+attributing any silence about divinity to Cyril.
+
+**Require C.** Even when the editor can predict every refusal,
+how much of the argument beyond it can be reconstructed? Restore
+the five passage projections and require agreement on the child’s
+birth. This policy passes the union test, since C must occur in
+one of the parts. Return to CI and CIW, the two
 accounts of the birth before we supply divinity. Every permitted
 retention either lacks C and ends both attempts or uses CID and
 removes the difference in W. Until then, pooling preserves CI, which

@@ -353,6 +353,10 @@ module Mixed {Atom Answer : Set} where
           Splits : Set₁
           Splits = ∀ {P Q} → Admit (Join P Q) → Either (Admit P) (Admit Q)
 
+          RetentionEq : Pred → Pred → Set₁
+          RetentionEq A B = ∀ {X Z} → Retentions X → allows Z →
+            Both (Admit ((A ∩ X) ∩ Z)) (Admit ((B ∩ X) ∩ Z))
+
           Checks : (Pred → Pred → Set) → Set₁
           Checks R = ∀ {A B X Z} → R A B → Retentions X → allows Z →
             Both (Admit ((A ∩ X) ∩ Z)) (Admit ((B ∩ X) ∩ Z))
@@ -385,20 +389,84 @@ module Mixed {Atom Answer : Set} where
             survives t (mono (λ { (a , x , _) → a , x }) h) ,
             mono (λ { (a , x , z) → snd (normal t A) (first (a , x)) , z }) h
 
-          recover-retentions : ∀ {R} → Responses R → Checks R
-          recover-retentions recover {A} {B} {X} {Z} eq t z with replay-keeps t
-          ... | replay {Y} s empty with fst (recover eq (retain s z))
-          ...   | f , g = (λ h → extract (snd (f (enter h)))) ,
-                          (λ h → extract (snd (g (enter h))))
+          Availability : Pred → Pred → Set₁
+          Availability A B = ∀ {X Y} (s : Reachable X Y) → Both (Live s A) (Live s B)
+
+          -- Append retentions to a prefix. Admission of the final intersection
+          -- suffices for the whole suffix, provided the prefix was live.
+          data Suffix {U V} (s : Reachable U V) (X : Pred) : Set₁ where
+            suffix : ∀ {P Q} (t : Reachable P Q) →
+              (∀ A → run (moves t) A ≈ (run (moves s) A ∩ X)) →
+              (∀ {A} → Live s A → Admit (run (moves s) A ∩ X) → Live t A) →
+              Suffix s X
+
+          append-keeps : ∀ {U V X} (s : Reachable U V) → Retentions X → Suffix s X
+          append-keeps s nil = suffix s (λ _ → (λ a → a , tt) , fst) (λ a _ → a)
+          append-keeps s (snoc r z) with append-keeps s r
+          ... | suffix t eq enter = suffix (retain t z)
+            (λ A → (λ { (p , u) → let a , x = fst (eq A) p in a , x , u }) ,
+                   (λ { (a , x , u) → snd (eq A) (a , x) , u }))
+            (λ {A} a h → enter a (mono (λ { (p , x , _) → p , x }) h) ,
+              mono (λ { (p , x , u) → snd (eq A) (p , x) , u }) h)
+
+          live-retentions : ∀ {A B U V} → Availability A B → (s : Reachable U V) →
+            Live s A → Live s B → RetentionEq (run (moves s) A) (run (moves s) B)
+          live-retentions agree s a b {X} {Z} r z with append-keeps s r
+          ... | suffix t eq enter with agree (retain t z)
+          ...   | f , g = (λ h → extract (snd (f (begin a h)))) ,
+                          (λ h → extract (snd (g (begin b h))))
             where
-            enter : ∀ {P} → Admit ((P ∩ X) ∩ Z) → Live (retain s z) P
-            enter h = survives (retain s z) (mono (λ { ((p , x) , u) → p , x , u }) h)
-            extract : ∀ {P} → Admit (run (moves s) P ∩ Z) → Admit ((P ∩ X) ∩ Z)
-            extract {P} = mono λ { (p , u) → strip (fst (normal s P) p) , u }
+            begin : ∀ {P} → Live s P → Admit ((run (moves s) P ∩ X) ∩ Z) → Live (retain t z) P
+            begin {P} p h = enter p (mono fst h) ,
+              mono (λ { (x , u) → snd (eq P) x , u }) h
+            extract : ∀ {P} → Admit (run (moves t) P ∩ Z) → Admit ((run (moves s) P ∩ X) ∩ Z)
+            extract {P} = mono λ { (x , u) → fst (eq P) x , u }
+
+          recover-retentions : ∀ {R} → Responses R → Checks R
+          recover-retentions recover eq = live-retentions (λ s → fst (recover eq s)) start tt tt
+
+          SupplyStable : Set₁
+          SupplyStable = ∀ {A B Z} → RetentionEq A B → allows Z →
+            RetentionEq (Join A Z) (Join B Z)
+
+          RetentionsSuffice : Set₁
+          RetentionsSuffice = ∀ {A B} → RetentionEq A B → Availability A B
+
+          stable-necessary : RetentionsSuffice → SupplyStable
+          stable-necessary enough eq z = live-retentions (enough eq) (supply start z) tt tt
+
+          -- Insert the extra retention in the accumulated intersection.
+          retain-equivalent : ∀ {A B P} → RetentionEq A B → allows P →
+            RetentionEq (A ∩ P) (B ∩ P)
+          retain-equivalent {P = P} eq p {X} {Z} r z with eq (snoc r p) z
+          ... | f , g = (λ h → out (f (into h))) , (λ h → out (g (into h)))
+            where
+            into : ∀ {A} → Admit (((A ∩ P) ∩ X) ∩ Z) → Admit ((A ∩ (X ∩ P)) ∩ Z)
+            into = mono λ { (((a , u) , x) , v) → (a , x , u) , v }
+            out : ∀ {A} → Admit ((A ∩ (X ∩ P)) ∩ Z) → Admit (((A ∩ P) ∩ X) ∩ Z)
+            out = mono λ { ((a , x , u) , v) → ((a , u) , x) , v }
+
+          stable-sufficient : SupplyStable → RetentionsSuffice
+          stable-sufficient stable {A} {B} eq = Protocol.domains Admit check
+            where
+            along : ∀ {X Y} (s : Reachable X Y) → RetentionEq (run (moves s) A) (run (moves s) B)
+            along start = eq
+            along (retain s z) = retain-equivalent (along s) z
+            along (supply s z) = stable (along s) z
+
+            check : ∀ {X Y Z} (s : Reachable X Y) → allows Z →
+              Both (Admit (run (moves s) A ∩ Z)) (Admit (run (moves s) B ∩ Z))
+            check s z with along s nil z
+            ... | f , g = (λ h → strip (f (insert h))) , (λ h → strip (g (insert h)))
               where
-              strip : Join (P ∩ X) Y ⊆ (P ∩ X)
-              strip (first px) = px
-              strip (other y) = ⊥-elim (empty y)
+              insert : ∀ {P Z} → Admit (P ∩ Z) → Admit ((P ∩ All) ∩ Z)
+              insert = mono λ { (a , u) → (a , tt) , u }
+              strip : ∀ {P Z} → Admit ((P ∩ All) ∩ Z) → Admit (P ∩ Z)
+              strip = mono λ { ((a , _) , u) → a , u }
+
+          stable-responses : SupplyStable → ∀ {R} → Recovery R → Checks R → Responses R
+          stable-responses stable ordinary check eq s =
+            stable-sufficient stable (λ r z → check eq r z) s , λ _ → ordinary eq s
 
           -- Only ordinary verdicts at and beyond a first common refusal
           -- need an extra hypothesis. Rejected records may differ.
