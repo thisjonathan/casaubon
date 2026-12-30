@@ -34,6 +34,11 @@ class ExpositionScope(unittest.TestCase):
         self.assertEqual(theory.closure(self.units[LATE]), late)
         self.assertEqual(theory.closure(GRANTS["681"]), early | late)
         requirements = theory.supports(GRANTS["681"]).requirements
+        merged = {(q, s) for q, options in requirements.items() for s in options}
+        separate = {(q, s) for grants in self.units.values()
+                    for q, options in theory.supports(grants).requirements.items()
+                    for s in options}
+        self.assertEqual(merged, separate)
         self.assertEqual(set(requirements), early | late)
         for sign, options in requirements.items():
             with self.subTest(sign=sign):
@@ -54,6 +59,34 @@ class ExpositionScope(unittest.TestCase):
         merged = agreement.passage_choices({"681": GRANTS["681"]}, partners,
                                            requirements, requests)
         self.assertEqual(merged["fixed"], {"681"})
+
+    def test_which_earlier_count_governs_the_later_passage(self):
+        study = ROOT / "docs/studies/07-wills.md"
+        self.assertTrue(study.is_file())
+        section = study.read_text(encoding="utf-8").partition(
+            "### How much of the *Exposition* must we cite?")[2].partition("\n## ")[0]
+        partners = {"2014": passage("2014", CAIRO)}
+        requests = [(SUBJECT, "2014"), (WILLS, "2014")]
+        requirements = theory.supports(GRANTS["681"] | partners["2014"]).requirements
+        others = {k: g for k, g in GRANTS.items() if k != "681"}
+        for count, fixed, circuit, loops in (
+            (SUBJECT, {LATE}, "absent", 0),
+            ("count(natures,two)", set(), "nonzero", 1),
+        ):
+            with self.subTest(count=count):
+                self.assertIn(count, self.units[EARLY])
+                units = self.units | {LATE: self.units[LATE] | {count}}
+                choices = agreement.passage_choices(units, partners, requirements, requests)
+                self.assertEqual(choices["fixed"], fixed)
+                # Keep Cairo whole for the circuit, including §§4–5.
+                layer = skeleton(others | units)
+                faces = frozenset().union(*(layer[q] for q in QUESTIONS))
+                result = agreement.triangle_class(faces, ("451", "2014", LATE))
+                rank = agreement.betti1(faces)
+                self.assertEqual((result, rank), (circuit, loops))
+                answer = "yes" if LATE in choices["fixed"] else "no"
+                self.assertIn(f"| `{count}` | {answer} | {result} | {rank} |",
+                              section.splitlines())
 
     def test_circuit_and_subject_control_in_study(self):
         study = ROOT / "docs/studies/07-wills.md"

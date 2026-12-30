@@ -393,6 +393,32 @@ of division, and Cairo connects that denial to the count of wills.
 No single witness yet connects the ends of this path. Combining the
 two passages adds exactly that connection, creating one loop.
 
+A reader might object that an editor’s division of the *Exposition*
+has no force within a continuous profession of faith. If the earlier
+confession governs the later clauses, which part of it does the work?
+In two hypothetical readings we let the later passage draw on one
+earlier count at a time, leaving the earlier passage intact. We compare
+the later passage with §8 alone for one subject and two natural wills,
+then with Cairo as a whole and Chalcedon for the original circuit.
+
+| Earlier count available in the later passage | Both counts with §8? | Circuit through the later passage | Loops among 23 witnesses |
+| --- | --- | --- | --- |
+| `count(subjects,one)` | yes | absent | 0 |
+| `count(natures,two)` | no | nonzero | 1 |
+
+Even if the later clauses unmistakably identified the one who wills,
+that identification would supply no argument against a single nature.
+Conversely, an appeal to the two natures would give the later passage
+the very argument it needs to reach Chalcedon, while leaving us to
+look elsewhere for the single subject. The two trials come apart
+because the circuit tests the number of natures where the comparison
+with §8 tests the number of subjects. To decide between these readings
+we would need the transition into the clauses on willing. Does it refer
+back to the person confessed, to the distinction of natures, or to both?
+The local mapping records the counts separately and preserves no wording
+of that transition.
+
+We can also leave the passages as mapped and change the questions.
 Once we ask about one subject as well, the earlier passage already
 shares that answer with §8 and the [wider Chalcedonian confession](../../sources/05-chalcedon/case.json#L11-L25).
 That single grant fills the triangle even before the merger. The
