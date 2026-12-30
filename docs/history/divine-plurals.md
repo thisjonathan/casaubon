@@ -841,9 +841,42 @@ conjunction of consultations and equalities has witnesses. To detect
 the additional adviser we must be able to require two different
 participants. Merely giving the roles different labels will not do.
 
-The comparison stops at counsel. Cyril’s [Trinity addressing
-itself](#what-can-a-comparison-carry-across) gives us no consultation
-to count, and neither reading of the heart assigns anyone work or
+Does the [sculptor’s self-address](#the-sculptors-self-address) give
+us a second example of what God does when he consults his own heart?
+For the moment let us keep only who turns to whom. If the heart
+stands for God’s own deliberation, God fills both roles in the
+consultation just as the artist fills both roles in the exhortation.
+But the artist has already decided what shape to give the bronze
+when he urges his reason to begin. To carry consultation
+across we would need evidence that he seeks advice. In the other
+direction, the paraphrase gives us no exhortation to begin work.
+The correspondence fails in either direction as soon as we ask
+the two speakers to perform the same act.
+
+There is a further danger in taking the whole of §38 as our
+parallel. Suppose we distinguish the Father from the Word he
+addresses, taking the names from §37. If we ask only whether someone
+turns to himself in each account, we can [pair any example in one
+with any example in the other](../../agda/Patterns.agda#L80-L92).
+Here the only possible pair is **(God, artist)**. The *ποιήσωμεν*
+that makes the comparison succeed concerns a statue. Once we specify
+the Father as the speaker, only the invitation to make a human being
+can answer our question. On the proposed reading he addresses the
+Word, so the parallel with self-consultation disappears.
+
+To obtain **(God, Father)** we must carry the artist’s unity with
+his reason over to the divine example. That is precisely the step
+at issue between the two readings of the analogy. Even granting it
+will not restore the parallel if the heart speaks as a separate
+adviser. The [comparison](../../tests/test_warrant_greek_12.py)
+thus depends on two independent judgments about identity. Treating
+consultation and exhortation alike for this one question is our
+editorial choice. It gives us no warrant to identify the heart
+with the Word.
+
+Cyril’s [Trinity addressing itself](#what-can-a-comparison-carry-across)
+likewise gives us no consultation to count, and neither reading
+of the heart assigns anyone work or
 identifies a maker. As at [Babel](babel.md), deliberation alone leaves
 execution undecided. Even where the advisers clearly differ from God,
 as the angels do in 8.4–5, much depends on when they spoke.
