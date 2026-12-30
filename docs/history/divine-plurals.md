@@ -1701,19 +1701,35 @@ with no name in common. It suffices to keep every cover from which
 no source can be dropped. Any two disjoint reconstructions can be
 trimmed that far without introducing a shared source.
 
-Cyril may have drawn out implications he thought Julian should accept.
-To credit Julian himself with both steps we would need wording that
-specifies the respect in which the companions resemble God and the
-direction of the change in character. The paraphrases give us neither.
+What if two copies descend from the same excerpt? Return to the
+first arrangement, with X preserving both parts of Julian’s argument
+and Y both targets of Cyril’s objections. Suppose X owes its account
+of resemblance and Y its mention of equal honour to a single excerpt,
+while the two lines about character come from separate traditions.
+Although we can reconstruct the reports without repeating a source
+name, both reconstructions still depend on that excerpt.
 
-The independence of the named sources is itself an assumption of
-the trial. Knowing how much of Julian survives through Cyril tells
-us little about how each sentence reached us.
-To distinguish the arrangements we would need to mark where Cyril
-begins and ends each quotation in IV.15, separate his reply from
-Julian’s wording and trace which lines occur together in witnesses
-independent of one another. Two copies descended from the same
-excerpt could repeat its pairing.
+Now let A preserve the resemblance independently. Since X already
+supplies both claims, we could drop A and still recover Julian’s
+argument. Yet **dropping A costs us the only independent reconstruction**.
+Take the resemblance from A and the differences of character from X.
+Neither line now depends on the excerpt used by Y. The same test
+of compatible choices works if we first choose a witness for each
+line and then compare the origins of the lines we actually use.
+Trimming the list of names first would force us back to X for the
+very line we need from A.
+
+The [trial](../../tests/test_warrant_plural_12.py) requires an explicit
+origin for each line in each witness before it compares transmission.
+A single compilation could even preserve two independent accounts.
+To judge the case of IV.15 we would need to locate the boundaries of
+Cyril’s quotations, distinguish his reply from Julian’s wording and
+trace each line through the witnesses. The local paraphrases supply
+no such genealogy. Even independent transmission would leave both
+identifications optional. Cyril may have drawn out implications he
+thought Julian should accept. To credit Julian himself with either
+step we would need wording that specifies the respect in which the
+companions resemble God or the direction of the change in character.
 
 Even if we could recover Julian’s exact words, we would still have to
 ask how much of the argument he accepts. He questions the tower story

@@ -5,6 +5,47 @@ from casaubon import plurals
 
 
 class BabelReportTests(unittest.TestCase):
+    def test_transmission_of_individual_lines(self):
+        sources = {"X": {"resemblance", "character_difference"},
+                   "Y": {"equal_honour", "moral_corruption"}}
+        xr, xc = ("X", "resemblance"), ("X", "character_difference")
+        ye, ym = ("Y", "equal_honour"), ("Y", "moral_corruption")
+        ar = ("A", "resemblance")
+        origins = {xr: "excerpt", xc: "diversity", ye: "excerpt", ym: "decline"}
+        x, y = frozenset({"X"}), frozenset({"Y"})
+        right = frozenset({ye, ym})
+        self.assertTrue(callable(getattr(plurals.BabelComparison, "origin_disjoint_pairs", None)),
+                        "origin_disjoint_pairs")
+        for permissions in (set(), {"identify_rank"}, {"identify_character"},
+                            {"identify_rank", "identify_character"}):
+            with self.subTest(permissions=permissions):
+                intact = plurals.compare_babel_sources(sources, permissions)
+                compare = intact.origin_disjoint_pairs
+                self.assertEqual(intact.disjoint_pairs, {(x, y)})
+                self.assertEqual(compare(origins), set())
+                self.assertEqual(compare(origins | {xr: "independent"}),
+                                 {(frozenset({xr, xc}), right)})
+                with self.assertRaises(ValueError):
+                    compare({})
+                with self.assertRaises(ValueError):
+                    compare(origins | {ar: "independent"})
+
+                extra = plurals.compare_babel_sources(
+                    dict(sources, A={"resemblance"}), permissions)
+                self.assertEqual(extra.covers, {"Julian": {x}, "target": {y}})
+                self.assertEqual(extra.disjoint_pairs, {(x, y)})
+                self.assertEqual(extra.origin_disjoint_pairs(origins | {ar: "independent"}),
+                                 {(frozenset({ar, xc}), right)})
+                self.assertEqual(extra.origin_disjoint_pairs(origins | {ar: "excerpt"}), set())
+
+        # A single compilation can preserve lines of distinct origin.
+        single = plurals.compare_babel_sources({"X": sources["X"] | sources["Y"]}, set())
+        target = frozenset(("X", row) for row in sources["Y"])
+        self.assertEqual(single.disjoint_pairs, set())
+        distinct = {xr: "first", xc: "first"} | dict.fromkeys(target, "second")
+        self.assertEqual(single.origin_disjoint_pairs(distinct),
+                         {(frozenset({xr, xc}), target)})
+
     def test_matches_and_sources(self):
         reports = getattr(plurals, "babel_reports", None)
         trial = getattr(plurals, "babel_report_supports", None)

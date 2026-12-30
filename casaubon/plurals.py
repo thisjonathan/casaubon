@@ -662,6 +662,9 @@ def babel_report_supports() -> Basis:
     })
 
 
+SourceRow = tuple[str, str]  # (source, original report row)
+
+
 class BabelComparison(NamedTuple):
     matches: frozenset[str]
     suppliers: dict[str, set[str]]
@@ -681,6 +684,29 @@ class BabelComparison(NamedTuple):
         return frozenset((left, right)
                          for left, right in product(covers["Julian"], covers["target"])
                          if left.isdisjoint(right))
+
+    def origin_disjoint_pairs(self, origins: dict[SourceRow, str]) -> frozenset[
+            tuple[frozenset[SourceRow], frozenset[SourceRow]]]:
+        """Choose one source per original row, with no origin shared across reports.
+
+        Supply one origin label for every attested (source, row). Only the
+        selected lines count. The same source can transmit distinct origins.
+        """
+        lines = {row: {(source, row) for source in sources}
+                 for row, sources in self.provenance.items()}
+        if origins.keys() != set().union(*lines.values()):
+            raise ValueError("Expected origins for exactly the attested Babel source rows")
+
+        def choices(rows):
+            for selection in product(*(lines[row] for row in rows)):
+                yield frozenset(selection), {origins[line] for line in selection}
+
+        reports = babel_reports()
+        return frozenset(
+            (left, right)
+            for (left, a), (right, b) in product(choices(reports["Julian"]),
+                                                choices(reports["target"]))
+            if a.isdisjoint(b))
 
 
 def compare_babel_sources(sources: dict[str, set[str]], permissions: set[str]) -> BabelComparison:
