@@ -1,6 +1,7 @@
 """Link bundled dialogue turns to their emitted Agda answers and source passages."""
 import argparse
 from collections import Counter, defaultdict
+from copy import deepcopy
 from dataclasses import dataclass
 from itertools import product
 import json
@@ -94,7 +95,8 @@ def minimum_passages_across_readings(queries, *, docs, readings, max_checks=4096
     Supply nonempty iterables of signed queries and PassageReading objects.
     Selectors must belong to the chosen documents. Each graph maps signs to
     alternative steps, with local excerpt ids, document/locator pairs or
-    rules and their premises. An empty mapping means impossible, a key of
+    rules and their premises. Each returned graph can be annotated
+    independently. An empty mapping means impossible, a key of
     () means already supported. One budget covers all readings and their
     combination. An incomplete search raises ValueError.
     """
@@ -153,7 +155,9 @@ def _selected_graph(graph, signs, units, support=None, suppliers=None):
             return False
         return "document" not in step or (step["document"], step["locator"]) in units
 
-    return _available(graph, signs, selected)
+    # Filtering retains shared step dictionaries and rule premise lists.
+    # Copy only the selected proof so annotations stay with one reading.
+    return deepcopy(_available(graph, signs, selected))
 
 
 def minimum_passages_with_argument_bound(query, *, docs, readings, max_arguments,
