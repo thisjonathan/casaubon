@@ -457,25 +457,32 @@ def maker_forecasts(reason: str, assignment: str | None = None, *,
             for kind, reasons in grounds.items()}
 
 
-def creation_supports(kind: str, *, exclude: bool = False) -> Basis:
+def creation_supports(kind: str, *, exclude: bool = False,
+                      forward_requirement: bool = False) -> Basis:
     """Trial grounds for any subordinate role in making one kind (Creation §§72–73).
 
-    Both readings accept choice as sufficient. Only explicit incapacity can
-    trigger the optional exclusion. The strong §72 grant can be held fixed
-    across kinds, but bears only on the animal. Mortality is inert here.
+    By default choice suffices for a role. The forward requirement replaces
+    that rule with its converse and admits a direct role grant to test it.
+    Either direction allows a separate exclusion from explicit incapacity.
+    The strong §72 grant bears only on the animal. Mortality is inert here.
     """
     if kind not in ("human", "irrational animal", "plant"):
         raise ValueError(f"Unknown creation kind: {kind!r}")
-    rules = {
-        "choice": Rule(("choice",), "role", "Culpable choice warrants dividing the work."),
-    }
+    grants = {"choice", "!choice", "mortality", "animal_alone"}
+    if forward_requirement:
+        grants.add("role")
+        rules = {"requirement": Rule(("role",), "choice",
+                                     "Delegation requires capacity for culpable choice.")}
+    else:
+        rules = {"choice": Rule(("choice",), "role",
+                                "Culpable choice warrants dividing the work.")}
     if exclude:
         rules["exclusion"] = Rule(("!choice",), "!role",
                                   "Incapacity for culpable choice excludes delegation.")
     if kind == "irrational animal":
         rules["reservation"] = Rule(("animal_alone",), "!role",
                                     "God alone makes the animal, including its parts.")
-    return supports({"choice", "!choice", "mortality", "animal_alone"}, rules)
+    return supports(grants, rules)
 
 
 class Contribution(NamedTuple):

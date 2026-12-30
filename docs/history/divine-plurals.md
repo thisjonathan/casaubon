@@ -766,23 +766,37 @@ evidence of incapacity and both leave the plant question open.
 Mortality does no work here because we are comparing two readings
 of Philo’s argument, keeping Julian’s explanation separate.
 
-Why give the second reader an explicit rule from incapacity to
-denial? If we require every admissible assignment of truth values
-to satisfy $D \to C$, none can combine delegation with incapacity.
-As a forward instruction, however, $D \to C$ tells us what to infer
-once we have evidence of delegation. It never issues a denial.
-The [trial](../../casaubon/plurals.py) therefore adds
-$\neg C \to \neg D$ to the shared $C \to D$. Each negative sign
-requires evidence of its own.
+Would it suffice to say that delegation *requires* a capacity for
+choice? If every admissible assignment of truth values must satisfy
+$D \to C$, none can combine delegation with incapacity. As a forward
+instruction, however, $D \to C$ tells us what to infer once we have
+evidence of delegation. Applied on its own, it leaves the question
+of help open for both animals and plants. It even loses the human
+prediction, since knowing that we can choose gives us no occasion
+to apply the rule. In the [trial](../../casaubon/plurals.py) the
+second reader keeps $C \to D$ and adds an explicit exclusion,
+$\neg C \to \neg D$.
+The latter needs evidence of incapacity. Silence about choice will
+never suffice.
 
-The animal gives the same contrast until we let both readers take
-§72 to mean that God made even its parts unaided. Now both deny
-delegation. The second reader has [two independent grounds](../research/theory.md#how-much-must-accompany-the-conclusions)
-for that answer, either of which suffices on its own. Withdraw the
-claim about God’s unaided work and only the second reader can still
-deny delegation. The plant distinguishes the readers throughout,
-since the claim concerns animals alone. To credit Philo himself
-with the wider exclusion we would want wording that makes incapacity
+The two identical rows now conceal a difference in the grounds
+available for denial. Suppose both readers take §72 to mean that
+God made the animal unaided, down to its parts. Even the first
+reader can now deny help with the animal while leaving the plant
+question open. The second denies help with both. Yet if we set
+aside §73’s evidence of incapacity, the second reader too must
+reopen the plant question. The claim about God’s unaided work
+still rules out help with the animal.
+
+This is the same [test of independent grounds](../research/theory.md#how-much-must-accompany-the-conclusions)
+we used for correction at Babel. For the second reader either
+ground alone sustains the animal denial, so dropping the strong
+reading of §72 while retaining incapacity leaves both denials
+intact. Withhold both grounds and neither question is settled.
+
+Our paraphrase records a contrast in §72 without settling whether
+it extends to parts. To credit Philo himself with the wider
+exclusion in §73 we would want wording that makes incapacity
 a bar to *any* subordinate work. An assignment of work on a plant
 for some other reason would defeat that reading. Even for the animal,
 much depends on how much work §72 reserves to God.
