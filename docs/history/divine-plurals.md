@@ -471,11 +471,22 @@ from Malachi 2:10. “Did not one God create you? Is there not one
 Father of you all?” The prophet put “created” first (*πρῶτον*)
 and “Father” second (*δεύτερον*), Athanasius says, to show that
 we are creatures by nature from the beginning and “later we are
-adopted as sons” (*ὕστερον δὲ υἱοποιούμεθα*). The two questions
-could simply appeal twice to what the hearers have in common.
-For Athanasius the questions trace two stages in their lives because
-he has just explained how receiving the Spirit makes their creator
-their Father.
+adopted as sons” (*ὕστερον δὲ υἱοποιούμεθα*).
+
+Would that argument work with the verse in front of us? The
+[Hebrew](https://mechon-mamre.org/p/pt/pt2402.htm) asks about the
+Father first. So does [one Greek text](https://www.septuagint.bible/-/malachias-kephalaio-2),
+whereas the [Greek transcription of Swete’s edition](https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0527.tlg047.1st1K-grc1%3A2/)
+puts creation first. Reversing the questions removes Athanasius’s
+appeal to their order. His account of how receiving the Spirit
+makes the creator our Father would still stand.
+
+Even with creation first, a reader can put the questions to another
+use. [Irenaeus, *Against Heresies* IV.20.2](https://www.newadvent.org/fathers/0103420.htm),
+quotes them in that order and immediately brings in Paul’s “one
+God, the Father”. What matters here is whether the maker of the
+world and the Father are one and the same. Both questions help
+Irenaeus identify the maker without ever dating our adoption.
 
 Where Malachi asks in a separate question whether all have one
 Father, “your Father” in Deuteronomy 32:6 names the subject of the
@@ -517,9 +528,10 @@ are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
 digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
 The references to Zechariah 1:17 and 1:12, Genesis 1:26,
 Deuteronomy 32:6 and 18, Malachi 2:10 and Proverbs 8:22 and 25 follow Bright’s
-marginal notes. Neither the
-[scan](https://archive.org/details/orationsofstatha00atha) nor
-separate biblical editions were consulted. Elsewhere the links
+marginal notes. The comparison of Malachi follows the linked texts.
+It establishes neither which copy Athanasius used nor how the two
+orders arose. Bright’s [scan](https://archive.org/details/orationsofstatha00atha)
+remains unchecked here. Elsewhere the links
 accompanying local paraphrases serve as locators. None of these
 readings enters the registered dialogues.
 
@@ -1075,16 +1087,17 @@ of the invitation with the singular, using the English glosses in the
 Babel note, and 11:9 now matches as well. The scattering in 11:8
 still matches neither verb.
 
-Both matches lie exactly two verses from the invitation. By the
-[criterion for separating a pair](../research/observations.md#what-does-a-collection-let-us-observe),
-any account that distinguishes them using order, proximity and
-repetition must therefore retain order. A reader who gives priority to the
-first verb can still single out the descent, but the choice of 11:5
-alone cannot tell us whether position in the invitation mattered more
-than position in the narrative. We would need a reason in the discussion
-for preferring the first verb even if its singular came later. The
-local paraphrase supplies none. The trial leaves the reported citation
-and the question about consultation unchanged.
+Both matches lie exactly two verses from the invitation. Of our
+three clues, order, proximity and repetition, [only order separates
+them](../research/observations.md#what-does-a-collection-let-us-observe).
+Yet the citation of 11:5 alone cannot tell us whether the reader
+preferred the earlier singular or the first verb of the invitation.
+
+We have assumed all along that we know which invitation each singular
+answers. Lose that reference and even the three clues together fail.
+“He created” in 1:27 and “he scattered” in 11:8 both come one verse
+later and change the verb. The discussion cites the first and passes
+over the second.
 
 ### Which invitation belongs to the reply?
 

@@ -61,8 +61,11 @@ passage in which the word “will” itself designates a person.
 In chapter 1, section 1 of the
 [Greek edition](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
 (`decrees-grc` 1.1), Constantine writes to the church at Nicomedia.
-After speaking of the Father he turns to the Son, “υἱὸν δέ, τοῦτ᾿”,
-then “τὴν τοῦ πατρὸς βούλησιν”. The
+After speaking of the Father he turns to the Son. The XML gives
+“υἱὸν δέ, τοῦτ᾿” and then “τὴν τοῦ πατρὸς βούλησιν”.
+At the end of line 1 on [the printed page](../history/facsimiles/gelasius-1918-193.jpg)
+we can also read *ἔστι*. The two words *τοῦτ᾿ ἔστι* introduce
+an explanation, “that is”. The
 [Latin translation](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml)
 (`decrees-lat` 1.1) makes the connection explicit with *hoc est* in
 “filium autem, hoc est voluntatem patris”. My tentative local gloss
@@ -176,20 +179,20 @@ the Son as remaining in the Father even as he comes forth. Where
 does the will likewise remain fixed? Just where we might expect an
 answer in
 [`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L146-L148)
-the line breaks after *τῷ*.
+the XML line breaks after *τῷ*.
 
 ```grc
 ἡ γὰρ βούλησις ὁμοῦ καὶ τῷ
 >αὐτῆς ἐμπέπηγε
 ```
 
-The [Latin translation, `decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L130-L132)
+The last word of [printed line 10](../history/facsimiles/gelasius-1918-193.jpg)
+is *οἰκητηρίῳ*, “dwelling”. The [Latin translation, `decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L130-L132)
 reads “in habitaculo suo simul fixa est”. My tentative local gloss is
 “at the same time it is fixed in its own dwelling”. Here it is the dwelling
-that belongs to the will. The Latin offers an image for how the Son
-can come forth and remain in the Father. It gives us no warrant either
-to insert a noun after *τῷ* in the Greek or to make the Son the possessor
-of a faculty.
+that belongs to the will. Both languages offer an image for how the
+Son can come forth and remain in the Father. Neither says that the
+Son possesses a faculty.
 
 In 1.3 Constantine asks whether anything stands between Father and Son.
 His answer is “nothing” in my tentative gloss. The sentence that follows
@@ -221,11 +224,15 @@ break twice at crucial points.
 ```
 
 The first break divides the word for command. At the second, the
-article *τὴν* is followed across the line by the verb *διέστησεν*.
+XML takes us straight from the article *τὴν* to the verb *διέστησεν*.
+The [printed lines 15–16](../history/facsimiles/gelasius-1918-193.jpg)
+read *τὴν βούλησιν διέστησεν*.
 The Latin reads “non autem divisam ex patris substantia voluntatem separavit”.
 My tentative gloss is “but it did not separate off a will divided
 from the Father’s substance”. The Latin names the object *voluntatem*
-where the Greek paragraph has no second noun for will.
+just as the printed Greek names the will. The [disputed ending of
+“divided”](../history/textual-limits.md) bears on which thing the
+participle describes.
 
 In 1.1 the genitive named the Father as possessor of the will.
 By 1.2 the subject “the will” stands without a named possessor,
@@ -293,8 +300,11 @@ marker. The table extracts separate phrases without intervening text.
 The Greek blocks retain line breaks and display `&gt;` as `>`.
 The command excerpt in 1.3 omits the XML line tag. The Latin dwelling
 excerpt joins two lines with a space. Spelling is unchanged, including Latin
-*proeessione*. I consulted the local XML only, without checking the
-printed pages or manuscripts.
+*proeessione*. The print reads *processione*.
+The three Greek line endings above were checked against the
+[scan of p. 193](https://archive.org/download/gelasiuskircheng28gelauoft/page/193.jpg).
+This is a comparison with the printed edition, without a fresh
+collation of its manuscripts.
 
 ## What each document contributes
 

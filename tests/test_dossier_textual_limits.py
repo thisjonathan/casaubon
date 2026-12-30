@@ -1,5 +1,6 @@
 """Follow a divided apparatus entry back to the Nicomedia letter."""
 from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha256
 from io import StringIO
 import json
 import re
@@ -39,6 +40,19 @@ class TextualLimitsTests(unittest.TestCase):
             self.assertIn("https://github.com/OpenGreekAndLatin/First1KGreek/blob/"
                           f"{manifest['commit']}/data/tlg2035/tlg003/{name}", study)
             self.assertNotIn(key, DOCS)
+
+    def test_printed_object_and_transcription(self):
+        # Pin the page we collated by eye. The XML omits the line-final noun.
+        page = "facsimiles/gelasius-1918-193.jpg"
+        self.assertEqual(sha256((STUDY.parent / page).read_bytes()).hexdigest(),
+                         "f01850f55ee3f0c467ed9c1bde2d00f05b3f2a3d6bbae348195151b8c1064665")
+        xml = ET.parse(EDITIONS / "tlg2035.tlg003.1st1K-grc1.xml")
+        line = xml.find(".//{*}div[@n='1']/{*}div[@n='3']/{*}p/{*}lb[@n='15']")
+        self.assertIn("τὴν\n>διέστησεν", line.tail)
+        for path in (STUDY, ROOT / "docs/studies/07-wills.md"):
+            article = path.read_text(encoding="utf-8")
+            self.assertIn(page + ")", article)
+            self.assertIn("τὴν βούλησιν διέστησεν", " ".join(article.split()))
 
     def test_note_and_paragraph_are_different_evidence(self):
         study = self.study()

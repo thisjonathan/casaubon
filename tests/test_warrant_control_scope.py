@@ -11,6 +11,7 @@ ESSENCE = "sameessence(word,father)"
 UNCREATED = "!created(spirit)"
 PROCESSION = "proceeds(spirit,father)"
 GENERATION = "begotten(word,father)"
+COLLECTIVE = frozenset({UNCREATED, "jointorigin(spirit,father,word)"})
 
 
 class QuicumqueScope(unittest.TestCase):
@@ -48,27 +49,34 @@ class QuicumqueScope(unittest.TestCase):
         self.assertNotIn(ESSENCE, close(wider))
         self.assertEqual(self.presentations(wider, ["nonzero"] * 3, 1), baseline)
 
-        self.assertEqual(close(wider | {ESSENCE}), close(wider) | {ESSENCE})
-        least, _, _ = self.presentations(wider | {ESSENCE}, ["boundary"] * 3, 0)
-        self.assertIn(RIM, least[ESSENCE])
-        self.assertEqual(agreement.cycle_filling(least[ESSENCE], RIM),
-                         dict(status="boundary", filling=[RIM]))
-
     def test_collective_procession(self):
         creed = GRANTS["Quicumque"]
         joint = "jointorigin(spirit,father,word)"
-        collective = frozenset({UNCREATED, joint})
-        self.assertEqual(close(collective), close(creed) | {joint, "!soleorigin(spirit,father)"})
+        self.assertEqual(close(COLLECTIVE), close(creed) | {joint, "!soleorigin(spirit,father)"})
         _, _, full = self.presentations(creed, ["nonzero"] * 3, 1)
         for extra in (set(), {GENERATION}):
             with self.subTest(extra=extra):
                 least, direct, verdicts = self.presentations(
-                    collective | extra, ["absent", "absent", "nonzero"], 0)
+                    COLLECTIVE | extra, ["absent", "absent", "nonzero"], 0)
                 for layer in (least, direct):
-                    self.assertNotIn(("381", "Quicumque"), layer[PROCESSION])
+                    self.assertNotIn(("381", "Quicumque"), frozenset().union(*layer.values()))
                     self.assertIn(("381", "382"), layer[ESSENCE])
                     self.assertIn(("382", "Quicumque"), layer[UNCREATED])
                 self.assertEqual(verdicts, full)
+
+    def test_shared_essence_fills_both_readings(self):
+        for creed in (GRANTS["Quicumque"], COLLECTIVE):
+            wider = creed | {GENERATION}
+            self.assertEqual(close(wider | {ESSENCE}), close(wider) | {ESSENCE})
+            layers = self.presentations(wider | {ESSENCE}, ["boundary"] * 3, 0)
+            for stage, layer in zip(("least", "direct", "full"), layers, strict=True):
+                with self.subTest(creed=creed, stage=stage):
+                    self.assertIn(RIM, layer[ESSENCE])
+                    faces = frozenset().union(*layer.values())
+                    self.assertEqual(agreement.cycle_filling(faces, RIM),
+                                     dict(status="boundary", filling=[RIM]))
+                    self.assertEqual(("381", "Quicumque") in layer[PROCESSION],
+                                     creed != COLLECTIVE or stage == "full")
 
     def test_streamed_filling(self):
         # The shared-essence face alone already fills the rim.

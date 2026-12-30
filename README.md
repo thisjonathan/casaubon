@@ -148,7 +148,7 @@ below follows a different question through the collection.
 
 | A question to start with | One investigation | Where to look next |
 | --- | --- | --- |
-| What counts as a witness? | [A paragraph that begins “That is the reason why”](docs/history/README.md#what-counts-as-a-witness) changes a triangle of agreement when we read it apart from the reasons just given. | [How arguments overlap](docs/research/agreement-topology.md#what-counts-as-one-witness) |
+| What counts as a witness? | [Where should a quotation begin?](docs/history/where-to-begin.md) Reading one paragraph further back breaks a loop of agreement. Reading further still restores it through a different writer. | [The historical question](docs/history/README.md#what-counts-as-a-witness) · [How arguments overlap](docs/research/agreement-topology.md#what-counts-as-one-witness) |
 | How does a text acquire a new meaning? | [Why did Christ take the girl’s hand?](docs/history/command-and-touch.md) A passage about the Eucharist becomes evidence in a dispute over how Christ acts. | [Historical readings](docs/history/README.md) · [From Nicaea to Cairo](docs/history.md) |
 | When do two speakers disagree? | [One nature or two?](docs/language.md#what-does-one-nature-mean) Three readings of the same phrase put three different questions to a council. | [Studies by question](docs/studies/README.md) · [Glossary](docs/glossary/theology.md) |
 | What survives a change of reading? | [When editors disagree](docs/research/observations.md), the two documents that once distinguished every reading may no longer suffice. | [Research findings](docs/research/README.md) · [The mathematics](docs/research/theory.md) |
