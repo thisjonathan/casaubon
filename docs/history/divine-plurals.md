@@ -749,8 +749,43 @@ even before we specify the work. A plant gives the same answers, yet
 the two rows differ in what we can bring to bear on them. Philo’s
 comparison in *Creation* §72 gives us reason to consider a single
 maker of the other animals. Extending that comparison to plants would
-require a further argument. Section 73 alone leaves open who made
-either kind of creature.
+require a further argument.
+
+### What would rule out help with a plant?
+
+Suppose two readers agree that the human capacity for culpable
+choice ($C$) warrants predicting some delegated work ($D$). One
+allows that the creator might have other reasons to divide the work.
+The other takes the contrast in *Creation* §73 to exclude delegation
+wherever a creature lacks that capacity. Both still predict help
+with a human being. For the plant, the first reader has exhausted
+one explanation, while the second has ruled out every subordinate
+maker. These are the answers **OPEN** and **OPPOSED** in the
+[local trial](../../tests/test_warrant_plural_17.py). Withhold the
+evidence of incapacity and both leave the plant question open.
+Mortality does no work here because we are comparing two readings
+of Philo’s argument, keeping Julian’s explanation separate.
+
+Why give the second reader an explicit rule from incapacity to
+denial? If we require every admissible assignment of truth values
+to satisfy $D \to C$, none can combine delegation with incapacity.
+As a forward instruction, however, $D \to C$ tells us what to infer
+once we have evidence of delegation. It never issues a denial.
+The [trial](../../casaubon/plurals.py) therefore adds
+$\neg C \to \neg D$ to the shared $C \to D$. Each negative sign
+requires evidence of its own.
+
+The animal gives the same contrast until we let both readers take
+§72 to mean that God made even its parts unaided. Now both deny
+delegation. The second reader has [two independent grounds](../research/theory.md#how-much-must-accompany-the-conclusions)
+for that answer, either of which suffices on its own. Withdraw the
+claim about God’s unaided work and only the second reader can still
+deny delegation. The plant distinguishes the readers throughout,
+since the claim concerns animals alone. To credit Philo himself
+with the wider exclusion we would want wording that makes incapacity
+a bar to *any* subordinate work. An assignment of work on a plant
+for some other reason would defeat that reading. Even for the animal,
+much depends on how much work §72 reserves to God.
 
 ### Does making a part make one a maker of the animal?
 

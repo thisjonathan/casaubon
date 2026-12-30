@@ -457,6 +457,27 @@ def maker_forecasts(reason: str, assignment: str | None = None, *,
             for kind, reasons in grounds.items()}
 
 
+def creation_supports(kind: str, *, exclude: bool = False) -> Basis:
+    """Trial grounds for any subordinate role in making one kind (Creation §§72–73).
+
+    Both readings accept choice as sufficient. Only explicit incapacity can
+    trigger the optional exclusion. The strong §72 grant can be held fixed
+    across kinds, but bears only on the animal. Mortality is inert here.
+    """
+    if kind not in ("human", "irrational animal", "plant"):
+        raise ValueError(f"Unknown creation kind: {kind!r}")
+    rules = {
+        "choice": Rule(("choice",), "role", "Culpable choice warrants dividing the work."),
+    }
+    if exclude:
+        rules["exclusion"] = Rule(("!choice",), "!role",
+                                  "Incapacity for culpable choice excludes delegation.")
+    if kind == "irrational animal":
+        rules["reservation"] = Rule(("animal_alone",), "!role",
+                                    "God alone makes the animal, including its parts.")
+    return supports({"choice", "!choice", "mortality", "animal_alone"}, rules)
+
+
 class Contribution(NamedTuple):
     """One positive attribution within a passage. The actor may be a group."""
     actor: str
