@@ -713,6 +713,7 @@ def babel_report_supports() -> Basis:
 
 
 SourceRow = tuple[str, str]  # (source, original report row)
+BabelPair = tuple[frozenset[SourceRow], frozenset[SourceRow]]
 
 
 class BabelComparison(NamedTuple):
@@ -735,8 +736,7 @@ class BabelComparison(NamedTuple):
                          for left, right in product(covers["Julian"], covers["target"])
                          if left.isdisjoint(right))
 
-    def origin_disjoint_pairs(self, origins: dict[SourceRow, str]) -> frozenset[
-            tuple[frozenset[SourceRow], frozenset[SourceRow]]]:
+    def origin_disjoint_pairs(self, origins: dict[SourceRow, str]) -> frozenset[BabelPair]:
         """Choose one source per original row, with no origin shared across reports.
 
         Supply one origin label for every attested (source, row). Only the
@@ -757,6 +757,31 @@ class BabelComparison(NamedTuple):
             for (left, a), (right, b) in product(choices(reports["Julian"]),
                                                 choices(reports["target"]))
             if a.isdisjoint(b))
+
+    def fixed_origin_pairs(self, genealogies: dict[str, dict[SourceRow, str]]) -> tuple[
+            frozenset[BabelPair], tuple[str, ...]]:
+        """Return all fixed pairs and, on failure, one inclusion-minimal conflict.
+
+        Origin labels are local to each genealogy. Every pair assigns all four
+        rows, so the natural join is intersection on the selected source rows.
+        """
+        if not genealogies:
+            raise ValueError("Expected at least one Babel genealogy")
+        choices = {name: self.origin_disjoint_pairs(origins)
+                   for name, origins in genealogies.items()}
+        fixed = frozenset.intersection(*choices.values())
+        if fixed:
+            return fixed, ()
+
+        # Removing constraints can only enlarge the intersection, so a name
+        # needed now will still be needed after any later deletions.
+        for name in tuple(choices):
+            if len(choices) == 1:
+                break
+            others = (pairs for key, pairs in choices.items() if key != name)
+            if not frozenset.intersection(*others):
+                del choices[name]
+        return fixed, tuple(choices)
 
 
 def compare_babel_sources(sources: dict[str, set[str]], permissions: set[str]) -> BabelComparison:

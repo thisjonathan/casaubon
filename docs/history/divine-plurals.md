@@ -1803,13 +1803,36 @@ name, both reconstructions still depend on that excerpt.
 
 Now let A preserve the resemblance independently. Since X already
 supplies both claims, we could drop A and still recover Julian’s
-argument. Yet **dropping A costs us the only independent reconstruction**.
+argument. Yet **on this genealogy, dropping A costs us the only
+independent reconstruction**.
 Take the resemblance from A and the differences of character from X.
 Neither line now depends on the excerpt used by Y. The same test
 of compatible choices works if we first choose a witness for each
 line and then compare the origins of the lines we actually use.
 Trimming the list of names first would force us back to X for the
 very line we need from A.
+
+Suppose instead that A drew on the excerpt behind Y’s claim of equal
+honour and that X preserved the resemblance independently. We would
+now have to take both of Julian’s lines from X. If the evidence leaves
+these two genealogies in play, we can defend an independent reconstruction
+on either account, but only by changing which witness we cite for
+resemblance. **Neither choice survives both accounts.** Set either
+genealogy aside and the difficulty disappears. A third witness B to
+resemblance, independent on both accounts, would give us just one
+choice that works throughout. We would cite B for resemblance, X for
+differences of character and Y for both targets.
+
+The [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+explains why we can compare these hypothetical genealogies line by
+line. Each reconstruction names a witness for each of the four lines, so we
+keep exactly the reconstructions common to every list. Equivalently,
+we must avoid any pair of lines from opposite reports that share an
+origin in even one account. Suppose X’s resemblance shares an origin
+with Y’s equal honour in the first account, but in a rival account
+X and A draw their resemblance from a tradition independent of Y.
+We can still use A with Y in both. To trace A back to Y through X
+we would have to change genealogies halfway through the argument.
 
 The [trial](../../tests/test_warrant_plural_12.py) requires an explicit
 origin for each line in each witness before it compares transmission.
