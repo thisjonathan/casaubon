@@ -588,8 +588,43 @@ part of the soul to make. The ruling, rational part belongs to God.
 Philo can now distinguish two referents of “man”. The composite being
 has several makers, while pure intellect has one. In §§71–72 he appeals
 also to the presence or absence of the article in the wording he cites.
-That grammatical argument belongs to his reading of the text. The
-English gloss above cannot establish it.
+If we set the grammar aside, how much of that distinction can we
+still defend?
+
+Our paraphrase gives both counts explicitly, so the
+[record](../../casaubon/plurals.py) retains them even when we omit
+the appeal to the article. A reader who
+accepts the count for pure intellect only on the strength of Philo’s
+grammatical argument would lose a reason to accept it. To see whether
+the division of labour supplies another, withhold the statement that
+pure intellect has one maker. We can still name two contributors to
+the composite human. But crediting God with the rational part tells us
+who made it without telling us whether anyone helped.
+
+The [patterns guide](../laws/Patterns.md#does-a-maker-need-the-powers-he-employs)
+says that Philo “reserves” the rational part for God. Take that word
+in its strongest sense. Even then we need a reason to give pure
+intellect exactly the makers of the rational part. In the
+[trial](../../tests/test_warrant_plural_14.py) we grant that God
+makes both and count the powers collectively as the only possible
+other party. Let them help make pure intellect while God makes the
+rational part alone. This leaves the reservation intact.
+Conversely, if we require only that the two have the same makers,
+the powers could help with both. Only by combining the two conditions
+do we recover a sole maker for pure intellect. This is the same
+[test for recovery](../research/observations.md#does-a-rebuttal-explain-the-plural) that applies
+to any abridgement. If two accounts agree on everything retained
+and differ on the answer, the abridgement cannot decide between them.
+
+To judge the argument in §§71–72 we would need to check the Greek
+of each citation, where the article occurs, which sense of “man”
+Philo assigns to each form and whether he makes the count depend on
+that contrast. An independent argument from the division of labour
+would need wording in §§68–72 that excludes other makers of the
+rational part and carries that exclusion over to pure intellect.
+Neither the Greek nor the linked translation was consulted here.
+Even an exclusive assignment would leave a further question about
+the work God gives the powers. Does he need their help?
 
 In [*On the Confusion of Tongues* §175](https://www.earlychristianwritings.com/yonge/book15.html)
 Philo assigns work to subordinate powers while expressly denying

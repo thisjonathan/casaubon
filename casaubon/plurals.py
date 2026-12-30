@@ -478,6 +478,39 @@ def contributions() -> dict[str, set[Contribution]]:
     }
 
 
+@dataclass(frozen=True)
+class FlightReport:
+    """True records a clause of §§68–72. False withholds it without denial."""
+
+    rows: frozenset[Contribution]
+    article: bool
+    composite_plural: bool
+    intellect_singleton: bool
+
+    def component_assignments(
+        self, *, exclusive: bool = False, transfer: bool = False
+    ) -> set[tuple[frozenset[str], frozenset[str]]]:
+        """Complete (rational part, pure intellect) maker sets ignoring all three clauses.
+
+        Fix God in both sets and allow only the powers as an additional party.
+        Reservation restricts the first set. Transfer equates the complete sets.
+        """
+        required = {row.actor for row in self.rows
+                    if row[1:] == ("formation", "rational part", "composite human")}
+        alone = frozenset({"God"})
+        options = (alone, alone | {"powers"})
+        return {(rational, intellect) for rational, intellect in product(options, repeat=2)
+                if required <= rational
+                and (not exclusive or rational == alone)
+                and (not transfer or rational == intellect)}
+
+
+def flight_report() -> FlightReport:
+    """Keep the reported counts separate from the two component attributions."""
+    return FlightReport(frozenset(contributions()["Flight 68–72"]),
+                        article=True, composite_plural=True, intellect_singleton=True)
+
+
 def contribution_projections(rows: set[Contribution]) -> tuple[
         set[tuple[str, str, str]], set[tuple[str, str, str]]]:
     """List actors and components separately by occasion and whole in one reading."""
