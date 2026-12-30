@@ -649,10 +649,12 @@ directions for any fixed family. A report can simply name the class
 of records agreeing on all these observations.
 
 The [finite check](../../tests/test_warrant_contexts.py) finds a minimum
-of **12 messages** for the 16 records. It starts with equal title
-answers and removes a pair whenever one allowed move takes it to
-a pair already distinguished. Each removal therefore has a finite
-witness. Once no pair is removed, every sequence preserves agreement.
+of **12 messages** for the 16 records. Grouping records by their title
+answers after at most zero, one, two and three moves gives respectively
+**2, 6, 10 and 12 classes**. Each round separates two records if some
+permitted first move takes them to different classes of the preceding
+round. A fourth round leaves every class intact, so no continuation
+can distinguish the records still grouped together.
 The only mergers pair a record lacking both C and I with the same
 record plus I, one pair for each choice of D and W.
 
@@ -668,13 +670,63 @@ Three passages suffice to distinguish everything else. Chalcedon
 (`451`) gives CID, while [Constantinople II](../../sources/06-one-nature/case.json#L12-L35)
 (`553`) gives IW in Anathemas 2–3 and D in Anathema 10. Retaining
 D and then adding IW tests D. Retaining IW and then adding D
-tests W, since the restriction removes C. To test C, add IW, retain CID
-and add D. Chalcedon removes the W just supplied, so the title now
-depends on the original C. Finally, retaining CID and adding D tests
-whether C and I were both present. Thus whenever C is present the
-reader can also recover I.
+tests W, since the restriction removes C. Retaining CID and adding D
+tests whether C and I were both present. That leaves the speaker
+who grants the child’s birth but says nothing about his identity.
 
-This gives an exact condition for restoring all sixteen distinctions
+### Why does the birth alone take three moves?
+
+Compare an empty record with C alone. To make the title turn on C,
+we must supply I without also supplying C. Of the five passage
+projections (the empty set, D, DW, CID and IW), only IW will do.
+But IW gives both records an independent route to the title as soon
+as D is available. To make C decisive we must subsequently remove W
+by intersection, and neither that intersection nor the supply of IW
+can introduce D. We need a third move.
+
+Supply Anathemas 2–3 and the records become IW and CIW. Retaining
+what each shares with Chalcedon’s final confession leaves I and CI.
+Now supply Anathema 10. On ID the title remains OPEN, whereas on
+CID it is SUPPORTED. The order of the three moves need not be
+unique. We could have supplied D at the outset because Chalcedon
+would have preserved it.
+
+The reachable pairs tell us which comparisons are possible, but
+their two constituent sets need not be citable. How long a sequence
+could a different collection require? On an inventory of $n>0$
+grants, **at most $n-1$ moves suffice to distinguish any pair that
+can be distinguished**, without using a passage twice. Each passage
+has a fixed, decidable set of grants. Either operation with it is
+available at every step on both records. The observation depends
+only on the final set of direct grants. It may take closure there,
+but it cannot inspect the history of citations.
+
+Read a distinguishing sequence backwards. Initially every coordinate
+is still visible. A union fixes the coordinates in its passage as
+present, while an intersection fixes those outside its passage as
+absent. If later moves have already fixed all the coordinates a move
+would fix, delete it. Otherwise set aside the newly fixed coordinates
+and continue. Each surviving move accounts for at least one new
+coordinate, and at least one must remain free for the starting
+records to give different answers. Repeating the same operation with
+the same passage would therefore be redundant. Using the opposite
+operation with it would fix every remaining coordinate and erase
+the distinction.
+
+With no coordinates there is only one record, so no sequence can
+distinguish two inputs. For each positive $n$ the bound can be attained.
+Allow just singleton passages and ask whether all grants are present.
+Starting with one grant against none requires supplying each of the
+other $n-1$ grants, and those supplies suffice. In
+[`Permitted.Inventory`](../../agda/Contextual.agda), `short-separator`
+constructs a permitted sequence whose certificate gives both the
+length bound (`bound`) and the exclusion of repeated masks (`distinct`).
+
+For Cyril the three moves isolate the contribution of C even though
+his passage couples it with I. Can we reverse the test and isolate I
+when C is missing?
+
+There is an exact condition for restoring all sixteen distinctions
 while keeping those three passages available. Some passage must
 supply **C without I**. The argument about the first supply of C
 proves necessity. For sufficiency, add that passage, retain CID and
