@@ -177,6 +177,78 @@ module Mixed {Atom Answer : Set} where
       open import Separation using (Decide; yes; no; _∈_; here; there)
       open import Recovery using (_≤_; base; up; same; more; chain≤)
 
+      module Guarded where
+        data Hit (P : Pred) : Set where
+          hit : ∀ {p} → P p → Hit P
+
+        Both : Set → Set → Set
+        Both P Q = (P → Q) × (Q → P)
+
+        -- The ordinary run exists even past a failed comparison.
+        Legal : ∀ {X Y} → Reachable X Y → Pred → Set
+        Legal start A = ⊤
+        Legal (supply s _) A = Legal s A
+        Legal (retain {Z = Z} s _) A = Legal s A × Hit (run (moves s) A ∩ Z)
+
+        record Tests (A B : Pred) : Set₁ where
+          constructor tests
+          field
+            verdict : v A ≡ v B
+            available : ∀ {Z} → allows Z → Both (Hit (A ∩ Z)) (Hit (B ∩ Z))
+        open Tests
+
+        GuardedRecovery GuardedCriterion : (Pred → Pred → Set) → Set₁
+        GuardedRecovery R = ∀ {A B X Y} → R A B → (s : Reachable X Y) →
+          Both (Legal s A) (Legal s B) ×
+          (Legal s A → v (run (moves s) A) ≡ v (run (moves s) B))
+        GuardedCriterion R = ∀ {A B X Y} → R A B → (s : Reachable X Y) →
+          Tests (run (moves s) A) (run (moves s) B)
+
+        guarded-sufficient : ∀ {R} → GuardedCriterion R → GuardedRecovery R
+        guarded-sufficient test {A} {B} eq s = domains s , λ _ → verdict (test eq s)
+          where
+          domains : ∀ {X Y} (t : Reachable X Y) → Both (Legal t A) (Legal t B)
+          domains start = (λ x → x) , (λ x → x)
+          domains (supply t _) = domains t
+          domains (retain t z) with domains t | available (test eq t) z
+          ... | f , g | h , i = (λ { (a , x) → f a , h x }) , (λ { (b , y) → g b , i y })
+
+        -- Once both attempts stop, their ordinary records coincide.
+        data Progress (A B : Pred) {X Y} (s : Reachable X Y) : Set where
+          live : Legal s A → Progress A B s
+          equal : run (moves s) A ≈ run (moves s) B → Progress A B s
+
+        guarded-necessary : ∀ {R} →
+          (∀ {A B X Y Z} → R A B → (s : Reachable X Y) → Legal s A → allows Z →
+            Decide (Hit (run (moves s) A ∩ Z))) →
+          GuardedRecovery R → GuardedCriterion R
+        guarded-necessary {R} decide recover {A} {B} eq s = conclude (progress s)
+          where
+          shared : ∀ {X Y Z} (t : Reachable X Y) → Legal t A → allows Z →
+            Both (Hit (run (moves t) A ∩ Z)) (Hit (run (moves t) B ∩ Z))
+          shared t a z with fst (recover eq t) | fst (recover eq (retain t z))
+          ... | f , _ | h , i = (λ x → snd (h (a , x))) , (λ y → snd (i (f a , y)))
+
+          progress : ∀ {X Y} (t : Reachable X Y) → Progress A B t
+          progress start = live tt
+          progress (supply t _) with progress t
+          ... | live a = live a
+          ... | equal (f , g) = equal
+            ((λ { (first a) → first (f a) ; (other z) → other z }) ,
+             (λ { (first b) → first (g b) ; (other z) → other z }))
+          progress (retain t z) with progress t
+          ... | equal (f , g) = equal
+            ((λ { (a , x) → f a , x }) , (λ { (b , x) → g b , x }))
+          ... | live a with decide eq t a z
+          ...   | yes x = live (a , x)
+          ...   | no n = equal
+            ((λ x → ⊥-elim (n (hit x))) , (λ y → ⊥-elim (n (snd (shared t a z) (hit y)))))
+
+          conclude : Progress A B s → Tests (run (moves s) A) (run (moves s) B)
+          conclude (equal (f , g)) = tests (respect (f , g)) λ _ →
+            (λ { (hit (a , x)) → hit (f a , x) }) , (λ { (hit (b , x)) → hit (g b , x) })
+          conclude (live a) = tests (snd (recover eq s) a) (shared s a)
+
       size : List Atom → Nat
       size [] = zero
       size (_ ∷ xs) = suc (size xs)

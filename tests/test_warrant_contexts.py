@@ -146,6 +146,46 @@ class ContextTests(unittest.TestCase):
         finding = ", ".join(map(str, counts[:-1])) + f" and {counts[-1]} classes"
         self.assertIn(finding, paper.read_text(encoding="utf-8"))
 
+    def test_guarded_whole_passage_comparison(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        masks = {passage(key, loc).intersection(inventory)
+                 for key, doc in DOCS.items() for loc in set(doc.claims.values())}
+        self.assertEqual(len(masks), 5)
+        empty, identity = frozenset(), frozenset({I})
+        self.assertIn((empty, identity), indistinguishable(answers, masks))
+
+        # None ends the attempt. Even an empty pool has an ordinary answer.
+        def retain(s, p):
+            return s & p or None
+
+        birth = passage("553", "Anathemas 2–3").intersection(inventory)
+        confession = passage("451", "Definition, final confession").intersection(inventory)
+        self.assertIsNone(retain(empty, birth))
+        self.assertEqual(answers[retain(identity, birth)], "open")
+
+        left, right = frozenset({C, W}), frozenset({I, W})
+        rows = answers
+        counts = []
+        for depth in range(3):
+            counts.append(len(set(rows.values())))
+            self.assertEqual(rows[left] == rows[right], depth < 2)
+            if depth < 2:
+                rows = {s: (answers[s], tuple((rows[s | p], rows.get(retain(s, p)))
+                                              for p in masks)) for s in states}
+        self.assertEqual(counts, [2, 11, 16])
+        first = [retain(s, confession) for s in (left, right)]
+        self.assertEqual(first, [{C}, {I}])
+        self.assertEqual([retain(s, birth) for s in first], [None, identity])
+
+        proof = ROOT / "agda/Contextual.agda"
+        self.assertTrue(proof.is_file())
+        lines = proof.read_text(encoding="utf-8").splitlines()
+        for theorem in ("guarded-necessary", "guarded-sufficient"):
+            self.assertTrue(any(line.strip().startswith(theorem + " :") for line in lines),
+                            theorem)
+
     def test_two_passages_of_553(self):
         cyril = frozenset(DOCS["431"].claims)
         readings = (cyril, cyril | {W})

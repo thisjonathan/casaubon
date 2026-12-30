@@ -726,15 +726,83 @@ For Cyril the three moves isolate the contribution of C even though
 his passage couples it with I. Can we reverse the test and isolate I
 when C is missing?
 
-There is an exact condition for restoring all sixteen distinctions
-while keeping those three passages available. Some passage must
-supply **C without I**. The argument about the first supply of C
+If every intersection returns a verdict, there is an exact condition
+for restoring all sixteen distinctions while keeping those three
+passages available. Some passage must supply **C without I**.
+The argument about the first supply of C
 proves necessity. For sufficiency, add that passage, retain CID and
 add D. Even if the passage also supplied W, the restriction removes
 it. The title now turns on the original I alone. Treating the birth
 clause in Cyril as separately citable would provide just such a
 passage. That hypothetical division changes what one can ask of
 another witness while leaving the reading of the whole letter intact.
+
+### When is there enough in common to compare?
+
+Suppose a witness identifies the child with the Word but says nothing
+else about the argument for Mary’s title. What would an editor lose
+by omitting that identification? On the preceding account, nothing
+the title verdict could reveal. Retaining what the witness shares
+with [Anathemas 2–3 of 553](../../sources/06-one-nature/case.json#L12-L15)
+leaves I before the omission and an empty record afterwards. Both
+leave the title OPEN. Yet only the first comparison can point to
+something the witnesses affirm together.
+
+Consider an editor who requires at least one shared direct grant in
+CIDW to make a comparison. An attempt that fails this requirement
+ends with the answer **unavailable**. Pooling remains possible at
+every live stage, even from an empty starting record. Now the same
+passage gives OPEN on I and is unavailable on the empty record.
+The distinction concerns the editor’s grounds for proceeding. It
+changes neither what Cyril affirms nor what the council requires.
+
+The [partial response bound](theory.md#what-if-a-reader-cannot-accept-a-test)
+explains why the editor must distinguish a missing answer from OPEN.
+Here each move can change which tests the reader can make next.
+Nevertheless we can use the ordinary reachable records above.
+For every pair of starting records with the same message, check
+**both the verdict after each ordinary sequence and whether each
+further permitted intersection is nonempty**. Agreement on these
+tests is necessary and sufficient to recover availability and the
+verdict whenever available.
+
+Indeed, agreement on nonemptiness lets the reader follow the two
+attempts together, stopping at the same step if either fails. While
+they continue, the ordinary verdicts give the answers. Conversely,
+if the report recovers both kinds of answer, at every legal prefix
+it gives the verdict and tells whether each next comparison can
+proceed. Why should it say anything about an ordinary sequence that
+continues past a refusal? At the first refusal both ordinary
+intersections are empty. From then on even a fresh supply of grants
+leaves the two records identical, so all subsequent tests agree.
+The proof in [`Permitted.Guarded`](../../agda/Contextual.agda)
+requires only that we can decide nonemptiness when attempting a
+comparison at a legal prefix. Ordinary continuation after refusal
+is a device of the proof alone.
+
+With the same five passage projections the [finite check](../../tests/test_warrant_contexts.py)
+gives **2, 11 and 16 classes** at depths zero, one and two. Each
+round now records a refusal wherever a retention would have left
+the empty set. To see why two moves suffice,
+observe that successive retentions test whether the original record
+meets the intersection of the two passages. A refusal at either
+step settles that question negatively. CID and IW isolate I in
+this way, DW and IW isolate W, and D is already available alone.
+
+That leaves C. If I is present, retain CID and supply D. With W
+removed, the title turns on C. If I is absent but D is present,
+supply IW and retain CID, again leaving C to decide the title.
+When both I and D are absent, the availability of CID itself tests
+C. Thus an editor can recover every grant without dividing Cyril’s
+passage. The reader can choose among these tests because the same
+message must answer them all.
+
+CW and IW show why one move can fall short. Both contain W and lack D,
+so pooling succeeds on the title exactly when the passage supplies
+D. Every available retention leaves the title OPEN, and the same
+passages meet both records. Retaining Chalcedon’s CID first leaves
+C and I respectively. Only the second can now be compared with
+Anathemas 2–3.
 
 ### Does the distinction survive the whole passage?
 
@@ -760,7 +828,9 @@ either shares with Cyril leaves both OPEN. Yet comparison with
 Anathemas 2–3 preserves I in one case and IW in the other. Pooling
 those common grounds with Anathema 10 supplies D, so only the second
 argument succeeds. The two moves recover the contrast even though
-neither passage can reveal it alone. For [451](https://www.papalencyclicals.net/councils/ecum04.htm)
+neither passage can reveal it alone. Since both readings already
+share I with Anathemas 2–3, the editor’s requirement admits both
+comparisons and leaves this contrast intact. For [451](https://www.papalencyclicals.net/councils/ecum04.htm)
 and [553](https://www.papalencyclicals.net/councils/ecum05.htm) we
 consulted the local mappings alone.
 
