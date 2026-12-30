@@ -55,9 +55,40 @@ class ConstantinoplePassages(unittest.TestCase):
                                  {(k, sign, UNION) for k, sign in union_pairs}
                                  | {("1994", TITLE, BIRTH_AND_DIVINITY)})
                 self.assertFalse(report["supports_lost"])
+                self.assertEqual(("1994", TITLE, (TITLE,)) in report["supports_retained"], keep)
                 leo = {row for row in report["supports_retained"] if row[0] == "Leo28"}
                 self.assertEqual(leo, {("Leo28", sign, (CROSS,))
                                        for sign in (CROSS, "suffered(word,human)")})
+
+    def test_union_in_7_8(self):
+        study = ROOT / "docs/studies/06-one-nature.md"
+        self.assertTrue(study.is_file())
+        lines = study.read_text(encoding="utf-8").splitlines()
+        label = "Anathemas 7–8"
+        shared = {(k, "united", UNION) for k in ("451", "2014")}
+        for extra, sufficient in [((), False), (("!divided",), False),
+                                  (("!divided", "union"), True)]:
+            with self.subTest(extra=extra):
+                grants = self.units[label].union(extra)
+                units = {**self.units, label: grants}
+                self.assertEqual(set().union(*units.values()), set(DOCS["553"].claims))
+                signs = theory.closure(grants)
+                self.assertEqual("united" in signs, sufficient)
+                self.assertNotIn("!united", signs)
+                report = agreement.passage_union(units, self.partners)
+                self.assertEqual(report["gained"], set() if sufficient else {"united"})
+                self.assertEqual(report["supports_gained"],
+                                 {("1994", TITLE, BIRTH_AND_DIVINITY)}
+                                 | (set() if sufficient else shared))
+                self.assertFalse(report["supports_lost"])
+                local = agreement.passage_union({label: grants}, self.partners)
+                proofs = {row for row in local["supports_retained"] if row[1] == "united"}
+                self.assertEqual(proofs, shared if sufficient else set())
+                additions = ", ".join(f"`{p}`" for p in extra) or "None"
+                answer = "SUPPORTED" if "united" in signs else "OPEN"
+                partners = ", ".join(sorted(k for k, _, _ in proofs)) or "None"
+                row = f"| {additions} | {answer} | {partners} |"
+                self.assertTrue(row in lines, f"Missing union comparison: {row}")
 
     def test_title_comparison_in_study(self):
         study = ROOT / "docs/studies/06-one-nature.md"

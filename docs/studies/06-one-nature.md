@@ -225,11 +225,28 @@ us both the conclusion and the same grounds for it as each partner.
 This is an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
 For each premise we can point to a passage that supplies it without
 establishing the conclusion. Reading those passages together lets
-us apply the rule. A reader might find in 7–8 themselves both
-an affirmation of union and a rejection of division. That would
-make 7–8 sufficient. To decide the point we would need wording that
-distinguishes what the council affirms from the inference it condemns
-in another speaker.
+us apply the rule. But the [account of 7](../../sources/06-one-nature/README.md)
+already describes the danger of dividing Christ. If the council
+rejects that inference, why go back to 4–5 for the denial of division?
+
+We can grant the objection and ask what A could then prove from
+7–8 alone. The first row keeps the registered mapping. The next two
+try successively stronger readings of 7–8, leaving 4–5 intact.
+
+| Added to 7–8 | A’s answer from 7–8 alone | Partners sharing that proof with 7–8 |
+| --- | --- | --- |
+| None | OPEN | None |
+| `!divided` | OPEN | None |
+| `!divided`, `union` | SUPPORTED | 2014, 451 |
+
+In the middle row A can exclude both division and fusion. What A
+still lacks is the affirmation that the natures are united. Only
+if 7–8 also supply `union` can A dispense with 4–5 in both comparisons.
+The council as a whole gives exactly the same answer throughout,
+since 4–5 already supply both grants. What turns on the missing
+wording is **where the argument can begin and end**. We would need
+to see whether the council itself affirms union in 7–8 or merely
+reports the formula from which another speaker infers composition.
 
 The [last question of the dialogue](../../sources/06-one-nature/dialogue.txt#L15)
 shows what a comparison of conclusions can miss. Anathema 6 already
@@ -239,7 +256,10 @@ Yet the declaration also grants that Mary bore the Word in his
 humanity and that the Word is God. The [rule for the title](../../casaubon/corpus.py#L76-L77)
 therefore gives the two documents a second common argument as soon
 as we take the birth from 2–3 and the divinity of the same subject
-from 10. The answer to A’s question stays fixed.
+from 10. The answer to A’s question stays fixed. Even a list of
+the [largest groups sharing a proof](../research/agreement-topology.md#L2196)
+would hide the change, since everyone in this pair already belongs
+to the larger group that grants the title directly.
 
 The [comparison](../../tests/test_warrant_scope_553.py) keeps the other
 21 documents separate. Two witnesses share a proof if the same
