@@ -440,6 +440,39 @@ def triangle_class(facets, vertices):
     return "boundary" if rank(columns + [cycle]) == rank(columns) else "nonzero"
 
 
+def passage_choices(passages, partners, requirements, requests, *, verdicts=False):
+    """Find citations for one witness across (signed claim, partner key) requests.
+
+    Passages and partners map names to sets of direct grants. Supply
+    theory.supports(...).requirements over the combined grant vocabulary.
+    By default both sides must contain the same whole minimal support.
+    With verdicts=True each side may use a different support for the claim.
+
+    eligible maps each request to its qualifying passage names. missing
+    contains requests with no qualifying passage. fixed contains names
+    that satisfy every request, hence all names for an empty request list.
+    With passages available, empty fixed and empty missing together mean
+    the requests are individually feasible but incompatible.
+    """
+    from .theory import compatible
+
+    eligible = {}
+    for claim, partner in requests:
+        grants = partners[partner]
+        supports = requirements.get(claim, ())
+        options = [s for s in supports if s <= grants]
+        if verdicts and options:
+            options = supports
+        eligible[claim, partner] = frozenset(
+            name for name, facts in passages.items() if any(s <= facts for s in options))
+
+    missing = frozenset(key for key, names in eligible.items() if not names)
+    families = [[{"passage": name} for name in names] for names in eligible.values()]
+    fixed = (frozenset(dict(row)["passage"] for row in compatible(families))
+             if families else frozenset(passages))
+    return dict(eligible=eligible, missing=missing, fixed=fixed)
+
+
 def complex_data(grants, requirements):
     routes = [dict(leaves=sorted(s), witnesses=[d for d, g in grants.items() if s <= g])
               for s in ordered(requirements)]

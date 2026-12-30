@@ -172,7 +172,7 @@ suffice, but the pair of 381 and Quicumque needs a third witness.**
 What that witness can tell us about the Spirit depends on whom we
 think the count includes.
 
-### From receiving worship to deserving it
+### Can one article of the creed sustain both comparisons?
 
 The participle in `381` tells us that the Spirit receives worship
 with Father and Son. It gives no count of essences. The Son clause
@@ -184,12 +184,49 @@ settle the count. Whether we read the two sources of procession
 distributively or collectively, the denial of creation leaves the
 number of essences undecided.
 
-Compared independently, the witnesses share little of the proposed
-argument. On the registered reading, `381` and `Quicumque` agree on
-procession from the Father, whereas `382` and `Quicumque` share only
-`!created(spirit)`. No sign is common to all three. To argue for
-unity we would have to explain why the worship the Spirit receives
-bears on what the Spirit is.
+An editor citing 381 for its agreement with the letter of 382 on
+shared essence must cite the article on the **Son**. For the agreement
+with the Quicumque on procession from the Father, the citation shifts
+to the article on the **Spirit**. Each comparison has a precise citation,
+yet neither article can serve for both.
+This is the simplest case of the [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection).
+
+The movement between articles matters because the letter and the
+Quicumque themselves agree that the Spirit is uncreated. Follow the
+agreements from the Son article through the letter and the Quicumque
+and we arrive at the Spirit article. Treating the creed as one witness
+closes that path into a circuit. For these three claims the
+[merger argument](../research/agreement-topology.md#which-loops-survive-a-merger)
+explains just what the editor contributes. The two ends are already
+connected by the path, yet no other witness supplies both shared
+essence and procession from the Father. Joining the articles therefore
+adds one independent loop. Every premise along the path was available
+before the editor joined them.
+
+Whether the two creeds share a premise at all turns on how we read
+the Latin *a Patre et Filio*.
+Reading the complements separately gives both creeds the same premise
+about the Father. If we take them together as a single grant of joint
+origin, the [rule for joint origin](../../casaubon/corpus.py#L78-L79)
+still yields procession from the Father. But neither article of 381
+supplies that premise of joint origin. Now the comparison fails even
+on its own if we ask for common grounds. The circuit survives only
+when we compare conclusions. The [Florence decree](../../sources/09-florence/case.json)
+(`1439`, *Laetentur caeli*, procession) and [Augustine](../../sources/13-procession/case.json)
+(`Augustine5`, *De Trinitate* V.14.15) already illustrate this difference
+on their registered readings. Florence and Augustine share the premise
+of joint origin with each other. What each shares with 381 is the
+conclusion reached from that premise.
+
+The [passage comparison](../../tests/test_warrant_scope_381.py) thus
+turns on how we read the Latin and how much of the Greek creed we
+allow one citation to cover. Even on the distributive reading, tracing
+the circuit gives us no reason to attribute Gregory’s argument from
+procession to the bishops. To argue from shared worship to unity we
+would likewise need evidence that a reader took the worship the Spirit
+receives to reveal what the Spirit is.
+
+### From receiving worship to deserving it
 
 For Gregory the question is whether the Spirit deserves worship. In
 [Oration 31 §28](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2562-L2574)
