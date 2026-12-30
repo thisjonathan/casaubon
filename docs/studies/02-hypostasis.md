@@ -300,7 +300,37 @@ separate replies. `T ? three hypostases` returns `OPEN` and
 The comparison `python3.12 -B dialogue.py --common Tert25 362`
 retains only conclusions that each document supports independently.
 The two witnesses agree in affirming one essence and denying two
-and three essences. Their common conclusions go no further.
+and three essences. How much of that agreement survives if we read
+*unitatem* as describing what the three share and withhold the
+exact count?
+
+The answer depends on who must supply the premise. Two other
+passages join Alexandria in granting one essence directly under
+the local mappings. They are the [confession of the Trinity in the
+letter to the western bishops](../../sources/03-constantinople/case.json#L25-L31)
+(`382`) and [Anathema 1 of Constantinople II](../../sources/06-one-nature/case.json#L8-L11)
+(`553`). Pool the Latin excerpt with any of these three witnesses
+and the withdrawal changes nothing. The partner still supplies
+the only premise Tertullian contributed to the pool.
+
+Require each witness to answer for itself, or ask what follows
+from the premises they grant in common, and the loss becomes visible.
+With `362`, `382` and `553`, `Tert25` loses all three agreements by
+either measure. Its sole grant supplied the affirmation and, by
+exclusion, both denials. With that grant gone, nothing follows
+from the Latin fragment. The [comparison with all 21 other
+witnesses](../../tests/test_warrant_warrant_Tert25.py) finds no
+agreement by either measure with the remaining eighteen even before
+the withdrawal.
+
+Why do the measures agree here? Among the grants in this collection,
+the only way to reach any of the three conclusions is to start from
+one essence. That premise alone suffices for all three, an instance
+of the [least support theorem](../research/common-ground.md#why-do-all-the-denials-survive).
+Imagine instead a reader who grants only `!count(essences,three)`.
+What this reader denies outright, the editor of `Tert25` rules
+out by inference from one essence. Withhold the count and we lose
+one common conclusion. There was never a common premise to lose.
 
 The [original exchange](../../sources/02-hypostasis/dialogue.txt),
 replayed by `python3.12 -B -m casaubon run 02`, gives both invented
