@@ -187,6 +187,16 @@ On these readings both letters affirm that the Word is God and deny
 that he was born of Mary in his divinity. The difference lies in what
 we can say about his human birth.
 
+How much of this can the short warning bear? “The divinity of the
+Son” presupposes a divine Son. To use that presupposition in the
+rule about Mary we must identify this Son with the Word. And a
+warning against making divinity recent leaves Mary unnamed. The
+[surrounding reply](https://ldysinger.com/@magist/0431_Ephes_ec3/02_ephes-txts.htm)
+helps on both points when Nestorius approves Cyril’s denial that
+God the Word needed a second generation from a woman. A reader
+restricting the evidence to what the warning expressly forbids has
+a reason to withhold both extra premises.
+
 For **title** we need just one more premise, `born(word,mary,human)`.
 To reach it by **birth** we would need two, the child’s human birth
 from Mary and his identity with the Word. The selected premises of

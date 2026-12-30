@@ -263,16 +263,17 @@ def minimum_shared_passage_additions(query, *, docs, max_checks=4096):
               for p in entry.grants}
     common = set.intersection(*(set(DOCS[key].claims) for key in keys))
     graph = _subgraph(build_graph(local=dict.fromkeys(sorted(common), "common")), (sign,))
-    # Replace each direct alternative by a conjunction of its missing
-    # passages. Tuple nodes precede all literals and are reused across leaves.
+    # Each missing witness must supply the claim, but any of its granting
+    # passages suffices. minimal_requirements charges shared locators once.
     passages = {}
     for claim, steps in graph.items():
         for step in steps:
             if "local" in step:
-                units = [(key, DOCS[key].claims[claim]) for key in keys
-                         if (key, claim) not in linked]
-                for key, locator in units:
-                    passages[key, locator] = [dict(document=key, locator=locator)]
+                units = [(key, claim) for key in keys if (key, claim) not in linked]
+                for key, literal in units:
+                    passages[key, literal] = [dict(document=key, locator=locator)
+                                              for p, locator in DOCS[key].grant_locations()
+                                              if p == literal]
                 step["premises"] = units
     return _minimum_passages(passages | graph, sign, max_checks)
 

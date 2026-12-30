@@ -54,6 +54,11 @@ Son the Word, hence `word` in `beforeages(word)`, the claim that
 the Son precedes the ages. We can now read §4 without having
 decided what kind of priority §3 describes.
 
+The [continuous text of §§3–4](https://www.fourthcentury.com/urkunde-1/)
+supplies the subject, the Son, earlier in §3. The verb *ὑπέστη*
+could suggest that his existence began. It takes the next clause
+to put his nonexistence expressly **before his generation**.
+
 **[arius-before](../../sources/catalog.json#L18) · §4, opening clause**
 
 > καὶ πρὶν γεννηθῇ ἤτοι κτισθῇ ἢ ὁρισθῇ ἢ θεμελιωθῇ, οὐκ ἦν
@@ -312,6 +317,14 @@ who begot the Son thus depends on the wider mappings on **both**
 sides. Even with that agreement in place, the profession leaves
 open whether the Son existed before his generation.
 
+The Latin *natum* invites the reader to supply the Father as
+begetter. The nearby comparison names him as the one whose
+substance the Son shares. Taking him as the source of the birth
+as well restores the agreement with Arius. It still gives no
+reason to assign the council a position on prior absence. For that
+we need to know who is speaking in the closing quotation and how
+the council judges the speakers.
+
 A reader might object that a Son who shares the Father’s essence
 could never have lacked existence. Consider what that reading would
 commit us to at Constantinople. The [clause on the Son in the
@@ -339,6 +352,13 @@ and no rule concludes any of those grants. This simple case of the
 comparison test survives every omission. A subset can enable no
 rule that the full set could not, and any other witness reaching
 one of the remaining claims must grant it directly.
+
+What if a reader took the denial that the Word was created as
+sufficient warrant for his divinity? That [extra inference](../../tests/test_warrant_warrant_325.py)
+leaves all 22 documents’ conclusions intact. Nicaea could now leave
+divinity implicit. Of the seven other witnesses that affirm it, only
+381 would still share a proof with Nicaea, since only 381 also grants
+the premise the reader now needs.
 
 Keep `325` fixed and withhold the attribution of begetting to the
 Father from the letter. Unlike the bare excerpts considered above,

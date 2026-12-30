@@ -29,8 +29,9 @@ premises. Fusion still meets a direct denial and the count of two still
 excludes one. OPEN records the limits of this fragment under these rules.
 The Greek comes from the local transcription of the [Early Church Texts
 edition](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml).
-I used the local mappings and source notes throughout. The external
-editions remain unconsulted.
+The calculation uses the local mappings and source notes. The
+comparison of the two Marian titles below also draws on the linked
+translation of the council.
 
 ## Whose passage supplies the union?
 
@@ -175,7 +176,7 @@ arises again when the later council names Mary.
 
 ## When can a reader leave out the explicit title?
 
-At [Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm)
+In the registered reading of [Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm)
 the shortest route to Mary’s title runs through Anathema 6. Yet to
 establish both the title and the Word’s human birth from Mary takes
 two passages whether we cite Anathema 6 or leave it out. The reason lies
@@ -326,15 +327,26 @@ gave the title in 208 pooled selections. On the premises common to
 both witnesses it succeeded in exactly the 64 selections containing
 those two attributions. The other six choices were immaterial.
 
+But the [council’s second anathema](https://www.papalencyclicals.net/councils/ecum05.htm)
+already calls Mary Mother of God in the course of confessing the
+Word’s human birth. The sixth takes up the title itself and gives
+reasons for it. Is naming Mary in the first passage enough to count
+as granting the title? If it is, a reader can cite either passage.
+Across the same [256 selections](../../tests/test_occurrences.py)
+the number with a shared proof rises **from 64 to 96**, and the
+number with a pooled proof **from 208 to 224**. The full documents
+give exactly the same answers. An editor requiring a passage that
+actually defends the title has a reason to keep the narrower count.
+
 This calculation applies the [common support criterion](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title)
 to passage costs. A proof survives comparison exactly when every
 witness supplies each of its direct premises. For each minimal set of
-premises sufficient for the conclusion, collect the passages needed
-wherever a link is missing. If even one witness lacks a premise in
-its full mapping, discard that route. Otherwise the collected passages
-suffice, and any selection realizing that route must include them,
-since each grant has one locator per witness. Every successful selection
-contains such a route. Taking the shortest unions therefore gives all
+premises sufficient for the conclusion, each witness needs a passage
+for each missing premise. If even one witness lacks a premise in
+its full mapping, that route fails. Otherwise we can choose among
+[occurrences](../registry/README.md#when-one-claim-occurs-twice) at
+each witness. Every successful selection contains such a route.
+Taking the shortest unions across those choices gives all
 the [minimum additions](../../casaubon/crosswalk.py), counting a passage
 only once even when it supplies several premises.
 

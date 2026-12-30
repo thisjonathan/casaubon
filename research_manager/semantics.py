@@ -1,4 +1,4 @@
-"""Freeze the declared language and observable single-document consequences."""
+"""Freeze the language, passage assignments and single-document consequences."""
 
 import sys
 
@@ -28,6 +28,13 @@ for phrase in d.PHRASES:
 for key, doc in d.DOCS.items():
     known = d.close([key])
     data['grants ' + key] = sorted(doc.claims)
+    # Run the same probe on checkouts predating occurrence annotations.
+    if hasattr(doc, 'occurrences'):
+        rows = [[o.locator, o.literal, o.role, o.grant, o.speaker, o.grammar]
+                for o in doc.occurrences]
+    else:
+        rows = [[loc, p, 'unspecified', True, None, None] for p, loc in doc.claims.items()]
+    data['passages ' + key] = sorted(rows, key=json.dumps)
     data['closure ' + key] = sorted(known)
     # Missing entries mean OPEN on both orientations of a well-formed atom.
     for atom in data['atoms']:

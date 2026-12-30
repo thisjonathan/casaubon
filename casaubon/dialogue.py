@@ -85,8 +85,9 @@ def validate():
     if len(TERM_SORT) != sum(map(len, SORTS.values())):
         raise ValueError("A term appears at two sorts.")
     for key, doc in DOCS.items():
-        for literal, locator in doc.claims.items():
-            text = _grant_text(literal)
+        for item in doc.occurrences:
+            text = _grant_text(item.literal)
+            locator = item.locator
             try:
                 require_canonical(text)
             except SortError as error:

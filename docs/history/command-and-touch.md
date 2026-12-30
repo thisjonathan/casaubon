@@ -613,123 +613,104 @@ reading of both early prohibitions.
 
 ### What would count as a change of gloss?
 
-Suppose Maximus never changed his mind about how the girl rose,
-yet came to give a different explanation of why Cyril said “one.”
-At 101A–D in *Opusculum* 8
-the burning iron could explain how the hand gives life while the
-disclosure of union explains Cyril’s choice of words. To test that
-possibility, keep the bodily reading in 7 and look for one divine
-efficacy and continuing human action in all four works. What would
-support the joint gloss alone in 8 and 7 and the divine gloss alone
-in the *Disputation* and 9?
+“He shews that there was one kindred operation through both.”
+When Maximus cites Cyril on John 6:53 (book IV, pp. 418–419 in the
+English translation), what does he understand by **one**? The
+strongest evidence for a change of reading lies in what he finds
+in **both**. In *Opusculum* 7 (PG 91, 85C–88A) the command displays
+divinity and the touch humanity. Their concurrence explains why
+Cyril might speak of the two activities together. In the reply to
+Pyrrhus the comparison runs between two ways of giving life. On the
+dossier’s reading Maximus singles out what they have in common,
+the divine activity the Word shares with the Father.
 
-With both later identifications accepted, there is just one minimal
-answer. To the arguments from iron and cooperation add the inference
-from lesson to reference. It works in both early passages because
-each gives its own reason for saying that the singular teaches union.
+Yet the two comparisons with fire allow a different history.
+In *Opusculum* 8 (101A–D) iron burns because it is united to fire.
+If the flesh likewise gives life by union with the Word, Maximus
+already has a reason to find the same divine power in touch and
+command. The exercise of that power through a human hand could
+itself disclose the union of the activities. When fire burns directly
+or through matter in *Opusculum* 9 (124C–125C), the emphasis shifts
+from what enables the iron to burn to what stays the same as the
+medium changes. Maximus could make that shift while taking “one”
+to mean divine activity alone throughout. What would favor van Loon’s account here is
+wording that explains why Cyril **groups the two activities under
+one expression**. Merely saying that the operation makes their
+union manifest leaves the objection standing.
 
-Why insist on the absence of rival support? A reader who also lets
-efficacy determine reference can now defend **both glosses in each
-early work**. Every passage still supports the gloss assigned to it
-in the proposed chronology, yet the same evidence would sustain divine
-reference throughout. Conversely, demanding that Maximus explicitly
-reject the rival everywhere asks too much of these excerpts. Even if
-we extend both early prohibitions to divine reference alone, neither
-later record denies the joint gloss. The objection to one operation
-natural to both natures in the *Disputation* at 344A–345C would have
-to reach even a reading that preserves two distinct activities in
-union. The dossier gives us no such extension.
+To see how much turns on the wording, suppose all four works agree
+that one divine power gives life while the hand acts humanly. If
+we count touch and voice among the body’s own acts in 7, two steps
+are needed in our comparison to secure that agreement. The iron in
+8 and the cooperation of the flesh in 7 must each establish that
+the hand conveys the very power of the command.
+With the dossier’s later identifications accepted, just one further
+step gives the proposed change. In each early work let the lesson
+about union tell us what Cyril names, the two activities exercised
+together.
 
-In the [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash)
-we can specify the work in which each conclusion must hold. We
-combine the steps needed for one proof of each required conclusion,
-then discard any choice that also proves a forbidden one. Here it
-suffices for the rival to remain open. A historian would need further
-evidence to speak of a repudiation.
+Why ask whether the early works also support a rival gloss? By the
+[shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash),
+an inference we allow in one passage is available wherever its
+premises recur. Let the cause of the miracle determine the meaning
+of “one” and we can defend **both glosses in each early work**.
+Every positive claim in the proposed chronology survives, yet we
+can now defend divine reference throughout. Conversely, someone who
+suspends judgment on both early glosses can agree that divine
+reference remains open. To distinguish the change from both rivals
+we must ask both questions in either early work. We need support
+for the joint gloss alone early and for the divine gloss alone later.
 
-Could we go further and place the **first support for divine reference**
-in the second of the two early works? Keep the bodily reading in 7
-and the full later glosses, but set aside for a moment the demand
-for common efficacy throughout. If 8 comes first, a reader can take
-the iron to explain how the flesh gives life without identifying
-the power of touch with that of the command. Suppose the reader
-accepts that identification on the strength of cooperation in 7
-and takes the power to be what Cyril names. Divine reference then
-stays open in 8 and receives unopposed support in 7. Reverse the
-order and the reader can obtain
-the same sequence by accepting the inference from iron and withholding
-the one from cooperation. Both readings construe the early prohibitions
-narrowly enough to allow divine reference.
+Lack of support for the rival falls short of repudiation.
+Even if we read the early prohibitions
+broadly enough to exclude divine reference, we cannot trace a
+corresponding repudiation of the joint gloss in the later extracts.
+The objection at 344A–345C to a single operation natural to both
+natures leaves room for two distinct activities exercised in union,
+and neither later record denies that reading.
 
-No single reading gives that sequence in both orders. It would have
-to leave divine reference open in 8 when 8 comes first and support
-it there when 8 comes second. A reader who asks only for **one
-divine power in the first work** can accept both inferences. Neither
-work alone needs both, so looking for an identical minimum in the two
-orders would miss the one way of meeting both demands with the fewest
-concessions.
+Reversing the order of 8 and 7 leaves the same three steps necessary
+and sufficient for the early contrast with the later works. A finer
+chronology fares worse. Suppose we read the prohibitions narrowly
+and infer meaning from power. To leave divine reference open in the
+first work and find unopposed support in the second, we must relax
+our demand for common efficacy and grant only the second work’s
+argument for it, cooperation if 7 comes second, iron if 8 does.
+No single reading survives the swap. To establish one divine power
+in whichever work comes first, however, we need both arguments,
+though each alone suffices in its own work. Once we grant both,
+the inference to divine reference applies equally to both, however
+securely we date them.
 
-Once we grant both inferences, the step from power to reference
-would give us the divine gloss in both works at once. Even a secure
-date for each would then fail to place its onset in the second.
-Van Loon’s contrast between the early and later glosses survives
-because it asks the same of both early works in either order,
-so the three steps from iron, cooperation and the lesson of union
-still suffice and all three remain necessary. The rival who finds
-divine reference throughout can equally well accept either order.
-What divides these readers at 101A–D is whether disclosing the union
-tells us what Cyril names or whether the power that gives life does.
+The same difficulty reaches into the later works. Take
+[the fire acting through matter](#does-fire-acting-through-matter-explain-the-singular)
+in 9 to explain how the hand conveys life. The constancy of the
+fire’s power would further explain why touch and command are equally
+effective. Even if the [reply itself](#how-much-does-the-reply-concede)
+establishes that much, Maximus could still be entertaining his
+opponent’s gloss for argument’s sake. In each passage we now have
+three facts about the miracle. Touch gives life, the same divine
+power acts through both means, and the hand moves humanly. **Each
+early work already supplies all three.** Any general inference from
+these facts that remains valid as evidence accumulates would supply
+the divine gloss there too.
 
-How could we tell whether Maximus changed his reading? Someone who
-accepts both glosses can agree with van Loon that the early singular
-names the union. Someone who suspends judgment on both can agree
-that the evidence leaves the divine gloss open. Only by asking about
-**both** glosses in either early work can we distinguish the proposed
-change from both rivals, whichever work came first.
+What could distinguish the later passages is the use Maximus makes
+of the comparison in his own explanation of Cyril’s words. At
+[PG 91, 344A–D](https://migne.app/pg/91/disputatio/) the division
+of speeches must put the identification with the Father’s activity
+in Maximus’s answer about “one.” At [124C–125C](https://migne.app/pg/91/opuscula/)
+the decisive wording would introduce the change of medium to explain
+why Cyril calls the operation one. I have checked the local summaries
+and search cues only. The phrase *δι᾿ ὕλης* (“through matter”) fits
+an account of how the power reaches the girl just as well.
 
-The two later passages pose different problems for this chronology.
-Suppose we accept the dossier’s reading of the reply to Pyrrhus at
-344A–D but take [the fire acting through matter](#does-fire-acting-through-matter-explain-the-singular)
-in *Opusculum* 9 only to explain how the Word gives life through
-the hand. We still need a reason to identify the power of the touch
-with that of the command. Grant that fire burns with the same power
-in either medium and the account of the miracle is complete in all
-four works. What Cyril means by “one” in 9 remains open. With the
-reply taken at full strength, the smallest addition to the three
-early steps is the dossier’s full gloss in 9, which settles both
-the identity of the power and the meaning of the singular there.
-
-Now let the [reply itself](#how-much-does-the-reply-concede) come
-into question. Even if Maximus affirms the same divine efficacy in
-command and touch, he might take up the identification with the
-Father’s activity only for the sake of argument. A firm identification
-in 9 would then tell us how he reads Cyril there, but could hardly
-turn a concession to Pyrrhus into an assertion of his own. Conversely,
-even an unequivocal assertion in the reply would leave us to explain
-why the analogy in 9 should settle the meaning of “one.”
-
-The obstacle to filling either gap is the very agreement about
-efficacy that made the chronology attractive. If the power that
-restores life determines what Cyril names, that inference works
-wherever we have established the same power in command and touch.
-It recovers **both later glosses** even if we withhold both local
-identifications, but it also gives us divine reference alongside
-the joint gloss in **both early works**. By the shared permissions
-argument, once a general inference would establish a forbidden
-rival anywhere, every passage that needs its conclusion must have
-some other warrant. Here the only such warrants are the two local
-identifications. Together with the three early steps they form the
-unique minimal addition to the bodily reading in 7.
-
-The historical burden thus falls on two different connections.
-At [PG 91, 344A–D](https://migne.app/pg/91/disputatio/) the turn
-of speech must show whether Maximus adopts the gloss himself.
-At [124C–125C](https://migne.app/pg/91/opuscula/) the wording must
-connect the comparison to what Cyril calls one. The cue *δι᾿ ὕλης*
-alone fits an explanation confined to the transmission of power.
-If either connection fails, the selected passages cease to support
-the full contrast on these terms. That gap gives us no reason to
-attribute a denial of the gloss to Maximus.
+If the reply is secure, accepting the dossier’s full reading of 9
+is the only addition needed to the three early steps, since it
+establishes both efficacy and reference. If both later readings are
+in question, the only minimal solution adds both identifications.
+Without either one, we can still explain how the girl rose while
+leaving open what Maximus thought Cyril meant in that passage.
 
 ### Would the disagreement survive the loss of either early work?
 

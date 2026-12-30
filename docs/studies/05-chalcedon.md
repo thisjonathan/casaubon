@@ -495,6 +495,31 @@ The same difficulty arises even when there is no clash. If Chalcedon
 supplies a premise, a pooled answer alone cannot tell us whether
 Vincent supplies it too.
 
+The same caution applies within a single document. What does
+Chalcedon share with [Nestorius](../../sources/04-ephesus/case.json)?
+The [Definition](https://www.papalencyclicals.net/councils/ecum04.htm)
+excludes those who make the divinity of the Only-begotten passible.
+Then the bishops speak in their own voice of the one Son as truly
+God. Both statements matter to the comparison with Nestorius. A
+reader citing the council’s judgment as a whole has warrant for
+both, since the exclusions lead straight into the confession.
+A reader citing only what the bishops say in the final formula
+would have to explain how confessing divinity there excludes divine
+suffering. Our rules supply no such inference. The need for two
+citations thus depends on what the citation promises to show.
+
+Vincent’s *non confundendo* qualifies his *uniendo se homini*.
+Could a reader keep the qualification and still hear the affirmation
+of union? The [three separate grants](../../tests/test_warrant_warrant_Vincent14.py)
+give a precise limit to our answer. None follows from a rule and
+together they trigger none. Consequently each of the 63 comparisons
+obtained by withdrawing one grant and choosing one of 21 partners
+gives exactly the same losses on common grounds as on independent
+conclusions. Withholding union leaves Vincent with no agreement at
+all with Cyril’s letter, Constantinople III or the declaration of
+1994. Any recovery of union from the force of the Latin qualification
+would have to enter through the reading of the sentence itself.
+
 ## Ask the same question twice
 
 What can each reader establish independently? V accepts the full

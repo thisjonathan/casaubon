@@ -51,18 +51,19 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=
     # Withdrawal can only disable proofs. Include direct leaves even when
     # the same sign also follows by a rule or from another document.
     routes = {claim for q in queries for sign in (q, flip(q)) for claim in _routes(graph, sign)}
-    grants = {(key, claim): f"{key} · {locator}" for key in documents
-              for claim, locator in DOCS[key].claims.items()}
-    # Select units by proof relevance, then include all their grants.
-    units = {(d, p): (d, DOCS[d].claims[p]) if passages else (d, p) for d, p in grants}
-    relevant = {unit for (_, claim), unit in units.items() if claim in routes}
+    # Withdrawing a sign removes all its uses in that witness. Withdrawing
+    # a passage leaves the other occurrences available to the proof.
+    units = {(key, claim, loc): (key, loc if passages else claim) for key in documents
+             for claim, loc in DOCS[key].grant_locations()}
+    relevant = {unit for (_, claim, _), unit in units.items() if claim in routes}
     links = _excerpt_index(documents) if excerpts else None
     eligible = {}
-    for key, claim in sorted(grants):
-        unit = units[key, claim]
+    for key, claim, locator in sorted(units):
+        unit = units[key, claim, locator]
         if unit not in relevant:
             continue
-        locator = DOCS[key].claims[claim]
+        if not passages:
+            locator = DOCS[key].claims[claim]
         grant = dict(document=key, claim=claim, locator=locator, url=DOCS[key].url)
         if links is not None:
             grant["excerpts"] = links[key, claim]
@@ -88,8 +89,8 @@ def analyze(query, *, docs, max_checks=DEFAULT_CHECKS, excerpts=False, passages=
                 return report
             removed = frozenset(subset)
             # Collapse identical claims only after filtering their attributions.
-            survivors = {pair[1]: origin for pair, origin in grants.items()
-                         if units[pair] not in removed}
+            survivors = {p: f"{key} · {loc}" for (key, p, loc), unit in units.items()
+                         if unit not in removed}
             known = close(local=survivors)
             verdicts = tuple(status(known, q) for q in queries)
             report["checked"] += 1

@@ -128,9 +128,10 @@ The following checks apply to both the checked-in sources and
   alphanumeric. The dialogue reserves `seven` and `none`.
 * Each document has exactly a nonblank string `title`, an HTTPS `url` with
   a host, and a nonempty `passages` object. Give each nonblank locator a
-  nonempty list of signed literals. Duplicate JSON keys at any level and
-  repeated signed literals within a document raise `ValueError`. Different
-  documents may share grants. Input order within a case is preserved.
+  nonempty list of occurrences. A signed literal alone records a grant
+  whose argumentative role remains unspecified. One claim can occur at
+  several locators. An exact duplicate within a passage or a duplicate
+  JSON key at any level raises `ValueError`. Input order is preserved.
 * After JSON escapes are decoded, the question, title, URL and passage
   locators must each be encodable as UTF-8. For example, the passage entry
   `"\ud800": ["union"]` raises `ValueError` during discovery because the
@@ -164,6 +165,45 @@ python3 -m casaubon check
 
 The comparison does not type-check proofs. See the
 [Agda guide](../../agda/README.md#what-the-check-establishes) for that step.
+
+### When one claim occurs twice
+
+In [Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm)
+the council calls Mary Mother of God while discussing two births in
+Anathema 2. In Anathema 6 it explains why the title applies. The
+[registered reading](../../sources/06-one-nature/case.json) grants the title
+in 6 alone. This alternative illustrates the two entries inside
+`passages`, omitting the other grants for clarity.
+
+```json
+{
+  "Anathemas 2–3": [
+    {"literal": "theotokos(mary)", "role": "presupposed", "grant": true,
+     "speaker": "council", "grammar": "apposition"}
+  ],
+  "Anathema 6": [
+    {"literal": "theotokos(mary)", "role": "argued", "grant": true,
+     "speaker": "council", "grammar": "predicate"}
+  ]
+}
+```
+
+An annotated entry requires `literal`, `role` and a Boolean `grant`.
+The roles are `asserted`, `presupposed`, `quoted`, `conceded` and
+`argued`. The optional speaker and grammatical description are
+nonblank strings. Whether an occurrence supplies a premise is a
+separate editorial choice. A quotation with `"grant": false` remains
+visible in `Document.occurrences` and the annotated `source --json`
+report without putting the quoted claim into the speaker’s argument.
+
+`Document.claims` retains the first granting locator for a single
+proof and older exports. `grant_locations()` lists every distinct
+grant and locator pair. `passage_grants()` groups the grants by
+passage. The [proof search](../../casaubon/provenance.py) can use
+either occurrence. A passage withdrawal can leave the claim in place,
+whereas withdrawing the document’s grant removes both routes.
+The [256 selections](../research/catalog-sufficiency.md#what-can-gregory-and-the-council-prove-on-the-same-grounds)
+show the cost of keeping only the first or the second occurrence.
 
 ### Look up a draft case
 

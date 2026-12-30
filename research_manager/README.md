@@ -544,7 +544,11 @@ Trusted verification compares a [semantic inventory](semantics.py)
 between the two disposable checkouts for changes to Casaubon Python
 modules, case mappings or `agda/Councils.agda`. It checks all declared
 sorts, predicates, rule premises and conclusions, rule order, council
-defaults, phrase readings and signed document grants. It also records
+defaults, phrase readings and signed document grants. The `passages`
+entry for each document records every occurrence with its locator,
+role, grant decision, speaker and grammatical description. Moving a
+title to another paragraph or recording a second use can change a
+shared proof even when the verdicts stay fixed. The probe also records
 the closure and both query orientations of every ground atom for each
 document in isolation. The absence of an answer row means OPEN on
 both orientations. Each changed entry appears in the verification

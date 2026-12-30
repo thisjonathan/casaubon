@@ -48,6 +48,25 @@ class SemanticGate(Repo):
     def test_documentation_only_edit_in_module(self):
         self.assertEqual(self.check("# editorial comment")["status"], "pass")
 
+    def test_partition_without_a_change_of_verdict(self):
+        result = self.check(
+            "DOCS['1994'].claims['christotokos(mary)'] = 'titles'\n"
+            "DOCS['1994'].claims['theotokos(mary)'] = 'titles'"
+        )
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual(set(result["delta"]), {"passages 1994"})
+
+    def test_repeated_use_without_new_grants(self):
+        result = self.check(
+            "from dataclasses import replace\n"
+            "from casaubon.registry import Occurrence\n"
+            "doc = DOCS['553']\n"
+            "other = Occurrence('theotokos(mary)', 'Anathemas 2–3', 'presupposed')\n"
+            "DOCS['553'] = replace(doc, _records=doc.occurrences + (other,))"
+        )
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual(set(result["delta"]), {"passages 553"})
+
     def test_profile_selection(self):
         for path in ("sources/02-trial/case.json", "casaubon/language/phrases.py",
                      "agda/Councils.agda"):

@@ -45,7 +45,7 @@ def _direct_origins(books):
     origins = {}
     for key in books:
         doc = DOCS[key]
-        for claim, locator in doc.claims.items():
+        for claim, locator in doc.grant_locations():
             origins.setdefault(claim, []).append(dict(document=key, locator=locator, url=doc.url))
     return origins
 

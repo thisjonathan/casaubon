@@ -47,6 +47,18 @@ explaining the plural and deciding who did the work.
   A reply can meet an objection about several gods while leaving the
   choice of a plural unexplained.
 
+Which plural do the students hear explained? In
+[*Genesis Rabbah* 8.9](https://he.wikisource.org/wiki/בראשית_רבה_ח_ט)
+the reply about later births repeats *בצלמנו כדמותנו*, “in our image,
+after our likeness”. The same words recur in [22.2](https://he.wikisource.org/wiki/בראשית_רבה_כב_ב)
+when the question concerns Eve and Cain. The formula can explain who
+participates in a birth without identifying whom God addressed.
+A [commentary on the parallel discussion](https://www.sefaria.org/Genesis.1.27?with=Quoting+Commentary)
+goes further. On the reading in *Ohr LaYesharim*, the couple of verse
+27 already exists when God speaks the invitation of verse 26. Adam
+and Eve can now answer “let us make”. The reversal of narrative order
+is what makes those addressees available.
+
 [Babel](babel.md) gives us a second invitation, “let us descend.”
 This time the singular verb that one reader cites in reply comes
 *before* the plural. The order matters if we want to say how the
@@ -83,6 +95,11 @@ with the declaration and the denial of divine suffering with Nestorius.
 In [Where should a quotation begin?](where-to-begin.md), moving the
 boundary back just one paragraph cuts off both routes. A second move
 restores the same loop by way of Cyril.
+
+In [Why read the next chapter of Vincent?](gregory-and-vincent.md)
+the calculation suggests where to widen an excerpt. Vincent’s
+analogy with a bishop’s mother shows why it matters *when* Christ
+was one person, a question the count alone leaves open.
 
 ## How far does a quotation carry?
 

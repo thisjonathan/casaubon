@@ -8,7 +8,7 @@ import sys
 
 from .corpus import RULES
 from .dialogue import clashes, close, flip, status, typed
-from .provenance import build_graph, minimal_requirements
+from .provenance import build_graph, minimal_requirements, passage_routes
 from .registry import DOCS
 from .sensitivity import _selection
 from .supports import _cut_family, _omissions, _signed_claims, _subgraph
@@ -262,13 +262,10 @@ def clash_requirements(query, *, docs=(), assumptions=(), rules=(), omissions=()
         grants = [route for route in grants if withheld.isdisjoint(route)]
     # Project only documentary coordinates. A surviving permission can
     # make one route strictly larger once two grants share a locator.
-    def passage(item):
-        if isinstance(item, str):
-            return item
-        doc, claim = item
-        return doc, DOCS[doc].claims[claim]
-
-    passages = minimal(map(passage, route) for route in grants)
+    passages, left = passage_routes(grants, max_checks - report["checked"])
+    report["checked"] = max_checks - left
+    if passages is None:
+        return report
 
     def separate(route):
         return (tuple(sorted(x for x in route if isinstance(x, tuple))),
@@ -391,17 +388,14 @@ def _shared_graph(books, withheld, unit):
     for claim, steps in _after_omissions(build_graph(books), withheld).items():
         suppliers = [s for s in steps if "document" in s]
         alternatives = []
-        if suppliers and len(suppliers) == len(books):
-            # Each document grants a sign at most once. Private leaf keys
-            # distinguish its suppliers from the sign used by rule steps.
-            leaves = []
+        if suppliers and {s["document"] for s in suppliers} == set(books):
+            # Conjoin witnesses, but allow a choice of occurrences in each.
             for step in suppliers:
                 doc = step["document"]
                 leaf = (doc, claim)
                 key = claim if unit == "grant" else step["locator"]
-                graph[leaf] = [dict(document=doc, locator=key)]
-                leaves.append(leaf)
-            alternatives.append(dict(premises=leaves))
+                graph.setdefault(leaf, []).append(dict(document=doc, locator=key))
+            alternatives.append(dict(premises=[(doc, claim) for doc in books]))
         alternatives.extend(s for s in steps if "rule" in s
                             and all(p in graph for p in s["premises"]))
         if alternatives:

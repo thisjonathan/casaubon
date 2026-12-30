@@ -96,3 +96,10 @@ of the birth. They do not tell us whether the earlier statement of
 union must travel with it too. The middle row locates the cost of
 stopping there. We have read enough to dispense with a title as a
 premise, yet too little to see the argument shared with Cyril.
+
+Which further questions could recover the loop in that middle row?
+Of the remaining 60, none suffices alone. Exactly one pair works,
+human birth from Mary and the identity of her child with the Word.
+If we count the [earlier use of *Theotokos* at Constantinople II](../research/catalog-sufficiency.md#what-can-gregory-and-the-council-prove-on-the-same-grounds),
+human birth alone suffices. The [same search](../../tests/test_occurrences.py)
+then finds the title beside the birth in the council’s account.

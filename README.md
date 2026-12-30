@@ -159,6 +159,12 @@ below follows a different question through the collection.
 
 ## Selected studies
 
+**[Why read the next chapter of Vincent?](docs/history/gregory-and-vincent.md)**
+A search for a missing inference singled out two passages among 231
+pairs. The next chapter of one work contains an argument running in
+the opposite direction. Vincent starts from the unity of Christ’s
+person to explain why Mary can be called Mother of God.
+
 How can 96 different profiles of evidence give the same five answers?
 The [Quotient view](docs/visualize.md#what-can-another-question-distinguish)
 follows the questions that distinguish them.

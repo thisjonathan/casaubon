@@ -135,7 +135,7 @@ class RegistryStructureTests(unittest.TestCase):
 
     def test_passage_lists_and_duplicate_keys(self):
         for passages in ({" ": ["union"]}, {"§8": []}, {"§8": "union"}, {"§8": {}},
-                         {"§8": ["union", "union"]}, {"§1": ["union"], "§8": ["union"]}):
+                         {"§8": ["union", "union"]}):
             with self.subTest(passages=passages):
                 self.rejected(self.trial(passages=passages), "Trial", "passage")
         path = self.trial()
@@ -143,6 +143,12 @@ class RegistryStructureTests(unittest.TestCase):
         path.write_text(raw.replace('"§8 · θέλημα":', '"§8 · θέλημα": [], "§8 · θέλημα":'),
                         encoding="utf-8")
         self.rejected(path, "duplicate JSON key", "§8 · θέλημα")
+
+    def test_two_locators_for_one_grant(self):
+        self.trial(passages={"§1": ["union"], "§8": ["union"]})
+        doc = registry.discover(self.root)[1]["Trial"]
+        self.assertEqual(doc.claims, {"union": "§1"})
+        self.assertEqual(list(doc.grant_locations()), [("union", "§1"), ("union", "§8")])
 
     def test_reserved_documents_and_case_selectors(self):
         for code in ("seven", "none"):

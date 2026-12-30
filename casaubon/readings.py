@@ -8,11 +8,11 @@ import sys
 from . import catalog, dialogue
 from .language import parse_phrase, reading_delta as reading_delta
 from .language.comparison import _environment
-from .provenance import build_graph, minimal_requirements
+from .provenance import build_graph, minimal_requirements, passage_routes
 from .sensitivity import _selection
 from .supports import _omissions, _subgraph
 from .terms import require_canonical
-from .theory import closure, minimal
+from .theory import closure
 
 _DEFAULT_CHECKS = 10_000
 _PASSAGE_FIELDS = ("id", "language", "locator", "url", "excerpt", "gloss", "reading")
@@ -371,14 +371,14 @@ def _restricted_proofs(origins, withheld):
     return known
 
 
-def _passage_family(routes):
+def _passage_family(routes, budget):
     # Keep permissions in the inclusion test even when locators coincide.
-    projected = minimal(
-        {(doc, dialogue.DOCS[doc].claims[claim]) for doc, claim in evidence} | set(rules)
-        for evidence, rules in routes)
+    projected, remaining = passage_routes((evidence + rules for evidence, rules in routes), budget)
+    if projected is None:
+        return None, remaining
     pairs = ((tuple(sorted(x for x in route if isinstance(x, tuple))),
               tuple(sorted(x for x in route if isinstance(x, str)))) for route in projected)
-    return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair)))
+    return tuple(sorted(pairs, key=lambda pair: (len(pair[0]) + len(pair[1]), pair))), remaining
 
 
 def _requirement_graph(code, local, tokens):
@@ -402,7 +402,11 @@ def _requirements(graph, claim, optional, withheld, omitted, max_checks, tokens)
         for sign, family in result["families"].items():
             routes = tuple((evidence, rules) for evidence, rules in family
                            if omitted.isdisjoint(evidence) and withheld.isdisjoint(rules))
-            scales = {"grant": routes, "passage": _passage_family(routes)}
+            passages, remaining = _passage_family(routes, max_checks - result["checked"])
+            result["checked"] = max_checks - remaining
+            if passages is None:
+                return dict(truncated=True, checked=result["checked"], families=None)
+            scales = {"grant": routes, "passage": passages}
             if tokens:
                 # Keep the labels through passage minimization, then separate them.
                 for unit, pairs in scales.items():

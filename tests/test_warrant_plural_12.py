@@ -5,6 +5,15 @@ from casaubon import plurals
 
 
 class BabelReportTests(unittest.TestCase):
+    def test_second_supplier_after_withdrawing_julian(self):
+        permissions = {"identify_rank", "identify_character"}
+        rows = plurals.babel_reports()
+        sources = {"IV.15": rows["target"], "X": {"character_difference"}}
+        trial = plurals.compare_babel_sources(sources, permissions)
+        self.assertEqual(trial.suppliers["moral_corruption"], {"IV.15", "X"})
+        self.assertEqual(trial.suppliers["equal_honour"], {"IV.15"})
+        self.assertFalse(trial.witnesses["Julian"])
+
     def test_fixed_reconstruction_across_genealogies(self):
         sources = {"X": {"resemblance", "character_difference"},
                    "Y": {"equal_honour", "moral_corruption"}, "A": {"resemblance"}}

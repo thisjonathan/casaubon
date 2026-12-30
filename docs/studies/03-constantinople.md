@@ -267,6 +267,39 @@ essence and procession from the Father. Joining the articles therefore
 adds one independent loop. Every premise along the path was available
 before the editor joined them.
 
+### What if we admit every question?
+
+Across **all 65 reachable affirmations and denials**, that circuit
+accounts for the only independent loop in the 22 documents’ agreement
+on conclusions. We can also say exactly when a circuit of agreements
+between passages reaches it. The editor must keep the two articles
+of 381 together. Every other document may be divided along its
+registered boundaries in any way.
+
+The [check over the field of two elements](../../tests/test_passage_scale.py)
+covers 259,840 groupings of 37 passages. Two observations do most
+of the work. First, keep the two articles apart but join everything
+else within each document. Removing the edge between the letter and
+the *Quicumque* now cuts the only path between its endpoints. No
+circuit can traverse that edge an odd number of times. Any finer
+division maps into this picture, so it cannot supply the missing
+circuit either.
+
+Conversely, when the articles stay together, each pair of premises
+needed at a corner of the triangle already occurs together there.
+Even the rest of its own document cannot replace either premise
+by inference. The circuit therefore survives when each group keeps
+only its indispensable grounds. The edge from the letter to the
+*Quicumque* belongs to no filled triangle even among all the document
+conclusions, so the circuit still counts there.
+
+The wider [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp)
+speaks of Father, Son and Spirit before saying *una est divinitas*.
+Recording one divine essence preserves the loop. Recording specifically
+that Father and Son share an essence fills it. Which of those claims
+does the preceding list of names warrant? The calculation tells us
+why the difference matters.
+
 Whether the two creeds share a premise at all turns on how we read
 the Latin *a Patre et Filio*.
 Reading the complements separately gives both creeds the same premise
@@ -286,6 +319,25 @@ would likewise need evidence that a reader took the worship the Spirit
 receives to reveal what the Spirit is.
 
 ### Can one passage of 382 speak for the letter?
+
+The letter’s affirmation of the Son’s shared essence with the Father
+and its attribution of a human mind to Christ each have four partners.
+But a reader who already has the creed of 381 can recover only the
+first from it. An editor shortening the letter for such a reader might
+therefore omit the affirmation of shared essence. That would leave
+the reader with the same conclusions while erasing the one premise
+the two texts share.
+
+Could the letter supply its own reason for that affirmation? A
+[trial inference](../../tests/test_warrant_warrant_382.py) takes the count
+of one essence as sufficient to identify the Father and Son as its
+bearers. With that permission the shorter letter still shares a proof
+with Alexandria in 362, which grants the count. Nicaea, Constantinople
+in 381 and Chalcedon grant the relation directly and lack the count.
+They lose the shared proof. The trial also assigns the relation to
+Tertullian on the strength of a count alone. Requiring the count of
+three hypostases as well spares us that last inference without
+settling whose essence the letter counts.
 
 For the circuit through the Quicumque we can narrow the citation of
 `382` to its confession of the Trinity. The same passage relates the

@@ -1,6 +1,7 @@
 """What can the Exposition leave implicit when compared with other witnesses?"""
 import unittest
 
+from casaubon.corpus import Rule
 from casaubon.registry import DOCS, ROOT
 from casaubon.supports import single_grant_comparisons
 from casaubon.theory import closure
@@ -52,3 +53,13 @@ class ExpositionOmissions(unittest.TestCase):
                                   ("Hypothetical human birth", TITLE, trial)):
             self.assertIn(f"| {label} | `{grant}` | {len(row['separate'])} | "
                           f"{len(row['common'])} |", lines)
+
+    def test_supplied_rules_and_one_shot_inputs(self):
+        rules = {"deny": Rule(("p",), "!q", "trial")}
+        report = single_grant_comparisons(iter(["p"]), {"other": iter(["p", "q"])}, rules)
+        for measure in ("separate", "common"):
+            self.assertEqual(report[measure], {"other": {"p", "!q"}})
+            self.assertEqual(report["withdrawals"]["p"][measure], report[measure])
+        rules["cycle"] = Rule(("!q",), "p", "trial")
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            single_grant_comparisons([], {}, rules)
