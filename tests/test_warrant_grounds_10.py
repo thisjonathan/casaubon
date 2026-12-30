@@ -3,7 +3,7 @@ from itertools import combinations, product
 import unittest
 
 from casaubon import agreement, theory
-from tests.test_agreement_topology import GRANTS, P, T, close, measure, skeleton
+from tests.test_agreement_topology import GRANTS, M, P, T, close, measure, skeleton
 
 
 def square(grants):
@@ -68,6 +68,38 @@ class EndpointRelations(unittest.TestCase):
             a, lower, upper, b = square(left)
             expected = agreement.endpoint_contributions(a, lower, b, upper)
             self.check_labels(left, right, (P, T), expected, int(event), 0, int(event))
+
+    def check_upper(self, left, right, questions, expected, gains):
+        compare = getattr(agreement, "upper_contributions", None)
+        self.assertTrue(callable(compare), "Missing agreement.upper_contributions")
+        vocabulary = frozenset().union(*left.values(), *right.values())
+        requirements = theory.supports(vocabulary).requirements
+        result = compare(left, right, requirements, iter(questions))
+        self.assertEqual((result["supplier_gain"], result["premise_gain"]), gains)
+        self.assertEqual(sum(gains), result["above"])
+        self.assertEqual(result, dict(expected, combined_suppliers=expected["intermediate"] + gains[0],
+                                      supplier_gain=gains[0], premise_gain=gains[1]))
+
+    def test_upper_title_support(self):
+        divine = {"god(word)"}
+        title = {"born(child,mary,human)", "sameperson(child,word)"} | divine
+        sides = ["ac", "bc"]
+        expected = agreement.endpoint_contributions(sides + ["ab"], sides, sides, ["abc"])
+        self.assertEqual((expected["above"], expected["below"]), (1, 0))
+        # Even a direct title at c cannot complete the other witnesses' argument.
+        for extra, direct, gains in ((set(), set(), (1, 0)), (divine, set(), (0, 1)),
+                                     (divine, {T}, (0, 1))):
+            with self.subTest(left_at_c=extra, direct=direct):
+                left = {"a": title | {P}, "b": title | {M}, "c": {P, M} | extra}
+                right = {"a": {P}, "b": {M}, "c": {P, M} | (title - extra) | direct}
+                self.check_upper(left, right, (P, M, T), expected, gains)
+
+    def test_553_upper_contributions(self):
+        left = {k: GRANTS[k] for k in ("Gregory101", "Cyril12", "553", "1994")}
+        right = left | {"553": (left["553"] - {T}) | {P}}
+        a, lower, upper, b = square(left)
+        expected = agreement.endpoint_contributions(a, lower, b, upper)
+        self.check_upper(left, right, (P, T), expected, (0, 0))
 
     def test_same_claim_different_supports(self):
         cross, mind = "crucified(word,human)", "mind(word)"

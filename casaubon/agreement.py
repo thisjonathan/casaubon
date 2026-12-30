@@ -544,6 +544,30 @@ def _claim_supports(requirements, questions):
         yield q, ordered({frozenset(s) for s in requirements[q]})
 
 
+def _labelled_relations(left, right, requirements, questions):
+    """Compute the original square and both intermediate relations together."""
+    if left.keys() != right.keys():
+        raise ValueError("Expected the same witnesses at both endpoints")
+    pooled = {k: left[k] | right[k] for k in left}
+    a, b, lower, upper = [], [], [], []
+    fixed, combined = [], []
+    for _, supports in _claim_supports(requirements, questions):
+        # Keep all routes until the labels have been compared. Even a
+        # contained supplier set may be the only one with a matching label.
+        xs = [set(_suppliers(left, s)) for s in supports]
+        ys = [set(_suppliers(right, s)) for s in supports]
+        a.extend(xs)
+        b.extend(ys)
+        for x, y in zip(xs, ys):
+            lower.append(x & y)
+            combined.append(x | y)
+        fixed.extend(x & y for x in xs for y in ys if x and y)
+        upper.extend(_suppliers(pooled, s) for s in supports)
+
+    result = endpoint_contributions(a, lower, b, upper)
+    return result, endpoint_relations(a, fixed, b, combined)
+
+
 def labelled_contributions(left, right, requirements, questions):
     """Refine endpoint_contributions for two records of the same witnesses.
 
@@ -553,29 +577,32 @@ def labelled_contributions(left, right, requirements, questions):
     different supports for the same signed question across endpoints.
     support_change and claim_change split below in that order.
     """
-    if left.keys() != right.keys():
-        raise ValueError("Expected the same witnesses at both endpoints")
-    pooled = {k: left[k] | right[k] for k in left}
-    a, b, lower, upper, fixed = [], [], [], [], []
-    for _, supports in _claim_supports(requirements, questions):
-        # Keep all routes until the labels have been compared. Even a
-        # contained supplier set may be the only one with a matching label.
-        xs = [set(_suppliers(left, s)) for s in supports]
-        ys = [set(_suppliers(right, s)) for s in supports]
-        a.extend(xs)
-        b.extend(ys)
-        lower.extend(x & y for x, y in zip(xs, ys))
-        fixed.extend(x & y for x in xs for y in ys if x and y)
-        upper.extend(_suppliers(pooled, s) for s in supports)
-
-    result = endpoint_contributions(a, lower, b, upper)
-    dimension = endpoint_relations(a, fixed, b, upper)["common_preimage"]
+    result, middle = _labelled_relations(left, right, requirements, questions)
+    dimension = middle["common_preimage"]
     support_change = dimension - result["common_preimage"]
     claim_change = result["intermediate"] - dimension
     assert support_change >= 0 and claim_change >= 0
     assert support_change + claim_change == result["below"]
     return dict(result, fixed_claim=dimension, support_change=support_change,
                 claim_change=claim_change)
+
+
+def upper_contributions(left, right, requirements, questions):
+    """Refine above in endpoint_contributions, with labelled_contributions inputs.
+
+    combined_suppliers is the equal-image dimension after uniting suppliers
+    of each fixed signed claim and minimal support across the two records.
+    supplier_gain measures the increase over the union of endpoint complexes.
+    premise_gain is the further increase from pooling each witness's grants.
+    """
+    result, middle = _labelled_relations(left, right, requirements, questions)
+    dimension = middle["equal_image"]
+    supplier_gain = dimension - result["intermediate"]
+    premise_gain = result["equal_image"] - dimension
+    assert supplier_gain >= 0 and premise_gain >= 0
+    assert supplier_gain + premise_gain == result["above"]
+    return dict(result, combined_suppliers=dimension, supplier_gain=supplier_gain,
+                premise_gain=premise_gain)
 
 
 def dowker(grants, requirements, questions):
