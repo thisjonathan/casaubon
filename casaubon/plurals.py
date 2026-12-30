@@ -182,6 +182,11 @@ class CreationExplanations:
         return compatible(families)
 
 
+def _supplier_covers(rows, suppliers) -> frozenset[frozenset[str]]:
+    """Choose one supplier per row and discard strict supersets."""
+    return minimal(product(*(suppliers[row] for row in rows)))
+
+
 def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
                           allow_later_generation: bool) -> CreationExplanations:
     """Pool turns only within each discussion, keeping the input vocabulary fixed."""
@@ -196,9 +201,8 @@ def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
             raise ValueError("Use only direct creation reply grants")
         suppliers = {p: [reply for reply, given in turns.items() if p in given]
                      for p in grants}
-        # Choose one supplier per premise. Minimize separately for each reason.
         reply_sets[name] = {
-            reason: minimal(product(*(suppliers[p] for p in reason)))
+            reason: _supplier_covers(reason, suppliers)
             for reason in reasons if reason <= grants
         }
     witnesses = {name: frozenset(covers) for name, covers in reply_sets.items()}
@@ -663,6 +667,20 @@ class BabelComparison(NamedTuple):
     suppliers: dict[str, set[str]]
     provenance: dict[str, set[str]]
     witnesses: dict[str, set[str]]
+
+    @property
+    def covers(self) -> dict[str, frozenset[frozenset[str]]]:
+        """Inclusion-minimal source sets carrying each report's original rows."""
+        return {voice: _supplier_covers(rows, self.provenance)
+                for voice, rows in babel_reports().items()}
+
+    @property
+    def disjoint_pairs(self) -> frozenset[tuple[frozenset[str], frozenset[str]]]:
+        """All minimal (Julian, target) covers with no source in common."""
+        covers = self.covers
+        return frozenset((left, right)
+                         for left, right in product(covers["Julian"], covers["target"])
+                         if left.isdisjoint(right))
 
 
 def compare_babel_sources(sources: dict[str, set[str]], permissions: set[str]) -> BabelComparison:

@@ -81,3 +81,38 @@ class BabelReportTests(unittest.TestCase):
                         q: {"X", "Y"} if q in matches else provenance[q]
                         for q in target
                     })
+
+    def test_original_report_covers(self):
+        compare = getattr(plurals, "compare_babel_sources", None)
+        self.assertTrue(callable(compare), "compare_babel_sources")
+        crossed = {"X": {"resemblance", "moral_corruption"},
+                   "Y": {"character_difference", "equal_honour"}}
+        split = {"A": {"resemblance"}, "B": {"character_difference"},
+                 "C": {"equal_honour"}, "D": {"moral_corruption"}}
+        target = split["C"] | split["D"]
+        xy, ab, cd, x = map(frozenset, ("XY", "AB", "CD", "X"))
+        rank, character = "identify_rank", "identify_character"
+        for sources, left, right, pairs in (
+            (crossed, {xy}, {xy}, set()),
+            (split, {ab}, {cd}, {(ab, cd)}),
+            # Both shortest covers use X. Longer minimal alternatives matter.
+            (dict(split, X=set().union(*split.values())), {x, ab}, {x, cd},
+             {(x, cd), (ab, x), (ab, cd)}),
+            (dict(split, A=set()), set(), {cd}, set()),
+            (dict(split, C=set()), {ab}, set(), set()),
+        ):
+            for permissions, matches in (
+                (set(), set()), ({rank}, split["C"]), ({character}, split["D"]),
+                ({rank, character}, target),
+            ):
+                with self.subTest(sources=sources, permissions=permissions):
+                    result = compare(sources, permissions)
+                    self.assertEqual(len(result), 4)
+                    self.assertEqual(result.matches, matches)
+                    self.assertEqual(getattr(result, "covers", None),
+                                     {"Julian": left, "target": right})
+                    self.assertEqual(getattr(result, "disjoint_pairs", None), pairs)
+                    self.assertEqual(result.witnesses, {
+                        voice: {s for cover in covers if len(cover) == 1 for s in cover}
+                        for voice, covers in (("Julian", left), ("target", right))
+                    })

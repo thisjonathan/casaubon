@@ -1680,11 +1680,35 @@ the same source on the original lines about resemblance and diversity.
 Withholding the inference from resemblance to equal honour removes
 the match over rank without moving a line from one source to another.
 
+If neither report survives intact, must we rely on the same sources
+to reconstruct both? In the crossed arrangement we must. Call the
+two sources X and Y. Whichever report we try to recover, one of its
+lines comes from X and the other from Y. Now suppose A preserves
+resemblance, B differences of character, C equal honour and D moral
+corruption. We still lack an intact witness to either report, yet we
+can reconstruct Julian’s argument from A and B and the targets of
+Cyril’s objections from C and D. Lose C and an editor could still
+infer equal honour from the resemblance recorded in A. That inference
+cannot replace the missing evidence for what Cyril contested.
+
+An intact witness can even obscure that possibility. Suppose X now
+preserves all four lines alongside the separate fragments A through D.
+Choosing the shortest reconstruction twice leads us back to X, though
+we could use X for either report and the fragments for the other.
+The [test for a fixed selection](../research/theory.md#a-criterion-for-a-fixed-selection)
+here asks whether we can choose one set of sources for each report
+with no name in common. It suffices to keep every cover from which
+no source can be dropped. Any two disjoint reconstructions can be
+trimmed that far without introducing a shared source.
+
 Cyril may have drawn out implications he thought Julian should accept.
 To credit Julian himself with both steps we would need wording that
 specifies the respect in which the companions resemble God and the
 direction of the change in character. The paraphrases give us neither.
-Nor does the general dependence tell us how each sentence reached us.
+
+The independence of the named sources is itself an assumption of
+the trial. Knowing how much of Julian survives through Cyril tells
+us little about how each sentence reached us.
 To distinguish the arrangements we would need to mark where Cyril
 begins and ends each quotation in IV.15, separate his reply from
 Julian’s wording and trace which lines occur together in witnesses
