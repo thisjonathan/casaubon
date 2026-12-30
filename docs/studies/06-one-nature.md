@@ -248,11 +248,14 @@ wording is **where the argument can begin and end**. We would need
 to see whether the council itself affirms union in 7–8 or merely
 reports the formula from which another speaker infers composition.
 
-The [last question of the dialogue](../../sources/06-one-nature/dialogue.txt#L15)
-shows what a comparison of conclusions can miss. Anathema 6 already
-calls Mary *Theotokos* on the editors’ reading. So does the
-[Catholic–Assyrian declaration of 1994, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L49).
-Yet the declaration also grants that Mary bore the Word in his
+### Who can still give the argument for Mary’s title?
+
+When [A asks whether Mary is *Theotokos*](../../sources/06-one-nature/dialogue.txt#L15),
+the [proof](../../agda/Sessions.agda#L796-L804) goes straight to
+[Anathema 6](../../sources/06-one-nature/case.json#L22-L24).
+The editors take both this passage and the
+[Catholic–Assyrian declaration of 1994, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L49)
+to affirm the title directly. The declaration also grants that Mary bore the Word in his
 humanity and that the Word is God. The [rule for the title](../../casaubon/corpus.py#L76-L77)
 therefore gives the two documents a second common argument as soon
 as we take the birth from 2–3 and the divinity of the same subject
@@ -277,14 +280,55 @@ only `1994` directly supplies both premises of the new argument.
 [Ephesus](../../sources/04-ephesus/case.json) and Chalcedon reach
 the Word’s human birth by identifying Mary’s child with the Word.
 They can thus use the same final rule while starting from different
-premises. [Constantinople III](../../sources/07-wills/case.json)
-and [Gregory’s Letter 101](../../sources/12-gregory/case.json)
-grant the title directly. Withholding 6 makes agreement with all
-five depend on combining passages, yet leaves the grounds shared
-with the declaration available through 2–3 and 10.
+premises. Withholding 6 makes agreement with all five depend on
+combining passages. Which of them lose an argument they once shared
+with the council?
 
-Anathema 10 alone already shares with [Leo’s Letter 28, V](../../sources/04-ephesus/README.md#god-suffered)
-the crucifixion and hence the inference to suffering in the flesh.
+To isolate the effect of omission, keep the council’s passages
+together throughout. Of the [fifteen direct grants](../../tests/test_warrant_warrant_553.py)
+in `553`, only the title can be withdrawn on its own while leaving
+every affirmation and denial derivable as before. It follows that
+all 21 comparisons of independently reached conclusions stay fixed.
+The [test for a fixed witness](../research/theory.md#when-is-a-particular-comparison-safe)
+explains where to look for a loss. Only a witness that grants the
+title directly can lose it from the common premises. For each such
+witness, we take just the premises it still shares with `553` and
+ask whether they suffice for the title.
+
+| Witness | Mary bore the Word in his humanity | The Word is God | Title from remaining common premises |
+| --- | --- | --- | --- |
+| Gregory101 | No | No | OPEN |
+| 681 | No | Yes | OPEN |
+| 1994 | Yes | Yes | SUPPORTED |
+
+The two silences differ. Where [Gregory’s Letter 101](../../sources/12-gregory/case.json#L12-L16)
+shares neither premise of the inference, [Constantinople III, Exposition following the five synods](../../sources/07-wills/case.json#L8-L15)
+shares the divinity of the Word. Even so, the common premises leave
+out the birth that connects him to Mary. Both witnesses still call
+her *Theotokos* in their own right. Only the declaration shares
+enough to recover the title once the direct argument is gone.
+
+The council might itself have grounded the title in the identity
+of the one Mary bore. To attribute that step to the council we
+would need to see whether [Anathema 6](https://www.papalencyclicals.net/councils/ecum05.htm)
+expressly gives his human birth and divinity as reasons for the
+title or simply requires its confession. The local mapping supplies
+only the title, and the catalog gives no wording for `553`. The
+linked edition remains unconsulted. On the stronger reading the
+argument shared with `1994` could already lie within 6 itself.
+
+Withholding the denial of fusion from 7–8 shows why recovery matters.
+Even with every other grant of `553` in place, A loses a premise for
+union without fusion and B loses the very objection to fusion.
+Both questions become OPEN in this fragment, while C’s numerical
+reading remains OPPOSED by the count of two. Here the omission
+changes what the council fragment can establish on its own.
+
+Although Anathema 10 helps recover the title, no other passage
+in the fragment can restore the crucifixion if we withhold it
+from 10. Yet 10 alone shares with
+[Leo’s Letter 28, V](../../sources/04-ephesus/README.md#god-suffered)
+the premise from which each can infer suffering in the flesh.
 Combining passages adds nothing to this independent comparison.
 The crucifixion matters for a different reason when we return to
 the problem of distinguishing readings.
