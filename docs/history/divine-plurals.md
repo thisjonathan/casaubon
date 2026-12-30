@@ -1059,13 +1059,32 @@ This is the [fixed selection criterion](../research/theory.md#a-criterion-for-a-
 in a simple form. Any reason on both lists will do, but here, even
 allowing anticipation, the lists have no entry in common.
 
-To see what a tally of successful answers misses, [substitute the
-consultation for Samlai’s reply to the students](../../tests/test_warrant_plural_8.py)
-while still allowing anticipation. Each discussion answers the objection
-and explains the wording just as before, but now one reason serves
-both. The substitution shows what it would take to recover a shared
-argument. To credit Samlai himself with that argument we would need
-evidence that he invoked consultation to explain the plural in 8.9.
+Even a complete list of reasons can hide what the students heard.
+In the paraphrase Samlai gives them both grounds for the anticipatory
+reading. In an [editorial trial](../../tests/test_warrant_plural_8.py),
+move just the distinction concerning the first pair into his reply
+to the visitors, leaving the students the account of the three who
+take part in later births. Since neither discussion has gained or lost
+a reason, an editor can still accept both explanations together and
+still cannot find one common to the two discussions. Yet a reader must
+now draw on **both replies** to explain the plural by generation.
+
+Suppose we also lend the students’ reply the appeal to consultation
+from *Sanhedrin*. We can once again cite a single reply that explains
+“us”. That answer conceals the division of the argument about births.
+To see it, apply the [supplier argument](../research/theory.md#a-rule-invisible-on-every-individual-document)
+to each reason separately. Choose a reply for each premise and keep
+every group from which no reply can be dropped without losing a premise.
+The students’ reply alone supplies consultation, while the pair still
+supplies generation. Withhold anticipation and only the latter explanation
+disappears.
+
+Return to the paraphrase and replace Samlai’s entire reply to the
+students with consultation. An editor who allows anticipation would
+still find both tasks fulfilled in each discussion, but now one reason
+serves both even without anticipation. To credit Samlai himself with
+that argument we would need evidence that he invoked consultation
+to explain the plural in 8.9.
 The lesson for rulers in 8.8 belongs to a different exchange.
 
 ### Why answer with the descent?

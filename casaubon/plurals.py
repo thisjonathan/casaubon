@@ -1,12 +1,12 @@
 """Local readings in docs/history/divine-plurals.md and babel.md."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import product
 from typing import NamedTuple
 
 from .corpus import Rule
 from .explore import Model
-from .theory import Basis, compatible, supports
+from .theory import Basis, compatible, minimal, supports
 
 
 @dataclass
@@ -100,8 +100,12 @@ def adequacy_rules(*, allow_later_generation: bool) -> dict[str, Rule]:
 
 @dataclass
 class CreationExplanations:
+    """reply_sets[discussion][reason] lists all inclusion-minimal reply covers."""
+
     reasons: frozenset[frozenset[str]]
     witnesses: dict[str, frozenset[frozenset[str]]]
+    reply_sets: dict[str, dict[frozenset[str], frozenset[frozenset[str]]]] = field(
+        default_factory=dict)
 
     def assignments(self, *, exclusive: bool = False) -> frozenset | None:
         """Select at least one witnessed reason per discussion.
@@ -127,13 +131,20 @@ def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
                            for turn in turns.values()))
     rules = adequacy_rules(allow_later_generation=allow_later_generation)
     reasons = supports(inputs, rules).requirements["explanation"]
-    witnesses = {}
+    reply_sets = {}
     for name, turns in replies.items():
         grants = set().union(*turns.values())
         if not grants <= inputs:
             raise ValueError("Use only direct creation reply grants")
-        witnesses[name] = frozenset(reason for reason in reasons if reason <= grants)
-    return CreationExplanations(reasons, witnesses)
+        suppliers = {p: [reply for reply, given in turns.items() if p in given]
+                     for p in grants}
+        # Choose one supplier per premise. Minimize separately for each reason.
+        reply_sets[name] = {
+            reason: minimal(product(*(suppliers[p] for p in reason)))
+            for reason in reasons if reason <= grants
+        }
+    witnesses = {name: frozenset(covers) for name, covers in reply_sets.items()}
+    return CreationExplanations(reasons, witnesses, reply_sets)
 
 
 def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | frozenset[str],
