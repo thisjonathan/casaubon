@@ -1272,25 +1272,41 @@ while Cyril places a limit on what we may claim for either Father or
 Son alone. Taken by itself, “of his own Word” would suit even a reader
 who reserved the image for the Son alone.
 
-Would that reader be able to follow the preceding argument? In
+The difficulty for that reader lies in the preceding extract,
+Nr. 83. In [§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
+the speaker calls the flesh that came to belong to the Word an image
+of the invisible God. He goes on to explain how the Word has become
+“a true image of the invisible God”. When the same quotation continues in
 [§28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L898)
-(`marcellus 2.3.28`) the Word speaks through the image and declares
-his unity with the Father. Without this image, the speaker insists,
-we could know neither the Word nor his Father. Read in that light,
-the appeal to the Word in Nr. 84 might seem to give Cyril all he
-needs. Yet the Word could disclose the Father through an image of
-himself. To reach Cyril’s conclusion by this route we would have to
-show that everyone whom the image makes known is also someone whose
-image it is.
+(`marcellus 2.3.28`), the Word speaks through this image and declares
+his unity with the Father. In the closing sentence the Word and his Father are
+the two objects of knowledge. Neither can be known without the image.
 
-Even that concession would leave the occasion unsettled. Cyril’s
-argument turns on “our” at the moment of the proposal. In Nr. 84 God
-can already call the flesh an image because he foresees what it will
-become. We might take “a little later” to mean as soon as the proposed
-human is made. Yet [§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
-speaks of the Word now taking to himself the flesh that was made
-according to God’s image. The future *ἔσται* in Nr. 84 could look
-ahead to this second occasion.
+Two readers could [agree on that necessity](../research/theory.md#how-much-must-accompany-the-conclusions)
+and still disagree about the model. One could take the Son alone as
+the model in Nr. 84 and read Nr. 83 as an account of how the Father
+becomes visible through the Son. The flesh bears the Word’s image,
+and the Word in taking flesh reveals the Father.
+
+But if “image of” has the same sense in both passages and “the
+invisible God” means the Father, §27 already calls the flesh itself
+his image. On that reading
+the Father has a claim to be its model alongside the Word, without
+our having to assume that the image represents everyone it makes
+known. **The Son-alone counterexample shows only that “of his own
+Word” by itself cannot secure Cyril’s conclusion.** To extend the
+Son-alone reading to Nr. 83 we would need grounds for distinguishing
+the model whose image the flesh bears from the God whom that flesh
+reveals.
+
+Even if we count both Father and Son, when does the flesh bear
+their image? Cyril’s argument turns on “our” at the moment of the
+proposal. In Nr. 84 God can already call the flesh an image because
+he foresees what it will become. We might take “a little later” to
+mean as soon as the proposed human is made. Yet §27 speaks of the
+Word now taking to himself the flesh that was made according to
+God’s image. The future *ἔσται* in Nr. 84 could look ahead to this
+second occasion.
 
 In [§25](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L889)
 (`marcellus 2.3.25`) Eusebius objects that if flesh is the image of

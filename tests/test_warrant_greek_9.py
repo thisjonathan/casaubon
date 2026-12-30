@@ -27,11 +27,14 @@ class ImageTests(unittest.TestCase):
         self.assertEqual(patristics.quotation_spans("marcellus", "2.3.27"), [(46, 379)])
         self.assertEqual(patristics.quotation_spans("marcellus", "2.3.28"), [(0, 241)])
         self.assertEqual(passage[46:54], "(Nr. 83)")
+        self.assertEqual(passage[76:99], "εἰκόνα τοῦ ἀοράτου θεοῦ")
         self.assertEqual(passage[133:164], "τὴν προσγενομένην τῷ λόγῳ σάρκα")
         self.assertEqual(passage[267:289], "νῦν δηλονότι, ὁπηνίκα ")
         self.assertEqual(passage[289:339],
                          "τὴν κατ’ εἰκόνα τοῦ θεοῦ γενομένην ἀνείληφεν σάρκα")
         self.assertEqual(passage[341:378], "εἰκὼν ἀληθὴς τοῦ ἀοράτου θεοῦ γέγονεν")
+        self.assertEqual(readings["2.3.28"][151:195],
+                         "οὕτε γὰρ τὸν λόγον οὕτε τὸν πατέρα τοῦ λόγου")
         self.assertEqual(readings["2.3.28"][196:241],
                          "χωρὶς τῆς εἰκόνος ταύτης γνῶναί τινα δυνατόν.")
 
@@ -42,6 +45,22 @@ class ImageTests(unittest.TestCase):
         discussion = " ".join(comparison.split())
         for cue in ("Nr. 83", passage[133:164], "the Word has become",
                     "a true image", "knowledge", "embodied humanity"):
+            self.assertIn(cue, discussion)
+
+    def test_nr_83_limits_the_son_alone_counterexample(self):
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        section = article.read_text(encoding="utf-8").partition(
+            "## What can a comparison carry across?")[2].split("\n#", 1)[0]
+        comparison = section.partition("who reserved the image for the Son alone.")[2]
+        discussion = " ".join(comparison.partition("`marcellus 2.3.25`")[0].split())
+        for cue in (f"[§27](../../{XML}#L895)", f"[§28](../../{XML}#L898)",
+                    "Nr. 83", "a true image of the invisible God",
+                    "the Word and his Father are the two objects of knowledge",
+                    "the Son alone as the model in Nr. 84",
+                    "if “image of” has the same sense in both passages",
+                    "§27 already calls the flesh itself his image",
+                    "“of his own Word” by itself cannot secure Cyril’s conclusion"):
             self.assertIn(cue, discussion)
 
     def test_nr_83_distinguishes_knowledge_from_exclusive_image_bearing(self):
