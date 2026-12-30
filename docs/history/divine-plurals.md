@@ -1272,21 +1272,37 @@ while Cyril places a limit on what we may claim for either Father or
 Son alone. Taken by itself, “of his own Word” would suit even a reader
 who reserved the image for the Son alone.
 
-The difficulty for that reader lies in the preceding extract,
-Nr. 83. In [§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
+We can test what the Genesis explanation requires by letting that
+reader supply the word “alone”. Even if God foresaw that the flesh
+would become the image of his Word alone, he could still call it an
+image on the strength of that foreknowledge (*ἥδει γὰρ ἀκριβῶς*).
+The addition would contradict Cyril while leaving the reason given
+in Nr. 84 intact. Would Marcellus himself accept it?
+
+The preceding extract gives us reason to doubt it. In Nr. 83,
+[§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895),
 the speaker calls the flesh that came to belong to the Word an image
-of the invisible God. He goes on to explain how the Word has become
-“a true image of the invisible God”. When the same quotation continues in
+of the invisible God so that “the invisible might appear through the
+visible” (*ἵνα διὰ τοῦ ὁρατοῦ καὶ τὸ ἀόρατον φαίνηται*). He goes on
+to explain how the Word has become “a true image of the invisible
+God”. When the same quotation continues in
 [§28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L898)
-(`marcellus 2.3.28`), the Word speaks through this image and declares
-his unity with the Father. In the closing sentence the Word and his Father are
-the two objects of knowledge. Neither can be known without the image.
+(`marcellus 2.3.28`), the Word speaks through this image. If through
+it we have come to know him, the argument runs, we ought to believe
+him when he says “I and the Father are one”. In the closing sentence
+the Word and his Father are the two objects of knowledge. Neither can
+be known without the image. Only then does Eusebius introduce Nr. 84
+with “and again he adds” (*καὶ πάλιν ἐπιφέρει*).
 
 Two readers could [agree on that necessity](../research/theory.md#how-much-must-accompany-the-conclusions)
-and still disagree about the model. One could take the Son alone as
-the model in Nr. 84 and read Nr. 83 as an account of how the Father
-becomes visible through the Son. The flesh bears the Word’s image,
-and the Word in taking flesh reveals the Father.
+and still disagree about the model. The saying tells us what to
+believe about the speaker and his Father. To settle whose image the
+human being will bear, we would need to know whether their unity
+makes this image of the Son an image of the Father too. One could
+take the Son alone as the model in Nr. 84 and appeal to the purpose
+clause in §27. If “image” there names a means of making the invisible
+visible, the flesh could reveal the Father through the Son even
+though only the Son serves as the model in the Genesis explanation.
 
 But if “image of” has the same sense in both passages and “the
 invisible God” means the Father, §27 already calls the flesh itself
