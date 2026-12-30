@@ -160,14 +160,35 @@ How much of that evidence travels with the invitation? In
 “let us make” through “likeness”, down to the interruption *ἔφη*.
 Yet where §37 introduces the Word as the one to whom the Father
 speaks (*πρὸς ὃν ὁ πατὴρ*), Nr. 84 has *τῇ ἑαυτοῦ διαπλάττων σοφίᾳ*.
-Since “fashioning” falls between “his own” and “wisdom”, I take
-the dative to express the means by which God fashions human flesh.
-On this reading “by his own wisdom” leaves the addressee unnamed.
+If the dative tells us how God fashions human flesh, the phrase
+“by his own wisdom” leaves the addressee unnamed.
 Take the dative with *ἔφη* instead and God spoke “to his own wisdom”.
-The two reports could have the same interlocutor. But even on this
-second reading, Nr. 53 takes us only part of the way. To say that
-wisdom belongs to the Word leaves us to explain why addressing that
-wisdom would amount to addressing the Word.
+The two reports could have the same interlocutor.
+
+The best case for that identification goes beyond Nr. 53, where
+wisdom belongs to the Word. In
+[Nr. 64](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L718-L721)
+(`marcellus 2.2.15–16`) §15 ends with *δύναμις τοῦ πατρὸς ὁ λόγος*,
+“the Word is the Father’s power”. The quotation continues across the
+break. A trustworthy witness, we read, has called “him” (*αὐτὸν*)
+God’s power and God’s wisdom. The repetition of “power” gives us
+reason to take “him” as the Word. If “his own wisdom” in Nr. 84
+carries that title over into the account of creation, addressing
+Wisdom would indeed mean addressing the Word.
+
+Yet even if Wisdom is the Word, which verb governs the dative?
+Consider what the [sculptor](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788)
+(`marcellus 2.2.38`) does before he speaks. He has already pictured
+the future statue in his own mind (*τῇ ἑαυτοῦ προτυπώσας διανοίᾳ*).
+Here the participle falls between “his own” and “mind”, and the
+dative belongs to the act of imagining. Only later does the sculptor
+address his reason. The same word order in Nr. 84 favours taking
+“wisdom” with *διαπλάττων*, “fashioning”. The two datives need
+not have exactly the same force. One tells us where the sculptor
+conceived the design, the other how God fashioned the flesh.
+If we retain the title from Nr. 64, we can then read Nr. 84 as
+crediting the Word with a share in the work while still relying
+on §§37–38 to identify him as the one addressed.
 
 What difference does the Word’s share in the work make to the
 argument against a second god? In

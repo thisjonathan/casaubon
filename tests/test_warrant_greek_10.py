@@ -1,4 +1,4 @@
-"""Eusebius, Against Marcellus 2.2.37 and 2.3.29, ed. Klostermann.
+"""Eusebius, Against Marcellus 2.2.15–16, 37–38 and 2.3.29, ed. Klostermann.
 
 Greek from Open Greek and Latin, First1KGreek, CC BY-SA 4.0.
 See sources/_texts/first1k/README.md.
@@ -12,10 +12,12 @@ ARTICLE = ROOT / "docs/history/divine-plurals.md"
 REPORT = "ποιήσωμεν ἄνθρωπον« ἔφη »κατ’ εἰκόνα ἡμετέραν καὶ ὁμοίωσιν"
 ADDRESS = "πρὸς ὃν ὁ πατὴρ"
 WISDOM = "τῇ ἑαυτοῦ διαπλάττων σοφίᾳ"
+DESIGN = "τῇ ἑαυτοῦ προτυπώσας διανοίᾳ"
+POWER = "δύναμις τοῦ πατρὸς ὁ λόγος"
 
 
 class InterruptedReportTests(unittest.TestCase):
-    def test_same_report_in_two_quotations(self):
+    def reader(self):
         for name in ("casaubon/patristics.py", "sources/_texts/first1k/editions.json",
                      "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"):
             self.assertTrue((ROOT / name).is_file(), name)
@@ -23,7 +25,10 @@ class InterruptedReportTests(unittest.TestCase):
 
         for name in ("read_edition", "concordance", "quotation_spans"):
             self.assertTrue(callable(getattr(patristics, name, None)), name)
+        return patristics
 
+    def test_same_report_in_two_quotations(self):
+        patristics = self.reader()
         readings = patristics.read_edition("marcellus")[2]
         expected = [
             ("2.2.37", 67, 125, (0, 369, ()), ADDRESS),
@@ -48,10 +53,27 @@ class InterruptedReportTests(unittest.TestCase):
                 "marcellus", ref, include_labels=True), [quote])
         self.assertEqual(readings["2.3.29"][19:27], "(Nr. 84)")
 
-    def test_wisdom_in_the_sculptor_discussion(self):
+    def test_power_and_wisdom_across_the_section_break(self):
+        reader = self.reader()
+        chains = getattr(reader, "marcellus_quotation_chains", None)
+        self.assertTrue(callable(chains))
+        self.assertEqual(chains("2.2.16"), [
+            (("2.2.15", 35, 401, ((35, 43),)), ("2.2.16", 0, 516, ()))])
+        readings = reader.read_edition("marcellus")[2]
+        self.assertEqual(readings["2.2.15"][35:43], "(Nr. 64)")
+        self.assertEqual(readings["2.2.15"][374:401], POWER + ".")
+        self.assertEqual(readings["2.2.16"][:73],
+                         "» θεοῦ « γὰρ αὐτὸν » δύναμιν καὶ θεοῦ σοφίαν « "
+                         "ἀξιόπιστος εἴρηκεν μάρτυς.")
+        self.assertEqual(readings["2.2.38"][419:447], DESIGN)
+
+    def sculptor_section(self):
         self.assertTrue(ARTICLE.is_file())
-        section = ARTICLE.read_text(encoding="utf-8").partition(
+        return ARTICLE.read_text(encoding="utf-8").partition(
             "## The sculptor’s self-address")[2].split("\n#", 1)[0]
+
+    def test_wisdom_in_the_sculptor_discussion(self):
+        section = self.sculptor_section()
         comparison = next((" ".join(p.split()) for p in section.split("\n\n")
                            if "marcellus 2.3.29" in p), "")
         for cue in ("Nr. 84", "marcellus 2.2.37", ADDRESS, WISDOM,
@@ -59,3 +81,13 @@ class InterruptedReportTests(unittest.TestCase):
                     "with *ἔφη*", "to his own wisdom",
                     "could have the same interlocutor"):
             self.assertIn(cue, comparison)
+
+    def test_grounds_for_identification_and_attachment(self):
+        discussion = self.sculptor_section().partition("marcellus 2.3.29")[2]
+        section = " ".join(discussion.split("\n\n", 3)[:3])
+        section = " ".join(section.split())
+        for cue in ("Nr. 64", "marcellus 2.2.15–16", POWER, "αὐτὸν",
+                    "God’s power and God’s wisdom", "addressing the Word",
+                    "marcellus 2.2.38", DESIGN, "before he speaks",
+                    "with *διαπλάττων*", "even if Wisdom is the Word"):
+            self.assertIn(cue, section, cue)
