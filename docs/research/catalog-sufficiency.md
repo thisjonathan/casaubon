@@ -438,6 +438,67 @@ letter. Recovering both therefore costs one additional passage, just
 as recovering either does. With both excerpts indexed, only the
 attribution to the Father still requires that passage.
 
+## Can the Spirit clause answer a question about the Son?
+
+In the [Constantinople dialogue](../../sources/03-constantinople/dialogue.txt),
+only after admitting the synodal letter of 382 does the reader ask
+whether the Word shares the Father’s essence. The answer is yes. Yet the
+[proof of answer 22](../../agda/Sessions.agda#L345-L352) cites the
+article on the Son in the Exposition of the 150 (`381`). A reader who
+keeps only the [indexed Spirit clause](../../sources/catalog.json#L79-L94)
+of that creed can reproduce **all nine answers**. Where does this
+reader find the affirmation about the Son?
+
+The Greek excerpt begins *τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον*. The gloss
+twice says “who”, taking the one who proceeds from the Father to be
+the one worshipped with Father and Son. The parallel participles
+suggest a common subject, but the excerpt never names the Spirit.
+The [placement in the confession about the Spirit](../../sources/03-constantinople/README.md)
+supplies that identification. A reader who accepts the parallelism
+but wants to see the antecedent before naming the subject would have
+to suspend **both** attributions. The first and third questions would
+then go from SUPPORTED to OPEN.
+
+Even with the subject settled, a reader might hear “from the Father”
+as “from the Father alone”. The Son is named in the worship clause.
+Whether his absence from the procession clause excludes him depends
+on whether the writer means to give an exhaustive account of origin.
+An explicit exclusion in the surrounding confession would support
+that stronger reading. In a [separate trial](../../tests/test_warrant_excerpt_constantinople_spirit.py)
+we add sole origin to the two grants. Under the [editor’s rules](../../casaubon/corpus.py#L78-L89)
+it yields denials of procession from the Son and of joint origin,
+while the creation of the Spirit remains OPEN. Neither denial follows
+from the indexed wording on the catalog reading.
+
+Returning to the two grants alone, we lose every claim in the
+[Son article](../../sources/03-constantinople/case.json) about the Word’s
+generation by the Father, existence before the ages, divinity and
+shared essence, as well as the explicit denial that he was created.
+Only shared essence comes up among the nine questions. To see what
+the letter contributes, ask that question on either side of its
+introduction. Here the reader A starts with just the excerpt.
+
+```plaintext
+use none
+A + proceeds(spirit,father)
+A + coworship(spirit)
+A ? sameessence(word,father)  # OPEN
+A uses 382
+A ? sameessence(word,father)  # SUPPORTED
+```
+
+With the whole mapping of `381`, the reader can already answer yes
+before adding the letter. No rule concludes shared essence, so the excerpt
+reader owes the answer entirely to the confession of the Trinity in
+the [letter to the western bishops](../../sources/03-constantinople/case.json) (`382`),
+which suffices on its own.
+Remove the letter from both versions of the original dialogue and
+**only this question separates them**. As in the example of Arius,
+[agreement with one partner](theory.md#the-smallest-report-for-arbitrary-pooling)
+can conceal a difference visible when each witness speaks alone.
+
+## How often do the excerpts preserve a witness’s distinctions?
+
 For the comparison below each of the 22 fragments receives exactly
 the union of the direct grants linked to its key across the 24 catalog
 entries. An unrepresented key receives nothing. No other witness can

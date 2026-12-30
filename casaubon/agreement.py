@@ -514,7 +514,8 @@ def passage_union(passages, partners):
     proof. The empty selection suffices for no common grounds. Intended for
     small passage families, since the search can be exponential.
     """
-    from .theory import closure, supports
+    from .corpus import RULES
+    from .theory import closure, minimal, supports
 
     pooled = frozenset().union(*passages.values())
     separate = frozenset().union(*(closure(g) for g in passages.values()))
@@ -532,19 +533,17 @@ def passage_union(passages, partners):
 
     selections = {}
     for key, grants in partners.items():
-        common = pooled & grants
-        relevant = [name for name, facts in passages.items() if facts & common]
-        choices = set()
-        for size in range(len(relevant) + 1):
-            for names in combinations(relevant, size):
-                choice = frozenset(names)
-                if any(old <= choice for old in choices):
-                    continue
-                selected = frozenset().union(*(passages[n] for n in names))
-                # Recovering the original common inputs recovers their closure.
-                if common <= closure(selected & common):
-                    choices.add(choice)
-        selections[key] = frozenset(choices)
+        common = closure(pooled & grants)
+        # In the acyclic program the roots generate this closure and must
+        # occur directly in every selection that recovers it.
+        roots = common - {rule.conclusion for rule in RULES.values()
+                          if common.issuperset(rule.premises)}
+        suppliers = (_suppliers(passages, {root}) for root in roots)
+        choices = frozenset({frozenset()})
+        for names in sorted(suppliers, key=len):
+            # Any later extension of a superset can also extend its subset.
+            choices = minimal(choice | {name} for choice in choices for name in names)
+        selections[key] = choices
     return dict(gained=gained, agreements_gained=agreements, selections=selections,
                 supports_gained=after - before, supports_lost=before - after,
                 supports_retained=before & after)

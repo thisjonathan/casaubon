@@ -345,14 +345,26 @@ identifies the child with the Word, borrowing that premise to complete
 Cyril’s argument in §2 would answer a different question about what
 the two texts can establish together.
 
-We can [test a shorter citation](../../casaubon/agreement.py#L503)
-without retracing every argument. Keep just the premises that the
-selected passages and the other witness both grant. If these suffice to recover every
-premise originally held in common, any argument from those premises
-can be repeated. Conversely, each common premise was itself a common
-conclusion, so losing even one without a way to derive it changes the
-comparison. A citation can therefore preserve all the claims for which
-we have common grounds even if it omits one way of proving them.
+What makes O indispensable here is that no inference from the other
+common premises yields the count. The [least basis theorem](../research/alternative-grants.md#when-is-a-shortest-record-unavoidable)
+extends this test to the whole comparison. Start with what both
+witnesses grant directly and draw all the conclusions those grants
+license. A claim in this set is a **root** if no rule can derive it
+from premises in the set. A shorter citation must supply each
+root directly, since it can draw on no premises outside the set.
+Conversely, because the rules are acyclic, we can recover every other
+claim from the roots in order of dependence.
+
+We can therefore [find the minimal citations](../../casaubon/agreement.py#L503)
+by choosing a passage for each root and discarding any selection that
+contains a smaller sufficient one. The roots depend on the witness.
+Suppose, for the sake of comparison, that an editor can quote the
+identity (I), the child’s suffering (H) and the Word’s suffering (P)
+separately. With a reader who grants all three, omitting the direct
+assertion of P costs us one proof but preserves every conclusion,
+since **passion** takes us from I and H to P. With a reader who
+grants only P, that very assertion becomes a root. Quoting I and H
+alone would leave us with no common ground for P.
 
 ### Which differences can another question reveal?
 

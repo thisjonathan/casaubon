@@ -457,25 +457,32 @@ def maker_forecasts(reason: str, assignment: str | None = None, *,
             for kind, reasons in grounds.items()}
 
 
-def creation_supports(kind: str, *, exclude: bool = False) -> Basis:
+def creation_supports(kind: str, *, exclude: bool = False,
+                      forward_requirement: bool = False) -> Basis:
     """Trial grounds for any subordinate role in making one kind (Creation §§72–73).
 
-    Both readings accept choice as sufficient. Only explicit incapacity can
-    trigger the optional exclusion. The strong §72 grant can be held fixed
-    across kinds, but bears only on the animal. Mortality is inert here.
+    By default choice suffices for a role. The forward requirement replaces
+    that rule with its converse and admits a direct role grant to test it.
+    Either direction allows a separate exclusion from explicit incapacity.
+    The strong §72 grant bears only on the animal. Mortality is inert here.
     """
     if kind not in ("human", "irrational animal", "plant"):
         raise ValueError(f"Unknown creation kind: {kind!r}")
-    rules = {
-        "choice": Rule(("choice",), "role", "Culpable choice warrants dividing the work."),
-    }
+    grants = {"choice", "!choice", "mortality", "animal_alone"}
+    if forward_requirement:
+        grants.add("role")
+        rules = {"requirement": Rule(("role",), "choice",
+                                     "Delegation requires capacity for culpable choice.")}
+    else:
+        rules = {"choice": Rule(("choice",), "role",
+                                "Culpable choice warrants dividing the work.")}
     if exclude:
         rules["exclusion"] = Rule(("!choice",), "!role",
                                   "Incapacity for culpable choice excludes delegation.")
     if kind == "irrational animal":
         rules["reservation"] = Rule(("animal_alone",), "!role",
                                     "God alone makes the animal, including its parts.")
-    return supports({"choice", "!choice", "mortality", "animal_alone"}, rules)
+    return supports(grants, rules)
 
 
 class Contribution(NamedTuple):
@@ -614,6 +621,36 @@ def assess_need(scene: Model) -> dict[tuple, str]:
     }
 
 
+class HelperComparison(NamedTuple):
+    recruitment: bool
+    inability: bool
+    recruitment_opposed: bool
+    inability_opposed: bool
+
+
+def compare_external_help(source: Model, target: Model, assignment: tuple[str, str, str],
+                          mapping: dict[str, str], *,
+                          images: set[tuple[str, str]] | frozenset[tuple[str, str]] = frozenset(),
+                          require_image: bool = False, as_recruitment: bool = False,
+                          infer_need: bool = False) -> HelperComparison | None:
+    """Compare two editorial predictions with independent target signs.
+
+    Return None without a delegation or a complete translation. For one
+    occasion, images lists source (recipient, task) pairs. Only recruitment
+    within the chosen scope is exported. False supplies no signed denial.
+    """
+    if assignment not in source.relations["delegates"] or not all(x in mapping for x in assignment):
+        return None
+
+    # Distinct recipients or tasks may have the same translation.
+    recruitment = as_recruitment and (not require_image or assignment[1:] in images)
+    inability = recruitment and infer_need
+    row = tuple(mapping[x] for x in assignment)
+    return HelperComparison(recruitment, inability,
+                            recruitment and row in target.relations["rejects_help"],
+                            inability and row in target.relations["denies_need"])
+
+
 # Confusion §171 speaks generally. Only §§180–182 supply the occasion
 # for the execution and its purpose.
 CORRECTION_BASELINE = frozenset({
@@ -706,6 +743,7 @@ def babel_report_supports() -> Basis:
 
 
 SourceRow = tuple[str, str]  # (source, original report row)
+BabelPair = tuple[frozenset[SourceRow], frozenset[SourceRow]]
 
 
 class BabelComparison(NamedTuple):
@@ -728,8 +766,7 @@ class BabelComparison(NamedTuple):
                          for left, right in product(covers["Julian"], covers["target"])
                          if left.isdisjoint(right))
 
-    def origin_disjoint_pairs(self, origins: dict[SourceRow, str]) -> frozenset[
-            tuple[frozenset[SourceRow], frozenset[SourceRow]]]:
+    def origin_disjoint_pairs(self, origins: dict[SourceRow, str]) -> frozenset[BabelPair]:
         """Choose one source per original row, with no origin shared across reports.
 
         Supply one origin label for every attested (source, row). Only the
@@ -750,6 +787,31 @@ class BabelComparison(NamedTuple):
             for (left, a), (right, b) in product(choices(reports["Julian"]),
                                                 choices(reports["target"]))
             if a.isdisjoint(b))
+
+    def fixed_origin_pairs(self, genealogies: dict[str, dict[SourceRow, str]]) -> tuple[
+            frozenset[BabelPair], tuple[str, ...]]:
+        """Return all fixed pairs and, on failure, one inclusion-minimal conflict.
+
+        Origin labels are local to each genealogy. Every pair assigns all four
+        rows, so the natural join is intersection on the selected source rows.
+        """
+        if not genealogies:
+            raise ValueError("Expected at least one Babel genealogy")
+        choices = {name: self.origin_disjoint_pairs(origins)
+                   for name, origins in genealogies.items()}
+        fixed = frozenset.intersection(*choices.values())
+        if fixed:
+            return fixed, ()
+
+        # Removing constraints can only enlarge the intersection, so a name
+        # needed now will still be needed after any later deletions.
+        for name in tuple(choices):
+            if len(choices) == 1:
+                break
+            others = (pairs for key, pairs in choices.items() if key != name)
+            if not frozenset.intersection(*others):
+                del choices[name]
+        return fixed, tuple(choices)
 
 
 def compare_babel_sources(sources: dict[str, set[str]], permissions: set[str]) -> BabelComparison:

@@ -5,6 +5,49 @@ from casaubon import plurals
 
 
 class BabelReportTests(unittest.TestCase):
+    def test_fixed_reconstruction_across_genealogies(self):
+        sources = {"X": {"resemblance", "character_difference"},
+                   "Y": {"equal_honour", "moral_corruption"}, "A": {"resemblance"}}
+        xr, xc = ("X", "resemblance"), ("X", "character_difference")
+        ye, ym = ("Y", "equal_honour"), ("Y", "moral_corruption")
+        ar, br = ("A", "resemblance"), ("B", "resemblance")
+        separate = {xr: "x", ar: "a", xc: "diversity", ye: "excerpt", ym: "decline"}
+        first = separate | {xr: "excerpt"}
+        second = separate | {ar: "excerpt"}
+        accounts = {"first": first, "second": second}
+
+        def using(line):
+            return {(frozenset({line, xc}), frozenset({ye, ym}))}
+
+        trial = plurals.compare_babel_sources(sources, set())
+        self.assertEqual(trial.origin_disjoint_pairs(first), using(ar))
+        self.assertEqual(trial.origin_disjoint_pairs(second), using(xr))
+        fixed = getattr(trial, "fixed_origin_pairs", None)
+        self.assertTrue(callable(fixed), "fixed_origin_pairs")
+        with self.assertRaises(ValueError):
+            fixed({})
+        with self.assertRaises(ValueError):
+            fixed(accounts | {"incomplete": {}})
+        self.assertEqual(fixed({"separate": separate}), (using(ar) | using(xr), ()))
+        self.assertEqual(fixed({"separate": separate, "shared": first | {ar: "excerpt"}}),
+                         (set(), ("shared",)))
+
+        for permissions in (set(), {"identify_rank"}, {"identify_character"},
+                            {"identify_rank", "identify_character"}):
+            with self.subTest(permissions=permissions):
+                fixed = plurals.compare_babel_sources(sources, permissions).fixed_origin_pairs
+                self.assertEqual(fixed({"first": first}), (using(ar), ()))
+                self.assertEqual(fixed({"second": second}), (using(xr), ()))
+                self.assertEqual(fixed(accounts), (set(), ("first", "second")))
+                self.assertEqual(fixed(accounts | {"separate": separate}),
+                                 (set(), ("first", "second")))
+                # X shares with Y and with A in different accounts only.
+                self.assertEqual(fixed({"first": first, "other": separate | {xr: "a"}}),
+                                 (using(ar), ()))
+                extra = plurals.compare_babel_sources(dict(sources, B={"resemblance"}), permissions)
+                extended = {name: origins | {br: "b"} for name, origins in accounts.items()}
+                self.assertEqual(extra.fixed_origin_pairs(extended), (using(br), ()))
+
     def test_transmission_of_individual_lines(self):
         sources = {"X": {"resemblance", "character_difference"},
                    "Y": {"equal_honour", "moral_corruption"}}

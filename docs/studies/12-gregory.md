@@ -621,6 +621,59 @@ them to the very one he calls impassible. That supports a personal
 reading of the oration without supplying the missing words of
 Letter 101.
 
+### How much of the letter must we cite?
+
+Even if the wider letter warrants the event, a reader who cites
+Gregory against a Christ without a human mind has yet to say where
+Gregory affirms the Passion. The [mapping of Ep. CI](../../sources/12-gregory/case.json#L7-L16)
+puts the mind beside the maxim in one passage and groups the Passion
+with Mary’s title in another. On that division, the second passage
+alone gives Gregory both his agreement with Cyril about suffering
+and his agreement with Constantinople II about the title. To return
+from the council to Gregory by way of the human mind, we must change
+passages. The catalog excerpt quotes no Marian title. To establish
+that the title and the event belong together in Gregory’s own
+argument, we would need the wording that connects them.
+
+We can check the effect of that choice while keeping the other 21
+witnesses intact, including [553](../../sources/06-one-nature/case.json#L15-L34),
+where mind, title and crucifixion come from different anathemas.
+For each comparison, join witnesses whenever their common premises
+prove either suffering in the flesh or the claim named in the second
+column. Three witnesses fill a triangle only if all three share such
+a proof. We count independent circuits that cannot be filled even
+by combining triangles from across the collection, working modulo
+two. The middle count tracks how many independent circuits from the
+split reading survive when both passages become one witness.
+
+| Event in Gregory | Second claim | Separate passages | Image | Whole letter |
+| --- | --- | --- | --- | --- |
+| Granted | Human mind | 0 | 0 | 1 |
+| Granted | Marian title | 1 | 1 | 1 |
+| Withheld | Human mind | 0 | 0 | 0 |
+| Withheld | Marian title | 0 | 0 | 0 |
+
+Why does only one of the two circuits in the whole letter require
+the passages to be joined? The [merger theorem](../research/agreement-topology.md#which-loops-survive-a-merger)
+lets us follow the proofs that each witness connects. Cyril already
+links direct testimony of suffering to the argument from crucifixion,
+and the council links that argument to the human mind. Joining the
+passages closes this path by putting direct testimony and mind
+together for the first time. For the title the corresponding link
+was there all along. In neither case does joining the passages give
+Gregory a new conclusion. His five premises are already closed under
+the rules, and each belongs to one of the two passages.
+
+Withholding only the event breaks both circuits, but we can still
+test the difference between one citation and two. In the
+[mapping of Constantinople III](../../sources/07-wills/case.json#L8-L15)
+(`681`, “Exposition, following the five synods”), a single passage
+supplies both mind and title. Neither of Gregory’s passages does.
+This contrast survives even on the cautious reading of *παθητὸν*.
+It concerns the local mappings. The [linked Exposition](https://www.papalencyclicals.net/councils/ecum06.htm)
+was not consulted, and the division of the letter establishes no
+literary boundary in Gregory’s argument.
+
 ### Can another passage restore the agreement?
 
 Suppose our reader keeps the denial of divine suffering but withholds
@@ -727,6 +780,7 @@ directly.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_gregory
+python3.12 -B -m unittest tests.test_warrant_scope_Gregory101
 ```
 
 The [original certificates](../../agda/Sessions.agda#L1773-L1863)

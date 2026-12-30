@@ -766,23 +766,37 @@ evidence of incapacity and both leave the plant question open.
 Mortality does no work here because we are comparing two readings
 of Philo’s argument, keeping Julian’s explanation separate.
 
-Why give the second reader an explicit rule from incapacity to
-denial? If we require every admissible assignment of truth values
-to satisfy $D \to C$, none can combine delegation with incapacity.
-As a forward instruction, however, $D \to C$ tells us what to infer
-once we have evidence of delegation. It never issues a denial.
-The [trial](../../casaubon/plurals.py) therefore adds
-$\neg C \to \neg D$ to the shared $C \to D$. Each negative sign
-requires evidence of its own.
+Would it suffice to say that delegation *requires* a capacity for
+choice? If every admissible assignment of truth values must satisfy
+$D \to C$, none can combine delegation with incapacity. As a forward
+instruction, however, $D \to C$ tells us what to infer once we have
+evidence of delegation. Applied on its own, it leaves the question
+of help open for both animals and plants. It even loses the human
+prediction, since knowing that we can choose gives us no occasion
+to apply the rule. In the [trial](../../casaubon/plurals.py) the
+second reader keeps $C \to D$ and adds an explicit exclusion,
+$\neg C \to \neg D$.
+The latter needs evidence of incapacity. Silence about choice will
+never suffice.
 
-The animal gives the same contrast until we let both readers take
-§72 to mean that God made even its parts unaided. Now both deny
-delegation. The second reader has [two independent grounds](../research/theory.md#how-much-must-accompany-the-conclusions)
-for that answer, either of which suffices on its own. Withdraw the
-claim about God’s unaided work and only the second reader can still
-deny delegation. The plant distinguishes the readers throughout,
-since the claim concerns animals alone. To credit Philo himself
-with the wider exclusion we would want wording that makes incapacity
+The two identical rows now conceal a difference in the grounds
+available for denial. Suppose both readers take §72 to mean that
+God made the animal unaided, down to its parts. Even the first
+reader can now deny help with the animal while leaving the plant
+question open. The second denies help with both. Yet if we set
+aside §73’s evidence of incapacity, the second reader too must
+reopen the plant question. The claim about God’s unaided work
+still rules out help with the animal.
+
+This is the same [test of independent grounds](../research/theory.md#how-much-must-accompany-the-conclusions)
+we used for correction at Babel. For the second reader either
+ground alone sustains the animal denial, so dropping the strong
+reading of §72 while retaining incapacity leaves both denials
+intact. Withhold both grounds and neither question is settled.
+
+Our paraphrase records a contrast in §72 without settling whether
+it extends to parts. To credit Philo himself with the wider
+exclusion in §73 we would want wording that makes incapacity
 a bar to *any* subordinate work. An assignment of work on a plant
 for some other reason would defeat that reading. Even for the animal,
 much depends on how much work §72 reserves to God.
@@ -1619,15 +1633,46 @@ to keep God the source of good (*Confusion* §§180–182). That motive
 explains why the ruler chooses other agents while telling us little
 about the limits of his power.
 
-The sharper objection from Cyril concerns *other gods*. A reader could
-restrict the maxim to recruiting independent divine makers whose image
-the human would then bear. Mapping Philo’s Father to Cyril’s maker
-preserves the denial of incapacity at the level of the principal. The
-comparison stops there. We lack grounds to identify the powers with
-other gods or their unspecified work in §175 with making a human in
-their image. A passage giving the powers that standing and that task
-would bring Philo’s example within the narrower objection. Until then
-I.32 still matters even to a reader convinced of divine sufficiency.
+The sharper objection from Cyril concerns *other gods*. Does I.33
+reject recruiting any independent gods to make humanity, or only
+recruiting gods in whose image humanity would be made? On the first
+reading, the appeal to sufficiency can stand on its own. On the
+second, “our image” in I.32 helps delimit the proposal Cyril means
+to answer. An objection in I.33 that expressly included helpers whose
+image the human would never bear would decide against that restriction.
+Our local paraphrases leave both readings possible.
+
+To see where they part company, take the Father in §175 as the maker.
+Suppose we identify the powers with independent gods (G) and the work
+entrusted to them with making humanity (T). Even then we have to read
+the assignment as recruitment (H) before the proposal meets Cyril’s
+objection on the broad reading. **The maker could still have done the
+work alone.** Only if we infer inability from recruitment (N) does
+the proposal also run against his denial of need. That inference would
+put the editor at odds with Philo’s own assurance in §175.
+
+In the [comparison](../../tests/test_warrant_plural_18.py), those four
+concessions (GTHN) therefore yield two points of opposition on the
+broad reading. On the restricted reading neither arises until we add
+that the human bears the assigned powers’ image (I). With that addition,
+withholding N leaves both readers opposed to the proposed recruitment
+without a dispute over ability. Nothing in §175 as recorded here
+identifies the powers as independent gods or even specifies human
+formation as their task. The disagreement concerns what each reading
+of Cyril would exclude if those identifications could be made.
+
+Why insist on the *assigned* powers’ image? Imagine two powers, X and
+Y, both rendered as “other gods”. Give X the work and say that the
+human bears Y’s image. Move the image attribution to X and the
+restricted objection now applies, although the two reports translated
+into group terms look exactly as they did before. By the
+[criterion for recovery](../research/theory.md#how-much-must-accompany-the-conclusions),
+no judgment based on those group reports alone can distinguish the
+cases. A [partial translation](../laws/Patterns.md#does-a-maker-need-the-powers-he-employs)
+can carry a shared witness forward, but agreement on a group cannot
+recover one. We must check the recipient and task together before
+translating. The two powers are invented for this test. The local
+accounts speak collectively, a choice that matters also for address.
 
 What would we lose by drawing three speakers where Cyril speaks of
 the Trinity addressing itself? Imagine each voice addressing the next
@@ -1789,13 +1834,36 @@ name, both reconstructions still depend on that excerpt.
 
 Now let A preserve the resemblance independently. Since X already
 supplies both claims, we could drop A and still recover Julian’s
-argument. Yet **dropping A costs us the only independent reconstruction**.
+argument. Yet **on this genealogy, dropping A costs us the only
+independent reconstruction**.
 Take the resemblance from A and the differences of character from X.
 Neither line now depends on the excerpt used by Y. The same test
 of compatible choices works if we first choose a witness for each
 line and then compare the origins of the lines we actually use.
 Trimming the list of names first would force us back to X for the
 very line we need from A.
+
+Suppose instead that A drew on the excerpt behind Y’s claim of equal
+honour and that X preserved the resemblance independently. We would
+now have to take both of Julian’s lines from X. If the evidence leaves
+these two genealogies in play, we can defend an independent reconstruction
+on either account, but only by changing which witness we cite for
+resemblance. **Neither choice survives both accounts.** Set either
+genealogy aside and the difficulty disappears. A third witness B to
+resemblance, independent on both accounts, would give us just one
+choice that works throughout. We would cite B for resemblance, X for
+differences of character and Y for both targets.
+
+The [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+explains why we can compare these hypothetical genealogies line by
+line. Each reconstruction names a witness for each of the four lines, so we
+keep exactly the reconstructions common to every list. Equivalently,
+we must avoid any pair of lines from opposite reports that share an
+origin in even one account. Suppose X’s resemblance shares an origin
+with Y’s equal honour in the first account, but in a rival account
+X and A draw their resemblance from a tradition independent of Y.
+We can still use A with Y in both. To trace A back to Y through X
+we would have to change genealogies halfway through the argument.
 
 The [trial](../../tests/test_warrant_plural_12.py) requires an explicit
 origin for each line in each witness before it compares transmission.
