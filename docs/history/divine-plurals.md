@@ -856,8 +856,43 @@ that recombination adds. In the original record and the trial in
 which the gods share the rational soul, only recombination links
 them to the vehicle. In the other trial the link is already there.
 
-Both trials are editorial suppositions. A reader might take the
-division of work in the paraphrase of Domaradzki’s account to be
+Even with every attribution intact, how far can we use the maker
+to identify the product across the two accounts? Suppose we match
+God with the Demiurge and the powers with the young gods, comparing
+the formation of the composite human with that of the living being.
+In the original report the young gods supply only one recorded
+product, so the mortal part goes to the perishable constituents.
+Since the Demiurge supplies both the soul and its vehicle, however,
+either the rational soul or the first vehicle can stand for the
+rational part. The shared description “rational” gives us a reason
+to prefer the soul. Choosing it selects one of the
+[two matches](../../tests/test_warrant_plural_16.py) that the
+attributions alone allow.
+
+What becomes of the distinction between the soul and its vehicle
+when we read back from the report to *Flight*? As products of the
+Demiurge, both must go back to the rational part, the only
+contribution recorded for God.
+This is an instance of the [retraction law](../laws/Patterns.md#which-assignments-survive-a-round-trip).
+The round trip restores either part in *Flight*, whereas a reader
+starting with the vehicle comes back with the soul. By carrying
+witnesses along these maps we can realize the same existential
+conjunctions of contributions in both accounts, provided one part
+may serve as witness for two components.
+To preserve their distinction we would need a second product
+attributed to God in *Flight*.
+
+Now let the young gods share the vehicle. Our chosen match from
+*Flight* still works because it never uses the vehicle. In reverse
+we would have to send that one vehicle to a part credited to God
+and the powers together, and no recorded component in *Flight* has
+both makers. The extra attribution therefore breaks the comparison
+in just one direction, without giving us grounds to say that Philo
+denied any such collaboration.
+
+Sharing either the vehicle or the soul is an editorial supposition.
+A reader might take the division of work in the paraphrase of
+Domaradzki’s account to be
 exhaustive. To establish that the Demiurge alone supplied the
 vehicle we would need wording that reserves it to him or otherwise
 rules out overlap. Even crediting both parties with one component
