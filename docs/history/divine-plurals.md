@@ -154,6 +154,21 @@ clause *πρὸς ὃν ὁ πατὴρ* identifies him as the addressee. Omit
 the participles and the invitation in §38 would still tell us
 whom the Father addressed.
 
+How much of that evidence travels with the invitation? In
+[Nr. 84](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L901)
+(`marcellus 2.3.29`) the report agrees with `marcellus 2.2.37` from
+“let us make” through “likeness”, down to the interruption *ἔφη*.
+Yet where §37 introduces the Word as the one to whom the Father
+speaks (*πρὸς ὃν ὁ πατὴρ*), Nr. 84 has *τῇ ἑαυτοῦ διαπλάττων σοφίᾳ*.
+Since “fashioning” falls between “his own” and “wisdom”, I take
+the dative to express the means by which God fashions human flesh.
+On this reading “by his own wisdom” leaves the addressee unnamed.
+Take the dative with *ἔφη* instead and God spoke “to his own wisdom”.
+The two reports could have the same interlocutor. But even on this
+second reading, Nr. 53 takes us only part of the way. To say that
+wisdom belongs to the Word leaves us to explain why addressing that
+wisdom would amount to addressing the Word.
+
 What difference does the Word’s share in the work make to the
 argument against a second god? In
 [§37](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L785),
@@ -456,11 +471,22 @@ from Malachi 2:10. “Did not one God create you? Is there not one
 Father of you all?” The prophet put “created” first (*πρῶτον*)
 and “Father” second (*δεύτερον*), Athanasius says, to show that
 we are creatures by nature from the beginning and “later we are
-adopted as sons” (*ὕστερον δὲ υἱοποιούμεθα*). The two questions
-could simply appeal twice to what the hearers have in common.
-For Athanasius the questions trace two stages in their lives because
-he has just explained how receiving the Spirit makes their creator
-their Father.
+adopted as sons” (*ὕστερον δὲ υἱοποιούμεθα*).
+
+Would that argument work with the verse in front of us? The
+[Hebrew](https://mechon-mamre.org/p/pt/pt2402.htm) asks about the
+Father first. So does [one Greek text](https://www.septuagint.bible/-/malachias-kephalaio-2),
+whereas the [Greek transcription of Swete’s edition](https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0527.tlg047.1st1K-grc1%3A2/)
+puts creation first. Reversing the questions removes Athanasius’s
+appeal to their order. His account of how receiving the Spirit
+makes the creator our Father would still stand.
+
+Even with creation first, a reader can put the questions to another
+use. [Irenaeus, *Against Heresies* IV.20.2](https://www.newadvent.org/fathers/0103420.htm),
+quotes them in that order and immediately brings in Paul’s “one
+God, the Father”. What matters here is whether the maker of the
+world and the Father are one and the same. Both questions help
+Irenaeus identify the maker without ever dating our adoption.
 
 Where Malachi asks in a separate question whether all have one
 Father, “your Father” in Deuteronomy 32:6 names the subject of the
@@ -502,9 +528,10 @@ are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
 digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
 The references to Zechariah 1:17 and 1:12, Genesis 1:26,
 Deuteronomy 32:6 and 18, Malachi 2:10 and Proverbs 8:22 and 25 follow Bright’s
-marginal notes. Neither the
-[scan](https://archive.org/details/orationsofstatha00atha) nor
-separate biblical editions were consulted. Elsewhere the links
+marginal notes. The comparison of Malachi follows the linked texts.
+It establishes neither which copy Athanasius used nor how the two
+orders arose. Bright’s [scan](https://archive.org/details/orationsofstatha00atha)
+remains unchecked here. Elsewhere the links
 accompanying local paraphrases serve as locators. None of these
 readings enters the registered dialogues.
 
@@ -1060,16 +1087,17 @@ of the invitation with the singular, using the English glosses in the
 Babel note, and 11:9 now matches as well. The scattering in 11:8
 still matches neither verb.
 
-Both matches lie exactly two verses from the invitation. By the
-[criterion for separating a pair](../research/observations.md#what-does-a-collection-let-us-observe),
-any account that distinguishes them using order, proximity and
-repetition must therefore retain order. A reader who gives priority to the
-first verb can still single out the descent, but the choice of 11:5
-alone cannot tell us whether position in the invitation mattered more
-than position in the narrative. We would need a reason in the discussion
-for preferring the first verb even if its singular came later. The
-local paraphrase supplies none. The trial leaves the reported citation
-and the question about consultation unchanged.
+Both matches lie exactly two verses from the invitation. Of our
+three clues, order, proximity and repetition, [only order separates
+them](../research/observations.md#what-does-a-collection-let-us-observe).
+Yet the citation of 11:5 alone cannot tell us whether the reader
+preferred the earlier singular or the first verb of the invitation.
+
+We have assumed all along that we know which invitation each singular
+answers. Lose that reference and even the three clues together fail.
+“He created” in 1:27 and “he scattered” in 11:8 both come one verse
+later and change the verb. The discussion cites the first and passes
+over the second.
 
 ### Which invitation belongs to the reply?
 
@@ -1288,21 +1316,53 @@ their image. A passage giving the powers that standing and that task
 would bring Philo’s example within the narrower objection. Until then
 I.32 still matters even to a reader convinced of divine sufficiency.
 
-But why would the human bear a helper’s image at all? Suppose we
-grant that the human bears the image of both Father and Son and ask
-what would warrant adding an outsider. For the sake of the question
-we depart from Cyril’s self-address in I.32 and allow the very help
-he rejects in I.33. Suppose an editor counts an outsider among the
-models for the human if **the maker invites that outsider and the
+What would we lose by drawing three speakers where Cyril speaks of
+the Trinity addressing itself? Imagine each voice addressing the next
+and the third addressing the first. **All three addresses stay within
+the group, yet none returns to its speaker.** Draw the three voices
+addressing a single group of outside helpers instead and we lose
+self-address just as surely.
+To carry Cyril’s single arrow into either drawing we must send its
+two ends to the same participant, since they began at the same point.
+Give the first voice an arrow to itself and it can stand for that
+point in either drawing, even with the helpers still there.
+
+This [test of the two drawings](../../tests/test_warrant_plural_10.py)
+preserves only who addresses whom. It forgets the names and tells us
+nothing about divine identity or who does the work. In particular,
+the loss of self-address cannot tell us that other gods have entered
+the scene. Even if we introduce them ourselves, why would the human
+bear a helper’s image?
+
+Grant for the trial that the human bears the image of both Father
+and Son, leaving the Spirit’s relation to the image aside. We vary
+two reports about a single outside group. The maker invites it to
+take part, and it helps make the human. The invitation departs from
+Cyril’s self-address in I.32. To try the second report we set aside
+his rejection of such help in I.33. Suppose an editor counts an
+outsider among the models for the human if **the maker invites that outsider and the
 outsider helps make that human**. A stronger reading of the possessive
 would include everyone addressed in “let us make”. On that reading
 “our” already settles whose image the human will bear before anyone
 takes up the invitation.
 
-With only one outside group in view, hearing that the maker invited
-someone and that someone helped would satisfy either reader. Now
-[separate the two roles](../../tests/test_warrant_plural_10.py).
-The maker invites X to make Adam, but X stands by while Y helps
+With both reports in hand these readers agree. So would a reader who
+counts the work alone and another who accepts either ground. Only
+the editor who draws no inference from these reports lacks a reason
+to include the group. To distinguish the other four we can ask
+[what remains of each argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+when we withhold one report. Keep just the invitation and the reader
+who relies on “our” can still include the group, while the reader who
+requires both reports cannot. Keep just the work and we can likewise
+distinguish reliance on the work from insistence on both. **We need
+both trials.** Omit either and one of those two differences disappears.
+The reader who accepts either ground alone can make the case in
+both trials.
+
+Withholding a report leaves a gap in our evidence. We can also
+[separate the two roles](../../tests/test_warrant_plural_10.py)
+while retaining both reports if we know whom each concerns.
+Suppose the maker invites X to make Adam, but X stands by while Y helps
 without an invitation. A reader who takes the address alone to
 settle the question includes X, while one who looks to the work
 alone includes Y. Accept either ground and both qualify.

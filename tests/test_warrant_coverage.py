@@ -1,4 +1,5 @@
 """Check minimum passage additions independently by forward closure."""
+from inspect import signature
 from itertools import combinations
 import unittest
 
@@ -328,6 +329,81 @@ class PassageReadings(unittest.TestCase):
         all_three = search(title, docs=docs, readings=separate, max_arguments=3)
         self.assertEqual(tuple(all_three), ((CONFESSION, six, births),))
         self.assertEqual(tuple(all_three), tuple(self.search([title], docs=docs, readings=separate)))
+
+    def test_common_suppliers_for_qualified_union(self):
+        search = getattr(crosswalk, "minimum_passages_with_argument_bound", None)
+        self.assertTrue(callable(search))
+        self.assertIn("preserve_suppliers", signature(search).parameters)
+        docs = ("451", "553")
+        link = "chalcedon-natures"
+        readers = [self.reading(without_links={(link, "!fusion")}),
+                   self.reading(without_grants={("451", "!fusion")})]
+        fixed = {(p, e.id) for e in catalog.load() if e.document in docs for p in e.grants}
+        wider = {(p, (k, loc)) for k in docs for p, loc in DOCS[k].claims.items()}
+        units = sorted({unit for p, unit in wider})
+        self.assertEqual(len(units), 8)
+
+        def signs(leaves):
+            return {p for p, supplier in leaves}
+
+        def proves(grants):
+            return "united" in dialogue.close(local=dict.fromkeys(grants, "trial"))
+
+        # Intersect before forgetting suppliers for one exact argument.
+        # Two arguments allow each reader to close independently.
+        winners = {(False, 1): [], (True, 1): [], (True, 2): []}
+        available = {}
+        for size in range(9):
+            for choice in combinations(units, size):
+                pool = fixed | {(p, u) for p, u in wider if u in choice}
+                a = pool - {("!fusion", link)}
+                b = pool - {("!fusion", CONFESSION)}
+                available[choice] = a, b
+                if proves(signs(a) & signs(b)):
+                    winners[False, 1].append(choice)
+                if proves(signs(a & b)):
+                    winners[True, 1].append(choice)
+                if proves(signs(a)) and proves(signs(b)):
+                    winners[True, 2].append(choice)
+        self.assertEqual(len(available), 256)
+        for (exact, bound), choices in winners.items():
+            expected = ((CONFESSION,),)
+            if exact and bound == 1:
+                expected = ((CONFESSION, EXCLUSIONS), (UNION, EXCLUSIONS))
+            self.assertEqual(tuple(c for c in choices if len(c) == len(choices[0])), expected)
+            options = {"preserve_suppliers": True} if exact else {}
+            result = search("united", docs=docs, readings=readers, max_arguments=bound, **options)
+            self.assertEqual(tuple(result), expected)
+            for choice, witnesses in result.items():
+                assignments = []
+                for (support, graph), allowed in zip(witnesses, available[choice], strict=True):
+                    self.assertEqual(support, {"union", "!fusion", "!divided"})
+                    self.assertEqual(set(graph["united"][0]["premises"]), support)
+                    assignment = {}
+                    for p in support:
+                        if exact:
+                            self.assertEqual(len(graph[p]), 1)
+                        step = graph[p][0]
+                        supplier = step["local"] if "local" in step else (
+                            step["document"], step["locator"])
+                        self.assertIn((p, supplier), allowed)
+                        assignment[p] = supplier
+                    assignments.append(assignment)
+                if exact and bound == 1:
+                    self.assertEqual(assignments[0], assignments[1])
+                    self.assertEqual(assignments[0]["!fusion"], EXCLUSIONS)
+                else:
+                    self.assertEqual([a["!fusion"] for a in assignments], [CONFESSION, link])
+        # Without 553 there is no common supplier even in the full pool.
+        self.assertEqual(search("united", docs=["451"], readings=readers,
+                                max_arguments=1, preserve_suppliers=True), {})
+        for exact, budget in ((False, 41), (True, 274)):
+            params = dict(docs=docs, readings=readers, max_arguments=1, preserve_suppliers=exact)
+            with self.assertRaisesRegex(ValueError, "Incomplete passage search"):
+                search("united", max_checks=budget - 1, **params)
+            self.assertTrue(search("united", max_checks=budget, **params))
+        with self.assertRaises(ValueError):
+            search("united", docs=docs, readings=readers, max_arguments=1, preserve_suppliers=1)
 
     def test_argument_identity_and_limits(self):
         search = getattr(crosswalk, "minimum_passages_with_argument_bound", None)

@@ -105,6 +105,47 @@ class ContextTests(unittest.TestCase):
         self.assertIn(f"**{len(registered)} messages** for the {len(trial)} records",
                       paper.read_text(encoding="utf-8"))
 
+    def test_shortest_whole_passage_comparison(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        masks = {passage(key, loc).intersection(inventory)
+                 for key, doc in DOCS.items() for loc in set(doc.claims.values())}
+        self.assertEqual(masks, {frozenset(s) for s in ((), (D,), (D, W), (C, I, D), (I, W))})
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        empty, child = frozenset(), frozenset({C})
+
+        # Compare answer vectors for all words up to each depth. Prefixing
+        # one move gives the next round, including words with repeated masks.
+        rows = answers
+        partitions = []
+        for depth in range(5):
+            partitions.append({frozenset(t for t in states if rows[t] == rows[s])
+                               for s in states})
+            self.assertEqual(rows[empty] == rows[child], depth < 3)
+            if depth == 4:
+                break
+            rows = {s: (answers[s], tuple((rows[s | p], rows[s & p]) for p in masks))
+                    for s in states}
+        counts = list(map(len, partitions[:4]))
+        self.assertEqual(counts, [2, 6, 10, 12])
+        self.assertEqual(partitions[4], partitions[3])
+
+        birth = passage("553", "Anathemas 2–3").intersection(inventory)
+        confession = passage("451", "Definition, final confession").intersection(inventory)
+        cross = passage("553", "Anathema 10").intersection(inventory)
+        pair = [((s | birth) & confession) | cross for s in (empty, child)]
+        self.assertEqual(pair, [{I, D}, {C, I, D}])
+        self.assertEqual([answers[s] for s in pair], ["open", "supported"])
+
+        proof = ROOT / "agda/Contextual.agda"
+        self.assertTrue(proof.is_file())
+        self.assertTrue(any(line.strip().startswith("short-separator :")
+                            for line in proof.read_text(encoding="utf-8").splitlines()))
+        paper = ROOT / "docs/research/minimal-pool.md"
+        self.assertTrue(paper.is_file())
+        finding = ", ".join(map(str, counts[:-1])) + f" and {counts[-1]} classes"
+        self.assertIn(finding, paper.read_text(encoding="utf-8"))
+
     def test_two_passages_of_553(self):
         cyril = frozenset(DOCS["431"].claims)
         readings = (cyril, cyril | {W})

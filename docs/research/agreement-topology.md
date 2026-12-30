@@ -1923,9 +1923,12 @@ recovers procession from the Father, yet 381 supplies no joint origin.
 Without shared essence, whether or not we include generation, the
 edge joining the creeds disappears on least and direct grounds.
 The full record still contains the original unfilled circuit, but
-the least record has no circuit to send there. Separate attributions
-of procession to each source in the creed itself would favor the
-distributive reading.
+the least record has no circuit to send there. Adding shared essence
+now supplies the missing side and fills the triangle in a single step.
+All three witnesses share that premise even while 381 and the *Quicumque*
+still lack common grounds for procession from the Father.
+Separate attributions of procession to each source in the creed
+itself would favor the distributive reading.
 
 Exactness requires recovering **all** the conclusions of the chosen
 reading. Even the collective reading, which preserves all three

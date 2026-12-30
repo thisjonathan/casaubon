@@ -9,6 +9,16 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [Where should a quotation begin?](docs/history/where-to-begin.md)
+  follows one loop of agreement as a quotation from the 1994 declaration
+  grows. The loop disappears from the indispensable premises and returns
+  through a different writer.
+* [The letter to Nicomedia](docs/history/textual-limits.md) now includes
+  the printed page. The Greek word for “will” dropped out of the digital
+  transcription. The competing endings of “divided” remain in dispute.
+* [Malachi’s two questions](docs/history/divine-plurals.md#when-do-we-become-sons)
+  illustrate how the same word order can serve two different arguments.
+
 * The [agreement triangle](docs/research/agreement-topology.md#what-did-the-council-itself-say)
   now tests the council’s own affirmation of suffering in Anathema 3.
   The [atlas](docs/atlas.html) compares that reading with shortening

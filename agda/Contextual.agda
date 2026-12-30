@@ -168,6 +168,171 @@ module Mixed {Atom Answer : Set} where
       to-recovery test {A} {B} eq s =
         trans (respect (normal s A)) (trans (test eq s) (sym (respect (normal s B))))
 
+      -- Work backwards. A list covers the coordinates still visible to
+      -- the final observation. A retain passes Z, a supply passes its
+      -- complement. Membership in allowed masks alone must be decidable.
+      open import Agda.Builtin.Nat using (Nat; zero; suc)
+      open import Agda.Builtin.List using (List; []; _∷_)
+      open import Base using (_×_; _≢_; ⊥-elim)
+      open import Separation using (Decide; yes; no; _∈_; here; there)
+      open import Recovery using (_≤_; base; up; same; more; chain≤)
+
+      size : List Atom → Nat
+      size [] = zero
+      size (_ ∷ xs) = suc (size xs)
+
+      length : Context → Nat
+      length hole = zero
+      length (keep k _) = suc (length k)
+      length (add k _) = suc (length k)
+
+      On : List Atom → Pred → Set
+      On xs P = ∀ {p} → p ∈ xs → P p
+
+      Neg : Pred → Pred
+      Neg P p = P p → ⊥
+
+      record Cut (xs ys : List Atom) (P : Pred) : Set where
+        constructor cut
+        field
+          inside : ∀ {p} → p ∈ ys → p ∈ xs
+          passes : On ys P
+          covers : ∀ {p} → p ∈ xs → P p → p ∈ ys
+          drops : On xs P → ⊥
+          fewer : suc (size ys) ≤ size xs
+      open Cut
+
+      data Filter (xs : List Atom) (P : Pred) : Set where
+        unchanged : On xs P → Filter xs P
+        smaller : ∀ {ys} → Cut xs ys P → Filter xs P
+
+      filter : ∀ xs {P} → (∀ p → Decide (P p)) → Filter xs P
+      filter [] dec = unchanged λ ()
+      filter (x ∷ xs) dec with dec x | filter xs dec
+      ... | yes a | unchanged f = unchanged λ { here → a ; (there i) → f i }
+      ... | no a | unchanged f = smaller (cut there f
+        (λ { here b → ⊥-elim (a b) ; (there i) _ → i })
+        (λ g → a (g here)) (up (same _)))
+      ... | no a | smaller c = smaller (cut (λ i → there (inside c i)) (passes c)
+        (λ { here b → ⊥-elim (a b) ; (there i) b → covers c i b })
+        (λ g → a (g here)) (more (fewer c)))
+      ... | yes a | smaller {ys} c = smaller {ys = x ∷ ys} (cut
+        (λ { here → here ; (there i) → there (inside c i) })
+        (λ { here → a ; (there i) → passes c i })
+        (λ { here _ → here ; (there i) b → there (covers c i b) })
+        (λ g → drops c (λ i → g (there i))) (up (fewer c)))
+
+      -- A reduced prefix must leave some input visible. Every retained
+      -- step strictly shrinks the list passed to its own prefix.
+      data Thin : List Atom → Context → Set₁ where
+        done : ∀ {p xs} → Thin (p ∷ xs) hole
+        kept : ∀ {xs ys k Z} → Cut xs ys Z → Thin ys k → Thin xs (keep k Z)
+        added : ∀ {xs ys k Z} → Cut xs ys (Neg Z) → Thin ys k → Thin xs (add k Z)
+
+      bound : ∀ {xs k} → Thin xs k → suc (length k) ≤ size xs
+      bound done = up base
+      bound (kept c t) = chain≤ (up (bound t)) (fewer c)
+      bound (added c t) = chain≤ (up (bound t)) (fewer c)
+
+      -- Exclude even extensionally equal passages in either operation.
+      Fresh : Pred → Context → Set
+      Fresh Z hole = ⊤
+      Fresh Z (keep k W) = (Z ≈ W → ⊥) × Fresh Z k
+      Fresh Z (add k W) = (Z ≈ W → ⊥) × Fresh Z k
+
+      Distinct : Context → Set
+      Distinct hole = ⊤
+      Distinct (keep k Z) = Fresh Z k × Distinct k
+      Distinct (add k Z) = Fresh Z k × Distinct k
+
+      Uniform : List Atom → Pred → Set
+      Uniform xs Z = ∀ {p q} → p ∈ xs → q ∈ xs → Z p → Z q
+
+      varies : ∀ {xs ys k P} → Cut xs ys P → Thin ys k → Uniform xs P → ⊥
+      varies {ys = []} c t u with bound t
+      ... | ()
+      varies {ys = _ ∷ _} c t u = drops c (λ i → u (inside c here) i (passes c here))
+
+      fresh : ∀ {xs k Z} → Thin xs k → Uniform xs Z → Fresh Z k
+      fresh done u = tt
+      fresh (kept c t) u =
+        (λ { (f , g) → varies c t (λ i j a → f (u i j (g a))) }) ,
+        fresh t (λ i j → u (inside c i) (inside c j))
+      fresh (added c t) u =
+        (λ { (f , g) → varies c t (λ i j a b → a (f (u j i (g b)))) }) ,
+        fresh t (λ i j → u (inside c i) (inside c j))
+
+      distinct : ∀ {xs k} → Thin xs k → Distinct k
+      distinct done = tt
+      distinct (kept c t) = fresh t (λ _ j _ → passes c j) , distinct t
+      distinct (added c t) = fresh t (λ i _ a → ⊥-elim (passes c i a)) , distinct t
+
+      Agree : List Atom → Pred → Pred → Set
+      Agree xs A B = (∀ {p} → p ∈ xs → A p → B p) × (∀ {p} → p ∈ xs → B p → A p)
+
+      Depends : List Atom → (Pred → Answer) → Set₁
+      Depends xs f = ∀ {A B} → Agree xs A B → f A ≡ f B
+
+      data Separator (xs : List Atom) (f : Pred → Answer) (A B : Pred) : Set₁ where
+        witness : ∀ {X Y} (s : Reachable X Y) → Thin xs (moves s) →
+                  f (run (moves s) A) ≢ f (run (moves s) B) → Separator xs f A B
+
+      module Inventory (dec : ∀ {Z} → allows Z → ∀ p → Decide (Z p)) where
+        outside : ∀ {Z} → allows Z → ∀ p → Decide (Neg Z p)
+        outside z p with dec z p
+        ... | yes a = no (λ n → n a)
+        ... | no n = yes n
+
+        -- f includes the suffix already inspected. Deleting an identity
+        -- on xs preserves both answers. Otherwise absorb the last move
+        -- into f and restrict its dependence to the passing coordinates.
+        shorten : ∀ {X Y A B} (s : Reachable X Y) xs (f : Pred → Answer) →
+                  Depends xs f → f (run (moves s) A) ≢ f (run (moves s) B) →
+                  Separator xs f A B
+        shorten start [] f dep diff with diff (dep ((λ ()) , (λ ())))
+        ... | ()
+        shorten start (_ ∷ _) f dep diff = witness start done diff
+        shorten {A = A} {B} (retain {Z = Z} s z) xs f dep diff with filter xs (dec z)
+        ... | unchanged h = shorten s xs f dep
+          (λ eq → diff (trans (unit (run (moves s) A)) (trans eq (sym (unit (run (moves s) B))))))
+          where
+          unit : ∀ S → f (S ∩ Z) ≡ f S
+          unit S = dep ((λ i a → fst a) , (λ i a → a , h i))
+        ... | smaller {ys} c with shorten {A = A} {B} s ys (λ S → f (S ∩ Z))
+          (λ { (ab , ba) → dep ((λ i a → ab (covers c i (snd a)) (fst a) , snd a) ,
+                                  (λ i b → ba (covers c i (snd b)) (fst b) , snd b)) }) diff
+        ...   | witness r t d = witness (retain r z) (kept c t) d
+        shorten {A = A} {B} (supply {Z = Z} s z) xs f dep diff with filter xs (outside z)
+        ... | unchanged h = shorten s xs f dep
+          (λ eq → diff (trans (unit (run (moves s) A)) (trans eq (sym (unit (run (moves s) B))))))
+          where
+          unit : ∀ S → f (Join S Z) ≡ f S
+          unit S = dep ((λ { i (first a) → a ; i (other b) → ⊥-elim (h i b) }) , (λ i → first))
+        ... | smaller {ys} c = extend (shorten {A = A} {B} s ys (λ S → f (Join S Z))
+          (λ { (ab , ba) → dep (lift ab , lift ba) }) diff)
+          where
+          lift : ∀ {S T : Pred} → (∀ {p} → p ∈ ys → S p → T p) →
+                 ∀ {p} → p ∈ xs → Join S Z p → Join T Z p
+          lift g i (other b) = other b
+          lift g {p} i (first a) with dec z p
+          ... | yes b = other b
+          ... | no n = first (g (covers c i n) a)
+
+          extend : Separator ys (λ S → f (Join S Z)) A B → Separator xs f A B
+          extend (witness r t d) = witness (supply r z) (added c t) d
+
+        short-separator : ∀ {X Y A B} xs → (∀ p → p ∈ xs) → (s : Reachable X Y) →
+                          v (run (moves s) A) ≢ v (run (moves s) B) → Separator xs v A B
+        short-separator xs cover s = shorten s xs v
+          (λ { (ab , ba) → respect ((λ {p} → ab (cover p)) , (λ {p} → ba (cover p))) })
+
+      empty-inventory : (∀ (p : Atom) → p ∈ []) → ∀ (k : Context) A B → v (run k A) ≡ v (run k B)
+      empty-inventory cover k A B = respect ((λ {p} _ → impossible (cover p)) ,
+                                              (λ {p} _ → impossible (cover p)))
+        where
+        impossible : ∀ {p : Atom} {P : Set} → p ∈ [] → P
+        impossible ()
+
     -- Finite presentations built by adjoining one direct sign at a time.
     data Finite : Pred → Set₁ where
       empty : Finite None

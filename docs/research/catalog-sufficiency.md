@@ -140,9 +140,38 @@ everyone, since adding passages preserves derivability within each
 reading. Conversely every such union works. We can therefore keep
 just the shortest unions **after** combining the requirements, counting
 the same locator at the same key once. The search retains each reader’s
-suppliers separately. What goes wrong if we take the shortest routes
-first becomes clearer when a council both uses a title and supplies
-grounds from which a reader can infer it.
+suppliers separately. That distinction matters even when everyone
+uses the same three premises.
+
+Suppose one editor takes the denial of fusion from the confession
+as a whole, withholding the link from *ἀσυγχύτως* alone. A second
+accepts the link but declines to credit the wider mapping with a
+separate warrant for that denial. Leave every other attribution
+intact. Completing the confession now gives both editors **one
+argument** for qualified union. Each can affirm union and exclude
+fusion and division. Yet if asked to point to the evidence for the
+second premise, they give different answers.
+
+Require them to agree on a citation for each premise, and **both
+shortest selections include Anathemas 7–8**. Only there do the two
+editors accept the same warrant for excluding fusion. Either the
+confession or Anathemas 4–5 supplies union and excludes division.
+The latter choice lets them cite Constantinople II throughout.
+Allow two arguments distinguished by their citations and the
+confession alone suffices again. A [forward check](../../tests/test_warrant_coverage.py)
+tested all three requirements over all 256 selections of the eight
+passages at `451` and `553`.
+
+The adverb occurs in the very confession we have counted separately.
+If the question is which council excludes fusion, both editors can
+already answer Chalcedon. The stronger test asks whether they agree
+on how much of its wording warrants that answer. The [note on
+Anathemas 7–8](../../sources/06-one-nature/README.md) connects the
+exclusion to the danger of making a compound substance of divinity
+and humanity. Agreement on that citation would still leave open
+whether Chalcedon’s adverb alone excludes such a compound. The
+difference between citing a conclusion and supplying grounds for it
+arises again when the later council names Mary.
 
 ## When can a reader leave out the explicit title?
 
@@ -242,12 +271,26 @@ for the assigned argument. One group gives the usual test on common
 grants. With as many arguments as readers we recover independent
 derivability.
 
-To minimize citations the [search](../../casaubon/crosswalk.py) keeps
+The same proof covers the dispute over *ἀσυγχύτως*. For each minimal
+set of premises, choose one supplier for each sign. A supplier is
+either a catalog excerpt ID or a document key together with its
+wider passage locator. Each complete assignment defines a group of
+readers who accept every indicated attribution. For one argument
+we can therefore intersect the readers’ sets of **signed premises
+paired with suppliers**, then forget the suppliers and apply the
+rules. Forgetting them before intersection gives the original test
+and lets the two Chalcedonian attributions count together. The
+[search](../../casaubon/crosswalk.py) uses that original test by
+default and counts complete assignments with `preserve_suppliers=True`.
+Neither convention alters what follows for an individual reader.
+
+To minimize citations under either convention the search keeps
 both the passages used and the arguments used. A choice can safely
 replace another when it requires a subset of each, since combining
 either with further readers preserves both inclusions. After imposing
 the argument limit we take the smallest passage sets. An [independent
-check](../../tests/test_warrant_coverage.py) tried all 256 selections.
+check](../../tests/test_warrant_coverage.py) tried all 256 selections
+for the three readers of the Marian title under the original convention.
 In all 112 where each reader could reach the title, some pair could
 also reach it from common direct premises. That pair and the remaining
 reader account for the tie with unrestricted choice.

@@ -181,6 +181,31 @@ def _signed_claims(values):
     return tuple(sorted({typed(p) for p in claims}))
 
 
+def agreement_losses(omit):
+    """Compare one omitted (document, signed grant) with every other document.
+
+    Each measure maps changed partners to all lost signs. Conclusions compare
+    independent closures, grounds close only the shared grants. Neither pools
+    the documents. The registered rules stay fixed throughout.
+    """
+    (key, sign), = _omissions((omit,), DOCS)
+    full = frozenset(DOCS[key].claims)
+    reduced = full - {sign}
+    lost = closure(full) - closure(reduced)
+    conclusions, grounds = {}, {}
+    for partner, doc in DOCS.items():
+        if partner == key:
+            continue
+        other = frozenset(doc.claims)
+        if lost and (shared := lost & closure(other)):
+            conclusions[partner] = shared
+        if sign in other:
+            removed = closure(full & other) - closure(reduced & other)
+            if removed:
+                grounds[partner] = removed
+    return {"conclusions": conclusions, "grounds": grounds}
+
+
 def _omissions(values, pool):
     if isinstance(values, str):
         raise ValueError("Expected a collection of direct grants.")

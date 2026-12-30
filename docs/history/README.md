@@ -80,7 +80,9 @@ begins with the premises each passage needs and checks which agreements
 survive when we consider the documents as a whole. Separating the titles
 puts Gregory of Nazianzus in Cyril’s place. Gregory shares *Theotokos*
 with the declaration and the denial of divine suffering with Nestorius.
-Counting triangles would hide the change in what the three writers share.
+In [Where should a quotation begin?](where-to-begin.md), moving the
+boundary back just one paragraph cuts off both routes. A second move
+restores the same loop by way of Cyril.
 
 ## How far does a quotation carry?
 

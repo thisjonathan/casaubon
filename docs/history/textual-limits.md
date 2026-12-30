@@ -1,15 +1,22 @@
 # What was divided in the letter to Nicomedia?
 
-The last letter of a Greek participle may change what Constantine
-describes as divided. In [Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
-the fullness of things receives the command of the will. When the
-sentence turns to division, does the participle describe the will
-or could it describe the creation that received its command?
-The [Latin translation, 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139)
-seems to settle the question. The difficulty lies in deciding how
-much independent support the Greek gives that answer. Even if we
-accept the Latin construction, a further difficulty remains. Denying
-that someone separated a divided thing need not deny its division.
+Two small differences in a sentence about the Father’s will have
+quite different histories. One comes from copying a printed page.
+The other was already a problem for the editors who printed it.
+
+At the end of line 15 the [digital transcription of Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
+stops at *τὴν*, “the”. The next line begins with the verb “separated”.
+What was separated? On [page 193 of the 1918 edition](facsimiles/gelasius-1918-193.jpg)
+the answer is still visible at the right margin. Lines 15–16 read
+*τὴν βούλησιν διέστησεν*. The object is the will. The
+[Greek text of *Urkunde* 27, §3](https://www.fourthcentury.com/urkunde-27/)
+also has the noun. We can correct our reading of this page without
+making any claim about a lost word in a manuscript.
+
+What remains in dispute is the ending of the participle “divided”.
+Does it describe the will, or the creation that received the will’s
+command? And if the writer denies that someone separated a divided
+thing, does he also deny its division?
 
 The two files bear the title *De decretis Nicaenae synodi (Chapters
 41 and 42)* under Athanasius of Alexandria. It is the salutation
@@ -61,31 +68,28 @@ ending. To decide whether Constantine wrote it we would also need
 to assess the witnesses behind the editors’ choice, including the
 weight they gave the Latin translation.
 
-In the translation, “non autem divisam ex patris substantia voluntatem separavit”
+In the [Latin translation, 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139),
+“non autem divisam ex patris substantia voluntatem separavit”
 means, in my tentative gloss, “but it did not separate off a will
 divided from the Father’s substance.” Both *divisam* and *voluntatem*
-are accusative. The final nu of *μερισθεῖσαν* likewise marks an
-accusative. Yet as the [study of the command](../studies/07-wills.md#whose-command-does-creation-receive)
-observes, the Greek has no corresponding second noun for will.
-The apparatus explicitly invokes the Latin parallel at just this point.
+are accusative. With the final nu, *μερισθεῖσαν* agrees in case
+with *βούλησιν*. The apparatus explicitly invokes the Latin parallel
+at just this point.
 We cannot count the agreement of the printed endings as two independent
 votes without knowing how the editors arrived at their text.
 
 Without the nu, *μερισθεῖσα* could agree with the nominative
 *συμπλήρωσις* in “πραγμάτων συμπλήρωσις” (my tentative gloss,
 “fullness of things”). On that reading the recipient itself could
-be described as divided. The Latin makes the first construction
-easier to follow, but agreement in case alone cannot settle the
-second construction or supply missing Greek words. In particular,
-substituting the shorter form leaves the accusative article *τὴν*
-before *διέστησεν* to be explained. A Greek witness that supplied
-the object there would help distinguish the constructions. Until
-then the substitution tests a possible agreement without claiming
-to restore a complete sentence.
+be described as divided. The will remains the object of “separated”
+on either construction. The [study of the command](../studies/07-wills.md#whose-command-does-creation-receive)
+compares two more line endings on the same page. Nothing in those
+omissions licenses dropping or adding the final nu here. The apparatus
+records the shorter ending as a genuine alternative.
 
 ## Which denial would a reader be granting?
 
-On the first reading I supply “will” with the accusative and follow
+On the first reading I construe the participle with “will” and follow
 the Latin in taking the denial to govern *separavit*. On the second
 I attach the nominative to the recipient of the command. In neither
 construction have I identified the thing divided with the two
@@ -189,6 +193,8 @@ Short excerpts from Loeschke and Heinemann, *Gelasius Kirchengeschichte*
 and [Latin translation](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The [local edition and licensing note](../../sources/_texts/first1k/README.md#editions-and-reuse)
-documents the pinned files. Apart from the labeled join, quotations
-retain the XML wording. I consulted the local transcriptions only,
-without checking the printed pages or manuscripts.
+documents the pinned files. The XML extracts preserve their wording
+apart from the labeled join. The [page image](facsimiles/gelasius-1918-193.jpg)
+is an unaltered copy of [the Internet Archive scan](https://archive.org/download/gelasiuskircheng28gelauoft/page/193.jpg).
+The comparison covers the printed text and apparatus on that page.
+The manuscripts behind the apparatus have not been collated here.
