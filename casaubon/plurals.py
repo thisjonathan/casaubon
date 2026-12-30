@@ -1,12 +1,12 @@
 """Local readings in docs/history/divine-plurals.md and babel.md."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from itertools import product
 from typing import NamedTuple
 
 from .corpus import Rule
 from .explore import Model
-from .theory import Basis, compatible, minimal, supports
+from .theory import Basis, compatible, minimal, obstruction, supports
 
 
 @dataclass
@@ -57,6 +57,47 @@ def assess_verse(choice: VerseChoice, *,
         elif None not in verbs:
             same = False
     return VerseAssessment(distance > 0, abs(distance) <= 2, same)
+
+
+@dataclass(frozen=True)
+class CitationComparison:
+    nearby_covers: bool | None
+    conflict: tuple[tuple[int, int], ...] | None
+
+
+def compare_citations(*choices: VerseChoice) -> CitationComparison:
+    """Compare one discussion's recorded replies, one invitation per chapter.
+
+    Coverage tests only citations. Exact selection requires one Boolean per
+    profile, with False meaning omitted from this list. Return a minimal
+    conflict, () for a fit, or None if incomplete profiles prevent a verdict.
+    With no recorded replies both answers are unknown.
+    """
+    constraints = {}
+    nearby = []
+    chapters = set()
+    incomplete = False
+    for choice in choices:
+        cited = assess_verse(choice)
+        if cited is None:
+            continue
+        if choice.chapter in chapters:
+            raise ValueError("Expected one recorded reply per chapter")
+        chapters.add(choice.chapter)
+        nearby.append(cited.nearby)
+        for verse in choice.singulars:
+            profile = assess_verse(replace(choice, cited=verse))
+            if profile.same_verb is None:
+                incomplete = True
+                continue
+            constraints[choice.chapter, verse] = [{profile: verse == choice.cited}]
+
+    if not nearby:
+        return CitationComparison(None, None)
+    conflict = obstruction(constraints)
+    if conflict is None and not incomplete:
+        conflict = ()
+    return CitationComparison(all(nearby), conflict)
 
 
 def creation_replies() -> dict[str, dict[str, set[str]]]:

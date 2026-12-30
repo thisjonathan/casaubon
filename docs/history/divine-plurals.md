@@ -1166,25 +1166,46 @@ back from 11:7 to 11:5 for “he descended”. Among those
 two candidates only the earlier verse repeats *descend*. Did the
 repetition give the reader a reason to look back?
 
-The [trial](../../tests/test_warrant_plural_9.py) separates two choices
-an editor makes in answering that question. Add “he confounded” in
-11:9 to the two singulars, and *descend* still picks out 11:5 alone.
-But the invitation continues, “let us confound”. Compare either verb
-of the invitation with the singular, using the English glosses in the
-Babel note, and 11:9 now matches as well. The scattering in 11:8
-still matches neither verb.
+If a singular within two verses on either side will answer the
+objection, both citations qualify. So does the scattering. To predict
+**which verses the discussion cites**, we would have to include
+“he created” in 1:27 and leave out “he scattered” in 11:8. Yet each
+comes one verse later, counts as nearby and changes the opening verb
+of the invitation in our English glosses. By the
+[test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions),
+any decision based on those three clues alone must give the two
+verses the same answer. This pair suffices to defeat every such
+prediction. Had the discussion cited 11:8 instead of 11:5, choosing
+the later singular would have worked in both chapters.
 
-Both matches lie exactly two verses from the invitation. Of our
-three clues, order, proximity and repetition, [only order separates
-them](../research/observations.md#what-does-a-collection-let-us-observe).
-Yet the citation of 11:5 alone cannot tell us whether the reader
-preferred the earlier singular or the first verb of the invitation.
+The [comparison](../../tests/test_warrant_plural_13.py) counts an
+omission only where we have a recorded choice. Passing over 11:8
+hardly shows that the reader thought it useless. Where we have no
+choice at all, as for Samlai at Babel, neither candidate counts
+against a prediction. Losing a gloss has a different effect. Without
+a rendering of the verb in 11:8 we could still measure its distance
+from the invitation, but we could no longer establish the change
+of verb on which the comparison with 1:27 depends.
 
-We have assumed all along that we know which invitation each singular
-answers. Lose that reference and even the three clues together fail.
-“He created” in 1:27 and “he scattered” in 11:8 both come one verse
-later and change the verb. The discussion cites the first and passes
-over the second.
+Suppose instead that the reader first surveys the singulars available
+for each invitation and prefers those that repeat its opening verb,
+keeping all candidates if none does. At creation the only candidate
+we listed survives by default. At Babel the descent displaces the
+scattering. The difference lies in the alternative available to the
+reader at Babel, a detail we lost when we considered each singular
+on its own.
+
+Why privilege the opening verb? The invitation continues, “let us
+confound”. [Add “he confounded” in 11:9](../../tests/test_warrant_plural_9.py)
+and the preference for *descend* still selects 11:5 alone, whereas
+allowing either verb admits 11:9 as well. Both matches lie exactly
+two verses from the invitation. Of our three clues, [only order
+separates them](../research/observations.md#what-does-a-collection-let-us-observe).
+We would need some indication that the discussion gives priority
+to the first verb over the second to distinguish that preference
+from a preference for the earlier of two matches. The local
+paraphrase records the choice without such a reason. We have
+not consulted the linked edition.
 
 ### Which invitation belongs to the reply?
 
