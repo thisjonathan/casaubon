@@ -186,6 +186,64 @@ class ContextTests(unittest.TestCase):
             self.assertTrue(any(line.strip().startswith(theorem + " :") for line in lines),
                             theorem)
 
+    def test_guarded_recovery_by_retention_only_availability(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        masks = {passage(key, loc).intersection(inventory)
+                 for key, doc in DOCS.items() for loc in set(doc.claims.values())}
+        self.assertEqual(masks, {frozenset(s) for s in ((), (D,), (D, W), (C, I, D), (I, W))})
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        ordinary = indistinguishable(answers, masks)
+
+        # Nonempty words only. Close the masks under one more intersection
+        # independently of both verdicts and the guarded transition system.
+        meets = masks.copy()
+        while (extended := meets | {x & p for x in meets for p in masks}) != meets:
+            meets = extended
+        self.assertEqual(meets - masks, {frozenset({I}), frozenset({W})})
+        hits = {s: frozenset(x for x in meets if s & x) for s in states}
+        availability = {(a, b) for a in states for b in states if hits[a] == hits[b]}
+        joint = ordinary & availability
+
+        def count(relation):
+            return len({frozenset(b for b in states if (a, b) in relation) for a in states})
+
+        self.assertEqual((count(availability), count(ordinary), count(joint)), (10, 12, 16))
+        # Identity suffices for admission on either reading of Cyril II.
+        # A second retention can isolate W, while pooling D tests the title.
+        cyril = passage("431", "Cyril II, union and birth").intersection(inventory)
+        birth = passage("553", "Anathemas 2–3").intersection(inventory)
+        declaration = passage("1994", "Union and Marian titles").intersection(inventory)
+        retained = [s & birth for s in (cyril, cyril | {W})]
+        self.assertEqual(retained, [{I}, {I, W}])
+        self.assertEqual([answers[s] for s in retained], ["open", "open"])
+        self.assertEqual([bool(s & declaration) for s in retained], [False, True])
+        self.assertEqual([answers[s | {D}] for s in retained], ["open", "supported"])
+
+        # A refusal has no successor. Pooling is always possible.
+        def same_retention(left, right, relation):
+            if not left or not right:
+                return left == right
+            return (left, right) in relation
+
+        guarded = {(a, b) for a in states for b in states if answers[a] == answers[b]}
+        while True:
+            step = {(a, b) for a, b in guarded if all(
+                (a | p, b | p) in guarded and same_retention(a & p, b & p, guarded)
+                for p in masks)}
+            if step == guarded:
+                break
+            guarded = step
+        self.assertEqual(joint, guarded)
+        self.assertEqual(joint, {(s, s) for s in states})
+
+        proof = ROOT / "agda/Contextual.agda"
+        self.assertTrue(proof.is_file())
+        lines = proof.read_text(encoding="utf-8").splitlines()
+        for theorem in ("separated-necessary", "separated-sufficient"):
+            self.assertTrue(any(line.strip().startswith(theorem + " :") for line in lines),
+                            theorem)
+
     def test_two_passages_of_553(self):
         cyril = frozenset(DOCS["431"].claims)
         readings = (cyril, cyril | {W})

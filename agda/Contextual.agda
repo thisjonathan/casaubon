@@ -249,6 +249,90 @@ module Mixed {Atom Answer : Set} where
             (λ { (hit (a , x)) → hit (f a , x) }) , (λ { (hit (b , x)) → hit (g b , x) })
           conclude (live a) = tests (snd (recover eq s) a) (shared s a)
 
+        -- X remembers only the retentions. The last comparison Z below
+        -- ensures that we never ask whether the initial record is inhabited.
+        data Retentions : Pred → Set₁ where
+          nil : Retentions All
+          snoc : ∀ {X Z} → Retentions X → allows Z → Retentions (X ∩ Z)
+
+        forget-supplies : ∀ {X Y} → Reachable X Y → Retentions X
+        forget-supplies start = nil
+        forget-supplies (retain s z) = snoc (forget-supplies s) z
+        forget-supplies (supply s _) = forget-supplies s
+
+        record Separated (R : Pred → Pred → Set) : Set₁ where
+          constructor separated
+          field
+            ordinary : Recovery R
+            overlaps : ∀ {A B X Z} → R A B → Retentions X → allows Z →
+              Both (Hit ((A ∩ X) ∩ Z)) (Hit ((B ∩ X) ∩ Z))
+
+        -- A surviving supply works for every input. In its absence the
+        -- next test is exactly the one on the retained initial grants.
+        surviving-supply : ∀ {X Y Z} (s : Reachable X Y) →
+          Hit (Y ∩ Z) → ∀ A → Hit (run (moves s) A ∩ Z)
+        surviving-supply s (hit (y , z)) A = hit (snd (normal s A) (other y) , z)
+
+        from-initial : ∀ {A X Y Z} (s : Reachable X Y) →
+          Hit ((A ∩ X) ∩ Z) → Hit (run (moves s) A ∩ Z)
+        from-initial {A} s (hit (ax , z)) = hit (snd (normal s A) (first ax) , z)
+
+        without-supply : ∀ {A X Y Z} (s : Reachable X Y) → (Hit (Y ∩ Z) → ⊥) →
+          Both (Hit (run (moves s) A ∩ Z)) (Hit ((A ∩ X) ∩ Z))
+        without-supply {A} {X} {Z = Z} s absent = extract , from-initial s
+          where
+          extract : Hit (run (moves s) A ∩ Z) → Hit ((A ∩ X) ∩ Z)
+          extract (hit (a , z)) with fst (normal s A) a
+          ... | first ax = hit (ax , z)
+          ... | other y = ⊥-elim (absent (hit (y , z)))
+
+        -- Split the given witness, without deciding whether Y meets Z.
+        transfer : ∀ {A B X Y Z} (s : Reachable X Y) →
+          (Hit ((A ∩ X) ∩ Z) → Hit ((B ∩ X) ∩ Z)) →
+          Hit (run (moves s) A ∩ Z) → Hit (run (moves s) B ∩ Z)
+        transfer {A} {B} s agree (hit (a , z)) with fst (normal s A) a
+        ... | other y = surviving-supply s (hit (y , z)) B
+        ... | first ax = from-initial s (agree (hit (ax , z)))
+
+        separated-sufficient : ∀ {R} → Separated R → GuardedRecovery R
+        separated-sufficient (separated recover check) = guarded-sufficient λ eq s →
+          tests (recover eq s) λ z →
+            let f , g = check eq (forget-supplies s) z
+            in transfer s f , transfer s g
+
+        -- Replay a retention prefix without supplies. Its second mask
+        -- is an iterated intersection starting at None, hence empty.
+        data Replay (X : Pred) : Set₁ where
+          replay : ∀ {Y} → Reachable X Y → Y ⊆ None → Replay X
+
+        replay-keeps : ∀ {X} → Retentions X → Replay X
+        replay-keeps nil = replay start (λ x → x)
+        replay-keeps (snoc t z) with replay-keeps t
+        ... | replay s empty = replay (retain s z) (λ y → empty (fst y))
+
+        initial-hit : ∀ {A B X Y Z} (s : Reachable X Y) → Y ⊆ None →
+          (Hit (run (moves s) A ∩ Z) → Hit (run (moves s) B ∩ Z)) →
+          Hit ((A ∩ X) ∩ Z) → Hit ((B ∩ X) ∩ Z)
+        initial-hit {B = B} s empty agree h =
+          fst (without-supply {A = B} s (λ { (hit (y , _)) → empty y }))
+              (agree (from-initial s h))
+
+        separated-necessary : ∀ {R} →
+          (∀ {A B X Y Z} → R A B → (s : Reachable X Y) → Legal s A → allows Z →
+            Decide (Hit (run (moves s) A ∩ Z))) →
+          GuardedRecovery R → Separated R
+        separated-necessary {R} decide recover =
+          separated (λ eq s → verdict (test eq s)) check
+          where
+          test : GuardedCriterion R
+          test = guarded-necessary decide recover
+
+          check : ∀ {A B X Z} → R A B → Retentions X → allows Z →
+            Both (Hit ((A ∩ X) ∩ Z)) (Hit ((B ∩ X) ∩ Z))
+          check eq t z with replay-keeps t
+          ... | replay s empty with available (test eq s) z
+          ...   | f , g = initial-hit s empty f , initial-hit s empty g
+
       size : List Atom → Nat
       size [] = zero
       size (_ ∷ xs) = suc (size xs)

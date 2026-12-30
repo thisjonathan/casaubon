@@ -758,36 +758,62 @@ changes neither what Cyril affirms nor what the council requires.
 
 The [partial response bound](theory.md#what-if-a-reader-cannot-accept-a-test)
 explains why the editor must distinguish a missing answer from OPEN.
-Here each move can change which tests the reader can make next.
-Nevertheless we can use the ordinary reachable records above.
-For every pair of starting records with the same message, check
-**both the verdict after each ordinary sequence and whether each
-further permitted intersection is nonempty**. Agreement on these
-tests is necessary and sufficient to recover availability and the
-verdict whenever available.
+Here each move can change which comparisons the reader can make
+next. The guarded criterion in [`Contextual`](../../agda/Contextual.agda)
+therefore checks the verdict and the availability of each further
+comparison after every ordinary sequence of supplies and retentions.
+Pooling Anathemas 2–3 with an empty record, for instance,
+lets the reader compare the result with Chalcedon on the strength
+of I. But that I came from the council. What can the success of
+such a comparison tell us about the starting witness?
 
-Indeed, agreement on nonemptiness lets the reader follow the two
-attempts together, stopping at the same step if either fails. While
-they continue, the ordinary verdicts give the answers. Conversely,
-if the report recovers both kinds of answer, at every legal prefix
-it gives the verdict and tells whether each next comparison can
-proceed. Why should it say anything about an ordinary sequence that
-continues past a refusal? At the first refusal both ordinary
-intersections are empty. From then on even a fresh supply of grants
-leaves the two records identical, so all subsequent tests agree.
-The proof in [`Permitted.Guarded`](../../agda/Contextual.agda)
-requires only that we can decide nonemptiness when attempting a
-comparison at a legal prefix. Ordinary continuation after refusal
-is a device of the proof alone.
+**Retentions alone reveal every difference in availability.**
+Two records give the same
+guarded responses exactly when they agree on the ordinary verdict
+after every permitted sequence, including the empty one, and on
+whether anything remains after every **nonempty** finite sequence
+of permitted retentions alone. The editor never asks whether the
+starting record contains anything before a passage is named.
 
-With the same five passage projections the [finite check](../../tests/test_warrant_contexts.py)
-gives **2, 11 and 16 classes** at depths zero, one and two. Each
-round now records a refusal wherever a retention would have left
-the empty set. To see why two moves suffice,
-observe that successive retentions test whether the original record
-meets the intersection of the two passages. A refusal at either
-step settles that question negatively. CID and IW isolate I in
-this way, DW and IW isolate W, and D is already available alone.
+To see why this suffices, consider a proposed comparison with $Z$
+after any sequence that both readers have completed. In the ordinary
+form $(A\cap X)\cup Y$, the grants in $Y$ came from supplies and
+survived every retention subsequent to their introduction. Any one
+of them in $Z$ admits the comparison for both readers. Otherwise
+it succeeds precisely when $A\cap X\cap Z$ is inhabited. Dropping
+the supplies and keeping the retentions in order, including the
+last one with $Z$, tests just that condition. An earlier refusal
+in this shorter sequence settles it negatively because further
+intersections cannot restore a lost grant. Thus the original attempts
+stop together or proceed together, and wherever they proceed the
+ordinary verdicts give the answers.
+
+Conversely, the editor can try each sequence of retentions alone.
+Reaching its end without a refusal means exactly that a grant
+survived. Recovering ordinary verdicts even beyond a refusal takes
+one more observation from the earlier guarded criterion. At the
+first common refusal both ordinary intersections are empty. Every
+continuation therefore acts on identical records. The necessity
+proof in [`Permitted.Guarded`](../../agda/Contextual.agda) uses
+decidable nonemptiness at legal prefixes. Only the proof continues
+an ordinary sequence past a refusal.
+
+For the five passage projections the [finite check](../../tests/test_warrant_contexts.py)
+finds **10 classes** by availability alone. Successive intersections
+add only I and W to the five possible masks, since CID and IW
+isolate I while DW and IW isolate W. Together with D these give
+eight possible answers about three individual grants. Only CID
+can detect C, and it does so only when both I and D are absent.
+That splits two of the eight classes, one for each choice of W.
+
+The **12 classes** of ordinary verdicts miss precisely the four
+pairs differing in I with C absent. Since availability detects I,
+the two tests together distinguish all **16 records**. Comparing
+every pair confirms that this partition coincides with the one
+obtained by following the guarded moves directly. Those moves give
+**2, 11 and 16 classes** at depths zero, one and two. How can two
+moves suffice when distinguishing C from an empty record took
+three? The comparisons just described already locate I, W and D.
 
 That leaves C. If I is present, retain CID and supply D. With W
 removed, the title turns on C. If I is absent but D is present,
@@ -827,10 +853,18 @@ Cyril leaves both readings sufficient, while retaining only what
 either shares with Cyril leaves both OPEN. Yet comparison with
 Anathemas 2–3 preserves I in one case and IW in the other. Pooling
 those common grounds with Anathema 10 supplies D, so only the second
-argument succeeds. The two moves recover the contrast even though
-neither passage can reveal it alone. Since both readings already
-share I with Anathemas 2–3, the editor’s requirement admits both
-comparisons and leaves this contrast intact. For [451](https://www.papalencyclicals.net/councils/ecum04.htm)
+argument succeeds.
+
+The editor who admits the first comparison has learned too little
+to credit Cyril with an independent attribution of birth. I alone
+admits it, and both readings leave the title OPEN at that point.
+Instead of supplying Anathema 10, retain what remains in common
+with the declaration of 1994. Its projection DW excludes I. Now
+the shorter reading meets a refusal and the fuller one gives OPEN
+on W alone. The two continuations expose the same editorial choice
+in different ways. One supplies the divinity needed to prove the
+title, while the other asks whether a shared premise about birth
+survives without the identification of the child. For [451](https://www.papalencyclicals.net/councils/ecum04.htm)
 and [553](https://www.papalencyclicals.net/councils/ecum05.htm) we
 consulted the local mappings alone.
 
