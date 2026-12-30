@@ -273,21 +273,71 @@ union and a count of one subject together cannot identify the two
 names. Withholding I asserts neither distinct persons nor a denial
 of the title.
 
+### Could we cite §2 alone?
+
+A reader who accepts every premise in *Explicit identity* may still
+ask how much of the letter to quote. The [passage on union and
+birth](../../sources/04-ephesus/case.json#L8-L22) suffices for Mary’s
+title. For the passion it supplies only the identification of the child
+with the Word (I). The account of suffering in §2 supplies the child’s
+suffering (H), while the passage on one Son supplies neither premise.
+This is an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
+Each premise of **passion** comes from a passage that cannot establish
+the conclusion by itself. Reading the three together adds just one
+conclusion to what they establish separately, the Word’s human suffering (P).
+
+That one step brings the letter into agreement on P with four other
+witnesses. Cyril’s Anathema XII and Gregory’s Letter 101 grant P on
+our readings, while Leo’s Letter 28 and [Constantinople II, Anathema
+10](../../sources/06-one-nature/case.json#L31-L34) supply the crucifixion
+from which we infer it. None grants both I and H. Since this pair is
+the only minimal set of premises that requires two passages, joining
+the passages gives the letter **no new proof in common** with another
+witness.
+
+Suppose §2 itself identifies the child with the Word, or goes so far
+as to name the Word as the sufferer. To distinguish these readings we
+keep all the letter’s premises and add I or P to §2 alone. In the
+[comparison with all 21 other witnesses](../../tests/test_warrant_scope_431.py),
+an agreement counts as new if no single passage already establishes
+the point. A shared proof requires that both texts independently
+supply the same sufficient premises.
+
+| Premises for the passion in §2 | P from §2 alone | Agreements gained by joining passages | Witnesses sharing a proof of P with the letter |
+| --- | --- | --- | --- |
+| H | `OPEN` | 4 | None |
+| H and I | `SUPPORTED` | 0 | None |
+| H and P | `SUPPORTED` | 0 | Cyril12, Gregory101 |
+
+Both additions shorten the citation without changing anything the
+whole letter establishes. Repeating I moves the argument into §2,
+but a reader of [Anathema XII](#cyril12--cyril-of-alexandria-twelve-anathemas)
+still lacks H. Only in the last row can that reader point to the same
+direct attribution in both texts. Gregory joins Cyril here only if
+we take [Letter 101](../../sources/catalog.json#L175-L189) to affirm
+the event. The adjective alone describes a capacity for suffering.
+
+To decide which row fits Cyril we would need to see how §2 names
+the sufferer and whether the identification depends on an earlier
+passage. The catalog excerpt from the closing explanation of Mary’s
+title concerns the origin of divinity and cannot settle that question.
+
 ### Which differences can another question reveal?
 
 Neither route to Mary’s title requires us to decide who suffered.
 The theorem [WordBirthObservations.reconstruct](../../agda/Pooling.agda#L215-L275)
 describes exactly when speakers who combine their premises can prove
 the title, provided they may grant only C, I, D and W. Once we set
-aside grants irrelevant to the title, the positive argument in the
-table is an instance of that result.
+aside grants irrelevant to the title, the arguments for it in
+*Explicit identity*, *Birth alone* and *Both events* are instances
+of that result.
 
 Without a direct grant of the title, the last step must be **title**,
 which requires the Word’s human birth (W) and divinity (D). If W
 itself needs proof, only **birth** can supply it, from I and C. Thus
-C, I and D are indispensable in the first row, W and D in the next
-two. Dropping D defeats either route. The direct grant of the title
-in `1994` shows why the restriction matters.
+C, I and D are indispensable in *Explicit identity*, W and D in the
+other two readings. Dropping D defeats either route. The direct grant
+of the title in `1994` shows why the restriction matters.
 
 The [equivalence for the title](../research/minimal-pool.md#which-private-states-can-share-a-message)
 invites a stronger comparison. Instead of asking about Mary alone, we
@@ -315,11 +365,12 @@ Agreement on **all** the remaining signs holds now and persists under
 every future common addition exactly when the background already
 supplies I, P or the crucifixion. Any one of the three keeps the two
 routes in agreement as grants accumulate. If none is present, adding
-H alone exposes the difference. The reading of §2 supplies just that
-test, for it names the child as the one who suffered.
+H alone exposes the difference. The registered reading of §2 supplies
+just that test, for it names the child as the one who suffered.
 
 **Reproduction** · The [offline test](../../tests/test_foundations_birth.py)
-checks the table, deletes each grant in turn from the successful rows
+checks the five readings of the birth and passion, deletes each grant
+in turn from the successful rows
 and tests all 16 subsets of the four background signs in the condition
 above. The general claim rests on the rule argument. The alternative
 assignments lie outside the checked-in transcript certificates.
