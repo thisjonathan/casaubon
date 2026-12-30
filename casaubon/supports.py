@@ -181,17 +181,20 @@ def _signed_claims(values):
     return tuple(sorted({typed(p) for p in claims}))
 
 
-def compare_grant(omit):
+def compare_grant(omit, *, extra_grants=()):
     """Compare agreement before and after omitting (document, signed grant).
 
     Each measure maps every other document to a pair of signed sets
     (before, after), including empty and unchanged agreements. Conclusions
     intersect independent closures. Grounds close only the shared grants.
-    Neither pools the documents. The registered rules stay fixed throughout.
+    Neither pools the documents. Hold extra_grants fixed in both versions
+    of the edited document only. Partners and registered rules stay fixed.
     """
     (key, sign), = _omissions((omit,), DOCS)
-    full = frozenset(DOCS[key].claims)
-    reduced = full - {sign}
+    extra = frozenset(_signed_claims(extra_grants))
+    registered = frozenset(DOCS[key].claims)
+    full = registered | extra
+    reduced = (registered - {sign}) | extra
     before, after = closure(full), closure(reduced)
     conclusions, grounds = {}, {}
     for partner, doc in DOCS.items():

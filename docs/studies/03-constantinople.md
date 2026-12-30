@@ -148,6 +148,70 @@ follows the main text of Open Greek and Latin’s [First1KGreek XML](https://git
 replaced by a space. The apparatus records that witness *f* omits
 the repeated verb.
 
+## Could the creed leave procession to inference?
+
+Gregory argues **from** procession. Could an editor leave his starting
+point for a reader of the creed to infer? The answer matters even
+when two readers reach the same conclusion. To see what they can
+each establish, we draw all the consequences of each text separately
+and keep the affirmations and denials common to both. To find an
+argument they can share, we begin with just the premises both grant
+and ask what follows from those.
+
+In the [mapping of 381](../../sources/03-constantinople/case.json#L4-L19)
+the seven grants already exhaust the creed’s consequences. Withhold
+any one and the remaining six yield just those six. This also settles
+what happens with any shorter extract. If a missing grant followed
+from the extract, the same proof would work with all six remaining
+grants available. So for each withdrawal we need only distinguish
+the witnesses that can establish the missing claim from those that
+grant it directly.
+
+Among the other 21 witnesses, the largest loss on both comparisons
+comes from the Son article. Withhold the Word’s divinity, `god(word)`,
+and we lose that agreement with seven witnesses, all of whom grant it
+directly (`325`, `431`, `Nestorius`, `1994`, `451`, `553` and `681`).
+The Spirit article reveals a difference that the larger loss conceals.
+Withholding procession from the Father costs **four agreements in
+conclusion but only two arguments from common premises**.
+
+[John 15:26 and the Quicumque](../../sources/13-procession/README.md#three-readings)
+(`John1526` and `Quicumque`) both grant procession from the Father
+on the selected readings. [Florence](../../sources/09-florence/case.json)
+(`1439`, *Laetentur caeli*, procession) and [Augustine](../../sources/13-procession/case.json)
+(`Augustine5`, *De Trinitate* V.14.15) reach it by taking Father and
+Son together as the Spirit’s origin. The [rule for joint origin](../../casaubon/corpus.py#L78-L79)
+allows each to name the Father as a source. Since the creed never
+grants joint origin, neither comparison with it had a common proof
+to lose. Even the fourth agreement in conclusion depends on how
+much of [Augustine’s argument](../../sources/catalog.json#L239-L252)
+we accept as evidence. If we retain only the count in *unum principium*
+and omit the identification of Father and Son together as that
+principle, the rule has no premise from which to start.
+
+Now suppose that ἐκ τοῦ πατρὸς means “from the Father **alone**.”
+Keep that stronger premise in both versions of the creed and omit
+the direct grant of procession from the second. An exclusive source
+is a source, so [the reader can now infer procession](../../casaubon/corpus.py#L84-L89).
+The two strengthened versions have identical consequences. All four
+witnesses still agree with each version about the Father, yet the
+same two shared arguments disappear. Neither John nor the Quicumque
+grants the exclusivity on which the editor’s inference now depends.
+
+The stronger reading illustrates [why equal conclusions can conceal
+different premises](../research/theory.md#when-is-a-particular-comparison-safe).
+Losing the two shared arguments alone cannot tell us whether the
+editor lost the conclusion too.
+The [comparison](../../tests/test_warrant_warrant_381.py) distinguishes
+the readings by checking the creed’s own consequences. The price of
+recovering procession in the trial is a denial of procession from the
+Son, a point on which the registered creed is silent. To justify that
+price we would need evidence that naming the Father here excludes
+the Son. His appearance in the next clause tells us with whom the
+Spirit receives worship. It leaves the force of “from” unsettled.
+Even the exclusive reading gives us no rule against creaturehood,
+so we still need the letter of 382 for the denial in the dialogue.
+
 ## Does shared worship establish unity of essence?
 
 If the Spirit is uncreated and receives worship with the Father,
@@ -206,17 +270,12 @@ before the editor joined them.
 Whether the two creeds share a premise at all turns on how we read
 the Latin *a Patre et Filio*.
 Reading the complements separately gives both creeds the same premise
-about the Father. If we take them together as a single grant of joint
-origin, the [rule for joint origin](../../casaubon/corpus.py#L78-L79)
-still yields procession from the Father. But neither article of 381
-supplies that premise of joint origin. Now the comparison fails even
-on its own if we ask for common grounds. The circuit survives only
-when we compare conclusions. The [Florence decree](../../sources/09-florence/case.json)
-(`1439`, *Laetentur caeli*, procession) and [Augustine](../../sources/13-procession/case.json)
-(`Augustine5`, *De Trinitate* V.14.15) already illustrate this difference
-on their registered readings. Florence and Augustine share the premise
-of joint origin with each other. What each shares with 381 is the
-conclusion reached from that premise.
+about the Father. Taking them together as a single grant of joint
+origin puts the Quicumque alongside Florence and Augustine in the
+[procession comparison](#could-the-creed-leave-procession-to-inference).
+All four witnesses still agree with 381 in conclusion, but only John
+now shares its premise. The circuit through the Quicumque survives
+only when we compare conclusions.
 
 The [passage comparison](../../tests/test_warrant_scope_381.py) thus
 turns on how we read the Latin and how much of the Greek creed we
