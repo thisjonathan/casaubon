@@ -303,9 +303,46 @@ Although neither short record links to the grant about begetting,
 here the agreement with Arius survives scrutiny. Both witnesses
 attribute the Son’s begetting to the Father. What divides them is
 what one can say of the Son *before* that begetting. Even the wider
-profession leaves that question open under these rules. The case
-for disagreement therefore depends on how we read the condemnation
-in §2.
+profession leaves that question open under these rules.
+
+A reader might object that a Son who shares the Father’s essence
+could never have lacked existence. Consider what that reading would
+commit us to at Constantinople. The [clause on the Son in the
+Exposition of the 150](../../sources/03-constantinople/case.json#L8-L14),
+as recorded under `381`, grants all four claims of the Nicene
+profession and places the Son before the ages. Yet the selected
+clauses of `381` still leave prior absence OPEN.
+
+Even if the argument needed all four claims together, every step
+would carry over to `381`. This is an instance of [proof extension](../../agda/Presentations.agda#L48-L52).
+Provided the same rules apply and additional premises preserve proofs,
+we can repeat the argument wherever its premises are available.
+A reader may welcome the denial in both creeds. To explain why the
+Nicene fragment answers a question that the Constantinopolitan fragment
+leaves open, however, we need evidence peculiar to Nicaea. The
+condemnation in §2 supplies that evidence if we take the council to
+reject the proposition it quotes.
+
+How much of the force of §2 would we notice in a survey of agreements?
+We can compare the conclusions each witness reaches independently
+or ask what follows from the [premises they share](../research/theory.md#when-is-a-particular-comparison-safe).
+For Nicaea the two counts coincide for a particular reason. No
+registered rule draws a fresh conclusion from its five grants, and
+no rule supplies any of the five as a conclusion. So even after we
+withhold a grant, anything another witness can prove in common with
+Nicaea must be something both grant directly.
+
+Withholding the Son’s divinity from `325` therefore costs it exactly
+that agreement with seven of the other 21 witnesses (`381`, `431`,
+`Nestorius`, `1994`, `451`, `553` and `681`). Withholding the denial
+of prior absence costs **no agreement at all**, since no other
+fragment grants it.
+
+Yet this second omission changes Nicaea’s answer from OPPOSED to
+OPEN. When we pool the creed with the letter, Arius’s affirmation
+now stands alone, so BOTH gives way to SUPPORTED. The letter and
+the creed still agree on begetting. What disappears with §2 is
+the ground for saying they disagree about what preceded it.
 
 <a id="try-the-two-questions-side-by-side"></a>
 
@@ -322,7 +359,7 @@ grants.
 python3.12 -B -m casaubon catalog --case 01 'οὐκ ἦν'
 python3.12 -B -m casaubon run 01
 python3.12 -B dialogue.py --common Arius 325
-python3.12 -B -m unittest tests.test_foundations_attribution
+python3.12 -B -m unittest tests.test_foundations_attribution tests.test_warrant_warrant_325
 ```
 
 For each block below, start a fresh [session](../dialogues/README.md)
