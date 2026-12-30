@@ -767,7 +767,8 @@ lets the reader compare the result with Chalcedon on the strength
 of I. But that I came from the council. What can the success of
 such a comparison tell us about the starting witness?
 
-**Retentions alone reveal every difference in availability.**
+**When one shared grant suffices, retentions alone reveal every
+difference in availability.**
 Two records give the same
 guarded responses exactly when they agree on the ordinary verdict
 after every permitted sequence, including the empty one, and on
@@ -829,6 +830,79 @@ D. Every available retention leaves the title OPEN, and the same
 passages meet both records. Retaining Chalcedon’s CID first leaves
 C and I respectively. Only the second can now be compared with
 Anathemas 2–3.
+
+### What must the witnesses share?
+
+An editor might object that agreement on the child’s identity is
+too slight a basis for comparing accounts of his birth. Requiring
+a second point of agreement and insisting that the witnesses mention
+the child’s birth both answer that objection. Yet the two policies
+break opposite directions of the preceding argument. In each trial
+the editor counts only direct grants in CIDW and leaves pooling free
+until a refusal ends the attempt.
+
+**Require two distinct grants.** Compare the empty record with I.
+No succession of retentions can give either record two grants, and
+the ordinary title verdicts agree throughout every experiment because
+any passage supplying C also supplies I. Now supply D from Anathema 10
+and retain what each record shares with Chalcedon’s final confession.
+Chalcedon preserves D in one case and ID in the other. Although both
+ordinary answers are OPEN, only the second comparison can proceed.
+The editor has made the omitted identification visible by contributing
+the other point of agreement.
+
+The difficulty is that neither I nor D alone would have sufficed.
+For any **monotone** policy, adding grants to an acceptable set keeps
+it acceptable. To carry the earlier sufficiency proof through, suppose
+also that whenever a union is acceptable, at least one of its two
+parts is acceptable. At the proposed comparison with $Z$ the union is
+
+$$
+(A\cap X\cap Z)\cup(Y\cap Z).
+$$
+
+If the first part suffices, agreement on retentions alone gives the
+other reader an acceptable first part. If the second suffices, both
+readers have it already. Monotonicity then admits the whole comparison
+for either reader. Thus ordinary verdicts and retention tests together
+still determine every guarded response. The two-grant trial shows
+why monotonicity alone cannot guarantee this inference.
+
+**Require C.** This policy passes the union test, since the child’s
+birth must occur in one of the parts. Return to CI and CIW, the two
+accounts of the birth before we supply divinity. Every permitted
+retention either lacks C and ends both attempts or uses CID and
+removes the difference in W. Until then, pooling preserves CI, which
+already yields W by `birth`. Hence even an arbitrarily long guarded
+exchange gives identical responses. The [finite check](../../tests/test_warrant_contexts.py)
+confirms this by refining pairs of all sixteen records under the five
+passage projections until the relation stops changing.
+
+Yet retaining IW from Anathemas 2–3 leaves two different ordinary
+records, I and IW. Both lack C. If we could continue past that common
+refusal, supplying D from Anathema 10 would give OPEN on ID and
+SUPPORTED on IWD. By insisting on a shared statement about the child,
+the editor has excluded the very comparison that could reveal an
+independent statement about the Word.
+
+The [proof for monotone policies](../../agda/Contextual.agda)
+(`Permitted.Guarded.Admission`) separates what we can recover.
+Guarded responses always tell us whether the final intersection in
+a nonempty sequence of retentions is acceptable, since acceptance
+there entails acceptance at every earlier comparison. To recover
+ordinary verdicts as well, we need agreement **at the first common
+refusal and after every permitted ordinary continuation**. With
+admission decidable at live stages, this covers precisely the cases
+the guarded answers leave unseen. Equal rejected records suffice,
+as they did for the empty intersection. Equal verdicts at the moment
+of refusal alone do not.
+
+Restore D, which Cyril’s passage already supplies, and the same
+problem arises for CID and CIDW. Both now prove the title from the
+outset, yet a requirement of C still bars the comparison with
+Anathemas 2–3. To see what that requirement costs, let us return
+to the editor who accepts a single shared grant and ask what the
+fuller records disclose.
 
 ### Does the distinction survive the whole passage?
 

@@ -184,11 +184,28 @@ module Mixed {Atom Answer : Set} where
         Both : Set → Set → Set
         Both P Q = (P → Q) × (Q → P)
 
-        -- The ordinary run exists even past a failed comparison.
-        Legal : ∀ {X Y} → Reachable X Y → Pred → Set
-        Legal start A = ⊤
-        Legal (supply s _) A = Legal s A
-        Legal (retain {Z = Z} s _) A = Legal s A × Hit (run (moves s) A ∩ Z)
+        module Protocol (Admit : Pred → Set) where
+          -- The ordinary run exists even past a failed comparison.
+          Legal : ∀ {X Y} → Reachable X Y → Pred → Set
+          Legal start A = ⊤
+          Legal (supply s _) A = Legal s A
+          Legal (retain {Z = Z} s _) A = Legal s A × Admit (run (moves s) A ∩ Z)
+
+          GuardedRecovery : (Pred → Pred → Set) → Set₁
+          GuardedRecovery R = ∀ {A B X Y} → R A B → (s : Reachable X Y) →
+            Both (Legal s A) (Legal s B) ×
+            (Legal s A → v (run (moves s) A) ≡ v (run (moves s) B))
+
+          domains : ∀ {A B X Y} →
+            (∀ {U V Z} (t : Reachable U V) → allows Z →
+              Both (Admit (run (moves t) A ∩ Z)) (Admit (run (moves t) B ∩ Z))) →
+            (s : Reachable X Y) → Both (Legal s A) (Legal s B)
+          domains check start = (λ x → x) , (λ x → x)
+          domains check (supply t _) = domains check t
+          domains check (retain t z) with domains check t | check t z
+          ... | f , g | h , i = (λ { (a , x) → f a , h x }) , (λ { (b , y) → g b , i y })
+
+        open Protocol Hit public using (Legal; GuardedRecovery)
 
         record Tests (A B : Pred) : Set₁ where
           constructor tests
@@ -197,21 +214,13 @@ module Mixed {Atom Answer : Set} where
             available : ∀ {Z} → allows Z → Both (Hit (A ∩ Z)) (Hit (B ∩ Z))
         open Tests
 
-        GuardedRecovery GuardedCriterion : (Pred → Pred → Set) → Set₁
-        GuardedRecovery R = ∀ {A B X Y} → R A B → (s : Reachable X Y) →
-          Both (Legal s A) (Legal s B) ×
-          (Legal s A → v (run (moves s) A) ≡ v (run (moves s) B))
+        GuardedCriterion : (Pred → Pred → Set) → Set₁
         GuardedCriterion R = ∀ {A B X Y} → R A B → (s : Reachable X Y) →
           Tests (run (moves s) A) (run (moves s) B)
 
         guarded-sufficient : ∀ {R} → GuardedCriterion R → GuardedRecovery R
-        guarded-sufficient test {A} {B} eq s = domains s , λ _ → verdict (test eq s)
-          where
-          domains : ∀ {X Y} (t : Reachable X Y) → Both (Legal t A) (Legal t B)
-          domains start = (λ x → x) , (λ x → x)
-          domains (supply t _) = domains t
-          domains (retain t z) with domains t | available (test eq t) z
-          ... | f , g | h , i = (λ { (a , x) → f a , h x }) , (λ { (b , y) → g b , i y })
+        guarded-sufficient test eq s =
+          Protocol.domains Hit (λ t → available (test eq t)) s , λ _ → verdict (test eq s)
 
         -- Once both attempts stop, their ordinary records coincide.
         data Progress (A B : Pred) {X Y} (s : Reachable X Y) : Set where
@@ -332,6 +341,100 @@ module Mixed {Atom Answer : Set} where
           check eq t z with replay-keeps t
           ... | replay s empty with available (test eq s) z
           ...   | f , g = initial-hit s empty f , initial-hit s empty g
+
+        data Either (P Q : Set) : Set where
+          left : P → Either P Q
+          right : Q → Either P Q
+
+        module Admission (Admit : Pred → Set)
+                         (mono : ∀ {P Q} → P ⊆ Q → Admit P → Admit Q) where
+          open Protocol Admit public using () renaming (Legal to Live; GuardedRecovery to Responses)
+
+          Splits : Set₁
+          Splits = ∀ {P Q} → Admit (Join P Q) → Either (Admit P) (Admit Q)
+
+          Checks : (Pred → Pred → Set) → Set₁
+          Checks R = ∀ {A B X Z} → R A B → Retentions X → allows Z →
+            Both (Admit ((A ∩ X) ∩ Z)) (Admit ((B ∩ X) ∩ Z))
+
+          split-transfer : Splits → ∀ {A B X Y Z} (s : Reachable X Y) →
+            (Admit ((A ∩ X) ∩ Z) → Admit ((B ∩ X) ∩ Z)) →
+            Admit (run (moves s) A ∩ Z) → Admit (run (moves s) B ∩ Z)
+          split-transfer split {A} {B} {X} {Y} {Z} s agree h with
+            split (mono distribute h)
+            where
+            distribute : run (moves s) A ∩ Z ⊆ Join ((A ∩ X) ∩ Z) (Y ∩ Z)
+            distribute (a , z) with fst (normal s A) a
+            ... | first ax = first (ax , z)
+            ... | other y = other (y , z)
+          ... | left ax = mono (λ { (bx , z) → snd (normal s B) (first bx) , z }) (agree ax)
+          ... | right y = mono (λ { (u , z) → snd (normal s B) (other u) , z }) y
+
+          split-sufficient : Splits → ∀ {R} → Recovery R → Checks R → Responses R
+          split-sufficient split ordinary check eq s =
+            Protocol.domains Admit (λ t z →
+              let f , g = check eq (forget-supplies t) z
+              in split-transfer split t f , split-transfer split t g) s ,
+            λ _ → ordinary eq s
+
+          -- If enough initial grants survive, every earlier retention succeeds.
+          survives : ∀ {A X Y} (s : Reachable X Y) → Admit (A ∩ X) → Live s A
+          survives start h = tt
+          survives (supply t _) h = survives t h
+          survives {A} (retain t _) h =
+            survives t (mono (λ { (a , x , _) → a , x }) h) ,
+            mono (λ { (a , x , z) → snd (normal t A) (first (a , x)) , z }) h
+
+          recover-retentions : ∀ {R} → Responses R → Checks R
+          recover-retentions recover {A} {B} {X} {Z} eq t z with replay-keeps t
+          ... | replay {Y} s empty with fst (recover eq (retain s z))
+          ...   | f , g = (λ h → extract (snd (f (enter h)))) ,
+                          (λ h → extract (snd (g (enter h))))
+            where
+            enter : ∀ {P} → Admit ((P ∩ X) ∩ Z) → Live (retain s z) P
+            enter h = survives (retain s z) (mono (λ { ((p , x) , u) → p , x , u }) h)
+            extract : ∀ {P} → Admit (run (moves s) P ∩ Z) → Admit ((P ∩ X) ∩ Z)
+            extract {P} = mono λ { (p , u) → strip (fst (normal s P) p) , u }
+              where
+              strip : Join (P ∩ X) Y ⊆ (P ∩ X)
+              strip (first px) = px
+              strip (other y) = ⊥-elim (empty y)
+
+          -- Only ordinary verdicts at and beyond a first common refusal
+          -- need an extra hypothesis. Rejected records may differ.
+          data Refused (A B : Pred) : ∀ {X Y} → Reachable X Y → Set₁ where
+            stop : ∀ {X Y Z} {t : Reachable X Y} {z : allows Z} →
+              Live t A → Live t B → (Admit (run (moves t) A ∩ Z) → ⊥) →
+              (Admit (run (moves t) B ∩ Z) → ⊥) → Refused A B (retain t z)
+            keep-after : ∀ {X Y Z} {t : Reachable X Y} {z : allows Z} →
+              Refused A B t → Refused A B (retain t z)
+            add-after : ∀ {X Y Z} {t : Reachable X Y} {z : allows Z} →
+              Refused A B t → Refused A B (supply t z)
+
+          AfterRefusal : (Pred → Pred → Set) → Set₁
+          AfterRefusal R = ∀ {A B X Y} → R A B → (s : Reachable X Y) →
+            Refused A B s → v (run (moves s) A) ≡ v (run (moves s) B)
+
+          recover-ordinary : ∀ {R} →
+            (∀ {A B X Y Z} → R A B → (t : Reachable X Y) → Live t A → allows Z →
+              Decide (Admit (run (moves t) A ∩ Z))) →
+            AfterRefusal R → Responses R → Recovery R
+          recover-ordinary decide after recover {A} {B} eq s =
+            classify s (snd (recover eq s)) (after eq s)
+            where
+            classify : ∀ {X Y} {P : Set} (t : Reachable X Y) →
+              (Live t A → P) → (Refused A B t → P) → P
+            classify start yesP noP = yesP tt
+            classify (supply t _) yesP noP = classify t yesP (λ r → noP (add-after r))
+            classify {P = P} (retain t z) yesP noP = classify t next (λ r → noP (keep-after r))
+              where
+              next : Live t A → P
+              next a with decide eq t a z
+              ... | yes h = yesP (a , h)
+              ... | no n = noP (stop a b n (λ y → n (snd (back (b , y)))))
+                where
+                b = fst (fst (recover eq t)) a
+                back = snd (fst (recover eq (retain t z)))
 
       size : List Atom → Nat
       size [] = zero
