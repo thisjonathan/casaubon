@@ -465,15 +465,63 @@ as a direct assertion, on the other hand, would leave the answer
 attribution as in the anathema. Neither excerpt key grants a denial
 of divine suffering, and both remain separate from `431`.
 
+### Which clause can a summary leave to inference?
+
+Leo’s example suggests a way to shorten Cyril. Keep the crucifixion
+and let **cross** supply the suffering. The reverse edit would lose
+the crucifixion altogether, since no rule derives it. Only the first
+edit is an abbreviation that preserves Cyril’s whole closure. Even
+then, a reader who could once cite παθόντα σαρκὶ alongside another
+text may have to defend the attribution on different grounds.
+
+The [test for a shorter citation](#how-much-of-the-letter-must-we-cite-for-the-whole-comparison)
+applies to a single clause too. If the remaining common premises
+recover the omitted one, we can repeat every argument that used it.
+Otherwise we have lost at least that conclusion on common premises.
+Among [the 21 other witnesses](../../tests/test_warrant_warrant_Cyril12.py),
+only Gregory’s Letter 101 loses a common proof when we abbreviate
+Cyril. On the registered reading Gregory affirms the suffering but
+supplies no crucifixion from which both texts could establish it.
+Each still supports the event independently. If we grant only the
+capacity expressed by [παθητὸν σαρκί](../../sources/catalog.json#L175-L189),
+there was no common assertion of the event to lose.
+
+Removing the crucifixion instead costs Cyril agreement on that event
+with Leo and [Constantinople II in 553](../../sources/06-one-nature/case.json).
+Both still agree with Cyril about suffering. Yet each had shared
+only the crucifixion with him as a premise, so **both conclusions**
+disappear from what each pair can prove on common grounds.
+
+The difference is easiest to miss if we widen the council’s record.
+Suppose we count the sufferings the Word willingly endured in the
+flesh in [Anathema 3](../research/agreement-topology.md#what-did-the-council-itself-say)
+as a direct affirmation alongside the crucifixion in Anathema 10.
+Now either deletion costs two witnesses a common premise. Gregory
+and the council share suffering with Cyril, while Leo and the
+council share crucifixion.
+But the council and Cyril can recover suffering together from the
+crucifixion, whereas they cannot reason backwards. Counting partners
+whose conclusions on common premises change still gives **one for
+suffering and two for crucifixion**. When Cyril retains suffering
+alone, the pair now loses only the crucifixion on common grounds.
+
+Neither edit changes who was born of Mary. Even the full confession
+names the Word at the passion without identifying Mary’s child.
+Both human and divine birth of the Word from Mary remain `OPEN` in
+all three records of this excerpt. It is the [second letter](../../sources/04-ephesus/case.json#L8-L19)
+that identifies the child with the Word, allowing us to attribute
+the human birth to him while expressly denying birth in his divinity.
+
 ## Can two readers agree on every premise and still lack a common proof?
 
-What would we lose by recording only the crucifixion in Cyril’s
-confession, as the mapping does for Leo? The
+So far we have allowed every reader to infer suffering from crucifixion.
+What if the readers dispute that very step? The
 [earlier comparison](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
-shows that a reader who withholds **cross** then loses the attribution
-of suffering. Yet a reader of the second letter as well as the anathema
-could recover it by **passion**. Even agreement on every consequence
-can now conceal what the abbreviation cost.
+shows that a reader who withholds **cross** loses the attribution
+of suffering in the abbreviated confession. Yet a reader of the second
+letter as well as the anathema could recover it by **passion**.
+Even agreement on every consequence can now conceal what the
+abbreviation cost.
 
 Suppose two readers take just I and H from `431`, the identity of the
 child with the Word and the child’s human suffering. Both also take K,
@@ -917,7 +965,8 @@ consequences and backwards from a claim to build a proof certificate.
 Both searches use the same grants and rules.
 [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
 The blocked move has no judgment certificate, and the original answers
-do not cover T’s hypothetical trial, the 1994 omissions, the extended
+do not cover T’s hypothetical trial, the Cyril and 553 comparisons,
+the 1994 omissions, the extended
 Python dialogue with the two excerpt keys or the historical readings.
 
 Cyril’s denial tells us what *Theotokos* cannot mean. Mary did not
