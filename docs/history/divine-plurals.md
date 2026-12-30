@@ -593,13 +593,30 @@ still defend?
 
 Our paraphrase gives both counts explicitly, so the
 [record](../../casaubon/plurals.py) retains them even when we omit
-the appeal to the article. A reader who
-accepts the count for pure intellect only on the strength of Philo’s
-grammatical argument would lose a reason to accept it. To see whether
-the division of labour supplies another, withhold the statement that
-pure intellect has one maker. We can still name two contributors to
-the composite human. But crediting God with the rational part tells us
-who made it without telling us whether anyone helped.
+the appeal to the article. Recovering either count from the division
+of labour alone is harder. For the composite, we can count God and
+the powers as distinct contributors. We get exactly two parties only
+because we take the powers collectively. The paraphrase commits us
+merely to a plurality.
+
+A reader might instead ask how many ultimate sources the work has.
+If the powers act entirely on God’s authority, that reader might
+count their work with his. The [trial](../../tests/test_warrant_plural_15.py)
+then gives one source even though the powers still make the mortal
+part. This is an instance of [relative counting](../research/theory.md#what-does-the-numeral-count).
+Grouping the same contributors together can only reduce or preserve
+their number of classes. The reported plurality favours counting those
+who carry out the work. To attribute the rival criterion to Philo we
+would need evidence that he counts by the authority behind the work
+and an explanation of why he speaks of several makers here.
+
+There is another way to arrive at one. Keep only the attribution of
+the rational part to God and we have one recorded contributor to the
+composite. The entry still concerns a part of the composite, and it
+leaves open whether anyone helped God make it. A reader who withholds
+the separate claim about pure intellect along with the grammatical
+argument therefore needs grounds both for excluding other makers and
+for carrying that exclusion across the two senses of “man”.
 
 The [patterns guide](../laws/Patterns.md#does-a-maker-need-the-powers-he-employs)
 says that Philo “reserves” the rational part for God. Take that word

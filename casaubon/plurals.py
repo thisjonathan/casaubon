@@ -487,6 +487,22 @@ class FlightReport:
     composite_plural: bool
     intellect_singleton: bool
 
+    def trial_maker_count(self, grouping: dict[str, str]) -> int:
+        """Count occupied classes of recorded contributors to the composite.
+
+        Supply a nonblank label for each contributor. Unused labels do not
+        count. Even a single occupied class leaves exclusivity undecided.
+        """
+        classes = set()
+        for row in self.rows:
+            if (row.occasion, row.whole) != ("formation", "composite human"):
+                continue
+            label = grouping.get(row.actor)
+            if not isinstance(label, str) or not label.strip():
+                raise ValueError(f"Supply a maker class for {row.actor}")
+            classes.add(label)
+        return len(classes)
+
     def component_assignments(
         self, *, exclusive: bool = False, transfer: bool = False,
         rational_subset_intellect: bool = False, intellect_subset_rational: bool = False,
