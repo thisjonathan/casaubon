@@ -405,9 +405,57 @@ the Word as the one born of Mary according to his humanity. Even
 that reading would leave the personal count **OPEN**. For the title
 we could specify a missing premise for an existing rule. To infer
 one personal will from one subject we would need to justify the
-rule itself. Reading the council’s two passages together does,
-however, let us trace the agreement with Cairo further than either
-passage allows on its own.
+rule itself.
+
+### What would we miss if we omitted the personal will from §8?
+
+A reader interested only in Cairo’s agreements with other witnesses
+could omit the very claim that answers B’s question. Keep the single
+acting subject in §8 but withhold the attribution of one personal
+will. Cairo alone now leaves one personal will **OPEN** while still
+affirming two natural wills and ruling out one. Yet every comparison
+with the other 21 fragments stays intact. None of them supplies the
+personal count or either of the denials it yields.
+
+The [withdrawal test](../../tests/test_warrant_warrant_2014.py)
+gives a different result for the subject of that same clause.
+Five witnesses (`431`, `451`, `553`, `681` and `1994`) agree with
+Cairo on one subject. Each comparison loses three signs when we
+omit that count from Cairo, since we also lose the grounds for denying
+two and three subjects. That makes 15 losses across five comparisons.
+Withholding union changes 6 comparisons but costs only 8 shared signs.
+The same five witnesses and Vincent of Lérins all grant union, but
+only `451` and `553` also share the denials of fusion and division
+needed for the editor’s further inference to
+[`united`](../../casaubon/corpus.py#L74-L75). Union reaches the most
+witnesses. Counting each lost affirmation or denial separately gives
+first place to one subject.
+
+The entire advantage of union turns on *uniendo se homini*, “uniting
+himself to humanity”, in the [local excerpt](../../sources/catalog.json#L286-L300)
+from [Vincent’s *Commonitorium* XIV](https://thelatinlibrary.com/vicentius.html)
+(`Vincent14`, analogy of soul and flesh). The verb gives good grounds
+for saying that the Word unites himself to humanity. A reader might
+still hesitate to identify that act with the union confessed in
+Cairo §§4–5 without seeing how the two passages describe the resulting
+relation. On the registered reading, omitting union from Cairo leaves
+only the denial of confusion in common with Vincent. If we withhold
+the comparison on union from Vincent’s side throughout, retaining
+*non confundendo*, union and one subject tie at five witnesses each.
+Neither reading changes Cairo’s answer about personal will.
+
+Why do the two ways of comparing witnesses agree here when they
+diverged over Mary’s title? None of Cairo’s eight grants occurs as
+the conclusion of a rule, so none can be recovered after withdrawal.
+For agreement we need a further fact. If we draw our premises from
+the 46 signs granted directly anywhere in the collection, each of
+Cairo’s 17 conclusions has just one minimal set of premises. By the
+[least support argument](../research/common-ground.md#why-do-all-the-denials-survive),
+any two records that establish such a conclusion must share those
+premises. Even if we retain only part of Cairo, every conclusion
+reached independently on both sides can therefore be proved from
+their common grants. A reader looking for two such agreements in
+the council may still have to cite two different passages.
 
 ### How much of the *Exposition* must we cite?
 
