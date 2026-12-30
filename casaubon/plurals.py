@@ -638,6 +638,41 @@ def babel_report_supports() -> Basis:
     })
 
 
+class BabelComparison(NamedTuple):
+    matches: frozenset[str]
+    suppliers: dict[str, set[str]]
+    provenance: dict[str, set[str]]
+    witnesses: dict[str, set[str]]
+
+
+def compare_babel_sources(sources: dict[str, set[str]], permissions: set[str]) -> BabelComparison:
+    """Compare the two fixed reports, then test each named source alone.
+
+    Suppliers can use the editorial permissions, even for an unmatched
+    claim. Witnesses must carry every original row of a report directly.
+    """
+    reports = babel_reports()
+    basis = babel_report_supports()
+    rows = set().union(*reports.values())
+    if not permissions <= basis.vocabulary - rows:
+        raise ValueError("Expected Babel identification permissions")
+    if any(not given <= rows for given in sources.values()):
+        raise ValueError("Sources must contain only original Babel report rows")
+
+    claims = tuple(reports["target"])
+
+    def answers(given):
+        return _responses(basis, claims, given | permissions, None)[0]
+
+    matches = answers(reports["Julian"]) & answers(reports["target"])
+    derived = {s: answers(given) for s, given in sources.items()}
+    suppliers = {q: {s for s in derived if q in derived[s]} for q in claims}
+    provenance = {row: {s for s in sources if row in sources[s]} for row in rows}
+    witnesses = {voice: set.intersection(*(provenance[row] for row in report))
+                 for voice, report in reports.items()}
+    return BabelComparison(matches, suppliers, provenance, witnesses)
+
+
 def babel_supports() -> Basis:
     """Editorial trials for Against Julian IV.15, with sufficiency borrowed from I.33."""
     inputs = {"trinitarian", "hinders_building", "equal_honour", "exhaustive_address",

@@ -1636,13 +1636,34 @@ corruption while still having just one for equal honour. This is the
 applied to sources. We keep the reading fixed and ask which sources
 would suffice on their own.
 
+Suppose we could even name the same two independent sources for
+each claim. Would either preserve both parts of our report of Julian?
+Consider [two hypothetical arrangements](../../casaubon/plurals.py).
+In the first, one source carries both observations attributed to
+Julian and the other carries both targets reconstructed from Cyril.
+In the second, one source pairs Julian’s resemblance with the charge
+of corruption, while the other pairs his differences of character
+with the claim of equal honour. Allow both identifications and each
+source still supplies both claims. In the second arrangement, however,
+**neither source carries either report intact**.
+
+The list of suppliers for equal honour alone cannot tell us which
+source speaks of equality and which mentions only resemblance.
+To find a witness to both parts of Julian’s report we must look for
+the same source on the original lines about resemblance and diversity.
+Withholding the inference from resemblance to equal honour removes
+the match over rank without moving a line from one source to another.
+
 Cyril may have drawn out implications he thought Julian should accept.
 To credit Julian himself with both steps we would need wording that
 specifies the respect in which the companions resemble God and the
 direction of the change in character. The paraphrases give us neither.
 Nor does the general dependence tell us how each sentence reached us.
-That would require locating the boundaries of quotation in IV.15 and
-tracing the witnesses for the corresponding lines of Julian.
+To distinguish the arrangements we would need to mark where Cyril
+begins and ends each quotation in IV.15, separate his reply from
+Julian’s wording and trace which lines occur together in witnesses
+independent of one another. Two copies descended from the same
+excerpt could repeat its pairing.
 
 Even if we could recover Julian’s exact words, we would still have to
 ask how much of the argument he accepts. He questions the tower story

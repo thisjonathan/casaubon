@@ -46,3 +46,38 @@ class BabelReportTests(unittest.TestCase):
                     self.assertEqual(
                         {q: sum(q in row for row in suppliers) for q in matched},
                         {q: counts[q] for q in expected})
+
+    def test_crossed_sources(self):
+        compare = getattr(plurals, "compare_babel_sources", None)
+        self.assertTrue(callable(compare), "compare_babel_sources")
+        julian = {"resemblance", "character_difference"}
+        target = {"equal_honour", "moral_corruption"}
+        intact = {"X": julian, "Y": target}
+        crossed = {"X": {"resemblance", "moral_corruption"},
+                   "Y": {"character_difference", "equal_honour"}}
+        rank, character = "identify_rank", "identify_character"
+        with self.assertRaises(ValueError):
+            compare({"X": {rank}}, set())
+        with self.assertRaises(ValueError):
+            compare(intact, {"equal_honour"})
+        for sources, witnesses in (
+            (intact, {"Julian": {"X"}, "target": {"Y"}}),
+            (crossed, {"Julian": set(), "target": set()}),
+        ):
+            provenance = {row: {s for s, rows in sources.items() if row in rows}
+                          for row in julian | target}
+            for permissions, matches in (
+                ({rank, character}, target),
+                ({rank}, {"equal_honour"}),
+                ({character}, {"moral_corruption"}),
+                (set(), set()),
+            ):
+                with self.subTest(sources=sources, permissions=permissions):
+                    result = compare(sources, permissions)
+                    self.assertEqual(result.matches, matches)
+                    self.assertEqual(result.provenance, provenance)
+                    self.assertEqual(result.witnesses, witnesses)
+                    self.assertEqual(result.suppliers, {
+                        q: {"X", "Y"} if q in matches else provenance[q]
+                        for q in target
+                    })
