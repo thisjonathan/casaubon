@@ -99,6 +99,73 @@ The [case’s link to the Definition](https://www.papalencyclicals.net/councils/
 differs from the catalog’s Greek source. Only local records were consulted,
 so the external links serve here to identify the recorded attributions.
 
+### How much agreement depends on the count?
+
+If we retain only one subject and two natures, we can already rule out
+two subjects and one nature. The [counting rules](../../casaubon/corpus.py#L94-L101)
+exclude competing numbers on the same axis. They leave even the bare
+affirmation of union undecided, along with fusion, change, division and
+separation. Neither sign of any of these claims follows in this fragment.
+To derive `united`, the editor’s weak reading of “one nature”, we need
+union together with the denials of fusion and division. A reader who
+takes the one Son to guarantee indivisibility would supply a further
+inference precisely where the confession gives us *ἀδιαιρέτως*.
+
+Why, then, does so much agreement depend on a numeral? Consider the
+fourteen direct grants of the whole Definition mapping, including the
+exclusion about suffering. Could we leave any one of them to inference?
+The [least basis argument](../research/alternative-grants.md#when-is-a-shortest-record-unavoidable)
+has a particularly simple application here. None of the fourteen occurs
+as the conclusion of any registered rule. Withholding one always costs
+Chalcedon at least that conclusion, even if no other witness shares it.
+
+To see which agreements depend on each grant, we can ask first
+what both readers can establish separately and then what they can
+establish from premises both grant directly. The second test
+restricts inference to the intersection of the two records.
+Pooling would allow a premise from either. Across the other 21 witnesses,
+the [comparison](../../tests/test_warrant_warrant_451.py) starts with
+67 agreements by the first test and 61 by the second, counting each
+affirmation or denial once per partner.
+
+Withholding the Word’s divinity affects the most partners, eight on
+separate proofs and seven on shared premises. But the largest loss of
+signed conclusions comes from withholding **one subject**. Each of five
+partners loses agreement on one subject and on the exclusion of both
+two and three subjects, giving fifteen losses by either test. The same
+arithmetic gives six losses with two partners for **two natures**.
+The size of the loss reflects how many rival numbers the editor records.
+It gives the numeral no greater force over the manner of union.
+
+### When can the proof change while the answer stands?
+
+The child’s human birth makes the difference between the tests especially
+clear. Withholding it costs five partners an agreement on separate proofs,
+but only Ephesus (`431`) loses anything on shared premises. In
+[Cyril II, union and birth](../../sources/04-ephesus/case.json#L7-L14)
+the editor records both the child’s birth and the identity of the child
+with the Word. From those same premises in the Chalcedon mapping,
+the editor attributes the human birth to the Word. Given his divinity, the
+[title rule](../../casaubon/corpus.py#L68-L78) then licenses *Theotokos*.
+Withholding the child’s birth thus removes three agreements with
+Ephesus at once, the two birth claims and the title.
+
+By contrast, the [1994 declaration, Union and Marian titles](../../sources/04-ephesus/case.json#L37-L49)
+grants the Word’s human birth directly. Try recording that conclusion
+as an extra premise for Chalcedon too. When we erase the extra entry,
+everything each witness could establish separately still follows.
+With Ephesus the shared proof also survives. With `1994` the readers
+still share the Word’s divinity, but their common premises now yield
+neither his human birth nor the title. The declaration grants the title
+directly too, while Chalcedon has to infer it.
+
+This trial changes only the editor’s record. It illustrates the
+[comparison theorem](../research/theory.md#when-is-a-particular-comparison-safe)
+by asking whether the grounds for a conclusion survive alongside it.
+Even when two records share the very same premise, as Vincent and
+Chalcedon seem to do about change, we still have to establish whether
+they answer the same question.
+
 ## Can one denial answer both questions?
 
 Withholding Vincent’s denial of change leaves the answers to all

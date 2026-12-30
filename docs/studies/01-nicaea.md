@@ -61,8 +61,7 @@ decided what kind of priority §3 describes.
 > And before he was begotten or created or appointed or established, he was not.
 
 The editor selects the first alternative, “begotten.” The point of
-reference shifts from the ages to the Son’s own generation, his
-origin from the Father.
+reference shifts from the ages to the Son’s own generation.
 On this reading Arius says the Son did not exist before he was
 begotten. A beginning before the ages would fit both clauses.
 Reading §3 as excluding any beginning would put it in tension with §4.
@@ -72,6 +71,15 @@ Casaubon calls the Son’s absence before his generation
 of what this claim means, so the sign is positive. Arius **affirms**
 an absence. We call a premise that the editor takes directly from
 a passage a *grant*.
+
+Does “before he was begotten” also tell us who begot him? A reader
+may take the Father for granted, but the passive γεννηθῇ leaves
+the agent unnamed in this excerpt. The catalog entry `arius-before`
+links §4 only to `priorabsence(word)`. For the claim that the Father
+begot the Son, `begotten(word,father)`, we rely on the editor’s
+[mapping of the close of the letter](../../sources/01-nicaea/case.json#L19-L28).
+To check that attribution independently we would need to see whether
+the surrounding text identifies the begetter in Arius’s own voice.
 
 Singling out begetting gives us the closest comparison with Nicaea
 while leaving open whether the Son was created. Taking “created”
@@ -299,11 +307,10 @@ The Latin rendering adds no independent vote. Neither grant yields
 a denial of prior absence under the rules of this fragment.
 
 The wider profession also grants `god(word)` and `begotten(word,father)`.
-Although neither short record links to the grant about begetting,
-here the agreement with Arius survives scrutiny. Both witnesses
-attribute the Son’s begetting to the Father. What divides them is
-what one can say of the Son *before* that begetting. Even the wider
-profession leaves that question open under these rules.
+Neither short record links to this last grant. The agreement about
+who begot the Son thus depends on the wider mappings on **both**
+sides. Even with that agreement in place, the profession leaves
+open whether the Son existed before his generation.
 
 A reader might object that a Son who shares the Father’s essence
 could never have lacked existence. Consider what that reading would
@@ -326,23 +333,76 @@ reject the proposition it quotes.
 How much of the force of §2 would we notice in a survey of agreements?
 We can compare the conclusions each witness reaches independently
 or ask what follows from the [premises they share](../research/theory.md#when-is-a-particular-comparison-safe).
-For Nicaea the two counts coincide for a particular reason. No
-registered rule draws a fresh conclusion from its five grants, and
-no rule supplies any of the five as a conclusion. So even after we
-withhold a grant, anything another witness can prove in common with
-Nicaea must be something both grant directly.
+For both the letter and the creed these comparisons give the same
+claims. Neither document’s grants suffice to draw a fresh conclusion,
+and no rule concludes any of those grants. This simple case of the
+comparison test survives every omission. A subset can enable no
+rule that the full set could not, and any other witness reaching
+one of the remaining claims must grant it directly.
 
-Withholding the Son’s divinity from `325` therefore costs it exactly
-that agreement with seven of the other 21 witnesses (`381`, `431`,
-`Nestorius`, `1994`, `451`, `553` and `681`). Withholding the denial
-of prior absence costs **no agreement at all**, since no other
-fragment grants it.
+Keep `325` fixed and withhold the attribution of begetting to the
+Father from the letter. Unlike the bare excerpts considered above,
+the two catalog entries include the editor’s reading of Arius as
+speaking for himself. He still places the Son before the ages and
+affirms his absence before generation. The latter claim meets the
+council’s denial, so pooling the two accounts still gives BOTH.
+Yet the witnesses have lost their **only agreement**. Neither of
+the remaining claims identifies the Father as begetter under these
+rules.
 
-Yet this second omission changes Nicaea’s answer from OPPOSED to
-OPEN. When we pool the creed with the letter, Arius’s affirmation
-now stands alone, so BOTH gives way to SUPPORTED. The letter and
-the creed still agree on begetting. What disappears with §2 is
-the ground for saying they disagree about what preceded it.
+The [undivided reading](#how-much-does-each-frame-supply) reverses
+the result. We accept the wider letter’s attribution of begetting
+to the Father but decline to extract a claim about absence before
+begetting from the list in §4. The agreement stands. Since neither
+begetting nor priority to the ages settles prior absence, the letter
+now leaves it OPEN and the council’s denial stands alone in the
+pool (OPPOSED). A reader who counted only agreements would miss
+the disappearance of the dispute.
+
+## Which part of the creed agrees with Arius?
+
+The anathema mentions begetting in the very words it condemns.
+Could we cite §2 for both the council’s agreement with Arius about
+who begot the Son and its rejection of what he says came before?
+The passive γεννηθῆναι leaves the begetter unnamed. On the wider
+mapping it is the profession in §1 that supplies the Father’s name
+for this comparison. The agreement belongs to §1 alone.
+
+To check whether joining the passages ever supplies a new argument,
+we can [follow each conclusion together with its grounds](../research/agreement-topology.md#which-loops-survive-a-merger).
+A *minimal support* is a set of direct premises that establishes the
+conclusion when no proper subset does. If a passage
+contains that whole set, the creed inherits the argument. Otherwise
+the premises are distributed across passages. Since even the full
+Nicene selection enables no rule, every minimal support here is just
+the signed claim itself. Whichever passage grants it already supplies
+the whole argument.
+
+Counting once for each partner, conclusion and minimal support,
+the [comparison](../../tests/test_warrant_scope_325.py) finds **14 shared
+arguments with ten witnesses**, all available in §1. Restrict only
+Nicaea to the three catalog records and nine arguments disappear.
+Seven witnesses lose the agreement on the Son’s divinity (`381`, `431`,
+`Nestorius`, `1994`, `451`, `553` and `681`), while Arius and `381` lose
+the agreement on begetting. Arius drops out altogether. Constantinople
+remains one of four partners because it still shares both the denial
+of creation and the affirmation of common essence.
+
+Omitting §2 instead preserves all fourteen agreements, since no other
+fragment grants the denial of prior absence. Yet Nicaea’s answer
+changes from OPPOSED to OPEN. In the pool Arius’s affirmation now
+stands alone, so BOTH gives way to SUPPORTED. **The account of where
+the two sides agree and where they part needs both passages.** We
+need §1 for the agreement and §2 for the denial. Asking for both
+answers together adds no inference from one to the other.
+
+Compare [Cyril’s second letter under `431`](../../sources/04-ephesus/case.json#L7-L20).
+The passage on union and birth identifies Mary’s child with the Word,
+while the passage on suffering attributes human suffering to the child.
+Only together do they let the editor’s [passion rule](../../casaubon/corpus.py#L70-L71)
+attribute that suffering to the Word. Here even **one** answer needs
+both passages. No other registered witness supplies that pair of
+premises, so a count of agreements alone would miss this argument too.
 
 <a id="try-the-two-questions-side-by-side"></a>
 
@@ -359,7 +419,8 @@ grants.
 python3.12 -B -m casaubon catalog --case 01 'οὐκ ἦν'
 python3.12 -B -m casaubon run 01
 python3.12 -B dialogue.py --common Arius 325
-python3.12 -B -m unittest tests.test_foundations_attribution tests.test_warrant_warrant_325
+python3.12 -B -m unittest tests.test_warrant_scope_325
+python3.12 -B -m unittest tests.test_foundations_attribution tests.test_warrant_warrant_325 tests.test_warrant_warrant_Arius
 ```
 
 For each block below, start a fresh [session](../dialogues/README.md)
@@ -464,6 +525,27 @@ from each document. That leaves just `begotten(word,father)`.
 Pooling temporarily combines the grants, bringing the
 letter’s affirmation of prior absence together with the council’s
 denial. Neither reader alone answers `BOTH`.
+
+### Two ways to shorten the letter
+
+Defender keeps the whole Nicene record. Give Catalog only the grants
+linked to §§3–4 and Undivided the wider reading without prior absence.
+Ask each reader separately about begetting, since the creed would
+supply it in either pool.
+
+```plaintext
+Defender uses 325
+Catalog + beforeages(word)
+Catalog + priorabsence(word)
+Catalog ? begotten(word,father)          # OPEN
+Catalog ? priorabsence(word)             # SUPPORTED
+Catalog&Defender ? priorabsence(word)    # BOTH
+Undivided + beforeages(word)
+Undivided + begotten(word,father)
+Undivided ? begotten(word,father)        # SUPPORTED
+Undivided ? priorabsence(word)           # OPEN
+Undivided&Defender ? priorabsence(word)  # OPPOSED
+```
 
 ### Hypothetical trial of κτισθῇ
 

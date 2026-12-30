@@ -160,14 +160,49 @@ How much of that evidence travels with the invitation? In
 “let us make” through “likeness”, down to the interruption *ἔφη*.
 Yet where §37 introduces the Word as the one to whom the Father
 speaks (*πρὸς ὃν ὁ πατὴρ*), Nr. 84 has *τῇ ἑαυτοῦ διαπλάττων σοφίᾳ*.
-Since “fashioning” falls between “his own” and “wisdom”, I take
-the dative to express the means by which God fashions human flesh.
-On this reading “by his own wisdom” leaves the addressee unnamed.
+If the dative tells us how God fashions human flesh, the phrase
+“by his own wisdom” leaves the addressee unnamed.
 Take the dative with *ἔφη* instead and God spoke “to his own wisdom”.
-The two reports could have the same interlocutor. But even on this
-second reading, Nr. 53 takes us only part of the way. To say that
-wisdom belongs to the Word leaves us to explain why addressing that
-wisdom would amount to addressing the Word.
+The two reports could have the same interlocutor.
+
+The best case for that identification goes beyond Nr. 53, where
+wisdom belongs to the Word. In
+[Nr. 64](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L718-L721)
+(`marcellus 2.2.15–16`) §15 ends with *δύναμις τοῦ πατρὸς ὁ λόγος*,
+“the Word is the Father’s power”. The quotation continues across the
+break. A trustworthy witness, we read, has called “him” (*αὐτὸν*)
+God’s power and God’s wisdom. The repetition of “power” gives us
+reason to take “him” as the Word. If “his own wisdom” in Nr. 84
+carries that title over into the account of creation, addressing
+Wisdom would indeed mean addressing the Word.
+
+Yet even if Wisdom is the Word, which verb governs the dative?
+Consider what the [sculptor](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788)
+(`marcellus 2.2.38`) does before he speaks. He has already pictured
+the future statue in his own mind (*τῇ ἑαυτοῦ προτυπώσας διανοίᾳ*).
+Here the participle falls between “his own” and “mind”, and the
+dative belongs to the act of imagining. Only later does the sculptor
+address his reason. Taking “wisdom” with *διαπλάττων*, “fashioning”,
+in Nr. 84 would account for the same word order. The two datives need
+not have exactly the same force. One tells us where the sculptor
+conceived the design, the other how God fashioned the flesh.
+
+The [angel’s words to Mary](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L269)
+(`marcellus 1.2.3`) show why the rival reading remains possible.
+The angel says to Mary (*τῇ Μαριὰμ*) “do not fear” (*μὴ φοβοῦ*).
+After *ἔφη*, “he said”, the angel continues, “for you have found
+favour” (*εὗρες γὰρ χάριν*). The command and the assurance both
+address Mary in the second person. A dative naming the recipient
+can thus precede the opening words even when *ἔφη* interrupts the
+speech, just as it does in Nr. 84. But no participle comes between
+the article and Mary’s name to compete with *ἔφη* as *διαπλάττων*
+does between “his own” and “wisdom”.
+
+It is the position of the participle within the phrase that tips
+the balance towards the sculptor’s example. If we retain the
+title from Nr. 64, we can then read Nr. 84 as
+crediting the Word with a share in the work while still relying
+on §§37–38 to identify him as the one addressed.
 
 What difference does the Word’s share in the work make to the
 argument against a second god? In
@@ -553,8 +588,69 @@ part of the soul to make. The ruling, rational part belongs to God.
 Philo can now distinguish two referents of “man”. The composite being
 has several makers, while pure intellect has one. In §§71–72 he appeals
 also to the presence or absence of the article in the wording he cites.
-That grammatical argument belongs to his reading of the text. The
-English gloss above cannot establish it.
+If we set the grammar aside, how much of that distinction can we
+still defend?
+
+Our paraphrase gives both counts explicitly, so the
+[record](../../casaubon/plurals.py) retains them even when we omit
+the appeal to the article. Recovering either count from the division
+of labour alone is harder. For the composite, we can count God and
+the powers as distinct contributors. We get exactly two parties only
+because we take the powers collectively. The paraphrase commits us
+merely to a plurality.
+
+A reader might instead ask how many ultimate sources the work has.
+If the powers act entirely on God’s authority, that reader might
+count their work with his. The [trial](../../tests/test_warrant_plural_15.py)
+then gives one source even though the powers still make the mortal
+part. This is an instance of [relative counting](../research/theory.md#what-does-the-numeral-count).
+Grouping the same contributors together can only reduce or preserve
+their number of classes. The reported plurality favours counting those
+who carry out the work. To attribute the rival criterion to Philo we
+would need evidence that he counts by the authority behind the work
+and an explanation of why he speaks of several makers here.
+
+There is another way to arrive at one. Keep only the attribution of
+the rational part to God and we have one recorded contributor to the
+composite. The entry still concerns a part of the composite, and it
+leaves open whether anyone helped God make it. A reader who withholds
+the separate claim about pure intellect along with the grammatical
+argument therefore needs grounds both for excluding other makers and
+for carrying that exclusion across the two senses of “man”.
+
+The [patterns guide](../laws/Patterns.md#does-a-maker-need-the-powers-he-employs)
+says that Philo “reserves” the rational part for God. Take that word
+in its strongest sense and grant that God also makes pure intellect.
+Write $R$ for the makers of the rational part and $T$ for those of
+pure intellect. Every maker of the rational part now makes pure
+intellect too ($R \subseteq T$). Yet the powers could still help God
+make pure intellect or leave him to make it alone. In the
+[trial](../../tests/test_warrant_plural_14.py) we count the powers
+collectively as the only other party. The two accounts agree on who
+makes each part of the composite human and differ only over whether
+the powers belong to $T$. By the [test for recovery](../research/observations.md#does-a-rebuttal-explain-the-plural),
+the division of labour cannot settle the count.
+
+Now reverse the condition. **Anyone who makes pure intellect must
+also make the rational part** ($T \subseteq R$). Reserving the
+rational part to God then excludes every other maker from $T$,
+however many candidates we consider. Since we have granted that God
+makes pure intellect, he is its sole maker. The two sets coincide as
+a consequence. Conversely, even equality would allow the powers to
+help with both if we dropped the reservation.
+
+To judge the argument in §§71–72 we would need to check the Greek
+of each citation, where the article occurs, which sense of “man”
+Philo assigns to each form and whether he makes the count depend on
+that contrast. An independent argument from the division of labour
+would need wording in §§68–72 that excludes other makers of the
+rational part and carries that exclusion over to pure intellect.
+Philo might use the two descriptions for the very same thing, which
+would warrant both directions. Simply crediting God with both tasks
+would leave the decisive restriction unestablished.
+Neither the Greek nor the linked translation was consulted here.
+Even an exclusive assignment would leave a further question about
+the work God gives the powers. Does he need their help?
 
 In [*On the Confusion of Tongues* §175](https://www.earlychristianwritings.com/yonge/book15.html)
 Philo assigns work to subordinate powers while expressly denying
@@ -820,9 +916,42 @@ conjunction of consultations and equalities has witnesses. To detect
 the additional adviser we must be able to require two different
 participants. Merely giving the roles different labels will not do.
 
-The comparison stops at counsel. Cyril’s [Trinity addressing
-itself](#what-can-a-comparison-carry-across) gives us no consultation
-to count, and neither reading of the heart assigns anyone work or
+Does the [sculptor’s self-address](#the-sculptors-self-address) give
+us a second example of what God does when he consults his own heart?
+For the moment let us keep only who turns to whom. If the heart
+stands for God’s own deliberation, God fills both roles in the
+consultation just as the artist fills both roles in the exhortation.
+But the artist has already decided what shape to give the bronze
+when he urges his reason to begin. To carry consultation
+across we would need evidence that he seeks advice. In the other
+direction, the paraphrase gives us no exhortation to begin work.
+The correspondence fails in either direction as soon as we ask
+the two speakers to perform the same act.
+
+There is a further danger in taking the whole of §38 as our
+parallel. Suppose we distinguish the Father from the Word he
+addresses, taking the names from §37. If we ask only whether someone
+turns to himself in each account, we can [pair any example in one
+with any example in the other](../../agda/Patterns.agda#L80-L92).
+Here the only possible pair is **(God, artist)**. The *ποιήσωμεν*
+that makes the comparison succeed concerns a statue. Once we specify
+the Father as the speaker, only the invitation to make a human being
+can answer our question. On the proposed reading he addresses the
+Word, so the parallel with self-consultation disappears.
+
+To obtain **(God, Father)** we must carry the artist’s unity with
+his reason over to the divine example. That is precisely the step
+at issue between the two readings of the analogy. Even granting it
+will not restore the parallel if the heart speaks as a separate
+adviser. The [comparison](../../tests/test_warrant_greek_12.py)
+thus depends on two independent judgments about identity. Treating
+consultation and exhortation alike for this one question is our
+editorial choice. It gives us no warrant to identify the heart
+with the Word.
+
+Cyril’s [Trinity addressing itself](#what-can-a-comparison-carry-across)
+likewise gives us no consultation to count, and neither reading
+of the heart assigns anyone work or
 identifies a maker. As at [Babel](babel.md), deliberation alone leaves
 execution undecided. Even where the advisers clearly differ from God,
 as the angels do in 8.4–5, much depends on when they spoke.
@@ -1059,13 +1188,32 @@ This is the [fixed selection criterion](../research/theory.md#a-criterion-for-a-
 in a simple form. Any reason on both lists will do, but here, even
 allowing anticipation, the lists have no entry in common.
 
-To see what a tally of successful answers misses, [substitute the
-consultation for Samlai’s reply to the students](../../tests/test_warrant_plural_8.py)
-while still allowing anticipation. Each discussion answers the objection
-and explains the wording just as before, but now one reason serves
-both. The substitution shows what it would take to recover a shared
-argument. To credit Samlai himself with that argument we would need
-evidence that he invoked consultation to explain the plural in 8.9.
+Even a complete list of reasons can hide what the students heard.
+In the paraphrase Samlai gives them both grounds for the anticipatory
+reading. In an [editorial trial](../../tests/test_warrant_plural_8.py),
+move just the distinction concerning the first pair into his reply
+to the visitors, leaving the students the account of the three who
+take part in later births. Since neither discussion has gained or lost
+a reason, an editor can still accept both explanations together and
+still cannot find one common to the two discussions. Yet a reader must
+now draw on **both replies** to explain the plural by generation.
+
+Suppose we also lend the students’ reply the appeal to consultation
+from *Sanhedrin*. We can once again cite a single reply that explains
+“us”. That answer conceals the division of the argument about births.
+To see it, apply the [supplier argument](../research/theory.md#a-rule-invisible-on-every-individual-document)
+to each reason separately. Choose a reply for each premise and keep
+every group from which no reply can be dropped without losing a premise.
+The students’ reply alone supplies consultation, while the pair still
+supplies generation. Withhold anticipation and only the latter explanation
+disappears.
+
+Return to the paraphrase and replace Samlai’s entire reply to the
+students with consultation. An editor who allows anticipation would
+still find both tasks fulfilled in each discussion, but now one reason
+serves both even without anticipation. To credit Samlai himself with
+that argument we would need evidence that he invoked consultation
+to explain the plural in 8.9.
 The lesson for rulers in 8.8 belongs to a different exchange.
 
 ### Why answer with the descent?
@@ -1079,25 +1227,51 @@ back from 11:7 to 11:5 for “he descended”. Among those
 two candidates only the earlier verse repeats *descend*. Did the
 repetition give the reader a reason to look back?
 
-The [trial](../../tests/test_warrant_plural_9.py) separates two choices
-an editor makes in answering that question. Add “he confounded” in
-11:9 to the two singulars, and *descend* still picks out 11:5 alone.
-But the invitation continues, “let us confound”. Compare either verb
-of the invitation with the singular, using the English glosses in the
-Babel note, and 11:9 now matches as well. The scattering in 11:8
-still matches neither verb.
+If a singular within two verses on either side will answer the
+objection, both citations qualify. So does the scattering. To predict
+**which verses the discussion cites**, we would have to include
+“he created” in 1:27 and leave out “he scattered” in 11:8. Yet each
+comes one verse later, counts as nearby and changes the opening verb
+of the invitation in our English glosses. By the
+[test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions),
+any decision based on those three clues alone must give the two
+verses the same answer. This pair suffices to defeat every such
+prediction. Had the discussion cited 11:8 instead of 11:5, choosing
+the later singular would have worked in both chapters.
 
-Both matches lie exactly two verses from the invitation. Of our
-three clues, order, proximity and repetition, [only order separates
-them](../research/observations.md#what-does-a-collection-let-us-observe).
-Yet the citation of 11:5 alone cannot tell us whether the reader
-preferred the earlier singular or the first verb of the invitation.
+Looking at the alternatives together supplies [one more fact](../../casaubon/plurals.py)
+that suffices to distinguish the two cases. We can now tell whether
+**any** singular on the list repeats the opening verb of its invitation.
+Suppose we keep every match and retain the whole list if none matches.
+At creation nothing repeats *make*, so “he created” survives by default.
+At Babel it is the presence of “he descended” that displaces “he
+scattered”. Remove the descent from consideration and the scattering
+would survive on exactly the same terms as the creation.
 
-We have assumed all along that we know which invitation each singular
-answers. Lose that reference and even the three clues together fail.
-“He created” in 1:27 and “he scattered” in 11:8 both come one verse
-later and change the verb. The discussion cites the first and passes
-over the second.
+This [editorial preference](../../tests/test_warrant_plural_13.py)
+recovers both citations. We need the recorded answers only to check
+the prediction. Where we lack a recorded choice, as for Samlai at
+Babel, neither candidate counts against it. Where we do have a
+choice, omission tells us only which verse went uncited in this
+reply. The reader could have found both verses persuasive and
+quoted just one.
+
+Losing a gloss has a different effect. Without a rendering of the
+verb in 11:8 we can still tell that the discussion looks back to
+11:5, but we cannot tell whether the descent wins outright or
+shares the preference with the scattering.
+
+Why privilege the opening verb? The invitation continues, “let us
+confound”. [Add “he confounded” in 11:9](../../tests/test_warrant_plural_9.py)
+and the preference for *descend* still selects 11:5 alone, whereas
+allowing either verb admits 11:9 as well. Both matches lie exactly
+two verses from the invitation. Of our three clues, [only order
+separates them](../research/observations.md#what-does-a-collection-let-us-observe).
+We would need some indication that the discussion gives priority
+to the first verb over the second to distinguish that preference
+from a preference for the earlier of two matches. The local
+paraphrase records the choice without such a reason. We have
+not consulted the linked edition.
 
 ### Which invitation belongs to the reply?
 
@@ -1253,33 +1427,94 @@ while Cyril places a limit on what we may claim for either Father or
 Son alone. Taken by itself, “of his own Word” would suit even a reader
 who reserved the image for the Son alone.
 
-Would that reader be able to follow the preceding argument? In
-[§28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L898)
-(`marcellus 2.3.28`) the Word speaks through the image and declares
-his unity with the Father. Without this image, the speaker insists,
-we could know neither the Word nor his Father. Read in that light,
-the appeal to the Word in Nr. 84 might seem to give Cyril all he
-needs. Yet the Word could disclose the Father through an image of
-himself. To reach Cyril’s conclusion by this route we would have to
-show that everyone whom the image makes known is also someone whose
-image it is.
+We can test what the Genesis explanation requires by letting that
+reader supply the word “alone”. Even if God foresaw that the flesh
+would become the image of his Word alone, he could still call it an
+image on the strength of that foreknowledge (*ἥδει γὰρ ἀκριβῶς*).
+The addition would contradict Cyril while leaving the reason given
+in Nr. 84 intact. Would Marcellus himself accept it?
 
-Even that concession would leave the occasion unsettled. Cyril’s
-argument turns on “our” at the moment of the proposal. In Nr. 84 God
-can already call the flesh an image because he foresees what it will
-become. We might take “a little later” to mean as soon as the proposed
-human is made. Yet [§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
-speaks of the Word now taking to himself the flesh that was made
-according to God’s image. The future *ἔσται* in Nr. 84 could look
-ahead to this second occasion.
+The preceding extract gives us reason to doubt it. In Nr. 83,
+[§27](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895),
+the speaker calls the flesh that came to belong to the Word an image
+of the invisible God so that “the invisible might appear through the
+visible” (*ἵνα διὰ τοῦ ὁρατοῦ καὶ τὸ ἀόρατον φαίνηται*). He goes on
+to explain how the Word has become “a true image of the invisible
+God”. When the same quotation continues in
+[§28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L898)
+(`marcellus 2.3.28`), the Word speaks through this image. If through
+it we have come to know him, the argument runs, we ought to believe
+him when he says “I and the Father are one”. In the closing sentence
+the Word and his Father are the two objects of knowledge. Neither can
+be known without the image. Only then does Eusebius introduce Nr. 84
+with “and again he adds” (*καὶ πάλιν ἐπιφέρει*).
+
+Two readers could [agree on that necessity](../research/theory.md#how-much-must-accompany-the-conclusions)
+and still disagree about the model. The saying tells us what to
+believe about the speaker and his Father. To settle whose image the
+human being will bear, we would need to know whether their unity
+makes this image of the Son an image of the Father too. One could
+take the Son alone as the model in Nr. 84 and appeal to the purpose
+clause in §27. If “image” there names a means of making the invisible
+visible, the flesh could reveal the Father through the Son even
+though only the Son serves as the model in the Genesis explanation.
+
+But if “image of” has the same sense in both passages and “the
+invisible God” means the Father, §27 already calls the flesh itself
+his image. On that reading
+the Father has a claim to be its model alongside the Word, without
+our having to assume that the image represents everyone it makes
+known. **The Son-alone counterexample shows only that “of his own
+Word” by itself cannot secure Cyril’s conclusion.** To extend the
+Son-alone reading to Nr. 83 we would need grounds for distinguishing
+the model whose image the flesh bears from the God whom that flesh
+reveals.
+
+Even if we count both Father and Son, when does the flesh bear
+their image? Cyril’s argument turns on “our” at the moment of the
+proposal. In Nr. 84 God can already call the flesh an image because
+he foresees what it will become. We might take “a little later” to
+mean as soon as the proposed human is made. Yet §27 speaks of the
+Word now taking to himself the flesh that was made according to
+God’s image. The future *ἔσται* in Nr. 84 could look ahead to this
+second occasion.
 
 In [§25](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L889)
 (`marcellus 2.3.25`) Eusebius objects that if flesh is the image of
 God, every human face will qualify and the Saviour will have nothing
 distinctive left. It is Eusebius who extends the claim to everyone.
-To decide whether that consequence follows we would need to know
-whether flesh bears the image simply by being human or by virtue
-of what happens to it in relation to the Word.
+
+In [Nr. 83](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
+(`marcellus 2.3.27`) the speaker takes Paul’s “image of the invisible
+God” to mean “the flesh that came to belong to the Word” (*τὴν προσγενομένην
+τῷ λόγῳ σάρκα*). When he explains Paul’s present tense “is”, the
+verb “has assumed” (*ἀνείληφεν*) gives us a subject for “has become”
+(*γέγονεν*). The Word has assumed flesh made **according to**
+God’s image, and **now**, on taking it to himself, the Word has
+become “a true image of the invisible God” (*εἰκὼν ἀληθὴς τοῦ ἀοράτου
+θεοῦ γέγονεν*). We can grant that every human being was made according
+to the image and still ask what makes a face disclose the invisible
+God. If the flesh does so by belonging to the Word, Eusebius would
+have to show that every face bears that relation to him.
+
+Yet the qualification could simply identify the flesh through which
+the Word became visible. On the reading of “human flesh” in Nr. 84
+as embodied humanity, flesh might bear the image simply by being
+human. Even the denial in [Nr. 82](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L892)
+leaves room for that reading. What the speaker denies is that the
+Word was an image of the invisible God before he took our body.
+
+The force of “without this image” (*χωρὶς τῆς εἰκόνος ταύτης*) at
+the end of Nr. 83 turns on who needs it and for what. In §28 the
+speaker makes this image necessary for anyone to know the Word or
+his Father. He does not say that only flesh assumed by the Word can
+bear the image. Even if every human face bore God’s image, the
+Saviour might still be the one on whom our knowledge of God depends.
+That would answer the charge that the Saviour has lost every
+distinction, while conceding to Eusebius that he shares the title
+“image” with others. To decide whether Marcellus would make that
+concession we would need to hear him apply or refuse the same
+title, in the same sense, to flesh the Word never assumed.
 
 Cyril’s reading of “our” matters also for the question of who
 helped make the human being. In I.33 Cyril objects to the suggestion that
@@ -1388,13 +1623,147 @@ travels readily to “let us descend”. The question whose image the
 human bears has no counterpart in the division of speech. What, then,
 does identifying the addressees settle in [*Against Julian* IV.15](https://sophiascriptura.com/fathers/cyril-alexandria-contra-iulianum/4-13/)?
 
-Suppose we drop the contention that the invitation implies other gods
-of equal honour. That leaves Cyril’s answer about rank without its
-target, while Julian’s move from differences of language to differences
-of character still calls for an answer. Builders who cease to understand
-one another can fail to finish the tower even if their intentions
-remain unchanged. This explanation of the interruption undercuts the inference
-to moral corruption. It leaves the builders’ actual character undecided.
+It matters here how closely Cyril’s objections fit the argument we
+can recover for Julian. In the [local paraphrase of *Against the Galilaeans* I](babel.md#who-takes-responsibility)
+([Wright, pp. 353–359](https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm)),
+Julian infers that the unnamed companions resemble God. Cyril answers
+the contention that they are other gods of **equal honour**. If the
+resemblance allows for a difference of rank, Julian could concede
+Cyril’s objection to peers and still ask whom God addressed. Set the
+claim about peers aside and Cyril’s answer about rank loses its target.
+His reading of the Trinity as addressing itself still stands.
+
+The same difficulty arises over what the companions did. Julian extends
+their responsibility for dividing speech to differences of character.
+But the builders could fail to finish the tower for want of a common
+language without becoming any worse. Cyril’s example challenges an
+inference to **moral corruption**. It need trouble Julian only if the
+differences he attributes to the companions involve deterioration.
+
+In [comparing the two reports](../../tests/test_warrant_plural_12.py)
+we reconstruct the claims Cyril contests, keeping them apart from
+his own reasons for contesting them. We group resemblance and equal
+honour under the broad question of rank, just as we group diversity
+and decline under character. To match either contested claim we must allow the
+corresponding step from resemblance to equal honour or from difference
+to corruption. An editor can allow either step alone. Withhold both
+and the reports still share their topics, yet neither claim matches.
+
+Even if we allow both steps, **two matches can rest on a single
+source**. Imagine first that we could retain either report independently.
+Each alone would then supply both claims on this reading. Much of Julian’s
+text, however, survives through Cyril’s rebuttal. If both reports here
+depend on that one source, losing it costs us both routes to each claim.
+The matches stay the same, but each claim now has only one supplier.
+Imagine finding an independent witness to Julian’s argument about
+character. We would regain a second supplier for the charge of
+corruption while still having just one for equal honour. This is the
+[same test of what survives withdrawal](../research/theory.md#how-much-must-accompany-the-conclusions)
+applied to sources. We keep the reading fixed and ask which sources
+would suffice on their own.
+
+Suppose we could even name the same two independent sources for
+each claim. Would either preserve both parts of our report of Julian?
+Consider [two hypothetical arrangements](../../casaubon/plurals.py).
+In the first, one source carries both observations attributed to
+Julian and the other carries both targets reconstructed from Cyril.
+In the second, one source pairs Julian’s resemblance with the charge
+of corruption, while the other pairs his differences of character
+with the claim of equal honour. Allow both identifications and each
+source still supplies both claims. In the second arrangement, however,
+**neither source carries either report intact**.
+
+The list of suppliers for equal honour alone cannot tell us which
+source speaks of equality and which mentions only resemblance.
+To find a witness to both parts of Julian’s report we must look for
+the same source on the original lines about resemblance and diversity.
+Withholding the inference from resemblance to equal honour removes
+the match over rank without moving a line from one source to another.
+
+If neither report survives intact, must we rely on the same sources
+to reconstruct both? In the crossed arrangement we must. Call the
+two sources X and Y. Whichever report we try to recover, one of its
+lines comes from X and the other from Y. Now suppose A preserves
+resemblance, B differences of character, C equal honour and D moral
+corruption. We still lack an intact witness to either report, yet we
+can reconstruct Julian’s argument from A and B and the targets of
+Cyril’s objections from C and D. Lose C and an editor could still
+infer equal honour from the resemblance recorded in A. That inference
+cannot replace the missing evidence for what Cyril contested.
+
+An intact witness can even obscure that possibility. Suppose X now
+preserves all four lines alongside the separate fragments A through D.
+Choosing the shortest reconstruction twice leads us back to X, though
+we could use X for either report and the fragments for the other.
+The [test for a fixed selection](../research/theory.md#a-criterion-for-a-fixed-selection)
+here asks whether we can choose one set of sources for each report
+with no name in common. It suffices to keep every cover from which
+no source can be dropped. Any two disjoint reconstructions can be
+trimmed that far without introducing a shared source.
+
+What if two copies descend from the same excerpt? Return to the
+first arrangement, with X preserving both parts of Julian’s argument
+and Y both targets of Cyril’s objections. Suppose X owes its account
+of resemblance and Y its mention of equal honour to a single excerpt,
+while the two lines about character come from separate traditions.
+Although we can reconstruct the reports without repeating a source
+name, both reconstructions still depend on that excerpt.
+
+Now let A preserve the resemblance independently. Since X already
+supplies both claims, we could drop A and still recover Julian’s
+argument. Yet **dropping A costs us the only independent reconstruction**.
+Take the resemblance from A and the differences of character from X.
+Neither line now depends on the excerpt used by Y. The same test
+of compatible choices works if we first choose a witness for each
+line and then compare the origins of the lines we actually use.
+Trimming the list of names first would force us back to X for the
+very line we need from A.
+
+The [trial](../../tests/test_warrant_plural_12.py) requires an explicit
+origin for each line in each witness before it compares transmission.
+A single compilation could even preserve two independent accounts.
+To judge the case of IV.15 we would need to locate the boundaries of
+Cyril’s quotations, distinguish his reply from Julian’s wording and
+trace each line through the witnesses. The local paraphrases supply
+no such genealogy. Even independent transmission would leave both
+identifications optional. Cyril may have drawn out implications he
+thought Julian should accept. To credit Julian himself with either
+step we would need wording that specifies the respect in which the
+companions resemble God or the direction of the change in character.
+
+Even if we could recover Julian’s exact words, we would still have to
+ask how much of the argument he accepts. He questions the tower story
+before arguing on its terms.
+A reader might reasonably take differences of character for
+something Julian already observes among peoples. On that reading he
+borrows from the story only an account of who brought them about.
+
+The [comparison](../../tests/test_warrant_plural_11.py) separates two
+steps that we as editors can allow or withhold. Given the division of
+speech, the first assigns responsibility for it to the companions.
+Without the second, which extends that responsibility to character,
+the argument gets no further. Allow both steps and the companions
+answer for both effects. Differences of character follow, but the
+argument neither establishes nor excludes a change for the worse.
+
+While the story is granted, **three readings give exactly the same
+conclusions**. Once we withdraw it, the difference lies in what Julian
+had grounds to say independently. If the story supplied the whole
+argument, even diversity loses its support here. If Julian began from
+observed diversity, that observation survives without its proposed
+cause. Only an independent attribution would preserve both the
+differences and the companions’ responsibility for them. This is why
+the [test of what survives withdrawal](../research/theory.md#how-much-must-accompany-the-conclusions)
+asks which premises remain available. A list of conclusions reached
+during the concession cannot answer it.
+
+To decide for the third reading we would need Julian, outside the
+supposition, to ascribe differences of character to these very
+companions. Even a catalogue of national traits would establish less.
+The paraphrase does not mark the limits of the concession, and we
+have not checked Wright or the Greek. Cyril’s example of builders
+unable to cooperate retains its force on all three readings. It
+explains why work might stop without settling who divided speech.
 
 Even a reader who takes Cyril to have identified **every addressee**
 faces a further choice. Grant for the sake of argument that the Trinity

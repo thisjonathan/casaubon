@@ -373,7 +373,41 @@ at each key. What remains to find is how far the catalog lies from
 recovering **who makes each distinction**, and how much more evidence
 would recover what each witness says.
 
-For this synthetic comparison each of the 22 fragments receives exactly
+Even within one letter, the answer depends on which clauses we include.
+In [Arius to Eusebius, §4](../../sources/catalog.json#L17-L31), “before he
+was begotten” opens a series of alternatives. The catalog isolates the
+first to record the Son’s prior absence. A reader might supply the Father
+as the agent of the passive, but the clause leaves him unnamed. To see
+why that choice matters, let the Reader take only the grant from §4,
+then add the claim from [§3](../../sources/catalog.json#L2-L16) that the
+Son came to be before the ages.
+
+```plaintext
+Reader + priorabsence(word)
+Defender uses 325
+Reader ? beforeages(word)             # OPEN
+Reader ? begotten(word,father)        # OPEN
+Defender ? begotten(word,father)      # SUPPORTED
+Reader&Defender ? begotten(word,father) # SUPPORTED
+Reader + beforeages(word)
+Reader ? beforeages(word)             # SUPPORTED
+Reader ? begotten(word,father)        # OPEN
+```
+
+The two consecutive affirmations come from the same source. Nicaea’s
+[Profession §1](../../sources/01-nicaea/case.json) already names the
+Father, so pooling would give the same answer even if the Reader supplied
+him as the implied agent. Only the separate question exposes the choice.
+Adding §3 settles priority without settling agency.
+
+For [Arius alone](../../tests/test_warrant_excerpt_arius_before.py),
+neither affirmation follows by rule. With only §4 indexed, the wider
+mapping supplies both at one locator, *Church History* I.4, close of
+letter. Recovering both therefore costs one additional passage, just
+as recovering either does. With both excerpts indexed, only the
+attribution to the Father still requires that passage.
+
+For the comparison below each of the 22 fragments receives exactly
 the union of the direct grants linked to its key across the 24 catalog
 entries. An unrepresented key receives nothing. No other witness can
 supply its premises. After inference the 32 linked grants out of 114

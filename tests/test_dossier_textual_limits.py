@@ -54,6 +54,22 @@ class TextualLimitsTests(unittest.TestCase):
             self.assertIn(page + ")", article)
             self.assertIn("τὴν βούλησιν διέστησεν", " ".join(article.split()))
 
+    def test_printed_line_numbers_and_sigla_across_the_entry_boundary(self):
+        # Hand collation of the last two Greek entries on the pinned page.
+        # Compare the raw line break and both sides of each bracket.
+        printed = re.findall(r"```text\n(15 [^\n]+\n[^\n]+)\n```", self.study())
+        self.assertEqual(len(printed), 1)
+        first, boundary, second = printed[0].partition(" 17 ")
+        self.assertEqual(boundary, " 17 ")
+        self.assertEqual(first.split("] "), ["15 μερισθεῖ-\nσαν = divisam L",
+                                             "μερισθεῖσα HSS Athan. B"])
+        self.assertEqual(second.split("] "), ["ὀπαδὸς Athan. B sequax L", "παιδὸς HSS"])
+        xml = ET.parse(EDITIONS / "tlg2035.tlg003.1st1K-grc1.xml")
+        section = xml.find(".//{*}body/{*}div/{*}div[@n='1']/{*}div[@n='4']")
+        note = section.findall("{*}note")[1].text
+        # The XML retains 17 but loses 15 after the previous Latin citation.
+        self.assertEqual(note.partition("las L ")[2], printed[0].removeprefix("15 "))
+
     def test_note_and_paragraph_are_different_evidence(self):
         study = self.study()
         # First1KGreek, CC BY-SA 4.0. Edition links and changes in the study.

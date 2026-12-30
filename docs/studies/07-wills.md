@@ -1,26 +1,27 @@
 # Constantinople III and Cairo · Whose “one will”?
 
-In the local summary of the *Exposition of faith* at Constantinople III,
-Christ’s human will follows his divine will. We might take their
-agreement as a reason to speak of “one will”. Yet to say that one
-will follows the other is already to distinguish them.
+*υἱὸν δέ, τοῦτ᾿ ἔστι τὴν τοῦ πατρὸς βούλησιν* — “the Son, that is,
+the Father’s will”. A reader who cites [Constantine’s letter to
+Nicomedia](../history/facsimiles/gelasius-1918-193.jpg) for one personal
+will in Christ can point to a singular noun that names the Son himself.
+But to ask how many wills the Son **has** is already to change his
+place in the sentence. Constantine has told us whose will the Son **is**.
 
-The council counts two natural wills. Here a will is a faculty,
-a capacity to will. Christ has one in virtue of his human nature
-and one in virtue of his divine nature. The distinction is between
-what Christ is, human and divine, and who he is, the one person
-who exercises both faculties. Naming that person still leaves a
-step to take before we can say how many wills he has **as a person**.
+The distinction matters even when we know who acts. In the local
+summary of the *Exposition of faith* at Constantinople III, Christ’s
+human will follows his divine will. The one person exercises two
+natural faculties, the capacities to will that belong to his human
+and divine natures. Their agreement might invite us to speak of
+“one will”, yet following already distinguishes the two.
 
-That step explains the four replies in Casaubon’s dialogue. Until
-the readers specify what they are counting, the question is
-**AMBIGUOUS**. The council’s count of two rules out one natural will
-(**OPPOSED**), whereas the selected clauses give us grounds neither
-to affirm nor to deny one personal will (**OPEN**). To see why the
-last reply is **SUPPORTED**, keep the personal question fixed and
-admit a second document. On the local reading of §8, the Cairo
-agreement of 2014 attributes one personal will to the person who
-acts while retaining a will for each nature.
+Casaubon’s dialogue asks what a reader can establish from the
+selected clauses. “One will” is **AMBIGUOUS** until we say what
+we count. The council’s two exclude one natural will (**OPPOSED**)
+but leave one personal will undecided (**OPEN**). Keeping the
+personal question fixed brings out what a second text contributes.
+On the local reading of §8, the Cairo agreement of 2014 attributes
+one personal will to the acting subject (**SUPPORTED**) while
+retaining a will for each nature.
 
 ## From a phrase to a count
 
@@ -58,37 +59,25 @@ passage in which the word “will” itself designates a person.
 
 ## Whose will at Nicomedia?
 
-In chapter 1, section 1 of the
-[Greek edition](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
-(`decrees-grc` 1.1), Constantine writes to the church at Nicomedia.
-After speaking of the Father he turns to the Son. The XML gives
-“υἱὸν δέ, τοῦτ᾿” and then “τὴν τοῦ πατρὸς βούλησιν”.
-At the end of line 1 on [the printed page](../history/facsimiles/gelasius-1918-193.jpg)
-we can also read *ἔστι*. The two words *τοῦτ᾿ ἔστι* introduce
-an explanation, “that is”. The
-[Latin translation](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml)
-(`decrees-lat` 1.1) makes the connection explicit with *hoc est* in
-“filium autem, hoc est voluntatem patris”. My tentative local gloss
-of the Latin is “the Son, that is, the Father’s will”. The Greek
-genitive *τοῦ πατρὸς*, the form that expresses possession here,
-likewise answers “whose?”
+Constantine writes to the church at Nicomedia. Both XML headers
+name Athanasius of Alexandria under
+*De decretis Nicaenae synodi (Chapters 41 and 42)*, but the [salutations](../history/nicomedia.md)
+identify the sender. A reader citing the opening words of this study
+as Athanasius’s own confession would need evidence of his assent.
 
-Both XML headers list Athanasius of Alexandria under
-*De decretis Nicaenae synodi (Chapters 41 and 42)*, but the salutations
-identify Constantine as the speaker. We have no grounds here for
-attributing a separate endorsement to Athanasius. The Latin helps
-us read the Greek without supplying an independent vote for a count.
+The [Greek XML](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
+(`decrees-grc` 1.1) runs from “υἱὸν δέ, τοῦτ᾿” straight to
+“τὴν τοῦ πατρὸς βούλησιν”. At the right edge of
+[page 193, line 1](../history/facsimiles/gelasius-1918-193.jpg)
+I read *ἔστι*. With it, *τοῦτ᾿ ἔστι* introduces the phrase on line 2
+as an explanation of “Son”. The [Latin translation](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml)
+(`decrees-lat` 1.1, Latin line 1) has the same construction in
+“filium autem, hoc est voluntatem patris”. We can now read “that is”
+in the Greek itself. Restoring the verb leaves *τοῦ πατρὸς* intact.
+It is still the Father whose will the phrase names.
 
-The singular “will” looks promising precisely because it designates
-one person. But compare “the Son is called the Father’s will” with
-“the Son has one will”. In the first sentence the Father possesses
-the will and the Son is the one so named. Only in the second does
-the Son possess the will we propose to count. Neither the Greek nor
-the Latin enumerates the wills of the acting Christ or distributes
-faculties between his natures.
-
-We can see how much the second sentence adds by letting a reader,
-B, take responsibility for it. In this hypothetical dialogue the
+Suppose a reader, B, takes “the Son is the Father’s will” to warrant
+“the Son has one personal will”. In this hypothetical dialogue the
 readers share only the council fragment `681`. Neither the Greek nor
 the Latin supplies a premise. B first reports the proposed personal
 count (`~`), which leaves it **OPEN**, then accepts it (`+`). B’s
@@ -121,11 +110,10 @@ principle of action, the power by which the agent acts.
 | [`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L141-L148) | “ἀμερίστῳ προελεύσει” | “ἡ γὰρ βούλησις” | “πράττει τε καὶ διοικεῖ” |
 | [`decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L125-L132) | “individua proeessione” | “Voluntas enim” | “et agit et administrat” |
 
-My tentative local glosses for the corresponding phrases are “by an
-undivided coming forth”, “for the will” and “both acts and governs”.
-The Latin translation preserves the pairing of the Greek verbs. In
-both texts the intervening words describe things requiring different
-care according to the character of each (also a tentative gloss).
+I read the phrases as “by an undivided coming forth”, “for the will”
+and “both acts and governs”. The Latin keeps the same subject for
+both verbs across a description of the different kinds of care each
+thing needs. The pairing thus survives translation.
 
 On one attractive reading, governing tells us how the will acts.
 Diverse as the objects of its care may be, a single subject carries
@@ -174,48 +162,48 @@ commitment and its consequences belong to the Python trial.
 
 ## Whose command does creation receive?
 
-In 1.2 the will acts and governs, yet Constantine has just described
-the Son as remaining in the Father even as he comes forth. Where
-does the will likewise remain fixed? Just where we might expect an
-answer in
-[`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L146-L148)
-the XML line breaks after *τῷ*.
+In 1.2 the will acts and governs even as it stays fixed. The
+[Greek XML, `decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L146-L148)
+leaves us with a dative article followed by a possessive genitive.
 
 ```grc
 ἡ γὰρ βούλησις ὁμοῦ καὶ τῷ
 >αὐτῆς ἐμπέπηγε
 ```
 
-The last word of [printed line 10](../history/facsimiles/gelasius-1918-193.jpg)
-is *οἰκητηρίῳ*, “dwelling”. The [Latin translation, `decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L130-L132)
-reads “in habitaculo suo simul fixa est”. My tentative local gloss is
-“at the same time it is fixed in its own dwelling”. Here it is the dwelling
-that belongs to the will. Both languages offer an image for how the
-Son can come forth and remain in the Father. Neither says that the
-Son possesses a faculty.
+Across [Greek lines 10–11](../history/facsimiles/gelasius-1918-193.jpg)
+I read *τῷ οἰκητηρίῳ αὐτῆς ἐμπέπηγε*. With the noun at the end of
+line 10 restored, *τῷ* introduces the dwelling and *αὐτῆς* tells
+us whose it is. The will is “fixed in its own dwelling”, as in
+[Latin lines 8–9, `decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L130-L132),
+“in habitaculo suo simul fixa est”.
 
-In 1.3 Constantine asks whether anything stands between Father and Son.
-His answer is “nothing” in my tentative gloss. The sentence that follows
-turns from the one who acts to the recipient of the command. In
+Since Greek lines 8–9 describe the Son as always in the Father,
+a reader might identify the dwelling with the Father. Yet *αὐτῆς*
+relates the dwelling to the will without naming the dwelling’s
+referent. The analogy needs only the simultaneity expressed by
+*ὁμοῦ* and Latin *simul*. Just as a will can govern things beyond
+its dwelling while remaining there, the Son can come forth to order
+creation while remaining in the Father. What the will has in this
+image is a dwelling. We still have no count of faculties in the Son.
+
+Constantine next asks whether anything stands between Father and
+Son. His answer, “nothing”, makes it all the more important to see
+what passes to creation. In
 [`decrees-grc` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L151-L152)
-the subject of *παρείληφε* is
+the subject of *παρείληφε* (“has received”) is
 
 ```grc
 αὕτη γὰρ ἡ τῶν
 πραγμάτων συμπλήρωσις
 ```
 
-My tentative local gloss is “for this fullness of things”.
-Creation receives the will’s command, as we can see also in the
-[Latin translation, `decrees-lat` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139).
-In “rerum plenitudo sensu accepit voluntatis praeceptum” the fullness
-of things is the recipient, while *voluntatis* tells us whose command
-it receives.
-
-The translation becomes especially useful when Constantine goes on
-to deny separation. The corresponding lines in
-[`decrees-grc` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
-break twice at crucial points.
+I take this to mean “for this fullness of things”.
+Creation receives the will’s command, as in
+[`decrees-lat` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139),
+“rerum plenitudo sensu accepit voluntatis praeceptum”.
+Compare the two successive breaks in the
+[Greek XML](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155).
 
 ```grc
 παρείληφε τὸ τῆς βουλήσεως πρόσ-
@@ -223,31 +211,26 @@ break twice at crucial points.
 >διέστησεν.
 ```
 
-The first break divides the word for command. At the second, the
-XML takes us straight from the article *τὴν* to the verb *διέστησεν*.
-The [printed lines 15–16](../history/facsimiles/gelasius-1918-193.jpg)
-read *τὴν βούλησιν διέστησεν*.
-The Latin reads “non autem divisam ex patris substantia voluntatem separavit”.
-My tentative gloss is “but it did not separate off a will divided
-from the Father’s substance”. The Latin names the object *voluntatem*
-just as the printed Greek names the will. The [disputed ending of
-“divided”](../history/textual-limits.md) bears on which thing the
-participle describes.
+Greek lines 14–15 divide *πρόσ- / ταγμα* just as Latin lines 11–12
+divide *prae- / ceptum*. Both halves survive in each language,
+though the Latin XML joins them. At the next Greek break no amount
+of joining will supply the object. Where the XML goes from the
+article *τὴν* to the verb, [lines 15–16](../history/facsimiles/gelasius-1918-193.jpg)
+read *τὴν βούλησιν διέστησεν*. What creation received was the
+command, and what it did **not** separate was the will.
 
-In 1.1 the genitive named the Father as possessor of the will.
-By 1.2 the subject “the will” stands without a named possessor,
-and in 1.3 “the Father’s” qualifies substance while “the will’s”
-qualifies command. Identifying the commanding will with the Son of 1.1
-thus requires a contextual inference. Both the question about
-Father and Son and the denial of separation favour that continuity.
+The Latin names the object *voluntatem* in “non autem divisam ex patris substantia voluntatem separavit”.
+With the printed *μερισθεῖσαν*, “divided” agrees with the will,
+as *divisam* does in Latin. The [apparatus](../history/textual-limits.md)
+cites that Latin form and records *μερισθεῖσα*, which could describe
+the recipient instead. The object stays the same either way.
+Denying the act of separation need not deny division separately.
 
-There is also room for an analogy. A will can govern what lies outside
-it while remaining with its bearer, illustrating how the Son acts in
-creation while remaining in the Father. Even if we can identify a single
-speaker from the command, we have yet to learn how many wills that
-speaker has. On either reading Constantine need ascribe no distinct
-faculty to the Son, much less count the natural wills of the incarnate
-Christ. Neither count enters the grants.
+Whose will issued the command? *τῆς βουλήσεως* qualifies the command,
+while *τοῦ πατρὸς* now qualifies substance. Reading the will as the
+Son of 1.1 is a contextual inference, favoured by the question about
+Father and Son. Even on that reading, the singular identifies the
+source of the command without counting the Son’s faculties.
 
 A reader who took the single commanding will to exhaust Christ’s
 natural wills would therefore be supplying a premise. This hypothetical
@@ -301,10 +284,12 @@ The Greek blocks retain line breaks and display `&gt;` as `>`.
 The command excerpt in 1.3 omits the XML line tag. The Latin dwelling
 excerpt joins two lines with a space. Spelling is unchanged, including Latin
 *proeessione*. The print reads *processione*.
-The three Greek line endings above were checked against the
-[scan of p. 193](https://archive.org/download/gelasiuskircheng28gelauoft/page/193.jpg).
-This is a comparison with the printed edition, without a fresh
-collation of its manuscripts.
+I compared the Greek and the separately numbered Latin below it
+on the [local page image](../history/facsimiles/gelasius-1918-193.jpg)
+([scan credit](https://archive.org/download/gelasiuskircheng28gelauoft/page/193.jpg)).
+The print quotations join lines and omit quotation marks at the
+left margin. The Nicomedia glosses are my own. The XML and its printed source
+give us one edition. I have not collated the manuscripts.
 
 ## What each document contributes
 
@@ -356,6 +341,108 @@ would merely repeat the result. But the
 numbers only for the same thing counted. No rule carries a count from
 subjects to wills. What distinguishes §8 is the direct attribution of
 one personal will.
+
+### How much of the *Exposition* must we cite?
+
+Cairo §8 brings the acting subject and the two natural wills into
+one passage. Where could a reader point in the *Exposition* for
+the same two counts? The passage on natural volitions gives the
+second. For the first we have to turn back to the passage following
+the five synods. A reader who takes the subject of the earlier
+confession to govern the later account of willing has good reason
+to cite the two together. To credit the later passage alone with
+both counts we would need to see how its wording identifies the
+one who wills. The local summary does not settle that question.
+
+Does any single proof require us to read across that break?
+Under the [registered rules](../../casaubon/corpus.py) the earlier passage yields ten
+affirmations and denials and the later eight, with none in common.
+Together they yield precisely those eighteen. Even a second route
+to an old conclusion could have required both passages, but each
+conclusion has just one minimal set of premises, a single grant.
+We can always give one citation **per answer**. We cannot keep
+that citation fixed across the counts of subjects and natural wills.
+
+The distinction changes the [three-way comparison with Chalcedon](../research/agreement-topology.md#what-survives-every-exact-presentation).
+Keep Cairo intact. Its §§4–5 and [Chalcedon’s final confession](../../sources/catalog.json#L156-L173)
+reject division, while §8 and the later passage of the *Exposition*
+count two natural wills. To close the circuit we need the earlier
+passage instead. Like Chalcedon it counts two natures, which rules
+out exactly one. Treating the council as one witness lets the reader
+return to the starting point by a different agreement.
+
+For each side the [calculation](../../tests/test_warrant_scope_681.py)
+requires a proof from premises the two witnesses share. If any side
+is missing, the circuit is **absent**. A complete
+circuit is a **boundary** if triangles of shared proofs can fill it,
+and **nonzero** if no collection of them can. The last two columns
+count independent unfilled loops across the whole collection, with
+23 witnesses when we split the council and 22 when we reunite it.
+
+| Questions | Earlier passage | Later passage | Whole council | Loops before | Loops after |
+| --- | --- | --- | --- | --- | --- |
+| Three questions | absent | absent | nonzero | 0 | 1 |
+| Add one subject | boundary | absent | boundary | 0 | 0 |
+
+The two absences in the first row have opposite causes. The earlier
+passage lacks the side to Cairo and the later lacks the side to
+Chalcedon. This is an instance of the [merger theorem](../research/agreement-topology.md#which-loops-survive-a-merger).
+Think of the proofs as points and join two when a witness supplies
+both. Chalcedon connects the argument from two natures to the denial
+of division, and Cairo connects that denial to the count of wills.
+No single witness yet connects the ends of this path. Combining the
+two passages adds exactly that connection, creating one loop.
+
+Now keep the council whole and separate the Cairo passages. On the
+editor’s reading, §8 alone supplies both will counts, two natural and
+one personal. Indeed, for every conclusion from Cairo, each minimal
+set of premises fits within a single passage. The difficulty comes
+when we ask for one citation to sustain two agreements. With
+Chalcedon’s [full confession](../../sources/05-chalcedon/case.json#L11-L25),
+§§4–5 reject division and §8 counts one subject. Neither passage
+supplies both agreements with Chalcedon.
+
+The [same test](../../tests/test_warrant_scope_2014.py) explains why,
+on the original three questions, the loop survives only when both
+documents are whole. At Cairo we must move from the denial of division
+in §§4–5 to the two natural wills in §8 to reach the council. At the
+council we must move from those wills back to the two natures to
+return to Chalcedon. Allowing each witness its own proof of an answer
+leaves both breaks in the route exactly where they were.
+
+A reader might object that an editor’s division of the *Exposition*
+has no force within a continuous profession of faith. If the earlier
+confession governs the later clauses, which part of it does the work?
+In two hypothetical readings we let the later passage draw on one
+earlier count at a time, leaving the earlier passage intact. We compare
+the later passage with §8 alone for one subject and two natural wills,
+then with Cairo as a whole and Chalcedon for the original circuit.
+
+| Earlier count available in the later passage | Both counts with §8? | Circuit through the later passage | Loops among 23 witnesses |
+| --- | --- | --- | --- |
+| `count(subjects,one)` | yes | absent | 0 |
+| `count(natures,two)` | no | nonzero | 1 |
+
+Even if the later clauses unmistakably identified the one who wills,
+that identification would supply no argument against a single nature.
+Conversely, an appeal to the two natures would give the later passage
+the very argument it needs to reach Chalcedon, while leaving us to
+look elsewhere for the single subject. The two trials come apart
+because the circuit tests the number of natures where the comparison
+with §8 tests the number of subjects. To decide between these readings
+we would need the transition into the clauses on willing. Does it refer
+back to the person confessed, to the distinction of natures, or to both?
+The local mapping records the counts separately and preserves no wording
+of that transition.
+
+We can also leave the passages as mapped and change the questions.
+Once we ask about one subject as well, the earlier passage already
+shares that answer with §8 and the [wider Chalcedonian confession](../../sources/05-chalcedon/case.json#L11-L25).
+That single grant fills the triangle even before the merger. The
+later passage still lacks a side to Chalcedon. Thus the choice of
+citation matters even when both loop counts are zero. And the point
+of agreement that fills the triangle concerns **who acts**. It leaves
+us free to ask what each witness means by “one will”.
 
 ## Must the unit change between witnesses?
 

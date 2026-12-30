@@ -300,7 +300,37 @@ separate replies. `T ? three hypostases` returns `OPEN` and
 The comparison `python3.12 -B dialogue.py --common Tert25 362`
 retains only conclusions that each document supports independently.
 The two witnesses agree in affirming one essence and denying two
-and three essences. Their common conclusions go no further.
+and three essences. How much of that agreement survives if we read
+*unitatem* as describing what the three share and withhold the
+exact count?
+
+The answer depends on who must supply the premise. Two other
+passages join Alexandria in granting one essence directly under
+the local mappings. They are the [confession of the Trinity in the
+letter to the western bishops](../../sources/03-constantinople/case.json#L25-L31)
+(`382`) and [Anathema 1 of Constantinople II](../../sources/06-one-nature/case.json#L8-L11)
+(`553`). Pool the Latin excerpt with any of these three witnesses
+and the withdrawal changes nothing. The partner still supplies
+the only premise Tertullian contributed to the pool.
+
+Require each witness to answer for itself, or ask what follows
+from the premises they grant in common, and the loss becomes visible.
+With `362`, `382` and `553`, `Tert25` loses all three agreements by
+either measure. Its sole grant supplied the affirmation and, by
+exclusion, both denials. With that grant gone, nothing follows
+from the Latin fragment. The [comparison with all 21 other
+witnesses](../../tests/test_warrant_warrant_Tert25.py) finds no
+agreement by either measure with the remaining eighteen even before
+the withdrawal.
+
+Why do the measures agree here? Among the grants in this collection,
+the only way to reach any of the three conclusions is to start from
+one essence. That premise alone suffices for all three, an instance
+of the [least support theorem](../research/common-ground.md#why-do-all-the-denials-survive).
+Imagine instead a reader who grants only `!count(essences,three)`.
+What this reader denies outright, the editor of `Tert25` rules
+out by inference from one essence. Withhold the count and we lose
+one common conclusion. There was never a common premise to lose.
 
 The [original exchange](../../sources/02-hypostasis/dialogue.txt),
 replayed by `python3.12 -B -m casaubon run 02`, gives both invented
@@ -334,6 +364,108 @@ premises and rules. [Agda checks](../../agda/README.md#what-the-check-establishe
 the contexts emitted for the original dialogue judgments. The
 additional trials above run in Python. Neither check settles
 how far the parties went in accepting one another’s language.
+
+## Whose essence is one?
+
+Suppose we credit the synod with both counts. Can we then dispense
+with the third premise, that the Word shares the Father’s essence?
+Someone who takes Father, Son and Spirit to be the three of §5 and
+the bearers of the one essence of §6 may well hear that relation in
+the two explanations together. But neither count names a bearer.
+To draw the inference we would have to identify the three and say
+how the one essence belongs to them. The editor records the relation
+directly. The [rules for exact counts](../../casaubon/corpus.py#L94-L101)
+alone could never supply it.
+
+The difference shows up in a comparison with the [creed of 381
+and the letter of 382](../../sources/03-constantinople/case.json).
+In the clause about the Son, `381` shares just that relation with
+Alexandria. The letter’s confession of the Trinity shares both
+counts as well. Withhold the relation from `362` and the first
+agreement disappears altogether, while six conclusions remain in
+common with the letter.
+
+The [comparison](../../tests/test_warrant_warrant_362.py) takes
+each Alexandrian premise out in turn, leaving the other 21 witnesses
+intact. It asks first what each witness and Alexandria can establish
+independently, then what follows if we begin only with the premises
+they share. Both questions give the same losses. Every witness in
+a row loses agreement with Alexandria on all the signs in that row.
+
+| Premise withheld from `362` | Agreements lost per witness | Affected witnesses | Total losses |
+| --- | --- | --- | ---: |
+| Word and Father share an essence | `sameessence(word,father)` | `325`, `381`, `382`, `451` | 4 |
+| One essence | `count(essences,one)`, `!count(essences,two)`, `!count(essences,three)` | `Tert25`, `382`, `553` | 9 |
+| Three personal subsistences | `count(hypostases,three)`, `!count(hypostases,one)`, `!count(hypostases,two)` | `382`, `553` | 6 |
+
+Withholding the relation affects the most partners, **four**, each
+losing just one agreement. Withholding **one essence** affects only
+three partners but costs **nine signed agreements** across them.
+Each loses the affirmation and two denials. Withholding either count
+reduces Alexandria’s own conclusions from seven to four, whereas
+withholding the relation leaves six. Tertullian makes the difference
+between nine and six across the collection, precisely because the
+editor takes *unitatem* to count essences and leaves *tres* unclassified.
+
+Why do the two questions agree? This is an instance of the
+[least support theorem](../research/common-ground.md#why-do-all-the-denials-survive).
+Among the direct premises available in this collection, each of the
+seven Alexandrian conclusions requires the single premise at the
+left of its row, which also suffices for it. Thus any two witnesses
+that reach the conclusion share a premise from which to prove it.
+Conversely, each can use any proof from their common premises.
+The argument still holds after any deletion from either record.
+
+The [Twelfth Anathema](../../sources/04-ephesus/case.json) shows
+why we need both questions. Even if we retain only crucifixion in
+`Cyril12`, the editor’s rule still gives us suffering in the flesh.
+On the [reading of Letter 101](12-gregory.md) that credits Gregory
+with actual suffering, the two witnesses still agree on the event,
+but they have lost their common premise for it. If Gregory affirms
+only the capacity to suffer, there was no such agreement to lose.
+
+Even an unchanged agreement can hide a difference of grounds.
+In the [second letter to Nestorius, recorded under `431`](../../sources/04-ephesus/case.json),
+Cyril attributes suffering to the child and identifies the child
+with the Word. That route to the same event shares no premise
+with the Twelfth Anathema, even before we shorten it. By contrast,
+the [council of 553](../../sources/06-one-nature/case.json) shares
+the crucifixion premise throughout. Neither comparison would appear
+in a list of losses. Only the second retains a common proof.
+
+### Could the two counts do the work of the third premise?
+
+The same council lets us test what an editor would commit to by
+making the Alexandrian inference a general rule. The [mapping of
+Anathema 1](../../sources/06-one-nature/case.json#L8-L11) gives
+`553` one essence and three personal subsistences. Nowhere in the
+selected grants does it say that the Word shares the Father’s
+essence. Suppose, just for this trial, that wherever both counts
+occur we may infer `sameessence(word,father)`. For `553` the relation
+changes from `OPEN` to `SUPPORTED` without our adding a word to the
+record. Under the registered rules the selected fragment supports
+neither the relation nor its denial.
+
+At Alexandria the trial rule lets us drop the direct grant and
+recover all seven conclusions. What we lose depends on whom we
+ask to share the proof. In [Nicaea’s profession of 325](../../sources/catalog.json#L33-L47),
+the phrase *ὁμοούσιον τῷ πατρὶ* gives us the relation directly.
+Although the [Nicene mapping](../../sources/01-nicaea/case.json#L8-L13)
+supplies neither count, it shares that direct grant with the full
+Alexandrian record. After the omission `325` and `362` still agree
+independently, but their common premises no longer prove the relation.
+The letter of `382` shares both counts with Alexandria, so it retains
+both the agreement and the common proof.
+
+This is the [test for a fixed witness](../research/theory.md#when-is-a-particular-comparison-safe)
+in its simplest form. Once we remove the direct grant from Alexandria,
+the only remaining route to the relation needs both counts. A partner
+can share that route exactly when it supplies both. An editor might
+instead find the warrant in the explanations exchanged at Alexandria.
+To justify that local reading we would need wording tying the named
+persons to the one essence in a confession both parties endorsed.
+Such evidence could warrant the third grant in `362` without changing
+how we read Anathema 1.
 
 ## Which witnesses survive a change of editor?
 
@@ -370,8 +502,11 @@ denying the three. The hypothetical **Subsistences** reading thus
 attributes H to the synod and E only to the speakers of §6.
 
 All four mappings retain **R** (`sameessence(word,father)`) as a
-control from the case file. The summary alone does not establish R,
-which by itself entails neither count. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
+direct grant. This keeps Alexandria’s common premise with Nicaea
+fixed even under Accommodation, where neither count remains.
+We set aside the trial rule and vary only what the synod agreed
+to count. The summary alone does not establish R, which by itself
+entails neither count. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
 includes other works under Athanasius, it supplies no Greek text of
 the *Tomus* against which to test either asymmetry.
 

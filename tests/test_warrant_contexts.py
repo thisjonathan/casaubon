@@ -30,6 +30,23 @@ def indistinguishable(answers, partners=None):
         same = step
 
 
+def guarded_pairs(answers, masks, admit):
+    """Refine all pairs to stability. Only admitted retentions have successors."""
+    def same_retention(left, right, relation):
+        if not admit(left) or not admit(right):
+            return admit(left) == admit(right)
+        return (left, right) in relation
+
+    guarded = {(a, b) for a in answers for b in answers if answers[a] == answers[b]}
+    while True:
+        step = {(a, b) for a, b in guarded if all(
+            (a | p, b | p) in guarded and same_retention(a & p, b & p, guarded)
+            for p in masks)}
+        if step == guarded:
+            return guarded
+        guarded = step
+
+
 class ContextTests(unittest.TestCase):
     def test_separate_questions_miss_a_mixed_context(self):
         inventory = (C, I, D, W)
@@ -145,6 +162,195 @@ class ContextTests(unittest.TestCase):
         self.assertTrue(paper.is_file())
         finding = ", ".join(map(str, counts[:-1])) + f" and {counts[-1]} classes"
         self.assertIn(finding, paper.read_text(encoding="utf-8"))
+
+    def test_guarded_whole_passage_comparison(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        masks = {passage(key, loc).intersection(inventory)
+                 for key, doc in DOCS.items() for loc in set(doc.claims.values())}
+        self.assertEqual(len(masks), 5)
+        empty, identity = frozenset(), frozenset({I})
+        self.assertIn((empty, identity), indistinguishable(answers, masks))
+
+        # None ends the attempt. Even an empty pool has an ordinary answer.
+        def retain(s, p):
+            return s & p or None
+
+        birth = passage("553", "Anathemas 2–3").intersection(inventory)
+        confession = passage("451", "Definition, final confession").intersection(inventory)
+        self.assertIsNone(retain(empty, birth))
+        self.assertEqual(answers[retain(identity, birth)], "open")
+
+        left, right = frozenset({C, W}), frozenset({I, W})
+        rows = answers
+        counts = []
+        for depth in range(3):
+            counts.append(len(set(rows.values())))
+            self.assertEqual(rows[left] == rows[right], depth < 2)
+            if depth < 2:
+                rows = {s: (answers[s], tuple((rows[s | p], rows.get(retain(s, p)))
+                                              for p in masks)) for s in states}
+        self.assertEqual(counts, [2, 11, 16])
+        first = [retain(s, confession) for s in (left, right)]
+        self.assertEqual(first, [{C}, {I}])
+        self.assertEqual([retain(s, birth) for s in first], [None, identity])
+
+        proof = ROOT / "agda/Contextual.agda"
+        self.assertTrue(proof.is_file())
+        lines = proof.read_text(encoding="utf-8").splitlines()
+        for theorem in ("guarded-necessary", "guarded-sufficient"):
+            self.assertTrue(any(line.strip().startswith(theorem + " :") for line in lines),
+                            theorem)
+
+    def test_guarded_recovery_by_retention_only_availability(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        masks = {passage(key, loc).intersection(inventory)
+                 for key, doc in DOCS.items() for loc in set(doc.claims.values())}
+        self.assertEqual(masks, {frozenset(s) for s in ((), (D,), (D, W), (C, I, D), (I, W))})
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        ordinary = indistinguishable(answers, masks)
+
+        # Nonempty words only. Close the masks under one more intersection
+        # independently of both verdicts and the guarded transition system.
+        meets = masks.copy()
+        while (extended := meets | {x & p for x in meets for p in masks}) != meets:
+            meets = extended
+        self.assertEqual(meets - masks, {frozenset({I}), frozenset({W})})
+        hits = {s: frozenset(x for x in meets if s & x) for s in states}
+        availability = {(a, b) for a in states for b in states if hits[a] == hits[b]}
+        joint = ordinary & availability
+
+        def count(relation):
+            return len({frozenset(b for b in states if (a, b) in relation) for a in states})
+
+        self.assertEqual((count(availability), count(ordinary), count(joint)), (10, 12, 16))
+        # Identity suffices for admission on either reading of Cyril II.
+        # A second retention can isolate W, while pooling D tests the title.
+        cyril = passage("431", "Cyril II, union and birth").intersection(inventory)
+        birth = passage("553", "Anathemas 2–3").intersection(inventory)
+        declaration = passage("1994", "Union and Marian titles").intersection(inventory)
+        retained = [s & birth for s in (cyril, cyril | {W})]
+        self.assertEqual(retained, [{I}, {I, W}])
+        self.assertEqual([answers[s] for s in retained], ["open", "open"])
+        self.assertEqual([bool(s & declaration) for s in retained], [False, True])
+        self.assertEqual([answers[s | {D}] for s in retained], ["open", "supported"])
+
+        guarded = guarded_pairs(answers, masks, bool)
+        self.assertEqual(joint, guarded)
+        self.assertEqual(joint, {(s, s) for s in states})
+
+        proof = ROOT / "agda/Contextual.agda"
+        self.assertTrue(proof.is_file())
+        lines = proof.read_text(encoding="utf-8").splitlines()
+        for theorem in ("separated-necessary", "separated-sufficient"):
+            self.assertTrue(any(line.strip().startswith(theorem + " :") for line in lines),
+                            theorem)
+
+    def test_monotone_admission_directions(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        masks = {passage(key, loc).intersection(inventory)
+                 for key, doc in DOCS.items() for loc in set(doc.claims.values())}
+        self.assertEqual(len(answers), 16)
+        self.assertEqual(masks, {frozenset(s) for s in ((), (D,), (D, W), (C, I, D), (I, W))})
+        ordinary = indistinguishable(answers, masks)
+        cross = passage("553", "Anathema 10").intersection(inventory)
+        confession = passage("451", "Definition, final confession").intersection(inventory)
+        birth = passage("553", "Anathemas 2–3").intersection(inventory)
+        self.assertEqual((cross, confession, birth), ({D}, {C, I, D}, {I, W}))
+
+        def two(s):
+            return len(s) >= 2
+
+        pair = frozenset(), frozenset({I})
+        self.assertIn(pair, ordinary)
+        # Every first retention fails, so no longer retention can succeed.
+        self.assertFalse(any(two(s & p) for s in pair for p in masks))
+        retained = [(s | cross) & confession for s in pair]
+        self.assertEqual(retained, [{D}, {I, D}])
+        self.assertEqual([two(s) for s in retained], [False, True])
+        self.assertEqual([answers[s] for s in retained], ["open", "open"])
+        self.assertNotIn(pair, guarded_pairs(answers, masks, two))
+
+        def child(s):
+            return C in s
+
+        readings = frozenset({C, I}), frozenset({C, I, W})
+        guarded = guarded_pairs(answers, masks, child)
+        self.assertIn(readings, guarded)
+        self.assertIn(tuple(s | cross for s in readings), guarded)
+        self.assertNotIn(readings, ordinary)
+        rejected = [s & birth for s in readings]
+        self.assertEqual(rejected, [{I}, {I, W}])
+        self.assertEqual([child(s) for s in rejected], [False, False])
+        self.assertEqual([answers[s] for s in rejected], ["open", "open"])
+        self.assertEqual([answers[s | cross] for s in rejected], ["open", "supported"])
+
+        proof = ROOT / "agda/Contextual.agda"
+        self.assertTrue(proof.is_file())
+        lines = proof.read_text(encoding="utf-8").splitlines()
+        for theorem in ("split-transfer", "split-sufficient", "recover-ordinary",
+                        "recover-retentions"):
+            self.assertTrue(any(line.strip().startswith(theorem + " :") for line in lines),
+                            theorem)
+
+    def test_retention_equivalence_under_permitted_supplies(self):
+        inventory = (C, I, D, W)
+        states = [frozenset(s) for n in range(5) for s in combinations(inventory, n)]
+        answers = {s: status(Reader(s, RULES).closure(), T) for s in states}
+        empty = passage("451", "Definition, exclusions").intersection(inventory)
+        confession = passage("451", "Definition, final confession").intersection(inventory)
+        cross = passage("553", "Anathema 10").intersection(inventory)
+        self.assertEqual((empty, confession, cross), (set(), {C, I, D}, {D}))
+
+        def admit(s):
+            return {I, D} <= s
+
+        identity = frozenset({I})
+        self.assertFalse(admit(identity))
+        self.assertFalse(admit(cross))
+        self.assertTrue(admit(identity | cross))
+        pair = empty, identity
+        restricted = {empty, confession}
+        for masks, stable in ((restricted, True), (restricted | {cross}, False)):
+            with self.subTest(masks=masks):
+                # The masks here are already closed under nonempty intersections.
+                self.assertTrue(all(x & y in masks for x in masks for y in masks))
+                rows = {s: frozenset(p for p in masks if admit(s & p)) for s in states}
+                same = {(a, b) for a in states for b in states if rows[a] == rows[b]}
+                self.assertEqual(len(same), 160)
+                self.assertIn(pair, same)
+                failures = {(a, b, p) for a, b in same for p in masks
+                            if (a | p, b | p) not in same}
+                self.assertEqual(not failures, stable)
+
+                # A constant observation isolates legality from title verdicts.
+                live = guarded_pairs(dict.fromkeys(states), masks, admit)
+                self.assertEqual(live, same - {(a, b) for a, b, _ in failures})
+                self.assertEqual(live == same, stable)
+                self.assertEqual(len(live), 160 if stable else 96)
+                ordinary = indistinguishable(answers, masks)
+                self.assertIn(pair, ordinary)
+                self.assertEqual(guarded_pairs(answers, masks, admit), ordinary & live)
+                if not stable:
+                    self.assertIn((*pair, cross), failures)
+                    self.assertNotIn(pair, live)
+
+        retained = [(s | cross) & confession for s in pair]
+        self.assertEqual(retained, [{D}, {I, D}])
+        self.assertEqual([admit(s) for s in retained], [False, True])
+        self.assertEqual([answers[s] for s in retained], ["open", "open"])
+
+        proof = ROOT / "agda/Contextual.agda"
+        self.assertTrue(proof.is_file())
+        lines = proof.read_text(encoding="utf-8").splitlines()
+        for theorem in ("retain-equivalent", "append-keeps", "live-retentions",
+                        "stable-sufficient", "stable-necessary", "stable-responses"):
+            self.assertTrue(any(line.strip().startswith(theorem + " :") for line in lines),
+                            theorem)
 
     def test_two_passages_of_553(self):
         cyril = frozenset(DOCS["431"].claims)

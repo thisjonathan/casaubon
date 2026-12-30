@@ -726,15 +726,251 @@ For Cyril the three moves isolate the contribution of C even though
 his passage couples it with I. Can we reverse the test and isolate I
 when C is missing?
 
-There is an exact condition for restoring all sixteen distinctions
-while keeping those three passages available. Some passage must
-supply **C without I**. The argument about the first supply of C
+If every intersection returns a verdict, there is an exact condition
+for restoring all sixteen distinctions while keeping those three
+passages available. Some passage must supply **C without I**.
+The argument about the first supply of C
 proves necessity. For sufficiency, add that passage, retain CID and
 add D. Even if the passage also supplied W, the restriction removes
 it. The title now turns on the original I alone. Treating the birth
 clause in Cyril as separately citable would provide just such a
 passage. That hypothetical division changes what one can ask of
 another witness while leaving the reading of the whole letter intact.
+
+### When is there enough in common to compare?
+
+Suppose a witness identifies the child with the Word but says nothing
+else about the argument for Mary’s title. What would an editor lose
+by omitting that identification? On the preceding account, nothing
+the title verdict could reveal. Retaining what the witness shares
+with [Anathemas 2–3 of 553](../../sources/06-one-nature/case.json#L12-L15)
+leaves I before the omission and an empty record afterwards. Both
+leave the title OPEN. Yet only the first comparison can point to
+something the witnesses affirm together.
+
+Consider an editor who requires at least one shared direct grant in
+CIDW to make a comparison. An attempt that fails this requirement
+ends with the answer **unavailable**. Pooling remains possible at
+every live stage, even from an empty starting record. Now the same
+passage gives OPEN on I and is unavailable on the empty record.
+The distinction concerns the editor’s grounds for proceeding. It
+changes neither what Cyril affirms nor what the council requires.
+
+The [partial response bound](theory.md#what-if-a-reader-cannot-accept-a-test)
+explains why the editor must distinguish a missing answer from OPEN.
+Here each move can change which comparisons the reader can make
+next. The guarded criterion in [`Contextual`](../../agda/Contextual.agda)
+therefore checks the verdict and the availability of each further
+comparison after every ordinary sequence of supplies and retentions.
+Pooling Anathemas 2–3 with an empty record, for instance,
+lets the reader compare the result with Chalcedon on the strength
+of I. But that I came from the council. What can the success of
+such a comparison tell us about the starting witness?
+
+**When one shared grant suffices, retentions alone reveal every
+difference in availability.**
+Two records give the same
+guarded responses exactly when they agree on the ordinary verdict
+after every permitted sequence, including the empty one, and on
+whether anything remains after every **nonempty** finite sequence
+of permitted retentions alone. The editor never asks whether the
+starting record contains anything before a passage is named.
+
+To see why this suffices, consider a proposed comparison with $Z$
+after any sequence that both readers have completed. In the ordinary
+form $(A\cap X)\cup Y$, the grants in $Y$ came from supplies and
+survived every retention subsequent to their introduction. Any one
+of them in $Z$ admits the comparison for both readers. Otherwise
+it succeeds precisely when $A\cap X\cap Z$ is inhabited. Dropping
+the supplies and keeping the retentions in order, including the
+last one with $Z$, tests just that condition. An earlier refusal
+in this shorter sequence settles it negatively because further
+intersections cannot restore a lost grant. Thus the original attempts
+stop together or proceed together, and wherever they proceed the
+ordinary verdicts give the answers.
+
+Conversely, the editor can try each sequence of retentions alone.
+Reaching its end without a refusal means exactly that a grant
+survived. Recovering ordinary verdicts even beyond a refusal takes
+one more observation from the earlier guarded criterion. At the
+first common refusal both ordinary intersections are empty. Every
+continuation therefore acts on identical records. The necessity
+proof in [`Permitted.Guarded`](../../agda/Contextual.agda) uses
+decidable nonemptiness at legal prefixes. Only the proof continues
+an ordinary sequence past a refusal.
+
+For the five passage projections the [finite check](../../tests/test_warrant_contexts.py)
+finds **10 classes** by availability alone. Successive intersections
+add only I and W to the five possible masks, since CID and IW
+isolate I while DW and IW isolate W. Together with D these give
+eight possible answers about three individual grants. Only CID
+can detect C, and it does so only when both I and D are absent.
+That splits two of the eight classes, one for each choice of W.
+
+The **12 classes** of ordinary verdicts miss precisely the four
+pairs differing in I with C absent. Since availability detects I,
+the two tests together distinguish all **16 records**. Comparing
+every pair confirms that this partition coincides with the one
+obtained by following the guarded moves directly. Those moves give
+**2, 11 and 16 classes** at depths zero, one and two. How can two
+moves suffice when distinguishing C from an empty record took
+three? The comparisons just described already locate I, W and D.
+
+That leaves C. If I is present, retain CID and supply D. With W
+removed, the title turns on C. If I is absent but D is present,
+supply IW and retain CID, again leaving C to decide the title.
+When both I and D are absent, the availability of CID itself tests
+C. Thus an editor can recover every grant without dividing Cyril’s
+passage. The reader can choose among these tests because the same
+message must answer them all.
+
+CW and IW show why one move can fall short. Both contain W and lack D,
+so pooling succeeds on the title exactly when the passage supplies
+D. Every available retention leaves the title OPEN, and the same
+passages meet both records. Retaining Chalcedon’s CID first leaves
+C and I respectively. Only the second can now be compared with
+Anathemas 2–3.
+
+### What must the witnesses share?
+
+An editor might object that agreement on the child’s identity is
+too slight a basis for comparing accounts of his birth. Requiring
+a second point of agreement and insisting that the witnesses mention
+the child’s birth both answer that objection. Yet the two policies
+break opposite directions of the preceding argument. In each trial
+the editor counts only direct grants in CIDW and leaves pooling free
+until a refusal ends the attempt.
+
+**Require two distinct grants.** Compare the empty record with I.
+No succession of retentions can give either record two grants, and
+the ordinary title verdicts agree throughout every experiment because
+any passage supplying C also supplies I. Now supply D from Anathema 10
+and retain what each record shares with Chalcedon’s final confession.
+Chalcedon preserves D in one case and ID in the other. Although both
+ordinary answers are OPEN, only the second comparison can proceed.
+The editor has made the omitted identification visible by contributing
+the other point of agreement.
+
+The difficulty is that neither I nor D alone would have sufficed.
+For any **monotone** policy, adding grants to an acceptable set keeps
+it acceptable. To carry the earlier sufficiency proof through, suppose
+also that whenever a union is acceptable, at least one of its two
+parts is acceptable. At the proposed comparison with $Z$ the union is
+
+$$
+(A\cap X\cap Z)\cup(Y\cap Z).
+$$
+
+If the first part suffices, agreement on retentions alone gives the
+other reader an acceptable first part. If the second suffices, both
+readers have it already. Monotonicity then admits the whole comparison
+for either reader. Thus ordinary verdicts and retention tests together
+still determine every guarded response. The two-grant trial shows
+why monotonicity alone cannot guarantee this inference.
+
+**Require both I and D.** Suppose the editor wants to know whether
+two accounts identify Mary’s child with the Word and affirm the
+Word’s divinity. These are two of the premises in the
+[reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15).
+Even two shared grants such as I and W would now fall short. The
+union of I and D passes where each alone fails. Does that failure
+of the union test matter if the editor can cite only certain passages?
+
+Begin with the [two passages of Chalcedon](../../sources/05-chalcedon/case.json#L8-L24)
+in the mapping of `451`. The exclusions contribute nothing within
+CIDW, while the final confession contributes CID. A comparison with
+the exclusions always fails. Repeated comparison with the confession
+succeeds exactly when the starting record contains ID.
+Supplying the exclusions leaves this distinction intact, and supplying
+the confession gives everyone both grants. Thus no supply can
+separate records that agreed on all comparisons by retention alone.
+
+For **any fixed family of passages** under a monotone policy,
+we can replace the union test with an exact criterion. Call two
+records equivalent if the editor admits their final intersections
+in exactly the same nonempty sequences of permitted retentions.
+This equivalence determines
+availability throughout every mixed sequence for every starting
+pair **if and only if supplying each permitted passage preserves
+the equivalence**.
+
+Indeed, retaining a passage already preserves equivalence. Any test
+on the resulting records is a test on the originals with that passage
+retained first. If supply also preserves equivalence, induction keeps
+the two records equivalent up to each proposed comparison, whose
+availability is itself a single retention test. Conversely, begin
+with a supply, which both readers can always make. Try any sequence
+of retentions from there. Since intersections only shrink the record,
+monotonicity makes admission of the final intersection equivalent to
+success throughout that sequence. Agreement on which sequences can
+be completed therefore gives equivalence after the supply.
+
+The [proof](../../agda/Contextual.agda) (`stable-sufficient` and
+`stable-necessary`) concerns availability alone. If the report also
+recovers ordinary verdicts after every permitted sequence, it gives
+the verdict wherever the editor can proceed (`stable-responses`).
+The converse about availability requires no access to verdicts after
+a refusal.
+
+Now allow [Anathema 10 of `553`](../../sources/06-one-nature/case.json#L31-L34)
+as well. Its D makes the difference between silence and I visible
+again. Supply D and retain CID. The empty record yields D and meets
+a refusal, while I yields ID and the editor can proceed. Neither
+record establishes a birth, so both ordinary answers are OPEN.
+Indeed their ordinary title answers agree after every sequence in
+either family, since the only supply of C brings I with it.
+
+The [finite check](../../tests/test_warrant_contexts.py) compares all
+256 ordered pairs of the sixteen records. Retentions alone give the
+same two classes in both families. Independently following permitted
+moves until no further pairs separate gives two availability classes
+with Chalcedon alone and three with Anathema 10. The extra passage
+divides the records lacking the conjunction according to whether
+they already contain I. An editor who extracts just the identification
+from Cyril can therefore show what it contributes by citing another
+council’s affirmation of divinity. If the editor insists on citing
+Cyril’s whole passage, it already supplies both I and D. The trial
+explains the cost of omitting I from a partial report without
+attributing any silence about divinity to Cyril.
+
+**Require C.** Even when the editor can predict every refusal,
+how much of the argument beyond it can be reconstructed? Restore
+the five passage projections and require agreement on the child’s
+birth. This policy passes the union test, since C must occur in
+one of the parts. Return to CI and CIW, the two
+accounts of the birth before we supply divinity. Every permitted
+retention either lacks C and ends both attempts or uses CID and
+removes the difference in W. Until then, pooling preserves CI, which
+already yields W by `birth`. Hence even an arbitrarily long guarded
+exchange gives identical responses. The [finite check](../../tests/test_warrant_contexts.py)
+confirms this by refining pairs of all sixteen records under the five
+passage projections until the relation stops changing.
+
+Yet retaining IW from Anathemas 2–3 leaves two different ordinary
+records, I and IW. Both lack C. If we could continue past that common
+refusal, supplying D from Anathema 10 would give OPEN on ID and
+SUPPORTED on IWD. By insisting on a shared statement about the child,
+the editor has excluded the very comparison that could reveal an
+independent statement about the Word.
+
+The [proof for monotone policies](../../agda/Contextual.agda)
+(`Permitted.Guarded.Admission`) separates what we can recover.
+Guarded responses always tell us whether the final intersection in
+a nonempty sequence of retentions is acceptable, since acceptance
+there entails acceptance at every earlier comparison. To recover
+ordinary verdicts as well, we need agreement **at the first common
+refusal and after every permitted ordinary continuation**. With
+admission decidable at live stages, this covers precisely the cases
+the guarded answers leave unseen. Equal rejected records suffice,
+as they did for the empty intersection. Equal verdicts at the moment
+of refusal alone do not.
+
+Restore D, which Cyril’s passage already supplies, and the same
+problem arises for CID and CIDW. Both now prove the title from the
+outset, yet a requirement of C still bars the comparison with
+Anathemas 2–3. To see what that requirement costs, let us return
+to the editor who accepts a single shared grant and ask what the
+fuller records disclose.
 
 ### Does the distinction survive the whole passage?
 
@@ -759,8 +995,18 @@ Cyril leaves both readings sufficient, while retaining only what
 either shares with Cyril leaves both OPEN. Yet comparison with
 Anathemas 2–3 preserves I in one case and IW in the other. Pooling
 those common grounds with Anathema 10 supplies D, so only the second
-argument succeeds. The two moves recover the contrast even though
-neither passage can reveal it alone. For [451](https://www.papalencyclicals.net/councils/ecum04.htm)
+argument succeeds.
+
+The editor who admits the first comparison has learned too little
+to credit Cyril with an independent attribution of birth. I alone
+admits it, and both readings leave the title OPEN at that point.
+Instead of supplying Anathema 10, retain what remains in common
+with the declaration of 1994. Its projection DW excludes I. Now
+the shorter reading meets a refusal and the fuller one gives OPEN
+on W alone. The two continuations expose the same editorial choice
+in different ways. One supplies the divinity needed to prove the
+title, while the other asks whether a shared premise about birth
+survives without the identification of the child. For [451](https://www.papalencyclicals.net/councils/ecum04.htm)
 and [553](https://www.papalencyclicals.net/councils/ecum05.htm) we
 consulted the local mappings alone.
 

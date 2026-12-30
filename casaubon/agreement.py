@@ -282,6 +282,27 @@ def endpoint_relations(a, lower, b, upper):
     return dict(common_preimage=common, equal_image=equal, difference=equal - common)
 
 
+def endpoint_contributions(a, lower, b, upper):
+    """Extend endpoint_relations with the intermediate dimension and two gaps.
+
+    Below counts pairs gained by enlarging lower to A ∩ B. Above counts
+    pairs gained by enlarging A ∪ B to upper. Both gains are dimensions
+    over F₂ and sum to difference. Inputs may be one-shot facet families.
+    """
+    a, b = maximal(a), maximal(b)
+    result = endpoint_relations(a, lower, b, upper)
+    # Every common face lies in a facet from each side, possibly different.
+    intersection = (set(x).intersection(y) for x in a for y in b)
+    middle = endpoint_relations(a, intersection, b, a + b)
+    # Splitting a union filling gives a common cycle in the intersection.
+    assert middle["difference"] == 0
+    dimension = middle["common_preimage"]
+    below = dimension - result["common_preimage"]
+    above = result["equal_image"] - dimension
+    assert below >= 0 and above >= 0 and below + above == result["difference"]
+    return dict(result, intermediate=dimension, below=below, above=above)
+
+
 def _inclusion(source, target):
     source, target = maximal(source), maximal(target)
     _validate_inclusion(source, target)
@@ -419,8 +440,118 @@ def triangle_class(facets, vertices):
     return "boundary" if rank(columns + [cycle]) == rank(columns) else "nonzero"
 
 
+def passage_choices(passages, partners, requirements, requests, *, verdicts=False):
+    """Find citations for one witness across (signed claim, partner key) requests.
+
+    Passages and partners map names to sets of direct grants. Supply
+    theory.supports(...).requirements over the combined grant vocabulary.
+    By default both sides must contain the same whole minimal support.
+    With verdicts=True each side may use a different support for the claim.
+
+    eligible maps each request to its qualifying passage names. missing
+    contains requests with no qualifying passage. fixed contains names
+    that satisfy every request, hence all names for an empty request list.
+    With passages available, empty fixed and empty missing together mean
+    the requests are individually feasible but incompatible.
+    """
+    from .theory import compatible
+
+    eligible = {}
+    for claim, partner in requests:
+        grants = partners[partner]
+        supports = requirements.get(claim, ())
+        options = [s for s in supports if s <= grants]
+        if verdicts and options:
+            options = supports
+        eligible[claim, partner] = frozenset(
+            name for name, facts in passages.items() if any(s <= facts for s in options))
+
+    missing = frozenset(key for key, names in eligible.items() if not names)
+    families = [[{"passage": name} for name in names] for names in eligible.values()]
+    fixed = (frozenset(dict(row)["passage"] for row in compatible(families))
+             if families else frozenset(passages))
+    return dict(eligible=eligible, missing=missing, fixed=fixed)
+
+
+def _suppliers(grants, support):
+    return [name for name, facts in grants.items() if support <= facts]
+
+
+def passage_supports(passages, partners, requirements):
+    """Attribute each minimal support available to the union of the passages.
+
+    As in passage_choices, map passage and partner names to direct grant
+    sets and supply theory.supports(...).requirements for the full vocabulary.
+    Pass only the partners to compare against the union.
+
+    Both inherited and distributed map (signed claim, sorted premise tuple)
+    to the passages and partners supplying that whole support. Distributed
+    means no single passage supplies it. Keep even supports with no partner.
+    """
+    pooled = frozenset().union(*passages.values())
+    result = dict(inherited={}, distributed={})
+    for claim, supports in requirements.items():
+        for support in supports:
+            if support <= pooled:
+                names = frozenset(_suppliers(passages, support))
+                kind = "inherited" if names else "distributed"
+                result[kind][claim, tuple(sorted(support))] = dict(
+                    passages=names, partners=frozenset(_suppliers(partners, support)))
+    return result
+
+
+def passage_union(passages, partners):
+    """Compare separate passages with their union under the registered rules.
+
+    Map labels to direct grant sets. gained contains new signed conclusions,
+    agreements_gained the (partner, sign) pairs also proved independently.
+    Shared supports are (partner, sign, sorted premise tuple) triples. The
+    baseline allows a different single passage for each complete support.
+    Pure union cannot lose a support.
+
+    For each partner, selections gives all inclusion-minimal passage sets
+    retaining every sign proved from common grants, allowing a change of
+    proof. The empty selection suffices for no common grounds. Intended for
+    small passage families, since the search can be exponential.
+    """
+    from .theory import closure, supports
+
+    pooled = frozenset().union(*passages.values())
+    separate = frozenset().union(*(closure(g) for g in passages.values()))
+    gained = closure(pooled) - separate
+    agreements = {(key, sign) for key, grants in partners.items()
+                  for sign in gained & closure(grants)}
+
+    def shared(rows):
+        return {(key, sign, premises) for (sign, premises), row in rows.items()
+                for key in row["partners"]}
+
+    routes = passage_supports(passages, partners, supports(pooled).requirements)
+    before = shared(routes["inherited"])
+    after = before | shared(routes["distributed"])
+
+    selections = {}
+    for key, grants in partners.items():
+        common = pooled & grants
+        relevant = [name for name, facts in passages.items() if facts & common]
+        choices = set()
+        for size in range(len(relevant) + 1):
+            for names in combinations(relevant, size):
+                choice = frozenset(names)
+                if any(old <= choice for old in choices):
+                    continue
+                selected = frozenset().union(*(passages[n] for n in names))
+                # Recovering the original common inputs recovers their closure.
+                if common <= closure(selected & common):
+                    choices.add(choice)
+        selections[key] = frozenset(choices)
+    return dict(gained=gained, agreements_gained=agreements, selections=selections,
+                supports_gained=after - before, supports_lost=before - after,
+                supports_retained=before & after)
+
+
 def complex_data(grants, requirements):
-    routes = [dict(leaves=sorted(s), witnesses=[d for d, g in grants.items() if s <= g])
+    routes = [dict(leaves=sorted(s), witnesses=_suppliers(grants, s))
               for s in ordered(requirements)]
     facets = maximal(r["witnesses"] for r in routes)
     return dict(routes=routes, facets=list(map(list, facets)),
@@ -458,6 +589,72 @@ def collapse(facets):
     return dict(steps=steps, remainder=current)
 
 
+def _claim_supports(requirements, questions):
+    for q in dict.fromkeys(questions):
+        yield q, ordered({frozenset(s) for s in requirements[q]})
+
+
+def _labelled_relations(left, right, requirements, questions):
+    """Compute the original square and both intermediate relations together."""
+    if left.keys() != right.keys():
+        raise ValueError("Expected the same witnesses at both endpoints")
+    pooled = {k: left[k] | right[k] for k in left}
+    a, b, lower, upper = [], [], [], []
+    fixed, combined = [], []
+    for _, supports in _claim_supports(requirements, questions):
+        # Keep all routes until the labels have been compared. Even a
+        # contained supplier set may be the only one with a matching label.
+        xs = [set(_suppliers(left, s)) for s in supports]
+        ys = [set(_suppliers(right, s)) for s in supports]
+        a.extend(xs)
+        b.extend(ys)
+        for x, y in zip(xs, ys):
+            lower.append(x & y)
+            combined.append(x | y)
+        fixed.extend(x & y for x in xs for y in ys if x and y)
+        upper.extend(_suppliers(pooled, s) for s in supports)
+
+    result = endpoint_contributions(a, lower, b, upper)
+    return result, endpoint_relations(a, fixed, b, combined)
+
+
+def labelled_contributions(left, right, requirements, questions):
+    """Refine endpoint_contributions for two records of the same witnesses.
+
+    Supply theory.supports(...).requirements on the combined grant vocabulary
+    under fixed rules. Lower and upper use pointwise intersection and union
+    of direct grants. fixed_claim is the common-preimage dimension allowing
+    different supports for the same signed question across endpoints.
+    support_change and claim_change split below in that order.
+    """
+    result, middle = _labelled_relations(left, right, requirements, questions)
+    dimension = middle["common_preimage"]
+    support_change = dimension - result["common_preimage"]
+    claim_change = result["intermediate"] - dimension
+    assert support_change >= 0 and claim_change >= 0
+    assert support_change + claim_change == result["below"]
+    return dict(result, fixed_claim=dimension, support_change=support_change,
+                claim_change=claim_change)
+
+
+def upper_contributions(left, right, requirements, questions):
+    """Refine above in endpoint_contributions, with labelled_contributions inputs.
+
+    combined_suppliers is the equal-image dimension after uniting suppliers
+    of each fixed signed claim and minimal support across the two records.
+    supplier_gain measures the increase over the union of endpoint complexes.
+    premise_gain is the further increase from pooling each witness's grants.
+    """
+    result, middle = _labelled_relations(left, right, requirements, questions)
+    dimension = middle["equal_image"]
+    supplier_gain = dimension - result["intermediate"]
+    premise_gain = result["equal_image"] - dimension
+    assert supplier_gain >= 0 and premise_gain >= 0
+    assert supplier_gain + premise_gain == result["above"]
+    return dict(result, combined_suppliers=dimension, supplier_gain=supplier_gain,
+                premise_gain=premise_gain)
+
+
 def dowker(grants, requirements, questions):
     """Dual of the document complex, with one column per realised labelled support.
 
@@ -466,9 +663,9 @@ def dowker(grants, requirements, questions):
     refer to the cover, whose entries in turn index the complete columns.
     """
     columns = []
-    for q in dict.fromkeys(questions):
-        for support in ordered({frozenset(s) for s in requirements[q]}):
-            witnesses = tuple(sorted(k for k, facts in grants.items() if support <= facts))
+    for q, supports in _claim_supports(requirements, questions):
+        for support in supports:
+            witnesses = tuple(sorted(_suppliers(grants, support)))
             if witnesses:
                 columns.append(dict(claim=q, leaves=sorted(support), witnesses=witnesses))
     suppliers = [entry["witnesses"] for entry in columns]

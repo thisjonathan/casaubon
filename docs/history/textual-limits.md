@@ -1,105 +1,104 @@
 # What was divided in the letter to Nicomedia?
 
-Two small differences in a sentence about the Father’s will have
-quite different histories. One comes from copying a printed page.
-The other was already a problem for the editors who printed it.
+“οὐχὶ δὲ μερισθεῖσαν ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν βούλησιν διέστησεν.”
+A reader citing [these words on page 193, lines 15–16](facsimiles/gelasius-1918-193.jpg)
+against division has a good reason to stress *μερισθεῖσαν*, “divided”.
+Constantine has just asked the church of Nicomedia whether anything
+stands between Father and Son. His answer is “nothing”. Does he
+then deny that the Father’s will was divided? Without the final nu
+the participle could describe creation itself.
 
-At the end of line 15 the [digital transcription of Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
-stops at *τὴν*, “the”. The next line begins with the verb “separated”.
-What was separated? On [page 193 of the 1918 edition](facsimiles/gelasius-1918-193.jpg)
-the answer is still visible at the right margin. Lines 15–16 read
-*τὴν βούλησιν διέστησεν*. The object is the will. The
-[Greek text of *Urkunde* 27, §3](https://www.fourthcentury.com/urkunde-27/)
-also has the noun. We can correct our reading of this page without
-making any claim about a lost word in a manuscript.
-
-What remains in dispute is the ending of the participle “divided”.
-Does it describe the will, or the creation that received the will’s
-command? And if the writer denies that someone separated a divided
-thing, does he also deny its division?
-
-The two files bear the title *De decretis Nicaenae synodi (Chapters
-41 and 42)* under Athanasius of Alexandria. It is the salutation
-“Κωνσταντῖνος Σεβαστὸς” in [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L117-L119)
-that identifies [Constantine as the sender addressing Nicomedia](nicomedia.md).
-His letter reads “οὐχὶ δὲ μερισθεῖσαν” in 1.3. The clue to the
-ending lies one section further on.
+We know [who addresses the church](nicomedia.md) from “Κωνσταντῖνος Σεβαστὸς”
+in [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L117-L119),
+despite the attribution of *De decretis* to Athanasius in the file header.
+In [Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
+the transcription takes us straight from the article *τὴν* to the verb
+*διέστησεν*. I can read *βούλησιν*, “will”, at the right edge of
+printed line 15. That settles what the edition gives as the object
+of “separated”, even if we reject its choice of participle.
 
 ## A second occurrence?
 
-Here is a diplomatic excerpt from [Greek 1.4, second note](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L157-L163).
-The hyphen and line break belong to the XML transcription.
+Below the Greek text I read the following two entries. I retain the
+printed line break and space the words for clarity.
 
 ```text
-μερισθεῖ-
-σαν = divisam L] μερισθεῖσα HSS Athan. B
+15 μερισθεῖ-
+σαν = divisam L] μερισθεῖσα HSS Athan. B 17 ὀπαδὸς Athan. B sequax L] παιδὸς HSS
 ```
 
-In this **normalized search copy** I remove only that hyphen and newline.
+In [Greek 1.4, second note](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L157-L163)
+the first entry follows *las L* without the printed **15**. The **17**
+survives. Joining the split lemma gives this search copy of the first entry.
 
 ```text
 μερισθεῖσαν = divisam L] μερισθεῖσα HSS Athan. B
 ```
 
-Joining the parts recovers the exact form in 1.3. It also reveals why
-counting two occurrences would mislead. The editors set the form
-they print beside Latin *divisam* before the bracket and record a
-different ending after it. The note belongs to 1.4 in the file, but
-its comparison bears on 1.3. Filing the joined word as part of
-Constantine’s next sentence would turn evidence about a choice of
-reading into a second use by the speaker.
+What looks like a second occurrence of the participle is the editors’
+citation of line 15. To the right of the bracket they give the
+nominative *μερισθεῖσα* with *HSS Athan. B*. At 17 the position of
+*Athan. B* changes. It accompanies the printed *ὀπαδὸς* on the left,
+beside Latin *sequax L*, while *παιδὸς* has *HSS* alone on the right.
+That question concerns a follower of Christ. Its evidence for the
+printed Greek cannot be carried back two lines to support the final nu.
+I leave the sigla unexpanded.
 
-The next entry shows why we need the bracket even after we have
-found the right note. It reads “17 ὀπαδὸς Athan. B sequax L] παιδὸς HSS”.
-In the question about fear at the end of 1.3, the printed
-*ὀπαδὸς* describes a follower of Christ, as does *sequax* in
-Latin 1.3. Here the editors record *παιδὸς*
-in place of *ὀπαδὸς*. A reader who took *παιδὸς* as an alternative
-to the participle would have found a genuine word in the right
-note and moved it into the wrong question.
+The [recovery criterion](../../agda/Manifestation.agda#L117-L130)
+explains what a count loses here. Ask only how often each proposed
+alternative occurs as a whole word in the note. Both *μερισθεῖσα*
+and *παιδὸς* occur once. No function of that number can say which
+belongs to line 15. The brackets and line numbers restore the distinction.
 
-This is an instance of the [recovery criterion](../../agda/Manifestation.agda#L117-L130).
-Fix the printed participle and report only whether a proposed word
-occurs once in the note. Both *μερισθεῖσα* and *παιδὸς* give the
-same answer, although only the first belongs to the participle’s entry. No decision
-based on that answer alone can distinguish them. Retaining which
-lemma precedes each bracket gives us a reason to try the shorter
-ending. To decide whether Constantine wrote it we would also need
-to assess the witnesses behind the editors’ choice, including the
-weight they gave the Latin translation.
-
-In the [Latin translation, 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139),
-“non autem divisam ex patris substantia voluntatem separavit”
-means, in my tentative gloss, “but it did not separate off a will
-divided from the Father’s substance.” Both *divisam* and *voluntatem*
-are accusative. With the final nu, *μερισθεῖσαν* agrees in case
-with *βούλησιν*. The apparatus explicitly invokes the Latin parallel
-at just this point.
-We cannot count the agreement of the printed endings as two independent
-votes without knowing how the editors arrived at their text.
-
-Without the nu, *μερισθεῖσα* could agree with the nominative
-*συμπλήρωσις* in “πραγμάτων συμπλήρωσις” (my tentative gloss,
-“fullness of things”). On that reading the recipient itself could
-be described as divided. The will remains the object of “separated”
-on either construction. The [study of the command](../studies/07-wills.md#whose-command-does-creation-receive)
-compares two more line endings on the same page. Nothing in those
-omissions licenses dropping or adding the final nu here. The apparatus
-records the shorter ending as a genuine alternative.
+On the left at 15 the editors give just *= divisam L* after their
+lemma. Below the horizontal rule I read the same clause as in the
+[Latin translation, 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139),
+“non autem divisam ex patris substantia voluntatem separavit”.
+The accusative *divisam* agrees with *voluntatem*, just as *μερισθεῖσαν*
+agrees with *βούλησιν*. Latin thus offers a reason to print the nu.
+The entry names no independent Greek witness for it. We cannot count
+the editors’ choice as a second confirmation of the Latin or infer
+from the equation alone how they reached it.
 
 ## Which denial would a reader be granting?
 
-On the first reading I construe the participle with “will” and follow
-the Latin in taking the denial to govern *separavit*. On the second
-I attach the nominative to the recipient of the command. In neither
-construction have I identified the thing divided with the two
-natures of Christ in union. That identification would be an
-editorial step. It would still take a second step to move the denial
-from the act of separating to the division expressed by the participle.
+The case for hearing a denial of division is stronger than the verb
+“separated” alone suggests. In lines 1–2 Constantine calls the Son
+the Father’s will, and line 10 describes an undivided coming forth
+(*ἀμερίστῳ προελεύσει*). When “οὐχὶ δὲ μερισθεῖσαν” follows the
+answer “nothing”, a reader can hear the emphasis fall on *divided*.
+Creation received the command without the will having to break away
+from the Father’s substance. On this reading the denial answers a
+possible objection to the Son’s coming forth.
 
-Chalcedon gives us a way to isolate the cost of that second step.
-Where a reader might hear one insistence on indivisibility in two
-near synonyms, the [final confession](../../sources/catalog.json#L156-L174)
+Yet the two verbs also make good sense as a contrast between what
+creation did and what it did not do. My tentative gloss is “the
+fullness of things received the will’s command, but did not separate
+off a will divided from the Father’s substance”. Denying that whole
+act need neither assert nor independently deny the division.
+
+The shorter ending gives the contrast a further point. The nominative
+in “πραγμάτων συμπλήρωσις” supplies a subject for *μερισθεῖσα* as well
+as for both verbs. Lines 11–12 have just distinguished the care each
+thing needs according to its quality. Suppose we take “from the Father’s
+substance” with “separated”. Then even a creation divided into many
+things did not separate the will from the Father’s substance. That
+would explain why the diversity of the recipients poses no threat
+to unity. It requires us, however, to hear a division into parts
+where the preceding lines specify only differences of quality. I
+favour the printed attachment because it answers the question about
+Father and Son directly and echoes the undivided coming forth.
+
+Even if the commanding will is the Son himself, identifying one who
+commands does not tell us how many wills he has. On the alternative
+[reading of the command](../studies/07-wills.md#whose-command-does-creation-receive)
+the will illustrates how the Son can act while remaining in the Father.
+Neither reading supplies an exhaustive count of the incarnate Christ’s
+natural faculties or an exact count of personal wills.
+
+A reader citing the letter about the union of Christ’s two natures
+would also have to change the subject of the denial. Chalcedon’s
+[final confession](../../sources/catalog.json#L156-L174)
 has two adverbs, *ἀδιαιρέτως* and *ἀχωρίστως*. The
 [mapping under `451`](../../sources/05-chalcedon/README.md) lets each
 do separate work. It records the first as `!divided` and the second as
@@ -156,36 +155,14 @@ in 1.3 is just the beginning of the longer word. Only the note has
 the shorter word on its own. Searching for *divisam* leads directly
 to Footnote 2 in Greek 1.4 and to the translation in Latin 1.3.
 
-The [comparison](../../casaubon/collation.py) checks each spelling
-as a unique whole word in its own location. For these two Greek
-entries `collate_apparatus_entry` also checks the intervening Latin
-parallel and bracket against the proposed pair. It joins the split
-lemma for comparison alone. The left column recovers the reading
-text and the right changes only the selected word.
-
-```python
-from casaubon.collation import collate_apparatus_entry, collate_footnote
-
-pair = collate_apparatus_entry("decrees-grc", "1.3", "μερισθεῖσαν", "1.4", 2, "μερισθεῖσα")
-assert pair["language"] == "grc"
-assert pair["reading"]["span"] == (160, 171)
-assert pair["lemma"] == {"span": (244, 257), "form": "μερισθεῖ- σαν"}
-assert pair["footnote"]["span"] == (271, 281)
-print("".join(right or "" for left, right in pair["rows"]))
-
-latin = collate_footnote("decrees-lat", "1.4", "numen", "1.4", 2, "nomen")
-```
-
-Offsets count Unicode characters from zero, excluding the end, in
-the section and the footnote separately after whitespace normalization.
-The [regression test](../../tests/test_warrant_collation.py) checks both
-columns against the XML and repeats the comparison within
-[Latin 1.4](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L141-L145)
-with *numen* and *nomen*. Although the note and its proposed target
-belong to the same section, “14 nomen HS corr. G. L.” never repeats
-*numen*. The reader supplies that link in `collate_footnote`.
-The stricter check is confined to the two Greek entries above.
-Neither trial changes the edition.
+The [comparison](../../casaubon/collation.py) checks the lemma, Latin
+parallel, bracket and alternative in each Greek entry. Its trial
+column substitutes one word in a copy of the XML paragraph, so the
+clause with the nominative still lacks the object visible in print. The
+[tests](../../tests/test_warrant_collation.py) also try *nomen* for
+*numen* in [Latin 1.4](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L141-L145).
+There the reader supplies the link because “14 nomen HS corr. G. L.”
+omits the lemma.
 
 Short excerpts from Loeschke and Heinemann, *Gelasius Kirchengeschichte*
 (1918), via Open Greek and Latin, First1KGreek
@@ -193,8 +170,9 @@ Short excerpts from Loeschke and Heinemann, *Gelasius Kirchengeschichte*
 and [Latin translation](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg003/tlg2035.tlg003.1st1K-lat1.xml),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The [local edition and licensing note](../../sources/_texts/first1k/README.md#editions-and-reuse)
-documents the pinned files. The XML extracts preserve their wording
-apart from the labeled join. The [page image](facsimiles/gelasius-1918-193.jpg)
-is an unaltered copy of [the Internet Archive scan](https://archive.org/download/gelasiuskircheng28gelauoft/page/193.jpg).
-The comparison covers the printed text and apparatus on that page.
-The manuscripts behind the apparatus have not been collated here.
+documents the pinned files. I compared the two local XML files with the
+[scan of their print source](facsimiles/gelasius-1918-193.jpg)
+([Internet Archive](https://archive.org/download/gelasiuskircheng28gelauoft/page/193.jpg)).
+They do not independently attest its readings. The earlier account
+also reports the noun in [*Urkunde* 27, §3](https://www.fourthcentury.com/urkunde-27/).
+I have consulted neither that text nor the manuscripts.

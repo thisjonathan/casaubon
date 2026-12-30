@@ -148,6 +148,70 @@ follows the main text of Open Greek and Latin’s [First1KGreek XML](https://git
 replaced by a space. The apparatus records that witness *f* omits
 the repeated verb.
 
+## Could the creed leave procession to inference?
+
+Gregory argues **from** procession. Could an editor leave his starting
+point for a reader of the creed to infer? The answer matters even
+when two readers reach the same conclusion. To see what they can
+each establish, we draw all the consequences of each text separately
+and keep the affirmations and denials common to both. To find an
+argument they can share, we begin with just the premises both grant
+and ask what follows from those.
+
+In the [mapping of 381](../../sources/03-constantinople/case.json#L4-L19)
+the seven grants already exhaust the creed’s consequences. Withhold
+any one and the remaining six yield just those six. This also settles
+what happens with any shorter extract. If a missing grant followed
+from the extract, the same proof would work with all six remaining
+grants available. So for each withdrawal we need only distinguish
+the witnesses that can establish the missing claim from those that
+grant it directly.
+
+Among the other 21 witnesses, the largest loss on both comparisons
+comes from the Son article. Withhold the Word’s divinity, `god(word)`,
+and we lose that agreement with seven witnesses, all of whom grant it
+directly (`325`, `431`, `Nestorius`, `1994`, `451`, `553` and `681`).
+The Spirit article reveals a difference that the larger loss conceals.
+Withholding procession from the Father costs **four agreements in
+conclusion but only two arguments from common premises**.
+
+[John 15:26 and the Quicumque](../../sources/13-procession/README.md#three-readings)
+(`John1526` and `Quicumque`) both grant procession from the Father
+on the selected readings. [Florence](../../sources/09-florence/case.json)
+(`1439`, *Laetentur caeli*, procession) and [Augustine](../../sources/13-procession/case.json)
+(`Augustine5`, *De Trinitate* V.14.15) reach it by taking Father and
+Son together as the Spirit’s origin. The [rule for joint origin](../../casaubon/corpus.py#L78-L79)
+allows each to name the Father as a source. Since the creed never
+grants joint origin, neither comparison with it had a common proof
+to lose. Even the fourth agreement in conclusion depends on how
+much of [Augustine’s argument](../../sources/catalog.json#L239-L252)
+we accept as evidence. If we retain only the count in *unum principium*
+and omit the identification of Father and Son together as that
+principle, the rule has no premise from which to start.
+
+Now suppose that ἐκ τοῦ πατρὸς means “from the Father **alone**.”
+Keep that stronger premise in both versions of the creed and omit
+the direct grant of procession from the second. An exclusive source
+is a source, so [the reader can now infer procession](../../casaubon/corpus.py#L84-L89).
+The two strengthened versions have identical consequences. All four
+witnesses still agree with each version about the Father, yet the
+same two shared arguments disappear. Neither John nor the Quicumque
+grants the exclusivity on which the editor’s inference now depends.
+
+The stronger reading illustrates [why equal conclusions can conceal
+different premises](../research/theory.md#when-is-a-particular-comparison-safe).
+Losing the two shared arguments alone cannot tell us whether the
+editor lost the conclusion too.
+The [comparison](../../tests/test_warrant_warrant_381.py) distinguishes
+the readings by checking the creed’s own consequences. The price of
+recovering procession in the trial is a denial of procession from the
+Son, a point on which the registered creed is silent. To justify that
+price we would need evidence that naming the Father here excludes
+the Son. His appearance in the next clause tells us with whom the
+Spirit receives worship. It leaves the force of “from” unsettled.
+Even the exclusive reading gives us no rule against creaturehood,
+so we still need the letter of 382 for the denial in the dialogue.
+
 ## Does shared worship establish unity of essence?
 
 If the Spirit is uncreated and receives worship with the Father,
@@ -172,7 +236,7 @@ suffice, but the pair of 381 and Quicumque needs a third witness.**
 What that witness can tell us about the Spirit depends on whom we
 think the count includes.
 
-### From receiving worship to deserving it
+### Can one article of the creed sustain both comparisons?
 
 The participle in `381` tells us that the Spirit receives worship
 with Father and Son. It gives no count of essences. The Son clause
@@ -184,12 +248,132 @@ settle the count. Whether we read the two sources of procession
 distributively or collectively, the denial of creation leaves the
 number of essences undecided.
 
-Compared independently, the witnesses share little of the proposed
-argument. On the registered reading, `381` and `Quicumque` agree on
-procession from the Father, whereas `382` and `Quicumque` share only
-`!created(spirit)`. No sign is common to all three. To argue for
-unity we would have to explain why the worship the Spirit receives
-bears on what the Spirit is.
+An editor citing 381 for its agreement with the letter of 382 on
+shared essence must cite the article on the **Son**. For the agreement
+with the Quicumque on procession from the Father, the citation shifts
+to the article on the **Spirit**. Each comparison has a precise citation,
+yet neither article can serve for both.
+This is the simplest case of the [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection).
+
+The movement between articles matters because the letter and the
+Quicumque themselves agree that the Spirit is uncreated. Follow the
+agreements from the Son article through the letter and the Quicumque
+and we arrive at the Spirit article. Treating the creed as one witness
+closes that path into a circuit. For these three claims the
+[merger argument](../research/agreement-topology.md#which-loops-survive-a-merger)
+explains just what the editor contributes. The two ends are already
+connected by the path, yet no other witness supplies both shared
+essence and procession from the Father. Joining the articles therefore
+adds one independent loop. Every premise along the path was available
+before the editor joined them.
+
+Whether the two creeds share a premise at all turns on how we read
+the Latin *a Patre et Filio*.
+Reading the complements separately gives both creeds the same premise
+about the Father. Taking them together as a single grant of joint
+origin puts the Quicumque alongside Florence and Augustine in the
+[procession comparison](#could-the-creed-leave-procession-to-inference).
+All four witnesses still agree with 381 in conclusion, but only John
+now shares its premise. The circuit through the Quicumque survives
+only when we compare conclusions.
+
+The [passage comparison](../../tests/test_warrant_scope_381.py) thus
+turns on how we read the Latin and how much of the Greek creed we
+allow one citation to cover. Even on the distributive reading, tracing
+the circuit gives us no reason to attribute Gregory’s argument from
+procession to the bishops. To argue from shared worship to unity we
+would likewise need evidence that a reader took the worship the Spirit
+receives to reveal what the Spirit is.
+
+### Can one passage of 382 speak for the letter?
+
+For the circuit through the Quicumque we can narrow the citation of
+`382` to its confession of the Trinity. The same passage relates the
+Word to the Father by essence and denies that the Spirit is created.
+It even supplies the count of one essence required by the stricter
+trial. Why, then, would an editor ever need to cite the whole letter?
+
+Consider what [Chalcedon](https://www.papalencyclicals.net/councils/ecum04.htm)
+brings together in the [Definition, final confession](../../sources/05-chalcedon/case.json#L11-L25).
+On the local reading, `451` affirms both that the Word shares the
+Father’s essence and that he took humanity with a human mind.
+The [mapping of 382](../../sources/03-constantinople/case.json#L25-L34)
+assigns the first agreement to the confession alone and the second
+to **Letter, full humanity** alone. Even with the same partner, the
+two lists of eligible citations have no entry in common. This is the
+[fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+with just one choice to keep fixed.
+
+Allow the citation to change with the question and we recover every
+individual proof available from the letter. Here we distinguish proofs
+by their conclusion and the smallest sets of grants sufficient to
+establish it. For each of the letter’s ten signed conclusions a single
+grant suffices, and no minimal proof draws on both passages.
+Across all 21 partners, replacing each passage name by `382` **after**
+checking the premises gives exactly the shared proofs we find by
+starting with the whole letter. What changes is which agreements
+one citation can sustain at once.
+
+To see the consequence, follow three agreements. From the confession
+of `382` we reach `451` by the shared essence of Word and Father.
+From `451` we reach Constantinople II (`553`) by the human mind, and
+from `553` we return to the confession by the count of one essence.
+The distinction between naming two who share an essence and counting
+one essence matters here. The mapping gives Chalcedon only the former
+and Constantinople II only the latter.
+
+Three witnesses fill a triangle when all three share one proof for
+any of these questions. With the passages separate, even combining
+triangles from the entire collection cannot fill this circuit. Once
+we cite the whole letter, **382–451–553** itself fills it. All three
+now grant a human mind. The [merger theorem](../research/agreement-topology.md#which-loops-survive-a-merger)
+explains the loss. Draw the same comparison with a point for each
+premise and join premises that one witness supplies together. The
+confession joins shared essence to the count, Chalcedon joins shared
+essence to the mind, and Constantinople II joins the count to the
+mind. Only the combined letter supplies all three. It fills this
+second triangle without adding a single premise.
+
+The result depends equally on how we cite `553`. In its
+[six mapped passages](../../sources/06-one-nature/case.json#L7-L34),
+Anathema 1 supplies the count and Anathemas 4–5 supply the mind.
+If each citation must stay within one passage, the path from Chalcedon
+arrives at a different passage from the one that leads back to the
+confession. There is no loop to fill. The [comparison](../../tests/test_warrant_scope_382.py)
+finds zero independent loops both before and after joining the letter,
+where the whole council gave one and then zero. Joining just those
+two passages of `553` restores the change.
+
+Why allow the council a latitude we deny the letter? Holding the
+[anathemas of 553](https://www.papalencyclicals.net/councils/ecum05.htm)
+together lets us isolate the effect of changing the citation of `382`.
+To defend that asymmetry as a practice of historical readers we would
+want evidence that they cited Anathema 1 together with the clauses on
+Christ’s humanity while taking the two parts of the letter separately.
+
+A reader could equally take the letter as **one continuous confession**.
+On that reading the bishops go on to describe the humanity assumed by
+the very Word whose relation to the Father they have just confessed.
+One citation then answers both questions from Chalcedon, and the
+triangle is filled from the outset. The [case notes](../../sources/03-constantinople/README.md#L3-L13)
+identify the subjects but give us no wording for the transition between
+the two paragraphs. Does the letter expressly carry the identification
+of the Word into its account of his humanity, or introduce a fresh
+answer to a different objection? The former would favour reading across
+the division, the latter citing each answer in its own setting. Even
+an explicit link would leave us dependent on the humanity clause for
+the human mind. Sharing the Father’s essence alone cannot establish it.
+
+On the distributive reading of the Quicumque, the Spirit circuit
+survives either way of citing `382`. The paragraph on humanity
+contributes nothing to any of its three questions. Even when we pool
+the confession with `381`, bringing the denial and the count together
+with shared worship, the Spirit’s unity of essence with the Father
+remains `OPEN` under the registered rules. Where might a reader find
+grounds for taking the worship described in the creed as evidence of
+the Spirit’s divinity?
+
+### From receiving worship to deserving it
 
 For Gregory the question is whether the Spirit deserves worship. In
 [Oration 31 §28](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2562-L2574)

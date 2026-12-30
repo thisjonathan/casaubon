@@ -209,6 +209,86 @@ these rules. Denying fusion completes A’s proof and directly opposes
 B’s claim, while C’s answer stays fixed. The count of two has ruled
 out one all along.
 
+## Which argument can the council share?
+
+Where in the anathemas could A point to the whole of the argument
+for union? The answer matters when we compare the council with
+[Chalcedon, final confession](../../sources/05-chalcedon/case.json)
+(`451`) or [Cairo, §§4–5](../../sources/07-wills/case.json) (`2014`).
+Each of those passages supplies all three premises of A’s proof.
+In the mapping of `553`, only by reading 4–5 together with 7–8
+can we affirm union and exclude both division and fusion. If we
+require one passage to supply a complete argument, neither comparison
+yields agreement on `united`. Reading the council as a whole gives
+us both the conclusion and the same grounds for it as each partner.
+
+This is an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
+For each premise we can point to a passage that supplies it without
+establishing the conclusion. Reading those passages together lets
+us apply the rule. But the [account of 7](../../sources/06-one-nature/README.md)
+already describes the danger of dividing Christ. If the council
+rejects that inference, why go back to 4–5 for the denial of division?
+
+We can grant the objection and ask what A could then prove from
+7–8 alone. The first row keeps the registered mapping. The next two
+try successively stronger readings of 7–8, leaving 4–5 intact.
+
+| Added to 7–8 | A’s answer from 7–8 alone | Partners sharing that proof with 7–8 |
+| --- | --- | --- |
+| None | OPEN | None |
+| `!divided` | OPEN | None |
+| `!divided`, `union` | SUPPORTED | 2014, 451 |
+
+In the middle row A can exclude both division and fusion. What A
+still lacks is the affirmation that the natures are united. Only
+if 7–8 also supply `union` can A dispense with 4–5 in both comparisons.
+The council as a whole gives exactly the same answer throughout,
+since 4–5 already supply both grants. What turns on the missing
+wording is **where the argument can begin and end**. We would need
+to see whether the council itself affirms union in 7–8 or merely
+reports the formula from which another speaker infers composition.
+
+The [last question of the dialogue](../../sources/06-one-nature/dialogue.txt#L15)
+shows what a comparison of conclusions can miss. Anathema 6 already
+calls Mary *Theotokos* on the editors’ reading. So does the
+[Catholic–Assyrian declaration of 1994, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L49).
+Yet the declaration also grants that Mary bore the Word in his
+humanity and that the Word is God. The [rule for the title](../../casaubon/corpus.py#L76-L77)
+therefore gives the two documents a second common argument as soon
+as we take the birth from 2–3 and the divinity of the same subject
+from 10. The answer to A’s question stays fixed. Even a list of
+the [largest groups sharing a proof](../research/agreement-topology.md#L2196)
+would hide the change, since everyone in this pair already belongs
+to the larger group that grants the title directly.
+
+The [comparison](../../tests/test_warrant_scope_553.py) keeps the other
+21 documents separate. Two witnesses share a proof if the same
+minimal set of direct grants suffices in each. Each row shows what we gain for *Theotokos*
+by combining the indicated passages of `553` after first reading
+them singly. In the second trial we withhold 6 on both sides.
+
+| Passages of 553 | New agreements on the title | Partners sharing a new proof |
+| --- | --- | --- |
+| All six | None | 1994 |
+| Without 6 | 1994, 431, 451, 681, Gregory101 | 1994 |
+
+The declaration stands alone in the last column twice because
+only `1994` directly supplies both premises of the new argument.
+[Ephesus](../../sources/04-ephesus/case.json) and Chalcedon reach
+the Word’s human birth by identifying Mary’s child with the Word.
+They can thus use the same final rule while starting from different
+premises. [Constantinople III](../../sources/07-wills/case.json)
+and [Gregory’s Letter 101](../../sources/12-gregory/case.json)
+grant the title directly. Withholding 6 makes agreement with all
+five depend on combining passages, yet leaves the grounds shared
+with the declaration available through 2–3 and 10.
+
+Anathema 10 alone already shares with [Leo’s Letter 28, V](../../sources/04-ephesus/README.md#god-suffered)
+the crucifixion and hence the inference to suffering in the flesh.
+Combining passages adds nothing to this independent comparison.
+The crucifixion matters for a different reason when we return to
+the problem of distinguishing readings.
+
 ## Does the minimum depend on crucifixion?
 
 The proofs explain why B and C meet with different objections.

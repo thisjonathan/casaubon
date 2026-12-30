@@ -1,12 +1,12 @@
 """Local readings in docs/history/divine-plurals.md and babel.md."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from itertools import product
 from typing import NamedTuple
 
 from .corpus import Rule
 from .explore import Model
-from .theory import Basis, compatible, supports
+from .theory import Basis, compatible, minimal, obstruction, supports
 
 
 @dataclass
@@ -59,6 +59,64 @@ def assess_verse(choice: VerseChoice, *,
     return VerseAssessment(distance > 0, abs(distance) <= 2, same)
 
 
+@dataclass(frozen=True)
+class CitationComparison:
+    nearby_covers: bool | None
+    conflict: tuple[tuple[int, int], ...] | None
+
+
+def compare_citations(*choices: VerseChoice) -> CitationComparison:
+    """Compare one discussion's recorded replies, one invitation per chapter.
+
+    Coverage tests only citations. Exact selection requires one Boolean per
+    profile, with False meaning omitted from this list. Return a minimal
+    conflict, () for a fit, or None if incomplete profiles prevent a verdict.
+    With no recorded replies both answers are unknown.
+    """
+    constraints = {}
+    nearby = []
+    chapters = set()
+    incomplete = False
+    for choice in choices:
+        cited = assess_verse(choice)
+        if cited is None:
+            continue
+        if choice.chapter in chapters:
+            raise ValueError("Expected one recorded reply per chapter")
+        chapters.add(choice.chapter)
+        nearby.append(cited.nearby)
+        for verse in choice.singulars:
+            profile = assess_verse(replace(choice, cited=verse))
+            if profile.same_verb is None:
+                incomplete = True
+                continue
+            constraints[choice.chapter, verse] = [{profile: verse == choice.cited}]
+
+    if not nearby:
+        return CitationComparison(None, None)
+    conflict = obstruction(constraints)
+    if conflict is None and not incomplete:
+        conflict = ()
+    return CitationComparison(all(nearby), conflict)
+
+
+def preferred_verses(choice: VerseChoice, *,
+                     extra_verbs: tuple[str | None, ...] = ()) -> frozenset[int] | None:
+    """Predict independently of the citation, keeping every verb match.
+
+    Fall back to the whole inventory only if every candidate is a known
+    mismatch. Return None if any comparison is unresolved.
+    """
+    matches = set()
+    for verse in choice.singulars:
+        score = assess_verse(replace(choice, cited=verse), extra_verbs=extra_verbs)
+        if score.same_verb is None:
+            return None
+        if score.same_verb:
+            matches.add(verse)
+    return frozenset(matches or choice.singulars)
+
+
 def creation_replies() -> dict[str, dict[str, set[str]]]:
     """Keep turns within one discussion. Only the midrash names two audiences."""
     choices = verse_choices()
@@ -100,8 +158,12 @@ def adequacy_rules(*, allow_later_generation: bool) -> dict[str, Rule]:
 
 @dataclass
 class CreationExplanations:
+    """reply_sets[discussion][reason] lists all inclusion-minimal reply covers."""
+
     reasons: frozenset[frozenset[str]]
     witnesses: dict[str, frozenset[frozenset[str]]]
+    reply_sets: dict[str, dict[frozenset[str], frozenset[frozenset[str]]]] = field(
+        default_factory=dict)
 
     def assignments(self, *, exclusive: bool = False) -> frozenset | None:
         """Select at least one witnessed reason per discussion.
@@ -120,6 +182,11 @@ class CreationExplanations:
         return compatible(families)
 
 
+def _supplier_covers(rows, suppliers) -> frozenset[frozenset[str]]:
+    """Choose one supplier per row and discard strict supersets."""
+    return minimal(product(*(suppliers[row] for row in rows)))
+
+
 def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
                           allow_later_generation: bool) -> CreationExplanations:
     """Pool turns only within each discussion, keeping the input vocabulary fixed."""
@@ -127,17 +194,23 @@ def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
                            for turn in turns.values()))
     rules = adequacy_rules(allow_later_generation=allow_later_generation)
     reasons = supports(inputs, rules).requirements["explanation"]
-    witnesses = {}
+    reply_sets = {}
     for name, turns in replies.items():
         grants = set().union(*turns.values())
         if not grants <= inputs:
             raise ValueError("Use only direct creation reply grants")
-        witnesses[name] = frozenset(reason for reason in reasons if reason <= grants)
-    return CreationExplanations(reasons, witnesses)
+        suppliers = {p: [reply for reply, given in turns.items() if p in given]
+                     for p in grants}
+        reply_sets[name] = {
+            reason: _supplier_covers(reason, suppliers)
+            for reason in reasons if reason <= grants
+        }
+    witnesses = {name: frozenset(covers) for name, covers in reply_sets.items()}
+    return CreationExplanations(reasons, witnesses, reply_sets)
 
 
 def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | frozenset[str],
-               withdraw: str) -> tuple[frozenset[str], frozenset[str]]:
+               withdraw: str | None) -> tuple[frozenset[str], frozenset[str]]:
     """Recompute signed answers from the remaining inputs after withdrawal."""
     def answers(given):
         report = basis.report(given, questions)
@@ -147,7 +220,8 @@ def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | fro
             if frozenset() in requests
         )
 
-    return answers(initial), answers(initial - {withdraw})
+    active = answers(initial)
+    return active, active if withdraw is None else answers(initial - {withdraw})
 
 
 def samlai_supports() -> Basis:
@@ -408,6 +482,59 @@ def contributions() -> dict[str, set[Contribution]]:
     }
 
 
+@dataclass(frozen=True)
+class FlightReport:
+    """True records a clause of §§68–72. False withholds it without denial."""
+
+    rows: frozenset[Contribution]
+    article: bool
+    composite_plural: bool
+    intellect_singleton: bool
+
+    def trial_maker_count(self, grouping: dict[str, str]) -> int:
+        """Count occupied classes of recorded contributors to the composite.
+
+        Supply a nonblank label for each contributor. Unused labels do not
+        count. Even a single occupied class leaves exclusivity undecided.
+        """
+        classes = set()
+        for row in self.rows:
+            if (row.occasion, row.whole) != ("formation", "composite human"):
+                continue
+            label = grouping.get(row.actor)
+            if not isinstance(label, str) or not label.strip():
+                raise ValueError(f"Supply a maker class for {row.actor}")
+            classes.add(label)
+        return len(classes)
+
+    def component_assignments(
+        self, *, exclusive: bool = False, transfer: bool = False,
+        rational_subset_intellect: bool = False, intellect_subset_rational: bool = False,
+    ) -> set[tuple[frozenset[str], frozenset[str]]]:
+        """Complete (rational part, pure intellect) maker sets ignoring all three clauses.
+
+        Fix God in both sets and allow only the powers as an additional party.
+        Exclusive reserves the rational part to God. Each subset condition
+        carries membership from the first named set to the second.
+        Transfer retains the original equality trial by requiring both.
+        """
+        required = {row.actor for row in self.rows
+                    if row[1:] == ("formation", "rational part", "composite human")}
+        alone = frozenset({"God"})
+        options = (alone, alone | {"powers"})
+        return {(rational, intellect) for rational, intellect in product(options, repeat=2)
+                if required <= rational
+                and (not exclusive or rational == alone)
+                and (not (transfer or rational_subset_intellect) or rational <= intellect)
+                and (not (transfer or intellect_subset_rational) or intellect <= rational)}
+
+
+def flight_report() -> FlightReport:
+    """Keep the reported counts separate from the two component attributions."""
+    return FlightReport(frozenset(contributions()["Flight 68–72"]),
+                        article=True, composite_plural=True, intellect_singleton=True)
+
+
 def contribution_projections(rows: set[Contribution]) -> tuple[
         set[tuple[str, str, str]], set[tuple[str, str, str]]]:
     """List actors and components separately by occasion and whole in one reading."""
@@ -481,6 +608,133 @@ def correction_responses(additions: set[str] | frozenset[str]) -> tuple[
     questions = ("possible_benefit", "actual_benefit", "divine_credit")
     return _responses(correction_supports(), questions, CORRECTION_BASELINE | additions,
                       "actual_benefit")
+
+
+def julian_supports() -> Basis:
+    """Trial for Against the Galilaeans I, Wright pp. 353–359.
+
+    L grants the division of speech. A permits attributing it to the
+    companions and T permits extending their responsibility to character.
+    Direct C and D test independent grounds for attribution and diversity.
+    Neither licenses a judgment of moral deterioration (M).
+    """
+    return supports(set("LATCD"), {
+        "speech": Rule(("L", "A"), "R", "The companions are responsible for dividing speech."),
+        "transfer": Rule(("R", "T"), "C",
+                         "The companions are responsible for differences of character."),
+        "diversity": Rule(("C",), "D", "Characters differ."),
+    })
+
+
+def julian_responses(permanent: set[str] | frozenset[str]) -> tuple[
+        frozenset[str], frozenset[str]]:
+    """Signed answers during the concession of L and on restoring permanent grants."""
+    return _responses(julian_supports(), ("R", "C", "D", "M"), permanent | {"L"},
+                      None if "L" in permanent else "L")
+
+
+def babel_reports() -> dict[str, set[str]]:
+    """Julian's argument and the targets inferred from Cyril's objections in IV.15."""
+    return {
+        "Julian": {"resemblance", "character_difference"},
+        "target": {"equal_honour", "moral_corruption"},
+    }
+
+
+def babel_report_supports() -> Basis:
+    """Compare each report separately with fixed editorial permissions.
+
+    For corroboration, apply the same basis to the rows available from
+    each source alone. A permission supplies no report on its own.
+    """
+    inputs = {"identify_rank", "identify_character"}.union(*babel_reports().values())
+    return supports(inputs, {
+        "likeness": Rule(("resemblance",), "rank", "Compare the companions with God."),
+        "peers": Rule(("equal_honour",), "rank", "Peers have the same standing."),
+        "difference": Rule(("character_difference",), "character",
+                           "Character can vary among peoples."),
+        "corruption": Rule(("moral_corruption",), "character",
+                           "Moral decline concerns character."),
+        "rank_match": Rule(("resemblance", "identify_rank"), "equal_honour",
+                           "Read resemblance as equality of honour."),
+        "character_match": Rule(("character_difference", "identify_character"),
+                                "moral_corruption", "Read difference as deterioration."),
+    })
+
+
+SourceRow = tuple[str, str]  # (source, original report row)
+
+
+class BabelComparison(NamedTuple):
+    matches: frozenset[str]
+    suppliers: dict[str, set[str]]
+    provenance: dict[str, set[str]]
+    witnesses: dict[str, set[str]]
+
+    @property
+    def covers(self) -> dict[str, frozenset[frozenset[str]]]:
+        """Inclusion-minimal source sets carrying each report's original rows."""
+        return {voice: _supplier_covers(rows, self.provenance)
+                for voice, rows in babel_reports().items()}
+
+    @property
+    def disjoint_pairs(self) -> frozenset[tuple[frozenset[str], frozenset[str]]]:
+        """All minimal (Julian, target) covers with no source in common."""
+        covers = self.covers
+        return frozenset((left, right)
+                         for left, right in product(covers["Julian"], covers["target"])
+                         if left.isdisjoint(right))
+
+    def origin_disjoint_pairs(self, origins: dict[SourceRow, str]) -> frozenset[
+            tuple[frozenset[SourceRow], frozenset[SourceRow]]]:
+        """Choose one source per original row, with no origin shared across reports.
+
+        Supply one origin label for every attested (source, row). Only the
+        selected lines count. The same source can transmit distinct origins.
+        """
+        lines = {row: {(source, row) for source in sources}
+                 for row, sources in self.provenance.items()}
+        if origins.keys() != set().union(*lines.values()):
+            raise ValueError("Expected origins for exactly the attested Babel source rows")
+
+        def choices(rows):
+            for selection in product(*(lines[row] for row in rows)):
+                yield frozenset(selection), {origins[line] for line in selection}
+
+        reports = babel_reports()
+        return frozenset(
+            (left, right)
+            for (left, a), (right, b) in product(choices(reports["Julian"]),
+                                                choices(reports["target"]))
+            if a.isdisjoint(b))
+
+
+def compare_babel_sources(sources: dict[str, set[str]], permissions: set[str]) -> BabelComparison:
+    """Compare the two fixed reports, then test each named source alone.
+
+    Suppliers can use the editorial permissions, even for an unmatched
+    claim. Witnesses must carry every original row of a report directly.
+    """
+    reports = babel_reports()
+    basis = babel_report_supports()
+    rows = set().union(*reports.values())
+    if not permissions <= basis.vocabulary - rows:
+        raise ValueError("Expected Babel identification permissions")
+    if any(not given <= rows for given in sources.values()):
+        raise ValueError("Sources must contain only original Babel report rows")
+
+    claims = tuple(reports["target"])
+
+    def answers(given):
+        return _responses(basis, claims, given | permissions, None)[0]
+
+    matches = answers(reports["Julian"]) & answers(reports["target"])
+    derived = {s: answers(given) for s, given in sources.items()}
+    suppliers = {q: {s for s in derived if q in derived[s]} for q in claims}
+    provenance = {row: {s for s in sources if row in sources[s]} for row in rows}
+    witnesses = {voice: set.intersection(*(provenance[row] for row in report))
+                 for voice, report in reports.items()}
+    return BabelComparison(matches, suppliers, provenance, witnesses)
 
 
 def babel_supports() -> Basis:

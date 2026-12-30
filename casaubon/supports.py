@@ -1,5 +1,6 @@
 """Find inclusion-minimal document sets for each sign of a typed query."""
 import argparse
+from collections.abc import Mapping
 from heapq import merge
 from itertools import combinations, groupby
 import json
@@ -12,6 +13,42 @@ from .provenance import build_graph, minimal_requirements
 from .rulecheck import dependencies, validate_rules
 from .sensitivity import _required_rules, _selection
 from .theory import audit, closure, minimal
+
+
+def single_grant_comparisons(grants, partners, rules=RULES):
+    """Withdraw each direct grant in turn, holding partner grants fixed.
+
+    partners maps keys to iterables of signed grants. The baseline maps
+    every key to the intersection of separate closures (separate) and
+    the closure of common grants (common). Each withdrawals entry gives
+    recoverability, the focal closure loss (lost), and maps only affected
+    keys to lost signs for each comparison. Sum their lengths to count
+    signed incidences, or count keys to count affected partners.
+    """
+    validate_rules(rules)
+    grants = frozenset(grants)
+    partners = {key: frozenset(row) for key, row in partners.items()}
+    full = closure(grants, rules)
+    separate = {k: full & closure(row, rules) for k, row in partners.items()}
+    shared = {k: grants & row for k, row in partners.items()}
+    common = {k: closure(row, rules) for k, row in shared.items()}
+    withdrawals = {}
+    for grant in sorted(grants):
+        lost = full - closure(grants - {grant}, rules)
+        # A redundant grant can still be indispensable after intersection.
+        common_losses = {}
+        for key, row in shared.items():
+            if grant in row:
+                missing = common[key] - closure(row - {grant}, rules)
+                if missing:
+                    common_losses[key] = missing
+        withdrawals[grant] = dict(
+            recoverable=grant not in lost, lost=lost,
+            separate={k: signs & lost for k, signs in separate.items()
+                      if not signs.isdisjoint(lost)},
+            common=common_losses,
+        )
+    return dict(separate=separate, common=common, withdrawals=withdrawals)
 
 
 def _unguarded_routes(documents, rules):
@@ -181,29 +218,95 @@ def _signed_claims(values):
     return tuple(sorted({typed(p) for p in claims}))
 
 
-def agreement_losses(omit):
-    """Compare one omitted (document, signed grant) with every other document.
+def compare_grant(omit, *, extra_grants=()):
+    """Compare agreement before and after omitting (document, signed grant).
 
-    Each measure maps changed partners to all lost signs. Conclusions compare
-    independent closures, grounds close only the shared grants. Neither pools
-    the documents. The registered rules stay fixed throughout.
+    Each measure maps every other document to a pair of signed sets
+    (before, after), including empty and unchanged agreements. Conclusions
+    intersect independent closures. Grounds close only the shared grants.
+    Neither pools the documents. Hold extra_grants fixed in both versions
+    of the edited document only. Partners and registered rules stay fixed.
     """
     (key, sign), = _omissions((omit,), DOCS)
-    full = frozenset(DOCS[key].claims)
-    reduced = full - {sign}
-    lost = closure(full) - closure(reduced)
-    conclusions, grounds = {}, {}
+    extra = frozenset(_signed_claims(extra_grants))
+    registered = frozenset(DOCS[key].claims)
+    full = registered | extra
+    reduced = (registered - {sign}) | extra
+    return _compare_grants(key, full, reduced)[1]
+
+
+def _compare_grants(key, full, reduced, *, partner_grants=None):
+    """Return local losses, agreement pairs and lost direct common grants."""
+    before, after = closure(full), closure(reduced)
+    conclusions, grounds, direct = {}, {}, {}
+    replacements = {}
+    if partner_grants is not None:
+        if not isinstance(partner_grants, Mapping):
+            raise ValueError("Expected a mapping of partner keys to grant sets.")
+        for partner, grants in partner_grants.items():
+            if partner == key or partner not in DOCS:
+                raise ValueError(f"Expected a different registered partner, got {partner!r}.")
+            replacements[partner] = frozenset(_signed_claims(grants))
     for partner, doc in DOCS.items():
         if partner == key:
             continue
-        other = frozenset(doc.claims)
-        if lost and (shared := lost & closure(other)):
-            conclusions[partner] = shared
-        if sign in other:
-            removed = closure(full & other) - closure(reduced & other)
-            if removed:
-                grounds[partner] = removed
-    return {"conclusions": conclusions, "grounds": grounds}
+        other = replacements[partner] if partner in replacements else frozenset(doc.claims)
+        known = closure(other)
+        conclusions[partner] = (before & known, after & known)
+        shared = full & other
+        common = closure(shared)
+        if lost := shared - reduced:
+            direct[partner] = lost
+        grounds[partner] = (common, closure(reduced & other) if lost else common)
+    return before - after, {"conclusions": conclusions, "grounds": grounds}, direct
+
+
+def grant_losses(omit, *, partner_grants=None):
+    """Omit one registered (document, signed grant) without pooling.
+
+    partner_grants maps other document keys to complete replacement grant
+    sets held fixed on both sides. Unlisted partners keep their grants.
+    local lists lost signs in the edited document's closure. For changed
+    partners only, conclusions reports lost agreement between independent
+    closures, direct reports lost common premises, and grounds reports
+    lost consequences of the common premises (including premises themselves).
+    """
+    (key, sign), = _omissions((omit,), DOCS)
+    full = frozenset(DOCS[key].claims)
+    local, pairs, direct = _compare_grants(key, full, full - {sign},
+                                           partner_grants=partner_grants)
+    return {"local": local, "direct": direct, **_losses(pairs)}
+
+
+def agreement_losses(omit):
+    """Keep only changed partners and their lost signs from compare_grant."""
+    return _losses(compare_grant(omit))
+
+
+def _losses(comparisons):
+    return {
+        measure: {key: before - after for key, (before, after) in pairs.items()
+                  if before != after}
+        for measure, pairs in comparisons.items()
+    }
+
+
+def trial_grant_losses(key, sign, *, grants):
+    """Withdraw one direct sign from a complete trial record for key.
+
+    The supplied grants replace the document's premises for this call only.
+    An empty local loss means the remaining grants still derive the sign.
+    As in agreement_losses, conclusions and grounds map changed partners
+    to lost signs. All other documents retain their registered premises.
+    """
+    if key not in DOCS:
+        raise ValueError(f"Unknown document {key!r}.")
+    full = frozenset(_signed_claims(grants))
+    sign = typed(sign)
+    if sign not in full:
+        raise ValueError("Omit a direct grant of the trial record.")
+    local, pairs, _ = _compare_grants(key, full, full - {sign})
+    return {"local": local, **_losses(pairs)}
 
 
 def _omissions(values, pool):
