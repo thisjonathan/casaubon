@@ -716,6 +716,54 @@ Deciding whether Cyril himself states the Word’s human birth independently
 of the identification would require the positive wording of the birth
 passage beyond that excerpt.
 
+### In 1994, whose title is it?
+
+“That is the reason why” could introduce an explanation of why two
+churches call Mary *Theotokos*, or of why each can accept the other’s
+way of naming her. The [local account of the Catholic–Assyrian declaration](../history/where-to-begin.md)
+places those words at the start of the paragraph on the titles. The
+preceding paragraph supplies a reason for either reading. Mary bore
+the Word in his humanity, and the Word is God. Both churches could
+therefore understand whom the title names even if only one used it.
+
+The [1994 mapping, Union and Marian titles](../../sources/04-ephesus/case.json#L37-L50)
+grants *Theotokos* directly alongside *Christotokos*. To test the
+more cautious reading, withhold only *Theotokos* and let the editor’s
+**title** rule do the work. All eight affirmations and denials we
+could derive from the declaration still follow. Every witness that
+agreed with it when read separately still does.
+
+Yet of the three other witnesses that grant the title directly,
+only [Constantinople II](../../sources/06-one-nature/case.json#L12-L34)
+can still establish it from premises shared with the declaration.
+In the mapping, Anathemas 2–3 supply the Word’s human birth from Mary
+and Anathema 10 his divinity. Together these suffice even without
+the title in Anathema 6. For [Gregory’s Letter 101](../../sources/12-gregory/case.json#L12-L16)
+the title was the sole common premise. [Constantinople III](../../sources/07-wills/case.json#L8-L15)
+still shares the Word’s divinity, the union and the confession of
+one subject. None of these tells us that Mary bore him. The same
+test thus explains why Gregory and the council of 681 alone lose
+the common argument despite the difference in how much they share.
+
+Would keeping the title allow us to dispense with the sentence about
+the birth instead? The title identifies the one born as God without
+specifying in what respect he was born. The editor gives us no rule
+to recover that respect from the title, and the declaration lacks
+the two premises from which Cyril’s reader infers the Word’s human
+birth. Withhold that birth alone and we lose it even when reading
+the declaration by itself. Cyril and Chalcedon both reach it by way
+of the child’s identity, so we lose agreement with them as well as
+with 553. Only with 553 had the birth itself been a common premise.
+
+The distinction matters for attribution. On the reading that the
+churches recognize one another’s usage, a historian could still
+reconstruct a reason for the title while declining to cite both
+churches as directly professing it. To decide between the readings
+we would need the wording that identifies who uses each title and
+what the churches jointly affirm about that use. The connective
+alone cannot settle this, and the local catalog has no transcription
+of the [declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html).
+
 ## Try the readings side by side
 
 The [interactive proof](../visualize.md#how-the-same-answers-can-conceal-different-premises)
@@ -731,6 +779,24 @@ python3.12 -B -m casaubon visualize proof -o ephesus.html
 ```
 
 ### Reproduction from the repository root
+
+The [1994 comparison](../../tests/test_warrant_warrant_1994.py)
+checks both omissions against all 21 other witnesses. To isolate the
+direction of the inference, start a separate empty session. Both
+readers grant the Word’s divinity. A adds the human birth and B the
+title, each for that reader alone.
+
+```dialogue
+A + god(word)
+A + born(word,mary,human)
+A ? theotokos(mary)            # SUPPORTED
+B + god(word)
+B + theotokos(mary)
+B ? born(word,mary,human)      # OPEN
+```
+
+Neither sign of the birth follows for B in this fragment. To compare
+the two earlier letters, return to the registered sources.
 
 The catalog query gives the four excerpts. The two source queries
 show how far each letter on its own takes the argument for the title.
@@ -807,13 +873,9 @@ that birth granted, N can prove the title until `pop` restores the
 earlier grants. Each `OPEN` means that neither sign follows from the selected
 fragment, local commitments and rules.
 
-R can affirm both titles without any such addition. The paragraphs on
-Christ’s birth and Marian titles in the
-[1994 Catholic–Assyrian declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
-furnish a later comparison in which the mapping
-[Union and Marian titles](../../sources/04-ephesus/case.json#L37-L50)
-grants both titles directly. The catalog gives no transcription for
-this key, and the comparison adds neither title to the earlier letters.
+R can affirm both titles without any such addition because the
+[1994 reading](#in-1994-whose-title-is-it) grants both directly.
+R’s selection adds neither title to the earlier letters.
 
 ## Check the original exchange
 
@@ -855,8 +917,8 @@ consequences and backwards from a claim to build a proof certificate.
 Both searches use the same grants and rules.
 [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
 The blocked move has no judgment certificate, and the original answers
-do not cover T’s hypothetical trial, the extended Python dialogue with
-the two excerpt keys or the historical readings.
+do not cover T’s hypothetical trial, the 1994 omissions, the extended
+Python dialogue with the two excerpt keys or the historical readings.
 
 Cyril’s denial tells us what *Theotokos* cannot mean. Mary did not
 give the Word’s divinity its beginning. To see why the title applies,
