@@ -1,5 +1,7 @@
 """Which grounds for the Word's suffering can a reader find in §2?"""
 import unittest
+from itertools import combinations
+from unittest.mock import patch
 
 from casaubon import agreement, dialogue, theory
 from casaubon.registry import DOCS, ROOT
@@ -96,6 +98,16 @@ class EphesusPassages(unittest.TestCase):
                 self.assertEqual(trial["supports_retained"],
                                  expected | {(key, WORD, (WORD,)) for key in shared})
 
+    def test_indispensable_singleton_passages(self):
+        self.assertTrue(hasattr(agreement, "passage_union"))
+        grants = set(DOCS["431"].claims)
+        self.assertEqual(len(grants), 9)
+        units = {sign: {sign} for sign in grants}
+        with patch.object(theory, "closure", wraps=theory.closure) as close:
+            report = agreement.passage_union(units, {"copy": grants})
+        self.assertEqual(report["selections"]["copy"], {frozenset(units)})
+        self.assertLess(close.call_count, 100)
+
     def test_new_support_for_an_old_conclusion(self):
         self.assertTrue(hasattr(agreement, "passage_union"))
         units = {"first": {IDENTITY}, "second": {CHILD}, "direct": {WORD}}
@@ -110,6 +122,21 @@ class EphesusPassages(unittest.TestCase):
         units["both"] = {IDENTITY, CHILD}
         choices = agreement.passage_union(units, partner)["selections"]["reader"]
         self.assertEqual(choices, {frozenset({"both"}), frozenset({"first", "second"})})
+
+        # A direct affirmation becomes indispensable if the partner lacks the premises.
+        partners = {**partner, "event only": {WORD}}
+        selections = agreement.passage_union(units, partners)["selections"]
+        for key, grants in partners.items():
+            target = theory.closure(grants & set().union(*units.values()))
+            sufficient = set()
+            for size in range(len(units) + 1):
+                for names in combinations(units, size):
+                    selected = set().union(*(units[name] for name in names))
+                    if theory.closure(grants & selected) == target:
+                        sufficient.add(frozenset(names))
+            expected = {s for s in sufficient if not any(t < s for t in sufficient)}
+            self.assertEqual(selections[key], expected, key)
+        self.assertEqual(selections["event only"], {frozenset({"direct"})})
 
     def test_documented_comparison(self):
         study = ROOT / "docs/studies/04-ephesus.md"
