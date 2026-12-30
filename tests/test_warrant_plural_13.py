@@ -13,6 +13,29 @@ class CitationTests(unittest.TestCase):
         self.creation = choices["Sanhedrin 38b", 1]
         self.babel = choices["Sanhedrin 38b", 11]
 
+    def test_contextual_preference_and_exact_recovery(self):
+        from casaubon import plurals
+
+        prefer = getattr(plurals, "preferred_verses", None)
+        self.assertTrue(callable(prefer), "preferred_verses")
+        self.assertCountEqual(self.compare(self.creation, self.babel).conflict,
+                              [(1, 27), (11, 8)])
+        for row in (self.creation, self.babel):
+            self.assertEqual(prefer(row), {row.cited})
+
+        trial = replace(self.babel, singulars={**self.babel.singulars, 9: "confound"})
+        self.assertEqual(prefer(trial), {5})
+        self.assertEqual(prefer(trial, extra_verbs=("confound",)), {5, 9})
+        self.assertEqual(self.babel.singulars, {5: "descend", 8: "scatter"})
+        self.assertEqual(trial.cited, 5)
+
+        # A prediction can disagree with a citation or lack one to check.
+        for cited in (8, None):
+            self.assertEqual(prefer(replace(self.babel, cited=cited)), {5})
+        self.assertEqual(prefer(replace(self.babel, verb="make")), {5, 8})
+        self.assertIsNone(prefer(replace(self.babel, singulars={5: "descend", 8: None})))
+        self.assertIsNone(prefer(replace(self.babel, verb=None)))
+
     def test_coverage_and_exact_selection(self):
         result = self.compare(self.creation, self.babel)
         self.assertIs(result.nearby_covers, True)

@@ -100,6 +100,23 @@ def compare_citations(*choices: VerseChoice) -> CitationComparison:
     return CitationComparison(all(nearby), conflict)
 
 
+def preferred_verses(choice: VerseChoice, *,
+                     extra_verbs: tuple[str | None, ...] = ()) -> frozenset[int] | None:
+    """Predict independently of the citation, keeping every verb match.
+
+    Fall back to the whole inventory only if every candidate is a known
+    mismatch. Return None if any comparison is unresolved.
+    """
+    matches = set()
+    for verse in choice.singulars:
+        score = assess_verse(replace(choice, cited=verse), extra_verbs=extra_verbs)
+        if score.same_verb is None:
+            return None
+        if score.same_verb:
+            matches.add(verse)
+    return frozenset(matches or choice.singulars)
+
+
 def creation_replies() -> dict[str, dict[str, set[str]]]:
     """Keep turns within one discussion. Only the midrash names two audiences."""
     choices = verse_choices()

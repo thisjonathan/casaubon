@@ -1178,22 +1178,27 @@ verses the same answer. This pair suffices to defeat every such
 prediction. Had the discussion cited 11:8 instead of 11:5, choosing
 the later singular would have worked in both chapters.
 
-The [comparison](../../tests/test_warrant_plural_13.py) counts an
-omission only where we have a recorded choice. Passing over 11:8
-hardly shows that the reader thought it useless. Where we have no
-choice at all, as for Samlai at Babel, neither candidate counts
-against a prediction. Losing a gloss has a different effect. Without
-a rendering of the verb in 11:8 we could still measure its distance
-from the invitation, but we could no longer establish the change
-of verb on which the comparison with 1:27 depends.
+Looking at the alternatives together supplies [one more fact](../../casaubon/plurals.py)
+that suffices to distinguish the two cases. We can now tell whether
+**any** singular on the list repeats the opening verb of its invitation.
+Suppose we keep every match and retain the whole list if none matches.
+At creation nothing repeats *make*, so “he created” survives by default.
+At Babel it is the presence of “he descended” that displaces “he
+scattered”. Remove the descent from consideration and the scattering
+would survive on exactly the same terms as the creation.
 
-Suppose instead that the reader first surveys the singulars available
-for each invitation and prefers those that repeat its opening verb,
-keeping all candidates if none does. At creation the only candidate
-we listed survives by default. At Babel the descent displaces the
-scattering. The difference lies in the alternative available to the
-reader at Babel, a detail we lost when we considered each singular
-on its own.
+This [editorial preference](../../tests/test_warrant_plural_13.py)
+recovers both citations. We need the recorded answers only to check
+the prediction. Where we lack a recorded choice, as for Samlai at
+Babel, neither candidate counts against it. Where we do have a
+choice, omission tells us only which verse went uncited in this
+reply. The reader could have found both verses persuasive and
+quoted just one.
+
+Losing a gloss has a different effect. Without a rendering of the
+verb in 11:8 we can still tell that the discussion looks back to
+11:5, but we cannot tell whether the descent wins outright or
+shares the preference with the scattering.
 
 Why privilege the opening verb? The invitation continues, “let us
 confound”. [Add “he confounded” in 11:9](../../tests/test_warrant_plural_9.py)
