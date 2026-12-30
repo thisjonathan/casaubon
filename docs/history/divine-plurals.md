@@ -1277,9 +1277,30 @@ In [§25](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L889)
 (`marcellus 2.3.25`) Eusebius objects that if flesh is the image of
 God, every human face will qualify and the Saviour will have nothing
 distinctive left. It is Eusebius who extends the claim to everyone.
-To decide whether that consequence follows we would need to know
-whether flesh bears the image simply by being human or by virtue
-of what happens to it in relation to the Word.
+
+In [Nr. 83](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L895)
+(`marcellus 2.3.27`) the speaker takes Paul’s “image of the invisible
+God” to mean “the flesh that came to belong to the Word” (*τὴν προσγενομένην
+τῷ λόγῳ σάρκα*). When he explains Paul’s present tense “is”, the
+verb “has assumed” (*ἀνείληφεν*) gives us a subject for “has become”
+(*γέγονεν*). The Word has assumed flesh made **according to**
+God’s image, and **now**, on taking it to himself, the Word has
+become “a true image of the invisible God” (*εἰκὼν ἀληθὴς τοῦ ἀοράτου
+θεοῦ γέγονεν*). We can grant that every human being was made according
+to the image and still ask what makes a face disclose the invisible
+God. If the flesh does so by belonging to the Word, Eusebius would
+have to show that every face bears that relation to him.
+
+Yet the qualification could simply identify the flesh through which
+the Word became visible. On the reading of “human flesh” in Nr. 84
+as embodied humanity, flesh might bear the image simply by being
+human. In [Nr. 82](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L892)
+the speaker denies that the Word was an image of the invisible God
+before he took our body, while the necessity he asserts as Nr. 83
+continues into §28 concerns knowledge. Without this image we could
+know neither the Word nor his Father. To settle the objection we
+would need to hear the speaker say whether flesh that the Word never
+assumed is also an image of God in the same sense.
 
 Cyril’s reading of “our” matters also for the question of who
 helped make the human being. In I.33 Cyril objects to the suggestion that

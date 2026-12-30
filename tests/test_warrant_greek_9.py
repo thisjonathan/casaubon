@@ -1,4 +1,4 @@
-"""Eusebius, Against Marcellus 2.3.29, ed. Klostermann.
+"""Eusebius, Against Marcellus 2.3.25–29, ed. Klostermann.
 
 Greek from Open Greek and Latin, First1KGreek, CC BY-SA 4.0.
 See sources/_texts/first1k/README.md.
@@ -13,6 +13,32 @@ XML = "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"
 
 
 class ImageTests(unittest.TestCase):
+    def test_nr_83_qualifies_the_flesh_in_the_reply_to_section_25(self):
+        from casaubon import patristics
+
+        chains = patristics.marcellus_quotation_chains
+        readings = patristics.read_edition("marcellus")[2]
+        first = ("2.3.27", 46, 379, ((46, 54),))
+        self.assertEqual(chains("2.3.27"), [(first,)])
+        self.assertEqual(chains("2.3.28"), [(first, ("2.3.28", 0, 241, ()))])
+        self.assertEqual(chains("2.3.29"), [(("2.3.29", 19, 413, ((19, 27),)),)])
+        self.assertEqual(readings["2.3.29"][19:27], "(Nr. 84)")
+        passage = readings["2.3.27"]
+        self.assertEqual(passage[46:54], "(Nr. 83)")
+        self.assertEqual(passage[133:164], "τὴν προσγενομένην τῷ λόγῳ σάρκα")
+        self.assertEqual(passage[289:339],
+                         "τὴν κατ’ εἰκόνα τοῦ θεοῦ γενομένην ἀνείληφεν σάρκα")
+        self.assertEqual(passage[341:378], "εἰκὼν ἀληθὴς τοῦ ἀοράτου θεοῦ γέγονεν")
+
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        comparison = article.read_text(encoding="utf-8").partition(
+            "`marcellus 2.3.25`")[2].split("Cyril’s reading of “our”", 1)[0]
+        discussion = " ".join(comparison.split())
+        for cue in ("Nr. 83", passage[133:164], "the Word has become",
+                    "a true image", "knowledge", "embodied humanity"):
+            self.assertIn(cue, discussion)
+
     def test_image_links_distinguish_the_preceding_quotation_from_nr_84(self):
         from casaubon import patristics
 
