@@ -1148,165 +1148,139 @@ lesson for rulers carries across with that comparison.
 
 ### What did the visitors hear?
 
-Taking God’s own heart as the adviser throughout would already
-make it difficult to explain the lesson about consulting an inferior.
-With Samlai in 8.9 the temptation to combine answers is stronger,
-for the same teacher gives both.
+Suppose God had said “I will make” in Genesis 1:26. The next verse
+could still have read “he created”. For the visitors in *Genesis
+Rabbah* 8.9, what matters is whether “let us make” implies several
+gods. Rabbi Samlai points to two singulars in 1:27, the verb “he
+created” and the possessive in “his image”. Both tell against the
+visitors’ inference, yet neither tells us why God chose the plural.
 
-Samlai directs his visitors to the singular verb and possessive in 1:27.
-That gives them reason to resist the inference to several gods. Had
-Genesis said “I will make”, however, both singulars would fit just
-as well. A reader satisfied with the rebuttal could still ask why
-God said “let us make”. Whether the visitors were satisfied we
-cannot tell. The students are the ones who press Samlai.
+We do not know whether the visitors left satisfied. The students
+who press Samlai after their departure ask what he would tell
+*them*. They may want an explanation of the wording, though our
+paraphrase leaves their request less specific. Samlai distinguishes
+the formation of Adam and Eve from the birth of their descendants,
+in which a man, a woman and the divine presence take part. On one
+reading, “let us make” looks ahead to those births. This **anticipation** would
+explain the plural verb without giving the three a share in forming
+Adam. It leaves open whom God addressed and how to understand the
+phrases about image and likeness.
 
-Only after the visitors leave does Samlai distinguish the formation
-of Adam and Eve from the birth of their descendants. A man, a woman
-and the divine presence all take part in the latter. Can we tell
-which occasion Samlai has in view simply by asking who heard him?
-If we want the **focus** of each reply, we can take the appeal to
-1:27 to direct the visitors to the first creation and the account
-of the three participants to direct the students to later births.
-An index by topic works here because it leaves out what the students
-hear about the first pair. In the same reply, Samlai recalls how Adam
-and Eve came to be precisely to show what changes when their descendants
-are born. [Omit either reference](../../tests/test_warrant_greek_7.py)
-and knowing the audience suffices to recover the occasion. With both
-in view, even knowing which reply we are reading leaves us to ask
-which side of the contrast Samlai means.
+A reader who wants a reason for speaking in the plural on the first
+occasion alone can accept the whole account of later births and still
+find the answer wanting. An explicit gloss extending “let us make”
+to the descendants would favour anticipation, while a restriction
+to the first pair would count against it.
+
+In the [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
+the discussion associated with Rabbi Yoḥanan makes explicit the
+question the students may have had in mind. After setting 1:27 against
+1:26 it asks why Scripture uses plurals at all. Appealing to Daniel’s
+watchers, the reply describes God consulting the heavenly household.
+Consultation gives him reason to speak in the plural on the occasion
+itself even if the advisers do none of the making. Our account of
+*Sanhedrin* records neither the possessive nor a change of audience.
+We rely on local paraphrases of both discussions and have not
+consulted the linked editions.
+
+In our [comparison](../../tests/test_warrant_adequacy.py), a reply can
+rebut the inference to several gods, explain the plural in “let us
+make” or do both. We count “he created” as sufficient for rebuttal,
+leaving aside whether the possessive alone would suffice. If the
+proposal concerns only the first pair, *Sanhedrin* alone supplies
+both answers. Allow anticipation and we can find both in each
+discussion, though **no individual reply does both**.
+
+Had Samlai also told the visitors about later births, we could cite
+his answer to them for both purposes without adding a single reason
+to the discussion. In the reported exchange we can credit Samlai
+with meeting both tests only by **pooling** his replies, treating
+what he told the two audiences as one body of evidence. This is a
+simple case of the [theorem on pooling](../research/theory.md#one-theorem-about-all-selections).
+Whenever one reply supplies the rebuttal and another the explanation,
+those two suffice. Here we need both because only the answer to the visitors
+cites the singular and only the answer to the students describes
+later births. Pooling adds only the conclusion that Samlai meets
+both tests, while obscuring who heard which answer.
+
+Even a summary that keeps the audiences separate can lose the point
+of Samlai’s second answer. We might index the visitors’ reply under
+the first creation and the second under later births. That captures
+the focus of each, but the students hear about **both** occasions.
+[Omit either reference](../../tests/test_warrant_greek_7.py) and the
+audience tells us which occasion is meant. Yet it takes both references
+to explain what changes from one generation to the next.
 
 The [two uses of Genesis in Athanasius](#when-do-we-become-sons)
-help us see how little the sequence alone explains. In the objection
-he imagines in [II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
-(`arians-2 58`), what comes after “let us make” is another saying
-of Moses. In his own reply in [II §59, p. 130](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
-(`arians-2 59`), what comes later is our reception of the Spirit’s
-grace. We can match making with the formation of the first pair and
-sonship by grace with later generation if we ask only which comes
-first. But the very people God made are the ones who become his sons.
-To translate that begetting as human reproduction would introduce a
-new generation where Athanasius is explaining how the same people
-come to be called sons.
+show why the identity of those born matters. In the objection he
+imagines in [II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
+(`arians-2 58`), another saying of Moses follows “let us make”.
+In his reply in [II §59, p. 130](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
+(`arians-2 59`), what follows making is our reception of the Spirit’s
+grace. Making comes first in both Athanasius’s reply and Samlai’s,
+but the very people God made become his sons by grace. To read that
+begetting as human reproduction would introduce a new generation
+where Athanasius is explaining a change in what we are called.
 
-For Samlai it matters precisely that the three take part in the birth
-of **other** human beings. How could their participation explain a
-plural spoken before there were human parents?
-**The proposal to make a human might look ahead to how later humans
-would come to be.** On this reading the very distinction Samlai draws
-allows the three to explain the wording without giving them a share
-in forming Adam. It still leaves us wondering whom God addressed.
+How much turns on keeping the generations distinct in Samlai’s reply?
+Imagine two editors who both go against the paraphrase by giving the
+three participants in later births a part in forming Adam as well.
+Only one also allows anticipation. Their summaries agree on all four
+points we record. Both find a rebuttal in the singular, place the three
+on both occasions and count the plural as explained. Once they withdraw
+the transfer to Adam, only the editor who allows anticipation can still
+explain “us”.
 
-We can see what this reading contributes by deliberately undoing
-Samlai’s distinction. Imagine two editors who both transfer the three
-participants back to the making of Adam. Only one also allows the
-proposal to look ahead. Their summaries could agree on every point
-we have asked them to record. Both find a rebuttal in the singular,
-give the three a part in later births and in Adam’s formation, and
-count the plural as explained. Now ask each editor to withdraw the
-transfer. Both still have the account of later births, but only the
-editor who allows anticipation can still explain “us”.
-
-Even if we set the visitors’ exchange aside, the
-[same difference remains](../../tests/test_warrant_plural_6.py).
-Set aside Samlai’s reply to the students instead and the singular
-still answers the visitors, but neither editor can explain the plural
-by appeal to the three. Both explanations depend on that later reply.
-As in the debate of the angels, the
+The [same difference remains](../../tests/test_warrant_plural_6.py)
+without the visitors’ exchange. Without the answer to the students, both
+editors retain the rebuttal but neither can explain the plural
+by appeal to the three. As in the debate of the angels, the
 [conditional response bound](../research/theory.md#how-much-must-accompany-the-conclusions)
-shows just how much the summary loses. To recover the distinction
-between the editors we need just one more bit of information about
-their reasoning. Does the explanation survive when we keep the
-occasions distinct?
+tells us how much more to record when the summaries agree. A single
+yes or no suffices here if we ask whether the explanation survives
+when we keep the occasions distinct.
 
-The transfer is our test, and it runs against the distinction in the
-paraphrase. The stronger objection to anticipation comes from a reader
-who respects that distinction but wants a reason for speaking in the
-plural on the first occasion alone. Such a reader can accept everything
-Samlai says about later births and still find the wording unexplained.
-The students’ persistence makes a further explanation plausible, but
-the local paraphrase does not give their question in those terms.
-An explicit gloss applying “let us make” to the descendants would
-favour the anticipatory reading. A restriction of the proposal to
-the first pair would count against it.
+When we compare Samlai with *Sanhedrin*, the appeal to “he created”
+rebuts the inference to several gods in both discussions. **Their common
+argument ends there.** Even allowing anticipation, Samlai needs the contrast between
+the first pair and their descendants and the account of the three
+participants, whereas *Sanhedrin* needs only consultation. Withholding
+anticipation leaves Samlai without an explanation in our comparison.
+It gives us no grounds to say he rejected consultation.
 
-The [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
-offers a check on what turns on that choice. The discussion
-associated with Rabbi Yoḥanan likewise sets 1:27
-against 1:26. The subsequent question asks why Scripture uses plurals
-at all. The answer invokes consultation with the heavenly household,
-appealing to Daniel’s watchers. Consultation gives the speaker a reason
-to use a plural on the occasion itself, even if the advisers do none
-of the making. In the local account of the Talmudic reply we find no
-counterpart to Samlai’s possessive or to his change of audience.
-For both discussions we rely on paraphrases. The linked editions
-were not consulted.
+A reader could accept both reasons, hearing an allusion to later births
+in God’s words to the heavenly household. Suppose instead that an editor
+allows at most one reason for the plural. To retain an explanation from
+each discussion the editor must then find one that each supplies
+independently. This is the [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+in a simple form. The two lists have no reason in common, but neither
+paraphrase requires the editor’s restriction.
 
-Imagine that Samlai had given the visitors the account of generation
-along with the two singulars. A list of his reasons would
-be unchanged. Yet on the anticipatory reading we could now cite
-a single reply in which he meets the objection and explains the
-plural. In the reported exchange **no individual reply does both**.
+To see what such lists leave out, consider an
+[editorial trial](../../tests/test_warrant_plural_8.py). Move Samlai’s
+distinction concerning the first pair into his reply to the visitors,
+leaving the students the account of the three. The lists stay the same,
+so the two reasons remain compatible and neither is shared. Yet the
+explanation by generation now requires **both replies** where the
+answer to the students once sufficed.
 
-The [comparison](../../tests/test_warrant_adequacy.py) counts the singular
-verb as sufficient for rebuttal in each discussion, leaving aside
-whether the possessive alone would do. If the proposal concerns
-only the first pair, the Talmudic discussion alone covers both
-tasks. Allow it to look ahead and each discussion supplies the
-two answers in separate replies.
+If we now borrow consultation from *Sanhedrin* and add it to what
+the students hear, Samlai can once again explain “us” in a single
+reply. To see what still depends on the visitors’ exchange, we apply the
+[supplier argument](../research/theory.md#a-rule-invisible-on-every-individual-document)
+to each reason separately. For each premise we choose a reply that
+supplies it and keep every group from which no reply can be dropped
+without losing a premise. The answer to the students alone supplies
+consultation, while the pair supplies generation. Only the latter
+explanation disappears when we withhold anticipation.
 
-What combining Samlai’s replies adds in this last case is exactly
-the conjunction. By the [theorem on pooling](../research/theory.md#one-theorem-about-all-selections),
-where each answer already has an individual witness, any collection
-that first supplies the conjunction must contain one reply giving
-the rebuttal alone and another giving the explanation alone. Those
-two suffice.
-
-Comparing the discussions brings out a difference that combining the
-replies can obscure. Both appeal to “he created” against the inference
-to several gods. **Their common argument ends there.** To explain “us”
-on the anticipatory reading, Samlai must distinguish the first pair
-from their descendants and identify the three who take part in later
-births. In *Sanhedrin* consultation alone suffices. Withhold anticipation
-and Samlai loses his explanation of the wording. Nothing in that loss
-gives him an objection to consultation.
-
-A reader could take God to consult the heavenly household about the
-making of humanity and hear in the proposal an allusion to future
-births. To make the two explanations compete, suppose **an editor
-allows at most one reason for the plural**. Neither paraphrase imposes
-that condition. Under it, a reader who wants to retain an explanation
-from each discussion must find a reason each can supply independently.
-This is the [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
-in a simple form. Any reason on both lists will do, but here, even
-allowing anticipation, the lists have no entry in common.
-
-Even a complete list of reasons can hide what the students heard.
-In the paraphrase Samlai gives them both grounds for the anticipatory
-reading. In an [editorial trial](../../tests/test_warrant_plural_8.py),
-move just the distinction concerning the first pair into his reply
-to the visitors, leaving the students the account of the three who
-take part in later births. Since neither discussion has gained or lost
-a reason, an editor can still accept both explanations together and
-still cannot find one common to the two discussions. Yet a reader must
-now draw on **both replies** to explain the plural by generation.
-
-Suppose we also lend the students’ reply the appeal to consultation
-from *Sanhedrin*. We can once again cite a single reply that explains
-“us”. That answer conceals the division of the argument about births.
-To see it, apply the [supplier argument](../research/theory.md#a-rule-invisible-on-every-individual-document)
-to each reason separately. Choose a reply for each premise and keep
-every group from which no reply can be dropped without losing a premise.
-The students’ reply alone supplies consultation, while the pair still
-supplies generation. Withhold anticipation and only the latter explanation
-disappears.
-
-Return to the paraphrase and replace Samlai’s entire reply to the
-students with consultation. An editor who allows anticipation would
-still find both tasks fulfilled in each discussion, but now one reason
-serves both even without anticipation. To credit Samlai himself with
-that argument we would need evidence that he invoked consultation
-to explain the plural in 8.9.
-The lesson for rulers in 8.8 belongs to a different exchange.
+Replacing Samlai’s entire answer to the students in the paraphrase
+with consultation would go further still. Both discussions would
+meet both tests as they did under anticipation, and now they would
+share an explanation even without it. To credit Samlai with that
+argument we would need evidence that he invoked consultation in
+8.9 to explain the plural. The lesson for rulers in 8.8 belongs to
+a different exchange.
 
 ### Why answer with the descent?
 
