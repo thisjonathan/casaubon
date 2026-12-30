@@ -621,6 +621,36 @@ def assess_need(scene: Model) -> dict[tuple, str]:
     }
 
 
+class HelperComparison(NamedTuple):
+    recruitment: bool
+    inability: bool
+    recruitment_opposed: bool
+    inability_opposed: bool
+
+
+def compare_external_help(source: Model, target: Model, assignment: tuple[str, str, str],
+                          mapping: dict[str, str], *,
+                          images: set[tuple[str, str]] | frozenset[tuple[str, str]] = frozenset(),
+                          require_image: bool = False, as_recruitment: bool = False,
+                          infer_need: bool = False) -> HelperComparison | None:
+    """Compare two editorial predictions with independent target signs.
+
+    Return None without a delegation or a complete translation. For one
+    occasion, images lists source (recipient, task) pairs. Only recruitment
+    within the chosen scope is exported. False supplies no signed denial.
+    """
+    if assignment not in source.relations["delegates"] or not all(x in mapping for x in assignment):
+        return None
+
+    # Distinct recipients or tasks may have the same translation.
+    recruitment = as_recruitment and (not require_image or assignment[1:] in images)
+    inability = recruitment and infer_need
+    row = tuple(mapping[x] for x in assignment)
+    return HelperComparison(recruitment, inability,
+                            recruitment and row in target.relations["rejects_help"],
+                            inability and row in target.relations["denies_need"])
+
+
 # Confusion §171 speaks generally. Only §§180–182 supply the occasion
 # for the execution and its purpose.
 CORRECTION_BASELINE = frozenset({

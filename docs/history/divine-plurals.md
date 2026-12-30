@@ -1633,15 +1633,46 @@ to keep God the source of good (*Confusion* §§180–182). That motive
 explains why the ruler chooses other agents while telling us little
 about the limits of his power.
 
-The sharper objection from Cyril concerns *other gods*. A reader could
-restrict the maxim to recruiting independent divine makers whose image
-the human would then bear. Mapping Philo’s Father to Cyril’s maker
-preserves the denial of incapacity at the level of the principal. The
-comparison stops there. We lack grounds to identify the powers with
-other gods or their unspecified work in §175 with making a human in
-their image. A passage giving the powers that standing and that task
-would bring Philo’s example within the narrower objection. Until then
-I.32 still matters even to a reader convinced of divine sufficiency.
+The sharper objection from Cyril concerns *other gods*. Does I.33
+reject recruiting any independent gods to make humanity, or only
+recruiting gods in whose image humanity would be made? On the first
+reading, the appeal to sufficiency can stand on its own. On the
+second, “our image” in I.32 helps delimit the proposal Cyril means
+to answer. An objection in I.33 that expressly included helpers whose
+image the human would never bear would decide against that restriction.
+Our local paraphrases leave both readings possible.
+
+To see where they part company, take the Father in §175 as the maker.
+Suppose we identify the powers with independent gods (G) and the work
+entrusted to them with making humanity (T). Even then we have to read
+the assignment as recruitment (H) before the proposal meets Cyril’s
+objection on the broad reading. **The maker could still have done the
+work alone.** Only if we infer inability from recruitment (N) does
+the proposal also run against his denial of need. That inference would
+put the editor at odds with Philo’s own assurance in §175.
+
+In the [comparison](../../tests/test_warrant_plural_18.py), those four
+concessions (GTHN) therefore yield two points of opposition on the
+broad reading. On the restricted reading neither arises until we add
+that the human bears the assigned powers’ image (I). With that addition,
+withholding N leaves both readers opposed to the proposed recruitment
+without a dispute over ability. Nothing in §175 as recorded here
+identifies the powers as independent gods or even specifies human
+formation as their task. The disagreement concerns what each reading
+of Cyril would exclude if those identifications could be made.
+
+Why insist on the *assigned* powers’ image? Imagine two powers, X and
+Y, both rendered as “other gods”. Give X the work and say that the
+human bears Y’s image. Move the image attribution to X and the
+restricted objection now applies, although the two reports translated
+into group terms look exactly as they did before. By the
+[criterion for recovery](../research/theory.md#how-much-must-accompany-the-conclusions),
+no judgment based on those group reports alone can distinguish the
+cases. A [partial translation](../laws/Patterns.md#does-a-maker-need-the-powers-he-employs)
+can carry a shared witness forward, but agreement on a group cannot
+recover one. We must check the recipient and task together before
+translating. The two powers are invented for this test. The local
+accounts speak collectively, a choice that matters also for address.
 
 What would we lose by drawing three speakers where Cyril speaks of
 the Trinity addressing itself? Imagine each voice addressing the next
