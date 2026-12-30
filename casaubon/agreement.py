@@ -539,6 +539,45 @@ def collapse(facets):
     return dict(steps=steps, remainder=current)
 
 
+def _claim_supports(requirements, questions):
+    for q in dict.fromkeys(questions):
+        yield q, ordered({frozenset(s) for s in requirements[q]})
+
+
+def labelled_contributions(left, right, requirements, questions):
+    """Refine endpoint_contributions for two records of the same witnesses.
+
+    Supply theory.supports(...).requirements on the combined grant vocabulary
+    under fixed rules. Lower and upper use pointwise intersection and union
+    of direct grants. fixed_claim is the common-preimage dimension allowing
+    different supports for the same signed question across endpoints.
+    support_change and claim_change split below in that order.
+    """
+    if left.keys() != right.keys():
+        raise ValueError("Expected the same witnesses at both endpoints")
+    pooled = {k: left[k] | right[k] for k in left}
+    a, b, lower, upper, fixed = [], [], [], [], []
+    for _, supports in _claim_supports(requirements, questions):
+        # Keep all routes until the labels have been compared. Even a
+        # contained supplier set may be the only one with a matching label.
+        xs = [set(_suppliers(left, s)) for s in supports]
+        ys = [set(_suppliers(right, s)) for s in supports]
+        a.extend(xs)
+        b.extend(ys)
+        lower.extend(x & y for x, y in zip(xs, ys))
+        fixed.extend(x & y for x in xs for y in ys if x and y)
+        upper.extend(_suppliers(pooled, s) for s in supports)
+
+    result = endpoint_contributions(a, lower, b, upper)
+    dimension = endpoint_relations(a, fixed, b, upper)["common_preimage"]
+    support_change = dimension - result["common_preimage"]
+    claim_change = result["intermediate"] - dimension
+    assert support_change >= 0 and claim_change >= 0
+    assert support_change + claim_change == result["below"]
+    return dict(result, fixed_claim=dimension, support_change=support_change,
+                claim_change=claim_change)
+
+
 def dowker(grants, requirements, questions):
     """Dual of the document complex, with one column per realised labelled support.
 
@@ -547,9 +586,9 @@ def dowker(grants, requirements, questions):
     refer to the cover, whose entries in turn index the complete columns.
     """
     columns = []
-    for q in dict.fromkeys(questions):
-        for support in ordered({frozenset(s) for s in requirements[q]}):
-            witnesses = tuple(sorted(k for k, facts in grants.items() if support <= facts))
+    for q, supports in _claim_supports(requirements, questions):
+        for support in supports:
+            witnesses = tuple(sorted(_suppliers(grants, support)))
             if witnesses:
                 columns.append(dict(claim=q, leaves=sorted(support), witnesses=witnesses))
     suppliers = [entry["witnesses"] for entry in columns]

@@ -1768,27 +1768,88 @@ step, however many faces it takes to supply them.
 At 553 the fuller record $U$ is exactly the union. Each endpoint
 supplies one of its two fillings. The Gregory–553 edge lies in both
 triangles and so belongs to the intersection, even though it is
-maximal at neither end. At $A$ Gregory and the council share the title from
-Anathema 6. At $B$ they share the attribution of suffering drawn
-from Anathema 3. With the title withdrawn and suffering still left
-to inference at $L$, neither ground connects them. Restoring their
-diagonal lets us trace the triangle through Cyril in the intersection.
-Its rim survives at $A$ and bounds at $B$, giving precisely the
-missing pair $(1,0)$. The dimensions rise from one to two and stay
-there, **one from below and zero from above**. Counting the repeated
-edge as a repeated argument would erase the very change of grounds
-we set out to follow.
+maximal at neither end. Restoring that diagonal lets us trace the
+triangle through Cyril in the intersection. Its rim survives at $A$
+and bounds at $B$, giving precisely the missing pair $(1,0)$.
+The dimensions rise from one to two and stay there, **one from below
+and zero from above**. But if the council can still infer the title
+after the withdrawal of Anathema 6, could the diagonal have survived
+on a second argument for the same claim?
 
-The discrepancy depends on [Gregory’s adjective](#what-the-editor-can-change).
+To test that possibility, keep the witnesses and inference rules fixed.
+For each signed claim $q$ under study, take its minimal sets of direct
+premises from the combined vocabulary of the two records. Write
+$A(q,S)$ for the witnesses whose grants at $A$ contain every premise
+in such a set $S$, and likewise for $B$. Any group within one such
+supplier set shares an argument. Conversely, if the grants common to
+a group yield $q$, we can discard premises until a minimal set remains.
+This is why we must find a support for the whole group before we
+forget which support it was.
+
+Suppose $L$ records the intersection of the two grant lists at each
+witness. A witness supplies $S$ there exactly when it supplies $S$ at
+both ends. Thus the sets $A(q,S)\cap B(q,S)$ generate precisely $L$.
+Allow the two supports to differ and the sets $A(q,S)\cap B(q,T)$
+generate a complex $F$ in which each face keeps one signed claim
+across the edit. Different faces may keep different claims. Finally,
+allow even the claims to differ and we recover $A\cap B$, since every
+common face has some warrant at each end.
+
+The same inclusion argument now gives
+
+$$
+C(L)\subseteq C(F)\subseteq C(A\cap B).
+$$
+
+Indeed, a cycle carried forward at either step still represents the
+same pair of endpoint classes. The two increases in dimension therefore
+sum to the contribution from below. The first measures what a change
+of premises alone can recover. The second counts the additional
+independent pairs available only once we let faces change claims.
+Two derivations from the same minimal premises have the same label
+throughout.
+
+Of the faces common to both ends in the
+[four-witness comparison](../../tests/test_warrant_grounds_10.py),
+only the Gregory–553 diagonal is missing from $L$.
+Gregory lacks the premises for inferring the title at $B$, just as
+he lacks the crucifixion grant from which the council infers suffering
+at $A$. Although both witnesses can reach both conclusions, at $A$
+they share grounds only for the title, which the council grants
+in Anathema 6. At $B$ they share grounds only for suffering, which
+the editor now records directly from Anathema 3.
+The diagonal therefore remains absent from $F$. The dimensions are
+**one, one, two**. The entire gain requires a change of claim.
+
+To see what a second argument would change, imagine three witnesses
+$a,b,c$. Keep the title on $ab$ and the affirmation of a human mind
+on $bc$. On $ac$ both witnesses first affirm suffering directly and
+then supply crucifixion instead, from which the editor infers suffering.
+These are the only grants. Neither endpoint fills the triangle, and
+the intersected lists leave just the two fixed sides. Yet $F$ already
+recovers the rim because $a$ and $c$ share a proof of suffering at
+each end. Here the dimensions are **zero, one, one**. The same gain
+of one comes entirely from changing premises. If both witnesses keep
+the direct affirmation alongside crucifixion, the rim is present
+even at $L$ and the discrepancy disappears.
+
+The historical example depends on how far we press
+[Gregory’s adjective](#what-the-editor-can-change).
 If we read it as capacity alone, keeping the denial of divine
 suffering and the Marian title, the side with Cyril disappears.
-All four loop counts fall to zero, so both contributions vanish.
-To defend the event reading we would need a passage in Letter 101
-attributing the suffering itself to Christ in the flesh.
-The agreement of the two paths on the
-cautious reading gives us no reason to prefer it. What matters
-mathematically is that on the stronger reading the count drops
-at $U$, even though it stays one at both ends and at $L$.
+All four loop counts fall to zero, so neither changing premises nor
+changing claims recovers a pair. Agreement between the two paths
+gives us no reason to prefer this reading. The same discrepancy
+also disappears if we go further than the registered reading and
+take [“the Crucified”](#what-would-we-have-to-read-differently) to
+attribute crucifixion to the Word in his humanity. Now Gregory,
+Cyril and the council share crucifixion throughout. Their triangle
+is already filled at $A$, where the triangle through 1994 fills
+the rest of the square. The decisive textual question is whether
+the qualification “in the flesh” governs the event evoked by the
+title. Only on the intervening reading tested here, which grants
+suffering but leaves crucifixion open, does the count stay one
+at both ends and at $L$ only to drop at $U$.
 
 ### When does a constant count suffice?
 

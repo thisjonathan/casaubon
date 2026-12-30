@@ -2,7 +2,7 @@
 from itertools import combinations, product
 import unittest
 
-from casaubon import agreement
+from casaubon import agreement, theory
 from tests.test_agreement_topology import GRANTS, P, T, close, measure, skeleton
 
 
@@ -48,6 +48,48 @@ class EndpointRelations(unittest.TestCase):
         # Each triangle adds a separate tip to one edge of the shared rim.
         a, b = ["abd", "bce", "acf"], ["abg", "bch", "aci"]
         self.check_contributions(a, [], b, a + b, 1, 1, 0)
+
+    def check_labels(self, left, right, questions, expected, fixed, supports, claims):
+        compare = getattr(agreement, "labelled_contributions", None)
+        self.assertTrue(callable(compare), "Missing agreement.labelled_contributions")
+        vocabulary = frozenset().union(*left.values(), *right.values())
+        requirements = theory.supports(vocabulary).requirements
+        result = compare(left, right, requirements, iter(questions))
+        self.assertEqual(result, dict(expected, fixed_claim=fixed,
+                                      support_change=supports, claim_change=claims))
+        self.assertEqual(supports + claims, result["below"])
+
+    def test_553_labels(self):
+        left = {k: GRANTS[k] for k in ("Gregory101", "Cyril12", "553", "1994")}
+        for event in (True, False):
+            if not event:
+                left["Gregory101"] -= {P}
+            right = left | {"553": (left["553"] - {T}) | {P}}
+            a, lower, upper, b = square(left)
+            expected = agreement.endpoint_contributions(a, lower, b, upper)
+            self.check_labels(left, right, (P, T), expected, int(event), 0, int(event))
+
+    def test_same_claim_different_supports(self):
+        cross, mind = "crucified(word,human)", "mind(word)"
+        left = {"a": {T, P}, "b": {T, mind}, "c": {mind, P}}
+        right = {"a": {T, cross}, "b": {T, mind}, "c": {mind, cross}}
+        sides = ["ab", "bc"]
+        rim = sides + ["ac"]
+        expected = agreement.endpoint_contributions(rim, sides, rim, rim)
+        self.check_labels(left, right, (T, mind, P), expected, 1, 1, 0)
+        # Keep the new route and restore the old one at both suppliers.
+        for key in ("a", "c"):
+            right[key].add(P)
+        unchanged = agreement.endpoint_contributions(rim, rim, rim, rim)
+        self.check_labels(left, right, (T, mind, P), unchanged, 1, 0, 0)
+
+    def test_opposite_signs_change_claim(self):
+        mind = "mind(word)"
+        left = {"a": {T, mind}, "b": {T, P}, "c": {P, mind}}
+        right = {"a": {T, "!" + mind}, "b": {T, P}, "c": {P, "!" + mind}}
+        rim = ["ab", "bc", "ac"]
+        expected = agreement.endpoint_contributions(rim, rim[:2], rim, rim)
+        self.check_labels(left, right, (T, P, mind, "!" + mind), expected, 0, 0, 1)
 
     def test_two_edits_at_553(self):
         keys = ("Gregory101", "Cyril12", "553", "1994")
