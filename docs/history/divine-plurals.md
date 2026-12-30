@@ -1294,13 +1294,21 @@ have to show that every face bears that relation to him.
 Yet the qualification could simply identify the flesh through which
 the Word became visible. On the reading of “human flesh” in Nr. 84
 as embodied humanity, flesh might bear the image simply by being
-human. In [Nr. 82](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L892)
-the speaker denies that the Word was an image of the invisible God
-before he took our body, while the necessity he asserts as Nr. 83
-continues into §28 concerns knowledge. Without this image we could
-know neither the Word nor his Father. To settle the objection we
-would need to hear the speaker say whether flesh that the Word never
-assumed is also an image of God in the same sense.
+human. Even the denial in [Nr. 82](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L892)
+leaves room for that reading. What the speaker denies is that the
+Word was an image of the invisible God before he took our body.
+
+The force of “without this image” (*χωρὶς τῆς εἰκόνος ταύτης*) at
+the end of Nr. 83 turns on who needs it and for what. In §28 the
+speaker makes this image necessary for anyone to know the Word or
+his Father. He does not say that only flesh assumed by the Word can
+bear the image. Even if every human face bore God’s image, the
+Saviour might still be the one on whom our knowledge of God depends.
+That would answer the charge that the Saviour has lost every
+distinction, while conceding to Eusebius that he shares the title
+“image” with others. To decide whether Marcellus would make that
+concession we would need to hear him apply or refuse the same
+title, in the same sense, to flesh the Word never assumed.
 
 Cyril’s reading of “our” matters also for the question of who
 helped make the human being. In I.33 Cyril objects to the suggestion that

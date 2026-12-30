@@ -24,11 +24,16 @@ class ImageTests(unittest.TestCase):
         self.assertEqual(chains("2.3.29"), [(("2.3.29", 19, 413, ((19, 27),)),)])
         self.assertEqual(readings["2.3.29"][19:27], "(Nr. 84)")
         passage = readings["2.3.27"]
+        self.assertEqual(patristics.quotation_spans("marcellus", "2.3.27"), [(46, 379)])
+        self.assertEqual(patristics.quotation_spans("marcellus", "2.3.28"), [(0, 241)])
         self.assertEqual(passage[46:54], "(Nr. 83)")
         self.assertEqual(passage[133:164], "τὴν προσγενομένην τῷ λόγῳ σάρκα")
+        self.assertEqual(passage[267:289], "νῦν δηλονότι, ὁπηνίκα ")
         self.assertEqual(passage[289:339],
                          "τὴν κατ’ εἰκόνα τοῦ θεοῦ γενομένην ἀνείληφεν σάρκα")
         self.assertEqual(passage[341:378], "εἰκὼν ἀληθὴς τοῦ ἀοράτου θεοῦ γέγονεν")
+        self.assertEqual(readings["2.3.28"][196:241],
+                         "χωρὶς τῆς εἰκόνος ταύτης γνῶναί τινα δυνατόν.")
 
         article = ROOT / "docs/history/divine-plurals.md"
         self.assertTrue(article.is_file())
@@ -38,6 +43,19 @@ class ImageTests(unittest.TestCase):
         for cue in ("Nr. 83", passage[133:164], "the Word has become",
                     "a true image", "knowledge", "embodied humanity"):
             self.assertIn(cue, discussion)
+
+    def test_nr_83_distinguishes_knowledge_from_exclusive_image_bearing(self):
+        article = ROOT / "docs/history/divine-plurals.md"
+        self.assertTrue(article.is_file())
+        section = article.read_text(encoding="utf-8").partition(
+            "## What can a comparison carry across?")[2].split("\n#", 1)[0]
+        reply = section.partition("`marcellus 2.3.25`")[2].partition(
+            "Cyril’s reading of “our”")[0]
+        self.assertIn("`marcellus 2.3.27`", reply)
+        discussion = " ".join(reply.split())
+        self.assertIn("necessary for anyone to know the Word or his Father", discussion)
+        self.assertIn("does not say that only flesh assumed by the Word "
+                      "can bear the image", discussion)
 
     def test_image_links_distinguish_the_preceding_quotation_from_nr_84(self):
         from casaubon import patristics
