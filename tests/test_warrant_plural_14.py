@@ -50,6 +50,30 @@ class FlightTests(unittest.TestCase):
                 self.assertEqual(pairs, expected)
                 self.assertEqual(all(i == one for r, i in pairs), exclusive and transfer)
 
+    def test_direction_of_maker_transfer(self):
+        from inspect import signature
+
+        parameters = signature(self.report.component_assignments).parameters
+        self.assertIn("rational_subset_intellect", parameters)
+        self.assertIn("intellect_subset_rational", parameters)
+        one = frozenset({"God"})
+        both = one | {"powers"}
+        withheld = replace(self.report, article=False, composite_plural=False,
+                           intellect_singleton=False)
+        for report in (self.report, withheld):
+            assignments = report.component_assignments
+            self.assertEqual(assignments(rational_subset_intellect=True),
+                             {(one, one), (one, both), (both, both)})
+            self.assertEqual(assignments(exclusive=True, rational_subset_intellect=True),
+                             {(one, one), (one, both)})
+            self.assertEqual(assignments(intellect_subset_rational=True),
+                             {(one, one), (both, one), (both, both)})
+            self.assertEqual(assignments(exclusive=True, intellect_subset_rational=True),
+                             {(one, one)})
+            self.assertEqual(assignments(rational_subset_intellect=True,
+                                         intellect_subset_rational=True),
+                             assignments(transfer=True))
+
     def test_positive_co_maker_constrains_the_same_formation(self):
         rational = next(row for row in self.report.rows if row.component == "rational part")
         extra = rational._replace(actor="powers")

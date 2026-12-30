@@ -488,12 +488,15 @@ class FlightReport:
     intellect_singleton: bool
 
     def component_assignments(
-        self, *, exclusive: bool = False, transfer: bool = False
+        self, *, exclusive: bool = False, transfer: bool = False,
+        rational_subset_intellect: bool = False, intellect_subset_rational: bool = False,
     ) -> set[tuple[frozenset[str], frozenset[str]]]:
         """Complete (rational part, pure intellect) maker sets ignoring all three clauses.
 
         Fix God in both sets and allow only the powers as an additional party.
-        Reservation restricts the first set. Transfer equates the complete sets.
+        Exclusive reserves the rational part to God. Each subset condition
+        carries membership from the first named set to the second.
+        Transfer retains the original equality trial by requiring both.
         """
         required = {row.actor for row in self.rows
                     if row[1:] == ("formation", "rational part", "composite human")}
@@ -502,7 +505,8 @@ class FlightReport:
         return {(rational, intellect) for rational, intellect in product(options, repeat=2)
                 if required <= rational
                 and (not exclusive or rational == alone)
-                and (not transfer or rational == intellect)}
+                and (not (transfer or rational_subset_intellect) or rational <= intellect)
+                and (not (transfer or intellect_subset_rational) or intellect <= rational)}
 
 
 def flight_report() -> FlightReport:
