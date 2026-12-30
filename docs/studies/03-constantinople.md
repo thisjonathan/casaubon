@@ -285,6 +285,76 @@ procession to the bishops. To argue from shared worship to unity we
 would likewise need evidence that a reader took the worship the Spirit
 receives to reveal what the Spirit is.
 
+### Can one passage of 382 speak for the letter?
+
+For the circuit through the Quicumque we can narrow the citation of
+`382` to its confession of the Trinity. The same passage relates the
+Word to the Father by essence and denies that the Spirit is created.
+It even supplies the count of one essence required by the stricter
+trial. Why, then, would an editor ever need to cite the whole letter?
+
+Consider what [Chalcedon](https://www.papalencyclicals.net/councils/ecum04.htm)
+brings together in the [Definition, final confession](../../sources/05-chalcedon/case.json#L11-L25).
+On the local reading, `451` affirms both that the Word shares the
+Father’s essence and that he took humanity with a human mind.
+The [mapping of 382](../../sources/03-constantinople/case.json#L25-L34)
+assigns the first agreement to the confession alone and the second
+to **Letter, full humanity** alone. Even with the same partner, the
+two lists of eligible citations have no entry in common. This is the
+[fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+with just one choice to keep fixed.
+
+Allow the citation to change with the question and we recover every
+individual proof available from the letter. Here we distinguish proofs
+by their conclusion and the smallest sets of grants sufficient to
+establish it. For each of the letter’s ten signed conclusions a single
+grant suffices, and no minimal proof draws on both passages.
+Across all 21 partners, replacing each passage name by `382` **after**
+checking the premises gives exactly the shared proofs we find by
+starting with the whole letter. What changes is which agreements
+one citation can sustain at once.
+
+To see the consequence, follow three agreements. From the confession
+of `382` we reach `451` by the shared essence of Word and Father.
+From `451` we reach Constantinople II (`553`) by the human mind, and
+from `553` we return to the confession by the count of one essence.
+The distinction between naming two who share an essence and counting
+one essence matters here. The mapping gives Chalcedon only the former
+and Constantinople II only the latter.
+
+Three witnesses fill a triangle when all three share one proof for
+any of these questions. With the passages separate, even combining
+triangles from the entire collection cannot fill this circuit. Once
+we cite the whole letter, **382–451–553** itself fills it. All three
+now grant a human mind. The [merger theorem](../research/agreement-topology.md#which-loops-survive-a-merger)
+explains the loss. Draw the same comparison with a point for each
+premise and join premises that one witness supplies together. The
+confession joins shared essence to the count, Chalcedon joins shared
+essence to the mind, and Constantinople II joins the count to the
+mind. Only the combined letter supplies all three. It fills this
+second triangle without adding a single premise.
+
+The result depends equally on how we cite `553`. In its
+[six mapped passages](../../sources/06-one-nature/case.json#L7-L34),
+Anathema 1 supplies the count and Anathemas 4–5 supply the mind.
+If each citation must stay within one passage, the path from Chalcedon
+arrives at a different passage from the one that leads back to the
+confession. There is no loop to fill. The [comparison](../../tests/test_warrant_scope_382.py)
+finds zero independent loops both before and after joining the letter,
+where the whole council gave one and then zero. Joining just those
+two passages of `553` restores the change. An editor might reasonably
+read the council’s anathemas as a single confession while distinguishing
+the two subjects of the letter. To defend that asymmetry as a practice
+of historical readers we would want to see how they cited Anathema 1
+alongside the clauses on Christ’s humanity.
+
+On the distributive reading of the Quicumque, the Spirit circuit
+survives either way of citing `382`. The paragraph
+on humanity contributes nothing to any of its three questions, so the
+confession already does all the work the letter can do. What remains
+to be explained is how the worship described in the creed could itself
+bear on the Spirit’s divinity.
+
 ### From receiving worship to deserving it
 
 For Gregory the question is whether the Spirit deserves worship. In
