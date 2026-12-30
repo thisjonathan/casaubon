@@ -15,6 +15,42 @@ from .sensitivity import _required_rules, _selection
 from .theory import audit, closure, minimal
 
 
+def single_grant_comparisons(grants, partners, rules=RULES):
+    """Withdraw each direct grant in turn, holding partner grants fixed.
+
+    partners maps keys to iterables of signed grants. The baseline maps
+    every key to the intersection of separate closures (separate) and
+    the closure of common grants (common). Each withdrawals entry gives
+    recoverability, the focal closure loss (lost), and maps only affected
+    keys to lost signs for each comparison. Sum their lengths to count
+    signed incidences, or count keys to count affected partners.
+    """
+    validate_rules(rules)
+    grants = frozenset(grants)
+    partners = {key: frozenset(row) for key, row in partners.items()}
+    full = closure(grants, rules)
+    separate = {k: full & closure(row, rules) for k, row in partners.items()}
+    shared = {k: grants & row for k, row in partners.items()}
+    common = {k: closure(row, rules) for k, row in shared.items()}
+    withdrawals = {}
+    for grant in sorted(grants):
+        lost = full - closure(grants - {grant}, rules)
+        # A redundant grant can still be indispensable after intersection.
+        common_losses = {}
+        for key, row in shared.items():
+            if grant in row:
+                missing = common[key] - closure(row - {grant}, rules)
+                if missing:
+                    common_losses[key] = missing
+        withdrawals[grant] = dict(
+            recoverable=grant not in lost, lost=lost,
+            separate={k: signs & lost for k, signs in separate.items()
+                      if not signs.isdisjoint(lost)},
+            common=common_losses,
+        )
+    return dict(separate=separate, common=common, withdrawals=withdrawals)
+
+
 def _unguarded_routes(documents, rules):
     """Snapshot grants once and group audit witnesses in prerequisite order."""
     order = validate_rules(rules)
