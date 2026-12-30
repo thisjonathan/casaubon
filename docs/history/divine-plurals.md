@@ -1522,20 +1522,57 @@ travels readily to “let us descend”. The question whose image the
 human bears has no counterpart in the division of speech. What, then,
 does identifying the addressees settle in [*Against Julian* IV.15](https://sophiascriptura.com/fathers/cyril-alexandria-contra-iulianum/4-13/)?
 
-Suppose we drop the contention that the invitation implies other gods
-of equal honour. That leaves Cyril’s answer about rank without its
-target, while Julian’s move from differences of language to differences
-of character still calls for an answer. Builders who cease to understand
-one another can fail to finish the tower even if their intentions
-remain unchanged. This explanation of the interruption undercuts the inference
-to moral corruption. It leaves the builders’ actual character undecided.
-
-What would Julian still have to defend if he ceased to grant the
-tower story? In the [local paraphrase of *Against the Galilaeans* I](babel.md#who-takes-responsibility)
+It matters here how closely Cyril’s objections fit the argument we
+can recover for Julian. In the [local paraphrase of *Against the Galilaeans* I](babel.md#who-takes-responsibility)
 ([Wright, pp. 353–359](https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm)),
-he questions the story before arguing on its terms. He extends the
-companions’ responsibility for dividing speech to differences of
-character. A reader might reasonably take those differences for
+Julian infers that the unnamed companions resemble God. Cyril answers
+the contention that they are other gods of **equal honour**. If the
+resemblance allows for a difference of rank, Julian could concede
+Cyril’s objection to peers and still ask whom God addressed. Set the
+claim about peers aside and Cyril’s answer about rank loses its target.
+His reading of the Trinity as addressing itself still stands.
+
+The same difficulty arises over what the companions did. Julian extends
+their responsibility for dividing speech to differences of character.
+But the builders could fail to finish the tower for want of a common
+language without becoming any worse. Cyril’s example challenges an
+inference to **moral corruption**. It need trouble Julian only if the
+differences he attributes to the companions involve deterioration.
+
+In [comparing the two reports](../../tests/test_warrant_plural_12.py)
+we reconstruct the claims Cyril contests, keeping them apart from
+his own reasons for contesting them. We group resemblance and equal
+honour under the broad question of rank, just as we group diversity
+and decline under character. To match either contested claim we must allow the
+corresponding step from resemblance to equal honour or from difference
+to corruption. An editor can allow either step alone. Withhold both
+and the reports still share their topics, yet neither claim matches.
+
+Even if we allow both steps, **two matches can rest on a single
+source**. Imagine first that we could retain either report independently.
+Each alone would then supply both claims on this reading. Much of Julian’s
+text, however, survives through Cyril’s rebuttal. If both reports here
+depend on that one source, losing it costs us both routes to each claim.
+The matches stay the same, but each claim now has only one supplier.
+Imagine finding an independent witness to Julian’s argument about
+character. We would regain a second supplier for the charge of
+corruption while still having just one for equal honour. This is the
+[same test of what survives withdrawal](../research/theory.md#how-much-must-accompany-the-conclusions)
+applied to sources. We keep the reading fixed and ask which sources
+would suffice on their own.
+
+Cyril may have drawn out implications he thought Julian should accept.
+To credit Julian himself with both steps we would need wording that
+specifies the respect in which the companions resemble God and the
+direction of the change in character. The paraphrases give us neither.
+Nor does the general dependence tell us how each sentence reached us.
+That would require locating the boundaries of quotation in IV.15 and
+tracing the witnesses for the corresponding lines of Julian.
+
+Even if we could recover Julian’s exact words, we would still have to
+ask how much of the argument he accepts. He questions the tower story
+before arguing on its terms.
+A reader might reasonably take differences of character for
 something Julian already observes among peoples. On that reading he
 borrows from the story only an account of who brought them about.
 

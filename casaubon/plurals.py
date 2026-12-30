@@ -518,6 +518,35 @@ def julian_responses(permanent: set[str] | frozenset[str]) -> tuple[
                       None if "L" in permanent else "L")
 
 
+def babel_reports() -> dict[str, set[str]]:
+    """Julian's argument and the targets inferred from Cyril's objections in IV.15."""
+    return {
+        "Julian": {"resemblance", "character_difference"},
+        "target": {"equal_honour", "moral_corruption"},
+    }
+
+
+def babel_report_supports() -> Basis:
+    """Compare each report separately with fixed editorial permissions.
+
+    For corroboration, apply the same basis to the rows available from
+    each source alone. A permission supplies no report on its own.
+    """
+    inputs = {"identify_rank", "identify_character"}.union(*babel_reports().values())
+    return supports(inputs, {
+        "likeness": Rule(("resemblance",), "rank", "Compare the companions with God."),
+        "peers": Rule(("equal_honour",), "rank", "Peers have the same standing."),
+        "difference": Rule(("character_difference",), "character",
+                           "Character can vary among peoples."),
+        "corruption": Rule(("moral_corruption",), "character",
+                           "Moral decline concerns character."),
+        "rank_match": Rule(("resemblance", "identify_rank"), "equal_honour",
+                           "Read resemblance as equality of honour."),
+        "character_match": Rule(("character_difference", "identify_character"),
+                                "moral_corruption", "Read difference as deterioration."),
+    })
+
+
 def babel_supports() -> Basis:
     """Editorial trials for Against Julian IV.15, with sufficiency borrowed from I.33."""
     inputs = {"trinitarian", "hinders_building", "equal_honour", "exhaustive_address",
