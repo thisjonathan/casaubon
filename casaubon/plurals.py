@@ -535,6 +535,28 @@ def flight_report() -> FlightReport:
                         article=True, composite_plural=True, intellect_singleton=True)
 
 
+def component_images(source: set[Contribution], target: set[Contribution],
+                     names: dict[str, str]) -> dict[str, set[str]]:
+    """Admissible images per component, including empty sets for failed matches.
+
+    Use distinct labels across sorts as in contributions(). Fix every source
+    actor, occasion and whole in names. Component names are optional. A total
+    map chooses one image per component, allowing different parts to coincide.
+    """
+    products: dict[tuple[str, str, str], set[str]] = {}
+    for actor, occasion, part, whole in target:
+        products.setdefault((actor, occasion, whole), set()).add(part)
+
+    images: dict[str, set[str]] = {}
+    for actor, occasion, part, whole in source:
+        key = names[actor], names[occasion], names[whole]
+        choices = products.get(key, set())
+        if part not in images:
+            images[part] = {names[part]} if part in names else choices.copy()
+        images[part].intersection_update(choices)
+    return images
+
+
 def contribution_projections(rows: set[Contribution]) -> tuple[
         set[tuple[str, str, str]], set[tuple[str, str, str]]]:
     """List actors and components separately by occasion and whole in one reading."""

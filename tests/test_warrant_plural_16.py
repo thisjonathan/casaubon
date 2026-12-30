@@ -4,6 +4,51 @@ import unittest
 
 
 class FirstVehicleTests(unittest.TestCase):
+    def test_component_round_trips(self):
+        from casaubon import plurals
+
+        images = getattr(plurals, "component_images", None)
+        self.assertTrue(callable(images))
+        records = plurals.contributions()
+        flight = records["Flight 68–72"]
+        report = records["Proclus via Domaradzki"]
+        roles = {"God": "Demiurge", "powers": "young gods",
+                 "formation": "reported formation", "composite human": "living being"}
+        names = roles | {"rational part": "rational soul",
+                         "mortal part": "perishable constituents"}
+        back = {value: key for key, value in names.items()}
+        self.assertEqual(images(flight, report, roles), {
+            "rational part": {"rational soul", "first vehicle"},
+            "mortal part": {"perishable constituents"}})
+        incompatible = names | {"rational part": "perishable constituents"}
+        self.assertEqual(images(flight, report, incompatible)["rational part"], set())
+
+        forward = images(flight, report, names)
+        reverse = images(report, flight, back)
+        self.assertEqual(forward, {"rational part": {"rational soul"},
+                                   "mortal part": {"perishable constituents"}})
+        self.assertEqual(reverse, {"rational soul": {"rational part"},
+                                   "first vehicle": {"rational part"},
+                                   "perishable constituents": {"mortal part"}})
+        f = roles | {part: image for part, (image,) in forward.items()}
+        g = {v: k for k, v in roles.items()} | {
+            part: image for part, (image,) in reverse.items()}
+        self.assertEqual({x: g[f[x]] for x in f}, {x: x for row in flight for x in row})
+        self.assertEqual({x: f[g[x]] for x in g},
+                         {x: x for row in report for x in row} | {"first vehicle": "rational soul"})
+
+        extra = plurals.Contribution("young gods", "reported formation",
+                                     "first vehicle", "living being")
+        shared = report | {extra}
+        self.assertEqual(images(flight, shared, names), forward)
+        self.assertEqual(images(shared, flight, back), reverse | {"first vehicle": set()})
+        # A common product must also match the occasion and the whole.
+        powers = next(row for row in flight if row.actor == "powers")
+        common = powers._replace(component="rational part")
+        for row in (common._replace(occasion="later"), common._replace(whole="another")):
+            self.assertFalse(images(shared, flight | {row}, back)["first vehicle"])
+        self.assertEqual(images(shared, flight | {common}, back), reverse)
+
     def test_product_correspondence_in_first_vehicle_section(self):
         path = Path(__file__).resolve().parents[1] / "docs/history/divine-plurals.md"
         self.assertTrue(path.is_file())

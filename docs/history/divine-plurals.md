@@ -872,28 +872,36 @@ attributions alone allow.
 What becomes of the distinction between the soul and its vehicle
 when we read back from the report to *Flight*? As products of the
 Demiurge, both must go back to the rational part, the only
-contribution recorded for God.
-This is an instance of the [retraction law](../laws/Patterns.md#which-assignments-survive-a-round-trip).
-The round trip restores either part in *Flight*, whereas a reader
-starting with the vehicle comes back with the soul. By carrying
-witnesses along these maps we can realize the same existential
-conjunctions of contributions in both accounts, provided one part
-may serve as witness for two components.
-To preserve their distinction we would need a second product
-attributed to God in *Flight*.
+contribution recorded for God. With the rational part matched to
+the soul, every term in *Flight* survives the journey out and back.
+Starting from the report, only the vehicle changes. It returns as
+the soul. This is an instance of the [retraction law](../laws/Patterns.md#which-assignments-survive-a-round-trip).
+We can carry witnesses for any conjunction of positive contribution
+claims in either direction so long as one part may answer for two.
 
-Now let the young gods share the vehicle. Our chosen match from
-*Flight* still works because it never uses the vehicle. In reverse
-we would have to send that one vehicle to a part credited to God
-and the powers together, and no recorded component in *Flight* has
-both makers. The extra attribution therefore breaks the comparison
-in just one direction, without giving us grounds to say that Philo
-denied any such collaboration.
+A reader who wants to count distinct products must therefore leave
+the vehicle untranslated if the soul is to keep its place. The only
+other part in *Flight* already answers for the perishable constituents,
+and the passage credits the powers with it. Without the preference
+for the soul we could just as well keep the vehicle and lose the soul.
+
+Now return to the trial in which we gave the young gods a share in
+the vehicle alongside the Demiurge. Here even a reader willing to merge
+products encounters a difficulty. For each supplier we can
+[list the possible counterparts](../../casaubon/plurals.py) among
+the parts that the corresponding maker contributes to this whole
+on this occasion. A single product must appear on every supplier’s
+list, and any part on all the lists preserves every attribution
+of that product. Yet no recorded component in *Flight* has both makers.
+The vehicle now has no counterpart at all, although the chosen
+translation from *Flight* still works because it never uses the
+vehicle. Nothing in this failure implies that Philo denied such
+collaboration.
 
 Sharing either the vehicle or the soul is an editorial supposition.
 A reader might take the division of work in the paraphrase of
-Domaradzki’s account to be
-exhaustive. To establish that the Demiurge alone supplied the
+Domaradzki’s account to be exhaustive. To establish that the
+Demiurge alone supplied the
 vehicle we would need wording that reserves it to him or otherwise
 rules out overlap. Even crediting both parties with one component
 would leave open whether they performed the same operation.
