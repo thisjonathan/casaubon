@@ -137,7 +137,7 @@ def creation_explanations(replies: dict[str, dict[str, set[str]]], *,
 
 
 def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | frozenset[str],
-               withdraw: str) -> tuple[frozenset[str], frozenset[str]]:
+               withdraw: str | None) -> tuple[frozenset[str], frozenset[str]]:
     """Recompute signed answers from the remaining inputs after withdrawal."""
     def answers(given):
         report = basis.report(given, questions)
@@ -147,7 +147,8 @@ def _responses(basis: Basis, questions: tuple[str, ...], initial: set[str] | fro
             if frozenset() in requests
         )
 
-    return answers(initial), answers(initial - {withdraw})
+    active = answers(initial)
+    return active, active if withdraw is None else answers(initial - {withdraw})
 
 
 def samlai_supports() -> Basis:
@@ -481,6 +482,29 @@ def correction_responses(additions: set[str] | frozenset[str]) -> tuple[
     questions = ("possible_benefit", "actual_benefit", "divine_credit")
     return _responses(correction_supports(), questions, CORRECTION_BASELINE | additions,
                       "actual_benefit")
+
+
+def julian_supports() -> Basis:
+    """Trial for Against the Galilaeans I, Wright pp. 353–359.
+
+    L grants the division of speech. A permits attributing it to the
+    companions and T permits extending their responsibility to character.
+    Direct C and D test independent grounds for attribution and diversity.
+    Neither licenses a judgment of moral deterioration (M).
+    """
+    return supports(set("LATCD"), {
+        "speech": Rule(("L", "A"), "R", "The companions are responsible for dividing speech."),
+        "transfer": Rule(("R", "T"), "C",
+                         "The companions are responsible for differences of character."),
+        "diversity": Rule(("C",), "D", "Characters differ."),
+    })
+
+
+def julian_responses(permanent: set[str] | frozenset[str]) -> tuple[
+        frozenset[str], frozenset[str]]:
+    """Signed answers during the concession of L and on restoring permanent grants."""
+    return _responses(julian_supports(), ("R", "C", "D", "M"), permanent | {"L"},
+                      None if "L" in permanent else "L")
 
 
 def babel_supports() -> Basis:

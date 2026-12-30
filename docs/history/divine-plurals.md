@@ -1396,6 +1396,42 @@ one another can fail to finish the tower even if their intentions
 remain unchanged. This explanation of the interruption undercuts the inference
 to moral corruption. It leaves the builders’ actual character undecided.
 
+What would Julian still have to defend if he ceased to grant the
+tower story? In the [local paraphrase of *Against the Galilaeans* I](babel.md#who-takes-responsibility)
+([Wright, pp. 353–359](https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm)),
+he questions the story before arguing on its terms. He extends the
+companions’ responsibility for dividing speech to differences of
+character. A reader might reasonably take those differences for
+something Julian already observes among peoples. On that reading he
+borrows from the story only an account of who brought them about.
+
+The [comparison](../../tests/test_warrant_plural_11.py) separates two
+steps that we as editors can allow or withhold. Given the division of
+speech, the first assigns responsibility for it to the companions.
+Without the second, which extends that responsibility to character,
+the argument gets no further. Allow both steps and the companions
+answer for both effects. Differences of character follow, but the
+argument neither establishes nor excludes a change for the worse.
+
+While the story is granted, **three readings give exactly the same
+conclusions**. Once we withdraw it, the difference lies in what Julian
+had grounds to say independently. If the story supplied the whole
+argument, even diversity loses its support here. If Julian began from
+observed diversity, that observation survives without its proposed
+cause. Only an independent attribution would preserve both the
+differences and the companions’ responsibility for them. This is why
+the [test of what survives withdrawal](../research/theory.md#how-much-must-accompany-the-conclusions)
+asks which premises remain available. A list of conclusions reached
+during the concession cannot answer it.
+
+To decide for the third reading we would need Julian, outside the
+supposition, to ascribe differences of character to these very
+companions. Even a catalogue of national traits would establish less.
+The paraphrase does not mark the limits of the concession, and we
+have not checked Wright or the Greek. Cyril’s example of builders
+unable to cooperate retains its force on all three readings. It
+explains why work might stop without settling who divided speech.
+
 Even a reader who takes Cyril to have identified **every addressee**
 faces a further choice. Grant for the sake of argument that the Trinity
 could divide speech unaided, extending the appeal to sufficiency in
