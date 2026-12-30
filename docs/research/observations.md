@@ -2,31 +2,25 @@
 
 [Research](README.md) · [Witness selection](witnesses.md) · [Executable check](../../tests/test_observations.py)
 
-If the Word of God was crucified in the flesh, in what sense did
-he suffer? The Word here is the Son of God. A reader can attribute
-suffering to Christ in his humanity without deciding whether he
-suffered in his divinity. Our reading of anathema 10, one of the
-formal condemnations issued by the Second Council of Constantinople
-in 553, gives grounds for just that distinction.
+In what sense did God suffer? On our reading of anathema 10 of
+the Second Council of Constantinople (553), the Word of God,
+the Son, was crucified in the flesh. From this we can infer that
+he suffered in his humanity, while the selected clauses leave
+undecided whether he suffered in his divinity. By giving different
+answers to the two readings of “God suffered,” the council serves
+as a *witness* to the distinction.
 
-Take the claim that God suffered. A document can distinguish the
-two readings of that claim even if its selected passages settle
-only one of them. We call it a *witness* to the distinction because
-the readings receive different answers there. Across the seven
-phrases studied in Casaubon, two of the 22 documents suffice to
-distinguish every reading from its rivals. Both pairs that work
-rely on the same clause about crucifixion.
+Of the 22 documents in Casaubon, just two suffice to distinguish
+the rival readings of all seven phrases we study. Both pairs that
+work depend on the same editorial decision to record the Word’s
+crucifixion in the flesh as a starting premise, or *grant*.
 
-An editor maps a passage to a set of starting premises, or *grants*,
-by deciding which claims the passage warrants. Suppose we must
-choose our documents before the editor decides whether to keep all
-the grants or withhold **any one grant from the mapping of
-Constantinople II**. All other documents retain their usual readings.
-
-**Three witnesses are necessary.** Of the 28 smallest selections that
-work throughout, seven still include Constantinople II (`553`). The
-other 21 dispense with it altogether. One brings together Alexandria
-(`362`), Chalcedon (`451`) and Constantinople III (`681`).
+Suppose we must choose our witnesses before we know whether the
+editor will keep all the grants for Constantinople II (`553`) or
+withhold any one of them. With the other documents unchanged,
+**we now need three witnesses**. Of the 28 triples that work
+throughout, seven include `553`. One of the other 21 brings together
+Alexandria (`362`), Chalcedon (`451`) and Constantinople III (`681`).
 
 ## The clause that changes the minimum
 
@@ -361,35 +355,30 @@ across every admitted choice.
 
 ### When do local ties combine?
 
-To defeat a guarantee for a fixed pair of claims, we need one
-permitted reading of the whole selection on which the claims tie
-at every witness. Consider the claim that the Spirit has one
-principle and the claim that Father and Son together are the
-Spirit’s origin. In Augustine the count is already secure. The
-only way to obtain a tie is to admit the contextual identification
-so that both claims have support.
+To see how a pair of claims can tie at every witness, return to
+Augustine. He counts one principle of the Holy Spirit, but we need
+the surrounding argument to identify Father and Son together as
+the Spirit’s origin. With that identification both claims are
+SUPPORTED. The Latin creed known as the Quicumque names Father
+and Son but gives no count of principles. If we take the creed to
+say that the Spirit proceeds from each without deciding whether
+they form a joint source, both claims remain OPEN.
 
-The Latin creed known as the Quicumque presents the reverse difficulty.
-It names Father and Son but gives no count of principles. An editor
-can take the words to say that the Spirit proceeds from each, leaving
-open whether they constitute a joint source. Then both questions
-remain OPEN. Reading the two names as a joint source would settle
-the second question alone and break the tie.
+The choices are **independent** if every combination is allowed.
+We can then accept joint origin in Augustine and withhold it in
+the creed. Neither witness distinguishes the claims, even though
+the witnesses give different answers. The proof in
+[`Independent.combine`](../../agda/Observations.agda) shows how to
+combine such ties for any fixed pair of claims.
 
-An editor free to decide separately can therefore obtain both ties
-by admitting joint origin in Augustine and withholding it in the
-creed. These choices are **independent** when every combination is
-allowed. For any fixed pair of questions we can then combine the
-local readings that yield ties into a single assignment, as proved
-in [`Independent.combine`](../../agda/Observations.agda).
-
-Suppose instead that an editor requires us to accept joint origin
-in both passages or in neither. The choices are now **correlated**.
-If we accept it in both, the creed distinguishes the claims. If we
-withhold it in both, Augustine does. Agda checks this pattern in
-`Correlated`. Whether the two passages warrant a common convention
-is a separate question. To see what evidence could decide it, we
-need to know exactly how much of each passage the editor selected.
+If the editor requires the same decision in both passages, the
+choices are **correlated**. The only combination that gives us
+both ties is now forbidden. Accepting joint origin in both leaves
+the creed without a count, while withholding it in both leaves
+Augustine with the count alone. Either way, one witness distinguishes
+the claims. Agda checks this pattern in `Correlated`. Whether a
+common standard requires the same decision depends in part on
+what the editor has excerpted.
 
 ### Does a rational soul warrant a human mind?
 

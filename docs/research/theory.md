@@ -3,106 +3,104 @@
 [Research](README.md) · [Finite calculations](../../casaubon/theory.py) · [Independent checks](../../tests/test_structures.py)
 
 In his [Twelfth Anathema](../../sources/catalog.json#L126-L139),
-Cyril of Alexandria spells out what Christians must affirm about
-Christ, whom he calls the Word of God. The local translation reads
+Cyril of Alexandria uses the phrase “in flesh” twice. Our translation reads
 “The Word of God having suffered in flesh and been crucified in flesh.”
-If crucifixion entails suffering, why would a historian need to keep
-the first clause?
+If crucifixion implies suffering, what would we lose by omitting the
+first clause?
 
 Consider [Gregory of Nazianzus’s Letter 101](../../sources/catalog.json#L176-L189).
-Gregory calls Christ “capable of suffering in flesh.” Our
-[reading of the wider letter](../../sources/12-gregory/case.json)
-takes him to affirm that Christ actually suffered. We can then cite
-either author directly for the event. Shorten Cyril to crucifixion
-and we must infer suffering from a premise absent from Gregory’s
-selected passage. If we accept only what the adjective warrants,
-there was no shared assertion of the event to lose.
+Gregory calls Christ “capable of suffering in flesh.” If we go only
+by the adjective, there is no shared assertion of an event to lose.
+Our [reading of the wider letter](../../sources/12-gregory/case.json)
+takes Gregory to affirm that Christ **did** suffer. On that reading
+we can cite both authors directly for the event. In the shorter
+version of Cyril alone, suffering follows from crucifixion. Gregory
+still supplies it directly.
 
-Call each affirmation or denial an editor takes directly from a
-passage a *grant*. The grants and everything that follows from them
-form the **closure**. What a historian can recover from this list
-depends on what happens next. When we [pool evidence](#which-distinctions-between-presentations-matter-under-which-operations)
-under fixed rules, we can use an earlier conclusion wherever we
-could have repeated its proof. When we [restrict the evidence](#when-is-a-particular-comparison-safe)
-to grants common to two texts, the premise that made a clause seem
-dispensable may disappear. **The same list of conclusions suffices
-for pooling and can fail for comparison.**
-
-The two records of Cyril yield identical lists only because the
-editor infers suffering from crucifixion. Cyril supplies both clauses
-without saying whether he would let one stand for the other. For a
+When we [pool the evidence](#which-distinctions-between-presentations-matter-under-which-operations),
+we can forget whether suffering was a premise or a consequence.
+That distinction matters when we
+[ask what grounds the authors share](#when-is-a-particular-comparison-safe).
+Since Cyril gives both clauses without saying whether one could
+stand for the other, the inference belongs to the editor. For a
 [reader who withholds the inference](#what-if-the-inference-itself-is-in-dispute),
-the shorter fragment leaves suffering open even before comparison.
-Neither the affirmation nor its denial follows under those rules.
+the shortened passage leaves suffering open because it warrants
+neither affirmation nor denial.
 
-Pooling generally calls for a fresh round of inference because one
-letter might supply a premise missing from another. The
+Pooling can bring together premises that no one author supplies.
+Yet for the 22 fragments as read here, the
 [theorem on whole documents](#one-theorem-about-all-selections)
-explains why we can omit that step for the 22 fragments as read here.
-Every affirmation or denial a pool yields already follows from one
-member. Dividing a single letter between two speakers can undo that
-result without changing a word of the letter.
+explains why every affirmation or denial a pool yields already
+follows from one member. Dividing a letter between two speakers
+can undo that result.
 
 ## Which distinctions between presentations matter under which operations?
 
-A *presentation* records which claims we grant directly. In the
-[two presentations of Cyril’s confession](agreement-topology.md#three-witnesses-three-grounds),
-let $K$ mean that the Word was crucified in the flesh and $P$ that
-he suffered in the flesh. In both clauses we take “in the flesh” to
-mean in his humanity. The editor accepts $K\Rightarrow P$, so the
-shorter record $A=\{K\}$ and the fuller $B=\{K,P\}$ have the same
-closure. Write $C$ for the operation of taking closure and $X$ for
-further premises. For any closure operator,
+Call an affirmation or denial we take directly from a passage a
+*grant*. A *presentation* lists those grants. Its **closure** includes
+the grants and everything we can infer from them under fixed rules.
+In the [two presentations of Cyril’s confession](agreement-topology.md#three-witnesses-three-grounds),
+$K$ says the Word was crucified and $P$ that he suffered, both
+“in the flesh,” which we understand as in his humanity. Because
+the editor accepts $K\Rightarrow P$, the short record $A=\{K\}$
+and the full record $B=\{K,P\}$ have the same closure.
+
+Let $X$ be Gregory’s grants, which include $P$ but omit $K$.
+Pooling ($\cup$) keeps grants from either record. Even if we shorten
+Cyril, he supplies $K$ and Gregory supplies $P$. Writing $C$ for
+closure, we can state the general rule for any additional evidence $X$.
 
 $$
 C(A\cup X)=C(C(A)\cup X).
 $$
 
-The inclusion from left to right follows from $A\subseteq C(A)$.
-In the other direction, $C(A\cup X)$ already contains both $C(A)$
-and $X$, and applying closure again changes nothing. Hence replacing
-$A$ by any $B$ with $C(A)=C(B)$ preserves every answer after pooling.
-This says that we can close the pooled summaries. Whether we can
-dispense with that last closure is the separate
+On the left we pool first and then draw all conclusions. On the
+right we draw conclusions from Cyril alone before pooling with Gregory
+and reasoning again. For any closure operator the answers
+coincide because the preliminary step retains every grant in $A$
+and adds only what we could still infer in the pool. Thus any $B$
+with $C(A)=C(B)$ can replace $A$ in a pool. Both sides allow fresh
+inferences after pooling. Whether we need them is the
 [supplier question](#one-theorem-about-all-selections).
 
-For comparison on common premises we intersect the direct grants
-before drawing conclusions. The answer now depends on $X$. Let
-$X$ be the direct grants of Gregory’s Letter 101 under the registered
-reading. They include $P$ but omit $K$. Consequently
-$P\in C(B\cap X)$ while $P\notin C(A\cap X)$. The shorter record
-preserves the conclusion at the cost of a particular way of sharing it.
+Now keep only what **both** records grant before drawing conclusions.
+This intersection ($\cap$) removes crucifixion because Gregory’s
+selected passage does not supply it. If we keep both of Cyril’s clauses,
+suffering survives as a shared premise, $P\in C(B\cap X)$. If we
+cut the first, the intersection leaves us no way to infer suffering,
+$P\notin C(A\cap X)$, though each record separately supports it.
 
 ### When is a particular comparison safe?
 
-Fix $X$ and allow **every sign** (affirmation or denial) as a
-possible direct premise. Call the comparison safe if equal closures
-always give equal closures after intersection with $X$. The positive
-Horn rules used here require proof of each premise to infer a single
-conclusion. This gives us a local test. For each rule with premises
-$U$ and conclusion $q$, check
+For a fixed witness with grants $X$, comparison is safe if records
+with equal closures still have equal closures after intersection
+with $X$. If every *sign* (affirmation or denial) may serve as a
+direct premise, we can test safety one rule at a time.
+
+Each positive Horn rule gives one conclusion $q$ once all its
+premises $U$ are proved. Whenever the witness grants $q$, the test
+requires that we can prove it using only those premises in $U$
+that the witness also grants.
 
 $$
 q\in X \quad\Longrightarrow\quad q\in C(U\cap X).
 $$
 
-**Necessity.** If a rule fails the test, compare $U$ with
-$U\cup\{q\}$. They have the same closure. Only the second record
-establishes $q$ after intersection. The failed rule thus supplies
-an explicit counterexample.
+**Necessity.** A failed rule gives us another pair like the two
+records of Cyril. Adding $q$ to $U$ leaves its closure unchanged,
+yet after intersection only the fuller record $U\cup\{q\}$ establishes $q$.
 
-**Sufficiency.** Suppose $q\in C(A)\cap X$. We can recover $q$ from
-$A\cap X$ by induction on its proof. A directly granted $q$ survives
-the intersection. At a rule step the test gives a proof of $q$ from
-$U\cap X$. For each of those retained premises the original proof
-has a smaller derivation. By induction each is recoverable from
-$A\cap X$. Substituting their proofs gives the result, even when
-the test found a different final rule. Closing both sides now yields
-$C(C(A)\cap X)=C(A\cap X)$. The middle presentation depends only on
-$C(A)$, as required.
+**Sufficiency.** Suppose $q\in C(A)\cap X$. To recover $q$ from
+$A\cap X$, proceed by induction on its proof. A direct grant survives
+immediately. If a rule gave us $q$, the test supplies a proof from
+$U\cap X$, possibly by a different rule. Each retained premise has
+a shorter proof in the original argument, so by induction we can
+derive it from $A\cap X$. Substituting these proofs recovers $q$.
+Taking closure gives $C(C(A)\cap X)=C(A\cap X)$, so knowing $C(A)$
+suffices for this comparison.
 
-Eight fragments fail as the fixed witness $X$. Each listed rule
-supplies the two trial records in the necessity argument above.
+Eight fragments fail the test as the fixed witness $X$. Each listed
+rule supplies a pair of records that the witness distinguishes.
 
 | Retained grants of | Failing rules |
 | --- | --- |
