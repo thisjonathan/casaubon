@@ -181,29 +181,37 @@ def _signed_claims(values):
     return tuple(sorted({typed(p) for p in claims}))
 
 
-def agreement_losses(omit):
-    """Compare one omitted (document, signed grant) with every other document.
+def compare_grant(omit):
+    """Compare agreement before and after omitting (document, signed grant).
 
-    Each measure maps changed partners to all lost signs. Conclusions compare
-    independent closures, grounds close only the shared grants. Neither pools
-    the documents. The registered rules stay fixed throughout.
+    Each measure maps every other document to a pair of signed sets
+    (before, after), including empty and unchanged agreements. Conclusions
+    intersect independent closures. Grounds close only the shared grants.
+    Neither pools the documents. The registered rules stay fixed throughout.
     """
     (key, sign), = _omissions((omit,), DOCS)
     full = frozenset(DOCS[key].claims)
     reduced = full - {sign}
-    lost = closure(full) - closure(reduced)
+    before, after = closure(full), closure(reduced)
     conclusions, grounds = {}, {}
     for partner, doc in DOCS.items():
         if partner == key:
             continue
         other = frozenset(doc.claims)
-        if lost and (shared := lost & closure(other)):
-            conclusions[partner] = shared
-        if sign in other:
-            removed = closure(full & other) - closure(reduced & other)
-            if removed:
-                grounds[partner] = removed
+        known = closure(other)
+        conclusions[partner] = (before & known, after & known)
+        common = closure(full & other)
+        grounds[partner] = (common, closure(reduced & other) if sign in other else common)
     return {"conclusions": conclusions, "grounds": grounds}
+
+
+def agreement_losses(omit):
+    """Keep only changed partners and their lost signs from compare_grant."""
+    return {
+        measure: {key: before - after for key, (before, after) in pairs.items()
+                  if before != after}
+        for measure, pairs in compare_grant(omit).items()
+    }
 
 
 def _omissions(values, pool):

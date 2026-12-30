@@ -335,6 +335,78 @@ the contexts emitted for the original dialogue judgments. The
 additional trials above run in Python. Neither check settles
 how far the parties went in accepting one another’s language.
 
+## Whose essence is one?
+
+Suppose we credit the synod with both counts. Can we then dispense
+with the third premise, that the Word shares the Father’s essence?
+Someone who takes Father, Son and Spirit to be the three of §5 and
+the bearers of the one essence of §6 may well hear that relation in
+the two explanations together. But neither count names a bearer.
+To draw the inference we would have to identify the three and say
+how the one essence belongs to them. The editor records the relation
+directly. The [rules for exact counts](../../casaubon/corpus.py#L94-L101)
+alone could never supply it.
+
+The difference shows up in a comparison with the [creed of 381
+and the letter of 382](../../sources/03-constantinople/case.json).
+In the clause about the Son, `381` shares just that relation with
+Alexandria. The letter’s confession of the Trinity shares both
+counts as well. Withhold the relation from `362` and the first
+agreement disappears altogether, while six conclusions remain in
+common with the letter.
+
+The [comparison](../../tests/test_warrant_warrant_362.py) takes
+each Alexandrian premise out in turn, leaving the other 21 witnesses
+intact. It asks first what each witness and Alexandria can establish
+independently, then what follows if we begin only with the premises
+they share. Both questions give the same losses. Every witness in
+a row loses agreement with Alexandria on all the signs in that row.
+
+| Premise withheld from `362` | Agreements lost per witness | Affected witnesses | Total losses |
+| --- | --- | --- | ---: |
+| Word and Father share an essence | `sameessence(word,father)` | `325`, `381`, `382`, `451` | 4 |
+| One essence | `count(essences,one)`, `!count(essences,two)`, `!count(essences,three)` | `Tert25`, `382`, `553` | 9 |
+| Three personal subsistences | `count(hypostases,three)`, `!count(hypostases,one)`, `!count(hypostases,two)` | `382`, `553` | 6 |
+
+The relation reaches the most witnesses, four. Yet **one essence**
+accounts for the most lost agreements because each of three witnesses
+loses the affirmation and two denials. Withholding either count
+reduces Alexandria’s own conclusions from seven to four, whereas
+withholding the relation leaves six. Tertullian makes the difference
+between nine and six across the collection, precisely because the
+editor takes *unitatem* to count essences and leaves *tres* unclassified.
+
+Why do the two questions agree? This is an instance of the
+[least support theorem](../research/common-ground.md#why-do-all-the-denials-survive).
+Among the direct premises available in this collection, each of the
+seven Alexandrian conclusions requires the single premise at the
+left of its row, which also suffices for it. Thus any two witnesses
+that reach the conclusion share a premise from which to prove it.
+Conversely, each can use any proof from their common premises.
+The argument still holds after any deletion from either record.
+
+The [Twelfth Anathema](../../sources/04-ephesus/case.json) shows
+why we need both questions. Even if we retain only crucifixion in
+`Cyril12`, the editor’s rule still gives us suffering in the flesh.
+On the [reading of Letter 101](12-gregory.md) that credits Gregory
+with actual suffering, the two witnesses still agree on the event,
+but they have lost their common premise for it. If Gregory affirms
+only the capacity to suffer, there was no such agreement to lose.
+
+Even an unchanged agreement can hide a difference of grounds.
+In the [second letter to Nestorius, recorded under `431`](../../sources/04-ephesus/case.json),
+Cyril attributes suffering to the child and identifies the child
+with the Word. That route to the same event shares no premise
+with the Twelfth Anathema, even before we shorten it. By contrast,
+the [council of 553](../../sources/06-one-nature/case.json) shares
+the crucifixion premise throughout. Neither comparison would appear
+in a list of losses. Only the second retains a common proof.
+
+At Alexandria too, the proof tells us what depends on a premise
+once we admit it. To decide whether the synod itself identified
+the bearers, we would need wording that ties the named persons to
+the one essence in a confession both parties endorsed.
+
 ## Which witnesses survive a change of editor?
 
 If we want to discover which sense a reader gives to *hypostasis*,
