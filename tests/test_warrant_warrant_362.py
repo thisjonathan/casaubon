@@ -1,8 +1,11 @@
 """What disappears when one clause of the Alexandrian agreement is withheld?"""
 import unittest
+from pathlib import Path
 
 from casaubon import supports, theory
-from casaubon.corpus import DOCS
+from casaubon.corpus import DOCS, RULES, Rule
+from casaubon.dialogue import status
+from casaubon.rulecheck import validate_rules
 
 
 class AlexandrianAgreementTests(unittest.TestCase):
@@ -46,6 +49,43 @@ class AlexandrianAgreementTests(unittest.TestCase):
                     for key, pair in report[method].items():
                         before = full & theory.closure(DOCS[key].claims)
                         self.assertEqual(pair, (before, before - signs), key)
+
+    def test_inferring_shared_essence_from_both_counts(self):
+        relation = "sameessence(word,father)"
+        counts = ("count(essences,one)", "count(hypostases,three)")
+        trial = {**RULES, "bearers": Rule(counts, relation, "Trial identification of the bearers.")}
+        validate_rules(trial)
+        full = set(DOCS["362"].claims)
+        reduced = full - {relation}
+        self.assertEqual(reduced, set(counts))
+        recovered = theory.closure(reduced, trial)
+        self.assertEqual(recovered, theory.closure(full))
+        self.assertEqual(recovered, theory.closure(full, trial))
+
+        council = DOCS["553"].claims
+        self.assertEqual({p for p, loc in council.items() if loc == "Anathema 1"}, reduced)
+        registered = theory.closure(council)
+        inferred = theory.closure(council, trial)
+        self.assertEqual(status(registered, relation), "open")
+        self.assertEqual(inferred, registered | {relation})
+        self.assertEqual(status(inferred, relation), "supported")
+        for key, retains_proof in (("325", False), ("382", True)):
+            with self.subTest(partner=key):
+                partner = set(DOCS[key].claims)
+                self.assertIn(relation, partner)
+                self.assertEqual(reduced & partner, reduced if retains_proof else set())
+                self.assertIn(relation, theory.closure(full & partner, trial))
+                independent = recovered & theory.closure(partner, trial)
+                common = theory.closure(reduced & partner, trial)
+                self.assertIn(relation, independent)
+                self.assertEqual(relation in common, retains_proof)
+
+        study = Path(__file__).resolve().parents[1] / "docs/studies/02-hypostasis.md"
+        self.assertTrue(study.is_file(), study)
+        passage = " ".join(study.read_text(encoding="utf-8").split())
+        before = status(registered, relation).upper()
+        after = status(inferred, relation).upper()
+        self.assertIn(f"For `553` the relation changes from `{before}` to `{after}`", passage)
 
     def test_suffering_can_survive_without_common_grounds(self):
         suffering = "suffered(word,human)"

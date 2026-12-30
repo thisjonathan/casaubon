@@ -368,9 +368,10 @@ a row loses agreement with Alexandria on all the signs in that row.
 | One essence | `count(essences,one)`, `!count(essences,two)`, `!count(essences,three)` | `Tert25`, `382`, `553` | 9 |
 | Three personal subsistences | `count(hypostases,three)`, `!count(hypostases,one)`, `!count(hypostases,two)` | `382`, `553` | 6 |
 
-The relation reaches the most witnesses, four. Yet **one essence**
-accounts for the most lost agreements because each of three witnesses
-loses the affirmation and two denials. Withholding either count
+Withholding the relation affects the most partners, **four**, each
+losing just one agreement. Withholding **one essence** affects only
+three partners but costs **nine signed agreements** across them.
+Each loses the affirmation and two denials. Withholding either count
 reduces Alexandria’s own conclusions from seven to four, whereas
 withholding the relation leaves six. Tertullian makes the difference
 between nine and six across the collection, precisely because the
@@ -402,10 +403,39 @@ the [council of 553](../../sources/06-one-nature/case.json) shares
 the crucifixion premise throughout. Neither comparison would appear
 in a list of losses. Only the second retains a common proof.
 
-At Alexandria too, the proof tells us what depends on a premise
-once we admit it. To decide whether the synod itself identified
-the bearers, we would need wording that ties the named persons to
-the one essence in a confession both parties endorsed.
+### Could the two counts do the work of the third premise?
+
+The same council lets us test what an editor would commit to by
+making the Alexandrian inference a general rule. The [mapping of
+Anathema 1](../../sources/06-one-nature/case.json#L8-L11) gives
+`553` one essence and three personal subsistences. Nowhere in the
+selected grants does it say that the Word shares the Father’s
+essence. Suppose, just for this trial, that wherever both counts
+occur we may infer `sameessence(word,father)`. For `553` the relation
+changes from `OPEN` to `SUPPORTED` without our adding a word to the
+record. Under the registered rules the selected fragment supports
+neither the relation nor its denial.
+
+At Alexandria the trial rule lets us drop the direct grant and
+recover all seven conclusions. What we lose depends on whom we
+ask to share the proof. In [Nicaea’s profession of 325](../../sources/catalog.json#L33-L47),
+the phrase *ὁμοούσιον τῷ πατρὶ* gives us the relation directly.
+Although the [Nicene mapping](../../sources/01-nicaea/case.json#L8-L13)
+supplies neither count, it shares that direct grant with the full
+Alexandrian record. After the omission `325` and `362` still agree
+independently, but their common premises no longer prove the relation.
+The letter of `382` shares both counts with Alexandria, so it retains
+both the agreement and the common proof.
+
+This is the [test for a fixed witness](../research/theory.md#when-is-a-particular-comparison-safe)
+in its simplest form. Once we remove the direct grant from Alexandria,
+the only remaining route to the relation needs both counts. A partner
+can share that route exactly when it supplies both. An editor might
+instead find the warrant in the explanations exchanged at Alexandria.
+To justify that local reading we would need wording tying the named
+persons to the one essence in a confession both parties endorsed.
+Such evidence could warrant the third grant in `362` without changing
+how we read Anathema 1.
 
 ## Which witnesses survive a change of editor?
 
@@ -442,8 +472,11 @@ denying the three. The hypothetical **Subsistences** reading thus
 attributes H to the synod and E only to the speakers of §6.
 
 All four mappings retain **R** (`sameessence(word,father)`) as a
-control from the case file. The summary alone does not establish R,
-which by itself entails neither count. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
+direct grant. This keeps Alexandria’s common premise with Nicaea
+fixed even under Accommodation, where neither count remains.
+We set aside the trial rule and vary only what the synod agreed
+to count. The summary alone does not establish R, which by itself
+entails neither count. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
 includes other works under Athanasius, it supplies no Greek text of
 the *Tomus* against which to test either asymmetry.
 
