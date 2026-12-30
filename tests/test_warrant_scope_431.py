@@ -10,6 +10,7 @@ CHILD = "suffered(child,human)"
 WORD = "suffered(word,human)"
 BIRTH = "Cyril II, union and birth"
 SUFFERING = "Cyril II, suffering"
+SON = "Cyril II, one Son"
 
 
 class EphesusPassages(unittest.TestCase):
@@ -66,6 +67,49 @@ class EphesusPassages(unittest.TestCase):
         self.assertEqual(self.compare({IDENTITY}), ("supported", set(), set(), set()))
         self.assertEqual(self.compare({WORD}),
                          ("supported", set(), transfer, {"Cyril12", "Gregory101"}))
+
+    def test_passage_union(self):
+        self.assertTrue(hasattr(agreement, "passage_union"))
+        report = agreement.passage_union(self.units, self.partners)
+        self.assertEqual(report["gained"], {WORD})
+        self.assertEqual(report["agreements_gained"],
+                         {(key, WORD) for key in ("553", "Cyril12", "Gregory101", "Leo28")})
+        self.assertEqual(report["supports_gained"], set())
+        self.assertEqual(report["supports_lost"], set())
+        expected = {(key, sign, tuple(sorted(route)))
+                    for sign, routes in self.requirements.items() for route in routes
+                    for key, grants in self.partners.items()
+                    if route <= grants and any(route <= unit for unit in self.units.values())}
+        self.assertEqual(report["supports_retained"], expected)
+        selections = report["selections"]
+        self.assertEqual(selections["Nestorius"], {frozenset({BIRTH, SUFFERING})})
+        self.assertEqual(selections["451"], {frozenset({BIRTH, SON, SUFFERING})})
+        self.assertEqual(selections["Leo28"], {frozenset()})
+
+        for extra, shared in ((IDENTITY, set()), (WORD, {"Cyril12", "Gregory101"})):
+            with self.subTest(extra=extra):
+                units = {**self.units, SUFFERING: self.units[SUFFERING] | {extra}}
+                trial = agreement.passage_union(units, self.partners)
+                self.assertFalse(trial["gained"])
+                self.assertFalse(trial["agreements_gained"])
+                self.assertFalse(trial["supports_gained"] | trial["supports_lost"])
+                self.assertEqual(trial["supports_retained"],
+                                 expected | {(key, WORD, (WORD,)) for key in shared})
+
+    def test_new_support_for_an_old_conclusion(self):
+        self.assertTrue(hasattr(agreement, "passage_union"))
+        units = {"first": {IDENTITY}, "second": {CHILD}, "direct": {WORD}}
+        partner = {"reader": {IDENTITY, CHILD, WORD}}
+        report = agreement.passage_union(units, partner)
+        self.assertFalse(report["agreements_gained"])
+        self.assertEqual(report["supports_gained"], {("reader", WORD, (IDENTITY, CHILD))})
+        self.assertIn(("reader", WORD, (WORD,)), report["supports_retained"])
+        # The two premises already recover the direct event among the common signs.
+        self.assertEqual(report["selections"]["reader"], {frozenset({"first", "second"})})
+
+        units["both"] = {IDENTITY, CHILD}
+        choices = agreement.passage_union(units, partner)["selections"]["reader"]
+        self.assertEqual(choices, {frozenset({"both"}), frozenset({"first", "second"})})
 
     def test_documented_comparison(self):
         study = ROOT / "docs/studies/04-ephesus.md"

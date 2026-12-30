@@ -293,7 +293,8 @@ our readings, while Leo’s Letter 28 and [Constantinople II, Anathema
 from which we infer it. None grants both I and H. Since this pair is
 the only minimal set of premises that requires two passages, joining
 the passages gives the letter **no new proof in common** with another
-witness.
+witness. All 37 shared [minimal sets of premises](../research/common-ground.md#when-can-an-editor-use-the-old-groups-alone)
+survive, counting each partner and signed conclusion separately.
 
 Suppose §2 itself identifies the child with the Word, or goes so far
 as to name the Word as the sufferer. To distinguish these readings we
@@ -316,11 +317,42 @@ still lacks H. Only in the last row can that reader point to the same
 direct attribution in both texts. Gregory joins Cyril here only if
 we take [Letter 101](../../sources/catalog.json#L175-L189) to affirm
 the event. The adjective alone describes a capacity for suffering.
+Leo and the council still reach P through crucifixion, a premise
+absent from all three readings of the letter.
 
 To decide which row fits Cyril we would need to see how §2 names
 the sufferer and whether the identification depends on an earlier
 passage. The catalog excerpt from the closing explanation of Mary’s
 title concerns the origin of divinity and cannot settle that question.
+
+### How much of the letter must we cite for the whole comparison?
+
+Even when every common argument can be traced to one passage, the
+passage may change as we move from one claim to another. Consider
+[Nestorius’s reply](../../sources/04-ephesus/case.json#L25-L36).
+To show where the two letters agree that the Word is God and deny
+that he was born in his divinity, we need only Cyril’s discussion of
+union and birth (B). To include their shared denial of suffering in
+his divinity, we also need §2 (S). **The comparison requires BS even
+though each point of agreement can be cited to one passage.**
+
+With [Chalcedon](../../sources/05-chalcedon/case.json#L8-L24) the
+shortest citation grows to **BOS**. B supplies, among other things,
+the premises of the common argument for Mary’s title, and S again
+supplies the denial of divine suffering. Only the passage on one
+Son (O) supplies the count of one subject. Although Chalcedon also
+identifies the child with the Word, borrowing that premise to complete
+Cyril’s argument in §2 would answer a different question about what
+the two texts can establish together.
+
+We can [test a shorter citation](../../casaubon/agreement.py#L503)
+without retracing every argument. Keep just the premises that the
+selected passages and the other witness both grant. If these suffice to recover every
+premise originally held in common, any argument from those premises
+can be repeated. Conversely, each common premise was itself a common
+conclusion, so losing even one without a way to derive it changes the
+comparison. A citation can therefore preserve all the claims for which
+we have common grounds even if it omits one way of proving them.
 
 ### Which differences can another question reveal?
 

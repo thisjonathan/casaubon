@@ -500,6 +500,56 @@ def passage_supports(passages, partners, requirements):
     return result
 
 
+def passage_union(passages, partners):
+    """Compare separate passages with their union under the registered rules.
+
+    Map labels to direct grant sets. gained contains new signed conclusions,
+    agreements_gained the (partner, sign) pairs also proved independently.
+    Shared supports are (partner, sign, sorted premise tuple) triples. The
+    baseline allows a different single passage for each complete support.
+    Pure union cannot lose a support.
+
+    For each partner, selections gives all inclusion-minimal passage sets
+    retaining every sign proved from common grants, allowing a change of
+    proof. The empty selection suffices for no common grounds. Intended for
+    small passage families, since the search can be exponential.
+    """
+    from .theory import closure, supports
+
+    pooled = frozenset().union(*passages.values())
+    separate = frozenset().union(*(closure(g) for g in passages.values()))
+    gained = closure(pooled) - separate
+    agreements = {(key, sign) for key, grants in partners.items()
+                  for sign in gained & closure(grants)}
+
+    def shared(rows):
+        return {(key, sign, premises) for (sign, premises), row in rows.items()
+                for key in row["partners"]}
+
+    routes = passage_supports(passages, partners, supports(pooled).requirements)
+    before = shared(routes["inherited"])
+    after = before | shared(routes["distributed"])
+
+    selections = {}
+    for key, grants in partners.items():
+        common = pooled & grants
+        relevant = [name for name, facts in passages.items() if facts & common]
+        choices = set()
+        for size in range(len(relevant) + 1):
+            for names in combinations(relevant, size):
+                choice = frozenset(names)
+                if any(old <= choice for old in choices):
+                    continue
+                selected = frozenset().union(*(passages[n] for n in names))
+                # Recovering the original common inputs recovers their closure.
+                if common <= closure(selected & common):
+                    choices.add(choice)
+        selections[key] = frozenset(choices)
+    return dict(gained=gained, agreements_gained=agreements, selections=selections,
+                supports_gained=after - before, supports_lost=before - after,
+                supports_retained=before & after)
+
+
 def complex_data(grants, requirements):
     routes = [dict(leaves=sorted(s), witnesses=_suppliers(grants, s))
               for s in ordered(requirements)]
