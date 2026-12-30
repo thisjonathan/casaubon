@@ -342,18 +342,36 @@ arrives at a different passage from the one that leads back to the
 confession. There is no loop to fill. The [comparison](../../tests/test_warrant_scope_382.py)
 finds zero independent loops both before and after joining the letter,
 where the whole council gave one and then zero. Joining just those
-two passages of `553` restores the change. An editor might reasonably
-read the council’s anathemas as a single confession while distinguishing
-the two subjects of the letter. To defend that asymmetry as a practice
-of historical readers we would want to see how they cited Anathema 1
-alongside the clauses on Christ’s humanity.
+two passages of `553` restores the change.
+
+Why allow the council a latitude we deny the letter? Holding the
+[anathemas of 553](https://www.papalencyclicals.net/councils/ecum05.htm)
+together lets us isolate the effect of changing the citation of `382`.
+To defend that asymmetry as a practice of historical readers we would
+want evidence that they cited Anathema 1 together with the clauses on
+Christ’s humanity while taking the two parts of the letter separately.
+
+A reader could equally take the letter as **one continuous confession**.
+On that reading the bishops go on to describe the humanity assumed by
+the very Word whose relation to the Father they have just confessed.
+One citation then answers both questions from Chalcedon, and the
+triangle is filled from the outset. The [case notes](../../sources/03-constantinople/README.md#L3-L13)
+identify the subjects but give us no wording for the transition between
+the two paragraphs. Does the letter expressly carry the identification
+of the Word into its account of his humanity, or introduce a fresh
+answer to a different objection? The former would favour reading across
+the division, the latter citing each answer in its own setting. Even
+an explicit link would leave us dependent on the humanity clause for
+the human mind. Sharing the Father’s essence alone cannot establish it.
 
 On the distributive reading of the Quicumque, the Spirit circuit
-survives either way of citing `382`. The paragraph
-on humanity contributes nothing to any of its three questions, so the
-confession already does all the work the letter can do. What remains
-to be explained is how the worship described in the creed could itself
-bear on the Spirit’s divinity.
+survives either way of citing `382`. The paragraph on humanity
+contributes nothing to any of its three questions. Even when we pool
+the confession with `381`, bringing the denial and the count together
+with shared worship, the Spirit’s unity of essence with the Father
+remains `OPEN` under the registered rules. Where might a reader find
+grounds for taking the worship described in the creed as evidence of
+the Spirit’s divinity?
 
 ### From receiving worship to deserving it
 

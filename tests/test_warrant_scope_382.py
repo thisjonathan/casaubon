@@ -29,6 +29,8 @@ class LetterScope(unittest.TestCase):
         self.assertEqual(len(self.partners), 21)
 
     def test_disjoint_citations_for_chalcedon(self):
+        self.assertEqual(GRANTS["382"] & GRANTS["451"], {ESSENCE, MIND})
+        self.assertTrue({ESSENCE, MIND} <= passages("451")["Definition, final confession"])
         requests = {(ESSENCE, "451"): {CONFESSION}, (MIND, "451"): {HUMANITY}}
         self.assertEqual(
             agreement.passage_choices(self.letter, self.partners, REQUIREMENTS, requests),
@@ -87,6 +89,16 @@ class LetterScope(unittest.TestCase):
                 self.assertEqual(image["status"], "boundary")
                 self.assertEqual(image["filling"], [("382", "451", council)])
 
+    def test_confession_suffices_for_the_stricter_spirit_trial(self):
+        # Check the hypothetical premises without installing the rule.
+        premises = {"coworship(spirit)", "!created(spirit)", UNITY}
+        head = "sameessence(spirit,father)"
+        for name, grants in self.letter.items():
+            with self.subTest(passage=name):
+                pool = theory.closure(GRANTS["381"] | grants)
+                self.assertEqual(premises <= pool, name == CONFESSION)
+                self.assertTrue({head, "!" + head}.isdisjoint(pool))
+
     def test_spirit_circuit_survives(self):
         questions = (ESSENCE, "!created(spirit)", "proceeds(spirit,father)")
         source, target, project = self.merger(self.partners, questions)
@@ -106,5 +118,6 @@ class LetterScope(unittest.TestCase):
         section = " ".join(rest.partition("\n#")[0].split())
         for detail in (HUMANITY, "Definition, final confession", "382–451–553",
                        "Anathema 1", "Anathemas 4–5", "Quicumque",
-                       "test_warrant_scope_382.py"):
+                       "test_warrant_scope_382.py", "one continuous confession",
+                       "transition between the two paragraphs"):
             self.assertIn(detail, section)
