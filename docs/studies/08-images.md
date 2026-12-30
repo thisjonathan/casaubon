@@ -70,6 +70,60 @@ passes and the person it reaches in that order. Neither depictability
 nor the exclusion of *latria* enters the inference, and permission
 supplies no evidence that anyone performed the act.
 
+### Can we cite one passage for both answers?
+
+Read the [exchange](../../sources/08-images/dialogue.txt) with
+the intervening questions about worship left out. A asks whether
+Christ’s depictability is denied and then calls for the argument
+about honour.
+
+~~~text
+use 787
+A ? !depictable(word,human)
+A by honour
+~~~
+
+The council record opposes the denial and supports the inference.
+It would be easy to read the first answer as grounds for the second.
+Yet if we cite only the Definition as mapped here, the denial remains
+open and the argument about honour still succeeds. With the anathema
+alone we can oppose the denial, but the rule lacks both premises
+and the destination of honour remains open. Either answer by itself
+has a citation. Neither passage can serve as
+[one fixed citation](../research/theory.md#a-criterion-for-a-fixed-selection)
+for both.
+
+Joining the passages gives us **four new pairs** of arguments and
+**no new inference**. The [supplier theorem](../research/theory.md#one-theorem-about-all-selections)
+explains why the inference survives separation. The only passage
+that names the sitter already supplies the other premise for honour.
+
+To see where the four pairs come from, count each signed conclusion
+with its minimal grounds, the grants sufficient to establish it
+once we have removed everything dispensable. Here each conclusion
+has just one such proof. The Definition supplies three direct answers
+and a fourth by inference. The anathema’s single answer about
+depictability can now stand beside each of the four in one record.
+This is what a pair in the [full dual](../research/agreement-topology.md#which-loops-survive-a-merger)
+records. None of the other 21 documents supplies even one of these
+five answers, so the merger changes no agreement with another
+document, whether we require common grounds or allow different
+grounds for the same conclusion.
+
+The result turns on where we put the **editor’s choice of a Christ icon**.
+The [source note](../../sources/08-images/README.md#L7-L15) calls
+the identification of this sitter a chosen instance. A reader who
+takes the Definition to give a general direction about images might
+reasonably cite that identification separately. Keep permission in
+the Definition and give the example its own record. Now only pooling
+brings the two premises together, and honour reaching the Word is
+the sole new conclusion. The anathema still contributes nothing to
+that inference. To decide how much of the example belongs to the
+Definition itself we would need to see whether its wording identifies
+the image under discussion or leaves the reader to supply one.
+
+### Can we change the name of the person?
+
 In the [Ephesus study](04-ephesus.md) we reach the Word by a
 different route. On the reading of Cyril’s second letter (`431`),
 the rule `passion` takes `sameperson(child,word)` together with
@@ -337,8 +391,10 @@ and one inference of `787`, and the five judgments of the
 [original exchange](../../sources/08-images/dialogue.txt).
 The last source command checks the separate Ephesus inference,
 while the [offline test](../../tests/test_foundations_honour.py)
-checks the assignments and the two hypothetical extensions. These
-trials have no Agda answers.
+checks the assignments and the two hypothetical extensions. The
+[passage comparison](../../tests/test_warrant_scope_787.py) checks
+the two citations, their union and the separate choice of sitter.
+These trials have no Agda answers.
 
 ```sh
 python3.12 -B -m casaubon catalog --case 08
@@ -346,6 +402,7 @@ python3.12 -B -m casaubon source 787
 python3.12 -B -m casaubon run 08
 python3.12 -B -m casaubon source 431 'suffered(word,human)'
 python3.12 -B -m unittest tests.test_foundations_honour
+python3.12 -B -m unittest tests.test_warrant_scope_787
 ```
 
 Start a fresh `python3.12 -B dialogue.py` session without documents,
