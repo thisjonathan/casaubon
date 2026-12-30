@@ -182,11 +182,25 @@ Consider what the [sculptor](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-g
 the future statue in his own mind (*τῇ ἑαυτοῦ προτυπώσας διανοίᾳ*).
 Here the participle falls between “his own” and “mind”, and the
 dative belongs to the act of imagining. Only later does the sculptor
-address his reason. The same word order in Nr. 84 favours taking
-“wisdom” with *διαπλάττων*, “fashioning”. The two datives need
+address his reason. Taking “wisdom” with *διαπλάττων*, “fashioning”,
+in Nr. 84 would account for the same word order. The two datives need
 not have exactly the same force. One tells us where the sculptor
 conceived the design, the other how God fashioned the flesh.
-If we retain the title from Nr. 64, we can then read Nr. 84 as
+
+The [angel’s words to Mary](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L269)
+(`marcellus 1.2.3`) show why the rival reading remains possible.
+The angel says to Mary (*τῇ Μαριὰμ*) “do not fear” (*μὴ φοβοῦ*).
+After *ἔφη*, “he said”, the angel continues, “for you have found
+favour” (*εὗρες γὰρ χάριν*). The command and the assurance both
+address Mary in the second person. A dative naming the recipient
+can thus precede the opening words even when *ἔφη* interrupts the
+speech, just as it does in Nr. 84. But no participle comes between
+the article and Mary’s name to compete with *ἔφη* as *διαπλάττων*
+does between “his own” and “wisdom”.
+
+It is the position of the participle within the phrase that tips
+the balance towards the sculptor’s example. If we retain the
+title from Nr. 64, we can then read Nr. 84 as
 crediting the Word with a share in the work while still relying
 on §§37–38 to identify him as the one addressed.
 

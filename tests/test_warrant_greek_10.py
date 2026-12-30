@@ -1,4 +1,4 @@
-"""Eusebius, Against Marcellus 2.2.15–16, 37–38 and 2.3.29, ed. Klostermann.
+"""Eusebius, Against Marcellus 1.2.3, 2.2.15–16, 37–38 and 2.3.29, ed. Klostermann.
 
 Greek from Open Greek and Latin, First1KGreek, CC BY-SA 4.0.
 See sources/_texts/first1k/README.md.
@@ -53,6 +53,18 @@ class InterruptedReportTests(unittest.TestCase):
                 "marcellus", ref, include_labels=True), [quote])
         self.assertEqual(readings["2.3.29"][19:27], "(Nr. 84)")
 
+    def test_datives_before_interrupted_speech(self):
+        readings = self.reader().read_edition("marcellus")[2]
+        mary = readings["1.2.3"]
+        wisdom = readings["2.3.29"]
+        self.assertEqual(mary[447:459], "»ὁ ἄγγελος« ")
+        self.assertEqual(mary[459:468], "τῇ Μαριὰμ")
+        self.assertEqual(mary[468:480], " »μὴ φοβοῦ« ")
+        self.assertTrue(mary.startswith("ἔφη »εὗρες γὰρ χάριν", 480))
+        self.assertEqual(wisdom[215:241], WISDOM)
+        self.assertEqual(wisdom[241:263], " »ποιήσωμεν ἄνθρωπον« ")
+        self.assertTrue(wisdom.startswith("ἔφη »κατ’ εἰκόνα", 263))
+
     def test_power_and_wisdom_across_the_section_break(self):
         reader = self.reader()
         chains = getattr(reader, "marcellus_quotation_chains", None)
@@ -91,3 +103,11 @@ class InterruptedReportTests(unittest.TestCase):
                     "marcellus 2.2.38", DESIGN, "before he speaks",
                     "with *διαπλάττων*", "even if Wisdom is the Word"):
             self.assertIn(cue, section, cue)
+
+    def test_mary_as_a_control_for_the_recipient_reading(self):
+        section = self.sculptor_section()
+        control = next((" ".join(p.split()) for p in section.split("\n\n")
+                        if "marcellus 1.2.3" in p), "")
+        for cue in ("τῇ Μαριὰμ", "μὴ φοβοῦ", "ἔφη", "εὗρες",
+                    "recipient", "Nr. 84", "no participle", "διαπλάττων"):
+            self.assertIn(cue, control)
