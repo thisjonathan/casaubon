@@ -638,6 +638,52 @@ It does not certify the Python minimization or these hypothetical
 assignments. The original dialogue certificates cover their own
 emitted contexts.
 
+## What does Cyril share with another witness who calls Mary Theotokos?
+
+An editor might reasonably record the title Cyril defends as a premise
+in its own right. What would we lose by leaving it to inference again?
+Adding the title to the nine grants of `431` and then withdrawing it
+leaves all fourteen signed conclusions intact. When we read the letter
+and each of the other 21 witnesses separately, the conclusions on which
+they agree therefore stay the same.
+
+To ask whether the two witnesses can give a **common argument**, keep
+only the premises both grant before drawing any conclusions. This is
+an instance of the [fixed witness test](../research/theory.md#when-is-a-particular-comparison-safe).
+Removing a premise changes the common conclusions precisely when the
+other witness grants it and the remaining common premises cannot prove
+it. If the witness omits it, the common premises never change. If a
+common proof survives, it can replace the premise wherever it was used.
+
+On this test four witnesses lose just the title. Two show why it
+matters whom we name at the birth. The [declaration of 1994](../../sources/04-ephesus/case.json#L37-L50)
+and [Constantinople II in 553](../../sources/06-one-nature/case.json#L12-L34)
+both name the Word as born of Mary in his humanity and affirm his
+divinity. Neither mapping grants the child’s birth under the name
+`child`, the starting point for **birth** in our reading of Cyril.
+If we also grant the Word’s human birth directly in `431` and
+leave it in place when we withdraw the title, both comparisons retain
+the argument from birth and divinity.
+
+That change still leaves [Constantinople III in 681](../../sources/07-wills/case.json#L8-L15)
+and [Gregory’s Letter 101](../../sources/12-gregory/case.json#L12-L16)
+without a common proof with Cyril. Neither selection grants the Word’s
+human birth from Mary. [Chalcedon in 451](../../sources/05-chalcedon/case.json#L11-L18)
+keeps a common proof throughout because it shares even the longer route
+through the child’s birth and identity with the Word. Withdrawing that
+identity from the original nine grants has a different effect. Even
+within the letter we can no longer establish the identification or
+any of the three claims that depend on it, the Word’s human birth,
+Mary’s title and the Word’s suffering in the flesh.
+
+The [`trial_grant_losses` comparison](../../casaubon/supports.py) and
+its [test](../../tests/test_warrant_warrant_431.py)
+allow an editor to record the title and the birth independently. The
+indexed denial about the origin of divinity stays fixed throughout.
+Deciding whether Cyril himself states the Word’s human birth independently
+of the identification would require the positive wording of the birth
+passage beyond that excerpt.
+
 ## Try the readings side by side
 
 The [interactive proof](../visualize.md#how-the-same-answers-can-conceal-different-premises)

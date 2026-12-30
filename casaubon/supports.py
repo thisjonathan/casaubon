@@ -195,6 +195,11 @@ def compare_grant(omit, *, extra_grants=()):
     registered = frozenset(DOCS[key].claims)
     full = registered | extra
     reduced = (registered - {sign}) | extra
+    return _compare_grants(key, full, reduced)[1]
+
+
+def _compare_grants(key, full, reduced):
+    """Return local losses and both agreement pairs for each fixed partner."""
     before, after = closure(full), closure(reduced)
     conclusions, grounds = {}, {}
     for partner, doc in DOCS.items():
@@ -203,18 +208,41 @@ def compare_grant(omit, *, extra_grants=()):
         other = frozenset(doc.claims)
         known = closure(other)
         conclusions[partner] = (before & known, after & known)
-        common = closure(full & other)
-        grounds[partner] = (common, closure(reduced & other) if sign in other else common)
-    return {"conclusions": conclusions, "grounds": grounds}
+        shared = full & other
+        common = closure(shared)
+        grounds[partner] = (common, common if shared <= reduced else closure(reduced & other))
+    return before - after, {"conclusions": conclusions, "grounds": grounds}
 
 
 def agreement_losses(omit):
     """Keep only changed partners and their lost signs from compare_grant."""
+    return _losses(compare_grant(omit))
+
+
+def _losses(comparisons):
     return {
         measure: {key: before - after for key, (before, after) in pairs.items()
                   if before != after}
-        for measure, pairs in compare_grant(omit).items()
+        for measure, pairs in comparisons.items()
     }
+
+
+def trial_grant_losses(key, sign, *, grants):
+    """Withdraw one direct sign from a complete trial record for key.
+
+    The supplied grants replace the document's premises for this call only.
+    An empty local loss means the remaining grants still derive the sign.
+    As in agreement_losses, conclusions and grounds map changed partners
+    to lost signs. All other documents retain their registered premises.
+    """
+    if key not in DOCS:
+        raise ValueError(f"Unknown document {key!r}.")
+    full = frozenset(_signed_claims(grants))
+    sign = typed(sign)
+    if sign not in full:
+        raise ValueError("Omit a direct grant of the trial record.")
+    local, pairs = _compare_grants(key, full, full - {sign})
+    return {"local": local, **_losses(pairs)}
 
 
 def _omissions(values, pool):
