@@ -359,18 +359,50 @@ now leaves it OPEN and the council’s denial stands alone in the
 pool (OPPOSED). A reader who counted only agreements would miss
 the disappearance of the dispute.
 
-The same distinction matters when we shorten the creed instead.
-Withholding the Son’s divinity from `325` costs it exactly
-that agreement with seven of the other 21 witnesses (`381`, `431`,
-`Nestorius`, `1994`, `451`, `553` and `681`). Withholding the denial
-of prior absence costs **no agreement at all**, since no other
-fragment grants it.
+## Which part of the creed agrees with Arius?
 
-Yet this second omission changes Nicaea’s answer from OPPOSED to
-OPEN. When we pool the creed with the letter, Arius’s affirmation
-now stands alone, so BOTH gives way to SUPPORTED. The letter and
-the creed still agree on begetting. What disappears with §2 is
-the ground for saying they disagree about what preceded it.
+The anathema mentions begetting in the very words it condemns.
+Could we cite §2 for both the council’s agreement with Arius about
+who begot the Son and its rejection of what he says came before?
+The passive γεννηθῆναι leaves the begetter unnamed. On the wider
+mapping it is the profession in §1 that supplies the Father’s name
+for this comparison. The agreement belongs to §1 alone.
+
+To check whether joining the passages ever supplies a new argument,
+we can [follow each conclusion together with its grounds](../research/agreement-topology.md#which-loops-survive-a-merger).
+A *minimal support* is a set of direct premises that establishes the
+conclusion when no proper subset does. If a passage
+contains that whole set, the creed inherits the argument. Otherwise
+the premises are distributed across passages. Since even the full
+Nicene selection enables no rule, every minimal support here is just
+the signed claim itself. Whichever passage grants it already supplies
+the whole argument.
+
+Counting once for each partner, conclusion and minimal support,
+the [comparison](../../tests/test_warrant_scope_325.py) finds **14 shared
+arguments with ten witnesses**, all available in §1. Restrict only
+Nicaea to the three catalog records and nine arguments disappear.
+Seven witnesses lose the agreement on the Son’s divinity (`381`, `431`,
+`Nestorius`, `1994`, `451`, `553` and `681`), while Arius and `381` lose
+the agreement on begetting. Arius drops out altogether. Constantinople
+remains one of four partners because it still shares both the denial
+of creation and the affirmation of common essence.
+
+Omitting §2 instead preserves all fourteen agreements, since no other
+fragment grants the denial of prior absence. Yet Nicaea’s answer
+changes from OPPOSED to OPEN. In the pool Arius’s affirmation now
+stands alone, so BOTH gives way to SUPPORTED. **The account of where
+the two sides agree and where they part needs both passages.** We
+need §1 for the agreement and §2 for the denial. Asking for both
+answers together adds no inference from one to the other.
+
+Compare [Cyril’s second letter under `431`](../../sources/04-ephesus/case.json#L7-L20).
+The passage on union and birth identifies Mary’s child with the Word,
+while the passage on suffering attributes human suffering to the child.
+Only together do they let the editor’s [passion rule](../../casaubon/corpus.py#L70-L71)
+attribute that suffering to the Word. Here even **one** answer needs
+both passages. No other registered witness supplies that pair of
+premises, so a count of agreements alone would miss this argument too.
 
 <a id="try-the-two-questions-side-by-side"></a>
 
@@ -387,6 +419,7 @@ grants.
 python3.12 -B -m casaubon catalog --case 01 'οὐκ ἦν'
 python3.12 -B -m casaubon run 01
 python3.12 -B dialogue.py --common Arius 325
+python3.12 -B -m unittest tests.test_warrant_scope_325
 python3.12 -B -m unittest tests.test_foundations_attribution tests.test_warrant_warrant_325 tests.test_warrant_warrant_Arius
 ```
 

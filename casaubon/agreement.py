@@ -473,8 +473,35 @@ def passage_choices(passages, partners, requirements, requests, *, verdicts=Fals
     return dict(eligible=eligible, missing=missing, fixed=fixed)
 
 
+def _suppliers(grants, support):
+    return [name for name, facts in grants.items() if support <= facts]
+
+
+def passage_supports(passages, partners, requirements):
+    """Attribute each minimal support available to the union of the passages.
+
+    As in passage_choices, map passage and partner names to direct grant
+    sets and supply theory.supports(...).requirements for the full vocabulary.
+    Pass only the partners to compare against the union.
+
+    Both inherited and distributed map (signed claim, sorted premise tuple)
+    to the passages and partners supplying that whole support. Distributed
+    means no single passage supplies it. Keep even supports with no partner.
+    """
+    pooled = frozenset().union(*passages.values())
+    result = dict(inherited={}, distributed={})
+    for claim, supports in requirements.items():
+        for support in supports:
+            if support <= pooled:
+                names = frozenset(_suppliers(passages, support))
+                kind = "inherited" if names else "distributed"
+                result[kind][claim, tuple(sorted(support))] = dict(
+                    passages=names, partners=frozenset(_suppliers(partners, support)))
+    return result
+
+
 def complex_data(grants, requirements):
-    routes = [dict(leaves=sorted(s), witnesses=[d for d, g in grants.items() if s <= g])
+    routes = [dict(leaves=sorted(s), witnesses=_suppliers(grants, s))
               for s in ordered(requirements)]
     facets = maximal(r["witnesses"] for r in routes)
     return dict(routes=routes, facets=list(map(list, facets)),
