@@ -393,6 +393,23 @@ of division, and Cairo connects that denial to the count of wills.
 No single witness yet connects the ends of this path. Combining the
 two passages adds exactly that connection, creating one loop.
 
+Now keep the council whole and separate the Cairo passages. On the
+editor’s reading, §8 alone supplies both will counts, two natural and
+one personal. Indeed, for every conclusion from Cairo, each minimal
+set of premises fits within a single passage. The difficulty comes
+when we ask for one citation to sustain two agreements. With
+Chalcedon’s [full confession](../../sources/05-chalcedon/case.json#L11-L25),
+§§4–5 reject division and §8 counts one subject. Neither passage
+supplies both agreements with Chalcedon.
+
+The [same test](../../tests/test_warrant_scope_2014.py) explains why,
+on the original three questions, the loop survives only when both
+documents are whole. At Cairo we must move from the denial of division
+in §§4–5 to the two natural wills in §8 to reach the council. At the
+council we must move from those wills back to the two natures to
+return to Chalcedon. Allowing each witness its own proof of an answer
+leaves both breaks in the route exactly where they were.
+
 A reader might object that an editor’s division of the *Exposition*
 has no force within a continuous profession of faith. If the earlier
 confession governs the later clauses, which part of it does the work?
