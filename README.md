@@ -1,37 +1,46 @@
 # Casaubon
 
-Cyril of Alexandria says that the [Word of God](docs/glossary/theology.md#the-word)
-suffered in the flesh and was crucified in the flesh. If crucifixion
-implies suffering, an editor might be tempted to cut the first clause.
-What would a historian lose?
+Casaubon applies the methods of analytic philosophy to theological
+arguments from late antiquity and the early Middle Ages. It takes
+no position on the truth of the doctrines it examines.
 
-We could still conclude that Christ suffered. But if our next question
-is what grounds Cyril and Gregory of Nazianzus shared for saying so,
-the very words we cut may be the ones we need.
+Writers often count on their readers to recognize the sense of a
+word or supply a missing step in an argument. Centuries later, we
+may have several plausible ways of doing so. We use formal logic
+to trace what follows from each reading and to see where a few
+words make all the difference.
 
-**Casaubon studies what happens to arguments as people quote, shorten
-and reinterpret them.** It lets readers try different readings of a
-passage and trace what follows from each. The project takes no position
-on the truth of the theological doctrines it examines.
+Cyril of Alexandria, for example, says that the
+[Word of God](docs/glossary/theology.md#the-word) suffered in the flesh
+and was crucified in the flesh. If crucifixion implies suffering,
+why keep the first clause?
+
+Even without it, we can infer that Cyril believed Christ suffered.
+What we risk losing is a way to see where his argument overlaps
+with that of Gregory of Nazianzus.
 
 [Where to start](#where-to-start) · [Who is the “we” in Genesis?](#who-is-the-we-in-genesis) · [Historical readings](docs/history/README.md) · [Research findings](docs/research/README.md) · [Interactive atlas](docs/atlas.html) · [Glossary](docs/glossary/theology.md)
 
 ## A triangle of agreements
 
 In [Letter 101](docs/studies/12-gregory.md), Gregory describes Christ
-as *capable of suffering* in the flesh. The adjective alone leaves
-open whether Christ *did suffer*. Suppose Gregory’s wider argument
-warrants that stronger reading. We can then cite both authors directly
-for the event, even if Gregory says nothing here about crucifixion.
+as *capable of suffering* in the flesh. If the wider letter warrants
+the stronger reading that Christ *did suffer*, we can cite both
+Gregory and Cyril directly for the event. This is where Cyril’s
+first clause matters. Without it we would have to infer suffering
+from the crucifixion, which Gregory’s selected passage leaves
+unmentioned.
 
 The second clause of Cyril’s [Twelfth Anathema](docs/research/agreement-topology.md#three-witnesses-three-grounds)
-connects him to a third witness. Cyril and the Second Council of
-Constantinople both affirm the crucifixion. In our first reading
-of the council we infer suffering from that statement. Gregory and
-the council therefore agree that Christ suffered, though they reach
-that conclusion on different grounds. What they share directly is
-another claim altogether. Both call Mary [*Theotokos*](docs/glossary/theology.md#theotokos),
-Mother of God.
+connects him to a third witness. Both Cyril and the Second Council
+of Constantinople affirm the crucifixion. If we take this as our
+only evidence for suffering in the council’s text, Cyril shares
+one argument with Gregory and another with the council.
+
+Gregory and the council reach the same conclusion by different
+routes. To see what they share directly, we can turn to the
+question of who was born of Mary. Both call her
+[*Theotokos*](docs/glossary/theology.md#theotokos), Mother of God.
 
 ```mermaid
 graph TD
@@ -43,25 +52,33 @@ graph TD
     G ---|"Mary is Theotokos"| K
 ```
 
-Each side of the triangle records grounds that two witnesses share.
-To fill the triangle we would need a single argument for either
-doctrine that all three share. Even the other nineteen passages in
-the collection cannot fill the gap with smaller triangles.
+Each side represents a shared argument, yet no single argument
+for either doctrine unites all three witnesses. Even the other
+nineteen documents in the collection cannot fill the gap with
+smaller triangles.
 
-The same loop appears when we replace Mary’s title with the claim
-that Christ had a human mind. Of the 2,080 pairs of claims we
-examined, **only these two leave a hole**. Both loops depend
-on the clause our editor was tempted to cut. Without it, Cyril and
-Gregory still agree that Christ suffered, but the side joining them
-disappears.
+Of the 2,080 pairs of claims we examined, **only two leave a hole**.
+The same triangle appears when we replace Mary’s title with the
+claim that Christ had a human mind. In both cases, cutting Cyril’s
+first clause erases the side joining him to Gregory.
 
-Now the council itself gives us reason to question the picture.
-[Anathema 3](docs/research/agreement-topology.md#what-did-the-council-itself-say)
-speaks of the sufferings Christ willingly endured in the flesh.
-If we record that affirmation directly, all three witnesses share
-it. **Shortening Cyril erases a side, while reading the council more
-fully fills the triangle.** Neither edit changes a single conclusion
-we draw from any one text.
+But were we right to leave suffering implicit in our account of
+the council? In [Anathema 3](docs/research/agreement-topology.md#what-did-the-council-itself-say)
+the council speaks of the sufferings Christ willingly endured in the
+flesh. If we record that affirmation directly, all three witnesses
+share it. **Shortening Cyril erases a side, while reading the council
+more fully fills the triangle.** Neither edit changes a single
+conclusion we draw from any one text.
+
+[The geometry of agreement](docs/research/agreement-topology.md)
+explores what happens if we read Gregory more cautiously or include
+Cyril’s affirmation of Mary’s title in his First Anathema. In one
+[experiment with combining texts](docs/research/agreement-topology.md#when-the-rank-hides-a-change-of-argument),
+a loop disappears and a different one forms. Counting loops alone
+would miss the change.
+
+<details>
+<summary>Try both edits in the interactive atlas</summary>
 
 The [interactive atlas](docs/atlas.html) opens with Cyril’s Greek.
 Choosing **Record only crucifixion** and then **Follow this reading
@@ -70,42 +87,41 @@ the missing side, and **553 · Anathema 3** fills the triangle.
 On GitHub, **Download raw file** saves the whole experiment for a browser.
 The [guide](docs/visualize.md) explains how to reproduce the edition.
 
-[The geometry of agreement](docs/research/agreement-topology.md)
-asks how the picture changes if we read Gregory more cautiously or
-include Cyril’s own affirmation of Mary’s title in his First Anathema.
-In a [merger experiment](docs/research/agreement-topology.md#when-the-rank-hides-a-change-of-argument),
-one loop disappears and a different one forms. Counting loops alone
-would miss the change.
+</details>
 
 ## Who is the “we” in Genesis?
 
-If a short quotation can hide a shared argument, can a longer one
-make two arguments look like one? Consider a dispute over a pronoun.
+A short quotation can hide an argument two authors share. Putting
+more of a text into a summary carries a risk of its own, especially
+when a speaker answers two different audiences.
 
-“Let **us** make a human being,” God says in [Genesis 1:26](docs/history/divine-plurals.md).
-One verse later the narrator switches to the singular, “and **he**
-created.” How did these two forms come to stand side by side? Whatever
-the history of the wording, we can trace a second history in the
-arguments readers built around those two verbs.
+In [Genesis 1:26](docs/history/divine-plurals.md), God says “Let **us**
+make a human being.” One verse later the narrator switches to the
+singular, “and **he** created.” Whatever the history of the wording,
+we can trace a second history in the arguments readers built around
+those two verbs.
 
 In [*Genesis Rabbah* 8.9](docs/history/divine-plurals.md#what-did-the-visitors-hear),
 visitors ask Rabbi Samlai whether the plural implies several gods.
-He points to the singular in the next verse. But even a reader
+He points to the singular in the next verse. Yet a reader quite
 satisfied that one God created humanity might still wonder why God
-said *us*. After the visitors leave, Samlai’s students press him for
-an answer of their own. This time he distinguishes the creation of
-Adam and Eve from the birth of their descendants, in which a man,
-a woman and the divine presence all take part.
+said *us*.
 
-Does the second answer explain the plural? **Only if “let us make”
-can look ahead to later generations.** Casaubon lets us
-[try the reading both ways](tests/test_warrant_adequacy.py).
-On that reading, a summary that combines Samlai’s two replies can
-refute the objection and explain the wording. **Neither audience heard
-that argument in full.**
+After the visitors leave, Samlai’s students press him for an answer
+of their own. This time he distinguishes the creation of Adam and
+Eve from the birth of their descendants, in which a man, a woman
+and the divine presence all take part. Does that account of later births
+explain the plural in the creation story?
 
-Would the plural at least imply a second worker? In [a passage preserved by
-Eusebius](docs/history/divine-plurals.md#the-sculptors-self-address),
+We can [try the reading both ways](tests/test_warrant_adequacy.py).
+Only if “let us make” looks ahead to later generations can we
+combine Samlai’s replies into an argument that both answers the
+visitors’ objection and explains the wording that prompted it.
+**Neither reply by itself does both.**
+
+What if the invitation concerns the making of the first human being
+alone? Even then, a speaker who says *us* need have no second worker
+in mind. In [a passage preserved by Eusebius](docs/history/divine-plurals.md#the-sculptors-self-address),
 a sculptor has worked out the proportions of a statue and prepared
 the bronze when he says, “Come, let us make.” He is addressing his
 own reason. The analogy turns on the double sense of the Greek
@@ -113,25 +129,27 @@ own reason. The analogy turns on the double sense of the Greek
 
 [Philo gives other makers a share of the work](docs/history/divine-plurals.md#why-would-a-creator-employ-help),
 yet [denies that God needs help](docs/laws/Patterns.md#does-a-maker-need-the-powers-he-employs).
-The distinction between addressing
-someone, assigning a task and needing assistance gives us a way to
-compare these readings. [At Babel](docs/history/babel.md), where God
-says “let us descend,” we can ask which explanations still work.
+Who is addressed, who acts and whose help is needed turn out to be
+three separate questions. They arise again [at Babel](docs/history/babel.md),
+when God says “let us descend.”
 
 ## When a theologian says “one,” what is being counted?
 
-At Alexandria in 362, one party spoke of one [*hypostasis*](docs/glossary/theology.md#hypostasis)
+Readers of Genesis had to decide how many makers a plural implied.
+At Alexandria in 362, the bishops faced the reverse problem. They
+knew the numbers but had to establish what each party was counting.
+
+One party spoke of one [*hypostasis*](docs/glossary/theology.md#hypostasis)
 and another of three. According to [Athanasius’s account](docs/studies/02-hypostasis.md),
 each accepted the other’s explanation. Those who said “one” meant
 the divine essence shared by Father, Son and Spirit, while those who
 said “three” were counting the persons themselves.
 
 The bishops could ask the speakers what they meant. When no such
-explanation survives, Casaubon’s [type system](docs/language.md) lets us
-try each reading in turn. If both speakers count essences, they
-contradict each other. If one counts persons and the other essences,
-the contradiction disappears. Deciding which reading fits the exchange
-takes us back to the texts.
+explanation survives, Casaubon’s [type system](docs/language.md) lets
+us try each reading in turn. We can see exactly when the two counts
+contradict each other, though we still need the texts to decide
+which reading fits the exchange.
 
 The [reader’s glossary](docs/glossary/theology.md) introduces the
 terms behind these debates, from *Theotokos* to the difference

@@ -1,23 +1,28 @@
 # What does “not made” deny?
 
 The [Nicene profession](../../sources/01-nicaea/README.md) contrasts
-begetting with making. A reader looking for the predicate `created(word)`
-in the Greek encounters a choice. The [catalog](../../sources/catalog.json)
-gives “not made” for *οὐ ποιηθέντα* in `nicaea-son`. To answer the question
-about creation, the editor takes making here to mean creating and identifies
-the Son with the Word. That decision supplies the signed denial
-`!created(word)` at [Profession §1, document 325](../../sources/01-nicaea/case.json).
-Hence the answer to the affirmative question is **OPPOSED**.
+begetting with making. Can an editor cite “not made” as evidence that
+the Word was never created?
 
-The [Greek text](https://www.fourthcentury.com/urkunde-24/) and the
-[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
-have separate citation cards. Both point back to Step 1 because *non factum*
-in `nicaea-latin` renders the same clause. If an editor left the relation
-between making and creating undecided, retaining every other Nicene grant
-but withholding this denial, neither sign would follow. That hypothetical
-reading would leave the question **OPEN** even with both transcriptions
-in view. Only the local catalog, glosses and mappings were consulted here.
-The external addresses identify sources for further review.
+On the exported card for [`nicaea-son`](../../sources/catalog.json),
+look for *οὐ ποιηθέντα* under **Transcription** and “not made” under
+**Gloss**. The crucial choice appears under **Editorial reading**.
+The editor understands making as creation and identifies the Son
+with the Word. On that reading,
+[Profession §1, document 325](../../sources/01-nicaea/case.json)
+supplies a starting premise, or *direct grant*, `!created(word)`.
+The `!` marks a denial. Since the fragment yields only the denial,
+the answer to `created(word)` is **OPPOSED**.
+
+Compare **Direct grant** on the cards for the
+[Greek text](https://www.fourthcentury.com/urkunde-24/) and the
+[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
+Both point to Step 1 because *non factum* in `nicaea-latin` renders
+the same clause. An editor could accept both transcriptions yet
+hesitate to equate making with creating. Without that denial the
+remaining Nicene premises yield neither sign, leaving the question
+**OPEN**. Only the local catalog, glosses and mappings were consulted.
+The edition links are for further review.
 
 ## Export one question
 
@@ -32,34 +37,34 @@ python3.12 -B -m casaubon.citation_export 431 'theotokos(mary)'
 python3.12 -B -m casaubon.citation_export Nestorius 'theotokos(mary)'
 ```
 
-The last two commands distinguish a gap in transcription from a gap in
-the argument. In `431`, three direct grants support the title through
-`birth` and `title`, although each grant is **UNCOVERED**. No catalog entry
-links that document and signed premise. In `Nestorius`, **OPEN** means
-neither sign follows in this fragment under the registered rules. There
-is no proof leaf to annotate. A missing proof says nothing about what
-the author maintained elsewhere.
+The last two commands ask whether Mary may be called Mother of God.
+In `431`, three direct grants support the title through `birth` and
+`title`. Each grant is **UNCOVERED** because no catalog excerpt links
+that document to that signed premise. In `Nestorius`, **OPEN** means
+neither sign follows under the rules for this fragment. There is no
+proof to annotate and no verdict on what the author held elsewhere.
 
 ## What can a reader cite for suffering?
 
-In [Leo’s letter to Flavian](../../sources/04-ephesus/README.md#god-suffered),
-V, opening paragraph, *crucifixus dicitur* gives the reader a verb of
-crucifixion. The local reading of [`leo-cross`](../../sources/catalog.json)
-identifies the Son with the Word and draws the human respect from the
-following contrast. That yields `crucified(word,human)` at Step 1.
-Although the gloss also mentions burial, the inference to suffering
-depends only on crucifixion. Step 2 names the rule `cross` and points
-back to that premise.
+On the `Leo28` excerpt card, **Question** names suffering while
+**Direct grant** names crucifixion. In
+[Leo’s letter to Flavian](../../sources/04-ephesus/README.md#god-suffered),
+V, opening paragraph, *crucifixus dicitur* says the Son “is said to
+have been crucified”. In [`leo-cross`](../../sources/catalog.json)
+the editor identifies the Son with the Word and draws the qualification
+“in His weak human nature” from the following contrast. This gives Step 1,
+`crucified(word,human)`. Step 2 infers suffering by the rule `cross`.
+The burial mentioned in the gloss plays no part in that inference.
 
-Why keep the step reference when the conclusion is already on the card?
 In [Cyril’s Anathema 12](../../sources/04-ephesus/case.json), the editor
 reads *παθόντα σαρκὶ* as a direct confession of suffering in the flesh.
-Recording only crucifixion would still yield suffering, but would hide
-what those words contribute to the argument. The selected proof therefore
-ends at Cyril’s direct grant. Conversely, [Constantinople II, Anathema 10](../../sources/06-one-nature/case.json)
-uses the same premise as Leo under the registered reading. Its card can
-share Leo’s inference while remaining **UNCOVERED**. Quoting Leo’s Latin
-there would give the council another witness’s words.
+Recording only crucifixion would preserve the conclusion but hide
+Cyril’s explicit words. The export therefore cites his direct grant.
+
+[Constantinople II, Anathema 10](../../sources/06-one-nature/case.json)
+shares Leo’s premise and inference under the registered reading.
+Its premise remains **UNCOVERED**. Copying Leo’s Latin into that gap
+would give the council another witness’s words.
 
 ## When a copied claim fails
 
@@ -82,21 +87,26 @@ The Python functions `render` and `render_pair` raise the original
 
 ## Read the proof
 
-The exporter accepts one exact document key and one [typed formula](../terms/README.md),
-including a leading `!` for denial. It uses the same forward closure as
-`python3.12 -B -m casaubon source`, with no speaker commitments or pooled
-documents. It visits the question and its opposite in order, keeping one
-proof per available sign. Premises precede their inference and a repeated
-signed claim keeps its number. Every linked passage appears in catalog
-order within its step. The finite proof and its excerpts are printed in
-full. The [argument map](../argument-map/README.md) also shows alternatives
-and blocked rules.
+The exporter takes one exact document key and one [typed formula](../terms/README.md),
+with a leading `!` for denial. Like `python3.12 -B -m casaubon source`,
+it starts from that document’s grants, without speaker commitments or
+pooling. It applies the rules in registry order until nothing new
+follows. This *forward closure* keeps the first proof of each sign,
+which is why Cyril’s direct grant takes precedence over `cross`.
 
-The Python interface returns the same content without the final newline.
-For a reading copy and a print copy, `render_pair` selects the proof and
-linked passages once. It returns two Unicode strings in the order
-`(plain text, standalone HTML)`. This example writes both as UTF-8 in
-the current directory, replacing files of the same names.
+The exporter visits the question before its opposite and numbers
+premises before inferences. A repeated signed claim keeps its number
+within the export. Each direct grant lists its excerpts in catalog
+order. The [argument map](../argument-map/README.md) shows alternatives
+and blocked rules. Neither export format fetches an edition or supplies
+text for a missing link.
+
+The Python interface omits the final newline. Each call reads the local
+catalog afresh. For two copies, `render_pair` selects the proof and
+excerpts once and returns two Unicode strings in the order
+`(plain text, standalone HTML)`. Both include the full selection.
+This example writes both as UTF-8 in the current directory, replacing
+files of the same names.
 
 ```python
 from pathlib import Path
@@ -110,18 +120,14 @@ denial = render("325", "!created(word)")
 direct = render("Leo28", "crucified(word,human)", html=True)
 ```
 
-Both interfaces use the registered direct grants first. When several
-rules could supply the same sign, closure keeps the first derivation
-it finds in successive passes through the rules in registry order.
-Each call reads the local catalog afresh. Neither format fetches an
-edition or supplies text for a missing link.
-
-Step numbers belong to this export. A signed denial differs from a
-constructive proof that no derivation exists. Backward certificate search
-and forward closure share grants and rules. [Agda](../../agda/README.md)
-checks emitted contexts. The exporter issues no certificate. For the
+Step 1 in the Nicene export gives the denial. A constructive proof
+that no affirmation follows requires a separate argument. The exporter
+issues no certificate. Backward certificate search uses the same grants
+and rules as forward closure, and [Agda](../../agda/README.md) checks
+the proofs in the emitted contexts. For the
 [Defender’s original question](../../sources/01-nicaea/dialogue.txt#L10),
-the [crosswalk](../crosswalk/README.md) locates the bundled answer.
+the [crosswalk](../crosswalk/README.md) locates both proofs in the
+bundled certificate.
 
 ## Reproduce the print specimen
 
