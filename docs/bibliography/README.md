@@ -2,56 +2,59 @@
 
 # Which edition does a citation actually identify?
 
-At John 15:26 the local Latin text reads *Spiritum veritatis, qui a
-Patre procedit*. Every letter and even the comma agree with the
-catalog excerpt. Yet the catalog cites the **Nova Vulgata**, while
-the local volume is the **Clementine Vulgate**. A reader checking
-the quotation could confirm every word and still cite the wrong edition.
+At John 15:26 the **Clementine Vulgate** in Casaubon reads *Spiritum
+veritatis, qui a Patre procedit*. Even the comma agrees with the
+catalog excerpt. Why would citing the Clementine here mislead a reader
+trying to check the catalog’s Latin?
 
-The Greek presents the converse difficulty. For the same ancient work,
-the *Gospel according to John*, the catalog and the local Greek volume
-both name the printed edition of Westcott and Hort (1881). Yet the
-two digital texts differ in how they present the verb of procession.
-The catalog gives *ἐκπορεύεται* in the row it attributes to Bible Hub.
-The local file has *εκπορευεται*. It derives from Maurice A. Robinson’s digital text,
-maintained by Ulrik Sandborg-Petersen. The [local transcription history](../../sources/_texts/README.md)
-explains how the importer converted Latin keyboard characters to Greek
-and joined wrapped lines without supplying accents.
+Follow the citation for `john-spirit`. The **work** is the *Gospel
+according to John*. The **edition** cited for the Latin is the
+**Nova Vulgata**. The locator
+“15:26, relative clause” singles out the **passage** within it.
+Finding those words in the Clementine still leaves the wording of
+the cited edition unchecked.
 
 | Catalog excerpt | Edition as cited | Bibliography key | Local text at John 15:26 |
 | --- | --- | --- | --- |
 | [`john-spirit-grc`](../../sources/catalog.json#L354-L366) | [Westcott and Hort 1881 row, via Bible Hub](https://biblehub.com/texts/john/15-26.htm) | `ed-111757e56c58ad80e734` | [Robinson, Westcott and Hort](../../sources/_texts/john-wh.txt#L681) |
 | [`john-spirit`](../../sources/catalog.json#L206-L220) | [Vatican · Nova Vulgata, Latin translation](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html) | `ed-5753427d58ba2aa213c8` | [Clementine Vulgate, eBible.org latVUC](../../sources/_texts/john-clementine.txt#L681) |
 
-Ignoring accents lets us find the Greek clause in the local text.
-Even an exact match in Latin cannot identify the edition.
-**A bibliography key identifies the catalog’s citation.** It groups
-the work, language, edition label and URL exactly as supplied. The
-year 1881 survives inside a label. The index has no separate fields
-for author, date or publisher, and the key tells us nothing about
-the history of a local file.
+In the Greek row, both sources name Westcott and Hort (1881), yet the
+catalog gives *ἐκπορεύεται*
+in the row it attributes to Bible Hub, while the local text reads
+*εκπορευεται*. We can find the clause by ignoring accents. Why are they
+missing? The [local transcription history](../../sources/_texts/README.md)
+traces the file to Maurice A. Robinson’s digital text, maintained by
+Ulrik Sandborg-Petersen. The importer converted Latin keyboard characters
+to Greek and joined wrapped lines without adding accents.
+
+**A bibliography key identifies the catalog’s citation.** The year
+1881 survives in the edition label, but the index has no separate
+fields for author, date or publisher. The label alone cannot tell
+us how a digital copy was made.
 
 ## Which clause supplies the premise?
 
-Only the Latin row leads to [document `John1526`](../../sources/13-procession/case.json#L4-L12).
-The editor takes *qui a Patre procedit* to name the Father as a source
-of procession and records `proceeds(spirit,father)` directly. The
-earlier verb of sending supplies no second premise. The Greek excerpt
-has a reading in the catalog but no registered document. Neither local
-volume adds a premise.
+The catalog glosses the Latin as “The Spirit of truth, who proceeds
+from the Father.” Only this row links to [document `John1526`](../../sources/13-procession/case.json#L4-L12).
+Here the editor records a *grant*, a premise taken directly from the
+passage. The words *qui a Patre procedit* supply
+`proceeds(spirit,father)`. The earlier verb describes sending, so it
+supplies no second premise about procession. The Greek has an editorial
+reading but no registered document, and neither local volume adds a grant.
 
-On an exclusive reading, the Father would be the *sole* source.
-The selected fragment leaves `soleorigin(spirit,father)` **OPEN**,
-since neither that claim nor its denial follows. The
-[study of procession](../studies/13-procession.md) asks what further
-evidence would settle the Son’s role. A second citation can also
-leave the evidence for a claim unchanged, as it does at Nicaea.
+Reading “from the Father” as “from the Father alone” would make the
+Father the *sole* source. The editor takes the clause to name a source
+without excluding another. Under the registered rules neither
+`soleorigin(spirit,father)` nor its denial follows from this fragment,
+so the question remains **OPEN**. The [study of procession](../studies/13-procession.md)
+asks what further evidence would settle the Son’s role.
 
 ## Follow one denial
 
-Does the Latin *non factum* give us an independent reason to deny
-that the Word was created? The [catalog](../../sources/catalog.json)
-gives the Greek profession and its Latin rendering separate citations.
+At Nicaea the [catalog](../../sources/catalog.json) links both the Greek
+profession and its Latin rendering to the council’s claims. Does
+*non factum* give us a second reason to deny that the Word was created?
 
 | Excerpt | Edition key | Edition locator | Phrase |
 | --- | --- | --- | --- |
@@ -60,43 +63,43 @@ gives the Greek profession and its Latin rendering separate citations.
 
 Both excerpts lead to **Profession §1** in the [mapping of Nicaea](../../sources/01-nicaea/case.json#L4-L13).
 Its [document URL for `325`](https://www.papalencyclicals.net/councils/ecum01.htm)
-differs from both edition URLs. Reading making as creation, the editor
-grants `!created(word)` once, so the answer to `created(word)` is
-**OPPOSED**. Counting the translation as another vote would duplicate
-the premise. A reader who distinguishes making from creation has
-reason to reconsider the grant itself. Removing an excerpt link alone
-leaves that denial in place.
+differs from both edition URLs. The Latin translates the same clause,
+so counting it twice would duplicate the premise. The editor identifies
+the Son with the Word and reads “not made” as a denial of creation.
+That one grant, `!created(word)`, makes the answer to `created(word)`
+**OPPOSED**.
 
-The denial is a signed premise. A constructive proof that no derivation
-of the affirmative claim exists requires a separate argument.
+A reader who distinguishes making from creation has reason to reconsider
+the grant itself. Removing an excerpt link alone leaves it in place.
+
+The `!` marks a signed denial. A constructive proof that no derivation
+of the affirmative exists requires a separate argument.
 [Agda](../../agda/README.md) checks verdicts in emitted contexts only.
 
 ## Use the structured index
 
-The following examples run offline from the repository root with
-Python 3.10 or newer. The [bibliography](../../casaubon/bibliography.py)
-reads the catalog and registry in full and writes UTF-8 to standard
-output. Its Markdown view lists citations first, then indexes the same
-excerpt IDs by document and grant. URLs appear as CommonMark code
-spans. No external edition or document was consulted.
+Run the examples offline from the repository root with Python 3.10 or
+newer. The [bibliography](../../casaubon/bibliography.py) reads the full
+catalog and registry and writes UTF-8 to standard output. Markdown lists
+citations first, then indexes excerpt IDs by document and grant. URLs
+appear as CommonMark code spans. No external edition or document was
+consulted.
 
 ```sh
 python3.12 -B -m casaubon.bibliography
 python3.12 -B -m casaubon.bibliography --json
 ```
 
-If validation fails, both commands exit with status 2 and leave standard
-output empty. After the usage message, the error detail occupies one
-printable line on standard error. For example, if a catalog grant contains
-a line feed between `a` and `b`, the diagnostic shows `a\nb` alongside the
-catalog path and entry number. A literal backslash followed by `n` gives
-`a\\nb`. Escaping nonprintable characters and doubling backslashes keeps
-the rest of the term visible even in a log that retains only the error line.
+On validation failure both commands exit with status 2 and leave
+standard output empty. After the usage message, one printable line on
+standard error gives the details. For a catalog grant with a line feed
+between `a` and `b`, it shows `a\nb` alongside the catalog path and
+entry number. A literal backslash followed by `n` gives `a\\nb`.
+These escapes keep the whole term visible even in a one-line log.
 
-**John 15:26.** The index includes the editorial reading. The catalog
-adds the transcription and gloss, while the local reader shows the
-surrounding verse in each volume. The final query uses only the
-registered fragment.
+**John 15:26.** To check the index’s editorial reading, compare the
+catalog transcription and gloss with the surrounding verse in each
+local volume. The last query uses only the registered fragment.
 
 ```sh
 python3.12 -B -m casaubon catalog john-spirit
@@ -128,21 +131,20 @@ print(row["locator"], doc["mapping"])
 print(bibliography.format_markdown(data))
 ```
 
-`build` returns the same structure as decoding `--json`. Its inputs are
-validated catalog passages and their registry. Duplicate excerpt IDs, missing
-documents and stale grant links raise `ValueError`. With a subset, gaps
-describe only the supplied inputs. Paths identify the repository layout.
-`format_markdown` expects the result of `build`.
+`build` takes validated catalog passages and their registry and returns
+the structure obtained by decoding `--json`. Duplicate excerpt IDs,
+missing documents and stale grant links raise `ValueError`. Paths
+follow the repository layout. `format_markdown` takes the result of `build`.
 
-* Each item in `editions` groups an exact tuple of work, language,
-  edition label and edition URL, sorted in that order. Its key is `ed-`
-  plus the first 20 lowercase hex digits of SHA-256 over the UTF-8 JSON
-  array of those four strings with `ensure_ascii=False` and
-  `separators=(",", ":")`. A collision within one export raises an error.
-  Changing the tuple changes the key. Adding a locator or reordering
-  records leaves it stable. The Nova Vulgata records `john-word-la` and
-  `john-spirit` share a URL but use distinct labels. These groups cannot
-  establish how many historical editions existed.
+* `editions` groups citations by work, language, edition label and
+  edition URL, matching exactly and sorting in that order. The Nova
+  Vulgata records `john-word-la` and `john-spirit` share a URL but
+  have different labels, so counting groups cannot tell us how many
+  historical editions existed. The key is `ed-` plus the first 20
+  lowercase hex digits of SHA-256 over the UTF-8 JSON array of those
+  four strings with `ensure_ascii=False` and `separators=(",", ":")`.
+  Changing those strings changes the key. Adding a locator or reordering
+  records leaves it stable. A collision within one export raises an error.
 * Each edition lists `excerpts` by ID, with catalog locator, editorial
   reading, document key and direct grants in catalog order. The reading
   for `cyril-birth` records limited access to the indexed passage.
@@ -157,19 +159,18 @@ describe only the supplied inputs. Paths identify the repository layout.
 
 ## Limits
 
-The index performs no inference and cannot verify a translation.
-An empty list describes a gap in coverage. It tells us nothing about
-a writer’s position. Both inputs are read into memory without truncation.
+A gap describes only the supplied inputs, which may be a subset.
+It tells us nothing about a writer’s position. The index reads both
+inputs into memory without truncation, draws no inferences and cannot
+verify a translation.
 
-Markdown grant rows begin with a fixed label so locators such as
-`+ Profession §1`, `- Profession §1` and `1. Introduction` stay literal
-inside the row. Leading spaces use nonbreaking space references.
-Within catalog and registry locators, browsers normally collapse a run
-of ASCII spaces into one. To keep the spacing visible, Markdown leaves
-the first space between words unchanged and writes each additional
-space as `&#160;`. For example, `A B` stays `A B`, while a locator with
-two spaces between the letters becomes `A &#160;B`. JSON preserves the
-original strings.
+Markdown starts grant rows with a fixed label so locators such as
+`+ Profession §1`, `- Profession §1` and `1. Introduction` stay literal.
+Leading spaces use nonbreaking space references. Browsers normally
+collapse runs of ASCII spaces in catalog and registry locators. To
+preserve spacing between words, Markdown keeps the first space and
+writes each additional one as `&#160;`. Thus `A B` stays `A B`, while
+two spaces give `A &#160;B`.
 
 In rendered Markdown, a single backslash introduces a nonprintable
 character escape and each literal backslash appears twice. For example,
