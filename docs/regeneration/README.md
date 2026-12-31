@@ -1,17 +1,16 @@
 # Regenerating the Agda pair
 
-In the closing anathemas of Nicaea the council quotes a claim about
-the Son, πρὶν γεννηθῆναι οὐκ ἦν.
-The [catalog entry for the second reported proposition](../../sources/catalog.json#L64-L78)
-glosses it as “Before he was begotten he was not.” We learn that the
-council condemns the claim only from the accompanying note, since the
-excerpt omits the frame. **If an editor mistook the quoted
-voice for the council’s own, could both generated files still pass
-their checks?**
+In the closing anathemas of Nicaea we read a claim about the Son,
+πρὶν γεννηθῆναι οὐκ ἦν. The
+[catalog entry for the second reported proposition](../../sources/catalog.json#L64-L78)
+glosses it as “Before he was begotten he was not.” Only the accompanying
+note tells us that the council condemns the claim. The excerpt omits
+the words that frame the quotation.
 
-They could, if the catalog and the case mapping agreed on the mistake.
-The regenerated proofs would then show agreement between Arius and
-the council on the very point at issue.
+**Could both generated files pass their checks if an editor mistook
+the quoted voice for the council’s own?** Yes. If the catalog and case
+mapping agreed on that reading, the proofs would faithfully reproduce
+a mistaken agreement between the council and Arius.
 
 ## Where does the denial enter?
 
@@ -26,61 +25,61 @@ absence. The negative force of οὐκ already belongs to the proposition
 The [mapping of the two passages](../../sources/01-nicaea/case.json#L14-L28)
 therefore gives `Arius` that proposition and `325`, Closing anathemas §2,
 its denial, `!priorabsence(word)`. The exclamation mark records the
-council’s rejection of the quoted assertion. The [catalog check](../../casaubon/catalog.py#L55-L70)
-would catch a change to an affirmation in the Nicene entry alone,
-since the document must grant the listed sign directly. It cannot
-decide which sign the framing warrants. The [study of the two voices](../studies/01-nicaea.md#the-voice-in-the-anathema)
-considers what we could say if we knew only that the council was quoting.
+council’s rejection of the claim. As the [study of the two voices](../studies/01-nicaea.md#the-voice-in-the-anathema)
+explains, knowing that the bishops quoted it would still leave open
+whether they approved.
+
+Change only the Nicene catalog entry to an affirmation and the
+[catalog check](../../casaubon/catalog.py#L55-L70) fails because the
+document mapping must grant that sign directly. Change both and the
+discrepancy disappears.
 
 ## What survives regeneration?
 
 In the [exchange between two invented readers](../../sources/01-nicaea/dialogue.txt#L3-L11),
 Reader accepts only the letter and Defender only the creed. Asked about
-prior absence, Reader gets `SUPPORTED` and Defender `OPPOSED`. When they
-pool their grants, the answer is `BOTH`. Each contributes a different
-sign. A comparison confined to conclusions they share would retain
-neither sign. In fact, [exchanging the two attributions](../research/attribution.md)
-would leave both the comparison and the pooled answer unchanged.
-To see who denies the claim we need an answer tied to a name.
+prior absence, Reader gets `SUPPORTED` and Defender `OPPOSED`. Pooling
+their evidence gives `BOTH`, while a comparison of conclusions they
+share retains neither sign. [Exchanging the two attributions](../research/attribution.md)
+would leave both results unchanged. To see who denies the claim,
+follow Defender’s answer across the two files.
 
-The [interpreter](../../casaubon/dialogue.py#L112-L146) starts with the
-grants and applies rules until no new signed claims follow. The
+[Councils.agda](../../agda/Councils.agda#L95-L100) defines the steps
+a proof may use. Accepting the creed lets Defender use `from-325-5`
+to prove the denial. In `Sessions.agda`, [Defender’s certificate](../../agda/Sessions.agda#L57-L66)
+uses that step. To establish `OPPOSED` it must also rule out every
+proof of the affirmation. Defender has neither Arius’s letter nor a
+local assumption of the claim, so any such proof would lead to an
+impossibility (the empty type `⊥`). In the [pooled certificate for line 11](../../agda/Sessions.agda#L78-L91),
+the letter supplies the affirmation through `from-Arius-2` alongside
+the council’s denial.
+
+**Regenerate the files together** because changing what a passage
+supplies can change both the available steps and the answers that
+depend on them. The [interpreter](../../casaubon/dialogue.py#L112-L146)
+works forward from the grants until nothing new follows. The
 [certificate generator](../../casaubon/certify.py#L240-L321) works
-backwards from each sign and rejects a verdict that disagrees with
-its search. Both searches use the same premises and rules. Here the
-[constructors in Councils.agda](../../agda/Councils.agda#L95-L100)
-supply the two signs directly. Given the corresponding book,
-`from-Arius-2` proves the affirmation and `from-325-5` the denial.
+backward from both signs and rejects a conflicting verdict. Both
+use the same premises and rules.
 
-Why does [Defender’s certificate](../../agda/Sessions.agda#L57-L66)
-need more than the council’s denial? To establish `OPPOSED`, it must
-also show that any derivation of the affirmation would lead to the
-empty type `⊥`. Defender has neither a local grant nor Arius’s letter.
-In `Sessions.agda` the [pooled certificate for line 11](../../agda/Sessions.agda#L78-L91)
-uses the letter to supply precisely that missing proof. The denial
-survives alongside it.
+Agda checks the proofs against the grants and questions **as emitted**.
+Within a fixed calculus, [verdict uniqueness](../../agda/StatusLaws.agda#L13-L29)
+rules out different certified verdicts for the same question under the
+same grants. Reading the quotation as assent changes the calculus
+itself. If `from-325-5` supplied an affirmation instead, Defender
+and the pool would both get `SUPPORTED`.
 
-Agda checks these proofs against the grants and questions **as emitted**.
-Within the same calculus, [verdict uniqueness](../../agda/StatusLaws.agda#L13-L29)
-rules out two different certified verdicts for the same grants and
-question. Reading the quotation as assent would change the Nicene
-constructor itself. With the denial replaced by an affirmation,
-Defender and the pool would both yield `SUPPORTED`.
-
-The distinction between checking the pair and checking the whole
-collection matters here. In a separate handwritten example,
-[`quotedAnswer`](../../agda/Attribution.agda#L399-L420) uses
-`from-325-5` to prove the denial. An affirmation in its place would
-break that proof even if the regenerated pair matched the generator
-byte for byte and type-checked. This gives us a way to detect a
-departure from an earlier reading. Whether that reading does justice
-to the passage, and whether the software captured the intended speaker,
-grants and question, still require review.
+The handwritten proof [`quotedAnswer`](../../agda/Attribution.agda#L399-L420)
+still needs `from-325-5` to prove a denial. Checking the whole collection
+would catch that broken step even if the regenerated pair matched the
+generator byte for byte and passed Agda on its own. To judge the earlier
+reading, return to the words framing the quotation. Check the speaker,
+grants and question against the transcript as well.
 
 ## Checking and regenerating the pair
 
 From the repository root with Python 3.10 or later, replay the case
-and compare the checked-in files with a fresh rendering.
+and check the pair for the whole collection.
 
 ```sh
 python3 -m casaubon run 01
@@ -90,8 +89,9 @@ python3 -m casaubon check
 The [generator](../../casaubon/make_cases.py#L109-L135) validates the
 corpus and catalog, replays all examples and renders both modules before
 writing. The read-only comparison (`python3 -m casaubon check` or
-`python3 -m casaubon.make_cases --check`) checks both files byte for
-byte without staging files or invoking Agda.
+`python3 -m casaubon.make_cases --check`) compares each file byte for byte
+with its fresh rendering. It stops at the first mismatch and names the
+file and line, without staging files or invoking Agda.
 
 After an intentional input change, regenerate both modules together.
 Review the changes against the passages and transcript, then repeat
