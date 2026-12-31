@@ -1,103 +1,102 @@
 # Do two natural wills imply two operations?
 
-The human will follows the divine. In the [local account of
-Constantinople III](../../sources/07-wills/README.md), that agreement
-leaves two wills to count. Does each also require a distinct operation?
-If so, an editor who had already recorded the two wills might think
-the second numeral dispensable.
+In the [local account of Constantinople III](../../sources/07-wills/README.md),
+Christ’s human will follows his divine will. Although the wills
+agree, the council distinguishes two powers of willing. It also counts two
+*operations*, the natural powers by which Christ acts. Could an editor
+omit the second numeral and trust a reader to infer it from the first?
 
 The [mapping of the Exposition](../../sources/07-wills/case.json#L8-L21)
-for `681` gives one subject and two natures following the five synods.
-Under “natural volitions and action” it grants two natural wills and
-two operations separately, alongside concord and the denial of opposition.
-I use this mapping and summary. The [linked council edition](https://www.papalencyclicals.net/councils/ecum06.htm)
-remains unconsulted.
+for `681` records one acting subject and two natures in the passage
+following the five synods. Under “natural volitions and action” it
+records the two counts separately, along with concord and the denial
+of opposition. I use this mapping and summary. The [linked council edition](https://www.papalencyclicals.net/councils/ecum06.htm)
+remains unconsulted. The [case study](../studies/07-wills.md) takes up
+the separate question of a personal will.
 
-With both counts in place, the rules exclude one on each axis. In a
-trial withholding only `count(operations,two)`, neither one operation
-nor two can be affirmed or denied from the remaining fragment. The same
-silence follows for natural wills if we restore the operations and
-withhold the will count instead. This is what **OPEN** means here.
-The [case study](../studies/07-wills.md) also asks about the personal
-will of the acting subject. Both counts at issue here concern natural
-faculties.
+In Casaubon a count of two excludes one of the same kind.
+Withhold just `count(operations,two)` and both one operation
+and two are **OPEN**. The remaining clauses and rules support
+neither answer nor its denial. Restoring that premise and withholding
+the will count leaves the same gap for natural wills.
 
 ## Which way must the inference run?
 
-Suppose each nature supplies one occurrence of each kind, and we count
-only the distinct values those occurrences take. Two occurrences may
-share a value. A single subject bears them all. Even if each will
-determines the operation of its own nature, both wills could lead to
-the same operation. What rules out that possibility is the **reverse**
-condition. If each operation determines its nature’s will, a shared
-operation would have to yield two different answers. With only two
-places available, the operations must therefore number two.
+Try an extra rule outside Casaubon’s calculus. Give each nature a
+*slot* for one will and one operation, counting a power entered twice
+only once. One subject exercises them all.
 
-This argument is an instance of
+Suppose the will tells us which operation belongs beside it. We could
+still enter the same operation beside both wills and give each will
+a definite answer. Now read **backwards**. If the operation must
+identify the will of its own nature, a shared operation would have
+to identify two different wills. Since the rule allows only one
+answer and we have only two slots, there must be two operations.
+
+This is an instance of
 [`FacultyMap.reflectsTwo`](../../agda/Independence.agda).
-In fact, for the number alone it suffices that some function from
-operations to wills reach every will. Such a function is called a
-surjection. It could exchange the divine and human assignments.
-Requiring the function to respect both origins already guarantees
-surjectivity, since each will occurs somewhere. The
-[two-slot classification](../../agda/README.md#what-forces-two-natural-wills)
+For the number alone it suffices to assign each operation to one
+will and reach every will. Such a function is called *onto*, or a
+*surjection*. One operation cannot reach both wills, though two can
+even if we exchange their human and divine assignments. Respecting
+both origins guarantees coverage because every will occurs somewhere.
+The [two-slot classification](../../agda/README.md#what-forces-two-natural-wills)
 and the [study of links between classes](../studies/07-wills.md#can-refinement-connect-the-two-counts)
-explain the resulting inequality.
+explain why the count on the receiving end cannot be larger.
 
-How much of the correspondence must an editor actually specify?
-Two slots conceal a difficulty. Once we know there are two wills we
-also know which occurrences are distinct. With three slots and two
-wills we would have to ask which pair shares a will. The third slot
-below is a mathematical test of the inference, with no third nature
-attributed to the council.
+Two wills in two slots leave no doubt about which entries differ.
+In three slots, which pair shares a will? The third slot tests the
+inference without attributing a third nature to the council.
 
 ## The cost of leaving an origin unspecified
 
-Let $W$ and $E$ assign a will and an operation to each of $n$ slots,
-where $n ≥ 1$. Write $a$ for the number of distinct wills. A forward
-function sends wills to operations and a reverse function sends operations
-to wills. Both are total on the values that occur. They can be chosen
-independently. At each slot $i$ in a set $F$ we require the forward function
-to send $W(i)$ to $E(i)$. At each slot in $R$ we require the reverse function
-to send $E(i)$ to $W(i)$. Either function may separately be required to be
-onto. How many distinct operations can there be under these conditions?
+Let $W$ and $E$ assign a will and an operation to each of $n ≥ 1$
+slots. Choose two functions independently, each defined on all
+values in use and returning only values in use. The forward function
+takes wills to operations and must send $W(i)$ to $E(i)$ at every
+slot $i$ in a set $F$. The reverse function takes operations to
+wills and must send $E(i)$ to $W(i)$ in a set $R$. Either or both
+may be required to be onto.
 
-For fixed $W$, let $w(S)$ count the different wills represented in $S$.
-**Every integer between the following bounds occurs.**
+Fix $W$. Let $a$ count all distinct wills and $w(S)$ the distinct
+wills in a set of slots $S$. **Every integer between these bounds
+is a possible number of operations.**
 
 * The lower bound is $\max(1, w(R))$, replaced by $a$ if the reverse function must be onto.
 * The upper bound is $n - |F| + w(F)$, replaced by $a$ if the forward function must be onto.
 
-The reverse prescriptions distinguish operations wherever R exhibits
-different wills. The forward prescriptions allow at most one operation
-per will inside F, while every remaining slot could contribute a fresh
-operation. Surjectivity in either direction imposes the corresponding
-inequality on the whole sets of values.
+In $R$, different wills need different operations to read them back.
+Even when $R$ is empty we have at least one slot to fill. In $F$,
+each will allows only one operation, but the $n - |F|$ slots outside
+it can each add a fresh one. An onto function needs at least as many
+inputs as outputs, which explains both replacements.
 
-To see that these limits are sharp, start with operations grouped
-exactly like wills. To go below $a$, keep separate the will classes
-represented in R and merge the others one at a time into a represented
-class (or into one chosen class if R is empty). Each will still determines
-an operation, and each merged group has at most one prescribed reverse
-output. The forward map is onto. This construction covers every smaller
-allowed count because a reverse surjection would forbid any decrease.
+Group slots sharing a will into a *class*. Give each class its own
+operation, starting the count at $a$. To lower the count, keep
+the classes represented in $R$ separate and merge the others one by
+one into a represented class. If $R$ is empty, choose one class to
+absorb the rest. Each operation has at most one required answer in
+reverse, and the forward function still reaches every operation.
+A reverse surjection would forbid any decrease.
 
-To go above $a$, split off individual slots outside F, leaving together
-all members of each class in F. In classes missing F entirely, one
-slot stays behind. This yields exactly w(F) groups meeting F and
-n − |F| singleton groups outside it. Each operation still determines
-its will, reaching every will, and each will has at most one prescribed
-forward output. In either construction unconstrained inputs may take
-any available output. Interchanging wills and operations gives the
-same result in the other direction. This finite interval theorem is
-a paper argument beyond the Agda classification.
+To raise the count, start again at $a$. Give slots outside $F$ fresh
+operations one at a time, keeping each class together inside $F$.
+In a class missing $F$ entirely, leave one slot with its original
+operation. We finish with $w(F)$ groups meeting $F$ and $n - |F|$
+single slots outside it. Each will has at most one required forward
+answer, and reading backwards still reaches every will. Forward surjectivity would forbid any increase.
+
+Each step changes the count by one. Where coverage is optional,
+unconstrained inputs may take any available output. Interchanging
+wills and operations gives the same result in reverse. This finite
+interval theorem is a paper argument beyond the Agda classification.
 
 ## Knowing the number or knowing the pair
 
-For W = 001 the first two slots share a will. Digits in the first two
-columns name required slots starting at zero. A dash leaves the function
-free and a star requires only surjectivity. Assignments count partitions
-of the labelled slots, ignoring renamings of operations.
+For $W = 001$, slots 0 and 1 share a will. Digits in the first two
+columns mark required slots, starting at zero. A dash leaves the
+function free and a star requires only surjectivity. Assignments
+count groupings of labelled slots up to renaming operations.
 
 | Forward | Reverse | Possible operation counts | Assignments |
 | --- | --- | --- | --- |
@@ -108,80 +107,75 @@ of the labelled slots, ignoring renamings of operations.
 | * | * | 2 | 3 |
 | 02 | 01 | 1, 2, 3 | 5 |
 
-The two rows giving only two operations differ over E = 010.
-Surjections exist both ways between the two pairs of values, yet
-the first will would have to yield different operations at slots 0
-and 1. The fourth row excludes this assignment and forces E = 001
-up to renaming. Switching the two sets of slots in that row loses
-even the number. The forward inputs are now distinct and the two
-reverse prescriptions ask for the same will, so neither can fail.
+The fourth and fifth rows both force two operations. In the fourth,
+the shared will at 0 and 1 requires a shared operation there.
+Reading backwards at 0 and 2 keeps their operations distinct. This
+leaves only $E = 001$ up to renaming. In the fifth, any pair can share.
+Even $E = 010$ admits surjections both ways, though the first will would give
+different answers at 0 and 1.
 
-The bounds give a minimality test. For $a < n$, preventing an increase
-requires either forward surjectivity or **every slot in every repeated
-will class** in F. Otherwise a missing occurrence can split off.
-For $a > 1$, preventing a decrease requires either reverse surjectivity
-or **one representative of each will class** in R. Otherwise an unseen
-class can merge. At $a = n$ the upper bound needs no premise, and at
-$a = 1$ the lower bound needs none. Thus for 001 there are six
-inclusion-minimal choices, combining forward `*` or 01 with reverse
-`*`, 02 or 12.
+Exchanging 01 and 02 in the fourth row loses even the number.
+The forward inputs now differ and both reverse requirements ask
+for the same will, so neither direction restricts the assignment.
 
-If only the number $a$ survives, the editor must choose requirements
-that work for **every** W with that count. Any omitted slot could
-belong to a repeated class when $a < n$, or be the sole member of a
-class when $a > 1$. Each needed direction therefore requires either
-surjectivity or all slots. For two wills in three slots the six choices
-become four. For two wills in two slots only the reverse direction
-matters. This is why the second numeral in the Exposition carries
-evidence of its own. Even the weaker numerical bridge would need a
-warrant beyond the unity of the subject and the agreement of the wills.
+The constructions show exactly what we can omit. Without forward
+surjectivity, preventing an increase requires **every slot in each
+repeated will class** in $F$. Any missing member could split off.
+Without reverse surjectivity, preventing a decrease requires **one
+representative of each class** in $R$. An unseen class could otherwise
+merge. At $a = n$ no split is possible and at $a = 1$ no merger is
+possible, so the corresponding requirement drops out. For 001 this
+gives six minimal choices, combining forward `*` or 01 with reverse
+`*`, 02 or 12. Dropping any requirement lets the counts differ.
+
+An editor who knows only $a$ must cover **every** arrangement with
+that count. Any omitted slot could belong to a repeated class when
+$a < n$, or stand alone when $a > 1$. Each needed direction therefore
+requires either all slots or surjectivity. For two wills in three
+slots the six choices become four. Back in the *Exposition*, the
+two wills already fill both slots, so only a merger needs ruling
+out. Neither the unity of Christ nor the agreement of his wills
+supplies the reverse condition.
 
 ## Can we take the participants as our slots?
 
+Consider counting acts of fashioning by asking who takes part.
 In the [extract preserved by Eusebius, *Against Marcellus* 2.2.37](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L785),
 the Father says “let us make a human being” to the Word. The phrase
-*ὁ συμπαρών τε καὶ συμπλάττων* goes further than the address. It
-describes the Word as present and fashioning alongside. The extract
-even excludes another god capable of fashioning with the Father.
-Counting two participants in the description therefore commits us
-neither to two gods nor to two distinct acts of fashioning. The
+*ὁ συμπαρών τε καὶ συμπλάττων* goes beyond the address by describing
+the Word as present and fashioning alongside. The extract even excludes
+another god capable of fashioning with the Father. Two participants
+commit us neither to two gods nor to two distinct acts. The
 [surrounding quotations](../history/divine-plurals.md#the-sculptors-self-address)
-matter here because Eusebius is transmitting an argument he contests.
+matter because Eusebius transmits an argument he contests.
 
-The [local reading](../../casaubon/plurals.py) records the Father as
-speaker, the Word as addressee and both as engaged in the same work
-on the human figure. Take the Father as the reference person and
-restrict attention to this occasion of fashioning. We can now ask
-what the editor has assumed in recording joint work. Give each
-participant one label for the operation performed. **Giving both
-the same label** interprets fashioning alongside as participation
-in a single act. A reader who takes the verb to describe coordinated
-contributions to one product could give them different labels.
-That reading revises the joint attribution while keeping the address,
-the two participants and the human figure fixed. An explicit distinction
-between what each fashions, or an affirmation of the numerical identity
-of their action, would help decide between them.
+The [local reading](../../casaubon/plurals.py) credits speaker and
+addressee with joint work on the human figure. Taking the Father as
+reference person, give each participant one operation label for this
+occasion. A shared label reads fashioning alongside as a single act.
+Different labels suggest coordinated contributions to one product,
+revising the joint attribution while keeping the address, participants
+and figure fixed. An explicit distinction between what each fashions,
+or an affirmation that their action is numerically one, would help
+decide between these readings.
 
-Under the first reading the Word alone represents the operation,
-since the Father's label is already covered. Under the second he
-leaves the Father's contribution unrepresented. Naming both passes
-the test for participants in either reading, but fails as a list of
-distinct operations in the first. This is an instance of
-[refinement on a fixed domain](theory.md#what-does-the-numeral-count).
-Equality of participants implies equality of their assigned labels.
-Each label in use thus groups one or more participants. There are
-fewer operations than participants exactly when two share a label.
+Imagine naming one representative for each distinct operation. On
+the first reading the Word alone suffices and naming both counts the
+same act twice. On the second, omitting the Father loses his
+contribution. Both names are needed to list the participants either
+way. This is [refinement on a fixed domain](theory.md#what-does-the-numeral-count).
+Each participant has a single label, so grouping by label can only
+join participants or leave them separate. The count falls exactly
+when two share a label.
 
-Why require **one operation per participant**? Suppose the Word
-also prepares the figure and we count preparation separately.
-The suggestion comes from the distinction between
-preparing and making in [§40](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L794),
-where the object is the world. We have no warrant to transfer that
-preparation to the human figure in §37. In the trial there are two
-participants and two operations, yet assigning the Word either label
-alone drops an attribution. If both prepare and both fashion, the two
-operations even have identical lists of participants. A set of those
-lists would count just one.
+Suppose the Word also prepares the figure. In [§40](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L794)
+the distinction between preparing and making concerns the world.
+We have no warrant to transfer it to the human figure in §37.
+Trying it here shows why **one operation per participant** matters.
+Even with two participants and two operations, either label alone
+loses something the Word does. If both prepare and both fashion,
+the two operations have identical lists of participants. A set of
+those lists would count just one.
 
 The [assignment check](../../casaubon/counting.py) therefore rejects
 conflicting labels before grouping and requires exactly the eligible
@@ -192,10 +186,10 @@ precisely when pairs agreeing on the participant always agree on the
 operation. The two pairs for the Word alone disprove that implication
 in the trial.
 
-This also explains why the council's one subject poses no obstacle
-to its two natural operations. The earlier argument gives
-each **nature** a slot. Substituting the acting subject would assume
-away the distinction the Exposition records.
+In the *Exposition*, giving the one acting subject a single slot
+would assume away the very distinction the council records. Giving
+each **nature** a slot leaves room for two operations. The second
+numeral tells us that the council distinguishes them.
 
 ## Offline check
 
@@ -203,9 +197,9 @@ The [companion](../../tests/test_inquiry_count_bridges.py) exhausts all
 ordered pairs of partitions on two and three slots (4 and 25 pairs),
 all total functions both ways and every subset of the slot equations
 and two surjectivity requirements. Of 128 and 1,280 choices of W and
-requirements respectively, 80 and 618 force the other count. The search
-ends after three slots. These are hypothetical assignments outside
-the registered rules.
+requirements respectively, 80 and 618 force the operation count to equal
+the will count. The search ends after three slots. These hypothetical
+assignments lie outside the registered rules.
 
 The [participant check](../../tests/test_warrant_subjects.py) compares
 class membership with equality of the supplied labels and checks
