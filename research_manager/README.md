@@ -331,9 +331,14 @@ python3.12 -B -m research_manager.writing > /tmp/casaubon-writing.json
 ./rmgr enqueue texts-and-proofs /tmp/casaubon-writing.json --apply
 ```
 
-The editorial check applies only to implementation seeds beginning with
-`edit_argument_` or `edit_prose_` whose entire scope and patch consist of the
-same single article under [the supported paths](prose.py). It compares
+An editor can work on one article (`edit_argument_` or `edit_prose_`) or
+one reader’s guide (`edit_guide_`). A guide might condense a repeated
+explanation into a sentence that tells a newcomer why to follow an existing
+link. The linked paper remains responsible for the argument and its evidence.
+The guide prefix covers the indexes under `docs/`, the theology glossary,
+the atlas guide and the six proof essays. Each implementation seed must
+name exactly one [eligible file](prose.py) as its scope and change only
+that file to qualify for the editorial check. The check compares
 headings, tables, block quotations, fenced examples, display equations
 and link destinations with the original file. New and deleted files fail.
 This comparison takes the place of a new failing software regression test.

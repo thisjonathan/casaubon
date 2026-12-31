@@ -78,6 +78,24 @@ class Programme(unittest.TestCase):
             self.assertIn("regression", verify.pending(
                 dict(task, **change), {"changed": paths}, {"purpose": "work"}))
 
+    def test_only_an_explicit_guide_assignment_can_edit_one_guide_as_prose(self):
+        guide = "docs/research/README.md"
+
+        def checks(path, seed="edit_guide_routes", scope=None):
+            task = dict(seed=seed, role="implement", scope=encode(scope or [path]), inputs="[]")
+            return verify.pending(task, {"changed": [path]}, {"purpose": "work"})
+
+        for path in (guide, "docs/README.md", "docs/laws/Conversation.md",
+                     "docs/glossary/theology.md", "docs/visualize.md"):
+            self.assertEqual(set(checks(path)), {"tests", "replay", "verdicts", prose.PREFIX + path})
+            prose.inventory((PACKAGE.parent / path).read_text())
+        for path in (ARTICLE, "README.md", "docs/laws/Other.md", "docs/../README.md",
+                     "docs/atlas.html", "docs/research/sub/README.md", "research_manager/README.md"):
+            self.assertIn("regression", checks(path))
+        self.assertIn("regression", checks(guide, seed="edit_prose_routes"))
+        self.assertIn("regression", checks(guide, scope=["docs"]))
+        self.assertIn("regression", checks(guide, scope=[guide, ARTICLE]))
+
 
 class EditorialPasses(StubRepo):
     def setUp(self):
@@ -112,6 +130,21 @@ class EditorialPasses(StubRepo):
         self.assertEqual(check(), "pass")
         self.paper.unlink()
         self.assertEqual(check(), "fail")
+
+    def test_guide_preserves_routes_through_verification(self):
+        path = "docs/research/README.md"
+        (self.repo / path).write_text(SAMPLE)
+        self.git("add", path)
+        self.git("commit", "-qm", "guide")
+        first = dict(key="edit_guide_routes", role="implement", paths=[path],
+                     question="Which study explains this example?", accept=["Keep every route."])
+        self.launch(campaign=dict(self.patch, paths=["docs"], seeds=[first]),
+                    write={path: SAMPLE.replace("#evidence", "#missing")})
+        run = parse(self.cli("run", "demo", "--auto-verify", "--json"))
+        self.assertFalse(run["integrated"])
+        checks = self.show("T001")["packet"]["evidence"]["verification"]
+        self.assertEqual(checks["candidate-" + prose.PREFIX + path]["status"], "fail")
+        self.assertEqual((self.repo / path).read_text(), SAMPLE)
 
     def test_lost_evidence_requests_an_editorial_correction(self):
         self.check_lost_evidence()

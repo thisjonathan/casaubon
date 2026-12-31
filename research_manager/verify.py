@@ -245,7 +245,8 @@ def run_profiles(s, root, base_oid, candidate_oid, paths, profiles):
             for name in profiles:
                 if name.startswith(prose.PREFIX):
                     path = name.removeprefix(prose.PREFIX)
-                    if not prose.PAPER.fullmatch(path) or path not in paths or not candidate_oid:
+                    supported = prose.PAPER.fullmatch(path) or prose.GUIDE.fullmatch(path)
+                    if not supported or path not in paths or not candidate_oid:
                         raise Conflict("invalid paper verification request")
                     checks[side + "-" + name] = prose.check(tree, path, original_papers)
             for name in [*COMMANDS, "reachability"]:
