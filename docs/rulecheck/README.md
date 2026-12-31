@@ -1,6 +1,10 @@
 # Trace the rules behind one signed question
 
-From the repository root, run this example from [case 04](../../sources/04-ephesus/README.md#god-suffered).
+Leo and Cyril both speak of the Word’s crucifixion. Must we infer
+from it that the Word suffered in the flesh?
+
+From the repository root, compare the possible routes in [case 04](../../sources/04-ephesus/README.md#god-suffered)
+with the proof each `source` command selects.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -21,52 +25,66 @@ python3.12 -B -m casaubon source Leo28 'suffered(word,human)'
 python3.12 -B -m casaubon source Cyril12 'suffered(word,human)'
 ```
 
-Read the labels for a conclusion as alternatives. Each label requires **all**
-its premises in the tuple. Here `cross` requires only crucifixion, while
-`passion` requires personal identity and the child's suffering. The leaves
-collect the endpoints of both routes. No single route requires all three.
+The loop prints the conclusion to the left of `<-` and the rule,
+premises and reason to the right.
+`cross` needs only the Word’s crucifixion in his humanity. The
+alternative, `passion`, needs **both** the child’s suffering in his
+humanity and his identity with the Word. The three `leaves` are claims
+no rule supplies. Neither argument needs all three.
 
-Compare the [local mappings](../../sources/04-ephesus/case.json).
-`Leo28` (Letter 28, V, opening paragraph) grants crucifixion, enabling
-`cross`. Treating “is said” as a report alone would withhold that grant
-and leave the question open in this fragment. `Cyril12` (Twelve Anathemas,
-12) already grants the queried suffering directly. The structural graph
-stays the same in both cases. The source commands show the selected proofs.
+Both `source` commands report `SUPPORTED` with all rules available.
+The sensitivity guide tests necessity by **withholding `cross` while
+keeping each passage’s starting claims fixed**. The [local mappings](../../sources/04-ephesus/case.json)
+show why the answers then diverge.
+
+`Leo28` (Letter 28, V, opening paragraph) grants only crucifixion.
+Without `cross`, suffering becomes `OPEN` in this fragment because
+Leo’s excerpt supplies neither premise of `passion`. Reading “is said”
+as mere report would also leave it open by withholding the grant
+even with `cross` available.
+
+`Cyril12` (Twelve Anathemas, 12) grants both suffering and crucifixion.
+Although `cross` applies here too, the proof cites suffering directly
+from the first clause. It survives the omission.
 
 ## Contract and limits
 
-* `validate_rules`, `dependencies` and `diagnose_rules` accept a
-  `collections.abc.Mapping` from rule labels to rule records. An empty
-  mapping is valid, so `dependencies({}, query)` leaves the query as its
-  sole leaf. An iterator of labels cannot supply the corresponding records.
-  The shared validator rejects any nonmapping with `ValueError` and the
-  message `rules must be a mapping` before reading labels or checking the query.
+* `validate_rules`, `dependencies` and `diagnose_rules` require a
+  `collections.abc.Mapping` from labels to rule records. An iterator
+  of labels or any other nonmapping raises `ValueError` with
+  `rules must be a mapping` before label or query checks.
 * `dependencies(rules, query)` runs [whole-graph validation](../rules/README.md)
-  first. Even a disconnected cycle raises `ValueError`. Use an exact nonblank
-  string. The function accepts temporary vocabulary without parsing or type
-  checking it. Ask separately for the opposite sign. A signed denial differs
-  from a proof that a derivation is impossible.
-* The returned `RuleGraph.routes` groups every reachable rule by conclusion,
-  then by label in lexical order. Premises retain their declared order.
-  Follow a premise by looking it up as another conclusion. Shared subgraphs
-  occur once, and distinct labels survive even for identical premises.
-* `layers[0]` is `leaves`. Each conclusion is one layer above its deepest
-  premise across **all** alternatives, even when a shorter route exists.
-  Literals sort lexically within each layer. Routes follow layer order.
-  For `theotokos(mary)`, `birth` produces the intermediate birth in layer 1
-  and `title` gives the query in layer 2. A query without a producing rule
-  is its own sole leaf and has empty routes, even outside the graph.
-* The traversal uses the finite rule mapping as its bound and keeps all
-  reachable labels without expanding combinations of proofs. It selects
-  no grants, computes no verdict or minimal support, and emits no certificate.
-  See [provenance](../provenance/README.md) for enabled proofs and
-  [Agda coverage](../../agda/README.md#what-the-check-establishes) for emitted contexts.
+  first. Even a disconnected cycle raises `ValueError`. Supply an exact
+  nonblank string. The function accepts temporary vocabulary without
+  parsing or type checking. Ask separately for the opposite sign.
+  A signed denial differs from a proof that no derivation exists.
+* `RuleGraph.routes` groups reachable rules by conclusion, then by
+  label in lexical order, preserving premise order. The finite mapping
+  bounds traversal. Shared branches appear once, retaining distinct
+  labels even for identical premises without expanding proof combinations.
+* `layers[0]` is `leaves`. Each conclusion sits one layer above its
+  deepest premise across all alternatives. Routes follow layer order,
+  with literals sorted lexically within layers. A query with no producing
+  rule is its own sole leaf with empty routes, even outside the graph
+  or with an empty mapping as in `dependencies({}, query)`.
+
+The graph is identical for both passages because `dependencies`
+takes no grants. It computes no verdict or minimal support and emits
+no certificate. See [provenance](../provenance/README.md) for enabled
+proofs and [Agda coverage](../../agda/README.md#what-the-check-establishes)
+for emitted contexts.
+
+For `theotokos(mary)` (Mother of God), follow `title` back to
+`born(word,mary,human)` and `god(word)`. Look up that birth as a
+conclusion in turn. From the child’s human birth and his identity
+with the Word, `birth` gives the Word’s human birth in layer 1.
+Since the Word is God, `title` gives Mary’s title in layer 2.
 
 ## Audit all rules without changing them
 
-Run this from the repository root. The first audit uses the shared rules.
-The second adds a hypothetical rule to a copy. It asks for both the inputs
-of `birth` and the birth that those inputs already establish.
+From the repository root, audit the shared rules, then a copy with
+`trial` added. This hypothetical rule requires the premises of both
+`birth` and `title` to reach Mary’s title.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -87,40 +105,38 @@ assert report.alternatives["trial"] == ("title",)
 PY
 ```
 
-Read the three dictionaries in `RuleAudit` independently.
+Each `RuleAudit` dictionary answers a separate question.
 
-* `duplicate_bodies` maps a sorted tuple of exact premises to all labels
-  sharing it, in lexical order. Premise order and reasons do not affect
-  grouping. Compare conclusions to identify duplicate implications.
-  The 61 corpus rules have 26 shared bodies. For example, `jointfather`,
-  `jointnotsole` and `jointson` intentionally draw three different
-  conclusions from the same [case 13](../../sources/13-procession/README.md)
-  premise. Repeating a premise **inside** a rule still fails validation.
-* `redundant_premises[label, premise]` gives a derivation of that premise
-  assuming just the remaining premises. In the trial, `birth` restores
-  `born(word,mary,human)`. Merely obtaining the conclusion by some other
-  route would leave the missing premise unaccounted for.
-* `alternatives[label]` gives a derivation of the conclusion assuming
-  the entire original body. The trial therefore needs only `title`.
-  In contrast, neither `cross` nor `passion` follows from the other's
-  inputs alone. Use `dependencies` above to see both structural routes.
+* `duplicate_bodies` maps each shared set of exact premises, sorted
+  into a tuple, to its labels in lexical order. Reasons play no part.
+  The 61 rules have 26 shared bodies. To identify duplicate
+  implications, compare conclusions.
+  In [case 13](../../sources/13-procession/README.md), `jointfather`,
+  `jointnotsole` and `jointson` deliberately draw different conclusions
+  from one premise. Repetition inside a rule still fails validation.
+* `redundant_premises[label, premise]` shows how to recover one
+  premise from the rest. In `trial`, `birth` restores `born(word,mary,human)`.
+  Deriving the title alone would leave the birth unexplained.
+* `alternatives[label]` gives a proof of the conclusion from the full
+  set of premises. With the Word’s birth given, `title` alone replaces
+  `trial`. Neither `cross` nor `passion` suffices given only the other’s
+  premises.
 
-For either derivation, omit the tested label and start with the specified
-hypothetical assumptions. Read the returned labels in order, checking **all**
-premises before adding each conclusion. A shared step occurs once. Every
-trial starts afresh. Two identical rules can each replace the other, so
-deleting all flagged rules together can lose conclusions.
+Both derivation checks omit the tested label and start afresh.
+Two identical rules can each replace the other, so deleting all
+flagged rules together can lose conclusions. To replay a success,
+follow the returned labels in order, checking every premise before
+adding each conclusion. Shared steps appear once.
 
-The audit validates the whole graph and uses no document grants. For
-[431](../../sources/04-ephesus/case.json) the local mapping of Cyril II,
-union and birth, deliberately leaves the title to inference. Granting it
-directly would bypass the two steps in that context without changing the
-audit. The audit changes no proof selection or generated contexts.
+After whole-graph validation, each rule and each premise occurrence
+takes at most one forward pass in prerequisite order and one backward
+pass to retain relevant steps. The first enabled label in lexical
+order wins at each derived literal. The audit reports one witness
+per success, with no shortest-path guarantee or truncation of findings.
+A missing key means failure with those assumptions and rules. It
+supplies neither a signed denial nor an Agda impossibility proof.
 
-Each rule and each premise occurrence costs at most one forward pass in
-validated prerequisite order and a backward pass to retain relevant steps.
-The first enabled label in lexical order wins at each derived literal.
-The finite graph bounds the search. There is no truncation of findings,
-but each success has just one witness, with no shortest-path guarantee.
-A missing key means that trial failed with those exact seeds and rules.
-It gives neither a signed denial nor an Agda impossibility proof.
+The [431](../../sources/04-ephesus/case.json) mapping leaves Mary’s title
+to inference from Cyril II on union and birth. Granting it directly would bypass
+both steps without affecting the audit, which uses no document grants
+and changes no proof selection or generated contexts.
