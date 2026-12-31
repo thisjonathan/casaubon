@@ -9,20 +9,21 @@ the narrator has already said “he descended” when God says “let us
 descend” (Genesis 11:5–7). In either order, God invites and the narrator
 reports an act. Can we count those who acted by counting those invited?
 
-**Whose claim is it?** In [the dispute at Nicaea](01-nicaea.md#the-voice-in-the-anathema),
+**Whose claim is it?** In Genesis we can tell when the narrator
+speaks and when God does. In [the dispute at Nicaea](01-nicaea.md#the-voice-in-the-anathema),
 Arius and the bishops use the very same words, *οὐκ ἦν* (“he was not”).
-How can we tell whether the bishops agree with him? The
-[worked proof](#route-1-from-greek-to-a-certificate) takes up a second
-difficulty. Even when the bishops speak for themselves, what do they
-deny by saying “not made”?
+Whether the bishops agree with Arius depends on what they do with
+the words they quote. The [worked proof](#route-1-from-greek-to-a-certificate)
+takes up a difficulty that remains even when the bishops speak for
+themselves. What do they deny by saying “not made”?
 
 **What does the plural count?** At [Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod)
 the bishops could ask the speakers. According to Athanasius, those
 who spoke of “one” *hypostasis* meant the divine essence shared by
 Father, Son and Spirit. Those who spoke of “three” counted the persons
 themselves. Had both counted essences, their answers would have
-conflicted. On this reading we need the second explanation to learn
-how many persons there are.
+conflicted. On this reading we need the second group’s explanation
+to learn how many persons there are.
 
 **What did the visitors hear?** In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
 Rabbi Samlai answers the suggestion of several gods by pointing to
@@ -33,11 +34,12 @@ Adam and Eve’s descendants. Unless the invitation looks ahead to
 those births, the plural at the creation of the first pair still
 needs explaining.
 
-Even on that reading, we would misrepresent what the visitors heard
-if we credited Samlai’s first reply with both answers.
-[Case 10](10-premises.md#where-the-speakers-need-each-other) turns
-the question around. What can two speakers prove together that
-neither could prove alone?
+Even if the invitation does look ahead, a reader who puts the two
+replies together has an explanation the visitors never heard.
+In [Case 10](10-premises.md#where-the-speakers-need-each-other)
+two speakers each supply part of an argument for calling Mary
+Mother of God. What can they prove together that neither could
+prove alone?
 
 ## Studies by question
 
@@ -79,22 +81,24 @@ neither answer.
 
 ## Three reading routes
 
-Nicaea shows where a proof depends on a translation. Mary’s title
-reveals the first step two speakers must take together. The Latin
-accounts of the Spirit’s origin show how agreement about persons
-can leave a question about number unsettled.
-
-The [catalog](../../sources/catalog.json) links each transcription to
-its edition for attribution. These examples use the local records.
-The editor’s English gloss and premises sometimes draw on more than the
-words a search retrieves.
+How far can a phrase take us? At Nicaea the choice of a translation
+lets the editor record a denial directly. To explain Mary’s title
+we need an inference, and dividing the evidence between two speakers
+shows just where they need each other. In the Latin accounts of the
+Spirit’s origin we can infer from Augustine what the creed says
+directly about the Son. Only Augustine settles the count of principles.
 
 ### Reproduction
 
 The examples run offline from the [repository root](../../README.md)
 with Python 3.10+ and the standard library. The commands use `python3.12`.
 The [source directory](../../sources/README.md) lists cases and document keys.
-The first search finds “he was not” on both sides of the dispute.
+The [catalog](../../sources/catalog.json) links each transcription to
+its edition for attribution. The examples use the local records.
+
+The first search finds “he was not” on both sides of the dispute
+at Nicaea. The two answers show why the editor’s English gloss
+and premises sometimes draw on more than the words retrieved.
 
 ```sh
 python3.12 -B -m casaubon catalog 'οὐκ ἦν'
@@ -105,8 +109,9 @@ python3.12 -B -m casaubon source 325 'priorabsence(word)'
 In §4 of his letter
 ([arius-before](../../sources/catalog.json#L17-L31)), Arius lists several
 alternatives. On the first, the Son did not exist before the Father
-begot him. Since `priorabsence(word)` includes “he was not”, Arius
-affirms the claim (`SUPPORTED`).
+begot him. Taking “he was not” with that first alternative gives
+the claim Casaubon calls `priorabsence(word)`. Arius affirms it
+(`SUPPORTED`).
 
 The same words occur in the second proposition quoted in Nicaea’s
 closing anathemas ([nicaea-before](../../sources/catalog.json#L64-L78)).
@@ -117,19 +122,22 @@ absent from the short excerpt, warrants recording their denial as
 
 ### Route 1 From Greek to a certificate
 
-Did the bishops at [Nicaea](01-nicaea.md) deny that the Son was
-created? In the profession’s clause on the Son (`nicaea-son`), the
-local gloss renders *οὐ ποιηθέντα* as “not made”. The editor takes
-“made” to mean “created” and records the denial `!created(word)`
+In the profession of faith at [Nicaea](01-nicaea.md) the bishops
+speak for themselves. The local gloss renders *οὐ ποιηθέντα* in
+the clause on the Son (`nicaea-son`) as “not made”. The editor
+takes “made” to mean “created” and records the denial `!created(word)`
 directly under [325, Profession §1](../../sources/01-nicaea/case.json).
 The Latin parallel shares this reading. Without the identification
 of making with creation, the grounds for `OPPOSED` disappear.
 
-The [crosswalk](../crosswalk/README.md) connects
-[Defender’s question on line 10](../../sources/01-nicaea/dialogue.txt) to
+When Defender asks whether the Son was created, finding a denial
+still leaves one possibility to check. Could the same premises
+give Defender grounds for both answers? The
+[crosswalk](../crosswalk/README.md) connects
+[Defender’s question on line 10](../../sources/01-nicaea/dialogue.txt)
+to the certificate
 [Scope-2.answer-6](../../agda/Sessions.agda#L75) in
-[Sessions.agda](../../agda/Sessions.agda). A denial alone would still allow
-Defender to have grounds for both answers. Agda checks that the
+[Sessions.agda](../../agda/Sessions.agda). Agda checks that the
 certificate derives the denial and rules out a proof of the
 affirmation from the same premises. Whether “made” means “created”
 here remains a question for the reader of the creed.
@@ -163,18 +171,21 @@ title at [line 11](../../sources/10-premises/dialogue.txt). Neither can prove
 it alone, so comparing their separate conclusions misses the title.
 
 The [supplier criterion](../research/theory.md#one-theorem-about-all-selections)
-suggests looking for the first step neither speaker can take alone.
-Already at `birth`, A needs B’s identification and B needs A’s
-account of the birth. If B also granted that birth, B could prove
-the title alone without changing what the pair could prove together.
-In the dialogue A goes on to deny the title, giving the pair grounds
-for both answers. Then `pop` withdraws both the denial and the trial
+helps locate the first step neither speaker can take alone. At
+`birth`, A needs B’s identification and B needs A’s account of the
+birth. If B also granted that birth, B could prove the title alone
+without changing what the pair could prove together.
+
+In the dialogue A goes on to deny the title. Since the pair still
+have all the premises for affirming it, they now have grounds for
+both answers. Then `pop` withdraws both the denial and the trial
 identification, leaving the pooled question `OPEN` again.
 
-Compare Rabbi Samlai’s two replies about Genesis. If “let us make”
-looks ahead to later births, one reply answers the objection about
-several gods and the other explains the plural. Only a reader
-seeking both answers needs both replies.
+It takes both speakers to prove a single claim about Mary. A reader
+of Rabbi Samlai’s replies needs both only to answer two questions.
+Samlai’s appeal to the singular answers the visitors’ objection
+about several gods. His reply to the students explains the plural
+if “let us make” looks ahead to later births.
 
 ```sh
 python3.12 -B -m casaubon catalog 'τῆς θεότητος'
@@ -186,25 +197,30 @@ python3.12 -B -m casaubon run 10
 ### Route 3 What does the Latin count
 
 Augustine and the Latin creed known as the Quicumque agree that
-the Holy Spirit proceeds from Father and Son. In [Procession](13-procession.md)
-we ask whether naming two persons means counting two principles,
-or sources of the Spirit’s eternal origin.
+the Holy Spirit proceeds from Father and Son. How much does that
+agreement settle? In [Procession](13-procession.md) we ask whether
+naming two persons means counting two principles, or sources of
+the Spirit’s eternal origin.
 
 The [Quicumque Spirit clause](../../sources/13-procession/case.json)
-names Father and Son, giving `proceeds(spirit,word)` directly.
-Augustine’s *unum principium* (`augustine-principle`) gives a count,
-“one principle” in relation to the Spirit. Who constitutes that one
-principle? For `Augustine5`, V.14.15, the editor looks back to the
-preceding argument and identifies Father and Son together. From
-`jointorigin(spirit,father,word)` the rule `jointson` then gives the
-Son’s part in the Spirit’s origin. The count alone would leave us
-unable to make that inference.
+names Father and Son, so the editor records procession from the
+Son directly as `proceeds(spirit,word)`. Augustine’s *unum principium*
+(`augustine-principle`) gives a count, “one principle” in relation
+to the Spirit.
 
-In the [replay](../../sources/13-procession/dialogue.txt), lines 12
-and 18, two principles are `OPEN` for Q (the Quicumque) but `OPPOSED`
-for A (Augustine). Only Augustine’s explicit count of one rules out
-two. Q’s later commitment to two principles belongs to a hypothetical
-trial.
+To learn who constitutes that one principle in `Augustine5`,
+V.14.15, the editor looks back to the preceding argument and
+identifies Father and Son together. From that identification,
+`jointorigin(spirit,father,word)`, the rule `jointson` lets us infer
+what the creed says directly about the Son. The count alone would
+leave us unable to make that inference.
+
+Conversely, the two names alone leave the number of principles
+unsettled. In the [replay](../../sources/13-procession/dialogue.txt),
+lines 12 and 18, the claim that there are two principles is `OPEN`
+for Q (the Quicumque). For A (Augustine) the explicit count of one
+rules out two (`OPPOSED`). Q’s later commitment to two principles
+belongs to a hypothetical trial.
 
 ```sh
 python3.12 -B -m casaubon catalog 'unum principium'
