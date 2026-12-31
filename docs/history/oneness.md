@@ -1,78 +1,83 @@
 # When the Son prays that others may be one
 
-“That they may be one, just as we are one.” If the Son asks the
-Father for believers to share the unity he enjoys with the Father,
-why should anyone take that unity as evidence of a relation peculiar
-to the Son? In the third oration *Against the Arians*, Athanasius
-adds a difficulty of his own. If, as he says, all human beings
-already have one nature, what unity is left to ask for?
+“That they may be one, just as we are one.” In John’s Gospel the
+Son asks the Father for unity among believers. For Athanasius,
+the Son’s own unity with the Father means that they share the
+same divine nature. How much of that claim carries over to the
+people for whom he prays?
 
 ## Which way does the comparison run?
 
 In [III §17](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L789-L820)
-the words *οἱ Ἀρειανοί φασιν* (“the Arians say”) introduce an argument
-that contains a quotation of its own. The speakers appeal to Christ
-praying in John’s Gospel. The edition marks the first quotation
-“John xvii. 11.” in the margin and the next “Ib. 20—23”. In the
-second, Christ asks
+of *Against the Arians*, the words *οἱ Ἀρειανοί φασιν*
+(“the Arians say”) introduce speakers who themselves quote Christ
+twice. The edition marks the first quotation “John xvii. 11.” in
+the margin and the next “Ib. 20—23”. In the second, Christ asks
 *ἵνα ὦσιν ἓν, καθὼς καὶ ἡμεῖς ἕν ἐσμεν* (“that they may be one,
-just as we are one”). The
-[opponents’ voice](countervoice.md) comes to us through Athanasius’s
-polemic, with no independent record here of their words.
+just as we are one”).
 
-The force of their objection lies in reading the comparison backwards.
-If the believers’ union with the Father explains the Son’s, then
-whatever the Son’s unity proves about his belonging to the Father’s
-essence ought to hold for believers too. If they are alien to that
-essence, the other horn of the dilemma follows,
-*ἢ κἀκεῖνον ἀλλότριον εἶναι* (“or he too must be alien”).
-The prayer ends before the dilemma begins.
+Christ also asks that believers may be one in him and the Father.
+His words give the speakers grounds for pressing the comparison
+in both directions. The dilemma is theirs. If believers are united
+to the Father in the same way as the Son, whatever shows that the
+Son belongs to the Father’s very being, or essence, must show that
+believers do too. Conversely, if believers are
+alien to that essence, *ἢ κἀκεῖνον ἀλλότριον εἶναι* (“or he too must be alien”).
+We hear the [opponents’ voice](countervoice.md) only through
+Athanasius’s polemic and have no independent record here of their words.
 
 In [III §20](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L919-L955)
-Athanasius answers by distinguishing what the Word **is** with
-his Father, *φύσει καὶ ἀληθείᾳ ἓν* (“one by nature and in truth”),
-from what we **become**, *ἓν πρὸς ἀλλήλους τῇ διαθέσει* (“one
-towards one another in disposition”). The parenthesis between them
-matters. If *μία πάντων ἀνθρώπων ἡ φύσις* (“the nature of all human
-beings is one”), even people at odds share that nature. Their
-agreement takes effort to preserve. For Athanasius, what gives
-“just as” its force is the constancy of the Son’s relation to the
-Father. People whose dispositions can change have in that relation
-a model for the lasting unity Christ asks the Father to foster
-**among them**.
+Athanasius seems to make his own difficulty worse. The Word, his
+name for the Son, is *φύσει καὶ ἀληθείᾳ ἓν* (“one by nature and in truth”)
+with the Father. Yet of us too he says, in a parenthesis,
+*μία πάντων ἀνθρώπων ἡ φύσις* (“the nature of all human beings is one”).
+If we already share a nature, what unity is left to ask for?
+
+The Corinthians he mentions could quarrel without ceasing to
+share their human nature. What they risk losing is the agreement
+Christ asks the Father to foster **among them**. That explains the shift
+from what the Son **is** with his Father to what believers
+**become**, *ἓν πρὸς ἀλλήλους τῇ διαθέσει* (“one towards one
+another in disposition”).
+
+For Athanasius the Son’s unity with the Father is constant because
+it belongs to their nature. People whose dispositions can change
+need just such a model. On this reading “just as” tells believers
+how firmly to hold together. They can imitate the constancy of
+the Son’s bond with the Father without sharing that bond. So
+even if believers are alien to the Father’s essence, it no longer
+follows that the Son is too.
 
 ## Could the numbers settle the dispute?
 
-Where [the earlier argument in §§3–4](../studies/06-one-nature.md#what-does-athanasius-count)
-distinguishes the two who share one nature, the prayer raises the
-question of how believers can imitate them. The
-[Alexandrian study](../studies/02-hypostasis.md#what-did-the-parties-agree-to-count)
-varies the counts while holding one relation fixed. Here that very
-relation is in dispute.
+In [the earlier argument in §§3–4](../studies/06-one-nature.md#what-does-athanasius-count)
+Athanasius distinguishes two who share one nature. Could we recover
+that relation from counts alone? The [Alexandrian study](../studies/02-hypostasis.md#what-did-the-parties-agree-to-count)
+varies the counts while keeping the relation fixed. Here we can
+reverse the experiment.
 
 The [local account of the *Tomus ad Antiochenos* §§5–6](../../sources/02-hypostasis/README.md)
 explains how the parties could agree on one essence and three
-personal subsistences. Alongside these counts the
-[mapping under `362`](../../sources/02-hypostasis/case.json#L7-L11)
-grants `sameessence(word,father)` directly. I would use this last
-claim alone to represent the natural unity of §20 because it names
-the two who share an essence. What believers learn from them lies
-outside that claim. Even the predicate `concord` has no place to
-name the believers and [describes Christ’s wills](../../sources/07-wills/case.json#L16-L21)
-in its registered use.
+persons, or personal subsistences. Neither count names anyone.
+Casaubon’s [rules for exact counts](../../casaubon/corpus.py#L94-L103)
+exclude rival totals for the same thing, but no [rule](../../casaubon/corpus.py#L65-L103)
+establishes or denies that the Word shares the Father’s essence.
+Even a complete list of counts leaves that question `OPEN` in
+this fragment.
 
-Suppose we keep both Alexandrian counts but withhold the relation.
-Whether the Word shares the Father’s essence is then `OPEN` in this
-fragment. Taking the second horn of §17 as an explicit denial makes
-the answer `OPPOSED`. Setting that trial aside and admitting the full
-agreement gives `SUPPORTED`. Every answer about the two counts stays
-the same throughout. The [rules for exact counts](../../casaubon/corpus.py#L94-L103)
-exclude rival numbers on the same axis, but neither number names
-the participants. In fact, no [rule](../../casaubon/corpus.py#L65-L103)
-concludes either sign of the relation, so even an exhaustive list of
-counts would leave it undecided. The test isolates what an editor supplies in
-reading §20. It gives us no reason to attribute the Alexandrian
-counts to the speakers of §17.
+Taking the second alternative in §17 as an explicit denial gives
+`OPPOSED`. Withdrawing it and accepting the [mapping under `362`](../../sources/02-hypostasis/case.json#L7-L11)
+gives `SUPPORTED` because the editor supplies `sameessence(word,father)`
+directly. All answers about the counts stay fixed. The trial
+attributes neither count to the speakers of §17.
+
+I would use that last claim alone for the Son’s natural unity
+with the Father in §20. It names the two who share an essence
+but leaves out the Corinthians. Even `concord` has no place to
+name believers and [describes Christ’s wills](../../sources/07-wills/case.json#L16-L21)
+in its registered use. To see what the Corinthians can learn
+from the Son we need the rest of §20, where the very constancy of
+his nature teaches them to preserve an agreement they can lose.
 
 ## Reading and checking offline
 
