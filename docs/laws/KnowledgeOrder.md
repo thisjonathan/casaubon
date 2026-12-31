@@ -73,11 +73,12 @@ A ? theotokos(mary)
 ```
 
 The [local mapping](../../sources/04-ephesus/case.json) for `431`,
-“Cyril II, union and birth”, supplies all three premises. Since the
-child is the Word, the rule `birth` lets us attribute the child’s human
-birth to the Word. With the Word’s divinity, `title` then gives
-**SUPPORTED**. Agda checks by reduction in `Example.transport-title`
-that the replayed proof uses the retained book grant at all three leaves.
+“Cyril II, union and birth”, supplies all three premises. Because the
+child is the Word, `birth` attributes the child’s human birth to the
+Word. With the Word’s divinity, `title` then gives the affirmation.
+A’s first answer is **SUPPORTED** because neither the mapped letter
+nor any rule supplies the denial. In `Example.transport-title` Agda
+checks by reduction that all three leaves reuse the same book grant.
 
 The dialogue evaluates A’s proposed denial **before** adding it. At
 that moment Cyril’s argument counts against the denial, hence **OPPOSED**.
@@ -164,76 +165,81 @@ Both the question about one personal will and its opposite receive
 **Every pair in the knowledge order occurs for this single question.**
 The [proof in `GrantTransitions`](../../agda/SignSymmetry.agda) keeps
 `681` throughout and varies Cairo and the objection independently.
-Within this family only Cairo can prove one personal will. A denial
-requires two or three, and only B’s hypothetical two is available.
-So each choice controls one sign, despite Cairo’s many other consequences.
-Each change requires two contexts, a way to retain every earlier grant
-and a certified verdict in each context.
+Only Cairo supplies the affirmation. A denial requires two or three,
+and only B’s hypothetical two is available. Within this family each
+choice therefore controls one sign.
 
-For any ordered pair, `realize` selects the grants for the signs
-present at each end. Inclusion follows because each sign present at
-the start is still present at the end. This accounts for four choices
-from **OPEN**, two from each one-sided answer and only one from
+For any pair in the order, `realize` selects the grants for the signs
+at each end and certifies both verdicts. In this construction, keeping
+each sign keeps its grant. There are four choices from **OPEN**,
+two from each one-sided answer and only one from
 **BOTH**, including unchanged answers. Conversely, `impossible` uses
 `status-monotone-inclusion` to exclude every loss of a sign for
 *any* fixed signed question. In the [checked instance](../../agda/All.agda)
 `SignTransitions`, the special case `noReversal` rules out a move
 from **SUPPORTED** to **OPPOSED**.
 
-Asking for the denial exchanges **SUPPORTED** and **OPPOSED** at
-both ends while leaving **OPEN** and **BOTH** fixed. The proof
-`oppositeChange` keeps the very same scopes and inclusion.
-Since exchanging twice restores the original verdict, `realizeOpposite`
-also gives all nine pairs for the denial. The [finite check](../../tests/test_theorem_sign_transitions.py)
-tests all sixteen ordered pairs of scopes for inclusion and compares
-the two questions on the nine that pass. Ordered answers alone cannot
-establish that particular readers retained their grants. Nor could
-the two documents alone produce all nine pairs, since neither
-supplies the objection.
+Asking for the denial swaps **SUPPORTED** and **OPPOSED** at both
+ends while preserving **OPEN**, **BOTH** and the inclusion of grants
+(`oppositeChange`). Since swapping twice restores the original verdict,
+`realizeOpposite` gives all nine pairs for the denial too. The
+[finite check](../../tests/test_theorem_sign_transitions.py) tests
+all sixteen ordered pairs of contexts for inclusion and compares the
+questions on the nine that pass. Ordered answers alone cannot show
+that readers retained their grants. The two documents alone cannot
+realize all nine pairs either, since neither supplies the objection.
 
-B’s objection concerns the very count Cairo supplies. Could adding
-a personal count also disturb the answer about *natural* wills?
+Cairo answered a question B could already ask. What if counting
+personal wills required a new vocabulary?
 
 ### Which rules can reach the old language?
 
-[Grant inclusion](../../agda/KnowledgeOrder.agda) carries proofs forward
-under fixed rules. If the terms and rules change too,
-[Ground.Retract](Fourfold.md#what-has-to-move-with-a-term) gives both
-directions when the entire target maps back and the round trip fixes
-old terms. A new grant can block that return even if it has no bearing
-on any old question. To protect just those questions, we can inspect
-the possible last steps of proofs that answer them.
+In the hypothetical `Wills` example, `count(axis, number)` records
+what we count and how many. At first we can count only natural wills.
+The grant of two lets us deny one. The extension keeps the natural
+axis and both numbers. It adds a personal axis on which the grant
+of one lets us deny two.
 
-[Interpretations.Extension](../../agda/Interpretations.agda) uses the
-same `Ground` presentations. Sorts, predicates, argument sorts and signs
-stay fixed. Write $i$ for a sort-preserving map on terms, extended
-argument by argument to literals. An embedding is injective on each
-sort. The proof works even without injectivity if the following checks
-hold **for every preimage**.
+[Grant inclusion](../../agda/KnowledgeOrder.agda) tells us why the old
+denial survives under fixed rules. To keep **OPPOSED** when we add
+terms and rules, we must also exclude a new proof of one natural will.
+One way would be to translate the entire extension back, fixing old
+terms on the round trip ([Ground.Retract](Fourfold.md#what-has-to-move-with-a-term)).
+But the personal axis would have to map back to natural. Keeping the
+number one would then require a missing grant of one natural will
+(`noRetraction`).
 
-1. A `Map` carries each initial grant to a grant and every rule to a
-   rule with its head and ordered premise list translated together.
-2. For each old signed literal $p$, every target grant of $i(p)$ comes
-   from a grant of $p$ (`oldGrant`).
-3. For each target rule concluding $i(p)$, some source rule concluding
-   $p$ has every translated premise in that target body (`oldRule`).
-   A `Cover` gives the rule and an occurrence for each premise. Extra
-   premises, reordering and reuse are harmless. An empty target body
-   requires an empty source body. Heads outside the image are unrestricted.
+We need only bring back proofs that answer old questions.
+[Interpretations.Extension](../../agda/Interpretations.agda) checks
+how each such proof could end. The two `Ground` presentations share
+sorts, predicates, argument sorts and signs. The map $i$ translates
+each argument within its sort, axis to axis and number to number.
+An embedding keeps distinct terms of each sort apart. The proof
+also works for maps that merge terms if we check **every preimage**,
+each old claim that gives the same translation.
 
-For finite decidable tables we can check all three conditions on the
-declarations alone. The first lets us rebuild each proof going forward.
-Coming back, `reflect` uses the second condition for grants. At a rule,
-`select` follows the occurrences specified by the third condition and
-recursively brings back the proofs of the required premises. Once
-`assemble` restores their order, the old rule gives the conclusion.
-The proof follows finite trees and needs no search bound.
+1. A `Map` carries each old grant to a grant and each old rule to a
+   rule with its conclusion and ordered premises translated together.
+2. For each old signed claim $p$, a direct grant of $i(p)$ in the
+   larger language requires an old grant of $p$ (`oldGrant`).
+3. For each rule concluding $i(p)$, an old rule must conclude $p$
+   using only premises whose translations occur among that rule’s
+   premises (`oldRule`). A `Cover` supplies the old rule and locates
+   each translated premise. Extra premises, reordering and reuse are
+   harmless. A rule with no premises requires an old one with none.
+   Conclusions outside the image of $i$ face no such restriction.
+
+For finite decidable tables we can check the declarations alone.
+The first condition carries proofs forward. Coming back, `reflect`
+uses the second for grants. At a rule, `select` recursively recovers
+the premise proofs specified by the third. Once `assemble` restores
+their order, the old rule applies. This recursion follows finite
+proof trees and needs no search bound.
 
 The theorem `conservative` pairs forward transport with `reflect`.
-The return direction protects what was **absent**. If an old certificate
-rules out a proof, any new proof of that sign would give an old one by
-reflection, a contradiction. Applying both directions to both signs
-therefore carries every status certificate either way.
+Reflection protects **absence** because a new proof of an excluded
+sign would yield an old proof of it. Applying both directions
+to both signs carries every status certificate either way.
 
 The conditions suffice without being necessary. For example, adding a
 direct grant of an old derived conclusion can fail `oldGrant` even when
@@ -241,18 +247,10 @@ each use of that grant can be replaced by its original proof.
 
 ### Where would a rival reading enter?
 
-In the hypothetical `Wills` projection the only predicate is
-`count(axis, number)`. The sole old axis maps to natural, with one and
-two unchanged. The old rule uses the grant of two natural wills to deny
-one. The extension adds the personal axis and a grant of one personal
-will from which it denies two. Even a rule requiring **both** grants
-to deny one natural will passes the test. Its second premise, two
-natural wills, already suffices under the old rule.
-
-The answer remains **OPPOSED** even though `noRetraction` rules out
-the earlier route to this conclusion. Sending the personal axis back to
-the only old axis while fixing one would require a grant of one natural
-will.
+Even a rule that uses **both** counts to deny one natural will passes
+the test. Its second premise, two natural wills, already suffices
+under the old rule. We recover the denial without translating the
+personal count, and the answer remains **OPPOSED**.
 
 A rival interpretation might let the unity of personal willing in §8
 settle the number of natural faculties. Adding just the hypothetical
