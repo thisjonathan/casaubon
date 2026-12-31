@@ -1,14 +1,20 @@
 # When does a phrase need a definition?
 
-“God suffered” leaves a question unanswered. In which nature did the
-Word suffer? Both readings in the [language guide](../language.md#what-a-document-can-settle)
-name the same person. **A definition chooses between two well-formed
-questions.** The proposed formula `suffered(icon,human)` fails earlier.
-No choice of nature can make an image a person.
+In which nature did the Word, the Son of God, suffer? The two
+readings of “God suffered” in the [language guide](../language.md#what-a-document-can-settle)
+differ by just one term.
 
-In this [dialogue](../dialogues/README.md#a-first-session), A starts with
-the selected passage from Leo alone, no local claims and no reading.
-The comments give the interpreter’s answers.
+**Look up the predicate, then the names.** In the [vocabulary](../../casaubon/corpus.py#L12-L50),
+find `suffered` under `PREDS`. Its entry lists the kinds of terms
+(*sorts*) the two arguments require. The first names the sufferer
+(`Person`), the second the nature in which he suffered (`Nature`).
+Under `SORTS`, `word` names the Son. Keeping that name fixed gives
+`suffered(word,human)` for suffering in the flesh or
+`suffered(word,divine)` for suffering in the divinity.
+
+In this [dialogue](../dialogues/README.md#a-first-session), A starts
+with Leo’s passage alone, no local claims and no reading. Each `?`
+asks a question. The answer follows `#`.
 
 ```text
 use Leo28
@@ -20,69 +26,76 @@ A read suffering divinity
 A ? God suffered           # OPEN
 ```
 
-The [vocabulary](../../casaubon/corpus.py#L12-L50) gives `suffered` two
-places. The first takes a `Person`, the second a `Nature`. The image
-`icon` belongs in the first place of `represents(icon,word)`. In
-`suffered(icon,human)`, [the parser](../../casaubon/terms.py) stops at
-the first argument and reports these fields on `SortError`.
+An `AMBIGUOUS` phrase needs a definition to choose between readings.
+For `ILL-TYPED`, check the argument position. In `suffered(icon,human)`,
+[the parser](../../casaubon/terms.py) stops at the first name and
+records the mismatch in `SortError`.
 
 | Failure | Where | Required and supplied | Offending name |
 | --- | --- | --- | --- |
 | `code='wrong_sort'` | `head='suffered'`, `position=1` | `expected='Person'`, `actual='Image'` | `value='icon'` |
 
+As an `Image`, `icon` fits the first place in `represents(icon,word)`.
+It gets no spelling hint in `suffered` because replacing an image
+with the person it depicts changes the subject.
+
 For `suffered(wrod,human)`, the name is unknown. A spelling suggestion
-offers `word` for review. For `icon` there is no suggestion. Replacing
-the image with the Word changes whom the question concerns.
+offers `word` for review.
 
 ## What does Leo’s fragment settle?
 
 Only the last two questions reach the evidence. For *Letter 28 to
-Flavian*, V, opening paragraph, the [editorial mapping](../../sources/04-ephesus/case.json#L61-L69)
-grants just `crucified(word,human)`. On the `flesh` reading, the
-[`cross` rule](../../casaubon/corpus.py#L72-L73) derives
-`suffered(word,human)`. On the `divinity` reading, `suffered(word,divine)`
-passes both argument checks. Neither it nor its denial follows in this
-fragment. That is what `OPEN` records.
+Flavian*, V, opening paragraph (`Leo28`), the [editorial mapping](../../sources/04-ephesus/case.json#L61-L69)
+takes “in His weak human nature” to locate the crucifixion and grants
+only `crucified(word,human)`. The [`cross` rule](../../casaubon/corpus.py#L72-L73)
+infers suffering from crucifixion while keeping `human` in the second
+place. That supports `suffered(word,human)` on the `flesh` reading.
+The `divinity` reading gives `OPEN` because neither `suffered(word,divine)`
+nor its denial follows from this fragment and the rules.
 
 The [source note](../../sources/04-ephesus/README.md#god-suffered)
-reads “in His weak human nature” as locating the crucifixion.
-Reading the contrast as excluding divine suffering would add
-`!suffered(word,divine)` and change the answer to `OPPOSED`. The
-[Cyril mapping](../../sources/04-ephesus/case.json#L16-L19) already
-grants that denial under `431`, “Cyril II, suffering”. The two documents
-can thus give different answers to exactly the same typed question.
-The [proof guide](../../agda/README.md#what-the-check-establishes)
-distinguishes a signed denial from a proof that no derivation exists.
-The case 04 transcript omits `Leo28`, so its certificates do not cover
-this example.
+considers a stronger reading of Leo’s contrast. If it excludes divine
+suffering, adding `!suffered(word,divine)` changes the answer to
+`OPPOSED`. The [Cyril mapping](../../sources/04-ephesus/case.json#L16-L19)
+already grants that denial under `431`, “Cyril II, suffering”.
+
+As the [proof guide](../../agda/README.md#what-the-check-establishes)
+explains, `!` marks a denial. Proving that the affirmation has no
+derivation requires a separate argument. The case 04 transcript
+omits `Leo28`, so its certificates do not cover this example.
 
 ## Typed claim diagnostics
 
-The examples and checks below run from the repository root with Python
-3.10 or newer and the standard library.
+The Python examples and checks run from the repository root with
+Python 3.10 or newer and the standard library.
 
-[`parse_claim`](../../casaubon/terms.py) accepts a string such as
-`!suffered(word, human)`. Calling `str` on the result gives
-`!suffered(word,human)`. Both `fusion` and `fusion()` parse, with or without
-`!`. Only the bare spelling is canonical. `require_canonical` checks
-keys for closure. The [certificate generator](../../casaubon/certify.py)
+[`parse_claim`](../../casaubon/terms.py) reads a string such as
+`!suffered(word, human)`. Applying `str` to the result gives the
+standard (canonical) spelling `!suffered(word,human)`. For a predicate
+with no arguments, both `fusion` and `fusion()` parse, with or
+without `!`. Only the form without parentheses is canonical.
+`require_canonical` checks the keys used to store claims and their
+consequences. The [certificate generator](../../casaubon/certify.py)
 checks canonical inputs with its own parser.
 
-For a `SortError` (a `ValueError`), `str(error)` gives the message for
-display. Both signs of `born(icon,mary,mystery)` give
-`born argument 1 needs Person, got icon (Image).` Only `head` changes
-from the fields above, to `'born'`.
+**Which error comes first?** The parser checks the input type, outer
+syntax, predicate and number of arguments (arity) in that order.
+So `suffered(icon)` reports a missing second argument before checking
+`icon`. With the right number of places, it checks each name and its
+sort from left to right. The empty place in `born(word,,icon)` counts
+as an unknown name at position 2.
 
-The parser checks the input type, outer syntax, predicate and arity before
-checking arguments from left to right. It resolves each name and checks
-its sort before moving on. An empty slot in `born(word,,icon)` is an
-unknown name at position 2. In `suffered(icon)` the missing second
-argument takes precedence over the sort of the first.
+For a `SortError` (a `ValueError`), `str(error)` gives the display
+message. With or without `!`, `born(icon,mary,mystery)` gives
+`born argument 1 needs Person, got icon (Image).` The parser never
+reaches `mystery`. Only `head='born'` differs from the table above.
 
-`Atom` requires a tuple before checking the predicate and arity. Each slot
-must contain a `Term`. For example, `Atom("suffered", (Term("icon"), "mystery"))`
-reports the first sort mismatch. Python evaluates a nested `Term("mystery")`
-before calling `Atom`, so that separate failure has no predicate or position.
+**Building a claim in Python.** `Atom` requires a tuple before it
+checks the predicate and arity. Each entry must be a `Term`.
+`Atom("suffered", (Term("icon"), "mystery"))` reports the first sort
+mismatch. Replacing the string with `Term("mystery")` changes which
+check runs first. Python tries to build that term before calling
+`Atom`, so the error has no predicate or position.
 
 ### Reading the fields
 
@@ -106,8 +119,9 @@ original object remains available in `value`. Rendering it again can fail.
 
 ### Suggest spellings without changing a claim
 
-These two misspellings of the [case 07](../../sources/07-wills/dialogue.txt)
-natural-will question differ in which vocabulary the search can use.
+In the [case 07](../../sources/07-wills/dialogue.txt) question about
+one natural will, `counnt` needs a predicate name. For `onee` the
+parser already knows that `count` requires a `Number` in place 2.
 
 ```python
 from casaubon.terms import SortError, parse_claim
@@ -125,24 +139,27 @@ for text in ("counnt(naturalwills,one)", "count(naturalwills,onee)"):
 print(parse_claim("count(naturalwills,one)"))
 ```
 
-The original input still fails with the same diagnostic. A hint neither
-chooses a reading nor adds a grant. Predicate hints search all `PREDS`
-before any arity or argument check. For an unknown argument, only registered
-names in the required sort's `SORTS` selection at the time of the hint
-request qualify. The search accepts strings and instances of `str`
-subclasses. It skips other objects before lookup, even if they advertise
-`__class__ = str` or compare equal to a registered name. An isolated
-`Term("onee")` lacks a required sort. It gets no hints, as do empty names,
-non-string inputs, known names of the wrong sort and other error codes.
+A hint leaves the error in place and neither chooses a reading nor
+adds a grant. For `unknown_predicate`, the search covers all of
+`PREDS` because the parser has yet to check arity or arguments.
+For `unknown_term`, it considers only registered names of the
+required sort in `SORTS` at the time of the request. An isolated
+`Term("onee")` has no required sort, so it gets no hints.
 
-The search compares the offending spelling case-sensitively with each
-eligible name. It skips length differences above two and ranks matches
-by one or two single-character insertions, deletions or substitutions,
-then alphabetically. Swapping adjacent distinct letters costs two edits.
-`limit` defaults to 3 and accepts nonnegative integers excluding booleans.
-It caps the returned tuple of names. `truncated` reports whether more
-matches qualified, even at zero. For example, `usion` ties `fusion` and
-`union`, so a limit of one returns only `fusion` with `truncated=True`.
+The search accepts strings and instances of `str` subclasses.
+It skips other objects before lookup, even if they advertise
+`__class__ = str` or compare equal to a registered name. Empty names,
+known names of the wrong sort and other error codes yield no hints.
+
+Matches cost one or two single-character insertions, deletions or
+substitutions. The search respects case, skips length differences
+above two and ranks by cost, then alphabetically. Swapping adjacent distinct
+letters costs two edits.
+
+`limit` caps the tuple of names and defaults to 3. It accepts
+nonnegative integers excluding booleans. Even at zero, `truncated`
+reports whether more matches qualified. For `usion`, `fusion` and
+`union` tie, so a limit of one returns only `fusion` with `truncated=True`.
 
 ### Why does a dialogue accept `god(WOrd)`?
 
@@ -177,8 +194,10 @@ sample list empty.
 
 ### List typed questions
 
-`GroundAtoms` can hold the natural-will axis fixed while varying the
-number and the sign.
+In [PREDS](../../casaubon/corpus.py), `count` takes what we count
+(`Axis`) and how many (`Number`). Fixing the first place at
+`naturalwills` leaves three choices for the second (`one`, `two`,
+`three`). Asking about both signs of each count gives six questions.
 
 ```python
 from casaubon.terms import GroundAtoms
@@ -190,7 +209,8 @@ for question in page:
     print("A ?", question)
 ```
 
-The three lines after the count can go directly into a dialogue.
+With `limit=3` the page ends halfway through the pair for `two`,
+so `truncated` is true. These lines can go directly into a dialogue.
 
 ```text
 A ? count(naturalwills,one)
@@ -198,28 +218,51 @@ A ? !count(naturalwills,one)
 A ? count(naturalwills,two)
 ```
 
-These are candidate questions. In [case 07](../../sources/07-wills/case.json),
-`681` grants two natural wills at “Exposition, natural volitions and action”.
-The exact-count rule infers the denial of one on that axis. With
-`{1: "personalwills"}`, the question of one personal will
-is `OPEN` in that fragment. The mapping for `2014` §8 grants it directly.
-Enumeration chooses no reading, supplies no grants and checks no proofs.
-The `!` asks about a signed denial, distinct from proving impossibility.
+In [case 07](../../sources/07-wills/case.json), the third question
+has a direct answer. Constantinople III (`681`) grants two natural
+wills at “Exposition, natural volitions and action”. Because a count of
+two excludes one on the same axis, the rule for exact counts also
+yields the denial marked by `!` in the second line.
 
-Each runtime selection in `SORTS` must be finite and reusable. Both
-arguments of `proceeds` draw independently from `Person`, so consuming
-an iterator for the first would leave no choices for the second.
-Even for a unary predicate like `god`, a caller who corrects an invalid
-binding needs the original selection to try again.
+With `{1: "personalwills"}` we count the will of the person who acts.
+One personal will remains `OPEN` in the council fragment, whereas
+the Cairo agreement (`2014`) grants it directly in §8. `GroundAtoms`
+lists questions without choosing a reading, supplying grants or
+checking proofs.
 
-`GroundAtoms` rejects both an iterator and a wrapper that returns the
-same iterator object on two successive calls to `iter(selection)`.
-It raises `ValueError` before consuming any names from that selection
-or checking bindings and signs, even at `limit=0`. The caller can therefore
-use `tuple(selection)` to save the names for reuse. A wrapper that returns
-a fresh `iter(("word",))` each time works directly. Distinct iterators can
-still share underlying state, so callers remain responsible for ensuring
-that each traversal yields the same finite sequence.
+**Choosing names.** `bindings` maps positions starting at one to exact
+term names. Omit it or pass `{}` to leave all places free. Free places
+vary independently in `SORTS` order, rightmost first. An empty set of
+choices for any place gives no results. A predicate with no places has
+one assignment, so `list(map(str, GroundAtoms("fusion", limit=1)))`
+gives `["fusion"]`.
+
+**Choosing signs.** Omit `signs` for `Atom` values. A collection of
+boolean denial flags gives `SignedClaim` values, with `(True,)` for
+denials alone or `()` for no results. Each selected sign appears once
+per atom, affirmation first. `str` gives canonical text.
+
+**Page size.** The required `limit` is a nonnegative integer excluding
+booleans. Zero gives a count alone. `total` multiplies the domain
+sizes and sign choices. `truncated` means `total > limit`. Each
+iteration starts over and builds atoms on demand up to the limit.
+`GroundAtoms` stores the input domains and never builds the full
+Cartesian product in memory.
+
+**Reusing a selection.** Both places in `proceeds` draw independently
+from `Person`. An iterator exhausted by the first would leave nothing
+for the second. Even for `god`, with one place, a caller correcting
+a binding needs the selection again.
+
+Each selection in `SORTS` must be finite and reusable. `GroundAtoms`
+rejects iterators and wrappers that return the same iterator on two
+successive calls to `iter(selection)`. Even at `limit=0`, it raises
+`ValueError` before consuming that selection or checking bindings
+and signs. You can still save the names with `tuple(selection)`.
+
+A wrapper returning a fresh `iter(("word",))` each time works directly.
+Distinct iterators can share state, so callers must ensure that each
+traversal yields the same finite sequence.
 
 ```python
 from unittest.mock import patch
@@ -233,42 +276,27 @@ with patch.dict(SORTS, Person=tuple(selection)):
     # 1 False ['proceeds(word,word)']
 ```
 
-* Each predicate in [PREDS](../../casaubon/corpus.py) admits bindings
-  from one-based positions to exact term names. Omitting `bindings`
-  or passing `{}` leaves all positions free. Each varies independently in
-  `SORTS` declaration order, rightmost first. An empty domain yields no
-  results. A nullary has one assignment, so
-  `list(map(str, GroundAtoms("fusion", limit=1)))` gives `["fusion"]`.
-* Runtime selections in `SORTS` may reorder, repeat or omit names, including
-  selecting an empty domain. Every name must already be registered in
-  `TERM_SORT` for the declared sort. Construction snapshots each domain
-  and checks every entry, even at `limit=0`. It then keeps each name once
-  in order of first occurrence
-  before applying bindings and computing totals. With `Faculty` set to
-  `("intellect", "intellect")`, `GroundAtoms("healed", limit=1)` returns
-  a complete page of one question, just as it does with `bindings={1: "intellect"}`.
-* An invalid entry raises an error even if a binding would exclude it.
-  For example, appending `"four"` to `Number` alone makes
-  `GroundAtoms("count", limit=4)` raise `SortError` for argument 2.
-* Omitting `signs` yields `Atom` values. A collection of boolean denial
-  flags requests `SignedClaim` values, with `(True,)` for denials alone or
-  `()` for no results. Each selected sign appears once per atom, with
-  affirmation first when both are selected. `str` gives canonical text.
-* The required `limit` is a nonnegative integer, excluding booleans.
-  It caps each iteration, even halfway through a pair of signs.
-  `total` counts all matches by multiplying domain sizes and sign choices.
-  `truncated` means `total > limit`. Zero gives a count alone. Each
-  iteration starts over and constructs atoms on demand. Input domains
-  are held in memory and the Cartesian product is never materialized.
-* Filters are validated at construction even for zero results.
-  A bound name must be a string or an instance of a subclass of `str`.
-  Even if another object hashes and compares like `"word"`, `GroundAtoms`
-  rejects it before looking up the name. The error reports `unknown_term`
-  with `expected="str"` and offers no spelling hints.
-  `SortError` identifies unknown predicates, unknown terms, wrong sorts
-  and invalid positions. For code `position`, `expected` gives the arity
-  and `actual` the supplied index. Invalid limits, binding containers or
-  sign selections raise `ValueError`.
+**Changing a domain.** A runtime selection in `SORTS` may reorder,
+repeat or omit names, even all of them. `GroundAtoms` copies each
+domain at construction and checks every entry against `TERM_SORT`
+for the declared sort, even at `limit=0`. A binding cannot hide an
+invalid entry. Appending `"four"` to `Number` alone makes
+`GroundAtoms("count", limit=4)` raise `SortError` for argument 2.
+
+Before applying bindings and computing totals, `GroundAtoms` keeps
+each name once in order of first occurrence. With `Faculty` set to
+`("intellect", "intellect")`, `GroundAtoms("healed", limit=1)` gives
+a complete page of one question, just as with `bindings={1: "intellect"}`.
+
+**Invalid filters.** Construction checks filters even for zero results.
+A bound name must be a string or an instance of a `str` subclass.
+An object of another type that hashes and compares like `"word"`
+fails before lookup with `unknown_term`, `expected="str"` and no hints.
+
+`SortError` identifies unknown predicates, unknown terms, wrong sorts
+and invalid positions. For code `position`, `expected` gives the arity
+and `actual` the supplied index. Invalid limits, binding containers or
+sign selections raise `ValueError`.
 
 ### Offline checks
 
