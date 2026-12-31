@@ -2,23 +2,16 @@
 
 [Research guides](README.md) · [Theological glossary](glossary/theology.md) · [Historical sequence](history.md) · [Python](../casaubon/README.md)
 
-At Alexandria, how could those who spoke of one *hypostasis* accept
-the confession of three? Had both parties been counting persons,
-one would have excluded three. But those who spoke of three counted
-personal subsistences, while those who spoke of one meant the
-essence the three persons share. Once each party explained its use
-of *hypostasis*, each could accept the other’s confession.
+Can someone who speaks of Christ’s “one nature” also affirm that
+he has two natures, human and divine? If “one” gives an exact count,
+the two claims contradict each other. But if “one” describes the
+union of Christ’s humanity and divinity, we still need to ask
+whether the speaker thinks we can distinguish the two.
 
-In Cyril’s second letter a count of one subject still leaves us
-to say who he is. If Mary’s child suffered *in the flesh*, on what
-grounds can we say that the Word suffered in the flesh? On the
-reading adopted here, Cyril identifies the child with the Word.
-That identification allows us to change the name of the sufferer
-while keeping the qualification.
-
-To say that the Word suffered in his divinity would be to change
-the respect in which we predicate suffering of him. Nothing in the
-identity of the child and the Word warrants that further step.
+Each **reading** of a phrase gives us a different claim to test
+against a passage. The English phrases below belong to Casaubon’s
+[dialogue language](dialogues/README.md). The linked studies
+distinguish them from the words preserved in each source.
 
 | Term and study | Phrases in the dialogue | What needs a definition? |
 | --- | --- | --- |
@@ -27,27 +20,32 @@ identity of the child and the Word warrants that further step.
 | [Nature at Constantinople II](studies/06-one-nature.md) | `one nature`, `one incarnate nature` | Does “one” describe a union, imply fusion or give a number? |
 | [Will at Constantinople III and Cairo](studies/07-wills.md) | `one will`, `two wills` | Are we counting natural faculties or the will of the acting subject? |
 
-These English phrases belong to the [dialogue language](dialogues/README.md).
-The studies distinguish them from the words preserved in each witness.
-The dispute over will recalls Alexandria. Whether one will excludes
-two depends on what each speaker counts. With nature the difficulty
-begins a step earlier. Is the speaker counting at all?
+At Alexandria the speakers themselves explained how they could
+accept each other’s answers. Those who spoke of one *hypostasis*
+meant the divine essence, while those who spoke of three counted
+the persons who share it. Whether “one will” excludes “two wills”
+likewise depends on what each speaker counts. With “one nature”
+we first have to decide whether the speaker is counting at all.
 
 ## What does “one nature” mean?
 
 In the [dialogue on Constantinople II](../sources/06-one-nature/dialogue.txt),
-A and B appeal to the same denial of fusion yet disagree over
-“one incarnate nature.” For A, the phrase describes a union
-of Christ’s natures that excludes fusion and division. B takes it
-to assert the very fusion the council excludes.
+three readers share the same evidence. When A first asks about
+“one nature”, Casaubon answers `AMBIGUOUS`. A has yet to choose
+among three readings, all still possible even with the fuller
+phrase “one incarnate nature”.
 
-C asks about the shorter form, *one nature*. The dialogue allows
-the same three readings for both forms, and C chooses the numerical
-one. On that reading, what matters is how many natures the council
-acknowledges. Chalcedon’s final confession sets the count of two
-alongside the qualifications on the union. The table tests each
-reading against the selected passages of Chalcedon and
-Constantinople II separately.
+A takes the phrase to affirm the union of humanity and divinity
+without blending the two or dividing Christ into two subjects,
+one who acts as God and another who acts as man. B hears in the
+same words a claim that humanity and divinity have blended beyond
+distinction. Casaubon calls this *fusion*. C takes the shorter
+phrase, “one nature”, as an exact count.
+
+Chalcedon’s final confession offers a useful comparison because it
+gives the number of natures alongside the qualifications on their
+union. Each column tests the three claims against the selected
+passages of one council alone.
 
 | Reading | Claim | Chalcedon (`451`) | Constantinople II (`553`) |
 | --- | --- | --- | --- |
@@ -55,16 +53,18 @@ Constantinople II separately.
 | Fusion | `fusion` | OPPOSED | OPPOSED |
 | Exactly one nature | `count(natures,one)` | OPPOSED | OPPOSED |
 
-The two OPPOSED entries in each column have different grounds.
-The denial of fusion (`!fusion`) answers B directly. For A the same
-denial is indispensable. Only with all three premises, `union`,
-`!fusion` and `!divided`, can A establish `united`.
+The denial of fusion helps A and defeats B. In Casaubon the mark
+`!` records a denial, so `!fusion` directly opposes B’s claim.
+A needs that same denial along with an affirmation of union
+(`union`) and a denial of division (`!divided`). Together these
+three premises establish `united` without specifying a number.
 
-C could concede all three premises. The objection to C’s reading
-comes from the count of two natures (`count(natures,two)`), which
-rules out exactly one. Each fragment can thus support A’s reading
-while excluding C’s. Even this close agreement between the columns
-leaves open how each author would have understood the phrase.
+C could accept all three premises and still face an objection.
+Each council, on the editors’ reading, supplies a count of two
+natures (`count(natures,two)`), which excludes exactly one. So
+although the last two rows both read OPPOSED, only the last turns
+on the numeral. The agreement between the columns leaves open
+which sense of the phrase a historical speaker intended.
 
 **Reproduction**
 
@@ -74,14 +74,21 @@ python3 -m casaubon.readings 'one nature' 451 553
 
 ## A type tells us what can fill a place
 
-The first place in `count(natures,one)` tells us what we are
-counting. In `suffered(word,human)` the same position tells us who
-suffered. How does the language keep these questions apart?
+Why does a count of two natures exclude one nature yet leave room
+for one subject? In `count(natures,one)` the first place names
+what we count and the second gives the number. In
+`count(subjects,one)` the number stays the same but we have
+changed what we count, or the *axis*. The
+[rule for exact counts](../casaubon/corpus.py#L94-L101) excludes
+a different number only **on the same axis**. A count of natures
+alone leaves the number of subjects undecided.
 
-Each name in the [vocabulary](../casaubon/corpus.py#L12-L50) has a
-*sort*, the kind of thing it can stand for. A predicate specifies
-which sort belongs in each place. The examples below illustrate
-all seven sorts.
+The word before the parentheses, called the *predicate*, tells us
+what belongs in each place. Where `count` asks what we are counting,
+`suffered` asks who suffered. Each name in the
+[vocabulary](../casaubon/corpus.py#L12-L50) has a type, or *sort*,
+such as Person or Image. The middle column gives the sorts each
+predicate requires, in order. These examples cover all seven sorts.
 
 | Predicate | Argument sorts in order | Example |
 | --- | --- | --- |
@@ -91,55 +98,45 @@ all seven sorts.
 | `represents` | Image, Person | `represents(icon,word)` |
 | `permitted` | Cult, Image | `permitted(veneration,icon)` |
 
-In the [study of images](studies/08-images.md), `icon` fits the first
-place in `represents` because it names an image. In
-`suffered(icon,human)` the same name occupies a place reserved for
-a person, so the type checker rejects the question before consulting
-a text. With `word` in place of `icon` we have a question a text
-could answer.
+In the [study of images](studies/08-images.md), `represents(icon,word)`
+says that an image depicts the Word, the Son of God. If we ask
+whether the image suffered in the flesh, `suffered(icon,human)`,
+we have put an image where the language requires a person.
+Casaubon answers `ILL-TYPED` before looking for evidence.
 
-Why, though, does a count of two natures exclude one nature and
-leave room for one subject? Both `count(natures,one)` and
-`count(subjects,one)` take an axis followed by a number. The sorts
-are the same, but the [rule for exact counts](../casaubon/corpus.py#L94-L101)
-excludes a different number only **on the same axis**. The count
-of natures alone leaves the count of subjects undecided.
-
-A sort alone cannot settle identity either. The names for Mary’s
-child and for the Word both fit the first place in `suffered`.
-Cyril’s argument requires evidence that the two names designate
-the same person.
+Both `child` and `word` fit the place reserved for the sufferer.
+Even if we know there is just one subject, what warrants changing
+the name from Mary’s child to the Word?
 
 ## What a document can settle
 
-In the [Ephesus comparison](studies/04-ephesus.md), both readings of
-“God suffered” name the Word as the sufferer. The second place in
-the formula specifies the respect in which we ask about his
-suffering. Whether we ask about his humanity or his divinity,
-the question is well formed.
+In the [Ephesus comparison](studies/04-ephesus.md), both readings
+of “God suffered” name the Word as the sufferer. They differ in
+the second place, which tells us in what respect he suffered.
+Both `human` and `divine` fit there. We can now ask what grounds
+each letter gives for affirming or denying each claim.
 
 | Reading | Claim | Cyril (`431`) | Leo (`Leo28`) |
 | --- | --- | --- | --- |
 | In the flesh | `suffered(word,human)` | SUPPORTED | SUPPORTED |
 | In the divinity | `suffered(word,divine)` | OPPOSED | OPEN |
 
-Only one of the two SUPPORTED answers in the first row depends on
-identifying Mary’s child with the Word. In our reading of Cyril’s
-second letter, we begin with the child’s suffering in the flesh.
-Given `sameperson(child,word)`, the rule `passion` lets us attribute
-that suffering to the Word in the same respect. In the reading of
-Leo’s letter, the Word is already the subject of the crucifixion
-in the flesh, so the rule `cross` takes us straight from crucifixion
-to suffering.
+Only one of the two SUPPORTED answers depends on identifying
+Mary’s child with the Word. On our reading of Cyril’s second
+letter, the child suffered *in the flesh*. Given
+`sameperson(child,word)`, the rule `passion` lets us say that
+the Word suffered *in the flesh*. We have changed the name of
+the sufferer while keeping the qualification. In Leo’s letter
+the editor takes the Word to be the one crucified in the flesh.
+Since crucifixion entails suffering, the rule `cross` gives us
+the same conclusion without the change of name.
 
-Neither inference tells us whether the Word suffered in his divinity.
-Why, then, does Cyril’s column read OPPOSED? The editor records a
-separate denial of divine suffering in Cyril’s letter. In Leo’s
+Neither argument settles the second row. For Cyril the editor
+records a separate denial of suffering in the divinity. In Leo’s
 letter the editor takes the contrast with divinity only to specify
-the human respect of the crucifixion. If the contrast also amounted
-to a denial, the columns would agree in the second row as well.
-On the narrower reading adopted here, neither the claim nor its
-denial follows from the selected Leo fragment.
+that the crucifixion took place in Christ’s humanity. On this
+reading neither divine suffering nor its denial follows from the
+selected passage and rules.
 
 **Reproduction**
 
@@ -147,23 +144,21 @@ denial follows from the selected Leo fragment.
 python3 -m casaubon.readings 'God suffered' 431 Leo28
 ```
 
-Treating every unproved claim as false would erase the difference
-between Leo’s silence on this reading and the denial recorded for
-Cyril. The interpreter therefore checks the claim and its
-signed opposite separately. When neither follows from
-the selected passages and rules, the answer is `OPEN`. When both
-follow, as in the [trial objections](studies/11-counterpositions.md),
+If we treated every unproved claim as false, we would lose the
+difference between Cyril’s denial and the `OPEN` answer for Leo.
+Casaubon checks separately whether the claim follows and whether
+its denial follows. When neither does, the answer is `OPEN`.
+When both do, as in the [trial objections](studies/11-counterpositions.md),
 the answer is `BOTH`.
 
-An open question is already a definite, well-typed question.
-An `AMBIGUOUS` phrase still needs a reading, while an `ILL-TYPED`
-formula has failed a language check. The [historical sequence](history.md)
-follows these distinctions through the studies, and the
-[Python example](../casaubon/README.md) shows how parsing a phrase
-differs from testing it against a document.
+An `AMBIGUOUS` phrase still needs a reading. With `OPEN` we already
+have a definite, well-typed question. We can keep that question
+fixed and reconsider Leo’s words. If his contrast also excludes
+suffering in the divinity, the second row becomes OPPOSED for both
+letters. The case for that stronger reading turns on the force of
+the contrast in Leo’s letter.
 
-At Alexandria the speakers themselves explain what they count.
-Where a passage leaves us to choose between readings, as Leo’s
-contrast does here, the type system lets us see what turns on
-the choice. The case for preferring one reading still rests on
-the words of the passage.
+The [historical sequence](history.md) follows these distinctions
+through the studies. The [Python example](../casaubon/README.md)
+shows how Casaubon turns a phrase into a question before testing
+it against a document.
