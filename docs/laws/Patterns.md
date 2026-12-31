@@ -493,81 +493,81 @@ sort rules out a core certificate for the square itself
 
 ### Can the diagonal still pair the two assignments?
 
-The edge (a,a) → (b,c) records the first reader’s choice of the Son
-and the second’s of the Spirit.
-Both answer yes to “Does a point to someone?” To recover their
-choices we must read b and c from **the same entry** in the
-smaller record.
+Both readers answer yes to “Does a point to someone?” Recovering
+their choices in (a,a) → (b,c) takes more. We must read the Son
+and the Spirit, in that order, from **one entry**.
 
-The diagonal Δ sends x to (x,x). Either projection after Δ returns x,
+The diagonal Δ sends x to (x,x). Reading either coordinate returns x,
 so Δ is a section of both projections
 ([`Diagonal.section`](../../agda/Patterns.agda)). We can read b from
-the first coordinate of Δ(b) and c from the second of Δ(c). But
-equality of pairs requires agreement in both coordinates at once.
-For Δ(x) to equal (b,c), x would have to be both b and c.
+the first coordinate of Δ(b) and c from the second of Δ(c), but that
+takes two entries. A single x with Δ(x) = (b,c) would have to equal
+both b and c.
 
 For [any retract](../../agda/Patterns.agda#L417), `RetractImage`
 shows that a value comes from the smaller model exactly when the
 fold fixes it. An included value returns by the retraction law.
-Conversely, if a value returns, its projection supplies a preimage.
-The diagonal fold sends (x,y) to (x,x). The first entries agree
-automatically, and the second agree exactly when x = y. Then x
-itself supplies the preimage.
+Conversely, if a value returns, its projection is a *preimage*,
+an entry that gives back that value on inclusion.
 
-Thus [`Diagonal.criterion`](../../agda/Patterns.agda) says that Δ
-reaches every pair **on a chosen sort** exactly when any two elements
-of that sort are equal. An empty sort qualifies, since it offers no
-pair to recover. The proof needs neither finiteness nor a decision
-procedure for equality and places no restriction on other sorts.
-In the fork, even if only the source has a name, (b,c) returns as
-(b,b) and has no diagonal preimage (`DiagonalFork.reverse-fails` and
-`DiagonalFork.missed`).
+The diagonal fold takes (x,y) to (x,x), so the pair returns exactly
+when x = y, with x as its preimage. Hence
+[`Diagonal.criterion`](../../agda/Patterns.agda) says that Δ reaches
+every pair **on a chosen sort** exactly when any two elements of that
+sort are equal. An empty sort qualifies, since it offers no pair to
+recover. The proof needs neither finiteness nor decidable equality
+and places no restriction on other sorts.
 
-If we keep the two predicates of `381` separate, (b,c) still lies
-outside the diagonal. What disappears is the edge to it, since
-generation in one coordinate and procession in the other no longer
-satisfy the same predicate. The comparison changes which pairs
-count as answers without altering either grant.
+Even if we name only the source of the fork, (b,c) returns as (b,b)
+and has no diagonal preimage (`DiagonalFork.reverse-fails` and
+`DiagonalFork.missed`). If we keep the distinct predicates of `381`,
+(b,c) still lies outside the diagonal but loses its incoming edge.
+Generation on one side and procession on the other cannot satisfy
+the same predicate.
 
 ### When can a retract recover whole assignments?
 
-Let a pattern Q have any number of blanks. Suppose f fills them in A
-and g fills them in B. Their pairing fills each x with (f(x),g(x))
-in A ⊗ B. For any retract C of this product, write i for inclusion
-and p for projection back to C. Applying p to the pairing always
-gives a solution in C. In the other direction, including any solution
-and reading its two coordinates gives a solution in each factor.
-That proves agreement about **existence** for shared existential
-conjunctions.
+In the fork and chain table, the fold fixes w → (c,c) but sends
+w → (b,c) to that same arrow. Could another arrow in the smaller
+model restore both the source w = (a,b) and the target (b,c)?
 
-To recover **the given choices**, a map h from Q to C must give back
-f and g pointwise when we include its values and read the two
-coordinates. These ways of reading are the inherited projections.
-Such an h is a **mediator**. The product law `unique` forces i ∘ h
-to agree with the pairing (f,g). Projecting back recovers h because
-p ∘ i fixes every value in C. Hence there is only one candidate,
-p ∘ (f,g), and any two mediators agree pointwise
-(`mediator-unique` in [`ProductRetract.Inherited`](../../agda/Patterns.agda)).
+Let f and g fill the blanks of a pattern Q in A and B respectively.
+Their pairing (f,g) fills each blank x with (f(x),g(x)) in A ⊗ B.
+For any retract C of this product, write i for inclusion and p for
+projection back to C. Projecting the pairing gives a solution in C
+because p preserves names and facts. Conversely, including a solution
+in the product and reading its coordinates gives a solution in each
+factor. This settles **existence** for shared existential conjunctions.
 
-To test that candidate, include it again. This applies the fold
-i ∘ p to each pair (f(x),g(x)). **A mediator exists exactly when
-the fold fixes every such pair**, for every sort and every x in Q.
-Necessity follows from the forced value of i ∘ h (`mediator-fixes`).
-For sufficiency, read the two coordinates of each unchanged pair
-(`mediate-fixed`). In the fork and chain table, w → C passes at
-both ends. For w → (b,c) the source passes but the target fails.
+These two ways of reading a solution are the inherited projections.
+A map h from Q to C is a **mediator** if they recover **the given
+choices** f and g at every blank.
+
+Since the coordinates determine each pair, i ∘ h must agree pointwise
+with (f,g) by the product law `unique`. Apply p to both sides. On the
+left we recover h because p ∘ i fixes every value in C. On the right
+we get p ∘ (f,g), the solution we already found. Thus any two mediators
+agree pointwise (`mediator-unique` in [`ProductRetract.Inherited`](../../agda/Patterns.agda)).
+
+Including that sole candidate applies the fold i ∘ p to each pair
+(f(x),g(x)). **A mediator exists exactly when the fold fixes every
+such pair**, for every sort and every x in Q. A change at even one
+blank spoils the required agreement (`mediator-fixes`). If all pairs
+return unchanged, reading their coordinates recovers f and g
+(`mediate-fixed`). In the table, changing (b,c) to (c,c) therefore
+rules out every mediator for the last row.
 
 The **universal mapping property** requires a mediator for every
-pair of assignments from every model Q of this signature. One test
-covers them all. Take Q to be the product itself and f and g its
-projections. Pairing them gives the identity pointwise, so the fold
-must fix every product value (`universal→identity`). Conversely,
-a fold that fixes every value passes the test for any pair
-(`identity→universal`).
+pair of assignments from every model Q of this signature. Take Q
+to be the product itself and f and g its projections. Every product
+value now serves as a blank, and pairing its coordinates gives that
+very value back. So the fold must fix the entire product pointwise
+(`universal→identity`). Conversely, such a fold fixes every pair
+any assignment could use (`identity→universal`).
 
-In the named square the first fold sends (b,c) to (b,b). A second
-fold leaves (b,b) alone. That is idempotence, and it explains why
-repeating the operation can never restore the second reader’s choice.
+Back in the square of the named fork, the diagonal fold sends
+(b,c) to (b,b). By idempotence, repeating the fold can never
+restore the second reader’s choice of the Spirit.
 
 The following example checks the core claims and the failed mediation as
 `ForkSquare.agda` beside the copied modules with
