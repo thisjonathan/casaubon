@@ -1,37 +1,71 @@
 # When do two boundary witnesses combine?
 
-In the [fourfold comparison](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold),
-an outgoing bit asks for an arrow **to** the boundary. An incoming bit asks
-for an arrow **from** it. The query point itself can lie outside the boundary.
+The [Spirit clause of the creed attributed to 381](../../sources/catalog.json#L79-L94)
+names the Father and the Son together in worship. When it speaks of
+the Spirit’s procession, it names the Father. Does the omission of the
+Son here count against procession from the Son?
+
+A reader who takes “from the Father” to mean “from the Father alone”
+has grounds to deny procession from the Son. Without that restriction
+the selected passage leaves the question open. Simply recording that
+neither reader can prove the claim would hide their disagreement.
+
+Casaubon asks separately whether the claim follows and whether its
+denial follows. For procession from the Son the verdict is **OPEN**
+in the selected fragment and **OPPOSED** if we add the exclusive
+premise. For procession from the Father the verdict is **SUPPORTED**
+on either reading, since the affirmation follows and the denial does
+not.
+
+Why a fourth verdict? Suppose an editor files Constantinople III’s two
+natural wills (the faculties of Christ’s two natures) and Cairo’s one
+personal will (the will of the acting subject) under a single count.
+The second count affirms one directly. The first rules it out because
+two different exact counts of the same thing are incompatible.
+**BOTH** preserves the conflict so we can trace it back to the editor’s
+decision.
 
 ## Which way does the arrow run?
 
-In the [Spirit clause of the creed attributed to 381](../../sources/catalog.json#L79-L94),
-the Spirit proceeds from the Father. The [mapping for `381`](../../sources/03-constantinople/case.json#L8-L18)
-puts the recipient first in `proceeds(spirit,father)`, just as it does
-in `begotten(word,father)`. Yet the [fork](../patterns/README.md#from-a-clause-to-an-arrow)
-draws both arrows **from** the Father. If we drew them in argument order
-and kept calling the tail the producer, the Father would change from
-producer to recipient at the full boundary. Reading the arrow as
-“receives from” would instead require us to exchange the tests as well.
-The passage and its grants stay fixed under either drawing convention.
+A drawing can hide the same distinction between silence and denial.
+The [mapping for `381`](../../sources/03-constantinople/case.json#L8-L18)
+puts the recipient first in `proceeds(spirit,father)` and
+`begotten(word,father)`. To compare procession with the Son’s generation,
+the [fork](../patterns/README.md#from-a-clause-to-an-arrow) draws one
+kind of arrow for both, **from** the Father to each recipient. The
+missing arrow from the Son to the Spirit records no denial.
 
-The profile at x records the bits in **outgoing, incoming** order. For any type X
-in Agda’s `Set`, binary relation E and boundary predicate B, reversing E
-keeps x and B fixed. The very endpoint that x reached now points to x,
-with the same membership and arrow evidence. This works in both directions,
-so a proof excluding a witness also travels with its test.
-In [Fourfold](../../agda/Fourfold.agda), `Transpose.swap` therefore exchanges
-10 and 01 while preserving 11 and 00. By `Transpose.fixed` only 11 and 00
-stay fixed in this order. The unordered pair always survives. Thus the
+In the [fourfold comparison](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold)
+we ask instead which way the arrows run. The **boundary** specifies
+which neighbours count as witnesses. The point under study may lie
+outside it. With everyone admitted, the Father only produces (10),
+while the Son and the Spirit only receive (01). A middle would do
+both (11). With nobody admitted, every point scores 00.
+
+Drawing the arrows in argument order while still calling the tail the
+producer would turn the Father into a recipient at the full boundary.
+To read the arrow as “receives from” we must exchange the tests too.
+Neither convention changes the passage or its grants.
+
+The two digits, or bits, record **outgoing, incoming** in that order.
+A 1 requires an arrow and evidence that its far endpoint counts.
+A 0 requires a way to derive a contradiction from any proposed
+witness (a function to the empty type). An unsuccessful search
+alone would leave that obligation unmet. We cannot assume arbitrary tests are decidable.
+
+For any type X in Agda’s `Set`, let E specify the arrows and B the
+boundary. Reversing E keeps the point x and B fixed. The neighbour
+that x reached now points to x, with the same evidence. Since the
+change works both ways, a proof excluding a witness travels with
+its test too. In [Fourfold](../../agda/Fourfold.agda), `Transpose.swap`
+exchanges 10 and 01. Only 11 and 00 stay fixed in this order
+(`Transpose.fixed`), though the unordered pair always survives.
+Thus reversal exchanges producers and recipients in the
 [four-vertex core](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold)
-still lacks a middle after reversal, even though its producers and
-recipients trade places. The argument assumes evidence for each reported bit,
-including a function to the empty type for a zero. It neither decides
-arbitrary predicates nor treats a missing arrow as a signed denial.
+and still leaves it without a middle.
 
-Agreement at one boundary can conceal an asymmetric relation. Even the
-empty boundary gives 00 everywhere. Across **all** boundaries and points,
+Even an asymmetric relation gives 00 everywhere at the empty boundary.
+Across **all** boundaries and points,
 the two witness types imply each other exactly when every arrow has a
 reverse. In `Transpose.sufficient` the reverse arrow keeps the same
 endpoint. For `Transpose.necessary`, an arrow x → y gives outgoing
@@ -39,18 +73,21 @@ evidence at x for the singleton {y}. Any incoming witness must then
 start at y. This stronger test works without deciding either bit and
 requires no equality between proofs.
 
-In a product, reversing every arrow reverses **both** coordinates.
-`Transpose.productSwap` applies even to a diagonal boundary, since the
-same joint endpoint survives. The rectangular hypothesis in `Bits`
-enters only when we try to build that endpoint from separate witnesses.
-On B × C the new outgoing bit is the conjunction of the old incoming
-bits in the factors, and the new incoming bit combines the old outgoing bits.
+To compare two drawings, form their **product**. Its points are pairs,
+with an arrow between them exactly when both coordinates have one.
+With just a → b and boundary {b}, a has profile 10
+(`Transpose.asymmetric`). Pairing this example with itself gives 10
+at (a,a) for {(b,b)} in `Transpose.square`. Reversing both copies
+gives 01. Reverse only the first and the copies no longer agree on
+either direction, giving 00 in `Transpose.oneFactor`.
 
-For the sole arrow a → b and boundary {b}, `Transpose.asymmetric` gives
-10 at a. Pairing this witness with itself in `Transpose.square` gives
-10 at (a,a) for {(b,b)}, hence 01 after full reversal. Reversing just
-the first factor leaves neither a common outgoing direction nor a common
-incoming one, giving 00 in `Transpose.oneFactor`.
+Full reversal keeps the joint endpoint even on a diagonal boundary,
+where only matching pairs count (`Transpose.productSwap`). To build
+that endpoint from separate witnesses, `Bits` uses a rectangle B × C,
+where any allowed first endpoint can accompany any allowed second.
+After reversal the outgoing bit is the conjunction of the old incoming
+bits (both must be 1), and similarly for the incoming bit using the
+old outgoing bits.
 
 The [finite check](../../tests/test_theorem_transpose.py) tests all 16
 relations on two vertices, including loops, against all four boundaries
@@ -59,10 +96,8 @@ of the Agda example. Its isolated third vertex contributes no witness.
 
 ## Can a larger boundary reveal a middle?
 
-Who receives and also produces? In the hypothetical chain a → b → c,
-the answer depends on which endpoints count. With only b in the boundary,
-neither neighbour counts. With all three vertices admitted, b receives
-from a and produces c. Both arrows were present throughout.
+In the hypothetical chain a → b → c, b receives from a and produces c.
+How much of the chain must we admit before b counts as a middle?
 
 | Boundary | Incoming witnesses at b | Outgoing witnesses at b |
 | --- | --- | --- |
@@ -71,12 +106,13 @@ from a and produces c. Both arrows were present throughout.
 | {a,b,c} | a | c |
 | {a,c} | a | c |
 
-The last row shows why the question concerns the two neighbours. A middle
-need not belong to the boundary itself. In [Fourfold.agda](../../agda/Fourfold.agda),
-`ChainGrowth.noSmallMiddle` excludes a middle **anywhere** for {b}.
-`ChainGrowth.fullMiddle` supplies both witnesses at b for the full boundary.
-`ChainGrowth.notStable` uses the inclusion of the first boundary in the
-full one to refute persistence of absence at b.
+Admitting b alone misses both arrows because neither neighbour counts.
+The last two rows agree even though the last drops b itself. What
+matters is keeping a and c. In [Fourfold.agda](../../agda/Fourfold.agda),
+`ChainGrowth.noSmallMiddle` excludes a middle **anywhere** for {b},
+while `ChainGrowth.fullMiddle` supplies both witnesses at b for the full
+boundary. Since the first boundary lies inside the full one, absence
+at b can fail to persist as the boundary grows (`ChainGrowth.notStable`).
 
 For any type X in `Set`, fix a binary relation E on X and a query x.
 An inclusion B ⊆ C supplies a function from B(u) to C(u) at every u.
@@ -100,8 +136,7 @@ the role. Enlarging **E** changes that premise. At the full boundary,
 `ChainGrowth.noSingleMiddle` rules out a middle for the sole arrow a → b.
 `addStep` embeds that relation in the chain on the same vertices. Adding
 b → c supplies the missing arrow at b even though c already counted.
-These are tests of immediate arrows under a chosen interpretation.
-They assert neither a signed denial nor uniqueness of a map.
+These tests concern immediate arrows under the chosen interpretation.
 
 The [independent Python check](../../tests/test_theorem_boundary_growth.py)
 compares endpoint sets at all three vertices for all 27 inclusions among
@@ -110,26 +145,20 @@ outside both sets, in the larger alone, or in both.
 
 ## Who supplies both arrows?
 
-The distinction between the Son’s generation and the Spirit’s procession
-matters even after we agree to draw both as arrows. In the
-[Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
-as mapped for `381`, both start at the Father. Pooling those two arrows
-therefore gives the Father two recipients and still gives the Son none.
-The [Spirit clause](../../sources/catalog.json#L79-L94) names the Son
-alongside the Father in worship. Does the Son also participate in
-procession? Reading “from the Father” as exclusive would
-[rule that out](../../casaubon/corpus.py#L84-L89).
-The selected fragment leaves it open. An arrow from the Son to the
-Spirit would require an additional premise.
+In the [Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+as mapped for `381`, pooling generation and procession gives the Father
+two recipients and the Son none. Could the Son also be a source of
+the Spirit? The [Spirit clause](../../sources/catalog.json#L79-L94)
+names him in worship, leaving his participation in procession open.
+An exclusive reading of “from the Father” would
+[rule it out](../../casaubon/corpus.py#L84-L89).
 
-The hypothetical chain isolates the effect of such a premise by keeping
-only the arrow of generation a → b in E and placing the proposed b → c
-in F. At the full boundary the Son (b) has profile 01 in E and 10 in F,
-with the outgoing bit first. The union gives him 11, witnessed by c
-and a (`SplitChain.pooled`), although each relation
-separately lacks a middle anywhere (`SplitChain.neither`). The earlier
-boundary argument kept the arrows fixed. Here the boundary stays fixed
-and the two arrows come from different relations.
+Try the additional premise that the Spirit proceeds from the Son.
+To isolate its effect, keep only generation a → b in E and put the
+proposed b → c in F. At the full boundary the Son (b) receives in E
+(01) and produces in F (10). Neither relation has a middle anywhere
+(`SplitChain.neither`), yet their union gives b both roles (11),
+witnessed by c and a (`SplitChain.pooled`).
 
 For any two immediate relations E and F on the same type X in `Set`,
 fix one boundary B and one point x. Each bit of the union is a
@@ -172,60 +201,61 @@ three conditions imply one another.
 * `RebuildIn` says that if x receives an arrow from L and y receives one
   from R, then (x,y) receives one from D, with the same quantifiers.
 
-The product relates two pairs exactly when both coordinate arrows hold.
-The coordinate projections preserve arrows. For any D, `projectOut` and
-`projectIn` use the same boundary pair to supply both projection witnesses.
-In reverse, `rebuildOut` and `rebuildIn` use `Rectangle` to admit the pair
-selected by the two arrows, even if the original partners differ.
+Given a joint arrow, we can read off each coordinate separately.
+For any D, `projectOut` and `projectIn` use the same boundary pair
+to supply both witnesses. Going back, the two endpoints may have
+entered the boundary with different partners. `Rectangle` lets
+`rebuildOut` and `rebuildIn` pair them with each other.
 
-For `outForcesRectangle` and `inForcesRectangle`, choose equality for both
-relations. Given L(u) and R(v), the two loops supply the factor witnesses.
-The only possible joint endpoint is (u,v), so reconstruction gives D(u,v).
-This concerns existence. It imposes no uniqueness on proofs or maps.
-For a **fixed** pair of relations the converse can fail. With no arrows,
-both reconstruction implications hold vacuously even on a diagonal.
+Why must the boundary admit every such pair? Choose equality for both
+relations, so each point has only a loop to itself. Given L(u) and R(v),
+these loops supply the separate witnesses. The only possible joint
+endpoint is (u,v), so either reconstruction gives D(u,v)
+(`outForcesRectangle` and `inForcesRectangle`). This proves existence
+without requiring uniqueness of proofs or maps. The freedom to choose
+relations matters. For a **fixed** pair with no arrows, neither test
+ever asks us to reconstruct anything, even on a diagonal.
 
 ## One edge tests both directions
 
-Use one vertex sort, one immediate binary arrow, no names and two copies
-of the chain a → b → c. Take D to be the three diagonal pairs. Both
-projections are full. In the nine-vertex product consider the edge
-(a,b) → (b,c).
+Take two copies of the chain a → b → c, with one vertex sort, one
+immediate binary arrow relation and no names in the signature. Of the
+nine pairs admit only (a,a), (b,b) and (c,c) into D. Each projection
+still contains all three vertices. Follow the edge (a,b) → (b,c)
+first from its tail and then back from its head.
 
 | Query | Separate witnesses | Only possible joint witness | In D? |
 | --- | --- | --- | --- |
 | Outgoing at (a,b) | b and c | (b,c) | No |
 | Incoming at (b,c) | a and b | (a,b) | No |
 
-In `Diagonal`, `separateOut` and `separateIn` give the witnesses.
-`noOut` and `noIn` eliminate any proposed joint witness into the empty
-type. These are constructive impossibility proofs. No signed dialogue
-denial or historical grant is involved.
+The outgoing test needs the head to count and the incoming test
+needs the tail. Both lie off the diagonal. In `Diagonal`, `separateOut` and
+`separateIn` supply the individual witnesses, while `noOut` and `noIn`
+turn any proposed joint witness into a contradiction. These constructive
+proofs of impossibility supply no signed denial or historical grant.
 
 ## Which factor lacks an outgoing witness?
 
-At (a,b) the diagonal excludes (b,c) even though both arrows exist.
-Now suppose each reader admits only b as an endpoint. The joint test
-still fails, but now we can locate the failure in one factor.
-The first arrow reaches b,
-whereas the second reaches c. On the rectangle {b} × {b}, any second
-witness could be paired with the first, contradicting joint absence.
-This is the right-hand alternative in `ProductEmpty.chainExample`.
+Suppose instead that each reader admits only b. At (a,b) the first
+arrow reaches b, whereas the second reaches c. Again the joint test
+fails. This time the rectangle {b} × {b} would admit any combination
+of separate witnesses. Since we have the first, we can rule out the
+second (`ProductEmpty.chainExample`, the right-hand alternative).
 
 The [fork drawn from 381](../patterns/README.md#from-a-clause-to-an-arrow)
 shows how a passage can supply the decisive witness. With the Spirit
 admitted on the left, the arrow from the Father to the Spirit settles
 the left test at the Father. If a rectangular comparison there rules
 out a joint arrow, the other factor must lack an arrow into its chosen
-boundary. Reading “from the Father” as exclusive would add a restriction
-on other sources. The inference uses only the positive arrow, so it
-leaves that dispute open in the selected fragment.
+boundary. Either reading of “from the Father” supplies the arrow.
 
 For arbitrary relations E and F and boundaries B and C, write P and Q
 for the respective outgoing witness types at x and y, and J for the
 joint type at (x,y) on B × C. The [fourfold comparison](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold)
-already gives the maps in both directions between J and P × Q.
-Composing a refutation with those maps gives
+gives us pairing and projection, maps in both directions between J
+and P × Q. Write ¬ for refutation. Pairing lets a refutation of J
+rule out a pair of witnesses, and projection gives the converse.
 
 $$
 \neg J \quad\Longleftrightarrow\quad \neg(P \land Q).
@@ -233,8 +263,8 @@ $$
 
 In [Fourfold.agda](../../agda/Fourfold.agda), `ProductEmpty.excludePair`
 uses pairing and `ProductEmpty.excludeJoint` uses projection.
-Either individual absence refutes a pair. Going back from a refuted
-pair to **a choice** of which factor fails takes more information.
+Either individual absence refutes a pair. Naming **which** factor
+fails takes more information.
 If we can decide P at this point, a negative answer settles the left
 side and a witness settles the right by the argument above
 (`ProductEmpty.decideLeft`). Even a decision about the absence of P
@@ -244,9 +274,10 @@ graph. If both factors fail, the choice need not be unique.
 
 ### How much would a uniform choice assume?
 
-For all such rectangles and relations in Agda’s `Set`, the rule
-¬J → (¬P ∨ ¬Q) is equivalent to **weak excluded middle**, the principle
-that for every A we have ¬A ∨ ¬¬A. Applying the principle to P gives
+Could we always name a side that fails? For all such rectangles and
+relations in Agda’s `Set`, this rule ¬J → (¬P ∨ ¬Q) is equivalent to
+**weak excluded middle**. For every A we must be able either to rule
+out A or to rule out its absence (¬A ∨ ¬¬A). Applying the principle to P gives
 the local decision just used (`ProductEmpty.sufficient`). For the converse,
 each graph needs only one vertex with a loop. Membership of the sole
 vertex requires A on the left and ¬A on the right. A joint witness
@@ -263,22 +294,19 @@ rules out a joint witness, yet neither individual absence holds there.
 This example concerns the growth of information about membership.
 It supplies no signed denial in the dialogue calculus.
 
-The diagonal exposed a different difficulty. Even complete decisions
-about both projections cannot put a missing pair back in the boundary.
-Whether that omission ever matters depends on the arrows.
+On the diagonal even complete information about both projections
+cannot restore a missing pair. Would every omission be detectable?
 
 ## A missing pair that the chain cannot detect
 
-Keep the same arrows and take all nine pairs except (a,c). In
-`WithoutAC`, every u has partner b and every v has partner b. In
-particular (a,b) and (b,c) witness L(a) and R(c). Joining those
-projections would give the excluded (a,c), so `notRectangle` rules
-out `Rectangle`.
+Return to the two chains and admit all nine pairs except (a,c).
+In `WithoutAC`, b can partner every vertex on either side. In particular
+(a,b) and (b,c) witness L(a) and R(c). A rectangle would have to
+admit (a,c) too (`notRectangle` rules out `Rectangle`).
 
-Yet (a,c) is isolated. No chain arrow ends at a, so the first coordinate
-of a product target rules out (a,c). No chain arrow starts at c, so the
-second coordinate of a product source rules it out too. Thus `chainOut`
-and `chainIn` can pair the supplied arrows directly at every query.
+Yet (a,c) is isolated. No chain arrow ends at a or starts at c,
+so (a,c) can be neither target nor source. Thus `chainOut` and
+`chainIn` can pair the supplied arrows directly at every query.
 The very edge (a,b) → (b,c) that failed the diagonal tests now supplies
 `exampleOut` at (a,b) and `exampleIn` at (b,c).
 
@@ -306,10 +334,11 @@ between these representations remains informal.
 
 ## When is a change of names harmless?
 
-Does B merely rename A’s “one will”? Both speakers deliberately share
-the same initial document, with no local claims or readings. In the
-[original exchange](../../sources/07-wills/dialogue.txt), dropping the
-other questions leaves this replay.
+When A and B both ask about “one will”, does B merely rename what
+A counts? The [original exchange](../../sources/07-wills/dialogue.txt)
+deliberately gives both readers the same council clauses so we can
+hear the effect of the reading alone. Starting with no grants or
+readings and dropping the other questions leaves these moves.
 
 ```text
 use 681
@@ -322,62 +351,79 @@ B uses 2014
 B ? one will
 ```
 
-Both runs give AMBIGUOUS, OPPOSED, OPEN and SUPPORTED. The first response
-precedes a typed question. In the [local mapping](../../sources/07-wills/case.json),
-681, *Exposition*, natural volitions and action, grants two natural wills.
-The same-axis exclusion rule derives a denial of one natural will.
-Neither sign of the personal count follows in that fragment. B alone adds
-2014, Cairo §8, p. 5, which grants one personal will directly. The
-[source notes](../../sources/07-wills/README.md) link both documents.
-Reading unity of subject as sufficient for one personal will would already
-settle B’s question under 681. That reading adds an inference absent here.
+In both runs **AMBIGUOUS** asks what to count before any verdict
+is possible. A chooses natural faculties. The [local mapping](../../sources/07-wills/case.json)
+of 681, *Exposition*, natural volitions and action, supplies two.
+Since different exact counts on the same axis exclude one another,
+one natural will is **OPPOSED**.
+
+For B the question is **OPEN**. The council’s one acting subject
+would settle the personal count if unity of subject implied one
+personal will. Without that extra inference neither sign follows
+in this fragment. B alone adds 2014, Cairo §8, p. 5. One personal
+will is now **SUPPORTED** by direct grant alongside two natural
+wills. The [source notes](../../sources/07-wills/README.md) link both
+documents. Only the local summaries and mappings were consulted.
+
+A’s denial and B’s affirmation can stand together because they answer
+different questions. To see what a mere change of names would preserve,
+we need to follow each argument through the change.
 
 ### What has to move with a term?
 
-[KnowledgeOrder.transport](../../agda/KnowledgeOrder.agda) lifts a proof
-along grant inclusion with its conclusion fixed. The exchange argument
-in [Conversation](../../agda/Conversation.agda) uses two such lifts for
-the two directions of evidence. Neither changes the question or the rule
-table. [SignSymmetry](../../agda/SignSymmetry.agda) extends that argument
-to two ground presentations with common sorts, predicates and finite lists
-of argument sorts. Each presentation supplies its own terms per sort,
-signed grants and rules with finite ordered premise lists.
+[KnowledgeOrder.transport](../../agda/KnowledgeOrder.agda) shows how
+to keep a proof when we keep all its grants. The exchange argument in
+[Conversation](../../agda/Conversation.agda) uses two such lifts, one
+in each direction. Both leave the question and rules fixed.
 
-A `Map` sends each term to a term of the same sort, keeping predicates
-and signs fixed. Every grant must have a translated grant and every rule
-a translated rule with all premises and the head mapped together.
-`transport` rebuilds finite proof trees recursively. A return map satisfying
-the same requirements and undoing the first map on source terms gives
-`reflect` at every translated question. Induction over the arguments
-restores the original literal. This one inverse law suffices there.
-An `Iso` requires both laws, so either presentation can be the source.
-The laws concern terms and impose no equality on proof witnesses.
+[SignSymmetry](../../agda/SignSymmetry.agda) allows the vocabulary to
+change. The two presentations share sorts (kinds of terms), predicates
+and a finite list of argument sorts for each predicate. For instance,
+a count takes an axis and a number. Each presentation supplies its own
+terms of each sort, signed grants and ground rules with finite ordered
+lists of premises.
 
-For a question of either sign, the same maps work on its opposite.
-`preserveStatus` sends derivations forward and precomposes impossibility
-proofs with reflection. `reflectStatus` reverses the roles. Thus supported,
-opposed, unsettled (OPEN) and both each travel both ways. A denial is a
-derivation in its own right. Ruling out a derivation requires a function
-to the empty type. These implications require no decision procedure.
-`agrees` checks the four evidence clauses against
-[Councils.Status](../../agda/Councils.agda). The generic proof does not
-identify every generated constructor with a rule in this presentation.
+A `Map` replaces terms within their sorts, keeping predicates and signs
+fixed. Every translated grant must be available, and each rule must
+travel with all its premises and its conclusion. Thus `transport` can
+rebuild a finite proof from its leaves up, translating the grants and
+then each inference that uses them.
+
+If the translation also introduced a proof of the opposite claim,
+a supported answer could become BOTH. How can we exclude that risk?
+Suppose a return map meets the same requirements and undoes the first
+map on source terms. By induction over the arguments the round trip
+restores the original signed question. Now `reflect` brings any proof
+of the translated question back to the source. This one inverse law
+suffices here. An `Iso` requires both laws so either presentation can
+serve as source, without requiring equality of proof witnesses.
+
+The same reasoning applies to the opposite sign. A signed denial
+travels forward like any derivation. To show that a derivation is
+impossible in the target, `preserveStatus` brings any proposed proof
+back by reflection and applies the source refutation, a function to
+the empty type. `reflectStatus` reverses the roles. All four verdicts
+therefore travel both ways without a decision procedure. `agrees`
+checks the clauses for supported, opposed, unsettled (OPEN) and both
+against [Councils.Status](../../agda/Councils.agda). The generic proof
+does not match every generated constructor to a rule in this presentation.
 
 ### What if the two axes become one?
 
-The hypothetical `Counts` example keeps just two grants, two natural
-wills and one personal will, and one rule deriving denial of one natural
-will from two. In `exchange` the axis names trade places throughout,
-including in the rule. Numbers stay fixed. The translated question about
-one remains opposed. Moving only the grants would leave that question open.
+The hypothetical `Counts` example retains two natural wills and one
+personal will as grants. Its sole rule derives the denial of one
+natural will from two. In `exchange` the axis names trade places
+throughout, including in the rule. Numbers stay fixed. The translated
+question about one personal will remains OPPOSED. Swapping the grants alone
+would leave it OPEN because the rule would still concern natural wills.
 
-Mapping both axes to natural instead makes the two distinct questions
-about one coincide (`coalesce`). At the image, the second grant supplies
-the affirmation and the rule supplies the denial (`merged`). Pulling the
-affirmation back to the original natural count is impossible
-(`failsReflection`). This is a failure of a general guarantee for arbitrary
-maps. It leaves the historical readings fixed. The actual dialogue changes
-which formula a speaker asks about within a fixed vocabulary.
+Now file both counts under natural. The two questions about one
+coincide (`coalesce`). The second grant affirms one and the rule
+denies it, giving BOTH (`merged`). We cannot carry that affirmation
+back to the original natural count (`failsReflection`), so arbitrary
+maps offer no such guarantee. The conflict belongs to the merger.
+In the dialogue B changes the question within a fixed vocabulary,
+and Cairo preserves the distinction that the merger erased.
 
 The [offline check](../../tests/test_foundations_rename.py) compares the
 swap on every subset of eight signed grants (two axes, two numbers and
